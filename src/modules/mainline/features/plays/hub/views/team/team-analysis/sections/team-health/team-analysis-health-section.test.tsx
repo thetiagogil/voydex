@@ -10,15 +10,13 @@ import { TeamAnalysisHealthSection } from "./team-analysis-health-section";
 
 const metric = (
   status: TeamAnalysisHealthStatus,
-  fill: number | null,
-  title = "Threat response",
+  line = "15 of 18 types in two hits",
 ): TeamAnalysisHealthMetric => ({
-  fill,
-  id: "threat-response",
-  line: [{ text: "16 of 18 answered" }],
+  id: "move-coverage",
+  line: [{ text: line }],
   status,
   tip: { rows: [], rule: null, scale: [], summary: "" },
-  title,
+  title: "Knockout power",
 });
 
 const render = (metrics: TeamAnalysisHealthMetric[]) =>
@@ -31,57 +29,76 @@ const render = (metrics: TeamAnalysisHealthMetric[]) =>
     />,
   );
 
-/* The card's bar: its colour and how full it is. */
-const barOf = (markup: string) => ({
-  colour:
-    /<div(?=[^>]*data-slot="meter-indicator")[^>]*background-color:\s*([^;"]+)/.exec(
-      markup,
-    )?.[1],
-  value: Number(/aria-valuenow="(\d+)"/.exec(markup)?.[1]),
-});
+/* The card's scale: each part's state and colour, weakest first. */
+const partsOf = (markup: string) =>
+  [...markup.matchAll(/<span[^>]*data-slot="grade-part"[^>]*>/g)].map(
+    ([part]) =>
+      `${/data-state="([a-z]+)"/.exec(part)?.[1]} ${/\b(bg-[a-z-]+)"/.exec(part)?.[1]}`,
+  );
 
 describe("TeamAnalysisHealthSection", () => {
-  it("says each verdict as a word in its own ink, over a bar in its colour", () => {
-    const looks = {
-      moderate: ["Moderate", "text-warn-ink", "var(--warn)"],
-      strong: ["Strong", "text-ok-deep", "var(--ok)"],
-      weak: ["Weak", "text-danger", "var(--danger)"],
+  it("says each verdict as a word in its own ink", () => {
+    const inks = {
+      moderate: ["Moderate", "text-warn-ink"],
+      strong: ["Strong", "text-ok-deep"],
+      weak: ["Weak", "text-danger"],
     } as const;
 
-    for (const [status, [word, ink, colour]] of Object.entries(looks)) {
-      const markup = render([metric(status as TeamAnalysisHealthStatus, 0.5)]);
+    for (const [status, [word, ink]] of Object.entries(inks)) {
+      const markup = render([metric(status as TeamAnalysisHealthStatus)]);
 
       expect(markup).toMatch(
         new RegExp(`<p class="[^"]*${ink}[^"]*">${word}</p>`),
       );
-      expect(barOf(markup).colour).toBe(colour);
       /* No white pill: three verdicts no longer look alike. */
       expect(markup).not.toContain('data-slot="badge"');
     }
   });
 
-  it("fills the bar with the card's own count", () => {
-    expect(barOf(render([metric("moderate", 16 / 18)])).value).toBe(89);
-    expect(barOf(render([metric("strong", 1)])).value).toBe(100);
+  it("marks where the verdict stands on the three grades, weakest first", () => {
+    expect(partsOf(render([metric("weak")]))).toEqual([
+      "on bg-danger",
+      "off bg-warn-soft",
+      "off bg-ok-soft",
+    ]);
+    expect(partsOf(render([metric("moderate")]))).toEqual([
+      "off bg-danger-soft",
+      "on bg-warn",
+      "off bg-ok-soft",
+    ]);
+    expect(partsOf(render([metric("strong")]))).toEqual([
+      "off bg-danger-soft",
+      "off bg-warn-soft",
+      "on bg-ok",
+    ]);
   });
 
-  it("keeps a sliver of an empty bar so its colour still shows", () => {
-    expect(barOf(render([metric("weak", 0)])).value).toBe(4);
+  it("never draws a bar that fills up: a Strong card short of every type looks complete", () => {
+    const markup = render([metric("strong", "15 of 18 types in two hits")]);
+
+    expect(markup).not.toContain('role="meter"');
+    expect(markup).not.toContain('role="progressbar"');
+    /* One part lit, whatever the count: the count stays in the line. */
+    expect(
+      partsOf(markup).filter((part) => part.startsWith("on")),
+    ).toHaveLength(1);
+    expect(markup).toContain("15 of 18 types in two hits");
   });
 
-  it("draws an empty bar and a quiet word while the team can't be read", () => {
-    const markup = render([metric("limited-data", null)]);
+  it("draws an unread scale and a quiet word while the team can't be read", () => {
+    const markup = render([metric("limited-data", "Typing missing")]);
 
     expect(markup).toMatch(/text-ink-2[^"]*">Not enough yet<\/p>/);
-    expect(barOf(markup).value).toBe(0);
+    expect(partsOf(markup)).toEqual([
+      "unread bg-track",
+      "unread bg-track",
+      "unread bg-track",
+    ]);
   });
 
-  it("only draws the bar: the word and the line already say it", () => {
-    const markup = render([metric("moderate", 0.5)]);
-
-    expect(markup).toMatch(
-      /<div aria-hidden="true"[^>]*><div[^>]*role="meter"/,
+  it("only draws the scale: the word and the line already say it", () => {
+    expect(render([metric("moderate")])).toMatch(
+      /<span aria-hidden="true" data-slot="grade-scale"/,
     );
-    expect(markup).toContain("16 of 18 answered");
   });
 });

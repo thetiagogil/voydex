@@ -20,8 +20,8 @@ import {
 } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
+import { GradeScale, type GradeTone } from "@/shared/components/grade-scale";
 import { Card } from "@/shared/components/ui/card";
-import { Meter } from "@/shared/components/ui/meter";
 import { cn } from "@/shared/utils/cn";
 
 import { TypeName } from "@/modules/mainline/shared/components/type-name";
@@ -41,19 +41,25 @@ import {
   type TipTone,
 } from "@/shared/components/tip-parts";
 
-/* A verdict's word in its ink and its bar in its colour, as an HP bar's. */
-const statusLooks: Record<
-  TeamAnalysisHealthStatus,
-  { bar: string; word: string }
-> = {
-  "limited-data": { bar: "var(--mute)", word: "text-ink-2" },
-  moderate: { bar: "var(--warn)", word: "text-warn-ink" },
-  strong: { bar: "var(--ok)", word: "text-ok-deep" },
-  weak: { bar: "var(--danger)", word: "text-danger" },
+/* A verdict's word, in its own ink. */
+const statusWordClassNames: Record<TeamAnalysisHealthStatus, string> = {
+  "limited-data": "text-ink-2",
+  moderate: "text-warn-ink",
+  strong: "text-ok-deep",
+  weak: "text-danger",
 };
 
-/* The least a bar shows once the team is read, so its colour is never lost. */
-const LEAST_FILL = 4;
+/* The three grades a card can get, weakest first, as its scale draws them. */
+const grades: { label: string; tone: GradeTone }[] = (
+  [
+    ["weak", "danger"],
+    ["moderate", "warn"],
+    ["strong", "ok"],
+  ] as const
+).map(([status, tone]) => ({
+  label: teamAnalysisHealthStatusLabels[status],
+  tone,
+}));
 
 const statusTipTones: Record<TeamAnalysisHealthStatus, TipTone | undefined> = {
   "limited-data": undefined,
@@ -233,7 +239,6 @@ const TeamAnalysisHealthCard = ({
   metric: TeamAnalysisHealthMetric;
 }) => {
   const statusLabel = teamAnalysisHealthStatusLabels[metric.status];
-  const look = statusLooks[metric.status];
 
   return (
     <Card size="sm" className="gap-0">
@@ -258,30 +263,24 @@ const TeamAnalysisHealthCard = ({
       </div>
 
       {/*
-       * The verdict as a word, then a bar in its colour: how full says how
-       * much holds (the card's own count where it has one), the colour says
-       * the verdict. The word and the line under it already say it all, so
-       * the bar is only drawn.
+       * The verdict as a word, then where it stands on the three grades:
+       * its own part in full colour, the others pale. A grade is a place on
+       * a scale, not progress, so nothing fills up and a Strong card never
+       * looks unfinished. What the card counts stays in its line.
        */}
       <p
         className={cn(
           "font-display text-20 mt-3 leading-none font-semibold",
-          look.word,
+          statusWordClassNames[metric.status],
         )}
       >
         {statusLabel}
       </p>
-      <div aria-hidden className="mt-2">
-        <Meter
-          aria-label={metric.title}
-          fill={look.bar}
-          value={
-            metric.fill === null
-              ? 0
-              : Math.max(LEAST_FILL, Math.round(metric.fill * 100))
-          }
-        />
-      </div>
+      <GradeScale
+        className="mt-2"
+        grades={grades}
+        current={metric.status === "limited-data" ? null : statusLabel}
+      />
 
       <p className="text-13 text-ink-2 mt-3 leading-normal font-medium">
         <HealthLine parts={metric.line} />
@@ -292,9 +291,9 @@ const TeamAnalysisHealthCard = ({
 
 /*
  * How the team holds up: first one plain sentence and the one thing to do
- * first, then four cards, each a verdict as a word over a bar in its colour
- * (green, amber or wine, as an HP bar), backed by a line only this team
- * could have; why it reads that way is in the card's tooltip. A note under
+ * first, then four cards, each a verdict as a word over where it stands on
+ * the three grades (`GradeScale`: wine, amber, green), backed by a line only
+ * this team could have; why it reads that way is in the card's tooltip. A note under
  * them says when what the team leaves out makes it a rough read.
  */
 export const TeamAnalysisHealthSection = ({

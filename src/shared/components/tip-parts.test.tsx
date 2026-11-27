@@ -131,7 +131,9 @@ describe("tip parts", () => {
 
     expect(markup.match(/aria-current="true"/g)).toHaveLength(1);
     /* The card's grade in its colour, the others in their pale tone. */
-    expect(markup).toMatch(/aria-current="true"[^>]*><span[^>]*bg-danger"/);
+    expect(markup).toMatch(
+      /aria-current="true"[^>]*><span[^>]*data-state="on"[^>]*bg-danger"/,
+    );
     expect(markup).toContain("bg-warn-soft");
     expect(markup).toContain("bg-ok-soft");
     expect(markup).not.toMatch(/bg-(?:warn|ok)"/);

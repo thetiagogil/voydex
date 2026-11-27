@@ -1,5 +1,6 @@
 import { Children, type CSSProperties, type ReactNode } from "react";
 
+import { GradePart } from "@/shared/components/grade-scale";
 import { cn } from "@/shared/utils/cn";
 
 export type TipTone = "danger" | "ok" | "warn";
@@ -16,13 +17,6 @@ const toneDotClassNames: Record<TipTone, string> = {
   danger: "bg-danger",
   ok: "bg-ok",
   warn: "bg-warn",
-};
-
-/* A grade's part of a rating's bar: its colour when it is the card's, its pale tone when not. */
-const toneZoneClassNames: Record<TipTone, { off: string; on: string }> = {
-  danger: { off: "bg-danger-soft", on: "bg-danger" },
-  ok: { off: "bg-ok-soft", on: "bg-ok" },
-  warn: { off: "bg-warn-soft", on: "bg-warn" },
 };
 
 /* `fit` hugs a head with no inside (a Pokémon, a type); the rest are fixed. */
@@ -235,10 +229,10 @@ export const TipFigures = ({
 
 /*
  * How a card is rated, closing its tip: a title, the rule in one quiet
- * line, then the grades as the parts of one bar, weakest first as a bar
- * fills, each with its name and where it starts. The part this card got is
+ * line, then the grades as the parts of one scale (`GradePart`), weakest
+ * first, each with its name and where it starts. The part this card got is
  * in its full colour, the others in their pale tone, so the tip draws the
- * same bar the card does.
+ * same scale the card does.
  */
 export const TipRating = ({
   current,
@@ -266,7 +260,6 @@ export const TipRating = ({
       >
         {scale.map((grade) => {
           const isCurrent = grade.label === current;
-          const zone = toneZoneClassNames[grade.tone];
 
           return (
             <li
@@ -274,12 +267,9 @@ export const TipRating = ({
               aria-current={isCurrent ? "true" : undefined}
               className="grid justify-items-center gap-1 text-center"
             >
-              <span
-                aria-hidden
-                className={cn(
-                  "h-3.5 w-full rounded-full",
-                  !current || isCurrent ? zone.on : zone.off,
-                )}
+              <GradePart
+                tone={grade.tone}
+                state={!current || isCurrent ? "on" : "off"}
               />
               <span
                 className={cn(
