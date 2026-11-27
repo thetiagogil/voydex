@@ -264,9 +264,10 @@ const TeamAnalysisHealthCard = ({
 
       {/*
        * The verdict as a word, then where it stands on the three grades:
-       * its own part in full colour, the others pale. A grade is a place on
-       * a scale, not progress, so nothing fills up and a Strong card never
-       * looks unfinished. What the card counts stays in its line.
+       * one step lit for Weak, two for Moderate, all three for Strong, in
+       * the verdict's own colour. It shows the grade, not what the card
+       * counts, so a Strong card is always complete. The count stays in
+       * its line.
        */}
       <p
         className={cn(
@@ -291,9 +292,10 @@ const TeamAnalysisHealthCard = ({
 
 /*
  * How the team holds up: first one plain sentence and the one thing to do
- * first, then four cards, each a verdict as a word over where it stands on
- * the three grades (`GradeScale`: wine, amber, green), backed by a line only
- * this team could have; why it reads that way is in the card's tooltip. A note under
+ * first, then four cards, each a verdict as a word over the three grades'
+ * steps lit up to it in its colour (`GradeScale`: one wine, two amber, three
+ * green), backed by a line only this team could have; why it reads that way
+ * is in the card's tooltip. A note under
  * them says when what the team leaves out makes it a rough read.
  */
 export const TeamAnalysisHealthSection = ({

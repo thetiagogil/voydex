@@ -2,47 +2,54 @@ import { cn } from "@/shared/utils/cn";
 
 export type GradeTone = "danger" | "ok" | "warn";
 
-/* A grade's part: its colour when it is the one got, its pale tone when not. */
-const partClassNames: Record<GradeTone, { off: string; on: string }> = {
-  danger: { off: "bg-danger-soft", on: "bg-danger" },
-  ok: { off: "bg-ok-soft", on: "bg-ok" },
-  warn: { off: "bg-warn-soft", on: "bg-warn" },
+const litClassNames: Record<GradeTone, string> = {
+  danger: "bg-danger",
+  ok: "bg-ok",
+  warn: "bg-warn",
 };
 
 /*
- * One part of a grade scale. `on` is the grade that was got, in its full
- * colour; `off` another grade, in its pale tone; `unread` a part of a scale
- * nothing was graded on yet, on the empty track.
+ * One step of a grade scale: lit in the colour of the grade that was got,
+ * or the empty track.
  */
 export const GradePart = ({
   className,
-  state,
+  lit,
   tone,
 }: {
   className?: string;
-  state: "off" | "on" | "unread";
+  lit: boolean;
+  /* The colour of the grade that was got, the same on every lit step. */
   tone: GradeTone;
 }) => (
   <span
     aria-hidden
     data-slot="grade-part"
-    data-state={state}
+    data-lit={lit}
     className={cn(
       "h-3.5 w-full rounded-full",
-      state === "unread" ? "bg-track" : partClassNames[tone][state],
+      lit ? litClassNames[tone] : "bg-track",
       className,
     )}
   />
 );
 
+/* How many steps a grade lights: its place among the grades, weakest first. */
+export const getLitGradeCount = (
+  grades: { label: string }[],
+  current: string | null | undefined,
+) => grades.findIndex((grade) => grade.label === current) + 1;
+
 /*
  * Where something stands on a short scale of grades (Weak, Moderate,
- * Strong): the scale's parts side by side, weakest first, the grade that
- * was got in its full colour and the others pale. It marks a place and
- * never fills up, so a top grade looks complete and a middle one doesn't
- * look unfinished: use `Meter` for a measurement and `Progress` for how far
- * along something is. The words beside it say the grade, so it is only
- * drawn. `current` null draws a scale nothing was graded on yet.
+ * Strong): one step per grade, weakest first, lit up to the grade that was
+ * got, all in that grade's colour (one wine step, two amber, three green).
+ * Only the grade's own colour shows, so a Strong card never wears a pale
+ * red, and the top grade is every step lit: it looks complete whatever the
+ * count behind it. It shows a grade, not a measurement: use `Meter` for a
+ * measurement and `Progress` for how far along something is. The words
+ * beside it say the grade, so it is only drawn. `current` null draws a
+ * scale nothing was graded on yet.
  */
 export const GradeScale = ({
   className,
@@ -54,23 +61,22 @@ export const GradeScale = ({
   current: string | null;
   /* Weakest first. */
   grades: { label: string; tone: GradeTone }[];
-}) => (
-  <span
-    aria-hidden
-    data-slot="grade-scale"
-    className={cn("grid gap-1", className)}
-    style={{
-      gridTemplateColumns: `repeat(${grades.length}, minmax(0, 1fr))`,
-    }}
-  >
-    {grades.map((grade) => (
-      <GradePart
-        key={grade.label}
-        tone={grade.tone}
-        state={
-          current === null ? "unread" : grade.label === current ? "on" : "off"
-        }
-      />
-    ))}
-  </span>
-);
+}) => {
+  const litCount = getLitGradeCount(grades, current);
+  const tone = grades[litCount - 1]?.tone ?? "ok";
+
+  return (
+    <span
+      aria-hidden
+      data-slot="grade-scale"
+      className={cn("grid gap-1", className)}
+      style={{
+        gridTemplateColumns: `repeat(${grades.length}, minmax(0, 1fr))`,
+      }}
+    >
+      {grades.map((grade, index) => (
+        <GradePart key={grade.label} tone={tone} lit={index < litCount} />
+      ))}
+    </span>
+  );
+};

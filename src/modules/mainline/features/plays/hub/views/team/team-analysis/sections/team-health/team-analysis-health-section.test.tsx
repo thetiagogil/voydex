@@ -29,11 +29,10 @@ const render = (metrics: TeamAnalysisHealthMetric[]) =>
     />,
   );
 
-/* The card's scale: each part's state and colour, weakest first. */
-const partsOf = (markup: string) =>
-  [...markup.matchAll(/<span[^>]*data-slot="grade-part"[^>]*>/g)].map(
-    ([part]) =>
-      `${/data-state="([a-z]+)"/.exec(part)?.[1]} ${/\b(bg-[a-z-]+)"/.exec(part)?.[1]}`,
+/* The card's scale: each step's colour, weakest first. */
+const stepsOf = (markup: string) =>
+  [...markup.matchAll(/data-slot="grade-part"[^>]*\b(bg-[a-z-]+)"/g)].map(
+    ([, colour]) => colour,
   );
 
 describe("TeamAnalysisHealthSection", () => {
@@ -55,45 +54,35 @@ describe("TeamAnalysisHealthSection", () => {
     }
   });
 
-  it("marks where the verdict stands on the three grades, weakest first", () => {
-    expect(partsOf(render([metric("weak")]))).toEqual([
-      "on bg-danger",
-      "off bg-warn-soft",
-      "off bg-ok-soft",
+  it("lights the scale's steps up to the verdict, all in its colour", () => {
+    expect(stepsOf(render([metric("weak")]))).toEqual([
+      "bg-danger",
+      "bg-track",
+      "bg-track",
     ]);
-    expect(partsOf(render([metric("moderate")]))).toEqual([
-      "off bg-danger-soft",
-      "on bg-warn",
-      "off bg-ok-soft",
-    ]);
-    expect(partsOf(render([metric("strong")]))).toEqual([
-      "off bg-danger-soft",
-      "off bg-warn-soft",
-      "on bg-ok",
+    expect(stepsOf(render([metric("moderate")]))).toEqual([
+      "bg-warn",
+      "bg-warn",
+      "bg-track",
     ]);
   });
 
-  it("never draws a bar that fills up: a Strong card short of every type looks complete", () => {
+  it("lights every step of a Strong card, whatever it counts, with no red or amber on it", () => {
     const markup = render([metric("strong", "15 of 18 types in two hits")]);
 
+    expect(stepsOf(markup)).toEqual(["bg-ok", "bg-ok", "bg-ok"]);
+    expect(markup).not.toMatch(/bg-(?:danger|warn)/);
+    /* A grade, not a measurement: the count stays in the line. */
     expect(markup).not.toContain('role="meter"');
     expect(markup).not.toContain('role="progressbar"');
-    /* One part lit, whatever the count: the count stays in the line. */
-    expect(
-      partsOf(markup).filter((part) => part.startsWith("on")),
-    ).toHaveLength(1);
     expect(markup).toContain("15 of 18 types in two hits");
   });
 
-  it("draws an unread scale and a quiet word while the team can't be read", () => {
+  it("draws an unlit scale and a quiet word while the team can't be read", () => {
     const markup = render([metric("limited-data", "Typing missing")]);
 
     expect(markup).toMatch(/text-ink-2[^"]*">Not enough yet<\/p>/);
-    expect(partsOf(markup)).toEqual([
-      "unread bg-track",
-      "unread bg-track",
-      "unread bg-track",
-    ]);
+    expect(stepsOf(markup)).toEqual(["bg-track", "bg-track", "bg-track"]);
   });
 
   it("only draws the scale: the word and the line already say it", () => {

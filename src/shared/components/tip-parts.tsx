@@ -1,6 +1,6 @@
 import { Children, type CSSProperties, type ReactNode } from "react";
 
-import { GradePart } from "@/shared/components/grade-scale";
+import { getLitGradeCount, GradePart } from "@/shared/components/grade-scale";
 import { cn } from "@/shared/utils/cn";
 
 export type TipTone = "danger" | "ok" | "warn";
@@ -229,10 +229,10 @@ export const TipFigures = ({
 
 /*
  * How a card is rated, closing its tip: a title, the rule in one quiet
- * line, then the grades as the parts of one scale (`GradePart`), weakest
- * first, each with its name and where it starts. The part this card got is
- * in its full colour, the others in their pale tone, so the tip draws the
- * same scale the card does.
+ * line, then the grades as the steps of one scale (`GradePart`), weakest
+ * first, each with its name and where it starts. The steps are lit up to
+ * the grade this card got, all in that grade's colour, so the tip draws the
+ * same scale the card does and no other grade's colour shows.
  */
 export const TipRating = ({
   current,
@@ -246,47 +246,49 @@ export const TipRating = ({
   /* Weakest first. `chip` says where the grade starts ("9+", "all"). */
   scale: { chip: string; label: string; tone: TipTone }[];
   title?: string;
-}) => (
-  <div className="grid gap-2">
-    <TipRule />
-    <TipTitle>{title}</TipTitle>
-    {rule ? <TipNote>{rule}</TipNote> : null}
-    {scale.length ? (
-      <ul
-        className="grid gap-1"
-        style={{
-          gridTemplateColumns: `repeat(${scale.length}, minmax(0, 1fr))`,
-        }}
-      >
-        {scale.map((grade) => {
-          const isCurrent = grade.label === current;
+}) => {
+  const litCount = getLitGradeCount(scale, current);
+  const tone = scale[litCount - 1]?.tone ?? "ok";
 
-          return (
-            <li
-              key={grade.label}
-              aria-current={isCurrent ? "true" : undefined}
-              className="grid justify-items-center gap-1 text-center"
-            >
-              <GradePart
-                tone={grade.tone}
-                state={!current || isCurrent ? "on" : "off"}
-              />
-              <span
-                className={cn(
-                  "copy-mark",
-                  isCurrent ? "text-ink" : "text-ink-2",
-                )}
+  return (
+    <div className="grid gap-2">
+      <TipRule />
+      <TipTitle>{title}</TipTitle>
+      {rule ? <TipNote>{rule}</TipNote> : null}
+      {scale.length ? (
+        <ul
+          className="grid gap-1"
+          style={{
+            gridTemplateColumns: `repeat(${scale.length}, minmax(0, 1fr))`,
+          }}
+        >
+          {scale.map((grade, index) => {
+            const isCurrent = grade.label === current;
+
+            return (
+              <li
+                key={grade.label}
+                aria-current={isCurrent ? "true" : undefined}
+                className="grid justify-items-center gap-1 text-center"
               >
-                {grade.label}
-              </span>
-              <span className="copy-number text-ink-2">{grade.chip}</span>
-            </li>
-          );
-        })}
-      </ul>
-    ) : null}
-  </div>
-);
+                <GradePart tone={tone} lit={index < litCount} />
+                <span
+                  className={cn(
+                    "copy-mark",
+                    isCurrent ? "text-ink" : "text-ink-2",
+                  )}
+                >
+                  {grade.label}
+                </span>
+                <span className="copy-number text-ink-2">{grade.chip}</span>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </div>
+  );
+};
 
 /*
  * A named thing explained: its name on the frame, what it does inside. For

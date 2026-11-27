@@ -117,33 +117,36 @@ describe("tip parts", () => {
     expect(markup).toContain("–");
   });
 
-  it("draws a rating as the parts of one bar, the card's own in full colour", () => {
+  it("draws a rating as steps lit up to the card's grade, all in that grade's colour", () => {
+    const scale = [
+      { chip: "struggles", label: "Weak", tone: "danger" as const },
+      { chip: "with effort", label: "Moderate", tone: "warn" as const },
+      { chip: "easily", label: "Strong", tone: "ok" as const },
+    ];
+    const stepsOf = (current: string) =>
+      [
+        ...renderToStaticMarkup(
+          <TipRating current={current} scale={scale} />,
+        ).matchAll(/data-slot="grade-part"[^>]*\b(bg-[a-z-]+)"/g),
+      ].map(([, colour]) => colour);
+
+    expect(stepsOf("Weak")).toEqual(["bg-danger", "bg-track", "bg-track"]);
+    expect(stepsOf("Moderate")).toEqual(["bg-warn", "bg-warn", "bg-track"]);
+    /* The top grade is every step lit, with no other grade's colour. */
+    expect(stepsOf("Strong")).toEqual(["bg-ok", "bg-ok", "bg-ok"]);
+
     const markup = renderToStaticMarkup(
-      <TipRating
-        current="Weak"
-        scale={[
-          { chip: "struggles", label: "Weak", tone: "danger" },
-          { chip: "with effort", label: "Moderate", tone: "warn" },
-          { chip: "easily", label: "Strong", tone: "ok" },
-        ]}
-      />,
+      <TipRating current="Moderate" scale={scale} />,
     );
 
     expect(markup.match(/aria-current="true"/g)).toHaveLength(1);
-    /* The card's grade in its colour, the others in their pale tone. */
-    expect(markup).toMatch(
-      /aria-current="true"[^>]*><span[^>]*data-state="on"[^>]*bg-danger"/,
-    );
-    expect(markup).toContain("bg-warn-soft");
-    expect(markup).toContain("bg-ok-soft");
-    expect(markup).not.toMatch(/bg-(?:warn|ok)"/);
-    /* Weakest first, as a bar fills, each with where it starts. */
+    /* Weakest first, each with where it starts. */
     expect(markup.indexOf("Weak")).toBeLessThan(markup.indexOf("Moderate"));
     expect(markup.indexOf("Moderate")).toBeLessThan(markup.indexOf("Strong"));
     expect(markup).toContain("with effort");
   });
 
-  it("shows every grade in its colour when no card is being rated", () => {
+  it("lights no step when no card is being rated", () => {
     const markup = renderToStaticMarkup(
       <TipRating
         scale={[
@@ -154,7 +157,7 @@ describe("tip parts", () => {
     );
 
     expect(markup).not.toContain("aria-current");
-    expect(markup).not.toContain("-soft");
+    expect(markup).not.toMatch(/bg-(?:danger|ok)/);
   });
 
   it("names a thing on the frame over what it does inside", () => {
