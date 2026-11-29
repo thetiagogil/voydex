@@ -5,6 +5,7 @@ import {
   addDuplicateErrors,
   assertContiguousSortOrder,
   compareRowsByColumns,
+  hasMutationOutsideInserts,
   parseInserts,
   sourceVerifiedRowsetFingerprint,
   splitTupleValues,
@@ -102,5 +103,51 @@ describe("seed audit reusable rules", () => {
     expect(context.errors).toHaveLength(2);
     expect(context.errors[0]).toContain("duplicate id 1");
     expect(context.errors[1]).toContain("sort_order must be contiguous from 1");
+  });
+});
+
+describe("seed audit mutations", () => {
+  const referenceSeed = "database/seeds/02_reference/001_types.sql";
+  const developmentSeed =
+    "database/seeds/90_development/008_fixture_profiles.sql";
+
+  it("refuses schema changes and mutations in a seed", () => {
+    for (const sql of [
+      "CREATE TABLE reference.extra (id integer);",
+      "DELETE FROM reference.types;",
+      "UPDATE reference.types SET name = 'Bird';",
+    ]) {
+      expect(hasMutationOutsideInserts(sql, referenceSeed)).toBe(true);
+    }
+    expect(
+      hasMutationOutsideInserts(
+        "INSERT INTO reference.types (id, slug) VALUES (1, 'normal');",
+        referenceSeed,
+      ),
+    ).toBe(false);
+  });
+
+  it("lets a development fixture fill in the profile signing up made", () => {
+    const fixtureProfiles = [
+      "WITH fixture_profiles (email, display_name) AS (",
+      "  VALUES ('fixture@voydex.test', 'Voydex Fixture')",
+      ")",
+      "UPDATE public.profiles AS profile",
+      "SET display_name = fixture_profiles.display_name",
+      "FROM fixture_profiles;",
+    ].join("\n");
+
+    expect(hasMutationOutsideInserts(fixtureProfiles, developmentSeed)).toBe(
+      false,
+    );
+    expect(hasMutationOutsideInserts(fixtureProfiles, referenceSeed)).toBe(
+      true,
+    );
+    expect(
+      hasMutationOutsideInserts(
+        "UPDATE gameplay.mainline_plays SET name = 'Run';",
+        developmentSeed,
+      ),
+    ).toBe(true);
   });
 });

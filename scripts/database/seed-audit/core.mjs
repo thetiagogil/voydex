@@ -26,6 +26,27 @@ export function stripLineComments(sql) {
     .join("\n");
 }
 
+/*
+ * Seeds only insert. The one exception is a development fixture filling in
+ * a fixture account's profile: signing up makes that row (a trigger on
+ * auth.users), so the fixture can only update it.
+ */
+const developmentSeedPattern = /(?:^|[\\/])90_development[\\/]/;
+const mutationPattern = /^\s*(CREATE|ALTER|DROP|DELETE|UPDATE|TRUNCATE)\b/i;
+const fixtureProfileUpdatePattern = /^\s*UPDATE\s+public\.profiles\b/i;
+
+export function hasMutationOutsideInserts(executableSql, filePath) {
+  const isDevelopmentSeed = developmentSeedPattern.test(filePath);
+
+  return executableSql
+    .split(/\r?\n/)
+    .some(
+      (line) =>
+        mutationPattern.test(line) &&
+        !(isDevelopmentSeed && fixtureProfileUpdatePattern.test(line)),
+    );
+}
+
 export function assertPokedexEntryHelperComments(context, sql, filePath) {
   if (!/INSERT\s+INTO\s+reference\.pokedex_entries\b/i.test(sql)) return;
   const lines = sql.split(/\r?\n/);
