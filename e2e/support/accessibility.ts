@@ -4,11 +4,11 @@ import { expect, type Page } from "@playwright/test";
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 /*
- * Fails with every axe finding on the page as it is now, once every running
- * transition and animation that ends has finished, so a fade or an opening
- * dialog is read at rest.
+ * Every axe finding on the page as it is now, once every running transition
+ * and animation that ends has finished, so a fade or an opening dialog is
+ * read at rest.
  */
-export const expectAccessible = async (page: Page) => {
+export const findAccessibilityProblems = async (page: Page) => {
   await page.evaluate(async () => {
     const nextFrame = () =>
       new Promise((resolve) => requestAnimationFrame(resolve));
@@ -54,10 +54,13 @@ export const expectAccessible = async (page: Page) => {
     .exclude("[data-type-chip]")
     .analyze();
 
-  expect(
-    violations.map(
-      ({ help, id, nodes }) =>
-        `${id}: ${help} (${nodes.map((node) => node.target.join(" ")).join(", ")})`,
-    ),
-  ).toEqual([]);
+  return violations.map(
+    ({ help, id, nodes }) =>
+      `${id}: ${help} (${nodes.map((node) => node.target.join(" ")).join(", ")})`,
+  );
+};
+
+/* Fails with every axe finding on the page as it is now. */
+export const expectAccessible = async (page: Page) => {
+  expect(await findAccessibilityProblems(page)).toEqual([]);
 };
