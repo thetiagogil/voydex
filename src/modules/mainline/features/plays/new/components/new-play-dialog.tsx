@@ -140,7 +140,7 @@ export const NewPlayDialogProvider = ({
           <div className="bg-surface mx-auto flex min-h-60 w-full max-w-220 items-center justify-center rounded-2xl max-sm:rounded-none">
             <Spinner
               aria-label="Loading New Play"
-              className="text-action size-7"
+              className="text-progress size-7"
             />
           </div>
         ) : opening && catalogue ? (

@@ -14,7 +14,8 @@ type PageLoadingStateProps = {
 
 /*
  * The shell stays while a page loads: the band every page opens on, so the
- * top bar never sits on bare ground, then one spinner in the content region.
+ * top bar never sits on bare ground, then one spinner in the content region,
+ * in the progress blue (the red is the bar and actions).
  * A page changes at once to this, and the spinner shows only if the wait
  * is long enough to notice (`appear-late`), so a page read in milliseconds
  * never flashes it.
@@ -43,7 +44,7 @@ export const PageLoadingState = ({
          * would replace the spin, and the mark would stand still.
          */}
         <span className="appear-late">
-          <Spinner aria-label={label} className="text-action size-7" />
+          <Spinner aria-label={label} className="text-progress size-7" />
         </span>
       </div>
     </>

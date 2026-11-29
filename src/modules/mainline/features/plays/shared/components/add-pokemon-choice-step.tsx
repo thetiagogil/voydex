@@ -149,7 +149,7 @@ export const AddPokemonChoiceStep = ({
       ) : null}
       {loadState.status === "idle" ? (
         <div className="grid place-items-center py-10">
-          <Spinner aria-label="Loading Pokémon" className="text-action" />
+          <Spinner aria-label="Loading Pokémon" className="text-progress" />
         </div>
       ) : loadState.status === "error" ? (
         <EmptyState
