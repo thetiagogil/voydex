@@ -201,7 +201,10 @@ export const GalleryOverlays = () => {
             </TipBody>
           </TipCard>
         </Specimen>
-        <Specimen label="Toasts" note="Saved, failed, and one with two actions">
+        <Specimen
+          label="Toasts"
+          note="Saved, failed, two lines, working, one with Undo and one with two actions"
+        >
           <Button
             variant="secondary"
             onClick={() => toast.success("Play saved.")}
@@ -213,6 +216,32 @@ export const GalleryOverlays = () => {
             onClick={() => toast.error("That didn't save. Try again.")}
           >
             Failed
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={() =>
+              toast.error("Unable to open the Team Planner. Try again.", {
+                description: "Check your connection.",
+              })
+            }
+          >
+            Two lines
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={() => toast.loading("Updating your game data")}
+          >
+            Working
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={() =>
+              toast.success("Team cleared", {
+                action: { label: "Undo", onClick: () => undefined },
+              })
+            }
+          >
+            Undo
           </Button>
           <Button
             variant="secondary"
