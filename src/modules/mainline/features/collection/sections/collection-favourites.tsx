@@ -1,6 +1,5 @@
 "use client";
 
-import { formatPlayCount } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
 import { useMemo, useState, type ReactNode } from "react";
 
 import { CollectionFilterBand } from "@/modules/mainline/features/collection/components/collection-filter-band";
@@ -22,12 +21,9 @@ import {
   type TrainerPokemonEntry,
   type TrainerPokemonType,
 } from "@/modules/mainline/shared/data/trainer-pokemon-model";
+import { FavouritePokemonCard } from "@/modules/mainline/shared/components/favourite-pokemon-card";
 import { TrainerSpeciesSheet } from "@/modules/mainline/shared/components/trainer-species-sheet";
-import { formatNationalNumber } from "@/modules/mainline/shared/utils/trainer-pokemon-display";
-import {
-  collectorCardGridClassName,
-  PokemonCollectorCard,
-} from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
+import { collectorCardGridClassName } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import type { SpeciesGeneration } from "@/modules/reference/features/pokemon/data/species-generations";
 import { EmptyState } from "@/shared/components/empty-state";
 import { ResetListButton } from "@/shared/components/reset-list-button";
@@ -117,39 +113,23 @@ export const CollectionFavourites = ({
         {shown.length ? (
           <ul className={collectorCardGridClassName}>
             {shown.map((favourite) => {
-              const number = formatNationalNumber(favourite.nationalNumber);
               const { owned } = favourite;
 
               return (
                 <li key={favourite.formId} className="min-w-0">
-                  {owned ? (
-                    <PokemonCollectorCard
-                      imageUrl={favourite.imageUrl}
-                      name={favourite.name}
-                      number={number}
-                      count={formatPlayCount(owned.playIds.length)}
-                      types={favourite.types}
-                      selected={open?.formId === favourite.formId}
-                      detail="See its Plays"
-                      onClick={() =>
-                        setOpen({
-                          formId: favourite.formId,
-                          speciesId: owned.speciesId,
-                        })
-                      }
-                    />
-                  ) : (
-                    /* On no team yet: the same card, at no Plays. */
-                    <PokemonCollectorCard
-                      detail="open in the Codex"
-                      href={favourite.codexHref}
-                      imageUrl={favourite.imageUrl}
-                      name={favourite.name}
-                      number={number}
-                      count={formatPlayCount(0)}
-                      types={favourite.types}
-                    />
-                  )}
+                  <FavouritePokemonCard
+                    favourite={favourite}
+                    selected={open?.formId === favourite.formId}
+                    onOpen={
+                      owned
+                        ? () =>
+                            setOpen({
+                              formId: favourite.formId,
+                              speciesId: owned.speciesId,
+                            })
+                        : undefined
+                    }
+                  />
                 </li>
               );
             })}

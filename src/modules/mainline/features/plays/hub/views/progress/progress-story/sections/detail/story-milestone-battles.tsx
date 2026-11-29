@@ -95,6 +95,7 @@ export const StoryMilestoneBattles = ({
 }) =>
   battles.length ? (
     <SheetSection
+      heading="label"
       title={battles.length === 1 ? "The battle here" : "Battles here"}
     >
       <ul className="grid gap-2">

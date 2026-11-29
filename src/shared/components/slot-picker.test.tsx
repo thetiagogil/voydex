@@ -38,7 +38,7 @@ const buttonsOf = (node: ReactNode): ReactElement<ButtonProps>[] => {
 };
 
 describe("SlotPicker", () => {
-  it("dashes the place a previewed move leaves, and fills only the picked one in blue", () => {
+  it("dashes the place a previewed move leaves, and fills only the picked one, with no outline round it", () => {
     const html = render(
       [
         slot({ tone: "from" }),
@@ -48,8 +48,9 @@ describe("SlotPicker", () => {
     );
 
     expect(html.match(/border-dashed/g)).toHaveLength(1);
-    expect(html.match(/border-calm/g)).toHaveLength(1);
     expect(html.match(/bg-select-soft/g)).toHaveLength(1);
+    /* A pick is filled: an accent outline round it reads as an error. */
+    expect(html).not.toContain("border-calm");
   });
 
   it("hands the picked slot's value to onPick, slot 0 included", () => {

@@ -29,9 +29,11 @@ type PokemonCollectorCardProps = {
    * A card standing for a Pokémon that isn't yours right now, such as a
    * Plan's target in a Play: `missing` (not caught yet) is the Pokédex's
    * dashed outline round its silhouette, `past` (it was yours here, then
-   * retired or was replaced) the same card in white.
+   * retired or was replaced) the same card in white. `unowned` is one you
+   * never had on a team (a favourite at no Plays): the same white card, as
+   * the colour is for what is yours.
    */
-  absent?: "missing" | "past";
+  absent?: "missing" | "past" | "unowned";
   className?: string;
   /*
    * In a Play's Pokédex: caught is the card of yours with the Poké Ball,
@@ -207,8 +209,9 @@ export const PokemonCollectorCard = ({
   const artFillsBelowLine = artBelowLine && hasTopLine && !number;
   /* Not caught, or not yours now: a dashed outline round the silhouette. */
   const missing = dexState === "missing" || absent === "missing";
-  /* Seen, or yours before: the card in white. */
-  const white = dexState === "seen" || absent === "past";
+  /* Seen, yours before, or never yours: the card in white. */
+  const white =
+    dexState === "seen" || absent === "past" || absent === "unowned";
   /* Either keeps the shape without the colour. */
   const plain = missing || white;
   /* A mark at the top line's right end: the shiny mark or the Play state. */

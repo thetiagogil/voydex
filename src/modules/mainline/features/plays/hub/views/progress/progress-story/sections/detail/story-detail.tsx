@@ -207,7 +207,7 @@ export const StoryDetail = ({
       />
       <StoryMilestoneBattles battles={battles} onSelect={showBattle} />
       {handedOver.length ? (
-        <SheetSection title="Pokémon handed over here">
+        <SheetSection heading="label" title="Pokémon handed over here">
           <StoryPokemonRows groups={handedOver} />
         </SheetSection>
       ) : null}

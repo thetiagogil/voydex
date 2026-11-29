@@ -49,14 +49,15 @@ export const StoryMilestoneActions = ({
     const earlierCount = milestone.earlierToRecord.length;
 
     /*
-     * The panel's main button, full width. Where there is another way to
-     * record it, its arrow offers them (as the Planner's Random team offers
-     * its other ways).
+     * The panel's main button. It hugs its words like every button, and
+     * only fills the row in the sheet a phone or tablet opens. Where there
+     * is another way to record it, its arrow offers them (as the Planner's
+     * Random team offers its other ways).
      */
     return (
       <ButtonGroup
         aria-label={`Record ${milestone.name}`}
-        className={cn("w-full min-w-0", className)}
+        className={cn("w-full min-w-0 lg:w-fit lg:max-w-full", className)}
       >
         <RecordMilestoneButton
           disabled={!milestone.isAvailable}

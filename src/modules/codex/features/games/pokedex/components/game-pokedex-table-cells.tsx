@@ -44,11 +44,7 @@ export const GamePokedexPokemonAbilityList = ({
   return (
     <div className="flex max-w-56 flex-wrap gap-1.5">
       {pokemon.abilities.map(({ ability, slot }) => (
-        <Badge
-          key={`${ability.id}-${slot}`}
-          variant={slot === "hidden" ? "neutral" : "outline"}
-          className="max-w-full"
-        >
+        <Badge key={`${ability.id}-${slot}`} className="max-w-full">
           <span className="truncate">
             {ability.name}
             {slot === "hidden" ? " (HA)" : ""}
