@@ -84,7 +84,7 @@ export const appRoutes = {
 
     return `/app?${query.toString()}`;
   },
-  /* Mainline Home with one of your Plays on the meadow. */
+  /* Mainline Home with one of your Plays picked. */
   mainlineHomePlay: (playId: string) =>
     `/app?play=${encodeURIComponent(playId)}`,
   mainlineCollection: "/app/collection",

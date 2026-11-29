@@ -285,7 +285,7 @@
 }
 
 /*
- * A page's top band (Home's meadow, Start a Play): it leaves the page column
+ * A page's top band: it leaves the page column
  * for the full width of the window and tucks under the bar, which sits on
  * its colour, so the band and the bar read as one. Only the first thing on a
  * page wears it; what it holds goes back in the column (`max-w-(--page-width)`).
@@ -476,7 +476,7 @@
   /* Overview's next objective handing over to the one after it. */
   --animate-objective-out: objective-out 0.28s ease-in both;
   --animate-objective-in: objective-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
-  --animate-meadow-pop: meadow-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  --animate-pop-in: pop-in 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
   /* Statistics' trainer title arriving, once per visit: words rise, the rest fades up. */
   --animate-title-rise: title-rise 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.25) both;
   --animate-fade-up: fade-up 0.45s ease-out both;
@@ -488,8 +488,8 @@
    */
   --animate-shelf-drift: shelf-drift 160s linear infinite;
 
-  /* The meadow's partners pop up out of the grass, once per visit. */
-  @keyframes meadow-pop {
+  /* Something arriving: it pops up into place, once per visit. */
+  @keyframes pop-in {
     0% {
       transform: translateY(18px) scale(0.6);
       opacity: 0;
