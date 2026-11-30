@@ -19,8 +19,11 @@ to Statistics), and it owns no mutation of its own.
     status and hours, team beside its overall ring. The card opens the
     Play.
   - Then, in two columns from 1024px: **activity history** (a square for
-    each of the last 26 weeks' days, deeper blue for more moments, by when
-    they happened; 13 weeks on phones), **your games** (one cover per game,
+    each of the last 26 weeks' days, by when the moments happened: an empty
+    square with a thin line for a day with none, filled in blue for any,
+    deeper for more; pointing at or tabbing to a day shows the app's white
+    tip with the day and how many, and the line under it sums the weeks up;
+    13 weeks on phones), **your games** (one cover per game,
     the latest first) and **favourite Pokémon**, each short with a link to
     the Collection; and **latest moments**: the newest six across
     every Play, in one column, each with its Play's cover, its kind and
