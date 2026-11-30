@@ -70,7 +70,7 @@ export const SlotPicker = ({
                 className={cn(
                   "copy-label focus-ring flex h-15 min-w-0 flex-col items-center justify-center gap-0.5 rounded-sm border-[1.5px] tabular-nums disabled:opacity-50",
                   isSelected
-                    ? "bg-select-soft text-select-ink border-calm"
+                    ? "bg-select-soft text-select-ink border-transparent"
                     : slot.tone === "from"
                       ? /* Where a previewed move leaves: an emptied place, dashed. */
                         "bg-surface text-ink-2 border-mute border-dashed"

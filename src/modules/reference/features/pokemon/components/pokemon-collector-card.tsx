@@ -29,9 +29,11 @@ type PokemonCollectorCardProps = {
    * A card standing for a Pokémon that isn't yours right now, such as a
    * Plan's target in a Play: `missing` (not caught yet) is the Pokédex's
    * dashed outline round its silhouette, `past` (it was yours here, then
-   * retired or was replaced) the same card in white.
+   * retired or was replaced) the same card in white. `unowned` is one you
+   * never had on a team (a favourite at no Plays): the same white card, as
+   * the colour is for what is yours.
    */
-  absent?: "missing" | "past";
+  absent?: "missing" | "past" | "unowned";
   className?: string;
   /*
    * In a Play's Pokédex: caught is the card of yours with the Poké Ball,
@@ -155,9 +157,10 @@ export const CollectorCardGlint = () => (
  * a count where it has them or its level on a team along the panel's top,
  * a warning and the shiny mark in the panel's top corners, its name
  * centred under the art, then its types centred on one line, so every card
- * in a grid stands as tall as the next. A favourite on no team yet is the same card
- * ("0 Plays"), so one grid never mixes two looks. A Pokémon you only look up
- * is a `PokemonCard`.
+ * in a grid stands as tall as the next. A favourite on no team yet is the same
+ * card in white ("0 Plays", `absent="unowned"`): the same shape, so a grid
+ * stays even, without the colour that says it is yours. A Pokémon you only
+ * look up is a `PokemonCard`.
  */
 export const PokemonCollectorCard = ({
   absent,
@@ -207,8 +210,9 @@ export const PokemonCollectorCard = ({
   const artFillsBelowLine = artBelowLine && hasTopLine && !number;
   /* Not caught, or not yours now: a dashed outline round the silhouette. */
   const missing = dexState === "missing" || absent === "missing";
-  /* Seen, or yours before: the card in white. */
-  const white = dexState === "seen" || absent === "past";
+  /* Seen, yours before, or never yours: the card in white. */
+  const white =
+    dexState === "seen" || absent === "past" || absent === "unowned";
   /* Either keeps the shape without the colour. */
   const plain = missing || white;
   /* A mark at the top line's right end: the shiny mark or the Play state. */

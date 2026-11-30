@@ -205,9 +205,16 @@ export const StoryDetail = ({
         milestone={milestone}
         totalCount={scope.totalCount}
       />
-      <StoryMilestoneBattles battles={battles} onSelect={showBattle} />
+      <StoryMilestoneBattles
+        battles={battles}
+        inCard={layout === "panel"}
+        onSelect={showBattle}
+      />
       {handedOver.length ? (
-        <SheetSection title="Pokémon handed over here">
+        <SheetSection
+          heading={layout === "panel" ? "label" : "title"}
+          title="Pokémon handed over here"
+        >
           <StoryPokemonRows groups={handedOver} />
         </SheetSection>
       ) : null}
@@ -226,7 +233,6 @@ export const StoryDetail = ({
     <StoryMilestoneActions
       milestone={milestone}
       onAction={(choice) => onAction(milestone, choice)}
-      className="sm:w-full"
     />
   ) : undefined;
 

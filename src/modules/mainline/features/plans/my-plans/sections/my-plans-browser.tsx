@@ -56,7 +56,7 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
     <>
       {/* Room at the end for the menu, which sits over it. */}
       <div className="flex min-h-9 items-center gap-2 pr-10">
-        <Badge variant="select">{plan.versionGroupName}</Badge>
+        <Badge>{plan.versionGroupName}</Badge>
         {plan.updatedAt ? (
           <span className="text-ink-3 copy-meta ml-auto whitespace-nowrap">
             Updated <PlayMomentTime value={plan.updatedAt} />

@@ -13,6 +13,7 @@ import { Button, buttonVariants } from "@/shared/components/ui/button";
  */
 export const OfflinePage = () => (
   <SystemState
+    band
     title="You're offline"
     description="This page hasn't been opened on this device yet, so it isn't saved for offline use. Pages you've opened before still work."
     actions={

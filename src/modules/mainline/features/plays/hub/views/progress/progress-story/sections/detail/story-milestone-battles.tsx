@@ -88,13 +88,17 @@ const BattleState = ({ battle }: { battle: StoryMatchupBattle }) => {
  */
 export const StoryMilestoneBattles = ({
   battles,
+  inCard = false,
   onSelect,
 }: {
   battles: StoryMatchupBattle[];
+  /* Beside the route the stop is a card, so its parts take small labels. */
+  inCard?: boolean;
   onSelect: (battle: StoryMatchupBattle) => void;
 }) =>
   battles.length ? (
     <SheetSection
+      heading={inCard ? "label" : "title"}
       title={battles.length === 1 ? "The battle here" : "Battles here"}
     >
       <ul className="grid gap-2">

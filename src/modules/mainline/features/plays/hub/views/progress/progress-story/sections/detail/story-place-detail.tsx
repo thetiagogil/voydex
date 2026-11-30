@@ -52,8 +52,13 @@ export const StoryPlaceDetail = ({
   return (
     <>
       {note ? <p className="text-ink copy-body">{note}</p> : null}
-      <StoryMilestoneBattles battles={battles} onSelect={onBattleSelect} />
+      <StoryMilestoneBattles
+        battles={battles}
+        inCard={compact}
+        onSelect={onBattleSelect}
+      />
       <SheetSection
+        heading={compact ? "label" : "title"}
         title="Pokémon found here"
         action={
           compact && glance.length ? (

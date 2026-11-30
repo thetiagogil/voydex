@@ -156,7 +156,8 @@ export const YouPage = ({
       {/* Log out shows once you've signed in. */}
       {email ? (
         <form action={signOutAction} className="mt-5.5">
-          <SettingsLogOutButton className="w-full" />
+          {/* A button hugs its words. A phone keeps it full width for the thumb. */}
+          <SettingsLogOutButton className="max-sm:w-full" />
         </form>
       ) : null}
     </div>
