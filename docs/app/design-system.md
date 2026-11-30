@@ -842,8 +842,8 @@ layout. The look is the same Center look.
   selects are 44px tall on phones (36px from 768px); `icon-xs`, switches,
   ticks and radios keep their drawing and reach 44px with an `::after`
   layer. Words that go somewhere (a `TextLink` in a line of text) keep
-  their line's height, and a row of small marks that keeps its count on one
-  line (the stamp card, the activity squares: `data-small-marks`) may be
+  their line's height, and a row of small marks (the stamp card, a folded
+  chapter's stops, the activity squares: `data-small-marks`) may be
   smaller, each still opening on a tap. The size lives in each shared
   component (`max-md:` variants), never on a screen.
 - **One sheet at a time.** A picker inside a sheet or a dialog (a select,

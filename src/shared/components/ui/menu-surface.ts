@@ -25,10 +25,10 @@ export const menuSheetPopupClassName =
  * own. The positioner's placement is overridden as for the phone sheet.
  */
 export const menuStepPositionerClassName =
-  "absolute! inset-0! transform-none! pointer-events-auto";
+  "absolute! inset-0! transform-none! pointer-events-auto flex flex-col bg-surface px-2.5 pt-2.5";
 
 export const menuStepPopupClassName =
-  "flex h-full! max-h-none! w-full! max-w-none! min-w-0! flex-col rounded-none! shadow-none! p-2.5 pb-[max(env(safe-area-inset-bottom),1rem)] data-open:zoom-in-100! data-open:slide-in-from-right-6 data-closed:zoom-out-100! data-closed:slide-out-to-right-6";
+  "min-h-0 flex-1 h-auto! max-h-none! w-full! max-w-none! min-w-0! rounded-none! shadow-none! px-0 pt-0 pb-[max(env(safe-area-inset-bottom),1rem)] data-open:zoom-in-100! data-open:slide-in-from-right-6 data-closed:zoom-out-100! data-closed:slide-out-to-right-6";
 
 /* The scrim behind a picker's phone sheet; hidden from 768px. */
 export const menuSheetBackdropClassName =

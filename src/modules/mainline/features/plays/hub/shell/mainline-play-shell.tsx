@@ -52,7 +52,7 @@ export const MainlinePlayShell = ({
 
   return (
     <PlayPhoneHeadProvider>
-      <div className="flex w-full min-w-0 flex-col gap-4 sm:gap-8 md:gap-6">
+      <div className="flex w-full min-w-0 flex-col gap-4 sm:gap-8">
         <PlayOpenedMarker playId={playId} />
         <PlayPhoneBar
           coverImageUrl={data.coverImageUrl}

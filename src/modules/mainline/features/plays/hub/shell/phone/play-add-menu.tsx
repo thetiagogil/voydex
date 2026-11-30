@@ -6,6 +6,7 @@ import { appRoutes } from "@/config/routes";
 import { AddNoteDialog } from "@/modules/mainline/features/plays/hub/components/add-note-dialog";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Link } from "@/shared/components/link";
+import { Button } from "@/shared/components/ui/button";
 import { MenuOptionContent } from "@/shared/components/menu-option-content";
 import {
   DropdownMenu,
@@ -28,16 +29,24 @@ type PlayAddMenuProps = {
  */
 export const PlayAddMenu = ({ playId, storyTracked }: PlayAddMenuProps) => {
   const [isNoteOpen, setIsNoteOpen] = useState(false);
+  const [isNoteNext, setIsNoteNext] = useState(false);
 
   return (
     <div className="grid place-items-center">
-      <DropdownMenu>
+      <DropdownMenu
+        onOpenChangeComplete={(open) => {
+          if (!open && isNoteNext) {
+            setIsNoteNext(false);
+            setIsNoteOpen(true);
+          }
+        }}
+      >
         <DropdownMenuTrigger
           render={
-            <button
-              type="button"
+            <Button
+              size="icon"
               aria-label="Add to this Play"
-              className="bg-action shadow-button hover:bg-action-deep aria-expanded:bg-action-deep focus-ring grid size-12 place-items-center rounded-full text-white transition-colors"
+              className="size-12 max-md:size-12"
             />
           }
         >
@@ -87,7 +96,7 @@ export const PlayAddMenu = ({ playId, storyTracked }: PlayAddMenuProps) => {
                 title="Mark caught or seen"
               />
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setIsNoteOpen(true)}>
+            <DropdownMenuItem onClick={() => setIsNoteNext(true)}>
               <MenuOptionContent
                 description="It joins History, dated today"
                 leading={<AppIcon icon={appIcons.actions.edit} size="lg" />}

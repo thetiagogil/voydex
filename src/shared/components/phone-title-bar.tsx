@@ -55,6 +55,11 @@ type PhoneTitleBarProps = {
   title: ReactNode;
   /* The page's own tools at the bar's end: a search, a gear. */
   trailing?: ReactNode;
+  /*
+   * Placement only, for a bar drawn inside a page's column (a Play's), which
+   * runs it edge to edge.
+   */
+  className?: string;
 };
 
 /*
@@ -65,12 +70,16 @@ type PhoneTitleBarProps = {
  */
 export const PhoneTitleBar = ({
   back,
+  className,
   title,
   trailing,
 }: PhoneTitleBarProps) => (
   <header
     data-phone-title-bar
-    className="bg-band-deep sticky top-0 z-40 w-full shrink-0 pt-[env(safe-area-inset-top)] text-white [--bar-brand:var(--surface)] [--bar-hover:rgb(255_255_255/0.18)] [--focus:var(--surface)] md:hidden"
+    className={cn(
+      "bg-band-deep sticky top-0 z-40 w-full shrink-0 pt-[env(safe-area-inset-top)] text-white [--bar-brand:var(--surface)] [--bar-hover:rgb(255_255_255/0.18)] [--focus:var(--surface)] md:hidden",
+      className,
+    )}
   >
     <div className="page-column flex h-(--bar-h) items-center gap-1">
       {back ? (
@@ -90,14 +99,6 @@ export const PhoneTitleBar = ({
 );
 
 /* The page's name on the bar: Baloo 2, one line. */
-export const PhoneBarTitle = ({
-  as: Title = "p",
-  children,
-}: {
-  as?: "h1" | "p";
-  children: ReactNode;
-}) => (
-  <Title className="title-card descender-room min-w-0 truncate">
-    {children}
-  </Title>
+export const PhoneBarTitle = ({ children }: { children: ReactNode }) => (
+  <p className="title-card descender-room min-w-0 truncate">{children}</p>
 );

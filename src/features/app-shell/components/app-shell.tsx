@@ -77,7 +77,7 @@ export const AppShell = ({
           }
           end={
             <div className="flex items-center gap-2">
-              {/* What's kept for offline, on every page and every width. */}
+              {/* What's kept for offline, from 768px (phones show it on You). */}
               <OfflineStatus />
               <div className="hidden items-center md:flex">
                 <UserMenu />

@@ -2,7 +2,7 @@ import { expect, test, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
-import { startPlay, uniquePlayName } from "../support/plays";
+import { openPlayHead, startPlay, uniquePlayName } from "../support/plays";
 
 const startBluePlay = async (page: Page, label: string) => {
   const name = uniquePlayName(label);
@@ -15,6 +15,7 @@ const startBluePlay = async (page: Page, label: string) => {
   await page.goto(`/app/plays/play?id=${playId}`, {
     waitUntil: "networkidle",
   });
+  await openPlayHead(page);
 
   return { head: page.getByRole("region", { name }), name, playId };
 };

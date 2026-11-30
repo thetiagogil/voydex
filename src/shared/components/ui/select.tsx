@@ -164,6 +164,7 @@ const SelectContent = ({
           stepHost ? menuStepPositionerClassName : menuSheetPositionerClassName,
         )}
       >
+        {stepHost ? <MenuStepHead title={stepTitle} /> : null}
         <SelectPrimitive.Popup
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
@@ -175,7 +176,6 @@ const SelectContent = ({
           )}
           {...props}
         >
-          {stepHost ? <MenuStepHead title={stepTitle} /> : null}
           <SelectScrollUpButton />
           <SelectPrimitive.List>{children}</SelectPrimitive.List>
           <SelectScrollDownButton />

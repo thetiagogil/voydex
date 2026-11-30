@@ -139,7 +139,7 @@ export const OfflineTabMark = ({
 }) => (
   <span
     aria-hidden
-    data-offline-status={state}
+    data-offline-mark={state}
     className="bg-surface absolute -right-2 -bottom-1 grid size-5 place-items-center rounded-full [&_svg]:size-3.5!"
   >
     <StatusMark percent={percent} state={state} />

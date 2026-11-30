@@ -7,10 +7,9 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { ArrowLeftIcon } from "lucide-react";
-
+import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { Button } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
-import { cn } from "@/shared/utils/cn";
 
 /*
  * One sheet at a time on phones. A picker opened inside a sheet or a dialog
@@ -65,23 +64,25 @@ export const MenuCloseProvider = ({
   closeRef: RefObject<CloseAction | null>;
 }) => <MenuCloseContext value={closeRef}>{children}</MenuCloseContext>;
 
-/* The step's head: the back arrow and, when given, what is being picked. */
+/*
+ * The step's head: the back arrow and, when given, what is being picked. It
+ * sits above the picker's list, not in it, so the list keeps its own role.
+ */
 export const MenuStepHead = ({ title }: { title?: ReactNode }) => {
   const closeRef = useContext(MenuCloseContext);
 
   return (
     <div className="flex shrink-0 items-center gap-1 pb-1.5">
-      <button
+      <Button
         type="button"
+        variant="ghost"
+        size="icon"
         aria-label="Back"
         onClick={() => closeRef?.current?.close()}
-        className="focus-ring text-ink-2 hover:bg-hover hover:text-ink grid size-11 shrink-0 place-items-center rounded-full transition-colors"
       >
-        <ArrowLeftIcon aria-hidden className="size-5" />
-      </button>
-      {title ? (
-        <p className={cn("copy-strong min-w-0 truncate")}>{title}</p>
-      ) : null}
+        <AppIcon icon={appIcons.actions.back} size="lg" />
+      </Button>
+      {title ? <p className="copy-strong min-w-0 truncate">{title}</p> : null}
     </div>
   );
 };

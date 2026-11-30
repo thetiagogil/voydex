@@ -75,6 +75,7 @@ const DropdownMenuContent = ({
         side={side}
         sideOffset={sideOffset}
       >
+        {stepHost ? <MenuStepHead title={stepTitle} /> : null}
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
           className={cn(
@@ -87,7 +88,6 @@ const DropdownMenuContent = ({
           )}
           {...props}
         >
-          {stepHost ? <MenuStepHead title={stepTitle} /> : null}
           {children}
         </MenuPrimitive.Popup>
       </MenuPrimitive.Positioner>

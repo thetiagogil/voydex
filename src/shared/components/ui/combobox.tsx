@@ -178,6 +178,7 @@ const ComboboxContent = ({
           stepHost ? menuStepPositionerClassName : menuSheetPositionerClassName,
         )}
       >
+        {stepHost ? <MenuStepHead title={stepTitle} /> : null}
         <ComboboxPrimitive.Popup
           data-slot="combobox-content"
           data-chips={!!anchor}
@@ -189,7 +190,6 @@ const ComboboxContent = ({
           )}
           {...props}
         >
-          {stepHost ? <MenuStepHead title={stepTitle} /> : null}
           {children}
         </ComboboxPrimitive.Popup>
       </ComboboxPrimitive.Positioner>

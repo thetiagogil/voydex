@@ -36,55 +36,54 @@ export const PlayPhoneBar = ({
   const head = usePlayPhoneHead();
 
   return (
-    <div className="-mt-(--page-top) ml-[calc(50%-50vw)] w-screen md:hidden">
-      <PhoneTitleBar
-        back={{ href: appRoutes.mainlinePlays, label: "Back to Plays" }}
-        title={
-          <h1 className="min-w-0">
-            <button
-              type="button"
-              aria-controls={head.headId}
-              aria-expanded={head.open}
-              onClick={head.toggle}
-              className="focus-ring flex min-h-11 max-w-full min-w-0 items-center gap-2 rounded-full pr-2 pl-1 transition-colors hover:bg-(--bar-hover)"
-            >
-              <GameCover
-                alt=""
-                coverImageUrl={coverImageUrl}
-                gameName={gameName}
-                size="bar"
-              />
-              <span className="title-card descender-room min-w-0 truncate">
-                {title}
-              </span>
-              <AppIcon
-                icon={appIcons.actions.expand}
-                size="md"
-                className={cn("shrink-0", head.open && "rotate-180")}
-              />
-            </button>
-          </h1>
-        }
-        trailing={
-          <>
-            {versionGroupSlug ? (
-              <PhoneBarLink
-                href={appRoutes.codexVersionGroup(
-                  versionGroupSlug,
-                  gameSlug ?? undefined,
-                )}
-                icon={appIcons.actions.search}
-                label={`Look up in the Codex for ${gameName}`}
-              />
-            ) : null}
-            <PhoneBarLink
-              href={appRoutes.mainlinePlaySettings(playId)}
-              icon={appIcons.actions.settings}
-              label="Play settings"
+    <PhoneTitleBar
+      className="-mt-(--page-top) ml-[calc(50%-50vw)] w-screen"
+      back={{ href: appRoutes.mainlinePlays, label: "Back to Plays" }}
+      title={
+        <h1 className="min-w-0">
+          <button
+            type="button"
+            aria-controls={head.headId}
+            aria-expanded={head.open}
+            onClick={head.toggle}
+            className="focus-ring flex min-h-11 max-w-full min-w-0 items-center gap-2 rounded-full pr-2 pl-1 transition-colors hover:bg-(--bar-hover)"
+          >
+            <GameCover
+              alt=""
+              coverImageUrl={coverImageUrl}
+              gameName={gameName}
+              size="bar"
             />
-          </>
-        }
-      />
-    </div>
+            <span className="title-card descender-room min-w-0 truncate">
+              {title}
+            </span>
+            <AppIcon
+              icon={appIcons.actions.expand}
+              size="md"
+              className={cn("shrink-0", head.open && "rotate-180")}
+            />
+          </button>
+        </h1>
+      }
+      trailing={
+        <>
+          {versionGroupSlug ? (
+            <PhoneBarLink
+              href={appRoutes.codexVersionGroup(
+                versionGroupSlug,
+                gameSlug ?? undefined,
+              )}
+              icon={appIcons.actions.search}
+              label={`Look up in the Codex for ${gameName}`}
+            />
+          ) : null}
+          <PhoneBarLink
+            href={appRoutes.mainlinePlaySettings(playId)}
+            icon={appIcons.actions.settings}
+            label="Play settings"
+          />
+        </>
+      }
+    />
   );
 };

@@ -2,12 +2,12 @@
 
 import { usePathname } from "next/navigation";
 
-import { appRoutes } from "@/config/routes";
-import { getMainlinePlayNavigationState } from "@/modules/mainline/features/plays/hub/shell/mainline-play-navigation-model";
 import {
-  SegmentedControl,
-  type SegmentedControlOption,
-} from "@/shared/components/segmented-control";
+  getMainlinePlayNavigationState,
+  getMainlinePlayProgressViews,
+  getMainlinePlayTeamViews,
+} from "@/modules/mainline/features/plays/hub/shell/mainline-play-navigation-model";
+import { SegmentedControl } from "@/shared/components/segmented-control";
 
 type PlayViewSwitchProps = {
   collectiblesAvailable: boolean;
@@ -16,9 +16,9 @@ type PlayViewSwitchProps = {
 };
 
 /*
- * Phones: Team and Progress each hold three views, switched at the top of
- * the page (the bottom bar has one tab for each). Nothing on the other
- * sections.
+ * Phones: Team and Progress each hold their views, switched at the top of
+ * the page (the bottom bar has one tab for each), in the order their tabs'
+ * menus list them from 768px. Nothing on the other sections.
  */
 export const PlayViewSwitch = ({
   collectiblesAvailable,
@@ -28,30 +28,12 @@ export const PlayViewSwitch = ({
   const state = getMainlinePlayNavigationState(usePathname(), playId);
 
   if (state.activeSection === "team") {
-    const options: SegmentedControlOption<string>[] = [
-      {
-        href: appRoutes.mainlinePlayTeam(playId),
-        label: "Roster",
-        value: "roster",
-      },
-      {
-        href: appRoutes.mainlinePlayTeamAnalysis(playId),
-        label: "Analysis",
-        value: "analysis",
-      },
-      {
-        href: appRoutes.mainlinePlayTeamPlan(playId),
-        label: "Plan",
-        value: "plan",
-      },
-    ];
-
     return (
       <SegmentedControl
         ariaLabel="Team views"
         className="md:hidden"
         fullWidth
-        options={options}
+        options={getMainlinePlayTeamViews(playId)}
         value={state.activeTeamView ?? ""}
         variant="tabs"
       />
@@ -59,38 +41,17 @@ export const PlayViewSwitch = ({
   }
 
   if (state.activeSection === "progress") {
-    const options: SegmentedControlOption<string>[] = [
-      ...(storyTracked
-        ? [
-            {
-              href: appRoutes.mainlinePlayProgressStory(playId),
-              label: "Story",
-              value: "story",
-            },
-          ]
-        : []),
-      {
-        href: appRoutes.mainlinePlayProgressPokedex(playId),
-        label: "Pokédex",
-        value: "pokedex",
-      },
-      ...(collectiblesAvailable
-        ? [
-            {
-              href: appRoutes.mainlinePlayProgressCollectibles(playId),
-              label: "Collectibles",
-              value: "collectibles",
-            },
-          ]
-        : []),
-    ];
+    const views = getMainlinePlayProgressViews(playId, {
+      collectiblesAvailable,
+      storyTracked,
+    });
 
-    return options.length > 1 ? (
+    return views.length > 1 ? (
       <SegmentedControl
         ariaLabel="Progress views"
         className="md:hidden"
         fullWidth
-        options={options}
+        options={views}
         value={state.activeProgressView ?? ""}
         variant="tabs"
       />
