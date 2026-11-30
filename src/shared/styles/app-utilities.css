@@ -50,14 +50,21 @@
 }
 
 /*
- * A picked card's frame: its type's colour, a step deeper so a pale type
- * (Electric, Steel, Normal) still reads as picked beside the frames next to
- * it (card-frame-picked.test.ts holds that every type is deeper), on the
- * same edge as every frame so the card keeps its place.
+ * The card you have open (its details beside it or in a sheet): the same
+ * frame in its own colour, with the blue of every pick round it, apart
+ * from it by a white gap. The gap keeps it apart from a drop target's ring,
+ * which sits on the card. The ring covers the small edge, so the card keeps
+ * its place.
  */
 @utility card-frame-picked {
-  background-color: color-mix(in oklab, var(--t, var(--mute)) 82%, var(--ink));
-  box-shadow: 0 3px 0 color-mix(in oklab, var(--t, var(--mute)) 55%, var(--ink));
+  background-color: color-mix(
+    in oklab,
+    var(--t, var(--mute)) 30%,
+    var(--surface)
+  );
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4.5px var(--calm);
 }
 
 /*
