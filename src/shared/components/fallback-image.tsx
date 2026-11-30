@@ -12,7 +12,7 @@ type FallbackImageProps = Omit<
    * How the stand-in looks. `letter` (default) is for art that already sits
    * in a container (an avatar's circle, a card's art spot, a medallion): the
    * first letter, centred in it. `badge` is for art that stands on its own
-   * (a Pokémon on the meadow, an empty state's Pokémon): a round sticker the
+   * (a partner in New Play, an empty state's Pokémon): a round sticker the
    * art's size with the name inside, or the first letter when it is too small
    * for words.
    */

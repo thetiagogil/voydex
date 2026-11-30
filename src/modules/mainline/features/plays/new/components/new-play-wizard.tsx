@@ -18,7 +18,7 @@ import { useStartPlay } from "@/modules/mainline/features/plays/shared/client/us
 import { NewPlayExpansions } from "@/modules/mainline/features/plays/new/components/new-play-expansions";
 import { NewPlayRules } from "@/modules/mainline/features/plays/new/components/new-play-rules";
 import { NewPlayTracking } from "@/modules/mainline/features/plays/new/components/new-play-tracking";
-import { MeadowLabel } from "@/modules/mainline/features/plays/shared/components/meadow-pokemon";
+import { PickLabel } from "@/modules/mainline/features/plays/shared/components/partner-figure";
 import { PartnerCast } from "@/modules/mainline/features/plays/shared/components/partner-cast";
 import type { NewPlayWizardData } from "@/modules/mainline/features/plays/new/types";
 import { defaultPlayName } from "@/modules/mainline/features/plays/shared/utils/new-play-input";
@@ -47,7 +47,7 @@ type NewPlayWizardProps = {
 
 type Step = 1 | 2 | 3;
 
-/* The overlays' one close button, in the same corner, over the meadow. */
+/* The overlays' one close button, in the same corner, over the band. */
 const closeClassName = "absolute top-4 right-4 z-8";
 
 /*
@@ -141,8 +141,8 @@ const NewPlaySteps = ({
 );
 
 /*
- * New Play (v3 `newplay`), in three short steps in the Home's language: the
- * game on its cover shelf, the partner on the meadow (or later), then the
+ * New Play, in three short steps: the game on its cover shelf, the partner
+ * standing with the other first partners (or later), then the
  * Play's name, trainer name and what it tracks. Start writes the Play and
  * opens it.
  */
@@ -267,7 +267,7 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
       : step === 3
         ? "You can change any of this later, in Play settings."
         : null;
-  /* Step 3's meadow already shows the game and partner. */
+  /* Step 3's band already shows the game and partner. */
   const summary =
     step === 1
       ? game
@@ -312,7 +312,7 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
                   size="picker"
                   eager
                 />
-                <MeadowLabel name={game.shortName} selected />
+                <PickLabel name={game.shortName} selected />
               </span>
               {partner ? (
                 <PartnerCast

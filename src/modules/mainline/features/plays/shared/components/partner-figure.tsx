@@ -1,4 +1,3 @@
-import { Link } from "@/shared/components/link";
 import type { CSSProperties } from "react";
 
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
@@ -7,7 +6,7 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { cn } from "@/shared/utils/cn";
 
-type MeadowPokemonProps = {
+type PartnerFigureProps = {
   /* The visible name under the art. */
   name: string;
   imageUrl: string | null;
@@ -15,30 +14,27 @@ type MeadowPokemonProps = {
   typeSlug?: string | null;
   /* The accessible name when it is a control, such as "Grookey is my partner". */
   label?: string;
-  /* Opens a page, such as the Pokémon on its Play's roster. */
-  href?: string;
   /* Makes it a button that can be picked (see `selected`). */
   onClick?: () => void;
   selected?: boolean;
   /* Hops once, at the moment it is picked. */
   hop?: boolean;
-  size?: "lg" | "md" | "sm" | "xl";
+  size?: "md" | "xl";
   className?: string;
   style?: CSSProperties;
 };
 
 const artSizes = {
-  sm: "size-18 sm:size-24",
   md: "size-24 sm:size-32",
-  lg: "size-28 sm:size-37.5",
   xl: "size-32 sm:size-45",
 } as const;
 
 /*
- * The pill under something standing on the meadow: a partner's name, or the
- * game New Play picked. Picked, it takes the blue fill with a check.
+ * The name under something New Play shows standing on its own: a partner,
+ * or the game it picked. A pill like every quiet control, white with a thin
+ * outline; picked, it takes the blue fill with a check, at the same size.
  */
-export const MeadowLabel = ({
+export const PickLabel = ({
   name,
   selected = false,
 }: {
@@ -47,8 +43,10 @@ export const MeadowLabel = ({
 }) => (
   <span
     className={cn(
-      "copy-strong -mt-0.5 inline-flex max-w-full items-center gap-1 truncate rounded-full px-3 py-1",
-      selected ? "bg-calm text-white" : "bg-surface bubble text-ink",
+      "copy-strong -mt-0.5 inline-flex max-w-full items-center gap-1 truncate rounded-full border-[1.5px] px-3 py-1",
+      selected
+        ? "bg-calm border-transparent text-white"
+        : "border-lip bg-surface text-ink",
     )}
   >
     {selected ? (
@@ -59,13 +57,12 @@ export const MeadowLabel = ({
 );
 
 /*
- * A Pokémon standing on the meadow (v3 `.hh-st`, `.hb-mon`): its art over a
- * soft shadow and its name on a small cream pill. As a control it hops on
- * hover; picked, its pill takes the selected tint with a check.
+ * A first partner standing on its own: its art over a soft shadow and its
+ * name on a pill under it. As a control it hops on hover; picked, its pill
+ * takes the blue fill with a check.
  */
-export const MeadowPokemon = ({
+export const PartnerFigure = ({
   className,
-  href,
   imageUrl,
   label,
   name,
@@ -75,8 +72,7 @@ export const MeadowPokemon = ({
   hop = false,
   style,
   typeSlug,
-}: MeadowPokemonProps) => {
-  const interactive = Boolean(href || onClick);
+}: PartnerFigureProps) => {
   const content = (
     <>
       <span className="relative isolate grid max-w-full grid-cols-[minmax(0,1fr)] place-items-end justify-items-center">
@@ -88,7 +84,7 @@ export const MeadowPokemon = ({
           src={imageUrl}
           name={name}
           // Without art: a round sticker in its type's tint with its first
-          // letter, shrunk to its slot in a crowded row (six on a phone).
+          // letter, shrunk to its slot in a crowded row on a phone.
           style={getPokemonTypeCssVariables(
             typeSlug && isPokemonTypeSlug(typeSlug) ? typeSlug : null,
           )}
@@ -97,33 +93,20 @@ export const MeadowPokemon = ({
             // The art may spill past a crowded slot, as it always has.
             "ease-hop max-w-none object-contain transition-transform duration-300",
             artSizes[size],
-            interactive &&
-              "group-hover/meadow-pokemon:-translate-y-3 motion-reduce:transition-none",
+            onClick &&
+              "group-hover/partner:-translate-y-3 motion-reduce:transition-none",
             hop && "animate-hop motion-reduce:animate-none",
           )}
         />
       </span>
-      <MeadowLabel name={name} selected={selected} />
+      <PickLabel name={name} selected={selected} />
     </>
   );
   const baseClassName = cn(
-    "group/meadow-pokemon relative flex min-w-0 flex-col items-center rounded-lg outline-none",
-    interactive && "focus-ring",
+    "group/partner relative flex min-w-0 flex-col items-center rounded-lg outline-none",
+    onClick && "focus-ring",
     className,
   );
-
-  if (href) {
-    return (
-      <Link
-        href={href}
-        aria-label={label}
-        style={style}
-        className={baseClassName}
-      >
-        {content}
-      </Link>
-    );
-  }
 
   if (onClick) {
     return (

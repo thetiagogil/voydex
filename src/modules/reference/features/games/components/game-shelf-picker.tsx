@@ -65,7 +65,7 @@ const EAGER_COVER_REACH = 14;
  *
  * It is a horizontal listbox: one tab stop, the arrow keys (and Home, End)
  * move between covers, Enter or Space picks. The shelf owns no background;
- * the page behind it (the meadow) does.
+ * the page or dialog behind it does.
  */
 export const GameShelfPicker = ({
   ariaLabel = "Games",

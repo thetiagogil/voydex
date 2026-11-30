@@ -5,7 +5,6 @@ import { searchFiltersPreferenceOptions } from "@/config/search-filters-preferen
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import { SettingsChoiceSection } from "@/shared/components/settings-choice-section";
 import { SettingsRow } from "@/shared/components/settings-row";
-import { PendingData } from "@/shared/components/pending-data";
 
 import {
   saveLookAndFeelAction,
@@ -13,9 +12,9 @@ import {
 } from "../client/preferences-actions";
 
 /*
- * Look and feel (v3 `.set-sec`): Motion and Search and filters are saved;
- * Mode and Colour theme wait on #38, each row saying what it will control. A
- * choice shows on every page once saved.
+ * Look and feel: Motion and Search and filters, saved and shown on every
+ * page. Mode and Colour theme get their rows when the dark look exists
+ * (#38): a row with nothing behind it is left out, not shown as a promise.
  */
 export const SettingsLookSection = ({
   lookAndFeel,
@@ -32,16 +31,6 @@ export const SettingsLookSection = ({
     onSave={saveLookAndFeelAction}
     renderField={({ disabled, onChange, value }) => (
       <>
-        {/* TODO(v3-data): mode and colour theme preferences (#38; only the light look is designed). */}
-        <SettingsRow title="Mode" description="System follows your device">
-          <PendingData variant="inline" />
-        </SettingsRow>
-        <SettingsRow
-          title="Colour theme"
-          description="The ground and button colours, the same on every page."
-        >
-          <PendingData variant="inline" />
-        </SettingsRow>
         <SettingsRow
           title="Motion"
           description="Stamps, pops and little lifts. Full still holds back when your device asks for reduced motion. None stops them all."

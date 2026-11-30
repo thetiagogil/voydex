@@ -79,7 +79,7 @@ export const TeamMemberEditorDetailsStep = ({
       <div className="grid place-items-center py-6">
         <Spinner
           aria-label="Loading what it can record"
-          className="text-action"
+          className="text-progress"
         />
       </div>
     ) : (

@@ -134,17 +134,23 @@ confirm the linked Supabase migration list before any remote database write.
 
 ### Pending v3 Data
 
-Where v3 needs data Voydex doesn't have, the screen shows `PendingData` and a
-`TODO(v3-data)` comment names what it waits on (`grep -rn "TODO(v3-data)" src`
-finds all 9). Grouped by what they wait on:
+Where one value is missing inside something that is otherwise there, the
+screen shows `PendingData` and a `TODO(v3-data)` comment names what it waits
+on (`grep -rn "TODO(v3-data)" src`):
 
-- `public.user_preferences`: mode and colour theme (#38). Motion and the New
-  Play defaults are saved (#33), and Search and filters (#65).
-- A reviewed account deletion.
-- Add Pokémon: suggestions from the places around you (the places are
-  seeded; which milestone opens each is next).
 - Opponent teams for the games that have none yet, so the Story reads a
   verdict there.
+
+A whole row with nothing behind it is left out until its feature exists
+(2026-11-29), so these show nothing today and get their place back with the
+feature:
+
+- Settings' Mode and Colour theme, with the dark look
+  (`public.user_preferences`, #38). Motion and the New Play defaults are
+  saved (#33), and Search and filters (#65).
+- Settings' Delete your account, with a reviewed account deletion.
+- Add Pokémon's suggestions from the places around you (the places are
+  seeded; which milestone opens each is next).
 - Legal text for Privacy and Terms, written and reviewed before launch.
 
 ## Verification Checkpoint

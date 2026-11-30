@@ -14,7 +14,6 @@ import {
 } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 import { EmptyState } from "@/shared/components/empty-state";
 import { LoadMoreTrigger } from "@/shared/components/load-more-trigger";
-import { PendingData } from "@/shared/components/pending-data";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { Switch } from "@/shared/components/ui/switch";
@@ -149,7 +148,7 @@ export const AddPokemonChoiceStep = ({
       ) : null}
       {loadState.status === "idle" ? (
         <div className="grid place-items-center py-10">
-          <Spinner aria-label="Loading Pokémon" className="text-action" />
+          <Spinner aria-label="Loading Pokémon" className="text-progress" />
         </div>
       ) : loadState.status === "error" ? (
         <EmptyState
@@ -186,15 +185,12 @@ export const AddPokemonChoiceStep = ({
               </AlertDescription>
             </Alert>
           ) : null}
+          {/*
+           * Suggestions from the places around you go above this line once
+           * a place knows which milestone opens it.
+           */}
           {query.trim() ? null : (
-            <>
-              <p className="text-ink-3 copy-label flex flex-wrap items-center gap-2">
-                Around the first routes
-                {/* TODO(v3-data): route and encounter locations, to suggest the Pokémon found on the first routes. */}
-                <PendingData variant="inline" label="Not in Voydex yet" />
-              </p>
-              <p className="text-ink-3 copy-label">The whole {pokedexName}</p>
-            </>
+            <p className="text-ink-3 copy-label">The whole {pokedexName}</p>
           )}
           {listed.length ? null : (
             <EmptyState

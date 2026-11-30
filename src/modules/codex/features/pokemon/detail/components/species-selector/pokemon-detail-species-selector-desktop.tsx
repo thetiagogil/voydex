@@ -110,7 +110,7 @@ export const PokemonDetailSpeciesSelectorDesktop = ({
           />
           <ComboboxEmpty>
             {loadState === "loading" ? (
-              <Spinner aria-label="Loading Pokémon" className="text-action" />
+              <Spinner aria-label="Loading Pokémon" className="text-progress" />
             ) : (
               getPokemonMenuEmptyLabel(loadState, activeVersionGroupSlug)
             )}
@@ -134,7 +134,7 @@ export const PokemonDetailSpeciesSelectorDesktop = ({
             <div className="flex justify-center py-2">
               <Spinner
                 aria-label="Loading more Pokémon"
-                className="text-action"
+                className="text-progress"
               />
             </div>
           ) : null}

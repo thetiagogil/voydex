@@ -87,7 +87,7 @@ const TitlePicture = ({
                 key={entry.speciesId}
                 style={{ "--i": index } as CSSProperties}
                 className={cn(
-                  "group-data-first-visit/title:animate-meadow-pop [animation-delay:calc(450ms+var(--i)*90ms)] motion-reduce:animate-none",
+                  "group-data-first-visit/title:animate-pop-in [animation-delay:calc(450ms+var(--i)*90ms)] motion-reduce:animate-none",
                   index === 0 ? "relative z-10 order-2" : "mb-4 sm:mb-5",
                   index === 1 && "order-1 -mr-3",
                   index === 2 && "order-3 -ml-3",

@@ -145,7 +145,7 @@ export const PlannerTopSection = ({
           role="status"
           className="bg-surface/80 absolute inset-0 grid place-items-center rounded-[inherit]"
         >
-          <Spinner aria-hidden className="text-action size-7" />
+          <Spinner aria-hidden className="text-progress size-7" />
           <span className="sr-only">Switching game</span>
         </span>
       ) : null}

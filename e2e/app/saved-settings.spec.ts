@@ -19,8 +19,15 @@ test.describe("Saved settings: look and feel, New Play defaults and tracking", (
 
     const look = page.getByRole("region", { name: "Look and feel" });
 
-    await expect(look.getByText("Not in Voydex yet")).toHaveCount(2);
     await look.getByRole("button", { name: "None" }).click();
+    /* No row promises what Voydex can't do yet, here or under Your data. */
+    await expect(
+      page
+        .getByRole("region", { name: "Your data" })
+        .getByRole("button", { name: "Export" }),
+    ).toBeVisible();
+    await expect(page.getByText("Not in Voydex yet")).toHaveCount(0);
+    await expect(page.getByText("Delete your account")).toHaveCount(0);
     await expectAccessible(page);
     const saved = waitForAction(page);
     await look.getByRole("button", { name: "Save" }).click();
