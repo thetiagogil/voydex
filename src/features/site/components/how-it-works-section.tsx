@@ -15,7 +15,7 @@ import {
 } from "@/features/site/components/intro/intro-stages";
 import { PokemonRender } from "@/features/site/components/pokemon-render";
 import { SiteSectionHead } from "@/features/site/components/site-section-head";
-import { StepNumber } from "@/features/site/components/step-number";
+import { StepNumber } from "@/shared/components/step-number";
 import { stepPartners } from "@/features/site/data/intro-showcase";
 import { Card } from "@/shared/components/ui/card";
 

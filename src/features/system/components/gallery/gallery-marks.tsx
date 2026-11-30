@@ -19,13 +19,11 @@ import { GalleryGroup, GallerySection, Specimen } from "./gallery-parts";
 
 const badgeVariants = [
   "neutral",
-  "outline",
   "ok",
   "warn",
   "calm",
   "danger",
   "gold",
-  "select",
 ] as const;
 
 const statusTones = [

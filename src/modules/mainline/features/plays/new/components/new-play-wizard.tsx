@@ -32,6 +32,7 @@ import { GameCover } from "@/modules/reference/features/games/components/game-co
 import { GameShelfPicker } from "@/modules/reference/features/games/components/game-shelf-picker";
 import { hasGameCollectibles } from "@/modules/reference/features/games/data/game-collectibles";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { StepNumber } from "@/shared/components/step-number";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { FieldLabel } from "@/shared/components/ui/field";
@@ -120,15 +121,8 @@ const NewPlaySteps = ({
                 isCurrent ? "text-ink" : "text-ink-2",
               )}
             >
-              <span
-                className={cn(
-                  "copy-label grid size-6 place-items-center rounded-full tabular-nums",
-                  /* Where you are: the blue of every pick. */
-                  isCurrent ? "bg-calm text-white" : "bg-surface-2 text-ink-2",
-                )}
-              >
-                {number}
-              </span>
+              {/* Where you are: the blue disc. A step ahead stays quiet. */}
+              <StepNumber number={number} quiet={!isCurrent} />
               <span className={isCurrent ? undefined : "max-sm:sr-only"}>
                 {stepLabels[number]}
               </span>

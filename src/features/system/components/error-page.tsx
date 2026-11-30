@@ -23,6 +23,7 @@ type ErrorPageProps = ErrorBoundaryProps & {
 export const ErrorPage = ({ error, homeHref, reset }: ErrorPageProps) => {
   return (
     <SystemState
+      band
       eyebrow={error.digest ? `Error reference ${error.digest}` : undefined}
       title="Something went wrong"
       description="Voydex couldn't load this page. Try again, or go back home."

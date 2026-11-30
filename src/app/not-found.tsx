@@ -1,11 +1,7 @@
-import { PublicAppShell } from "@/features/app-shell/components/public-app-shell";
-import { PublicNotFoundPage } from "@/features/system/components/public-not-found-page";
 import { notFoundPokemon } from "@/modules/reference/public-art";
 
+import { NotFoundFrame } from "./not-found-frame";
+
 export default function NotFound() {
-  return (
-    <PublicAppShell>
-      <PublicNotFoundPage pokemon={notFoundPokemon} />
-    </PublicAppShell>
-  );
+  return <NotFoundFrame pokemon={notFoundPokemon} />;
 }

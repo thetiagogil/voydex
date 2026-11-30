@@ -114,7 +114,7 @@ const AlertDialogFooter = ({
     <div
       data-slot="alert-dialog-footer"
       className={cn(
-        "border-line bg-surface-2 -mx-6 -mb-6 flex flex-col-reverse gap-2 rounded-b-2xl border-t px-6 py-4 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
+        "border-line bg-surface -mx-6 -mb-6 flex flex-col-reverse gap-2 rounded-b-2xl border-t px-6 py-3 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
         className,
       )}
       {...props}

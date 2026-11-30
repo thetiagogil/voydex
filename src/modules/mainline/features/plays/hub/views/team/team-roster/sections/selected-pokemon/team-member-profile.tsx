@@ -216,7 +216,6 @@ export const TeamMemberProfile = ({
                         </TipNamed>
                       }
                       triggerLabel={`About ${fact.value}`}
-                      triggerVariant="subtle"
                     />
                   ) : null}
                 </dd>

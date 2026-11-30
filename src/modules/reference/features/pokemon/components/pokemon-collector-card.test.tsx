@@ -156,7 +156,7 @@ describe("PokemonCollectorCard", () => {
     expect(html.indexOf("card-face")).toBeLessThan(html.indexOf("card-panel"));
   });
 
-  it("takes its picked frame once picked, on the same edge, and says so", () => {
+  it("takes the blue ring of the card you have open once picked, and says so", () => {
     const html = render({ onClick: () => undefined, selected: true });
 
     expect(html).toContain('aria-pressed="true"');

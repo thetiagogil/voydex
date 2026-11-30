@@ -42,10 +42,11 @@ type ExplanatoryTipProps = Pick<
    */
   triggerTone?: InfoDotTone;
   /*
-   * `dot` is the small inset dot for text; `icon` is the outlined info icon
-   * a Library choice wears, for the end of a chip; `subtle` is that icon
-   * smaller and faded, for the end of a list row or beside a value (what an
-   * ability or move does); `raised` is a 24px cream bubble for a card's
+   * One look per place. `dot` is the tip button wherever it stands on its
+   * own: beside a title, a figure, a value or a button. `icon` is the
+   * outlined info icon at the end of a chip. `subtle` is that icon smaller
+   * and faded, only inside a picker (an option's row, and the field that
+   * shows the pick). `raised` is the 24px white bubble, only on a card's
    * corner (inside a `CornerBubble`).
    */
   triggerVariant?: InfoDotVariant;
@@ -69,7 +70,8 @@ const infoDotVariantClassNames: Record<
   { dot: string; glyph: string }
 > = {
   dot: {
-    dot: "bg-surface-2 size-4.5 after:absolute after:-inset-2.5",
+    /* A light ink wash, so the disc shows on white, a band and a tint alike. */
+    dot: "bg-ink/8 size-4.5 after:absolute after:-inset-2.5",
     glyph: "text-12",
   },
   icon: {

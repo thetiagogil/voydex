@@ -1,4 +1,5 @@
 import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import { PageBand } from "@/shared/components/page-band";
 import { PageHeader } from "@/shared/components/page-header";
 import {
   legalTexts,
@@ -19,11 +20,14 @@ export const LegalPage = ({ kind }: { kind: LegalPageKind }) => {
 
   return (
     <div className="mx-auto flex w-full max-w-189 flex-col">
-      <PageHeader
-        title={page.title}
-        description={page.description}
-        note={`Last updated ${legalUpdatedOn}`}
-      />
+      {/* The band every page opens on, as wide as the reading column. */}
+      <PageBand className="max-w-[calc(47.25rem+2*var(--page-gutter))]">
+        <PageHeader
+          title={page.title}
+          description={page.description}
+          note={`Last updated ${legalUpdatedOn}`}
+        />
+      </PageBand>
       <div className="mt-7 flex flex-col gap-4">
         <DetailSectionCard title="In short">
           <div className={legalBodyClassName}>{page.summary}</div>

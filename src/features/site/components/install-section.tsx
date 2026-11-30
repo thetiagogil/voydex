@@ -1,6 +1,6 @@
 import { frontPageSections } from "@/config/routes";
 import { SiteSectionHead } from "@/features/site/components/site-section-head";
-import { StepNumber } from "@/features/site/components/step-number";
+import { StepNumber } from "@/shared/components/step-number";
 import { LogoMark } from "@/shared/components/brand/logo-mark";
 import { Card } from "@/shared/components/ui/card";
 

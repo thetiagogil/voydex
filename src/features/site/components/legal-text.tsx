@@ -222,7 +222,7 @@ export const legalTexts: Record<LegalPageKind, LegalText> = {
         body: (
           <>
             <p>
-              Keep your password to yourself. What you record is yours; Voydex
+              Keep your password to yourself. What you record is yours. Voydex
               uses it only to keep your account and backups working, as the{" "}
               <TextLink href={appRoutes.privacy}>Privacy policy</TextLink> says.
             </p>

@@ -56,7 +56,6 @@ const TeamMoveRow = ({ move }: { move: TeamMove }) => {
             />
           }
           triggerLabel={`About ${move.name}`}
-          triggerVariant="subtle"
         />
       ) : null}
     </li>

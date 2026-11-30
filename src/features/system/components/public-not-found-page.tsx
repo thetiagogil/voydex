@@ -19,6 +19,7 @@ export const PublicNotFoundPage = ({ pokemon }: PublicNotFoundPageProps) => {
   return (
     <SystemState
       art={pokemon ? { name: pokemon.name, url: pokemon.artUrl } : null}
+      band
       eyebrow="404"
       title="This page wandered off"
       description={getNotFoundDescription(

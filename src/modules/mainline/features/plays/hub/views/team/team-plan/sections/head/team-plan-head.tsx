@@ -10,7 +10,6 @@ export const TeamPlanSharedTip = ({
   return (
     <ExplanatoryTip
       triggerLabel="Why edit in the Team Planner?"
-      triggerVariant="raised"
       content={
         <TipNamed name="Plans are shared">
           A Plan is edited only in the Team Planner, so changes there reach

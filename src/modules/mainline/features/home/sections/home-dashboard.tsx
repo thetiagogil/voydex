@@ -19,8 +19,7 @@ import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/u
 import { formatHomeMomentAge } from "@/modules/mainline/features/home/data/home-activity-model";
 import { RecordRow } from "@/modules/mainline/features/plays/shared/components/record-row";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
-import { PokemonCardLink } from "@/modules/reference/features/pokemon/components/pokemon-card-link";
-import { formatNationalNumber } from "@/modules/mainline/shared/utils/trainer-pokemon-display";
+import { FavouritePokemonCard } from "@/modules/mainline/shared/components/favourite-pokemon-card";
 import { PageBand } from "@/shared/components/page-band";
 import { SectionHead } from "@/shared/components/section-head";
 import { StatTile } from "@/shared/components/stat-tile";
@@ -233,14 +232,7 @@ export const HomeDashboard = ({
                     /* One row: three on a phone, four from 640px. */
                     className={cn("min-w-0", index >= 3 && "max-sm:hidden")}
                   >
-                    <PokemonCardLink
-                      href={favourite.codexHref}
-                      imageUrl={favourite.imageUrl}
-                      name={favourite.name}
-                      number={formatNationalNumber(favourite.nationalNumber)}
-                      size="sm"
-                      types={favourite.types}
-                    />
+                    <FavouritePokemonCard favourite={favourite} size="sm" />
                   </li>
                 ))}
               </ul>

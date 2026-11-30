@@ -40,7 +40,7 @@ type TypeBadgeProps = {
 
 const TypeBadge = ({ display, size, type }: TypeBadgeProps) => {
   if (!type) {
-    return <Badge variant="outline">Unknown</Badge>;
+    return <Badge>Unknown</Badge>;
   }
   if (!isPokemonTypeSlug(type.slug)) {
     return <Badge>{type.name}</Badge>;

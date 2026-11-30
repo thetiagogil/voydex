@@ -167,11 +167,7 @@ export const SettingsAccountRestoreDialog = ({
                 <FieldContent>
                   <span className="copy-strong flex items-center gap-2">
                     {describeBackupDevice(backup)}
-                    {index === 0 ? (
-                      <Badge variant="select" size="sm">
-                        Newest
-                      </Badge>
-                    ) : null}
+                    {index === 0 ? <Badge>Newest</Badge> : null}
                   </span>
                   <FieldDescription>
                     Saved {describeBackupTime(backup.savedAt)}

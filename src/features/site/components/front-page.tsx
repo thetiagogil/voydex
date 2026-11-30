@@ -74,9 +74,7 @@ const FrontBand = ({ art, playArt }: FrontPageProps) => (
       <ul className="mt-5 flex flex-wrap gap-2 max-sm:w-full max-sm:justify-center">
         {frontFacts.map((fact) => (
           <li key={fact}>
-            <Badge variant="outline" size="md">
-              {fact}
-            </Badge>
+            <Badge size="md">{fact}</Badge>
           </li>
         ))}
       </ul>
