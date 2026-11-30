@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
 import { testPassword } from "./accounts";
+import { forTheAnswer } from "./actions";
 
 const localHosts = new Set(["127.0.0.1", "localhost"]);
 
@@ -60,9 +61,15 @@ export const waitForFirstBackup = async (page: Page) => {
 export const logInToNewAccount = async (page: Page, email: string) => {
   await createAccount(email);
   await logIn(page, email);
-  /* Logging in can take a while under load; wait for its page. */
+  /*
+   * Logging in can take a while under load: the account opens behind its
+   * loading screen ("Bringing your account to this device"), which the app
+   * itself gives up to a minute. Wait for the page as long as the test may.
+   */
   await page.waitForURL("**/app");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible(
+    forTheAnswer,
+  );
 
   await waitForFirstBackup(page);
   await page.goto("/app");

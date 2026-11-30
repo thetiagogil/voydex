@@ -25,6 +25,7 @@ import {
   assertReferenceHelperComments,
   assertSchemaSecurity,
   assertSlugFormat,
+  hasMutationOutsideInserts,
   parseInserts,
   parseSchemaColumns,
   relative,
@@ -148,9 +149,7 @@ export function runSeedAudit() {
           `${relative(filePath)} contains ON CONFLICT; clean seeds should not be idempotent.`,
         );
       }
-      if (
-        /^\s*(CREATE|ALTER|DROP|DELETE|UPDATE|TRUNCATE)\b/im.test(executableSql)
-      ) {
+      if (hasMutationOutsideInserts(executableSql, filePath)) {
         context.errors.push(
           `${relative(filePath)} contains schema/mutation SQL outside INSERT statements.`,
         );

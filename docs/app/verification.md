@@ -131,10 +131,18 @@ When unsure which area a change reaches, run the full suite.
 
 - Architecture checks enforce layer, module, client/server, and raw-database
   boundaries.
-- Vitest covers focused domain, mapping, navigation, auth, and tooling behavior.
+- Vitest covers focused domain, mapping, navigation, auth, and tooling
+  behavior. Commands that save to the device run against a real PGlite
+  device database (`createTestDevice` in
+  `src/platform/local-db/local-db-test-support.ts`), so its triggers and
+  functions answer as they do in the app. The design check's own rules are
+  tested on made-up files (`scripts/design/check-design-leftovers.test.mjs`):
+  a new rule adds a case that must fail and one that must pass.
 - Playwright covers New Play, Team, Story, Pokédex, History and Play
   settings, the Team Planner and following a Plan, the Codex, log in
-  and Statistics, with axe on each page.
+  and Statistics, with axe on each page. `e2e/app/every-page.spec.ts` opens
+  every page at desktop and phone size, empty and with a Play, and checks
+  one main heading, no error and no axe finding: a new page joins its list.
 - Offline database audits validate authored schema and the full deterministic
   seed corpus.
 - pgTAP covers structural security, reference access, that the API roles

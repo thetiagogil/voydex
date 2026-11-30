@@ -58,6 +58,9 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
     browser,
     page,
   }) => {
+    /* Two devices log in, one after the other. */
+    test.setTimeout(120_000);
+
     const email = newTestEmail("backup");
     const name = uniquePlayName("Backed up");
 

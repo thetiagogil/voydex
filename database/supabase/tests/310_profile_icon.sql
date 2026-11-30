@@ -37,9 +37,9 @@ SELECT
                 f.slug
             FROM
                 public.profiles p
-                JOIN reference.pokemon_forms f ON f.id = p.icon_form_id),
-            'squirtle',
-            'the icon is the form that was picked');
+                JOIN reference.pokemon_forms f ON f.id = p.icon_form_id
+            WHERE
+                p.id = '00000000-0000-0000-0000-0000000000e1'), 'squirtle', 'the icon is the form that was picked');
 SELECT
     throws_ok ($$ UPDATE
             public.profiles
