@@ -149,14 +149,13 @@ finds all 9). Grouped by what they wait on:
 
 ## Verification Checkpoint
 
-- `npm run verify` on `feat/component-rebuild` (2026-10-19): documentation,
-  design leftovers, formatting, lint, TypeScript, architecture, Knip, 571
-  Vitest tests, and the production build; all 31 browser tests (Playwright
-  and axe) pass against the local database.
-- The database source has 131 schema files and 897 seed files, and six pgTAP
-  files plan 136 assertions (structural security, reference access, cross-user
-  RLS, mutation functions, gameplay fixture coverage and user deletion).
-  `npm run db:verify` was not rerun for this checkpoint.
+- 2026-11-29 (#300, on `main` at #374 plus its test branch): `npm run verify`
+  passes with 2,280 Vitest tests and the production build. The full
+  `npm run test:e2e` on the build passes 276 browser tests (2 skip by
+  design), every page checked with axe at desktop and phone size.
+  `npm run db:verify` passes: 92 pgTAP files, 1,109 assertions. It had
+  failed since #359 (the fixture profiles seed tripped the seed audit, and
+  a profile test read every profile); both fixed in #300.
 - The last recorded check of the linked Supabase migration list (2026-07-28)
   matched local history through
   `20260728101342_fix_milestone_column_ambiguity.sql`. Local history now runs

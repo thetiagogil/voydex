@@ -214,9 +214,9 @@ test("a device's life with an account and without one, in order", async ({
 
     /* Leaving the app isn't logging out. */
     await page.getByRole("link", { name: "Voydex home" }).click();
-    await expect(
-      page.getByRole("link", { name: "Open the app" }),
-    ).toBeVisible();
+    await expect(page.getByRole("link", { name: "Open the app" })).toBeVisible(
+      forTheAnswer,
+    );
 
     /* Logging out empties the device; Back home is the front page, as new. */
     await page.getByRole("link", { name: "Open the app" }).click();

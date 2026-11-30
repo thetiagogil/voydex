@@ -37,9 +37,10 @@ const textExtensions = new Set([
   ".ts",
   ".tsx",
 ]);
-/* This guard and the brief name what was retired, so they may mention it. */
+/* This guard, its test and the brief name what was retired, so they may mention it. */
 const ignoredFiles = new Set([
   path.join("scripts", "design", "check-design-leftovers.mjs"),
+  path.join("scripts", "design", "check-design-leftovers.test.mjs"),
   path.join("docs", "design", "soft-clay-brief.md"),
   path.join("docs", "decisions", "0004-soft-clay-design-system.md"),
 ]);
