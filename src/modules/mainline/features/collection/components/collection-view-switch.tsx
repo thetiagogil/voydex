@@ -27,7 +27,7 @@ export const CollectionViewSwitch = ({
 }: CollectionViewSwitchProps) => (
   <SegmentedControl
     ariaLabel="Collection views"
-    className="mt-5 lg:hidden"
+    className="mt-5 md:hidden"
     phoneScroll
     variant="tabs"
     value={value}

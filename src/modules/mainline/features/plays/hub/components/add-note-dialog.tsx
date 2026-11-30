@@ -19,6 +19,11 @@ import { Textarea } from "@/shared/components/ui/textarea";
 
 type AddNoteDialogProps = {
   className?: string;
+  /*
+   * Opened from elsewhere (the phone's + menu) instead of its own button:
+   * the dialog alone, its open state the caller's.
+   */
+  control?: { onOpenChange: (open: boolean) => void; open: boolean };
   playId: string;
   size?: ComponentProps<typeof Button>["size"];
 };
@@ -29,11 +34,14 @@ type AddNoteDialogProps = {
  */
 export const AddNoteDialog = ({
   className,
+  control,
   playId,
   size = "default",
 }: AddNoteDialogProps) => {
   const fieldId = useId();
-  const [open, setOpen] = useState(false);
+  const [ownOpen, setOwnOpen] = useState(false);
+  const open = control ? control.open : ownOpen;
+  const setOpen = control ? control.onOpenChange : setOwnOpen;
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -69,16 +77,18 @@ export const AddNoteDialog = ({
 
   return (
     <>
-      <Button
-        type="button"
-        variant="secondary"
-        size={size}
-        className={className}
-        onClick={() => setOpen(true)}
-      >
-        <AppIcon icon={appIcons.actions.edit} inline="start" />
-        Add a note
-      </Button>
+      {control ? null : (
+        <Button
+          type="button"
+          variant="secondary"
+          size={size}
+          className={className}
+          onClick={() => setOpen(true)}
+        >
+          <AppIcon icon={appIcons.actions.edit} inline="start" />
+          Add a note
+        </Button>
+      )}
       <OverlayDialog
         open={open}
         onOpenChange={changeOpen}

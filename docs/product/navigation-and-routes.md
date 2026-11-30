@@ -17,9 +17,10 @@ The app opens for everyone: your data lives on this device
 ([ADR 0008](../decisions/0008-user-data-on-the-device.md)), and signing in is
 only for backups. Mainline, Settings, You and the Codex take this frame.
 
-- **Top bar (desktop, `lg` and up):** the "V" tile and the name on the left
-  lead out to the front page (`/`), exactly as Leave the app does, on
-  phones too; Home in the row is the way to Mainline Home (`/app`). The
+- **Top bar (tablets and computers, from 768px):** the "V" tile and the
+  name on the left (the tile alone below 1024px, so the sections fit) lead
+  out to the front page (`/`), exactly as Leave the app does; Home in the
+  row is the way to Mainline Home (`/app`). The
   sections sit centred as one row: Home,
   Plays, Team Planner, Statistics, Collection and the Codex, and your
   account icon sits on the right. Home, Plays and Statistics are links.
@@ -30,8 +31,8 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   (`/app/collection`, `?view=favourites`, `?view=games`); the Codex's
   Pokémon and Games. A name is bold while you are on any of its pages,
   and its menu marks the page you are on. The menu is the only way
-  between those pages on desktop: the Planner's My Plans button and the
-  Collection's views switch show only below `lg`, where there is no top
+  between those pages from 768px: the Planner's My Plans button and the
+  Collection's views switch show only on phones, where there is no top
   bar.
 - **Account menu:** Library (`/app/library`, your rules and tags),
   Settings (`/app/settings`), Log in (back up your Plays to an
@@ -40,14 +41,26 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   and leave this device (see [Data Ownership](./data-ownership.md)); then
   Log in opens, and the device has left the app, so Back home shows the
   front page. Leave the app changes nothing.
-- **Bottom bar (phones and tablets, below `lg`):** Home, Plays, Planner,
-  Codex and You on a fixed bar along the bottom edge. Codex opens the same
-  Pokémon and Games menu upward. You opens `/app/you` (the
-  trainer card, Statistics, Collection, Library, Settings, Leave the app and Log in, or
-  Log out once you've signed in) and
-  stays current on You, Settings, Library, Statistics and
-  Collection. The current
-  item takes the soft action tint. Toasts sit above the bar.
+- **Title bar (phones, below 768px):** the red bar names the page and
+  stays at the top: a back arrow on a page reached from another (a Codex
+  entry or game back to its list, a Plan back to My Plans, Statistics,
+  Collection, Library and Settings back to You), the page's name, and the
+  V with the name on Home, which leads out to the front page. Inside a
+  Play the bar is the Play's: back to Plays, its cover and name (which
+  opens the Play's head with its facts and quick edits), a search that
+  opens the Codex on the Play's game, and a gear for Play settings.
+- **Bottom bar (phones, below 768px):** Plays, Planner, Codex and You on a
+  fixed bar along the bottom edge. Plays stays current on Home (`/app`),
+  which is still where the app opens. Codex opens the same Pokémon and
+  Games menu upward. You opens `/app/you` (the trainer card, Statistics,
+  Collection, Library, Settings, offline data, Leave the app and Log in,
+  or Log out once you've signed in), carries the offline mark while games
+  download or the device is offline, and stays current on You, Settings,
+  Library, Statistics and Collection. Inside a Play the bar is the Play's:
+  Overview, Team, the red + (Record the next objective, Add a Pokémon,
+  Mark caught or seen, Add a note), Progress and History; Team and
+  Progress switch their views at the top of the page. The current item
+  takes the soft select tint. Toasts sit above the bar.
 - Mainline's views come from `src/config/modules.ts`; nothing appears as a
   speculative `Coming soon` entry.
 

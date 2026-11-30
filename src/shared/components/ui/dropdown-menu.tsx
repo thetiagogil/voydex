@@ -10,12 +10,31 @@ import {
   menuSheetBackdropClassName,
   menuSheetPopupClassName,
   menuSheetPositionerClassName,
+  menuStepPopupClassName,
+  menuStepPositionerClassName,
 } from "@/shared/components/ui/menu-surface";
+import {
+  MenuCloseProvider,
+  MenuStepHead,
+  useMenuCloseRef,
+  useMenuStepHost,
+} from "@/shared/components/ui/menu-step";
 import { cn } from "@/shared/utils/cn";
 import { CheckIcon } from "lucide-react";
 
-const DropdownMenu = ({ ...props }: MenuPrimitive.Root.Props) => {
-  return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
+/* A menu, with the close its step's back arrow needs on a phone. */
+const DropdownMenu = ({ actionsRef, ...props }: MenuPrimitive.Root.Props) => {
+  const closeRef = useMenuCloseRef(actionsRef);
+
+  return (
+    <MenuCloseProvider closeRef={closeRef}>
+      <MenuPrimitive.Root
+        data-slot="dropdown-menu"
+        actionsRef={closeRef}
+        {...props}
+      />
+    </MenuCloseProvider>
+  );
 };
 
 const DropdownMenuTrigger = ({ ...props }: MenuPrimitive.Trigger.Props) => {
@@ -28,19 +47,28 @@ const DropdownMenuContent = ({
   side = "bottom",
   sideOffset = 4,
   className,
+  children,
+  stepTitle,
   ...props
 }: MenuPrimitive.Popup.Props &
   Pick<
     MenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
-  >) => {
+  > & {
+    /* What the menu is for, at the top of its step inside a phone's sheet. */
+    stepTitle?: React.ReactNode;
+  }) => {
+  const stepHost = useMenuStepHost();
+
   return (
-    <MenuPrimitive.Portal>
-      <MenuPrimitive.Backdrop className={menuSheetBackdropClassName} />
+    <MenuPrimitive.Portal container={stepHost ?? undefined}>
+      {stepHost ? null : (
+        <MenuPrimitive.Backdrop className={menuSheetBackdropClassName} />
+      )}
       <MenuPrimitive.Positioner
         className={cn(
           "isolate z-50 outline-none",
-          menuSheetPositionerClassName,
+          stepHost ? menuStepPositionerClassName : menuSheetPositionerClassName,
         )}
         align={align}
         alignOffset={alignOffset}
@@ -54,11 +82,14 @@ const DropdownMenuContent = ({
             /* A little air between options, as every picker's list has. */
             "flex flex-col gap-0.5",
             "data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 z-50 max-h-(--available-height) w-max max-w-[min(24rem,calc(100vw-2rem))] min-w-[max(var(--anchor-width),14rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto duration-100 outline-none data-closed:overflow-hidden",
-            menuSheetPopupClassName,
+            stepHost ? menuStepPopupClassName : menuSheetPopupClassName,
             className,
           )}
           {...props}
-        />
+        >
+          {stepHost ? <MenuStepHead title={stepTitle} /> : null}
+          {children}
+        </MenuPrimitive.Popup>
       </MenuPrimitive.Positioner>
     </MenuPrimitive.Portal>
   );

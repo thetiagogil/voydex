@@ -11,6 +11,7 @@ import {
 import { ProgressDonut } from "@/shared/components/progress-donut";
 import { Button } from "@/shared/components/ui/button";
 import { useOnline } from "@/shared/hooks/use-online";
+import { cn } from "@/shared/utils/cn";
 
 /*
  * What Voydex keeps for offline, on the bar on every page, only while there
@@ -88,7 +89,8 @@ export const OfflineStatus = () => {
         <Button
           variant="secondary"
           size={busy ? "default" : "icon"}
-          className={barHeight}
+          /* On a tablet the bar keeps its room for the sections: the ring alone. */
+          className={cn(barHeight, busy && "max-lg:px-0")}
           aria-label={
             busy ? `${labels.downloading}, ${percent}%` : labels[state]
           }
@@ -96,7 +98,7 @@ export const OfflineStatus = () => {
         >
           <StatusMark percent={percent} state={state} />
           {busy ? (
-            <span aria-hidden className="tabular-nums">
+            <span aria-hidden className="tabular-nums max-lg:hidden">
               {percent}%
             </span>
           ) : null}
@@ -105,3 +107,41 @@ export const OfflineStatus = () => {
     />
   );
 };
+
+/*
+ * Phones: the same news on the You tab, where its row on the You page opens
+ * the dialog: what it says, read after the tab's name, or null once
+ * everything is on the device.
+ */
+export const useOfflineTabStatus = () => {
+  const online = useOnline();
+  const { percent, state } = useOfflineData(online, false);
+
+  if (state === "ready" || state === "checking") return null;
+
+  return {
+    label:
+      state === "downloading"
+        ? `${labels.downloading}, ${percent}%`
+        : labels[state],
+    percent,
+    state,
+  };
+};
+
+/* The status's small mark on your icon: the ring, or the offline or warning mark. */
+export const OfflineTabMark = ({
+  percent,
+  state,
+}: {
+  percent: number;
+  state: OfflineDataState;
+}) => (
+  <span
+    aria-hidden
+    data-offline-status={state}
+    className="bg-surface absolute -right-2 -bottom-1 grid size-5 place-items-center rounded-full [&_svg]:size-3.5!"
+  >
+    <StatusMark percent={percent} state={state} />
+  </span>
+);

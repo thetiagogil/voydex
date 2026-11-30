@@ -326,6 +326,7 @@ const SelectControlField = ({
         </ComboboxTrigger>
         {name ? <input type="hidden" name={name} value={currentValue} /> : null}
         <ComboboxContent
+          stepTitle={ariaLabel}
           aria-label={ariaLabel}
           className="w-max max-w-[min(24rem,calc(100vw-2rem))]"
         >
@@ -423,7 +424,7 @@ const SelectControlField = ({
           </>
         )}
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent stepTitle={ariaLabel}>
         {(plainGroups.length
           ? plainGroups
           : [{ items: options, value: "" }]

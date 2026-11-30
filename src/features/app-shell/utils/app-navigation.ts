@@ -1,5 +1,5 @@
 import { modules } from "@/config/modules";
-import { appRoutes } from "@/config/routes";
+import { appRoutes, PLAN_PATH, PLAY_PATH } from "@/config/routes";
 
 export type AppNavigationLink = {
   /* Current only on its own page, not under it (Home, whose path holds every view). */
@@ -50,11 +50,92 @@ export const mainlineLinks: readonly MainlineNavigationLink[] = (
 });
 
 /*
- * Phones and tablets (v3 `.tabbar`): Home, Plays and the Planner, then the
- * Codex and You. Statistics and Collection are reached from You.
+ * Phones (below 768px): Plays and the Planner, then the Codex and You.
+ * Home opens under Plays; Statistics and Collection are reached from You.
  */
 export const tabBarLinks: readonly MainlineNavigationLink[] =
-  mainlineLinks.filter((link) => !youSectionHrefs.has(link.href));
+  mainlineLinks.filter(
+    (link) =>
+      link.href !== appRoutes.mainline && !youSectionHrefs.has(link.href),
+  );
+
+/* Whether a bottom bar tab is the one you are in: Plays holds Home too. */
+export const isCurrentTab = (pathname: string, link: MainlineNavigationLink) =>
+  isCurrentBarItem(pathname, link) ||
+  (link.href === appRoutes.mainlinePlays && pathname === appRoutes.mainline);
+
+/* A Play's pages, which wear the Play's own bars on phones. */
+export const isPlayPath = (pathname: string) =>
+  pathname === PLAY_PATH || pathname.startsWith(`${PLAY_PATH}/`);
+
+/* What the phone's title bar says on a page, and where its arrow goes back to. */
+export type PhoneBarPage = {
+  back?: { href: string; label: string };
+  title: string;
+};
+
+const backTo = (href: string, label: string) => ({
+  href,
+  label: `Back to ${label}`,
+});
+
+/*
+ * The phone's title bar for a page outside a Play: the page's name, with a
+ * back arrow on a page you reach from another (an entry from its list, the
+ * pages under You). Null where the bar shows the V and the name (Home).
+ */
+export const getPhoneBarPage = (pathname: string): PhoneBarPage | null => {
+  const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+  const you = backTo(appRoutes.you, "You");
+
+  switch (path) {
+    case appRoutes.mainlinePlays:
+      return { title: "Plays" };
+    case appRoutes.mainlinePlanNew():
+      return { title: "Team Planner" };
+    case PLAN_PATH:
+      return {
+        back: backTo(appRoutes.mainlinePlans, "My Plans"),
+        title: "Team Planner",
+      };
+    case appRoutes.mainlinePlans:
+      return { title: "My Plans" };
+    case appRoutes.codexPokemon:
+      return { title: "Pokémon" };
+    case appRoutes.codexGames:
+      return { title: "Games" };
+    case appRoutes.you:
+      return { title: "You" };
+    case appRoutes.mainlineStats:
+      return { back: you, title: "Statistics" };
+    case appRoutes.mainlineCollection:
+      return { back: you, title: "Collection" };
+    case appRoutes.mainlineLibrary:
+      return { back: you, title: "Library" };
+    case appRoutes.settings:
+      return { back: you, title: "Settings" };
+  }
+
+  const gamePage = path.match(/^\/app\/codex\/games\/([^/]+)(\/.+)?$/);
+
+  if (gamePage?.[1]) {
+    return gamePage[2]
+      ? {
+          back: backTo(appRoutes.codexVersionGroup(gamePage[1]), "the game"),
+          title: "Games",
+        }
+      : { back: backTo(appRoutes.codexGames, "Games"), title: "Games" };
+  }
+
+  if (path.startsWith(`${appRoutes.codexPokemon}/`)) {
+    return {
+      back: backTo(appRoutes.codexPokemon, "Pokémon"),
+      title: "Pokémon",
+    };
+  }
+
+  return null;
+};
 
 export const codexLink: AppNavigationLink = {
   href: modules.codex.defaultHref,
