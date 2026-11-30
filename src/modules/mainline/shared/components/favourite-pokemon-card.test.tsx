@@ -37,6 +37,7 @@ describe("FavouritePokemonCard", () => {
 
     expect(markup).toContain("card-frame");
     expect(markup).not.toContain("plain-card");
+    expect(markup).toContain("card-tilt");
     expect(markup).toContain("3 Plays");
     /* It opens its Plays in place. */
     expect(markup).toMatch(/^<button/);
@@ -51,6 +52,8 @@ describe("FavouritePokemonCard", () => {
     expect(markup).not.toContain("card-frame");
     expect(markup).toContain("0 Plays");
     expect(markup).toContain('href="/app/codex/pokemon/garchomp"');
+    /* Only a card of yours tilts toward the pointer. */
+    expect(markup).not.toContain("card-tilt");
   });
 
   it("leads to the Codex where nothing opens it in place (Home)", () => {

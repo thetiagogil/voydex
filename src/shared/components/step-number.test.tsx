@@ -20,7 +20,7 @@ describe("StepNumber", () => {
     expect(markup).not.toContain("bg-calm");
   });
 
-  it("is drawn only: the list it sits in already says the order", () => {
+  it("is drawn only, so it is never read twice beside the step's words", () => {
     expect(renderToStaticMarkup(<StepNumber number={1} />)).toContain(
       'aria-hidden="true"',
     );

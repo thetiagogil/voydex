@@ -49,6 +49,8 @@ export const FavouritePokemonCard = ({
       onClick={opensInPlace ? onOpen : undefined}
       selected={selected}
       size={size}
+      /* Only a card of yours tilts toward the pointer. */
+      tilt={Boolean(owned)}
       types={favourite.types}
     />
   );

@@ -157,9 +157,10 @@ export const CollectorCardGlint = () => (
  * a count where it has them or its level on a team along the panel's top,
  * a warning and the shiny mark in the panel's top corners, its name
  * centred under the art, then its types centred on one line, so every card
- * in a grid stands as tall as the next. A favourite on no team yet is the same card
- * ("0 Plays"), so one grid never mixes two looks. A Pokémon you only look up
- * is a `PokemonCard`.
+ * in a grid stands as tall as the next. A favourite on no team yet is the same
+ * card in white ("0 Plays", `absent="unowned"`): the same shape, so a grid
+ * stays even, without the colour that says it is yours. A Pokémon you only
+ * look up is a `PokemonCard`.
  */
 export const PokemonCollectorCard = ({
   absent,
