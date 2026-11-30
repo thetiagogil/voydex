@@ -76,7 +76,7 @@ export const PlannerSlotMoves = ({
       <div className="grid place-items-center py-4">
         <Spinner
           aria-label="Loading its held items and moves"
-          className="text-action"
+          className="text-progress"
         />
       </div>
     );

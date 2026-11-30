@@ -37,7 +37,6 @@ import { useLocalDb, useLocalRead } from "@/platform/local-db/local-db-context";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { DetailSectionCard } from "@/shared/components/detail-section-card";
 import { NeedsInternet } from "@/shared/components/needs-internet";
-import { PendingData } from "@/shared/components/pending-data";
 import { SettingsRow } from "@/shared/components/settings-row";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
@@ -261,16 +260,11 @@ export const SettingsDataSection = ({ signedIn }: { signedIn: boolean }) => {
       </SettingsRow>
       <SettingsKeepDataRow />
       <SettingsOfflineDataRow />
-      <SettingsRow
-        title="Delete your account"
-        description="Removes your account and everything in it. This can't be undone."
-      >
-        {/* TODO(v3-data): a reviewed, server-owned account deletion operation (auth user and every owned row, backups included). */}
-        <PendingData
-          variant="inline"
-          className={`${SETTINGS_ACTION_CLASS_NAME} h-11 justify-center rounded-lg`}
-        />
-      </SettingsRow>
+      {/*
+       * Delete your account gets its row when a reviewed, server-owned
+       * deletion exists (the auth user and every owned row, backups
+       * included). Until then nothing here promises it.
+       */}
       <SettingsImportDialog
         backup={opened}
         onClose={() => setOpened(null)}

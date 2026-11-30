@@ -469,7 +469,7 @@ for (const file of files) {
  * section, 16px for a card in a list or grid (\`size="sm"\`). A screen may
  * only take it away (\`p-0\`, \`px-0\`) when the content pads itself. An
  * \`AppIcon\` takes one of its four named sizes, never a number or a size
- * class between them.
+ * class between them. A \`Spinner\` never takes the action red.
  */
 const cardHosts = new Set(["Card", "DetailSectionCard", "OfferCard"]);
 const cardPadding =
@@ -517,6 +517,17 @@ for (const file of files) {
         retiredIconClass.test(value)
       ) {
         report(node, "a retired icon size (use AppIcon size sm, md, lg or xl)");
+      }
+
+      if (
+        tag === "Spinner" &&
+        name === "className" &&
+        /(?<![-\w])text-action/.test(value)
+      ) {
+        report(
+          node,
+          "a red loading spinner (on its own it is the progress blue, text-progress; red is the bar and actions)",
+        );
       }
     }
 

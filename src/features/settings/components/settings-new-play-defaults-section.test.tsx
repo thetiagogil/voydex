@@ -63,7 +63,7 @@ describe("SettingsNewPlayDefaultsSection", () => {
 });
 
 describe("SettingsLookSection", () => {
-  it("offers Motion and Search and filters and leaves Mode and Colour theme pending", () => {
+  it("offers Motion and Search and filters, and no row for what Voydex can't do yet", () => {
     const html = renderToStaticMarkup(
       <SettingsLookSection
         lookAndFeel={{ motion: "full", searchFilters: "folded" }}
@@ -74,6 +74,8 @@ describe("SettingsLookSection", () => {
     expect(html).toContain("None");
     expect(html).toContain("Folded");
     expect(html).toContain("Always open");
-    expect(html.match(/Not in Voydex yet/g)).toHaveLength(2);
+    expect(html).not.toContain("Not in Voydex yet");
+    expect(html).not.toContain("Colour theme");
+    expect(html).not.toContain(">Mode<");
   });
 });

@@ -33,6 +33,9 @@ test.describe("Team", () => {
     await page.getByRole("button", { name: "Add Pokémon" }).first().click();
 
     const picker = page.getByRole("dialog", { name: "Which Pokémon?" });
+    /* The list says which Pokédex it is, and promises nothing it lacks. */
+    await expect(picker.getByText(/^The whole .+ Pokédex$/)).toBeVisible();
+    await expect(picker.getByText("Not in Voydex yet")).toHaveCount(0);
     await picker
       .getByRole("searchbox", { name: "Search Pokémon" })
       .fill("pika");

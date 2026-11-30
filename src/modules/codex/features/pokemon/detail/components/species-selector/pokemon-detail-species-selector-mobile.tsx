@@ -93,7 +93,7 @@ export const PokemonDetailSpeciesSelectorMobile = ({
       <div aria-busy={loadState === "loading" || loadingMore}>
         {loadState === "loading" ? (
           <div className="flex min-h-28 items-center justify-center">
-            <Spinner aria-label="Loading Pokémon" className="text-action" />
+            <Spinner aria-label="Loading Pokémon" className="text-progress" />
           </div>
         ) : pokemonItems.length ? (
           <div className="grid gap-1">
@@ -136,7 +136,7 @@ export const PokemonDetailSpeciesSelectorMobile = ({
           <div className="flex justify-center py-3">
             <Spinner
               aria-label="Loading more Pokémon"
-              className="text-action"
+              className="text-progress"
             />
           </div>
         ) : null}
