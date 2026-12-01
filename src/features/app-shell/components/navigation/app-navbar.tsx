@@ -1,7 +1,9 @@
+import { cn } from "@/shared/utils/cn";
 import { BrandLink } from "@/features/app-shell/components/navigation/brand-link";
 
 type AppNavbarProps = {
   center?: React.ReactNode;
+  className?: string;
   end?: React.ReactNode;
   /* The app's bar: the V tile leaves the app for the front page. */
   leavesApp?: boolean;
@@ -19,10 +21,13 @@ type AppNavbarProps = {
  */
 export const AppNavbar = ({
   center,
+  className,
   end,
   leavesApp = false,
 }: AppNavbarProps) => (
-  <header className="text-ink relative isolate z-40 w-full shrink-0">
+  <header
+    className={cn("text-ink relative isolate z-40 w-full shrink-0", className)}
+  >
     {/*
      * The strip the bar sits on: it covers the top of the band's mark and
      * steps down round the logo. The bar draws it, so a page without a band
@@ -30,11 +35,13 @@ export const AppNavbar = ({
      */}
     <span aria-hidden className="page-band-strip bg-band-deep -z-1" />
     <div className="page-column flex h-(--bar-h) items-center">
-      <div className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 [--bar-brand:var(--surface)] [--bar-current-ink:var(--action-ink)] [--bar-hover:rgb(255_255_255/0.18)] [--bar-ink-2:#fff] [--bar-ink:#fff] [--focus:var(--surface)]">
+      <div className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 [--bar-brand:var(--surface)] [--bar-current-ink:var(--action-ink)] [--bar-hover:rgb(255_255_255/0.18)] [--bar-ink-2:#fff] [--bar-ink:#fff] [--focus:var(--surface)] md:max-lg:grid-cols-[auto_minmax(0,1fr)_auto]">
         <div className="flex min-w-0 items-center">
           <BrandLink leavesApp={leavesApp} />
         </div>
-        <div className="flex min-w-0 items-center justify-center">{center}</div>
+        <div className="flex min-w-0 items-center justify-center md:max-lg:justify-start">
+          {center}
+        </div>
         <div className="flex min-w-0 items-center justify-end gap-1.5">
           {end}
         </div>

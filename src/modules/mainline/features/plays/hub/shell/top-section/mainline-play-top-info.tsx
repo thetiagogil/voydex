@@ -58,7 +58,8 @@ export const MainlinePlayTopInfo = ({
   return (
     <div className="min-w-0 flex-1">
       <p className="text-ink-2 copy-label">{getEyebrow(data)}</p>
-      <h1 id={titleId} className="title-hero mt-1 mb-2.5">
+      {/* On phones the Play's name is the title bar's heading. */}
+      <h1 id={titleId} className="title-hero mt-1 mb-2.5 max-md:hidden">
         {getPlayTitle(data)}
       </h1>
       <dl className="text-ink-tint copy-meta flex flex-wrap items-center gap-x-4 gap-y-2">

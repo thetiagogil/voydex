@@ -22,10 +22,16 @@
   }
 
   /*
-   * Below lg the signed-in tab bar is fixed to the bottom, so focus and
+   * Below 768px the tab bar is fixed to the bottom, so focus and
    * anchors stop above it instead of landing underneath.
    */
-  @media (width < 64rem) {
+  @media (width < 48rem) {
+    html:has([data-phone-title-bar]) {
+      scroll-padding-top: calc(
+        var(--bar-h) + env(safe-area-inset-top) + 0.75rem
+      );
+    }
+
     html:has([data-tab-bar]) {
       scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
     }

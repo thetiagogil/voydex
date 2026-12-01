@@ -57,7 +57,8 @@ export const MainlinePlayTopSection = ({
           </div>
         ) : null}
       </div>
-      <div className="no-scrollbar relative z-1 -mx-1.5 mt-3.5 overflow-x-auto p-1.5 sm:mt-4">
+      {/* On phones the Play's sections are its bottom bar. */}
+      <div className="no-scrollbar relative z-1 -mx-1.5 mt-3.5 overflow-x-auto p-1.5 max-md:hidden sm:mt-4">
         {navigation}
       </div>
     </section>

@@ -19,6 +19,17 @@ export const menuSheetPositionerClassName =
 export const menuSheetPopupClassName =
   "max-md:w-full max-md:min-w-0 max-md:max-w-none max-md:max-h-[75dvh] max-md:rounded-t-3xl max-md:rounded-b-none max-md:p-2.5 max-md:pb-[max(env(safe-area-inset-bottom),1rem)] max-md:origin-bottom max-md:data-open:zoom-in-100 max-md:data-open:slide-in-from-bottom-10 max-md:data-closed:zoom-out-100 max-md:data-closed:slide-out-to-bottom-10";
 
+/*
+ * A picker opened inside a sheet on a phone (`menu-step.tsx`): it fills the
+ * sheet as its next step, on the sheet's own white, with no scrim of its
+ * own. The positioner's placement is overridden as for the phone sheet.
+ */
+export const menuStepPositionerClassName =
+  "absolute! inset-0! transform-none! pointer-events-auto flex flex-col bg-surface px-2.5 pt-2.5";
+
+export const menuStepPopupClassName =
+  "min-h-0 flex-1 h-auto! max-h-none! w-full! max-w-none! min-w-0! rounded-none! shadow-none! px-0 pt-0 pb-[max(env(safe-area-inset-bottom),1rem)] data-open:zoom-in-100! data-open:slide-in-from-right-6 data-closed:zoom-out-100! data-closed:slide-out-to-right-6";
+
 /* The scrim behind a picker's phone sheet; hidden from 768px. */
 export const menuSheetBackdropClassName =
   "bg-scrim fixed inset-0 z-50 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 md:hidden";

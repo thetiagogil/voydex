@@ -401,7 +401,7 @@ size and a weight together or draws an inset tile by hand.
 
 Ten rules keep the look clean (2026-11-19): four corner sizes, four reading
 sizes (12, 13, 15, 17), eight gap steps, two card paddings, four icon sizes,
-two control heights (48 and 36px, the same on phones), three label heights
+two control heights (48 and 36px, and 44px on phones: see Phones), three label heights
 (24, 28, 36px), three surfaces (the ground, a white
 card on it, a pale inset tile inside a card), one colour per job (red acts,
 blue says where you are and how far), and one look per meaning (a status is
@@ -457,7 +457,7 @@ Restyled primitives under `src/shared/components/ui` keep their names:
 one red on a soft shadow; every other button is white with a thin outline: `secondary` the quiet action, `destructive` the same button for an action that
 removes something, its words in wine (`text-danger-deep`), `quiet` that button stepped back for a small tool beside a section's title or at a list's foot (Mark all, Collapse, See details, Archived: the outline alone with softer words and no white fill, so it never draws the eye from what the section holds), `inverse` an action on the red top bar (Log in: white, with the action's ink); `ghost` is bare words or a bare
 icon inside something that has its own outline (a field, a calendar, a
-menu's row, a breadcrumb's picker, the more-actions dots in a card's corner) and shows `aria-pressed`. One height: a button is 36px
+menu's row, a breadcrumb's picker, the more-actions dots in a card's corner) and shows `aria-pressed`. One height: a button is 36px (44px on phones)
 wherever it sits (a page's head, a card, a row, a sheet, a dialog), as tabs,
 pills and chips are on every screen, so everything in a row is level and no
 button outweighs what it sits beside; the page's main action is told by its
@@ -466,7 +466,7 @@ are 13px. `lg` (48px) is only for a button that sits with fields: a
 sign-in screen's button, the trainer step's Continue, the Filters button beside a search field, a
 button in a field's row (the Plan share dialog's Copy link and Import). The
 front page's Start button is `lg` too, the one call to action of a page
-with nothing else to press. `icon` (36px) and `icon-xs` (28px) are round. A switched-off button
+with nothing else to press. `icon` (36px, 44px on phones) and `icon-xs` (28px, whose tap reaches 44px on phones) are round. A switched-off button
 is paler, `disabled` or `aria-disabled` alike. A quiet button and a field share one surface: white with a thin outline,
 the same on the wall and inside a card. Words that go
 somewhere are a `TextLink`, never a button), `Card` (`default`, `inset`,
@@ -805,6 +805,59 @@ Dates read month first. One name for each thing:
 Play, Plan, Missing (the Pokédex's third state), Log in and Log out, Start a
 Play. Where a page reads data for you, say it in one specific sentence.
 
+## Phones
+
+The phone is for while you play: record a gym, add a catch, tick the
+Pokédex, look something up. Below 768px the app wears its own frame; from
+768px (tablets and computers) it is the computer version with the top bar.
+It is one app underneath: the same addresses, saved data and components,
+with a phone version of the frame and, step by step, of each page's
+layout. The look is the same Center look.
+
+- **The red bar is the page's title** (`PhoneTitleBar`,
+  `src/shared/components/phone-title-bar.tsx`). It stays at the top while
+  the page scrolls: a back arrow where the page is reached from another (an
+  entry from its list, the pages under You), the page's name in Baloo 2,
+  and the page's few tools at the end. Home shows the V and the name. A page
+  head that says the same as the bar (`PageHeader`) keeps its heading for
+  screen readers only, so the name is never said twice. Its controls are
+  44px round taps with a white icon (`PhoneBarLink`).
+- **Inside a Play the bar is the Play's** (`hub/shell/phone`): back to
+  Plays, the cover and the Play's name, which is the page's heading and
+  opens the Play's head folded under it (its facts and quick edits), a
+  search that opens the Codex on the Play's game, and a gear for the Play's
+  settings. The head's tabs and the docked bar don't show on phones.
+- **Two bottom bars, never both** (`BottomTabBar`,
+  `src/shared/components/bottom-tab-bar.tsx`). Outside a Play: Plays (Home
+  opens under it), Planner, Codex (a menu of its pages) and You, which
+  carries the offline mark while there is something to say (its row on the
+  You page opens the dialog). Inside a Play: Overview, Team, the red +,
+  Progress and History. Team and Progress switch their three views at the
+  top of their page (`SegmentedControl` `tabs`).
+- **The + is a plain red circle with a plus**, the page's main action, so
+  the one thing on the bar that lifts. It opens the four things you do
+  while playing as one sheet: Record the next objective, Add a Pokémon,
+  Mark caught or seen, Add a note.
+- **44px to tap.** Buttons, tabs, pills, chips, segment options and small
+  selects are 44px tall on phones (36px from 768px); `icon-xs`, switches,
+  ticks and radios keep their drawing and reach 44px with an `::after`
+  layer. Words that go somewhere (a `TextLink` in a line of text) keep
+  their line's height, and a row of small marks (the stamp card, a folded
+  chapter's stops, the activity squares: `data-small-marks`) may be
+  smaller, each still opening on a tap. The size lives in each shared
+  component (`max-md:` variants), never on a screen.
+- **One sheet at a time.** A picker inside a sheet or a dialog (a select,
+  a menu, a searchable list) doesn't open a second sheet over it: it opens
+  inside it as the sheet's next step, with a back arrow and what is being
+  picked (`menu-step.tsx`, the step layer every `OverlayFrame` holds). A
+  sheet never opens another sheet. A picker on the page itself still opens
+  as a sheet from the bottom.
+- **The first screen shows the page's main action**, and main actions sit
+  at the bottom where the thumb is. Each page's own step brings it there.
+- Cut on phones only: drag and drop, hover highlights, the Plays grid, the
+  Pokédex grid or list switch, the "Search and filters" setting and Leave
+  the app once installed. Everything else stays, folded or simpler.
+
 ## Accessibility
 
 - Buttons and links need visible labels or accessible names, and a name
@@ -814,8 +867,9 @@ Play. Where a page reads data for you, say it in one specific sentence.
   axe rule, label-in-name and contrast included.
 - Never rely on colour alone: stamps, medallions and Pokédex marks carry
   labels.
-- Check phone layouts for overflow and overlapping controls; tap targets stay
-  at least 36px.
+- Check phone layouts for overflow and overlapping controls. On a phone
+  every control is a 44px tap (see Phones); the every-page browser test
+  fails on one that isn't.
 
 ## Migration Status
 
@@ -848,8 +902,9 @@ The Center design reached the whole app on desktop by 2026-11-29: the bar,
 band and wall, sections and cards, controls, the two Pokémon cards, the
 screens the Design Lab never drew (a Play's Plan targets, Story,
 Collectibles, Statistics, the front page), tips as tags and small cards,
-and Team analysis' verdicts as steps. Still to come: phones, which get
-their own rethink (36px controls are small for a thumb), loading and
+and Team analysis' verdicts as steps. Phones have their own frame since
+2026-11-30 (see Phones); each screen's phone layout follows in its own
+step. Still to come: loading and
 motion (a wait drawn as something of Voydex's own instead of a spinner,
 the Motion setting reaching every animation), the app icon and region art,
 and a last keyboard pass (a focused toast's ring among it). Dark mode waits until after launch.

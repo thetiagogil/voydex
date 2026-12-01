@@ -2,12 +2,14 @@ import { expect, test, type Page } from "../support/test";
 
 import { newDevice } from "../support/accounts";
 import { findAccessibilityProblems } from "../support/accessibility";
+import { findSmallTaps } from "../support/taps";
 import { forTheAnswer } from "../support/actions";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /*
  * Every page a trainer can reach, at desktop and phone size: each one has a
- * single main heading, throws no error and has no axe finding. The other
+ * single main heading, throws no error and has no axe finding, and on a
+ * phone every control is a 44px tap. The other
  * browser tests check what a page does; this one makes sure no page is
  * left out of the accessibility checks, the quiet ones (Privacy, Reset
  * password, an empty Collection) included. A page's findings are listed
@@ -35,6 +37,12 @@ const checkPages = async (page: Page, paths: readonly string[]) => {
         .soft(await findAccessibilityProblems(page), `${path} on axe`)
         .toEqual([]);
       expect.soft(errors.splice(0), `${path} throws nothing`).toEqual([]);
+
+      if ((page.viewportSize()?.width ?? 0) < 768) {
+        expect
+          .soft(await findSmallTaps(page), `${path} taps on a phone`)
+          .toEqual([]);
+      }
     });
   }
 };

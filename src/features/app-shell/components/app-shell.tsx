@@ -1,5 +1,9 @@
 import { AppBarSections } from "@/features/app-shell/components/navigation/app-bar-sections";
 import { AppNavbar } from "@/features/app-shell/components/navigation/app-navbar";
+import {
+  AppPhoneBar,
+  AppPhoneTitleProvider,
+} from "@/features/app-shell/components/navigation/app-phone-bar";
 import { AppTabBar } from "@/features/app-shell/components/navigation/app-tab-bar";
 import { LogOutDialog } from "@/features/app-shell/components/log-out-dialog";
 import { MotionPreferenceMark } from "@/features/app-shell/components/motion-preference-mark";
@@ -37,8 +41,9 @@ type AppShellProps = {
  * The two bars. The app's: the V tile and the name (out to the front page,
  * as Leave the app goes),
  * Mainline's views and the Codex in the middle (Team Planner, Collection and
- * the Codex each open a menu of their pages), and your icon on the right;
- * on phones and tablets the views, the Codex and You move to a bottom bar.
+ * the Codex each open a menu of their pages), and your icon on the right,
+ * from 768px. On phones the red bar is the page's title (or a Play's) and
+ * the views, the Codex and You move to a bottom bar.
  * The site's: the V tile with the name, How it works and Install (parts of
  * the front page), and Log in (Open the app on a browser that is already
  * logged in); on phones only the V tile and that button. Both
@@ -55,24 +60,26 @@ export const AppShell = ({
       className={cn(
         "relative isolate flex min-h-svh w-full flex-col overflow-x-clip",
         isApp
-          ? "pb-[calc(4.75rem+env(safe-area-inset-bottom))] [--toast-bottom:5.75rem] lg:pb-0 lg:[--toast-bottom:1.5rem]"
+          ? "pb-[calc(4.75rem+env(safe-area-inset-bottom))] [--toast-bottom:5.75rem] md:pb-0 md:[--toast-bottom:1.5rem]"
           : "[--toast-bottom:1.5rem]",
       )}
     >
       {isApp ? <MotionPreferenceMark /> : null}
       {isApp ? <LogOutDialog /> : null}
+      {isApp ? <AppPhoneBar /> : null}
       {isApp ? (
         <AppNavbar
+          className="max-md:hidden"
           leavesApp
           center={
             /* Every place you go together: the sections, then the Codex. */
-            <AppBarSections className="hidden lg:flex" />
+            <AppBarSections className="hidden md:flex" />
           }
           end={
             <div className="flex items-center gap-2">
-              {/* What's kept for offline, on every page and every width. */}
+              {/* What's kept for offline, from 768px (phones show it on You). */}
               <OfflineStatus />
-              <div className="hidden items-center lg:flex">
+              <div className="hidden items-center md:flex">
                 <UserMenu />
               </div>
             </div>
@@ -93,7 +100,9 @@ export const AppShell = ({
       <main className="page-column relative z-10 flex min-w-0 flex-1 flex-col pt-(--page-top) pb-12 lg:pb-18">
         <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
           {isApp ? (
-            <AccountFoldsProvider>{children}</AccountFoldsProvider>
+            <AppPhoneTitleProvider>
+              <AccountFoldsProvider>{children}</AccountFoldsProvider>
+            </AppPhoneTitleProvider>
           ) : (
             children
           )}

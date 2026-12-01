@@ -153,7 +153,7 @@ export const TeamAnalysisMoveCoverageSection = ({
               trigger={
                 <button
                   type="button"
-                  className="focus-ring cursor-help rounded-full"
+                  className="focus-ring relative cursor-help rounded-full max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1 max-md:after:content-['']"
                 />
               }
               content={<CoverageTip row={row} />}

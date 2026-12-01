@@ -1,6 +1,14 @@
 "use client";
 
+import { useState } from "react";
+
 import { Link } from "@/shared/components/link";
+import { useOfflineData } from "@/platform/offline/use-offline-data";
+import {
+  OfflineDataDialog,
+  offlineDataSummaries,
+} from "@/shared/components/offline-data-dialog";
+import { useOnline } from "@/shared/hooks/use-online";
 
 import type { TrainerIcon } from "@/features/settings/types";
 import { PageBand } from "@/shared/components/page-band";
@@ -53,16 +61,17 @@ type YouRowProps = {
   title: string;
 };
 
-/* A page about you: its icon, its name, one line, and an arrow onward. */
-const YouRow = ({ description, href, icon, onFollow, title }: YouRowProps) => (
-  <Link
-    href={href}
-    onClick={onFollow}
-    className={cn(
-      rowInteractionVariants({ interaction: "action" }),
-      "grid min-h-16 grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-4 rounded-sm px-2.5 py-3",
-    )}
-  >
+const youRowClassName = cn(
+  rowInteractionVariants({ interaction: "action" }),
+  "grid min-h-16 w-full grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-4 rounded-sm px-2.5 py-3 text-left",
+);
+
+const YouRowContent = ({
+  description,
+  icon,
+  title,
+}: Pick<YouRowProps, "description" | "icon" | "title">) => (
+  <>
     <IconDisc size="lg">
       <AppIcon icon={icon} size="lg" />
     </IconDisc>
@@ -71,8 +80,46 @@ const YouRow = ({ description, href, icon, onFollow, title }: YouRowProps) => (
       <span className="copy-meta text-ink-2">{description}</span>
     </span>
     <AppIcon icon={appIcons.actions.next} size="sm" className="text-ink-3" />
+  </>
+);
+
+/* A page about you: its icon, its name, one line, and an arrow onward. */
+const YouRow = ({ description, href, icon, onFollow, title }: YouRowProps) => (
+  <Link href={href} onClick={onFollow} className={youRowClassName}>
+    <YouRowContent description={description} icon={icon} title={title} />
   </Link>
 );
+
+/*
+ * Phones: what Voydex keeps for offline, as a row that opens the same
+ * dialog as the bar's status and Settings. The You tab carries its mark.
+ */
+const YouOfflineDataRow = () => {
+  const online = useOnline();
+  const [open, setOpen] = useState(false);
+  const data = useOfflineData(online, open);
+
+  return (
+    <OfflineDataDialog
+      counts={data.counts}
+      onDownloadNow={data.downloadNow}
+      onOpenChange={setOpen}
+      open={open}
+      state={data.state}
+      usageBytes={data.usageBytes}
+      waitingForWifi={data.waitingForWifi}
+      trigger={
+        <button type="button" className={cn(youRowClassName, "md:hidden")}>
+          <YouRowContent
+            description={offlineDataSummaries[data.state]}
+            icon={appIcons.actions.download}
+            title="Offline data"
+          />
+        </button>
+      }
+    />
+  );
+};
 
 /*
  * You, the fifth tab on phones: your trainer card on the band, then the
@@ -129,6 +176,7 @@ export const YouPage = ({
             title="Library"
             description="Your rules and tags"
           />
+          <YouOfflineDataRow />
           <YouRow
             href={appRoutes.settings}
             icon={appIcons.actions.settings}

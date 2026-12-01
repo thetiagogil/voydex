@@ -18,11 +18,14 @@ export const BrandLink = ({ leavesApp = false }: { leavesApp?: boolean }) => (
     onClick={leavesApp ? leaveApp : undefined}
     className="inline-flex h-11 min-w-11 shrink-0 items-center rounded-sm"
   >
-    {/* The name stays on phones: there the strip holds nothing else. */}
+    {/*
+     * The name stays on phones: there the strip holds nothing else. On a
+     * tablet the app's bar gives its room to the sections.
+     */}
     <Logo
       showText
       markClassName="size-9 bg-(--bar-brand) text-action"
-      textClassName="text-white"
+      textClassName={leavesApp ? "text-white md:max-lg:sr-only" : "text-white"}
     />
   </Link>
 );

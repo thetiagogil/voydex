@@ -10,6 +10,7 @@ import {
   type CodexViewLink,
 } from "@/features/app-shell/utils/app-navigation";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { BottomTabIcon } from "@/shared/components/bottom-tab-bar";
 import { MenuOptionContent } from "@/shared/components/menu-option-content";
 import {
   DropdownMenu,
@@ -32,7 +33,7 @@ const CodexViewIcon = ({ slug }: { slug: CodexViewLink["slug"] }) => (
 );
 
 /*
- * Phones and tablets: the Codex tab opens the same pages upward, as a menu
+ * Phones: the Codex tab opens the same pages upward, as a menu
  * of the bar rather than a page of its own.
  */
 export const CodexTabMenu = ({
@@ -54,9 +55,9 @@ export const CodexTabMenu = ({
           />
         }
       >
-        <span className="grid h-8 w-12 place-items-center">
-          <AppIcon icon={appIcons.modules.codex} size="lg" />
-        </span>
+        <BottomTabIcon>
+          <AppIcon icon={appIcons.modules.codex} size="xl" />
+        </BottomTabIcon>
         {codexLink.label}
       </DropdownMenuTrigger>
       <DropdownMenuContent

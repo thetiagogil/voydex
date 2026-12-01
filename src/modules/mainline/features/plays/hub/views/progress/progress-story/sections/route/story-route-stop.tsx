@@ -199,7 +199,7 @@ export const StoryRoutePlace = ({
     aria-haspopup={opensSheet ? "dialog" : undefined}
     aria-current={selected ? "true" : undefined}
     onClick={onSelect}
-    className="focus-ring group flex min-h-10 w-full items-center gap-3 rounded-lg pr-2 pl-1.5 text-left"
+    className="focus-ring group flex min-h-10 w-full items-center gap-3 rounded-lg pr-2 pl-1.5 text-left max-md:min-h-11"
   >
     <span data-route-node className="grid w-14 shrink-0 place-items-center">
       <span
