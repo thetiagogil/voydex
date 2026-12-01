@@ -10,7 +10,10 @@ import {
   type CodexViewLink,
 } from "@/features/app-shell/utils/app-navigation";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { BottomTabIcon } from "@/shared/components/bottom-tab-bar";
+import {
+  BottomTabIcon,
+  BottomTabLabel,
+} from "@/shared/components/bottom-tab-bar";
 import { MenuOptionContent } from "@/shared/components/menu-option-content";
 import {
   DropdownMenu,
@@ -58,7 +61,7 @@ export const CodexTabMenu = ({
         <BottomTabIcon>
           <AppIcon icon={appIcons.modules.codex} size="xl" />
         </BottomTabIcon>
-        {codexLink.label}
+        <BottomTabLabel>{codexLink.label}</BottomTabLabel>
       </DropdownMenuTrigger>
       <DropdownMenuContent
         side="top"

@@ -6,6 +6,7 @@ import type {
 } from "../types";
 import {
   filterPokedexEntries,
+  findPokedexMatches,
   groupPokedexEntriesByNumberRange,
   getBrowseOnlyPokedexScopes,
   getNextPokedexStateForMode,
@@ -330,5 +331,52 @@ describe("Pokédex progress action model", () => {
       percentage: 33,
       totalCount: 3,
     });
+  });
+});
+
+describe("findPokedexMatches", () => {
+  const regional = buildScope({
+    entries: [
+      buildEntry({ speciesId: 25, state: "missing" }),
+      buildEntry({ speciesId: 26, state: "seen" }),
+    ],
+    id: 1,
+    isCompletionRelevant: true,
+  });
+  const local = buildScope({
+    entries: [
+      { ...buildEntry({ speciesId: 25, state: "missing" }), pokedexNumber: 4 },
+      buildEntry({ speciesId: 250, state: "missing" }),
+    ],
+    id: 2,
+    isCompletionRelevant: false,
+  });
+
+  it("finds nothing until something is typed", () => {
+    expect(
+      findPokedexMatches({ limit: 10, query: "  ", scopes: [regional] }),
+    ).toEqual([]);
+  });
+
+  it("lists each species once, from the Pokédex that counts first", () => {
+    const matches = findPokedexMatches({
+      limit: 10,
+      query: "Pokémon 25",
+      scopes: [local, regional],
+    });
+
+    expect(matches.map((entry) => entry.speciesId)).toEqual([25, 250]);
+    expect(matches[0].pokedexNumber).toBe(25);
+  });
+
+  it("matches a number exactly and stops at the limit", () => {
+    expect(
+      findPokedexMatches({ limit: 10, query: "26", scopes: [regional] }).map(
+        (entry) => entry.speciesId,
+      ),
+    ).toEqual([26]);
+    expect(
+      findPokedexMatches({ limit: 1, query: "pokémon", scopes: [regional] }),
+    ).toHaveLength(1);
   });
 });

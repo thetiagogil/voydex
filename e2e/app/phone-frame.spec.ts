@@ -92,7 +92,7 @@ test.describe("The phone's frame", () => {
 
       await page.getByRole("button", { name: "Add to this Play" }).click();
       await expect(page.getByRole("menuitem")).toHaveText([
-        /Record the next objective/,
+        /^Record /,
         /Add a Pokémon/,
         /Mark caught or seen/,
         /Add a note/,

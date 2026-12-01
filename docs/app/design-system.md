@@ -833,18 +833,26 @@ layout. The look is the same Center look.
   carries the offline mark while there is something to say (its row on the
   You page opens the dialog). Inside a Play: Overview, Team, the red +,
   Progress and History. Team and Progress switch their three views at the
-  top of their page (`SegmentedControl` `tabs`).
+  top of their page (`SegmentedControl` `tabs`). The bar is 56px over the
+  home strip and stays light: 24px icons only, each a 64 by 48px tap that
+  keeps its name for a screen reader (`BottomTabLabel`), the current one in
+  a soft pill.
 - **The + is a plain red circle with a plus**, the page's main action, so
   the one thing on the bar that lifts. It opens the four things you do
-  while playing as one sheet: Record the next objective, Add a Pokémon,
-  Mark caught or seen, Add a note.
+  while playing as one sheet, and each works where you are: Record records
+  the next objective at once with Undo (`useRecordNextObjective`, the same
+  as Overview's button), Add a Pokémon opens its sheet over the page
+  (`useAddPokemonOpening`), Mark caught or seen searches the Play's
+  Pokédex and marks its cards (`PokedexMarkSheet`), Add a note opens its
+  dialog. A sheet opens once the menu has closed.
 - **44px to tap.** Buttons, tabs, pills, chips, segment options and small
   selects are 44px tall on phones (36px from 768px); `icon-xs`, switches,
   ticks and radios keep their drawing and reach 44px with an `::after`
   layer. Words that go somewhere (a `TextLink` in a line of text) keep
-  their line's height, and a row of small marks (the stamp card, a folded
-  chapter's stops, the activity squares: `data-small-marks`) may be
-  smaller, each still opening on a tap. The size lives in each shared
+  their line's height, and a row of small marks (a folded chapter's stops,
+  the activity squares, a stamp card that keeps its count on one line:
+  `data-small-marks`) may be smaller, each still opening on a tap.
+  Overview's stamp card on a phone is six across, each a whole tap. The size lives in each shared
   component (`max-md:` variants), never on a screen.
 - **One sheet at a time.** A picker inside a sheet or a dialog (a select,
   a menu, a searchable list) doesn't open a second sheet over it: it opens

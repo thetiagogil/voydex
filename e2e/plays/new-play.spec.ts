@@ -17,8 +17,9 @@ test.describe("New Play", () => {
       page.getByRole("region", { name: "Charmander is your partner" }),
     ).toBeVisible();
     await expect(
+      /* Its card, or on a phone the small Pokémon in the team's row. */
       page.getByRole("region", { name: "Your team" }).getByRole("link", {
-        name: "Charmander Fire",
+        name: /^Charmander( Fire| Lv\. \d+)?$/,
       }),
     ).toBeVisible();
     await expectAccessible(page);

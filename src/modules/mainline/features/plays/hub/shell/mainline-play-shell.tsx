@@ -1,3 +1,4 @@
+import { PlayRecordingProvider } from "@/modules/mainline/features/plays/hub/client/play-recording";
 import { MainlinePlayArchivedBanner } from "@/modules/mainline/features/plays/hub/shell/mainline-play-archived-banner";
 import { MainlinePlayDockedBar } from "@/modules/mainline/features/plays/hub/shell/mainline-play-docked-bar";
 import { MainlinePlayNavigation } from "@/modules/mainline/features/plays/hub/shell/mainline-play-navigation";
@@ -28,7 +29,8 @@ type MainlinePlayShellProps = {
  * A Play: its head, its sections and the docked bar. It wears the app's one
  * palette; the cover carries the game. On phones the Play has its own bars
  * instead: the red title bar with its name (which opens the folded head)
- * and the bottom bar with the + (`phone/`).
+ * and the bottom bar with the + (`phone/`). Record is held here, so the +
+ * and Overview's button record the same way.
  */
 export const MainlinePlayShell = ({
   children,
@@ -52,55 +54,62 @@ export const MainlinePlayShell = ({
 
   return (
     <PlayPhoneHeadProvider>
-      <div className="flex w-full min-w-0 flex-col gap-4 sm:gap-8">
-        <PlayOpenedMarker playId={playId} />
-        <PlayPhoneBar
-          coverImageUrl={data.coverImageUrl}
-          gameName={gameName}
-          gameSlug={data.play.game_slug}
-          playId={playId}
-          title={title}
-          versionGroupSlug={data.play.version_group_slug}
-        />
-        <MainlinePlayDockedBar
-          coverImageUrl={data.coverImageUrl}
-          gameName={gameName}
-          navigation={
-            <MainlinePlayNavigation
+      <PlayRecordingProvider playId={playId}>
+        <div className="flex w-full min-w-0 flex-col gap-4 sm:gap-8">
+          <PlayOpenedMarker playId={playId} />
+          <PlayPhoneBar
+            coverImageUrl={data.coverImageUrl}
+            gameName={gameName}
+            gameSlug={data.play.game_slug}
+            playId={playId}
+            title={title}
+            versionGroupSlug={data.play.version_group_slug}
+          />
+          {/* Folded on phones, the head (and its docking) takes no room. */}
+          <PlayPhoneHead>
+            <MainlinePlayDockedBar
+              coverImageUrl={data.coverImageUrl}
+              gameName={gameName}
+              navigation={
+                <MainlinePlayNavigation
+                  collectiblesAvailable={collectiblesTracked}
+                  label="Play sections, docked"
+                  playId={playId}
+                  storyTracked={data.tracking.story}
+                />
+              }
+              title={title}
+            >
+              <MainlinePlayTopSection
+                data={data}
+                details={<MainlinePlayDetails data={data} />}
+                editing={editing}
+                navigation={navigation}
+              />
+            </MainlinePlayDockedBar>
+          </PlayPhoneHead>
+
+          <div className="flex min-w-0 flex-col gap-6">
+            <PlayViewSwitch
               collectiblesAvailable={collectiblesTracked}
-              label="Play sections, docked"
               playId={playId}
               storyTracked={data.tracking.story}
             />
-          }
-          title={title}
-        >
-          <PlayPhoneHead>
-            <MainlinePlayTopSection
-              data={data}
-              details={<MainlinePlayDetails data={data} />}
-              editing={editing}
-              navigation={navigation}
-            />
-          </PlayPhoneHead>
-        </MainlinePlayDockedBar>
-
-        <div className="flex min-w-0 flex-col gap-6">
-          <PlayViewSwitch
-            collectiblesAvailable={collectiblesTracked}
+            {data.play.archived_at ? (
+              <MainlinePlayArchivedBanner
+                playId={playId}
+                playName={data.play.play_name ?? "Untitled Play"}
+              />
+            ) : null}
+            {children}
+          </div>
+          <PlayTabBar
             playId={playId}
+            pokedexMode={data.tracking.pokedexMode}
             storyTracked={data.tracking.story}
           />
-          {data.play.archived_at ? (
-            <MainlinePlayArchivedBanner
-              playId={playId}
-              playName={data.play.play_name ?? "Untitled Play"}
-            />
-          ) : null}
-          {children}
         </div>
-        <PlayTabBar playId={playId} storyTracked={data.tracking.story} />
-      </div>
+      </PlayRecordingProvider>
     </PlayPhoneHeadProvider>
   );
 };

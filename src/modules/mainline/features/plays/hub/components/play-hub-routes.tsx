@@ -10,6 +10,7 @@ import {
   playSectionReads,
 } from "@/modules/mainline/features/plays/hub/client/play-page-reads";
 import { MainlinePlayShell } from "@/modules/mainline/features/plays/hub/shell/mainline-play-shell";
+import { MainlinePlayRuleBreaks } from "@/modules/mainline/features/plays/hub/shell/top-section/mainline-play-rule-breaks";
 import { MainlinePlayHistory } from "@/modules/mainline/features/plays/hub/views/history/mainline-play-history";
 import { MainlinePlayOverview } from "@/modules/mainline/features/plays/hub/views/overview/mainline-play-overview";
 import { MainlinePlayProgressCollectibles } from "@/modules/mainline/features/plays/hub/views/progress/progress-collectibles/mainline-play-progress-collectibles";
@@ -52,8 +53,10 @@ export const PlayShellRoute = ({
 };
 
 export const PlayOverviewRoute = ({ playId }: PlayRouteProps) => {
-  const { key, read } = playPageReads(playId).overview;
-  const data = useLocalPageData(key, read);
+  const reads = playPageReads(playId);
+  const data = useLocalPageData(reads.overview.key, reads.overview.read);
+  /* Already read by the Play's shell, which this page sits in. */
+  const { shell } = useLocalPageData(reads.shell.key, reads.shell.read);
 
   return (
     <MainlinePlayOverview
@@ -67,6 +70,14 @@ export const PlayOverviewRoute = ({ playId }: PlayRouteProps) => {
         ) : undefined
       }
       playId={playId}
+      ruleBreaks={
+        shell.ruleBreaks.ruleNames.length ? (
+          <MainlinePlayRuleBreaks
+            playId={playId}
+            ruleBreaks={shell.ruleBreaks}
+          />
+        ) : undefined
+      }
     />
   );
 };

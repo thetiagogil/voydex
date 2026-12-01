@@ -33,7 +33,7 @@
     }
 
     html:has([data-tab-bar]) {
-      scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+      scroll-padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
     }
   }
 

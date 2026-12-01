@@ -55,12 +55,25 @@ const withIds = (
  * shows at once while it saves; a failed save puts the previous values back
  * and says why. `mark` reads no render state, so a toast's Undo can call it
  * after later renders. It resolves to the saved result, or null on failure.
+ * Given `source` (the page's data), marks saved elsewhere meanwhile (the
+ * phone's + over the page) show once that data is read again, when nothing
+ * is saving here.
  */
 export const useOptimisticMarks = <TValue>(
   createInitialValues: () => Map<number, TValue>,
+  source?: unknown,
 ) => {
   const [valueById, setValueById] = useState(createInitialValues);
   const [pendingIds, setPendingIds] = useState(() => new Set<number>());
+  const [seenSource, setSeenSource] = useState(source);
+
+  if (source !== seenSource) {
+    setSeenSource(source);
+
+    if (!pendingIds.size) {
+      setValueById(createInitialValues());
+    }
+  }
 
   const mark = useCallback(
     async ({

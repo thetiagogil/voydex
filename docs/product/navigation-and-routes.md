@@ -59,8 +59,9 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   Library, Statistics and Collection. Inside a Play the bar is the Play's:
   Overview, Team, the red + (Record the next objective, Add a Pokémon,
   Mark caught or seen, Add a note), Progress and History; Team and
-  Progress switch their views at the top of the page. The current item
-  takes the soft select tint. Toasts sit above the bar.
+  Progress switch their views at the top of the page. The bar is 56px
+  over the home strip and shows icons only (each keeps its name for a
+  screen reader); the current one sits in a soft pill. Toasts sit above the bar.
 - Mainline's views come from `src/config/modules.ts`; nothing appears as a
   speculative `Coming soon` entry.
 

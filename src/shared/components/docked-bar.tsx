@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { cn } from "@/shared/utils/cn";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 type DockedBarProps = {
   /* The page's band: once it scrolls away, the bar docks. */
@@ -76,8 +77,12 @@ export const DockedBar = ({
     };
   }, [scrollPadding]);
 
+  /* A bar kept off phones claims no room there. */
+  const isPhone = useIsMobile();
+  const claimsRoom = isDocked && (onPhones || !isPhone);
+
   useEffect(() => {
-    if (!offsetProperty || !isDocked) {
+    if (!offsetProperty || !claimsRoom) {
       return;
     }
 
@@ -88,7 +93,7 @@ export const DockedBar = ({
     return () => {
       root.removeProperty(offsetProperty);
     };
-  }, [isDocked, offsetProperty]);
+  }, [claimsRoom, offsetProperty]);
 
   return (
     <>
