@@ -55,63 +55,76 @@ export const AppShell = ({
   frame = "site",
 }: AppShellProps) => {
   const isApp = frame === "app";
-  const frameTree = (
-    <div
-      className={cn(
-        "relative isolate flex min-h-svh w-full flex-col overflow-x-clip",
-        isApp
-          ? "pb-[calc(4.25rem+env(safe-area-inset-bottom))] [--toast-bottom:4.75rem] md:pb-0 md:[--toast-bottom:1.5rem]"
-          : "[--toast-bottom:1.5rem]",
-      )}
-    >
-      {isApp ? <MotionPreferenceMark /> : null}
-      {isApp ? <LogOutDialog /> : null}
-      {isApp ? <AppPhoneBar /> : null}
-      {isApp ? (
-        <AppNavbar
-          className="max-md:hidden"
-          leavesApp
-          center={
-            /* Every place you go together: the sections, then the Codex. */
-            <AppBarSections className="hidden md:flex" />
-          }
-          end={
-            <div className="flex items-center gap-2">
-              {/* What's kept for offline, from 768px (phones show it on You). */}
-              <OfflineStatus />
-              <div className="hidden items-center md:flex">
-                <UserMenu />
-              </div>
-            </div>
-          }
-        />
-      ) : bar === "none" ? null : (
-        <AppNavbar
-          center={
-            <NavigationLinks
-              ariaLabel="Main"
-              links={publicLinks}
-              className="hidden sm:flex"
-            />
-          }
-          end={bar === "account" ? null : <SiteAccountAction />}
-        />
-      )}
-      <main className="page-column relative z-10 flex min-w-0 flex-1 flex-col pt-(--page-top) pb-12 lg:pb-18">
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
-          {isApp ? (
-            <AppPhoneTitleProvider>
-              <AccountFoldsProvider>{children}</AccountFoldsProvider>
-            </AppPhoneTitleProvider>
-          ) : (
-            children
+  const frameTree =
+    (
+      /*
+       * The toasts sit outside the frame's own layer, so one stays above a
+       * sheet or a dialog that is open (each on its own layer over the page),
+       * and its Undo can be tapped there.
+       */
+      <div
+        className={cn(
+          "contents",
+          isApp
+            ? "[--toast-bottom:4.75rem] md:[--toast-bottom:1.5rem]"
+            : "[--toast-bottom:1.5rem]",
+        )}
+      >
+        <div
+          className={cn(
+            "relative isolate flex min-h-svh w-full flex-col overflow-x-clip",
+            isApp && "pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0",
           )}
+        >
+          {isApp ? <MotionPreferenceMark /> : null}
+          {isApp ? <LogOutDialog /> : null}
+          {isApp ? <AppPhoneBar /> : null}
+          {isApp ? (
+            <AppNavbar
+              className="max-md:hidden"
+              leavesApp
+              center={
+                /* Every place you go together: the sections, then the Codex. */
+                <AppBarSections className="hidden md:flex" />
+              }
+              end={
+                <div className="flex items-center gap-2">
+                  {/* What's kept for offline, from 768px (phones show it on You). */}
+                  <OfflineStatus />
+                  <div className="hidden items-center md:flex">
+                    <UserMenu />
+                  </div>
+                </div>
+              }
+            />
+          ) : bar === "none" ? null : (
+            <AppNavbar
+              center={
+                <NavigationLinks
+                  ariaLabel="Main"
+                  links={publicLinks}
+                  className="hidden sm:flex"
+                />
+              }
+              end={bar === "account" ? null : <SiteAccountAction />}
+            />
+          )}
+          <main className="page-column relative z-10 flex min-w-0 flex-1 flex-col pt-(--page-top) pb-12 lg:pb-18">
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
+              {isApp ? (
+                <AppPhoneTitleProvider>
+                  <AccountFoldsProvider>{children}</AccountFoldsProvider>
+                </AppPhoneTitleProvider>
+              ) : (
+                children
+              )}
+            </div>
+          </main>
+          {isApp ? <AppTabBar /> : <SiteFooter />}
         </div>
-      </main>
-      {isApp ? <AppTabBar /> : <SiteFooter />}
-      <Toaster />
-    </div>
-  );
+        <Toaster />
+      </div>
+    );
 
   return isApp ? (
     <AppAccountProvider>{frameTree}</AppAccountProvider>

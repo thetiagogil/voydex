@@ -144,6 +144,26 @@ where the Play tracks both), and Add a note opens its dialog. Each opens
 once the menu has closed, so one overlay shows at a time. A mark made there
 shows on the Pokédex page behind it.
 
+On a phone (below 768px, #377) Team's Roster keeps the whole team on the
+first screen at 390 x 664: the six as collector cards three across (a
+rule a Pokémon breaks shows on its card), the reserve as one row of small
+Pokémon with their levels and one add tile that opens Add Pokémon on the
+reserve, then Past members, folded, for the Pokémon that retired or were
+replaced (each opens its profile, read-only). Nothing drags. A Pokémon on
+the team or in reserve opens one tall sheet where every fact Edit offers
+changes in place and saves at once: its level with − and + (or typed),
+its moves, nature, ability, held item, Poké Ball, Tera Type, where and at
+what level you met it, nickname, gender, shiny, the Gigantamax Factor and
+its notes. A pick saves when it is picked, a typed field when it is left,
+a run of level taps once they stop, and each toast says what changed with
+Undo. Evolve is a button in the sheet (it stays open on what it evolved
+into), Move shows the twelve slots and moves or swaps at once with Undo,
+Change form shows where it has forms, and More holds Replace, Retire, its
+battle forms or Z-Moves (its profile), Open in Codex and Delete record.
+Add Pokémon opens on its search with the keyboard up, and once a Pokémon
+is picked on its level. Analysis and Plan keep their layouts until their
+own step. The computer keeps the editor and is unchanged.
+
 The next objective's main button records it in place (v3's
 Record): one tap, no form, the moment joins History, the current team is saved
 with it where the milestone keeps snapshots, the stamp slaps once and the

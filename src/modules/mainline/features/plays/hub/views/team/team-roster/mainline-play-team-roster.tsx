@@ -8,6 +8,7 @@ import { appRoutes } from "@/config/routes";
 import type { MainlinePlayTeamRosterData } from "@/modules/mainline/features/plays/hub/types";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { useStickyPanel } from "@/shared/hooks/use-sticky-panel";
 import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
@@ -17,6 +18,10 @@ import {
   type AddPokemonMode,
   type AddPokemonPreset,
 } from "@/modules/mainline/features/plays/shared/components/add-pokemon-sheet";
+import type { AddPokemonPlacement } from "@/modules/mainline/features/plays/shared/components/add-pokemon-details-step";
+import { TeamMemberQuickSheet } from "./sections/quick-sheet/team-member-quick-sheet";
+import { TeamRosterPhoneSection } from "./sections/roster/team-roster-phone-section";
+import { canEditTeamMember } from "./sections/selected-pokemon/team-member-model";
 import { TeamMemberEditorSheet } from "./sections/editor/team-member-editor-sheet";
 import { TeamRosterHead } from "./sections/roster/team-roster-head";
 import {
@@ -87,12 +92,20 @@ export const MainlinePlayTeamRoster = ({
       initialPokemonId && defaultMember?.play_pokemon_id === initialPokemonId,
     ),
   );
+  /*
+   * On a phone a Pokémon of yours opens its sheet of quick edits; its
+   * profile (`profile`) is for its battle forms, and for one that has left.
+   */
+  const [phoneSheet, setPhoneSheet] = useState<"edit" | "profile">("edit");
   const [pickerOpen, setPickerOpen] = useState(Boolean(addRequest));
+  const [pickerPlacement, setPickerPlacement] =
+    useState<AddPokemonPlacement | null>(null);
   const [pickerMode, setPickerMode] = useState<AddPokemonMode>({
     kind: "add",
   });
   const [editorOpen, setEditorOpen] = useState(false);
   const usesDetailSheet = useBottomSheetLayout();
+  const isPhone = useIsMobile();
   const selectedMember =
     roster.find((member) => member.play_pokemon_id === selectedMemberId) ??
     defaultMember;
@@ -121,8 +134,15 @@ export const MainlinePlayTeamRoster = ({
     ]),
   );
 
+  /* What the phone shows of the selected Pokémon. */
+  const phoneView =
+    selectedMember && canEditTeamMember(selectedMember)
+      ? phoneSheet
+      : "profile";
+
   const selectMember = (member: MainlinePlayTeamMember) => {
     setSelectedMemberId(member.play_pokemon_id);
+    setPhoneSheet("edit");
 
     if (usesDetailSheet) {
       setMobileDetailOpen(true);
@@ -182,14 +202,32 @@ export const MainlinePlayTeamRoster = ({
     );
   };
 
-  const openAdd = () => {
+  const openAdd = (placement: AddPokemonPlacement | null = null) => {
     setPickerMode({ kind: "add" });
+    setPickerPlacement(placement);
     setPickerOpen(true);
   };
 
+  /* A phone edits in its own sheet; wider screens open the editor. */
   const openEditor = () => {
+    if (isPhone) {
+      setPhoneSheet("edit");
+      return;
+    }
+
     setMobileDetailOpen(false);
     setEditorOpen(true);
+  };
+
+  const openReplace = (member: MainlinePlayTeamMember) => {
+    setEditorOpen(false);
+    setMobileDetailOpen(false);
+    setPickerMode({
+      kind: "replace",
+      name: getPlayTeamMemberName(member),
+      playPokemonId: member.play_pokemon_id ?? "",
+    });
+    setPickerOpen(true);
   };
 
   const changePickerOpen = (open: boolean) => {
@@ -205,11 +243,90 @@ export const MainlinePlayTeamRoster = ({
     pickerMode,
   );
 
+  const canGigantamax =
+    selectedBattle?.forms.some(
+      (form) => form.mechanic === battleFormMechanics.dynamax,
+    ) ?? false;
+
+  if (isPhone) {
+    return (
+      <div className="grid min-w-0 gap-6">
+        {/* The bar names the Play and the switch the view: this is for readers. */}
+        <h2 className="sr-only">Team</h2>
+        <TeamRosterPhoneSection
+          brokenRulesById={brokenRulesById}
+          onAddToReserve={() => openAdd("reserve")}
+          onSelect={selectMember}
+          roster={roster}
+        />
+        {summary.activeCount || summary.reserveCount ? null : (
+          <TeamRosterStart onAdd={() => openAdd()} playId={playId} />
+        )}
+
+        <TeamMemberDetailSheet
+          battle={selectedBattle}
+          mechanics={mechanics}
+          member={selectedMember}
+          onEdit={openEditor}
+          open={mobileDetailOpen && phoneView === "profile"}
+          moments={selectedMoments}
+          onOpenChange={setMobileDetailOpen}
+          versionGroupSlug={versionGroupSlug}
+          warnings={selectedWarnings}
+        />
+
+        {selectedMember?.play_pokemon_id &&
+        canEditTeamMember(selectedMember) ? (
+          <TeamMemberQuickSheet
+            key={`quick-${selectedMember.play_pokemon_id}`}
+            battleForms={
+              selectedBattle?.forms.length
+                ? "Battle forms"
+                : selectedBattle?.zCrystal
+                  ? "Z-Moves"
+                  : null
+            }
+            canGigantamax={canGigantamax}
+            mechanics={mechanics}
+            member={selectedMember}
+            moments={selectedMoments}
+            onMove={moveMember}
+            onOpenChange={setMobileDetailOpen}
+            onReplace={() => openReplace(selectedMember)}
+            onShowBattleForms={() => setPhoneSheet("profile")}
+            open={mobileDetailOpen && phoneView === "edit"}
+            playId={playId}
+            roster={roster}
+            versionGroupSlug={versionGroupSlug}
+            warnings={selectedWarnings}
+          />
+        ) : null}
+
+        <AddPokemonSheet
+          key={sheetKeys.picker}
+          mechanics={mechanics}
+          mode={pickerMode}
+          onAdded={setSelectedMemberId}
+          onOpenChange={changePickerOpen}
+          open={pickerOpen}
+          placement={pickerPlacement}
+          playId={playId}
+          preset={
+            pickerMode.kind === "add" ? (addRequest?.preset ?? null) : null
+          }
+          reserveCount={summary.reserveCount}
+          ruleChecks={data.ruleChecks}
+          teamCount={summary.activeCount}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="grid min-w-0 gap-8">
       <TeamRosterHead
         canAdd={summary.activeCount < 6 || summary.reserveCount < 6}
-        onAdd={openAdd}
+        onAdd={() => openAdd()}
         summary={formatTeamRosterSummary(summary)}
       />
 
@@ -236,7 +353,7 @@ export const MainlinePlayTeamRoster = ({
             battle={selectedBattle}
             mechanics={mechanics}
             member={selectedMember}
-            onAdd={openAdd}
+            onAdd={() => openAdd()}
             onEdit={openEditor}
             playId={playId}
             moments={selectedMoments}
@@ -246,7 +363,7 @@ export const MainlinePlayTeamRoster = ({
         </div>
         {selectedMember ? null : (
           <div className="lg:hidden">
-            <TeamRosterStart onAdd={openAdd} playId={playId} />
+            <TeamRosterStart onAdd={() => openAdd()} playId={playId} />
           </div>
         )}
       </div>
@@ -267,25 +384,13 @@ export const MainlinePlayTeamRoster = ({
       {selectedMember?.play_pokemon_id ? (
         <TeamMemberEditorSheet
           key={sheetKeys.editor}
-          canGigantamax={
-            selectedBattle?.forms.some(
-              (form) => form.mechanic === battleFormMechanics.dynamax,
-            ) ?? false
-          }
+          canGigantamax={canGigantamax}
           mechanics={mechanics}
           member={selectedMember}
           onMove={moveMember}
           open={editorOpen}
           onOpenChange={setEditorOpen}
-          onReplace={() => {
-            setEditorOpen(false);
-            setPickerMode({
-              kind: "replace",
-              name: getPlayTeamMemberName(selectedMember),
-              playPokemonId: selectedMember.play_pokemon_id ?? "",
-            });
-            setPickerOpen(true);
-          }}
+          onReplace={() => openReplace(selectedMember)}
           playId={playId}
           roster={roster}
         />
@@ -298,6 +403,7 @@ export const MainlinePlayTeamRoster = ({
         onAdded={setSelectedMemberId}
         onOpenChange={changePickerOpen}
         open={pickerOpen}
+        placement={pickerPlacement}
         playId={playId}
         preset={pickerMode.kind === "add" ? (addRequest?.preset ?? null) : null}
         reserveCount={summary.reserveCount}

@@ -8,10 +8,9 @@ import { getPlayTeamSlots } from "@/modules/mainline/features/plays/shared/utils
 import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { PokemonEmptySlot } from "@/modules/reference/features/pokemon/components/pokemon-empty-slot";
 import {
-  PokemonAvatar,
   PokemonAvatarSlot,
+  PokemonAvatarTile,
 } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
-import { Link } from "@/shared/components/link";
 import { SectionHead } from "@/shared/components/section-head";
 
 type TeamSectionProps = {
@@ -138,13 +137,9 @@ export const TeamSection = ({
   );
 };
 
-/* A whole tap round each small Pokémon, its level under it. */
-const rowSlotClassName =
-  "focus-ring flex min-w-0 flex-col items-center gap-1 rounded-2xl";
-
 /*
- * Phones: the team as one row of six small Pokémon (`PokemonAvatar`), each
- * with its level under it, opening that Pokémon. Open slots are dashed
+ * Phones: the team as one row of six small Pokémon (`PokemonAvatarTile`),
+ * each with its level under it, opening that Pokémon. Open slots are dashed
  * rings; in a brand-new Play they add a Pokémon, and the first waits for
  * the partner until one is chosen.
  */
@@ -183,11 +178,9 @@ const TeamRow = ({
         );
       }
 
-      const name = getPlayTeamMemberName(member);
-
       return (
         <li key={position}>
-          <Link
+          <PokemonAvatarTile
             href={
               member.play_pokemon_id
                 ? appRoutes.mainlinePlayTeamPokemon(
@@ -196,22 +189,11 @@ const TeamRow = ({
                   )
                 : appRoutes.mainlinePlayTeam(playId)
             }
-            className={rowSlotClassName}
-          >
-            <PokemonAvatar
-              decorative
-              className="w-full"
-              imageUrl={getPlayTeamMemberImageUrl(member)}
-              name={name}
-              typeSlug={member.primaryType?.slug ?? null}
-            />
-            <span className="sr-only">{name} </span>
-            {member.level === null ? null : (
-              <span className="text-ink-2 copy-mark tabular-nums">
-                Lv. {member.level}
-              </span>
-            )}
-          </Link>
+            imageUrl={getPlayTeamMemberImageUrl(member)}
+            level={member.level}
+            name={getPlayTeamMemberName(member)}
+            typeSlug={member.primaryType?.slug ?? null}
+          />
         </li>
       );
     })}

@@ -25,7 +25,10 @@ const genderOptions = (
 
 /*
  * Who: its species (fixed here), nickname, level and gender, shiny or not
- * and, where its game has it and it can, whether it can Gigantamax.
+ * and, where its game has it and it can, whether it can Gigantamax. The
+ * phone's Pokémon sheet leaves out the species and the level
+ * (`withSpeciesAndLevel`): its head names the one, its stepper holds the
+ * other.
  */
 export const TeamMemberEditorWhoStep = ({
   change,
@@ -35,30 +38,34 @@ export const TeamMemberEditorWhoStep = ({
   supportsGender,
   supportsGigantamax,
   values,
+  withSpeciesAndLevel = true,
 }: TeamMemberEditorStepProps & {
   member: MainlinePlayTeamMember;
   supportsGender: boolean;
   supportsGigantamax: boolean;
+  withSpeciesAndLevel?: boolean;
 }) => (
   <SheetSection title="Who">
     <div className="grid gap-4 sm:grid-cols-2">
-      <Field>
-        <FieldLabel htmlFor={`${id}-species`}>Species</FieldLabel>
-        {/* It can't change here: Evolve and Change form do that. */}
-        <Input
-          id={`${id}-species`}
-          readOnly
-          value={[
-            member.species_name,
-            member.form_name && member.form_name !== member.species_name
-              ? member.form_name
-              : null,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-          className="text-ink-2 cursor-default"
-        />
-      </Field>
+      {withSpeciesAndLevel ? (
+        <Field>
+          <FieldLabel htmlFor={`${id}-species`}>Species</FieldLabel>
+          {/* It can't change here: Evolve and Change form do that. */}
+          <Input
+            id={`${id}-species`}
+            readOnly
+            value={[
+              member.species_name,
+              member.form_name && member.form_name !== member.species_name
+                ? member.form_name
+                : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+            className="text-ink-2 cursor-default"
+          />
+        </Field>
+      ) : null}
       <Field>
         <EditorLabel htmlFor={`${id}-nickname`} edited={edited("nickname")}>
           Nickname
@@ -72,21 +79,23 @@ export const TeamMemberEditorWhoStep = ({
           onChange={(event) => change("nickname", event.target.value)}
         />
       </Field>
-      <Field>
-        <EditorLabel htmlFor={`${id}-level`} edited={edited("level")}>
-          Level
-        </EditorLabel>
-        <Input
-          id={`${id}-level`}
-          type="number"
-          inputMode="numeric"
-          min={1}
-          max={100}
-          placeholder="—"
-          value={values.level}
-          onChange={(event) => change("level", event.target.value)}
-        />
-      </Field>
+      {withSpeciesAndLevel ? (
+        <Field>
+          <EditorLabel htmlFor={`${id}-level`} edited={edited("level")}>
+            Level
+          </EditorLabel>
+          <Input
+            id={`${id}-level`}
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={100}
+            placeholder="—"
+            value={values.level}
+            onChange={(event) => change("level", event.target.value)}
+          />
+        </Field>
+      ) : null}
       {supportsGender ? (
         <Field>
           <EditorLabel edited={edited("gender")}>Gender</EditorLabel>

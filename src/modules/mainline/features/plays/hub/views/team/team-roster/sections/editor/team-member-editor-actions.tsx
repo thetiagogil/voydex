@@ -90,6 +90,199 @@ const FormActionSelect = ({
 );
 
 /*
+ * Evolve: one button for the one Pokémon it becomes, Evolve… with the list
+ * where it can become several, switched off where it evolves no further.
+ */
+export const EvolveAction = ({
+  disabled,
+  evolutions,
+  onEvolve,
+}: {
+  disabled: boolean;
+  evolutions: EditorFormOption[];
+  onEvolve: (target: EditorFormOption) => void;
+}) =>
+  evolutions.length > 1 ? (
+    <FormActionSelect
+      disabled={disabled}
+      icon={<AppIcon icon={appIcons.product.evolved} inline="start" />}
+      label="Evolve…"
+      onPick={onEvolve}
+      targets={evolutions}
+    />
+  ) : (
+    <Button
+      type="button"
+      variant="secondary"
+      disabled={disabled || evolutions.length === 0}
+      onClick={() => evolutions[0] && onEvolve(evolutions[0])}
+    >
+      <AppIcon icon={appIcons.product.evolved} inline="start" />
+      {evolutions[0] ? `Evolve into ${evolutions[0].name}` : "Evolve"}
+    </Button>
+  );
+
+/* Change form, where it has forms to take: the list, acting at once. */
+export const ChangeFormAction = ({
+  disabled,
+  forms,
+  onChange,
+}: {
+  disabled: boolean;
+  forms: EditorFormOption[];
+  onChange: (target: EditorFormOption) => void;
+}) =>
+  forms.length ? (
+    <FormActionSelect
+      disabled={disabled}
+      icon={<AppIcon icon={appIcons.product.formChanged} inline="start" />}
+      label="Change form"
+      onPick={onChange}
+      targets={forms}
+    />
+  ) : null;
+
+/*
+ * What happened, for the sheet that holds the actions: `changed` (it
+ * evolved or changed form, and is still here) or `left` (retired, or its
+ * record deleted).
+ */
+export type TeamMemberActionOutcome = "changed" | "left";
+
+/*
+ * The actions that act on a Pokémon at once, each recorded in History:
+ * Evolve, Change form and Retire, and Delete record for mistakes. Retire
+ * and Delete ask first, in `dialog`, which the caller places.
+ */
+export const useTeamMemberActions = ({
+  member,
+  onDone,
+  playId,
+}: {
+  member: MainlinePlayTeamMember;
+  onDone: (outcome: TeamMemberActionOutcome) => void;
+  playId: string;
+}) => {
+  const [confirm, setConfirm] = useState<Confirm>(null);
+  const [isPending, startTransition] = useTransition();
+  const name = getPlayTeamMemberName(member);
+  const playPokemonId = member.play_pokemon_id ?? "";
+
+  const run = (
+    action: () => Promise<{ message: string; status: "error" | "success" }>,
+    successMessage: string,
+    outcome: TeamMemberActionOutcome,
+  ) => {
+    startTransition(async () => {
+      const result = await action();
+
+      if (result.status === "error") {
+        toast.error(result.message);
+        return;
+      }
+
+      setConfirm(null);
+      onDone(outcome);
+      toast.success(successMessage);
+    });
+  };
+
+  const evolve = (target: EditorFormOption) =>
+    run(
+      () =>
+        evolveMainlinePlayPokemonAction({
+          playId,
+          playPokemonId,
+          toFormId: target.formId,
+          toSpeciesId: target.speciesId,
+        }),
+      `${name} evolved into ${target.name}`,
+      "changed",
+    );
+
+  const changeForm = (target: EditorFormOption) =>
+    run(
+      () =>
+        changeMainlinePlayPokemonFormAction({
+          playId,
+          playPokemonId,
+          toFormId: target.formId,
+        }),
+      `${name} is now ${target.name}`,
+      "changed",
+    );
+
+  const dialog = (
+    <AlertDialog
+      open={confirm !== null}
+      onOpenChange={(open) => {
+        if (!open && !isPending) {
+          setConfirm(null);
+        }
+      }}
+    >
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>
+            {confirm === "delete" ? `Delete ${name}?` : `Retire ${name}?`}
+          </AlertDialogTitle>
+          <AlertDialogDescription>
+            {confirm === "delete"
+              ? "For mistakes: it goes from this Play, with the moment it was added. To record that it left the team, retire it instead."
+              : "It leaves the team and the reserve. History keeps it, and the moment it retired."}
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel disabled={isPending}>Keep it</AlertDialogCancel>
+          <Button
+            type="button"
+            variant={confirm === "delete" ? "destructive" : "default"}
+            disabled={isPending}
+            aria-busy={isPending}
+            onClick={() =>
+              confirm === "delete"
+                ? run(
+                    () =>
+                      removeMainlinePlayPokemonAction({
+                        playId,
+                        playPokemonId,
+                        // A mistaken record takes its own "added" moment
+                        // with it; its other moments stay in History.
+                        undoAdd: true,
+                      }),
+                    `${name} deleted`,
+                    "left",
+                  )
+                : run(
+                    () =>
+                      retireMainlinePlayPokemonAction({
+                        playId,
+                        playPokemonId,
+                      }),
+                    `${name} retired`,
+                    "left",
+                  )
+            }
+          >
+            {isPending ? <Spinner data-icon="inline-start" /> : null}
+            {confirm === "delete" ? "Delete record" : `Retire ${name}`}
+          </Button>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+
+  return {
+    askDelete: () => setConfirm("delete"),
+    askRetire: () => setConfirm("retire"),
+    changeForm,
+    dialog,
+    evolve,
+    isPending,
+  };
+};
+
+/*
  * The editor's head actions (v3 `.sh-acts`, on the tinted head): Evolve,
  * Change form, Replace and Retire act straight away, each recorded in
  * History; options the game doesn't offer are left out. The bin at the end
@@ -109,92 +302,27 @@ export const TeamMemberEditorActions = ({
   options: TeamMemberEditorOptions | null;
   playId: string;
 }) => {
-  const [confirm, setConfirm] = useState<Confirm>(null);
-  const [isPending, startTransition] = useTransition();
-  const name = getPlayTeamMemberName(member);
-  const playPokemonId = member.play_pokemon_id ?? "";
+  const actions = useTeamMemberActions({ member, onDone, playId });
   const species = member.species_name ?? "It";
   const evolutions = options?.evolutions ?? [];
-  const forms = options?.forms ?? [];
-
-  const run = (
-    action: () => Promise<{ message: string; status: "error" | "success" }>,
-    successMessage: string,
-  ) => {
-    startTransition(async () => {
-      const result = await action();
-
-      if (result.status === "error") {
-        toast.error(result.message);
-        return;
-      }
-
-      setConfirm(null);
-      onDone();
-      toast.success(successMessage);
-    });
-  };
-
-  const evolve = (target: EditorFormOption) =>
-    run(
-      () =>
-        evolveMainlinePlayPokemonAction({
-          playId,
-          playPokemonId,
-          toFormId: target.formId,
-          toSpeciesId: target.speciesId,
-        }),
-      `${name} evolved into ${target.name}`,
-    );
-
-  const changeForm = (target: EditorFormOption) =>
-    run(
-      () =>
-        changeMainlinePlayPokemonFormAction({
-          playId,
-          playPokemonId,
-          toFormId: target.formId,
-        }),
-      `${name} is now ${target.name}`,
-    );
 
   return (
     <div className="grid gap-2">
       <div className="flex flex-wrap gap-2">
-        {evolutions.length > 1 ? (
-          <FormActionSelect
-            disabled={isPending}
-            icon={<AppIcon icon={appIcons.product.evolved} inline="start" />}
-            label="Evolve…"
-            onPick={evolve}
-            targets={evolutions}
-          />
-        ) : (
-          <Button
-            type="button"
-            variant="secondary"
-            disabled={isPending || evolutions.length === 0}
-            onClick={() => evolutions[0] && evolve(evolutions[0])}
-          >
-            <AppIcon icon={appIcons.product.evolved} inline="start" />
-            {evolutions[0] ? `Evolve into ${evolutions[0].name}` : "Evolve"}
-          </Button>
-        )}
-        {forms.length ? (
-          <FormActionSelect
-            disabled={isPending}
-            icon={
-              <AppIcon icon={appIcons.product.formChanged} inline="start" />
-            }
-            label="Change form"
-            onPick={changeForm}
-            targets={forms}
-          />
-        ) : null}
+        <EvolveAction
+          disabled={actions.isPending}
+          evolutions={evolutions}
+          onEvolve={actions.evolve}
+        />
+        <ChangeFormAction
+          disabled={actions.isPending}
+          forms={options?.forms ?? []}
+          onChange={actions.changeForm}
+        />
         <Button
           type="button"
           variant="secondary"
-          disabled={isPending}
+          disabled={actions.isPending}
           onClick={onReplace}
         >
           <AppIcon icon={appIcons.product.replaced} inline="start" />
@@ -203,8 +331,8 @@ export const TeamMemberEditorActions = ({
         <Button
           type="button"
           variant="secondary"
-          disabled={isPending}
-          onClick={() => setConfirm("retire")}
+          disabled={actions.isPending}
+          onClick={actions.askRetire}
         >
           <AppIcon icon={appIcons.product.retired} inline="start" />
           Retire
@@ -218,8 +346,8 @@ export const TeamMemberEditorActions = ({
               size="icon"
               className="ml-auto"
               aria-label="Delete record"
-              disabled={isPending}
-              onClick={() => setConfirm("delete")}
+              disabled={actions.isPending}
+              onClick={actions.askDelete}
             >
               <AppIcon icon={appIcons.actions.delete} />
             </Button>
@@ -227,66 +355,16 @@ export const TeamMemberEditorActions = ({
         />
       </div>
       {options && !evolutions.length ? (
-        <p className="text-ink-2 copy-meta">
-          {`${species} doesn't evolve further in this game.`}
-        </p>
+        <EvolvesNoFurther species={species} />
       ) : null}
-
-      <AlertDialog
-        open={confirm !== null}
-        onOpenChange={(open) => {
-          if (!open && !isPending) {
-            setConfirm(null);
-          }
-        }}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {confirm === "delete" ? `Delete ${name}?` : `Retire ${name}?`}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {confirm === "delete"
-                ? "For mistakes: it goes from this Play, with the moment it was added. To record that it left the team, retire it instead."
-                : "It leaves the team and the reserve. History keeps it, and the moment it retired."}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={isPending}>Keep it</AlertDialogCancel>
-            <Button
-              type="button"
-              variant={confirm === "delete" ? "destructive" : "default"}
-              disabled={isPending}
-              aria-busy={isPending}
-              onClick={() =>
-                confirm === "delete"
-                  ? run(
-                      () =>
-                        removeMainlinePlayPokemonAction({
-                          playId,
-                          playPokemonId,
-                          // A mistaken record takes its own "added" moment
-                          // with it; its other moments stay in History.
-                          undoAdd: true,
-                        }),
-                      `${name} deleted`,
-                    )
-                  : run(
-                      () =>
-                        retireMainlinePlayPokemonAction({
-                          playId,
-                          playPokemonId,
-                        }),
-                      `${name} retired`,
-                    )
-              }
-            >
-              {isPending ? <Spinner data-icon="inline-start" /> : null}
-              {confirm === "delete" ? "Delete record" : `Retire ${name}`}
-            </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      {actions.dialog}
     </div>
   );
 };
+
+/* Under Evolve, once the choices are in and it has nowhere to go. */
+export const EvolvesNoFurther = ({ species }: { species: string }) => (
+  <p className="text-ink-2 copy-meta">
+    {`${species} doesn't evolve further in this game.`}
+  </p>
+);
