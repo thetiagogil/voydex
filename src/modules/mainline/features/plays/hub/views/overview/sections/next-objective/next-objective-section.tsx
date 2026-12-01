@@ -212,8 +212,11 @@ export const OverviewStampCard = ({
           titleId="overview-stamps"
         />
         <Card size="sm">
-          {/* Six across, so each stamp is a whole tap down to 360px. */}
-          {grid("grid-cols-6 gap-1.5")}
+          {/*
+           * Six across, so each stamp is a whole tap down to 360px, and
+           * room between the rows: a stamp's rim stands out past its tap.
+           */}
+          {grid("grid-cols-6 gap-x-1.5 gap-y-3")}
         </Card>
       </section>
     );

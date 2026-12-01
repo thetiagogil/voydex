@@ -6,25 +6,20 @@ import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
 
 /*
- * One tab of the phone's bottom bar: its icon over its name, the current
- * one's icon in a small soft pill and its name in the pill's ink, so the
- * bar stays light. It moves at once, never fades. A tab that opens a menu
- * (the Codex) takes the same classes on its button.
+ * One tab of the phone's bottom bar: its icon over its name, the current one
+ * in one soft pill, icon and name together, a little shorter than the bar
+ * so the bar stays light. It moves at once, never fades. A tab that opens a
+ * menu (the Codex) takes the same classes on its button.
  */
 export const getBottomTabClassName = (isCurrent: boolean) =>
   cn(
-    "copy-mark text-ink-2 flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5",
-    isCurrent && "text-select-ink *:data-[slot=bottom-tab-icon]:bg-select-soft",
+    "copy-mark text-ink-2 flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5",
+    isCurrent && "bg-select-soft text-select-ink",
   );
 
-/* Where a tab's icon sits (and its pill), so every tab's name lines up. */
+/* Where a tab's icon sits, so every tab's name lines up. */
 export const BottomTabIcon = ({ children }: { children: ReactNode }) => (
-  <span
-    data-slot="bottom-tab-icon"
-    className="grid h-7 w-14 place-items-center rounded-full"
-  >
-    {children}
-  </span>
+  <span className="grid h-6 w-12 place-items-center">{children}</span>
 );
 
 export const BottomTab = ({

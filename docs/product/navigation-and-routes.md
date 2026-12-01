@@ -60,8 +60,8 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   Overview, Team, the red + (Record the next objective, Add a Pokémon,
   Mark caught or seen, Add a note), Progress and History; Team and
   Progress switch their views at the top of the page. The bar is 56px
-  over the home strip; the current item's icon sits in a small soft pill
-  and its name takes the pill's ink. Toasts sit above the bar.
+  over the home strip; the current item sits in one soft pill, icon and
+  name together, a little shorter than the bar. Toasts sit above the bar.
 - Mainline's views come from `src/config/modules.ts`; nothing appears as a
   speculative `Coming soon` entry.
 
