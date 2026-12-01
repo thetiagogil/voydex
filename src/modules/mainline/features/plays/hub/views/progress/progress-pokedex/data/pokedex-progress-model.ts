@@ -203,3 +203,43 @@ export const getPokedexScopeProgress = ({
     totalCount,
   };
 };
+
+/*
+ * The phone's Mark caught or seen: the Pokémon whose name or number matches
+ * what you typed, each species once, from the Pokédexes that count first,
+ * then the others. Nothing until something is typed, and at most `limit`.
+ */
+export const findPokedexMatches = ({
+  limit,
+  query,
+  scopes,
+}: {
+  limit: number;
+  query: string;
+  scopes: MainlinePlayPokedexScope[];
+}) => {
+  if (!query.trim()) return [];
+
+  const counted = getSelectablePokedexScopes(scopes);
+  const ordered = [
+    ...counted,
+    ...scopes.filter((scope) => !counted.includes(scope)),
+  ];
+  const seen = new Set<number>();
+  const entries = ordered
+    .flatMap((scope) => scope.entries)
+    .filter((entry) => {
+      if (seen.has(entry.speciesId)) return false;
+
+      seen.add(entry.speciesId);
+
+      return true;
+    });
+
+  return filterPokedexEntries({
+    entries,
+    progressFilter: "all",
+    query,
+    stateBySpeciesId: new Map(),
+  }).slice(0, limit);
+};

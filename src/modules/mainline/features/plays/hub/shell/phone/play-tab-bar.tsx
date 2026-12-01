@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
+import type { PokedexMode } from "@/config/play-tracking";
 import { appRoutes } from "@/config/routes";
 import { getMainlinePlayNavigationState } from "@/modules/mainline/features/plays/hub/shell/mainline-play-navigation-model";
 import { PlayAddMenu } from "@/modules/mainline/features/plays/hub/shell/phone/play-add-menu";
@@ -10,6 +11,7 @@ import { BottomTab, BottomTabBar } from "@/shared/components/bottom-tab-bar";
 
 type PlayTabBarProps = {
   playId: string;
+  pokedexMode: PokedexMode;
   storyTracked: boolean;
 };
 
@@ -18,7 +20,11 @@ type PlayTabBarProps = {
  * red + with what you do while playing, Progress and History. Team and
  * Progress switch their views at the top of their page.
  */
-export const PlayTabBar = ({ playId, storyTracked }: PlayTabBarProps) => {
+export const PlayTabBar = ({
+  playId,
+  pokedexMode,
+  storyTracked,
+}: PlayTabBarProps) => {
   const section = getMainlinePlayNavigationState(
     usePathname(),
     playId,
@@ -38,7 +44,11 @@ export const PlayTabBar = ({ playId, storyTracked }: PlayTabBarProps) => {
         isCurrent={section === "team"}
         label="Team"
       />
-      <PlayAddMenu playId={playId} storyTracked={storyTracked} />
+      <PlayAddMenu
+        playId={playId}
+        pokedexMode={pokedexMode}
+        storyTracked={storyTracked}
+      />
       <BottomTab
         href={
           storyTracked

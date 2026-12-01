@@ -125,6 +125,25 @@ not on Overview (they keep their own tab). A Play that tracks no Pokédex
 draws no card and Latest moments take the row. There is no Progress card. A brand-new Play still
 opens on its partner and first steps, with the team under them.
 
+On a phone (below 768px, #376) Overview opens on what you do next, and at
+390 x 664 Record, the team and the stamp card show without scrolling: the
+broken rules when there are any (the head's chip, since the head is folded
+there), the journey card with its where on one line and Record beside a
+round Add a note, the team as one row of six small Pokémon with their
+levels (each opens that Pokémon, open slots dashed, and in a brand-new Play
+they add one), the stamp card standing apart, six stamps across, each a
+whole tap, then the Pokédex and Latest moments. The partner and first steps
+of a brand-new Play still come first. The computer layout is unchanged.
+
+The red + on a Play's phone bar does its four things where you are:
+Record records the next objective exactly as Overview's button does (the
+same moment, toast and Undo, a choice opening Story's form), Add a Pokémon
+opens Add Pokémon over the page, Mark caught or seen searches the Play's
+Pokédex by name or number and marks a card with a tap (Caught or Seen,
+where the Play tracks both), and Add a note opens its dialog. Each opens
+once the menu has closed, so one overlay shows at a time. A mark made there
+shows on the Pokédex page behind it.
+
 The next objective's main button records it in place (v3's
 Record): one tap, no form, the moment joins History, the current team is saved
 with it where the milestone keeps snapshots, the stamp slaps once and the
