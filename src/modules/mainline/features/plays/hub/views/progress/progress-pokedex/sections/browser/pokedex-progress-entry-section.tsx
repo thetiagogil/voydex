@@ -1,6 +1,7 @@
 import { RangeHeading } from "@/shared/components/range-heading";
 import { Button } from "@/shared/components/ui/button";
 
+import { PokedexSpeciesGrid } from "../../components/pokedex-species-grid";
 import { PokedexSpeciesItem } from "../../components/pokedex-species-item";
 import {
   getPokedexEntryState,
@@ -94,9 +95,7 @@ export const PokedexProgressEntrySection = ({
         }
       />
 
-      <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(128px,1fr))] sm:gap-3">
-        {entries}
-      </div>
+      <PokedexSpeciesGrid className="mt-4">{entries}</PokedexSpeciesGrid>
     </section>
   );
 };

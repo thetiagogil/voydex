@@ -2,15 +2,19 @@
 
 import { Link } from "@/shared/components/link";
 import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { preload } from "react-dom";
 
 import { appRoutes } from "@/config/routes";
 import { AddNoteDialog } from "@/modules/mainline/features/plays/hub/components/add-note-dialog";
 import {
-  OverviewRecordButton,
-  useOverviewJustRecorded,
-} from "@/modules/mainline/features/plays/hub/views/overview/client/overview-recording";
+  PlayRecordButton,
+  usePlayJustRecorded,
+} from "@/modules/mainline/features/plays/hub/client/play-recording";
+import {
+  getNextObjectiveRecord,
+  hasMilestoneDecision,
+} from "@/modules/mainline/features/plays/hub/data/next-objective-record";
 import { StampGrid } from "@/modules/mainline/features/plays/shared/components/stamp-grid";
 import type { PlayStamp } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import {
@@ -34,50 +38,60 @@ import {
   objectiveTitleClassNames,
 } from "@/modules/mainline/features/plays/shared/components/objective-card";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { SectionHead } from "@/shared/components/section-head";
 import { buttonVariants } from "@/shared/components/ui/button";
+import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
-
-type NextObjectiveSectionProps = {
-  /* The page's main button when the next milestone is a choice: it records in place. */
-  decisionRecord?: ReactNode;
-  nextMilestone: OverviewMilestone | null;
-  nextMilestonePosition: JourneyPosition | null;
-  playId: string;
-  /* The Play's stamps, under the objective: recording one slaps it down there. */
-  stamps: PlayStamp[];
-};
 
 type ShownObjective = {
   milestone: OverviewMilestone | null;
   position: JourneyPosition | null;
 };
 
+type NextObjectiveState = {
+  afterAnimation: (animation: "slap" | "slide") => void;
+  earnedCount: number;
+  handover: ObjectiveHandover;
+  isJustRecorded: boolean;
+  shown: ShownObjective;
+  shownId: number | null;
+  stamps: PlayStamp[];
+};
+
+const NextObjectiveContext = createContext<NextObjectiveState | null>(null);
+
+const useNextObjective = () => {
+  const state = useContext(NextObjectiveContext);
+
+  if (!state) {
+    throw new Error("The next objective needs its provider.");
+  }
+
+  return state;
+};
+
 const titleId = "next-objective-title";
 
-/* A choice milestone needs its choice, so it records through Story's form. */
-const hasDecision = (milestone: OverviewMilestone) =>
-  Array.isArray(milestone.decision_options) &&
-  milestone.decision_options.length > 0;
-
 /*
- * The journey card, under the team: where the objective stands, its Baloo 2
- * title, where it happens, then the page's one main button, which records it
- * in place (a choice opens Story's record form right here), and "Add a
- * note". In the same card, beside the words from 1024px and under them
- * below that, the game's stamp card as a small badge case: recording a gym, trial or
- * League objective slaps its stamp down there, the page's one badge moment,
- * before the words hand over to the next objective. A stamp opens its
- * milestone in Story.
+ * The next objective and the game's stamp card share one hand-over:
+ * recording a gym, trial or League objective slaps its stamp down on the
+ * stamp card, the page's one badge moment, before the words hand over to the
+ * next objective. The two sit in one card on the computer and apart on
+ * phones (the team between them), so the hand-over is held here, round both.
  */
-export const NextObjectiveSection = ({
-  decisionRecord,
+export const NextObjectiveProvider = ({
+  children,
   nextMilestone: latestMilestone,
   nextMilestonePosition: latestPosition,
-  playId,
   stamps,
-}: NextObjectiveSectionProps) => {
-  const router = useRouter();
-  const justRecordedId = useOverviewJustRecorded();
+}: {
+  children: ReactNode;
+  nextMilestone: OverviewMilestone | null;
+  nextMilestonePosition: JourneyPosition | null;
+  /* The Play's stamps: recording one slaps it down on the stamp card. */
+  stamps: PlayStamp[];
+}) => {
+  const justRecordedId = usePlayJustRecorded();
   const [shown, setShown] = useState<ShownObjective>({
     milestone: latestMilestone,
     position: latestPosition,
@@ -119,6 +133,137 @@ export const NextObjectiveSection = ({
     }),
   );
 
+  return (
+    <NextObjectiveContext.Provider
+      value={{
+        afterAnimation: (animation) =>
+          applyStep(getObjectiveHandoverAfterAnimation(handover, animation)),
+        earnedCount,
+        handover,
+        isJustRecorded,
+        shown,
+        shownId,
+        stamps,
+      }}
+    >
+      {children}
+    </NextObjectiveContext.Provider>
+  );
+};
+
+/*
+ * The game's stamp card as a small badge case. Each stamp opens its
+ * milestone in Story. `inset` sits in the objective's card (the computer);
+ * `section` stands on its own under the team (phones), its stamps a 44px
+ * tap each.
+ */
+export const OverviewStampCard = ({
+  playId,
+  variant,
+}: {
+  playId: string;
+  variant: "inset" | "section";
+}) => {
+  const router = useRouter();
+  const {
+    afterAnimation,
+    earnedCount,
+    handover,
+    isJustRecorded,
+    shownId,
+    stamps,
+  } = useNextObjective();
+
+  if (!stamps.length) {
+    return null;
+  }
+
+  const count = `${earnedCount} of ${stamps.length}`;
+  const grid = (className: string) => (
+    <StampGrid
+      compact
+      className={className}
+      earnedMilestoneId={isJustRecorded ? shownId : null}
+      onSlapEnd={() => afterAnimation("slap")}
+      onStampSelect={(milestoneId) =>
+        router.push(
+          appRoutes.mainlinePlayProgressStoryRecord(playId, milestoneId),
+        )
+      }
+      label="Stamps"
+      slapMilestoneId={handover === "stamping" ? shownId : null}
+      smallMarks={variant === "inset"}
+      stamps={stamps}
+    />
+  );
+
+  if (variant === "section") {
+    return (
+      <section aria-labelledby="overview-stamps" className="grid gap-3">
+        <SectionHead
+          title={
+            <>
+              Stamp card{" "}
+              <span className="text-ink-3 copy-label tabular-nums">
+                {count}
+              </span>
+            </>
+          }
+          titleId="overview-stamps"
+        />
+        <Card size="sm">
+          {/* Six across, so each stamp is a whole tap down to 360px. */}
+          {grid("grid-cols-6 gap-1.5")}
+        </Card>
+      </section>
+    );
+  }
+
+  return (
+    <section
+      aria-labelledby="overview-stamps"
+      className="tile flex flex-col gap-1 p-0"
+    >
+      <p id="overview-stamps" className="text-ink-2 copy-label px-4 pt-3">
+        Stamp card{" "}
+        <span className="text-ink-3 font-semibold tabular-nums">{count}</span>
+      </p>
+      {/*
+       * A badge case: small stamps in even rows, six across beside
+       * the objective and nine where the card stacks from 640px, so a
+       * game with seventeen stays as short as one with eight. Room all
+       * round, so a lift, slap or focus ring is never cut.
+       */}
+      {grid(
+        "grid-cols-6 gap-x-2 gap-y-3 px-4 pt-3 pb-4 sm:grid-cols-9 lg:grid-cols-6",
+      )}
+    </section>
+  );
+};
+
+/*
+ * The journey card, under the team: where the objective stands, its Baloo 2
+ * title, where it happens, then the page's one main button, which records it
+ * in place (a choice opens Story's record form right here), and "Add a
+ * note". On the computer the stamp card sits in the same card, beside the
+ * words from 1024px and under them below that; on phones it stands apart
+ * (`OverviewStampCard`).
+ */
+export const NextObjectiveSection = ({
+  decisionRecord,
+  layout,
+  playId,
+}: {
+  /* The page's main button when the next milestone is a choice: it records in place. */
+  decisionRecord?: ReactNode;
+  /*
+   * `computer`: the stamp card in the same card. `phone`: Record and a
+   * round Add a note share one line, and the stamp card stands apart.
+   */
+  layout: "computer" | "phone";
+  playId: string;
+}) => {
+  const { afterAnimation, handover, shown } = useNextObjective();
   const nextMilestone = shown.milestone;
   /* Numbered within its journey, as Story numbers it. */
   const position = shown.position
@@ -132,43 +277,8 @@ export const NextObjectiveSection = ({
       /* Two halves from 1024px: the objective, and the stamp card beside it. */
       className="lg:grid lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-center"
       aside={
-        stamps.length ? (
-          <section
-            aria-labelledby="overview-stamps"
-            className="tile flex flex-col gap-1 p-0"
-          >
-            <p id="overview-stamps" className="text-ink-2 copy-label px-4 pt-3">
-              Stamp card{" "}
-              <span className="text-ink-3 font-semibold tabular-nums">
-                {earnedCount} of {stamps.length}
-              </span>
-            </p>
-            {/*
-             * A badge case: small stamps in even rows, six across beside
-             * the objective and nine where the card stacks from 640px, so a
-             * game with seventeen stays as short as one with eight. Room all
-             * round, so a lift, slap or focus ring is never cut.
-             */}
-            <StampGrid
-              compact
-              className="grid-cols-6 gap-x-2 gap-y-3 px-4 pt-3 pb-4 sm:grid-cols-9 lg:grid-cols-6"
-              earnedMilestoneId={isJustRecorded ? shownId : null}
-              onSlapEnd={() =>
-                applyStep(getObjectiveHandoverAfterAnimation(handover, "slap"))
-              }
-              onStampSelect={(milestoneId) =>
-                router.push(
-                  appRoutes.mainlinePlayProgressStoryRecord(
-                    playId,
-                    milestoneId,
-                  ),
-                )
-              }
-              label="Stamps"
-              slapMilestoneId={handover === "stamping" ? shownId : null}
-              stamps={stamps}
-            />
-          </section>
+        layout === "computer" ? (
+          <OverviewStampCard playId={playId} variant="inset" />
         ) : null
       }
       bodyClassName={cn(
@@ -183,13 +293,19 @@ export const NextObjectiveSection = ({
             return;
           }
 
-          applyStep(getObjectiveHandoverAfterAnimation(handover, "slide"));
+          afterAnimation("slide");
         },
       }}
       actions={
-        nextMilestone?.milestone_id != null ? (
-          <>
-            {hasDecision(nextMilestone) ? (
+        <div
+          className={cn(
+            "contents",
+            /* One line on phones: the main button takes the room left. */
+            layout === "phone" && "flex items-center gap-3 *:first:flex-1",
+          )}
+        >
+          {nextMilestone?.milestone_id != null ? (
+            hasMilestoneDecision(nextMilestone) ? (
               (decisionRecord ?? (
                 <RecordMilestoneButton
                   href={appRoutes.mainlinePlayProgressStoryRecord(
@@ -200,26 +316,16 @@ export const NextObjectiveSection = ({
                 />
               ))
             ) : (
-              <OverviewRecordButton
-                instant={{
-                  keepsSnapshot: nextMilestone.snapshot_policy_slug !== "none",
-                  toastMessage: [
-                    `${nextMilestone.milestone_name ?? "Milestone"} recorded`,
-                    shown.position?.sequence
-                      ? `${shown.position.sequence} of ${shown.position.total}`
-                      : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" · "),
-                }}
+              <PlayRecordButton
                 milestoneId={nextMilestone.milestone_id}
                 milestoneName={nextMilestone.milestone_name ?? "Milestone"}
+                nextObjective={
+                  getNextObjectiveRecord(nextMilestone, shown.position) ??
+                  undefined
+                }
               />
-            )}
-            <AddNoteDialog playId={playId} />
-          </>
-        ) : (
-          <>
+            )
+          ) : (
             <Link
               href={appRoutes.mainlinePlayProgressStory(playId)}
               className={buttonVariants({ variant: "secondary" })}
@@ -227,9 +333,9 @@ export const NextObjectiveSection = ({
               <AppIcon icon={appIcons.milestones.story} />
               See the Story
             </Link>
-            <AddNoteDialog playId={playId} />
-          </>
-        )
+          )}
+          <AddNoteDialog iconOnly={layout === "phone"} playId={playId} />
+        </div>
       }
     >
       <ObjectiveEyebrow
@@ -244,7 +350,11 @@ export const NextObjectiveSection = ({
       <h2 id={titleId} className={objectiveTitleClassNames.lg}>
         {nextMilestone?.milestone_name ?? "Every milestone recorded"}
       </h2>
-      {where ? <ObjectiveWhere>{where}</ObjectiveWhere> : null}
+      {where ? (
+        <ObjectiveWhere lines={layout === "phone" ? 1 : 2}>
+          {where}
+        </ObjectiveWhere>
+      ) : null}
     </ObjectiveCard>
   );
 };

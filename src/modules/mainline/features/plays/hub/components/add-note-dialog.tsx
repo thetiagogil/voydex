@@ -7,6 +7,7 @@ import { OverlayDialog } from "@/shared/components/overlay-dialog";
 import { addMainlinePlayNoteAction } from "@/modules/mainline/features/plays/hub/client/play-note-action";
 import { playNoteMaxLength } from "@/modules/mainline/features/plays/hub/utils/play-note-text";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { IconTip } from "@/shared/components/icon-tip";
 import { Button } from "@/shared/components/ui/button";
 import {
   Field,
@@ -24,6 +25,8 @@ type AddNoteDialogProps = {
    * the dialog alone, its open state the caller's.
    */
   control?: { onOpenChange: (open: boolean) => void; open: boolean };
+  /* A round pencil that names itself in a tip, beside a phone's main button. */
+  iconOnly?: boolean;
   playId: string;
   size?: ComponentProps<typeof Button>["size"];
 };
@@ -35,6 +38,7 @@ type AddNoteDialogProps = {
 export const AddNoteDialog = ({
   className,
   control,
+  iconOnly = false,
   playId,
   size = "default",
 }: AddNoteDialogProps) => {
@@ -77,7 +81,23 @@ export const AddNoteDialog = ({
 
   return (
     <>
-      {control ? null : (
+      {control ? null : iconOnly ? (
+        <IconTip
+          label="Add a note"
+          trigger={
+            <Button
+              type="button"
+              variant="secondary"
+              size="icon"
+              aria-label="Add a note"
+              className={className}
+              onClick={() => setOpen(true)}
+            >
+              <AppIcon icon={appIcons.actions.edit} />
+            </Button>
+          }
+        />
+      ) : (
         <Button
           type="button"
           variant="secondary"

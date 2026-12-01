@@ -96,6 +96,7 @@ export const StampGrid = ({
   onStampSelect,
   scrollLabel,
   slapMilestoneId = null,
+  smallMarks = true,
   stamps,
 }: {
   /* The grid's columns and gaps. */
@@ -121,6 +122,11 @@ export const StampGrid = ({
   scrollLabel?: string;
   /* The stamp that slaps down now. */
   slapMilestoneId?: number | null;
+  /*
+   * A row of small marks that keeps its count on one line, so a stamp may
+   * be under a phone's 44px tap; false where each stamp is a whole tap.
+   */
+  smallMarks?: boolean;
   stamps: PlayStamp[];
 }) => {
   const clock = useViewerClock();
@@ -128,11 +134,7 @@ export const StampGrid = ({
   return (
     <ul
       aria-label={scrollLabel ?? listLabel}
-      /*
-       * A row of small marks that keeps its count on one line, so a stamp
-       * may be under a phone's 44px tap. Each still opens on a tap.
-       */
-      data-small-marks
+      data-small-marks={smallMarks || undefined}
       tabIndex={scrollLabel ? 0 : undefined}
       className={cn("grid", scrollLabel && "focus-ring-inset", className)}
     >

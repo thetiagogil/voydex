@@ -4,7 +4,9 @@ import {
   getPokemonTypeCssVariables,
 } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
+import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
+import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
 import { TipCard, TipHead } from "@/shared/components/tip-parts";
 import {
@@ -106,17 +108,38 @@ export const PokemonAvatar = ({
   );
 };
 
-/* An open slot beside avatars: a dashed ring of the same size. */
+/*
+ * An open slot beside avatars: a dashed ring of the same size. With `href`
+ * it is the way to fill it, a plus in the ring (`label` names it).
+ */
 export const PokemonAvatarSlot = ({
   className,
+  href,
   label,
 }: {
   className?: string;
+  href?: string;
   label: string;
-}) => (
-  <span
-    className={cn("empty-slot block aspect-square rounded-full", className)}
-  >
-    <span className="sr-only">{label}</span>
-  </span>
-);
+}) => {
+  const ringClassName = cn(
+    "empty-slot block aspect-square rounded-full",
+    className,
+  );
+
+  return href ? (
+    <Link
+      href={href}
+      className={cn(
+        ringClassName,
+        "focus-ring text-ink-3 hover:text-ink-2 grid place-items-center transition-colors",
+      )}
+    >
+      <AppIcon icon={appIcons.actions.create} size="md" />
+      <span className="sr-only">{label}</span>
+    </Link>
+  ) : (
+    <span className={ringClassName}>
+      <span className="sr-only">{label}</span>
+    </span>
+  );
+};

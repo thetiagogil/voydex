@@ -3,7 +3,6 @@
 import { useCallback, useMemo, useState } from "react";
 
 import type { PokedexMode } from "@/config/play-tracking";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { ResetListButton } from "@/shared/components/reset-list-button";
 import { EmptyState } from "@/shared/components/empty-state";
 import { FilterResultsLine } from "@/shared/components/filter-results-line";
@@ -28,23 +27,11 @@ import type {
   PokedexProgressState,
   PokedexUpdateMode,
 } from "../../types";
+import { PokedexMarkModeControl } from "../../components/pokedex-mark-mode";
 import { PokedexEntryScopeFilter } from "./pokedex-entry-scope-filter";
 import { PokedexProgressEntrySection } from "./pokedex-progress-entry-section";
 
 const INITIAL_VISIBLE_SECTION_COUNT = 1;
-
-const updateModeOptions = [
-  {
-    icon: <AppIcon icon={appIcons.product.caught} aria-hidden />,
-    label: "Caught",
-    value: "caught",
-  },
-  {
-    icon: <AppIcon icon={appIcons.product.seen} aria-hidden />,
-    label: "Seen",
-    value: "seen",
-  },
-] as const;
 
 export const PokedexProgressBrowserSection = ({
   browseScopes,
@@ -196,12 +183,9 @@ export const PokedexProgressBrowserSection = ({
           }
           controls={(placement) => {
             const mode = (
-              <SegmentedControl
-                ariaLabel="Marking mode"
+              <PokedexMarkModeControl
                 onValueChange={setUpdateMode}
-                options={updateModeOptions}
                 value={updateMode}
-                variant="segment"
               />
             );
 

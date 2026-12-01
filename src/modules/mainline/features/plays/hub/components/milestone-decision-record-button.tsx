@@ -12,6 +12,34 @@ type DecisionMilestone = NonNullable<
 >;
 
 /*
+ * Story's record form for a choice milestone (Choose Starter), opened
+ * outside Story: by its button below, or by the phone's +.
+ */
+export const MilestoneDecisionRecordSheet = ({
+  milestone,
+  onOpenChange,
+  open,
+  playId,
+}: {
+  milestone: DecisionMilestone;
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
+  playId: string;
+}) => (
+  <StoryMilestoneEditor
+    intent="complete"
+    milestone={milestone}
+    onOpenChange={onOpenChange}
+    onSaved={() => {
+      onOpenChange(false);
+      toast.success(`${milestone.name} recorded`);
+    }}
+    open={open}
+    playId={playId}
+  />
+);
+
+/*
  * The main button for a choice milestone (Choose Starter) outside Story: it
  * opens Story's record form right where you are, so the choice is made
  * without leaving the page.
@@ -31,14 +59,9 @@ export const MilestoneDecisionRecordButton = ({
         label={`Record ${milestone.name}`}
         onClick={() => setOpen(true)}
       />
-      <StoryMilestoneEditor
-        intent="complete"
+      <MilestoneDecisionRecordSheet
         milestone={milestone}
         onOpenChange={setOpen}
-        onSaved={() => {
-          setOpen(false);
-          toast.success(`${milestone.name} recorded`);
-        }}
         open={open}
         playId={playId}
       />

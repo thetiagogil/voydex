@@ -7,7 +7,7 @@ import {
   formatJourneyPosition,
   type JourneyPosition,
 } from "@/modules/mainline/features/plays/shared/data/play-milestones";
-import { OverviewRecordButton } from "@/modules/mainline/features/plays/hub/views/overview/client/overview-recording";
+import { PlayRecordButton } from "@/modules/mainline/features/plays/hub/client/play-recording";
 import {
   getOverviewMilestoneWhere,
   type OverviewMilestone,
@@ -136,7 +136,7 @@ export const PartnerHeroSection = ({
                   </span>
                 ) : null}
               </span>
-              <OverviewRecordButton
+              <PlayRecordButton
                 className="ml-auto shrink-0"
                 label="Record"
                 milestoneId={nextMilestone.milestone_id}
