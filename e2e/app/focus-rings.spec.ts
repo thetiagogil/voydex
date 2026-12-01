@@ -142,6 +142,8 @@ test.describe("Focus rings and corner marks", () => {
       /* Progress and the Team pages open on a sub-view. */
       await page.waitForLoadState("load");
       await expect(page.locator("main").first()).toBeVisible();
+      /* The view has read the device: its loading spinner is gone. */
+      await expect(page.locator("main [aria-busy=true]")).toHaveCount(0);
       /* A team card has no mark of its own until it is shiny or breaks a rule. */
       if (view === "/progress/pokedex") {
         await expectCornerMarksShown(page);
