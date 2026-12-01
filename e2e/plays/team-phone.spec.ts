@@ -15,9 +15,13 @@ import { findSmallTaps } from "../support/taps";
 const activeTeam = (page: Page) =>
   page.getByRole("region", { name: /^Active team/ });
 const reserve = (page: Page) => page.getByRole("region", { name: /^Reserve/ });
-/* A saved change's toast, with its Undo. */
-const toasts = (page: Page) =>
-  page.getByRole("region", { name: /^Notifications/ });
+/* How many saves the device has written (`waitForAction` counts them too). */
+const countSaves = (page: Page) =>
+  page.evaluate(() => Number(document.documentElement.dataset.saves ?? 0));
+
+/* The open sheet's footer: the last change it saved, with its Undo. */
+const lastChange = (page: Page) =>
+  page.getByRole("dialog").locator('[data-slot="overlay-footer"]');
 
 /* Opens a Pokémon's sheet from its card or its tile on the roster. */
 const openSheet = async (page: Page, name: string, slot: RegExp) => {
@@ -71,7 +75,8 @@ test.describe("Team on a phone", () => {
   test("shows the six on the first screen, three across, and nothing drags @phone", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 390, height: 664 });
+    /* Five Pokémon join the partner first, one sheet each. */
+    test.setTimeout(120_000);
 
     for (const [search, choice] of [
       ["pidgey", "Pidgey"],
@@ -83,6 +88,8 @@ test.describe("Team on a phone", () => {
       await addFromPlus(page, search, choice);
     }
 
+    /* An iPhone in Safari, the size the plan measured. */
+    await page.setViewportSize({ width: 390, height: 664 });
     await page.evaluate(() => window.scrollTo(0, 0));
     const cards = activeTeam(page).getByRole("button", {
       name: /, Active slot \d$/,
@@ -90,23 +97,26 @@ test.describe("Team on a phone", () => {
 
     await expect(cards).toHaveCount(6, forTheAnswer);
     const bar = await page
-      .getByRole("navigation", { name: /./ })
-      .last()
+      .getByRole("navigation", { name: "Play sections" })
       .boundingBox();
-    const tops = new Set<number>();
+    const rows = new Map<number, number>();
+
+    expect(bar).not.toBeNull();
 
     for (const card of await cards.all()) {
-      const box = (await card.boundingBox())!;
+      const box = await card.boundingBox();
 
       /* Whole, above the bottom bar, with no scrolling. */
-      expect(box.y).toBeGreaterThanOrEqual(0);
-      expect(box.y + box.height).toBeLessThanOrEqual(bar!.y);
-      tops.add(Math.round(box.y));
-      await expect(card).not.toHaveAttribute("draggable", "true");
+      expect(box).not.toBeNull();
+      expect(box!.y).toBeGreaterThanOrEqual(0);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(bar!.y);
+      const top = Math.round(box!.y);
+      rows.set(top, (rows.get(top) ?? 0) + 1);
     }
 
-    /* Two rows of three. */
-    expect(tops.size).toBe(2);
+    /* Two rows of three, and nothing on the roster drags. */
+    expect([...rows.values()]).toEqual([3, 3]);
+    await expect(page.locator("main [draggable=true]")).toHaveCount(0);
     expect(await findSmallTaps(page)).toEqual([]);
     await expectAccessible(page);
   });
@@ -124,7 +134,7 @@ test.describe("Team on a phone", () => {
     await level.press("Enter");
     await typed;
     await expect(
-      toasts(page).getByText("Level 5", { exact: true }),
+      lastChange(page).getByText("Level 5", { exact: true }),
     ).toBeVisible(forTheAnswer);
     const before = 5;
 
@@ -133,29 +143,33 @@ test.describe("Team on a phone", () => {
     await expect(level).toHaveValue(String(before + 1));
     await saved;
     await expect(
-      toasts(page).getByText(`Level ${before + 1}`, { exact: true }),
+      lastChange(page).getByText(`Level ${before + 1}`, { exact: true }),
     ).toBeVisible(forTheAnswer);
     await expectAccessible(page);
 
-    /* Undo is in the toast, over the sheet; it saves the level it had. */
+    /* Undo is in the sheet's footer; it saves the level it had. */
     const undone = waitForAction(page);
-    await toasts(page).getByRole("button", { name: "Undo" }).click();
+    await lastChange(page).getByRole("button", { name: "Undo" }).click();
     await undone;
-    await expect(toasts(page).getByText("Changed back")).toBeVisible(
+    await expect(lastChange(page).getByText("Changed back")).toBeVisible(
       forTheAnswer,
     );
     await expect(sheet).toBeVisible();
     await expect(level).toHaveValue(String(before));
 
     /* Taps in a row save once, as one change. */
+    const savesBefore = await countSaves(page);
     const once = waitForAction(page);
     await sheet.getByRole("button", { name: "One level up" }).click();
     await sheet.getByRole("button", { name: "One level up" }).click();
     await sheet.getByRole("button", { name: "One level up" }).click();
     await once;
     await expect(
-      toasts(page).getByText(`Level ${before + 3}`, { exact: true }),
+      lastChange(page).getByText(`Level ${before + 3}`, { exact: true }),
     ).toBeVisible(forTheAnswer);
+    /* Longer than the taps' wait: no second save follows. */
+    await page.waitForTimeout(1200);
+    expect(await countSaves(page)).toBe(savesBefore + 1);
 
     await page.keyboard.press("Escape");
     await expect(sheet).toBeHidden();
@@ -176,9 +190,9 @@ test.describe("Team on a phone", () => {
     const shiny = waitForAction(page);
     await sheet.getByRole("checkbox", { name: "Shiny" }).click();
     await shiny;
-    await expect(toasts(page).getByText("Shiny", { exact: true })).toBeVisible(
-      forTheAnswer,
-    );
+    await expect(
+      lastChange(page).getByText("Shiny", { exact: true }),
+    ).toBeVisible(forTheAnswer);
 
     /* A move saves once it is picked, in the sheet as its next step. */
     const move = waitForAction(page);
@@ -189,7 +203,7 @@ test.describe("Team on a phone", () => {
     await expect(
       sheet.getByRole("combobox", { name: "Move 1: Bubble" }),
     ).toBeVisible(forTheAnswer);
-    await expect(toasts(page).getByText(/^Moves .*Bubble/)).toBeVisible(
+    await expect(lastChange(page).getByText(/^Moves .*Bubble/)).toBeVisible(
       forTheAnswer,
     );
 
@@ -198,7 +212,7 @@ test.describe("Team on a phone", () => {
     await sheet.getByRole("textbox", { name: "Nickname" }).fill("Squirty");
     await sheet.getByRole("textbox", { name: "Nickname" }).press("Enter");
     await named;
-    await expect(toasts(page).getByText("Nickname Squirty")).toBeVisible(
+    await expect(lastChange(page).getByText("Nickname Squirty")).toBeVisible(
       forTheAnswer,
     );
     sheet = page.getByRole("dialog", { name: "Squirty" });
@@ -209,11 +223,7 @@ test.describe("Team on a phone", () => {
 
     /* Undo takes back that one change only. */
     const undone = waitForAction(page);
-    await toasts(page)
-      .getByRole("listitem")
-      .filter({ hasText: "Nickname Squirty" })
-      .getByRole("button", { name: "Undo" })
-      .click();
+    await lastChange(page).getByRole("button", { name: "Undo" }).click();
     await undone;
     sheet = page.getByRole("dialog", { name: "Squirtle" });
     await expect(sheet).toBeVisible(forTheAnswer);
@@ -289,7 +299,7 @@ test.describe("Team on a phone", () => {
 
     /* Undo moves it back. */
     const back = waitForAction(page);
-    await toasts(page).getByRole("button", { name: "Undo" }).click();
+    await lastChange(page).getByRole("button", { name: "Undo" }).click();
     await back;
     await expect(sheet).toContainText("On the team · Slot 1", forTheAnswer);
     await page.keyboard.press("Escape");
@@ -353,6 +363,10 @@ test.describe("Team on a phone", () => {
     const wartortle = page.getByRole("dialog", { name: "Wartortle" });
 
     await expect(wartortle).toBeVisible(forTheAnswer);
+    /* Its latest moments are in the sheet, the evolution first. */
+    await expect(
+      wartortle.getByRole("list", { name: "Latest moments" }),
+    ).toContainText("Wartortle", forTheAnswer);
     await expect(
       wartortle.getByRole("button", { name: "Evolve into Blastoise" }),
     ).toBeEnabled(forTheAnswer);

@@ -155,8 +155,8 @@ changes in place and saves at once: its level with − and + (or typed),
 its moves, nature, ability, held item, Poké Ball, Tera Type, where and at
 what level you met it, nickname, gender, shiny, the Gigantamax Factor and
 its notes. A pick saves when it is picked, a typed field when it is left,
-a run of level taps once they stop, and each toast says what changed with
-Undo. Evolve is a button in the sheet (it stays open on what it evolved
+a run of level taps once they stop, and the sheet's footer says what
+changed with Undo. Evolve is a button in the sheet (it stays open on what it evolved
 into), Move shows the twelve slots and moves or swaps at once with Undo,
 Change form shows where it has forms, and More holds Replace, Retire, its
 battle forms or Z-Moves (its profile), Open in Codex and Delete record.

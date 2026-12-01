@@ -870,9 +870,9 @@ layout. The look is the same Center look.
   (`TeamMemberQuickSheet`): its level has − and + on its head
   (`NumberStepper`), Evolve, Move (the twelve slots) and Change form sit in
   a row, More holds the rest, and every fact saves the moment it is picked
-  (a typed one when it is left), each with Undo in its toast, so there is
-  no Save and no Review changes. Toasts sit over an open sheet, so Undo can
-  be tapped there.
+  (a typed one when it is left), so there is no Save and no Review
+  changes. Its footer says the last change with Undo, as a toast would sit
+  under the sheet.
 - Cut on phones only: drag and drop, hover highlights, the Plays grid, the
   Pokédex grid or list switch, the "Search and filters" setting and Leave
   the app once installed. Everything else stays, folded or simpler.

@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 import { appRoutes } from "@/config/routes";
 import { RuleWarningsNote } from "@/modules/mainline/features/plays/shared/components/rule-warnings-note";
@@ -29,9 +30,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
+import { cn } from "@/shared/utils/cn";
 
 import { useTeamMemberEditorOptions } from "../../client/use-team-member-editor-options";
 import { useTeamMemberQuickEdit } from "../../client/use-team-member-quick-edit";
+import type { ChangeReport } from "../../data/team-member-quick-edit";
 import {
   getTeamMemberPlaceLabel,
   getTeamMemberSpeciesLine,
@@ -56,7 +59,8 @@ const notEdited = () => false;
 /*
  * A Pokémon of yours on a phone (the plan's "A Pokémon"): one tall sheet
  * where every fact changes in place and saves at once, each with Undo, so
- * there is no form, Save or Review changes. Its level has − and + by its
+ * there is no form, Save or Review changes: its footer says the last
+ * change, with Undo. Its level has − and + by its
  * name. Evolve, Move (the twelve slots, no dragging) and Change form sit
  * in a row, and More holds Replace, Retire, its battle forms, Open in
  * Codex and Delete record. Then its moves, its details, who it is, its
@@ -85,8 +89,8 @@ export const TeamMemberQuickSheet = ({
   mechanics: GameMechanicsProfile;
   member: MainlinePlayTeamMember;
   moments: TeamMemberMomentsData | null;
-  /* Moves it to a stored slot, 1 to 12, at once, with its own Undo. */
-  onMove: (playPokemonId: string, toSlot: number) => void;
+  /* Moves it to a stored slot, 1 to 12, at once, saying so through `report`. */
+  onMove: (playPokemonId: string, toSlot: number, report: ChangeReport) => void;
   onOpenChange: (open: boolean) => void;
   /* Opens the species picker to choose who takes its place. */
   onReplace: () => void;
@@ -104,6 +108,51 @@ export const TeamMemberQuickSheet = ({
   const playPokemonId = member.play_pokemon_id ?? "";
   const name = getPlayTeamMemberName(member);
   const [moveOpen, setMoveOpen] = useState(false);
+  /* The last change, said in the footer while the sheet is open. */
+  const [last, setLast] = useState<{
+    message: string;
+    tone: "failed" | "saved";
+    undo?: () => void;
+  } | null>(null);
+  const openRef = useRef(open);
+
+  useEffect(() => {
+    openRef.current = open;
+  });
+
+  /*
+   * While the sheet is open its footer says what changed, as a toast would
+   * sit under the sheet. A save that lands once it has closed (a typed
+   * field left as it closed) is said in a toast.
+   */
+  const report: ChangeReport = {
+    failed: (message) => {
+      if (openRef.current) {
+        setLast({ message, tone: "failed" });
+      } else {
+        toast.error(message);
+      }
+    },
+    saved: (message, undo) => {
+      if (openRef.current) {
+        setLast({
+          message,
+          tone: "saved",
+          undo: undo
+            ? () => {
+                setLast(null);
+                undo();
+              }
+            : undefined,
+        });
+      } else {
+        toast.success(
+          message,
+          undo ? { action: { label: "Undo", onClick: undo } } : undefined,
+        );
+      }
+    },
+  };
   const { options, state: optionsState } = useTeamMemberEditorOptions({
     formId: member.form_id,
     open,
@@ -116,6 +165,7 @@ export const TeamMemberQuickSheet = ({
     member,
     options,
     playId,
+    report,
   });
   const actions = useTeamMemberActions({
     member,
@@ -125,6 +175,7 @@ export const TeamMemberQuickSheet = ({
       }
     },
     playId,
+    report,
   });
   const evolutions = options?.evolutions ?? [];
   const codexHref =
@@ -144,8 +195,10 @@ export const TeamMemberQuickSheet = ({
 
   const close = (nextOpen: boolean) => {
     if (!nextOpen) {
+      openRef.current = false;
       edit.flush();
       setMoveOpen(false);
+      setLast(null);
     }
 
     onOpenChange(nextOpen);
@@ -178,6 +231,34 @@ export const TeamMemberQuickSheet = ({
             badgeSize="sm"
             className="flex gap-1.5"
           />
+        </div>
+      }
+      footer={
+        <div className="flex min-h-9 w-full items-center gap-3 max-md:min-h-11">
+          <p
+            role="status"
+            className={cn(
+              "copy-note mr-auto inline-flex min-w-0 items-center gap-2",
+              last?.tone === "failed" ? "text-danger-deep" : "text-ink-2",
+            )}
+          >
+            {last ? (
+              <AppIcon
+                icon={
+                  last.tone === "failed"
+                    ? appIcons.status.error
+                    : appIcons.status.active
+                }
+                className={last.tone === "failed" ? "text-danger" : "text-ok"}
+              />
+            ) : null}
+            {last?.message ?? "Each change saves as you make it."}
+          </p>
+          {last?.undo ? (
+            <Button type="button" variant="secondary" onClick={last.undo}>
+              Undo
+            </Button>
+          ) : null}
         </div>
       }
       headBleed
@@ -313,7 +394,7 @@ export const TeamMemberQuickSheet = ({
                 selected={member.slot}
                 onPick={(slot) => {
                   if (slot !== member.slot) {
-                    onMove(playPokemonId, slot);
+                    onMove(playPokemonId, slot, report);
                   }
                 }}
               />

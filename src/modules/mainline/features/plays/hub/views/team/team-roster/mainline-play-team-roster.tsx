@@ -19,6 +19,7 @@ import {
   type AddPokemonPreset,
 } from "@/modules/mainline/features/plays/shared/components/add-pokemon-sheet";
 import type { AddPokemonPlacement } from "@/modules/mainline/features/plays/shared/components/add-pokemon-details-step";
+import type { ChangeReport } from "./data/team-member-quick-edit";
 import { TeamMemberQuickSheet } from "./sections/quick-sheet/team-member-quick-sheet";
 import { TeamRosterPhoneSection } from "./sections/roster/team-roster-phone-section";
 import { canEditTeamMember } from "./sections/selected-pokemon/team-member-model";
@@ -45,6 +46,16 @@ import {
   describeRosterMove,
   getRosterMove,
 } from "@/modules/mainline/features/plays/shared/utils/roster-moves";
+
+/* A change said in a toast, its Undo as the toast's action. */
+const toastReport: ChangeReport = {
+  failed: (message) => toast.error(message),
+  saved: (message, undo) =>
+    toast.success(
+      message,
+      undo ? { action: { label: "Undo", onClick: undo } } : undefined,
+    ),
+};
 
 type MainlinePlayTeamRosterProps = {
   /*
@@ -154,6 +165,7 @@ export const MainlinePlayTeamRoster = ({
     playPokemonId: string,
     toSlot: number,
     onSaved: () => void,
+    report: ChangeReport,
   ) => {
     startMoving(async () => {
       showMove({ playPokemonId, toSlot });
@@ -164,7 +176,7 @@ export const MainlinePlayTeamRoster = ({
       });
 
       if (result.status === "error") {
-        toast.error(result.message);
+        report.failed(result.message);
         return;
       }
 
@@ -172,8 +184,15 @@ export const MainlinePlayTeamRoster = ({
     });
   };
 
-  /* A drop, or the editor's Slot once saved; the toast's Undo moves it back. */
-  const moveMember = (playPokemonId: string, toSlot: number) => {
+  /*
+   * A drop, the editor's Slot once saved, or the phone sheet's Move; its
+   * Undo (in the toast, or the sheet's footer) moves it back.
+   */
+  const moveMember = (
+    playPokemonId: string,
+    toSlot: number,
+    report: ChangeReport = toastReport,
+  ) => {
     const member = roster.find(
       (candidate) => candidate.play_pokemon_id === playPokemonId,
     );
@@ -185,20 +204,23 @@ export const MainlinePlayTeamRoster = ({
     }
 
     if (move.kind === "blocked") {
-      toast.error(move.reason);
+      report.failed(move.reason);
       return;
     }
 
-    saveMove(playPokemonId, toSlot, () =>
-      toast.success(describeRosterMove(member, move), {
-        action: {
-          label: "Undo",
-          onClick: () =>
-            saveMove(playPokemonId, fromSlot, () =>
-              toast.success("Moved back"),
-            ),
-        },
-      }),
+    saveMove(
+      playPokemonId,
+      toSlot,
+      () =>
+        report.saved(describeRosterMove(member, move), () =>
+          saveMove(
+            playPokemonId,
+            fromSlot,
+            () => report.saved("Moved back"),
+            report,
+          ),
+        ),
+      report,
     );
   };
 

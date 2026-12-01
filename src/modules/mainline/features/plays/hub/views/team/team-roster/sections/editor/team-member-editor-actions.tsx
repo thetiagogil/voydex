@@ -32,6 +32,8 @@ import {
 import { removeMainlinePlayPokemonAction } from "@/modules/mainline/features/plays/shared/client/team-member-remove-actions";
 import { IconTip } from "@/shared/components/icon-tip";
 
+import type { ChangeReport } from "../../data/team-member-quick-edit";
+
 type Confirm = "delete" | "retire" | null;
 
 /*
@@ -152,16 +154,20 @@ export type TeamMemberActionOutcome = "changed" | "left";
 /*
  * The actions that act on a Pokémon at once, each recorded in History:
  * Evolve, Change form and Retire, and Delete record for mistakes. Retire
- * and Delete ask first, in `dialog`, which the caller places.
+ * and Delete ask first, in `dialog`, which the caller places. What happened
+ * is said in a toast, or through `report` where a sheet that stays open
+ * says it (the toast would sit under it).
  */
 export const useTeamMemberActions = ({
   member,
   onDone,
   playId,
+  report,
 }: {
   member: MainlinePlayTeamMember;
   onDone: (outcome: TeamMemberActionOutcome) => void;
   playId: string;
+  report?: ChangeReport;
 }) => {
   const [confirm, setConfirm] = useState<Confirm>(null);
   const [isPending, startTransition] = useTransition();
@@ -177,13 +183,22 @@ export const useTeamMemberActions = ({
       const result = await action();
 
       if (result.status === "error") {
-        toast.error(result.message);
+        if (report) {
+          report.failed(result.message);
+        } else {
+          toast.error(result.message);
+        }
         return;
       }
 
       setConfirm(null);
       onDone(outcome);
-      toast.success(successMessage);
+
+      if (report && outcome === "changed") {
+        report.saved(successMessage);
+      } else {
+        toast.success(successMessage);
+      }
     });
   };
 

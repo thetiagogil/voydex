@@ -25,7 +25,11 @@ const typedFields = new Set<TeamMemberEditorField>([
 export const isTypedQuickEditField = (field: TeamMemberEditorField) =>
   typedFields.has(field);
 
-const sameValue = (left: QuickEditValue, right: QuickEditValue) =>
+/* Whether two values of a field are the same (moves by their order). */
+export const sameQuickEditValue = (
+  left: QuickEditValue | undefined,
+  right: QuickEditValue | undefined,
+) =>
   Array.isArray(left) && Array.isArray(right)
     ? left.join() === right.join()
     : left === right;
@@ -43,7 +47,7 @@ export const getQuickEditBase = (
   const base = { ...saved };
 
   for (const [field, value] of pending) {
-    if (sameValue(saved[field], value)) {
+    if (sameQuickEditValue(saved[field], value)) {
       pending.delete(field);
     } else {
       Object.assign(base, { [field]: value });
@@ -71,7 +75,7 @@ export const isQuickEditChange = (
 ) =>
   typeof value === "string" && typeof base[field] === "string"
     ? value.trim() !== (base[field] as string).trim()
-    : !sameValue(base[field], value);
+    : !sameQuickEditValue(base[field], value);
 
 /*
  * The toast's words for one saved change, such as "Level 49", "Held item
@@ -99,4 +103,14 @@ export const describeQuickEdit = (
   return change.next === "Not recorded"
     ? `${change.label} cleared`
     : `${change.label} ${change.next}`;
+};
+
+/*
+ * Where a change made in a Pokémon's sheet is said: a toast on the page,
+ * or the phone sheet's own footer while it is open (a toast would sit
+ * under the sheet), with Undo where it can be undone.
+ */
+export type ChangeReport = {
+  failed: (message: string) => void;
+  saved: (message: string, undo?: () => void) => void;
 };
