@@ -86,3 +86,23 @@ export const startPlay = async (
 /* A name no other test's Play shares. */
 export const uniquePlayName = (label: string) =>
   `${label} ${Math.random().toString(36).slice(2, 7)}`;
+
+/*
+ * On a phone a Play's head (its facts, quick edits, rules and Play details)
+ * folds under the title bar, and the Play's name opens it. Elsewhere it is
+ * always open. It folds again on every page change.
+ */
+export const openPlayHead = async (page: Page) => {
+  const name = page
+    .locator("[data-phone-title-bar]")
+    .getByRole("heading", { level: 1 })
+    .getByRole("button");
+
+  if (
+    (await name.isVisible()) &&
+    (await name.getAttribute("aria-expanded")) === "false"
+  ) {
+    await name.click();
+    await expect(name).toHaveAttribute("aria-expanded", "true");
+  }
+};

@@ -11,6 +11,70 @@ export type MainlinePlayNavigationState = {
   activeTeamView: MainlinePlayTeamView | null;
 };
 
+/* One view of a Play's section: where it is and its name. */
+export type MainlinePlayView<TView extends string> = {
+  href: string;
+  label: string;
+  value: TView;
+};
+
+/* Team's views, in the order every screen lists them. */
+export const getMainlinePlayTeamViews = (
+  playId: string,
+): MainlinePlayView<MainlinePlayTeamView>[] => [
+  {
+    href: appRoutes.mainlinePlayTeam(playId),
+    label: "Roster",
+    value: "roster",
+  },
+  {
+    href: appRoutes.mainlinePlayTeamPlan(playId),
+    label: "Plan",
+    value: "plan",
+  },
+  {
+    href: appRoutes.mainlinePlayTeamAnalysis(playId),
+    label: "Analysis",
+    value: "analysis",
+  },
+];
+
+/*
+ * Progress's views: Story until the Play turns it off, the Pokédex, and
+ * Collectibles where the game has them and the Play tracks them.
+ */
+export const getMainlinePlayProgressViews = (
+  playId: string,
+  {
+    collectiblesAvailable,
+    storyTracked,
+  }: { collectiblesAvailable: boolean; storyTracked: boolean },
+): MainlinePlayView<MainlinePlayProgressView>[] => [
+  ...(storyTracked
+    ? [
+        {
+          href: appRoutes.mainlinePlayProgressStory(playId),
+          label: "Story",
+          value: "story" as const,
+        },
+      ]
+    : []),
+  {
+    href: appRoutes.mainlinePlayProgressPokedex(playId),
+    label: "Pokédex",
+    value: "pokedex",
+  },
+  ...(collectiblesAvailable
+    ? [
+        {
+          href: appRoutes.mainlinePlayProgressCollectibles(playId),
+          label: "Collectibles",
+          value: "collectibles" as const,
+        },
+      ]
+    : []),
+];
+
 /* A tab just picked: where it goes, and the page it was picked on. */
 export type MainlinePlayPickedTab = { from: string; href: string };
 

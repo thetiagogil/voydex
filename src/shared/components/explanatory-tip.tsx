@@ -61,7 +61,7 @@ const infoDotToneClassNames: Record<InfoDotTone, string> = {
   warn: "bg-warn-soft text-warn-ink hover:text-warn-ink",
 };
 
-/* v3 `.infotip`: a round "i" dot with at least a 40px hit area. */
+/* v3 `.infotip`: a round "i" dot with at least a 38px hit area, 44px on phones. */
 const infoDotClassName =
   "text-ink-2 hover:text-ink relative inline-grid shrink-0 cursor-help place-items-center rounded-full align-middle transition-colors focus-ring";
 
@@ -71,19 +71,19 @@ const infoDotVariantClassNames: Record<
 > = {
   dot: {
     /* A light ink wash, so the disc shows on white, a band and a tint alike. */
-    dot: "bg-ink/8 size-4.5 after:absolute after:-inset-2.5",
+    dot: "bg-ink/8 size-4.5 after:absolute after:-inset-2.5 max-md:after:-inset-3.25",
     glyph: "text-12",
   },
   icon: {
-    dot: "text-ink-3 size-4.5 after:absolute after:-inset-2.5",
+    dot: "text-ink-3 size-4.5 after:absolute after:-inset-2.5 max-md:after:-inset-3.25",
     glyph: "",
   },
   raised: {
-    dot: "bg-surface bubble size-6 after:absolute after:-inset-2",
+    dot: "bg-surface bubble size-6 after:absolute after:-inset-2 max-md:after:-inset-2.5",
     glyph: "text-13",
   },
   subtle: {
-    dot: "text-ink-3 size-3.5 opacity-60 hover:opacity-100 after:absolute after:-inset-2.5",
+    dot: "text-ink-3 size-3.5 opacity-60 hover:opacity-100 after:absolute after:-inset-2.5 max-md:after:-inset-3.75",
     glyph: "",
   },
 };

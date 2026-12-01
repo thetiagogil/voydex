@@ -168,8 +168,8 @@ export const SegmentedControl = <TValue extends string>({
           // The pick moves at once, never fades.
           "inline-flex items-center gap-2 rounded-full whitespace-nowrap [&_svg]:size-4",
           size === "sm" && variant !== "tabs"
-            ? "text-13 h-9 min-w-9 justify-center px-3 font-bold"
-            : "text-13 h-9 px-4 font-bold",
+            ? "text-13 h-9 max-md:h-11 min-w-9 justify-center px-3 font-bold"
+            : "text-13 h-9 max-md:h-11 px-4 font-bold",
           variant === "tabs" && getTabPillClassName(isActive),
           variant === "tabs" &&
             isDisabled &&
@@ -182,8 +182,8 @@ export const SegmentedControl = <TValue extends string>({
            * With its 4px track a segment is one of the two control heights:
            * 48px like a field, or 36px (\`sm\`) like a pill.
            */
-          variant === "segment" && size === "md" && "h-10 px-3.5",
-          variant === "segment" && size === "sm" && "h-7",
+          variant === "segment" && size === "md" && "h-10 max-md:h-11 px-3.5",
+          variant === "segment" && size === "sm" && "h-7 max-md:h-11",
           iconOnly && "px-3.5 sm:px-3",
           evenWidth && "w-12 justify-center px-0",
           fullWidth && "flex-1 justify-center",

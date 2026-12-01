@@ -243,8 +243,8 @@ export const PlannerTopSection = ({
               href={appRoutes.mainlinePlans}
               className={cn(
                 buttonVariants({ variant: "secondary" }),
-                /* From `lg` up the bar's Team Planner menu leads there. */
-                "lg:hidden",
+                /* From 768px the bar's Team Planner menu leads there. */
+                "md:hidden",
               )}
             >
               <AppIcon icon={appIcons.views.mainline.plans} inline="start" />

@@ -9,7 +9,15 @@ import {
   menuSheetBackdropClassName,
   menuSheetPopupClassName,
   menuSheetPositionerClassName,
+  menuStepPopupClassName,
+  menuStepPositionerClassName,
 } from "@/shared/components/ui/menu-surface";
+import {
+  MenuCloseProvider,
+  MenuStepHead,
+  useMenuCloseRef,
+  useMenuStepHost,
+} from "@/shared/components/ui/menu-step";
 import { cn } from "@/shared/utils/cn";
 import {
   InputGroup,
@@ -19,8 +27,25 @@ import {
 } from "@/shared/components/ui/input-group";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react";
 import { CheckIcon, ChevronDownIcon, SearchIcon, XIcon } from "lucide-react";
+import type { ReactNode } from "react";
 
-const Combobox = ComboboxPrimitive.Root;
+/* A searchable list, with the close its step's back arrow needs on a phone. */
+const Combobox = <
+  Value,
+  Multiple extends boolean | undefined = false,
+  Item = Value,
+>({
+  actionsRef,
+  ...props
+}: ComboboxPrimitive.Root.Props<Value, Multiple, Item>) => {
+  const closeRef = useMenuCloseRef(actionsRef);
+
+  return (
+    <MenuCloseProvider closeRef={closeRef}>
+      <ComboboxPrimitive.Root actionsRef={closeRef} {...props} />
+    </MenuCloseProvider>
+  );
+};
 
 const ComboboxValue = ({ ...props }: ComboboxPrimitive.Value.Props) => {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />;
@@ -124,34 +149,49 @@ const ComboboxContent = ({
   align = "start",
   alignOffset = 0,
   anchor,
+  children,
+  stepTitle,
   ...props
 }: ComboboxPrimitive.Popup.Props &
   Pick<
     ComboboxPrimitive.Positioner.Props,
     "side" | "align" | "sideOffset" | "alignOffset" | "anchor"
-  >) => {
+  > & {
+    /* What is being picked, at the top of its step inside a phone's sheet. */
+    stepTitle?: ReactNode;
+  }) => {
+  const stepHost = useMenuStepHost();
+
   return (
-    <ComboboxPrimitive.Portal>
-      <ComboboxPrimitive.Backdrop className={menuSheetBackdropClassName} />
+    <ComboboxPrimitive.Portal container={stepHost ?? undefined}>
+      {stepHost ? null : (
+        <ComboboxPrimitive.Backdrop className={menuSheetBackdropClassName} />
+      )}
       <ComboboxPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
         anchor={anchor}
-        className={cn("isolate z-50", menuSheetPositionerClassName)}
+        className={cn(
+          "isolate z-50",
+          stepHost ? menuStepPositionerClassName : menuSheetPositionerClassName,
+        )}
       >
+        {stepHost ? <MenuStepHead title={stepTitle} /> : null}
         <ComboboxPrimitive.Popup
           data-slot="combobox-content"
           data-chips={!!anchor}
           className={cn(
             menuPanelClassName,
             "group/combobox-content data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[max(calc(var(--anchor-width)+(--spacing(7))),14rem)] origin-(--transform-origin) overflow-hidden duration-100 data-[chips=true]:min-w-(--anchor-width)",
-            menuSheetPopupClassName,
+            stepHost ? menuStepPopupClassName : menuSheetPopupClassName,
             className,
           )}
           {...props}
-        />
+        >
+          {children}
+        </ComboboxPrimitive.Popup>
       </ComboboxPrimitive.Positioner>
     </ComboboxPrimitive.Portal>
   );

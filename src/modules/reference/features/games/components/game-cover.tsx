@@ -26,6 +26,14 @@ const coverSizeClassNames = {
     image: "h-10 w-auto max-w-none border-[2.5px] border-white",
   },
   /*
+   * A Play's cover on the phone's red title bar: 32px tall in a thin white
+   * frame, its width from its own shape.
+   */
+  bar: {
+    fallback: "text-12 h-8 w-auto border-2 border-white",
+    image: "h-8 w-auto max-w-none border-2 border-white",
+  },
+  /*
    * A game in a list of rows (Where to find, exclusives, Plays, time
    * played): the docked size, its true width, centred in a 48px slot that
    * fits the widest box, so the names beside every cover line up.
@@ -133,7 +141,8 @@ type GameCoverProps = {
  * stand-in with the game's initials in its colour. A cover that fails to load
  * falls back to the stand-in too. Every cover, everywhere, sits in a white
  * frame on a soft shadow, as a box on a shelf: the same 4px frame at every
- * size, except the two thumbnails (a picker option, a docked bar), where 4px
+ * size, except the thumbnails (a picker option, a docked bar, the phone's title
+ * bar), where 4px
  * would cover the art.
  */
 const GameCoverBox = ({

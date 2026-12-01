@@ -16,7 +16,8 @@ type MainlinePlayDockedBarProps = {
 /*
  * Once the Play's head scrolls away, it comes back condensed and docks to the
  * top edge (`DockedBar`): the cover, the name and the same tabs. Sticky
- * panels read `--play-dock-offset` to stay clear of it.
+ * panels read `--play-dock-offset` to stay clear of it. Not on phones,
+ * where the Play's title bar stays at the top and its tabs are at the bottom.
  */
 export const MainlinePlayDockedBar = ({
   children,
@@ -27,6 +28,7 @@ export const MainlinePlayDockedBar = ({
 }: MainlinePlayDockedBarProps) => (
   <DockedBar
     offsetProperty="--play-dock-offset"
+    onPhones={false}
     picture={
       <GameCover
         alt=""

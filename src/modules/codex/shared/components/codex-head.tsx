@@ -12,7 +12,7 @@ import type { ReactNode } from "react";
  * chevron, never as a button: no fill, no line, the path's own size.
  */
 export const codexHeadPickerTriggerClassName =
-  "copy-label! text-ink-2 hover:text-ink h-auto! max-w-full gap-1 rounded-xs border-transparent! bg-transparent! px-1 py-0.5 underline-offset-3 hover:bg-transparent! hover:underline aria-expanded:bg-transparent!";
+  "copy-label! text-ink-2 hover:text-ink h-auto! max-w-full gap-1 rounded-xs border-transparent! bg-transparent! px-1 py-0.5 underline-offset-3 hover:bg-transparent! hover:underline aria-expanded:bg-transparent! max-md:after:absolute max-md:after:-inset-y-2.5 max-md:after:content-['']";
 
 export type CodexCrumb = {
   /* Omitted on the last step, the page you're on. */

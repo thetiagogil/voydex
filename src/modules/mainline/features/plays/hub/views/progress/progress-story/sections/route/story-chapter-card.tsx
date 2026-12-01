@@ -83,6 +83,8 @@ export const StoryChapterCard = ({
           <ul
             aria-label={`${name} milestones`}
             className="flex flex-wrap gap-1.5"
+            /* A folded chapter's stops: small marks, each opening its milestone. */
+            data-small-marks
           >
             {milestones.map((milestone) => (
               <li key={milestone.id}>

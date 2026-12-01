@@ -5,7 +5,10 @@ import {
   appBarItems,
   codexLink,
   codexViewLinks,
+  getPhoneBarPage,
   isCurrentBarItem,
+  isCurrentTab,
+  isPlayPath,
   isCurrentBarView,
   isCurrentLink,
   mainlineLinks,
@@ -141,5 +144,56 @@ describe("app navigation", () => {
     expect(isCurrentBarView("/app/codex/pokemon/pikachu", null, pokemon)).toBe(
       true,
     );
+  });
+
+  it("gives phones four tabs: Plays and the Planner, then the Codex and You", () => {
+    expect(tabBarLinks.map((link) => link.shortLabel)).toEqual([
+      "Plays",
+      "Planner",
+    ]);
+  });
+
+  it("keeps Plays current on Home, where the app opens", () => {
+    const plays = tabBarLinks.find((link) => link.slug === "plays")!;
+    const planner = tabBarLinks.find((link) => link.slug === "planner")!;
+
+    expect(isCurrentTab("/app", plays)).toBe(true);
+    expect(isCurrentTab("/app/plays", plays)).toBe(true);
+    expect(isCurrentTab("/app", planner)).toBe(false);
+    expect(isCurrentTab("/app/plans", planner)).toBe(true);
+  });
+
+  it("knows a Play's pages, which wear the Play's own bars", () => {
+    expect(isPlayPath("/app/plays/play")).toBe(true);
+    expect(isPlayPath("/app/plays/play/team/analysis")).toBe(true);
+    expect(isPlayPath("/app/plays")).toBe(false);
+    expect(isPlayPath("/app/plays/playground")).toBe(false);
+  });
+
+  it("names each page on the phone's title bar, with a way back where it has one", () => {
+    expect(getPhoneBarPage("/app")).toBeNull();
+    expect(getPhoneBarPage("/app/plays")).toEqual({ title: "Plays" });
+    expect(getPhoneBarPage("/app/plays/")).toEqual({ title: "Plays" });
+    expect(getPhoneBarPage("/app/planner")).toEqual({ title: "Team Planner" });
+    expect(getPhoneBarPage("/app/plans/plan")).toEqual({
+      back: { href: "/app/plans", label: "Back to My Plans" },
+      title: "Team Planner",
+    });
+    expect(getPhoneBarPage("/app/settings")).toEqual({
+      back: { href: "/app/you", label: "Back to You" },
+      title: "Settings",
+    });
+    expect(getPhoneBarPage("/app/codex/pokemon/pikachu")).toEqual({
+      back: { href: "/app/codex/pokemon", label: "Back to Pokémon" },
+      title: "Pokémon",
+    });
+    expect(getPhoneBarPage("/app/codex/games/swsh")).toEqual({
+      back: { href: "/app/codex/games", label: "Back to Games" },
+      title: "Games",
+    });
+    expect(getPhoneBarPage("/app/codex/games/swsh/pokedexes/galar")).toEqual({
+      back: { href: "/app/codex/games/swsh", label: "Back to the game" },
+      title: "Games",
+    });
   });
 });

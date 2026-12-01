@@ -11,6 +11,10 @@ import {
 } from "react";
 
 import { DialogDescription, DialogTitle } from "@/shared/components/ui/dialog";
+import {
+  OverlayStepHostProvider,
+  overlayStepHostClassName,
+} from "@/shared/components/ui/menu-step";
 import { SheetDescription, SheetTitle } from "@/shared/components/ui/sheet";
 import { cn } from "@/shared/utils/cn";
 
@@ -119,6 +123,8 @@ export const OverlayFrame = ({
 }: OverlayFrameProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [bodyRef, scrollsByKeyboard] = useKeyboardScroll();
+  /* Where a picker inside opens as this overlay's next step, on phones. */
+  const [stepHost, setStepHost] = useState<HTMLDivElement | null>(null);
   const isDialog = placement === "dialog";
   const isBottom = placement === "bottom";
   const Title = isDialog ? DialogTitle : SheetTitle;
@@ -209,12 +215,13 @@ export const OverlayFrame = ({
     </div>
   ) : null;
   const parts = (
-    <>
+    <OverlayStepHostProvider value={stepHost}>
       {titleHidden ? titleBlock : null}
       {header}
       {body}
       {footerRow}
-    </>
+      <div ref={setStepHost} className={overlayStepHostClassName} />
+    </OverlayStepHostProvider>
   );
 
   return form ? (

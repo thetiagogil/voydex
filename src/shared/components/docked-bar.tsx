@@ -12,6 +12,11 @@ type DockedBarProps = {
    * room it covers, so sticky panels stay clear of it.
    */
   offsetProperty?: string;
+  /*
+   * On phones the bar docks under the red title bar, which stays at the
+   * top; `false` leaves it out on phones (a Play, whose title bar is enough).
+   */
+  onPhones?: boolean;
   /* A small picture before the title, from `sm` up (a cover, a portrait). */
   picture?: ReactNode;
   /* The room a jumped-to or focused element keeps under the bar. */
@@ -34,6 +39,7 @@ const DOCKED_BAR_HEIGHT = "76px";
 export const DockedBar = ({
   children,
   offsetProperty,
+  onPhones = true,
   picture,
   scrollPadding,
   title,
@@ -90,7 +96,8 @@ export const DockedBar = ({
         aria-hidden={!isDocked}
         inert={!isDocked}
         className={cn(
-          "fixed inset-x-0 top-0 z-30 transition-[translate,opacity,visibility] duration-200 ease-out",
+          "fixed inset-x-0 top-0 z-30 transition-[translate,opacity,visibility] duration-200 ease-out max-md:top-[calc(var(--bar-h)+env(safe-area-inset-top))]",
+          !onPhones && "max-md:hidden",
           isDocked
             ? "visible translate-y-0 opacity-100"
             : "invisible -translate-y-[calc(100%+16px)] opacity-0",

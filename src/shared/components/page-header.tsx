@@ -1,6 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
 
 import { PageHeadTool } from "@/shared/components/page-head-tool";
+import { usePhoneBarTitle } from "@/shared/components/phone-title-bar";
 import { cn } from "@/shared/utils/cn";
 
 type PageHeaderProps = {
@@ -21,7 +24,9 @@ type PageHeaderProps = {
  * below that), and an optional action that sits at the end of the row from
  * `sm` up. A tool handed down by the
  * page (`PageHeadToolProvider`) sits just before the action, so the main
- * action keeps the row's edge.
+ * action keeps the row's edge. On phones, where the red bar already names
+ * the page, the same title steps out of sight (it stays the page's heading
+ * for screen readers).
  */
 export const PageHeader = ({
   action,
@@ -32,15 +37,22 @@ export const PageHeader = ({
   note,
   title,
 }: PageHeaderProps) => {
+  const barTitle = usePhoneBarTitle();
+  const isOnBar = Heading === "h1" && barTitle !== null && title === barTitle;
+
   return (
     <div
       className={cn(
         "flex flex-col gap-x-6 gap-y-4 pt-4 sm:flex-row sm:items-end sm:justify-between sm:pt-6",
+        isOnBar && "max-md:gap-y-3 max-md:pt-1",
         className,
       )}
     >
       <div className="min-w-0">
-        <Heading id={headingId} className="title-page">
+        <Heading
+          id={headingId}
+          className={cn("title-page", isOnBar && "max-md:sr-only")}
+        >
           {title}
         </Heading>
         {description ? (

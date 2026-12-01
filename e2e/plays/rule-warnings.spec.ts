@@ -2,10 +2,11 @@ import { expect, test, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
-import { startPlay, uniquePlayName } from "../support/plays";
+import { openPlayHead, startPlay, uniquePlayName } from "../support/plays";
 
 /* The Play head's chip, opened: each broken rule and what breaks it. */
 const openRuleBreaks = async (page: Page, count: string) => {
+  await openPlayHead(page);
   await page.getByRole("button", { name: count }).click();
 
   return page.getByRole("dialog", { name: count });
@@ -194,6 +195,7 @@ test.describe("Rule warnings", () => {
     });
 
     /* Brock's Onix is Lv. 14, and Brock is the first battle ahead. */
+    await openPlayHead(page);
     await page.getByRole("button", { name: "Play details" }).click();
     await page.getByRole("button", { name: "About Level caps" }).click();
     await expect(
@@ -246,6 +248,7 @@ test.describe("Rule warnings", () => {
     });
 
     /* Zach's Pidgey and Pikachu are Lv. 9, and Zach is the first match ahead. */
+    await openPlayHead(page);
     await page.getByRole("button", { name: "Play details" }).click();
     await page.getByRole("button", { name: "About Level caps" }).click();
     await expect(

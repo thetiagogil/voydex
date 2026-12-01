@@ -63,6 +63,8 @@ export const HomeActivityHistory = ({ instants }: { instants: string[] }) => {
       <div
         role="group"
         aria-label="Activity history"
+        /* A chart's squares: under a phone's 44px tap, each with its tip. */
+        data-small-marks
         className="grid auto-cols-fr grid-flow-col grid-rows-7 gap-1 sm:gap-1.5"
       >
         {weeks.flatMap((week, weekIndex) =>

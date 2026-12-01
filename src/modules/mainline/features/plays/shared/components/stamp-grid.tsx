@@ -128,6 +128,11 @@ export const StampGrid = ({
   return (
     <ul
       aria-label={scrollLabel ?? listLabel}
+      /*
+       * A row of small marks that keeps its count on one line, so a stamp
+       * may be under a phone's 44px tap. Each still opens on a tap.
+       */
+      data-small-marks
       tabIndex={scrollLabel ? 0 : undefined}
       className={cn("grid", scrollLabel && "focus-ring-inset", className)}
     >

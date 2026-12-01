@@ -9,14 +9,34 @@ import {
   menuSheetBackdropClassName,
   menuSheetPopupClassName,
   menuSheetPositionerClassName,
+  menuStepPopupClassName,
+  menuStepPositionerClassName,
 } from "@/shared/components/ui/menu-surface";
+import {
+  MenuCloseProvider,
+  MenuStepHead,
+  useMenuCloseRef,
+  useMenuStepHost,
+} from "@/shared/components/ui/menu-step";
 import { cn } from "@/shared/utils/cn";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import * as React from "react";
 
-const Select = SelectPrimitive.Root;
+/* A select, with the close its step's back arrow needs on a phone. */
+const Select = <Value, Multiple extends boolean | undefined = false>({
+  actionsRef,
+  ...props
+}: SelectPrimitive.Root.Props<Value, Multiple>) => {
+  const closeRef = useMenuCloseRef(actionsRef);
+
+  return (
+    <MenuCloseProvider closeRef={closeRef}>
+      <SelectPrimitive.Root actionsRef={closeRef} {...props} />
+    </MenuCloseProvider>
+  );
+};
 
 const SelectGroup = ({ className, ...props }: SelectPrimitive.Group.Props) => {
   return (
@@ -59,7 +79,7 @@ const SelectValue = ({ className, ...props }: SelectPrimitive.Value.Props) => {
  * a white card on a soft shadow holding the caller's own content.
  */
 const selectTriggerVariants = cva(
-  "flex w-fit items-center justify-between gap-1.5 text-15 font-bold whitespace-nowrap select-none focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-12 data-[size=sm]:h-9 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus-ring",
+  "flex w-fit items-center justify-between gap-1.5 text-15 font-bold whitespace-nowrap select-none focus-visible:outline-offset-1 disabled:cursor-not-allowed disabled:opacity-50 data-[size=default]:h-12 data-[size=sm]:h-9 max-md:data-[size=sm]:h-11 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus-ring",
   {
     variants: {
       variant: {
@@ -116,30 +136,42 @@ const SelectContent = ({
   align = "center",
   alignOffset = 0,
   alignItemWithTrigger = false,
+  stepTitle,
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<
     SelectPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
-  >) => {
+  > & {
+    /* What is being picked, at the top of its step inside a phone's sheet. */
+    stepTitle?: React.ReactNode;
+  }) => {
+  const stepHost = useMenuStepHost();
+
   return (
-    <SelectPrimitive.Portal>
-      <SelectPrimitive.Backdrop className={menuSheetBackdropClassName} />
+    <SelectPrimitive.Portal container={stepHost ?? undefined}>
+      {stepHost ? null : (
+        <SelectPrimitive.Backdrop className={menuSheetBackdropClassName} />
+      )}
       <SelectPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
-        className={cn("isolate z-50", menuSheetPositionerClassName)}
+        className={cn(
+          "isolate z-50",
+          stepHost ? menuStepPositionerClassName : menuSheetPositionerClassName,
+        )}
       >
+        {stepHost ? <MenuStepHead title={stepTitle} /> : null}
         <SelectPrimitive.Popup
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
             menuPanelClassName,
             "data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 relative isolate z-50 max-h-(--available-height) w-max max-w-[min(24rem,calc(100vw-2rem))] min-w-[max(var(--anchor-width),14rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto duration-100 data-[align-trigger=true]:animate-none",
-            menuSheetPopupClassName,
+            stepHost ? menuStepPopupClassName : menuSheetPopupClassName,
             className,
           )}
           {...props}

@@ -8,6 +8,8 @@ import { appRoutes } from "@/config/routes";
 import {
   getMainlinePlayMarkedPath,
   getMainlinePlayNavigationState,
+  getMainlinePlayProgressViews,
+  getMainlinePlayTeamViews,
   type MainlinePlayPickedTab,
   type MainlinePlayProgressView,
   type MainlinePlayTeamView,
@@ -34,41 +36,47 @@ type MainlinePlayNavigationProps = {
   playId: string;
 };
 
-type TeamNavigationView = {
-  description: string;
-  href?: string;
-  icon: AppIconComponent;
-  label: string;
-  value: MainlinePlayTeamView;
+type ViewDetails = { description: string; icon: AppIconComponent };
+
+/* What each view is for, with its icon, in the tabs' menus. */
+const teamViewDetails: Record<MainlinePlayTeamView, ViewDetails> = {
+  analysis: {
+    description: "Review type coverage and team composition.",
+    icon: appIcons.product.battle,
+  },
+  plan: {
+    description: "Compare the recorded team with its linked plan.",
+    icon: appIcons.views.mainline.planner,
+  },
+  roster: {
+    description: "Manage the team recorded in this Play.",
+    icon: appIcons.views.mainline.team,
+  },
 };
 
-const teamViewLabels: Record<MainlinePlayTeamView, string> = {
-  analysis: "Analysis",
-  plan: "Plan",
-  roster: "Roster",
+const progressViewDetails: Record<MainlinePlayProgressView, ViewDetails> = {
+  collectibles: {
+    description: "Track game-specific collectibles and discoveries.",
+    icon: appIcons.views.mainline.collectibles,
+  },
+  pokedex: {
+    description: "Track regional Pokédex completion.",
+    icon: appIcons.views.mainline.pokedex,
+  },
+  story: {
+    description: "Track story milestones and objectives.",
+    icon: appIcons.views.mainline.story,
+  },
 };
 
-const progressViewLabels: Record<MainlinePlayProgressView, string> = {
-  collectibles: "Collectibles",
-  pokedex: "Pokédex",
-  story: "Story",
-};
+const labelOf = <TView extends string>(
+  views: { label: string; value: TView }[],
+  value: TView | null,
+) => views.find((view) => view.value === value)?.label ?? null;
 
-const getCompoundLabel = <TView extends string>({
-  activeView,
-  labels,
-  sectionLabel,
-}: {
-  activeView: TView | null;
-  labels: Record<TView, string>;
-  sectionLabel: string;
-}) => {
-  if (!activeView) {
-    return sectionLabel;
-  }
-
-  return `${sectionLabel} · ${labels[activeView]}`;
-};
+/* "Team · Analysis" while on one of its views, else the section's name. */
+const getCompoundLabel = (sectionLabel: string, viewLabel: string | null) =>
+  viewLabel ? `${sectionLabel} · ${viewLabel}` : sectionLabel;
 
 /*
  * A Play's tabs: quiet pills, the active one solid. Team and Progress open
@@ -109,70 +117,22 @@ export const MainlinePlayNavigation = ({
 
     setPicked({ from: pathname, href });
   };
-  const teamLabel = getCompoundLabel({
-    activeView: state.activeTeamView,
-    labels: teamViewLabels,
-    sectionLabel: "Team",
-  });
-  const progressLabel = getCompoundLabel({
-    activeView: state.activeProgressView,
-    labels: progressViewLabels,
-    sectionLabel: "Progress",
-  });
-  const teamViews: TeamNavigationView[] = [
-    {
-      description: "Manage the team recorded in this Play.",
-      href: appRoutes.mainlinePlayTeam(playId),
-      icon: appIcons.views.mainline.team,
-      label: "Roster",
-      value: "roster",
-    },
-    {
-      description: "Compare the recorded team with its linked plan.",
-      href: appRoutes.mainlinePlayTeamPlan(playId),
-      icon: appIcons.views.mainline.planner,
-      label: "Plan",
-      value: "plan",
-    },
-    {
-      description: "Review type coverage and team composition.",
-      href: appRoutes.mainlinePlayTeamAnalysis(playId),
-      icon: appIcons.product.battle,
-      label: "Analysis",
-      value: "analysis",
-    },
-  ];
-  const progressViews = [
-    ...(storyTracked
-      ? [
-          {
-            description: "Track story milestones and objectives.",
-            href: appRoutes.mainlinePlayProgressStory(playId),
-            icon: appIcons.views.mainline.story,
-            label: "Story",
-            value: "story",
-          } as const,
-        ]
-      : []),
-    {
-      description: "Track regional Pokédex completion.",
-      href: appRoutes.mainlinePlayProgressPokedex(playId),
-      icon: appIcons.views.mainline.pokedex,
-      label: "Pokédex",
-      value: "pokedex",
-    },
-    ...(collectiblesAvailable
-      ? [
-          {
-            description: "Track game-specific collectibles and discoveries.",
-            href: appRoutes.mainlinePlayProgressCollectibles(playId),
-            icon: appIcons.views.mainline.collectibles,
-            label: "Collectibles",
-            value: "collectibles",
-          } as const,
-        ]
-      : []),
-  ] as const;
+  const teamViews = getMainlinePlayTeamViews(playId).map((view) => ({
+    ...view,
+    ...teamViewDetails[view.value],
+  }));
+  const progressViews = getMainlinePlayProgressViews(playId, {
+    collectiblesAvailable,
+    storyTracked,
+  }).map((view) => ({ ...view, ...progressViewDetails[view.value] }));
+  const teamLabel = getCompoundLabel(
+    "Team",
+    labelOf(teamViews, state.activeTeamView),
+  );
+  const progressLabel = getCompoundLabel(
+    "Progress",
+    labelOf(progressViews, state.activeProgressView),
+  );
 
   return (
     <NavigationMenuBar
@@ -205,25 +165,16 @@ export const MainlinePlayNavigation = ({
           <span className="max-w-48 truncate">{teamLabel}</span>
         </NavigationMenuControlTrigger>
         <NavigationMenuOptionsPanel>
-          {teamViews.map((view) => {
-            const active = state.activeTeamView === view.value;
-
-            return (
-              <NavigationMenuOption
-                key={view.value}
-                active={active}
-                description={view.description}
-                disabled={!view.href}
-                leading={<AppIcon icon={view.icon} size="md" />}
-                render={
-                  view.href ? (
-                    <Link href={view.href} onClick={pick(view.href)} />
-                  ) : undefined
-                }
-                title={view.label}
-              />
-            );
-          })}
+          {teamViews.map((view) => (
+            <NavigationMenuOption
+              key={view.value}
+              active={state.activeTeamView === view.value}
+              description={view.description}
+              leading={<AppIcon icon={view.icon} size="md" />}
+              render={<Link href={view.href} onClick={pick(view.href)} />}
+              title={view.label}
+            />
+          ))}
         </NavigationMenuOptionsPanel>
       </NavigationMenuItem>
 

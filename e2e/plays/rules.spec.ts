@@ -3,6 +3,7 @@ import { expect, test } from "../support/test";
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import {
+  openPlayHead,
   pickRule,
   pickType,
   startPlay,
@@ -68,6 +69,7 @@ test.describe("Challenge rules", () => {
     await page.waitForURL(/\/app\/plays\/play\?id=[0-9a-f-]{36}$/);
     await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
 
+    await openPlayHead(page);
     await page.getByRole("button", { name: "Play details" }).click();
     const kept = page.getByRole("list", { name: "Rules" });
 
