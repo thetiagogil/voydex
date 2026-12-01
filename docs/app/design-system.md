@@ -834,8 +834,9 @@ layout. The look is the same Center look.
   You page opens the dialog). Inside a Play: Overview, Team, the red +,
   Progress and History. Team and Progress switch their three views at the
   top of their page (`SegmentedControl` `tabs`). The bar is 56px over the
-  home strip and stays light: 24px icons over their names, the current tab
-  in one soft pill, icon and name together, a little shorter than the bar.
+  home strip and stays light: 24px icons only, each a 64 by 48px tap that
+  keeps its name for a screen reader (`BottomTabLabel`), the current one in
+  a soft pill.
 - **The + is a plain red circle with a plus**, the page's main action, so
   the one thing on the bar that lifts. It opens the four things you do
   while playing as one sheet, and each works where you are: Record records

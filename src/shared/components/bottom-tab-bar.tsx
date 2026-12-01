@@ -6,20 +6,25 @@ import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
 
 /*
- * One tab of the phone's bottom bar: its icon over its name, the current one
- * in one soft pill, icon and name together, a little shorter than the bar
- * so the bar stays light. It moves at once, never fades. A tab that opens a
- * menu (the Codex) takes the same classes on its button.
+ * One tab of the phone's bottom bar: its icon alone, the current one in a
+ * soft pill. Its name is still there for a screen reader (`BottomTabLabel`).
+ * It moves at once, never fades. A tab that opens a menu (the Codex) takes
+ * the same classes on its button.
  */
 export const getBottomTabClassName = (isCurrent: boolean) =>
   cn(
-    "copy-mark text-ink-2 flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5",
+    "text-ink-2 grid min-h-12 w-16 place-items-center justify-self-center rounded-full",
     isCurrent && "bg-select-soft text-select-ink",
   );
 
-/* Where a tab's icon sits, so every tab's name lines up. */
+/* Where a tab's icon sits. */
 export const BottomTabIcon = ({ children }: { children: ReactNode }) => (
-  <span className="grid h-6 w-12 place-items-center">{children}</span>
+  <span className="grid size-7 place-items-center">{children}</span>
+);
+
+/* A tab's name: the bar shows icons only, so it is for screen readers. */
+export const BottomTabLabel = ({ children }: { children: ReactNode }) => (
+  <span className="sr-only">{children}</span>
 );
 
 export const BottomTab = ({
@@ -45,8 +50,10 @@ export const BottomTab = ({
     className={getBottomTabClassName(isCurrent)}
   >
     <BottomTabIcon>{icon}</BottomTabIcon>
-    {label}
-    {detail ? <span className="sr-only">{detail}</span> : null}
+    <BottomTabLabel>
+      {label}
+      {detail}
+    </BottomTabLabel>
   </Link>
 );
 
