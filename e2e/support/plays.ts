@@ -93,6 +93,10 @@ export const uniquePlayName = (label: string) =>
  * always open. It folds again on every page change.
  */
 export const openPlayHead = async (page: Page) => {
+  /* The Play has drawn its name (in the bar on a phone) before it is asked. */
+  await expect(
+    page.getByRole("heading", { level: 1 }).filter({ visible: true }).first(),
+  ).toBeVisible();
   const name = page
     .locator("[data-phone-title-bar]")
     .getByRole("heading", { level: 1 })

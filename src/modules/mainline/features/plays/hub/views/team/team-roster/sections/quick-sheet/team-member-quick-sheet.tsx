@@ -344,7 +344,11 @@ export const TeamMemberQuickSheet = ({
               >
                 <AppIcon icon={appIcons.actions.more} />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-auto min-w-52">
+              <DropdownMenuContent
+                align="end"
+                className="w-auto min-w-52"
+                stepTitle={name}
+              >
                 <DropdownMenuItem onClick={onReplace}>
                   <AppIcon icon={appIcons.product.replaced} />
                   Replace
