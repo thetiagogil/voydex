@@ -60,7 +60,7 @@ export const AppShell = ({
       className={cn(
         "relative isolate flex min-h-svh w-full flex-col overflow-x-clip",
         isApp
-          ? "pb-[calc(4.75rem+env(safe-area-inset-bottom))] [--toast-bottom:5.75rem] md:pb-0 md:[--toast-bottom:1.5rem]"
+          ? "pb-[calc(4.25rem+env(safe-area-inset-bottom))] [--toast-bottom:4.75rem] md:pb-0 md:[--toast-bottom:1.5rem]"
           : "[--toast-bottom:1.5rem]",
       )}
     >
