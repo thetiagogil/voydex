@@ -251,7 +251,7 @@ export const PokemonCollectorCard = ({
           "flex min-w-0 flex-1 flex-col rounded-[1.125rem] p-1.5",
           !plain && "card-face",
           /* The narrowest Pokédex card gives its name the band's room. */
-          dexState && "@max-[6rem]/collector:p-1",
+          dexState && "@max-[6rem]/collector:p-0.5",
         )}
       >
         <span
@@ -282,15 +282,15 @@ export const PokemonCollectorCard = ({
                  * A Pokédex entry's name wraps to a second line rather than
                  * cut, as a missing one is only a silhouette; the grid's
                  * row keeps the cards beside it level. On the narrowest
-                 * card (four across on a phone) it steps down to 12px and
-                 * breaks a long name with a hyphen, never mid-letter.
+                 * card (four across on a phone) it steps down to 12px on
+                 * one line, so a tile never ends a name on a lone letter.
                  */
                 dexState
                   ? "line-clamp-2 text-center text-balance wrap-break-word"
                   : "truncate",
                 sizeClassName.name,
                 dexState &&
-                  "@max-[6rem]/collector:copy-mark @max-[6rem]/collector:hyphens-auto",
+                  "@max-[6rem]/collector:copy-mark @max-[6rem]/collector:line-clamp-1",
                 missing && "text-ink-3",
               )}
             >
@@ -390,7 +390,7 @@ export const PokemonCollectorCard = ({
             className={cn(
               "relative order-2",
               sizeClassName.art,
-              dexState && "@max-[6rem]/collector:max-h-14",
+              dexState && "@max-[6rem]/collector:max-h-17",
             )}
           >
             <FallbackImage
@@ -410,8 +410,12 @@ export const PokemonCollectorCard = ({
                   : artBelowLine
                     ? "mt-6 mb-auto h-[calc(90%-1.5rem)]"
                     : dexState
-                      ? /* A Pokédex entry: the whole box, a little room under its number. */
-                        "mt-3 mb-auto h-[calc(100%-0.75rem)]"
+                      ? /*
+                         * A Pokédex entry: the whole box, a little room
+                         * under its number. On the narrowest card the
+                         * picture stands clear below the number and mark.
+                         */
+                        "mt-3 mb-auto h-[calc(100%-0.75rem)] @max-[6rem]/collector:mt-5 @max-[6rem]/collector:h-[calc(100%-1.25rem)]"
                       : "my-auto h-[90%]",
               )}
               /* A missing Pokémon's art is a silhouette; its stand-in letter stays readable. */
