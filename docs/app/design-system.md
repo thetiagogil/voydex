@@ -857,6 +857,10 @@ layout. The look is the same Center look.
   `data-small-marks`) may be smaller, each still opening on a tap.
   Overview's stamp card on a phone is six across, each a whole tap. The size lives in each shared
   component (`max-md:` variants), never on a screen.
+- **A sheet's top strip is never empty.** Where a bottom sheet's head
+  scrolls with its body, the corner close keeps a strip above the scroll,
+  level in it, and once the head has scrolled out of sight the strip says
+  the sheet's title beside the close (`OverlayFrame`).
 - **One sheet at a time.** A picker inside a sheet or a dialog (a select,
   a menu, a searchable list) doesn't open a second sheet over it: it opens
   inside it as the sheet's next step, with a back arrow and what is being

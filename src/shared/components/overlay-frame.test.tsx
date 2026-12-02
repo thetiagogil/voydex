@@ -40,6 +40,13 @@ describe("OverlayFrame", () => {
     expect(at(bottom, 'data-slot="overlay-close-room"')).toBeLessThan(
       at(bottom, 'data-slot="overlay-body"'),
     );
+    /* The strip holds the title for once the head has scrolled away, for the eye only. */
+    expect(bottom).toMatch(
+      /data-slot="overlay-close-room"[^>]*>\s*<span[^>]*opacity-0[^>]*>Rename Plan<\/span>/,
+    );
+    expect(bottom).toMatch(
+      /<div aria-hidden="true" data-slot="overlay-close-room"/,
+    );
     /* Where the head is pinned, its row already makes that room. */
     expect(render("side", { head })).not.toContain("overlay-close-room");
     expect(render("bottom")).not.toContain("overlay-close-room");
