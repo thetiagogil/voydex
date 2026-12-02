@@ -109,6 +109,41 @@ export const PokemonAvatar = ({
 };
 
 /*
+ * A small Pokémon you can open, its level under it: a team at a glance on a
+ * phone (Overview's team).
+ */
+export const PokemonAvatarTile = ({
+  href,
+  imageUrl,
+  level,
+  name,
+  typeSlug,
+}: {
+  href: string;
+  imageUrl: string | null;
+  level: number | null;
+  name: string;
+  typeSlug: string | null;
+}) => (
+  <Link
+    href={href}
+    className="focus-ring flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl"
+  >
+    <PokemonAvatar
+      decorative
+      className="w-full"
+      imageUrl={imageUrl}
+      name={name}
+      typeSlug={typeSlug}
+    />
+    <span className="sr-only">{name} </span>
+    {level === null ? null : (
+      <span className="text-ink-2 copy-mark tabular-nums">Lv. {level}</span>
+    )}
+  </Link>
+);
+
+/*
  * An open slot beside avatars: a dashed ring of the same size. With `href`
  * it is the way to fill it, a plus in the ring (`label` names it).
  */

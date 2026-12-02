@@ -6,6 +6,7 @@ import { emptyRuleCheckContext } from "@/modules/mainline/features/plays/shared/
 import {
   formatTeamRosterSummary,
   getDefaultTeamMember,
+  getPastTeamMembers,
   getTeamRosterSlots,
   getTeamRosterSheetKeys,
   getTeamRosterSummary,
@@ -191,5 +192,25 @@ describe("getTeamRuleBreakers", () => {
         emptyRuleCheckContext,
       ),
     ).toEqual([]);
+  });
+});
+
+describe("getPastTeamMembers", () => {
+  it("lists the ones that left, the latest first, and none still here", () => {
+    const left = (id: string, state: "replaced" | "retired") =>
+      ({
+        play_pokemon_id: id,
+        roster_state_slug: state,
+        slot: null,
+      }) as MainlinePlayTeamMember;
+
+    expect(
+      getPastTeamMembers([
+        buildMember("lead", "active", 1),
+        left("first", "retired"),
+        buildMember("bench", "reserve", 7),
+        left("second", "replaced"),
+      ]).map((member) => member.play_pokemon_id),
+    ).toEqual(["second", "first"]);
   });
 });

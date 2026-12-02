@@ -131,8 +131,13 @@ export const Medallion = ({
         <FallbackImage
           src={content.imageUrl}
           name={content.name}
+          /*
+           * Larger than the ring, so it can't sit in the ring's grid (the
+           * grid would grow to its size and set it off to one side): it is
+           * centred on the ring instead, standing out evenly all round.
+           */
           className={cn(
-            "max-w-none",
+            "absolute top-1/2 left-1/2 max-w-none -translate-1/2",
             imageSizeClassNames[size],
             faded && "opacity-75 saturate-30",
           )}
