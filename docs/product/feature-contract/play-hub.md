@@ -166,13 +166,15 @@ is picked on its level. Analysis and Plan keep their layouts until their
 own step. The computer keeps the editor and is unchanged.
 
 On a phone (below 768px, #378) Progress is for ticking things off while
-playing. The Pokédex pins its search and a row of chips under the title
-bar (which Pokédex when there are several, All, Missing, Caught, Seen,
-and a local area where the game has them; the chips carry the counts),
-shows its cards four across as small tiles of number, picture and name,
-and keeps Caught or Seen for what a tap marks in a dock above the bottom
-bar, so a Pokémon is found by name and marked in one tap after typing.
-Each range's Mark all and Unmark all wait behind a More button. Story
+playing. The Pokédex pins its search and one Filters button under the
+title bar and shows nothing else over the list: which Pokédex when there
+are several, what to show (All, Missing, Caught, Seen, with the counts),
+a local area where the game has them and what a tap marks, Caught or
+Seen, all wait in the Filters sheet. While a tap marks Seen, a chip under
+the search says so and a tap on it goes back to Caught. Its cards are
+four across as small tiles of number, picture and name, three rows on the
+first screen, so a Pokémon is found by name and marked in one tap after
+typing. Each range's Mark all and Unmark all wait behind a More button. Story
 opens scrolled to the next objective, folds the places where nothing
 happens until All places (a place with a battle, a gift or a trade
 stays), and keeps Record for the next objective in the dock (the same

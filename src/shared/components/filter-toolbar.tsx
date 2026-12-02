@@ -23,6 +23,11 @@ type FilterToolbarProps = {
   /* How many filters are set: shown on the Filters button. */
   activeCount: number;
   ariaLabel: string;
+  /*
+   * No card of its own, for a toolbar that already sits in a bar (a phone's
+   * pinned bar): the search and the Filters button stand on that bar.
+   */
+  bare?: boolean;
   className?: string;
   /*
    * The order and other key controls, at the line's end from 1280px. Called
@@ -62,6 +67,7 @@ const getControls = (node: ReactNode): ReactNode[] =>
 export const FilterToolbar = ({
   activeCount,
   ariaLabel,
+  bare = false,
   className,
   controls,
   filters,
@@ -77,6 +83,11 @@ export const FilterToolbar = ({
     <div className={className}>
       <Toolbar
         aria-label={ariaLabel}
+        className={
+          bare
+            ? "overflow-visible rounded-none bg-transparent p-0 shadow-none"
+            : undefined
+        }
         oneLine
         render={render}
         search={

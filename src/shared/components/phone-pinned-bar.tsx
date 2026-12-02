@@ -6,7 +6,7 @@ import { useEffect, useRef, type ReactNode } from "react";
  * Phones (below 768px): what a long list is searched and filtered by,
  * pinned under the red title bar as the list scrolls, edge to edge on the
  * band's colour so the list slides under it (the Pokédex's search and
- * chips, an area of collectibles and its Hide collected). From 768px the
+ * Filters, an area of collectibles and its Hide collected). From 768px the
  * page keeps its own toolbar instead.
  */
 export const PhonePinnedBar = ({

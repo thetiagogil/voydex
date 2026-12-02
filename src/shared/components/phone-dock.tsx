@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 /*
  * Phones (below 768px): a page's one thing for the thumb, pinned on a
- * white strip just above the bottom bar, such as Story's Record or the
- * Pokédex's Caught or Seen. One per page. While it shows, the app's frame
+ * white strip just above the bottom bar, such as Story's Record. One per
+ * page. While it shows, the app's frame
  * keeps room for it under the page and lifts toasts above it (`data-phone-dock`).
  * From 768px it is gone and the page shows the same control in its place.
  */

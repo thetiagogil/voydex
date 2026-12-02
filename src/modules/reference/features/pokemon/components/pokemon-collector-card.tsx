@@ -271,8 +271,7 @@ export const PokemonCollectorCard = ({
           <span
             className={cn(
               "relative order-3 mt-2 flex min-w-0 items-baseline justify-center gap-2",
-              dexState &&
-                "@max-[6rem]/collector:mt-1 @max-[6rem]/collector:mb-1",
+              dexState && "@max-[6rem]/collector:mt-1",
             )}
           >
             <span
@@ -324,8 +323,9 @@ export const PokemonCollectorCard = ({
                   number &&
                   "@max-[9.5rem]/collector:gap-1 @max-[9.5rem]/collector:pr-7.5",
                 rightMark && !warning && "@max-[9.5rem]/collector:pl-1",
+                /* The narrowest Pokédex card keeps its line tight to the top. */
                 dexState &&
-                  "@max-[6rem]/collector:pr-5.5 @max-[6rem]/collector:pl-0",
+                  "@max-[6rem]/collector:-mb-5 @max-[6rem]/collector:h-5 @max-[6rem]/collector:pt-0.5 @max-[6rem]/collector:pr-5.5 @max-[6rem]/collector:pl-0",
                 warning && "pl-9 @max-[9.5rem]/collector:pl-7.5",
               )}
             >
@@ -415,7 +415,7 @@ export const PokemonCollectorCard = ({
                          * under its number. On the narrowest card the
                          * picture stands clear below the number and mark.
                          */
-                        "mt-3 mb-auto h-[calc(100%-0.75rem)] @max-[6rem]/collector:mt-5 @max-[6rem]/collector:h-[calc(100%-1.25rem)]"
+                        "mt-3 mb-auto h-[calc(100%-0.75rem)] @max-[6rem]/collector:mt-4 @max-[6rem]/collector:h-[calc(100%-1rem)]"
                       : "my-auto h-[90%]",
               )}
               /* A missing Pokémon's art is a silhouette; its stand-in letter stays readable. */
@@ -439,7 +439,7 @@ export const PokemonCollectorCard = ({
             <CornerBubble
               border="sticker"
               corner="inside-top-right"
-              className="pointer-events-none"
+              className="pointer-events-none @max-[6rem]/collector:top-1"
             >
               <PlayStateMark state={dexState} />
             </CornerBubble>

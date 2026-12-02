@@ -2,12 +2,13 @@ import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
+import { openFilters } from "../support/filters";
 import { startPlay, uniquePlayName } from "../support/plays";
 import { findSmallTaps } from "../support/taps";
 
 /*
- * Progress on a phone (#378): the Pokédex's search and chips pinned on top
- * with Caught or Seen by the thumb, Story on the next objective with its
+ * Progress on a phone (#378): the Pokédex's search pinned on top with
+ * everything else behind Filters, Story on the next objective with its
  * empty places folded away and Record in the dock, and Collectibles one
  * area at a time. The computer keeps its own layout, so these run in the phone
  * project only.
@@ -18,7 +19,7 @@ test.describe("Progress on a phone", () => {
     test.skip(!isMobile, "The computer keeps its layout (progress.spec.ts).");
   });
 
-  test("finds a Pokémon by name and marks it in one tap, Seen from the dock @phone", async ({
+  test("finds a Pokémon by name and marks it in one tap, with the rest behind Filters @phone", async ({
     page,
   }) => {
     const playId = await startPlay(page, {
@@ -32,11 +33,11 @@ test.describe("Progress on a phone", () => {
     });
     const search = page.getByRole("search").getByRole("searchbox");
 
-    const chips = page.getByRole("group", { name: "Filters" });
-
-    /* The chips carry the counts, so no head takes room over the list. */
-    await expect(chips.getByRole("button", { name: "All 151" })).toBeVisible();
-    await expect(chips.getByRole("button", { name: "Caught 0" })).toBeVisible();
+    /* Only the search and Filters are pinned: no chips, no dock. */
+    await expect(page.getByRole("search").getByRole("button")).toHaveCount(1);
+    await expect(
+      page.getByRole("region", { name: "What a tap marks" }),
+    ).toHaveCount(0);
     expect(await findSmallTaps(page)).toEqual([]);
     await expectAccessible(page);
 
@@ -59,33 +60,32 @@ test.describe("Progress on a phone", () => {
     await expect(
       page.getByRole("button", { name: "Clear recorded progress for Pidgey" }),
     ).toHaveAttribute("aria-pressed", "true");
-    await search.fill("");
-    await expect(chips.getByRole("button", { name: "Caught 1" })).toBeVisible();
-    await search.fill("pidg");
 
-    /* What a tap marks waits by the thumb. */
-    await page
-      .getByRole("region", { name: "What a tap marks" })
-      .getByRole("button", { name: "Seen" })
+    /* What a tap marks waits in Filters, and marking Seen says so until a tap ends it. */
+    let sheet = await openFilters(page);
+    await sheet.filters
+      .getByRole("button", { name: "Seen", exact: true })
       .click();
+    await sheet.close();
+    const marksSeen = page.getByRole("button", { name: "A tap marks Seen" });
+
+    await expect(marksSeen).toBeVisible();
     const seen = waitForAction(page);
     await page.getByRole("button", { name: "Mark Pidgeotto as Seen" }).click();
     await seen;
     await expect(
       page.getByRole("button", { name: "Remove Seen from Pidgeotto" }),
     ).toBeVisible();
+    await marksSeen.click();
+    await expect(marksSeen).toHaveCount(0);
 
-    /* The chips filter at once, and the search stays pinned as the list scrolls. */
+    /* Filters holds what to show, with the counts; the search stays pinned as the list scrolls. */
     await search.fill("");
-    await page
-      .getByRole("group", { name: "Filters" })
-      .getByRole("button", { name: "Caught 1" })
-      .click();
+    sheet = await openFilters(page);
+    await sheet.filters.getByRole("button", { name: "Caught 1" }).click();
+    await sheet.close();
     await expect(page.getByText("Showing 1 of 151 Pokémon")).toBeVisible();
-    await page
-      .getByRole("group", { name: "Filters" })
-      .getByRole("button", { name: /^All/ })
-      .click();
+    await page.getByRole("button", { name: "Reset" }).click();
     await page.mouse.wheel(0, 2500);
     await expect(search).toBeInViewport();
   });

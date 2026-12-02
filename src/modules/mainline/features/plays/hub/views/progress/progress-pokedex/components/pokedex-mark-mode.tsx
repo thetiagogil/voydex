@@ -18,7 +18,7 @@ const updateModeOptions = [
 
 /*
  * What a tap on a Pokédex card marks it as, Caught or Seen, for a Play that
- * tracks both (the Pokédex's toolbar, its dock on a phone, the phone's Mark
+ * tracks both (the Pokédex's toolbar and its Filters sheet, the phone's Mark
  * caught or seen).
  */
 export const PokedexMarkModeControl = ({
@@ -28,7 +28,7 @@ export const PokedexMarkModeControl = ({
   value,
 }: {
   className?: string;
-  /* The two share the width they're given (the phone's dock). */
+  /* The two share the width they're given. */
   fullWidth?: boolean;
   onValueChange: (value: PokedexUpdateMode) => void;
   value: PokedexUpdateMode;

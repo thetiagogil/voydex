@@ -269,9 +269,7 @@ test.describe("Progress", () => {
     }
   });
 
-  test("marks a Pokémon caught in the Pokédex @phone", async ({
-    page,
-  }, testInfo) => {
+  test("marks a Pokémon caught in the Pokédex @phone", async ({ page }) => {
     /* Wait for the page to finish loading, so the first tap is heard. */
     await page.goto(`/app/plays/play/progress/pokedex?id=${playId}`, {
       waitUntil: "networkidle",
@@ -288,18 +286,9 @@ test.describe("Progress", () => {
     await page.reload();
     await expect(page.getByText("1% complete · 1 of 151")).toBeVisible();
 
-    /* A phone pins its chips over the list; a computer folds them away. */
-    if (testInfo.project.name === "phone") {
-      await page
-        .getByRole("group", { name: "Filters" })
-        .getByRole("button", { name: "Caught 1" })
-        .click();
-    } else {
-      const { close, filters } = await openFilters(page);
-      await filters.getByRole("button", { name: "Caught 1" }).click();
-      await close();
-    }
-
+    const { close, filters } = await openFilters(page);
+    await filters.getByRole("button", { name: "Caught 1" }).click();
+    await close();
     await expect(page.getByText("Showing 1 of 151 Pokémon")).toBeVisible();
   });
 });

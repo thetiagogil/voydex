@@ -17,11 +17,8 @@ import {
   FilterSheetRow,
   FilterToolbar,
 } from "@/shared/components/filter-toolbar";
-import { PhoneDock } from "@/shared/components/phone-dock";
-import {
-  PhoneChipRow,
-  PhonePinnedBar,
-} from "@/shared/components/phone-pinned-bar";
+import { ChoiceChip } from "@/shared/components/choice-chip";
+import { PhonePinnedBar } from "@/shared/components/phone-pinned-bar";
 import { SelectControl } from "@/shared/components/select-control";
 import { cn } from "@/shared/utils/cn";
 
@@ -47,10 +44,10 @@ const INITIAL_VISIBLE_SECTION_COUNT = 1;
 
 /*
  * The Pokédex's entries in ranges of 60, behind its search and filters. From
- * 768px those fold under the page head. On a phone they are pinned on top
- * instead (`phone`): the search always there, then one row of chips (which
- * Pokédex, what to show, an area), and what a tap marks, Caught or Seen,
- * sits in the dock by the thumb.
+ * 768px those fold under the page head. On a phone (`phone`) the search and
+ * one Filters button are pinned on top and nothing else: which Pokédex,
+ * what to show, an area and what a tap marks wait in the Filters sheet.
+ * Marking Seen says so under the search until a tap ends it.
  */
 export const PokedexProgressBrowserSection = ({
   browseScopes,
@@ -68,7 +65,7 @@ export const PokedexProgressBrowserSection = ({
 }: {
   browseScopes: MainlinePlayPokedexScope[];
   isSpeciesPending: (speciesId: number) => boolean;
-  /* Picks another Pokédex: the phone's chip row holds the choice. */
+  /* Picks another Pokédex: the phone's Filters sheet holds the choice. */
   onScopeChange: (scopeId: number) => void;
   onSpeciesBulkStateChange: (
     speciesIds: number[],
@@ -78,12 +75,12 @@ export const PokedexProgressBrowserSection = ({
     speciesId: number,
     state: PokedexProgressState,
   ) => void;
-  /* The phone's layout: pinned search and chips, the dock. */
+  /* The phone's layout: the search and Filters pinned on top. */
   phone?: boolean;
   /* Caught only has no Seen: no marking mode, no Seen filter. */
   pokedexMode: PokedexMode;
   scope: MainlinePlayPokedexScope;
-  /* Every Pokédex that counts, for the phone's Pokédex chip. */
+  /* Every Pokédex that counts, for the phone's Filters sheet. */
   scopes: MainlinePlayPokedexScope[];
   /* Whether the search and filter bar is open, from the head's button. */
   searchOpen: boolean;
@@ -203,65 +200,122 @@ export const PokedexProgressBrowserSection = ({
   };
 
   /*
-   * Phones: the search and the chips pinned on top, Missing first (what's
-   * left to find), and the Pokédex itself as the row's first chip.
+   * One toolbar for both: on the line from 1280px, and below it the search
+   * with a Filters button whose sheet holds the rest. A phone adds which
+   * Pokédex to that sheet, as it has no page head to pick it in.
    */
-  const phoneToolbar = (
-    <PhonePinnedBar label={`Search and filter ${scope.name}`}>
-      <SearchControl
-        ariaLabel={`Search ${scope.name}`}
-        value={query}
-        onValueChange={(value) => {
-          setQuery(value);
-          resetVisibleSections();
-        }}
-        placeholder={`Search ${scope.name}`}
-      />
-      <PhoneChipRow label="Filters">
-        {scopes.length > 1 ? (
-          <SelectControl
-            ariaLabel="Pokédex"
-            className="w-auto shrink-0"
-            onValueChange={(value) => onScopeChange(Number(value))}
-            options={scopes.map((candidate) => {
-              const progress = getPokedexScopeProgress({
-                counts: getPokedexScopeCounts({
-                  entries: candidate.entries,
-                  stateBySpeciesId,
-                }),
-                isCompletionRelevant: candidate.isCompletionRelevant,
-              });
-
-              return {
-                description: `${progress.caughtCount} of ${progress.totalCount} caught`,
-                label: candidate.name,
-                value: String(candidate.id),
-              };
-            })}
-            placeholder={scope.name}
-            value={String(scope.id)}
-            variant="ghost"
-          />
-        ) : null}
-        <SegmentedControl
-          ariaLabel="Filter by progress"
-          className="shrink-0 flex-nowrap"
-          onValueChange={pickProgress}
-          options={progressOptions}
-          value={progressFilter}
+  const toolbar = (
+    <FilterToolbar
+      ariaLabel={`Filter ${scope.name}`}
+      bare={phone}
+      activeCount={
+        (progressFilter === "all" ? 0 : 1) + (browseScopeId === "all" ? 0 : 1)
+      }
+      resultLabel={`Show ${filteredEntries.length} Pokémon`}
+      render={
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+          }}
         />
-        {browseScopes.length > 0 ? (
-          <div className="shrink-0">
+      }
+      search={
+        <SearchControl
+          ariaLabel={`Search ${scope.name}`}
+          value={query}
+          onValueChange={(value) => {
+            setQuery(value);
+            resetVisibleSections();
+          }}
+          placeholder={phone ? `Search ${scope.name}` : "Search name or number"}
+        />
+      }
+      controls={(placement) => {
+        const mode = (
+          <PokedexMarkModeControl
+            onValueChange={setUpdateMode}
+            value={updateMode}
+          />
+        );
+
+        /* v3: the marking mode at the line's end, said as "Tap marks as". */
+        if (!tracksSeen) return null;
+
+        return placement === "line" ? (
+          <div className="flex items-center gap-2">
+            <span className="text-ink-2 copy-label whitespace-nowrap">
+              Tap marks as
+            </span>
+            {mode}
+          </div>
+        ) : (
+          <FilterSheetRow label="Tap marks as">{mode}</FilterSheetRow>
+        );
+      }}
+      filters={(placement) => {
+        const progress = (
+          <SegmentedControl
+            variant="segment"
+            selectedTone="soft"
+            ariaLabel="Filter by progress"
+            onValueChange={pickProgress}
+            options={progressOptions}
+            value={progressFilter}
+          />
+        );
+        const entryScope =
+          browseScopes.length > 0 ? (
             <PokedexEntryScopeFilter
               completionScopeName={scope.name}
               onValueChange={pickBrowseScope}
               scopes={browseScopes}
               value={browseScopeId}
             />
-          </div>
-        ) : null}
-      </PhoneChipRow>
-    </PhonePinnedBar>
+          ) : null;
+
+        return placement === "line" ? (
+          <>
+            {progress}
+            {entryScope}
+          </>
+        ) : (
+          <>
+            {phone && scopes.length > 1 ? (
+              <FilterSheetRow label="Pokédex">
+                <SelectControl
+                  ariaLabel="Pokédex"
+                  onValueChange={(value) => onScopeChange(Number(value))}
+                  options={scopes.map((candidate) => {
+                    const progress = getPokedexScopeProgress({
+                      counts: getPokedexScopeCounts({
+                        entries: candidate.entries,
+                        stateBySpeciesId,
+                      }),
+                      isCompletionRelevant: candidate.isCompletionRelevant,
+                    });
+
+                    return {
+                      description: `${progress.caughtCount} of ${progress.totalCount} caught`,
+                      label: candidate.name,
+                      value: String(candidate.id),
+                    };
+                  })}
+                  placeholder={scope.name}
+                  value={String(scope.id)}
+                  variant="ghost"
+                />
+              </FilterSheetRow>
+            ) : null}
+            <FilterSheetRow label="Show">{progress}</FilterSheetRow>
+            {entryScope ? (
+              <FilterSheetRow label={phone ? "Area" : "Pokédex"}>
+                {entryScope}
+              </FilterSheetRow>
+            ) : null}
+          </>
+        );
+      }}
+    />
   );
 
   return (
@@ -271,7 +325,20 @@ export const PokedexProgressBrowserSection = ({
     >
       {phone ? (
         <>
-          {phoneToolbar}
+          {/* Pinned under the title bar: the search and Filters, nothing else. */}
+          <PhonePinnedBar label={`Search and filter ${scope.name}`}>
+            {toolbar}
+            {updateMode === "seen" ? (
+              /* Never a hidden state: marking Seen says so, and a tap ends it. */
+              <ChoiceChip
+                className="justify-self-start"
+                pressed
+                onClick={() => setUpdateMode("caught")}
+              >
+                A tap marks Seen
+              </ChoiceChip>
+            ) : null}
+          </PhonePinnedBar>
           {hasFilters ? (
             <FilterResultsLine
               hasActiveFilters={hasFilters}
@@ -281,108 +348,11 @@ export const PokedexProgressBrowserSection = ({
               totalCount={scope.entries.length}
             />
           ) : null}
-          {tracksSeen ? (
-            <PhoneDock label="What a tap marks">
-              <span className="text-ink-2 copy-label whitespace-nowrap">
-                A tap marks
-              </span>
-              <PokedexMarkModeControl
-                className="min-w-0 flex-1"
-                fullWidth
-                onValueChange={setUpdateMode}
-                value={updateMode}
-              />
-            </PhoneDock>
-          ) : null}
         </>
       ) : null}
       {phone ? null : (
         <FoldPanel id={searchPanelId} open={searchOpen}>
-          <FilterToolbar
-            ariaLabel={`Filter ${scope.name}`}
-            activeCount={
-              (progressFilter === "all" ? 0 : 1) +
-              (browseScopeId === "all" ? 0 : 1)
-            }
-            resultLabel={`Show ${filteredEntries.length} Pokémon`}
-            render={
-              <form
-                onSubmit={(event) => {
-                  event.preventDefault();
-                }}
-              />
-            }
-            search={
-              <SearchControl
-                ariaLabel={`Search ${scope.name}`}
-                value={query}
-                onValueChange={(value) => {
-                  setQuery(value);
-                  resetVisibleSections();
-                }}
-                placeholder="Search name or number"
-              />
-            }
-            controls={(placement) => {
-              const mode = (
-                <PokedexMarkModeControl
-                  onValueChange={setUpdateMode}
-                  value={updateMode}
-                />
-              );
-
-              /* v3: the marking mode at the line's end, said as "Tap marks as". */
-              if (!tracksSeen) return null;
-
-              return placement === "line" ? (
-                <div className="flex items-center gap-2">
-                  <span className="text-ink-2 copy-label whitespace-nowrap">
-                    Tap marks as
-                  </span>
-                  {mode}
-                </div>
-              ) : (
-                <FilterSheetRow label="Tap marks as">{mode}</FilterSheetRow>
-              );
-            }}
-            filters={(placement) => {
-              const progress = (
-                <SegmentedControl
-                  variant="segment"
-                  selectedTone="soft"
-                  ariaLabel="Filter by progress"
-                  onValueChange={pickProgress}
-                  options={progressOptions}
-                  value={progressFilter}
-                />
-              );
-              const entryScope =
-                browseScopes.length > 0 ? (
-                  <PokedexEntryScopeFilter
-                    completionScopeName={scope.name}
-                    onValueChange={pickBrowseScope}
-                    scopes={browseScopes}
-                    value={browseScopeId}
-                  />
-                ) : null;
-
-              return placement === "line" ? (
-                <>
-                  {progress}
-                  {entryScope}
-                </>
-              ) : (
-                <>
-                  <FilterSheetRow label="Show">{progress}</FilterSheetRow>
-                  {entryScope ? (
-                    <FilterSheetRow label="Pokédex">
-                      {entryScope}
-                    </FilterSheetRow>
-                  ) : null}
-                </>
-              );
-            }}
-          />
+          {toolbar}
           <FilterResultsLine
             className="mt-3"
             hasActiveFilters={hasFilters}
