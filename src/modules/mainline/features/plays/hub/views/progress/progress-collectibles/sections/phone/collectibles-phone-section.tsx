@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { ChoiceChip } from "@/shared/components/choice-chip";
 import { EmptyState } from "@/shared/components/empty-state";
 import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
 import { PhonePinnedBar } from "@/shared/components/phone-pinned-bar";
@@ -14,6 +13,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
 
@@ -52,18 +52,87 @@ type AreaProps = {
 };
 
 /*
- * An area's name over how much of it is found, with Mark all found and
- * Unmark all behind More at the line's end. A long name wraps under itself,
- * never under the button.
+ * What you can do to an area, behind one More button: mark all of it found
+ * or none, and, where the area fills the page, hide what's collected.
+ */
+const AreaMenu = ({
+  area,
+  hidesCollected,
+  onAreaStateChange,
+  onHidesCollectedChange,
+  size,
+  variant,
+}: Pick<AreaProps, "area" | "onAreaStateChange"> & {
+  hidesCollected?: boolean;
+  /* Offers Hide collected (or Show collected, once hidden). */
+  onHidesCollectedChange?: (hidesCollected: boolean) => void;
+  size: "icon" | "icon-xs";
+  variant: "quiet" | "secondary";
+}) => (
+  <DropdownMenu>
+    <DropdownMenuTrigger
+      render={
+        <Button
+          type="button"
+          variant={variant}
+          size={size}
+          aria-label={`More for ${area.label}`}
+        />
+      }
+    >
+      <AppIcon icon={appIcons.actions.more} />
+    </DropdownMenuTrigger>
+    <DropdownMenuContent align="end" className="w-auto min-w-52">
+      {onHidesCollectedChange ? (
+        <>
+          <DropdownMenuItem
+            onClick={() => onHidesCollectedChange(!hidesCollected)}
+          >
+            <AppIcon
+              icon={
+                hidesCollected ? appIcons.product.seen : appIcons.actions.hide
+              }
+            />
+            {hidesCollected ? "Show collected" : "Hide collected"}
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+        </>
+      ) : null}
+      <DropdownMenuItem
+        disabled={area.isComplete}
+        onClick={() => onAreaStateChange(area.label, area.entries, true)}
+      >
+        <AppIcon icon={appIcons.status.active} />
+        Mark all found
+      </DropdownMenuItem>
+      <DropdownMenuItem
+        disabled={area.foundCount === 0}
+        onClick={() => onAreaStateChange(area.label, area.entries, false)}
+      >
+        <AppIcon icon={appIcons.actions.clear} />
+        Unmark all
+      </DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+);
+
+/*
+ * An area's name over how much of it is found. On a page of several areas
+ * its More button sits at the line's end. A long name wraps under itself,
+ * never under the button. While collected ones are hidden the line says so.
  */
 const AreaHead = ({
   area,
   headingId,
   headingLevel,
+  hidesCollected = false,
   onAreaStateChange,
-}: Pick<AreaProps, "area" | "onAreaStateChange"> & {
+}: Pick<AreaProps, "area"> & {
   headingId: string;
   headingLevel: 2 | 3;
+  hidesCollected?: boolean;
+  /* With it, the head carries the area's More button. */
+  onAreaStateChange?: AreaProps["onAreaStateChange"];
 }) => {
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
@@ -81,38 +150,17 @@ const AreaHead = ({
         </Heading>
         <p className="text-ink-2 copy-note tabular-nums">
           {area.foundCount} of {area.entries.length} found
+          {hidesCollected ? " · collected hidden" : null}
         </p>
       </div>
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button
-              type="button"
-              variant="quiet"
-              size={headingLevel === 2 ? "icon" : "icon-xs"}
-              aria-label={`More for ${area.label}`}
-            />
-          }
-        >
-          <AppIcon icon={appIcons.actions.more} />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-auto min-w-52">
-          <DropdownMenuItem
-            disabled={area.isComplete}
-            onClick={() => onAreaStateChange(area.label, area.entries, true)}
-          >
-            <AppIcon icon={appIcons.status.active} />
-            Mark all found
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            disabled={area.foundCount === 0}
-            onClick={() => onAreaStateChange(area.label, area.entries, false)}
-          >
-            <AppIcon icon={appIcons.actions.clear} />
-            Unmark all
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      {onAreaStateChange ? (
+        <AreaMenu
+          area={area}
+          onAreaStateChange={onAreaStateChange}
+          size="icon-xs"
+          variant="quiet"
+        />
+      ) : null}
     </div>
   );
 };
@@ -190,7 +238,8 @@ const AreaEntries = ({
 /*
  * Collectibles on a phone. Its one row of controls sits on the band under
  * the views: which collectible and how much is found, or, inside an area,
- * the way back and Hide collected. A big set shows one area at a time:
+ * the way back and one More button (Hide collected, Mark all found, Unmark
+ * all). A big set shows one area at a time:
  * first the areas as rows, each with how much of it is found, then an area
  * you tick. A small set (twenty or fewer, such as eight stakes) shows every
  * area on one page, and one kept in a single area opens straight on it.
@@ -237,15 +286,6 @@ export const CollectiblesPhoneSection = ({
     onEntryToggle,
     stateByEntryId,
   };
-  const hideCollected = (
-    <ChoiceChip
-      className="ml-auto shrink-0"
-      pressed={hidesCollected}
-      onClick={() => setHidesCollected(!hidesCollected)}
-    >
-      Hide collected
-    </ChoiceChip>
-  );
   const allFound = (label: string) => (
     <EmptyState
       title={`Every ${group.name} here is found`}
@@ -273,9 +313,14 @@ export const CollectiblesPhoneSection = ({
         aria-labelledby={headingId}
         className="grid min-w-0 grid-cols-1 gap-3"
       >
-        <PhonePinnedBar joined label={`Show ${openArea.label}`}>
-          <div className="flex min-w-0 items-center gap-2">
-            {onlyArea ? null : (
+        {/* The way back (or what this is) on the left, one More button on the right. */}
+        <PhonePinnedBar joined label={`${openArea.label} actions`}>
+          <div className="flex min-h-11 min-w-0 items-center gap-2">
+            {onlyArea ? (
+              <p className="copy-strong text-ink min-w-0 truncate">
+                {group.name}
+              </p>
+            ) : (
               <Button
                 type="button"
                 variant="secondary"
@@ -288,7 +333,16 @@ export const CollectiblesPhoneSection = ({
                 Areas
               </Button>
             )}
-            {hideCollected}
+            <span className="ml-auto flex shrink-0">
+              <AreaMenu
+                area={openArea}
+                hidesCollected={hidesCollected}
+                onAreaStateChange={onAreaStateChange}
+                onHidesCollectedChange={setHidesCollected}
+                size="icon"
+                variant="secondary"
+              />
+            </span>
           </div>
         </PhonePinnedBar>
 
@@ -296,7 +350,7 @@ export const CollectiblesPhoneSection = ({
           area={openArea}
           headingId={headingId}
           headingLevel={2}
-          onAreaStateChange={onAreaStateChange}
+          hidesCollected={hidesCollected}
         />
 
         {hasShown ? (

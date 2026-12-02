@@ -190,8 +190,8 @@ team as one row you swipe and your six rows. The levels, the types none
 of your moves reach and the footnote stay on the computer. Collectibles
 opens on one line (which collectible, how much is found, the reward
 behind an "i") and lists a big set's areas with what is found in each, then opens one area
-with Areas (back) and Hide collected pinned on top and Mark all found or
-Unmark all behind More. A set of twenty or fewer shows every area on one
+with Areas (back) pinned on top beside one More button that holds Hide
+collected, Mark all found and Unmark all. A set of twenty or fewer shows every area on one
 page, with no Hide collected. An area is tiles five across where a number or a letter tells the
 collectibles apart, rows with a big round tick where each has a place or
 something it needs. A single tick shows no toast on a phone (tapping it

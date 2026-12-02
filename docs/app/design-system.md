@@ -889,8 +889,10 @@ layout. The look is the same Center look.
   has views, then at most one row of the page's own controls
   (`PhonePinnedBar`, `joined` to the row above), which stays pinned as the
   page scrolls. That row is laid out one way everywhere: what you reach
-  for first on the left (a search, a picker, the way back), one action on
-  the right (the Filters icon, Hide collected), each 44 or 48px tall.
+  for first on the left (a search, a picker, the way back), one button on
+  the right (the Filters icon, a More menu), each 44 or 48px tall. No
+  action or switch stands on the page by itself: Hide collected is in that
+  More menu, and the count line says so while it is on.
   Everything else that filters or switches waits behind that one action
   (`FilterToolbar` `bare`; on a phone every list's Filters button is its
   icon alone, with the count of filters set), so the screen is the list. A
@@ -918,7 +920,8 @@ layout. The look is the same Center look.
   game has several, how much is found, and its reward behind an "i") and
   shows a big set one area at a time: its areas as rows
   with what is found (a long name wraps), then one area with the way back
-  and Hide collected on the band. A set of twenty or fewer shows every
+  on the band beside one More button (Hide collected, Mark all found,
+  Unmark all). A set of twenty or fewer shows every
   area on one page, with nothing to hide. An area is tiles five across where a number or a
   letter tells its collectibles apart (Alolan Diglett, Unown), rows you
   tick where each has a place or something it needs (a dashed ring while

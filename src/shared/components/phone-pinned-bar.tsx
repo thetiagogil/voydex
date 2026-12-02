@@ -6,8 +6,8 @@ import { cn } from "@/shared/utils/cn";
  * Phones (below 768px): a page's one row of controls, pinned under the red
  * title bar as the page scrolls, edge to edge on the band's colour so the
  * list slides under it. One layout everywhere: what you reach for first on
- * the left (a search, a picker, the way back), one action on the right (a
- * Filters icon, Hide collected), every control 44 or 48px tall. From 768px
+ * the left (a search, a picker, the way back), one button on the right (a
+ * Filters icon, a More menu), every control 44 or 48px tall. From 768px
  * the page keeps its own toolbar instead.
  */
 export const PhonePinnedBar = ({

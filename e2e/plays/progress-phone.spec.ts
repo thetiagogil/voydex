@@ -135,7 +135,7 @@ test.describe("Progress on a phone", () => {
     await expect(page.getByText(`${firstName} recorded`)).toBeVisible();
   });
 
-  test("shows collectibles one area at a time, with big tiles to tick and Hide collected @phone", async ({
+  test("shows collectibles one area at a time, with big tiles to tick and its actions behind More @phone", async ({
     page,
   }) => {
     const playId = await startPlay(page, {
@@ -164,14 +164,21 @@ test.describe("Progress on a phone", () => {
     expect(count).toBeLessThan(26);
     expect(await findSmallTaps(page)).toEqual([]);
 
-    /* A tick marks it found with no toast over the list; Hide collected leaves what's still missing. */
+    /* A tick marks it found with no toast over the list. */
     const found = waitForAction(page);
     await ticks.first().click();
     await found;
     await expect(ticks.first()).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("button", { name: "Undo" })).toHaveCount(0);
-    await page.getByRole("button", { name: "Hide collected" }).click();
+
+    /* Hide collected waits behind the area's one More button, never on the page. */
+    await expect(
+      page.getByRole("button", { name: "Hide collected" }),
+    ).toHaveCount(0);
+    await page.getByRole("button", { name: /^More for / }).click();
+    await page.getByRole("menuitem", { name: "Hide collected" }).click();
     await expect(ticks).toHaveCount(count - 1);
+    await expect(page.getByText(/collected hidden$/)).toBeVisible();
 
     await page.getByRole("button", { name: "Areas" }).click();
     await expect(areas).toBeVisible();
