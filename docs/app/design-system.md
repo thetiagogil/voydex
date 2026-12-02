@@ -882,7 +882,9 @@ layout. The look is the same Center look.
   under the sheet.
 - **Pinned on top, docked by the thumb, and little else.** A long list
   pins its search under the red bar as it scrolls (`PhonePinnedBar`) with
-  one Filters button beside it (`FilterToolbar` `bare`), and everything
+  one Filters button beside it (`FilterToolbar` `bare`; on a phone every
+  list's Filters button is its icon alone, with the count of filters set),
+  and everything
   that filters or switches waits in that sheet, so the screen is the list.
   A state the sheet set that changes what a tap does is said under the
   search until a tap ends it. A page's one thing for the thumb sits on a

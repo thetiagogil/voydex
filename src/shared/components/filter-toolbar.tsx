@@ -62,7 +62,8 @@ const getControls = (node: ReactNode): ReactNode[] =>
  * (wrapped in one element) share a group. The only second row is the
  * type dots (`row`), under the card. Below 1280px (phones and tablets) the line is the search and a
  * Filters button that opens the filters, the row and the order in a sheet
- * from the bottom.
+ * from the bottom. On a phone the button is its icon alone, with the count
+ * of filters set beside it.
  */
 export const FilterToolbar = ({
   activeCount,
@@ -106,10 +107,11 @@ export const FilterToolbar = ({
                     type="button"
                     variant="secondary"
                     size="lg"
-                    className={"xl:hidden"}
+                    /* Phones: the icon alone, a round 48px tap; its word is still read. */
+                    className="max-md:min-w-12 max-md:px-3.5 xl:hidden"
                   >
                     <AppIcon icon={appIcons.actions.filter} inline="start" />
-                    Filters
+                    <span className="max-md:sr-only">Filters</span>
                     {activeCount ? (
                       <span className="bg-calm copy-mark -mr-1 grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-white tabular-nums">
                         {activeCount}
