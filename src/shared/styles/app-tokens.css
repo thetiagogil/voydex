@@ -160,13 +160,6 @@
   --page-gutter: 1rem;
   --page-top: 0.5rem;
   --bar-h: 3.75rem;
-  /*
-   * Phones: the bottom bar's height over the home strip (its 48px tabs, 4px
-   * above and under and its top line), and a page's dock above it
-   * (`PhoneDock`: a 48px control, 8px above and under and its top line).
-   */
-  --tab-bar-h: 3.5625rem;
-  --phone-dock-h: 4.0625rem;
   /* How far the bar's strip steps down round the logo. */
   --band-step: 0.75rem;
 

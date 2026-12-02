@@ -10,8 +10,8 @@ import {
   stampStepMs,
   type StampOrder,
 } from "@/modules/mainline/features/plays/shared/data/play-stamps";
+import { RecordMilestoneButton } from "@/modules/mainline/features/plays/shared/components/record-milestone-button";
 import { EmptyState } from "@/shared/components/empty-state";
-import { PhoneDock } from "@/shared/components/phone-dock";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { useStickyPanel } from "@/shared/hooks/use-sticky-panel";
@@ -28,10 +28,7 @@ import {
   type StoryRecordingOverrides,
 } from "./data/story-recording-overrides";
 import type { StoryMilestoneActionIntent } from "./client/story-milestone-action";
-import {
-  StoryMilestoneActions,
-  type StoryMilestoneChoice,
-} from "./sections/detail/story-milestone-actions";
+import type { StoryMilestoneChoice } from "./sections/detail/story-milestone-actions";
 import { StoryMilestoneEditor } from "./sections/detail/story-milestone-editor";
 import {
   StoryDetail,
@@ -87,8 +84,8 @@ const getChapterName = (scope: StoryScope, milestone: StoryMilestone | null) =>
  * route from 1024px (your next objective until you pick another), or in a
  * bottom sheet below that, with its battles inside. A game with DLC switches
  * scopes in the page head. A phone opens on your next objective with the
- * empty places folded away (All places brings them back; one with a battle,
- * a gift or a trade stays) and keeps Record for it in the dock by the thumb.
+ * empty places folded away (its options bring them back; one with a battle,
+ * a gift or a trade stays) and a Record button on that objective's own row.
  */
 export const MainlinePlayProgressStory = ({
   data,
@@ -154,7 +151,7 @@ export const MainlinePlayProgressStory = ({
   );
   const usesDetailSheet = useBottomSheetLayout();
   const isPhone = useIsMobile();
-  /* A phone folds the places with nothing to do there until All places. */
+  /* A phone folds the places with nothing to do there until its options show them. */
   const [showsPlaces, setShowsPlaces] = useState(false);
   /* Where focus goes once the page has drawn what a tap changed. */
   const pendingFocusId = useRef<string | null>(null);
@@ -502,6 +499,19 @@ export const MainlinePlayProgressStory = ({
           opensSheet={usesDetailSheet}
           scope={activeScope}
           opensNextStop={isPhone}
+          /* A phone records the next objective from its own row, where the page opens. */
+          renderNextAction={
+            isPhone
+              ? (milestone) => (
+                  <RecordMilestoneButton
+                    aria-label={`Record ${milestone.name}`}
+                    disabled={!milestone.isAvailable}
+                    label="Record"
+                    onClick={() => openEditor(milestone, "complete")}
+                  />
+                )
+              : undefined
+          }
           showPlaces={!isPhone || showsPlaces}
           selectedKey={
             usesDetailSheet
@@ -554,19 +564,6 @@ export const MainlinePlayProgressStory = ({
         scope={activeScope}
         target={sheetTarget}
       />
-
-      {isPhone && activeScope.nextMilestone ? (
-        <PhoneDock label="Next objective">
-          <StoryMilestoneActions
-            milestone={activeScope.nextMilestone}
-            onAction={(choice) => {
-              if (activeScope.nextMilestone) {
-                openEditor(activeScope.nextMilestone, choice);
-              }
-            }}
-          />
-        </PhoneDock>
-      ) : null}
 
       <StoryMilestoneEditor
         intent={editorIntent}

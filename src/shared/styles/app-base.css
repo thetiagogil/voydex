@@ -35,13 +35,6 @@
     html:has([data-tab-bar]) {
       scroll-padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
     }
-
-    /* A page's dock (\`PhoneDock\`) sits on the bar: stop above both. */
-    html:has([data-tab-bar]):has([data-phone-dock]) {
-      scroll-padding-bottom: calc(
-        4.25rem + var(--phone-dock-h) + env(safe-area-inset-bottom)
-      );
-    }
   }
 
   /*

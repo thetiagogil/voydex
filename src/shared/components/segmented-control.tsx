@@ -89,10 +89,13 @@ type SegmentedControlProps<TValue extends string> = {
    * one track, for a switch between modes; it scrolls sideways rather than
    * overflow. `tabs`: the tabs under a page's title that switch what the
    * whole page shows (the Library's, the Collection's), drawn as a Play's
-   * tabs are (`getTabPillClassName`). See `selectedTone` for how the first
-   * two mark their pick.
+   * tabs are (`getTabPillClassName`). `quiet-tabs`: a phone's switch between
+   * a section's views (a Play's Story, Pokédex and Collectibles): plain words
+   * 36px tall that reach a 44px tap, the current one in the soft blue pill,
+   * so the row costs the page little height. See `selectedTone` for how the
+   * first two mark their pick.
    */
-  variant?: "pills" | "segment" | "tabs";
+  variant?: "pills" | "quiet-tabs" | "segment" | "tabs";
 };
 
 type SegmentedOptionState = {
@@ -151,11 +154,13 @@ export const SegmentedControl = <TValue extends string>({
           ? "flex-wrap gap-1.5"
           : variant === "tabs"
             ? "flex-wrap gap-2"
-            : /*
-               * The track is a light ink wash, not a surface colour, so it shows
-               * the same on the page ground, a band and a white card.
-               */
-              "bg-ink/6 no-scrollbar gap-0.5 overflow-x-auto rounded-full p-1",
+            : variant === "quiet-tabs"
+              ? "gap-1"
+              : /*
+                 * The track is a light ink wash, not a surface colour, so it shows
+                 * the same on the page ground, a band and a white card.
+                 */
+                "bg-ink/6 no-scrollbar gap-0.5 overflow-x-auto rounded-full p-1",
         phoneScroll &&
           "no-scrollbar -mx-(--page-gutter) w-[calc(100%+2*var(--page-gutter))] max-w-none flex-nowrap overflow-x-auto px-(--page-gutter) py-1.5 sm:mx-0 sm:w-auto sm:max-w-full sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0",
         className,
@@ -171,6 +176,9 @@ export const SegmentedControl = <TValue extends string>({
             ? "text-13 h-9 max-md:h-11 min-w-9 justify-center px-3 font-bold"
             : "text-13 h-9 max-md:h-11 px-4 font-bold",
           variant === "tabs" && getTabPillClassName(isActive),
+          /* Drawn 36px tall on every screen; its tap reaches 44px. */
+          variant === "quiet-tabs" &&
+            "text-15 relative h-9 px-3.5 font-semibold after:absolute after:inset-x-0 after:-inset-y-1 max-md:h-9",
           variant === "tabs" &&
             isDisabled &&
             "hover:bg-surface hover:text-ink-2",

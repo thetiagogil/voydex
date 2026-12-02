@@ -4,7 +4,7 @@ import { expectAccessible } from "../support/accessibility";
 import { openFilters } from "../support/filters";
 import { startPlay, uniquePlayName } from "../support/plays";
 import { forTheAnswer, waitForAction } from "../support/actions";
-import { storyDetail } from "../support/story";
+import { showEveryPlace, storyDetail } from "../support/story";
 
 test.describe("Progress", () => {
   let playId: string;
@@ -239,9 +239,9 @@ test.describe("Progress", () => {
       waitUntil: "networkidle",
     });
 
-    /* A phone folds the places with nothing to do there until All places. */
+    /* A phone folds the places with nothing to do there until its options show them. */
     if (testInfo.project.name === "phone") {
-      await page.getByRole("button", { name: "All places" }).click();
+      await showEveryPlace(page);
     }
 
     await page

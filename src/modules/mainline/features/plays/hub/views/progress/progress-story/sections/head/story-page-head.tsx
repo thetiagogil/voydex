@@ -1,7 +1,16 @@
-import { ChoiceChip } from "@/shared/components/choice-chip";
+"use client";
+
+import { useState } from "react";
+
+import { PlayViewTool } from "@/modules/mainline/features/plays/hub/shell/phone/play-view-switch";
+import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { FilterSheetRow } from "@/shared/components/filter-toolbar";
+import { OverlaySheet } from "@/shared/components/overlay-sheet";
 import { PageHeader } from "@/shared/components/page-header";
-import { PhoneChipRow } from "@/shared/components/phone-pinned-bar";
 import { SegmentedControl } from "@/shared/components/segmented-control";
+import { SelectControl } from "@/shared/components/select-control";
+import { Button } from "@/shared/components/ui/button";
+import { Switch } from "@/shared/components/ui/switch";
 
 import type { StoryScope } from "../../types";
 
@@ -10,86 +19,104 @@ const getPercent = (scope: StoryScope) =>
     ? Math.round((scope.completedCount / scope.totalCount) * 100)
     : 0;
 
-const ScopePicker = ({
-  className,
-  onScopeChange,
-  phoneScroll,
-  scope,
-  scopes,
-}: {
-  className?: string;
-  onScopeChange: (scopeId: number) => void;
-  phoneScroll: boolean;
-  scope: StoryScope;
-  scopes: StoryScope[];
-}) => (
-  <SegmentedControl
-    ariaLabel="Story scope"
-    selectedTone="strong"
-    phoneScroll={phoneScroll}
-    className={className}
-    onValueChange={(value) => onScopeChange(Number(value))}
-    options={scopes.map((candidate) => ({
-      count: `${candidate.completedCount}/${candidate.totalCount}`,
-      label: candidate.label,
-      value: String(candidate.id),
-    }))}
-    value={String(scope.id)}
-  />
-);
-
-/*
- * The Story page head: one line of progress for the open scope, and a pill
- * for each scope when the game has DLC. A phone drops the title (the red
- * bar names the Play, the switch above names Story) for one row of chips:
- * All places, then the scopes in a row that scrolls beside it.
- */
-export const StoryPageHead = ({
-  onScopeChange,
-  onShowsPlacesChange,
-  phone = false,
-  scope,
-  scopes,
-  showsPlaces = false,
-}: {
+type StoryPageHeadProps = {
   onScopeChange: (scopeId: number) => void;
   onShowsPlacesChange?: (showsPlaces: boolean) => void;
   phone?: boolean;
   scope: StoryScope;
   scopes: StoryScope[];
   showsPlaces?: boolean;
-}) => {
-  if (phone) {
-    return (
-      <div className="grid min-w-0 gap-2">
-        <h2 className="sr-only">
-          Story, {scope.completedCount} of {scope.totalCount} milestones
-        </h2>
-        {/* All places stays put; the scopes scroll beside it, the picked one in view. */}
-        <div className="flex min-w-0 items-center gap-2">
-          <ChoiceChip
-            className="shrink-0"
-            pressed={showsPlaces}
-            onClick={() => onShowsPlacesChange?.(!showsPlaces)}
-          >
-            All places
-          </ChoiceChip>
-          {scopes.length > 1 ? (
-            <div className="min-w-0 flex-1">
-              <PhoneChipRow label="Story scope" edge="end">
-                <ScopePicker
-                  className="shrink-0 flex-nowrap"
-                  onScopeChange={onScopeChange}
-                  phoneScroll={false}
-                  scope={scope}
-                  scopes={scopes}
+};
+
+/*
+ * A phone's Story options, behind one button at the end of the views' row
+ * so the route gets the screen: which story when the game has DLC, and
+ * whether the places with nothing to do there show.
+ */
+const StoryPhoneOptions = ({
+  onScopeChange,
+  onShowsPlacesChange,
+  scope,
+  scopes,
+  showsPlaces = false,
+}: StoryPageHeadProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <h2 className="sr-only">
+        Story, {scope.label}, {scope.completedCount} of {scope.totalCount}{" "}
+        milestones
+      </h2>
+      <PlayViewTool>
+        <OverlaySheet
+          open={isOpen}
+          onOpenChange={setIsOpen}
+          title="Story options"
+          trigger={
+            <Button
+              type="button"
+              variant="secondary"
+              size="icon"
+              aria-label="Story options"
+            >
+              <AppIcon icon={appIcons.actions.filter} />
+            </Button>
+          }
+          footer={
+            <Button type="button" onClick={() => setIsOpen(false)}>
+              Done
+            </Button>
+          }
+        >
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
+            {scopes.length > 1 ? (
+              <FilterSheetRow label="Story">
+                <SelectControl
+                  ariaLabel="Story"
+                  onValueChange={(value) => {
+                    onScopeChange(Number(value));
+                    setIsOpen(false);
+                  }}
+                  options={scopes.map((candidate) => ({
+                    description: `${candidate.completedCount} of ${candidate.totalCount} milestones`,
+                    label: candidate.label,
+                    value: String(candidate.id),
+                  }))}
+                  placeholder={scope.label}
+                  value={String(scope.id)}
+                  variant="ghost"
                 />
-              </PhoneChipRow>
-            </div>
-          ) : null}
-        </div>
-      </div>
-    );
+              </FilterSheetRow>
+            ) : null}
+            <FilterSheetRow label="Show every place on the way">
+              <Switch
+                aria-label="Show every place on the way"
+                checked={showsPlaces}
+                onCheckedChange={(checked) => onShowsPlacesChange?.(checked)}
+              />
+            </FilterSheetRow>
+            <p className="text-ink-3 copy-meta">
+              Off, the route keeps its milestones and the places with a battle,
+              a gift or a trade.
+            </p>
+          </div>
+        </OverlaySheet>
+      </PlayViewTool>
+    </>
+  );
+};
+
+/*
+ * The Story page head: one line of progress for the open scope, and a pill
+ * for each scope when the game has DLC. A phone drops it (the red bar names
+ * the Play, the row above names Story) for one options button on that row.
+ */
+export const StoryPageHead = (props: StoryPageHeadProps) => {
+  const { onScopeChange, phone = false, scope, scopes } = props;
+
+  if (phone) {
+    return <StoryPhoneOptions {...props} />;
   }
 
   return (
@@ -111,12 +138,18 @@ export const StoryPageHead = ({
       }
       action={
         scopes.length > 1 ? (
-          <ScopePicker
-            className="sm:ml-auto"
-            onScopeChange={onScopeChange}
+          <SegmentedControl
+            ariaLabel="Story scope"
+            selectedTone="strong"
             phoneScroll
-            scope={scope}
-            scopes={scopes}
+            className="sm:ml-auto"
+            onValueChange={(value) => onScopeChange(Number(value))}
+            options={scopes.map((candidate) => ({
+              count: `${candidate.completedCount}/${candidate.totalCount}`,
+              label: candidate.label,
+              value: String(candidate.id),
+            }))}
+            value={String(scope.id)}
           />
         ) : null
       }

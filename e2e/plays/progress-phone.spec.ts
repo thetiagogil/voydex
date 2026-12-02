@@ -4,12 +4,13 @@ import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import { openFilters } from "../support/filters";
 import { startPlay, uniquePlayName } from "../support/plays";
+import { showEveryPlace } from "../support/story";
 import { findSmallTaps } from "../support/taps";
 
 /*
  * Progress on a phone (#378): the Pokédex's search pinned on top with
  * everything else behind Filters, Story on the next objective with its
- * empty places folded away and Record in the dock, and Collectibles one
+ * empty places folded away and Record on its row, and Collectibles one
  * area at a time. The computer keeps its own layout, so these run in the phone
  * project only.
  */
@@ -90,7 +91,7 @@ test.describe("Progress on a phone", () => {
     await expect(search).toBeInViewport();
   });
 
-  test("opens Story on the next objective with empty places folded and Record in the dock @phone", async ({
+  test("opens Story on the next objective with empty places folded and Record on its row @phone", async ({
     page,
   }) => {
     const playId = await startPlay(page, {
@@ -102,11 +103,15 @@ test.describe("Progress on a phone", () => {
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
       waitUntil: "networkidle",
     });
-    const dock = page.getByRole("region", { name: "Next objective" });
-    const record = dock.getByRole("button", { name: /^Record / });
+    /* Record sits on the next objective's own row, where the page opens: no strip over the bottom bar. */
+    const record = page.getByRole("button", { name: /^Record / });
 
+    await expect(record).toHaveCount(1);
     await expect(record).toBeInViewport();
-    const firstName = (await record.textContent())!.replace(/^Record /, "");
+    const firstName = (await record.getAttribute("aria-label"))!.replace(
+      /^Record /,
+      "",
+    );
 
     /* Places with nothing to do there fold away; one with a battle stays. */
     await expect(page.getByRole("button", { name: /^Route 1\b/ })).toHaveCount(
@@ -117,17 +122,17 @@ test.describe("Progress on a phone", () => {
     ).toBeVisible();
     expect(await findSmallTaps(page)).toEqual([]);
     await expectAccessible(page);
-    await page.getByRole("button", { name: "All places" }).click();
+    await showEveryPlace(page);
     await expect(
       page.getByRole("button", { name: /^Route 1\b/ }).first(),
     ).toBeVisible();
 
-    /* One tap records it where you are, and the dock moves on. */
+    /* One tap records it where you are, and Record moves on to the next one. */
     const recorded = waitForAction(page);
     await record.click();
     await recorded;
     await expect(page.getByText(`${firstName} recorded`)).toBeVisible();
-    await expect(record).not.toHaveText(`Record ${firstName}`);
+    await expect(record).not.toHaveAccessibleName(`Record ${firstName}`);
   });
 
   test("shows collectibles one area at a time, with big tiles to tick and Hide collected @phone", async ({

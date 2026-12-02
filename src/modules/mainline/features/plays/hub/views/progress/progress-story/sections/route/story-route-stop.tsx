@@ -29,6 +29,7 @@ const selectedRing =
  * (`memento`).
  */
 export const StoryRouteStop = ({
+  action,
   id,
   memento,
   opensSheet,
@@ -58,89 +59,107 @@ export const StoryRouteStop = ({
   recordedOn?: ReactNode;
   selected: boolean;
   state: PlayMilestoneState;
+  /*
+   * One button beside the stop, such as a phone's Record on the next
+   * objective. It sits after the stop on its line, never inside it.
+   */
+  action?: ReactNode;
   /* Where it stands; null when it's simply not recorded yet. */
   status: ReactNode;
   /* Recorded on the way: a row of its own in this tint (`--t`, its badge's type). */
   tint?: CSSProperties | null;
 }) => (
-  <button
-    id={id}
-    type="button"
-    aria-haspopup={opensSheet ? "dialog" : undefined}
-    aria-current={selected ? "true" : undefined}
-    onClick={onSelect}
-    onAnimationEnd={onAnimationEnd}
-    style={tint ?? undefined}
-    className={cn(
-      "focus-ring flex w-full flex-wrap items-center gap-x-3 text-left",
-      /*
-       * Pulled left by what its padding adds, so its marker stays on the
-       * line with the stops around it.
-       */
-      tint
-        ? "tile-link-earned my-1 -ml-0.5 w-[calc(100%+0.125rem)]"
-        : "group rounded-lg py-1.5 pr-2 pl-1.5",
-    )}
-  >
-    <span data-route-node className="grid size-14 shrink-0 place-items-center">
+  <>
+    <button
+      id={id}
+      type="button"
+      aria-haspopup={opensSheet ? "dialog" : undefined}
+      aria-current={selected ? "true" : undefined}
+      onClick={onSelect}
+      onAnimationEnd={onAnimationEnd}
+      style={tint ?? undefined}
+      className={cn(
+        "focus-ring flex flex-wrap items-center gap-x-3 text-left",
+        action ? "min-w-0 flex-1" : "w-full",
+        /*
+         * Pulled left by what its padding adds, so its marker stays on the
+         * line with the stops around it.
+         */
+        tint
+          ? "tile-link-earned my-1 -ml-0.5 w-[calc(100%+0.125rem)]"
+          : "group rounded-lg py-1.5 pr-2 pl-1.5",
+      )}
+    >
       <span
-        className={cn(
-          "grid place-items-center rounded-full transition-[box-shadow,scale] duration-150",
-          /* Not yet recorded: the place's light hover, its marker grows a little. */
-          !tint && "group-hover:scale-105",
-          selected && selectedRing,
-        )}
+        data-route-node
+        className="grid size-14 shrink-0 place-items-center"
       >
-        {marker}
-      </span>
-    </span>
-    {/* Takes what's left, so a long place line wraps here and never pushes the memento under. */}
-    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-      <span
-        className={cn(
-          "copy-strong leading-tight",
-          state === "next" || selected
-            ? "text-select-ink"
-            : state === "todo"
-              ? /* A light hover: the name comes forward. */
-                "text-ink-3 group-hover:text-ink font-bold transition-colors"
-              : "text-ink",
-        )}
-      >
-        {name}
-      </span>
-      {place || status ? (
         <span
           className={cn(
-            "text-13 flex flex-wrap items-center gap-x-1.5",
-            /* A recorded row's three lines stay inside its marker's height. */
-            tint && "leading-tight",
-            state === "next"
-              ? "text-select-ink font-extrabold"
-              : "text-ink-3 font-semibold",
+            "grid place-items-center rounded-full transition-[box-shadow,scale] duration-150",
+            /* Not yet recorded: the place's light hover, its marker grows a little. */
+            !tint && "group-hover:scale-105",
+            selected && selectedRing,
           )}
         >
-          {place ? <span>{place}</span> : null}
-          {place && status ? <span aria-hidden>·</span> : null}
-          {status}
+          {marker}
+        </span>
+      </span>
+      {/* Takes what's left, so a long place line wraps here and never pushes the memento under. */}
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span
+          className={cn(
+            "copy-strong leading-tight",
+            state === "next" || selected
+              ? "text-select-ink"
+              : state === "todo"
+                ? /* A light hover: the name comes forward. */
+                  "text-ink-3 group-hover:text-ink font-bold transition-colors"
+                : "text-ink",
+          )}
+        >
+          {name}
+        </span>
+        {place || status ? (
+          <span
+            className={cn(
+              "text-13 flex flex-wrap items-center gap-x-1.5",
+              /* A recorded row's three lines stay inside its marker's height. */
+              tint && "leading-tight",
+              state === "next"
+                ? "text-select-ink font-extrabold"
+                : "text-ink-3 font-semibold",
+            )}
+          >
+            {place ? <span>{place}</span> : null}
+            {place && status ? <span aria-hidden>·</span> : null}
+            {status}
+          </span>
+        ) : null}
+        {recordedOn ? (
+          <span className="text-ink-3 copy-meta leading-tight">
+            {recordedOn}
+          </span>
+        ) : null}
+        {status || recordedOn ? null : (
+          <span className="sr-only">
+            {state === "next" ? "Next objective" : "Not recorded"}
+          </span>
+        )}
+      </span>
+      {/* What you got there, on the card's right (wrapping under on a narrow one). */}
+      {memento ? (
+        <span className="ml-auto flex shrink-0 self-center max-sm:basis-full max-sm:pl-17">
+          {memento}
         </span>
       ) : null}
-      {recordedOn ? (
-        <span className="text-ink-3 copy-meta leading-tight">{recordedOn}</span>
-      ) : null}
-      {status || recordedOn ? null : (
-        <span className="sr-only">
-          {state === "next" ? "Next objective" : "Not recorded"}
-        </span>
-      )}
-    </span>
-    {/* What you got there, on the card's right (wrapping under on a narrow one). */}
-    {memento ? (
-      <span className="ml-auto flex shrink-0 self-center max-sm:basis-full max-sm:pl-17">
-        {memento}
+    </button>
+    {action ? (
+      <span className="flex shrink-0 items-center self-center pl-2">
+        {action}
       </span>
     ) : null}
-  </button>
+  </>
 );
 
 /* One count on a place's line: its icon and number, its word from 640px. */

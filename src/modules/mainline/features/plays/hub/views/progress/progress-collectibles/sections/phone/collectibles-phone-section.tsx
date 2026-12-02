@@ -5,11 +5,10 @@ import { useState } from "react";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { ChoiceChip } from "@/shared/components/choice-chip";
 import { EmptyState } from "@/shared/components/empty-state";
-import {
-  PhoneChipRow,
-  PhonePinnedBar,
-} from "@/shared/components/phone-pinned-bar";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
+import { PhonePinnedBar } from "@/shared/components/phone-pinned-bar";
+import { SelectControl } from "@/shared/components/select-control";
+import { TipNamed } from "@/shared/components/tip-parts";
 import { Button } from "@/shared/components/ui/button";
 import {
   DropdownMenu,
@@ -327,12 +326,15 @@ export const CollectiblesPhoneSection = ({
       <h2 id="collectibles-phone-heading" className="sr-only">
         {group.name}
       </h2>
-      {groups.length > 1 ? (
-        <PhoneChipRow label="Collectible">
-          <SegmentedControl
+      {/*
+       * One line: which collectible (a picker where the game has several),
+       * how much of it is found, and its reward behind an "i".
+       */}
+      <div className="flex min-h-11 min-w-0 items-center gap-2">
+        {groups.length > 1 ? (
+          <SelectControl
             ariaLabel="Collectible"
-            selectedTone="strong"
-            className="shrink-0 flex-nowrap"
+            className="w-auto max-w-full min-w-0 shrink"
             onValueChange={(value) => onGroupChange(Number(value))}
             options={groups.map((candidate) => {
               const candidateCounts = getCollectibleGroupCounts({
@@ -341,30 +343,36 @@ export const CollectiblesPhoneSection = ({
               });
 
               return {
-                count: `${candidateCounts.collectedCount}/${candidateCounts.totalCount}`,
+                description: `${candidateCounts.collectedCount} of ${candidateCounts.totalCount} found`,
                 label: candidate.name,
                 value: String(candidate.id),
               };
             })}
+            placeholder={group.name}
             value={String(group.id)}
+            variant="ghost"
           />
-        </PhoneChipRow>
-      ) : null}
-      <div className="grid gap-1">
-        <p className="text-ink-2 copy-note">
-          <b className="text-ink font-extrabold tabular-nums">
-            {counts.collectedCount} of {counts.totalCount}
-          </b>{" "}
-          {group.name} found ·{" "}
-          <span className="tabular-nums">
-            {completeAreaCount} of {areaSummaries.length}
-          </span>{" "}
-          areas complete
+        ) : (
+          <p className="copy-strong text-ink min-w-0 truncate">{group.name}</p>
+        )}
+        <p className="text-ink-2 copy-note ml-auto shrink-0 tabular-nums">
+          <b className="text-ink font-extrabold">{counts.collectedCount}</b> of{" "}
+          {counts.totalCount} found
+          {areaSummaries.length > 1 ? (
+            <span className="sr-only">
+              , {completeAreaCount} of {areaSummaries.length} areas complete
+            </span>
+          ) : null}
         </p>
         {group.reward ? (
-          <p className="text-ink-2 copy-note">
-            <b className="text-ink font-extrabold">Reward</b> · {group.reward}
-          </p>
+          <ExplanatoryTip
+            triggerLabel={`What all ${group.name} earn`}
+            content={
+              <TipNamed name="Reward" width="sm">
+                {group.reward}
+              </TipNamed>
+            }
+          />
         ) : null}
       </div>
       {isSmallSet ? (

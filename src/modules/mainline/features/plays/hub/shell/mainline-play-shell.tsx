@@ -11,7 +11,10 @@ import {
   PlayPhoneHeadProvider,
 } from "@/modules/mainline/features/plays/hub/shell/phone/play-phone-head";
 import { PlayTabBar } from "@/modules/mainline/features/plays/hub/shell/phone/play-tab-bar";
-import { PlayViewSwitch } from "@/modules/mainline/features/plays/hub/shell/phone/play-view-switch";
+import {
+  PlayViewSwitch,
+  PlayViewToolProvider,
+} from "@/modules/mainline/features/plays/hub/shell/phone/play-view-switch";
 import { getPlayTitle } from "@/modules/mainline/features/plays/hub/shell/top-section/play-title";
 import type {
   MainlinePlayShellData,
@@ -89,20 +92,22 @@ export const MainlinePlayShell = ({
             </MainlinePlayDockedBar>
           </PlayPhoneHead>
 
-          <div className="flex min-w-0 flex-col gap-6">
-            <PlayViewSwitch
-              collectiblesAvailable={collectiblesTracked}
-              playId={playId}
-              storyTracked={data.tracking.story}
-            />
-            {data.play.archived_at ? (
-              <MainlinePlayArchivedBanner
+          <PlayViewToolProvider>
+            <div className="flex min-w-0 flex-col gap-3 md:gap-6">
+              <PlayViewSwitch
+                collectiblesAvailable={collectiblesTracked}
                 playId={playId}
-                playName={data.play.play_name ?? "Untitled Play"}
+                storyTracked={data.tracking.story}
               />
-            ) : null}
-            {children}
-          </div>
+              {data.play.archived_at ? (
+                <MainlinePlayArchivedBanner
+                  playId={playId}
+                  playName={data.play.play_name ?? "Untitled Play"}
+                />
+              ) : null}
+              {children}
+            </div>
+          </PlayViewToolProvider>
           <PlayTabBar
             playId={playId}
             pokedexMode={data.tracking.pokedexMode}
