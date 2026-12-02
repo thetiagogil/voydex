@@ -886,8 +886,9 @@ layout. The look is the same Center look.
 - **Progress on a phone**: the Pokédex drops its page head (its chips
   count it), pins its search and chips (which Pokédex, Missing first,
   Caught, Seen, an area) on top, and shows its cards four across as tiles
-  of number, picture and name (no types, the name at 12px on that
-  narrowest card) under a one-line range heading (`RangeHeading` `sm`)
+  of number, picture and name (no types, the name at 12px on one line
+  and the caught or seen mark as its bare icon on the number's line, so
+  the picture keeps the room) under a one-line range heading (`RangeHeading` `sm`)
   with Mark all behind a small More button, so two rows show on arrival
   and three once the list scrolls; what a tap marks, Caught or Seen, waits
   in the dock. Story opens with your next objective in the middle of the

@@ -312,8 +312,8 @@ export const PokemonCollectorCard = ({
                  * the left. On a narrow card (a 320px phone) the room and
                  * the gap tighten so a number and a count still fit whole
                  * beside the mark, and on the narrowest Pokédex card the
-                 * Play state mark steps down to 20px for a four-digit
-                 * number.
+                 * Play state mark is its bare icon, leaving a four-digit
+                 * number its room.
                  */
                 rightMark && "pr-9",
                 /*
@@ -325,7 +325,7 @@ export const PokemonCollectorCard = ({
                   "@max-[9.5rem]/collector:gap-1 @max-[9.5rem]/collector:pr-7.5",
                 rightMark && !warning && "@max-[9.5rem]/collector:pl-1",
                 dexState &&
-                  "@max-[6rem]/collector:pr-6.5 @max-[6rem]/collector:pl-0",
+                  "@max-[6rem]/collector:pr-5.5 @max-[6rem]/collector:pl-0",
                 warning && "pl-9 @max-[9.5rem]/collector:pl-7.5",
               )}
             >
