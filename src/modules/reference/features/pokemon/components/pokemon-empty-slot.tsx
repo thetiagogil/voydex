@@ -12,13 +12,15 @@ import { cn } from "@/shared/utils/cn";
  * An open slot: the dashed tile where one of your Pokémon would stand (a
  * team slot, a Plan's slot). It stands exactly as tall as the
  * `PokemonCollectorCard` beside it, so a row is the same height empty as
- * full. With `href` it is a link that fills the slot (its words name it);
- * `ring` puts the plus ring over the words.
+ * full. With `href` it is a link that fills the slot, with `onClick` a
+ * button (its words name it either way); `ring` puts the plus ring over the
+ * words.
  */
 export const PokemonEmptySlot = ({
   className,
   href,
   label,
+  onClick,
   ring = false,
   showTypes = true,
   size = "lg",
@@ -29,6 +31,7 @@ export const PokemonEmptySlot = ({
   href?: string;
   /* The slot's name when it is a picture, not a link. */
   label: string;
+  onClick?: () => void;
   ring?: boolean;
   /* Off beside cards that show no types (`showTypes={false}`). */
   showTypes?: boolean;
@@ -80,6 +83,21 @@ export const PokemonEmptySlot = ({
       </span>
     </>
   );
+
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        className={cn(
+          slotClassName,
+          "focus-ring hover:text-ink-2 transition-colors",
+        )}
+      >
+        {body}
+      </button>
+    );
+  }
 
   return href ? (
     <Link

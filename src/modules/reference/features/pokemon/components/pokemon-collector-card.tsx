@@ -302,8 +302,14 @@ export const PokemonCollectorCard = ({
                  * Play state mark steps down to 20px for a four-digit
                  * number.
                  */
+                rightMark && "pr-9",
+                /*
+                 * Only a line with a number tightens: a level or a count
+                 * alone keeps the full room, so it never runs under the mark.
+                 */
                 rightMark &&
-                  "pr-9 @max-[9.5rem]/collector:gap-1 @max-[9.5rem]/collector:pr-7.5",
+                  number &&
+                  "@max-[9.5rem]/collector:gap-1 @max-[9.5rem]/collector:pr-7.5",
                 rightMark && !warning && "@max-[9.5rem]/collector:pl-1",
                 dexState &&
                   "@max-[6rem]/collector:pr-6.5 @max-[6rem]/collector:pl-0",
@@ -312,7 +318,26 @@ export const PokemonCollectorCard = ({
             >
               {number ? <span className="shrink-0">{number}</span> : null}
               {topRight ? (
-                <span className="ml-auto truncate">{topRight}</span>
+                <span className="ml-auto truncate">
+                  {count || (
+                    <>
+                      {/*
+                       * On the narrowest card with a mark beside it (three
+                       * across on a 320px phone) the level shows its number
+                       * alone; "Lv." is still read.
+                       */}
+                      <span
+                        className={cn(
+                          (rightMark || warning) &&
+                            "@max-[6rem]/collector:sr-only",
+                        )}
+                      >
+                        Lv.{" "}
+                      </span>
+                      {level}
+                    </>
+                  )}
+                </span>
               ) : null}
             </span>
           ) : null}

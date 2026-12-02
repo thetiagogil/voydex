@@ -9,10 +9,8 @@ import { Field } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";
 
-import type {
-  TeamMemberEditorOptions,
-  TeamMemberEditorSupport,
-} from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
+import type { TeamMemberEditorOptionsState } from "../../client/use-team-member-editor-options";
+import type { TeamMemberEditorSupport } from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
 import {
   EditorLabel,
   fromSelect,
@@ -45,11 +43,6 @@ const keptChoice = (
         },
       ]
     : [];
-
-export type TeamMemberEditorOptionsState =
-  | { status: "loading" }
-  | { message: string; status: "error" }
-  | { options: TeamMemberEditorOptions; status: "ready" };
 
 /*
  * Details: nature, ability, held item, Poké Ball and Tera Type (each offered

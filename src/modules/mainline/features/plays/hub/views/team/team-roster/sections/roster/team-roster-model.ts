@@ -43,6 +43,21 @@ export const getTeamRosterSlots = (
     position,
   }));
 
+/*
+ * The Pokémon that were on this Play's roster and left it (retired, or
+ * replaced by another), the latest to join first. History keeps them.
+ */
+export const getPastTeamMembers = (
+  roster: MainlinePlayTeamMember[],
+): MainlinePlayTeamMember[] =>
+  roster
+    .filter(
+      (member) =>
+        member.roster_state_slug === "retired" ||
+        member.roster_state_slug === "replaced",
+    )
+    .toReversed();
+
 const countFilledSlots = (slots: TeamRosterSlot[]) =>
   slots.filter((slot) => slot.member).length;
 

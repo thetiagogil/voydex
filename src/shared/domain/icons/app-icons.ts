@@ -64,6 +64,7 @@ import {
   MapPin,
   Mars,
   Menu,
+  Minus,
   Monitor,
   Moon,
   Package,
@@ -109,6 +110,8 @@ export const appIcons = {
     close: X,
     continue: ArrowRight,
     create: Plus,
+    /* One less, as a stepper's minus; its plus is `create`. */
+    decrease: Minus,
     delete: Trash2,
     /* Save a file to this device, such as a backup. */
     download: Download,

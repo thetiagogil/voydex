@@ -32,6 +32,7 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { SearchControl } from "@/shared/components/search-control";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 import { addMainlinePlayPokemonAction } from "@/modules/mainline/features/plays/shared/client/add-team-member-action";
 import { loadPokemonBuildOptionsAction } from "@/modules/mainline/features/plays/shared/client/pokemon-build-options-action";
@@ -112,6 +113,7 @@ export const AddPokemonSheet = ({
   onAdded,
   onOpenChange,
   open,
+  placement: requestedPlacement = null,
   playId,
   preset = null,
   reserveCount,
@@ -126,6 +128,11 @@ export const AddPokemonSheet = ({
   onAdded?: (playPokemonId: string) => void;
   onOpenChange: (open: boolean) => void;
   open: boolean;
+  /*
+   * Where it goes unless you pick the other, such as the reserve from the
+   * reserve's add tile; left out, the team while it has room.
+   */
+  placement?: AddPokemonPlacement | null;
   playId: string;
   preset?: AddPokemonPreset | null;
   reserveCount: number;
@@ -157,9 +164,23 @@ export const AddPokemonSheet = ({
   );
   const teamIsFull = teamCount >= 6;
   const reserveIsFull = reserveCount >= 6;
-  const [placement, setPlacement] = useState<AddPokemonPlacement>(
-    teamIsFull ? "reserve" : "team",
-  );
+  const defaultPlacement: AddPokemonPlacement =
+    (requestedPlacement === "reserve" && !reserveIsFull) || teamIsFull
+      ? "reserve"
+      : "team";
+  const [placement, setPlacement] =
+    useState<AddPokemonPlacement>(defaultPlacement);
+  /* Each opening starts where it was asked to. */
+  const [wasOpen, setWasOpen] = useState(open);
+
+  if (open !== wasOpen) {
+    setWasOpen(open);
+
+    if (open) {
+      setPlacement(defaultPlacement);
+    }
+  }
+  const isPhone = useIsMobile();
   const [error, setError] = useState<string | null>(null);
   const [isSaving, startSaving] = useTransition();
   const isReplace = mode.kind === "replace";
@@ -268,7 +289,7 @@ export const AddPokemonSheet = ({
     setLevel("");
     setError(null);
     setPresetMissing(false);
-    setPlacement(teamIsFull ? "reserve" : "team");
+    setPlacement(defaultPlacement);
   };
 
   const changeOpen = (nextOpen: boolean) => {
@@ -455,6 +476,7 @@ export const AddPokemonSheet = ({
         pick({ ...pattern, patterns: picked.patterns })
       }
       onPlacementChange={setPlacement}
+      focusLevel={isPhone}
       onSubmit={save}
       picked={picked}
       placement={placement}
@@ -481,6 +503,12 @@ export const AddPokemonSheet = ({
     <OverlaySheet
       open={open}
       onOpenChange={changeOpen}
+      /* On a phone it opens on the search, with the keyboard up. */
+      initialFocus={
+        isPhone && step === 1
+          ? () => document.getElementById(`${id}-search`)
+          : undefined
+      }
       description={isReplace ? `Replace ${mode.name}` : undefined}
       title={step === 1 ? "Which Pokémon?" : (picked?.speciesName ?? "")}
       toolbar={step === 1 ? searchControl : undefined}

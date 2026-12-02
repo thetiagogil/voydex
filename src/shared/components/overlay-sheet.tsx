@@ -48,6 +48,12 @@ export type OverlaySheetProps = Omit<
   open?: boolean;
   /* The side sheet's width. A bottom sheet is always the full width. */
   size?: OverlaySheetSize;
+  /*
+   * A bottom sheet that stands at its full 88% even while its body is
+   * short, for a sheet you work in (a Pokémon's sheet on a phone), so it
+   * never jumps as its parts load and a picker opened in it has room.
+   */
+  tall?: boolean;
   /* The element that opens the sheet, through `render`. */
   trigger?: ReactElement;
 };
@@ -55,7 +61,8 @@ export type OverlaySheetProps = Omit<
 /*
  * The one sheet, for work that is more than a quick answer but doesn't need
  * its own page: a side sheet from 1024px, a bottom sheet (grab handle,
- * rounded top, at most 88% tall) on phones and tablets. The title, its
+ * rounded top, at most 88% tall, or always that with `tall`) on phones
+ * and tablets. The title, its
  * corner close, the body's scroll and the footer are the same everywhere;
  * `head` places a Pokémon's art or a marker beside the title and `toolbar`
  * pins a search under it. Built on the `Sheet` primitive, so focus, Escape
@@ -70,6 +77,7 @@ export const OverlaySheet = ({
   onOpenChangeComplete,
   open,
   size = "md",
+  tall = false,
   trigger,
   ...frame
 }: OverlaySheetProps) => {
@@ -91,7 +99,10 @@ export const OverlaySheet = ({
         className={cn(
           "w-full gap-0 p-0",
           isBottom
-            ? ["max-h-[88dvh] data-[side=bottom]:rounded-t-lg"]
+            ? [
+                "max-h-[88dvh] data-[side=bottom]:rounded-t-lg",
+                tall && "h-[88dvh]",
+              ]
             : sideSizeClassNames[size],
           className,
         )}

@@ -93,6 +93,10 @@ export const uniquePlayName = (label: string) =>
  * always open. It folds again on every page change.
  */
 export const openPlayHead = async (page: Page) => {
+  /* The Play has drawn its name (in the bar on a phone) before it is asked. */
+  await expect(
+    page.getByRole("heading", { level: 1 }).filter({ visible: true }).first(),
+  ).toBeVisible();
   const name = page
     .locator("[data-phone-title-bar]")
     .getByRole("heading", { level: 1 })
@@ -105,4 +109,21 @@ export const openPlayHead = async (page: Page) => {
     await name.click();
     await expect(name).toHaveAttribute("aria-expanded", "true");
   }
+};
+
+/*
+ * Opens Add Pokémon on a Play's Team page: the head's Add Pokémon on a
+ * computer, the + in the Play's bar on a phone (Team has no head button
+ * there).
+ */
+export const openAddPokemon = async (page: Page) => {
+  const plus = page.getByRole("button", { name: "Add to this Play" });
+
+  if (await plus.isVisible()) {
+    await plus.click();
+    await page.getByRole("menuitem", { name: /Add a Pokémon/ }).click();
+    return;
+  }
+
+  await page.getByRole("button", { name: "Add Pokémon", exact: true }).click();
 };

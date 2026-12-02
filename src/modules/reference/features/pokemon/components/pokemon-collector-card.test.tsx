@@ -71,15 +71,33 @@ describe("PokemonCollectorCard", () => {
   it("puts a team card's level top right, the art below it in all the room left", () => {
     const html = render({ level: 48 });
     /* The top line's text: the level alone, at its right end. */
-    const topLine = /-mb-6[^"]*"[^>]*>(.*?)<\/span><\/span>/.exec(html)?.[1];
+    const topLine = /-mb-6[^"]*"[^>]*>(.*?)<\/span><\/span>(?!<\/span>)/.exec(
+      html,
+    )?.[1];
 
-    expect(topLine).toContain("Lv. 48");
+    expect(topLine?.replace(/<[^>]*>/g, "")).toContain("Lv. 48");
     expect(topLine).toContain("ml-auto");
     /* The art starts under the line, so no Pokémon reaches under the level. */
     expect(html).toContain("mt-6 h-[calc(100%-1.5rem)]");
     expect(html).not.toContain("my-auto h-[90%]");
     expect(readOf(render({ level: 48, size: "sm" }))).toBe(
       "Dragonite Lv. 48 Dragon Flying",
+    );
+  });
+
+  it("keeps a level clear of the shiny mark on a narrow card", () => {
+    const html = render({ level: 85, shiny: true, size: "sm" });
+
+    /* A level alone keeps the mark's full room: only a number line tightens. */
+    expect(html).toContain("pr-9");
+    expect(html).not.toContain("@max-[9.5rem]/collector:pr-7.5");
+    expect(render({ level: 85, number: "#0941", shiny: true })).toContain(
+      "@max-[9.5rem]/collector:pr-7.5",
+    );
+    /* On the narrowest card "Lv." is only read, so the number stays whole. */
+    expect(html).toContain("@max-[6rem]/collector:sr-only");
+    expect(render({ level: 85, size: "sm" })).not.toContain(
+      "@max-[6rem]/collector:sr-only",
     );
   });
 

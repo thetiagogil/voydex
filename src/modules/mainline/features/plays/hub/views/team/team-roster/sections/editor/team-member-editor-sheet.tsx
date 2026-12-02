@@ -1,43 +1,39 @@
 "use client";
 
-import { useEffect, useId, useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import { playTeamSize } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
 import { pokemonSheetHead } from "@/modules/mainline/shared/components/pokemon-sheet-head";
 import { OverlaySheet } from "@/shared/components/overlay-sheet";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
-import { useLocalDataRevision } from "@/platform/local-db/local-db-context";
 import {
   getPlayTeamMemberImageUrl,
   getPlayTeamMemberName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
-import {
-  gameMechanics,
-  supportsGameMechanic,
-  type GameMechanicsProfile,
-} from "@/modules/reference/features/games/domain/game-mechanics";
+import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { Button } from "@/shared/components/ui/button";
 import { FieldError } from "@/shared/components/ui/field";
 import { Spinner } from "@/shared/components/ui/spinner";
 
-import { loadTeamMemberEditorOptionsAction } from "../../client/team-member-editor-options-action";
+import { useTeamMemberEditorOptions } from "../../client/use-team-member-editor-options";
 import { updateMainlinePlayPokemonAction } from "../../client/team-member-mutation-actions";
 import {
   getTeamMemberEditorChanges,
+  getTeamMemberEditorOptionName,
+  getTeamMemberEditorSupport,
   getTeamMemberEditorValues,
   toUpdateTeamMemberInput,
   type TeamMemberEditorField,
   type TeamMemberEditorValues,
 } from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
-import { getTeamMemberEditorHeadLine } from "../../utils/team-member-display";
-import { TeamMemberEditorActions } from "./team-member-editor-actions";
 import {
-  TeamMemberEditorDetailsStep,
-  type TeamMemberEditorOptionsState,
-} from "./team-member-editor-details-step";
+  getTeamMemberEditorHeadLine,
+  getTeamMemberPlaceLabel,
+} from "../../utils/team-member-display";
+import { TeamMemberEditorActions } from "./team-member-editor-actions";
+import { TeamMemberEditorDetailsStep } from "./team-member-editor-details-step";
 import { TeamMemberEditorMovesStep } from "./team-member-editor-moves-step";
 import { TeamMemberEditorNotesStep } from "./team-member-editor-notes-step";
 import { TeamMemberEditorReview } from "./team-member-editor-review";
@@ -78,10 +74,6 @@ export const TeamMemberEditorSheet = ({
   const id = useId();
   const initial = getTeamMemberEditorValues(member);
   const [values, setValues] = useState(initial);
-  const [optionsState, setOptionsState] =
-    useState<TeamMemberEditorOptionsState>({
-      status: "loading",
-    });
   const [isReviewing, setIsReviewing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   /*
@@ -103,77 +95,19 @@ export const TeamMemberEditorSheet = ({
   const [isSaving, startSaving] = useTransition();
   const playPokemonId = member.play_pokemon_id ?? "";
   const name = getPlayTeamMemberName(member);
-  const options = optionsState.status === "ready" ? optionsState.options : null;
-  const supports = {
-    abilities: supportsGameMechanic(mechanics, gameMechanics.abilities),
-    gender: supportsGameMechanic(mechanics, gameMechanics.pokemonGender),
-    gigantamax:
-      supportsGameMechanic(mechanics, gameMechanics.dynamax) &&
-      (canGigantamax || member.has_gigantamax_factor === true),
-    heldItems: supportsGameMechanic(mechanics, gameMechanics.heldItems),
-    natures: supportsGameMechanic(mechanics, gameMechanics.natures),
-    terastal: supportsGameMechanic(mechanics, gameMechanics.terastal),
-  };
+  const { options, state: optionsState } = useTeamMemberEditorOptions({
+    formId: member.form_id,
+    open,
+    playId,
+    playPokemonId,
+  });
+  const supports = getTeamMemberEditorSupport(mechanics, {
+    canGigantamax,
+    hasGigantamaxFactor: member.has_gigantamax_factor === true,
+  });
 
-  /* Again once the game's moves come in, if they weren't on the device. */
-  const movesRevision = useLocalDataRevision(
-    options !== null && !options.movesOnDevice,
-  );
-
-  useEffect(() => {
-    if (!open || !playPokemonId) {
-      return;
-    }
-
-    let isCurrent = true;
-
-    void loadTeamMemberEditorOptionsAction({ playId, playPokemonId }).then(
-      (result) => {
-        if (!isCurrent) {
-          return;
-        }
-
-        setOptionsState(
-          result.status === "error"
-            ? { message: result.message, status: "error" }
-            : { options: result.options, status: "ready" },
-        );
-      },
-    );
-
-    return () => {
-      isCurrent = false;
-    };
-  }, [movesRevision, open, playId, playPokemonId]);
-
-  const nameOf = (field: TeamMemberEditorField, value: string) => {
-    const lists: Partial<
-      Record<TeamMemberEditorField, { id: number; name: string }[]>
-    > = {
-      abilityId: options?.abilities,
-      ballItemId: options?.balls,
-      heldItemId: options?.heldItems,
-      moveIds: [
-        ...(options?.moves ?? []),
-        ...member.moves.map((move) => ({ id: move.id, name: move.name })),
-      ],
-      natureId: options?.natures,
-      teraTypeId: options?.teraTypes,
-    };
-    const fromMember: Partial<Record<TeamMemberEditorField, string | null>> = {
-      abilityId: member.ability_name,
-      ballItemId: member.ball_item_name,
-      heldItemId: member.held_item_name,
-      natureId: member.nature_name,
-      teraTypeId: member.tera_type_name,
-    };
-
-    return (
-      lists[field]?.find((option) => String(option.id) === value)?.name ??
-      (value === initial[field] ? fromMember[field] : null) ??
-      value
-    );
-  };
+  const nameOf = (field: TeamMemberEditorField, value: string) =>
+    getTeamMemberEditorOptionName({ initial, member, options }, field, value);
 
   const changes = getTeamMemberEditorChanges(initial, values, nameOf);
   const edited = (field: TeamMemberEditorField) =>
@@ -245,10 +179,7 @@ export const TeamMemberEditorSheet = ({
     });
   };
 
-  const placeLabel =
-    member.roster_state_slug === "active"
-      ? `On the team · Slot ${member.slot ?? "?"}`
-      : `In reserve · R${member.slot ? member.slot - playTeamSize : "?"}`;
+  const placeLabel = getTeamMemberPlaceLabel(member);
   const primaryTypeSlug =
     member.primaryType && isPokemonTypeSlug(member.primaryType.slug)
       ? member.primaryType.slug

@@ -32,6 +32,19 @@ const at = (markup: string, needle: string) => {
 };
 
 describe("OverlayFrame", () => {
+  it("keeps a strip for the corner close where a bottom sheet's head scrolls", () => {
+    const head = () => <div>Pokémon art</div>;
+    const bottom = render("bottom", { head });
+
+    /* Nothing scrolls under the close: its strip sits above the body. */
+    expect(at(bottom, 'data-slot="overlay-close-room"')).toBeLessThan(
+      at(bottom, 'data-slot="overlay-body"'),
+    );
+    /* Where the head is pinned, its row already makes that room. */
+    expect(render("side", { head })).not.toContain("overlay-close-room");
+    expect(render("bottom")).not.toContain("overlay-close-room");
+  });
+
   it.each(["dialog", "side", "bottom"] as const)(
     "pins the title above the body on a %s",
     (placement) => {

@@ -1,4 +1,9 @@
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
+import {
+  gameMechanics,
+  supportsGameMechanic,
+  type GameMechanicsProfile,
+} from "@/modules/reference/features/games/domain/game-mechanics";
 
 import type {
   BuildItemOption,
@@ -246,6 +251,73 @@ export type TeamMemberEditorSupport = {
   heldItems: boolean;
   natures: boolean;
   terastal: boolean;
+};
+
+/*
+ * What the Play's game lets this Pokémon record. The Gigantamax Factor only
+ * in Sword and Shield, for one whose line reaches a Gigantamax form (or
+ * that already has it recorded).
+ */
+export const getTeamMemberEditorSupport = (
+  mechanics: GameMechanicsProfile,
+  {
+    canGigantamax,
+    hasGigantamaxFactor,
+  }: { canGigantamax: boolean; hasGigantamaxFactor: boolean },
+): TeamMemberEditorSupport => ({
+  abilities: supportsGameMechanic(mechanics, gameMechanics.abilities),
+  gender: supportsGameMechanic(mechanics, gameMechanics.pokemonGender),
+  gigantamax:
+    supportsGameMechanic(mechanics, gameMechanics.dynamax) &&
+    (canGigantamax || hasGigantamaxFactor),
+  heldItems: supportsGameMechanic(mechanics, gameMechanics.heldItems),
+  natures: supportsGameMechanic(mechanics, gameMechanics.natures),
+  terastal: supportsGameMechanic(mechanics, gameMechanics.terastal),
+});
+
+/*
+ * An id's name, for the words a change reads as: from the loaded choices,
+ * else (for what is saved now) from the Pokémon itself, else the id.
+ */
+export const getTeamMemberEditorOptionName = (
+  {
+    initial,
+    member,
+    options,
+  }: {
+    initial: TeamMemberEditorValues;
+    member: MainlinePlayTeamMember;
+    options: TeamMemberEditorOptions | null;
+  },
+  field: TeamMemberEditorField,
+  value: string,
+): string => {
+  const lists: Partial<
+    Record<TeamMemberEditorField, { id: number; name: string }[]>
+  > = {
+    abilityId: options?.abilities,
+    ballItemId: options?.balls,
+    heldItemId: options?.heldItems,
+    moveIds: [
+      ...(options?.moves ?? []),
+      ...member.moves.map((move) => ({ id: move.id, name: move.name })),
+    ],
+    natureId: options?.natures,
+    teraTypeId: options?.teraTypes,
+  };
+  const fromMember: Partial<Record<TeamMemberEditorField, string | null>> = {
+    abilityId: member.ability_name,
+    ballItemId: member.ball_item_name,
+    heldItemId: member.held_item_name,
+    natureId: member.nature_name,
+    teraTypeId: member.tera_type_name,
+  };
+
+  return (
+    lists[field]?.find((option) => String(option.id) === value)?.name ??
+    (value === initial[field] ? fromMember[field] : null) ??
+    value
+  );
 };
 
 /*

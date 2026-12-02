@@ -28,6 +28,7 @@ export type AddPokemonMoreDetails = {
  */
 export const AddPokemonDetailsStep = ({
   error,
+  focusLevel = false,
   id,
   level,
   moreDetails,
@@ -45,6 +46,11 @@ export const AddPokemonDetailsStep = ({
   warnings,
 }: {
   error: string | null;
+  /*
+   * Opens with the level focused, on a phone: the Pokémon is picked, its
+   * level is what is left to type.
+   */
+  focusLevel?: boolean;
   /* The sheet's `useId`; the form is `${id}-form`, so Save can submit it. */
   id: string;
   level: string;
@@ -122,6 +128,7 @@ export const AddPokemonDetailsStep = ({
           <FieldLabel htmlFor={`${id}-level`}>Level</FieldLabel>
           <Input
             id={`${id}-level`}
+            autoFocus={focusLevel}
             type="number"
             inputMode="numeric"
             min={1}

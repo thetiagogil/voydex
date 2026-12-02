@@ -29,7 +29,7 @@ test.describe("Team", () => {
     });
   });
 
-  test("adds a Pokémon to the team @phone", async ({ page }) => {
+  test("adds a Pokémon to the team", async ({ page }) => {
     await page.getByRole("button", { name: "Add Pokémon" }).first().click();
 
     const picker = page.getByRole("dialog", { name: "Which Pokémon?" });
@@ -61,9 +61,7 @@ test.describe("Team", () => {
     await expectAccessible(page);
   });
 
-  test("shows the picked Pokémon's own latest moments @phone", async ({
-    page,
-  }) => {
+  test("shows the picked Pokémon's own latest moments", async ({ page }) => {
     await page.getByRole("button", { name: "Add Pokémon" }).first().click();
     await page
       .getByRole("dialog", { name: "Which Pokémon?" })
@@ -121,9 +119,7 @@ test.describe("Team", () => {
     ).toBeVisible(forTheAnswer);
   });
 
-  test("adds a Pokémon with its moves from More details @phone", async ({
-    page,
-  }) => {
+  test("adds a Pokémon with its moves from More details", async ({ page }) => {
     await page.getByRole("button", { name: "Add Pokémon" }).first().click();
     await page
       .getByRole("dialog", { name: "Which Pokémon?" })
@@ -196,9 +192,7 @@ test.describe("Team", () => {
       page.getByRole("region", { name: /^Active team/ }),
     ).toContainText("0 / 6");
   });
-  test("moves Pokémon between slots from the editor @phone", async ({
-    page,
-  }) => {
+  test("moves Pokémon between slots from the editor", async ({ page }) => {
     const activeTeam = page.getByRole("region", { name: /^Active team/ });
     const reserve = page.getByRole("region", { name: /^Reserve/ });
     const openSlots = async (name: string) => {
@@ -293,7 +287,7 @@ test.describe("Team", () => {
     await expectAccessible(page);
   });
 
-  test("saves from a Save button that never takes the nickname @phone", async ({
+  test("saves from a Save button that never takes the nickname", async ({
     page,
   }) => {
     await openEditor(page, "Squirtle");

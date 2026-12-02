@@ -214,10 +214,26 @@ export const OverlayFrame = ({
       <div className={bodyClassName}>{children}</div>
     </div>
   ) : null;
+  /*
+   * Where a bottom sheet's head scrolls away, the corner close keeps a
+   * strip of its own above the scroll, so nothing scrolls under it, with
+   * the hairline once the body has scrolled.
+   */
+  const closeRoom = headScrolls ? (
+    <div
+      aria-hidden
+      data-slot="overlay-close-room"
+      className={cn(
+        "h-12 shrink-0 border-b transition-colors",
+        isScrolled ? "border-line" : "border-transparent",
+      )}
+    />
+  ) : null;
   const parts = (
     <OverlayStepHostProvider value={stepHost}>
       {titleHidden ? titleBlock : null}
       {header}
+      {closeRoom}
       {body}
       {footerRow}
       <div ref={setStepHost} className={overlayStepHostClassName} />
