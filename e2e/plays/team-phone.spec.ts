@@ -119,6 +119,19 @@ test.describe("Team on a phone", () => {
     await expect(page.locator("main [draggable=true]")).toHaveCount(0);
     expect(await findSmallTaps(page)).toEqual([]);
     await expectAccessible(page);
+
+    /* A smaller phone shows two across, so names and pictures stay whole. */
+    await page.setViewportSize({ width: 360, height: 640 });
+    const tops = await Promise.all(
+      (await cards.all()).map(async (card) =>
+        Math.round((await card.boundingBox())!.y),
+      ),
+    );
+    const perRow = [...new Set(tops)].map(
+      (top) => tops.filter((other) => other === top).length,
+    );
+
+    expect(perRow).toEqual([2, 2, 2]);
   });
 
   test("changes a level with one tap, and Undo puts it back @phone", async ({
@@ -246,9 +259,7 @@ test.describe("Team on a phone", () => {
   test("Add Pokémon opens on its search, and the reserve's tile adds to the reserve @phone", async ({
     page,
   }) => {
-    await reserve(page)
-      .getByRole("button", { name: "Add Pokémon to the reserve" })
-      .click();
+    await reserve(page).getByRole("button", { name: "Add to reserve" }).click();
     const picker = page.getByRole("dialog", { name: "Which Pokémon?" });
     const search = picker.getByRole("searchbox", { name: "Search Pokémon" });
 
@@ -306,9 +317,7 @@ test.describe("Team on a phone", () => {
     await expect(sheet).toBeHidden();
 
     /* With Pidgey in reserve, a taken slot swaps the two. */
-    await reserve(page)
-      .getByRole("button", { name: "Add Pokémon to the reserve" })
-      .click();
+    await reserve(page).getByRole("button", { name: "Add to reserve" }).click();
     await page
       .getByRole("dialog", { name: "Which Pokémon?" })
       .getByRole("button", { name: /^Pidgey,/ })

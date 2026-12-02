@@ -5,7 +5,6 @@ import {
 } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { CornerBubble, WarningMark } from "@/shared/components/corner-bubble";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
@@ -111,116 +110,69 @@ export const PokemonAvatar = ({
 
 /*
  * A small Pokémon you can open, its level under it: a team at a glance on a
- * phone (Overview's team, the Roster's reserve and past members). A link
- * with `href`, a button with `onClick`. A rule it breaks puts the amber "!"
- * on its corner; `detail` is read after its name, as on a collector card.
+ * phone (Overview's team).
  */
 export const PokemonAvatarTile = ({
-  detail,
   href,
   imageUrl,
   level,
   name,
-  onClick,
   typeSlug,
-  warning,
 }: {
-  detail?: string;
-  href?: string;
+  href: string;
   imageUrl: string | null;
   level: number | null;
   name: string;
-  onClick?: () => void;
   typeSlug: string | null;
-  warning?: string;
-}) => {
-  const content = (
-    <>
-      <span className="relative w-full">
-        <PokemonAvatar
-          decorative
-          className="w-full"
-          imageUrl={imageUrl}
-          name={name}
-          typeSlug={typeSlug}
-        />
-        {warning ? (
-          <CornerBubble corner="top-left">
-            <WarningMark label={warning} />
-          </CornerBubble>
-        ) : null}
-      </span>
-      <span className="sr-only">{name} </span>
-      {level === null ? null : (
-        <span className="text-ink-2 copy-mark tabular-nums">Lv. {level}</span>
-      )}
-      {detail ? <span className="sr-only">, {detail}</span> : null}
-    </>
-  );
-
-  return href ? (
-    <Link href={href} className={avatarTileClassName}>
-      {content}
-    </Link>
-  ) : (
-    <button type="button" onClick={onClick} className={avatarTileClassName}>
-      {content}
-    </button>
-  );
-};
-
-/* A whole tap round each small Pokémon, its level under it. */
-const avatarTileClassName =
-  "focus-ring flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl";
+}) => (
+  <Link
+    href={href}
+    className="focus-ring flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl"
+  >
+    <PokemonAvatar
+      decorative
+      className="w-full"
+      imageUrl={imageUrl}
+      name={name}
+      typeSlug={typeSlug}
+    />
+    <span className="sr-only">{name} </span>
+    {level === null ? null : (
+      <span className="text-ink-2 copy-mark tabular-nums">Lv. {level}</span>
+    )}
+  </Link>
+);
 
 /*
  * An open slot beside avatars: a dashed ring of the same size. With `href`
- * or `onClick` it is the way to fill it, a plus in the ring (`label` names
- * it).
+ * it is the way to fill it, a plus in the ring (`label` names it).
  */
 export const PokemonAvatarSlot = ({
   className,
   href,
   label,
-  onClick,
 }: {
   className?: string;
   href?: string;
   label: string;
-  onClick?: () => void;
 }) => {
   const ringClassName = cn(
     "empty-slot block aspect-square rounded-full",
     className,
   );
-  const fillClassName = cn(
-    ringClassName,
-    "focus-ring text-ink-3 hover:text-ink-2 grid w-full place-items-center transition-colors",
-  );
-  const plus = (
-    <>
+
+  return href ? (
+    <Link
+      href={href}
+      className={cn(
+        ringClassName,
+        "focus-ring text-ink-3 hover:text-ink-2 grid place-items-center transition-colors",
+      )}
+    >
       <AppIcon icon={appIcons.actions.create} size="md" />
       <span className="sr-only">{label}</span>
-    </>
-  );
-
-  if (href) {
-    return (
-      <Link href={href} className={fillClassName}>
-        {plus}
-      </Link>
-    );
-  }
-
-  if (onClick) {
-    return (
-      <button type="button" onClick={onClick} className={fillClassName}>
-        {plus}
-      </button>
-    );
-  }
-
-  return (
+    </Link>
+  ) : (
     <span className={ringClassName}>
       <span className="sr-only">{label}</span>
     </span>

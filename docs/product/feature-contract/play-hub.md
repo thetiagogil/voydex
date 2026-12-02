@@ -145,10 +145,11 @@ once the menu has closed, so one overlay shows at a time. A mark made there
 shows on the Pokédex page behind it.
 
 On a phone (below 768px, #377) Team's Roster keeps the whole team on the
-first screen at 390 x 664: the six as collector cards three across (a
-rule a Pokémon breaks shows on its card), the reserve as one row of small
-Pokémon with their levels and one add tile that opens Add Pokémon on the
-reserve, then Past members, folded, for the Pokémon that retired or were
+first screen at 390 x 664: the six as collector cards three across (two
+across below 390px wide, so names and pictures stay whole; a rule a
+Pokémon breaks shows on its card), the reserve as the same cards with one
+open slot that opens Add Pokémon on the reserve, then Past members,
+folded, as the same cards in white for the Pokémon that retired or were
 replaced (each opens its profile, read-only). Nothing drags. A Pokémon on
 the team or in reserve opens one tall sheet where every fact Edit offers
 changes in place and saves at once: its level with − and + (or typed),

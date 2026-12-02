@@ -2,7 +2,12 @@ import { expect, test, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
-import { openPlayHead, startPlay, uniquePlayName } from "../support/plays";
+import {
+  openAddPokemon,
+  openPlayHead,
+  startPlay,
+  uniquePlayName,
+} from "../support/plays";
 
 /* The Play head's chip, opened: each broken rule and what breaks it. */
 const openRuleBreaks = async (page: Page, count: string) => {
@@ -51,7 +56,7 @@ test.describe("Rule warnings", () => {
     await page.keyboard.press("Escape");
     await expect(breaks).toBeHidden();
 
-    await page.getByRole("button", { name: "Add Pokémon" }).first().click();
+    await openAddPokemon(page);
     const choices = page.getByRole("dialog", { name: "Which Pokémon?" });
 
     await choices
@@ -208,7 +213,7 @@ test.describe("Rule warnings", () => {
       waitUntil: "networkidle",
     });
     await expect(page.getByText(/rules? broken/)).toHaveCount(0);
-    await page.getByRole("button", { name: "Add Pokémon" }).first().click();
+    await openAddPokemon(page);
     const choices = page.getByRole("dialog", { name: "Which Pokémon?" });
 
     await choices

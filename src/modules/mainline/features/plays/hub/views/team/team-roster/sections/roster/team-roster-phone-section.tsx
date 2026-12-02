@@ -8,10 +8,6 @@ import {
   getPlayTeamMemberName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { playTeamSize } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
-import {
-  PokemonAvatarSlot,
-  PokemonAvatarTile,
-} from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { PokemonEmptySlot } from "@/modules/reference/features/pokemon/components/pokemon-empty-slot";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
@@ -26,17 +22,21 @@ import {
   type TeamRosterGroup,
 } from "./team-roster-model";
 
-const brokenRulesWarning = (brokenRules: string[] | undefined) =>
-  brokenRules?.length
-    ? `Breaks this Play's rules: ${brokenRules.join(", ")}`
-    : undefined;
+/*
+ * One grid for every card on a phone's roster: three across from 390px
+ * wide, two on a smaller phone, so each card keeps its whole name and a
+ * picture that reads.
+ */
+const phoneCardGridClassName =
+  "grid grid-cols-2 gap-3 min-[390px]:grid-cols-3 min-[390px]:gap-2";
 
 /*
  * The Roster on a phone, so the team fits the first screen: the six as
- * collector cards three across, the reserve as one row of small Pokémon
- * with one add tile in place of its empty slots, and the Pokémon that
- * retired or were replaced folded under Past members. Every Pokémon opens
- * its sheet on a tap; nothing drags (its sheet's Move does that).
+ * collector cards (three across, two on a small phone), then the reserve as
+ * the same cards with one open slot that adds to it in place of its empty
+ * ones, and the Pokémon that retired or were replaced folded under Past
+ * members, in white. Every Pokémon opens its sheet on a tap; nothing drags
+ * (its sheet's Move does that).
  */
 export const TeamRosterPhoneSection = ({
   brokenRulesById,
@@ -63,24 +63,15 @@ export const TeamRosterPhoneSection = ({
         count={active.filter((slot) => slot.member).length}
         group="active"
       >
-        <ul className="grid grid-cols-3 gap-2">
+        <ul className={phoneCardGridClassName}>
           {active.map(({ member, position }) => (
             <li key={position} className="min-w-0">
               {member ? (
-                <PokemonCollectorCard
-                  size="lg"
-                  imageUrl={getPlayTeamMemberImageUrl(member)}
-                  name={getPlayTeamMemberName(member)}
-                  level={member.level}
-                  types={[member.primaryType, member.secondaryType].filter(
-                    (type) => type !== null,
-                  )}
-                  shiny={member.is_shiny === true}
-                  onClick={() => onSelect(member)}
+                <RosterCard
+                  brokenRules={brokenRulesById[member.play_pokemon_id ?? ""]}
                   detail={`Active slot ${position}`}
-                  warning={brokenRulesWarning(
-                    brokenRulesById[member.play_pokemon_id ?? ""],
-                  )}
+                  member={member}
+                  onSelect={onSelect}
                 />
               ) : (
                 <PokemonEmptySlot
@@ -94,26 +85,23 @@ export const TeamRosterPhoneSection = ({
       </GroupSection>
 
       <GroupSection count={reserve.length} group="reserve">
-        <ul className="grid grid-cols-6 gap-2">
+        <ul className={phoneCardGridClassName}>
           {reserve.map(({ member, position }) => (
             <li key={position} className="min-w-0">
-              <PokemonAvatarTile
+              <RosterCard
+                brokenRules={brokenRulesById[member.play_pokemon_id ?? ""]}
                 detail={`Reserve slot ${position}`}
-                imageUrl={getPlayTeamMemberImageUrl(member)}
-                level={member.level}
-                name={getPlayTeamMemberName(member)}
-                onClick={() => onSelect(member)}
-                typeSlug={member.primaryType?.slug ?? null}
-                warning={brokenRulesWarning(
-                  brokenRulesById[member.play_pokemon_id ?? ""],
-                )}
+                member={member}
+                onSelect={onSelect}
               />
             </li>
           ))}
           {reserve.length < playTeamSize ? (
             <li className="min-w-0">
-              <PokemonAvatarSlot
-                label="Add Pokémon to the reserve"
+              <PokemonEmptySlot
+                label="Add to reserve"
+                text="Add to reserve"
+                ring
                 onClick={onAddToReserve}
               />
             </li>
@@ -142,20 +130,18 @@ export const TeamRosterPhoneSection = ({
             />
           </Button>
           <FoldPanel id="team-past-members" open={pastOpen}>
-            <ul className="grid grid-cols-6 gap-2 pt-1">
+            <ul className={cn(phoneCardGridClassName, "pt-1")}>
               {past.map((member) => (
                 <li key={member.play_pokemon_id} className="min-w-0">
-                  <PokemonAvatarTile
+                  <RosterCard
+                    absent
                     detail={
                       member.roster_state_slug === "replaced"
                         ? "Replaced"
                         : "Retired"
                     }
-                    imageUrl={getPlayTeamMemberImageUrl(member)}
-                    level={member.level}
-                    name={getPlayTeamMemberName(member)}
-                    onClick={() => onSelect(member)}
-                    typeSlug={member.primaryType?.slug ?? null}
+                    member={member}
+                    onSelect={onSelect}
                   />
                 </li>
               ))}
@@ -166,6 +152,43 @@ export const TeamRosterPhoneSection = ({
     </div>
   );
 };
+
+/*
+ * A Pokémon on the phone's roster: its collector card, the rules it breaks
+ * on its corner, in white (`absent`) once it has left the team.
+ */
+const RosterCard = ({
+  absent = false,
+  brokenRules,
+  detail,
+  member,
+  onSelect,
+}: {
+  absent?: boolean;
+  brokenRules?: string[];
+  detail: string;
+  member: MainlinePlayTeamMember;
+  onSelect: (member: MainlinePlayTeamMember) => void;
+}) => (
+  <PokemonCollectorCard
+    size="lg"
+    absent={absent ? "past" : undefined}
+    imageUrl={getPlayTeamMemberImageUrl(member)}
+    name={getPlayTeamMemberName(member)}
+    level={member.level}
+    types={[member.primaryType, member.secondaryType].filter(
+      (type) => type !== null,
+    )}
+    shiny={member.is_shiny === true}
+    onClick={() => onSelect(member)}
+    detail={detail}
+    warning={
+      brokenRules?.length
+        ? `Breaks this Play's rules: ${brokenRules.join(", ")}`
+        : undefined
+    }
+  />
+);
 
 const groupTitles: Record<TeamRosterGroup, string> = {
   active: "Active team",
