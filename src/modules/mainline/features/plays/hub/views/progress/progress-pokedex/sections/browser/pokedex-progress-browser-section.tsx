@@ -23,6 +23,7 @@ import {
   PhonePinnedBar,
 } from "@/shared/components/phone-pinned-bar";
 import { SelectControl } from "@/shared/components/select-control";
+import { cn } from "@/shared/utils/cn";
 
 import {
   filterPokedexEntries,
@@ -266,7 +267,7 @@ export const PokedexProgressBrowserSection = ({
   return (
     <section
       aria-label="Pokédex entries"
-      className="grid min-w-0 grid-cols-1 gap-4"
+      className={cn("grid min-w-0 grid-cols-1", phone ? "gap-3" : "gap-4")}
     >
       {phone ? (
         <>
@@ -395,7 +396,7 @@ export const PokedexProgressBrowserSection = ({
 
       {visibleSections.length ? (
         <>
-          <div className="grid min-w-0 gap-8">
+          <div className={cn("grid min-w-0", phone ? "gap-6" : "gap-8")}>
             {visibleSections.map((section) => (
               <PokedexProgressEntrySection
                 key={section.id}

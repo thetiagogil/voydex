@@ -239,9 +239,9 @@ test.describe("Progress", () => {
       waitUntil: "networkidle",
     });
 
-    /* A phone folds the places away until Show places. */
+    /* A phone folds the places with nothing to do there until All places. */
     if (testInfo.project.name === "phone") {
-      await page.getByRole("button", { name: "Show places" }).click();
+      await page.getByRole("button", { name: "All places" }).click();
     }
 
     await page

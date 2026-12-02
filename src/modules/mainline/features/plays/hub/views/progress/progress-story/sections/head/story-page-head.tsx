@@ -42,7 +42,7 @@ const ScopePicker = ({
  * The Story page head: one line of progress for the open scope, and a pill
  * for each scope when the game has DLC. A phone drops the title (the red
  * bar names the Play, the switch above names Story) for one row of chips:
- * Show places, then the scopes.
+ * All places, then the scopes.
  */
 export const StoryPageHead = ({
   onScopeChange,
@@ -71,7 +71,7 @@ export const StoryPageHead = ({
             pressed={showsPlaces}
             onClick={() => onShowsPlacesChange?.(!showsPlaces)}
           >
-            Show places
+            All places
           </ChoiceChip>
           {scopes.length > 1 ? (
             <ScopePicker

@@ -20,6 +20,7 @@ import {
 } from "@/shared/components/ui/dropdown-menu";
 
 import { CollectibleTickRow } from "../../components/collectible-tick-row";
+import { CollectibleToken } from "../../components/collectible-token";
 import type {
   MainlinePlayCollectibleEntry,
   MainlinePlayCollectibleGroup,
@@ -27,15 +28,17 @@ import type {
 import {
   getCollectibleEntryState,
   getCollectibleGroupCounts,
+  getCollectibleTileLabels,
   type CollectibleAreaLevel,
   type CollectibleAreaSummary,
 } from "../../utils/collectibles-progress-model";
 
 /*
  * Collectibles on a phone: one area at a time. First the areas as rows,
- * each with how much of it is found, then an area as a list you tick, with
- * Hide collected and the way back pinned on top. A collectible kept in one
- * area opens straight on its list.
+ * each with how much of it is found, then an area you tick, with Hide
+ * collected and the way back pinned on top: tiles five across where a
+ * number or a letter tells them apart, rows where each has a place or
+ * something it needs. A collectible kept in one area opens straight on it.
  */
 export const CollectiblesPhoneSection = ({
   areaLevel,
@@ -77,6 +80,11 @@ export const CollectiblesPhoneSection = ({
         )
       : openArea.entries;
     const headingId = `${openArea.id}-phone-heading`;
+    const tileLabels = getCollectibleTileLabels({
+      areaLevel,
+      entries: openArea.entries,
+      groupEntries: group.entries,
+    });
 
     return (
       <section
@@ -152,19 +160,40 @@ export const CollectiblesPhoneSection = ({
         />
 
         {shownEntries.length ? (
-          <ul className="grid gap-2">
-            {shownEntries.map((entry) => (
-              <li key={entry.id}>
-                <CollectibleTickRow
-                  entry={entry}
-                  isFound={getCollectibleEntryState(entry, stateByEntryId)}
-                  isPending={isEntryPending(entry.id)}
-                  onToggle={() => onEntryToggle(entry)}
-                  place={areaLevel === "place" ? null : entry.subLocationLabel}
-                />
-              </li>
-            ))}
-          </ul>
+          tileLabels ? (
+            /* Told apart by a number or a letter alone: tiles, five across. */
+            <ul className="grid grid-cols-5 gap-2">
+              {shownEntries.map((entry) => (
+                <li key={entry.id} className="min-w-0">
+                  <CollectibleToken
+                    className="w-full"
+                    entry={entry}
+                    isFound={getCollectibleEntryState(entry, stateByEntryId)}
+                    isPending={isEntryPending(entry.id)}
+                    label={tileLabels.get(entry.id)}
+                    onToggle={() => onEntryToggle(entry)}
+                    place={null}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="grid gap-2">
+              {shownEntries.map((entry) => (
+                <li key={entry.id}>
+                  <CollectibleTickRow
+                    entry={entry}
+                    isFound={getCollectibleEntryState(entry, stateByEntryId)}
+                    isPending={isEntryPending(entry.id)}
+                    onToggle={() => onEntryToggle(entry)}
+                    place={
+                      areaLevel === "place" ? null : entry.subLocationLabel
+                    }
+                  />
+                </li>
+              ))}
+            </ul>
+          )
         ) : (
           <EmptyState
             title={`Every ${group.name} here is found`}

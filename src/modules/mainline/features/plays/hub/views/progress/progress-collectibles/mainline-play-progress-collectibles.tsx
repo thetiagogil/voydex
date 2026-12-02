@@ -138,7 +138,11 @@ export const MainlinePlayProgressCollectibles = ({
       isCollected,
     });
 
-    if (isSaved) {
+    /*
+     * A phone ticks in runs, and a tick is undone by tapping it again: no
+     * toast over the list for each one. Mark all still says so with Undo.
+     */
+    if (isSaved && !isPhone) {
       toast.success(
         isCollected ? `${entry.name} found` : `${entry.name} unmarked`,
         {

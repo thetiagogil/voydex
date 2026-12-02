@@ -166,24 +166,28 @@ is picked on its level. Analysis and Plan keep their layouts until their
 own step. The computer keeps the editor and is unchanged.
 
 On a phone (below 768px, #378) Progress is for ticking things off while
-playing. The Pokédex keeps one line of progress, then its search and a
-row of chips pinned under the title bar (which Pokédex when there are
-several, All, Missing, Caught, Seen, and a local area where the game has
-them), its cards four across, and Caught or Seen for what a tap marks in
-a dock above the bottom bar, so a Pokémon is found by name and marked in
-one tap after typing. Each range's Mark all and Unmark all wait behind a
-More button. Story opens scrolled to the next objective, shows the
-milestones alone until Show places brings back the places between them,
-and keeps Record for the next objective in the dock (the same one-tap
-Record with Undo, and its other ways behind the arrow). A battle report
-on a phone keeps the verdict with its one sentence, their team as one row
-you swipe and your six rows; the levels, the types none of your moves
-reach and the footnote stay on the computer. Collectibles lists its areas
-with what is found in each, then opens one area as a list you tick, each
-row a 56px tap with a big round tick, with Areas (back) and Hide collected
-pinned on top and Mark all found or Unmark all behind More. A collectible
-kept in one area opens straight on its list. Mark incomplete and catch-up
-recording are unchanged. The computer keeps its layouts.
+playing. The Pokédex pins its search and a row of chips under the title
+bar (which Pokédex when there are several, All, Missing, Caught, Seen,
+and a local area where the game has them; the chips carry the counts),
+shows its cards four across as small tiles of number, picture and name,
+and keeps Caught or Seen for what a tap marks in a dock above the bottom
+bar, so a Pokémon is found by name and marked in one tap after typing.
+Each range's Mark all and Unmark all wait behind a More button. Story
+opens scrolled to the next objective, folds the places where nothing
+happens until All places (a place with a battle, a gift or a trade
+stays), and keeps Record for the next objective in the dock (the same
+one-tap Record with Undo, and its other ways behind the arrow). A battle
+report on a phone keeps the verdict with its one sentence, their team as
+one row you swipe and your six rows; the levels, the types none of your
+moves reach and the footnote stay on the computer. Collectibles lists its
+areas with what is found in each, then opens one area with Areas (back)
+and Hide collected pinned on top and Mark all found or Unmark all behind
+More: tiles five across where a number or a letter tells the collectibles
+apart, rows with a big round tick where each has a place or something it
+needs. A single tick shows no toast on a phone (tapping it again undoes
+it); Mark all still does, with Undo. A collectible kept in one area opens
+straight on it. Mark incomplete and catch-up recording are unchanged. The
+computer keeps its layouts.
 
 The next objective's main button records it in place (v3's
 Record): one tap, no form, the moment joins History, the current team is saved

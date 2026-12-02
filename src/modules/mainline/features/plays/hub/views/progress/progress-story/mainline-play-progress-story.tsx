@@ -87,8 +87,8 @@ const getChapterName = (scope: StoryScope, milestone: StoryMilestone | null) =>
  * route from 1024px (your next objective until you pick another), or in a
  * bottom sheet below that, with its battles inside. A game with DLC switches
  * scopes in the page head. A phone opens on your next objective with the
- * places folded away (Show places brings them back) and keeps Record for it
- * in the dock by the thumb.
+ * empty places folded away (All places brings them back; one with a battle,
+ * a gift or a trade stays) and keeps Record for it in the dock by the thumb.
  */
 export const MainlinePlayProgressStory = ({
   data,
@@ -154,7 +154,7 @@ export const MainlinePlayProgressStory = ({
   );
   const usesDetailSheet = useBottomSheetLayout();
   const isPhone = useIsMobile();
-  /* A phone's route is its milestones until Show places. */
+  /* A phone folds the places with nothing to do there until All places. */
   const [showsPlaces, setShowsPlaces] = useState(false);
   /* Where focus goes once the page has drawn what a tap changed. */
   const pendingFocusId = useRef<string | null>(null);

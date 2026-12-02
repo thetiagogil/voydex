@@ -8,8 +8,8 @@ import { findSmallTaps } from "../support/taps";
 /*
  * Progress on a phone (#378): the Pokédex's search and chips pinned on top
  * with Caught or Seen by the thumb, Story on the next objective with its
- * places folded away and Record in the dock, and Collectibles one area at a
- * time. The computer keeps its own layout, so these run in the phone
+ * empty places folded away and Record in the dock, and Collectibles one
+ * area at a time. The computer keeps its own layout, so these run in the phone
  * project only.
  */
 
@@ -32,7 +32,11 @@ test.describe("Progress on a phone", () => {
     });
     const search = page.getByRole("search").getByRole("searchbox");
 
-    await expect(page.getByText("0% complete · 0 of 151")).toBeVisible();
+    const chips = page.getByRole("group", { name: "Filters" });
+
+    /* The chips carry the counts, so no head takes room over the list. */
+    await expect(chips.getByRole("button", { name: "All 151" })).toBeVisible();
+    await expect(chips.getByRole("button", { name: "Caught 0" })).toBeVisible();
     expect(await findSmallTaps(page)).toEqual([]);
     await expectAccessible(page);
 
@@ -55,7 +59,9 @@ test.describe("Progress on a phone", () => {
     await expect(
       page.getByRole("button", { name: "Clear recorded progress for Pidgey" }),
     ).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByText("1% complete · 1 of 151")).toBeVisible();
+    await search.fill("");
+    await expect(chips.getByRole("button", { name: "Caught 1" })).toBeVisible();
+    await search.fill("pidg");
 
     /* What a tap marks waits by the thumb. */
     await page
@@ -84,7 +90,7 @@ test.describe("Progress on a phone", () => {
     await expect(search).toBeInViewport();
   });
 
-  test("opens Story on the next objective with places folded and Record in the dock @phone", async ({
+  test("opens Story on the next objective with empty places folded and Record in the dock @phone", async ({
     page,
   }) => {
     const playId = await startPlay(page, {
@@ -102,13 +108,16 @@ test.describe("Progress on a phone", () => {
     await expect(record).toBeInViewport();
     const firstName = (await record.textContent())!.replace(/^Record /, "");
 
-    /* The route is its milestones until Show places. */
+    /* Places with nothing to do there fold away; one with a battle stays. */
     await expect(page.getByRole("button", { name: /^Route 1\b/ })).toHaveCount(
       0,
     );
+    await expect(
+      page.getByRole("button", { name: /^Route 22\b/ }).first(),
+    ).toBeVisible();
     expect(await findSmallTaps(page)).toEqual([]);
     await expectAccessible(page);
-    await page.getByRole("button", { name: "Show places" }).click();
+    await page.getByRole("button", { name: "All places" }).click();
     await expect(
       page.getByRole("button", { name: /^Route 1\b/ }).first(),
     ).toBeVisible();
@@ -121,7 +130,7 @@ test.describe("Progress on a phone", () => {
     await expect(record).not.toHaveText(`Record ${firstName}`);
   });
 
-  test("shows collectibles one area at a time, with big ticks and Hide collected @phone", async ({
+  test("shows collectibles one area at a time, with big tiles to tick and Hide collected @phone", async ({
     page,
   }) => {
     const playId = await startPlay(page, {
@@ -150,11 +159,12 @@ test.describe("Progress on a phone", () => {
     expect(count).toBeLessThan(26);
     expect(await findSmallTaps(page)).toEqual([]);
 
-    /* A tick marks it found; Hide collected leaves what's still missing. */
+    /* A tick marks it found with no toast over the list; Hide collected leaves what's still missing. */
     const found = waitForAction(page);
     await ticks.first().click();
     await found;
     await expect(ticks.first()).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: "Undo" })).toHaveCount(0);
     await page.getByRole("button", { name: "Hide collected" }).click();
     await expect(ticks).toHaveCount(count - 1);
 

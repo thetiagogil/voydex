@@ -268,7 +268,13 @@ export const PokemonCollectorCard = ({
               className="absolute inset-0 mx-auto mb-auto aspect-square w-[112%] translate-x-2/5 -translate-y-2/5 rounded-full border-[10cqw] border-(--t)/10"
             />
           )}
-          <span className="relative order-3 mt-2 flex min-w-0 items-baseline justify-center gap-2">
+          <span
+            className={cn(
+              "relative order-3 mt-2 flex min-w-0 items-baseline justify-center gap-2",
+              dexState &&
+                "@max-[6rem]/collector:mt-1 @max-[6rem]/collector:mb-1",
+            )}
+          >
             <span
               className={cn(
                 "descender-room leading-tight",
@@ -353,6 +359,11 @@ export const PokemonCollectorCard = ({
               className={cn(
                 "relative order-4 mt-auto box-content flex items-end justify-center pt-1.5",
                 sizeClassName.typesLine,
+                /*
+                 * The narrowest Pokédex card is a tile in a list you scan:
+                 * number, picture and name, so three rows fit a phone.
+                 */
+                dexState && "@max-[6rem]/collector:hidden",
               )}
             >
               <PokemonTypeList
@@ -376,7 +387,11 @@ export const PokemonCollectorCard = ({
           ) : null}
           <span
             data-slot="collector-art"
-            className={cn("relative order-2", sizeClassName.art)}
+            className={cn(
+              "relative order-2",
+              sizeClassName.art,
+              dexState && "@max-[6rem]/collector:max-h-14",
+            )}
           >
             <FallbackImage
               src={imageUrl}

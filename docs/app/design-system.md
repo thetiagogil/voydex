@@ -883,19 +883,25 @@ layout. The look is the same Center look.
   bottom bar (`PhoneDock`, `src/shared/components/phone-dock.tsx`): the
   frame keeps room for it under the page and lifts toasts over it. One
   dock per page.
-- **Progress on a phone**: the Pokédex drops its page head for a line of
-  progress, its search and chips (which Pokédex, Missing first, Caught,
-  Seen, an area) pinned on top, its cards four across (a name steps down to
-  12px on that narrowest card) and a range's Mark all behind a More
-  button; what a tap marks, Caught or Seen, waits in the dock. Story opens
-  with your next objective in the middle of the screen, the places between
-  milestones folded behind Show places, and Record for the next objective
-  in the dock (the same button as its sheet, with its other ways). A
-  battle report keeps the verdict's sentence, their team as one row you
-  swipe and your six rows. Collectibles shows its areas as rows with what
-  is found, then one area as a list of rows you tick (a dashed ring while
-  missing, the solid blue once found, the whole row the tap), with the way
-  back and Hide collected pinned on top.
+- **Progress on a phone**: the Pokédex drops its page head (its chips
+  count it), pins its search and chips (which Pokédex, Missing first,
+  Caught, Seen, an area) on top, and shows its cards four across as tiles
+  of number, picture and name (no types, the name at 12px on that
+  narrowest card) under a one-line range heading (`RangeHeading` `sm`)
+  with Mark all behind a small More button, so two rows show on arrival
+  and three once the list scrolls; what a tap marks, Caught or Seen, waits
+  in the dock. Story opens with your next objective in the middle of the
+  screen, the places with nothing to do there folded until All places (one
+  with a battle, a gift or a trade stays), and Record for the next
+  objective in the dock (the same button as its sheet, with its other
+  ways). A battle report keeps the verdict's sentence, their team as one
+  row you swipe and your six rows. Collectibles shows its areas as rows
+  with what is found, then one area at a time with the way back and Hide
+  collected pinned on top: tiles five across where a number or a letter
+  tells them apart (Alolan Diglett, Unown), rows you tick where each has a
+  place or something it needs (a dashed ring while missing, the solid blue
+  once found, the whole row the tap). A single tick shows no toast there:
+  tapping it again undoes it.
 - Cut on phones only: drag and drop, hover highlights, the Plays grid, the
   Pokédex grid or list switch, the "Search and filters" setting and Leave
   the app once installed. Everything else stays, folded or simpler.

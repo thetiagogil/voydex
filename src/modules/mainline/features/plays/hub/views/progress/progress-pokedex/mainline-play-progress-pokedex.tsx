@@ -101,16 +101,15 @@ export const MainlinePlayProgressPokedex = ({
 
   if (isPhone) {
     return (
-      <div className="grid grid-cols-1 gap-3">
-        <div className="grid gap-0.5">
-          <h2 className="sr-only">{activeScope.name}</h2>
-          <p className="text-ink-2 copy-note">
-            <PokedexScopeProgressLine
-              scope={activeScope}
-              stateBySpeciesId={stateBySpeciesId}
-            />
-          </p>
-        </div>
+      <div className="grid grid-cols-1">
+        {/* The chips count it (All 400, Caught 272), so the line is read, not shown. */}
+        <h2 className="sr-only">
+          {activeScope.name},{" "}
+          <PokedexScopeProgressLine
+            scope={activeScope}
+            stateBySpeciesId={stateBySpeciesId}
+          />
+        </h2>
         {browser}
       </div>
     );

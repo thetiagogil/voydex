@@ -19,7 +19,7 @@ export const PhoneDock = ({
     role="region"
     aria-label={label}
     data-phone-dock
-    className="border-line bg-surface fixed inset-x-0 bottom-[calc(var(--tab-bar-h)+env(safe-area-inset-bottom))] z-20 border-t md:hidden"
+    className="border-line bg-surface fixed inset-x-0 bottom-[calc(var(--tab-bar-h)+env(safe-area-inset-bottom))] z-30 border-t md:hidden"
   >
     <div className="page-column flex min-h-16 min-w-0 items-center gap-3 py-2">
       {children}

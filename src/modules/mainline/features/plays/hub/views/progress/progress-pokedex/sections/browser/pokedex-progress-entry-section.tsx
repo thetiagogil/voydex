@@ -78,6 +78,7 @@ export const PokedexProgressEntrySection = ({
     <section aria-labelledby={headingId} aria-busy={isPending}>
       <RangeHeading
         headingLevel={3}
+        size={bulkInMenu ? "sm" : "md"}
         title={<span className="tabular-nums">{section.label}</span>}
         titleId={headingId}
         count={
@@ -93,7 +94,7 @@ export const PokedexProgressEntrySection = ({
                   <Button
                     type="button"
                     variant="quiet"
-                    size="icon"
+                    size="icon-xs"
                     aria-label={`More for ${section.label}`}
                   />
                 }
@@ -148,7 +149,9 @@ export const PokedexProgressEntrySection = ({
         }
       />
 
-      <PokedexSpeciesGrid className="mt-4">{entries}</PokedexSpeciesGrid>
+      <PokedexSpeciesGrid className={bulkInMenu ? "mt-2" : "mt-4"}>
+        {entries}
+      </PokedexSpeciesGrid>
     </section>
   );
 };

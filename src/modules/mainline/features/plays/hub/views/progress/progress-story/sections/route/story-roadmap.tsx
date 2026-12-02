@@ -81,8 +81,9 @@ export const StoryRoadmap = ({
   /* The route key of the stop or place open in the detail, if any. */
   selectedKey: string | null;
   /*
-   * The places on the way between milestones. A phone hides them until
-   * Show places, so the route is its milestones alone.
+   * Every place on the way between milestones. Off (a phone, until All
+   * places), the route keeps its milestones and only the places with a
+   * battle, a gift or a trade.
    */
   showPlaces?: boolean;
   /* The milestones recorded a moment ago, whose markers stamp as they turn. */
@@ -142,12 +143,22 @@ export const StoryRoadmap = ({
       new Map(current).set(signKey, !isChapterOpen(signKey)),
     );
 
+  /* What's given or traded there shows the first time the route comes by. */
+  const getHandovers = (item: StoryRoutePlaceEntry) =>
+    item.firstVisit
+      ? countStoryPlaceHandovers(scope.placePokemon.get(item.place.id) ?? [])
+      : { gifts: 0, trades: 0 };
+
+  /* A place with a battle, a gift or a trade: it stays when places fold. */
+  const hasSomethingThere = (item: StoryRoutePlaceEntry) => {
+    const handovers = getHandovers(item);
+
+    return handovers.gifts + handovers.trades + getPlaceBattleCount(item) > 0;
+  };
+
   const renderEntry = (item: StoryRouteItem) => {
     if (item.kind === "place") {
-      /* What's given or traded there shows the first time the route comes by. */
-      const handovers = item.firstVisit
-        ? countStoryPlaceHandovers(scope.placePokemon.get(item.place.id) ?? [])
-        : { gifts: 0, trades: 0 };
+      const handovers = getHandovers(item);
 
       return (
         <StoryRoutePlace
@@ -258,7 +269,9 @@ export const StoryRoadmap = ({
   const chapterCard = (chapter: StoryRouteChapter, label: string) => {
     const entries = showPlaces
       ? chapter.entries
-      : chapter.entries.filter((entry) => entry.kind === "stop");
+      : chapter.entries.filter(
+          (entry) => entry.kind === "stop" || hasSomethingThere(entry),
+        );
     const stops = chapter.entries.flatMap((entry) =>
       entry.kind === "stop" ? [entry.milestone] : [],
     );
