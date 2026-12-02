@@ -43,6 +43,12 @@ export type OverlayFrameProps = {
   head?: OverlayHead;
   /* The head fills the top edge to edge and brings its own padding. */
   headBleed?: boolean;
+  /*
+   * Keeps a bottom sheet's head pinned beside the corner close instead of
+   * scrolling it with the body: for a short head (a mark and a title, a
+   * way back), so the sheet opens with no empty strip over it.
+   */
+  headPinned?: boolean;
   bodyClassName?: string;
   children: ReactNode;
   description?: ReactNode;
@@ -119,6 +125,7 @@ export const OverlayFrame = ({
   form,
   head,
   headBleed = false,
+  headPinned = false,
   meta,
   onBodyScroll,
   placement,
@@ -166,8 +173,11 @@ export const OverlayFrame = ({
     : titleHidden
       ? null
       : titleBlock;
-  /* A bottom sheet's head scrolls with the body, unless a toolbar pins with it. */
-  const headScrolls = isBottom && Boolean(head) && !toolbar;
+  /*
+   * A bottom sheet's head scrolls with the body, unless a toolbar pins with
+   * it or the sheet asks for it pinned.
+   */
+  const headScrolls = isBottom && Boolean(head) && !toolbar && !headPinned;
   const hasHeader = !headScrolls && (Boolean(headNode) || Boolean(toolbar));
   const header = hasHeader ? (
     <div

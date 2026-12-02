@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
+import { cn } from "@/shared/utils/cn";
+
 /*
  * Phones (below 768px): what a long list is searched and filtered by,
  * pinned under the red title bar as the list scrolls, edge to edge on the
@@ -32,9 +34,15 @@ export const PhonePinnedBar = ({
  */
 export const PhoneChipRow = ({
   children,
+  edge = "both",
   label,
 }: {
   children: ReactNode;
+  /*
+   * Which screen edges the row runs past: `end` where something fixed sits
+   * before it on the line (Story's All places before its scopes).
+   */
+  edge?: "both" | "end";
   label: string;
 }) => {
   const rowRef = useRef<HTMLDivElement>(null);
@@ -60,7 +68,12 @@ export const PhoneChipRow = ({
       ref={rowRef}
       role="group"
       aria-label={label}
-      className="no-scrollbar -mx-(--page-gutter) -my-1.5 flex min-w-0 items-center gap-2 overflow-x-auto px-(--page-gutter) py-1.5"
+      className={cn(
+        "no-scrollbar -my-1.5 flex min-w-0 items-center gap-2 overflow-x-auto py-1.5",
+        edge === "both"
+          ? "-mx-(--page-gutter) px-(--page-gutter)"
+          : "-mr-(--page-gutter) -ml-1.5 pr-(--page-gutter) pl-1.5",
+      )}
     >
       {children}
     </div>

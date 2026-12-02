@@ -2,10 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import type { StoryMilestone, StoryScope, StorySection } from "../types";
 import {
+  findStopChapterKey,
   getCurrentChapterKey,
   splitStoryRouteChapters,
 } from "./story-route-chapters";
-import type { StoryRouteEntry } from "./story-route-model";
+import type { StoryRouteBlock, StoryRouteEntry } from "./story-route-model";
 
 const milestone = (id: number) => ({ id }) as StoryMilestone;
 
@@ -108,5 +109,21 @@ describe("splitStoryRouteChapters", () => {
       "sign-1",
       "sign-1",
     ]);
+  });
+
+  it("finds the chapter card that draws a milestone's stop", () => {
+    const blocks: StoryRouteBlock[] = [
+      {
+        entries: [sign(1), stop(11), sign(2), stop(21)],
+        key: "a",
+        kind: "route",
+      },
+      { key: "b", kind: "anyOrder", routes: [[sign(3), stop(31)]] },
+    ];
+
+    expect(findStopChapterKey(blocks, 21)).toBe("sign-2");
+    expect(findStopChapterKey(blocks, 31)).toBe("sign-3");
+    expect(findStopChapterKey(blocks, 99)).toBeNull();
+    expect(findStopChapterKey(blocks, null)).toBeNull();
   });
 });

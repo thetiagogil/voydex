@@ -501,6 +501,7 @@ export const MainlinePlayProgressStory = ({
           }}
           opensSheet={usesDetailSheet}
           scope={activeScope}
+          opensNextStop={isPhone}
           showPlaces={!isPhone || showsPlaces}
           selectedKey={
             usesDetailSheet

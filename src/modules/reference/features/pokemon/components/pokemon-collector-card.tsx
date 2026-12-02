@@ -289,7 +289,7 @@ export const PokemonCollectorCard = ({
                   : "truncate",
                 sizeClassName.name,
                 dexState &&
-                  "@max-[6rem]/collector:copy-mark @max-[6rem]/collector:line-clamp-1",
+                  "@max-[6rem]/collector:copy-mark @max-[6rem]/collector:line-clamp-1 @max-[6rem]/collector:tracking-tight",
                 missing && "text-ink-3",
               )}
             >

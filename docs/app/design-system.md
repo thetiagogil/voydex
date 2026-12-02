@@ -857,10 +857,12 @@ layout. The look is the same Center look.
   `data-small-marks`) may be smaller, each still opening on a tap.
   Overview's stamp card on a phone is six across, each a whole tap. The size lives in each shared
   component (`max-md:` variants), never on a screen.
-- **A sheet's top strip is never empty.** Where a bottom sheet's head
-  scrolls with its body, the corner close keeps a strip above the scroll,
-  level in it, and once the head has scrolled out of sight the strip says
-  the sheet's title beside the close (`OverlayFrame`).
+- **A sheet's top strip is never empty.** A bottom sheet with a short head
+  (a mark and a title, a way back) pins it beside the corner close
+  (`headPinned`: Story's milestone, place and battle sheets). Where a
+  taller head scrolls with its body, the close keeps a strip above the
+  scroll, level in it, and once the head has scrolled out of sight the
+  strip says the sheet's title beside the close (`OverlayFrame`).
 - **One sheet at a time.** A picker inside a sheet or a dialog (a select,
   a menu, a searchable list) doesn't open a second sheet over it: it opens
   inside it as the sheet's next step, with a back arrow and what is being
@@ -896,23 +898,26 @@ layout. The look is the same Center look.
   search and Filters on top, nothing else: which Pokédex, what to show
   (Missing first, with the counts), an area and what a tap marks wait in
   the Filters sheet, and marking Seen shows "A tap marks Seen" under the
-  search until it is tapped. Its cards are four across as tiles
-  of number, picture and name (no types, the name at 12px on one line
-  and the caught or seen mark as its bare icon on the number's line, so
-  the picture keeps the room) under a one-line range heading
-  (`RangeHeading` `sm`)
-  with Mark all behind a small More button, so three rows show on arrival. Story opens with your next objective in the middle of the
-  screen, the places with nothing to do there folded until All places (one
-  with a battle, a gift or a trade stays), and Record for the next
-  objective in the dock (the same button as its sheet, with its other
-  ways). A battle report keeps the verdict's sentence, their team as one
-  row you swipe and your six rows. Collectibles shows its areas as rows
-  with what is found, then one area at a time with the way back and Hide
-  collected pinned on top: tiles five across where a number or a letter
-  tells them apart (Alolan Diglett, Unown), rows you tick where each has a
-  place or something it needs (a dashed ring while missing, the solid blue
-  once found, the whole row the tap). A single tick shows no toast there:
-  tapping it again undoes it.
+  search until it is tapped. Its cards are four across (three below 360px
+  wide) as tiles of number, picture and name (no types, the name at 12px
+  on one line and the caught or seen mark as its bare icon on the number's
+  line, so the picture keeps the room) under a one-line range heading
+  (`RangeHeading` `sm`) with Mark all behind a small More button, so three
+  rows show on arrival. Story opens with your next objective in the middle
+  of the screen (its chapter open, also when only side content is left),
+  the places with nothing to do there folded until All places (one with a
+  battle, a gift or a trade stays, and the chip stays put while the scopes
+  scroll beside it), and Record for the next objective in the dock (the
+  same button as its sheet, with its other ways). A battle report keeps
+  the verdict's sentence, their team as one row you swipe and your six
+  rows. Collectibles shows a big set one area at a time: its areas as rows
+  with what is found (a long name wraps), then one area with the way back
+  and Hide collected pinned on top. A set of twenty or fewer shows every
+  area on one page. An area is tiles five across where a number or a
+  letter tells its collectibles apart (Alolan Diglett, Unown), rows you
+  tick where each has a place or something it needs (a dashed ring while
+  missing, the solid blue once found, the whole row the tap). A single
+  tick shows no toast there: tapping it again undoes it.
 - Cut on phones only: drag and drop, hover highlights, the Plays grid, the
   Pokédex grid or list switch, the "Search and filters" setting and Leave
   the app once installed. Everything else stays, folded or simpler.

@@ -10,6 +10,7 @@ import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 
 import {
+  findStopChapterKey,
   getCurrentChapterKey,
   splitStoryRouteChapters,
   type StoryRouteChapter,
@@ -60,6 +61,7 @@ export const StoryRoadmap = ({
   onMilestoneSelect,
   onMotionEnd,
   onPlaceSelect,
+  opensNextStop = false,
   opensSheet,
   scope,
   selectedKey,
@@ -75,6 +77,12 @@ export const StoryRoadmap = ({
   /* Called once a marker has stamped or popped. */
   onMotionEnd: (milestoneId: number) => void;
   onPlaceSelect: (entry: StoryRoutePlaceEntry) => void;
+  /*
+   * Starts open the chapter that shows the next objective even when that
+   * is side content, which opens no chapter by itself (a phone, whose dock
+   * offers Record for it).
+   */
+  opensNextStop?: boolean;
   /* Below 1024px a stop opens a sheet; beside the route, the detail panel. */
   opensSheet: boolean;
   scope: StoryScope;
@@ -120,9 +128,12 @@ export const StoryRoadmap = ({
    * Every chapter folds from its sign. The one you're in starts open and
    * the rest folded; a chapter you open or fold stays as you left it.
    */
+  const getArrivalChapterKey = () =>
+    getCurrentChapterKey(scope) ??
+    (opensNextStop ? findStopChapterKey(blocks, nextMilestoneId) : null);
   /* The chapter you were in when you came, so recording never folds it away. */
   const [arrival, setArrival] = useState(() => ({
-    chapterKey: getCurrentChapterKey(scope),
+    chapterKey: getArrivalChapterKey(),
     scopeId: scope.id,
   }));
   const [chapterOpen, setChapterOpen] = useState<ReadonlyMap<string, boolean>>(
@@ -130,7 +141,7 @@ export const StoryRoadmap = ({
   );
 
   if (arrival.scopeId !== scope.id) {
-    setArrival({ chapterKey: getCurrentChapterKey(scope), scopeId: scope.id });
+    setArrival({ chapterKey: getArrivalChapterKey(), scopeId: scope.id });
     setChapterOpen(new Map());
   }
 

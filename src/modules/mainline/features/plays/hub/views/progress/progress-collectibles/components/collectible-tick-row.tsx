@@ -33,7 +33,6 @@ export const CollectibleTickRow = ({
   return (
     <button
       type="button"
-      aria-label={`${entry.name}${place ? `, ${place},` : ""} found`}
       aria-pressed={isFound}
       aria-disabled={isPending || undefined}
       onClick={() => {
@@ -63,6 +62,8 @@ export const CollectibleTickRow = ({
             {entry.description}
           </span>
         ) : null}
+        {/* Named by what it shows, then what the tick means, as a token is. */}
+        <span className="sr-only"> found</span>
       </span>
       <span
         aria-hidden

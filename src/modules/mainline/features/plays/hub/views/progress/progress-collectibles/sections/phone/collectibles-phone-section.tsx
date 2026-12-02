@@ -9,7 +9,6 @@ import {
   PhoneChipRow,
   PhonePinnedBar,
 } from "@/shared/components/phone-pinned-bar";
-import { RangeHeading } from "@/shared/components/range-heading";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import { Button } from "@/shared/components/ui/button";
 import {
@@ -18,6 +17,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
+
+import { cn } from "@/shared/utils/cn";
 
 import { CollectibleTickRow } from "../../components/collectible-tick-row";
 import { CollectibleToken } from "../../components/collectible-token";
@@ -33,12 +34,166 @@ import {
   type CollectibleAreaSummary,
 } from "../../utils/collectibles-progress-model";
 
+/* A set this small shows every area on one page: no area to open first. */
+const SMALL_SET_SIZE = 20;
+
+type AreaProps = {
+  area: CollectibleAreaSummary;
+  areaLevel: CollectibleAreaLevel;
+  group: MainlinePlayCollectibleGroup;
+  hidesCollected: boolean;
+  isEntryPending: (entryId: number) => boolean;
+  onAreaStateChange: (
+    label: string,
+    entries: MainlinePlayCollectibleEntry[],
+    isCollected: boolean,
+  ) => void;
+  onEntryToggle: (entry: MainlinePlayCollectibleEntry) => void;
+  stateByEntryId: ReadonlyMap<number, boolean>;
+};
+
 /*
- * Collectibles on a phone: one area at a time. First the areas as rows,
- * each with how much of it is found, then an area you tick, with Hide
- * collected and the way back pinned on top: tiles five across where a
- * number or a letter tells them apart, rows where each has a place or
- * something it needs. A collectible kept in one area opens straight on it.
+ * An area's name over how much of it is found, with Mark all found and
+ * Unmark all behind More at the line's end. A long name wraps under itself,
+ * never under the button.
+ */
+const AreaHead = ({
+  area,
+  headingId,
+  headingLevel,
+  onAreaStateChange,
+}: Pick<AreaProps, "area" | "onAreaStateChange"> & {
+  headingId: string;
+  headingLevel: 2 | 3;
+}) => {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+
+  return (
+    <div className="flex min-w-0 items-start gap-3">
+      <div className="grid min-w-0 flex-1 gap-0.5">
+        <Heading
+          id={headingId}
+          className={cn(
+            "text-ink",
+            headingLevel === 2 ? "title-card" : "copy-strong",
+          )}
+        >
+          {area.label}
+        </Heading>
+        <p className="text-ink-2 copy-note tabular-nums">
+          {area.foundCount} of {area.entries.length} found
+        </p>
+      </div>
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              type="button"
+              variant="quiet"
+              size={headingLevel === 2 ? "icon" : "icon-xs"}
+              aria-label={`More for ${area.label}`}
+            />
+          }
+        >
+          <AppIcon icon={appIcons.actions.more} />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-auto min-w-52">
+          <DropdownMenuItem
+            disabled={area.isComplete}
+            onClick={() => onAreaStateChange(area.label, area.entries, true)}
+          >
+            <AppIcon icon={appIcons.status.active} />
+            Mark all found
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            disabled={area.foundCount === 0}
+            onClick={() => onAreaStateChange(area.label, area.entries, false)}
+          >
+            <AppIcon icon={appIcons.actions.clear} />
+            Unmark all
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+};
+
+/* What Hide collected leaves of an area. */
+const getShownEntries = ({
+  area,
+  hidesCollected,
+  stateByEntryId,
+}: Pick<AreaProps, "area" | "hidesCollected" | "stateByEntryId">) =>
+  hidesCollected
+    ? area.entries.filter(
+        (entry) => !getCollectibleEntryState(entry, stateByEntryId),
+      )
+    : area.entries;
+
+/*
+ * An area's collectibles to tick: tiles five across where a number or a
+ * letter tells them apart, rows where each has a place or something it
+ * needs.
+ */
+const AreaEntries = ({
+  area,
+  areaLevel,
+  group,
+  hidesCollected,
+  isEntryPending,
+  onEntryToggle,
+  stateByEntryId,
+}: Omit<AreaProps, "onAreaStateChange">) => {
+  const shownEntries = getShownEntries({
+    area,
+    hidesCollected,
+    stateByEntryId,
+  });
+  const tileLabels = getCollectibleTileLabels({
+    areaLevel,
+    entries: area.entries,
+    groupEntries: group.entries,
+  });
+
+  return tileLabels ? (
+    <ul className="grid grid-cols-5 gap-2">
+      {shownEntries.map((entry) => (
+        <li key={entry.id} className="min-w-0">
+          <CollectibleToken
+            className="w-full"
+            entry={entry}
+            isFound={getCollectibleEntryState(entry, stateByEntryId)}
+            isPending={isEntryPending(entry.id)}
+            label={tileLabels.get(entry.id)}
+            onToggle={() => onEntryToggle(entry)}
+            place={null}
+          />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <ul className="grid grid-cols-[minmax(0,1fr)] gap-2">
+      {shownEntries.map((entry) => (
+        <li key={entry.id}>
+          <CollectibleTickRow
+            entry={entry}
+            isFound={getCollectibleEntryState(entry, stateByEntryId)}
+            isPending={isEntryPending(entry.id)}
+            onToggle={() => onEntryToggle(entry)}
+            place={areaLevel === "place" ? null : entry.subLocationLabel}
+          />
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+/*
+ * Collectibles on a phone. A big set shows one area at a time: first the
+ * areas as rows, each with how much of it is found, then an area you tick,
+ * with Hide collected and the way back pinned on top. A small set (twenty
+ * or fewer, such as eight stakes) shows every area on one page, and one
+ * kept in a single area opens straight on it.
  */
 export const CollectiblesPhoneSection = ({
   areaLevel,
@@ -67,24 +222,51 @@ export const CollectiblesPhoneSection = ({
 }) => {
   const [openAreaId, setOpenAreaId] = useState<string | null>(null);
   const [hidesCollected, setHidesCollected] = useState(false);
+  const isSmallSet =
+    areaSummaries.length > 1 && group.entries.length <= SMALL_SET_SIZE;
   const onlyArea = areaSummaries.length === 1 ? areaSummaries[0] : null;
   const openArea =
     onlyArea ??
     areaSummaries.find((summary) => summary.id === openAreaId) ??
     null;
+  const areaProps = {
+    areaLevel,
+    group,
+    hidesCollected,
+    isEntryPending,
+    onEntryToggle,
+    stateByEntryId,
+  };
+  const hideCollected = (
+    <ChoiceChip
+      className="ml-auto shrink-0"
+      pressed={hidesCollected}
+      onClick={() => setHidesCollected(!hidesCollected)}
+    >
+      Hide collected
+    </ChoiceChip>
+  );
+  const allFound = (label: string) => (
+    <EmptyState
+      title={`Every ${group.name} here is found`}
+      description={`${label} is complete.`}
+      action={
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={() => setHidesCollected(false)}
+        >
+          Show collected
+        </Button>
+      }
+    />
+  );
 
-  if (openArea) {
-    const shownEntries = hidesCollected
-      ? openArea.entries.filter(
-          (entry) => !getCollectibleEntryState(entry, stateByEntryId),
-        )
-      : openArea.entries;
+  if (openArea && !isSmallSet) {
     const headingId = `${openArea.id}-phone-heading`;
-    const tileLabels = getCollectibleTileLabels({
-      areaLevel,
-      entries: openArea.entries,
-      groupEntries: group.entries,
-    });
+    const hasShown =
+      getShownEntries({ area: openArea, hidesCollected, stateByEntryId })
+        .length > 0;
 
     return (
       <section
@@ -106,108 +288,21 @@ export const CollectiblesPhoneSection = ({
                 Areas
               </Button>
             )}
-            <ChoiceChip
-              className="ml-auto"
-              pressed={hidesCollected}
-              onClick={() => setHidesCollected(!hidesCollected)}
-            >
-              Hide collected
-            </ChoiceChip>
+            {hideCollected}
           </div>
         </PhonePinnedBar>
 
-        <RangeHeading
+        <AreaHead
+          area={openArea}
+          headingId={headingId}
           headingLevel={2}
-          title={openArea.label}
-          titleId={headingId}
-          count={`${openArea.foundCount} of ${openArea.entries.length} found`}
-          actions={
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <Button
-                    type="button"
-                    variant="quiet"
-                    size="icon"
-                    aria-label={`More for ${openArea.label}`}
-                  />
-                }
-              >
-                <AppIcon icon={appIcons.actions.more} />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-auto min-w-52">
-                <DropdownMenuItem
-                  disabled={openArea.isComplete}
-                  onClick={() =>
-                    onAreaStateChange(openArea.label, openArea.entries, true)
-                  }
-                >
-                  <AppIcon icon={appIcons.status.active} />
-                  Mark all found
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  disabled={openArea.foundCount === 0}
-                  onClick={() =>
-                    onAreaStateChange(openArea.label, openArea.entries, false)
-                  }
-                >
-                  <AppIcon icon={appIcons.actions.clear} />
-                  Unmark all
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          }
+          onAreaStateChange={onAreaStateChange}
         />
 
-        {shownEntries.length ? (
-          tileLabels ? (
-            /* Told apart by a number or a letter alone: tiles, five across. */
-            <ul className="grid grid-cols-5 gap-2">
-              {shownEntries.map((entry) => (
-                <li key={entry.id} className="min-w-0">
-                  <CollectibleToken
-                    className="w-full"
-                    entry={entry}
-                    isFound={getCollectibleEntryState(entry, stateByEntryId)}
-                    isPending={isEntryPending(entry.id)}
-                    label={tileLabels.get(entry.id)}
-                    onToggle={() => onEntryToggle(entry)}
-                    place={null}
-                  />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <ul className="grid gap-2">
-              {shownEntries.map((entry) => (
-                <li key={entry.id}>
-                  <CollectibleTickRow
-                    entry={entry}
-                    isFound={getCollectibleEntryState(entry, stateByEntryId)}
-                    isPending={isEntryPending(entry.id)}
-                    onToggle={() => onEntryToggle(entry)}
-                    place={
-                      areaLevel === "place" ? null : entry.subLocationLabel
-                    }
-                  />
-                </li>
-              ))}
-            </ul>
-          )
+        {hasShown ? (
+          <AreaEntries area={openArea} {...areaProps} />
         ) : (
-          <EmptyState
-            title={`Every ${group.name} here is found`}
-            description={`${openArea.label} is complete.`}
-            action={
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={() => setHidesCollected(false)}
-              >
-                Show collected
-              </Button>
-            }
-          />
+          allFound(openArea.label)
         )}
       </section>
     );
@@ -217,6 +312,12 @@ export const CollectiblesPhoneSection = ({
   const completeAreaCount = areaSummaries.filter(
     (summary) => summary.isComplete,
   ).length;
+  const shownAreas = isSmallSet
+    ? areaSummaries.filter(
+        (area) =>
+          getShownEntries({ area, hidesCollected, stateByEntryId }).length > 0,
+      )
+    : [];
 
   return (
     <section
@@ -266,43 +367,74 @@ export const CollectiblesPhoneSection = ({
           </p>
         ) : null}
       </div>
-      <ul aria-label="Areas" className="grid gap-2">
-        {areaSummaries.map((summary) => (
-          <li key={summary.id}>
-            <button
-              type="button"
-              onClick={() => {
-                setOpenAreaId(summary.id);
-                window.scrollTo({ top: 0 });
-              }}
-              className="tile-link focus-ring flex w-full min-w-0 items-center gap-3 text-left"
-            >
-              <span className="min-w-0 flex-1">
-                <span className="copy-strong text-ink block truncate">
-                  {summary.label}
+      {isSmallSet ? (
+        <>
+          <div className="flex min-w-0">{hideCollected}</div>
+          {shownAreas.length ? (
+            <div className="grid min-w-0 gap-6">
+              {shownAreas.map((area) => {
+                const headingId = `${area.id}-phone-heading`;
+
+                return (
+                  <section
+                    key={area.id}
+                    aria-labelledby={headingId}
+                    className="grid min-w-0 gap-2"
+                  >
+                    <AreaHead
+                      area={area}
+                      headingId={headingId}
+                      headingLevel={3}
+                      onAreaStateChange={onAreaStateChange}
+                    />
+                    <AreaEntries area={area} {...areaProps} />
+                  </section>
+                );
+              })}
+            </div>
+          ) : (
+            allFound(group.name)
+          )}
+        </>
+      ) : (
+        <ul aria-label="Areas" className="grid grid-cols-[minmax(0,1fr)] gap-2">
+          {areaSummaries.map((summary) => (
+            <li key={summary.id}>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpenAreaId(summary.id);
+                  window.scrollTo({ top: 0 });
+                }}
+                className="tile-link focus-ring flex w-full min-w-0 items-center gap-3 text-left"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="copy-strong text-ink block">
+                    {summary.label}
+                  </span>
+                  <span className="text-ink-2 copy-meta block tabular-nums">
+                    {summary.foundCount} of {summary.entries.length} found
+                  </span>
                 </span>
-                <span className="text-ink-2 copy-meta block tabular-nums">
-                  {summary.foundCount} of {summary.entries.length} found
-                </span>
-              </span>
-              {summary.isComplete ? (
-                <span className="bg-calm grid size-7 shrink-0 place-items-center rounded-full text-white">
-                  <AppIcon
-                    icon={appIcons.status.active}
-                    size="sm"
-                    className="stroke-3"
-                  />
-                  <span className="sr-only">Complete</span>
-                </span>
-              ) : null}
-              <AppIcon
-                icon={appIcons.actions.next}
-                className="text-ink-3 shrink-0"
-              />
-            </button>
-          </li>
-        ))}
-      </ul>
+                {summary.isComplete ? (
+                  <span className="bg-calm grid size-7 shrink-0 place-items-center rounded-full text-white">
+                    <AppIcon
+                      icon={appIcons.status.active}
+                      size="sm"
+                      className="stroke-3"
+                    />
+                    <span className="sr-only">Complete</span>
+                  </span>
+                ) : null}
+                <AppIcon
+                  icon={appIcons.actions.next}
+                  className="text-ink-3 shrink-0"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 };

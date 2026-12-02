@@ -171,4 +171,37 @@ test.describe("Progress on a phone", () => {
     await page.getByRole("button", { name: "Areas" }).click();
     await expect(areas).toBeVisible();
   });
+
+  test("shows a small set of collectibles on one page, every area at once @phone", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Scarlet, 2022",
+      name: uniquePlayName("Phone stakes run"),
+      partner: "Fuecoco",
+    });
+
+    await page.goto(`/app/plays/play/progress/collectibles?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    /* Eight stakes in four areas: no area to open first. */
+    await expect(
+      page.getByRole("button", { name: "Hide collected" }),
+    ).toBeVisible(forTheAnswer);
+    await expect(page.getByRole("list", { name: "Areas" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 3 })).toHaveCount(4);
+    const ticks = page.getByRole("button", { name: / found$/, pressed: false });
+
+    await expect(ticks).toHaveCount(8);
+    expect(await findSmallTaps(page)).toEqual([]);
+    await expectAccessible(page);
+
+    const found = waitForAction(page);
+    await ticks.first().click();
+    await found;
+    await expect(ticks).toHaveCount(7);
+    await page.getByRole("button", { name: "Hide collected" }).click();
+    await expect(page.getByRole("button", { name: / found$/ })).toHaveCount(7);
+  });
 });
