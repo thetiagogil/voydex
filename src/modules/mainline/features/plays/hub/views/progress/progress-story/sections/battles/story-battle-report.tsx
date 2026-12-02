@@ -460,11 +460,16 @@ const BattleTeam = ({
   return (
     <>
       {party.note ? <p className="text-ink-2 copy-meta">{party.note}</p> : null}
-      <ul className="grid grid-cols-3 gap-2">
+      {/*
+       * Three across; on a phone one row you swipe, edge to edge in the
+       * sheet, a little of the next
+       * card showing so the row says it goes on.
+       */}
+      <ul className="max-md:no-scrollbar grid grid-cols-3 gap-2 max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-5 max-md:overflow-x-auto max-md:px-5 max-md:pb-1">
         {party.pokemon.map((pokemon) => (
           <li
             key={pokemon.key}
-            className="min-w-0 transition-transform duration-150 perspective-[60rem] hover:-translate-y-0.75"
+            className="min-w-0 transition-transform duration-150 perspective-[60rem] hover:-translate-y-0.75 max-md:w-[30%] max-md:shrink-0 max-md:snap-start"
           >
             <div
               className={cn(
@@ -771,9 +776,12 @@ export const StoryBattleReport = ({
           </AlertTitle>
           <AlertDescription className="text-ink-2 copy-note">
             {reading.summary}
-            {reading.missing.length
-              ? ` A rough read: record your team's ${reading.missing.join(" and ")} for a closer one.`
-              : null}
+            {/* A phone keeps the verdict to its one sentence. */}
+            {reading.missing.length ? (
+              <span className="max-md:hidden">
+                {` A rough read: record your team's ${reading.missing.join(" and ")} for a closer one.`}
+              </span>
+            ) : null}
           </AlertDescription>
         </Alert>
       ) : party ? null : (
@@ -838,7 +846,7 @@ export const StoryBattleReport = ({
           />
         )}
         {reading?.uncoveredTypes.length ? (
-          <p className="text-ink-2 copy-note">
+          <p className="text-ink-2 copy-note max-md:hidden">
             {wording.weakness}{" "}
             <TypeNames types={reading.uncoveredTypes.slice(0, 4)} />, and none
             of your moves is one of those types.
@@ -930,7 +938,8 @@ export const StoryBattleReport = ({
               </p>
             )}
           </SheetSection>
-          <SheetSection className="mt-9 gap-3" title="Levels">
+          {/* A phone reads the levels in the verdict's sentence. */}
+          <SheetSection className="mt-9 gap-3 max-md:hidden" title="Levels">
             {reading?.levels ? (
               <>
                 <MatchupStateLabel
@@ -962,7 +971,9 @@ export const StoryBattleReport = ({
             )}
           </SheetSection>
           {footnote ? (
-            <p className="text-ink-3 copy-meta mt-5">{footnote}</p>
+            <p className="text-ink-3 copy-meta mt-5 max-md:hidden">
+              {footnote}
+            </p>
           ) : null}
         </>
       )}

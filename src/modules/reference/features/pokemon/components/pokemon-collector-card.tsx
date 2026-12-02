@@ -250,12 +250,15 @@ export const PokemonCollectorCard = ({
         className={cn(
           "flex min-w-0 flex-1 flex-col rounded-[1.125rem] p-1.5",
           !plain && "card-face",
+          /* The narrowest Pokédex card gives its name the band's room. */
+          dexState && "@max-[6rem]/collector:p-1",
         )}
       >
         <span
           className={cn(
             "relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-sm p-0.5",
             !plain && "card-panel",
+            dexState && "@max-[6rem]/collector:px-0",
           )}
         >
           {/* The panel's one flourish: a pale arc behind the art, from its top corner. */}
@@ -272,12 +275,16 @@ export const PokemonCollectorCard = ({
                 /*
                  * A Pokédex entry's name wraps to a second line rather than
                  * cut, as a missing one is only a silhouette; the grid's
-                 * row keeps the cards beside it level.
+                 * row keeps the cards beside it level. On the narrowest
+                 * card (four across on a phone) it steps down to 12px and
+                 * breaks a long name with a hyphen, never mid-letter.
                  */
                 dexState
                   ? "line-clamp-2 text-center text-balance wrap-break-word"
                   : "truncate",
                 sizeClassName.name,
+                dexState &&
+                  "@max-[6rem]/collector:copy-mark @max-[6rem]/collector:hyphens-auto",
                 missing && "text-ink-3",
               )}
             >

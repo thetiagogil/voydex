@@ -63,6 +63,7 @@ export const StoryRoadmap = ({
   opensSheet,
   scope,
   selectedKey,
+  showPlaces = true,
   stampOrder,
   waitingMilestoneIds,
 }: {
@@ -79,6 +80,11 @@ export const StoryRoadmap = ({
   scope: StoryScope;
   /* The route key of the stop or place open in the detail, if any. */
   selectedKey: string | null;
+  /*
+   * The places on the way between milestones. A phone hides them until
+   * Show places, so the route is its milestones alone.
+   */
+  showPlaces?: boolean;
   /* The milestones recorded a moment ago, whose markers stamp as they turn. */
   stampOrder: StampOrder;
   /* Recorded a moment ago but still waiting their turn in the cascade. */
@@ -250,6 +256,9 @@ export const StoryRoadmap = ({
   };
 
   const chapterCard = (chapter: StoryRouteChapter, label: string) => {
+    const entries = showPlaces
+      ? chapter.entries
+      : chapter.entries.filter((entry) => entry.kind === "stop");
     const stops = chapter.entries.flatMap((entry) =>
       entry.kind === "stop" ? [entry.milestone] : [],
     );
@@ -273,7 +282,7 @@ export const StoryRoadmap = ({
       >
         <StoryRoute
           label={label}
-          items={chapter.entries}
+          items={entries}
           getKey={(item) => item.key}
           isQuiet={(item) => item.optional}
           isTravelled={(item, next) =>

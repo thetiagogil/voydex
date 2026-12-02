@@ -1,4 +1,6 @@
+import { ChoiceChip } from "@/shared/components/choice-chip";
 import { PageHeader } from "@/shared/components/page-header";
+import { PhoneChipRow } from "@/shared/components/phone-pinned-bar";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 
 import type { StoryScope } from "../../types";
@@ -8,19 +10,83 @@ const getPercent = (scope: StoryScope) =>
     ? Math.round((scope.completedCount / scope.totalCount) * 100)
     : 0;
 
-/*
- * The Story page head: one line of progress for the open scope, and a pill
- * for each scope when the game has DLC.
- */
-export const StoryPageHead = ({
+const ScopePicker = ({
+  className,
   onScopeChange,
+  phoneScroll,
   scope,
   scopes,
 }: {
+  className?: string;
   onScopeChange: (scopeId: number) => void;
+  phoneScroll: boolean;
   scope: StoryScope;
   scopes: StoryScope[];
+}) => (
+  <SegmentedControl
+    ariaLabel="Story scope"
+    selectedTone="strong"
+    phoneScroll={phoneScroll}
+    className={className}
+    onValueChange={(value) => onScopeChange(Number(value))}
+    options={scopes.map((candidate) => ({
+      count: `${candidate.completedCount}/${candidate.totalCount}`,
+      label: candidate.label,
+      value: String(candidate.id),
+    }))}
+    value={String(scope.id)}
+  />
+);
+
+/*
+ * The Story page head: one line of progress for the open scope, and a pill
+ * for each scope when the game has DLC. A phone drops the title (the red
+ * bar names the Play, the switch above names Story) for one row of chips:
+ * Show places, then the scopes.
+ */
+export const StoryPageHead = ({
+  onScopeChange,
+  onShowsPlacesChange,
+  phone = false,
+  scope,
+  scopes,
+  showsPlaces = false,
+}: {
+  onScopeChange: (scopeId: number) => void;
+  onShowsPlacesChange?: (showsPlaces: boolean) => void;
+  phone?: boolean;
+  scope: StoryScope;
+  scopes: StoryScope[];
+  showsPlaces?: boolean;
 }) => {
+  if (phone) {
+    return (
+      <div className="grid min-w-0 gap-2">
+        <h2 className="sr-only">
+          Story, {scope.completedCount} of {scope.totalCount} milestones
+        </h2>
+        <PhoneChipRow label="Story view">
+          <ChoiceChip
+            className="shrink-0"
+            pressed={showsPlaces}
+            onClick={() => onShowsPlacesChange?.(!showsPlaces)}
+          >
+            Show places
+          </ChoiceChip>
+          {scopes.length > 1 ? (
+            <ScopePicker
+              className="shrink-0 flex-nowrap"
+              onScopeChange={onScopeChange}
+              phoneScroll={false}
+              scope={scope}
+              scopes={scopes}
+            />
+          ) : null}
+        </PhoneChipRow>
+      </div>
+    );
+  }
+
   return (
     <PageHeader
       headingLevel="h2"
@@ -40,18 +106,12 @@ export const StoryPageHead = ({
       }
       action={
         scopes.length > 1 ? (
-          <SegmentedControl
-            ariaLabel="Story scope"
-            selectedTone="strong"
-            phoneScroll
+          <ScopePicker
             className="sm:ml-auto"
-            onValueChange={(value) => onScopeChange(Number(value))}
-            options={scopes.map((candidate) => ({
-              count: `${candidate.completedCount}/${candidate.totalCount}`,
-              label: candidate.label,
-              value: String(candidate.id),
-            }))}
-            value={String(scope.id)}
+            onScopeChange={onScopeChange}
+            phoneScroll
+            scope={scope}
+            scopes={scopes}
           />
         ) : null
       }

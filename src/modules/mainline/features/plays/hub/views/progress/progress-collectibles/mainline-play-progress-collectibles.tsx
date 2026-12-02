@@ -6,11 +6,13 @@ import { toast } from "sonner";
 
 import { useOptimisticMarks } from "@/modules/mainline/features/plays/shared/client/use-optimistic-marks";
 import { EmptyState } from "@/shared/components/empty-state";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 import { FoldHead, FoldToggle, useFold } from "@/shared/components/fold";
 
 import { CollectibleEntriesSection } from "./sections/entries/collectible-entries-section";
 import { CollectiblesPageHead } from "./sections/head/collectibles-page-head";
+import { CollectiblesPhoneSection } from "./sections/phone/collectibles-phone-section";
 import {
   updateCollectibleEntryProgress,
   updateCollectibleEntryProgressBulk,
@@ -36,7 +38,8 @@ const buildInitialCollectibleState = (
   );
 
 /*
- * Collectibles: the page head, the hero in gold and the checklist. Marking
+ * Collectibles: the page head, the hero in gold and the checklist; a phone
+ * shows one area at a time instead (`CollectiblesPhoneSection`). Marking
  * is optimistic; a failed save puts the tokens back and says why. The sort
  * lives here, so the area summaries are worked out once for the hero and
  * the checklist, and it stays when you switch collectible.
@@ -63,6 +66,7 @@ export const MainlinePlayProgressCollectibles = ({
   const [sort, setSort] = useState<CollectibleSort>("canonical");
   /* The search and filter bar folds under the title, opened from its row. */
   const fold = useFold({});
+  const isPhone = useIsMobile();
   const activeGroup =
     data.groups.find((group) => group.id === activeGroupId) ??
     data.groups[0] ??
@@ -198,6 +202,27 @@ export const MainlinePlayProgressCollectibles = ({
     sort,
     stateByEntryId,
   });
+
+  if (isPhone) {
+    return (
+      <CollectiblesPhoneSection
+        key={activeGroup.id}
+        areaLevel={areaLevel}
+        areaSummaries={areaSummaries}
+        group={activeGroup}
+        groups={data.groups}
+        isEntryPending={isEntryPending}
+        onAreaStateChange={(label, entries, isCollected) => {
+          void updateAreaEntries(label, entries, isCollected);
+        }}
+        onEntryToggle={(entry) => {
+          void toggleEntry(entry);
+        }}
+        onGroupChange={selectGroup}
+        stateByEntryId={stateByEntryId}
+      />
+    );
+  }
 
   return (
     <div className="grid min-w-0 grid-cols-1 gap-6">

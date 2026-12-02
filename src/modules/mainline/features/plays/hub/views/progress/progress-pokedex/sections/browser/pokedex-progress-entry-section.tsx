@@ -1,5 +1,12 @@
+import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { RangeHeading } from "@/shared/components/range-heading";
 import { Button } from "@/shared/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/shared/components/ui/dropdown-menu";
 
 import { PokedexSpeciesGrid } from "../../components/pokedex-species-grid";
 import { PokedexSpeciesItem } from "../../components/pokedex-species-item";
@@ -9,7 +16,13 @@ import {
 } from "../../data/pokedex-progress-model";
 import type { PokedexProgressState, PokedexUpdateMode } from "../../types";
 
+/*
+ * One range of 60: its count, Mark all and Unmark all for what the filters
+ * show, then its cards. On a phone (`bulkInMenu`) the two wait behind one
+ * small More button, so the heading stays one line.
+ */
 export const PokedexProgressEntrySection = ({
+  bulkInMenu = false,
   isSpeciesPending,
   onBulkStateChange,
   onSpeciesStateChange,
@@ -18,6 +31,7 @@ export const PokedexProgressEntrySection = ({
   tracksSeen,
   updateMode,
 }: {
+  bulkInMenu?: boolean;
   isSpeciesPending: (speciesId: number) => boolean;
   onBulkStateChange: (
     speciesIds: number[],
@@ -72,26 +86,65 @@ export const PokedexProgressEntrySection = ({
             : `${caughtCount} caught`
         }
         actions={
-          <>
-            <Button
-              type="button"
-              variant="quiet"
-              aria-label={`Mark all ${updateMode}: every matching entry from ${section.label}`}
-              disabled={everyEntryIsMarked}
-              onClick={() => onBulkStateChange(speciesIds, updateMode)}
-            >
-              Mark all {updateMode}
-            </Button>
-            <Button
-              type="button"
-              variant="quiet"
-              aria-label={`Unmark all matching entries from ${section.label}`}
-              disabled={everyEntryIsMissing}
-              onClick={() => onBulkStateChange(speciesIds, "missing")}
-            >
-              Unmark all
-            </Button>
-          </>
+          bulkInMenu ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant="quiet"
+                    size="icon"
+                    aria-label={`More for ${section.label}`}
+                  />
+                }
+              >
+                <AppIcon icon={appIcons.actions.more} />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-auto min-w-52">
+                <DropdownMenuItem
+                  disabled={everyEntryIsMarked}
+                  onClick={() => onBulkStateChange(speciesIds, updateMode)}
+                >
+                  <AppIcon
+                    icon={
+                      updateMode === "caught"
+                        ? appIcons.product.caught
+                        : appIcons.product.seen
+                    }
+                  />
+                  Mark all {updateMode}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  disabled={everyEntryIsMissing}
+                  onClick={() => onBulkStateChange(speciesIds, "missing")}
+                >
+                  <AppIcon icon={appIcons.actions.clear} />
+                  Unmark all
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <>
+              <Button
+                type="button"
+                variant="quiet"
+                aria-label={`Mark all ${updateMode}: every matching entry from ${section.label}`}
+                disabled={everyEntryIsMarked}
+                onClick={() => onBulkStateChange(speciesIds, updateMode)}
+              >
+                Mark all {updateMode}
+              </Button>
+              <Button
+                type="button"
+                variant="quiet"
+                aria-label={`Unmark all matching entries from ${section.label}`}
+                disabled={everyEntryIsMissing}
+                onClick={() => onBulkStateChange(speciesIds, "missing")}
+              >
+                Unmark all
+              </Button>
+            </>
+          )
         }
       />
 
