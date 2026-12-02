@@ -188,11 +188,12 @@ const AreaEntries = ({
 };
 
 /*
- * Collectibles on a phone. A big set shows one area at a time: first the
- * areas as rows, each with how much of it is found, then an area you tick,
- * with Hide collected and the way back pinned on top. A small set (twenty
- * or fewer, such as eight stakes) shows every area on one page, and one
- * kept in a single area opens straight on it.
+ * Collectibles on a phone. Its one row of controls sits on the band under
+ * the views: which collectible and how much is found, or, inside an area,
+ * the way back and Hide collected. A big set shows one area at a time:
+ * first the areas as rows, each with how much of it is found, then an area
+ * you tick. A small set (twenty or fewer, such as eight stakes) shows every
+ * area on one page, and one kept in a single area opens straight on it.
  */
 export const CollectiblesPhoneSection = ({
   areaLevel,
@@ -272,7 +273,7 @@ export const CollectiblesPhoneSection = ({
         aria-labelledby={headingId}
         className="grid min-w-0 grid-cols-1 gap-3"
       >
-        <PhonePinnedBar label={`Show ${openArea.label}`}>
+        <PhonePinnedBar joined label={`Show ${openArea.label}`}>
           <div className="flex min-w-0 items-center gap-2">
             {onlyArea ? null : (
               <Button
@@ -311,12 +312,6 @@ export const CollectiblesPhoneSection = ({
   const completeAreaCount = areaSummaries.filter(
     (summary) => summary.isComplete,
   ).length;
-  const shownAreas = isSmallSet
-    ? areaSummaries.filter(
-        (area) =>
-          getShownEntries({ area, hidesCollected, stateByEntryId }).length > 0,
-      )
-    : [];
 
   return (
     <section
@@ -327,83 +322,81 @@ export const CollectiblesPhoneSection = ({
         {group.name}
       </h2>
       {/*
-       * One line: which collectible (a picker where the game has several),
-       * how much of it is found, and its reward behind an "i".
+       * One line on the band: which collectible (a picker where the game
+       * has several), how much of it is found, and its reward behind an "i".
        */}
-      <div className="flex min-h-11 min-w-0 items-center gap-2">
-        {groups.length > 1 ? (
-          <SelectControl
-            ariaLabel="Collectible"
-            className="w-auto max-w-full min-w-0 shrink"
-            onValueChange={(value) => onGroupChange(Number(value))}
-            options={groups.map((candidate) => {
-              const candidateCounts = getCollectibleGroupCounts({
-                group: candidate,
-                stateByEntryId,
-              });
+      <PhonePinnedBar joined label={`${group.name} found`}>
+        <div className="flex min-h-11 min-w-0 items-center gap-2">
+          {groups.length > 1 ? (
+            <SelectControl
+              ariaLabel="Collectible"
+              className="w-auto max-w-full min-w-0 shrink"
+              onValueChange={(value) => onGroupChange(Number(value))}
+              options={groups.map((candidate) => {
+                const candidateCounts = getCollectibleGroupCounts({
+                  group: candidate,
+                  stateByEntryId,
+                });
 
-              return {
-                description: `${candidateCounts.collectedCount} of ${candidateCounts.totalCount} found`,
-                label: candidate.name,
-                value: String(candidate.id),
-              };
-            })}
-            placeholder={group.name}
-            value={String(group.id)}
-            variant="ghost"
-          />
-        ) : (
-          <p className="copy-strong text-ink min-w-0 truncate">{group.name}</p>
-        )}
-        <p className="text-ink-2 copy-note ml-auto shrink-0 tabular-nums">
-          <b className="text-ink font-extrabold">{counts.collectedCount}</b> of{" "}
-          {counts.totalCount} found
-          {areaSummaries.length > 1 ? (
-            <span className="sr-only">
-              , {completeAreaCount} of {areaSummaries.length} areas complete
-            </span>
-          ) : null}
-        </p>
-        {group.reward ? (
-          <ExplanatoryTip
-            triggerLabel={`What all ${group.name} earn`}
-            content={
-              <TipNamed name="Reward" width="sm">
-                {group.reward}
-              </TipNamed>
-            }
-          />
-        ) : null}
-      </div>
-      {isSmallSet ? (
-        <>
-          <div className="flex min-w-0">{hideCollected}</div>
-          {shownAreas.length ? (
-            <div className="grid min-w-0 gap-6">
-              {shownAreas.map((area) => {
-                const headingId = `${area.id}-phone-heading`;
-
-                return (
-                  <section
-                    key={area.id}
-                    aria-labelledby={headingId}
-                    className="grid min-w-0 gap-2"
-                  >
-                    <AreaHead
-                      area={area}
-                      headingId={headingId}
-                      headingLevel={3}
-                      onAreaStateChange={onAreaStateChange}
-                    />
-                    <AreaEntries area={area} {...areaProps} />
-                  </section>
-                );
+                return {
+                  description: `${candidateCounts.collectedCount} of ${candidateCounts.totalCount} found`,
+                  label: candidate.name,
+                  value: String(candidate.id),
+                };
               })}
-            </div>
+              placeholder={group.name}
+              value={String(group.id)}
+              variant="ghost"
+            />
           ) : (
-            allFound(group.name)
+            <p className="copy-strong text-ink min-w-0 truncate">
+              {group.name}
+            </p>
           )}
-        </>
+          <p className="text-ink-2 copy-note ml-auto shrink-0 tabular-nums">
+            <b className="text-ink font-extrabold">{counts.collectedCount}</b>{" "}
+            of {counts.totalCount} found
+            {areaSummaries.length > 1 ? (
+              <span className="sr-only">
+                , {completeAreaCount} of {areaSummaries.length} areas complete
+              </span>
+            ) : null}
+          </p>
+          {group.reward ? (
+            <ExplanatoryTip
+              triggerLabel={`What all ${group.name} earn`}
+              content={
+                <TipNamed name="Reward" width="sm">
+                  {group.reward}
+                </TipNamed>
+              }
+            />
+          ) : null}
+        </div>
+      </PhonePinnedBar>
+      {isSmallSet ? (
+        /* Few enough to see at once: nothing to hide, nothing to open. */
+        <div className="grid min-w-0 gap-6">
+          {areaSummaries.map((area) => {
+            const headingId = `${area.id}-phone-heading`;
+
+            return (
+              <section
+                key={area.id}
+                aria-labelledby={headingId}
+                className="grid min-w-0 gap-2"
+              >
+                <AreaHead
+                  area={area}
+                  headingId={headingId}
+                  headingLevel={3}
+                  onAreaStateChange={onAreaStateChange}
+                />
+                <AreaEntries area={area} {...areaProps} />
+              </section>
+            );
+          })}
+        </div>
       ) : (
         <ul aria-label="Areas" className="grid grid-cols-[minmax(0,1fr)] gap-2">
           {areaSummaries.map((summary) => (

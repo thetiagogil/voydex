@@ -328,7 +328,11 @@ export const PokedexProgressBrowserSection = ({
       {phone ? (
         <>
           {/* Pinned under the title bar: the search and Filters, nothing else. */}
-          <PhonePinnedBar label={`Search and filter ${scope.name}`}>
+          <PhonePinnedBar
+            joined
+            search
+            label={`Search and filter ${scope.name}`}
+          >
             {toolbar}
             {updateMode === "seen" ? (
               /* Never a hidden state: marking Seen says so, and a tap ends it. */

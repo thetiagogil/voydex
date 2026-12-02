@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 
 import { MilestoneMarker } from "@/modules/mainline/features/plays/shared/components/milestone-marker";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
@@ -63,7 +63,6 @@ export const StoryRoadmap = ({
   onPlaceSelect,
   opensNextStop = false,
   opensSheet,
-  renderNextAction,
   scope,
   selectedKey,
   showPlaces = true,
@@ -86,8 +85,6 @@ export const StoryRoadmap = ({
   opensNextStop?: boolean;
   /* Below 1024px a stop opens a sheet; beside the route, the detail panel. */
   opensSheet: boolean;
-  /* A button beside the next objective's stop: a phone's Record. */
-  renderNextAction?: (milestone: StoryMilestone) => ReactNode;
   scope: StoryScope;
   /* The route key of the stop or place open in the detail, if any. */
   selectedKey: string | null;
@@ -205,11 +202,6 @@ export const StoryRoadmap = ({
 
     return (
       <StoryRouteStop
-        action={
-          state === "next" && !isWaiting
-            ? renderNextAction?.(milestone)
-            : undefined
-        }
         id={getStoryRouteStopId(milestone.id)}
         memento={
           state === "done" ? (

@@ -177,12 +177,13 @@ and name, three rows on the first screen, so a Pokémon is found by name
 and marked in one tap after typing. Each range's Mark all and Unmark all
 wait behind a More button. Story opens scrolled to the next objective
 with its chapter open, folds the places where nothing happens (a place
-with a battle, a gift or a trade stays) and puts a Record button on the
-next objective's own row (the same one-tap Record with Undo; its other
-ways are in its sheet). Which story (where the game has DLC) and every
-place on the way are its options, behind one button at the end of the
-Story, Pokédex, Collectibles row, which is a quiet row of words on a
-phone so the page keeps the height. A milestone's, a place's and a
+with a battle, a gift or a trade stays) and shows nothing over the
+route: the objective's sheet records it, and so does the red + from any
+page. Which story (where the game has DLC) and every place on the way
+are its options, behind one button at the end of the Story, Pokédex,
+Collectibles row. On a phone that row is quiet words on a pale-blue band
+under the title bar, and a page's one row of controls (the Pokédex's
+search, a collectible's picker, an area's way back) joins that band. A milestone's, a place's and a
 battle's sheet keeps its name, or the way back, pinned beside the close.
 A battle report on a phone keeps the verdict with its one sentence, their
 team as one row you swipe and your six rows. The levels, the types none
@@ -191,7 +192,7 @@ opens on one line (which collectible, how much is found, the reward
 behind an "i") and lists a big set's areas with what is found in each, then opens one area
 with Areas (back) and Hide collected pinned on top and Mark all found or
 Unmark all behind More. A set of twenty or fewer shows every area on one
-page. An area is tiles five across where a number or a letter tells the
+page, with no Hide collected. An area is tiles five across where a number or a letter tells the
 collectibles apart, rows with a big round tick where each has a place or
 something it needs. A single tick shows no toast on a phone (tapping it
 again undoes it), and Mark all still does, with Undo. A collectible kept

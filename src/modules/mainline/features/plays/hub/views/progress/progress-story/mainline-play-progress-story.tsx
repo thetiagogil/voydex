@@ -10,7 +10,6 @@ import {
   stampStepMs,
   type StampOrder,
 } from "@/modules/mainline/features/plays/shared/data/play-stamps";
-import { RecordMilestoneButton } from "@/modules/mainline/features/plays/shared/components/record-milestone-button";
 import { EmptyState } from "@/shared/components/empty-state";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
@@ -85,7 +84,8 @@ const getChapterName = (scope: StoryScope, milestone: StoryMilestone | null) =>
  * bottom sheet below that, with its battles inside. A game with DLC switches
  * scopes in the page head. A phone opens on your next objective with the
  * empty places folded away (its options bring them back; one with a battle,
- * a gift or a trade stays) and a Record button on that objective's own row.
+ * a gift or a trade stays). The objective's sheet records it, as the red +
+ * does from anywhere.
  */
 export const MainlinePlayProgressStory = ({
   data,
@@ -499,19 +499,6 @@ export const MainlinePlayProgressStory = ({
           opensSheet={usesDetailSheet}
           scope={activeScope}
           opensNextStop={isPhone}
-          /* A phone records the next objective from its own row, where the page opens. */
-          renderNextAction={
-            isPhone
-              ? (milestone) => (
-                  <RecordMilestoneButton
-                    aria-label={`Record ${milestone.name}`}
-                    disabled={!milestone.isAvailable}
-                    label="Record"
-                    onClick={() => openEditor(milestone, "complete")}
-                  />
-                )
-              : undefined
-          }
           showPlaces={!isPhone || showsPlaces}
           selectedKey={
             usesDetailSheet

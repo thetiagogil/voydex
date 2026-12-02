@@ -58,7 +58,8 @@ export const MainlinePlayShell = ({
   return (
     <PlayPhoneHeadProvider>
       <PlayRecordingProvider playId={playId}>
-        <div className="flex w-full min-w-0 flex-col gap-4 sm:gap-8">
+        {/* Phones keep one 16px step between the bar, the views' band and the page. */}
+        <div className="flex w-full min-w-0 flex-col gap-4 md:gap-8">
           <PlayOpenedMarker playId={playId} />
           <PlayPhoneBar
             coverImageUrl={data.coverImageUrl}
@@ -93,7 +94,7 @@ export const MainlinePlayShell = ({
           </PlayPhoneHead>
 
           <PlayViewToolProvider>
-            <div className="flex min-w-0 flex-col gap-3 md:gap-6">
+            <div className="flex min-w-0 flex-col gap-4 md:gap-6">
               <PlayViewSwitch
                 collectiblesAvailable={collectiblesTracked}
                 playId={playId}

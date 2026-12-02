@@ -49,8 +49,8 @@ export const PlayViewTool = ({ children }: { children: ReactNode }) => {
 /*
  * Phones: Team and Progress each hold their views, switched at the top of
  * the page (the bottom bar has one tab for each), in the order their tabs'
- * menus list them from 768px: a quiet row of words, so it takes little of
- * the screen, with room at its end for the open view's one tool
+ * menus list them from 768px: a quiet row of words on the band, so it takes
+ * little of the screen, with room at its end for the open view's one tool
  * (`PlayViewTool`). Nothing on the other sections.
  */
 export const PlayViewSwitch = ({
@@ -75,7 +75,12 @@ export const PlayViewSwitch = ({
   }
 
   return (
-    <div className="flex min-w-0 items-center gap-2 md:hidden">
+    /*
+     * On the band, edge to edge and flush under the red bar, as a Play's
+     * tabs sit on its band from 768px. A page's own controls join it from
+     * below (`PhonePinnedBar` `joined`), so the two read as one block.
+     */
+    <div className="bg-band -mx-(--page-gutter) -mt-4 flex min-w-0 items-center gap-2 px-(--page-gutter) py-2 md:hidden">
       <SegmentedControl
         ariaLabel={
           state.activeSection === "team" ? "Team views" : "Progress views"

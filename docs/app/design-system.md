@@ -835,10 +835,10 @@ layout. The look is the same Center look.
   carries the offline mark while there is something to say (its row on the
   You page opens the dialog). Inside a Play: Overview, Team, the red +,
   Progress and History. Team and Progress switch their three views at the
-  top of their page in a quiet row of words 36px tall, the current one in
-  the soft blue pill (`SegmentedControl` `quiet-tabs`, `PlayViewSwitch`),
-  and the open view's one tool sits at that row's end (`PlayViewTool`:
-  Story's options). The bar is 56px over the
+  top of their page in a quiet row of words 36px tall on the band, flush
+  under the red bar, the current one in a white pill (`SegmentedControl`
+  `quiet-tabs`, `PlayViewSwitch`), and the open view's one tool sits at
+  that row's end (`PlayViewTool`: Story's options). The bar is 56px over the
   home strip and stays light: 24px icons only, each a 64 by 48px tap that
   keeps its name for a screen reader (`BottomTabLabel`), the current one in
   a soft pill.
@@ -884,15 +884,20 @@ layout. The look is the same Center look.
   (a typed one when it is left), so there is no Save and no Review
   changes. Its footer says the last change with Undo, as a toast would sit
   under the sheet.
-- **Pinned on top, and little else.** A long list pins its search under
-  the red bar as it scrolls (`PhonePinnedBar`) with one Filters button
-  beside it (`FilterToolbar` `bare`; on a phone every list's Filters
-  button is its icon alone, with the count of filters set), and everything
-  that filters or switches waits in that sheet, so the screen is the list.
-  A state the sheet set that changes what a tap does is said under the
-  search until a tap ends it. A page has no strip of its own over the
-  bottom bar: its main action sits on the row it acts on (Story's Record
-  on the next objective) and the red + always has it.
+- **One band, and little else.** Under the red bar a page's controls sit
+  on one pale-blue band, edge to edge: the views' row where the section
+  has views, then at most one row of the page's own controls
+  (`PhonePinnedBar`, `joined` to the row above), which stays pinned as the
+  page scrolls. That row is laid out one way everywhere: what you reach
+  for first on the left (a search, a picker, the way back), one action on
+  the right (the Filters icon, Hide collected), each 44 or 48px tall.
+  Everything else that filters or switches waits behind that one action
+  (`FilterToolbar` `bare`; on a phone every list's Filters button is its
+  icon alone, with the count of filters set), so the screen is the list. A
+  state a sheet set that changes what a tap does is said under the search
+  until a tap ends it. A page has no strip of its own over the bottom bar,
+  and no action button squeezed onto a row: the row opens its sheet, which
+  holds the action, and the red + always has it.
 - **Progress on a phone**: the Pokédex drops its page head and pins its
   search and Filters on top, nothing else: which Pokédex, what to show
   (Missing first, with the counts), an area and what a tap marks wait in
@@ -905,7 +910,7 @@ layout. The look is the same Center look.
   rows show on arrival. Story opens with your next objective in the middle
   of the screen (its chapter open, also when only side content is left),
   the places with nothing to do there folded (one with a battle, a gift or
-  a trade stays), and a Record button on the next objective's own row. Its
+  a trade stays). The objective's sheet records it, as the red + does. Its
   options (which story when the game has DLC, and every place on the way)
   wait behind one button at the end of the views' row. A battle report keeps
   the verdict's sentence, their team as one row you swipe and your six
@@ -913,8 +918,8 @@ layout. The look is the same Center look.
   game has several, how much is found, and its reward behind an "i") and
   shows a big set one area at a time: its areas as rows
   with what is found (a long name wraps), then one area with the way back
-  and Hide collected pinned on top. A set of twenty or fewer shows every
-  area on one page. An area is tiles five across where a number or a
+  and Hide collected on the band. A set of twenty or fewer shows every
+  area on one page, with nothing to hide. An area is tiles five across where a number or a
   letter tells its collectibles apart (Alolan Diglett, Unown), rows you
   tick where each has a place or something it needs (a dashed ring while
   missing, the solid blue once found, the whole row the tap). A single

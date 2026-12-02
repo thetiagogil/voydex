@@ -91,8 +91,8 @@ type SegmentedControlProps<TValue extends string> = {
    * whole page shows (the Library's, the Collection's), drawn as a Play's
    * tabs are (`getTabPillClassName`). `quiet-tabs`: a phone's switch between
    * a section's views (a Play's Story, Pokédex and Collectibles): plain words
-   * 36px tall that reach a 44px tap, the current one in the soft blue pill,
-   * so the row costs the page little height. See `selectedTone` for how the
+   * 36px tall that reach a 44px tap, the current one in a white pill (its
+   * row sits on the band), so the row costs the page little height. See `selectedTone` for how the
    * first two mark their pick.
    */
   variant?: "pills" | "quiet-tabs" | "segment" | "tabs";
@@ -214,6 +214,8 @@ export const SegmentedControl = <TValue extends string>({
            * the track's edge never cuts it.
            */
           (variant === "segment" || phoneScroll) && "focus-ring-inset",
+          /* On the band its row sits on, the current one is the white pill. */
+          variant === "quiet-tabs" && isActive && "bg-surface",
           isDisabled && "cursor-not-allowed opacity-45",
         );
         const content = (
