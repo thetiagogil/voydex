@@ -20,3 +20,18 @@ export const openAllChapters = async (page: Page) => {
     await folded.first().click();
   }
 };
+
+/*
+ * A phone folds the places with nothing to do there, and its Story options
+ * (the button at the end of the views' row) bring every place back.
+ */
+export const showEveryPlace = async (page: Page) => {
+  await page.getByRole("button", { name: "Story options" }).click();
+  const options = page.getByRole("dialog", { name: "Story options" });
+
+  await options
+    .getByRole("switch", { name: "Show every place on the way" })
+    .click();
+  await options.getByRole("button", { name: "Done" }).click();
+  await options.waitFor({ state: "hidden" });
+};

@@ -264,3 +264,59 @@ export const getCollectibleAreaSummaries = ({
       isComplete: foundCount === area.entries.length,
     };
   });
+
+/* The longest a short label may be to fit a tile ("#150", "A"). */
+const TILE_LABEL_MAX_LENGTH = 4;
+
+/*
+ * A phone shows an area as tiles when its collectibles are told apart by a
+ * number or a letter alone ("Alolan Diglett #114", "Unown A"): each tile's
+ * label is its name without the words the whole set shares. An area where
+ * any has a place of its own or something it needs is a list of rows
+ * instead, and this is null.
+ */
+export const getCollectibleTileLabels = ({
+  areaLevel,
+  entries,
+  groupEntries,
+}: {
+  areaLevel: CollectibleAreaLevel;
+  /* The area's collectibles. */
+  entries: MainlinePlayCollectibleEntry[];
+  /* Every collectible of the set, which the shared words are read from. */
+  groupEntries: MainlinePlayCollectibleEntry[];
+}): ReadonlyMap<number, string> | null => {
+  if (
+    groupEntries.length < 2 ||
+    entries.some(
+      (entry) =>
+        entry.description || (areaLevel !== "place" && entry.subLocationLabel),
+    )
+  ) {
+    return null;
+  }
+
+  let shared = groupEntries[0]?.name ?? "";
+
+  for (const { name } of groupEntries) {
+    while (!name.startsWith(shared)) {
+      shared = shared.slice(0, -1);
+    }
+  }
+
+  /* Whole words only: "#1" and "#10" share "#1", which isn't one. */
+  const prefix = shared.slice(0, shared.lastIndexOf(" ") + 1);
+  const labels = new Map<number, string>();
+
+  for (const entry of entries) {
+    const label = entry.name.slice(prefix.length).replace(/^#/, "").trim();
+
+    if (!prefix || !label || label.length > TILE_LABEL_MAX_LENGTH) {
+      return null;
+    }
+
+    labels.set(entry.id, label);
+  }
+
+  return labels;
+};

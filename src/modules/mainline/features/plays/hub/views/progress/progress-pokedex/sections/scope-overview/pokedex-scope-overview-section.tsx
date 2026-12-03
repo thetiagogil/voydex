@@ -19,6 +19,29 @@ const getScopeProgress = (
     isCompletionRelevant: scope.isCompletionRelevant,
   });
 
+/* "68% complete · 272 of 400": the page head's line, and a phone's above its list. */
+export const PokedexScopeProgressLine = ({
+  scope,
+  stateBySpeciesId,
+}: {
+  scope: MainlinePlayPokedexScope;
+  stateBySpeciesId: ReadonlyMap<number, PokedexProgressState>;
+}) => {
+  const progress = getScopeProgress(scope, stateBySpeciesId);
+
+  return (
+    <>
+      <b className="text-ink font-extrabold tabular-nums">
+        {progress.percentage}%
+      </b>{" "}
+      {progress.kind === "completion" ? "complete" : "caught"} ·{" "}
+      <span className="tabular-nums">
+        {progress.caughtCount} of {progress.totalCount}
+      </span>
+    </>
+  );
+};
+
 /*
  * The Pokédex page head: its name, one line of progress, and a pill for each
  * Pokédex that counts toward completion.
@@ -34,8 +57,6 @@ export const PokedexScopeOverviewSection = ({
   scopes: MainlinePlayPokedexScope[];
   stateBySpeciesId: ReadonlyMap<number, PokedexProgressState>;
 }) => {
-  const progress = getScopeProgress(scope, stateBySpeciesId);
-
   return (
     <section
       aria-labelledby="pokedex-scope-heading"
@@ -47,15 +68,10 @@ export const PokedexScopeOverviewSection = ({
         title={scope.name}
         className="pt-0 sm:flex-wrap sm:pt-0"
         description={
-          <>
-            <b className="text-ink font-extrabold tabular-nums">
-              {progress.percentage}%
-            </b>{" "}
-            {progress.kind === "completion" ? "complete" : "caught"} ·{" "}
-            <span className="tabular-nums">
-              {progress.caughtCount} of {progress.totalCount}
-            </span>
-          </>
+          <PokedexScopeProgressLine
+            scope={scope}
+            stateBySpeciesId={stateBySpeciesId}
+          />
         }
         action={
           scopes.length > 1 ? (

@@ -4,7 +4,7 @@ import { expectAccessible } from "../support/accessibility";
 import { openFilters } from "../support/filters";
 import { startPlay, uniquePlayName } from "../support/plays";
 import { forTheAnswer, waitForAction } from "../support/actions";
-import { storyDetail } from "../support/story";
+import { showEveryPlace, storyDetail } from "../support/story";
 
 test.describe("Progress", () => {
   let playId: string;
@@ -238,6 +238,12 @@ test.describe("Progress", () => {
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
       waitUntil: "networkidle",
     });
+
+    /* A phone folds the places with nothing to do there until its options show them. */
+    if (testInfo.project.name === "phone") {
+      await showEveryPlace(page);
+    }
+
     await page
       .getByRole("button", { name: /^Route 24\b/ })
       .first()
@@ -279,6 +285,7 @@ test.describe("Progress", () => {
 
     await page.reload();
     await expect(page.getByText("1% complete · 1 of 151")).toBeVisible();
+
     const { close, filters } = await openFilters(page);
     await filters.getByRole("button", { name: "Caught 1" }).click();
     await close();

@@ -12,6 +12,7 @@ import {
 } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import { EmptyState } from "@/shared/components/empty-state";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { useStickyPanel } from "@/shared/hooks/use-sticky-panel";
 
 import {
@@ -81,7 +82,10 @@ const getChapterName = (scope: StoryScope, milestone: StoryMilestone | null) =>
  * content where it sits. A stop or place opens in the detail beside the
  * route from 1024px (your next objective until you pick another), or in a
  * bottom sheet below that, with its battles inside. A game with DLC switches
- * scopes in the page head.
+ * scopes in the page head. A phone opens on your next objective with the
+ * empty places folded away (its options bring them back; one with a battle,
+ * a gift or a trade stays). The objective's sheet records it, as the red +
+ * does from anywhere.
  */
 export const MainlinePlayProgressStory = ({
   data,
@@ -146,6 +150,9 @@ export const MainlinePlayProgressStory = ({
     recordTarget ? { id: recordTarget.id, kind: "milestone" } : null,
   );
   const usesDetailSheet = useBottomSheetLayout();
+  const isPhone = useIsMobile();
+  /* A phone folds the places with nothing to do there until its options show them. */
+  const [showsPlaces, setShowsPlaces] = useState(false);
   /* Where focus goes once the page has drawn what a tap changed. */
   const pendingFocusId = useRef<string | null>(null);
 
@@ -207,6 +214,27 @@ export const MainlinePlayProgressStory = ({
     model.scopes.find((scope) => scope.id === activeScopeId) ??
     defaultScope ??
     null;
+  /*
+   * A phone opens on the next objective: its stop comes to the middle of
+   * the screen once, on arrival, unless Record brought you here.
+   */
+  const arrivedAt = useRef<number | null>(
+    activeScope?.nextMilestone?.id ?? null,
+  );
+
+  useEffect(() => {
+    const milestoneId = arrivedAt.current;
+
+    arrivedAt.current = null;
+
+    if (!isPhone || milestoneId === null || recordMilestoneId !== null) {
+      return;
+    }
+
+    document
+      .getElementById(getStoryRouteStopId(milestoneId))
+      ?.scrollIntoView({ block: "center" });
+  }, [isPhone, recordMilestoneId]);
 
   if (!activeScope) {
     return (
@@ -422,8 +450,11 @@ export const MainlinePlayProgressStory = ({
     <div className="grid min-w-0 grid-cols-1 gap-6">
       <StoryPageHead
         onScopeChange={selectScope}
+        onShowsPlacesChange={setShowsPlaces}
+        phone={isPhone}
         scope={activeScope}
         scopes={model.scopes}
+        showsPlaces={showsPlaces}
       />
 
       {activeScope.stamps ? (
@@ -467,6 +498,8 @@ export const MainlinePlayProgressStory = ({
           }}
           opensSheet={usesDetailSheet}
           scope={activeScope}
+          opensNextStop={isPhone}
+          showPlaces={!isPhone || showsPlaces}
           selectedKey={
             usesDetailSheet
               ? isDetailSheetOpen

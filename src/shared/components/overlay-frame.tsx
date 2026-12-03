@@ -43,6 +43,12 @@ export type OverlayFrameProps = {
   head?: OverlayHead;
   /* The head fills the top edge to edge and brings its own padding. */
   headBleed?: boolean;
+  /*
+   * Keeps a bottom sheet's head pinned beside the corner close instead of
+   * scrolling it with the body: for a short head (a mark and a title, a
+   * way back), so the sheet opens with no empty strip over it.
+   */
+  headPinned?: boolean;
   bodyClassName?: string;
   children: ReactNode;
   description?: ReactNode;
@@ -98,6 +104,12 @@ const useKeyboardScroll = () => {
 };
 
 /*
+ * How far past its head a bottom sheet scrolls before the close strip says
+ * the title: far enough that the head's own title is out of sight too.
+ */
+const HEAD_GONE_MARGIN = 48;
+
+/*
  * The inside of every sheet and dialog, so their title, close room, body
  * scroll and footer are one thing. The title (and any head or toolbar) stays
  * pinned while only the body scrolls, with a hairline under it once it does.
@@ -113,6 +125,7 @@ export const OverlayFrame = ({
   form,
   head,
   headBleed = false,
+  headPinned = false,
   meta,
   onBodyScroll,
   placement,
@@ -122,6 +135,9 @@ export const OverlayFrame = ({
   toolbar,
 }: OverlayFrameProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  /* A bottom sheet's head has scrolled out of sight under the close strip. */
+  const [isHeadGone, setIsHeadGone] = useState(false);
+  const headRef = useRef<HTMLDivElement>(null);
   const [bodyRef, scrollsByKeyboard] = useKeyboardScroll();
   /* Where a picker inside opens as this overlay's next step, on phones. */
   const [stepHost, setStepHost] = useState<HTMLDivElement | null>(null);
@@ -157,8 +173,11 @@ export const OverlayFrame = ({
     : titleHidden
       ? null
       : titleBlock;
-  /* A bottom sheet's head scrolls with the body, unless a toolbar pins with it. */
-  const headScrolls = isBottom && Boolean(head) && !toolbar;
+  /*
+   * A bottom sheet's head scrolls with the body, unless a toolbar pins with
+   * it or the sheet asks for it pinned.
+   */
+  const headScrolls = isBottom && Boolean(head) && !toolbar && !headPinned;
   const hasHeader = !headScrolls && (Boolean(headNode) || Boolean(toolbar));
   const header = hasHeader ? (
     <div
@@ -201,7 +220,13 @@ export const OverlayFrame = ({
       data-slot="overlay-body"
       tabIndex={scrollsByKeyboard ? 0 : undefined}
       onScroll={(event) => {
-        setIsScrolled(event.currentTarget.scrollTop > 0);
+        const { scrollTop } = event.currentTarget;
+
+        setIsScrolled(scrollTop > 0);
+        setIsHeadGone(
+          headRef.current !== null &&
+            scrollTop > headRef.current.offsetHeight + HEAD_GONE_MARGIN,
+        );
         onBodyScroll?.(event);
       }}
       className={cn(
@@ -210,24 +235,43 @@ export const OverlayFrame = ({
         padding,
       )}
     >
-      {headScrolls ? <div className="mb-4">{headNode}</div> : null}
+      {headScrolls ? (
+        <div ref={headRef} className="mb-4">
+          {headNode}
+        </div>
+      ) : null}
       <div className={bodyClassName}>{children}</div>
     </div>
   ) : null;
   /*
    * Where a bottom sheet's head scrolls away, the corner close keeps a
    * strip of its own above the scroll, so nothing scrolls under it, with
-   * the hairline once the body has scrolled.
+   * the hairline once the body has scrolled. The close sits level in it,
+   * and once the head is out of sight the strip says the sheet's title
+   * beside the close, so it is never an empty band over the body. The
+   * title is for the eye: the sheet's own title names it.
    */
   const closeRoom = headScrolls ? (
     <div
       aria-hidden
       data-slot="overlay-close-room"
       className={cn(
-        "h-12 shrink-0 border-b transition-colors",
+        "flex h-13 shrink-0 items-start border-b pt-2.5 transition-colors",
+        padding,
+        /* Clear of the corner close. */
+        "pr-18 sm:pr-18",
         isScrolled ? "border-line" : "border-transparent",
       )}
-    />
+    >
+      <span
+        className={cn(
+          "copy-strong text-ink min-w-0 truncate transition-opacity duration-150",
+          isHeadGone ? "opacity-100" : "opacity-0",
+        )}
+      >
+        {title}
+      </span>
+    </div>
   ) : null;
   const parts = (
     <OverlayStepHostProvider value={stepHost}>

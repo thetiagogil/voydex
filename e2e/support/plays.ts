@@ -118,6 +118,13 @@ export const openPlayHead = async (page: Page) => {
  */
 export const openAddPokemon = async (page: Page) => {
   const plus = page.getByRole("button", { name: "Add to this Play" });
+  const headButton = page.getByRole("button", {
+    name: "Add Pokémon",
+    exact: true,
+  });
+
+  /* Wait for whichever the page draws, so a slow phone isn't read as a computer. */
+  await plus.or(headButton).first().waitFor();
 
   if (await plus.isVisible()) {
     await plus.click();
@@ -125,5 +132,5 @@ export const openAddPokemon = async (page: Page) => {
     return;
   }
 
-  await page.getByRole("button", { name: "Add Pokémon", exact: true }).click();
+  await headButton.click();
 };

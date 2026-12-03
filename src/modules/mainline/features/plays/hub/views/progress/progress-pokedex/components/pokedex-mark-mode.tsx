@@ -18,17 +18,25 @@ const updateModeOptions = [
 
 /*
  * What a tap on a Pokédex card marks it as, Caught or Seen, for a Play that
- * tracks both (the Pokédex's toolbar, the phone's Mark caught or seen).
+ * tracks both (the Pokédex's toolbar and its Filters sheet, the phone's Mark
+ * caught or seen).
  */
 export const PokedexMarkModeControl = ({
+  className,
+  fullWidth = false,
   onValueChange,
   value,
 }: {
+  className?: string;
+  /* The two share the width they're given. */
+  fullWidth?: boolean;
   onValueChange: (value: PokedexUpdateMode) => void;
   value: PokedexUpdateMode;
 }) => (
   <SegmentedControl
     ariaLabel="Marking mode"
+    className={className}
+    fullWidth={fullWidth}
     onValueChange={onValueChange}
     options={updateModeOptions}
     value={value}

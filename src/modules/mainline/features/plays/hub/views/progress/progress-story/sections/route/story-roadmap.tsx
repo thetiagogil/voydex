@@ -10,6 +10,7 @@ import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 
 import {
+  findStopChapterKey,
   getCurrentChapterKey,
   splitStoryRouteChapters,
   type StoryRouteChapter,
@@ -60,9 +61,11 @@ export const StoryRoadmap = ({
   onMilestoneSelect,
   onMotionEnd,
   onPlaceSelect,
+  opensNextStop = false,
   opensSheet,
   scope,
   selectedKey,
+  showPlaces = true,
   stampOrder,
   waitingMilestoneIds,
 }: {
@@ -74,11 +77,23 @@ export const StoryRoadmap = ({
   /* Called once a marker has stamped or popped. */
   onMotionEnd: (milestoneId: number) => void;
   onPlaceSelect: (entry: StoryRoutePlaceEntry) => void;
+  /*
+   * Starts open the chapter that shows the next objective even when that
+   * is side content, which opens no chapter by itself (a phone, whose dock
+   * offers Record for it).
+   */
+  opensNextStop?: boolean;
   /* Below 1024px a stop opens a sheet; beside the route, the detail panel. */
   opensSheet: boolean;
   scope: StoryScope;
   /* The route key of the stop or place open in the detail, if any. */
   selectedKey: string | null;
+  /*
+   * Every place on the way between milestones. Off (a phone, until All
+   * places), the route keeps its milestones and only the places with a
+   * battle, a gift or a trade.
+   */
+  showPlaces?: boolean;
   /* The milestones recorded a moment ago, whose markers stamp as they turn. */
   stampOrder: StampOrder;
   /* Recorded a moment ago but still waiting their turn in the cascade. */
@@ -113,9 +128,12 @@ export const StoryRoadmap = ({
    * Every chapter folds from its sign. The one you're in starts open and
    * the rest folded; a chapter you open or fold stays as you left it.
    */
+  const getArrivalChapterKey = () =>
+    getCurrentChapterKey(scope) ??
+    (opensNextStop ? findStopChapterKey(blocks, nextMilestoneId) : null);
   /* The chapter you were in when you came, so recording never folds it away. */
   const [arrival, setArrival] = useState(() => ({
-    chapterKey: getCurrentChapterKey(scope),
+    chapterKey: getArrivalChapterKey(),
     scopeId: scope.id,
   }));
   const [chapterOpen, setChapterOpen] = useState<ReadonlyMap<string, boolean>>(
@@ -123,7 +141,7 @@ export const StoryRoadmap = ({
   );
 
   if (arrival.scopeId !== scope.id) {
-    setArrival({ chapterKey: getCurrentChapterKey(scope), scopeId: scope.id });
+    setArrival({ chapterKey: getArrivalChapterKey(), scopeId: scope.id });
     setChapterOpen(new Map());
   }
 
@@ -136,12 +154,22 @@ export const StoryRoadmap = ({
       new Map(current).set(signKey, !isChapterOpen(signKey)),
     );
 
+  /* What's given or traded there shows the first time the route comes by. */
+  const getHandovers = (item: StoryRoutePlaceEntry) =>
+    item.firstVisit
+      ? countStoryPlaceHandovers(scope.placePokemon.get(item.place.id) ?? [])
+      : { gifts: 0, trades: 0 };
+
+  /* A place with a battle, a gift or a trade: it stays when places fold. */
+  const hasSomethingThere = (item: StoryRoutePlaceEntry) => {
+    const handovers = getHandovers(item);
+
+    return handovers.gifts + handovers.trades + getPlaceBattleCount(item) > 0;
+  };
+
   const renderEntry = (item: StoryRouteItem) => {
     if (item.kind === "place") {
-      /* What's given or traded there shows the first time the route comes by. */
-      const handovers = item.firstVisit
-        ? countStoryPlaceHandovers(scope.placePokemon.get(item.place.id) ?? [])
-        : { gifts: 0, trades: 0 };
+      const handovers = getHandovers(item);
 
       return (
         <StoryRoutePlace
@@ -250,6 +278,11 @@ export const StoryRoadmap = ({
   };
 
   const chapterCard = (chapter: StoryRouteChapter, label: string) => {
+    const entries = showPlaces
+      ? chapter.entries
+      : chapter.entries.filter(
+          (entry) => entry.kind === "stop" || hasSomethingThere(entry),
+        );
     const stops = chapter.entries.flatMap((entry) =>
       entry.kind === "stop" ? [entry.milestone] : [],
     );
@@ -273,7 +306,7 @@ export const StoryRoadmap = ({
       >
         <StoryRoute
           label={label}
-          items={chapter.entries}
+          items={entries}
           getKey={(item) => item.key}
           isQuiet={(item) => item.optional}
           isTravelled={(item, next) =>

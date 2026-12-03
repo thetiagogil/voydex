@@ -126,15 +126,16 @@ export const WarningMark = ({ label }: { label: string }) => (
 /*
  * A Pokédex entry's Play state: a Poké Ball on white when caught, an eye
  * when seen. It names itself to assistive tech. On the narrowest collector
- * card (under 6rem, a 320px phone) it steps down to 20px, so a four-digit
- * number still fits beside it.
+ * card (under 6rem: four across on a phone) the disc and its white band
+ * would take a quarter of the card, so it is the bare icon there, on the
+ * number's line, and the picture keeps the room.
  */
 export const PlayStateMark = ({ state }: { state: "caught" | "seen" }) => (
   <span
     role="img"
     aria-label={state === "caught" ? "Caught" : "Seen"}
     className={cn(
-      "bubble grid size-6 place-items-center rounded-full @max-[6rem]/collector:size-5",
+      "bubble grid size-6 place-items-center rounded-full @max-[6rem]/collector:size-4 @max-[6rem]/collector:bg-transparent @max-[6rem]/collector:shadow-none",
       state === "caught" ? "text-ball bg-white" : "bg-surface-2 text-ink-2",
     )}
   >
