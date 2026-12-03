@@ -95,8 +95,8 @@ type PokemonCollectorCardProps = {
   tilt?: boolean;
   types: CollectorCardType[];
   /*
-   * An amber warning mark in the art's corner, such as a Play's rule it
-   * breaks; the words are read, not seen.
+   * An amber warning mark at the left end of the top line, such as a
+   * Play's rule it breaks; the words are read, not seen.
    */
   warning?: string;
 };
@@ -155,7 +155,7 @@ export const CollectorCardGlint = () => (
  * card, all in its type's colour: a frame, then the paler face as a band
  * round one light panel holding its art (one box per size), its number and
  * a count where it has them or its level on a team along the panel's top,
- * a warning and the shiny mark in the panel's top corners, its name
+ * a warning and the shiny mark at the left end of that line, its name
  * centred under the art, then its types centred on one line, so every card
  * in a grid stands as tall as the next. A favourite on no team yet is the same
  * card in white ("0 Plays", `absent="unowned"`): the same shape, so a grid
@@ -192,22 +192,24 @@ export const PokemonCollectorCard = ({
   const sizeClassName = collectorCardSizeClassNames[size];
   /* The top line's right end: the count, else the level (a team card). */
   const topRight = count || (level ? `Lv. ${level}` : null);
-  const hasTopLine = Boolean(number || topRight);
+  /* The top line's words: a number at its left end, a count or level at its right. */
+  const hasWords = Boolean(number || topRight);
+  /* Its marks, which stand at its left end, after the number. */
+  const hasMarks = shiny || Boolean(warning);
+  const hasTopLine = hasWords || hasMarks;
   /*
-   * The top line is the card's own: the art always stands below its words,
-   * so no Pokémon reaches under its level or its count. A card with marks
-   * but no top line (a Team Plan's off-plan Pokémon) stands its art below
-   * too, so a mark in the corner stays off it. A Pokédex entry's picture
-   * fills its box but for a little room at the top, so its number and Play
-   * state stay readable over it.
+   * The top line is the card's own: the art always stands below it, so no
+   * Pokémon reaches under its level, its count or a mark. A Pokédex
+   * entry's picture fills its box but for a little room at the top, so its
+   * number and Play state stay readable over it.
    */
-  const artBelowLine = !dexState && (hasTopLine || shiny || Boolean(warning));
+  const artBelowLine = !dexState && hasTopLine;
   /*
    * Under a right end alone (a level, "4 Plays", "Your partner") the art
    * takes all the room the line leaves, so the Pokémon stays as large as
    * the card allows; beside a number (the Collection) it keeps its margin.
    */
-  const artFillsBelowLine = artBelowLine && hasTopLine && !number;
+  const artFillsBelowLine = artBelowLine && hasWords && !number;
   /* Not caught, or not yours now: a dashed outline round the silhouette. */
   const missing = dexState === "missing" || absent === "missing";
   /* Seen, yours before, or never yours: the card in white. */
@@ -215,8 +217,6 @@ export const PokemonCollectorCard = ({
     dexState === "seen" || absent === "past" || absent === "unowned";
   /* Either keeps the shape without the colour. */
   const plain = missing || white;
-  /* A mark in the panel's top-right corner, past the top line's end. */
-  const rightMark = shiny;
 
   const cardClassName = cn(
     "group/collector focus-ring @container/collector relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-lg p-1.5 text-left transition-colors duration-150",
@@ -307,25 +307,37 @@ export const PokemonCollectorCard = ({
               data-slot="collector-top-line"
               className={cn(
                 /*
-                 * One line on every card, at every size: its words are 7px
-                 * in from the panel's side and centred on the marks, which
-                 * are bare 14px icons on the centre of the panel's round
-                 * corners (7px in from the top and the side). A mark never
-                 * moves a number, so cards side by side place it alike.
-                 * (The narrowest Pokédex card's panel has no side padding,
-                 * so its line brings all 7px.)
+                 * One line on every card, at every size, centred on the
+                 * centre of the panel's round corners (14px down). Its left
+                 * end starts 7px in: the number where the card has one, then
+                 * its marks (a warning, then the shiny mark), bare 14px
+                 * icons, so a card without a number has its first mark on
+                 * the corner's centre. Its right end is the level or the
+                 * count, 7px in, and nothing ever moves it: a mark never
+                 * stands on that side. (The narrowest Pokédex card's panel
+                 * has no side padding, so its line brings all 7px.)
                  */
-                "text-ink-tint copy-mark relative z-10 order-1 -mb-6 flex h-6 min-w-0 items-center justify-between gap-2 px-1.25 pt-0.5 tabular-nums",
+                "text-ink-tint copy-mark relative z-10 order-1 -mb-6 flex h-6 min-w-0 items-center gap-1.5 px-1.25 pt-0.5 tabular-nums",
                 dexState && "@max-[6rem]/collector:px-1.75",
-                /*
-                 * Room for a mark in the corner: the shiny mark on the
-                 * right, a warning on the left, each 5px from the words.
-                 */
-                rightMark && "pr-6",
-                warning && "pl-6",
               )}
             >
               {number ? <span className="shrink-0">{number}</span> : null}
+              {hasMarks ? (
+                /*
+                 * Drawn here, read last: their words follow the types. The
+                 * letters' ink sits 1px above the middle of their line, so
+                 * the marks rise 1px to stand level with it, on the centre
+                 * of the panel's corner.
+                 */
+                <span
+                  aria-hidden
+                  data-slot="collector-marks"
+                  className="mb-0.5 flex shrink-0 items-center gap-1"
+                >
+                  {warning ? <WarningMark /> : null}
+                  {shiny ? <ShinyMark /> : null}
+                </span>
+              ) : null}
               {topRight ? (
                 <span className="ml-auto truncate">
                   {count || (
@@ -336,8 +348,7 @@ export const PokemonCollectorCard = ({
                        */}
                       <span
                         className={cn(
-                          (rightMark || warning) &&
-                            "@max-[6rem]/collector:sr-only",
+                          hasMarks && "@max-[6rem]/collector:sr-only",
                         )}
                       >
                         Lv.{" "}
@@ -420,17 +431,11 @@ export const PokemonCollectorCard = ({
             />
           </span>
           {/*
-           * The marks in the panel's top corners, along the top line: a
-           * warning on its left (a card with one has no number there), the
-           * shiny mark on its right with the count or level just before it.
-           * Read last, after the types. A Pokédex entry's Play state takes
-           * the right corner the same way, and its number lines up with it.
+           * What the top line's marks say, read last, after the types. A
+           * Pokédex entry's Play state takes the panel's top-right corner,
+           * where that card has no words, level with its number.
            */}
-          {warning ? (
-            <CornerBubble border="sticker" corner="inside-top-left">
-              <WarningMark label={warning} />
-            </CornerBubble>
-          ) : null}
+          {warning ? <span className="sr-only">, {warning}</span> : null}
           {dexState === "caught" || dexState === "seen" ? (
             <CornerBubble
               border="sticker"
@@ -440,11 +445,7 @@ export const PokemonCollectorCard = ({
               <PlayStateMark state={dexState} />
             </CornerBubble>
           ) : null}
-          {shiny ? (
-            <CornerBubble border="sticker" corner="inside-top-right">
-              <ShinyMark />
-            </CornerBubble>
-          ) : null}
+          {shiny ? <span className="sr-only">, Shiny</span> : null}
         </span>
       </span>
       {/* A Pokédex card's button covers it, so its glint could never play. */}

@@ -77,7 +77,7 @@ test.describe("Team on a phone", () => {
     });
   });
 
-  test("shows the team two across on every phone, each card in its full form, and nothing drags @phone", async ({
+  test("shows the team two across on every phone, every name whole, and nothing drags @phone", async ({
     page,
   }) => {
     /* Five Pokémon join the partner first, one sheet each. */
@@ -141,13 +141,16 @@ test.describe("Team on a phone", () => {
         expect(Math.abs(card.width - team[0].width), size).toBeLessThan(0.5);
         expect(Math.abs(card.height - team[0].height), size).toBeLessThan(0.5);
       }
-      /* From 360px wide a card has its full form: its types in words. */
-      if (width >= 360) {
-        await expect(
-          activeTeam(page).getByText("Water", { exact: true }),
-          size,
-        ).toBeVisible();
-      }
+      /*
+       * From 375px wide a card has its full form, its types in words. A
+       * narrower phone shows them as marks, which name themselves.
+       */
+      await expect(
+        width >= 375
+          ? activeTeam(page).getByText("Water", { exact: true })
+          : activeTeam(page).getByRole("img", { name: "Water" }),
+        size,
+      ).toBeVisible();
       expect(await findSmallTaps(page), size).toEqual([]);
     }
 
@@ -526,7 +529,7 @@ test.describe("Team on a phone", () => {
     await expectAccessible(page);
   });
 
-  test("keeps a level whole between a warning and the shiny mark @phone", async ({
+  test("keeps a level whole in its corner, with a warning and the shiny mark at the other end @phone", async ({
     page,
   }) => {
     /* Squirtle breaks a Fire-only Play's rule. Shiny and at level 100, its top line is at its tightest. */
@@ -558,8 +561,9 @@ test.describe("Team on a phone", () => {
     await expect(card).toBeVisible(forTheAnswer);
 
     /*
-     * On every phone: "Lv. 100" whole between the two marks, each the bare
-     * 14px icon on the centre of its panel corner, level with the letters.
+     * On every phone: "Lv. 100" whole in the right corner, 7px in, and the
+     * two marks at the left end of its line, each the bare 14px icon, the
+     * first on the centre of the panel's corner, level with the letters.
      */
     for (const width of [390, 360, 320]) {
       await page.setViewportSize({ width, height: 664 });
@@ -570,12 +574,18 @@ test.describe("Team on a phone", () => {
       expect(line.cut, size).toBe(false);
       expect(line.prefixDrawn, size).toBe(true);
       expect(line.underMark, size).toBe(false);
+      expect(Math.abs(line.fromPanelSide - 7), size).toBeLessThan(0.5);
       expect(line.marks, size).toHaveLength(2);
+      expect(line.firstMarkFromCornerCentre, size).toBeLessThan(0.5);
       for (const mark of line.marks) {
         expect(mark.size, size).toBe(14);
-        expect(mark.fromCornerCentre, size).toBeLessThan(0.5);
         expect(Math.abs(mark.offLine), size).toBeLessThan(0.6);
       }
+      /* The warning 7px in, the shiny mark 4px after it. */
+      expect(
+        line.marks.map((mark) => Math.round(mark.fromPanelSide)),
+        size,
+      ).toEqual([7, 25]);
     }
     await expectAccessible(page);
   });

@@ -214,24 +214,28 @@ export const measureSheetTitle = (sheet: Locator) =>
 export type CollectorLevelBox = {
   /* The level ends in "…": it has more letters than room. */
   cut: boolean;
-  /* The marks drawn in the panel's corners, the left one first. */
+  /* From the level's right edge to the panel's. */
+  fromPanelSide: number;
+  /* The marks drawn at the left end of the top line, in order. */
   marks: {
-    /* From the centre of the panel's round corner to the mark's centre. */
-    fromCornerCentre: number;
+    /* From the panel's left edge to the mark's. */
+    fromPanelSide: number;
     /* The mark's middle less the middle of the level's letters. */
     offLine: number;
     size: number;
   }[];
+  /* From the centre of the panel's round corner to the first mark's centre. */
+  firstMarkFromCornerCentre: number | null;
   /* "Lv." is drawn before the number, not only read. */
   prefixDrawn: boolean;
-  /* The level's box runs under a mark drawn beside it. */
+  /* The level's box runs under a mark, or a mark stands past it. */
   underMark: boolean;
 };
 
 /*
- * Measures a team card's level against the marks in its panel's corners:
- * each mark's size and place on its corner, and how level it stands with
- * the level's own letters.
+ * Measures a team card's top line: its level against the panel's right
+ * edge, and each mark at its left end (its size, its place, and how level
+ * it stands with the level's own letters).
  */
 export const measureCollectorLevel = (card: Locator) =>
   card.evaluate((root): CollectorLevelBox => {
@@ -259,34 +263,29 @@ export const measureCollectorLevel = (card: Locator) =>
       baseline -
       (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2;
     const round = (value: number) => Math.round(value * 100) / 100;
-    /* A mark read but not drawn is a 1px box. */
-    const marks = [...root.querySelectorAll("[data-corner] > *")]
-      .map((mark) => mark.getBoundingClientRect())
-      .filter((mark) => mark.width > 1)
-      .sort((first, second) => first.left - second.left);
+    const marks = [
+      ...root.querySelectorAll('[data-slot="collector-marks"] > *'),
+    ].map((mark) => mark.getBoundingClientRect());
+    const first = marks[0];
 
     return {
       cut: level.scrollWidth > level.clientWidth,
-      marks: marks.map((mark) => {
-        const centre = (mark.left + mark.right) / 2;
-        const onLeft = centre < (panelBox.left + panelBox.right) / 2;
-
-        return {
-          fromCornerCentre: round(
+      firstMarkFromCornerCentre: first
+        ? round(
             Math.hypot(
-              centre -
-                (onLeft ? panelBox.left + radius : panelBox.right - radius),
-              (mark.top + mark.bottom) / 2 - (panelBox.top + radius),
+              (first.left + first.right) / 2 - (panelBox.left + radius),
+              (first.top + first.bottom) / 2 - (panelBox.top + radius),
             ),
-          ),
-          offLine: round((mark.top + mark.bottom) / 2 - middle),
-          size: round(mark.width),
-        };
-      }),
+          )
+        : null,
+      fromPanelSide: round(panelBox.right - box.right),
+      marks: marks.map((mark) => ({
+        fromPanelSide: round(mark.left - panelBox.left),
+        offLine: round((mark.top + mark.bottom) / 2 - middle),
+        size: round(mark.width),
+      })),
       prefixDrawn:
         (level.firstElementChild?.getBoundingClientRect().width ?? 0) > 1,
-      underMark: marks.some(
-        (mark) => box.left < mark.right - 0.5 && box.right > mark.left + 0.5,
-      ),
+      underMark: marks.some((mark) => mark.right > box.left - 0.5),
     };
   });

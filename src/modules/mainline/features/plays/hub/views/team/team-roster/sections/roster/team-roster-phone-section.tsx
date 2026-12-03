@@ -24,9 +24,9 @@ import {
 
 /*
  * One grid for every card on a phone's roster: two across on every phone
- * (chosen 2026-12-03), so a card keeps its full form: its whole name, its
- * types in words and its level whole between a warning and the shiny mark.
- * The six at a glance are Overview's job.
+ * (chosen 2026-12-03), so a card has room: its whole name, its level whole
+ * beside a warning and the shiny mark, and from 375px wide its types in
+ * words. The six at a glance are Overview's job.
  */
 const phoneCardGridClassName = "grid grid-cols-2 gap-3";
 

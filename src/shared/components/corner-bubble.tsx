@@ -90,15 +90,16 @@ export const CornerBubble = ({
 );
 
 /*
- * The marks a Pokémon card carries in its corners. A mark inside a
- * collector card's panel is the bare 14px icon, with no disc behind it
- * (`WarningMark`, `ShinyMark`, `PlayStateMark`, chosen 2026-12-03): the card
- * is already in its type's colour, so a mark stays as quiet as the words on
- * its line, and all three are one family. Along the panel's top line: a
- * warning top-left, the shiny mark or a Pokédex entry's Play state
- * top-right. A pool tile's slot number is the 24px disc in the `bubble`
- * white band (`SlotMark`), beside its "!". `npm run design:check` fails a
- * card that draws its own.
+ * The marks a Pokémon card carries. A mark inside a collector card's panel
+ * is the bare 14px icon, with no disc behind it (`WarningMark`,
+ * `ShinyMark`, `PlayStateMark`, chosen 2026-12-03): the card is already in
+ * its type's colour, so a mark stays as quiet as the words on its line, and
+ * all three are one family. A warning and the shiny mark stand at the left
+ * end of the card's top line, so its level or count always holds the right
+ * corner; a Pokédex entry's Play state takes the right corner, where that
+ * card has no words. A pool tile's slot number is the 24px disc in the
+ * `bubble` white band (`SlotMark`), beside its "!". `npm run design:check`
+ * fails a card that draws its own.
  */
 
 /* The number disc of a slot mark. */
@@ -119,14 +120,13 @@ export const SlotMark = ({ children }: { children: ReactNode }) => (
 const bareMarkClassName = "grid size-3.5 shrink-0 place-items-center";
 
 /*
- * A warning on a card's corner (a rule the Pokémon breaks): the amber
- * triangle. The static twin of the raised tip in `ExplanatoryTip`, for a
- * card that is itself a link or a button; its words are read, not seen.
+ * A warning on a card (a rule the Pokémon breaks): the amber triangle. The
+ * static twin of the raised tip in `ExplanatoryTip`, for a card that is
+ * itself a link or a button. Only drawn: the card reads its words.
  */
-export const WarningMark = ({ label }: { label: string }) => (
+export const WarningMark = () => (
   <span className={cn(bareMarkClassName, "text-warn-ink")}>
     <AppIcon icon={appIcons.status.warning} size="sm" />
-    <span className="sr-only">, {label}</span>
   </span>
 );
 
@@ -152,10 +152,9 @@ export const PlayStateMark = ({ state }: { state: "caught" | "seen" }) => (
   </span>
 );
 
-/* A shiny Pokémon's mark, in its type's colour; the word is read, not seen. */
+/* A shiny Pokémon's mark, in its type's colour. Only drawn: the card reads the word. */
 export const ShinyMark = () => (
   <span className={cn(bareMarkClassName, "type-ink")}>
     <AppIcon icon={appIcons.product.shiny} size="sm" />
-    <span className="sr-only">, Shiny</span>
   </span>
 );

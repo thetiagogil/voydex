@@ -25,7 +25,7 @@ describe("CornerBubble", () => {
 describe("corner marks", () => {
   it("draw a mark inside a card's panel as the bare icon, and a slot's number in the white band", () => {
     for (const html of [
-      renderToStaticMarkup(<WarningMark label="Breaks a rule" />),
+      renderToStaticMarkup(<WarningMark />),
       renderToStaticMarkup(<ShinyMark />),
       renderToStaticMarkup(<PlayStateMark state="caught" />),
     ]) {
@@ -40,11 +40,12 @@ describe("corner marks", () => {
     expect(slot).toContain("size-6");
   });
 
-  it("read their words without showing them", () => {
-    expect(
-      renderToStaticMarkup(<WarningMark label="Breaks a rule" />),
-    ).toContain(", Breaks a rule");
-    expect(renderToStaticMarkup(<ShinyMark />)).toContain(", Shiny");
+  it("leave a warning's and the shiny mark's words to the card, name a Play state and hide a slot's number", () => {
+    expect(renderToStaticMarkup(<WarningMark />)).not.toContain("sr-only");
+    expect(renderToStaticMarkup(<ShinyMark />)).not.toContain("sr-only");
+    expect(renderToStaticMarkup(<PlayStateMark state="seen" />)).toContain(
+      'aria-label="Seen"',
+    );
     expect(renderToStaticMarkup(<SlotMark>2</SlotMark>)).toContain(
       'aria-hidden="true"',
     );
