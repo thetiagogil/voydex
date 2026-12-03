@@ -39,7 +39,7 @@ type PokemonCollectorCardProps = {
    * In a Play's Pokédex: caught is the card of yours with the Poké Ball,
    * seen the same shape in white with the eye and nothing behind the art,
    * missing a dashed outline round the silhouette. Its Play state mark takes
-   * the top-right.
+   * the top-right, level with its number and as far in from its side.
    */
   dexState?: "caught" | "missing" | "seen";
   /*
@@ -215,8 +215,8 @@ export const PokemonCollectorCard = ({
     dexState === "seen" || absent === "past" || absent === "unowned";
   /* Either keeps the shape without the colour. */
   const plain = missing || white;
-  /* A mark at the top line's right end: the shiny mark or the Play state. */
-  const rightMark = shiny || dexState === "caught" || dexState === "seen";
+  /* A mark in the panel's top-right corner, past the top line's end. */
+  const rightMark = shiny;
 
   const cardClassName = cn(
     "group/collector focus-ring @container/collector relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-lg p-1.5 text-left transition-colors duration-150",
@@ -224,7 +224,7 @@ export const PokemonCollectorCard = ({
     white
       ? "plain-card p-1.25"
       : missing
-        ? "empty-slot p-[3.5px]"
+        ? "empty-slot p-1"
         : selected
           ? "card-frame-picked"
           : "card-frame",
@@ -303,16 +303,14 @@ export const PokemonCollectorCard = ({
              * art box and one height: the art stands below it.
              */
             <span
+              data-slot="collector-top-line"
               className={cn(
                 "text-ink-tint copy-mark relative z-10 order-1 -mb-6 flex h-6 min-w-0 items-baseline justify-between gap-2 px-2 pt-1.5 tabular-nums",
                 /*
-                 * Room for the marks at the line's ends: the shiny mark or
-                 * a Pokédex entry's Play state on the right, a warning on
-                 * the left. On a narrow card (a 320px phone) the room and
-                 * the gap tighten so a number and a count still fit whole
-                 * beside the mark, and on the narrowest Pokédex card the
-                 * Play state mark is its bare icon, leaving a four-digit
-                 * number its room.
+                 * Room for the marks in the panel's corners: the shiny mark
+                 * on the right, a warning on the left. On a narrow card (a
+                 * 320px phone) the room and the gap tighten so a number and
+                 * a count still fit whole beside the mark.
                  */
                 rightMark && "pr-9",
                 /*
@@ -322,11 +320,27 @@ export const PokemonCollectorCard = ({
                 rightMark &&
                   number &&
                   "@max-[9.5rem]/collector:gap-1 @max-[9.5rem]/collector:pr-7.5",
-                rightMark && !warning && "@max-[9.5rem]/collector:pl-1",
-                /* The narrowest Pokédex card keeps its line tight to the top. */
-                dexState &&
-                  "@max-[6rem]/collector:-mb-5 @max-[6rem]/collector:h-5 @max-[6rem]/collector:pt-0.5 @max-[6rem]/collector:pr-5.5 @max-[6rem]/collector:pl-0",
+                /*
+                 * A narrow card's number starts nearer the side, marked or
+                 * not: a mark never moves the number, so cards side by side
+                 * place it alike.
+                 */
+                number &&
+                  !warning &&
+                  !dexState &&
+                  "@max-[9.5rem]/collector:pl-1",
                 warning && "pl-9 @max-[9.5rem]/collector:pl-7.5",
+                /*
+                 * A Pokédex entry's line is the same in every state and at
+                 * every size. Its Play state mark is the bare 14px icon on
+                 * the centre of the panel's round corner, 7px in from the
+                 * top and the side, and the number is 7px in from its own
+                 * side, centred on the mark, so caught, seen and missing
+                 * place it alike. (The narrowest card's panel has no side
+                 * padding, so the line brings all 7px.)
+                 */
+                dexState &&
+                  "items-center px-1.25 pt-0.5 @max-[6rem]/collector:px-1.75",
               )}
             >
               {number ? <span className="shrink-0">{number}</span> : null}
@@ -415,7 +429,7 @@ export const PokemonCollectorCard = ({
                          * under its number. On the narrowest card the
                          * picture stands clear below the number and mark.
                          */
-                        "mt-3 mb-auto h-[calc(100%-0.75rem)] @max-[6rem]/collector:mt-4 @max-[6rem]/collector:h-[calc(100%-1rem)]"
+                        "mt-4 mb-auto h-[calc(100%-1rem)] @max-[6rem]/collector:mt-4.5 @max-[6rem]/collector:h-[calc(100%-1.125rem)]"
                       : "my-auto h-[90%]",
               )}
               /* A missing Pokémon's art is a silhouette; its stand-in letter stays readable. */
@@ -428,7 +442,8 @@ export const PokemonCollectorCard = ({
            * The marks in the panel's top corners, along the top line: a
            * warning on its left (a card with one has no number there), the
            * shiny mark on its right with the count or level just before it.
-           * Read last, after the types.
+           * Read last, after the types. A Pokédex entry's Play state takes
+           * the right corner the same way, and its number lines up with it.
            */}
           {warning ? (
             <CornerBubble border="sticker" corner="inside-top-left">
@@ -439,7 +454,7 @@ export const PokemonCollectorCard = ({
             <CornerBubble
               border="sticker"
               corner="inside-top-right"
-              className="pointer-events-none @max-[6rem]/collector:top-1"
+              className="pointer-events-none top-1.75 right-1.75"
             >
               <PlayStateMark state={dexState} />
             </CornerBubble>

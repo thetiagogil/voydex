@@ -57,7 +57,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
             menuSurfaceClassName,
             "copy-body flex min-h-12 w-fit max-w-full items-center gap-3 px-4.5 py-3 font-sans has-data-button:pr-1.5 max-md:inset-x-0 max-md:min-[601px]:mx-auto md:right-0 md:ml-auto",
           ),
-          content: "flex min-w-0 flex-col gap-0.5",
+          /* Its words take the room, so a button ends the toast on any width. */
+          content: "flex min-w-0 grow flex-col gap-0.5",
           title: "text-ink",
           description: "copy-meta text-ink-2",
           /* `relative`: Sonner centres a loading mark in its nearest box. */

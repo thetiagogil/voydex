@@ -308,13 +308,20 @@ glass.
   (`SlotMark`) to its left, so a pick never moves the warning. The tile's own
   tip only names a form ("Alolan Raichu"), so no note shows twice. A Pokédex
   entry is a collector-shaped card with no slot, so its Play state mark
-  (`PlayStateMark`, a Poké Ball or an eye) takes its panel's top-right. A collector card's panel keeps its top edge
+  (`PlayStateMark`, a Poké Ball or an eye) takes its panel's top-right as
+  the bare 14px icon, with no disc behind it (chosen 2026-12-03: a caught
+  card is already in its type's colour, so the mark stays as quiet as the
+  number). It shares the centre of the panel's round corner, 7px in from the
+  top and the side, and the number is 7px in from its own side on the mark's
+  line, the same on a caught, a seen and a missing entry and at every size
+  (a mark never moves a number). No picture touches either. A browser test
+  measures all of this. A collector card's panel keeps its top edge
   for the Pokédex number and the count (or a team card's level), and its
   marks sit in the panel's top corners, along that line: a warning top-left
   and the shiny mark top-right, the line's words making room for each
   (chosen 2026-11-24). It says its count in words ("4 Plays"), not in a
   mark, and shows no slot number: only a pool tile says which slot it took.
-  Every mark is a disc in the one `bubble` white band (24px; the Pokédex
+  Every other mark is a disc in the one `bubble` white band (24px; the Pokédex
   number is plain text), inside the card (`inside-top-*`, 12px in from the
   card's outer edge whatever its border, set with `CornerBubble`'s `border`;
   on a collector card 8px in from its borderless panel's edge, with
@@ -493,7 +500,9 @@ additions:
 - **`Toaster`** (`ui/sonner.tsx`): mounted once in the app shell. A toast
   floats, so it is the white panel of everything that floats (a menu's
   surface: white, a thin line, the float shadow), 48px tall, bottom centre
-  on phones and bottom right from 768px. Its icon alone carries the status
+  on phones and bottom right from 768px. Its words take the room it has, so
+  its button always ends it, as far from the end as from the top and the
+  bottom, also on a phone, where a toast spans the width. Its icon alone carries the status
   colour (green saved, wine failed, amber a warning). Its buttons are the
   app's own: the action is the quiet outlined button (most are Undo, never
   the page's main action, so never red) and the way out is bare words
@@ -637,7 +646,7 @@ medallion's or badge stamp's white band, its ring in `--mr` and the soft
 drop), `sticker-type-band` (a picked sticker's band in its type's colour),
 `tile-link-earned` (a row you can open for something you earned, in a soft
 tint of `--t`: Story's recorded milestones), `plain-card` (a reference card you don't own: white,
-a thin `line` and the small edge) and `empty-slot` (the one open slot: 2.5px dashed
+a thin `line` and the small edge) and `empty-slot` (the one open slot: 2px dashed
 `dash`, no fill). Don't hand-roll any of them. `step-back` fades and greys
 the art of what belongs to another game than the one picked (the other
 version's exclusives, a game a Pokémon isn't in) while its words stay
@@ -909,7 +918,9 @@ layout. The look is the same Center look.
   on one line and the caught or seen mark as its bare icon on the number's
   line, so the picture keeps the room) under a one-line range heading
   (`RangeHeading` `sm`) with Mark all behind a small More button, so three
-  rows show on arrival. Story opens with your next objective in the middle
+  rows show on arrival. On the computer Mark all stays beside that button and
+  only Unmark all waits behind it. A mark taken away, and a whole range
+  either way, says so in a toast with Undo. Story opens with your next objective in the middle
   of the screen (its chapter open, also when only side content is left),
   the places with nothing to do there folded (one with a battle, a gift or
   a trade stays). The objective's sheet records it, as the red + does. Its

@@ -393,7 +393,7 @@ describe("PokemonCollectorCard", () => {
   it("lets a Pokédex entry's picture fill its box, a little room kept under the number", () => {
     const html = render({ dexState: "seen", number: "#015" });
 
-    expect(html).toContain("mt-3 mb-auto h-[calc(100%-0.75rem)]");
+    expect(html).toContain("mt-4 mb-auto h-[calc(100%-1rem)]");
     expect(html).not.toContain("mt-6");
   });
 
@@ -454,12 +454,50 @@ describe("PokemonCollectorCard", () => {
     expect(render()).toContain("blur-md");
   });
 
-  it("makes room on the top line for a Pokédex entry's Play state mark", () => {
+  it("draws one top line whatever a Pokédex entry's state, so its mark never moves its number", () => {
     const lineOf = (html: string) =>
-      /class="([^"]*-mb-6[^"]*)"/.exec(html)?.[1] ?? "";
+      /data-slot="collector-top-line" class="([^"]*)"/.exec(html)?.[1] ?? "";
+    const missing = lineOf(render({ dexState: "missing", number: "#015" }));
 
-    expect(lineOf(render({ dexState: "seen", number: "#015" }))).toMatch(
-      /(?:^|\s)pr-9(?:\s|$)/,
+    expect(missing).not.toBe("");
+    expect(lineOf(render({ dexState: "caught", number: "#015" }))).toBe(
+      missing,
     );
+    expect(lineOf(render({ dexState: "seen", number: "#015" }))).toBe(missing);
+  });
+
+  it("starts a narrow card's number at one place, shiny or not", () => {
+    const leftOf = (html: string) =>
+      (/data-slot="collector-top-line" class="([^"]*)"/.exec(html)?.[1] ?? "")
+        .split(/\s+/)
+        .filter((name) => /(?:^|:)p[lx]-/.test(name));
+
+    expect(leftOf(render({ number: "#149", shiny: true }))).toEqual(
+      leftOf(render({ number: "#149" })),
+    );
+    expect(leftOf(render({ number: "#149" }))).toContain(
+      "@max-[9.5rem]/collector:pl-1",
+    );
+  });
+
+  it("draws a Pokédex entry's Play state as the bare icon on the centre of its panel's corner", () => {
+    const html = render({ dexState: "caught", number: "#015" });
+    const corner =
+      /data-corner="inside-top-right" class="([^"]*)"/.exec(html)?.[1] ?? "";
+    const mark = /role="img" aria-label="Caught" class="([^"]*)"/.exec(
+      html,
+    )?.[1];
+
+    /* 7px in: a 14px icon on the centre of the panel's 14px corner. */
+    expect(corner.split(/\s+/)).toEqual(
+      expect.arrayContaining(["top-1.75", "right-1.75"]),
+    );
+    expect(corner).not.toMatch(/(?:^|\s)(?:top|right)-2(?:\s|$)/);
+    /* No disc behind it, and a box no bigger than the icon. */
+    expect(mark).toContain("size-3.5");
+    expect(mark).not.toContain("bubble");
+    expect(mark).not.toContain("bg-");
+    /* The shiny mark keeps its disc, 8px in. */
+    expect(render({ level: 48, shiny: true })).toContain("bubble");
   });
 });

@@ -2,8 +2,13 @@ import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { openFilters } from "../support/filters";
-import { startPlay, uniquePlayName } from "../support/plays";
+import {
+  recordShownObjective,
+  startPlay,
+  uniquePlayName,
+} from "../support/plays";
 import { forTheAnswer, waitForAction } from "../support/actions";
+import { measureCollectorTopLine, measureToastButton } from "../support/boxes";
 import { showEveryPlace, storyDetail } from "../support/story";
 
 test.describe("Progress", () => {
@@ -290,5 +295,186 @@ test.describe("Progress", () => {
     await filters.getByRole("button", { name: "Caught 1" }).click();
     await close();
     await expect(page.getByText("Showing 1 of 151 Pokémon")).toBeVisible();
+  });
+
+  test("brings an unmarked Pokémon back with Undo, caught on the day it was @phone", async ({
+    page,
+  }) => {
+    /* Past its first steps, Overview draws the Pokédex card. */
+    await recordShownObjective(page);
+    await page.goto(`/app/plays/play/progress/pokedex?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    /* Two catches, Pidgey first. Marking says nothing. */
+    for (const name of ["Pidgey", "Rattata"]) {
+      const caught = waitForAction(page);
+
+      await page
+        .getByRole("button", { name: `Mark ${name} as Caught` })
+        .click();
+      await caught;
+    }
+
+    await expect(page.getByRole("button", { name: "Undo" })).toHaveCount(0);
+
+    /*
+     * A second tap takes the mark away and says so, with the way back. Undo
+     * waits for that save itself, so wait for both: the tap and its Undo.
+     */
+    const broughtBack = waitForAction(page, 2);
+
+    await page
+      .getByRole("button", { name: "Clear recorded progress for Pidgey" })
+      .click();
+    await expect(page.getByText("Pidgey unmarked")).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Mark Pidgey as Caught" }),
+    ).toBeVisible();
+
+    /*
+     * Undo ends the toast, as far from its end as from its top and bottom,
+     * also on a phone, where the toast is wider than its words.
+     */
+    await expect
+      .poll(async () => {
+        const undo = await measureToastButton(page);
+
+        return Math.max(
+          Math.abs(undo.fromEnd - undo.fromTop),
+          Math.abs(undo.fromEnd - undo.fromBottom),
+        );
+      })
+      .toBeLessThanOrEqual(0.5);
+    await page.getByRole("button", { name: "Undo" }).click();
+    await broughtBack;
+    await expect(
+      page.getByRole("button", { name: "Clear recorded progress for Pidgey" }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    /* It kept the day it was caught: Rattata is still the latest catch. */
+    await page.goto(`/app/plays/play?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    const latest = page
+      .getByRole("region", { name: "Pokédex" })
+      .getByRole("img");
+
+    await expect(latest).toHaveCount(2, forTheAnswer);
+    await expect(latest.first()).toHaveAccessibleName("Rattata");
+    await expect(latest.last()).toHaveAccessibleName("Pidgey");
+  });
+
+  test("places an entry's number and mark alike, caught, seen or missing @phone", async ({
+    page,
+  }) => {
+    await page.goto(`/app/plays/play/progress/pokedex?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    /* Bulbasaur caught, Ivysaur seen, Venusaur missing. */
+    let saved = waitForAction(page);
+
+    await page
+      .getByRole("button", { name: "Mark Bulbasaur as Caught" })
+      .click();
+    await saved;
+    const sheet = await openFilters(page);
+
+    await sheet.filters
+      .getByRole("button", { name: "Seen", exact: true })
+      .first()
+      .click();
+    await sheet.close();
+    saved = waitForAction(page);
+    await page.getByRole("button", { name: "Mark Ivysaur as Seen" }).click();
+    await saved;
+    await page.mouse.move(0, 0);
+
+    const cardOf = (name: string) =>
+      page
+        .locator("article")
+        .filter({ has: page.getByText(name, { exact: true }) })
+        .first();
+    const [caught, seen, missing] = await Promise.all(
+      ["Bulbasaur", "Ivysaur", "Venusaur"].map((name) =>
+        measureCollectorTopLine(cardOf(name)),
+      ),
+    );
+
+    /* One card, three states: the same size, the number in the same place. */
+    for (const state of [caught!, seen!]) {
+      expect(state.card).toEqual(missing!.card);
+      expect(state.number).toEqual(missing!.number);
+    }
+
+    expect(missing!.mark).toBeNull();
+
+    for (const { mark, number } of [caught!, seen!]) {
+      /* The mark is as far in from its side as the number is from its own. */
+      expect(Math.abs(mark!.fromPanelSide - number.fromPanelSide)).toBeLessThan(
+        0.5,
+      );
+      /* And they share one line: the mark's middle is the digits' middle. */
+      expect(Math.abs(mark!.middle - number.middle)).toBeLessThan(0.5);
+      /* A round mark in a round corner shares the corner's centre. */
+      expect(mark!.fromCornerCentre).toBeLessThan(0.5);
+    }
+  });
+
+  test("marks and unmarks a whole range, each with Undo @phone", async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto(`/app/plays/play/progress/pokedex?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    const range = page.getByRole("region", { name: "001 – 060" });
+    const more = range.getByRole("button", { name: "More for 001 – 060" });
+    const markAll = async () => {
+      /* A phone keeps Mark all behind More, the computer beside it. */
+      if (isMobile) {
+        await more.click();
+        await page.getByRole("menuitem", { name: "Mark all caught" }).click();
+      } else {
+        await range.getByRole("button", { name: /^Mark all caught/ }).click();
+      }
+    };
+
+    let saved = waitForAction(page);
+
+    await page.getByRole("button", { name: "Mark Pidgey as Caught" }).click();
+    await saved;
+    await expect(range).toContainText("1 caught");
+
+    /* Mark all says how many it marked, and Undo leaves the one you had. */
+    saved = waitForAction(page, 2);
+    await markAll();
+    await expect(page.getByText("59 marked caught in 001 – 060")).toBeVisible();
+    await expect(range).toContainText("60 caught");
+    await page.getByRole("button", { name: "Undo" }).click();
+    await saved;
+    await expect(range).toContainText("1 caught");
+    await expect(
+      page.getByRole("button", { name: "Clear recorded progress for Pidgey" }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    /* Unmark all is never beside Mark all: it waits behind More. */
+    await expect(
+      range.getByRole("button", { name: /^Unmark all/ }),
+    ).toHaveCount(0);
+    saved = waitForAction(page, 2);
+    await more.click();
+    await page.getByRole("menuitem", { name: "Unmark all" }).click();
+    await expect(page.getByText("1 unmarked in 001 – 060")).toBeVisible();
+    await expect(range).toContainText("0 caught");
+    await page.getByRole("button", { name: "Undo" }).click();
+    await saved;
+    await expect(range).toContainText("1 caught");
+
+    await page.reload();
+    await expect(
+      page.getByRole("button", { name: "Clear recorded progress for Pidgey" }),
+    ).toHaveAttribute("aria-pressed", "true");
   });
 });

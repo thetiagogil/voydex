@@ -44,11 +44,11 @@ export const PokemonEmptySlot = ({
 }) => {
   const sizeClassName = collectorCardSizeClassNames[size];
   /*
-   * The dashed line and the padding add up to the card's frame, so both
-   * step up to their full form at the same width.
+   * The dashed line (2px) and the padding add up to the card's frame, so
+   * both step up to their full form at the same width.
    */
   const slotClassName = cn(
-    "empty-slot text-ink-3 copy-note @container/collector relative block h-full w-full min-w-0 rounded-lg p-[3.5px]",
+    "empty-slot text-ink-3 copy-note @container/collector relative block h-full w-full min-w-0 rounded-lg p-1",
     target && dropTargetRingClassName,
     className,
   );
