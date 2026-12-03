@@ -909,7 +909,9 @@ layout. The look is the same Center look.
   on one line and the caught or seen mark as its bare icon on the number's
   line, so the picture keeps the room) under a one-line range heading
   (`RangeHeading` `sm`) with Mark all behind a small More button, so three
-  rows show on arrival. Story opens with your next objective in the middle
+  rows show on arrival. On the computer Mark all stays beside that button and
+  only Unmark all waits behind it. A mark taken away, and a whole range
+  either way, says so in a toast with Undo. Story opens with your next objective in the middle
   of the screen (its chapter open, also when only side content is left),
   the places with nothing to do there folded (one with a battle, a gift or
   a trade stays). The objective's sheet records it, as the red + does. Its

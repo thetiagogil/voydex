@@ -10,6 +10,7 @@ import {
   groupPokedexEntriesByNumberRange,
   getBrowseOnlyPokedexScopes,
   getNextPokedexStateForMode,
+  getPokedexMarkChangeMessage,
   getPokedexEntriesForBrowseScope,
   getPokedexScopeCounts,
   getPokedexScopeProgress,
@@ -331,6 +332,93 @@ describe("Pokédex progress action model", () => {
       percentage: 33,
       totalCount: 3,
     });
+  });
+});
+
+describe("getPokedexMarkChangeMessage", () => {
+  it("says nothing when a tap marks a Pokémon", () => {
+    expect(
+      getPokedexMarkChangeMessage({
+        name: "Caterpie",
+        nextState: "caught",
+        previousStates: ["missing"],
+      }),
+    ).toBeNull();
+    expect(
+      getPokedexMarkChangeMessage({
+        name: "Caterpie",
+        nextState: "caught",
+        previousStates: ["seen"],
+      }),
+    ).toBeNull();
+    expect(
+      getPokedexMarkChangeMessage({
+        name: "Caterpie",
+        nextState: "seen",
+        previousStates: ["missing"],
+      }),
+    ).toBeNull();
+  });
+
+  it("says so when a tap takes a mark away", () => {
+    expect(
+      getPokedexMarkChangeMessage({
+        name: "Caterpie",
+        nextState: "missing",
+        previousStates: ["caught"],
+      }),
+    ).toBe("Caterpie unmarked");
+    expect(
+      getPokedexMarkChangeMessage({
+        name: "Caterpie",
+        nextState: "missing",
+        previousStates: ["seen"],
+      }),
+    ).toBe("Caterpie unmarked");
+  });
+
+  it("says so when marking Seen takes the catch away", () => {
+    expect(
+      getPokedexMarkChangeMessage({
+        name: "Caterpie",
+        nextState: "seen",
+        previousStates: ["caught"],
+      }),
+    ).toBe("Caterpie set back to seen");
+  });
+
+  it("always says what a whole range did, by how many changed, the range on one line", () => {
+    expect(
+      getPokedexMarkChangeMessage({
+        nextState: "missing",
+        previousStates: ["caught", "seen"],
+        rangeLabel: "001 – 060",
+      }),
+    ).toBe("2 unmarked in 001\u00a0–\u00a0060");
+    expect(
+      getPokedexMarkChangeMessage({
+        nextState: "caught",
+        previousStates: ["missing", "seen", "missing"],
+        rangeLabel: "001 – 060",
+      }),
+    ).toBe("3 marked caught in 001\u00a0–\u00a0060");
+    expect(
+      getPokedexMarkChangeMessage({
+        nextState: "seen",
+        previousStates: ["missing"],
+        rangeLabel: "061 – 120",
+      }),
+    ).toBe("1 marked seen in 061\u00a0–\u00a0120");
+  });
+
+  it("says nothing when nothing changed", () => {
+    expect(
+      getPokedexMarkChangeMessage({
+        nextState: "missing",
+        previousStates: [],
+        rangeLabel: "001 – 060",
+      }),
+    ).toBeNull();
   });
 });
 
