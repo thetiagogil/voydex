@@ -165,15 +165,18 @@ export const StoryDetail = ({
     </section>
   ) : null;
   const back = reportInPlace ? (
-    <Button
-      type="button"
-      variant="secondary"
-      className="justify-self-start"
-      onClick={showTarget}
-    >
-      <AppIcon icon={appIcons.actions.back} inline="start" />
-      Back to {name}
-    </Button>
+    /* Clear of the corner close, a long name cut short. */
+    <div className="flex min-w-0 pr-14">
+      <Button
+        type="button"
+        variant="secondary"
+        className="max-w-full min-w-0"
+        onClick={showTarget}
+      >
+        <AppIcon icon={appIcons.actions.back} inline="start" />
+        <span className="truncate">Back to {name}</span>
+      </Button>
+    </div>
   ) : null;
   const marker = milestone ? (
     <MilestoneMarker
@@ -279,6 +282,8 @@ export const StoryDetail = ({
       /* The report carries the visible title; the sheet is named all the same. */
       titleHidden={Boolean(reportInPlace)}
       bodyClassName="grid content-start gap-6"
+      /* A mark and a name, or the way back: short, so it stays beside the close. */
+      headPinned
       /* Back to the stop that opened it, when it is still on the page. */
       finalFocus={
         returnsFocus

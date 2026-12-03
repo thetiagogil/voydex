@@ -23,6 +23,7 @@ export const CollectibleToken = ({
   entry,
   isFound,
   isPending,
+  label = String(entry.sortOrder),
   onToggle,
   place,
 }: {
@@ -31,6 +32,8 @@ export const CollectibleToken = ({
   entry: MainlinePlayCollectibleEntry;
   isFound: boolean;
   isPending: boolean;
+  /* What tells it apart on its face: its number, or a letter (an Unown's). */
+  label?: string;
   onToggle: () => void;
   /* Where it hides, when the area holds several places. */
   place: string | null;
@@ -72,13 +75,11 @@ export const CollectibleToken = ({
                 aria-hidden
               />
               <span className="text-ink-tint copy-mark tabular-nums">
-                {entry.sortOrder}
+                {label}
               </span>
             </span>
           ) : (
-            <span className="text-ink-3 copy-label tabular-nums">
-              {entry.sortOrder}
-            </span>
+            <span className="text-ink-3 copy-label tabular-nums">{label}</span>
           )}
         </button>
       }

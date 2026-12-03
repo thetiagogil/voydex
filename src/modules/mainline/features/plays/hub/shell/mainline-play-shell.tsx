@@ -11,7 +11,10 @@ import {
   PlayPhoneHeadProvider,
 } from "@/modules/mainline/features/plays/hub/shell/phone/play-phone-head";
 import { PlayTabBar } from "@/modules/mainline/features/plays/hub/shell/phone/play-tab-bar";
-import { PlayViewSwitch } from "@/modules/mainline/features/plays/hub/shell/phone/play-view-switch";
+import {
+  PlayViewSwitch,
+  PlayViewToolProvider,
+} from "@/modules/mainline/features/plays/hub/shell/phone/play-view-switch";
 import { getPlayTitle } from "@/modules/mainline/features/plays/hub/shell/top-section/play-title";
 import type {
   MainlinePlayShellData,
@@ -55,7 +58,8 @@ export const MainlinePlayShell = ({
   return (
     <PlayPhoneHeadProvider>
       <PlayRecordingProvider playId={playId}>
-        <div className="flex w-full min-w-0 flex-col gap-4 sm:gap-8">
+        {/* Phones keep one 16px step between the bar, the views' band and the page. */}
+        <div className="flex w-full min-w-0 flex-col gap-4 md:gap-8">
           <PlayOpenedMarker playId={playId} />
           <PlayPhoneBar
             coverImageUrl={data.coverImageUrl}
@@ -89,20 +93,22 @@ export const MainlinePlayShell = ({
             </MainlinePlayDockedBar>
           </PlayPhoneHead>
 
-          <div className="flex min-w-0 flex-col gap-6">
-            <PlayViewSwitch
-              collectiblesAvailable={collectiblesTracked}
-              playId={playId}
-              storyTracked={data.tracking.story}
-            />
-            {data.play.archived_at ? (
-              <MainlinePlayArchivedBanner
+          <PlayViewToolProvider>
+            <div className="flex min-w-0 flex-col gap-4 md:gap-6">
+              <PlayViewSwitch
+                collectiblesAvailable={collectiblesTracked}
                 playId={playId}
-                playName={data.play.play_name ?? "Untitled Play"}
+                storyTracked={data.tracking.story}
               />
-            ) : null}
-            {children}
-          </div>
+              {data.play.archived_at ? (
+                <MainlinePlayArchivedBanner
+                  playId={playId}
+                  playName={data.play.play_name ?? "Untitled Play"}
+                />
+              ) : null}
+              {children}
+            </div>
+          </PlayViewToolProvider>
           <PlayTabBar
             playId={playId}
             pokedexMode={data.tracking.pokedexMode}

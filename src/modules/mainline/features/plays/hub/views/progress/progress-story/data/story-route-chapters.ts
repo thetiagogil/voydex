@@ -1,5 +1,5 @@
 import type { StoryScope } from "../types";
-import type { StoryRouteEntry } from "./story-route-model";
+import type { StoryRouteBlock, StoryRouteEntry } from "./story-route-model";
 
 type StoryRouteSignEntry = Extract<StoryRouteEntry, { kind: "sign" }>;
 
@@ -54,4 +54,36 @@ export const splitStoryRouteChapters = (
   }
 
   return chapters;
+};
+
+/*
+ * The chapter card a milestone's stop is drawn in, by its key: a side
+ * content stop sits in the chapter the route passes it in. Null when no
+ * card shows it.
+ */
+export const findStopChapterKey = (
+  blocks: StoryRouteBlock[],
+  milestoneId: number | null,
+): string | null => {
+  if (milestoneId === null) {
+    return null;
+  }
+
+  const routes = blocks.flatMap((block) =>
+    block.kind === "route" ? [block.entries] : block.routes,
+  );
+
+  for (const entries of routes) {
+    const chapter = splitStoryRouteChapters(entries).find((candidate) =>
+      candidate.entries.some(
+        (entry) => entry.kind === "stop" && entry.milestone.id === milestoneId,
+      ),
+    );
+
+    if (chapter) {
+      return chapter.key;
+    }
+  }
+
+  return null;
 };

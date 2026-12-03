@@ -10,6 +10,11 @@ type RangeHeadingProps = {
   count?: ReactNode;
   /* `3` under a page or tab heading at level 2. */
   headingLevel?: 2 | 3;
+  /*
+   * `sm` is one tight line for a phone's long list (the Pokédex's ranges):
+   * the title in Nunito 15 beside its count, so more of the list shows.
+   */
+  size?: "md" | "sm";
   title: ReactNode;
   /*
    * Lets script move focus to the heading (`tabIndex={-1}`), such as after a
@@ -29,6 +34,7 @@ export const RangeHeading = ({
   className,
   count,
   headingLevel = 2,
+  size = "md",
   title,
   titleFocusable = false,
   titleId,
@@ -39,14 +45,18 @@ export const RangeHeading = ({
     <div
       data-slot="range-heading"
       className={cn(
-        "flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1.5",
+        "flex min-w-0 flex-wrap items-baseline gap-y-1.5",
+        size === "sm" ? "gap-x-2" : "gap-x-4",
         className,
       )}
     >
       <Heading
         id={titleId}
         tabIndex={titleFocusable ? -1 : undefined}
-        className="title-card text-ink rounded-xs"
+        className={cn(
+          "text-ink rounded-xs",
+          size === "sm" ? "copy-strong" : "title-card",
+        )}
       >
         {title}
       </Heading>
@@ -54,7 +64,9 @@ export const RangeHeading = ({
         <span className="copy-note text-ink-2 tabular-nums">{count}</span>
       ) : null}
       {actions ? (
-        <div className="ml-auto flex items-center gap-1">{actions}</div>
+        <div className="ml-auto flex items-center gap-1 self-center">
+          {actions}
+        </div>
       ) : null}
     </div>
   );

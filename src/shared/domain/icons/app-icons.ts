@@ -39,6 +39,7 @@ import {
   Eraser,
   EllipsisVertical,
   Eye,
+  EyeOff,
   Flag,
   Gamepad2,
   Gauge,
@@ -123,6 +124,8 @@ export const appIcons = {
     edit: Pencil,
     expand: ChevronDown,
     filter: SlidersHorizontal,
+    /* Take what's done off a list, such as collected ones; `product.seen` shows them again. */
+    hide: EyeOff,
     home: Home,
     learnMore: Sparkles,
     login: LogIn,

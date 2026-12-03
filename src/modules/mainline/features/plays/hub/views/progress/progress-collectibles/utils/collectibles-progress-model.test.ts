@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type {
   MainlinePlayCollectibleDetailRow,
+  MainlinePlayCollectibleEntry,
   MainlinePlayCollectibleGroupRow,
 } from "../types";
 import {
@@ -10,6 +11,7 @@ import {
   getCollectibleAreaLevel,
   getCollectibleAreaSummaries,
   getCollectibleGroupCounts,
+  getCollectibleTileLabels,
   groupCollectibleEntriesByArea,
 } from "./collectibles-progress-model";
 
@@ -233,5 +235,88 @@ describe("collectibles progress model", () => {
       "Soothing Wetlands",
       "Isle of Armor",
     ]);
+  });
+});
+
+describe("getCollectibleTileLabels", () => {
+  const entry = (
+    id: number,
+    name: string,
+    overrides: Partial<MainlinePlayCollectibleEntry> = {},
+  ): MainlinePlayCollectibleEntry => ({
+    description: null,
+    id,
+    isCollected: false,
+    locationLabel: "Isle of Armor",
+    name,
+    sortOrder: id,
+    subLocationLabel: "Fields of Honor",
+    ...overrides,
+  });
+
+  it("labels a numbered set by its numbers, without the words it shares", () => {
+    const diglett = [1, 2, 10, 114].map((number) =>
+      entry(number, `Alolan Diglett #${number}`),
+    );
+
+    expect([
+      ...getCollectibleTileLabels({
+        areaLevel: "place",
+        entries: diglett.slice(2),
+        groupEntries: diglett,
+      })!.values(),
+    ]).toEqual(["10", "114"]);
+  });
+
+  it("labels a lettered set by its letters", () => {
+    const unown = ["A", "B", "!"].map((letter, index) =>
+      entry(index + 1, `Unown ${letter}`),
+    );
+
+    expect([
+      ...getCollectibleTileLabels({
+        areaLevel: "place",
+        entries: unown,
+        groupEntries: unown,
+      })!.values(),
+    ]).toEqual(["A", "B", "!"]);
+  });
+
+  it("gives none where a collectible has something to read", () => {
+    const stakes = [
+      entry(1, "Purple Stake 1"),
+      entry(2, "Purple Stake 2", { description: "Beside the cliff." }),
+    ];
+
+    expect(
+      getCollectibleTileLabels({
+        areaLevel: "place",
+        entries: stakes,
+        groupEntries: stakes,
+      }),
+    ).toBeNull();
+    /* Its own place under a wider area is something to read too. */
+    expect(
+      getCollectibleTileLabels({
+        areaLevel: "location",
+        entries: stakes.slice(0, 1),
+        groupEntries: stakes,
+      }),
+    ).toBeNull();
+  });
+
+  it("gives none where the names share no words or run long", () => {
+    const named = [entry(1, "Sun Stone shrine"), entry(2, "Moon altar")];
+    const long = [entry(1, "Wisp of Jubilife"), entry(2, "Wisp of Coronet")];
+
+    for (const entries of [named, long]) {
+      expect(
+        getCollectibleTileLabels({
+          areaLevel: "place",
+          entries,
+          groupEntries: entries,
+        }),
+      ).toBeNull();
+    }
   });
 });

@@ -5,8 +5,14 @@ export const openSearchBar = async (page: Page) => {
   const opener = page.getByRole("button", { name: "Show search and filters" });
   const closer = page.getByRole("button", { name: "Hide search and filters" });
 
+  /* A phone's Pokédex pins its search with Filters beside it: nothing to open. */
+  const pinned = page
+    .getByRole("search")
+    .getByRole("button", { name: /^Filters/ })
+    .filter({ visible: true });
+
   /* Wait for the head's button either way, so a slow page isn't read as open. */
-  await opener.or(closer).first().waitFor();
+  await opener.or(closer).or(pinned).first().waitFor();
 
   if (await opener.isVisible()) {
     await opener.click();

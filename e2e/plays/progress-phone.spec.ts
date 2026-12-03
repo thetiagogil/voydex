@@ -1,0 +1,221 @@
+import { expect, test } from "../support/test";
+
+import { expectAccessible } from "../support/accessibility";
+import { forTheAnswer, waitForAction } from "../support/actions";
+import { openFilters } from "../support/filters";
+import { startPlay, uniquePlayName } from "../support/plays";
+import { showEveryPlace } from "../support/story";
+import { findSmallTaps } from "../support/taps";
+
+/*
+ * Progress on a phone (#378): the Pokédex's search pinned on top with
+ * everything else behind Filters, Story on the next objective with its
+ * empty places folded away and nothing over the route, and Collectibles one
+ * area at a time. The computer keeps its own layout, so these run in the phone
+ * project only.
+ */
+
+test.describe("Progress on a phone", () => {
+  test.beforeEach(({ isMobile }) => {
+    test.skip(!isMobile, "The computer keeps its layout (progress.spec.ts).");
+  });
+
+  test("finds a Pokémon by name and marks it in one tap, with the rest behind Filters @phone", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Phone Pokédex run"),
+      partner: "Bulbasaur",
+    });
+
+    await page.goto(`/app/plays/play/progress/pokedex?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    const search = page.getByRole("search").getByRole("searchbox");
+
+    /* Only the search and Filters are pinned: no chips, no dock. */
+    await expect(page.getByRole("search").getByRole("button")).toHaveCount(1);
+    await expect(
+      page.getByRole("region", { name: "What a tap marks" }),
+    ).toHaveCount(0);
+    expect(await findSmallTaps(page)).toEqual([]);
+    await expectAccessible(page);
+
+    /* Four across, one layout. */
+    const columns = await page
+      .getByRole("button", { name: /^Mark .+ as Caught$/ })
+      .evaluateAll(
+        (cards) =>
+          new Set(
+            cards.slice(0, 8).map((card) => card.getBoundingClientRect().x),
+          ).size,
+      );
+    expect(columns).toBe(4);
+
+    /* Typed, then one tap marks it. */
+    await search.fill("pidg");
+    const caught = waitForAction(page);
+    await page.getByRole("button", { name: "Mark Pidgey as Caught" }).click();
+    await caught;
+    await expect(
+      page.getByRole("button", { name: "Clear recorded progress for Pidgey" }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    /* What a tap marks waits in Filters, and marking Seen says so until a tap ends it. */
+    let sheet = await openFilters(page);
+    await sheet.filters
+      .getByRole("button", { name: "Seen", exact: true })
+      .click();
+    await sheet.close();
+    const marksSeen = page.getByRole("button", { name: "A tap marks Seen" });
+
+    await expect(marksSeen).toBeVisible();
+    const seen = waitForAction(page);
+    await page.getByRole("button", { name: "Mark Pidgeotto as Seen" }).click();
+    await seen;
+    await expect(
+      page.getByRole("button", { name: "Remove Seen from Pidgeotto" }),
+    ).toBeVisible();
+    await marksSeen.click();
+    await expect(marksSeen).toHaveCount(0);
+
+    /* Filters holds what to show, with the counts; the search stays pinned as the list scrolls. */
+    await search.fill("");
+    sheet = await openFilters(page);
+    await sheet.filters.getByRole("button", { name: "Caught 1" }).click();
+    await sheet.close();
+    await expect(page.getByText("Showing 1 of 151 Pokémon")).toBeVisible();
+    await page.getByRole("button", { name: "Reset" }).click();
+    await page.mouse.wheel(0, 2500);
+    await expect(search).toBeInViewport();
+  });
+
+  test("opens Story on the next objective with empty places folded and nothing over the route @phone", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Phone Story run"),
+      partner: "Charmander",
+    });
+
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    /* Nothing over the route: no strip, no button on a row. The next objective is on screen. */
+    const next = page.getByRole("button", { name: /Next objective$/ });
+
+    await expect(page.getByRole("button", { name: /^Record / })).toHaveCount(0);
+    await expect(next).toBeInViewport();
+
+    /* Places with nothing to do there fold away; one with a battle stays. */
+    await expect(page.getByRole("button", { name: /^Route 1\b/ })).toHaveCount(
+      0,
+    );
+    await expect(
+      page.getByRole("button", { name: /^Route 22\b/ }).first(),
+    ).toBeVisible();
+    expect(await findSmallTaps(page)).toEqual([]);
+    await expectAccessible(page);
+    await showEveryPlace(page);
+    await expect(
+      page.getByRole("button", { name: /^Route 1\b/ }).first(),
+    ).toBeVisible();
+
+    /* The objective's sheet records it, and the route moves on. */
+    await next.click();
+    const sheet = page.getByRole("dialog");
+    const record = sheet.getByRole("button", { name: /^Record / });
+    const firstName = (await record.textContent())!.replace(/^Record /, "");
+    const recorded = waitForAction(page);
+
+    await record.click();
+    await recorded;
+    await expect(page.getByText(`${firstName} recorded`)).toBeVisible();
+  });
+
+  test("shows collectibles one area at a time, with big tiles to tick and its actions behind More @phone", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Gold, 1999",
+      name: uniquePlayName("Phone Unown run"),
+      partner: "Cyndaquil",
+    });
+
+    await page.goto(`/app/plays/play/progress/collectibles?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    const areas = page.getByRole("list", { name: "Areas" });
+
+    await expect(areas.getByRole("button")).toHaveCount(4, forTheAnswer);
+    expect(await findSmallTaps(page)).toEqual([]);
+    await expectAccessible(page);
+
+    /* An area opens on its own list; the rest stay behind Areas. */
+    await areas
+      .getByRole("button", { name: /^After the west chamber/ })
+      .click();
+    const ticks = page.getByRole("button", { name: /^Unown .+ found$/ });
+    const count = await ticks.count();
+
+    expect(count).toBeGreaterThan(0);
+    expect(count).toBeLessThan(26);
+    expect(await findSmallTaps(page)).toEqual([]);
+
+    /* A tick marks it found with no toast over the list. */
+    const found = waitForAction(page);
+    await ticks.first().click();
+    await found;
+    await expect(ticks.first()).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: "Undo" })).toHaveCount(0);
+
+    /* Hide collected waits behind the area's one More button, never on the page. */
+    await expect(
+      page.getByRole("button", { name: "Hide collected" }),
+    ).toHaveCount(0);
+    await page.getByRole("button", { name: /^More for / }).click();
+    await page.getByRole("menuitem", { name: "Hide collected" }).click();
+    await expect(ticks).toHaveCount(count - 1);
+    await expect(page.getByText(/collected hidden$/)).toBeVisible();
+
+    await page.getByRole("button", { name: "Areas" }).click();
+    await expect(areas).toBeVisible();
+  });
+
+  test("shows a small set of collectibles on one page, every area at once @phone", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Scarlet, 2022",
+      name: uniquePlayName("Phone stakes run"),
+      partner: "Fuecoco",
+    });
+
+    await page.goto(`/app/plays/play/progress/collectibles?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    /* Eight stakes in four areas: no area to open first, nothing to hide. */
+    await expect(page.getByRole("heading", { level: 3 })).toHaveCount(
+      4,
+      forTheAnswer,
+    );
+    await expect(page.getByRole("list", { name: "Areas" })).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Hide collected" }),
+    ).toHaveCount(0);
+    const ticks = page.getByRole("button", { name: / found$/, pressed: false });
+
+    await expect(ticks).toHaveCount(8);
+    expect(await findSmallTaps(page)).toEqual([]);
+    await expectAccessible(page);
+
+    const found = waitForAction(page);
+    await ticks.first().click();
+    await found;
+    await expect(ticks).toHaveCount(7);
+    await expect(page.getByRole("button", { name: / found$/ })).toHaveCount(8);
+  });
+});
