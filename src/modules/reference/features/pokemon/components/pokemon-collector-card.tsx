@@ -116,6 +116,21 @@ const fullCardClassNames = {
   art: "aspect-square max-h-44",
 };
 
+/*
+ * A narrow card of yours (three across on a phone narrower than about
+ * 390px, a card under about 110px): its band thins a step and its name
+ * steps down to 13px, so a name such as "Fletchinder" stays whole. On the
+ * narrowest (a 320px phone) the band thins again and the name tightens.
+ * Shared with the open slot beside it, whose padding stands for the band
+ * and the panel's edge together, so both keep one height. A Pokédex entry
+ * has its own narrow form.
+ */
+export const collectorCardNarrowClassNames = {
+  band: "@max-[6.25rem]/collector:p-1 @max-[5.5rem]/collector:p-0.5",
+  name: "@max-[6.25rem]/collector:text-13 @max-[5.5rem]/collector:tracking-tight",
+  slot: "@max-[6.25rem]/collector:p-1.5 @max-[5.5rem]/collector:p-1",
+};
+
 export const collectorCardSizeClassNames: Record<
   PokemonCollectorCardSize,
   { art: string; name: string; typesLine: string }
@@ -217,6 +232,14 @@ export const PokemonCollectorCard = ({
   const plain = missing || white;
   /* A mark in the panel's top-right corner, past the top line's end. */
   const rightMark = shiny;
+  /*
+   * A shiny Pokémon that breaks a rule has a mark in both corners. Below
+   * the card's full form the line between them holds the level's number
+   * alone, centred. A narrow card (under about 110px) has no room for even
+   * that, so its shiny mark is read but not drawn: the picture is already
+   * in its shiny colours, and the warning and the level say more.
+   */
+  const bothMarks = rightMark && Boolean(warning);
 
   const cardClassName = cn(
     "group/collector focus-ring @container/collector relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-lg p-1.5 text-left transition-colors duration-150",
@@ -251,7 +274,9 @@ export const PokemonCollectorCard = ({
           "flex min-w-0 flex-1 flex-col rounded-[1.125rem] p-1.5",
           !plain && "card-face",
           /* The narrowest Pokédex card gives its name the band's room. */
-          dexState && "@max-[6rem]/collector:p-0.5",
+          dexState
+            ? "@max-[6rem]/collector:p-0.5"
+            : collectorCardNarrowClassNames.band,
         )}
       >
         <span
@@ -275,6 +300,7 @@ export const PokemonCollectorCard = ({
             )}
           >
             <span
+              data-slot="collector-name"
               className={cn(
                 "descender-room leading-tight",
                 /*
@@ -288,8 +314,9 @@ export const PokemonCollectorCard = ({
                   ? "line-clamp-2 text-center text-balance wrap-break-word"
                   : "truncate",
                 sizeClassName.name,
-                dexState &&
-                  "@max-[6rem]/collector:copy-mark @max-[6rem]/collector:line-clamp-1 @max-[6rem]/collector:tracking-tight",
+                dexState
+                  ? "@max-[6rem]/collector:copy-mark @max-[6rem]/collector:line-clamp-1 @max-[6rem]/collector:tracking-tight"
+                  : collectorCardNarrowClassNames.name,
                 missing && "text-ink-3",
               )}
             >
@@ -330,6 +357,8 @@ export const PokemonCollectorCard = ({
                   !dexState &&
                   "@max-[9.5rem]/collector:pl-1",
                 warning && "pl-9 @max-[9.5rem]/collector:pl-7.5",
+                bothMarks &&
+                  "@max-[9.5rem]/collector:pr-7.5 @max-[6.25rem]/collector:pr-2",
                 /*
                  * A Pokédex entry's line is the same in every state and at
                  * every size. Its Play state mark is the bare 14px icon on
@@ -345,18 +374,27 @@ export const PokemonCollectorCard = ({
             >
               {number ? <span className="shrink-0">{number}</span> : null}
               {topRight ? (
-                <span className="ml-auto truncate">
+                <span
+                  className={cn(
+                    "ml-auto truncate",
+                    bothMarks &&
+                      "@max-[9.5rem]/collector:mr-auto @max-[6.25rem]/collector:mr-0",
+                  )}
+                >
                   {count || (
                     <>
                       {/*
                        * On the narrowest card with a mark beside it (three
-                       * across on a 320px phone) the level shows its number
-                       * alone; "Lv." is still read.
+                       * across on a 320px phone), and between two marks,
+                       * the level shows its number alone; "Lv." is still
+                       * read.
                        */}
                       <span
                         className={cn(
-                          (rightMark || warning) &&
-                            "@max-[6rem]/collector:sr-only",
+                          bothMarks
+                            ? "@max-[9.5rem]/collector:sr-only"
+                            : (rightMark || warning) &&
+                                "@max-[6rem]/collector:sr-only",
                         )}
                       >
                         Lv.{" "}
@@ -460,7 +498,11 @@ export const PokemonCollectorCard = ({
             </CornerBubble>
           ) : null}
           {shiny ? (
-            <CornerBubble border="sticker" corner="inside-top-right">
+            <CornerBubble
+              border="sticker"
+              corner="inside-top-right"
+              className={cn(bothMarks && "@max-[6.25rem]/collector:sr-only")}
+            >
               <ShinyMark />
             </CornerBubble>
           ) : null}

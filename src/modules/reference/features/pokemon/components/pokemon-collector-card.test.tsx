@@ -4,7 +4,10 @@ import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { PokemonCollectorCard } from "./pokemon-collector-card";
+import {
+  collectorCardNarrowClassNames,
+  PokemonCollectorCard,
+} from "./pokemon-collector-card";
 
 const render = (
   props: Partial<Parameters<typeof PokemonCollectorCard>[0]> = {},
@@ -99,6 +102,58 @@ describe("PokemonCollectorCard", () => {
     expect(render({ level: 85, size: "sm" })).not.toContain(
       "@max-[6rem]/collector:sr-only",
     );
+  });
+
+  it("thins its band and steps its name down where it is narrow, so three stand across a small phone", () => {
+    const html = render({ level: 33, size: "lg" });
+    const classesWith = (needle: string) =>
+      (html.match(/class="([^"]*)"/g) ?? []).find((classes) =>
+        classes.includes(needle),
+      ) ?? "";
+
+    /* The band: 6px, 4px under about 110px wide, 2px on the narrowest. */
+    expect(classesWith("card-face")).toContain(
+      "p-1.5 card-face @max-[6.25rem]/collector:p-1 @max-[5.5rem]/collector:p-0.5",
+    );
+    /* The name: 15px, then 13px, tightened on the narrowest. */
+    expect(classesWith("descender-room")).toContain(
+      "copy-strong @min-[9.5rem]/collector:font-display @min-[9.5rem]/collector:text-17 @min-[9.5rem]/collector:font-semibold @max-[6.25rem]/collector:text-13 @max-[5.5rem]/collector:tracking-tight",
+    );
+    /* A Pokédex entry keeps its own narrow form. */
+    const entry = render({ dexState: "caught", number: "#149" });
+
+    expect(entry).not.toContain(collectorCardNarrowClassNames.band);
+    expect(entry).not.toContain(collectorCardNarrowClassNames.name);
+  });
+
+  it("fits the level between a warning and the shiny mark, and on a narrow card reads the shiny mark without drawing it", () => {
+    const both = render({ level: 100, shiny: true, warning: "Breaks a rule" });
+    const lineOf = (html: string) =>
+      /class="([^"]*-mb-6[^"]*)"/.exec(html)?.[1] ?? "";
+
+    /* Below its full form: the number alone, centred between the marks. */
+    expect(lineOf(both)).toContain(
+      "@max-[9.5rem]/collector:pr-7.5 @max-[6.25rem]/collector:pr-2",
+    );
+    expect(both).toContain(
+      "ml-auto truncate @max-[9.5rem]/collector:mr-auto @max-[6.25rem]/collector:mr-0",
+    );
+    expect(both).toMatch(
+      /<span class="@max-\[9\.5rem\]\/collector:sr-only">Lv\. <\/span>100/,
+    );
+    /* Narrow: the shiny mark is still read, as the warning and level take the line. */
+    expect(both).toMatch(
+      /data-corner="inside-top-right" class="[^"]*@max-\[6\.25rem\]\/collector:sr-only[^"]*"/,
+    );
+    expect(readOf(both)).toContain(", Shiny");
+    /* One mark alone keeps its place at every width. */
+    for (const html of [
+      render({ level: 100, shiny: true }),
+      render({ level: 100, warning: "Breaks a rule" }),
+    ]) {
+      expect(html).not.toContain("@max-[6.25rem]/collector:sr-only");
+      expect(html).not.toContain("@max-[9.5rem]/collector:mr-auto");
+    }
   });
 
   it("falls back to the level for an empty count", () => {

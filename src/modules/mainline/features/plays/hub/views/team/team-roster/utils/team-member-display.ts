@@ -35,14 +35,3 @@ export const getTeamMemberPlaceLabel = (
   member.roster_state_slug === "active"
     ? `On the team · Slot ${member.slot ?? "?"}`
     : `In reserve · R${member.slot ? member.slot - playTeamSize : "?"}`;
-
-/* Its species, and its form where that isn't the usual one. */
-export const getTeamMemberSpeciesLine = (
-  member: Pick<
-    MainlinePlayTeamMember,
-    "form_name" | "is_default_form" | "species_name"
-  >,
-): string =>
-  [member.species_name, member.is_default_form ? null : member.form_name]
-    .filter(Boolean)
-    .join(" · ");

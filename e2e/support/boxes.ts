@@ -123,3 +123,120 @@ export const measureToastButton = (page: Page) =>
         fromTop: round(buttonBox.top - toastBox.top),
       };
     });
+
+export type CollectorGridBox = {
+  bottom: number;
+  height: number;
+  left: number;
+  /* The name as drawn, or null for an open slot. */
+  name: string | null;
+  /* The name ends in "…": it has more letters than room. */
+  nameCut: boolean;
+  top: number;
+  width: number;
+};
+
+/*
+ * Measures every card and open slot of a grid of collector cards (a
+ * roster's team or reserve), in order: its box in the viewport, and whether
+ * its name is drawn whole.
+ */
+export const measureCollectorGrid = (grid: Locator) =>
+  grid.locator("li").evaluateAll((items): CollectorGridBox[] =>
+    items.map((item) => {
+      const card = item.firstElementChild ?? item;
+      const box = card.getBoundingClientRect();
+      const name = card.querySelector('[data-slot="collector-name"]');
+
+      return {
+        bottom: box.bottom,
+        height: box.height,
+        left: box.left,
+        name: name?.textContent?.trim() ?? null,
+        nameCut: name ? name.scrollWidth > name.clientWidth : false,
+        top: box.top,
+        width: box.width,
+      };
+    }),
+  );
+
+export type SheetTitleBox = {
+  /* The middle of the corner close. */
+  closeMiddle: number;
+  /* The top of what the sheet's body starts with (its head's card). */
+  headTop: number;
+  /* The head card's left edge less the title's: 0 when they line up. */
+  leftOfHead: number;
+  /* The middle of the title's capital letters, not of its line's box. */
+  middle: number;
+  /* The bottom of the title's line. */
+  titleBottom: number;
+};
+
+/*
+ * Measures a bottom sheet's title against the corner close beside it and
+ * the head's card under it.
+ */
+export const measureSheetTitle = (sheet: Locator) =>
+  sheet.evaluate((root): SheetTitleBox => {
+    const title = root.querySelector('[data-slot="sheet-title"]')!;
+    const close = [...root.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Close",
+    )!;
+    const head = root.querySelector('[data-slot="overlay-body"]')!
+      .firstElementChild!.firstElementChild!;
+    /* The baseline: where an empty inline box sits on the title's line. */
+    const probe = document.createElement("span");
+
+    probe.style.cssText = "display:inline-block;width:0;height:0";
+    title.append(probe);
+    const baseline = probe.getBoundingClientRect().bottom;
+
+    probe.remove();
+    const style = getComputedStyle(title);
+    const canvas = document.createElement("canvas").getContext("2d")!;
+
+    canvas.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const capHeight = canvas.measureText("H").actualBoundingBoxAscent;
+    const titleBox = title.getBoundingClientRect();
+    const closeBox = close.getBoundingClientRect();
+    const headBox = head.getBoundingClientRect();
+
+    return {
+      closeMiddle: (closeBox.top + closeBox.bottom) / 2,
+      headTop: headBox.top,
+      leftOfHead: headBox.left - titleBox.left,
+      middle: baseline - capHeight / 2,
+      titleBottom: titleBox.bottom,
+    };
+  });
+
+export type CollectorLevelBox = {
+  /* The level ends in "…": it has more letters than room. */
+  cut: boolean;
+  /* How many marks are drawn in the panel's corners. */
+  marks: number;
+  /* The level's box runs under a mark drawn beside it. */
+  underMark: boolean;
+};
+
+/* Measures a team card's level against the marks in its panel's corners. */
+export const measureCollectorLevel = (card: Locator) =>
+  card.evaluate((root): CollectorLevelBox => {
+    const level = root.querySelector(
+      '[data-slot="collector-top-line"] > span:last-child',
+    )!;
+    const box = level.getBoundingClientRect();
+    /* A mark read but not drawn is a 1px box. */
+    const marks = [...root.querySelectorAll("[data-corner]")]
+      .map((mark) => mark.getBoundingClientRect())
+      .filter((mark) => mark.width > 1);
+
+    return {
+      cut: level.scrollWidth > level.clientWidth,
+      marks: marks.length,
+      underMark: marks.some(
+        (mark) => box.left < mark.right - 0.5 && box.right > mark.left + 0.5,
+      ),
+    };
+  });

@@ -145,13 +145,21 @@ once the menu has closed, so one overlay shows at a time. A mark made there
 shows on the Pokédex page behind it.
 
 On a phone (below 768px, #377) Team's Roster keeps the whole team on the
-first screen at 390 x 664: the six as collector cards three across (two
-across below 390px wide, so names and pictures stay whole; a rule a
-Pokémon breaks shows on its card), the reserve as the same cards with one
-open slot that opens Add Pokémon on the reserve, then Past members,
-folded, as the same cards in white for the Pokémon that retired or were
-replaced (each opens its profile, read-only). Nothing drags. A Pokémon on
-the team or in reserve opens one tall sheet where every fact Edit offers
+first screen at 390 x 664, and on a smaller phone too (three across down
+to 320px wide, where a card thins its band and steps its name down so
+names stay whole): the six as collector cards three across (a rule a
+Pokémon breaks shows on its card), the first open place as the card that
+opens Add Pokémon, the reserve as the same cards with one card that opens
+Add Pokémon on the reserve, then Past members, folded, as the same cards
+in white for the Pokémon that retired or were replaced (each opens its
+profile, read-only). The reserve never draws a row of empty places (the
+count beside its title says how much room is left) and stays away until
+the Play has a Pokémon. The computer's Roster follows the same two
+rules, and a Pokémon dragged onto the reserve's add card takes the
+reserve's first open slot. Nothing drags on a phone. A Pokémon on
+the team or in reserve opens one tall sheet, its name beside the close
+and its types and place on the card under it (its species too when it
+goes by a nickname), where every fact Edit offers
 changes in place and saves at once: its level with − and + (or typed),
 its moves, nature, ability, held item, Poké Ball, Tera Type, where and at
 what level you met it, nickname, gender, shiny, the Gigantamax Factor and
@@ -163,7 +171,7 @@ Change form shows where it has forms, and More holds Replace, Retire, its
 battle forms or Z-Moves (its profile), Open in Codex and Delete record.
 Add Pokémon opens on its search with the keyboard up, and once a Pokémon
 is picked on its level. Analysis and Plan keep their layouts until their
-own step. The computer keeps the editor and is unchanged.
+own step. The computer keeps the editor.
 
 On a phone (below 768px, #378) Progress is for ticking things off while
 playing. The Pokédex pins its search and one Filters button under the

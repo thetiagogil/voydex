@@ -7,6 +7,7 @@ import {
   formatTeamRosterSummary,
   getDefaultTeamMember,
   getPastTeamMembers,
+  getTeamRosterLayout,
   getTeamRosterSlots,
   getTeamRosterSheetKeys,
   getTeamRosterSummary,
@@ -59,8 +60,74 @@ describe("getTeamRosterSlots", () => {
   });
 });
 
+describe("getTeamRosterLayout", () => {
+  it("keeps the reserve out of sight until the Play has a Pokémon, and adds on the team's first place", () => {
+    const layout = getTeamRosterLayout([]);
+
+    expect(layout.active.map((slot) => slot.position)).toEqual([
+      1, 2, 3, 4, 5, 6,
+    ]);
+    expect(layout.addPosition).toBe(1);
+    expect(layout.reserve).toBeNull();
+  });
+
+  it("adds on the team's first open place, gaps included, and nowhere once it is full", () => {
+    expect(
+      getTeamRosterLayout([
+        buildMember("first", "active", 1),
+        buildMember("third", "active", 3),
+      ]).addPosition,
+    ).toBe(2);
+    expect(
+      getTeamRosterLayout(
+        Array.from({ length: 6 }, (_, index) =>
+          buildMember(`active-${index}`, "active", index + 1),
+        ),
+      ).addPosition,
+    ).toBeNull();
+  });
+
+  it("shows the reserve as its Pokémon in slot order, with one add card on its first open slot", () => {
+    const { reserve } = getTeamRosterLayout([
+      buildMember("first", "active", 1),
+      buildMember("reserve-third", "reserve", 9),
+      buildMember("reserve-first", "reserve", 7),
+    ]);
+
+    expect(
+      reserve?.filled.map(({ member, position }) => [
+        member.play_pokemon_id,
+        position,
+      ]),
+    ).toEqual([
+      ["reserve-first", 1],
+      ["reserve-third", 3],
+    ]);
+    expect(reserve?.addPosition).toBe(2);
+    /* A Pokémon on the team is enough for the reserve to show, empty. */
+    expect(
+      getTeamRosterLayout([buildMember("first", "active", 1)]).reserve,
+    ).toEqual({ addPosition: 1, filled: [] });
+    /* So is one in reserve alone. */
+    expect(
+      getTeamRosterLayout([buildMember("reserve-first", "reserve", 7)]).reserve
+        ?.filled,
+    ).toHaveLength(1);
+  });
+
+  it("offers no add card for a full reserve", () => {
+    expect(
+      getTeamRosterLayout(
+        Array.from({ length: 6 }, (_, index) =>
+          buildMember(`reserve-${index}`, "reserve", index + 7),
+        ),
+      ).reserve?.addPosition,
+    ).toBeNull();
+  });
+});
+
 describe("getTeamRosterSummary", () => {
-  it("counts open slots in the team and the reserve, which always shows", () => {
+  it("counts open slots in the team and the reserve", () => {
     const teamOnly = getTeamRosterSummary([
       buildMember("first", "active", 1),
       buildMember("second", "active", 2),

@@ -2,6 +2,11 @@ import { expect, test, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
+import {
+  measureCollectorGrid,
+  measureCollectorLevel,
+  measureSheetTitle,
+} from "../support/boxes";
 import { startPlay, uniquePlayName } from "../support/plays";
 import { findSmallTaps } from "../support/taps";
 
@@ -81,7 +86,8 @@ test.describe("Team on a phone", () => {
     for (const [search, choice] of [
       ["pidgey", "Pidgey"],
       ["rattata", "Rattata"],
-      ["caterpie", "Caterpie"],
+      /* One of the game's longest names, to hold whole on a small phone. */
+      ["butterfree", "Butterfree"],
       ["weedle", "Weedle"],
       ["spearow", "Spearow"],
     ]) {
@@ -120,18 +126,147 @@ test.describe("Team on a phone", () => {
     expect(await findSmallTaps(page)).toEqual([]);
     await expectAccessible(page);
 
-    /* A smaller phone shows two across, so names and pictures stay whole. */
-    await page.setViewportSize({ width: 360, height: 640 });
-    const tops = await Promise.all(
-      (await cards.all()).map(async (card) =>
-        Math.round((await card.boundingBox())!.y),
-      ),
-    );
-    const perRow = [...new Set(tops)].map(
-      (top) => tops.filter((other) => other === top).length,
-    );
+    /*
+     * Smaller phones keep three across, measured from the cards' own boxes:
+     * the six whole above the bar, every card one size (the reserve's add
+     * card too) and every name drawn whole.
+     */
+    for (const [width, height] of [
+      [375, 667],
+      [360, 640],
+      [320, 568],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const team = await measureCollectorGrid(activeTeam(page));
+      const spare = await measureCollectorGrid(reserve(page));
+      const barTop = (await page
+        .getByRole("navigation", { name: "Play sections" })
+        .boundingBox())!.y;
+      const size = `at ${width}px`;
 
-    expect(perRow).toEqual([2, 2, 2]);
+      expect(team, size).toHaveLength(6);
+      expect(
+        [...new Set(team.map((card) => Math.round(card.top)))].map(
+          (top) => team.filter((card) => Math.round(card.top) === top).length,
+        ),
+        size,
+      ).toEqual([3, 3]);
+      expect(
+        team.filter((card) => card.top < 0 || card.bottom > barTop),
+        size,
+      ).toEqual([]);
+      expect(
+        team.filter((card) => card.nameCut).map((card) => card.name),
+        size,
+      ).toEqual([]);
+      expect(team.map((card) => card.name)).toContain("Butterfree");
+      /* One add card in the reserve, the size of the cards over it. */
+      expect(spare, size).toHaveLength(1);
+      for (const card of [...team, ...spare]) {
+        expect(Math.abs(card.width - team[0].width), size).toBeLessThan(0.5);
+        expect(Math.abs(card.height - team[0].height), size).toBeLessThan(0.5);
+      }
+      expect(await findSmallTaps(page), size).toEqual([]);
+    }
+  });
+
+  test("starts a blank team on one place to tap, and keeps the reserve away until it has a Pokémon @phone", async ({
+    page,
+  }) => {
+    const blankId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Blank team run"),
+      partner: null,
+    });
+
+    await page.goto(`/app/plays/play/team?id=${blankId}`, {
+      waitUntil: "networkidle",
+    });
+    const add = activeTeam(page).getByRole("button", { name: "Add Pokémon" });
+
+    /* The first place adds, the other five are outlines, all one size. */
+    await expect(add).toBeVisible(forTheAnswer);
+    await expect(
+      activeTeam(page).getByRole("img", { name: /^Empty active slot [2-6]$/ }),
+    ).toHaveCount(5);
+    await expect(reserve(page)).toHaveCount(0);
+    const places = await measureCollectorGrid(activeTeam(page));
+
+    expect(places).toHaveLength(6);
+    for (const place of places) {
+      expect(Math.abs(place.width - places[0].width)).toBeLessThan(0.5);
+      expect(Math.abs(place.height - places[0].height)).toBeLessThan(0.5);
+    }
+    expect(await findSmallTaps(page)).toEqual([]);
+    await expectAccessible(page);
+
+    /* It opens Add Pokémon on the team. */
+    await add.click();
+    const picker = page.getByRole("dialog", { name: "Which Pokémon?" });
+
+    await picker
+      .getByRole("searchbox", { name: "Search Pokémon" })
+      .fill("pidgey");
+    await picker.getByRole("button", { name: /^Pidgey,/ }).click();
+    const details = page.getByRole("dialog", { name: "Pidgey" });
+
+    await expect(details.getByRole("button", { name: "Team" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    const added = waitForAction(page);
+    await details.getByRole("button", { name: "Add Pidgey" }).click();
+    await added;
+
+    /* Pidgey takes the first place, the next one adds, and the reserve shows. */
+    await expect(
+      activeTeam(page).getByRole("button", {
+        name: /^Pidgey\b.*, Active slot 1$/,
+      }),
+    ).toBeVisible(forTheAnswer);
+    await expect(add).toBeVisible();
+    await expect(
+      activeTeam(page).getByRole("img", { name: /^Empty active slot [3-6]$/ }),
+    ).toHaveCount(4);
+    await expect(
+      reserve(page).getByRole("button", { name: "Add to reserve" }),
+    ).toBeVisible();
+  });
+
+  test("says a Pokémon's name once, beside the close of its sheet @phone", async ({
+    page,
+  }) => {
+    let sheet = await openSheet(page, "Squirtle", /Active slot 1/);
+
+    /* Its name is the sheet's title, and its card doesn't say it again. */
+    await expect(
+      sheet.getByRole("heading", { name: "Squirtle" }),
+    ).toBeVisible();
+    await expect(sheet.getByText("Squirtle", { exact: true })).toHaveCount(1);
+    await expect(sheet.getByText("On the team · Slot 1")).toBeVisible();
+
+    /* Level with the close, over the card and in line with its edge. */
+    const title = await measureSheetTitle(sheet);
+
+    expect(Math.abs(title.middle - title.closeMiddle)).toBeLessThan(0.5);
+    expect(title.titleBottom).toBeLessThanOrEqual(title.headTop);
+    expect(Math.abs(title.leftOfHead)).toBeLessThan(0.5);
+
+    /* Under a nickname the card says the species the name leaves out. */
+    const named = waitForAction(page);
+    await sheet.getByRole("textbox", { name: "Nickname" }).fill("Squirty");
+    await sheet.getByRole("textbox", { name: "Nickname" }).press("Enter");
+    await named;
+    sheet = page.getByRole("dialog", { name: "Squirty" });
+    await expect(sheet.getByRole("heading", { name: "Squirty" })).toBeVisible(
+      forTheAnswer,
+    );
+    await expect(sheet.getByText("Squirtle", { exact: true })).toHaveCount(1);
+    const renamed = await measureSheetTitle(sheet);
+
+    expect(Math.abs(renamed.middle - renamed.closeMiddle)).toBeLessThan(0.5);
+    await expectAccessible(page);
   });
 
   test("changes a level with one tap, and Undo puts it back @phone", async ({
@@ -403,6 +538,55 @@ test.describe("Team on a phone", () => {
     await expect(
       profile.getByRole("button", { name: "Edit Wartortle" }),
     ).toHaveCount(0);
+    await expectAccessible(page);
+  });
+
+  test("keeps a level whole between a warning and the shiny mark @phone", async ({
+    page,
+  }) => {
+    /* Squirtle breaks a Fire-only Play's rule. Shiny and at level 100, its top line is at its tightest. */
+    const ruleId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Fire only run"),
+      partner: "Squirtle",
+      rules: [{ name: "Monotype", type: "Fire" }],
+    });
+
+    await page.goto(`/app/plays/play/team?id=${ruleId}`, {
+      waitUntil: "networkidle",
+    });
+    const sheet = await openSheet(page, "Squirtle", /Active slot 1/);
+    const shiny = waitForAction(page);
+    await sheet.getByRole("checkbox", { name: "Shiny" }).click();
+    await shiny;
+    const level = sheet.getByRole("spinbutton", { name: "Level", exact: true });
+    const typed = waitForAction(page);
+    await level.fill("100");
+    await level.press("Enter");
+    await typed;
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    const card = activeTeam(page).getByRole("button", {
+      name: /^Squirtle Lv\. 100\b.*Shiny.*, Active slot 1$/,
+    });
+
+    await expect(card).toBeVisible(forTheAnswer);
+
+    for (const [width, marks] of [
+      /* Both marks, the number alone between them. */
+      [390, 2],
+      /* A narrow card draws the warning and reads the shiny mark. */
+      [360, 1],
+      [320, 1],
+    ]) {
+      await page.setViewportSize({ width, height: 664 });
+      await expect(card).toBeVisible();
+      expect(await measureCollectorLevel(card), `at ${width}px`).toEqual({
+        cut: false,
+        marks,
+        underMark: false,
+      });
+    }
     await expectAccessible(page);
   });
 });

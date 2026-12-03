@@ -43,6 +43,48 @@ export const getTeamRosterSlots = (
     position,
   }));
 
+export type TeamRosterLayout = {
+  /* The team's six places, in order. */
+  active: TeamRosterSlot[];
+  /* The team's first open place, where Add Pokémon stands; null when full. */
+  addPosition: number | null;
+  /* Null until the Play has a Pokémon: the reserve stays out of sight. */
+  reserve: {
+    /* The reserve's first open place, which its add card fills; null when full. */
+    addPosition: number | null;
+    /* Its Pokémon alone, in slot order. */
+    filled: (TeamRosterSlot & { member: MainlinePlayTeamMember })[];
+  } | null;
+};
+
+/*
+ * What the Roster draws, the same on a phone and a computer. The team
+ * always shows its six places: the first open one adds a Pokémon and the
+ * rest stay outlines. The reserve shows its Pokémon and one card that adds
+ * to it, never a row of empty places (the count beside its title says how
+ * much room is left), and nothing at all until the Play has a Pokémon.
+ */
+export const getTeamRosterLayout = (
+  roster: MainlinePlayTeamMember[],
+): TeamRosterLayout => {
+  const active = getTeamRosterSlots(roster, "active");
+  const reserve = getTeamRosterSlots(roster, "reserve");
+  const filled = reserve.flatMap((slot) =>
+    slot.member ? [{ ...slot, member: slot.member }] : [],
+  );
+  const firstOpen = (slots: TeamRosterSlot[]) =>
+    slots.find((slot) => !slot.member)?.position ?? null;
+
+  return {
+    active,
+    addPosition: firstOpen(active),
+    reserve:
+      filled.length || active.some((slot) => slot.member)
+        ? { addPosition: firstOpen(reserve), filled }
+        : null,
+  };
+};
+
 /*
  * The Pokémon that were on this Play's roster and left it (retired, or
  * replaced by another), the latest to join first. History keeps them.
