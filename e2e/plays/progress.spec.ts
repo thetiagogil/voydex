@@ -410,25 +410,15 @@ test.describe("Progress", () => {
 
     expect(missing!.mark).toBeNull();
 
-    for (const { mark, number, panelRadius } of [caught!, seen!]) {
+    for (const { mark, number } of [caught!, seen!]) {
       /* The mark is as far in from its side as the number is from its own. */
       expect(Math.abs(mark!.fromPanelSide - number.fromPanelSide)).toBeLessThan(
         0.5,
       );
       /* And they share one line: the mark's middle is the digits' middle. */
       expect(Math.abs(mark!.middle - number.middle)).toBeLessThan(0.5);
-      /*
-       * A round mark in a round corner: one small enough shares the
-       * corner's centre (the bare icon on the smallest tile), a bigger one
-       * (the 24px disc) is as far from the top as from the side.
-       */
-      if (mark!.size <= panelRadius) {
-        expect(mark!.fromCornerCentre).toBeLessThan(0.5);
-      } else {
-        expect(Math.abs(mark!.fromPanelTop - mark!.fromPanelSide)).toBeLessThan(
-          0.5,
-        );
-      }
+      /* A round mark in a round corner shares the corner's centre. */
+      expect(mark!.fromCornerCentre).toBeLessThan(0.5);
     }
   });
 

@@ -308,19 +308,20 @@ glass.
   (`SlotMark`) to its left, so a pick never moves the warning. The tile's own
   tip only names a form ("Alolan Raichu"), so no note shows twice. A Pokédex
   entry is a collector-shaped card with no slot, so its Play state mark
-  (`PlayStateMark`, a Poké Ball or an eye) takes its panel's top-right, and
-  its number is level with the mark's centre and as far in from its own
-  side, the same on a caught, a seen and a missing entry (a mark never
-  moves a number). On the smallest tile (four across on a phone) the mark
-  is the bare 14px icon and shares the centre of the panel's round corner,
-  7px in from the top and the side, with the number 7px in on its line. A
-  browser test measures all of this. A collector card's panel keeps its top edge
+  (`PlayStateMark`, a Poké Ball or an eye) takes its panel's top-right as
+  the bare 14px icon, with no disc behind it (chosen 2026-12-03: a caught
+  card is already in its type's colour, so the mark stays as quiet as the
+  number). It shares the centre of the panel's round corner, 7px in from the
+  top and the side, and the number is 7px in from its own side on the mark's
+  line, the same on a caught, a seen and a missing entry and at every size
+  (a mark never moves a number). No picture touches either. A browser test
+  measures all of this. A collector card's panel keeps its top edge
   for the Pokédex number and the count (or a team card's level), and its
   marks sit in the panel's top corners, along that line: a warning top-left
   and the shiny mark top-right, the line's words making room for each
   (chosen 2026-11-24). It says its count in words ("4 Plays"), not in a
   mark, and shows no slot number: only a pool tile says which slot it took.
-  Every mark is a disc in the one `bubble` white band (24px; the Pokédex
+  Every other mark is a disc in the one `bubble` white band (24px; the Pokédex
   number is plain text), inside the card (`inside-top-*`, 12px in from the
   card's outer edge whatever its border, set with `CornerBubble`'s `border`;
   on a collector card 8px in from its borderless panel's edge, with

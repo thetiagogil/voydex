@@ -480,18 +480,24 @@ describe("PokemonCollectorCard", () => {
     );
   });
 
-  it("puts a Pokédex entry's Play state in the corner the shiny mark takes, and on the corner's centre on the smallest tile", () => {
-    const corner = (source: string) =>
-      /data-corner="inside-top-right" class="([^"]*)"/.exec(source)?.[1] ?? "";
-    const dex = corner(render({ dexState: "caught", number: "#015" }));
-    const placeOf = (classes: string) =>
-      classes.split(/\s+/).filter((name) => /^(?:top|right)-/.test(name));
+  it("draws a Pokédex entry's Play state as the bare icon on the centre of its panel's corner", () => {
+    const html = render({ dexState: "caught", number: "#015" });
+    const corner =
+      /data-corner="inside-top-right" class="([^"]*)"/.exec(html)?.[1] ?? "";
+    const mark = /role="img" aria-label="Caught" class="([^"]*)"/.exec(
+      html,
+    )?.[1];
 
-    expect(placeOf(dex)).toEqual(
-      placeOf(corner(render({ level: 48, shiny: true }))),
-    );
     /* 7px in: a 14px icon on the centre of the panel's 14px corner. */
-    expect(dex).toContain("@max-[6rem]/collector:top-1.75");
-    expect(dex).toContain("@max-[6rem]/collector:right-1.75");
+    expect(corner.split(/\s+/)).toEqual(
+      expect.arrayContaining(["top-1.75", "right-1.75"]),
+    );
+    expect(corner).not.toMatch(/(?:^|\s)(?:top|right)-2(?:\s|$)/);
+    /* No disc behind it, and a box no bigger than the icon. */
+    expect(mark).toContain("size-3.5");
+    expect(mark).not.toContain("bubble");
+    expect(mark).not.toContain("bg-");
+    /* The shiny mark keeps its disc, 8px in. */
+    expect(render({ level: 48, shiny: true })).toContain("bubble");
   });
 });

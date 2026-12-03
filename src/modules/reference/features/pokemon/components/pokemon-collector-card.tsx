@@ -325,20 +325,22 @@ export const PokemonCollectorCard = ({
                  * not: a mark never moves the number, so cards side by side
                  * place it alike.
                  */
-                number && !warning && "@max-[9.5rem]/collector:pl-1",
+                number &&
+                  !warning &&
+                  !dexState &&
+                  "@max-[9.5rem]/collector:pl-1",
                 warning && "pl-9 @max-[9.5rem]/collector:pl-7.5",
                 /*
-                 * A Pokédex entry's line is the same in every state: the
-                 * number as far in from its side as the Play state mark is
-                 * from the other (8px from the panel), and centred on the
-                 * mark's centre, so caught, seen and missing place it alike.
-                 * On the narrowest card (four across on a phone) the mark
-                 * is the bare 14px icon on the centre of the panel's round
-                 * corner, 7px in from the top and the side, and the number
-                 * is 7px in on the same line.
+                 * A Pokédex entry's line is the same in every state and at
+                 * every size. Its Play state mark is the bare 14px icon on
+                 * the centre of the panel's round corner, 7px in from the
+                 * top and the side, and the number is 7px in from its own
+                 * side, centred on the mark, so caught, seen and missing
+                 * place it alike. (The narrowest card's panel has no side
+                 * padding, so the line brings all 7px.)
                  */
                 dexState &&
-                  "-mb-8 h-8 items-center px-1.5 @max-[9.5rem]/collector:pl-1.5 @max-[6rem]/collector:-mb-6 @max-[6rem]/collector:h-6 @max-[6rem]/collector:px-1.75 @max-[6rem]/collector:pt-0.5",
+                  "items-center px-1.25 pt-0.5 @max-[6rem]/collector:px-1.75",
               )}
             >
               {number ? <span className="shrink-0">{number}</span> : null}
@@ -452,7 +454,7 @@ export const PokemonCollectorCard = ({
             <CornerBubble
               border="sticker"
               corner="inside-top-right"
-              className="pointer-events-none @max-[6rem]/collector:top-1.75 @max-[6rem]/collector:right-1.75"
+              className="pointer-events-none top-1.75 right-1.75"
             >
               <PlayStateMark state={dexState} />
             </CornerBubble>

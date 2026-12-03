@@ -89,9 +89,9 @@ export const CornerBubble = ({
 );
 
 /*
- * The marks a Pokémon card carries in its corners, all drawn the same way:
- * a 24px round disc in the `bubble` white band: `SlotMark`, `WarningMark`,
- * `ShinyMark` and `PlayStateMark`. On a pool tile: its "!" and its slot
+ * The marks a Pokémon card carries in its corners, drawn the same way: a
+ * 24px round disc in the `bubble` white band (`SlotMark`, `WarningMark`,
+ * `ShinyMark`), and a Pokédex entry's bare `PlayStateMark`. On a pool tile: its "!" and its slot
  * number side by side top-right. On a collector card, along its panel's top
  * line: a warning top-left, the shiny mark or a Pokédex entry's Play state
  * top-right. `npm run design:check` fails a card that draws its own.
@@ -124,19 +124,19 @@ export const WarningMark = ({ label }: { label: string }) => (
 );
 
 /*
- * A Pokédex entry's Play state: a Poké Ball on white when caught, an eye
- * when seen. It names itself to assistive tech. On the narrowest collector
- * card (under 6rem: four across on a phone) the disc and its white band
- * would take a quarter of the card, so it is the bare icon there, in a box
- * no wider than the icon, so the card can place the icon itself.
+ * A Pokédex entry's Play state: a Poké Ball when caught, an eye when seen.
+ * It names itself to assistive tech. The bare icon, with no disc behind it
+ * (chosen 2026-12-03): a caught card is already in its type's colour, so the
+ * mark only confirms it and stays as quiet as the number across from it. Its
+ * box is no bigger than the icon, so the card places the icon itself.
  */
 export const PlayStateMark = ({ state }: { state: "caught" | "seen" }) => (
   <span
     role="img"
     aria-label={state === "caught" ? "Caught" : "Seen"}
     className={cn(
-      "bubble grid size-6 shrink-0 place-items-center rounded-full @max-[6rem]/collector:size-3.5 @max-[6rem]/collector:bg-transparent @max-[6rem]/collector:shadow-none",
-      state === "caught" ? "text-ball bg-white" : "bg-surface-2 text-ink-2",
+      "grid size-3.5 shrink-0 place-items-center",
+      state === "caught" ? "text-ball" : "text-ink-2",
     )}
   >
     <AppIcon

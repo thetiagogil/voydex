@@ -16,10 +16,7 @@ export type CollectorTopLine = {
     fromCornerCentre: number;
     /* From the panel's right edge to the mark's. */
     fromPanelSide: number;
-    /* From the panel's top edge to the mark's. */
-    fromPanelTop: number;
     middle: number;
-    size: number;
   } | null;
   /* The number's letters themselves, not their line's box. */
   number: {
@@ -28,8 +25,6 @@ export type CollectorTopLine = {
     left: number;
     middle: number;
   };
-  /* The light panel's corner radius. */
-  panelRadius: number;
 };
 
 /* Measures a collector card's top line: its number and the mark across from it. */
@@ -94,9 +89,7 @@ export const measureCollectorTopLine = (card: Locator) =>
               ),
             ),
             fromPanelSide: round(panelBox.right - markBox.right),
-            fromPanelTop: round(markBox.top - panelBox.top),
             middle: round((markBox.top + markBox.bottom) / 2 - cardBox.top),
-            size: round(markBox.width),
           }
         : null,
       number: {
@@ -108,7 +101,6 @@ export const measureCollectorTopLine = (card: Locator) =>
             cardBox.top,
         ),
       },
-      panelRadius: radius,
     };
   });
 
