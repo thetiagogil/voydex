@@ -2,18 +2,11 @@ import { expect, type Page, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
-import { startPlay, uniquePlayName } from "../support/plays";
-
-/* Records the objective Overview shows and waits for the next one's words. */
-const recordShownObjective = async (page: Page) => {
-  const record = page.getByRole("button", { name: /^Record/ });
-  const label = await record.innerText();
-  const saved = waitForAction(page);
-
-  await record.click();
-  await saved;
-  await expect(record).not.toHaveText(label, forTheAnswer);
-};
+import {
+  recordShownObjective,
+  startPlay,
+  uniquePlayName,
+} from "../support/plays";
 
 test.describe("Overview", () => {
   test("records a gym from the journey card and stamps its badge @phone", async ({

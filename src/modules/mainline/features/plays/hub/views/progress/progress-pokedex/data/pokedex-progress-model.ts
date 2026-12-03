@@ -116,6 +116,55 @@ export const getNextPokedexStateForMode = ({
   return state === mode ? "missing" : mode;
 };
 
+const markRank: Record<PokedexProgressState, number> = {
+  caught: 2,
+  missing: 0,
+  seen: 1,
+};
+
+/*
+ * What a toast says after marks changed, or null when nothing needs saying.
+ * A whole range (`rangeLabel`) always says what it did. A single tap says so
+ * only when it took a mark away, and marking stays silent: the mark carries
+ * the day you caught the Pokémon, so losing one always offers Undo.
+ */
+export const getPokedexMarkChangeMessage = ({
+  name,
+  nextState,
+  previousStates,
+  rangeLabel,
+}: {
+  /* The one Pokémon tapped. */
+  name?: string;
+  nextState: PokedexProgressState;
+  /* The state each changed Pokémon had before. */
+  previousStates: PokedexProgressState[];
+  rangeLabel?: string;
+}) => {
+  if (!previousStates.length) {
+    return null;
+  }
+
+  if (rangeLabel) {
+    /* A range stays on one line where a narrow toast wraps. */
+    const range = rangeLabel.replaceAll(" ", "\u00a0");
+
+    return nextState === "missing"
+      ? `${previousStates.length} unmarked in ${range}`
+      : `${previousStates.length} marked ${nextState} in ${range}`;
+  }
+
+  if (previousStates.every((state) => markRank[state] <= markRank[nextState])) {
+    return null;
+  }
+
+  const subject = name ?? `${previousStates.length} Pokémon`;
+
+  return nextState === "missing"
+    ? `${subject} unmarked`
+    : `${subject} set back to seen`;
+};
+
 export const getPokedexEntryState = (
   entry: MainlinePlayPokedexEntry,
   stateBySpeciesId: ReadonlyMap<number, PokedexProgressState>,

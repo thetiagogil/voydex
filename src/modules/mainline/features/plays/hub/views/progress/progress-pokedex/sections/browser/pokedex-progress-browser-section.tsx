@@ -70,6 +70,7 @@ export const PokedexProgressBrowserSection = ({
   onSpeciesBulkStateChange: (
     speciesIds: number[],
     state: PokedexProgressState,
+    rangeLabel: string,
   ) => void;
   onSpeciesStateChange: (
     speciesId: number,

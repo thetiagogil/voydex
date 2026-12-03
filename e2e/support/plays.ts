@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 
-import { waitForAction } from "./actions";
+import { forTheAnswer, waitForAction } from "./actions";
 
 type NewPlay = {
   /* The game as New Play lists it, such as "Pokémon Red, 1996". */
@@ -133,4 +133,15 @@ export const openAddPokemon = async (page: Page) => {
   }
 
   await headButton.click();
+};
+
+/* Records the objective Overview shows and waits for the next one's words. */
+export const recordShownObjective = async (page: Page) => {
+  const record = page.getByRole("button", { name: /^Record/ });
+  const label = await record.innerText();
+  const saved = waitForAction(page);
+
+  await record.click();
+  await saved;
+  await expect(record).not.toHaveText(label, forTheAnswer);
 };

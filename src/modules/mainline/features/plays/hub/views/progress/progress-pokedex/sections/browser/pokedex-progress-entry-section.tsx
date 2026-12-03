@@ -18,8 +18,9 @@ import type { PokedexProgressState, PokedexUpdateMode } from "../../types";
 
 /*
  * One range of 60: its count, Mark all and Unmark all for what the filters
- * show, then its cards. On a phone (`bulkInMenu`) the two wait behind one
- * small More button, so the heading stays one line.
+ * show, then its cards. Unmark all waits behind a small More button, never
+ * beside Mark all. On a phone (`bulkInMenu`) Mark all joins it there, so the
+ * heading stays one line.
  */
 export const PokedexProgressEntrySection = ({
   bulkInMenu = false,
@@ -33,9 +34,11 @@ export const PokedexProgressEntrySection = ({
 }: {
   bulkInMenu?: boolean;
   isSpeciesPending: (speciesId: number) => boolean;
+  /* Marks the range's entries, named by its label for the toast. */
   onBulkStateChange: (
     speciesIds: number[],
     state: PokedexProgressState,
+    rangeLabel: string,
   ) => void;
   onSpeciesStateChange: (
     speciesId: number,
@@ -59,6 +62,8 @@ export const PokedexProgressEntrySection = ({
     (entry) => getPokedexEntryState(entry, stateBySpeciesId) === "caught",
   ).length;
   const headingId = `pokedex-entry-section-${section.id}`;
+  const markAll = () =>
+    onBulkStateChange(speciesIds, updateMode, section.label);
 
   const seenCount = section.entries.filter(
     (entry) => getPokedexEntryState(entry, stateBySpeciesId) === "seen",
@@ -87,14 +92,25 @@ export const PokedexProgressEntrySection = ({
             : `${caughtCount} caught`
         }
         actions={
-          bulkInMenu ? (
+          <>
+            {bulkInMenu ? null : (
+              <Button
+                type="button"
+                variant="quiet"
+                aria-label={`Mark all ${updateMode}: every matching entry from ${section.label}`}
+                disabled={everyEntryIsMarked}
+                onClick={markAll}
+              >
+                Mark all {updateMode}
+              </Button>
+            )}
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
                   <Button
                     type="button"
                     variant="quiet"
-                    size="icon-xs"
+                    size={bulkInMenu ? "icon-xs" : "icon"}
                     aria-label={`More for ${section.label}`}
                   />
                 }
@@ -102,50 +118,33 @@ export const PokedexProgressEntrySection = ({
                 <AppIcon icon={appIcons.actions.more} />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-auto min-w-52">
-                <DropdownMenuItem
-                  disabled={everyEntryIsMarked}
-                  onClick={() => onBulkStateChange(speciesIds, updateMode)}
-                >
-                  <AppIcon
-                    icon={
-                      updateMode === "caught"
-                        ? appIcons.product.caught
-                        : appIcons.product.seen
-                    }
-                  />
-                  Mark all {updateMode}
-                </DropdownMenuItem>
+                {bulkInMenu ? (
+                  <DropdownMenuItem
+                    disabled={everyEntryIsMarked}
+                    onClick={markAll}
+                  >
+                    <AppIcon
+                      icon={
+                        updateMode === "caught"
+                          ? appIcons.product.caught
+                          : appIcons.product.seen
+                      }
+                    />
+                    Mark all {updateMode}
+                  </DropdownMenuItem>
+                ) : null}
                 <DropdownMenuItem
                   disabled={everyEntryIsMissing}
-                  onClick={() => onBulkStateChange(speciesIds, "missing")}
+                  onClick={() =>
+                    onBulkStateChange(speciesIds, "missing", section.label)
+                  }
                 >
                   <AppIcon icon={appIcons.actions.clear} />
                   Unmark all
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-          ) : (
-            <>
-              <Button
-                type="button"
-                variant="quiet"
-                aria-label={`Mark all ${updateMode}: every matching entry from ${section.label}`}
-                disabled={everyEntryIsMarked}
-                onClick={() => onBulkStateChange(speciesIds, updateMode)}
-              >
-                Mark all {updateMode}
-              </Button>
-              <Button
-                type="button"
-                variant="quiet"
-                aria-label={`Unmark all matching entries from ${section.label}`}
-                disabled={everyEntryIsMissing}
-                onClick={() => onBulkStateChange(speciesIds, "missing")}
-              >
-                Unmark all
-              </Button>
-            </>
-          )
+          </>
         }
       />
 

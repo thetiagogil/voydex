@@ -14,31 +14,39 @@ import { POKEDEX_PROGRESS_SECTION_SIZE } from "../data/pokedex-progress-model";
 import {
   getKeptCaughtAt,
   getKeptSeenAt,
+  type PokedexProgressRecord,
   splitCaughtOnlyUncatch,
 } from "../data/pokedex-progress-records";
 import type { PokedexProgressState } from "../types";
 
 export type PokedexProgressActionResult = {
   message: string;
+  /*
+   * What was recorded for these Pokémon before the save, dates included, so
+   * Undo can put it back as it was. One with no record had none.
+   */
+  previousRecords?: PokedexProgressRecord[];
   status: "error" | "success";
 };
 
 const speciesIdsMessage =
   "Between 1 and 60 valid Pokémon species are required.";
 
+const speciesIdsSchema = z
+  .array(positiveIntegerSchema(speciesIdsMessage), {
+    error: speciesIdsMessage,
+  })
+  .transform((speciesIds) => [...new Set(speciesIds)])
+  .refine(
+    (speciesIds) =>
+      speciesIds.length > 0 &&
+      speciesIds.length <= POKEDEX_PROGRESS_SECTION_SIZE,
+    { error: speciesIdsMessage },
+  );
+
 const pokedexProgressInputSchema = z.object({
   playId: playIdSchema,
-  speciesIds: z
-    .array(positiveIntegerSchema(speciesIdsMessage), {
-      error: speciesIdsMessage,
-    })
-    .transform((speciesIds) => [...new Set(speciesIds)])
-    .refine(
-      (speciesIds) =>
-        speciesIds.length > 0 &&
-        speciesIds.length <= POKEDEX_PROGRESS_SECTION_SIZE,
-      { error: speciesIdsMessage },
-    ),
+  speciesIds: speciesIdsSchema,
   state: z.enum(
     ["missing", "seen", "caught"] satisfies PokedexProgressState[],
     {
@@ -46,6 +54,79 @@ const pokedexProgressInputSchema = z.object({
     },
   ),
 });
+
+const recordMessage = "A Pokédex record to bring back is not valid.";
+/* A date as the device's database wrote it, in whichever form it reads it. */
+const recordDateSchema = z
+  .string({ error: recordMessage })
+  .refine((value) => !Number.isNaN(Date.parse(value)), {
+    error: recordMessage,
+  });
+
+const pokedexProgressRestoreSchema = z.object({
+  playId: playIdSchema,
+  records: z.array(
+    z.object({
+      caught_at: recordDateSchema.nullable(),
+      is_caught: z.boolean({ error: recordMessage }),
+      is_seen: z.boolean({ error: recordMessage }),
+      seen_at: recordDateSchema.nullable(),
+      species_id: positiveIntegerSchema(recordMessage),
+    }),
+  ),
+  speciesIds: speciesIdsSchema,
+});
+
+/*
+ * Opens a Play's Pokédex for a write: the device's database, once it holds
+ * a trainer and every one of the Pokémon is in the Play's Pokédex.
+ */
+const openPokedexProgress = async (playId: string, speciesIds: number[]) => {
+  const supabase = await getLocalQueryClient();
+  const claimsResult = await readLocalClaims(supabase);
+
+  if (!claimsResult?.data?.claims?.sub) {
+    throw new Error("You must be signed in to update Pokédex progress.");
+  }
+
+  const speciesResult = await supabase
+    .schema("views")
+    .from("mainline_play_pokedex_detail")
+    .select("species_id")
+    .eq("play_id", playId)
+    .in("species_id", speciesIds);
+
+  if (speciesResult.error) {
+    throw new Error(speciesResult.error.message);
+  }
+
+  const availableSpeciesIds = new Set(
+    speciesResult.data.map((entry) => entry.species_id),
+  );
+
+  if (speciesIds.some((speciesId) => !availableSpeciesIds.has(speciesId))) {
+    throw new Error(
+      "One or more Pokémon are not available in the Play's Pokédex.",
+    );
+  }
+
+  const progressTable = () =>
+    supabase.schema("gameplay").from("mainline_play_pokedex_species_progress");
+  const clearRecords = async (clearedSpeciesIds: number[]) => {
+    if (!clearedSpeciesIds.length) return;
+
+    const deleteResult = await progressTable()
+      .delete()
+      .eq("play_id", playId)
+      .in("species_id", clearedSpeciesIds);
+
+    if (deleteResult.error) {
+      throw new Error(deleteResult.error.message);
+    }
+  };
+
+  return { clearRecords, progressTable, supabase };
+};
 
 const updatePokedexSpeciesProgressBatch = async (input: {
   playId: string;
@@ -59,74 +140,29 @@ const updatePokedexSpeciesProgressBatch = async (input: {
       state,
     } = parseInput(pokedexProgressInputSchema, input);
 
-    const supabase = await getLocalQueryClient();
-    const claimsResult = await readLocalClaims(supabase);
-
-    if (!claimsResult?.data?.claims?.sub) {
-      throw new Error("You must be signed in to update Pokédex progress.");
-    }
-
-    const speciesResult = await supabase
-      .schema("views")
-      .from("mainline_play_pokedex_detail")
-      .select("species_id")
+    const { clearRecords, progressTable, supabase } = await openPokedexProgress(
+      playId,
+      uniqueSpeciesIds,
+    );
+    const { pokedexMode } = await readPlayTracking(supabase, playId);
+    const recordsResult = await progressTable()
+      .select("caught_at, is_caught, is_seen, seen_at, species_id")
       .eq("play_id", playId)
       .in("species_id", uniqueSpeciesIds);
 
-    if (speciesResult.error) {
-      throw new Error(speciesResult.error.message);
+    if (recordsResult.error) {
+      throw new Error(recordsResult.error.message);
     }
 
-    const availableSpeciesIds = new Set(
-      speciesResult.data.map((entry) => entry.species_id),
-    );
-
-    if (
-      uniqueSpeciesIds.some((speciesId) => !availableSpeciesIds.has(speciesId))
-    ) {
-      throw new Error(
-        "One or more Pokémon are not available in the Play's Pokédex.",
-      );
-    }
-
-    const { pokedexMode } = await readPlayTracking(supabase, playId);
-    const progressTable = () =>
-      supabase
-        .schema("gameplay")
-        .from("mainline_play_pokedex_species_progress");
-    const readRecords = async () => {
-      const recordsResult = await progressTable()
-        .select("caught_at, is_caught, is_seen, seen_at, species_id")
-        .eq("play_id", playId)
-        .in("species_id", uniqueSpeciesIds);
-
-      if (recordsResult.error) {
-        throw new Error(recordsResult.error.message);
-      }
-
-      return recordsResult.data;
-    };
-    const clearRecords = async (speciesIds: number[]) => {
-      if (!speciesIds.length) return;
-
-      const deleteResult = await progressTable()
-        .delete()
-        .eq("play_id", playId)
-        .in("species_id", speciesIds);
-
-      if (deleteResult.error) {
-        throw new Error(deleteResult.error.message);
-      }
-    };
+    const previousRecords: PokedexProgressRecord[] = recordsResult.data;
 
     if (state === "missing" && pokedexMode === "caught_only") {
       /*
        * Caught only has no Seen: un-catching clears the Pokémon, unless you
        * had marked it Seen before catching it.
        */
-      const { clearedSpeciesIds, keptSeenSpeciesIds } = splitCaughtOnlyUncatch(
-        await readRecords(),
-      );
+      const { clearedSpeciesIds, keptSeenSpeciesIds } =
+        splitCaughtOnlyUncatch(previousRecords);
 
       await clearRecords(clearedSpeciesIds);
 
@@ -145,7 +181,7 @@ const updatePokedexSpeciesProgressBatch = async (input: {
     } else {
       const recordedAt = new Date().toISOString();
       const recordBySpeciesId = new Map(
-        (await readRecords()).map((record) => [record.species_id, record]),
+        previousRecords.map((record) => [record.species_id, record]),
       );
       const upsertResult = await progressTable().upsert(
         uniqueSpeciesIds.map((speciesId) => {
@@ -178,6 +214,7 @@ const updatePokedexSpeciesProgressBatch = async (input: {
         uniqueSpeciesIds.length === 1
           ? "Pokédex progress updated."
           : `${uniqueSpeciesIds.length} Pokédex entries updated.`,
+      previousRecords,
       status: "success",
     };
   } catch (error) {
@@ -220,3 +257,58 @@ export const updatePokedexSpeciesProgressBulk = async ({
     speciesIds,
     state,
   });
+
+/*
+ * Undo for a Pokédex save: puts these Pokémon back as they were recorded
+ * before it, with the dates they were first seen and caught, and clears the
+ * ones that had no record.
+ */
+export const restorePokedexSpeciesProgress = async (input: {
+  playId: string;
+  records: PokedexProgressRecord[];
+  speciesIds: number[];
+}): Promise<PokedexProgressActionResult> => {
+  try {
+    const { playId, records, speciesIds } = parseInput(
+      pokedexProgressRestoreSchema,
+      input,
+    );
+    const { clearRecords, progressTable } = await openPokedexProgress(
+      playId,
+      speciesIds,
+    );
+    const restoredRecords = records.filter((record) =>
+      speciesIds.includes(record.species_id),
+    );
+    const restoredSpeciesIds = new Set(
+      restoredRecords.map((record) => record.species_id),
+    );
+
+    await clearRecords(
+      speciesIds.filter((speciesId) => !restoredSpeciesIds.has(speciesId)),
+    );
+
+    if (restoredRecords.length) {
+      const upsertResult = await progressTable().upsert(
+        restoredRecords.map((record) => ({ ...record, play_id: playId })),
+        { onConflict: "play_id,species_id" },
+      );
+
+      if (upsertResult.error) {
+        throw new Error(upsertResult.error.message);
+      }
+    }
+
+    notifyLocalSave();
+
+    return { message: "Pokédex progress brought back.", status: "success" };
+  } catch (error) {
+    return {
+      message:
+        error instanceof Error
+          ? error.message
+          : "Unable to bring back Pokédex progress.",
+      status: "error",
+    };
+  }
+};

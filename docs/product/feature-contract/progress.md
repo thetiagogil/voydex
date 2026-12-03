@@ -205,6 +205,14 @@ whole card is the button that marks it, named by its form where it has one
 when unmarked, and it never tilts. Search still finds an entry by its form's
 name.
 
+Marking is silent, so a run of ticks stays quick. Taking a mark away never
+is: a tap that clears a Pokémon ("Caterpie unmarked"), one that marks a
+caught Pokémon Seen ("Caterpie set back to seen") and a range's Mark all or
+Unmark all ("28 unmarked in 001 – 060") each show a toast with Undo. Undo
+puts back what was recorded with the days the Pokémon was first seen and
+caught, and clears what had no mark before. There is no confirm dialog. A
+range's Unmark all waits behind its More button, never beside Mark all.
+
 Use one purpose-built scope overview band for orientation. When multiple named
 completion-relevant Pokédexes apply, use the shared Navigation Menu at content
 width, preserve selection in the route, close it after selection, and show each

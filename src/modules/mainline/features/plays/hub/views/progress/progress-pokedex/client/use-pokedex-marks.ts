@@ -4,12 +4,17 @@ import { toast } from "sonner";
 
 import { useOptimisticMarks } from "@/modules/mainline/features/plays/shared/client/use-optimistic-marks";
 
-import { getPokedexEntryState } from "../data/pokedex-progress-model";
+import {
+  getPokedexEntryState,
+  getPokedexMarkChangeMessage,
+} from "../data/pokedex-progress-model";
+import type { PokedexProgressRecord } from "../data/pokedex-progress-records";
 import type {
   MainlinePlayProgressPokedexData,
   PokedexProgressState,
 } from "../types";
 import {
+  restorePokedexSpeciesProgress,
   updatePokedexSpeciesProgress,
   updatePokedexSpeciesProgressBulk,
 } from "./pokedex-progress-action";
@@ -36,7 +41,9 @@ const buildInitialProgressState = (data: MainlinePlayProgressPokedexData) => {
 /*
  * Marking a Play's Pokédex, the same from its page and from the phone's +:
  * a mark shows at once while it saves, and a species already saving or
- * already in that state is left alone. Several at once say so in a toast.
+ * already in that state is left alone. Marking one is silent. Taking a mark
+ * away, and a whole range either way (`rangeLabel`), says so in a toast with
+ * Undo, which puts back what was recorded with its dates.
  * Marks saved from the other place show here once the data is read again.
  */
 export const usePokedexMarks = (
@@ -52,6 +59,8 @@ export const usePokedexMarks = (
   const updateSpeciesStates = async (
     requestedSpeciesIds: number[],
     state: PokedexProgressState,
+    /* A range's Mark all or Unmark all, named by its range ("001 – 060"). */
+    rangeLabel?: string,
   ) => {
     const entriesBySpeciesId = new Map(
       data.scopes
@@ -80,22 +89,62 @@ export const usePokedexMarks = (
       return;
     }
 
+    let previousRecords: PokedexProgressRecord[] = [];
     const result = await mark({
       fallbackError: "Unable to update Pokédex progress.",
       next: new Map(speciesIds.map((speciesId) => [speciesId, state])),
       previous,
-      save: () =>
-        speciesIds.length === 1
+      save: async () => {
+        const saved = await (speciesIds.length === 1
           ? updatePokedexSpeciesProgress({
               playId,
               speciesId: speciesIds[0],
               state,
             })
-          : updatePokedexSpeciesProgressBulk({ playId, speciesIds, state }),
+          : updatePokedexSpeciesProgressBulk({ playId, speciesIds, state }));
+
+        previousRecords = saved.previousRecords ?? [];
+
+        return saved;
+      },
     });
 
-    if (result && speciesIds.length > 1) {
-      toast.success(result.message);
+    if (!result) {
+      return;
+    }
+
+    const tapped = entriesBySpeciesId.get(speciesIds[0]);
+    const message = getPokedexMarkChangeMessage({
+      name:
+        speciesIds.length === 1
+          ? (tapped?.displayFormName ?? tapped?.speciesName)
+          : undefined,
+      nextState: state,
+      previousStates: [...previous.values()],
+      rangeLabel,
+    });
+
+    if (message) {
+      toast.success(message, {
+        action: {
+          label: "Undo",
+          onClick: () => {
+            void mark({
+              fallbackError: "Unable to bring back Pokédex progress.",
+              next: previous,
+              previous: new Map(
+                speciesIds.map((speciesId) => [speciesId, state]),
+              ),
+              save: () =>
+                restorePokedexSpeciesProgress({
+                  playId,
+                  records: previousRecords,
+                  speciesIds,
+                }),
+            });
+          },
+        },
+      });
     }
   };
 

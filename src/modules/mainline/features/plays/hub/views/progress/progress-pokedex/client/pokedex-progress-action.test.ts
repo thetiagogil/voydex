@@ -67,7 +67,11 @@ vi.mock("@/platform/local-db/open-local-db", () => ({
   })),
 }));
 
-import { updatePokedexSpeciesProgress } from "./pokedex-progress-action";
+import {
+  restorePokedexSpeciesProgress,
+  updatePokedexSpeciesProgress,
+  updatePokedexSpeciesProgressBulk,
+} from "./pokedex-progress-action";
 
 beforeEach(() => {
   writes.length = 0;
@@ -165,5 +169,85 @@ describe("updatePokedexSpeciesProgress clearing a Pokémon", () => {
 
     expect(writes[0]).toContain('"caught_at":"2026-10-20T10:00:00.000Z"');
     expect(writes[0]).toContain('"seen_at":"2026-10-20T10:00:00.000Z"');
+  });
+});
+
+describe("undoing a Pokédex save", () => {
+  it("answers a save with what was recorded before it, dates included", async () => {
+    state.records = [caughtRecord("2026-10-18T09:00:00.000Z")];
+
+    const result = await updatePokedexSpeciesProgress({
+      playId,
+      speciesId: 1,
+      state: "missing",
+    });
+
+    expect(result.previousRecords).toEqual([
+      caughtRecord("2026-10-18T09:00:00.000Z"),
+    ]);
+  });
+
+  it("answers Unmark all with every record it cleared", async () => {
+    state.records = [caughtRecord("2026-10-18T09:00:00.000Z")];
+
+    const result = await updatePokedexSpeciesProgressBulk({
+      playId,
+      speciesIds: [1],
+      state: "missing",
+    });
+
+    expect(writes).toEqual(["delete mainline_play_pokedex_species_progress"]);
+    expect(result.previousRecords).toHaveLength(1);
+  });
+
+  it("puts an unmarked catch back with the day it was caught", async () => {
+    const result = await restorePokedexSpeciesProgress({
+      playId,
+      records: [caughtRecord("2026-10-18T09:00:00.000Z")],
+      speciesIds: [1],
+    });
+
+    expect(result.status).toBe("success");
+    expect(writes).toEqual([
+      `upsert mainline_play_pokedex_species_progress ${JSON.stringify([
+        { ...caughtRecord("2026-10-18T09:00:00.000Z"), play_id: playId },
+      ])}`,
+    ]);
+  });
+
+  it("clears a Pokémon that had no record before Mark all", async () => {
+    const result = await restorePokedexSpeciesProgress({
+      playId,
+      records: [],
+      speciesIds: [1],
+    });
+
+    expect(result.status).toBe("success");
+    expect(writes).toEqual(["delete mainline_play_pokedex_species_progress"]);
+  });
+
+  it("leaves out a record for a Pokémon the save never touched", async () => {
+    await restorePokedexSpeciesProgress({
+      playId,
+      records: [
+        caughtRecord("2026-10-18T09:00:00.000Z"),
+        { ...caughtRecord("2026-10-18T09:00:00.000Z"), species_id: 2 },
+      ],
+      speciesIds: [1],
+    });
+
+    expect(writes).toHaveLength(1);
+    expect(writes[0]).not.toContain('"species_id":2');
+  });
+
+  it("refuses a record whose date is not a date", async () => {
+    const result = await restorePokedexSpeciesProgress({
+      playId,
+      records: [{ ...caughtRecord("yesterday"), species_id: 1 }],
+      speciesIds: [1],
+    });
+
+    expect(result.status).toBe("error");
+    expect(writes).toEqual([]);
   });
 });

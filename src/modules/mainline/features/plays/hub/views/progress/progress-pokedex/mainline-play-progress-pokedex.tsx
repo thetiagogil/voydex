@@ -83,8 +83,8 @@ export const MainlinePlayProgressPokedex = ({
       browseScopes={browseOnlyScopes}
       isSpeciesPending={isSpeciesPending}
       onScopeChange={selectScope}
-      onSpeciesBulkStateChange={(speciesIds, state) => {
-        void updateSpeciesStates(speciesIds, state);
+      onSpeciesBulkStateChange={(speciesIds, state, rangeLabel) => {
+        void updateSpeciesStates(speciesIds, state, rangeLabel);
       }}
       onSpeciesStateChange={(speciesId, state) => {
         void updateSpeciesStates([speciesId], state);
