@@ -107,7 +107,12 @@ test.describe("Progress on a phone", () => {
     const next = page.getByRole("button", { name: /Next objective$/ });
 
     await expect(page.getByRole("button", { name: /^Record / })).toHaveCount(0);
-    await expect(next).toBeInViewport();
+    await expect(next).toBeInViewport({ ratio: 1 });
+    /* It is on the first screen, so nothing scrolls: the tabs stay in sight. */
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(
+      page.getByRole("link", { name: "Story", exact: true }),
+    ).toBeInViewport();
 
     /* Places with nothing to do there fold away; one with a battle stays. */
     await expect(page.getByRole("button", { name: /^Route 1\b/ })).toHaveCount(
@@ -133,6 +138,49 @@ test.describe("Progress on a phone", () => {
     await record.click();
     await recorded;
     await expect(page.getByText(`${firstName} recorded`)).toBeVisible();
+  });
+
+  test("lands on an objective further down the route with the stop before it under the bar @phone", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Phone long Story run"),
+      partner: "Charmander",
+    });
+    const story = `/app/plays/play/progress/story?id=${playId}`;
+
+    await page.goto(story, { waitUntil: "networkidle" });
+    /* Three badges in, with everything on the way. */
+    await page.getByRole("button", { name: /^Thunder Badge(?!,)/ }).click();
+    const recorded = waitForAction(page);
+
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Record Thunder Badge" })
+      .click();
+    await recorded;
+
+    await page.goto(story, { waitUntil: "networkidle" });
+    const next = page.getByRole("button", { name: /Next objective$/ });
+
+    await expect(next).toBeInViewport({ ratio: 1 });
+
+    /* The stop before it sits right under the title bar, whole. */
+    const edges = await next.evaluate((stop) => {
+      const before = stop.closest("li")!.previousElementSibling!;
+      const bar = document.querySelector("[data-phone-title-bar]")!;
+
+      return {
+        bar: bar.getBoundingClientRect().bottom,
+        before: before.getBoundingClientRect().top,
+        scrolled: window.scrollY,
+      };
+    });
+
+    expect(edges.scrolled).toBeGreaterThan(0);
+    expect(edges.before - edges.bar).toBeGreaterThanOrEqual(0);
+    expect(edges.before - edges.bar).toBeLessThanOrEqual(16);
   });
 
   test("shows collectibles one area at a time, with big tiles to tick and its actions behind More @phone", async ({

@@ -10,12 +10,16 @@ const Switch = ({
 }: SwitchPrimitive.Root.Props & {
   size?: "sm" | "default";
 }) => {
+  /*
+   * Drawn 24px tall; on phones its tap reaches 12px past it above and
+   * below, counted from inside its 1px border, so the reach is over 44px.
+   */
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
       data-size={size}
       className={cn(
-        "peer group/switch aria-invalid:border-danger data-checked:bg-calm data-unchecked:bg-mute focus-ring relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-6 data-[size=default]:w-10 data-[size=sm]:h-4.5 data-[size=sm]:w-8 max-md:after:-inset-y-2.5",
+        "peer group/switch aria-invalid:border-danger data-checked:bg-calm data-unchecked:bg-mute focus-ring relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-6 data-[size=default]:w-10 data-[size=sm]:h-4.5 data-[size=sm]:w-8 max-md:after:-inset-y-3",
         className,
       )}
       {...props}

@@ -36,20 +36,19 @@ export const findSmallTaps = (page: Page) =>
       const after = getComputedStyle(element, "::after");
 
       if (after.content !== "none" && after.position === "absolute") {
-        let reach = box;
+        let anchor: HTMLElement | null = element;
 
         if (style.position === "static") {
-          let anchor = element.parentElement;
+          anchor = element.parentElement;
 
           while (anchor && getComputedStyle(anchor).position === "static") {
             anchor = anchor.parentElement;
           }
-
-          if (anchor) reach = anchor.getBoundingClientRect();
         }
 
+        /* The layer is placed from inside its anchor's outline. */
         height =
-          reach.height -
+          (anchor ?? element).clientHeight -
           (Number.parseFloat(after.top) || 0) -
           (Number.parseFloat(after.bottom) || 0);
       }
