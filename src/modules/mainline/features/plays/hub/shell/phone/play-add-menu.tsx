@@ -17,7 +17,7 @@ import {
   hasMilestoneDecision,
 } from "@/modules/mainline/features/plays/hub/data/next-objective-record";
 import { PokedexMarkSheet } from "@/modules/mainline/features/plays/hub/views/progress/progress-pokedex/sections/mark-sheet/pokedex-mark-sheet";
-import { formatJourneyPosition } from "@/modules/mainline/features/plays/shared/data/play-milestones";
+import { formatChapterProgress } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { useLocalPageRead } from "@/platform/local-db/local-db-context";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Link } from "@/shared/components/link";
@@ -69,8 +69,11 @@ const RecordNextObjectiveItem = ({
   const justRecordedId = usePlayJustRecorded();
   const { isPending, recordNext } = useRecordNextObjective();
   const next = data?.nextMilestone ?? null;
-  const position = data?.nextMilestonePosition ?? null;
-  const objective = getNextObjectiveRecord(next, position);
+  const chapter = data?.nextMilestoneChapter ?? null;
+  const objective = getNextObjectiveRecord(
+    next,
+    data?.nextMilestonePosition ?? null,
+  );
 
   if (!next || !objective) {
     return null;
@@ -79,8 +82,8 @@ const RecordNextObjectiveItem = ({
   const content = (
     <MenuOptionContent
       description={
-        position
-          ? `Next objective · ${formatJourneyPosition(position)}`
+        chapter
+          ? `Next objective · ${formatChapterProgress(chapter)}`
           : "Your next objective"
       }
       leading={recordIcon}

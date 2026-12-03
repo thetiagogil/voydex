@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { useRecordMilestone } from "@/modules/mainline/features/plays/hub/client/use-record-milestone";
-import { formatMilestoneRange } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import {
   createStampOrder,
   stampStepMs,
@@ -28,7 +27,10 @@ import {
 } from "./data/story-recording-overrides";
 import type { StoryMilestoneActionIntent } from "./client/story-milestone-action";
 import { getStoryArrivalTarget } from "./utils/story-arrival";
-import type { StoryMilestoneChoice } from "./sections/detail/story-milestone-actions";
+import {
+  getStoryMilestoneChoiceStep,
+  type StoryMilestoneChoice,
+} from "./utils/story-milestone-choice";
 import { StoryMilestoneEditor } from "./sections/detail/story-milestone-editor";
 import {
   StoryDetail,
@@ -400,33 +402,23 @@ export const MainlinePlayProgressStory = ({
   };
 
   /*
-   * Record is one tap (v3): the milestone is recorded where you are, with
-   * the required ones and choices before it still open unless "Record only
-   * this one", its stop's marker stamps down, and the toast offers Undo. A
-   * choice milestone still opens the form, since its choice has to be made.
+   * What a milestone's actions do (`getStoryMilestoneChoiceStep`): Record is
+   * one tap, and its stop's marker stamps down. A choice milestone, and what
+   * a recorded one offers, opens the form.
    */
   const openEditor = (
     milestone: StoryMilestone,
     choice: StoryMilestoneChoice,
   ) => {
-    const withTeam = choice === "complete-with-team";
-    const withEarlier = choice !== "complete-only";
-    const intent = withTeam || choice === "complete-only" ? "complete" : choice;
+    const step = getStoryMilestoneChoiceStep(
+      milestone,
+      choice,
+      findScope(milestone.id) ?? activeScope,
+    );
 
-    if (intent === "complete" && !milestone.decisionOptions.length) {
-      const earlier = withEarlier ? milestone.earlierToRecord : [];
-      const scope = findScope(milestone.id) ?? activeScope;
-      const requiredAdded = [milestone, ...earlier].filter(({ id }) =>
-        getScopeMilestones(scope).some(
-          (candidate) => candidate.id === id && candidate.isRequired,
-        ),
-      ).length;
-      const recordedName = earlier.length
-        ? `${milestone.name} and ${formatMilestoneRange(earlier.length, "before")}`
-        : milestone.name;
+    setIsDetailSheetOpen(false);
 
-      setIsDetailSheetOpen(false);
-
+    if (step.kind === "instant") {
       /*
        * Beside the route the panel stays on what was recorded, with focus
        * back on its stop, so a second tap never records the next one.
@@ -439,21 +431,20 @@ export const MainlinePlayProgressStory = ({
       recording.recordInstant(
         { id: milestone.id, name: milestone.name },
         {
-          earlierMilestoneIds: earlier.map(({ id }) => id),
-          includeTeam: withTeam,
-          keepsSnapshot: milestone.snapshotPolicySlug !== "none",
+          earlierMilestoneIds: step.earlierMilestoneIds,
+          includeTeam: step.includeTeam,
+          keepsSnapshot: step.keepsSnapshot,
           onChange: showRecording,
-          toastMessage: `${recordedName} recorded · ${scope.completedCount + requiredAdded} of ${scope.totalCount}`,
+          toastMessage: step.toastMessage,
         },
       );
       return;
     }
 
-    setIsDetailSheetOpen(false);
     setEditorMilestoneId(milestone.id);
-    setEditorIntent(intent);
-    setEditorRecordsTeam(withTeam);
-    setEditorRecordsEarlier(withEarlier);
+    setEditorIntent(step.intent);
+    setEditorRecordsTeam(step.recordsTeam);
+    setEditorRecordsEarlier(step.recordsEarlier);
     setIsEditorOpen(true);
   };
 

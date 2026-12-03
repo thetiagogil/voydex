@@ -53,3 +53,42 @@ export const readMainlinePlayCatchForms = async (
 
   return result.data ?? [];
 };
+
+/* The kinds of Pokédex a Play counts only when it asks for them (National). */
+const OPTIONAL_POKEDEX_KINDS = new Set(["national", "special"]);
+
+/*
+ * How many Pokédexes the card's count covers, so it can say "All Pokédexes"
+ * when that is more than one: those of the Play's game and of its
+ * expansions that count toward completion, the wider ones (National) only
+ * where the Play counts them. The same rule as the count itself
+ * (`mainline_play_completion_summary`).
+ */
+export const readMainlinePlayCountedPokedexCount = async (
+  supabase: ServerSupabaseClient,
+  {
+    includesOptionalPokedexes,
+    versionGroupIds,
+  }: { includesOptionalPokedexes: boolean; versionGroupIds: number[] },
+): Promise<number> => {
+  if (!versionGroupIds.length) {
+    return 0;
+  }
+
+  const result = await supabase
+    .schema("reference")
+    .from("pokedex")
+    .select("id, pokedex_kind")
+    .in("version_group_id", versionGroupIds)
+    .eq("is_completion_relevant", true);
+
+  if (result.error) {
+    throw new Error("Unable to load the Play's Pokédexes.");
+  }
+
+  return (result.data ?? []).filter(
+    (pokedex) =>
+      includesOptionalPokedexes ||
+      !OPTIONAL_POKEDEX_KINDS.has(pokedex.pokedex_kind),
+  ).length;
+};

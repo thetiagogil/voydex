@@ -3,8 +3,10 @@ import type {
   MainlinePlayMilestoneCategorySummary,
 } from "@/modules/mainline/features/plays/hub/types";
 import {
+  countChapterMilestones,
   numberJourneyMilestones,
   pickNextMilestoneRow,
+  type ChapterProgress,
   type JourneyPosition,
 } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 
@@ -73,8 +75,38 @@ const getOverviewNextPosition = (
 };
 
 /*
- * The next objective, chosen by the rule Story uses, and its place in its
- * journey. Pass the milestones in Story's order.
+ * The next objective's chapter and how far through it the Play is, counted
+ * as Story's chapter heading counts it ("DLC Story 2 of 8"). A chapter is a
+ * category within its journey.
+ */
+const getOverviewNextChapter = (
+  orderedMilestones: OverviewMilestone[],
+  nextMilestone: OverviewMilestone | null,
+): ChapterProgress | null => {
+  if (!nextMilestone?.category_name) {
+    return null;
+  }
+
+  return {
+    ...countChapterMilestones(
+      orderedMilestones.filter(
+        (milestone) =>
+          milestone.category_id === nextMilestone.category_id &&
+          milestone.version_group_id === nextMilestone.version_group_id,
+      ),
+      (milestone) => ({
+        isCompleted: Boolean(milestone.is_completed),
+        isRequired: Boolean(milestone.is_required_for_completion),
+      }),
+    ),
+    name: nextMilestone.category_name,
+  };
+};
+
+/*
+ * The next objective, chosen by the rule Story uses, its chapter and how
+ * far through it the Play is, and its place in its journey (for the toast).
+ * Pass the milestones in Story's order.
  */
 export const getOverviewMilestoneSummary = (
   orderedMilestones: OverviewMilestone[],
@@ -83,6 +115,10 @@ export const getOverviewMilestoneSummary = (
 
   return {
     nextMilestone,
+    nextMilestoneChapter: getOverviewNextChapter(
+      orderedMilestones,
+      nextMilestone,
+    ),
     nextMilestonePosition: getOverviewNextPosition(
       orderedMilestones,
       nextMilestone,

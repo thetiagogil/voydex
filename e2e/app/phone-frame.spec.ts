@@ -10,6 +10,22 @@ import { startPlay, uniquePlayName } from "../support/plays";
  */
 const titleBar = (page: Page) => page.locator("[data-phone-title-bar]");
 
+/* The Play's name in its bar: its box, its lines, and the bar round it. */
+const measurePlayName = (page: Page) =>
+  titleBar(page).evaluate((bar) => {
+    const name = bar.querySelector("h1 button span")!;
+    const box = name.getBoundingClientRect();
+    const style = getComputedStyle(name);
+
+    return {
+      bar: bar.getBoundingClientRect().height,
+      bottom: box.bottom - bar.getBoundingClientRect().top,
+      lines: Math.round(box.height / parseFloat(style.lineHeight)),
+      size: style.fontSize,
+      top: box.top - bar.getBoundingClientRect().top,
+    };
+  });
+
 test.describe("The phone's frame", () => {
   test.describe("on a phone", () => {
     test.skip(
@@ -77,6 +93,9 @@ test.describe("The phone's frame", () => {
         .getByRole("heading", { level: 1, name })
         .getByRole("button");
 
+      /* A short name stays on one line. */
+      expect((await measurePlayName(page)).lines).toBe(1);
+
       await expect(nameButton).toHaveAttribute("aria-expanded", "false");
       await nameButton.click();
       await expect(nameButton).toHaveAttribute("aria-expanded", "true");
@@ -113,6 +132,34 @@ test.describe("The phone's frame", () => {
       await expect(page).toHaveURL(/\/app\/plays$/);
       await expect(
         page.getByRole("navigation", { name: "Main" }),
+      ).toBeVisible();
+    });
+
+    test("a long Play name takes two lines inside the same bar @phone", async ({
+      page,
+    }) => {
+      await page.goto("/app/plays");
+      const barHeight = (await titleBar(page).boundingBox())!.height;
+      const name = uniquePlayName("Kanto with only Water types");
+
+      await startPlay(page, {
+        game: "Pokémon Red, 1996",
+        name,
+        partner: "Squirtle",
+      });
+
+      const measured = await measurePlayName(page);
+
+      /* Two lines of 17px, whole, and the bar no taller than any other. */
+      expect(measured.lines).toBe(2);
+      expect(measured.size).toBe("17px");
+      expect(measured.bar).toBe(barHeight);
+      expect(measured.top).toBeGreaterThanOrEqual(0);
+      expect(measured.bottom).toBeLessThanOrEqual(barHeight);
+      /* The heading says the whole name, and the bar keeps its tools. */
+      await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+      await expect(
+        titleBar(page).getByRole("link", { name: "Play settings" }),
       ).toBeVisible();
     });
 
