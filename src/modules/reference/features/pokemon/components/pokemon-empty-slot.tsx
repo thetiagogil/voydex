@@ -1,6 +1,5 @@
 import { dropTargetRingClassName } from "@/modules/reference/features/pokemon/components/drop-target-ring";
 import {
-  collectorCardNarrowClassNames,
   collectorCardSizeClassNames,
   type PokemonCollectorCardSize,
 } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
@@ -60,19 +59,12 @@ export const PokemonEmptySlot = ({
        * adds up to this one's), art, name and types. A top line adds no
        * height: it sits over the art.
        */}
-      <span
-        aria-hidden
-        className={cn(
-          "invisible block p-2",
-          collectorCardNarrowClassNames.slot,
-        )}
-      >
+      <span aria-hidden className="invisible block p-2">
         <span className={cn("block", sizeClassName.art)} />
         <span
           className={cn(
             "descender-room mt-2 block leading-tight",
             sizeClassName.name,
-            collectorCardNarrowClassNames.name,
           )}
         >
           {"\u00a0"}

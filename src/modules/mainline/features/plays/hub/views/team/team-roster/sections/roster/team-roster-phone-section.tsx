@@ -23,15 +23,16 @@ import {
 } from "./team-roster-model";
 
 /*
- * One grid for every card on a phone's roster: three across on every
- * phone, so the six fit the first screen. A card under about 110px wide
- * thins its band and steps its name down by itself, so names stay whole.
+ * One grid for every card on a phone's roster: two across on every phone
+ * (chosen 2026-12-03), so a card keeps its full form: its whole name, its
+ * types in words and its level whole between a warning and the shiny mark.
+ * The six at a glance are Overview's job.
  */
-const phoneCardGridClassName = "grid grid-cols-3 gap-2";
+const phoneCardGridClassName = "grid grid-cols-2 gap-3";
 
 /*
- * The Roster on a phone, so the team fits the first screen: the six as
- * collector cards three across (the first open place adds a Pokémon), then
+ * The Roster on a phone: the six as collector cards two across (the first
+ * open place adds a Pokémon), then
  * the reserve as the same cards with one card that adds to it in place of
  * its empty ones, and the Pokémon that retired or were replaced folded
  * under Past members, in white. Every Pokémon opens its sheet on a tap;

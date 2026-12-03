@@ -144,11 +144,11 @@ where the Play tracks both), and Add a note opens its dialog. Each opens
 once the menu has closed, so one overlay shows at a time. A mark made there
 shows on the Pokédex page behind it.
 
-On a phone (below 768px, #377) Team's Roster keeps the whole team on the
-first screen at 390 x 664, and on a smaller phone too (three across down
-to 320px wide, where a card thins its band and steps its name down so
-names stay whole): the six as collector cards three across (a rule a
-Pokémon breaks shows on its card), the first open place as the card that
+On a phone (below 768px, #377) Team's Roster shows the six as collector
+cards two across on every phone (chosen 2026-12-03: three across fitted
+the first screen but left a card too little room, and Overview already
+shows the six in one row), each in its full form with its name whole (a
+rule a Pokémon breaks shows on its card), the first open place as the card that
 opens Add Pokémon, the reserve as the same cards with one card that opens
 Add Pokémon on the reserve, then Past members, folded, as the same cards
 in white for the Pokémon that retired or were replaced (each opens its

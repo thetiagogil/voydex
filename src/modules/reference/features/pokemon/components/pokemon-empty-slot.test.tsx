@@ -1,10 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import {
-  collectorCardNarrowClassNames,
-  collectorCardSizeClassNames,
-} from "./pokemon-collector-card";
+import { collectorCardSizeClassNames } from "./pokemon-collector-card";
 import { PokemonEmptySlot } from "./pokemon-empty-slot";
 
 const render = (props: Partial<Parameters<typeof PokemonEmptySlot>[0]> = {}) =>
@@ -43,20 +40,6 @@ describe("PokemonEmptySlot", () => {
       }
     },
   );
-
-  it("steps down with a narrow card: its padding stands for the card's band and panel edge, and its name line follows", () => {
-    const html = render();
-
-    /* 8px, as the band's 6px and the panel's 2px, then 6px and 4px with the band. */
-    expect(html).toContain(
-      `invisible block p-2 ${collectorCardNarrowClassNames.slot}`,
-    );
-    expect(collectorCardNarrowClassNames).toMatchObject({
-      band: "@max-[6.25rem]/collector:p-1 @max-[5.5rem]/collector:p-0.5",
-      slot: "@max-[6.25rem]/collector:p-1.5 @max-[5.5rem]/collector:p-1",
-    });
-    expect(html).toContain(collectorCardNarrowClassNames.name);
-  });
 
   it("is a button named by its words with `onClick`", () => {
     const html = render({ onClick: () => {}, ring: true, text: "Add Pokémon" });

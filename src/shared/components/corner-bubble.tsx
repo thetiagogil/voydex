@@ -8,9 +8,10 @@ export type CornerBubbleCorner =
 
 /*
  * How far in a mark sits: `none` (12px) when the bubble is a sibling of the
- * card (a list item around it), `sticker` (8px) inside a collector card's
- * borderless light panel, level with the panel's top line. The position is
- * measured from inside the border.
+ * card (a list item around it), `sticker` (7px) inside a collector card's
+ * borderless light panel, where a bare 14px mark shares the centre of the
+ * panel's round corner and stands level with the top line's words. The
+ * position is measured from inside the border.
  */
 export type CornerBubbleBorder = "none" | "sticker";
 
@@ -20,9 +21,9 @@ const insetClassNames: Record<
 > = {
   none: { left: "left-3", right: "right-3", top: "top-3" },
   sticker: {
-    left: "left-2",
-    right: "right-2",
-    top: "top-2",
+    left: "left-1.75",
+    right: "right-1.75",
+    top: "top-1.75",
   },
 };
 
@@ -46,7 +47,7 @@ const getCornerClassName = (
    * Inside a card, clear of its edge so a list that clips never cuts it.
    * Marks that share a corner sit side by side (a pool tile's "!" before
    * its slot number), or stack with `flex-col`. A collector card puts its
-   * marks in its panel's top corners, along its top line (`sticker`, 8px in,
+   * marks in its panel's top corners, along its top line (`sticker`, 7px in,
    * level with the line's words).
    */
   switch (corner) {
@@ -89,15 +90,18 @@ export const CornerBubble = ({
 );
 
 /*
- * The marks a Pokémon card carries in its corners, drawn the same way: a
- * 24px round disc in the `bubble` white band (`SlotMark`, `WarningMark`,
- * `ShinyMark`), and a Pokédex entry's bare `PlayStateMark`. On a pool tile: its "!" and its slot
- * number side by side top-right. On a collector card, along its panel's top
- * line: a warning top-left, the shiny mark or a Pokédex entry's Play state
- * top-right. `npm run design:check` fails a card that draws its own.
+ * The marks a Pokémon card carries in its corners. A mark inside a
+ * collector card's panel is the bare 14px icon, with no disc behind it
+ * (`WarningMark`, `ShinyMark`, `PlayStateMark`, chosen 2026-12-03): the card
+ * is already in its type's colour, so a mark stays as quiet as the words on
+ * its line, and all three are one family. Along the panel's top line: a
+ * warning top-left, the shiny mark or a Pokédex entry's Play state
+ * top-right. A pool tile's slot number is the 24px disc in the `bubble`
+ * white band (`SlotMark`), beside its "!". `npm run design:check` fails a
+ * card that draws its own.
  */
 
-/* The number disc the slot and count marks share; each has its colour. */
+/* The number disc of a slot mark. */
 const numberMarkClassName =
   "copy-label bubble grid size-6 place-items-center rounded-full text-white tabular-nums";
 
@@ -111,13 +115,16 @@ export const SlotMark = ({ children }: { children: ReactNode }) => (
   </span>
 );
 
+/* A bare mark's box: no bigger than its icon, so the card places the icon. */
+const bareMarkClassName = "grid size-3.5 shrink-0 place-items-center";
+
 /*
- * A warning on a corner (a rule the Pokémon breaks): the soft amber "!". The
- * static twin of the raised tip in `ExplanatoryTip`, for a card that is
- * itself a link or a button; its words are read, not seen.
+ * A warning on a card's corner (a rule the Pokémon breaks): the amber
+ * triangle. The static twin of the raised tip in `ExplanatoryTip`, for a
+ * card that is itself a link or a button; its words are read, not seen.
  */
 export const WarningMark = ({ label }: { label: string }) => (
-  <span className="bg-warn-soft text-warn-ink bubble grid size-6 place-items-center rounded-full">
+  <span className={cn(bareMarkClassName, "text-warn-ink")}>
     <AppIcon icon={appIcons.status.warning} size="sm" />
     <span className="sr-only">, {label}</span>
   </span>
@@ -125,17 +132,14 @@ export const WarningMark = ({ label }: { label: string }) => (
 
 /*
  * A Pokédex entry's Play state: a Poké Ball when caught, an eye when seen.
- * It names itself to assistive tech. The bare icon, with no disc behind it
- * (chosen 2026-12-03): a caught card is already in its type's colour, so the
- * mark only confirms it and stays as quiet as the number across from it. Its
- * box is no bigger than the icon, so the card places the icon itself.
+ * It names itself to assistive tech.
  */
 export const PlayStateMark = ({ state }: { state: "caught" | "seen" }) => (
   <span
     role="img"
     aria-label={state === "caught" ? "Caught" : "Seen"}
     className={cn(
-      "grid size-3.5 shrink-0 place-items-center",
+      bareMarkClassName,
       state === "caught" ? "text-ball" : "text-ink-2",
     )}
   >
@@ -150,8 +154,8 @@ export const PlayStateMark = ({ state }: { state: "caught" | "seen" }) => (
 
 /* A shiny Pokémon's mark, in its type's colour; the word is read, not seen. */
 export const ShinyMark = () => (
-  <span className="bg-surface bubble grid size-6 place-items-center rounded-full">
-    <AppIcon icon={appIcons.product.shiny} size="sm" className="type-ink" />
+  <span className={cn(bareMarkClassName, "type-ink")}>
+    <AppIcon icon={appIcons.product.shiny} size="sm" />
     <span className="sr-only">, Shiny</span>
   </span>
 );

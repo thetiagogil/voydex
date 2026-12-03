@@ -77,7 +77,7 @@ test.describe("Team on a phone", () => {
     });
   });
 
-  test("shows the six on the first screen, three across, and nothing drags @phone", async ({
+  test("shows the team two across on every phone, each card in its full form, and nothing drags @phone", async ({
     page,
   }) => {
     /* Five Pokémon join the partner first, one sheet each. */
@@ -94,44 +94,18 @@ test.describe("Team on a phone", () => {
       await addFromPlus(page, search, choice);
     }
 
-    /* An iPhone in Safari, the size the plan measured. */
-    await page.setViewportSize({ width: 390, height: 664 });
-    await page.evaluate(() => window.scrollTo(0, 0));
-    const cards = activeTeam(page).getByRole("button", {
-      name: /, Active slot \d$/,
-    });
-
-    await expect(cards).toHaveCount(6, forTheAnswer);
-    const bar = await page
-      .getByRole("navigation", { name: "Play sections" })
-      .boundingBox();
-    const rows = new Map<number, number>();
-
-    expect(bar).not.toBeNull();
-
-    for (const card of await cards.all()) {
-      const box = await card.boundingBox();
-
-      /* Whole, above the bottom bar, with no scrolling. */
-      expect(box).not.toBeNull();
-      expect(box!.y).toBeGreaterThanOrEqual(0);
-      expect(box!.y + box!.height).toBeLessThanOrEqual(bar!.y);
-      const top = Math.round(box!.y);
-      rows.set(top, (rows.get(top) ?? 0) + 1);
-    }
-
-    /* Two rows of three, and nothing on the roster drags. */
-    expect([...rows.values()]).toEqual([3, 3]);
-    await expect(page.locator("main [draggable=true]")).toHaveCount(0);
-    expect(await findSmallTaps(page)).toEqual([]);
-    await expectAccessible(page);
+    await expect(
+      activeTeam(page).getByRole("button", { name: /, Active slot \d$/ }),
+    ).toHaveCount(6, forTheAnswer);
 
     /*
-     * Smaller phones keep three across, measured from the cards' own boxes:
-     * the six whole above the bar, every card one size (the reserve's add
-     * card too) and every name drawn whole.
+     * Measured from the cards' own boxes at every phone size: three rows of
+     * two, every card one size (the reserve's add card too), every name
+     * drawn whole and the first row whole on the first screen.
      */
     for (const [width, height] of [
+      /* An iPhone in Safari, the size the plan measured. */
+      [390, 664],
       [375, 667],
       [360, 640],
       [320, 568],
@@ -151,9 +125,9 @@ test.describe("Team on a phone", () => {
           (top) => team.filter((card) => Math.round(card.top) === top).length,
         ),
         size,
-      ).toEqual([3, 3]);
+      ).toEqual([2, 2, 2]);
       expect(
-        team.filter((card) => card.top < 0 || card.bottom > barTop),
+        team.slice(0, 2).filter((card) => card.top < 0 || card.bottom > barTop),
         size,
       ).toEqual([]);
       expect(
@@ -167,8 +141,19 @@ test.describe("Team on a phone", () => {
         expect(Math.abs(card.width - team[0].width), size).toBeLessThan(0.5);
         expect(Math.abs(card.height - team[0].height), size).toBeLessThan(0.5);
       }
+      /* From 360px wide a card has its full form: its types in words. */
+      if (width >= 360) {
+        await expect(
+          activeTeam(page).getByText("Water", { exact: true }),
+          size,
+        ).toBeVisible();
+      }
       expect(await findSmallTaps(page), size).toEqual([]);
     }
+
+    /* Nothing on the roster drags. */
+    await expect(page.locator("main [draggable=true]")).toHaveCount(0);
+    await expectAccessible(page);
   });
 
   test("starts a blank team on one place to tap, and keeps the reserve away until it has a Pokémon @phone", async ({
@@ -572,20 +557,25 @@ test.describe("Team on a phone", () => {
 
     await expect(card).toBeVisible(forTheAnswer);
 
-    for (const [width, marks] of [
-      /* Both marks, the number alone between them. */
-      [390, 2],
-      /* A narrow card draws the warning and reads the shiny mark. */
-      [360, 1],
-      [320, 1],
-    ]) {
+    /*
+     * On every phone: "Lv. 100" whole between the two marks, each the bare
+     * 14px icon on the centre of its panel corner, level with the letters.
+     */
+    for (const width of [390, 360, 320]) {
       await page.setViewportSize({ width, height: 664 });
       await expect(card).toBeVisible();
-      expect(await measureCollectorLevel(card), `at ${width}px`).toEqual({
-        cut: false,
-        marks,
-        underMark: false,
-      });
+      const line = await measureCollectorLevel(card);
+      const size = `at ${width}px`;
+
+      expect(line.cut, size).toBe(false);
+      expect(line.prefixDrawn, size).toBe(true);
+      expect(line.underMark, size).toBe(false);
+      expect(line.marks, size).toHaveLength(2);
+      for (const mark of line.marks) {
+        expect(mark.size, size).toBe(14);
+        expect(mark.fromCornerCentre, size).toBeLessThan(0.5);
+        expect(Math.abs(mark.offLine), size).toBeLessThan(0.6);
+      }
     }
     await expectAccessible(page);
   });

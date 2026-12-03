@@ -214,27 +214,77 @@ export const measureSheetTitle = (sheet: Locator) =>
 export type CollectorLevelBox = {
   /* The level ends in "…": it has more letters than room. */
   cut: boolean;
-  /* How many marks are drawn in the panel's corners. */
-  marks: number;
+  /* The marks drawn in the panel's corners, the left one first. */
+  marks: {
+    /* From the centre of the panel's round corner to the mark's centre. */
+    fromCornerCentre: number;
+    /* The mark's middle less the middle of the level's letters. */
+    offLine: number;
+    size: number;
+  }[];
+  /* "Lv." is drawn before the number, not only read. */
+  prefixDrawn: boolean;
   /* The level's box runs under a mark drawn beside it. */
   underMark: boolean;
 };
 
-/* Measures a team card's level against the marks in its panel's corners. */
+/*
+ * Measures a team card's level against the marks in its panel's corners:
+ * each mark's size and place on its corner, and how level it stands with
+ * the level's own letters.
+ */
 export const measureCollectorLevel = (card: Locator) =>
   card.evaluate((root): CollectorLevelBox => {
-    const level = root.querySelector(
-      '[data-slot="collector-top-line"] > span:last-child',
-    )!;
+    const line = root.querySelector('[data-slot="collector-top-line"]')!;
+    const level = line.querySelector<HTMLElement>(":scope > span:last-child")!;
+    const panelBox = line.parentElement!.getBoundingClientRect();
+    const radius = parseFloat(
+      getComputedStyle(line.parentElement!).borderTopLeftRadius,
+    );
     const box = level.getBoundingClientRect();
+    /* The letters' own middle: the baseline from an empty box, the rest from the font. */
+    const probe = document.createElement("span");
+
+    probe.style.cssText = "display:inline-block;width:0;height:0";
+    level.append(probe);
+    const baseline = probe.getBoundingClientRect().bottom;
+
+    probe.remove();
+    const style = getComputedStyle(level);
+    const context = document.createElement("canvas").getContext("2d")!;
+
+    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const ink = context.measureText(level.textContent ?? "");
+    const middle =
+      baseline -
+      (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2;
+    const round = (value: number) => Math.round(value * 100) / 100;
     /* A mark read but not drawn is a 1px box. */
-    const marks = [...root.querySelectorAll("[data-corner]")]
+    const marks = [...root.querySelectorAll("[data-corner] > *")]
       .map((mark) => mark.getBoundingClientRect())
-      .filter((mark) => mark.width > 1);
+      .filter((mark) => mark.width > 1)
+      .sort((first, second) => first.left - second.left);
 
     return {
       cut: level.scrollWidth > level.clientWidth,
-      marks: marks.length,
+      marks: marks.map((mark) => {
+        const centre = (mark.left + mark.right) / 2;
+        const onLeft = centre < (panelBox.left + panelBox.right) / 2;
+
+        return {
+          fromCornerCentre: round(
+            Math.hypot(
+              centre -
+                (onLeft ? panelBox.left + radius : panelBox.right - radius),
+              (mark.top + mark.bottom) / 2 - (panelBox.top + radius),
+            ),
+          ),
+          offLine: round((mark.top + mark.bottom) / 2 - middle),
+          size: round(mark.width),
+        };
+      }),
+      prefixDrawn:
+        (level.firstElementChild?.getBoundingClientRect().width ?? 0) > 1,
       underMark: marks.some(
         (mark) => box.left < mark.right - 0.5 && box.right > mark.left + 0.5,
       ),
