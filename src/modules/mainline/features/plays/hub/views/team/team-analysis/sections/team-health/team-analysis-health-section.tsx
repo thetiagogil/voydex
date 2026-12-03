@@ -232,34 +232,47 @@ const HealthLine = ({ parts }: { parts: TeamAnalysisHealthLinePart[] }) =>
   ));
 
 const TeamAnalysisHealthCard = ({
+  className,
   members,
   metric,
 }: {
+  className?: string;
   members: MainlinePlayTeamMember[];
   metric: TeamAnalysisHealthMetric;
 }) => {
   const statusLabel = teamAnalysisHealthStatusLabels[metric.status];
 
   return (
-    <Card size="sm" className="gap-0">
-      <div className="flex items-center justify-between gap-2">
+    /*
+     * Its four lines sit on the grid's own rows (`subgrid`), so two cards
+     * side by side keep their verdicts, scales and lines level even where
+     * one title takes two lines (two across on a phone).
+     */
+    <Card
+      size="sm"
+      className={cn("row-span-4 grid grid-rows-subgrid gap-0", className)}
+    >
+      {/* The "i" stays on the title's first line where the title takes two. */}
+      <div className="copy-strong flex items-start justify-between gap-1 leading-snug">
         <h3 className="copy-strong font-sans leading-snug tracking-normal">
           {metric.title}
         </h3>
-        <ExplanatoryTip
-          align="end"
-          side="bottom"
-          triggerLabel={`Why ${metric.title} reads ${statusLabel}`}
-          content={
-            <TeamHealthTip
-              members={members}
-              tip={metric.tip}
-              status={metric.status}
-              statusLabel={statusLabel}
-              title={metric.title}
-            />
-          }
-        />
+        <span className="flex h-lh shrink-0 items-center">
+          <ExplanatoryTip
+            align="end"
+            side="bottom"
+            triggerLabel={`Why ${metric.title} reads ${statusLabel}`}
+            content={
+              <TeamHealthTip
+                members={members}
+                tip={metric.tip}
+                status={metric.status}
+                statusLabel={statusLabel}
+                title={metric.title}
+              />
+            }
+          />
+        </span>
       </div>
 
       {/*
@@ -317,10 +330,16 @@ export const TeamAnalysisHealthSection = ({
           <HealthLine parts={verdict.next} />
         </p>
       ) : null}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-        {metrics.map((metric) => (
+      {/*
+       * Two by two up to 1024px, so all four show on a phone's first
+       * screen, then four across. The cards' lines share the grid's rows,
+       * so the space between the two rows of cards is the second row's own.
+       */}
+      <div className="grid grid-cols-2 gap-x-3 sm:gap-x-4 lg:grid-cols-4">
+        {metrics.map((metric, index) => (
           <TeamAnalysisHealthCard
             key={metric.id}
+            className={index < 2 ? undefined : "mt-3 sm:mt-4 lg:mt-0"}
             members={members}
             metric={metric}
           />
