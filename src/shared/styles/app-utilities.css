@@ -255,9 +255,13 @@
     0 3px 6px -3px rgb(var(--shade) / 0.28);
 }
 
-/* The one open slot: anything missing or not yet yours, dashed at one width. */
+/*
+ * The one open slot: anything missing or not yet yours, dashed at one width.
+ * A whole 2px: browsers draw a border in whole pixels, so a half pixel here
+ * would leave a card's edge a different size from one browser to the next.
+ */
 @utility empty-slot {
-  border: 2.5px dashed var(--dash);
+  border: 2px dashed var(--dash);
   background-color: transparent;
 }
 

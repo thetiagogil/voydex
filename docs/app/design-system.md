@@ -308,7 +308,13 @@ glass.
   (`SlotMark`) to its left, so a pick never moves the warning. The tile's own
   tip only names a form ("Alolan Raichu"), so no note shows twice. A Pokédex
   entry is a collector-shaped card with no slot, so its Play state mark
-  (`PlayStateMark`, a Poké Ball or an eye) takes its panel's top-right. A collector card's panel keeps its top edge
+  (`PlayStateMark`, a Poké Ball or an eye) takes its panel's top-right, and
+  its number is level with the mark's centre and as far in from its own
+  side, the same on a caught, a seen and a missing entry (a mark never
+  moves a number). On the smallest tile (four across on a phone) the mark
+  is the bare 14px icon and shares the centre of the panel's round corner,
+  7px in from the top and the side, with the number 7px in on its line. A
+  browser test measures all of this. A collector card's panel keeps its top edge
   for the Pokédex number and the count (or a team card's level), and its
   marks sit in the panel's top corners, along that line: a warning top-left
   and the shiny mark top-right, the line's words making room for each
@@ -493,7 +499,9 @@ additions:
 - **`Toaster`** (`ui/sonner.tsx`): mounted once in the app shell. A toast
   floats, so it is the white panel of everything that floats (a menu's
   surface: white, a thin line, the float shadow), 48px tall, bottom centre
-  on phones and bottom right from 768px. Its icon alone carries the status
+  on phones and bottom right from 768px. Its words take the room it has, so
+  its button always ends it, as far from the end as from the top and the
+  bottom, also on a phone, where a toast spans the width. Its icon alone carries the status
   colour (green saved, wine failed, amber a warning). Its buttons are the
   app's own: the action is the quiet outlined button (most are Undo, never
   the page's main action, so never red) and the way out is bare words
@@ -637,7 +645,7 @@ medallion's or badge stamp's white band, its ring in `--mr` and the soft
 drop), `sticker-type-band` (a picked sticker's band in its type's colour),
 `tile-link-earned` (a row you can open for something you earned, in a soft
 tint of `--t`: Story's recorded milestones), `plain-card` (a reference card you don't own: white,
-a thin `line` and the small edge) and `empty-slot` (the one open slot: 2.5px dashed
+a thin `line` and the small edge) and `empty-slot` (the one open slot: 2px dashed
 `dash`, no fill). Don't hand-roll any of them. `step-back` fades and greys
 the art of what belongs to another game than the one picked (the other
 version's exclusives, a game a Pokémon isn't in) while its words stay

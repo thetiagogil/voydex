@@ -54,8 +54,8 @@ describe("PokemonEmptySlot", () => {
     const html = render();
 
     expect(html).toContain("@container/collector");
-    /* 2.5px of dashes and 3.5px of padding: the card's 6px frame. */
-    expect(html).toContain("p-[3.5px]");
+    /* 2px of dashes and 4px of padding: the card's 6px frame. */
+    expect(html).toMatch(/(?:^|\s)p-1(?:\s|")/);
   });
 
   it("rings the slot a dragged Pokémon would land on", () => {

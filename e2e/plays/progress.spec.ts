@@ -8,6 +8,7 @@ import {
   uniquePlayName,
 } from "../support/plays";
 import { forTheAnswer, waitForAction } from "../support/actions";
+import { measureCollectorTopLine, measureToastButton } from "../support/boxes";
 import { showEveryPlace, storyDetail } from "../support/story";
 
 test.describe("Progress", () => {
@@ -330,6 +331,21 @@ test.describe("Progress", () => {
     await expect(
       page.getByRole("button", { name: "Mark Pidgey as Caught" }),
     ).toBeVisible();
+
+    /*
+     * Undo ends the toast, as far from its end as from its top and bottom,
+     * also on a phone, where the toast is wider than its words.
+     */
+    await expect
+      .poll(async () => {
+        const undo = await measureToastButton(page);
+
+        return Math.max(
+          Math.abs(undo.fromEnd - undo.fromTop),
+          Math.abs(undo.fromEnd - undo.fromBottom),
+        );
+      })
+      .toBeLessThanOrEqual(0.5);
     await page.getByRole("button", { name: "Undo" }).click();
     await broughtBack;
     await expect(
@@ -347,6 +363,73 @@ test.describe("Progress", () => {
     await expect(latest).toHaveCount(2, forTheAnswer);
     await expect(latest.first()).toHaveAccessibleName("Rattata");
     await expect(latest.last()).toHaveAccessibleName("Pidgey");
+  });
+
+  test("places an entry's number and mark alike, caught, seen or missing @phone", async ({
+    page,
+  }) => {
+    await page.goto(`/app/plays/play/progress/pokedex?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    /* Bulbasaur caught, Ivysaur seen, Venusaur missing. */
+    let saved = waitForAction(page);
+
+    await page
+      .getByRole("button", { name: "Mark Bulbasaur as Caught" })
+      .click();
+    await saved;
+    const sheet = await openFilters(page);
+
+    await sheet.filters
+      .getByRole("button", { name: "Seen", exact: true })
+      .first()
+      .click();
+    await sheet.close();
+    saved = waitForAction(page);
+    await page.getByRole("button", { name: "Mark Ivysaur as Seen" }).click();
+    await saved;
+    await page.mouse.move(0, 0);
+
+    const cardOf = (name: string) =>
+      page
+        .locator("article")
+        .filter({ has: page.getByText(name, { exact: true }) })
+        .first();
+    const [caught, seen, missing] = await Promise.all(
+      ["Bulbasaur", "Ivysaur", "Venusaur"].map((name) =>
+        measureCollectorTopLine(cardOf(name)),
+      ),
+    );
+
+    /* One card, three states: the same size, the number in the same place. */
+    for (const state of [caught!, seen!]) {
+      expect(state.card).toEqual(missing!.card);
+      expect(state.number).toEqual(missing!.number);
+    }
+
+    expect(missing!.mark).toBeNull();
+
+    for (const { mark, number, panelRadius } of [caught!, seen!]) {
+      /* The mark is as far in from its side as the number is from its own. */
+      expect(Math.abs(mark!.fromPanelSide - number.fromPanelSide)).toBeLessThan(
+        0.5,
+      );
+      /* And they share one line: the mark's middle is the digits' middle. */
+      expect(Math.abs(mark!.middle - number.middle)).toBeLessThan(0.5);
+      /*
+       * A round mark in a round corner: one small enough shares the
+       * corner's centre (the bare icon on the smallest tile), a bigger one
+       * (the 24px disc) is as far from the top as from the side.
+       */
+      if (mark!.size <= panelRadius) {
+        expect(mark!.fromCornerCentre).toBeLessThan(0.5);
+      } else {
+        expect(Math.abs(mark!.fromPanelTop - mark!.fromPanelSide)).toBeLessThan(
+          0.5,
+        );
+      }
+    }
   });
 
   test("marks and unmarks a whole range, each with Undo @phone", async ({
