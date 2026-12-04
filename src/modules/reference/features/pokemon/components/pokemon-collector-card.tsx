@@ -55,6 +55,14 @@ type PokemonCollectorCardProps = {
   count?: string;
   /* With `href`, the card is a link; with `onClick`, a button you can pick. */
   href?: string;
+  /*
+   * Room for the top line with nothing on it. A card on a team (`lg`: the
+   * Roster, Overview, a Plan's targets in a Play) keeps it, so the same
+   * Pokémon stands at one place and size on every team card, with a level
+   * or without one. The Team Planner's cards never show a level and leave
+   * it out, so their small cards on a phone keep a big picture.
+   */
+  keepTopLine?: boolean;
   /* On a team: its level, at the right end of the top line. */
   level?: number | null;
   name: string;
@@ -111,7 +119,11 @@ type PokemonCollectorCardProps = {
  * two read as the same card.
  */
 const fullCardClassNames = {
-  name: "copy-strong @min-[9.5rem]/collector:font-display @min-[9.5rem]/collector:text-17 @min-[9.5rem]/collector:font-semibold",
+  /*
+   * A card three across on a phone (under 7.5rem) says its name at 13px, so
+   * a long one ("Barraskewda") stays whole.
+   */
+  name: "copy-strong @max-[7.5rem]/collector:copy-label @min-[9.5rem]/collector:font-display @min-[9.5rem]/collector:text-17 @min-[9.5rem]/collector:font-semibold",
   typesLine: "h-4.5 @min-[9.5rem]/collector:h-6",
   art: "aspect-square max-h-44",
 };
@@ -135,6 +147,15 @@ export const collectorCardSizeClassNames: Record<
  */
 export const collectorCardGridClassName =
   "grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-[repeat(auto-fill,minmax(172px,1fr))] sm:gap-x-4";
+
+/*
+ * A team's cards on a phone, three across as the Team Planner's from a
+ * 360px phone up (two on a smaller one, where a third card would leave its
+ * Pokémon too small): the Roster and a Plan's targets in a Play, so the
+ * same Pokémon stands at one size on both.
+ */
+export const teamCardPhoneGridClassName =
+  "grid grid-cols-2 gap-3 min-[22.5rem]:grid-cols-3 min-[22.5rem]:gap-2";
 
 /*
  * A glint that crosses a collector card under the pointer, as light across
@@ -170,6 +191,7 @@ export const PokemonCollectorCard = ({
   dexState,
   href,
   imageUrl,
+  keepTopLine: keepTopLineProp,
   level,
   name,
   nameReadAs,
@@ -197,20 +219,14 @@ export const PokemonCollectorCard = ({
   /* Its marks, which stand at its left end, after the number. */
   const hasMarks = shiny || Boolean(warning);
   const hasTopLine = hasWords || hasMarks;
-  /*
-   * A card on a team (`lg`: the Roster, Overview, a Plan's targets, the
-   * Team Planner) keeps its top line's room with nothing on it too, so the
-   * same Pokémon stands at one place and size on every team card, with a
-   * level or without one.
-   */
-  const keepsTopLine = size === "lg";
+  const keepTopLine = keepTopLineProp ?? size === "lg";
   /*
    * The top line is the card's own: the art always stands below it, so no
    * Pokémon reaches under its level, its count or a mark. A Pokédex
    * entry's picture fills its box but for a little room at the top, so its
    * number and Play state stay readable over it.
    */
-  const artBelowLine = !dexState && (hasTopLine || keepsTopLine);
+  const artBelowLine = !dexState && (hasTopLine || keepTopLine);
   /*
    * Under a right end alone (a level, "4 Plays", "Your partner") or on a
    * team card the art takes all the room the line leaves, so the Pokémon
@@ -218,7 +234,7 @@ export const PokemonCollectorCard = ({
    * keeps its margin.
    */
   const artFillsBelowLine =
-    artBelowLine && !number && (hasWords || keepsTopLine);
+    artBelowLine && !number && (hasWords || keepTopLine);
   /* Not caught, or not yours now: a dashed outline round the silhouette. */
   const missing = dexState === "missing" || absent === "missing";
   /* Seen, yours before, or never yours: the card in white. */
@@ -352,12 +368,13 @@ export const PokemonCollectorCard = ({
                   {count || (
                     <>
                       {/*
-                       * On the narrowest card with a mark beside it the level
-                       * shows its number alone; "Lv." is still read.
+                       * On a card three across on a phone, with a mark
+                       * beside it, the level shows its number alone, so
+                       * "100" stays whole; "Lv." is still read.
                        */}
                       <span
                         className={cn(
-                          hasMarks && "@max-[6rem]/collector:sr-only",
+                          hasMarks && "@max-[7.5rem]/collector:sr-only",
                         )}
                       >
                         Lv.{" "}

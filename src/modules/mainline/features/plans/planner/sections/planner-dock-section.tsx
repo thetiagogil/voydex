@@ -289,6 +289,8 @@ export const PlannerDockSection = ({
                   nameReadAs={pokemon.name}
                   tip={getPlannerFormTip(pokemon)}
                   count={replacing ? "Replace" : undefined}
+                  /* Never a level: the picture takes the line's room too. */
+                  keepTopLine={false}
                   types={pokemon.types}
                   /* Under a drag, or any card while one waits to replace it. */
                   target={drag.isOver(index) || Boolean(replacing)}

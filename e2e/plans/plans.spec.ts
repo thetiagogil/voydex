@@ -453,9 +453,11 @@ test.describe("Team Planner", () => {
       const size = `at ${width}px`;
 
       /*
-       * Three rows of two as the Roster's, one size, names whole, and the
-       * first row whole above the bar.
+       * The Roster's grid: two rows of three from 360px wide, three rows
+       * of two on a smaller phone, one size, names whole, and the first row
+       * whole above the bar.
        */
+      const across = width >= 360 ? 3 : 2;
       expect(targets, size).toHaveLength(6);
       expect(
         [...new Set(targets.map((card) => Math.round(card.top)))].map(
@@ -463,10 +465,10 @@ test.describe("Team Planner", () => {
             targets.filter((card) => Math.round(card.top) === top).length,
         ),
         size,
-      ).toEqual([2, 2, 2]);
+      ).toEqual(across === 3 ? [3, 3] : [2, 2, 2]);
       expect(
         targets
-          .slice(0, 2)
+          .slice(0, across)
           .filter((card) => card.top < 0 || card.bottom > barTop),
         size,
       ).toEqual([]);
@@ -521,7 +523,7 @@ test.describe("Team Planner", () => {
     await expectAccessible(page);
   });
 
-  test("draws a Pokémon at one place on every team card, with a level or without, at every width @phone", async ({
+  test("draws a Pokémon at one place on every card of a Play's team and its Plan, with a level or without, at every width @phone", async ({
     isMobile,
     page,
   }) => {
@@ -621,9 +623,8 @@ test.describe("Team Planner", () => {
     }
 
     /*
-     * The Team Planner's card never has a level, and its Pokémon stands as
-     * far down as the Roster's. On a phone its docked cards are smaller, so
-     * only the computer's card is the Roster's size too.
+     * The Team Planner's card never has a level: its Pokémon takes the
+     * line's room too, so its small cards on a phone keep a big picture.
      */
     await page.goto(`/app/plans/plan?id=${planId}`, {
       waitUntil: "networkidle",
@@ -635,15 +636,9 @@ test.describe("Team Planner", () => {
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
       const art = await measureCollectorArt(inPlanner);
-      const levelled = onRoster.get(width)!;
 
-      expect(Math.abs(art.top - levelled.top), `at ${width}px`).toBeLessThan(
-        0.5,
-      );
+      expect(art.top, `at ${width}px`).toBeLessThan(onRoster.get(width)!.top);
       expect(Math.abs(art.fromCentre), `at ${width}px`).toBeLessThan(0.5);
-      if (width === 1440) {
-        expect(Math.abs(art.width - levelled.width)).toBeLessThan(0.5);
-      }
     }
   });
 

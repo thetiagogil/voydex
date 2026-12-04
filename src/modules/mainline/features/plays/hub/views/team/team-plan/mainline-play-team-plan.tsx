@@ -33,7 +33,7 @@ type MainlinePlayTeamPlanProps = {
  * and each one's detail opens in the compare dialog. On a phone the Plan tab
  * names the page, so there is no title: one pinned row holds which Plan
  * (the picker, showing its name) and Edit, then the status line and the six
- * targets two across, as the Roster's cards.
+ * targets as the Roster's cards, in its grid.
  */
 export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
   const plan = data.teamPlan;
