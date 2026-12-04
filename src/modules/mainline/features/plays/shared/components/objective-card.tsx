@@ -39,26 +39,15 @@ export const ObjectiveEyebrow = ({
   </p>
 );
 
-/*
- * v3 `.cont-where`: where the objective happens, in two lines at most, or
- * one where the card must stay short (Overview on a phone).
- */
-export const ObjectiveWhere = ({
-  children,
-  lines = 2,
-}: {
-  children: ReactNode;
-  lines?: 1 | 2;
-}) => (
+/* v3 `.cont-where`: where the objective happens, in two lines at most. */
+export const ObjectiveWhere = ({ children }: { children: ReactNode }) => (
   <p className="text-ink-2 flex items-start gap-1.5 font-semibold">
     <AppIcon
       icon={appIcons.product.location}
       size="md"
       className="mt-0.5 shrink-0"
     />
-    <span className={lines === 1 ? "line-clamp-1" : "line-clamp-2"}>
-      {children}
-    </span>
+    <span className="line-clamp-2">{children}</span>
   </p>
 );
 

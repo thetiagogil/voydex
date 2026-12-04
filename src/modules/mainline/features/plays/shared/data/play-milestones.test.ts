@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  countChapterMilestones,
+  formatChapterProgress,
   formatJourneyPosition,
   formatMilestoneRange,
   getBlockingPrerequisiteIds,
@@ -176,5 +178,47 @@ describe("isChoiceMilestone", () => {
     expect(isChoiceMilestone("decision")).toBe(true);
     expect(isChoiceMilestone("gym")).toBe(false);
     expect(isChoiceMilestone(null)).toBe(false);
+  });
+});
+
+describe("countChapterMilestones", () => {
+  const read = (milestone: { done: boolean; required: boolean }) => ({
+    isCompleted: milestone.done,
+    isRequired: milestone.required,
+  });
+
+  it("counts the required milestones recorded out of the required ones", () => {
+    expect(
+      countChapterMilestones(
+        [
+          { done: true, required: true },
+          { done: true, required: false },
+          { done: true, required: true },
+          { done: false, required: true },
+          { done: false, required: false },
+        ],
+        read,
+      ),
+    ).toEqual({ completed: 2, total: 3 });
+  });
+
+  it("counts every milestone where none is required", () => {
+    expect(
+      countChapterMilestones(
+        [
+          { done: true, required: false },
+          { done: false, required: false },
+        ],
+        read,
+      ),
+    ).toEqual({ completed: 1, total: 2 });
+  });
+});
+
+describe("formatChapterProgress", () => {
+  it("says the chapter and how far through it, as Story heads it", () => {
+    expect(
+      formatChapterProgress({ completed: 2, name: "DLC Story", total: 8 }),
+    ).toBe("DLC Story 2 of 8");
   });
 });

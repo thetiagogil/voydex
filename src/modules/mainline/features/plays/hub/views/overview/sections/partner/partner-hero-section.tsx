@@ -4,8 +4,9 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import {
+  formatChapterProgress,
   formatJourneyPosition,
-  type JourneyPosition,
+  type ChapterProgress,
 } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { PlayRecordButton } from "@/modules/mainline/features/plays/hub/client/play-recording";
 import {
@@ -53,13 +54,14 @@ const getOptionTypeSlug = (option: OverviewPartnerOption) =>
  * Once chosen, the next milestone waits under the rule with Record.
  */
 export const PartnerHeroSection = ({
+  nextChapter,
   nextMilestone,
-  nextPosition,
   partner,
   playId,
 }: {
+  /* The next milestone's chapter and how far through it, as Story heads it. */
+  nextChapter: ChapterProgress | null;
   nextMilestone: OverviewMilestone | null;
-  nextPosition: JourneyPosition | null;
   partner: OverviewPartnerChoice;
   playId: string;
 }) => {
@@ -123,8 +125,8 @@ export const PartnerHeroSection = ({
               <span className="grid min-w-0 gap-0.5">
                 <span className="text-ink-3 copy-label">
                   Next
-                  {nextPosition
-                    ? ` · ${formatJourneyPosition(nextPosition)}`
+                  {nextChapter
+                    ? ` · ${formatChapterProgress(nextChapter)}`
                     : null}
                 </span>
                 <b className="text-ink truncate font-extrabold">

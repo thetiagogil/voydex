@@ -46,9 +46,12 @@ export const MilestoneDecisionRecordSheet = ({
  */
 export const MilestoneDecisionRecordButton = ({
   milestone,
+  phoneLabel,
   playId,
 }: {
   milestone: DecisionMilestone;
+  /* The short word phones show in place of the label (`RecordMilestoneButton`). */
+  phoneLabel?: string;
   playId: string;
 }) => {
   const [open, setOpen] = useState(false);
@@ -57,6 +60,7 @@ export const MilestoneDecisionRecordButton = ({
     <>
       <RecordMilestoneButton
         label={`Record ${milestone.name}`}
+        phoneLabel={phoneLabel}
         onClick={() => setOpen(true)}
       />
       <MilestoneDecisionRecordSheet

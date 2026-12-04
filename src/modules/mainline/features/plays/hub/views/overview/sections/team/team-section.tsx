@@ -22,8 +22,9 @@ type TeamSectionProps = {
   fresh?: { partnerChosen: boolean } | null;
   href: string;
   /*
-   * `cards` the collector cards (the computer); `row` one row of six small
-   * Pokémon with their levels, so the team fits a phone's first screen.
+   * `cards` the collector cards, one row of six (tablets and the computer);
+   * `row` one row of six small Pokémon with their levels, so the team fits
+   * a phone's first screen.
    */
   layout?: "cards" | "row";
   playId: string;
@@ -78,7 +79,13 @@ export const TeamSection = ({
       {layout === "row" ? (
         <TeamRow fresh={fresh} playId={playId} team={team} />
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+        /*
+         * One row of six from 768px, where this layout starts: on a tablet
+         * the cards take their small form (the picture, the name, the
+         * types as marks), so the next objective under them is on the
+         * first screen.
+         */
+        <div className="grid grid-cols-6 gap-2 lg:gap-4">
           {getPlayTeamSlots(team).map(({ member, position }) => {
             if (!member && fresh) {
               return position === 1 && !fresh.partnerChosen ? (

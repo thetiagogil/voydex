@@ -13,8 +13,8 @@ import {
 import { cn } from "@/shared/utils/cn";
 import { RecordMilestoneButton } from "@/modules/mainline/features/plays/shared/components/record-milestone-button";
 
-import type { StoryMilestoneActionIntent } from "../../client/story-milestone-action";
 import type { StoryMilestone } from "../../types";
+import type { StoryMilestoneChoice } from "../../utils/story-milestone-choice";
 import {
   hasRecordedStoryMilestoneDecision,
   hasRecordedStoryMilestoneNote,
@@ -32,10 +32,6 @@ import {
  * incomplete. Adding wears a plus, updating the
  * pencil.
  */
-/* What a milestone's actions ask for: an editor intent, or a way to record. */
-export type StoryMilestoneChoice =
-  StoryMilestoneActionIntent | "complete-only" | "complete-with-team";
-
 export const StoryMilestoneActions = ({
   className,
   milestone,

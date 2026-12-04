@@ -143,5 +143,9 @@ export const recordShownObjective = async (page: Page) => {
 
   await record.click();
   await saved;
-  await expect(record).not.toHaveText(label, forTheAnswer);
+  /* What it shows, so the short word a phone shows alone still changes. */
+  await expect(record).not.toHaveText(label, {
+    ...forTheAnswer,
+    useInnerText: true,
+  });
 };

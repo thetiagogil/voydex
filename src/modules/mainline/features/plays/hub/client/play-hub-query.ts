@@ -4,6 +4,7 @@ import {
   buildMainlinePlayAddPokemonData,
   buildMainlinePlayOverviewData,
   getMainlinePlayOverviewPartnerFormIds,
+  getMainlinePlayVersionGroupIds,
   buildMainlinePlayShellData,
   buildMainlinePlayTeamRosterData,
   buildMainlinePlayTeamPlanData,
@@ -14,6 +15,7 @@ import {
 } from "@/modules/mainline/features/plays/hub/views/overview/client/play-overview-reader";
 import {
   readMainlinePlayCatchForms,
+  readMainlinePlayCountedPokedexCount,
   readMainlinePlayLatestCatchRows,
 } from "@/modules/mainline/features/plays/hub/views/overview/client/play-overview-catches-reader";
 import {
@@ -243,7 +245,7 @@ export const getMainlinePlayOverviewData = async (
     play: context.play,
   });
   /* The same read gives a caught Pokémon its type, for the tint behind it. */
-  const [partnerRows, catchFormRows] = await Promise.all([
+  const [partnerRows, catchFormRows, countedPokedexCount] = await Promise.all([
     partnerFormIds.length
       ? readMainlinePlayOverviewPartnerRows(
           context.supabase,
@@ -258,8 +260,15 @@ export const getMainlinePlayOverviewData = async (
           context.play.generation_id,
         )
       : null,
+    readMainlinePlayCountedPokedexCount(context.supabase, {
+      includesOptionalPokedexes: Boolean(
+        overview?.include_optional_pokedexes_in_completion,
+      ),
+      versionGroupIds: getMainlinePlayVersionGroupIds(context.play, overview),
+    }),
   ]);
   const data = buildMainlinePlayOverviewData({
+    countedPokedexCount,
     latestCatches: buildOverviewLatestCatches(
       latestCatchRows,
       catchFormBySpeciesId,

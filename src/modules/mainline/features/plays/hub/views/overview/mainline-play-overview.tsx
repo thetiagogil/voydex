@@ -80,7 +80,7 @@ export const MainlinePlayOverview = ({
     <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr] lg:gap-6">
       <PartnerHeroSection
         nextMilestone={data.nextMilestone}
-        nextPosition={data.nextMilestonePosition}
+        nextChapter={data.nextMilestoneChapter}
         partner={partner}
         playId={playId}
       />
@@ -113,6 +113,7 @@ export const MainlinePlayOverview = ({
   ) : null;
   const pokedex = partner ? null : (
     <PokedexSummarySection
+      countedPokedexCount={data.countedPokedexCount}
       latestCatches={data.latestCatches}
       overview={data.overview}
       playId={playId}
@@ -124,6 +125,7 @@ export const MainlinePlayOverview = ({
       /* Fresh past its partner, the objective opens as it stands. */
       key={showsObjective ? "objective" : "partner"}
       nextMilestone={data.nextMilestone}
+      nextMilestoneChapter={data.nextMilestoneChapter}
       nextMilestonePosition={data.nextMilestonePosition}
       stamps={showsObjective ? (data.badgeCase?.stamps ?? []) : []}
     >

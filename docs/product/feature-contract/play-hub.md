@@ -105,9 +105,14 @@ Current Overview direction:
 - Overview previews should summarize real workflows and mature tabs. Do not add
   placeholder cards just to fill space.
 
-As built (#63): Overview opens on the team, as the Play's cards. Under
-it, the journey card: where the objective stands, its title, where it
-happens, then Record and Add a note, and in the same card (beside the words
+As built (#63): Overview opens on the team, as the Play's cards in one row
+of six from 768px (on a tablet the cards take their small form, so the
+objective under them is on the first screen). Under
+it, the journey card: where the objective stands in Story's own words (its
+chapter and how far through it, "Next objective · DLC Story 2 of 8", the
+count Story's chapter heading shows, so the same progress never reads two
+ways), its title, where it
+happens in two lines at most, then Record and Add a note, and in the same card (beside the words
 from 1024px, under them below that) the game's stamp card with its count, as
 a small badge case: stamps without words under them, in even rows of six
 (nine where the card stacks from 640px), so a game with seventeen stays as
@@ -115,10 +120,17 @@ short as one with eight. Each still says its name to a pointer, the keyboard
 and a screen reader.
 Recording a gym, trial or League objective slaps its stamp down there, the
 page's one badge moment, then the words hand over to the next objective; a
-stamp opens its milestone in Story; a game with no stamps draws no stamp
-card. The milestone count appears once, in the card's eyebrow. Then Recent
+stamp opens its milestone: below 1024px in Story's own sheet over Overview
+(what it asks, its battles, Record or Edit), so closing it leaves you where
+you were with focus back on the stamp, and from 1024px on Story's page,
+where the milestone shows beside the route. A game with no stamps draws no
+stamp card. The chapter's count appears once, in the card's eyebrow (the
+partner card's "Next" line and the phone's + say the same words). A
+milestone's own place ("Milestone 3 of 13") stays on its sheet, and the
+toast after Record keeps the journey's count. Then Recent
 moments beside the Pokédex card: a ring, caught (and seen, where the Play
-tracks it), the twelve newest catches as two rows of small Pokémon (each
+tracks it; in a game whose count covers more than one Pokédex the line
+starts "All Pokédexes", since the Pokédex page counts each on its own), the twelve newest catches as two rows of small Pokémon (each
 species once, drawn as the form its Pokédex shows or its default form;
 "Nothing caught yet" until the first), and the way on to the Pokédex. Collectibles are
 not on Overview (they keep their own tab). A Play that tracks no Pokédex
@@ -128,7 +140,9 @@ opens on its partner and first steps, with the team under them.
 On a phone (below 768px, #376) Overview opens on what you do next, and at
 390 x 664 Record, the team and the stamp card show without scrolling: the
 broken rules when there are any (the head's chip, since the head is folded
-there), the journey card with its where on one line and Record beside a
+there), the journey card with its where on two lines at most and a button
+that says "Record" alone (the title right above names the milestone, and a
+screen reader still hears "Record Boulder Badge") beside a
 round Add a note, the team as one row of six small Pokémon with their
 levels (each opens that Pokémon, open slots dashed, and in a brand-new Play
 they add one), the stamp card standing apart, six stamps across, each a

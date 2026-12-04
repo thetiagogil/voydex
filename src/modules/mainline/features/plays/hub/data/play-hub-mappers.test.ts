@@ -9,6 +9,7 @@ import {
   buildMainlinePlayShellData,
   buildMainlinePlayTeamRosterData,
   buildMainlinePlayTeamPlanData,
+  getMainlinePlayVersionGroupIds,
 } from "@/modules/mainline/features/plays/hub/data/play-hub-mappers";
 import type {
   MainlinePlayGameContextRows,
@@ -303,5 +304,54 @@ describe("buildMainlinePlayOverviewData trophies", () => {
     });
 
     expect(data.trophyMilestoneIds).toEqual([3, 4, 5]);
+  });
+});
+
+describe("getMainlinePlayVersionGroupIds", () => {
+  it("is the Play's game alone without expansions", () => {
+    expect(
+      getMainlinePlayVersionGroupIds({ version_group_id: 20 }, null),
+    ).toEqual([20]);
+    expect(
+      getMainlinePlayVersionGroupIds(
+        { version_group_id: 20 },
+        { optional_content_scopes: [] },
+      ),
+    ).toEqual([20]);
+  });
+
+  it("adds the expansions the Play turned on, each once", () => {
+    expect(
+      getMainlinePlayVersionGroupIds(
+        { version_group_id: 20 },
+        {
+          optional_content_scopes: [
+            { name: "The Isle of Armor", version_group_id: 21 },
+            { name: "The Crown Tundra", version_group_id: 22 },
+            { name: "Base again", version_group_id: 20 },
+            { name: "No id" },
+            "not a scope",
+          ],
+        },
+      ),
+    ).toEqual([20, 21, 22]);
+  });
+});
+
+describe("buildMainlinePlayOverviewData Pokédex count", () => {
+  const build = (countedPokedexCount?: number) =>
+    buildMainlinePlayOverviewData({
+      countedPokedexCount,
+      milestoneRows: { categories: [], milestones: [], types: [] },
+      overview: null,
+      partnerRows: null,
+      play: {} as Parameters<typeof buildMainlinePlayOverviewData>[0]["play"],
+      teamPreviewRows: { attributes: [], members: [], types: [] },
+      timelinePreview: [],
+    });
+
+  it("counts one Pokédex where none was read", () => {
+    expect(build().countedPokedexCount).toBe(1);
+    expect(build(3).countedPokedexCount).toBe(3);
   });
 });

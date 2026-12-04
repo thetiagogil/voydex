@@ -159,7 +159,32 @@ export const getMainlinePlayOverviewPartnerFormIds = (params: {
     : [];
 };
 
+/*
+ * The version groups a Play covers: its game's and those of the expansions
+ * it turned on.
+ */
+export const getMainlinePlayVersionGroupIds = (
+  play: Pick<MainlinePlaySummary, "version_group_id">,
+  overview: Pick<MainlinePlayOverview, "optional_content_scopes"> | null,
+) => {
+  const scopes = overview?.optional_content_scopes;
+  const optionalIds = Array.isArray(scopes)
+    ? scopes.flatMap((scope) => {
+        const id =
+          scope && typeof scope === "object" && !Array.isArray(scope)
+            ? scope.version_group_id
+            : null;
+
+        return typeof id === "number" ? [id] : [];
+      })
+    : [];
+
+  return [...new Set([play.version_group_id, ...optionalIds])];
+};
+
 export const buildMainlinePlayOverviewData = (params: {
+  /* How many Pokédexes the Pokédex card's count covers; one where unread. */
+  countedPokedexCount?: number;
   /* Left out where nothing reads the Pokédex card (none caught yet). */
   latestCatches?: OverviewCatch[];
   milestoneRows: MainlinePlayOverviewMilestoneRows;
@@ -192,6 +217,7 @@ export const buildMainlinePlayOverviewData = (params: {
 
   return {
     badgeCase: buildMainlinePlayBadgeCase(badgeRows),
+    countedPokedexCount: params.countedPokedexCount ?? 1,
     freshPlay: partner ? { partner } : null,
     latestCatches: params.latestCatches ?? [],
     nextDecisionMilestone: null,

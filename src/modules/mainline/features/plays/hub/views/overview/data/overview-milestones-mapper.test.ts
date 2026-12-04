@@ -144,3 +144,64 @@ describe("getOverviewMilestoneSummary journey numbering", () => {
     expect(summary.nextMilestonePosition).toEqual({ sequence: 2, total: 6 });
   });
 });
+
+describe("getOverviewMilestoneSummary chapter", () => {
+  it("counts the next objective's chapter as Story heads it, not the whole Play", () => {
+    // Sword with an expansion: the main story is done, the expansion begun.
+    const summary = getOverviewMilestoneSummary(
+      orderPlayMilestones({
+        categories,
+        milestones: [
+          milestone({ is_completed: true, milestone_id: 1, sort_order: 1 }),
+          milestone({ is_completed: true, milestone_id: 2, sort_order: 2 }),
+          milestone({
+            category_id: 102,
+            category_name: "DLC Story",
+            is_completed: true,
+            milestone_id: 50,
+            sort_order: 1,
+            version_group_id: 2,
+          }),
+          milestone({
+            category_id: 102,
+            category_name: "DLC Story",
+            is_required_for_completion: false,
+            milestone_id: 51,
+            sort_order: 2,
+            version_group_id: 2,
+          }),
+          milestone({
+            category_id: 102,
+            category_name: "DLC Story",
+            milestone_id: 52,
+            milestone_name: "Steed Choice",
+            sort_order: 3,
+            version_group_id: 2,
+          }),
+          milestone({
+            category_id: 102,
+            category_name: "DLC Story",
+            milestone_id: 53,
+            sort_order: 4,
+            version_group_id: 2,
+          }),
+        ],
+      }),
+    );
+
+    expect(summary.nextMilestone?.milestone_name).toBe("Steed Choice");
+    expect(summary.nextMilestoneChapter).toEqual({
+      completed: 1,
+      name: "DLC Story",
+      total: 3,
+    });
+  });
+
+  it("has no chapter once nothing is left to record", () => {
+    const summary = getOverviewMilestoneSummary([
+      milestone({ is_completed: true }),
+    ]);
+
+    expect(summary.nextMilestoneChapter).toBeNull();
+  });
+});

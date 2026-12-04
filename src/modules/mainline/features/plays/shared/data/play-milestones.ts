@@ -193,6 +193,48 @@ export const formatJourneyPosition = ({ sequence, total }: JourneyPosition) =>
     ? "Optional milestone"
     : `Milestone ${sequence} of ${total}`;
 
+/* How far through a chapter a Play is, as Story heads that chapter. */
+export type ChapterProgress = {
+  completed: number;
+  name: string;
+  total: number;
+};
+
+/*
+ * A chapter's count, the one Story's chapter heading shows: its required
+ * milestones recorded out of its required milestones, or every milestone
+ * where none is required (side content). Pass one chapter's milestones.
+ */
+export const countChapterMilestones = <TMilestone>(
+  milestones: readonly TMilestone[],
+  read: (milestone: TMilestone) => {
+    isCompleted: boolean;
+    isRequired: boolean;
+  },
+) => {
+  const all = milestones.map(read);
+  const required = all.filter((milestone) => milestone.isRequired);
+  const counted = required.length ? required : all;
+
+  return {
+    completed: counted.filter((milestone) => milestone.isCompleted).length,
+    total: counted.length,
+  };
+};
+
+/*
+ * "DLC Story 2 of 8": the chapter and how far through it you are, in the
+ * words of Story's chapter heading. Overview's next objective and the
+ * phone's + say where the next objective stands this way, so the same
+ * progress never reads two ways. A milestone's own place ("Milestone 3 of
+ * 13") stays on its sheet.
+ */
+export const formatChapterProgress = ({
+  completed,
+  name,
+  total,
+}: ChapterProgress) => `${name} ${completed} of ${total}`;
+
 /* "the one before it", "the 3 after it": milestones recorded or cleared together. */
 export const formatMilestoneRange = (
   count: number,

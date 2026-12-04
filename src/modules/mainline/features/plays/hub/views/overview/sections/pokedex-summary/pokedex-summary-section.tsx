@@ -12,6 +12,8 @@ import { getProgressSummaryItems } from "./progress-summary-model";
 
 type PokedexSummarySectionProps = {
   className?: string;
+  /* How many Pokédexes the count covers: over one, the card says so. */
+  countedPokedexCount: number;
   latestCatches: OverviewCatch[];
   overview: MainlinePlayOverview | null;
   playId: string;
@@ -21,12 +23,16 @@ type PokedexSummarySectionProps = {
  * The Pokédex beside Latest moments, its heading on the wall like theirs:
  * how far it is (a ring, caught and seen)
  * and the newest catches as two rows of small Pokémon across the card, with
- * the way on to the Pokédex. Story's count lives in the journey card and
- * collectibles in their own tab, so neither is repeated here. Nothing is
- * drawn for a Play that tracks no Pokédex.
+ * the way on to the Pokédex. Its count is every species once across the
+ * Pokédexes that count, so in a game with more than one (a regional Pokédex
+ * and its expansions') it says "All Pokédexes": the Pokédex page counts each
+ * on its own. Story's count lives in the journey card and collectibles in
+ * their own tab, so neither is repeated here. Nothing is drawn for a Play
+ * that tracks no Pokédex.
  */
 export const PokedexSummarySection = ({
   className,
+  countedPokedexCount,
   latestCatches,
   overview,
   playId,
@@ -38,6 +44,14 @@ export const PokedexSummarySection = ({
     overview?.pokedex_mode === "caught_and_seen"
       ? (overview.seen_required_pokedex_species_count ?? null)
       : null;
+
+  /* What the count covers where it isn't one Pokédex, then what you've seen. */
+  const note = [
+    countedPokedexCount > 1 ? "All Pokédexes" : null,
+    seenCount !== null ? `${seenCount} seen` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   const headingId = useId();
 
@@ -66,10 +80,8 @@ export const PokedexSummarySection = ({
             <p className="text-ink copy-strong tabular-nums">
               {pokedex.detail}
             </p>
-            {seenCount !== null ? (
-              <p className="text-ink-2 copy-note tabular-nums">
-                {seenCount} seen
-              </p>
+            {note ? (
+              <p className="text-ink-2 copy-note tabular-nums">{note}</p>
             ) : null}
           </div>
         </div>

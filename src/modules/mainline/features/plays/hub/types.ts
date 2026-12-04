@@ -24,7 +24,10 @@ import type { StoryMilestone } from "@/modules/mainline/features/plays/hub/views
 import type { OverviewMilestone } from "@/modules/mainline/features/plays/hub/views/overview/data/overview-milestones-mapper";
 import type { OverviewCatch } from "@/modules/mainline/features/plays/hub/views/overview/data/latest-catches-mapper";
 import type { OverviewFreshPlay } from "@/modules/mainline/features/plays/hub/views/overview/data/partner-choice-mapper";
-import type { JourneyPosition } from "@/modules/mainline/features/plays/shared/data/play-milestones";
+import type {
+  ChapterProgress,
+  JourneyPosition,
+} from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import type { PlayMomentContextEntries } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type {
   RuleBreaks,
@@ -215,6 +218,11 @@ export type MainlinePlayShellData = {
 
 export type MainlinePlayOverviewData = {
   badgeCase: BadgeCase | null;
+  /*
+   * How many Pokédexes the Pokédex card's count covers (a game's own and
+   * its expansions'), so the card names its scope when that is over one.
+   */
+  countedPokedexCount: number;
   /* A brand-new Play opens on its partner choice and first steps. */
   freshPlay: OverviewFreshPlay | null;
   /* The newest catches, each species once, for Overview's Pokédex card. */
@@ -225,6 +233,9 @@ export type MainlinePlayOverviewData = {
    * is a choice (Choose Starter), so Overview records it in place.
    */
   nextDecisionMilestone: StoryMilestone | null;
+  /* The next objective's chapter and how far through it, as Story heads it. */
+  nextMilestoneChapter: ChapterProgress | null;
+  /* Its place in its journey, for the toast's count once recorded. */
   nextMilestonePosition: JourneyPosition | null;
   overview: MainlinePlayOverview | null;
   play: MainlinePlaySummary;

@@ -31,7 +31,8 @@ const PickableStamp = ({
   /* The stamp drawn a little inside its tap, so rims never touch. */
   inset: boolean;
   label: string;
-  onSelect: () => void;
+  /* Called with the stamp's button, where focus returns from what it opens. */
+  onSelect: (button: HTMLButtonElement) => void;
 }) => {
   const [isPopping, setIsPopping] = useState(false);
 
@@ -39,9 +40,9 @@ const PickableStamp = ({
     <button
       type="button"
       aria-label={`${label}. Open it`}
-      onClick={() => {
+      onClick={(event) => {
         setIsPopping(true);
-        onSelect();
+        onSelect(event.currentTarget);
       }}
       onAnimationEnd={() => setIsPopping(false)}
       className={cn(
@@ -117,8 +118,11 @@ export const StampGrid = ({
   earnedMilestoneId?: number | null;
   /* Called once the slap has played. */
   onSlapEnd?: () => void;
-  /* Opens a stamp's milestone, such as Story's row and panel. */
-  onStampSelect: (milestoneId: number) => void;
+  /*
+   * Opens a stamp's milestone, such as Story's row and panel. `stamp` is
+   * the stamp's button, for a sheet to hand focus back to.
+   */
+  onStampSelect: (milestoneId: number, stamp: HTMLElement) => void;
   /*
    * Names a row that scrolls sideways (phones), which can then take focus
    * so the keyboard can scroll it.
@@ -157,7 +161,7 @@ export const StampGrid = ({
               compact={compact}
               inset={compact && !smallMarks}
               label={label}
-              onSelect={() => onStampSelect(stamp.milestoneId)}
+              onSelect={(button) => onStampSelect(stamp.milestoneId, button)}
             >
               <BadgeStamp
                 facts={{
