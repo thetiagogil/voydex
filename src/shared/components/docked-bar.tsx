@@ -66,8 +66,21 @@ export const DockedBar = ({
     return () => observer.disconnect();
   }, []);
 
-  /* A jumped-to section, or a focused element, stays clear of the bar. */
+  /* A bar kept off phones claims no room there. */
+  const isPhone = useIsMobile();
+  const isShown = onPhones || !isPhone;
+  const claimsRoom = isDocked && isShown;
+
+  /*
+   * A jumped-to section, or a focused element, stays clear of the bar.
+   * Where the bar never shows, the phone's title bar sets that room itself
+   * (app-base.css).
+   */
   useEffect(() => {
+    if (!isShown) {
+      return;
+    }
+
     const root = document.documentElement.style;
 
     root.setProperty("scroll-padding-top", scrollPadding);
@@ -75,11 +88,7 @@ export const DockedBar = ({
     return () => {
       root.removeProperty("scroll-padding-top");
     };
-  }, [scrollPadding]);
-
-  /* A bar kept off phones claims no room there. */
-  const isPhone = useIsMobile();
-  const claimsRoom = isDocked && (onPhones || !isPhone);
+  }, [isShown, scrollPadding]);
 
   useEffect(() => {
     if (!offsetProperty || !claimsRoom) {

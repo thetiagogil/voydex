@@ -175,8 +175,9 @@ the search says so and a tap on it goes back to Caught. Its cards are
 four across (three below 360px wide) as small tiles of number, picture
 and name, three rows on the first screen, so a Pokémon is found by name
 and marked in one tap after typing. Each range's Mark all and Unmark all
-wait behind a More button. Story opens scrolled to the next objective
-with its chapter open, folds the places where nothing happens (a place
+wait behind a More button. Story opens on the next objective with its
+chapter open: it scrolls only when the objective is off the first screen,
+then brings it up under the title bar with the stop before it. It folds the places where nothing happens (a place
 with a battle, a gift or a trade stays) and shows nothing over the
 route: the objective's sheet records it, and so does the red + from any
 page. Which story (where the game has DLC) and every place on the way

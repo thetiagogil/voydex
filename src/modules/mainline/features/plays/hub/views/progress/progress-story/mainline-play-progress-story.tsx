@@ -27,6 +27,7 @@ import {
   type StoryRecordingOverrides,
 } from "./data/story-recording-overrides";
 import type { StoryMilestoneActionIntent } from "./client/story-milestone-action";
+import { getStoryArrivalTarget } from "./utils/story-arrival";
 import type { StoryMilestoneChoice } from "./sections/detail/story-milestone-actions";
 import { StoryMilestoneEditor } from "./sections/detail/story-milestone-editor";
 import {
@@ -215,8 +216,10 @@ export const MainlinePlayProgressStory = ({
     defaultScope ??
     null;
   /*
-   * A phone opens on the next objective: its stop comes to the middle of
-   * the screen once, on arrival, unless Record brought you here.
+   * A phone opens on the next objective, once, on arrival, unless Record
+   * brought you here: it stays put when the objective is on the first
+   * screen, and brings it up under the bar with the stop before it when
+   * it is further down the route.
    */
   const arrivedAt = useRef<number | null>(
     activeScope?.nextMilestone?.id ?? null,
@@ -231,9 +234,35 @@ export const MainlinePlayProgressStory = ({
       return;
     }
 
-    document
-      .getElementById(getStoryRouteStopId(milestoneId))
-      ?.scrollIntoView({ block: "center" });
+    const stop = document.getElementById(getStoryRouteStopId(milestoneId));
+    const row = stop?.closest("li");
+
+    if (!row) {
+      return;
+    }
+
+    const before =
+      row.previousElementSibling instanceof HTMLLIElement
+        ? row.previousElementSibling
+        : null;
+    /* What the bars cover is the page's scroll padding (app-base.css). */
+    const page = getComputedStyle(document.documentElement);
+    const target = getStoryArrivalTarget({
+      before: before?.getBoundingClientRect() ?? null,
+      stop: row.getBoundingClientRect(),
+      view: {
+        bottom:
+          window.innerHeight -
+          (Number.parseFloat(page.scrollPaddingBottom) || 0),
+        top: Number.parseFloat(page.scrollPaddingTop) || 0,
+      },
+    });
+
+    if (target) {
+      (target === "before" && before ? before : row).scrollIntoView({
+        block: "start",
+      });
+    }
   }, [isPhone, recordMilestoneId]);
 
   if (!activeScope) {

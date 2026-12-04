@@ -9,10 +9,12 @@ import type { ReactNode } from "react";
  */
 /*
  * A picker at the end of the path reads as the link beside it with a
- * chevron, never as a button: no fill, no line, the path's own size.
+ * chevron, never as a button: no fill, no line, the path's own size. On
+ * phones its tap reaches 12px past its words above and below, counted from
+ * inside its outline, so the reach is a whole 44px.
  */
 export const codexHeadPickerTriggerClassName =
-  "copy-label! text-ink-2 hover:text-ink h-auto! max-w-full gap-1 rounded-xs border-transparent! bg-transparent! px-1 py-0.5 underline-offset-3 hover:bg-transparent! hover:underline aria-expanded:bg-transparent! max-md:after:absolute max-md:after:-inset-y-2.5 max-md:after:content-['']";
+  "copy-label! text-ink-2 hover:text-ink h-auto! max-w-full gap-1 rounded-xs border-transparent! bg-transparent! px-1 py-0.5 underline-offset-3 hover:bg-transparent! hover:underline aria-expanded:bg-transparent! max-md:after:absolute max-md:after:-inset-y-3 max-md:after:content-['']";
 
 export type CodexCrumb = {
   /* Omitted on the last step, the page you're on. */

@@ -39,8 +39,9 @@ export const SearchControl = ({
         {...inputProps}
         type="search"
         aria-label={ariaLabel}
+        /* Words too long for a narrow field end in "…", never a hard cut. */
         className={cn(
-          "[&::-webkit-search-cancel-button]:appearance-none",
+          "text-ellipsis [&::-webkit-search-cancel-button]:appearance-none",
           inputClassName,
         )}
         onChange={(event) => {
