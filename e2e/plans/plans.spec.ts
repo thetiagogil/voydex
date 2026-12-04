@@ -408,7 +408,8 @@ test.describe("Team Planner", () => {
 
     /*
      * The tab names the page, so the Plan's name is no big title: it is the
-     * picker's words, beside an outlined Edit, in one row of 44px controls.
+     * picker's words, beside an outlined Edit, in one row of 36px controls
+     * (each a 44px tap).
      */
     const title = page.getByRole("heading", { level: 2, name: planName });
     expect((await title.boundingBox())!.height).toBeLessThanOrEqual(1);
@@ -419,8 +420,8 @@ test.describe("Team Planner", () => {
     const pickerBox = (await pickerButton.boundingBox())!;
     const editBox = (await edit.boundingBox())!;
 
-    expect(pickerBox.height).toBe(44);
-    expect(editBox.height).toBe(44);
+    expect(pickerBox.height).toBe(36);
+    expect(editBox.height).toBe(36);
     expect(editBox.y).toBe(pickerBox.y);
     /* The row's two ends stand on the page's gutters. */
     expect(pickerBox.x).toBe(16);

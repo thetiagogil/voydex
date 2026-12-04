@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "../support/test";
 
 import { startPlay, uniquePlayName } from "../support/plays";
+import { findSmallTaps } from "../support/taps";
 
 /*
  * The phone's frame (below 768px): the red bar is the page's title, the app
@@ -20,6 +21,7 @@ const measurePlayName = (page: Page) =>
     return {
       bar: bar.getBoundingClientRect().height,
       bottom: box.bottom - bar.getBoundingClientRect().top,
+      cut: name.scrollWidth > name.clientWidth,
       lines: Math.round(box.height / parseFloat(style.lineHeight)),
       size: style.fontSize,
       top: box.top - bar.getBoundingClientRect().top,
@@ -135,7 +137,7 @@ test.describe("The phone's frame", () => {
       ).toBeVisible();
     });
 
-    test("a long Play name takes two lines inside the same bar @phone", async ({
+    test("a long Play name stays on one line, ending in an ellipsis @phone", async ({
       page,
     }) => {
       await page.goto("/app/plays");
@@ -150,8 +152,9 @@ test.describe("The phone's frame", () => {
 
       const measured = await measurePlayName(page);
 
-      /* Two lines of 17px, whole, and the bar no taller than any other. */
-      expect(measured.lines).toBe(2);
+      /* One line of 17px, cut with "…", and the bar no taller than any other. */
+      expect(measured.lines).toBe(1);
+      expect(measured.cut).toBe(true);
       expect(measured.size).toBe("17px");
       expect(measured.bar).toBe(barHeight);
       expect(measured.top).toBeGreaterThanOrEqual(0);
@@ -189,12 +192,13 @@ test.describe("The phone's frame", () => {
         await expect(tabs).toBeVisible();
 
         if (path === "progress/story") {
-          /* Story's options button keeps its 44px tap. */
+          /* Story's options button is drawn as the tabs, a 44px tap. */
           await expect(options).toBeVisible();
           expect(await options.boundingBox()).toMatchObject({
-            height: 44,
-            width: 44,
+            height: 36,
+            width: 36,
           });
+          expect(await findSmallTaps(page)).toEqual([]);
         } else {
           await expect(options).toHaveCount(0);
         }

@@ -45,8 +45,9 @@ const buttonStyles = cva(
       size: {
         /*
          * One height for a button on a page, in a card, a row, a sheet or a
-         * dialog: 36px (44px on phones, a thumb's tap), the same as a tab, a
-         * pill and a chip, so everything
+         * dialog: 36px on every screen, the same as a tab, a pill and a
+         * chip; on phones its tap reaches 44px round it (6px past its
+         * outline, from inside it), so everything
          * in a row is level and no button outweighs what it sits beside. A
          * page's one call to action is told by its red, not by its size.
          * `lg` (48px) is only for a button that sits with fields, which are
@@ -55,9 +56,9 @@ const buttonStyles = cva(
          * front page's Start is `lg` too, alone on its page.
          */
         default:
-          "h-9 max-md:h-11 gap-1.5 px-3 text-13 has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 [&_svg:not([class*='size-'])]:size-3.5",
+          "h-9 gap-1.5 px-3 text-13 max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1.5 max-md:after:content-[''] has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-12 gap-2 px-4.5 text-15 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
-        icon: "size-9 max-md:size-11",
+        icon: "size-9 max-md:after:absolute max-md:after:-inset-1.5 max-md:after:content-['']",
         /*
          * Drawn at 28px; on phones its tap reaches 44px round it (8px past
          * the button, counted from inside its 1.5px outline).
