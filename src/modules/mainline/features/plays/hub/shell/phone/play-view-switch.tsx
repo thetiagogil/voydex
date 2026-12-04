@@ -94,15 +94,7 @@ export const PlayViewSwitch = ({
         }
         variant="quiet-tabs"
       />
-      {/*
-       * As tall as the tabs, so a tool's 44px button reaches into the
-       * row's padding as the tabs' taps do, and the row keeps one height on
-       * every view.
-       */}
-      <div
-        ref={slot?.setElement}
-        className="ml-auto flex h-9 shrink-0 items-center"
-      />
+      <div ref={slot?.setElement} className="ml-auto flex shrink-0" />
     </div>
   );
 };
