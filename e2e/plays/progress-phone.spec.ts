@@ -5,7 +5,7 @@ import { forTheAnswer, waitForAction } from "../support/actions";
 import { openFilters } from "../support/filters";
 import { startPlay, uniquePlayName } from "../support/plays";
 import { showEveryPlace } from "../support/story";
-import { findSmallTaps } from "../support/taps";
+import { findSmallTaps, measureTapArea } from "../support/taps";
 
 /*
  * Progress on a phone (#378): the Pokédex's search pinned on top with
@@ -89,6 +89,21 @@ test.describe("Progress on a phone", () => {
     await page.getByRole("button", { name: "Reset" }).click();
     await page.mouse.wheel(0, 2500);
     await expect(search).toBeInViewport();
+
+    /* Filters is drawn 36px round, its tap reaching 44px every way (#414). */
+    const filters = page.getByRole("search").getByRole("button", {
+      name: /^Filters/,
+    });
+
+    for (const width of [390, 360, 320]) {
+      await page.setViewportSize({ width, height: 800 });
+      const box = (await filters.boundingBox())!;
+      const tap = await measureTapArea(filters);
+
+      expect([box.width, box.height], `${width}`).toEqual([36, 36]);
+      expect(tap.width, `${width}`).toBeGreaterThanOrEqual(44);
+      expect(tap.height, `${width}`).toBeGreaterThanOrEqual(44);
+    }
   });
 
   test("opens Story on the next objective with empty places folded and nothing over the route @phone", async ({

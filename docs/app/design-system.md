@@ -876,7 +876,10 @@ layout. The look is the same Center look.
 - **44px to tap, drawn as on a computer** (chosen 2026-12-04: a 44px
   button stood taller than the 36px tabs beside it). Buttons, tabs, pills,
   chips, small selects, `icon-xs`, switches, ticks and radios keep their
-  drawing on phones and reach 44px with an `::after` layer. A field can't
+  drawing on phones and reach 44px with an `::after` layer: a control with
+  words reaches up and down, as its words already make it wide, and one
+  drawn as an icon alone (an `icon` button, the Filters button) reaches
+  every way, so it is 44px across too. A field can't
   hold one, so its input reaches past its pill instead: the search (36px on
   a phone, with the Filters button beside it) and the number stepper's
   field. Segment options are still 44px on phones: their track scrolls
