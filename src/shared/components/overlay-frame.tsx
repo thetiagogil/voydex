@@ -104,17 +104,12 @@ const useKeyboardScroll = () => {
 };
 
 /*
- * How far past its head a bottom sheet scrolls before the close strip says
- * the title: far enough that the head's own title is out of sight too.
- */
-const HEAD_GONE_MARGIN = 48;
-
-/*
  * The inside of every sheet and dialog, so their title, close room, body
  * scroll and footer are one thing. The title (and any head or toolbar) stays
  * pinned while only the body scrolls, with a hairline under it once it does.
  * On a bottom sheet a head is a card in the scroll instead, as height is
- * tight there, unless a toolbar pins with the title.
+ * tight there, unless a toolbar pins with the title: the title then stays
+ * in the strip beside the close and the card holds the rest.
  */
 export const OverlayFrame = ({
   bodyClassName,
@@ -135,9 +130,6 @@ export const OverlayFrame = ({
   toolbar,
 }: OverlayFrameProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
-  /* A bottom sheet's head has scrolled out of sight under the close strip. */
-  const [isHeadGone, setIsHeadGone] = useState(false);
-  const headRef = useRef<HTMLDivElement>(null);
   const [bodyRef, scrollsByKeyboard] = useKeyboardScroll();
   /* Where a picker inside opens as this overlay's next step, on phones. */
   const [stepHost, setStepHost] = useState<HTMLDivElement | null>(null);
@@ -145,15 +137,32 @@ export const OverlayFrame = ({
   const isBottom = placement === "bottom";
   const Title = isDialog ? DialogTitle : SheetTitle;
   const Description = isDialog ? DialogDescription : SheetDescription;
+  /*
+   * A bottom sheet's head scrolls with the body, unless a toolbar pins with
+   * it or the sheet asks for it pinned.
+   */
+  const headScrolls = isBottom && Boolean(head) && !toolbar && !headPinned;
+  /*
+   * Where the head scrolls, the strip beside the corner close says the
+   * title from the start, and the head's card keeps what comes under it.
+   */
+  const titleInStrip = headScrolls && !titleHidden;
+  const titleNode = (
+    <Title
+      ref={titleRef}
+      tabIndex={-1}
+      className={cn(
+        "outline-none",
+        titleHidden && "sr-only",
+        titleInStrip && "min-w-0 truncate",
+      )}
+    >
+      {title}
+    </Title>
+  );
   const titleBlock = (
-    <div className="grid min-w-0 gap-1 pr-12">
-      <Title
-        ref={titleRef}
-        tabIndex={-1}
-        className={cn("outline-none", titleHidden && "sr-only")}
-      >
-        {title}
-      </Title>
+    <div className={cn("grid min-w-0 gap-1", !titleInStrip && "pr-12")}>
+      {titleInStrip ? null : titleNode}
       {meta && !titleHidden ? (
         <div className="text-ink-2 copy-label">{meta}</div>
       ) : null}
@@ -173,11 +182,6 @@ export const OverlayFrame = ({
     : titleHidden
       ? null
       : titleBlock;
-  /*
-   * A bottom sheet's head scrolls with the body, unless a toolbar pins with
-   * it or the sheet asks for it pinned.
-   */
-  const headScrolls = isBottom && Boolean(head) && !toolbar && !headPinned;
   const hasHeader = !headScrolls && (Boolean(headNode) || Boolean(toolbar));
   const header = hasHeader ? (
     <div
@@ -223,10 +227,6 @@ export const OverlayFrame = ({
         const { scrollTop } = event.currentTarget;
 
         setIsScrolled(scrollTop > 0);
-        setIsHeadGone(
-          headRef.current !== null &&
-            scrollTop > headRef.current.offsetHeight + HEAD_GONE_MARGIN,
-        );
         onBodyScroll?.(event);
       }}
       className={cn(
@@ -235,42 +235,29 @@ export const OverlayFrame = ({
         padding,
       )}
     >
-      {headScrolls ? (
-        <div ref={headRef} className="mb-4">
-          {headNode}
-        </div>
-      ) : null}
+      {headScrolls ? <div className="mb-4">{headNode}</div> : null}
       <div className={bodyClassName}>{children}</div>
     </div>
   ) : null;
   /*
-   * Where a bottom sheet's head scrolls away, the corner close keeps a
-   * strip of its own above the scroll, so nothing scrolls under it, with
-   * the hairline once the body has scrolled. The close sits level in it,
-   * and once the head is out of sight the strip says the sheet's title
-   * beside the close, so it is never an empty band over the body. The
-   * title is for the eye: the sheet's own title names it.
+   * Where a bottom sheet's head scrolls, the corner close keeps a strip of
+   * its own above the scroll, so nothing scrolls under it, with the
+   * hairline once the body has scrolled. The strip says the sheet's title
+   * from the start, level with the close, so it is never an empty band and
+   * the head's card under it doesn't repeat the name.
    */
   const closeRoom = headScrolls ? (
     <div
-      aria-hidden
       data-slot="overlay-close-room"
       className={cn(
-        "flex h-13 shrink-0 items-start border-b pt-2.5 transition-colors",
+        "flex h-13 shrink-0 items-start border-b pt-2.25 transition-colors md:h-11 md:pt-1.25",
         padding,
         /* Clear of the corner close. */
         "pr-18 sm:pr-18",
         isScrolled ? "border-line" : "border-transparent",
       )}
     >
-      <span
-        className={cn(
-          "copy-strong text-ink min-w-0 truncate transition-opacity duration-150",
-          isHeadGone ? "opacity-100" : "opacity-0",
-        )}
-      >
-        {title}
-      </span>
+      {titleInStrip ? titleNode : null}
     </div>
   ) : null;
   const parts = (

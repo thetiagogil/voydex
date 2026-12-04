@@ -17,13 +17,17 @@ import { cn } from "@/shared/utils/cn";
 
 import { getRosterMove } from "@/modules/mainline/features/plays/shared/utils/roster-moves";
 
-import { getTeamRosterSlots, type TeamRosterGroup } from "./team-roster-model";
+import { getTeamRosterLayout, type TeamRosterGroup } from "./team-roster-model";
 
 type TeamRosterSectionProps = {
   /* The names of the Play's rules each Pokémon breaks, by its id. */
   brokenRulesById: Record<string, string[]>;
   /* A move is saving: dragging waits until it lands. */
   isMoving: boolean;
+  /* Opens Add Pokémon, on the team while it has room. */
+  onAdd: () => void;
+  /* Opens Add Pokémon on the reserve. */
+  onAddToReserve: () => void;
   /* Drops a Pokémon on a stored slot, 1 to 12; a taken slot swaps. */
   onMove: (playPokemonId: string, toSlot: number) => void;
   onSelect: (member: MainlinePlayTeamMember) => void;
@@ -86,22 +90,45 @@ const TeamRosterCard = ({
   );
 };
 
-const TeamRosterGroupList = ({
-  brokenRulesById,
+/* One place in a group's grid: where a Pokémon is dragged from and dropped. */
+const RosterPlace = ({
+  children,
   drag,
-  group,
   isMoving,
-  onSelect,
-  roster,
-  selectedMemberId,
-}: TeamRosterSectionProps & {
+  memberId = null,
+  storedSlot,
+}: {
+  children: React.ReactNode;
   drag: RosterDrag;
+  isMoving: boolean;
+  /* The Pokémon standing there, which can be dragged away. */
+  memberId?: string | null;
+  /* The stored slot, 1 to 12, a drop lands on. */
+  storedSlot: number;
+}) => (
+  <li
+    {...(memberId ? drag.sourceProps(memberId, { disabled: isMoving }) : {})}
+    {...drag.targetProps(storedSlot, { item: memberId })}
+    className={cn(
+      "min-w-0",
+      slotDragSourceClassName,
+      drag.dragging !== null && drag.dragging === memberId && "opacity-60",
+    )}
+  >
+    {children}
+  </li>
+);
+
+const RosterGroup = ({
+  children,
+  count,
+  group,
+}: {
+  children: React.ReactNode;
+  count: number;
   group: TeamRosterGroup;
 }) => {
-  const slots = getTeamRosterSlots(roster, group);
-  const filledCount = slots.filter((slot) => slot.member).length;
   const headingId = `team-${group}-heading`;
-  const groupName = group === "active" ? "Active" : "Reserve";
 
   return (
     <section aria-labelledby={headingId}>
@@ -109,77 +136,125 @@ const TeamRosterGroupList = ({
         headingLevel={3}
         titleId={headingId}
         title={groupTitles[group]}
-        aside={`${filledCount} / ${playTeamSize}`}
+        aside={`${count} / ${playTeamSize}`}
         className="mb-4"
       />
       {/* Overview's team grid's gaps, so a card is the same size on both. */}
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-        {slots.map((slot) => {
-          const storedSlot =
-            slot.position + (group === "active" ? 0 : playTeamSize);
-          const memberId = slot.member?.play_pokemon_id ?? null;
-          return (
-            <li
-              key={slot.position}
-              {...(memberId
-                ? drag.sourceProps(memberId, { disabled: isMoving })
-                : {})}
-              {...drag.targetProps(storedSlot, { item: memberId })}
-              className={cn(
-                "min-w-0",
-                slotDragSourceClassName,
-                drag.dragging !== null &&
-                  drag.dragging === memberId &&
-                  "opacity-60",
-              )}
-            >
-              {slot.member ? (
-                <TeamRosterCard
-                  brokenRules={
-                    brokenRulesById[slot.member.play_pokemon_id ?? ""] ?? []
-                  }
-                  dropTarget={drag.isOver(storedSlot)}
-                  member={slot.member}
-                  onSelect={onSelect}
-                  selected={slot.member.play_pokemon_id === selectedMemberId}
-                  slotName={`${groupName} slot ${slot.position}`}
-                />
-              ) : (
-                <PokemonEmptySlot
-                  label={`Empty ${groupName.toLowerCase()} slot ${slot.position}`}
-                  className="text-13"
-                  target={drag.isOver(storedSlot)}
-                />
-              )}
-            </li>
-          );
-        })}
+        {children}
       </ul>
     </section>
   );
 };
 
 /*
- * Your team and reserve as cards: the loud part of the page. The reserve
- * always shows its six slots, as v3 does. Drag a Pokémon onto another slot,
- * in either group, to move it there or swap with the one there; the editor's
- * Where does the same without dragging.
+ * Your team and reserve as cards: the loud part of the page. The team
+ * always shows its six places, the first open one as the card that adds a
+ * Pokémon. The reserve shows its Pokémon and one card that adds to it, and
+ * nothing until the Play has a Pokémon. Drag a Pokémon onto another place,
+ * in either group, to move it there or swap with the one there (the
+ * reserve's add card is its first open slot); the editor's Where does the
+ * same without dragging.
  */
-export const TeamRosterSection = (props: TeamRosterSectionProps) => {
+export const TeamRosterSection = ({
+  brokenRulesById,
+  isMoving,
+  onAdd,
+  onAddToReserve,
+  onMove,
+  onSelect,
+  roster,
+  selectedMemberId,
+}: TeamRosterSectionProps) => {
   /*
    * A refused drop, such as the team's last Pokémon onto an empty reserve
    * slot, shows no ring; dropped anyway, it snaps back and the toast says why.
    */
   const drag = useSlotDrag<string, number>({
     accepts: (playPokemonId, slot) =>
-      getRosterMove(props.roster, playPokemonId, slot).kind !== "blocked",
-    onDrop: props.onMove,
+      getRosterMove(roster, playPokemonId, slot).kind !== "blocked",
+    onDrop: onMove,
   });
+  const { active, addPosition, reserve } = getTeamRosterLayout(roster);
+  const renderCard = (member: MainlinePlayTeamMember, storedSlot: number) => (
+    <TeamRosterCard
+      brokenRules={brokenRulesById[member.play_pokemon_id ?? ""] ?? []}
+      dropTarget={drag.isOver(storedSlot)}
+      member={member}
+      onSelect={onSelect}
+      selected={member.play_pokemon_id === selectedMemberId}
+      slotName={
+        storedSlot > playTeamSize
+          ? `Reserve slot ${storedSlot - playTeamSize}`
+          : `Active slot ${storedSlot}`
+      }
+    />
+  );
 
   return (
     <div className="grid min-w-0 content-start gap-6">
-      <TeamRosterGroupList group="active" drag={drag} {...props} />
-      <TeamRosterGroupList group="reserve" drag={drag} {...props} />
+      <RosterGroup
+        count={active.filter((slot) => slot.member).length}
+        group="active"
+      >
+        {active.map(({ member, position }) => (
+          <RosterPlace
+            key={position}
+            drag={drag}
+            isMoving={isMoving}
+            memberId={member?.play_pokemon_id}
+            storedSlot={position}
+          >
+            {member ? (
+              renderCard(member, position)
+            ) : position === addPosition ? (
+              <PokemonEmptySlot
+                label="Add Pokémon"
+                text="Add Pokémon"
+                ring
+                onClick={onAdd}
+                target={drag.isOver(position)}
+              />
+            ) : (
+              <PokemonEmptySlot
+                label={`Empty active slot ${position}`}
+                target={drag.isOver(position)}
+              />
+            )}
+          </RosterPlace>
+        ))}
+      </RosterGroup>
+
+      {reserve ? (
+        <RosterGroup count={reserve.filled.length} group="reserve">
+          {reserve.filled.map(({ member, position }) => (
+            <RosterPlace
+              key={position}
+              drag={drag}
+              isMoving={isMoving}
+              memberId={member.play_pokemon_id}
+              storedSlot={position + playTeamSize}
+            >
+              {renderCard(member, position + playTeamSize)}
+            </RosterPlace>
+          ))}
+          {reserve.addPosition === null ? null : (
+            <RosterPlace
+              drag={drag}
+              isMoving={isMoving}
+              storedSlot={reserve.addPosition + playTeamSize}
+            >
+              <PokemonEmptySlot
+                label="Add to reserve"
+                text="Add to reserve"
+                ring
+                onClick={onAddToReserve}
+                target={drag.isOver(reserve.addPosition + playTeamSize)}
+              />
+            </RosterPlace>
+          )}
+        </RosterGroup>
+      ) : null}
     </div>
   );
 };

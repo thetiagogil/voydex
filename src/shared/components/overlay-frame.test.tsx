@@ -40,13 +40,15 @@ describe("OverlayFrame", () => {
     expect(at(bottom, 'data-slot="overlay-close-room"')).toBeLessThan(
       at(bottom, 'data-slot="overlay-body"'),
     );
-    /* The strip holds the title for once the head has scrolled away, for the eye only. */
+    /*
+     * The strip says the title from the start, as the sheet's own title,
+     * and the head's card under it doesn't say it again.
+     */
     expect(bottom).toMatch(
-      /data-slot="overlay-close-room"[^>]*>\s*<span[^>]*opacity-0[^>]*>Rename Plan<\/span>/,
+      /data-slot="overlay-close-room"[^>]*>\s*<h2[^>]*data-slot="sheet-title"[^>]*tabindex="-1"[^>]*>Rename Plan<\/h2>/,
     );
-    expect(bottom).toMatch(
-      /<div aria-hidden="true" data-slot="overlay-close-room"/,
-    );
+    expect(bottom.match(/Rename Plan/g)).toHaveLength(1);
+    expect(bottom).not.toContain("opacity-0");
     /* A sheet that pins its short head puts it beside the close: no strip. */
     const pinned = render("bottom", { head, headPinned: true });
 
@@ -169,13 +171,37 @@ describe("OverlayFrame", () => {
         {title}
       </div>
     );
-    const markup = render("bottom", { head });
+    const markup = render("bottom", {
+      description: "On the team",
+      head,
+      meta: <i>Water</i>,
+    });
 
     expect(markup).toContain('data-layout="inset"');
     expect(markup).not.toContain('data-slot="overlay-header"');
     expect(at(markup, 'data-testid="head"')).toBeGreaterThan(
       at(markup, 'data-slot="overlay-body"'),
     );
+    /* The title stays beside the close; the card keeps the lines under it. */
+    expect(at(markup, "Rename Plan")).toBeLessThan(
+      at(markup, 'data-slot="overlay-body"'),
+    );
+    expect(at(markup, "<i>Water</i>")).toBeGreaterThan(
+      at(markup, 'data-testid="head"'),
+    );
+    expect(at(markup, "On the team")).toBeGreaterThan(
+      at(markup, "<i>Water</i>"),
+    );
+  });
+
+  it("keeps a hidden title out of a bottom sheet's strip", () => {
+    const markup = render("bottom", {
+      head: () => <div>Pokémon art</div>,
+      titleHidden: true,
+    });
+
+    expect(markup).toMatch(/data-slot="overlay-close-room"[^>]*><\/div>/);
+    expect(markup).toMatch(/<h2[^>]*class="[^"]*sr-only[^"]*"/);
   });
 
   it("pins a head with a toolbar on a bottom sheet", () => {

@@ -277,6 +277,7 @@ export const MainlinePlayTeamRoster = ({
         <h2 className="sr-only">Team</h2>
         <TeamRosterPhoneSection
           brokenRulesById={brokenRulesById}
+          onAdd={() => openAdd()}
           onAddToReserve={() => openAdd("reserve")}
           onSelect={selectMember}
           roster={roster}
@@ -361,6 +362,8 @@ export const MainlinePlayTeamRoster = ({
         <TeamRosterSection
           brokenRulesById={brokenRulesById}
           isMoving={isMoving}
+          onAdd={() => openAdd()}
+          onAddToReserve={() => openAdd("reserve")}
           onMove={moveMember}
           roster={roster}
           selectedMemberId={selectedMember?.play_pokemon_id ?? null}

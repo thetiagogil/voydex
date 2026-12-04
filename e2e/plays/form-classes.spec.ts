@@ -17,7 +17,7 @@ test.describe("Form classes", () => {
     await page.goto(`/app/plays/play/team?id=${playId}`, {
       waitUntil: "networkidle",
     });
-    await page.getByRole("button", { name: "Add Pokémon" }).click();
+    await page.getByRole("button", { name: "Add Pokémon" }).first().click();
     await page
       .getByRole("searchbox", { name: "Search Pokémon" })
       .fill("tauros");
@@ -42,7 +42,7 @@ test.describe("Form classes", () => {
     await page.goto(`/app/plays/play/team?id=${playId}`, {
       waitUntil: "networkidle",
     });
-    await page.getByRole("button", { name: "Add Pokémon" }).click();
+    await page.getByRole("button", { name: "Add Pokémon" }).first().click();
     await page
       .getByRole("searchbox", { name: "Search Pokémon" })
       .fill("vivillon");

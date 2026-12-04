@@ -123,3 +123,169 @@ export const measureToastButton = (page: Page) =>
         fromTop: round(buttonBox.top - toastBox.top),
       };
     });
+
+export type CollectorGridBox = {
+  bottom: number;
+  height: number;
+  left: number;
+  /* The name as drawn, or null for an open slot. */
+  name: string | null;
+  /* The name ends in "…": it has more letters than room. */
+  nameCut: boolean;
+  top: number;
+  width: number;
+};
+
+/*
+ * Measures every card and open slot of a grid of collector cards (a
+ * roster's team or reserve), in order: its box in the viewport, and whether
+ * its name is drawn whole.
+ */
+export const measureCollectorGrid = (grid: Locator) =>
+  grid.locator("li").evaluateAll((items): CollectorGridBox[] =>
+    items.map((item) => {
+      const card = item.firstElementChild ?? item;
+      const box = card.getBoundingClientRect();
+      const name = card.querySelector('[data-slot="collector-name"]');
+
+      return {
+        bottom: box.bottom,
+        height: box.height,
+        left: box.left,
+        name: name?.textContent?.trim() ?? null,
+        nameCut: name ? name.scrollWidth > name.clientWidth : false,
+        top: box.top,
+        width: box.width,
+      };
+    }),
+  );
+
+export type SheetTitleBox = {
+  /* The middle of the corner close. */
+  closeMiddle: number;
+  /* The top of what the sheet's body starts with (its head's card). */
+  headTop: number;
+  /* The head card's left edge less the title's: 0 when they line up. */
+  leftOfHead: number;
+  /* The middle of the title's capital letters, not of its line's box. */
+  middle: number;
+  /* The bottom of the title's line. */
+  titleBottom: number;
+};
+
+/*
+ * Measures a bottom sheet's title against the corner close beside it and
+ * the head's card under it.
+ */
+export const measureSheetTitle = (sheet: Locator) =>
+  sheet.evaluate((root): SheetTitleBox => {
+    const title = root.querySelector('[data-slot="sheet-title"]')!;
+    const close = [...root.querySelectorAll("button")].find(
+      (button) => button.textContent?.trim() === "Close",
+    )!;
+    const head = root.querySelector('[data-slot="overlay-body"]')!
+      .firstElementChild!.firstElementChild!;
+    /* The baseline: where an empty inline box sits on the title's line. */
+    const probe = document.createElement("span");
+
+    probe.style.cssText = "display:inline-block;width:0;height:0";
+    title.append(probe);
+    const baseline = probe.getBoundingClientRect().bottom;
+
+    probe.remove();
+    const style = getComputedStyle(title);
+    const canvas = document.createElement("canvas").getContext("2d")!;
+
+    canvas.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const capHeight = canvas.measureText("H").actualBoundingBoxAscent;
+    const titleBox = title.getBoundingClientRect();
+    const closeBox = close.getBoundingClientRect();
+    const headBox = head.getBoundingClientRect();
+
+    return {
+      closeMiddle: (closeBox.top + closeBox.bottom) / 2,
+      headTop: headBox.top,
+      leftOfHead: headBox.left - titleBox.left,
+      middle: baseline - capHeight / 2,
+      titleBottom: titleBox.bottom,
+    };
+  });
+
+export type CollectorLevelBox = {
+  /* The level ends in "…": it has more letters than room. */
+  cut: boolean;
+  /* From the level's right edge to the panel's. */
+  fromPanelSide: number;
+  /* The marks drawn at the left end of the top line, in order. */
+  marks: {
+    /* From the panel's left edge to the mark's. */
+    fromPanelSide: number;
+    /* The mark's middle less the middle of the level's letters. */
+    offLine: number;
+    size: number;
+  }[];
+  /* From the centre of the panel's round corner to the first mark's centre. */
+  firstMarkFromCornerCentre: number | null;
+  /* "Lv." is drawn before the number, not only read. */
+  prefixDrawn: boolean;
+  /* The level's box runs under a mark, or a mark stands past it. */
+  underMark: boolean;
+};
+
+/*
+ * Measures a team card's top line: its level against the panel's right
+ * edge, and each mark at its left end (its size, its place, and how level
+ * it stands with the level's own letters).
+ */
+export const measureCollectorLevel = (card: Locator) =>
+  card.evaluate((root): CollectorLevelBox => {
+    const line = root.querySelector('[data-slot="collector-top-line"]')!;
+    const level = line.querySelector<HTMLElement>(":scope > span:last-child")!;
+    const panelBox = line.parentElement!.getBoundingClientRect();
+    const radius = parseFloat(
+      getComputedStyle(line.parentElement!).borderTopLeftRadius,
+    );
+    const box = level.getBoundingClientRect();
+    /* The letters' own middle: the baseline from an empty box, the rest from the font. */
+    const probe = document.createElement("span");
+
+    probe.style.cssText = "display:inline-block;width:0;height:0";
+    level.append(probe);
+    const baseline = probe.getBoundingClientRect().bottom;
+
+    probe.remove();
+    const style = getComputedStyle(level);
+    const context = document.createElement("canvas").getContext("2d")!;
+
+    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const ink = context.measureText(level.textContent ?? "");
+    const middle =
+      baseline -
+      (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2;
+    const round = (value: number) => Math.round(value * 100) / 100;
+    const marks = [
+      ...root.querySelectorAll('[data-slot="collector-marks"] > *'),
+    ].map((mark) => mark.getBoundingClientRect());
+    const first = marks[0];
+
+    return {
+      cut: level.scrollWidth > level.clientWidth,
+      firstMarkFromCornerCentre: first
+        ? round(
+            Math.hypot(
+              (first.left + first.right) / 2 - (panelBox.left + radius),
+              (first.top + first.bottom) / 2 - (panelBox.top + radius),
+            ),
+          )
+        : null,
+      fromPanelSide: round(panelBox.right - box.right),
+      marks: marks.map((mark) => ({
+        fromPanelSide: round(mark.left - panelBox.left),
+        offLine: round((mark.top + mark.bottom) / 2 - middle),
+        size: round(mark.width),
+      })),
+      prefixDrawn:
+        (level.firstElementChild?.getBoundingClientRect().width ?? 0) > 1,
+      underMark: marks.some((mark) => mark.right > box.left - 0.5),
+    };
+  });

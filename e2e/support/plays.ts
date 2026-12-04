@@ -118,10 +118,10 @@ export const openPlayHead = async (page: Page) => {
  */
 export const openAddPokemon = async (page: Page) => {
   const plus = page.getByRole("button", { name: "Add to this Play" });
-  const headButton = page.getByRole("button", {
-    name: "Add Pokémon",
-    exact: true,
-  });
+  /* The head's button comes first; the team's first open place says it too. */
+  const headButton = page
+    .getByRole("button", { name: "Add Pokémon", exact: true })
+    .first();
 
   /* Wait for whichever the page draws, so a slow phone isn't read as a computer. */
   await plus.or(headButton).first().waitFor();
