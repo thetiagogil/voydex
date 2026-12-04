@@ -42,16 +42,46 @@ test.describe("Progress on a phone", () => {
     expect(await findSmallTaps(page)).toEqual([]);
     await expectAccessible(page);
 
-    /* Four across, one layout. */
-    const columns = await page
-      .getByRole("button", { name: /^Mark .+ as Caught$/ })
-      .evaluateAll(
-        (cards) =>
-          new Set(
-            cards.slice(0, 8).map((card) => card.getBoundingClientRect().x),
-          ).size,
-      );
-    expect(columns).toBe(4);
+    /*
+     * The Roster's grid: three across from 360px, two below, and every name
+     * whole on its card (#415). Four across cut "Charmander" at 360.
+     */
+    const phone = page.viewportSize()!;
+
+    for (const [width, across] of [
+      [390, 3],
+      [360, 3],
+      [320, 2],
+    ]) {
+      await page.setViewportSize({ width, height: 800 });
+      const cards = await page
+        .getByRole("button", { name: /^Mark .+ as Caught$/ })
+        .evaluateAll((buttons) =>
+          buttons.map((button) => {
+            const name = button.parentElement!.querySelector<HTMLElement>(
+              "[data-slot=collector-name]",
+            )!;
+
+            return {
+              cut:
+                name.scrollWidth > name.clientWidth + 0.5 ||
+                name.scrollHeight > name.clientHeight + 0.5,
+              name: name.textContent,
+              x: button.getBoundingClientRect().x,
+            };
+          }),
+        );
+
+      expect(
+        new Set(cards.slice(0, 6).map((card) => card.x)).size,
+        `${width}`,
+      ).toBe(across);
+      expect(
+        cards.filter((card) => card.cut).map((card) => card.name),
+        `${width}`,
+      ).toEqual([]);
+    }
+    await page.setViewportSize(phone);
 
     /* Typed, then one tap marks it. */
     await search.fill("pidg");

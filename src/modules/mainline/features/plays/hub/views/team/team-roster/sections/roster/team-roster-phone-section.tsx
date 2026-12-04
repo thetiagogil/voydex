@@ -10,7 +10,7 @@ import {
 import { playTeamSize } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
 import {
   PokemonCollectorCard,
-  teamCardPhoneGridClassName,
+  collectorCardPhoneGridClassName,
 } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { PokemonEmptySlot } from "@/modules/reference/features/pokemon/components/pokemon-empty-slot";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
@@ -29,7 +29,7 @@ import {
  * One grid for every card on a phone's roster: three across from a 360px
  * phone (chosen 2026-12-04, the Team Planner's), two on a smaller one.
  */
-const phoneCardGridClassName = teamCardPhoneGridClassName;
+const phoneCardGridClassName = collectorCardPhoneGridClassName;
 
 /*
  * The Roster on a phone: the six as collector cards three across (the first
