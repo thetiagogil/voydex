@@ -13,8 +13,10 @@ type TextLinkBaseProps = {
   children: ReactNode;
   className?: string;
   /*
-   * A link on its own line, at least 36px tall with room for an icon. On by
-   * default with an arrow; without it the link sits inside a sentence.
+   * A link on its own line, at least 36px tall with room for an icon (44px
+   * on a phone, its tap reaching 4px past its words each side, so a short
+   * one such as "Go" is a 44px tap). On by default with an arrow; without
+   * it the link sits inside a sentence.
    */
   standalone?: boolean;
   /*
@@ -58,7 +60,7 @@ export const TextLink = ({
     "rounded-xs underline-offset-3 hover:underline focus-ring",
     toneClassNames[tone],
     standalone &&
-      "text-15 inline-flex min-h-9 max-md:min-h-11 items-center gap-1.5",
+      "text-15 relative inline-flex min-h-9 max-md:min-h-11 items-center gap-1.5 max-md:after:absolute max-md:after:inset-y-0 max-md:after:-inset-x-1 max-md:after:content-['']",
     className,
   );
   const content = (

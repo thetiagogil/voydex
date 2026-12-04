@@ -82,9 +82,12 @@ export const StoryChapterCard = ({
         ) : milestones.length ? (
           <ul
             aria-label={`${name} milestones`}
-            className="flex flex-wrap gap-1.5"
-            /* A folded chapter's stops: small marks, each opening its milestone. */
-            data-small-marks
+            /*
+             * A folded chapter's stops: small marks, each opening its
+             * milestone. On a phone they sit 16px apart, so each 28px mark
+             * reaches a 44px tap without taking its neighbour's.
+             */
+            className="flex flex-wrap gap-1.5 max-md:gap-4"
           >
             {milestones.map((milestone) => (
               <li key={milestone.id}>
@@ -98,7 +101,7 @@ export const StoryChapterCard = ({
                   aria-haspopup={opensSheet ? "dialog" : undefined}
                   onClick={() => onMilestoneSelect(milestone)}
                   className={cn(
-                    "focus-ring grid place-items-center rounded-full transition-shadow duration-150",
+                    "focus-ring relative grid place-items-center rounded-full transition-shadow duration-150 max-md:after:absolute max-md:after:-inset-2 max-md:after:content-['']",
                     milestone.id === selectedMilestoneId &&
                       "ring-select-ink ring-offset-surface ring-2 ring-offset-2",
                   )}
