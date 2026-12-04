@@ -19,7 +19,7 @@ type ChoiceChipProps = Omit<
 /*
  * One choice in a set you can pick several of (expansions, challenge rules,
  * a Plan slot's role, a toolbar's one on/off filter): a 36px pill on its
- * own, 48px (`lg`) beside fields, white with a thin outline. Picked, it
+ * own (its tap reaching 44px on phones), 48px (`lg`) beside fields, white with a thin outline. Picked, it
  * takes the selected tint and a check, so the state never rests on colour
  * alone; its weight never changes, so picking one doesn't shift the row.
  * `add` opens a way to add another.
@@ -37,7 +37,9 @@ export const ChoiceChip = ({
     aria-pressed={variant === "choice" ? pressed : undefined}
     className={cn(
       "text-13 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-transparent px-4 font-bold whitespace-nowrap transition-colors",
-      size === "lg" ? "min-h-12" : "min-h-9 max-md:min-h-11",
+      size === "lg"
+        ? "min-h-12"
+        : "relative min-h-9 max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1.5 max-md:after:content-['']",
       "focus-ring",
       "disabled:cursor-not-allowed disabled:opacity-50",
       variant === "add"

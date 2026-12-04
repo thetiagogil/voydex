@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "../support/test";
 
 import { startPlay, uniquePlayName } from "../support/plays";
+import { findSmallTaps } from "../support/taps";
 
 /*
  * The phone's frame (below 768px): the red bar is the page's title, the app
@@ -20,6 +21,7 @@ const measurePlayName = (page: Page) =>
     return {
       bar: bar.getBoundingClientRect().height,
       bottom: box.bottom - bar.getBoundingClientRect().top,
+      cut: name.scrollWidth > name.clientWidth,
       lines: Math.round(box.height / parseFloat(style.lineHeight)),
       size: style.fontSize,
       top: box.top - bar.getBoundingClientRect().top,
@@ -135,7 +137,7 @@ test.describe("The phone's frame", () => {
       ).toBeVisible();
     });
 
-    test("a long Play name takes two lines inside the same bar @phone", async ({
+    test("a long Play name stays on one line, ending in an ellipsis @phone", async ({
       page,
     }) => {
       await page.goto("/app/plays");
@@ -150,8 +152,9 @@ test.describe("The phone's frame", () => {
 
       const measured = await measurePlayName(page);
 
-      /* Two lines of 17px, whole, and the bar no taller than any other. */
-      expect(measured.lines).toBe(2);
+      /* One line of 17px, cut with "…", and the bar no taller than any other. */
+      expect(measured.lines).toBe(1);
+      expect(measured.cut).toBe(true);
       expect(measured.size).toBe("17px");
       expect(measured.bar).toBe(barHeight);
       expect(measured.top).toBeGreaterThanOrEqual(0);
@@ -161,6 +164,55 @@ test.describe("The phone's frame", () => {
       await expect(
         titleBar(page).getByRole("link", { name: "Play settings" }),
       ).toBeVisible();
+    });
+
+    test("the views' tabs sit at one place on every Team and Progress view @phone", async ({
+      page,
+    }) => {
+      const playId = await startPlay(page, {
+        game: "Pokémon Gold, 1999",
+        name: uniquePlayName("Steady tabs run"),
+        partner: "Cyndaquil",
+      });
+      const views = [
+        ["team", "Team views"],
+        ["team/plan", "Team views"],
+        ["team/analysis", "Team views"],
+        ["progress/story", "Progress views"],
+        ["progress/pokedex", "Progress views"],
+        ["progress/collectibles", "Progress views"],
+      ] as const;
+      const options = page.getByRole("button", { name: "Story options" });
+      const places = new Set<string>();
+
+      for (const [path, name] of views) {
+        await page.goto(`/app/plays/play/${path}?id=${playId}`);
+        const tabs = page.getByRole("navigation", { name });
+
+        await expect(tabs).toBeVisible();
+
+        if (path === "progress/story") {
+          /* Story's options button is drawn as the tabs, a 44px tap. */
+          await expect(options).toBeVisible();
+          expect(await options.boundingBox()).toMatchObject({
+            height: 36,
+            width: 36,
+          });
+          expect(await findSmallTaps(page)).toEqual([]);
+        } else {
+          await expect(options).toHaveCount(0);
+        }
+        places.add(
+          await tabs.evaluate((element) => {
+            const row = element.parentElement!.getBoundingClientRect();
+
+            return `${element.getBoundingClientRect().top} ${row.height}`;
+          }),
+        );
+      }
+
+      /* The same top and the same row height on all six. */
+      expect([...places]).toHaveLength(1);
     });
 
     test("a picker inside a sheet opens as its next step, not a second sheet @phone", async ({

@@ -250,7 +250,7 @@ export const OverlayFrame = ({
     <div
       data-slot="overlay-close-room"
       className={cn(
-        "flex h-13 shrink-0 items-start border-b pt-2.25 transition-colors md:h-11 md:pt-1.25",
+        "flex h-11 shrink-0 items-start border-b pt-1.25 transition-colors",
         padding,
         /* Clear of the corner close. */
         "pr-18 sm:pr-18",

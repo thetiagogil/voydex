@@ -2,7 +2,10 @@
 
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Button } from "@/shared/components/ui/button";
-import { Input } from "@/shared/components/ui/input";
+import {
+  InputGroup,
+  InputGroupInput,
+} from "@/shared/components/ui/input-group";
 
 /* A whole number from the field, or null when it holds none. */
 export const parseStepperValue = (value: string): number | null => {
@@ -35,7 +38,8 @@ export const stepNumber = (
  * side of the field, which also takes a typed number. A tap hands the new
  * number over at once (`onStep`); typing hands over each keystroke
  * (`onValueChange`) and `onCommit` when the field is left or Enter is
- * pressed. The buttons and the field share one height, 44px on phones.
+ * pressed. The buttons and the field share one height, 36px, and on phones
+ * each still takes a 44px tap (the field's reaching past its pill).
  */
 export const NumberStepper = ({
   decreaseLabel,
@@ -79,26 +83,28 @@ export const NumberStepper = ({
       >
         <AppIcon icon={appIcons.actions.decrease} />
       </Button>
-      <Input
-        id={id}
-        aria-label={label}
-        type="number"
-        inputMode="numeric"
-        min={min}
-        max={max}
-        disabled={disabled}
-        placeholder={placeholder}
-        value={value}
-        onChange={(event) => onValueChange(event.target.value)}
-        onBlur={onCommit}
-        onKeyDown={(event) => {
-          if (event.key === "Enter") {
-            event.preventDefault();
-            onCommit?.();
-          }
-        }}
-        className="h-9 w-16 [appearance:textfield] px-2 text-center tabular-nums max-md:h-11 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-      />
+      <InputGroup className="h-9 w-16 px-0">
+        <InputGroupInput
+          id={id}
+          aria-label={label}
+          type="number"
+          inputMode="numeric"
+          min={min}
+          max={max}
+          disabled={disabled}
+          placeholder={placeholder}
+          value={value}
+          onChange={(event) => onValueChange(event.target.value)}
+          onBlur={onCommit}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              onCommit?.();
+            }
+          }}
+          className="[appearance:textfield] px-2 text-center font-bold tabular-nums max-md:h-11 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+        />
+      </InputGroup>
       <Button
         type="button"
         variant="secondary"

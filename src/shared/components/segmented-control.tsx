@@ -173,12 +173,18 @@ export const SegmentedControl = <TValue extends string>({
           // The pick moves at once, never fades.
           "inline-flex items-center gap-2 rounded-full whitespace-nowrap [&_svg]:size-4",
           size === "sm" && variant !== "tabs"
-            ? "text-13 h-9 max-md:h-11 min-w-9 justify-center px-3 font-bold"
-            : "text-13 h-9 max-md:h-11 px-4 font-bold",
+            ? "text-13 h-9 min-w-9 justify-center px-3 font-bold"
+            : "text-13 h-9 px-4 font-bold",
+          /*
+           * Pills are drawn 36px tall on every screen, their tap reaching
+           * 44px on phones (a row that scrolls leaves room for it).
+           */
+          variant === "pills" &&
+            "relative max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1.5 max-md:after:content-['']",
           variant === "tabs" && getTabPillClassName(isActive),
           /* Drawn 36px tall on every screen; its tap reaches 44px. */
           variant === "quiet-tabs" &&
-            "text-15 relative h-9 px-3.5 font-semibold after:absolute after:inset-x-0 after:-inset-y-1 max-md:h-9",
+            "text-15 relative h-9 px-3.5 font-semibold after:absolute after:inset-x-0 after:-inset-y-1",
           variant === "tabs" &&
             isDisabled &&
             "hover:bg-surface hover:text-ink-2",

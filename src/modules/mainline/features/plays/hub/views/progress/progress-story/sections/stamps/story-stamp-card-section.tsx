@@ -11,6 +11,8 @@ const titleId = "story-stamp-card-title";
  * title is for screen readers only. A row longer than the card scrolls
  * sideways rather than wrapping, so it never takes more than one row of
  * height. Each stamp opens its milestone; recording stamps the list below.
+ * The gap keeps the dashed rims of stamps still ahead (6px past the stamp)
+ * apart, and lets the next stamp peek in at the card's edge on a phone.
  */
 export const StoryStampCardSection = ({
   className,
@@ -32,7 +34,7 @@ export const StoryStampCardSection = ({
         Stamp card
       </h2>
       <StampGrid
-        className="no-scrollbar auto-cols-[minmax(3.5rem,1fr)] grid-flow-col gap-x-3 overflow-x-auto p-(--card-spacing) sm:auto-cols-[minmax(4rem,1fr)]"
+        className="no-scrollbar auto-cols-[minmax(3.5rem,1fr)] grid-flow-col gap-x-4 overflow-x-auto p-(--card-spacing) sm:auto-cols-[minmax(4rem,1fr)]"
         onStampSelect={onStampSelect}
         scrollLabel="Stamps"
         stamps={stamps}

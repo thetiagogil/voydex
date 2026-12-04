@@ -107,8 +107,12 @@ export const FilterToolbar = ({
                     type="button"
                     variant="secondary"
                     size="lg"
-                    /* Phones: the icon alone, a round 48px tap; its word is still read. */
-                    className="max-md:min-w-12 max-md:px-3.5 xl:hidden"
+                    /*
+                     * Phones: the icon alone, drawn 36px round like the
+                     * search beside it, its tap reaching 44px; its word is
+                     * still read.
+                     */
+                    className="max-md:h-9 max-md:min-w-9 max-md:px-2 max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1.5 max-md:after:content-[''] max-md:has-data-[icon=inline-start]:pl-2 xl:hidden"
                   >
                     <AppIcon icon={appIcons.actions.filter} inline="start" />
                     <span className="max-md:sr-only">Filters</span>

@@ -30,8 +30,12 @@ export const SearchControl = ({
   ...inputProps
 }: SearchControlProps) => {
   return (
-    /* A pill, like every field and every control on a toolbar. */
-    <InputGroup className={className}>
+    /*
+     * A pill, like every field and every control on a toolbar. On phones it
+     * is drawn 36px tall like the tabs and buttons beside it, and its field
+     * still takes a 44px tap, reaching past the pill.
+     */
+    <InputGroup className={cn("max-md:h-9", className)}>
       <InputGroupAddon>
         <AppIcon icon={appIcons.actions.search} aria-hidden />
       </InputGroupAddon>
@@ -41,7 +45,7 @@ export const SearchControl = ({
         aria-label={ariaLabel}
         /* Words too long for a narrow field end in "…", never a hard cut. */
         className={cn(
-          "text-ellipsis [&::-webkit-search-cancel-button]:appearance-none",
+          "text-ellipsis max-md:h-11 [&::-webkit-search-cancel-button]:appearance-none",
           inputClassName,
         )}
         onChange={(event) => {
