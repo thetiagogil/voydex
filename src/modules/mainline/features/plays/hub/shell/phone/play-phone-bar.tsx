@@ -23,9 +23,8 @@ type PlayPhoneBarProps = {
  * Phones, inside a Play: the red bar is the Play's. Back to your Plays, the
  * cover and the Play's name (the page's heading, which opens the Play's
  * head with its facts and quick edits), a search that opens the Codex on
- * this Play's game, and a gear for the Play's settings. The name takes two
- * lines inside the bar's height when one is not enough, so two Plays of one
- * game can be told apart; a short name stays on one.
+ * this Play's game, and a gear for the Play's settings. The name stays on
+ * one line, a long one ending in "…".
  */
 export const PlayPhoneBar = ({
   coverImageUrl,
@@ -56,7 +55,7 @@ export const PlayPhoneBar = ({
               gameName={gameName}
               size="bar"
             />
-            <span className="title-bar descender-room line-clamp-2 min-w-0 text-left wrap-anywhere">
+            <span className="title-bar descender-room min-w-0 truncate">
               {title}
             </span>
             <AppIcon

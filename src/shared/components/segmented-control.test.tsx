@@ -196,7 +196,9 @@ describe("SegmentedControl selected tone", () => {
         onValueChange={() => {}}
       />,
     );
-    const [picked, other] = markup.match(/<button[^>]*>/g) ?? [];
+    /* The markup writes the tap reach's quotes as entities. */
+    const [picked, other] =
+      markup.replaceAll("&#x27;", "'").match(/<button[^>]*>/g) ?? [];
 
     /* One look for every tab: the shared tab pill, at its 15px size. */
     for (const name of getTabPillClassName(true).split(" ")) {

@@ -667,7 +667,7 @@
  *   title-page     a page's head: the lists, a Plan, an error page
  *   title-section  a section, a sheet, a dialog, a wizard step
  *   title-card     a card's own title
- *   title-bar      a Play's name on the phone's red bar, on two lines at most
+ *   title-bar      a Play's name on the phone's red bar, on one line
  *   figure         a big number on a tile (hours played, a stat)
  */
 @utility title-display {
@@ -732,7 +732,7 @@
 
 /*
  * The one title under 20px: a Play's name is long ("Legends: Z-A - Midgame
- * Journey"), and at 17px two lines of it fit the bar's height.
+ * Journey"), and at 17px more of it fits the bar's one line.
  */
 @utility title-bar {
   font-family: var(--font-display);
