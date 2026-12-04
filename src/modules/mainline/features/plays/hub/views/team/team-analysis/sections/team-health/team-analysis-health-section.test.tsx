@@ -85,6 +85,37 @@ describe("TeamAnalysisHealthSection", () => {
     expect(stepsOf(markup)).toEqual(["bg-track", "bg-track", "bg-track"]);
   });
 
+  it("lays the cards two across until there is room for four, their lines on shared rows", () => {
+    const markup = render([
+      metric("strong"),
+      metric("strong"),
+      metric("weak"),
+      metric("weak"),
+    ]);
+    const cards = [...markup.matchAll(/data-slot="card"[^>]*class="([^"]*)"/g)];
+
+    expect(markup).toMatch(/class="grid grid-cols-2 [^"]*lg:grid-cols-4"/);
+    expect(cards).toHaveLength(4);
+    for (const [, className] of cards) {
+      /* Title, verdict, scale and line: one row of the grid each. */
+      expect(className).toContain("row-span-4");
+      expect(className).toContain("grid-rows-subgrid");
+    }
+    /* Only the second row of cards stands off the first. */
+    expect(cards.map(([, className]) => className.includes("mt-3"))).toEqual([
+      false,
+      false,
+      true,
+      true,
+    ]);
+  });
+
+  it("keeps the tip on the title's first line", () => {
+    expect(render([metric("strong")])).toMatch(
+      /<\/h3><span class="flex h-lh shrink-0 items-center">/,
+    );
+  });
+
   it("only draws the scale: the word and the line already say it", () => {
     expect(render([metric("moderate")])).toMatch(
       /<span aria-hidden="true" data-slot="grade-scale"/,

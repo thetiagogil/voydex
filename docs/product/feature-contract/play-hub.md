@@ -171,8 +171,23 @@ into), Move shows the twelve slots and moves or swaps at once with Undo,
 Change form shows where it has forms, and More holds Replace, Retire, its
 battle forms or Z-Moves (its profile), Open in Codex and Delete record.
 Add Pokémon opens on its search with the keyboard up, and once a Pokémon
-is picked on its level. Analysis and Plan keep their layouts until their
-own step. The computer keeps the editor.
+is picked on its level. The computer keeps the editor.
+
+On a phone Plan and Analysis (#400) carry no page title, since the tab
+names them. Plan pins one row under the tabs: which Plan this Play
+follows, as a picker showing its name (it lists your other Plans for the
+game and Make a new Plan), and an outlined Edit that opens it in the Team
+Planner. Under it one line says how the Play follows the Plan and how
+many targets are found, then the six targets stand two across as the
+Roster's cards. A target that
+differs from the Plan wears an amber mark. Its status, the trade note of
+a target only the other game has and the differences are said in the
+dialog a tap opens, which shows the status on the computer too. Outside
+the Plan draws only the places that hold a Pokémon (no empty box, on the
+computer either). With no Plan the row is the picker alone, saying Follow
+a Plan. Analysis keeps its one summary line and shows its four grades two
+by two, so all four fit the first screen, each row's verdicts and scales
+level. The matchup rows are unchanged.
 
 On a phone (below 768px, #378) Progress is for ticking things off while
 playing. The Pokédex pins its search and one Filters button under the
