@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 
 /*
  * Every control on the page a thumb can't hit well: under 44px tall on a
@@ -70,4 +70,42 @@ export const findSmallTaps = (page: Page) =>
     }
 
     return small;
+  });
+
+/*
+ * What a control takes as a tap, by asking the browser what it hits: from
+ * the control's centre, how far it reaches across and down while the
+ * browser still finds the control (its `::after` reach included). Counted in
+ * half pixels, so a 45px reach reads 45 or 46.
+ */
+export const measureTapArea = (control: Locator) =>
+  control.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    const centreX = box.x + box.width / 2;
+    const centreY = box.y + box.height / 2;
+    const hits = (x: number, y: number) => {
+      const hit = document.elementFromPoint(x, y);
+
+      return Boolean(hit && element.contains(hit));
+    };
+    const reach = (stepX: number, stepY: number) => {
+      let distance = 0;
+
+      while (
+        distance < 60 &&
+        hits(
+          centreX + stepX * (distance + 0.5),
+          centreY + stepY * (distance + 0.5),
+        )
+      ) {
+        distance += 0.5;
+      }
+
+      return distance;
+    };
+
+    return {
+      height: reach(0, -1) + reach(0, 1),
+      width: reach(-1, 0) + reach(1, 0),
+    };
   });
