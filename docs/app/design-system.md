@@ -907,7 +907,7 @@ layout. The look is the same Center look.
   at the bottom where the thumb is. Each page's own step brings it there.
 - **Team on a phone** shows its Pokémon three across from a 360px phone,
   two on a smaller one, in the Team Planner's grid
-  (`teamCardPhoneGridClassName`, chosen 2026-12-04 after two across
+  (`collectorCardPhoneGridClassName`, chosen 2026-12-04 after two across
   since 2026-12-03): a card that narrow says its name at 13px, so a long
   one stays whole, shows its types as marks and keeps its level whole
   between a warning and the shiny mark ("100" alone beside a mark). Its
@@ -953,12 +953,14 @@ layout. The look is the same Center look.
   search and Filters on top, nothing else: which Pokédex, what to show
   (Missing first, with the counts), an area and what a tap marks wait in
   the Filters sheet, and marking Seen shows "A tap marks Seen" under the
-  search until it is tapped. Its cards are four across (three below 360px
-  wide) as tiles of number, picture and name (no types, the name at 12px
-  on one line and the caught or seen mark as its bare icon on the number's
-  line, so the picture keeps the room) under a one-line range heading
-  (`RangeHeading` `sm`) with Mark all behind a small More button, so three
-  rows show on arrival. On the computer Mark all stays beside that button and
+  search until it is tapped. Its cards sit in the Roster's grid
+  (`collectorCardPhoneGridClassName`: three across from 360px, two below,
+  chosen 2026-12-04 as four across cut long names) with the name at 13px,
+  as every card three across, and the caught or seen mark as its bare
+  icon on the number's line. A Pokédex card that narrow gives its name the
+  band's room, so the longest name ("Brambleghast") stays whole on one
+  line. They sit under a one-line range heading
+  (`RangeHeading` `sm`) with Mark all behind a small More button. On the computer Mark all stays beside that button and
   only Unmark all waits behind it. A mark taken away, and a whole range
   either way, says so in a toast with Undo. Story opens on your next
   objective (its chapter open, also when only side content is left): it

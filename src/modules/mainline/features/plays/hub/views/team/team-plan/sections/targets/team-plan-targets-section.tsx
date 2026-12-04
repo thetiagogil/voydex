@@ -1,6 +1,6 @@
 import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
-import { teamCardPhoneGridClassName } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
+import { collectorCardPhoneGridClassName } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { SectionHead } from "@/shared/components/section-head";
 
 import { TeamPlanTargetCard } from "./team-plan-target-card";
@@ -52,7 +52,7 @@ export const TeamPlanTargetsSection = ({
         <ul
           className={
             compact
-              ? teamCardPhoneGridClassName
+              ? collectorCardPhoneGridClassName
               : "grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-6"
           }
         >

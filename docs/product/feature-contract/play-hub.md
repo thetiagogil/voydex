@@ -209,9 +209,9 @@ are several, what to show (All, Missing, Caught, Seen, with the counts),
 a local area where the game has them and what a tap marks, Caught or
 Seen, all wait in the Filters sheet. While a tap marks Seen, a chip under
 the search says so and a tap on it goes back to Caught. Its cards are
-four across (three below 360px wide) as small tiles of number, picture
-and name, three rows on the first screen, so a Pokémon is found by name
-and marked in one tap after typing. Each range's Mark all and Unmark all
+three across from 360px wide (two below), as the Roster's cards, each
+name whole, so a Pokémon is found by name and marked in one tap after
+typing. Each range's Mark all and Unmark all
 wait behind a More button. Story opens on the next objective with its
 chapter open: it scrolls only when the objective is off the first screen,
 then brings it up under the title bar with the stop before it. It folds the places where nothing happens (a place
