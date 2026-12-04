@@ -163,6 +163,54 @@ test.describe("The phone's frame", () => {
       ).toBeVisible();
     });
 
+    test("the views' tabs sit at one place on every Team and Progress view @phone", async ({
+      page,
+    }) => {
+      const playId = await startPlay(page, {
+        game: "Pokémon Gold, 1999",
+        name: uniquePlayName("Steady tabs run"),
+        partner: "Cyndaquil",
+      });
+      const views = [
+        ["team", "Team views"],
+        ["team/plan", "Team views"],
+        ["team/analysis", "Team views"],
+        ["progress/story", "Progress views"],
+        ["progress/pokedex", "Progress views"],
+        ["progress/collectibles", "Progress views"],
+      ] as const;
+      const options = page.getByRole("button", { name: "Story options" });
+      const places = new Set<string>();
+
+      for (const [path, name] of views) {
+        await page.goto(`/app/plays/play/${path}?id=${playId}`);
+        const tabs = page.getByRole("navigation", { name });
+
+        await expect(tabs).toBeVisible();
+
+        if (path === "progress/story") {
+          /* Story's options button keeps its 44px tap. */
+          await expect(options).toBeVisible();
+          expect(await options.boundingBox()).toMatchObject({
+            height: 44,
+            width: 44,
+          });
+        } else {
+          await expect(options).toHaveCount(0);
+        }
+        places.add(
+          await tabs.evaluate((element) => {
+            const row = element.parentElement!.getBoundingClientRect();
+
+            return `${element.getBoundingClientRect().top} ${row.height}`;
+          }),
+        );
+      }
+
+      /* The same top and the same row height on all six. */
+      expect([...places]).toHaveLength(1);
+    });
+
     test("a picker inside a sheet opens as its next step, not a second sheet @phone", async ({
       page,
     }) => {
