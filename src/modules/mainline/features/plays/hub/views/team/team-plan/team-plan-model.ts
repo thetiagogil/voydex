@@ -108,6 +108,10 @@ export const getTeamPlanMemberPlacement = (
   }
 };
 
+/* What to do about a target only the version group's other game has. */
+export const getTeamPlanTradeNote = (otherVersionName: string) =>
+  `${otherVersionName} only: trade for it`;
+
 /* The match line in words, for a target's accessible name. */
 export const getTeamPlanMatchText = (member: MainlinePlayTeamMember | null) =>
   member

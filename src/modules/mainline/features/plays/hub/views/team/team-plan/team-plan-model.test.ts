@@ -15,6 +15,7 @@ import {
   getTeamPlanMatchText,
   getTeamPlanMemberPlacement,
   getTeamPlanStatusTone,
+  getTeamPlanTradeNote,
   isTeamPlanTargetOwned,
 } from "./team-plan-model";
 
@@ -221,5 +222,9 @@ describe("team plan model", () => {
         }),
       ),
     ).toEqual({ kind: "past", label: "Replaced" });
+  });
+
+  it("says what to do about a target only the other game has", () => {
+    expect(getTeamPlanTradeNote("Shield")).toBe("Shield only: trade for it");
   });
 });

@@ -1,9 +1,11 @@
 import { expect, type Page, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
-import { waitForAction } from "../support/actions";
+import { forTheAnswer, waitForAction } from "../support/actions";
+import { measureCollectorGrid } from "../support/boxes";
 import { openSearchBar } from "../support/filters";
-import { startPlay, uniquePlayName } from "../support/plays";
+import { openAddPokemon, startPlay, uniquePlayName } from "../support/plays";
+import { findSmallTaps } from "../support/taps";
 
 /* Saves a Red / Blue Plan through the Team Planner, named in Save Plan; returns its id. */
 const savePlan = async (page: Page, name: string, members: string[]) => {
@@ -350,6 +352,168 @@ test.describe("Team Planner", () => {
     await expectAccessible(page);
     await plays.getByRole("link", { name: new RegExp(playName) }).click();
     await page.waitForURL(`**/app/plays/play?id=${playId}`);
+  });
+
+  test("shows a followed Plan on a phone: which Plan, how it goes and the six targets as the Roster's cards @phone", async ({
+    isMobile,
+    page,
+  }) => {
+    test.skip(!isMobile, "The computer keeps its page head and its words.");
+    test.setTimeout(120_000);
+
+    const planName = uniquePlayName("Kanto dream team for the Elite Four");
+    await savePlan(page, planName, [
+      "Charizard",
+      "Butterfree",
+      "Pikachu",
+      "Pidgeot",
+      "Gyarados",
+      "Snorlax",
+    ]);
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Plan run"),
+      partner: "Charmander",
+    });
+    await page.goto(`/app/plays/play/team/plan?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    /* With no Plan the pinned row is the picker alone. */
+    const row = page.getByRole("group", { exact: true, name: "Plan" });
+    await row.getByRole("button", { name: "Follow a Plan" }).click();
+    const followed = waitForAction(page);
+    await page
+      .getByRole("menu", { name: "Follow a Plan" })
+      .getByRole("menuitem", { name: new RegExp(planName) })
+      .click();
+    await followed;
+
+    /* A Pokémon the Plan doesn't ask for, on the team. */
+    await openAddPokemon(page);
+    const picker = page.getByRole("dialog", { name: "Which Pokémon?" });
+    await picker
+      .getByRole("searchbox", { name: "Search Pokémon" })
+      .fill("rattata");
+    await picker.getByRole("button", { name: /^Rattata,/ }).click();
+    const details = page.getByRole("dialog", { name: "Rattata" });
+    const added = waitForAction(page);
+    await details.getByRole("button", { name: "Add Rattata" }).click();
+    await added;
+    await expect(details).toBeHidden(forTheAnswer);
+
+    /* An iPhone in Safari, the size the plan measured. */
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+
+    /*
+     * The tab names the page, so the Plan's name is no big title: it is the
+     * picker's words, beside an outlined Edit, in one row of 44px controls.
+     */
+    const title = page.getByRole("heading", { level: 2, name: planName });
+    expect((await title.boundingBox())!.height).toBeLessThanOrEqual(1);
+    const pickerButton = row.getByRole("button", {
+      name: `Plan: ${planName}`,
+    });
+    const edit = row.getByLabel("Edit in Team Planner");
+    const pickerBox = (await pickerButton.boundingBox())!;
+    const editBox = (await edit.boundingBox())!;
+
+    expect(pickerBox.height).toBe(44);
+    expect(editBox.height).toBe(44);
+    expect(editBox.y).toBe(pickerBox.y);
+    /* The row's two ends stand on the page's gutters. */
+    expect(pickerBox.x).toBe(16);
+    expect(editBox.x + editBox.width).toBe(390 - 16);
+    await expect(edit).toHaveText("Edit");
+    /* Then one line: how the Play follows it and how much is found. */
+    await expect(page.getByText(/1 of 6\s+targets found/)).toBeVisible();
+
+    const planned = page.getByRole("region", { name: "Planned team" });
+    const barOf = async () =>
+      (await page
+        .getByRole("navigation", { name: "Play sections" })
+        .boundingBox())!.y;
+
+    for (const [width, height] of [
+      [390, 664],
+      [375, 667],
+      [360, 640],
+      [320, 568],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      const targets = await measureCollectorGrid(planned);
+      const barTop = await barOf();
+      const size = `at ${width}px`;
+
+      /*
+       * Three rows of two as the Roster's, one size, names whole, and the
+       * first row whole above the bar.
+       */
+      expect(targets, size).toHaveLength(6);
+      expect(
+        [...new Set(targets.map((card) => Math.round(card.top)))].map(
+          (top) =>
+            targets.filter((card) => Math.round(card.top) === top).length,
+        ),
+        size,
+      ).toEqual([2, 2, 2]);
+      expect(
+        targets
+          .slice(0, 2)
+          .filter((card) => card.top < 0 || card.bottom > barTop),
+        size,
+      ).toEqual([]);
+      expect(
+        targets.filter((card) => card.nameCut).map((card) => card.name),
+        size,
+      ).toEqual([]);
+      for (const card of targets) {
+        expect(Math.abs(card.width - targets[0].width), size).toBeLessThan(0.5);
+        expect(Math.abs(card.height - targets[0].height), size).toBeLessThan(
+          0.5,
+        );
+      }
+      expect(await findSmallTaps(page), size).toEqual([]);
+    }
+
+    /*
+     * Only a target that differs wears the amber mark (Charmander stands in
+     * for Charizard). The words stay in what a tap opens.
+     */
+    await expect(
+      planned.getByRole("button", {
+        name: /^Charizard\b.*Differs from the Plan.*target 1\. Charmander, Team, slot 1\. In progress/,
+      }),
+    ).toBeVisible();
+    await expect(planned.getByText("Differs from the Plan")).toHaveCount(1);
+    /* Each place holds its card and nothing under it. */
+    await expect(planned.locator("li > :not(:first-child)")).toHaveCount(0);
+    await planned.getByRole("button", { name: /^Charizard\b/ }).click();
+    const compare = page.getByRole("dialog", {
+      name: /Target 1, Charizard, compared with this Play/,
+    });
+    await expect(
+      compare.getByRole("cell", { name: "Charmander" }),
+    ).toBeVisible();
+    await expect(
+      compare.getByText(
+        "The matched Pokémon is earlier in the planned evolution path.",
+      ),
+    ).toBeVisible();
+    await expectAccessible(page);
+    await page.keyboard.press("Escape");
+    await expect(compare).toBeHidden();
+
+    /* Outside the Plan draws what it has: no box for an empty reserve. */
+    const outside = page.getByRole("region", { name: "Outside the Plan" });
+    await expect(
+      outside.getByRole("heading", { name: /^On the team\s*1$/ }),
+    ).toBeVisible();
+    await expect(outside.getByText("In reserve")).toHaveCount(0);
+    await expect(outside.getByText("All part of the Plan")).toHaveCount(0);
+    await expectAccessible(page);
   });
 
   test("asks before a game switch drops Pokémon", async ({ page }) => {

@@ -14,6 +14,11 @@ type PageHeaderProps = {
   headingId?: string;
   /* `h2` where the page already has its `h1`, such as a Play's tab. */
   headingLevel?: "h1" | "h2";
+  /*
+   * On phones a tab already names this page (a Play's Plan or Analysis
+   * view), so its title steps out of sight there, as one the bar names.
+   */
+  namedByTab?: boolean;
   /* A second, optional line under the description, such as a reward. */
   note?: ReactNode;
   title: ReactNode;
@@ -24,9 +29,9 @@ type PageHeaderProps = {
  * below that), and an optional action that sits at the end of the row from
  * `sm` up. A tool handed down by the
  * page (`PageHeadToolProvider`) sits just before the action, so the main
- * action keeps the row's edge. On phones, where the red bar already names
- * the page, the same title steps out of sight (it stays the page's heading
- * for screen readers).
+ * action keeps the row's edge. On phones, where the red bar or a tab
+ * (`namedByTab`) already names the page, the same title steps out of sight
+ * (it stays the page's heading for screen readers).
  */
 export const PageHeader = ({
   action,
@@ -34,29 +39,39 @@ export const PageHeader = ({
   description,
   headingId,
   headingLevel: Heading = "h1",
+  namedByTab = false,
   note,
   title,
 }: PageHeaderProps) => {
   const barTitle = usePhoneBarTitle();
   const isOnBar = Heading === "h1" && barTitle !== null && title === barTitle;
+  const isNamed = isOnBar || namedByTab;
 
   return (
     <div
       className={cn(
         "flex flex-col gap-x-6 gap-y-4 pt-4 sm:flex-row sm:items-end sm:justify-between sm:pt-6",
         isOnBar && "max-md:gap-y-3 max-md:pt-1",
+        namedByTab && "max-md:gap-y-3",
         className,
       )}
     >
       <div className="min-w-0">
         <Heading
           id={headingId}
-          className={cn("title-page", isOnBar && "max-md:sr-only")}
+          className={cn("title-page", isNamed && "max-md:sr-only")}
         >
           {title}
         </Heading>
         {description ? (
-          <p className="text-ink-2 copy-body mt-1.5 max-w-3xl">{description}</p>
+          <p
+            className={cn(
+              "text-ink-2 copy-body mt-1.5 max-w-3xl",
+              namedByTab && "max-md:mt-0",
+            )}
+          >
+            {description}
+          </p>
         ) : null}
         {note ? (
           <p className="text-ink-2 copy-body mt-1 max-w-3xl">{note}</p>

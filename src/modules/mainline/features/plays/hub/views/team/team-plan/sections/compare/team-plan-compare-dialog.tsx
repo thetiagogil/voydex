@@ -12,9 +12,11 @@ import type { GameMechanicsProfile } from "@/modules/reference/features/games/do
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { StatusBadge } from "@/shared/components/status-badge";
 import { DialogClose } from "@/shared/components/ui/dialog";
 import { cn } from "@/shared/utils/cn";
 
+import { TeamPlanStatusPill } from "../../components/team-plan-pill";
 import {
   getTeamPlanPlannedImageUrl,
   getTeamPlanTypeStyle,
@@ -23,6 +25,7 @@ import {
 import {
   getTeamPlanCompareRows,
   getTeamPlanMemberPlacement,
+  getTeamPlanTradeNote,
   isTeamPlanTargetOwned,
   type TeamPlanCompareState,
 } from "../../team-plan-model";
@@ -163,6 +166,11 @@ type TeamPlanCompareDialogProps = {
   mechanics: GameMechanicsProfile;
   onOpenChange: (open: boolean) => void;
   open: boolean;
+  /*
+   * The other game that has this target to itself ("Shield"), when this
+   * Play's game can't catch it; null otherwise.
+   */
+  otherVersionName: string | null;
 };
 
 /*
@@ -175,6 +183,7 @@ export const TeamPlanCompareDialog = ({
   mechanics,
   onOpenChange,
   open,
+  otherVersionName,
 }: TeamPlanCompareDialogProps) => {
   if (!comparison) return null;
 
@@ -228,6 +237,18 @@ export const TeamPlanCompareDialog = ({
         </>
       }
     >
+      {/*
+       * How the target stands, in the words its card has under it on a
+       * computer: on a phone the card stands alone, so they are said here.
+       */}
+      <p className="mb-3 flex flex-wrap items-center gap-2">
+        <TeamPlanStatusPill status={comparison.status} />
+        {otherVersionName && !comparison.playMember ? (
+          <StatusBadge size="sm" tone="warn">
+            {getTeamPlanTradeNote(otherVersionName)}
+          </StatusBadge>
+        ) : null}
+      </p>
       <table className="text-13 sm:text-15 w-full border-collapse">
         <caption className="sr-only">
           What the Plan asks for and what this Play recorded

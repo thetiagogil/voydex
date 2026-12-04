@@ -14,10 +14,17 @@ import {
   getTeamPlanCompareLabel,
   getTeamPlanMatchText,
   getTeamPlanPlannedFormLabel,
+  getTeamPlanTradeNote,
   isTeamPlanTargetOwned,
 } from "../../team-plan-model";
 
 type TeamPlanTargetCardProps = {
+  /*
+   * On a phone: the card alone, two across as the Roster's, with an amber
+   * mark where what you have differs from the Plan. The words stay in the
+   * dialog a tap opens.
+   */
+  compact?: boolean;
   comparison: MainlinePlayTeamPlanMemberComparison;
   mechanics: GameMechanicsProfile;
   onSelect: (comparison: MainlinePlayTeamPlanMemberComparison) => void;
@@ -37,6 +44,7 @@ type TeamPlanTargetCardProps = {
  * dialog.
  */
 export const TeamPlanTargetCard = ({
+  compact = false,
   comparison,
   mechanics,
   onSelect,
@@ -48,32 +56,43 @@ export const TeamPlanTargetCard = ({
   const compareLabel = getTeamPlanCompareLabel(comparison, mechanics);
   /* Only a count of differences says more than the status beside it. */
   const differs = found && countTeamPlanDifferences(comparison, mechanics) > 0;
+  const tradeNote =
+    otherVersionName && !found ? getTeamPlanTradeNote(otherVersionName) : null;
+  const card = (
+    <PokemonCollectorCard
+      size="lg"
+      absent={owned ? undefined : found ? "past" : "missing"}
+      imageUrl={getTeamPlanPlannedImageUrl(comparison)}
+      /* The species' name; a form's own shows on hover, as in the Planner. */
+      name={comparison.plannedName}
+      tip={formLabel}
+      types={[
+        comparison.plannedPrimaryType,
+        comparison.plannedSecondaryType,
+      ].filter((type) => type !== null)}
+      detail={[
+        formLabel,
+        `target ${comparison.slot}`,
+        getTeamPlanMatchText(comparison.playMember),
+        getTeamPlanStatusLabel(comparison.status),
+        tradeNote,
+        compareLabel,
+      ]
+        .filter(Boolean)
+        .join(". ")}
+      onClick={() => onSelect(comparison)}
+      className={compact ? undefined : "h-auto"}
+      warning={compact && differs ? "Differs from the Plan" : undefined}
+    />
+  );
+
+  if (compact) {
+    return card;
+  }
 
   return (
     <div className="flex h-full min-w-0 flex-col gap-2">
-      <PokemonCollectorCard
-        size="lg"
-        absent={owned ? undefined : found ? "past" : "missing"}
-        imageUrl={getTeamPlanPlannedImageUrl(comparison)}
-        /* The species' name; a form's own shows on hover, as in the Planner. */
-        name={comparison.plannedName}
-        tip={formLabel}
-        types={[
-          comparison.plannedPrimaryType,
-          comparison.plannedSecondaryType,
-        ].filter((type) => type !== null)}
-        detail={[
-          formLabel,
-          `target ${comparison.slot}`,
-          getTeamPlanMatchText(comparison.playMember),
-          getTeamPlanStatusLabel(comparison.status),
-          compareLabel,
-        ]
-          .filter(Boolean)
-          .join(". ")}
-        onClick={() => onSelect(comparison)}
-        className="h-auto"
-      />
+      {card}
       {/* What the Play has for it, said by the card's button too. */}
       <div
         aria-hidden
@@ -81,9 +100,9 @@ export const TeamPlanTargetCard = ({
       >
         <TeamPlanStatusPill status={comparison.status} />
         <TeamPlanMatchLine member={comparison.playMember} />
-        {otherVersionName && !found ? (
+        {tradeNote ? (
           <StatusBadge size="sm" tone="warn">
-            {`${otherVersionName} only: trade for it`}
+            {tradeNote}
           </StatusBadge>
         ) : null}
         {differs ? (

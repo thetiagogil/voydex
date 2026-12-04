@@ -145,7 +145,9 @@ list. Tablet and phone open the same focused comparison in a sheet. Accepted
 statuses are `Exact match`, `Build differs`, `Alternate form`, `In progress`,
 `Evolved beyond plan`, `Branched evolution`, `Previously used · retired`,
 `Previously used · replaced`, and `Not found`. Unplanned members are summarized
-only; they are not displayed as inspectable comparison rows.
+only; they are not displayed as inspectable comparison rows. As built, the
+view is the Plan's targets as cards and each opens the comparison dialog; the
+phone layout is described in the [Play Hub](./play-hub.md) contract.
 
 Editing a reusable Plan outside a Play warns when multiple Plays are linked.
 Editing from inside a Play clones the Plan and relinks only that Play before
