@@ -5,73 +5,78 @@ import {
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import { SectionHead } from "@/shared/components/section-head";
 
-const columns = [
+import { TeamPlanCardGrid } from "../../components/team-plan-card-grid";
+
+const groups = [
   { icon: appIcons.product.caught, key: "active", title: "On the team" },
   { icon: appIcons.product.reserve, key: "reserve", title: "In reserve" },
 ] as const;
 
 /*
  * v3 "Outside the Plan": what this Play recorded that isn't one of the
- * Plan's targets, as the small cards of Pokémon you own, in two columns:
- * on the team and in reserve. A column with nothing in it is not drawn.
+ * Plan's targets, on the team and in reserve. Each is the Roster's card in
+ * the targets' grid, so a Pokémon here is the size of the targets above
+ * and draws its picture where they do. A group with nothing in it is not
+ * drawn.
  */
 export const TeamPlanOffPlanSection = ({
+  compact = false,
   members,
 }: {
+  /* On a phone: the Roster's grid, as the targets'. */
+  compact?: boolean;
   members: MainlinePlayTeamMember[];
-}) => {
-  return (
-    <DetailSectionCard
+}) => (
+  <section aria-labelledby="team-plan-off-plan-title" className="grid gap-4">
+    <SectionHead
       title="Outside the Plan"
+      titleId="team-plan-off-plan-title"
       aside="Recorded in this Play, but not one of the Plan's targets"
-    >
-      <div className="grid gap-6 sm:grid-cols-2">
-        {columns.map((column) => {
-          const columnMembers = members.filter(
-            (member) => member.roster_state_slug === column.key,
-          );
-          const headingId = `off-plan-${column.key}`;
+    />
+    {groups.map((group) => {
+      const groupMembers = members.filter(
+        (member) => member.roster_state_slug === group.key,
+      );
+      const headingId = `off-plan-${group.key}`;
 
-          if (!columnMembers.length) {
-            return null;
-          }
+      if (!groupMembers.length) {
+        return null;
+      }
 
-          return (
-            <section key={column.key} aria-labelledby={headingId}>
-              <h3
-                id={headingId}
-                className="text-ink-3 copy-label mb-2.5 flex items-center gap-2 font-sans tracking-normal"
-              >
-                <AppIcon icon={column.icon} />
-                {column.title}
-                <span className="tabular-nums">{columnMembers.length}</span>
-              </h3>
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {columnMembers.map((member) => {
-                  const name = getPlayTeamMemberName(member);
-
-                  return (
-                    <li key={member.play_pokemon_id} className="min-w-0">
-                      <PokemonCollectorCard
-                        size="sm"
-                        imageUrl={getPlayTeamMemberImageUrl(member)}
-                        name={name}
-                        shiny={member.is_shiny === true}
-                        types={[
-                          member.primaryType,
-                          member.secondaryType,
-                        ].filter((type) => type !== null)}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
-    </DetailSectionCard>
-  );
-};
+      return (
+        <section
+          key={group.key}
+          aria-labelledby={headingId}
+          className="grid gap-3"
+        >
+          <h3
+            id={headingId}
+            className="text-ink-3 copy-label flex items-center gap-2 font-sans tracking-normal"
+          >
+            <AppIcon icon={group.icon} />
+            {group.title}
+            <span className="tabular-nums">{groupMembers.length}</span>
+          </h3>
+          <TeamPlanCardGrid compact={compact}>
+            {groupMembers.map((member) => (
+              <li key={member.play_pokemon_id} className="min-w-0">
+                <PokemonCollectorCard
+                  size="lg"
+                  imageUrl={getPlayTeamMemberImageUrl(member)}
+                  name={getPlayTeamMemberName(member)}
+                  level={member.level}
+                  shiny={member.is_shiny === true}
+                  types={[member.primaryType, member.secondaryType].filter(
+                    (type) => type !== null,
+                  )}
+                />
+              </li>
+            ))}
+          </TeamPlanCardGrid>
+        </section>
+      );
+    })}
+  </section>
+);
