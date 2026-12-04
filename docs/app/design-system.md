@@ -920,8 +920,11 @@ layout. The look is the same Center look.
   (`RangeHeading` `sm`) with Mark all behind a small More button, so three
   rows show on arrival. On the computer Mark all stays beside that button and
   only Unmark all waits behind it. A mark taken away, and a whole range
-  either way, says so in a toast with Undo. Story opens with your next objective in the middle
-  of the screen (its chapter open, also when only side content is left),
+  either way, says so in a toast with Undo. Story opens on your next
+  objective (its chapter open, also when only side content is left): it
+  stays put when the objective is on the first screen, so the tabs and the
+  chapter's name stay in sight, and brings it up under the title bar with
+  the stop before it when it is further down the route,
   the places with nothing to do there folded (one with a battle, a gift or
   a trade stays). The objective's sheet records it, as the red + does. Its
   options (which story when the game has DLC, and every place on the way)
