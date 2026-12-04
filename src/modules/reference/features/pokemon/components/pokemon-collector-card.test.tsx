@@ -160,6 +160,39 @@ describe("PokemonCollectorCard", () => {
     expect(render()).toContain("my-auto h-[90%]");
   });
 
+  it("stands a team card's art in one place, with a level or without", () => {
+    const artOf = (
+      props: Partial<Parameters<typeof PokemonCollectorCard>[0]>,
+    ) =>
+      /data-slot="collector-art"[^>]*>.*?<img [^>]*class="([^"]*)"/.exec(
+        render({ imageUrl: "https://assets.test/a.png", ...props }),
+      )?.[1];
+    const onTeam = artOf({ level: 48, size: "lg" });
+
+    expect(onTeam).toContain("mt-6 h-[calc(100%-1.5rem)]");
+    /*
+     * A team card with no level yet, a Plan's target in a Play (owned,
+     * retired or differing) and the Team Planner's card, "Replace" or not.
+     */
+    for (const props of [
+      {},
+      { level: null },
+      { absent: "past" as const },
+      { warning: "Differs from the Plan" },
+      { count: "Replace" },
+    ]) {
+      expect(artOf({ size: "lg", ...props }), JSON.stringify(props)).toBe(
+        onTeam,
+      );
+    }
+
+    /* Only the room: with nothing on it, no line is drawn. */
+    expect(render({ size: "lg" })).not.toContain("-mb-6");
+    /* Off a team a card with no top line centres its art. */
+    expect(artOf({ size: "md" })).toContain("my-auto h-[90%]");
+    expect(artOf({ size: "sm" })).toContain("my-auto h-[90%]");
+  });
+
   it("shows no level without one", () => {
     expect(render({ level: null })).not.toContain("Lv.");
     expect(render({ level: 0 })).not.toContain("Lv.");

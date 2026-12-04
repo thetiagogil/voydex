@@ -198,18 +198,27 @@ export const PokemonCollectorCard = ({
   const hasMarks = shiny || Boolean(warning);
   const hasTopLine = hasWords || hasMarks;
   /*
+   * A card on a team (`lg`: the Roster, Overview, a Plan's targets, the
+   * Team Planner) keeps its top line's room with nothing on it too, so the
+   * same Pokémon stands at one place and size on every team card, with a
+   * level or without one.
+   */
+  const keepsTopLine = size === "lg";
+  /*
    * The top line is the card's own: the art always stands below it, so no
    * Pokémon reaches under its level, its count or a mark. A Pokédex
    * entry's picture fills its box but for a little room at the top, so its
    * number and Play state stay readable over it.
    */
-  const artBelowLine = !dexState && hasTopLine;
+  const artBelowLine = !dexState && (hasTopLine || keepsTopLine);
   /*
-   * Under a right end alone (a level, "4 Plays", "Your partner") the art
-   * takes all the room the line leaves, so the Pokémon stays as large as
-   * the card allows; beside a number (the Collection) it keeps its margin.
+   * Under a right end alone (a level, "4 Plays", "Your partner") or on a
+   * team card the art takes all the room the line leaves, so the Pokémon
+   * stays as large as the card allows; beside a number (the Collection) it
+   * keeps its margin.
    */
-  const artFillsBelowLine = artBelowLine && hasWords && !number;
+  const artFillsBelowLine =
+    artBelowLine && !number && (hasWords || keepsTopLine);
   /* Not caught, or not yours now: a dashed outline round the silhouette. */
   const missing = dexState === "missing" || absent === "missing";
   /* Seen, yours before, or never yours: the card in white. */

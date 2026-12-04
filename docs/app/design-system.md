@@ -323,9 +323,12 @@ glass.
   mark never stands on that side, so the level always holds the right
   corner (chosen 2026-12-03). A Pokédex entry has no words there, so its
   Play state takes the right corner (`CornerBubble` `sticker`, 7px in). A
-  mark never moves a number, and no picture touches either. Browser tests
-  measure all of this. A collector card
-  says its count in words ("4 Plays"), not in a mark, and shows no slot
+  mark never moves a number, and no picture touches either. A team card
+  (`lg`: the Roster, Overview, a Plan's targets in a Play, the Team
+  Planner) keeps that line's room with nothing on it, so the same Pokémon
+  stands at one place and size on every team card, with a level or
+  without one (chosen 2026-12-04). Browser tests measure all of this. A
+  collector card says its count in words ("4 Plays"), not in a mark, and shows no slot
   number: only a pool tile says which slot it took. A mark that is not in
   a collector card's panel is a disc in the one `bubble` white band (24px:
   a pool tile's slot number and its "!", which is a button), inside the
