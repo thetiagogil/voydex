@@ -20,10 +20,8 @@ import {
   getStoryRoutePlaceId,
   getStoryRouteStopId,
 } from "../route/story-route-stop";
-import {
-  StoryMilestoneActions,
-  type StoryMilestoneChoice,
-} from "./story-milestone-actions";
+import type { StoryMilestoneChoice } from "../../utils/story-milestone-choice";
+import { StoryMilestoneActions } from "./story-milestone-actions";
 import {
   getStoryBattleRowId,
   StoryMilestoneBattles,
@@ -65,6 +63,7 @@ export const StoryDetail = ({
   onAction,
   onOpenChange,
   open,
+  returnTo,
   returnsFocus,
   scope,
   target,
@@ -77,6 +76,11 @@ export const StoryDetail = ({
   /* The sheet's open state; the panel beside the route is always there. */
   onOpenChange?: (open: boolean) => void;
   open: boolean;
+  /*
+   * Where focus goes when the sheet closes, where that is not its stop on
+   * Story's route: the stamp that opened it on Overview.
+   */
+  returnTo?: () => HTMLElement | null;
   /*
    * False while what it opened (the editor, a confirm) holds focus, so
    * closing the sheet behind it never pulls focus out from under it.
@@ -287,14 +291,15 @@ export const StoryDetail = ({
       /* Back to the stop that opened it, when it is still on the page. */
       finalFocus={
         returnsFocus
-          ? () =>
+          ? (returnTo ??
+            (() =>
               document.getElementById(
                 milestone
                   ? getStoryRouteStopId(milestone.id)
                   : getStoryRoutePlaceId(
                       target.kind === "place" ? target.key : "",
                     ),
-              )
+              )))
           : false
       }
       head={(title) =>

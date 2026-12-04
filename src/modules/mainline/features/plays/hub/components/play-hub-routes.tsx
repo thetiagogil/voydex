@@ -65,6 +65,8 @@ export const PlayOverviewRoute = ({ playId }: PlayRouteProps) => {
         data.nextDecisionMilestone ? (
           <MilestoneDecisionRecordButton
             milestone={data.nextDecisionMilestone}
+            /* The objective's title names it right above the button. */
+            phoneLabel="Record"
             playId={playId}
           />
         ) : undefined

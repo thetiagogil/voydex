@@ -27,8 +27,9 @@ test.describe("Overview", () => {
     /* The journey card: the objective once, its stamp card under it. */
     const stamps = page.getByRole("region", { name: /^Stamp card/ });
 
+    /* Where it stands: its chapter and how far through it, as Story heads it. */
     await expect(
-      journey.getByText(/^Next objective · Milestone \d+ of \d+$/),
+      journey.getByText(/^Next objective · \D+ \d+ of \d+$/),
     ).toBeVisible(forTheAnswer);
     await expect(stamps).toContainText(/0 of \d+/);
     await expect(page.getByText(/of \d+ milestones/)).toHaveCount(0);
@@ -44,14 +45,62 @@ test.describe("Overview", () => {
     await expect(stamps).toContainText(/1 of \d+/, forTheAnswer);
     await expect(journey).toHaveCount(0, forTheAnswer);
 
-    /* A stamp opens its milestone in Story. */
-    await page
+    const overview = page.url();
+    const stamp = page
       .getByRole("list", { name: "Stamps" })
-      .getByRole("button", { name: /^Boulder Badge.*Open it$/ })
-      .click();
-    await page.waitForURL(
-      new RegExp(`/progress/story\\?id=${playId}&record=\\d+`),
-    );
+      .getByRole("button", { name: /^Boulder Badge.*Open it$/ });
+
+    await stamp.click();
+
+    if ((page.viewportSize()?.width ?? 0) >= 1024) {
+      /* Beside the route there is room for it: a stamp opens it in Story. */
+      await page.waitForURL(
+        new RegExp(`/progress/story\\?id=${playId}&record=\\d+`),
+      );
+      return;
+    }
+
+    /* Below 1024px its sheet opens over Overview, and closing it stays there. */
+    const sheet = page.getByRole("dialog", { name: "Boulder Badge" });
+
+    await expect(sheet).toBeVisible(forTheAnswer);
+    await expect(sheet.getByRole("button", { name: "Edit" })).toBeVisible();
+    expect(page.url()).toBe(overview);
+    await sheet.getByRole("button", { name: "Close" }).click();
+    await expect(sheet).toHaveCount(0);
+    await expect(stamp).toBeFocused();
+    expect(page.url()).toBe(overview);
+  });
+
+  test("says where the next objective stands in Story's own words @phone", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Chapter run"),
+      partner: "Bulbasaur",
+    });
+
+    await recordShownObjective(page);
+
+    const eyebrow = page.getByText(/^Next objective · \D+ \d+ of \d+$/);
+
+    await expect(eyebrow).toBeVisible(forTheAnswer);
+
+    const [, chapter, count] = (await eyebrow.textContent())!.match(
+      /^Next objective · (.+) (\d+ of \d+)$/,
+    )!;
+
+    /* Story heads that chapter with the same name and the same count. */
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await expect(
+      page
+        .getByRole("region", { name: chapter, exact: true })
+        .getByRole("heading", { name: chapter, exact: true })
+        .locator("xpath=following-sibling::span"),
+    ).toHaveText(count, forTheAnswer);
   });
 
   test("shows the Pokédex beside Latest moments, with what was caught last @phone", async ({
@@ -178,6 +227,34 @@ test.describe("Overview on a phone", () => {
       expect(box.y + box.height).toBeLessThanOrEqual(end);
     }
 
+    /*
+     * The title right above names the milestone, so the button shows one
+     * word. Its name for a screen reader stays whole.
+     */
+    const record = journey.getByRole("button", {
+      name: "Record Boulder Badge",
+    });
+
+    await expect(record.getByText("Record", { exact: true })).toBeVisible();
+    expect(
+      (await record
+        .getByText("Record Boulder Badge", { exact: true })
+        .boundingBox())!.width,
+    ).toBeLessThanOrEqual(1);
+    /* What it asks is two lines at most, as on the computer. */
+    expect(
+      await journey
+        .locator("p", { has: page.locator(".line-clamp-2") })
+        .evaluate((where) => {
+          const words = where.querySelector(".line-clamp-2")!;
+
+          return Math.round(
+            words.getBoundingClientRect().height /
+              parseFloat(getComputedStyle(words).lineHeight),
+          );
+        }),
+    ).toBeLessThanOrEqual(2);
+
     /* Each stamp is a whole tap. */
     const stamp = (await stamps
       .getByRole("button", { name: /^Boulder Badge/ })
@@ -194,6 +271,89 @@ test.describe("Overview on a phone", () => {
       .boundingBox())!;
 
     expect(narrow.width).toBeGreaterThanOrEqual(44);
+  });
+
+  test("a stamp opens its badge over Overview, where it can be cleared @phone", async ({
+    page,
+  }) => {
+    await startPhonePlay(page);
+    await recordShownObjective(page);
+
+    const journey = page.getByRole("region", { name: "Boulder Badge" });
+    const stamps = page.getByRole("region", { name: /^Stamp card/ });
+    const stamp = stamps.getByRole("button", { name: /^Boulder Badge/ });
+    const recorded = waitForAction(page);
+
+    await journey.getByRole("button", { name: "Record Boulder Badge" }).click();
+    await recorded;
+    await expect(stamps).toContainText(/1 of \d+/, forTheAnswer);
+
+    const overview = page.url();
+
+    await stamp.click();
+
+    /* Story's own sheet for it: where it stands, and Edit at its foot. */
+    const sheet = page.getByRole("dialog", { name: "Boulder Badge" });
+
+    await expect(sheet).toBeVisible(forTheAnswer);
+    /* Read with the sheet open: the tap may have moved the page under the toast. */
+    const scrolled = await page.evaluate(() => window.scrollY);
+
+    await expect(sheet).toContainText(/Milestone \d+ of \d+/);
+    expect(page.url()).toBe(overview);
+    await expectAccessible(page);
+
+    /* Closing it leaves you where you were, on the stamp. */
+    await page.keyboard.press("Escape");
+    await expect(sheet).toHaveCount(0);
+    await expect(stamp).toBeFocused();
+    expect(page.url()).toBe(overview);
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrolled);
+
+    /* What Story's sheet does, it does here: clear the badge. */
+    await stamp.click();
+    await sheet.getByRole("button", { name: "Edit" }).click();
+    await page.getByRole("menuitem", { name: "Mark incomplete" }).click();
+
+    const cleared = waitForAction(page);
+
+    await page
+      .getByRole("dialog", { name: "Mark milestone incomplete" })
+      .getByRole("button", { name: "Mark incomplete" })
+      .click();
+    await cleared;
+    await expect(journey).toBeVisible(forTheAnswer);
+    await expect(stamps).toContainText(/0 of \d+/);
+    expect(page.url()).toBe(overview);
+  });
+
+  test("a badge still ahead records from its stamp's sheet, with the ones before it @phone", async ({
+    page,
+  }) => {
+    await startPhonePlay(page);
+
+    const stamps = page.getByRole("region", { name: /^Stamp card/ });
+    const overview = page.url();
+
+    await recordShownObjective(page);
+    await expect(stamps).toContainText(/0 of \d+/, forTheAnswer);
+    await stamps.getByRole("button", { name: /^Cascade Badge/ }).click();
+
+    const sheet = page.getByRole("dialog", { name: "Cascade Badge" });
+    const recorded = waitForAction(page);
+
+    await sheet.getByRole("button", { name: "Record Cascade Badge" }).click();
+    await recorded;
+
+    /* Story's own toast and count, and both badges on the card. */
+    await expect(sheet).toHaveCount(0);
+    await expect(
+      page.getByText(
+        /^Cascade Badge and the \d+ before it recorded · \d+ of 19$/,
+      ),
+    ).toBeVisible();
+    await expect(stamps).toContainText(/2 of \d+/, forTheAnswer);
+    expect(page.url()).toBe(overview);
   });
 
   test("the + records the next objective, with Undo @phone", async ({
@@ -308,5 +468,58 @@ test.describe("Overview on a phone", () => {
     ).toBeVisible(forTheAnswer);
     await expect(page.getByRole("menu")).toHaveCount(0);
     expect(page.url()).toBe(address);
+  });
+});
+
+/*
+ * Tablets (768 to 1023px): the team is one row of six small cards, so the
+ * next objective under it is on the first screen. Measured at 768 x 900, an
+ * upright tablet with room left for its browser's bars.
+ */
+test.describe("Overview on a tablet", () => {
+  test.use({ viewport: { height: 900, width: 768 } });
+
+  test("shows the team in one row with the next objective on the first screen", async ({
+    page,
+  }) => {
+    await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Tablet run"),
+      partner: "Bulbasaur",
+    });
+    await recordShownObjective(page);
+
+    const journey = page.getByRole("region", { name: "Boulder Badge" });
+    const team = page.getByRole("region", { name: "Your team" });
+
+    await expect(journey).toBeVisible(forTheAnswer);
+    await expect(team.getByRole("link", { name: /^Bulbasaur/ })).toBeVisible();
+
+    /* Six places, all on one line and none wider than the page. */
+    const places = await team.evaluate((section) =>
+      [...section.lastElementChild!.children].map((place) => {
+        const box = place.getBoundingClientRect();
+
+        return { right: box.right, top: Math.round(box.top) };
+      }),
+    );
+
+    expect(places).toHaveLength(6);
+    expect(new Set(places.map((place) => place.top)).size).toBe(1);
+    expect(Math.max(...places.map((place) => place.right))).toBeLessThanOrEqual(
+      768,
+    );
+
+    /* The objective and its Record are on the first screen. */
+    const record = (await journey
+      .getByRole("button", { name: "Record Boulder Badge" })
+      .boundingBox())!;
+
+    expect(record.y + record.height).toBeLessThanOrEqual(900);
+    /* From 768px the button says the milestone's name. */
+    await expect(
+      journey.getByText("Record Boulder Badge", { exact: true }),
+    ).toBeVisible();
+    await expectAccessible(page);
   });
 });

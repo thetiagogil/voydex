@@ -47,6 +47,7 @@ export const StoryMilestoneEditor = ({
   playId,
   recordsEarlier = true,
   recordsTeam = false,
+  returnTo,
 }: {
   intent: StoryMilestoneActionIntent;
   milestone: StoryMilestone | null;
@@ -59,6 +60,11 @@ export const StoryMilestoneEditor = ({
   recordsEarlier?: boolean;
   /* Recording: start with "Record team snapshot" ticked. */
   recordsTeam?: boolean;
+  /*
+   * Where focus goes when it closes, where that is not the milestone's stop
+   * on Story's route: the stamp that opened its sheet on Overview.
+   */
+  returnTo?: () => HTMLElement | null;
 }) => {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const usesBottomSheet = useBottomSheetLayout();
@@ -93,10 +99,12 @@ export const StoryMilestoneEditor = ({
   }, [onSaved, state]);
 
   /* Back to the milestone's stop on the route, as its sheet does. */
-  const returnFocus = () =>
-    milestone
-      ? document.getElementById(getStoryRouteStopId(milestone.id))
-      : null;
+  const returnFocus =
+    returnTo ??
+    (() =>
+      milestone
+        ? document.getElementById(getStoryRouteStopId(milestone.id))
+        : null);
   const fields = milestone ? (
     <StoryMilestoneEditorFields
       key={`${milestone.id}-${intent}-${session.count}`}

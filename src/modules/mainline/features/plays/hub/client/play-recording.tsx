@@ -10,6 +10,10 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 
+import type {
+  InstantRecordOptions,
+  RecordableMilestone,
+} from "@/modules/mainline/features/plays/hub/client/instant-milestone-record";
 import { useRecordMilestone } from "@/modules/mainline/features/plays/hub/client/use-record-milestone";
 import type { NextObjectiveRecord } from "@/modules/mainline/features/plays/hub/data/next-objective-record";
 import { RecordMilestoneButton } from "@/modules/mainline/features/plays/shared/components/record-milestone-button";
@@ -83,26 +87,55 @@ export const PlayRecordingProvider = ({
 export const usePlayJustRecorded = () => usePlayRecording().slappingMilestoneId;
 
 /*
+ * Ends "just recorded": for a milestone cleared on the page it was recorded
+ * from (its sheet over Overview), so it reads as the next objective again
+ * and not as a badge just stamped.
+ */
+export const useEndPlayJustRecorded = () => usePlayRecording().endSlap;
+
+/*
+ * Records a milestone at once, as Story's Record does, from anywhere in the
+ * Play outside Story: it shows straight away while it saves, the toast
+ * offers Undo, and on Overview the next objective's stamp slaps when it is
+ * the one recorded.
+ */
+export const useRecordMilestoneInstantly = () => {
+  const { endSlap, record, startSlap } = usePlayRecording();
+  const { recordInstant } = record;
+
+  return useCallback(
+    (
+      milestone: RecordableMilestone,
+      options: Omit<InstantRecordOptions, "onChange">,
+    ) =>
+      recordInstant(milestone, {
+        ...options,
+        onChange: (_milestoneIds, recorded) =>
+          recorded ? startSlap(milestone.id) : endSlap(),
+      }),
+    [endSlap, recordInstant, startSlap],
+  );
+};
+
+/*
  * Records the next objective at once: its stamp slaps and the toast shows
  * straight away while it saves, as Story's Record does.
  */
 export const useRecordNextObjective = () => {
-  const { endSlap, record, startSlap } = usePlayRecording();
-  const { recordInstant } = record;
+  const { record } = usePlayRecording();
+  const recordInstantly = useRecordMilestoneInstantly();
   const recordNext = useCallback(
     (objective: NextObjectiveRecord) =>
-      recordInstant(
+      recordInstantly(
         { id: objective.id, name: objective.name },
         {
           earlierMilestoneIds: [],
           includeTeam: false,
           keepsSnapshot: objective.keepsSnapshot,
-          onChange: (_milestoneIds, recorded) =>
-            recorded ? startSlap(objective.id) : endSlap(),
           toastMessage: objective.toastMessage,
         },
       ),
-    [endSlap, recordInstant, startSlap],
+    [recordInstantly],
   );
 
   return { isPending: record.isPending, recordNext };
@@ -116,6 +149,7 @@ export const PlayRecordButton = ({
   milestoneId,
   milestoneName,
   nextObjective,
+  phoneLabel,
   toastMessage,
 }: {
   className?: string;
@@ -126,6 +160,8 @@ export const PlayRecordButton = ({
   milestoneName: string;
   /* The next objective, recorded at once (`useRecordNextObjective`). */
   nextObjective?: NextObjectiveRecord;
+  /* The short word phones show in place of the label (`RecordMilestoneButton`). */
+  phoneLabel?: string;
   toastMessage?: string;
 }) => {
   const { record, startSlap } = usePlayRecording();
@@ -139,6 +175,7 @@ export const PlayRecordButton = ({
       pending={isSaving}
       className={className}
       label={label ?? `Record ${milestoneName}`}
+      phoneLabel={phoneLabel}
       onClick={() =>
         nextObjective
           ? recordNext(nextObjective)

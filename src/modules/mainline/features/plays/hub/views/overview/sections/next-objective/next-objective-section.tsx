@@ -2,11 +2,19 @@
 
 import { Link } from "@/shared/components/link";
 import { useRouter } from "next/navigation";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  Suspense,
+  useContext,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { preload } from "react-dom";
 
 import { appRoutes } from "@/config/routes";
 import { AddNoteDialog } from "@/modules/mainline/features/plays/hub/components/add-note-dialog";
+import { StoryMilestoneSheet } from "@/modules/mainline/features/plays/hub/components/story-milestone-sheet";
 import {
   PlayRecordButton,
   usePlayJustRecorded,
@@ -18,7 +26,8 @@ import {
 import { StampGrid } from "@/modules/mainline/features/plays/shared/components/stamp-grid";
 import type { PlayStamp } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import {
-  formatJourneyPosition,
+  formatChapterProgress,
+  type ChapterProgress,
   type JourneyPosition,
 } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { RecordMilestoneButton } from "@/modules/mainline/features/plays/shared/components/record-milestone-button";
@@ -40,10 +49,12 @@ import {
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { SectionHead } from "@/shared/components/section-head";
 import { buttonVariants } from "@/shared/components/ui/button";
+import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 
 type ShownObjective = {
+  chapter: ChapterProgress | null;
   milestone: OverviewMilestone | null;
   position: JourneyPosition | null;
 };
@@ -82,17 +93,22 @@ const titleId = "next-objective-title";
 export const NextObjectiveProvider = ({
   children,
   nextMilestone: latestMilestone,
+  nextMilestoneChapter: latestChapter,
   nextMilestonePosition: latestPosition,
   stamps,
 }: {
   children: ReactNode;
   nextMilestone: OverviewMilestone | null;
+  /* Its chapter and how far through it, as Story heads it. */
+  nextMilestoneChapter: ChapterProgress | null;
+  /* Its place in its journey, for the toast once recorded. */
   nextMilestonePosition: JourneyPosition | null;
   /* The Play's stamps: recording one slaps it down on the stamp card. */
   stamps: PlayStamp[];
 }) => {
   const justRecordedId = usePlayJustRecorded();
   const [shown, setShown] = useState<ShownObjective>({
+    chapter: latestChapter,
     milestone: latestMilestone,
     position: latestPosition,
   });
@@ -119,7 +135,11 @@ export const NextObjectiveProvider = ({
     }
 
     if (step?.showLatest) {
-      setShown({ milestone: latestMilestone, position: latestPosition });
+      setShown({
+        chapter: latestChapter,
+        milestone: latestMilestone,
+        position: latestPosition,
+      });
     }
   };
 
@@ -153,9 +173,11 @@ export const NextObjectiveProvider = ({
 
 /*
  * The game's stamp card as a small badge case. Each stamp opens its
- * milestone in Story. `inset` sits in the objective's card (the computer);
- * `section` stands on its own under the team (phones), its stamps a 44px
- * tap each.
+ * milestone: below 1024px in Story's own sheet over this page, so closing
+ * it leaves you on Overview, and from 1024px on Story's page, where the
+ * milestone shows beside the route. `inset` sits in the objective's card
+ * (tablets and the computer); `section` stands on its own under the team
+ * (phones), its stamps a 44px tap each.
  */
 export const OverviewStampCard = ({
   playId,
@@ -165,6 +187,11 @@ export const OverviewStampCard = ({
   variant: "inset" | "section";
 }) => {
   const router = useRouter();
+  const opensSheet = useBottomSheetLayout();
+  /* The stamp whose sheet is open, kept while the sheet closes. */
+  const [sheetMilestoneId, setSheetMilestoneId] = useState<number | null>(null);
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const openedBy = useRef<HTMLElement | null>(null);
   const {
     afterAnimation,
     earnedCount,
@@ -185,17 +212,38 @@ export const OverviewStampCard = ({
       className={className}
       earnedMilestoneId={isJustRecorded ? shownId : null}
       onSlapEnd={() => afterAnimation("slap")}
-      onStampSelect={(milestoneId) =>
-        router.push(
-          appRoutes.mainlinePlayProgressStoryRecord(playId, milestoneId),
-        )
-      }
+      onStampSelect={(milestoneId, stamp) => {
+        if (!opensSheet) {
+          router.push(
+            appRoutes.mainlinePlayProgressStoryRecord(playId, milestoneId),
+          );
+          return;
+        }
+
+        openedBy.current = stamp;
+        setSheetMilestoneId(milestoneId);
+        setIsSheetOpen(true);
+      }}
       label="Stamps"
       slapMilestoneId={handover === "stamping" ? shownId : null}
       smallMarks={variant === "inset"}
       stamps={stamps}
     />
   );
+
+  /* Story's sheet joins the page only once a stamp asks for it. */
+  const sheet =
+    sheetMilestoneId !== null ? (
+      <Suspense fallback={null}>
+        <StoryMilestoneSheet
+          milestoneId={sheetMilestoneId}
+          onOpenChange={setIsSheetOpen}
+          open={isSheetOpen}
+          playId={playId}
+          returnTo={() => openedBy.current}
+        />
+      </Suspense>
+    ) : null;
 
   if (variant === "section") {
     return (
@@ -218,6 +266,7 @@ export const OverviewStampCard = ({
            */}
           {grid("grid-cols-6 gap-x-1.5 gap-y-3")}
         </Card>
+        {sheet}
       </section>
     );
   }
@@ -240,15 +289,18 @@ export const OverviewStampCard = ({
       {grid(
         "grid-cols-6 gap-x-2 gap-y-3 px-4 pt-3 pb-4 sm:grid-cols-9 lg:grid-cols-6",
       )}
+      {sheet}
     </section>
   );
 };
 
 /*
- * The journey card, under the team: where the objective stands, its Baloo 2
- * title, where it happens, then the page's one main button, which records it
- * in place (a choice opens Story's record form right here), and "Add a
- * note". On the computer the stamp card sits in the same card, beside the
+ * The journey card, under the team: where the objective stands (its chapter
+ * and how far through it, as Story heads it), its Baloo 2 title, where it
+ * happens in two lines at most, then the page's one main button, which
+ * records it in place (a choice opens Story's record form right here), and
+ * "Add a note". On phones the button says "Record": the title above names
+ * the milestone. On the computer the stamp card sits in the same card, beside the
  * words from 1024px and under them below that; on phones it stands apart
  * (`OverviewStampCard`).
  */
@@ -268,10 +320,8 @@ export const NextObjectiveSection = ({
 }) => {
   const { afterAnimation, handover, shown } = useNextObjective();
   const nextMilestone = shown.milestone;
-  /* Numbered within its journey, as Story numbers it. */
-  const position = shown.position
-    ? formatJourneyPosition(shown.position)
-    : null;
+  /* Where it stands, in the words of Story's chapter heading. */
+  const chapter = shown.chapter ? formatChapterProgress(shown.chapter) : null;
   const where = nextMilestone ? getOverviewMilestoneWhere(nextMilestone) : null;
 
   return (
@@ -316,12 +366,15 @@ export const NextObjectiveSection = ({
                     nextMilestone.milestone_id,
                   )}
                   label={`Record ${nextMilestone.milestone_name}`}
+                  phoneLabel="Record"
                 />
               ))
             ) : (
               <PlayRecordButton
                 milestoneId={nextMilestone.milestone_id}
                 milestoneName={nextMilestone.milestone_name ?? "Milestone"}
+                /* The title names it right above the button. */
+                phoneLabel="Record"
                 nextObjective={
                   getNextObjectiveRecord(nextMilestone, shown.position) ??
                   undefined
@@ -347,17 +400,13 @@ export const NextObjectiveSection = ({
         }
       >
         {nextMilestone
-          ? ["Next objective", position].filter(Boolean).join(" · ")
+          ? ["Next objective", chapter].filter(Boolean).join(" · ")
           : "Main story complete"}
       </ObjectiveEyebrow>
       <h2 id={titleId} className={objectiveTitleClassNames.lg}>
         {nextMilestone?.milestone_name ?? "Every milestone recorded"}
       </h2>
-      {where ? (
-        <ObjectiveWhere lines={layout === "phone" ? 1 : 2}>
-          {where}
-        </ObjectiveWhere>
-      ) : null}
+      {where ? <ObjectiveWhere>{where}</ObjectiveWhere> : null}
     </ObjectiveCard>
   );
 };
