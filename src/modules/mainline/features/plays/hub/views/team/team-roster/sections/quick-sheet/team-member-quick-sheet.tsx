@@ -36,8 +36,8 @@ import { useTeamMemberEditorOptions } from "../../client/use-team-member-editor-
 import { useTeamMemberQuickEdit } from "../../client/use-team-member-quick-edit";
 import type { ChangeReport } from "../../data/team-member-quick-edit";
 import {
+  getTeamMemberIdentity,
   getTeamMemberPlaceLabel,
-  getTeamMemberSpeciesLine,
 } from "../../utils/team-member-display";
 import {
   ChangeFormAction,
@@ -60,8 +60,8 @@ const notEdited = () => false;
  * A Pokémon of yours on a phone (the plan's "A Pokémon"): one tall sheet
  * where every fact changes in place and saves at once, each with Undo, so
  * there is no form, Save or Review changes: its footer says the last
- * change, with Undo. Its level has − and + by its
- * name. Evolve, Move (the twelve slots, no dragging) and Change form sit
+ * change, with Undo. Its name stays beside the close, and its level has −
+ * and + on its card. Evolve, Move (the twelve slots, no dragging) and Change form sit
  * in a row, and More holds Replace, Retire, its battle forms, Open in
  * Codex and Delete record. Then its moves, its details, who it is, its
  * notes and its latest moments. The computer keeps the editor.
@@ -107,6 +107,8 @@ export const TeamMemberQuickSheet = ({
   const router = useRouter();
   const playPokemonId = member.play_pokemon_id ?? "";
   const name = getPlayTeamMemberName(member);
+  /* Its species under a nickname, or its form: what the name alone leaves out. */
+  const identity = getTeamMemberIdentity(member);
   const [moveOpen, setMoveOpen] = useState(false);
   /* The last change, said in the footer while the sheet is open. */
   const [last, setLast] = useState<{
@@ -221,9 +223,7 @@ export const TeamMemberQuickSheet = ({
       description={getTeamMemberPlaceLabel(member)}
       meta={
         <div className="grid gap-2">
-          <p className="text-ink-2 copy-note">
-            {getTeamMemberSpeciesLine(member)}
-          </p>
+          {identity ? <p className="text-ink-2 copy-note">{identity}</p> : null}
           <PokemonTypeList
             primaryType={member.primaryType}
             secondaryType={member.secondaryType}

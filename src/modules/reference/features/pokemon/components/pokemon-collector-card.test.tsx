@@ -21,11 +21,6 @@ const render = (
     />,
   );
 
-const cornerOf = (html: string, text: string) =>
-  html.match(
-    new RegExp(`data-corner="([a-z-]+)"[^>]*>(?:(?!data-corner).)*${text}`),
-  )?.[1];
-
 /* The words a screen reader meets, in order, with the marks' own names. */
 const readOf = (html: string) =>
   html
@@ -85,20 +80,53 @@ describe("PokemonCollectorCard", () => {
     );
   });
 
-  it("keeps a level clear of the shiny mark on a narrow card", () => {
+  it("shows a level's number alone beside a mark on the narrowest card", () => {
     const html = render({ level: 85, shiny: true, size: "sm" });
 
-    /* A level alone keeps the mark's full room: only a number line tightens. */
-    expect(html).toContain("pr-9");
-    expect(html).not.toContain("@max-[9.5rem]/collector:pr-7.5");
-    expect(render({ level: 85, number: "#0941", shiny: true })).toContain(
-      "@max-[9.5rem]/collector:pr-7.5",
-    );
-    /* On the narrowest card "Lv." is only read, so the number stays whole. */
+    /* "Lv." is only read there, so the number stays whole. */
     expect(html).toContain("@max-[6rem]/collector:sr-only");
     expect(render({ level: 85, size: "sm" })).not.toContain(
       "@max-[6rem]/collector:sr-only",
     );
+  });
+
+  it("stands its marks at the left end of the top line, so the level or count always holds the right end", () => {
+    const lineOf = (html: string) =>
+      /data-slot="collector-top-line"[^>]*>(.*?)<span class="relative order-4/.exec(
+        html,
+      )?.[1] ?? "";
+    const partsOf = (html: string) =>
+      [
+        ...lineOf(html).matchAll(
+          /<span (?:aria-hidden="true" data-slot="(collector-marks)"|class="(shrink-0|ml-auto truncate)")/g,
+        ),
+      ].map((part) => part[1] ?? part[2]);
+    const classesOf = (html: string) =>
+      (
+        /data-slot="collector-top-line" class="([^"]*)"/.exec(html)?.[1] ?? ""
+      ).split(/\s+/);
+
+    /* On a team: the warning, the shiny mark, then the level at the end. */
+    const team = render({ level: 100, shiny: true, warning: "Breaks a rule" });
+
+    expect(partsOf(team)).toEqual(["collector-marks", "ml-auto truncate"]);
+    expect(team).toMatch(
+      /data-slot="collector-marks"[^>]*><span class="[^"]*text-warn-ink[^"]*">.*?<\/span><span class="[^"]*type-ink[^"]*">/,
+    );
+    /* In the Collection: the number, the shiny mark after it, then the count. */
+    expect(
+      partsOf(render({ count: "4 Plays", number: "#149", shiny: true })),
+    ).toEqual(["shrink-0", "collector-marks", "ml-auto truncate"]);
+    /* A mark changes nothing about the line: no room is set aside for it. */
+    expect(classesOf(team)).toEqual(classesOf(render({ level: 100 })));
+    expect(classesOf(team).filter((name) => /^p[lrx]-/.test(name))).toEqual([
+      "px-1.25",
+    ]);
+    /* A card with a mark and no words still has its line. */
+    expect(partsOf(render({ warning: "Breaks a rule" }))).toEqual([
+      "collector-marks",
+    ]);
+    expect(render()).not.toContain("collector-marks");
   });
 
   it("falls back to the level for an empty count", () => {
@@ -187,40 +215,25 @@ describe("PokemonCollectorCard", () => {
     expect(render({ target: true })).toContain("ring-calm");
   });
 
-  it("puts a warning top-left and the shiny mark top-right of the panel, along the top line", () => {
+  it("draws its marks on the top line, not inside the art's box, and only reads their words", () => {
     const html = render({
       level: 48,
       shiny: true,
       warning: "Breaks a rule",
     });
-
-    expect(cornerOf(html, "Breaks a rule")).toBe("inside-top-left");
-    expect(cornerOf(html, ", Shiny")).toBe("inside-top-right");
-    /*
-     * In the panel's corners, not inside the art's box (they may overlap the
-     * box's corner, where the picture leaves room).
-     */
     const art = html.slice(
       html.indexOf('data-slot="collector-art"'),
       html.indexOf("</span>", html.indexOf('data-slot="collector-art"')),
     );
-    expect(art).not.toContain("data-corner");
-  });
 
-  it("makes room on the top line for the shiny mark on its right and a warning on its left", () => {
-    const lineOf = (html: string) =>
-      /class="([^"]*-mb-6[^"]*)"/.exec(html)?.[1] ?? "";
-
-    expect(lineOf(render({ level: 48, shiny: true }))).toMatch(
-      /(?:^|\s)pr-9(?:\s|$)/,
+    expect(art).not.toContain("collector-marks");
+    expect(html).toMatch(
+      /<span aria-hidden="true" data-slot="collector-marks"/,
     );
-    expect(lineOf(render({ level: 48 }))).not.toMatch(/(?:^|\s)pr-9(?:\s|$)/);
-    expect(
-      lineOf(render({ number: "#149", warning: "Breaks a rule" })),
-    ).toMatch(/(?:^|\s)pl-9(?:\s|$)/);
-    expect(lineOf(render({ number: "#149" }))).not.toMatch(
-      /(?:^|\s)pl-9(?:\s|$)/,
-    );
+    expect(html).toContain('<span class="sr-only">, Breaks a rule</span>');
+    expect(html).toContain('<span class="sr-only">, Shiny</span>');
+    /* A warning and the shiny mark are never corner bubbles. */
+    expect(html).not.toContain("data-corner");
   });
 
   it("reads its marks last, after its types", () => {
@@ -262,8 +275,9 @@ describe("PokemonCollectorCard", () => {
     expect(render({ size: "lg" })).not.toMatch(/(?<!:)font-display/);
   });
 
-  it("draws no corner marks when it has none", () => {
+  it("draws no marks when it has none", () => {
     expect(render()).not.toContain("data-corner");
+    expect(render()).not.toContain("collector-marks");
   });
 
   it("names its types in words where there is room and as marks where there isn't", () => {
@@ -466,38 +480,49 @@ describe("PokemonCollectorCard", () => {
     expect(lineOf(render({ dexState: "seen", number: "#015" }))).toBe(missing);
   });
 
-  it("starts a narrow card's number at one place, shiny or not", () => {
+  it("starts a card's number at one place, shiny or not, on a team as in a Pokédex", () => {
     const leftOf = (html: string) =>
       (/data-slot="collector-top-line" class="([^"]*)"/.exec(html)?.[1] ?? "")
         .split(/\s+/)
-        .filter((name) => /(?:^|:)p[lx]-/.test(name));
+        .filter((name) => /^p[lx]-/.test(name));
 
-    expect(leftOf(render({ number: "#149", shiny: true }))).toEqual(
-      leftOf(render({ number: "#149" })),
-    );
-    expect(leftOf(render({ number: "#149" }))).toContain(
-      "@max-[9.5rem]/collector:pl-1",
-    );
+    /* 5px, with the panel's 2px: 7px in, as the mark across from it. */
+    expect(leftOf(render({ number: "#149" }))).toEqual(["px-1.25"]);
+    expect(leftOf(render({ number: "#149", shiny: true }))).toEqual([
+      "px-1.25",
+    ]);
+    expect(leftOf(render({ dexState: "caught", number: "#149" }))).toEqual([
+      "px-1.25",
+    ]);
   });
 
-  it("draws a Pokédex entry's Play state as the bare icon on the centre of its panel's corner", () => {
-    const html = render({ dexState: "caught", number: "#015" });
+  it("draws every mark as the bare icon, with no disc behind it", () => {
+    const dex = render({ dexState: "caught", number: "#015" });
+    const team = render({ level: 48, shiny: true, warning: "Breaks a rule" });
     const corner =
-      /data-corner="inside-top-right" class="([^"]*)"/.exec(html)?.[1] ?? "";
-    const mark = /role="img" aria-label="Caught" class="([^"]*)"/.exec(
-      html,
-    )?.[1];
+      /data-corner="inside-top-right" class="([^"]*)"/.exec(dex)?.[1] ?? "";
 
-    /* 7px in: a 14px icon on the centre of the panel's 14px corner. */
+    /* A Pokédex entry's Play state: 7px in, on the centre of the panel's 14px corner. */
     expect(corner.split(/\s+/)).toEqual(
       expect.arrayContaining(["top-1.75", "right-1.75"]),
     );
-    expect(corner).not.toMatch(/(?:^|\s)(?:top|right)-2(?:\s|$)/);
-    /* No disc behind it, and a box no bigger than the icon. */
-    expect(mark).toContain("size-3.5");
-    expect(mark).not.toContain("bubble");
-    expect(mark).not.toContain("bg-");
-    /* The shiny mark keeps its disc, 8px in. */
-    expect(render({ level: 48, shiny: true })).toContain("bubble");
+    const marks = [
+      ...(dex.match(/data-corner="[a-z-]+"[^>]*><span[^>]*>/g) ?? []),
+      ...[
+        ...(
+          /data-slot="collector-marks"[^>]*>(.*?)<\/span><span class="ml-auto/.exec(
+            team,
+          )?.[1] ?? ""
+        ).matchAll(/<span class="[^"]*">/g),
+      ].map((mark) => mark[0]),
+    ];
+
+    /* The Play state, the warning and the shiny mark: a box no bigger than the icon. */
+    expect(marks).toHaveLength(3);
+    for (const mark of marks) {
+      expect(mark).toContain("size-3.5");
+      expect(mark).not.toContain("bubble");
+      expect(mark).not.toContain("bg-");
+    }
   });
 });

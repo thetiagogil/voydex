@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
+import { measureCollectorGrid } from "../support/boxes";
 import { startPlay, uniquePlayName } from "../support/plays";
 import { forTheAnswer, waitForAction } from "../support/actions";
 
@@ -316,6 +317,106 @@ test.describe("Team", () => {
     await save.click();
     await saved;
     await expect(page.getByText("Squirty saved")).toBeVisible(forTheAnswer);
+  });
+
+  test("shows the reserve as its Pokémon and one add card, which a drag can land on", async ({
+    page,
+  }) => {
+    const activeTeam = page.getByRole("region", { name: /^Active team/ });
+    const reserve = page.getByRole("region", { name: /^Reserve/ });
+
+    /* The team keeps its six places: the first open one adds, the rest are outlines. */
+    await expect(
+      activeTeam.getByRole("button", { name: "Add Pokémon" }),
+    ).toBeVisible();
+    await expect(
+      activeTeam.getByRole("img", { name: /^Empty active slot [3-6]$/ }),
+    ).toHaveCount(4);
+    /* The reserve is one add card, never a row of empty places. */
+    await expect(reserve.getByRole("listitem")).toHaveCount(1);
+    await expect(reserve.getByRole("img")).toHaveCount(0);
+    await expect(reserve.getByText("0 / 6")).toBeVisible();
+
+    /* The team's add card opens Add Pokémon on the team. */
+    await activeTeam.getByRole("button", { name: "Add Pokémon" }).click();
+    await page
+      .getByRole("dialog", { name: "Which Pokémon?" })
+      .getByRole("button", { name: "Pidgey, #016" })
+      .click();
+    const details = page.getByRole("dialog", { name: "Pidgey" });
+
+    await expect(details.getByRole("button", { name: "Team" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    const added = waitForAction(page);
+    await details.getByRole("button", { name: "Add Pidgey" }).click();
+    await added;
+    const pidgey = activeTeam.getByRole("button", {
+      name: /\bPidgey\b.*, Active slot 2$/,
+    });
+
+    await expect(pidgey).toBeVisible(forTheAnswer);
+
+    /*
+     * Dropped on the reserve's add card, it takes the reserve's first slot.
+     * A tall window, so the team and the reserve are on screen together and
+     * the page doesn't scroll under the pointer.
+     */
+    await page.setViewportSize({ width: 1280, height: 1400 });
+    const moved = waitForAction(page);
+    await pidgey.hover();
+    await page.mouse.down();
+    const target = (await reserve
+      .getByRole("button", { name: "Add to reserve" })
+      .boundingBox())!;
+    await page.mouse.move(
+      target.x + target.width / 2,
+      target.y + target.height / 2,
+      { steps: 10 },
+    );
+    await page.mouse.up();
+    await moved;
+    await expect(page.getByText("Pidgey moved to Reserve R1")).toBeVisible(
+      forTheAnswer,
+    );
+    await expect(
+      reserve.getByRole("button", { name: /\bPidgey\b.*, Reserve slot 1$/ }),
+    ).toBeVisible();
+
+    /* Its card, then the add card, one size. */
+    await expect(reserve.getByRole("listitem")).toHaveCount(2);
+    await expect(reserve.getByText("1 / 6")).toBeVisible();
+    const cards = await measureCollectorGrid(reserve);
+
+    expect(Math.abs(cards[0].width - cards[1].width)).toBeLessThan(0.5);
+    expect(Math.abs(cards[0].height - cards[1].height)).toBeLessThan(0.5);
+    expect(Math.round(cards[0].top)).toBe(Math.round(cards[1].top));
+    await expectAccessible(page);
+  });
+
+  test("keeps the reserve away until the Play has a Pokémon", async ({
+    page,
+  }) => {
+    const blankId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Blank team run"),
+      partner: null,
+    });
+
+    await page.goto(`/app/plays/play/team?id=${blankId}`, {
+      waitUntil: "networkidle",
+    });
+    const activeTeam = page.getByRole("region", { name: /^Active team/ });
+
+    await expect(
+      activeTeam.getByRole("button", { name: "Add Pokémon" }),
+    ).toBeVisible(forTheAnswer);
+    await expect(
+      activeTeam.getByRole("img", { name: /^Empty active slot [2-6]$/ }),
+    ).toHaveCount(5);
+    await expect(page.getByRole("region", { name: /^Reserve/ })).toHaveCount(0);
+    await expectAccessible(page);
   });
 
   test("drags a Pokémon onto another slot", async ({ page }) => {

@@ -41,6 +41,14 @@ describe("PokemonEmptySlot", () => {
     },
   );
 
+  it("is a button named by its words with `onClick`", () => {
+    const html = render({ onClick: () => {}, ring: true, text: "Add Pokémon" });
+
+    expect(html).toMatch(/^<button type="button"/);
+    expect(html).not.toContain("aria-label");
+    expect(html).toContain("Add Pokémon");
+  });
+
   it("leaves out the types line beside cards that show none", () => {
     const html = render({ showTypes: false, size: "sm" });
     const { art, typesLine } = collectorCardSizeClassNames.sm;

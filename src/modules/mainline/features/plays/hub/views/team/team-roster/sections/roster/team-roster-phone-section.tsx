@@ -18,42 +18,41 @@ import { cn } from "@/shared/utils/cn";
 
 import {
   getPastTeamMembers,
-  getTeamRosterSlots,
+  getTeamRosterLayout,
   type TeamRosterGroup,
 } from "./team-roster-model";
 
 /*
- * One grid for every card on a phone's roster: three across from 390px
- * wide, two on a smaller phone, so each card keeps its whole name and a
- * picture that reads.
+ * One grid for every card on a phone's roster: two across on every phone
+ * (chosen 2026-12-03), so a card has room: its whole name, its level whole
+ * beside a warning and the shiny mark, and from 375px wide its types in
+ * words. The six at a glance are Overview's job.
  */
-const phoneCardGridClassName =
-  "grid grid-cols-2 gap-3 min-[390px]:grid-cols-3 min-[390px]:gap-2";
+const phoneCardGridClassName = "grid grid-cols-2 gap-3";
 
 /*
- * The Roster on a phone, so the team fits the first screen: the six as
- * collector cards (three across, two on a small phone), then the reserve as
- * the same cards with one open slot that adds to it in place of its empty
- * ones, and the Pokémon that retired or were replaced folded under Past
- * members, in white. Every Pokémon opens its sheet on a tap; nothing drags
- * (its sheet's Move does that).
+ * The Roster on a phone: the six as collector cards two across (the first
+ * open place adds a Pokémon), then
+ * the reserve as the same cards with one card that adds to it in place of
+ * its empty ones, and the Pokémon that retired or were replaced folded
+ * under Past members, in white. Every Pokémon opens its sheet on a tap;
+ * nothing drags (its sheet's Move does that).
  */
 export const TeamRosterPhoneSection = ({
   brokenRulesById,
+  onAdd,
   onAddToReserve,
   onSelect,
   roster,
 }: {
   /* The names of the Play's rules each Pokémon breaks, by its id. */
   brokenRulesById: Record<string, string[]>;
+  onAdd: () => void;
   onAddToReserve: () => void;
   onSelect: (member: MainlinePlayTeamMember) => void;
   roster: MainlinePlayTeamMember[];
 }) => {
-  const active = getTeamRosterSlots(roster, "active");
-  const reserve = getTeamRosterSlots(roster, "reserve").flatMap(
-    ({ member, position }) => (member ? [{ member, position }] : []),
-  );
+  const { active, addPosition, reserve } = getTeamRosterLayout(roster);
   const past = getPastTeamMembers(roster);
   const [pastOpen, setPastOpen] = useState(false);
 
@@ -73,41 +72,47 @@ export const TeamRosterPhoneSection = ({
                   member={member}
                   onSelect={onSelect}
                 />
-              ) : (
+              ) : position === addPosition ? (
                 <PokemonEmptySlot
-                  label={`Empty active slot ${position}`}
-                  className="text-13"
+                  label="Add Pokémon"
+                  text="Add Pokémon"
+                  ring
+                  onClick={onAdd}
                 />
+              ) : (
+                <PokemonEmptySlot label={`Empty active slot ${position}`} />
               )}
             </li>
           ))}
         </ul>
       </GroupSection>
 
-      <GroupSection count={reserve.length} group="reserve">
-        <ul className={phoneCardGridClassName}>
-          {reserve.map(({ member, position }) => (
-            <li key={position} className="min-w-0">
-              <RosterCard
-                brokenRules={brokenRulesById[member.play_pokemon_id ?? ""]}
-                detail={`Reserve slot ${position}`}
-                member={member}
-                onSelect={onSelect}
-              />
-            </li>
-          ))}
-          {reserve.length < playTeamSize ? (
-            <li className="min-w-0">
-              <PokemonEmptySlot
-                label="Add to reserve"
-                text="Add to reserve"
-                ring
-                onClick={onAddToReserve}
-              />
-            </li>
-          ) : null}
-        </ul>
-      </GroupSection>
+      {reserve ? (
+        <GroupSection count={reserve.filled.length} group="reserve">
+          <ul className={phoneCardGridClassName}>
+            {reserve.filled.map(({ member, position }) => (
+              <li key={position} className="min-w-0">
+                <RosterCard
+                  brokenRules={brokenRulesById[member.play_pokemon_id ?? ""]}
+                  detail={`Reserve slot ${position}`}
+                  member={member}
+                  onSelect={onSelect}
+                />
+              </li>
+            ))}
+            {reserve.addPosition === null ? null : (
+              <li className="min-w-0">
+                <PokemonEmptySlot
+                  label="Add to reserve"
+                  text="Add to reserve"
+                  ring
+                  onClick={onAddToReserve}
+                />
+              </li>
+            )}
+          </ul>
+        </GroupSection>
+      ) : null}
 
       {past.length ? (
         <section aria-label="Past members" className="grid gap-3">
