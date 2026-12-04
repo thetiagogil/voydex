@@ -110,8 +110,12 @@ export const PokemonAvatar = ({
 
 /*
  * A small Pokémon you can open, its level under it: a team at a glance on a
- * phone (Overview's team).
+ * phone (Overview's team). Six across a 320px phone it is 42px wide: its tap
+ * reaches 4px round it, into the gap, so it is at least 44px.
  */
+const avatarReachClassName =
+  "relative max-md:after:absolute max-md:after:-inset-1 max-md:after:content-['']";
+
 export const PokemonAvatarTile = ({
   href,
   imageUrl,
@@ -127,7 +131,10 @@ export const PokemonAvatarTile = ({
 }) => (
   <Link
     href={href}
-    className="focus-ring flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl"
+    className={cn(
+      "focus-ring flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl",
+      avatarReachClassName,
+    )}
   >
     <PokemonAvatar
       decorative
@@ -167,6 +174,7 @@ export const PokemonAvatarSlot = ({
       className={cn(
         ringClassName,
         "focus-ring text-ink-3 hover:text-ink-2 grid place-items-center transition-colors",
+        avatarReachClassName,
       )}
     >
       <AppIcon icon={appIcons.actions.create} size="md" />

@@ -261,10 +261,11 @@ export const OverviewStampCard = ({
         />
         <Card size="sm">
           {/*
-           * Six across, so each stamp is a whole tap down to 360px, and
-           * room between the rows: a stamp's rim stands out past its tap.
+           * Six across, each stamp a whole tap, and room between the rows:
+           * a stamp's rim stands out past its tap. The row takes 6px of
+           * the card's room each side, so six 44px taps fit a 320px phone.
            */}
-          {grid("grid-cols-6 gap-x-1.5 gap-y-3")}
+          {grid("-mx-1.5 grid-cols-6 gap-x-1.5 gap-y-3")}
         </Card>
         {sheet}
       </section>
