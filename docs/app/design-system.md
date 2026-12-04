@@ -437,7 +437,9 @@ so they never fight the chrome:
   the name, the types, white with a thin line (the Codex, the Team
   Planner's list). The Codex and the Planner's list must always draw the same card.
   One that is yours is a `PokemonCollectorCard`, the same in the
-  Collection, on a Play's team and in a Plan's team: a real card, all in
+  Collection, on a Play's team and in a Plan's team (a Play's Plan page
+  draws its targets and what is outside the Plan in one grid,
+  `TeamPlanCardGrid`, so both are one size): a real card, all in
   its type's colour: a frame, the paler face as a band, then one light
   panel (chosen 2026-11-24) holding the picture with its number and a
   count along the panel's top (on a team, the level alone at the top

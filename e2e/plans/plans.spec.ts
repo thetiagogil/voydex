@@ -556,6 +556,17 @@ test.describe("Team Planner", () => {
     await details.getByRole("button", { name: "Add Ponyta" }).click();
     await added;
     await expect(details).toBeHidden(forTheAnswer);
+    /* And one the Plan doesn't have, for Outside the Plan (#416). */
+    await openAddPokemon(page);
+    await picker
+      .getByRole("searchbox", { name: "Search Pokémon" })
+      .fill("pidgey");
+    await picker.getByRole("button", { name: /^Pidgey,/ }).click();
+    const pidgey = page.getByRole("dialog", { name: "Pidgey" });
+    const addedPidgey = waitForAction(page);
+    await pidgey.getByRole("button", { name: "Add Pidgey" }).click();
+    await addedPidgey;
+    await expect(pidgey).toBeHidden(forTheAnswer);
 
     await page.goto(`/app/plays/play/team/plan?id=${playId}`, {
       waitUntil: "networkidle",
@@ -578,13 +589,30 @@ test.describe("Team Planner", () => {
     const targets = ["Charizard", "Rapidash", "Ninetales"].map((name) =>
       planned.getByRole("button", { name: new RegExp(`^${name}\\b`) }),
     );
+    const outside = page
+      .getByRole("region", { name: "Outside the Plan" })
+      .locator("article")
+      .filter({ hasText: "Pidgey" });
     const onPlan = new Map<number, CollectorArtBox[]>();
+    const onOutside = new Map<number, CollectorArtBox[]>();
 
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
       onPlan.set(
         width,
         await Promise.all(targets.map((card) => measureCollectorArt(card))),
+      );
+      onOutside.set(width, [await measureCollectorArt(outside)]);
+      /* Outside the Plan is the targets' card at their size (#416). */
+      const [target, own] = await Promise.all(
+        [targets[0], outside].map((card) => card.boundingBox()),
+      );
+
+      expect(Math.abs(own!.width - target!.width), `${width}px`).toBeLessThan(
+        0.5,
+      );
+      expect(Math.abs(own!.height - target!.height), `${width}px`).toBeLessThan(
+        0.5,
       );
     }
 
@@ -612,6 +640,7 @@ test.describe("Team Planner", () => {
       for (const art of [
         await measureCollectorArt(charmander),
         ...onPlan.get(width)!,
+        ...onOutside.get(width)!,
       ]) {
         for (const part of ["fromCentre", "height", "top", "width"] as const) {
           expect(

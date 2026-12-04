@@ -158,7 +158,10 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
           member.roster_state_slug === "active" ||
           member.roster_state_slug === "reserve",
       ) ? (
-        <TeamPlanOffPlanSection members={plan.offPlanMembers} />
+        <TeamPlanOffPlanSection
+          compact={isPhone}
+          members={plan.offPlanMembers}
+        />
       ) : null}
 
       <TeamPlanCompareDialog
