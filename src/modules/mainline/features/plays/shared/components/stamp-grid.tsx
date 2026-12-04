@@ -28,7 +28,11 @@ const PickableStamp = ({
 }: {
   children: ReactNode;
   compact: boolean;
-  /* The stamp drawn a little inside its tap, so rims never touch. */
+  /*
+   * The stamp drawn a little inside its tap, so rims never touch. Each is
+   * a whole tap: on a phone it reaches 3px round it, into the gap, so six
+   * across a 320px phone still take 44px.
+   */
   inset: boolean;
   label: string;
   /* Called with the stamp's button, where focus returns from what it opens. */
@@ -49,7 +53,8 @@ const PickableStamp = ({
         /* A stamp keeps its size where its column is wider than it. */
         "focus-ring ease-hop flex w-full flex-col transition-transform duration-200 hover:-translate-y-1",
         compact ? "max-w-11 rounded-full" : "max-w-14 rounded-lg sm:max-w-16",
-        inset && "p-0.75",
+        inset &&
+          "relative p-0.75 max-md:after:absolute max-md:after:-inset-0.75 max-md:after:content-['']",
         isPopping && "animate-pop",
       )}
     >

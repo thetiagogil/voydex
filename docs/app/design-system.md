@@ -885,12 +885,19 @@ layout. The look is the same Center look.
   hold one, so its input reaches past its pill instead: the search (36px on
   a phone, with the Filters button beside it) and the number stepper's
   field. Segment options are still 44px on phones: their track scrolls
-  sideways, which would cut a reach. Words that go somewhere (a `TextLink` in a line of text) keep
-  their line's height, and a row of small marks (a folded chapter's stops,
-  the activity squares, a stamp card that keeps its count on one line:
-  `data-small-marks`) may be smaller, each still opening on a tap.
-  Overview's stamp card on a phone is six across, each a whole tap. The size lives in each shared
-  component (`max-md:` variants), never on a screen.
+  sideways, which would cut a reach. Small things you tap reach 44px the
+  same way, into the room round them (#417, 2026-12-04): a folded
+  chapter's stops (28px, 16px apart on a phone), the corner × on a tag, a
+  rule or a Plan's slot (24px, on touch screens), Overview's team row and
+  its open places (six across), a `TextLink` on its own line ("Go"), and
+  Overview's stamp card, six across, each a whole tap (its row takes 6px
+  of the card's room each side, so it fits a 320px phone). Words that go
+  somewhere (a `TextLink` in a line of text) keep their line's height,
+  and a row of small marks (the activity squares, a badge case beside the
+  objective: `data-small-marks`) may be smaller, each still opening on a
+  tap. A browser test hit-tests every control on a Play's screens at 390,
+  360 and 320 (`findSmallTaps` with `hitTest`). The size lives in each shared component
+  (`max-md:` variants), never on a screen.
 - **A sheet's top strip is never empty.** A bottom sheet with a short head
   (a mark and a title, a way back) pins it beside the corner close
   (`headPinned`: Story's milestone, place and battle sheets). Where a
