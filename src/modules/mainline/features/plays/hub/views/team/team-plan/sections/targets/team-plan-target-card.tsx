@@ -20,7 +20,7 @@ import {
 
 type TeamPlanTargetCardProps = {
   /*
-   * On a phone: the card alone, two across as the Roster's, with an amber
+   * On a phone: the card alone, in the Roster's grid, with an amber
    * mark where what you have differs from the Plan. The words stay in the
    * dialog a tap opens.
    */

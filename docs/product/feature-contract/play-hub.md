@@ -159,11 +159,10 @@ once the menu has closed, so one overlay shows at a time. A mark made there
 shows on the Pokédex page behind it.
 
 On a phone (below 768px, #377) Team's Roster shows the six as collector
-cards two across on every phone (chosen 2026-12-03: three across fitted
-the first screen but left a card too little room, and Overview already
-shows the six in one row), each with its name and level whole and, from
-375px wide, its types in words (a rule a Pokémon breaks shows on its
-card), the first open place as the card that
+cards three across from a 360px phone and two on a smaller one (chosen
+2026-12-04, after two across since 2026-12-03), each with its name (13px
+on a card that narrow) and level whole and its types as marks (a rule a
+Pokémon breaks shows on its card), the first open place as the card that
 opens Add Pokémon, the reserve as the same cards with one card that opens
 Add Pokémon on the reserve, then Past members, folded, as the same cards
 in white for the Pokémon that retired or were replaced (each opens its
@@ -192,8 +191,8 @@ names them. Plan pins one row under the tabs: which Plan this Play
 follows, as a picker showing its name (it lists your other Plans for the
 game and Make a new Plan), and an outlined Edit that opens it in the Team
 Planner. Under it one line says how the Play follows the Plan and how
-many targets are found, then the six targets stand two across as the
-Roster's cards. A target that
+many targets are found, then the six targets stand as the Roster's
+cards, in its grid. A target that
 differs from the Plan wears an amber mark. Its status, the trade note of
 a target only the other game has and the differences are said in the
 dialog a tap opens, which shows the status on the computer too. Outside

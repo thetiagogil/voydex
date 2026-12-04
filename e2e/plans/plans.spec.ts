@@ -2,7 +2,11 @@ import { expect, type Page, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
-import { measureCollectorGrid } from "../support/boxes";
+import {
+  type CollectorArtBox,
+  measureCollectorArt,
+  measureCollectorGrid,
+} from "../support/boxes";
 import { openSearchBar } from "../support/filters";
 import { openAddPokemon, startPlay, uniquePlayName } from "../support/plays";
 import { findSmallTaps } from "../support/taps";
@@ -449,9 +453,11 @@ test.describe("Team Planner", () => {
       const size = `at ${width}px`;
 
       /*
-       * Three rows of two as the Roster's, one size, names whole, and the
-       * first row whole above the bar.
+       * The Roster's grid: two rows of three from 360px wide, three rows
+       * of two on a smaller phone, one size, names whole, and the first row
+       * whole above the bar.
        */
+      const across = width >= 360 ? 3 : 2;
       expect(targets, size).toHaveLength(6);
       expect(
         [...new Set(targets.map((card) => Math.round(card.top)))].map(
@@ -459,10 +465,10 @@ test.describe("Team Planner", () => {
             targets.filter((card) => Math.round(card.top) === top).length,
         ),
         size,
-      ).toEqual([2, 2, 2]);
+      ).toEqual(across === 3 ? [3, 3] : [2, 2, 2]);
       expect(
         targets
-          .slice(0, 2)
+          .slice(0, across)
           .filter((card) => card.top < 0 || card.bottom > barTop),
         size,
       ).toEqual([]);
@@ -515,6 +521,125 @@ test.describe("Team Planner", () => {
     await expect(outside.getByText("In reserve")).toHaveCount(0);
     await expect(outside.getByText("All part of the Plan")).toHaveCount(0);
     await expectAccessible(page);
+  });
+
+  test("draws a Pokémon at one place on every card of a Play's team and its Plan, with a level or without, at every width @phone", async ({
+    isMobile,
+    page,
+  }) => {
+    test.setTimeout(120_000);
+
+    const planName = uniquePlayName("Fire plan");
+    const planId = await savePlan(page, planName, [
+      "Charizard",
+      "Rapidash",
+      "Ninetales",
+    ]);
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Plan run"),
+      partner: "Charmander",
+    });
+    /* A team card with a level, beside the partner who has none yet. */
+    await page.goto(`/app/plays/play/team?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await openAddPokemon(page);
+    const picker = page.getByRole("dialog", { name: "Which Pokémon?" });
+    await picker
+      .getByRole("searchbox", { name: "Search Pokémon" })
+      .fill("ponyta");
+    await picker.getByRole("button", { name: /^Ponyta,/ }).click();
+    const details = page.getByRole("dialog", { name: "Ponyta" });
+    await details.getByRole("spinbutton", { name: "Level" }).fill("20");
+    const added = waitForAction(page);
+    await details.getByRole("button", { name: "Add Ponyta" }).click();
+    await added;
+    await expect(details).toBeHidden(forTheAnswer);
+
+    await page.goto(`/app/plays/play/team/plan?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await page.getByRole("button", { name: "Follow a Plan" }).click();
+    const followed = waitForAction(page);
+    await page
+      .getByRole("menu", { name: "Follow a Plan" })
+      .getByRole("menuitem", { name: new RegExp(planName) })
+      .click();
+    await followed;
+
+    /* Phones in the phone project, a tablet and a computer in the other. */
+    const widths = isMobile ? [390, 360, 320] : [768, 1440];
+    const planned = page.getByRole("region", { name: "Planned team" });
+    /*
+     * In colour (Charmander and Ponyta count toward them), and Ninetales
+     * not caught yet.
+     */
+    const targets = ["Charizard", "Rapidash", "Ninetales"].map((name) =>
+      planned.getByRole("button", { name: new RegExp(`^${name}\\b`) }),
+    );
+    const onPlan = new Map<number, CollectorArtBox[]>();
+
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      onPlan.set(
+        width,
+        await Promise.all(targets.map((card) => measureCollectorArt(card))),
+      );
+    }
+
+    await page.goto(`/app/plays/play/team?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    const charmander = page.getByRole("button", {
+      name: /\bCharmander\b.*, Active slot 1$/,
+    });
+    const ponyta = page.getByRole("button", {
+      name: /^Ponyta Lv\. 20\b.*, Active slot 2$/,
+    });
+
+    const onRoster = new Map<number, CollectorArtBox>();
+
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      const levelled = await measureCollectorArt(ponyta);
+
+      onRoster.set(width, levelled);
+      /*
+       * One card size, so one art box: the same place and size on a team
+       * card with a level, one without, and every target.
+       */
+      for (const art of [
+        await measureCollectorArt(charmander),
+        ...onPlan.get(width)!,
+      ]) {
+        for (const part of ["fromCentre", "height", "top", "width"] as const) {
+          expect(
+            Math.abs(art[part] - levelled[part]),
+            `${part} at ${width}px`,
+          ).toBeLessThan(0.5);
+        }
+      }
+    }
+
+    /*
+     * The Team Planner's card never has a level: its Pokémon takes the
+     * line's room too, so its small cards on a phone keep a big picture.
+     */
+    await page.goto(`/app/plans/plan?id=${planId}`, {
+      waitUntil: "networkidle",
+    });
+    const inPlanner = page
+      .getByRole("region", { name: "Your team" })
+      .getByRole("button", { name: /^Charizard\b(?!:)/ });
+
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      const art = await measureCollectorArt(inPlanner);
+
+      expect(art.top, `at ${width}px`).toBeLessThan(onRoster.get(width)!.top);
+      expect(Math.abs(art.fromCentre), `at ${width}px`).toBeLessThan(0.5);
+    }
   });
 
   test("asks before a game switch drops Pokémon", async ({ page }) => {

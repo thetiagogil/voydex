@@ -1,13 +1,14 @@
 import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
+import { teamCardPhoneGridClassName } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { SectionHead } from "@/shared/components/section-head";
 
 import { TeamPlanTargetCard } from "./team-plan-target-card";
 
 type TeamPlanTargetsSectionProps = {
   /*
-   * On a phone: the six as the Roster's cards, two across with no words
-   * under them, so the first four show on the first screen.
+   * On a phone: the six as the Roster's cards, in the Roster's grid with no
+   * words under them, so they show on the first screen.
    */
   compact?: boolean;
   comparisons: MainlinePlayTeamPlanMemberComparison[];
@@ -46,12 +47,12 @@ export const TeamPlanTargetsSection = ({
       {comparisons.length ? (
         /*
          * Overview's team grid, so a target's card is the size of a team's.
-         * On a phone the Roster's: two across, twelve apart.
+         * On a phone the Roster's.
          */
         <ul
           className={
             compact
-              ? "grid grid-cols-2 gap-3"
+              ? teamCardPhoneGridClassName
               : "grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-6"
           }
         >

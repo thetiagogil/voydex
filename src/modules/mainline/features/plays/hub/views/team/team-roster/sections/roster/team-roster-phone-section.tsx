@@ -8,7 +8,10 @@ import {
   getPlayTeamMemberName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { playTeamSize } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
-import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
+import {
+  PokemonCollectorCard,
+  teamCardPhoneGridClassName,
+} from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { PokemonEmptySlot } from "@/modules/reference/features/pokemon/components/pokemon-empty-slot";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FoldPanel } from "@/shared/components/fold";
@@ -23,15 +26,13 @@ import {
 } from "./team-roster-model";
 
 /*
- * One grid for every card on a phone's roster: two across on every phone
- * (chosen 2026-12-03), so a card has room: its whole name, its level whole
- * beside a warning and the shiny mark, and from 375px wide its types in
- * words. The six at a glance are Overview's job.
+ * One grid for every card on a phone's roster: three across from a 360px
+ * phone (chosen 2026-12-04, the Team Planner's), two on a smaller one.
  */
-const phoneCardGridClassName = "grid grid-cols-2 gap-3";
+const phoneCardGridClassName = teamCardPhoneGridClassName;
 
 /*
- * The Roster on a phone: the six as collector cards two across (the first
+ * The Roster on a phone: the six as collector cards three across (the first
  * open place adds a Pokémon), then
  * the reserve as the same cards with one card that adds to it in place of
  * its empty ones, and the Pokémon that retired or were replaced folded
