@@ -80,13 +80,13 @@ describe("PokemonCollectorCard", () => {
     );
   });
 
-  it("shows a level's number alone beside a mark on the narrowest card", () => {
+  it("shows a level's number alone beside a mark on a card three across on a phone", () => {
     const html = render({ level: 85, shiny: true, size: "sm" });
 
     /* "Lv." is only read there, so the number stays whole. */
-    expect(html).toContain("@max-[6rem]/collector:sr-only");
+    expect(html).toContain("@max-[7.5rem]/collector:sr-only");
     expect(render({ level: 85, size: "sm" })).not.toContain(
-      "@max-[6rem]/collector:sr-only",
+      "@max-[7.5rem]/collector:sr-only",
     );
   });
 
@@ -158,6 +158,61 @@ describe("PokemonCollectorCard", () => {
     );
     /* With no top line there is nothing to clear: the art is centred. */
     expect(render()).toContain("my-auto h-[90%]");
+  });
+
+  it("stands a team card's art in one place, with a level or without", () => {
+    const artOf = (
+      props: Partial<Parameters<typeof PokemonCollectorCard>[0]>,
+    ) =>
+      /data-slot="collector-art"[^>]*>.*?<img [^>]*class="([^"]*)"/.exec(
+        render({ imageUrl: "https://assets.test/a.png", ...props }),
+      )?.[1];
+    const onTeam = artOf({ level: 48, size: "lg" });
+
+    expect(onTeam).toContain("mt-6 h-[calc(100%-1.5rem)]");
+    /*
+     * A team card with no level yet and a Plan's target in a Play (owned,
+     * retired or differing).
+     */
+    for (const props of [
+      {},
+      { level: null },
+      { absent: "past" as const },
+      { warning: "Differs from the Plan" },
+    ]) {
+      expect(artOf({ size: "lg", ...props }), JSON.stringify(props)).toBe(
+        onTeam,
+      );
+    }
+
+    /* Only the room: with nothing on it, no line is drawn. */
+    expect(render({ size: "lg" })).not.toContain("-mb-6");
+    /*
+     * The Team Planner's card never has a level: its picture takes the
+     * line's room too, but for "Replace" while you replace.
+     */
+    expect(artOf({ keepTopLine: false, size: "lg" })).toContain(
+      "my-auto h-[90%]",
+    );
+    expect(artOf({ count: "Replace", keepTopLine: false, size: "lg" })).toBe(
+      onTeam,
+    );
+    /* Off a team a card with no top line centres its art. */
+    expect(artOf({ size: "md" })).toContain("my-auto h-[90%]");
+    expect(artOf({ size: "sm" })).toContain("my-auto h-[90%]");
+  });
+
+  it("says its name at 13px on a card three across on a phone, so a long one stays whole", () => {
+    const nameOf = (html: string) =>
+      /data-slot="collector-name" class="([^"]*)"/.exec(html)?.[1] ?? "";
+
+    expect(nameOf(render({ size: "lg" }))).toContain(
+      "@max-[7.5rem]/collector:copy-label",
+    );
+    /* A small card (a Pokédex entry, a few in passing) has its own steps. */
+    expect(nameOf(render({ size: "sm" }))).not.toContain(
+      "@max-[7.5rem]/collector:copy-label",
+    );
   });
 
   it("shows no level without one", () => {

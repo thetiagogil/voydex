@@ -289,3 +289,35 @@ export const measureCollectorLevel = (card: Locator) =>
       underMark: marks.some((mark) => mark.right > box.left - 0.5),
     };
   });
+
+export type CollectorArtBox = {
+  /* The art's middle less the card's, across. */
+  fromCentre: number;
+  height: number;
+  /* From the card's top edge to the art's. */
+  top: number;
+  width: number;
+};
+
+/*
+ * Where a collector card draws its Pokémon: the picture's box (or its
+ * stand-in's) against the card's, so two cards of one size can be held to
+ * one place for their art (a Roster card and a Plan's target).
+ */
+export const measureCollectorArt = (card: Locator) =>
+  card.evaluate((root): CollectorArtBox => {
+    const art = root
+      .querySelector('[data-slot="collector-art"] > *')!
+      .getBoundingClientRect();
+    const box = root.getBoundingClientRect();
+    const round = (value: number) => Math.round(value * 100) / 100;
+
+    return {
+      fromCentre: round(
+        (art.left + art.right) / 2 - (box.left + box.right) / 2,
+      ),
+      height: round(art.height),
+      top: round(art.top - box.top),
+      width: round(art.width),
+    };
+  });

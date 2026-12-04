@@ -77,7 +77,7 @@ test.describe("Team on a phone", () => {
     });
   });
 
-  test("shows the team two across on every phone, every name whole, and nothing drags @phone", async ({
+  test("shows the team three across from a 360px phone, two on a smaller one, every name whole, and nothing drags @phone", async ({
     page,
   }) => {
     /* Five Pokémon join the partner first, one sheet each. */
@@ -99,9 +99,10 @@ test.describe("Team on a phone", () => {
     ).toHaveCount(6, forTheAnswer);
 
     /*
-     * Measured from the cards' own boxes at every phone size: three rows of
-     * two, every card one size (the reserve's add card too), every name
-     * drawn whole and the first row whole on the first screen.
+     * Measured from the cards' own boxes at every phone size: two rows of
+     * three from 360px wide (three rows of two on a smaller phone), every
+     * card one size (the reserve's add card too), every name drawn whole
+     * and the first row whole on the first screen.
      */
     for (const [width, height] of [
       /* An iPhone in Safari, the size the plan measured. */
@@ -119,15 +120,19 @@ test.describe("Team on a phone", () => {
         .boundingBox())!.y;
       const size = `at ${width}px`;
 
+      const across = width >= 360 ? 3 : 2;
+
       expect(team, size).toHaveLength(6);
       expect(
         [...new Set(team.map((card) => Math.round(card.top)))].map(
           (top) => team.filter((card) => Math.round(card.top) === top).length,
         ),
         size,
-      ).toEqual([2, 2, 2]);
+      ).toEqual(across === 3 ? [3, 3] : [2, 2, 2]);
       expect(
-        team.slice(0, 2).filter((card) => card.top < 0 || card.bottom > barTop),
+        team
+          .slice(0, across)
+          .filter((card) => card.top < 0 || card.bottom > barTop),
         size,
       ).toEqual([]);
       expect(
@@ -142,13 +147,11 @@ test.describe("Team on a phone", () => {
         expect(Math.abs(card.height - team[0].height), size).toBeLessThan(0.5);
       }
       /*
-       * From 375px wide a card has its full form, its types in words. A
-       * narrower phone shows them as marks, which name themselves.
+       * A card on a phone is too narrow for its types in words: it shows
+       * them as marks, which name themselves.
        */
       await expect(
-        width >= 375
-          ? activeTeam(page).getByText("Water", { exact: true })
-          : activeTeam(page).getByRole("img", { name: "Water" }),
+        activeTeam(page).getByRole("img", { name: "Water" }),
         size,
       ).toBeVisible();
       expect(await findSmallTaps(page), size).toEqual([]);
@@ -561,18 +564,19 @@ test.describe("Team on a phone", () => {
     await expect(card).toBeVisible(forTheAnswer);
 
     /*
-     * On every phone: "Lv. 100" whole in the right corner, 7px in, and the
-     * two marks at the left end of its line, each the bare 14px icon, the
-     * first on the centre of the panel's corner, level with the letters.
+     * On every phone: "Lv. 100" whole in the right corner, 7px in (three
+     * across, "100" alone, "Lv." still read), and the two marks at the left
+     * end of its line, each the bare 14px icon, the first on the centre of
+     * the panel's corner, level with the letters.
      */
-    for (const width of [390, 360, 320]) {
+    for (const width of [402, 390, 360, 320]) {
       await page.setViewportSize({ width, height: 664 });
       await expect(card).toBeVisible();
       const line = await measureCollectorLevel(card);
       const size = `at ${width}px`;
 
       expect(line.cut, size).toBe(false);
-      expect(line.prefixDrawn, size).toBe(true);
+      expect(line.prefixDrawn, size).toBe(width < 360);
       expect(line.underMark, size).toBe(false);
       expect(Math.abs(line.fromPanelSide - 7), size).toBeLessThan(0.5);
       expect(line.marks, size).toHaveLength(2);
