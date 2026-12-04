@@ -135,7 +135,8 @@ export const collectorCardSizeClassNames: Record<
   lg: fullCardClassNames,
   md: fullCardClassNames,
   sm: {
-    name: "copy-strong",
+    /* Three across on a phone, its name at 13px as a full card's. */
+    name: "copy-strong @max-[7.5rem]/collector:copy-label",
     typesLine: "h-4.5",
     art: "aspect-square max-h-24",
   },
@@ -149,12 +150,13 @@ export const collectorCardGridClassName =
   "grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-[repeat(auto-fill,minmax(172px,1fr))] sm:gap-x-4";
 
 /*
- * A team's cards on a phone, three across as the Team Planner's from a
+ * Collector cards on a phone, three across as the Team Planner's from a
  * 360px phone up (two on a smaller one, where a third card would leave its
- * Pokémon too small): the Roster and a Plan's targets in a Play, so the
- * same Pokémon stands at one size on both.
+ * Pokémon too small and cut a long name): the Roster, a Plan's targets and
+ * the Pokédex in a Play, so a card stands at one size on all three and its
+ * name is whole.
  */
-export const teamCardPhoneGridClassName =
+export const collectorCardPhoneGridClassName =
   "grid grid-cols-2 gap-3 min-[22.5rem]:grid-cols-3 min-[22.5rem]:gap-2";
 
 /*
@@ -275,15 +277,18 @@ export const PokemonCollectorCard = ({
         className={cn(
           "flex min-w-0 flex-1 flex-col rounded-[1.125rem] p-1.5",
           !plain && "card-face",
-          /* The narrowest Pokédex card gives its name the band's room. */
-          dexState && "@max-[6rem]/collector:p-0.5",
+          /*
+           * A Pokédex card three across on a phone gives its name the
+           * band's room, so the longest name stays whole on one line.
+           */
+          dexState && "@max-[7.5rem]/collector:p-0.5",
         )}
       >
         <span
           className={cn(
             "relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-sm p-0.5",
             !plain && "card-panel",
-            dexState && "@max-[6rem]/collector:px-0",
+            dexState && "@max-[7.5rem]/collector:px-0",
           )}
         >
           {/* The panel's one flourish: a pale arc behind the art, from its top corner. */}
@@ -293,12 +298,7 @@ export const PokemonCollectorCard = ({
               className="absolute inset-0 mx-auto mb-auto aspect-square w-[112%] translate-x-2/5 -translate-y-2/5 rounded-full border-[10cqw] border-(--t)/10"
             />
           )}
-          <span
-            className={cn(
-              "relative order-3 mt-2 flex min-w-0 items-baseline justify-center gap-2",
-              dexState && "@max-[6rem]/collector:mt-1",
-            )}
-          >
+          <span className="relative order-3 mt-2 flex min-w-0 items-baseline justify-center gap-2">
             <span
               data-slot="collector-name"
               className={cn(
@@ -306,16 +306,13 @@ export const PokemonCollectorCard = ({
                 /*
                  * A Pokédex entry's name wraps to a second line rather than
                  * cut, as a missing one is only a silhouette; the grid's
-                 * row keeps the cards beside it level. On the narrowest
-                 * card (four across on a phone) it steps down to 12px on
-                 * one line, so a tile never ends a name on a lone letter.
+                 * row keeps the cards beside it level. A one-word name fits
+                 * one line on every card the grid draws.
                  */
                 dexState
                   ? "line-clamp-2 text-center text-balance wrap-break-word"
                   : "truncate",
                 sizeClassName.name,
-                dexState &&
-                  "@max-[6rem]/collector:copy-mark @max-[6rem]/collector:line-clamp-1 @max-[6rem]/collector:tracking-tight",
                 missing && "text-ink-3",
               )}
             >
@@ -339,11 +336,12 @@ export const PokemonCollectorCard = ({
                  * icons, so a card without a number has its first mark on
                  * the corner's centre. Its right end is the level or the
                  * count, 7px in, and nothing ever moves it: a mark never
-                 * stands on that side. (The narrowest Pokédex card's panel
-                 * has no side padding, so its line brings all 7px.)
+                 * stands on that side. (A Pokédex card three across on a
+                 * phone has no side padding on its panel, so its line
+                 * brings all 7px.)
                  */
                 "text-ink-tint copy-mark relative z-10 order-1 -mb-6 flex h-6 min-w-0 items-center gap-1.5 px-1.25 pt-0.5 tabular-nums",
-                dexState && "@max-[6rem]/collector:px-1.75",
+                dexState && "@max-[7.5rem]/collector:px-1.75",
               )}
             >
               {number ? <span className="shrink-0">{number}</span> : null}
@@ -391,11 +389,6 @@ export const PokemonCollectorCard = ({
               className={cn(
                 "relative order-4 mt-auto box-content flex items-end justify-center pt-1.5",
                 sizeClassName.typesLine,
-                /*
-                 * The narrowest Pokédex card is a tile in a list you scan:
-                 * number, picture and name, so three rows fit a phone.
-                 */
-                dexState && "@max-[6rem]/collector:hidden",
               )}
             >
               <PokemonTypeList
@@ -419,11 +412,7 @@ export const PokemonCollectorCard = ({
           ) : null}
           <span
             data-slot="collector-art"
-            className={cn(
-              "relative order-2",
-              sizeClassName.art,
-              dexState && "@max-[6rem]/collector:max-h-17",
-            )}
+            className={cn("relative order-2", sizeClassName.art)}
           >
             <FallbackImage
               src={imageUrl}
@@ -444,10 +433,9 @@ export const PokemonCollectorCard = ({
                     : dexState
                       ? /*
                          * A Pokédex entry: the whole box, a little room
-                         * under its number. On the narrowest card the
-                         * picture stands clear below the number and mark.
+                         * under its number.
                          */
-                        "mt-4 mb-auto h-[calc(100%-1rem)] @max-[6rem]/collector:mt-4.5 @max-[6rem]/collector:h-[calc(100%-1.125rem)]"
+                        "mt-4 mb-auto h-[calc(100%-1rem)]"
                       : "my-auto h-[90%]",
               )}
               /* A missing Pokémon's art is a silhouette; its stand-in letter stays readable. */

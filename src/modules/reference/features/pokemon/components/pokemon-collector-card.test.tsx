@@ -206,13 +206,12 @@ describe("PokemonCollectorCard", () => {
     const nameOf = (html: string) =>
       /data-slot="collector-name" class="([^"]*)"/.exec(html)?.[1] ?? "";
 
-    expect(nameOf(render({ size: "lg" }))).toContain(
-      "@max-[7.5rem]/collector:copy-label",
-    );
-    /* A small card (a Pokédex entry, a few in passing) has its own steps. */
-    expect(nameOf(render({ size: "sm" }))).not.toContain(
-      "@max-[7.5rem]/collector:copy-label",
-    );
+    /* Every size: a Pokédex entry three across is a small card (#415). */
+    for (const size of ["lg", "md", "sm"] as const) {
+      expect(nameOf(render({ size })), size).toContain(
+        "@max-[7.5rem]/collector:copy-label",
+      );
+    }
   });
 
   it("shows no level without one", () => {

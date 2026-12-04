@@ -404,7 +404,9 @@ test.describe("Progress", () => {
 
     /* One card, three states: the same size, the number in the same place. */
     for (const state of [caught!, seen!]) {
-      expect(state.card).toEqual(missing!.card);
+      /* Three across shares out a fraction of a pixel unevenly. */
+      expect(state.card.width).toBeCloseTo(missing!.card.width, 1);
+      expect(state.card.height).toBeCloseTo(missing!.card.height, 1);
       expect(state.number).toEqual(missing!.number);
     }
 
