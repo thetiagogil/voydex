@@ -14,15 +14,24 @@ import type {
   PlaysPageView,
 } from "@/modules/mainline/features/plays/browse/types";
 import { FirstPlayStart } from "@/modules/mainline/features/plays/shared/components/first-play-start";
+import { NewPlayTrigger } from "@/modules/mainline/features/plays/shared/components/new-play-trigger";
+import { DataNote } from "@/modules/mainline/shared/components/data-note";
 import { useLocalPageRead } from "@/platform/local-db/local-db-context";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { EmptyState } from "@/shared/components/empty-state";
 import { PageBand } from "@/shared/components/page-band";
 import { PageHeader } from "@/shared/components/page-header";
+import {
+  PhoneBarTools,
+  phoneBarButtonClassName,
+} from "@/shared/components/phone-title-bar";
 import { buttonVariants } from "@/shared/components/ui/button";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 type MainlinePlaysPageProps = {
   params?: PlayBrowseParams;
+  /* The Play `?play=` asks Continue to show (a phone's Plays tab). */
+  requestedPlayId?: string | null;
   view: PlaysPageView;
 };
 
@@ -68,24 +77,92 @@ const ArchivedPlaysView = ({ plays }: { plays: PlaysPageData["plays"] }) => (
 
 /*
  * The Plays page, read on the device before it shows; a failed read goes to
- * the page's error screen.
+ * the page's error screen. On a phone it is the Plays tab, Home included:
+ * the Play you're on, then the rest (`PlaysBrowser` `phone`).
  */
-export const MainlinePlaysPage = ({ params, view }: MainlinePlaysPageProps) => {
+export const MainlinePlaysPage = ({
+  params,
+  requestedPlayId,
+  view,
+}: MainlinePlaysPageProps) => {
   const { key, read } = playsPageRead(view);
   const data = useLocalPageRead(key, read);
+  const isPhone = useIsMobile();
 
-  return <PlaysPageContent data={data} params={params} />;
+  return (
+    <PlaysPageContent
+      data={data}
+      params={params}
+      phone={isPhone}
+      requestedPlayId={requestedPlayId}
+    />
+  );
 };
+
+/*
+ * A phone's head: the red bar already says "Plays", so the page keeps its
+ * heading for screen readers and puts New Play on the bar, as its icon.
+ */
+const PhonePlaysHead = () => (
+  <>
+    <h1 className="sr-only">Plays</h1>
+    <PhoneBarTools>
+      <NewPlayTrigger aria-label="New Play" className={phoneBarButtonClassName}>
+        <AppIcon icon={appIcons.actions.create} size="lg" />
+      </NewPlayTrigger>
+    </PhoneBarTools>
+  </>
+);
 
 const PlaysPageContent = ({
   data,
   params,
+  phone,
+  requestedPlayId,
 }: {
   data: PlaysPageData;
   params?: PlayBrowseParams;
+  phone: boolean;
+  requestedPlayId?: string | null;
 }) => {
   if (data.view === "archived") {
     return <ArchivedPlaysView plays={data.plays} />;
+  }
+
+  const archived = data.archivedCount ? (
+    <Link
+      href={appRoutes.mainlinePlaysArchived}
+      className={buttonVariants({
+        className: "self-start",
+        variant: "quiet",
+      })}
+    >
+      <AppIcon icon={appIcons.product.archived} inline="start" />
+      Archived · {data.archivedCount}
+    </Link>
+  ) : null;
+
+  if (phone) {
+    return (
+      <div className="flex flex-col gap-3">
+        {data.plays.length ? (
+          <PlaysBrowser
+            phone
+            head={<PhonePlaysHead />}
+            plays={data.plays}
+            params={params}
+            requestedPlayId={requestedPlayId}
+          />
+        ) : (
+          <>
+            <PhonePlaysHead />
+            <FirstPlayStart />
+          </>
+        )}
+        {archived}
+        <DataNote />
+      </div>
+    );
   }
 
   return (
@@ -105,18 +182,7 @@ const PlaysPageContent = ({
         </>
       )}
 
-      {data.archivedCount ? (
-        <Link
-          href={appRoutes.mainlinePlaysArchived}
-          className={buttonVariants({
-            className: "self-start",
-            variant: "quiet",
-          })}
-        >
-          <AppIcon icon={appIcons.product.archived} inline="start" />
-          Archived · {data.archivedCount}
-        </Link>
-      ) : null}
+      {archived}
     </div>
   );
 };

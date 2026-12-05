@@ -4,13 +4,9 @@ import { appRoutes } from "@/config/routes";
 import { PlayCardHeading } from "@/modules/mainline/features/plays/shared/components/play-card-heading";
 import { PlayCardStatus } from "@/modules/mainline/features/plays/shared/components/play-card-status";
 import { PlayToken } from "@/modules/mainline/features/plays/shared/components/play-token";
-import {
-  getPlayCombinedPercent,
-  getPlayProgressNote,
-} from "@/modules/mainline/features/plays/shared/utils/play-overall-progress";
+import { PlayCardProgress } from "@/modules/mainline/features/plays/shared/components/play-card-progress";
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
 import { Card } from "@/shared/components/ui/card";
-import { Progress } from "@/shared/components/ui/progress";
 
 type PlayGridCardProps = {
   play: PlayBrowseItem;
@@ -22,7 +18,6 @@ type PlayGridCardProps = {
  */
 export const PlayGridCard = ({ play }: PlayGridCardProps) => {
   const gameName = play.game_name ?? "Unknown game";
-  const percent = getPlayCombinedPercent(play.progress);
   const content = (
     <Card
       size="sm"
@@ -35,20 +30,11 @@ export const PlayGridCard = ({ play }: PlayGridCardProps) => {
         {play.status_name ? <PlayCardStatus play={play} /> : null}
       </PlayCardHeading>
 
-      <div className="mt-auto">
-        {percent === null ? (
-          <p className="text-ink-3 copy-meta">
-            {getPlayProgressNote(play.progress)}
-          </p>
-        ) : (
-          <Progress
-            showValue
-            value={percent}
-            max={100}
-            aria-label="Combined progress"
-          />
-        )}
-      </div>
+      <PlayCardProgress
+        form="bar"
+        progress={play.progress}
+        className="mt-auto"
+      />
     </Card>
   );
 

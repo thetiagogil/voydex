@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
+import { isInstalled } from "@/platform/local-db/storage";
+
 /*
  * The browser's own "Install Voydex" prompt (Chrome, Edge, Android), kept
  * from the moment the browser offers it until Voydex shows it. Safari has
@@ -65,3 +67,21 @@ export const useInstallPrompt = () =>
     () => (offered ? install : null),
     () => null,
   );
+
+const standaloneQuery = "(display-mode: standalone)";
+
+const subscribeToInstalled = (listener: () => void) => {
+  const query = window.matchMedia(standaloneQuery);
+
+  query.addEventListener("change", listener);
+
+  return () => query.removeEventListener("change", listener);
+};
+
+/*
+ * Whether Voydex runs as an installed app (opened from the Home Screen): it
+ * has no front page to go back to, so nothing there offers Leave the app.
+ * False until the page is in the browser.
+ */
+export const useIsInstalled = () =>
+  useSyncExternalStore(subscribeToInstalled, isInstalled, () => false);

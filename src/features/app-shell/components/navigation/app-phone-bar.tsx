@@ -12,13 +12,15 @@ import {
 import {
   PhoneBarTitle,
   PhoneBarTitleProvider,
+  PhoneBarToolSlot,
   PhoneTitleBar,
 } from "@/shared/components/phone-title-bar";
 
 /*
- * Phones, outside a Play: the red title bar with the page's name (the V and
- * the name on Home), and a back arrow on a page you reach from another. A
- * Play draws its own.
+ * Phones, outside a Play: the red title bar with the page's name, a back
+ * arrow on a page you reach from another, and the page's own tools at its
+ * end (`PhoneBarTools`: New Play on Plays). A page the bar
+ * has no name for shows the V and the name. A Play draws its own.
  */
 export const AppPhoneBar = () => {
   const pathname = usePathname();
@@ -30,6 +32,7 @@ export const AppPhoneBar = () => {
   return (
     <PhoneTitleBar
       back={page?.back}
+      trailing={<PhoneBarToolSlot />}
       title={
         page ? (
           <PhoneBarTitle>{page.title}</PhoneBarTitle>
