@@ -5,6 +5,7 @@ import {
   filterAndSortPlays,
   getInitialPlayBrowseFilters,
   getPlayBrowseOptions,
+  getPlayBrowseSearch,
   getPlayBrowseUrlSearchParams,
   hasActivePlayBrowseFilters,
 } from "@/modules/mainline/features/plays/browse/play-browse-model";
@@ -298,6 +299,45 @@ describe("play browse model", () => {
           display: "grid",
         }),
       ).toBe(false);
+    });
+  });
+
+  describe("getPlayBrowseSearch", () => {
+    const filters = (overrides: Partial<typeof defaultPlayBrowseFilters>) => ({
+      ...defaultPlayBrowseFilters,
+      ...overrides,
+    });
+
+    it("writes nothing when the address already says the list's choices", () => {
+      /* A page that just opened: no write to race a page change with. */
+      expect(getPlayBrowseSearch("", filters({}))).toBeNull();
+      expect(
+        getPlayBrowseSearch(
+          "?status=paused&q=kanto",
+          filters({ query: "kanto", status: "paused" }),
+        ),
+      ).toBeNull();
+    });
+
+    it("keeps what else the address carries, such as the Play Continue shows", () => {
+      expect(getPlayBrowseSearch("?play=abc", filters({}))).toBeNull();
+      expect(getPlayBrowseSearch("?new=1", filters({}))).toBeNull();
+      expect(
+        getPlayBrowseSearch("?play=abc", filters({ status: "paused" })),
+      ).toBe("play=abc&status=paused");
+    });
+
+    it("writes a choice that changed and drops one that was cleared", () => {
+      expect(getPlayBrowseSearch("", filters({ query: " kanto " }))).toBe(
+        "q=kanto",
+      );
+      expect(
+        getPlayBrowseSearch("?q=kanto&tag=nuzlocke&play=abc", filters({})),
+      ).toBe("play=abc");
+      expect(getPlayBrowseSearch("?q=kanto", filters({}))).toBe("");
+      expect(
+        getPlayBrowseSearch("?display=grid", filters({ display: "grid" })),
+      ).toBeNull();
     });
   });
 });

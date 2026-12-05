@@ -171,7 +171,9 @@ describe("app navigation", () => {
   });
 
   it("names each page on the phone's title bar, with a way back where it has one", () => {
-    expect(getPhoneBarPage("/app")).toBeNull();
+    /* A phone's first tab is Plays, Home included. */
+    expect(getPhoneBarPage("/app")).toEqual({ title: "Plays" });
+    expect(getPhoneBarPage("/app/")).toEqual({ title: "Plays" });
     expect(getPhoneBarPage("/app/plays")).toEqual({ title: "Plays" });
     expect(getPhoneBarPage("/app/plays/")).toEqual({ title: "Plays" });
     expect(getPhoneBarPage("/app/planner")).toEqual({ title: "Team Planner" });

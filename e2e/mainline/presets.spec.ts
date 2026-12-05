@@ -2,6 +2,7 @@ import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
+import { openNewPlayOptions } from "../support/plays";
 
 test.describe("Presets", () => {
   test("Voydex's Nuzlocke reads in full, locked", async ({ page }) => {
@@ -97,6 +98,7 @@ test.describe("Presets", () => {
     await dialog.getByRole("option", { name: "Pokémon Red, 1996" }).click();
     await dialog.getByRole("button", { name: "Next" }).click();
     await dialog.getByRole("button", { name: "Decide later" }).click();
+    await openNewPlayOptions(page);
     const rules = dialog.getByRole("group", { name: "Challenge rules" });
 
     await rules.getByRole("combobox", { name: "Add rule" }).click();

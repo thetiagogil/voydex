@@ -5,8 +5,11 @@ import type { ReactNode } from "react";
 import { Link } from "@/shared/components/link";
 
 import { appRoutes } from "@/config/routes";
-import { HomeActivityHistory } from "@/modules/mainline/features/home/components/home-activity-history";
-import { HomeDataNote } from "@/modules/mainline/features/home/components/home-data-note";
+import {
+  TrainerFigures,
+  TrainerProfileSections,
+} from "@/modules/mainline/features/home/components/trainer-profile";
+import { DataNote } from "@/modules/mainline/shared/components/data-note";
 import type {
   HomePageData,
   HomeProfile,
@@ -19,12 +22,9 @@ import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/u
 import { formatHomeMomentAge } from "@/modules/mainline/features/home/data/home-activity-model";
 import { RecordRow } from "@/modules/mainline/features/plays/shared/components/record-row";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
-import { FavouritePokemonCard } from "@/modules/mainline/shared/components/favourite-pokemon-card";
 import { PageBand } from "@/shared/components/page-band";
 import { SectionHead } from "@/shared/components/section-head";
-import { StatTile } from "@/shared/components/stat-tile";
 import { Card } from "@/shared/components/ui/card";
-import { cn } from "@/shared/utils/cn";
 
 /* What the app hands Home for its trainer card: the shared card, with Home's parts inside. */
 export type HomeTrainerCardRender = (parts: {
@@ -36,47 +36,6 @@ type HomeDashboardProps = {
   data: HomePageData;
   renderTrainerCard: HomeTrainerCardRender;
 };
-
-const formatHours = (minutes: number) =>
-  `${Math.round(minutes / 60).toLocaleString("en")}h`;
-
-/* The trainer card's figures: Plays, hours, Pokémon owned and regions. */
-const TrainerFigures = ({ figures }: { figures: HomeProfile["figures"] }) => (
-  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-[repeat(4,auto)]">
-    {[
-      [figures.playCount.toLocaleString("en"), "Plays"],
-      [formatHours(figures.minutes), "played"],
-      [figures.ownedCount.toLocaleString("en"), "Pokémon owned"],
-      [`${figures.visitedRegionCount}/${figures.regionCount}`, "regions"],
-    ].map(([value, label]) => (
-      <StatTile
-        key={label}
-        align="center"
-        className="lg:min-w-24"
-        label={label}
-        value={value}
-      />
-    ))}
-  </div>
-);
-
-/* A short section of the profile: its head, a link onward, one card. */
-const ProfileSection = ({
-  children,
-  id,
-  more,
-  title,
-}: {
-  children: ReactNode;
-  id: string;
-  more?: { href: string; label: string };
-  title: string;
-}) => (
-  <section aria-labelledby={id} className="flex flex-col gap-3">
-    <SectionHead title={title} titleId={id} more={more} />
-    <Card>{children}</Card>
-  </section>
-);
 
 /*
  * One moment, as the moment card every page draws (`RecordRow`), with two
@@ -152,8 +111,9 @@ const LatestMoments = ({ profile }: { profile: HomeProfile }) => {
  * into the Play you're on (with no Play yet, the card that starts your
  * first one), then, in two columns from 1024px, your
  * activity history, your games and favourites on the left and the latest
- * moments across every Play on the right. On a phone
- * the moments come first. Each part is short and links to its full page.
+ * moments across every Play on the right. Each part is short and links to
+ * its full page. A phone has no Home: its first tab is Plays, and its You
+ * carries the trainer card and these sections (`trainer-profile.tsx`).
  */
 export const HomeDashboard = ({
   data,
@@ -180,64 +140,7 @@ export const HomeDashboard = ({
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-8">
         <div className="order-2 flex min-w-0 flex-col gap-6 lg:order-1">
-          <ProfileSection id="home-activity" title="Activity history">
-            <HomeActivityHistory instants={profile.momentInstants} />
-          </ProfileSection>
-
-          {profile.covers.length ? (
-            <ProfileSection
-              id="home-games"
-              title="Your games"
-              more={{
-                href: appRoutes.mainlineCollectionGames,
-                label: "Game collection",
-              }}
-            >
-              <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
-                {profile.covers.map((cover, index) => (
-                  <li
-                    key={cover.gameSlug ?? cover.gameName}
-                    /* One row: three on a phone, five from 640px. */
-                    className={cn(
-                      "grid place-items-center",
-                      index >= 3 && "max-sm:hidden",
-                    )}
-                  >
-                    <GameCover
-                      alt={cover.gameName}
-                      coverImageUrl={cover.coverImageUrl}
-                      gameName={cover.gameName}
-                      gameSlug={cover.gameSlug ?? undefined}
-                      size="token"
-                    />
-                  </li>
-                ))}
-              </ul>
-            </ProfileSection>
-          ) : null}
-
-          {profile.favourites.length ? (
-            <ProfileSection
-              id="home-favourites"
-              title="Favourite Pokémon"
-              more={{
-                href: appRoutes.mainlineCollectionFavourites,
-                label: "Favourite collection",
-              }}
-            >
-              <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-                {profile.favourites.map((favourite, index) => (
-                  <li
-                    key={favourite.formId}
-                    /* One row: three on a phone, four from 640px. */
-                    className={cn("min-w-0", index >= 3 && "max-sm:hidden")}
-                  >
-                    <FavouritePokemonCard favourite={favourite} size="sm" />
-                  </li>
-                ))}
-              </ul>
-            </ProfileSection>
-          ) : null}
+          <TrainerProfileSections profile={profile} />
         </div>
 
         <div className="order-1 min-w-0 lg:order-2">
@@ -245,7 +148,7 @@ export const HomeDashboard = ({
         </div>
       </div>
 
-      <HomeDataNote />
+      <DataNote />
     </div>
   );
 };

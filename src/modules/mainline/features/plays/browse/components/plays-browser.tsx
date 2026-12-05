@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { PlayCard } from "@/modules/mainline/features/plays/shared/components/play-card";
+import { getContinuePlay } from "@/modules/mainline/features/plays/shared/utils/continue-play";
 import { PlayGridCard } from "@/modules/mainline/features/plays/browse/components/play-grid-card";
 import { PlaysToolbar } from "@/modules/mainline/features/plays/browse/components/plays-toolbar";
 import {
@@ -11,7 +12,7 @@ import {
   filterAndSortPlays,
   getInitialPlayBrowseFilters,
   getPlayBrowseOptions,
-  getPlayBrowseUrlSearchParams,
+  getPlayBrowseSearch,
   hasActivePlayBrowseFilters,
   type PlayBrowseFilters,
   type PlayBrowseParams,
@@ -27,21 +28,43 @@ import {
   useFold,
 } from "@/shared/components/fold";
 import { PageBand } from "@/shared/components/page-band";
+import { PhonePinnedBar } from "@/shared/components/phone-pinned-bar";
 
 type PlaysBrowserProps = {
   /* The page's head, which opens the band above the toolbar. */
   head: ReactNode;
   params?: PlayBrowseParams;
+  /* A phone's Plays tab (below 768px): Continue, then short rows. */
+  phone?: boolean;
   plays: PlayBrowseItem[];
+  /* The Play `?play=` asks Continue to show (a phone's Plays tab). */
+  requestedPlayId?: string | null;
 };
 
 const URL_UPDATE_DELAY_MS = 250;
 
 /*
- * The library: the band with the page's head and the toolbar, then the
- * results line and the Plays as one list.
+ * On a phone a screen holds about eight Plays, so the search and Filters
+ * show once there are more than that to look through.
  */
-export const PlaysBrowser = ({ head, params, plays }: PlaysBrowserProps) => {
+export const PHONE_TOOLS_FROM_PLAYS = 9;
+
+/*
+ * The library: the band with the page's head and the toolbar, then the
+ * results line and the Plays as one list. On a phone (`phone`) it is the
+ * Plays tab: the search and one Filters button pinned under the title bar
+ * (once the list is longer than a screen), the Play you're on as the
+ * Continue card with its team, then every other Play as a short row. While
+ * you search or filter, the list is the answer: Continue steps aside and its
+ * Play shows among the rest.
+ */
+export const PlaysBrowser = ({
+  head,
+  params,
+  phone = false,
+  plays,
+  requestedPlayId = null,
+}: PlaysBrowserProps) => {
   const pathname = usePathname();
   const options = useMemo(() => getPlayBrowseOptions(plays), [plays]);
   const initialFilters = useMemo(
@@ -57,10 +80,15 @@ export const PlaysBrowser = ({ head, params, plays }: PlaysBrowserProps) => {
   const hasActiveFilters = hasActivePlayBrowseFilters(filters);
   const fold = useFold({ defaultOpen: hasActiveFilters });
 
-  /* The address follows a moment later, without asking the server. */
+  /*
+   * The address follows a moment later, without asking the server, and only
+   * when a choice changed: what else it carries stays as it is.
+   */
   useEffect(() => {
     const updateTimer = window.setTimeout(() => {
-      const query = getPlayBrowseUrlSearchParams(filters).toString();
+      const query = getPlayBrowseSearch(window.location.search, filters);
+
+      if (query === null) return;
 
       window.history.replaceState(
         null,
@@ -94,6 +122,103 @@ export const PlaysBrowser = ({ head, params, plays }: PlaysBrowserProps) => {
     }));
   };
 
+  const toolbar = (
+    <PlaysToolbar
+      phone={phone}
+      filters={filters}
+      games={options.games}
+      generations={options.generations}
+      statuses={options.statuses}
+      tags={options.tags}
+      matchingCount={shownPlays.length}
+      onDisplayChange={(display) => {
+        updateFilter("display", display);
+      }}
+      onGameChange={(game) => {
+        updateFilter("game", game);
+      }}
+      onGenerationChange={(generation) => {
+        updateFilter("generation", generation);
+      }}
+      onQueryChange={(query) => {
+        updateFilter("query", query);
+      }}
+      onStatusChange={(status) => {
+        updateFilter("status", status);
+      }}
+      onTagChange={(tag) => {
+        updateFilter("tag", tag);
+      }}
+      onSortChange={(sort) => {
+        updateFilter("sort", sort);
+      }}
+    />
+  );
+
+  if (phone) {
+    const continuePlay = hasActiveFilters
+      ? null
+      : getContinuePlay(plays, requestedPlayId);
+    const listedPlays = continuePlay
+      ? shownPlays.filter((play) => play.play_id !== continuePlay.play_id)
+      : shownPlays;
+
+    return (
+      <>
+        {head}
+        {plays.length >= PHONE_TOOLS_FROM_PLAYS ||
+        hasActiveFilters ||
+        isReordered ? (
+          <PhonePinnedBar pageTop search label="Search and filter Plays">
+            {toolbar}
+          </PhonePinnedBar>
+        ) : null}
+        {hasActiveFilters || isReordered ? (
+          <FilterResultsLine
+            hasActiveFilters={hasActiveFilters}
+            isReordered={isReordered}
+            noun="Plays"
+            nounOne="Play"
+            onReset={resetList}
+            shownCount={shownPlays.length}
+            totalCount={plays.length}
+          />
+        ) : null}
+
+        {continuePlay ? (
+          <section aria-label="Continue">
+            <PlayCard phone eyebrow="Continue" play={continuePlay} size="sm" />
+          </section>
+        ) : null}
+
+        {/* With one Play, Continue is the whole list. */}
+        {listedPlays.length || !shownPlays.length ? (
+          <section aria-label="Play library" className="flex flex-col">
+            <h2 className="sr-only">Your Plays</h2>
+            {listedPlays.length ? (
+              <ul className="grid gap-2">
+                {listedPlays.map((play) => (
+                  <PlayCard
+                    key={play.play_id ?? `${play.game_id}-${play.created_at}`}
+                    phone
+                    play={play}
+                  />
+                ))}
+              </ul>
+            ) : (
+              <EmptyState
+                headingLevel="h2"
+                title="No Plays found"
+                description="Try another search, game, generation, status or tag."
+                action={<ResetListButton onClick={resetList} />}
+              />
+            )}
+          </section>
+        ) : null}
+      </>
+    );
+  }
+
   return (
     <>
       <PageBand>
@@ -109,35 +234,7 @@ export const PlaysBrowser = ({ head, params, plays }: PlaysBrowserProps) => {
           {head}
         </FoldHead>
         <FoldPanel id={fold.panelId} open={fold.open}>
-          <PlaysToolbar
-            filters={filters}
-            games={options.games}
-            generations={options.generations}
-            statuses={options.statuses}
-            tags={options.tags}
-            matchingCount={shownPlays.length}
-            onDisplayChange={(display) => {
-              updateFilter("display", display);
-            }}
-            onGameChange={(game) => {
-              updateFilter("game", game);
-            }}
-            onGenerationChange={(generation) => {
-              updateFilter("generation", generation);
-            }}
-            onQueryChange={(query) => {
-              updateFilter("query", query);
-            }}
-            onStatusChange={(status) => {
-              updateFilter("status", status);
-            }}
-            onTagChange={(tag) => {
-              updateFilter("tag", tag);
-            }}
-            onSortChange={(sort) => {
-              updateFilter("sort", sort);
-            }}
-          />
+          {toolbar}
           <FilterResultsLine
             className="mt-3"
             hasActiveFilters={hasActiveFilters}

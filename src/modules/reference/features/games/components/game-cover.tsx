@@ -27,20 +27,25 @@ const coverSizeClassNames = {
   },
   /*
    * A Play's cover on the phone's red title bar: 32px tall in a thin white
-   * frame, its width from its own shape.
+   * frame, its width from its own shape. The small corner, as a phone's
+   * rows: the full one turns a cover this small into a pill.
    */
   bar: {
-    fallback: "text-12 h-8 w-auto border-2 border-white",
-    image: "h-8 w-auto max-w-none border-2 border-white",
+    fallback: "text-12 h-8 w-auto rounded-xs border-2 border-white",
+    image: "h-8 w-auto max-w-none rounded-xs border-2 border-white",
   },
   /*
    * A game in a list of rows (Where to find, exclusives, Plays, time
    * played): the docked size, its true width, centred in a 48px slot that
-   * fits the widest box, so the names beside every cover line up.
+   * fits the widest box, so the names beside every cover line up. On a
+   * phone, where a list of Plays is a list of these, it takes the small
+   * corner, so a slim box still reads as a box.
    */
   row: {
-    fallback: "text-12 h-10 w-auto border-[2.5px] border-white",
-    image: "h-10 w-auto max-w-none border-[2.5px] border-white",
+    fallback:
+      "text-12 h-10 w-auto border-[2.5px] border-white max-md:rounded-xs",
+    image:
+      "h-10 w-auto max-w-none border-[2.5px] border-white max-md:rounded-xs",
   },
   /*
    * The Play header's cover, in a white frame: every platform's box stands

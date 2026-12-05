@@ -13,7 +13,8 @@ export type LocalStorageStatus = {
   usageBytes: number | null;
 };
 
-const isInstalled = () =>
+/* Opened from the Home Screen, or as an installed app. */
+export const isInstalled = () =>
   window.matchMedia("(display-mode: standalone)").matches ||
   ("standalone" in navigator && navigator.standalone === true);
 

@@ -50,11 +50,14 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   opens the Play's head with its facts and quick edits), a search that
   opens the Codex on the Play's game, and a gear for Play settings.
 - **Bottom bar (phones, below 768px):** Plays, Planner, Codex and You on a
-  fixed bar along the bottom edge. Plays stays current on Home (`/app`),
-  which is still where the app opens. Codex opens the same Pokémon and
-  Games menu upward. You opens `/app/you` (the trainer card, Statistics,
-  Collection, Library, Settings, offline data, Leave the app and Log in,
-  or Log out once you've signed in), carries the offline mark while games
+  fixed bar along the bottom edge. Plays stays current on `/app`, which is
+  still where the app opens: on a phone `/app` and `/app/plays` are the one
+  Plays tab (the Play you're on, then the rest), and Home's trainer profile
+  is on You. Codex opens the same Pokémon and
+  Games menu upward. You opens `/app/you` (the trainer card with your
+  title and figures, Statistics, Collection, Library, Settings, offline
+  data, Leave the app in a browser and Log in, your activity, games and
+  favourites, then Log out once you've signed in), carries the offline mark while games
   download or the device is offline, and stays current on You, Settings,
   Library, Statistics and Collection. Inside a Play the bar is the Play's:
   Overview, Team, the red + (Record the next objective, Add a Pokémon,
@@ -401,7 +404,8 @@ recommendation and target concepts remain in the [Backlog](./backlog.md).
 - Global Settings remains one `/app/settings` page (the trainer card, Look and
   feel, New Play defaults, Account, Your data); there is no data export.
   On phones `/app/you` gathers the trainer card, Statistics, Collection,
-  Library and Settings.
+  Library and Settings, and carries the trainer profile Home shows from
+  768px.
 - The Library (`/app/library`) is not in the main bars: the account
   menu, the You page and every rule or tag picker's "Manage in Library"
   reach it.

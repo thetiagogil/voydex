@@ -73,19 +73,21 @@ const settles = async (promise: Promise<unknown>) => {
 };
 
 describe("prepareMainlineTabs", () => {
-  it("settles once Home is ready, and gets the other tabs ready behind it", async () => {
+  it("settles once Home and Plays are ready, and gets the other tabs ready behind them", async () => {
     const db = {} as LocalDb;
     const ready = prepareMainlineTabs(db);
 
-    expect(started).toEqual(["home:"]);
+    /* A computer opens on Home, a phone on its Plays tab: both are read. */
+    expect(started).toEqual(["home:", "plays"]);
     await expect(settles(ready)).resolves.toBe(false);
 
     finish("home:");
+    await expect(settles(ready)).resolves.toBe(false);
+    finish("plays");
     await expect(settles(ready)).resolves.toBe(true);
 
     /* The start screen gave way; the other tabs read one after another. */
     for (const key of [
-      "plays",
       "planner",
       "stats",
       "my-plans",
@@ -100,6 +102,18 @@ describe("prepareMainlineTabs", () => {
     expect(started).toHaveLength(8);
   });
 
+  it("waits for Plays even when Home is ready first, so a phone opens on a finished tab", async () => {
+    started.length = 0;
+
+    const db = {} as LocalDb;
+    const ready = prepareMainlineTabs(db);
+
+    finish("plays");
+    await expect(settles(ready)).resolves.toBe(false);
+    finish("home:");
+    await expect(settles(ready)).resolves.toBe(true);
+  });
+
   it("leaves out Home's Play when the data changed since Home read", async () => {
     started.length = 0;
 
@@ -107,9 +121,10 @@ describe("prepareMainlineTabs", () => {
 
     void prepareMainlineTabs(db);
     finish("home:");
-    await vi.waitFor(() => expect(started.at(-1)).toBe("plays"));
-    movePageReadRevision();
     finish("plays");
+    await vi.waitFor(() => expect(started.at(-1)).toBe("planner"));
+    movePageReadRevision();
+    finish("planner");
 
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(started).not.toContain("shell:play-1");

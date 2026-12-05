@@ -5,6 +5,7 @@ import { forTheAnswer, waitForAction } from "../support/actions";
 import {
   openPlayHead,
   pickRule,
+  openNewPlayOptions,
   pickType,
   startPlay,
   uniquePlayName,
@@ -23,6 +24,7 @@ test.describe("Challenge rules", () => {
     await dialog.getByRole("button", { name: "Next" }).click();
     await dialog.getByRole("button", { name: "Decide later" }).click();
     await dialog.getByRole("textbox", { name: "Play name" }).fill(name);
+    await openNewPlayOptions(page);
     const rules = dialog.getByRole("group", { name: "Challenge rules" });
 
     /* Monotype asks for its type at once, from the types Red has. */

@@ -55,15 +55,22 @@ test.describe("Trainer step", () => {
     const starter = await pickedIcons(page).getAttribute("aria-label");
 
     await finishStep(page);
-    await expect(
-      page.getByRole("region", { name: "Your trainer card" }),
-    ).toContainText("Ash");
+    /* A phone opens on its Plays tab: your trainer card is on You. */
+    const isPhone = (page.viewportSize()?.width ?? 0) < 768;
+    const trainerCard = page.getByRole("region", { name: "Your trainer card" });
+
+    if (isPhone) {
+      await expect(
+        page.getByRole("heading", { name: "Your first Play starts here" }),
+      ).toBeVisible();
+      await page.goto("/app/you");
+    }
+
+    await expect(trainerCard).toContainText("Ash");
 
     /* It doesn't come back: the next visit opens the app. */
     await page.reload();
-    await expect(
-      page.getByRole("region", { name: "Your trainer card" }),
-    ).toContainText("Ash");
+    await expect(trainerCard).toContainText("Ash");
     await expect(trainerStep(page)).toHaveCount(0);
 
     await page.goto("/app/settings");

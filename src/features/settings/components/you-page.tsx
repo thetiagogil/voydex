@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { Link } from "@/shared/components/link";
+import { useIsInstalled } from "@/platform/local-db/install-prompt";
 import { useOfflineData } from "@/platform/offline/use-offline-data";
 import {
   OfflineDataDialog,
@@ -43,6 +44,12 @@ type YouPageProps = YouPageSummary & {
   email: string | null;
   /* Your Pokémon icon; null until you pick one. */
   icon: TrainerIcon | null;
+  /*
+   * A phone's You is your trainer profile, which Home is from 768px: your
+   * title and figures on the card, and your activity, games and favourites
+   * under the pages about you.
+   */
+  profile?: { figures: ReactNode; sections: ReactNode; title: string };
   signOutAction: () => Promise<void>;
   trainerSince: string | null;
 };
@@ -122,9 +129,12 @@ const YouOfflineDataRow = () => {
 };
 
 /*
- * You, the fifth tab on phones: your trainer card on the band, then the
- * pages about you (Statistics, Collection, Library, Settings), Log in while
- * you're signed out and Leave the app, then Log out once you're signed in. On a wide screen
+ * You, the last tab on phones: your trainer card on the band (with your
+ * title and figures where the route passes `profile`), then the pages about
+ * you (Statistics, Collection, Library, Settings), Log in while you're signed
+ * out and Leave the app, your profile's sections where there is one, then
+ * Log out once you're signed in. Leave the app goes back to the front page, which an
+ * installed app doesn't have, so it shows only in a browser. On a wide screen
  * the same things sit in the account menu, but the page still works there.
  */
 export const YouPage = ({
@@ -132,11 +142,13 @@ export const YouPage = ({
   displayName,
   email,
   icon,
+  profile,
   signOutAction,
   statistics,
   trainerSince,
 }: YouPageProps) => {
   const name = displayName ?? email;
+  const installed = useIsInstalled();
 
   return (
     <div className="mx-auto flex w-full max-w-160 flex-col">
@@ -144,6 +156,8 @@ export const YouPage = ({
         <PageHeader title="You" />
         <TrainerCard
           className="mt-5"
+          aside={profile?.figures}
+          eyebrow={profile?.title}
           icon={
             icon?.url
               ? { name: icon.name, typeSlug: icon.typeSlug, url: icon.url }
@@ -192,15 +206,24 @@ export const YouPage = ({
               description="Bring your Plays from your account"
             />
           )}
-          <YouRow
-            href={appRoutes.home}
-            icon={appIcons.actions.leave}
-            onFollow={leaveApp}
-            title="Leave the app"
-            description="Your Plays stay on this device"
-          />
+          {installed ? null : (
+            <YouRow
+              href={appRoutes.home}
+              icon={appIcons.actions.leave}
+              onFollow={leaveApp}
+              title="Leave the app"
+              description="Your Plays stay on this device"
+            />
+          )}
         </nav>
       </Card>
+      {/*
+       * Under the pages, not over them: this tab is the one way to those
+       * pages on a phone, so they stay a thumb away from the top.
+       */}
+      {profile ? (
+        <div className="mt-6 flex flex-col gap-6">{profile.sections}</div>
+      ) : null}
       {/* Log out shows once you've signed in. */}
       {email ? (
         <form action={signOutAction} className="mt-5.5">

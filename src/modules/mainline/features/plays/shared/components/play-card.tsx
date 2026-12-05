@@ -12,6 +12,7 @@ import { PlayCardHeading } from "@/modules/mainline/features/plays/shared/compon
 import { formatPlayUpdatedDate } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
 import { formatPlayMinutes } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
+import { getPlayCombinedPercent } from "@/modules/mainline/features/plays/shared/utils/play-overall-progress";
 import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Card } from "@/shared/components/ui/card";
@@ -19,6 +20,12 @@ import { Card } from "@/shared/components/ui/card";
 type PlayCardProps = {
   /* In place of the game and region over the name, such as Home's "Continue". */
   eyebrow?: string;
+  /*
+   * A phone's forms (below 768px). `md` is a short row, so a screen holds
+   * about eight: the cover, the name on one line, the status and the bar.
+   * `sm` is the Continue card: its words, the team six across, then the bar.
+   */
+  phone?: boolean;
   play: PlayBrowseItem;
   /* `sm` is Home's Continue card: a smaller cover and ring, and not a list item. */
   size?: "md" | "sm";
@@ -28,9 +35,17 @@ type PlayCardProps = {
  * The server renders the day in UTC; right after hydration it switches to the
  * viewer's time zone.
  */
-const PlayCardMeta = ({ play }: PlayCardProps) => {
+const PlayCardMeta = ({
+  brief = false,
+  play,
+}: Pick<PlayCardProps, "play"> & {
+  /* The status and the time alone, for a phone's one line. */
+  brief?: boolean;
+}) => {
   const { timeZone } = useViewerClock();
-  const updatedLabel = formatPlayUpdatedDate(play.updated_at, timeZone);
+  const updatedLabel = brief
+    ? null
+    : formatPlayUpdatedDate(play.updated_at, timeZone);
   const parts: ReactNode[] = [
     typeof play.playtime_minutes === "number" ? (
       <span className="tabular-nums">
@@ -68,11 +83,17 @@ const PlayCardMeta = ({ play }: PlayCardProps) => {
  * team stays lively, beside its ring from 1280px, so who and how far read
  * together.
  */
-export const PlayCard = ({ eyebrow, play, size = "md" }: PlayCardProps) => {
+export const PlayCard = ({
+  eyebrow,
+  phone = false,
+  play,
+  size = "md",
+}: PlayCardProps) => {
   const isSmall = size === "sm";
   const gameName = play.game_name ?? "Unknown game";
   const playName = play.play_name ?? "Untitled Play";
-  const content = (
+  const variant = play.play_id ? "interactive" : "default";
+  const content = !phone ? (
     <Card
       size="sm"
       variant={play.play_id ? "interactive" : "default"}
@@ -116,6 +137,57 @@ export const PlayCard = ({ eyebrow, play, size = "md" }: PlayCardProps) => {
           className="text-ink-3 group-hover/card-link:text-ink hidden transition-colors xl:block"
         />
       ) : null}
+    </Card>
+  ) : isSmall ? (
+    <Card size="sm" variant={variant} className="gap-3">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
+        <PlayToken
+          coverImageUrl={play.coverImageUrl}
+          gameName={gameName}
+          size="sm"
+        />
+        <PlayCardHeading
+          eyebrow={eyebrow}
+          play={play}
+          size="sm"
+          title={playName}
+        >
+          <PlayCardMeta brief play={play} />
+        </PlayCardHeading>
+      </div>
+      <PlayCardTeam team={play.activeTeam} size="fit" />
+      <PlayCardProgress form="bar" progress={play.progress} />
+    </Card>
+  ) : (
+    <Card
+      size="row"
+      variant={variant}
+      className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3"
+    >
+      <PlayToken
+        coverImageUrl={play.coverImageUrl}
+        gameName={gameName}
+        size="row"
+      />
+      <div className="flex min-w-0 flex-col gap-1">
+        <h3 className="title-bar descender-room truncate">{playName}</h3>
+        <div className="flex min-w-0 items-center justify-between gap-2">
+          <PlayCardStatus play={play} />
+          {/*
+           * One width down the list, a step narrower on the smallest phones.
+           * A Play with no figure says so in words, as wide as they are.
+           */}
+          <PlayCardProgress
+            form="bar"
+            progress={play.progress}
+            className={
+              getPlayCombinedPercent(play.progress) === null
+                ? "min-w-0 text-right"
+                : "w-28 shrink-0 max-[359px]:w-24"
+            }
+          />
+        </div>
+      </div>
     </Card>
   );
 

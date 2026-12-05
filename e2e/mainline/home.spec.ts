@@ -3,8 +3,12 @@ import { expect, test } from "../support/test";
 import { expectAccessible } from "../support/accessibility";
 import { startPlay, uniquePlayName } from "../support/plays";
 
+/*
+ * Home is the computer's page (from 768px). A phone opens on its Plays tab
+ * and keeps your trainer profile on You: `plays/outside-a-play-phone.spec.ts`.
+ */
 test.describe("Home", () => {
-  test("one brand-new Play is the same Home as any other, with Continue @phone", async ({
+  test("one brand-new Play is the same Home as any other, with Continue", async ({
     page,
   }) => {
     const name = uniquePlayName("Home first");
@@ -29,7 +33,24 @@ test.describe("Home", () => {
     await expect(
       page.getByRole("region", { name: "Latest moments" }),
     ).toBeVisible();
+    await expect(
+      page.getByRole("region", { name: "Activity history" }),
+    ).toBeVisible();
     await expectAccessible(page);
+
+    /* You stays the short page it was: the profile is Home's here. */
+    await page.goto("/app/you", { waitUntil: "networkidle" });
+    await expect(
+      page.getByRole("navigation", { name: "About you" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("region", { name: "Activity history" }),
+    ).toHaveCount(0);
+    await expect(
+      page
+        .getByRole("region", { name: "Your trainer card" })
+        .getByText("Pokémon owned"),
+    ).toHaveCount(0);
   });
 
   test("Continue opens the Play you're on, under your trainer card", async ({

@@ -3,8 +3,11 @@ import { GameCover } from "@/modules/reference/features/games/components/game-co
 type PlayTokenProps = {
   coverImageUrl: string | null;
   gameName: string;
-  /* `sm` on Home's Continue card: 64px tall. */
-  size?: "md" | "sm";
+  /*
+   * `sm` on Home's Continue card: 64px tall. `row` on a phone's short row:
+   * 40px tall, centred in the slot every cover shares.
+   */
+  size?: "md" | "row" | "sm";
 };
 
 /*
@@ -23,7 +26,7 @@ export const PlayToken = ({
       alt={`${gameName} cover art`}
       coverImageUrl={coverImageUrl}
       gameName={gameName}
-      size={size === "sm" ? "slim" : "token"}
+      size={size === "sm" ? "slim" : size === "row" ? "row" : "token"}
     />
   </div>
 );

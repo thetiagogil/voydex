@@ -33,6 +33,24 @@ export const pickType = async (page: Page, rule: string, type: string) => {
   await expect(options).toBeHidden();
 };
 
+/*
+ * New Play's third screen on a phone folds tracking and challenge rules
+ * under More options; a computer shows them. Opens them where they fold.
+ */
+export const openNewPlayOptions = async (page: Page) => {
+  const dialog = page.getByRole("dialog", { name: "New Play" });
+  const more = dialog.getByRole("button", { name: "More options" });
+
+  await dialog.getByRole("textbox", { name: "Play name" }).waitFor();
+
+  if (
+    (await more.isVisible()) &&
+    (await more.getAttribute("aria-expanded")) === "false"
+  ) {
+    await more.click();
+  }
+};
+
 /* Starts a Play through New Play and returns its id, on its Overview. */
 export const startPlay = async (
   page: Page,
@@ -54,6 +72,8 @@ export const startPlay = async (
   }
 
   await dialog.getByRole("textbox", { name: "Play name" }).fill(name);
+
+  if (rules.length) await openNewPlayOptions(page);
 
   for (const rule of rules) {
     await dialog

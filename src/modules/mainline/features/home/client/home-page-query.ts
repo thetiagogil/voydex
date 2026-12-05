@@ -1,4 +1,3 @@
-import { getHomeShelfSource } from "@/modules/mainline/features/home/data/home-play-model";
 import type {
   HomePageData,
   HomeProfile,
@@ -14,6 +13,7 @@ import { buildStatsModel } from "@/modules/mainline/shared/data/stats-model";
 import { buildTrainerPokemonEntries } from "@/modules/mainline/shared/data/trainer-pokemon-model";
 import { getSignedInTrainerId } from "@/modules/mainline/shared/client/signed-in-trainer";
 import { readMainlinePlayLibrary } from "@/modules/mainline/features/plays/shared/client/play-library-reader";
+import { getContinuePlay } from "@/modules/mainline/features/plays/shared/utils/continue-play";
 import { readTrainerNames } from "@/modules/mainline/features/plays/shared/client/trainer-profile-reader";
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
 import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
@@ -93,13 +93,9 @@ export const getHomePageData = async (
     readTrainerNames(supabase, userId),
     readMainlinePlayLibrary(supabase, userId),
   ]);
-  const requested = browseItems.find(
-    (play) => play.play_id === requestedPlayId,
-  );
-
   return {
     displayName: names.displayName,
-    journey: requested ?? getHomeShelfSource(browseItems)[0] ?? null,
+    journey: getContinuePlay(browseItems, requestedPlayId),
     profile: await readHomeProfile(supabase, userId, browseItems),
   };
 };

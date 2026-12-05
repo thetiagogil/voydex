@@ -53,11 +53,12 @@ const useBrowserRisk = () => {
 };
 
 /*
- * One quiet line at the foot of Home's band when your data needs a hand: open
- * Voydex in a real browser, add it to the Home Screen, or save a backup
- * after 30 days without one. Nothing when all is well.
+ * One quiet line at the foot of where the app opens (Home, and the Plays tab
+ * on a phone) when your data needs a hand: open Voydex in a real browser, add
+ * it to the Home Screen, or save a backup after 30 days without one. Nothing
+ * when all is well.
  */
-export const HomeDataNote = () => {
+export const DataNote = () => {
   const { db } = useLocalDb();
   const risk = useBrowserRisk();
   const backup = useLocalRead("backup-status", () => readBackupStatus(db));

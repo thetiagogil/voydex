@@ -15,6 +15,7 @@ export const PhonePinnedBar = ({
   children,
   joined = false,
   label,
+  pageTop = false,
   search = false,
 }: {
   children: ReactNode;
@@ -25,6 +26,11 @@ export const PhonePinnedBar = ({
    */
   joined?: boolean;
   label: string;
+  /*
+   * The first thing on a page outside a Play: flush under the title bar,
+   * closing the page's top gap.
+   */
+  pageTop?: boolean;
   /* Holds a search: a search landmark. Otherwise a group of controls. */
   search?: boolean;
 }) => (
@@ -34,6 +40,7 @@ export const PhonePinnedBar = ({
     className={cn(
       "bg-band sticky top-[calc(var(--bar-h)+env(safe-area-inset-top))] z-30 -mx-(--page-gutter) grid min-w-0 gap-2 px-(--page-gutter) py-2",
       joined && "-mt-4",
+      pageTop && "-mt-(--page-top)",
     )}
   >
     {children}

@@ -22,9 +22,9 @@ import {
  * each is read ahead and kept, so switching tabs rarely waits on the device.
  */
 const homeRead = homePageRead(null);
+const playsRead = playsPageRead("active");
 
 const otherTabReads: readonly PageReadPlan<unknown>[] = [
-  playsPageRead("active"),
   plannerPageRead({ planId: null, versionGroupSlug: null }),
   statsPageRead,
   myPlansPageRead,
@@ -32,10 +32,10 @@ const otherTabReads: readonly PageReadPlan<unknown>[] = [
 ];
 
 /*
- * The other tabs, then the Play Home's Continue row opens (its head and
+ * The other tabs, then the Play the Continue row opens (its head and
  * Overview), so opening any of them rarely waits.
  */
-const prepareBehindHome = async (
+const prepareBehindFirstPage = async (
   db: LocalDb,
   journeyPlayId: string | null,
   homeRevision: number,
@@ -51,14 +51,18 @@ const prepareBehindHome = async (
 };
 
 /*
- * Gets Home ready, the page the app opens on, and settles then, so the
- * start screen gives way to it: the other tabs get ready behind it. A tab
- * opened before its turn reads its own page then, ahead of the ones still
- * to come.
+ * Gets the page the app opens on ready and settles then, so the start
+ * screen gives way to it: Home from 768px, the Plays tab on a phone, whose
+ * You reads Home's profile too. Both are read, so neither width waits on a
+ * second screen. The other tabs get ready behind them. A tab opened before
+ * its turn reads its own page then, ahead of the ones still to come.
  */
 export const prepareMainlineTabs = async (db: LocalDb) => {
   const at = currentPageReadRevision();
-  const home = await preparePageRead(db, homeRead.key, homeRead.read);
+  const [home] = await Promise.all([
+    preparePageRead(db, homeRead.key, homeRead.read),
+    preparePageReads(db, [playsRead]),
+  ]);
 
-  void prepareBehindHome(db, home?.data.journey?.play_id ?? null, at);
+  void prepareBehindFirstPage(db, home?.data.journey?.play_id ?? null, at);
 };

@@ -667,7 +667,7 @@
  *   title-page     a page's head: the lists, a Plan, an error page
  *   title-section  a section, a sheet, a dialog, a wizard step
  *   title-card     a card's own title
- *   title-bar      a Play's name on the phone's red bar, on one line
+ *   title-bar      a Play's name on one line: the phone's red bar, a row of Plays
  *   figure         a big number on a tile (hours played, a stat)
  */
 @utility title-display {

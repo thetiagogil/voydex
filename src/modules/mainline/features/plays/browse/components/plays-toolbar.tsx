@@ -32,6 +32,12 @@ type PlaysToolbarProps = {
   onSortChange: (sort: PlayBrowseSort) => void;
   onStatusChange: (status: string) => void;
   onTagChange: (tag: string) => void;
+  /*
+   * A phone (below 768px): the search and the Filters button alone, on the
+   * page's pinned bar. Its sheet opens on the status and has no display
+   * switch, as a phone shows one list.
+   */
+  phone?: boolean;
   statuses: PlayBrowseOption[];
   /* The tags your Plays carry; the Tag filter is left out when there are none. */
   tags: PlayBrowseOption[];
@@ -39,7 +45,7 @@ type PlaysToolbarProps = {
 
 type FilterSelectsProps = Omit<
   PlaysToolbarProps,
-  "matchingCount" | "onDisplayChange" | "onQueryChange"
+  "matchingCount" | "onDisplayChange" | "onQueryChange" | "phone"
 >;
 
 const displayOptions = [
@@ -193,6 +199,7 @@ export const PlaysToolbar = ({
   matchingCount,
   onDisplayChange,
   onQueryChange,
+  phone = false,
   ...selectProps
 }: PlaysToolbarProps) => {
   const activeCount =
@@ -214,7 +221,8 @@ export const PlaysToolbar = ({
   return (
     <FilterToolbar
       ariaLabel="Filter Plays"
-      className="mt-5"
+      bare={phone}
+      className={phone ? undefined : "mt-5"}
       activeCount={activeCount}
       resultLabel={`Show ${formatPlayCount(matchingCount)}`}
       render={
@@ -245,14 +253,18 @@ export const PlaysToolbar = ({
               }).sort
             }
             {/* The switch never shrinks; the fields give way. */}
-            <ToolbarGroup className="shrink-0">{display}</ToolbarGroup>
+            {phone ? null : (
+              <ToolbarGroup className="shrink-0">{display}</ToolbarGroup>
+            )}
           </>
         ) : (
           <>
             <FilterSheetRow htmlFor="plays-sheet-sort" label="Sort">
               {getFilterSelects(selectProps, { idPrefix: "plays-sheet" }).sort}
             </FilterSheetRow>
-            <FilterSheetRow label="Display">{display}</FilterSheetRow>
+            {phone ? null : (
+              <FilterSheetRow label="Display">{display}</FilterSheetRow>
+            )}
           </>
         )
       }
@@ -271,15 +283,23 @@ export const PlaysToolbar = ({
           </>
         ) : (
           <>
+            {/* A phone asks for the status first: what you're playing. */}
+            {phone ? (
+              <FilterSheetRow htmlFor="plays-sheet-status" label="Status">
+                {selects.status}
+              </FilterSheetRow>
+            ) : null}
             <FilterSheetRow htmlFor="plays-sheet-game" label="Game">
               {selects.game}
             </FilterSheetRow>
             <FilterSheetRow htmlFor="plays-sheet-generation" label="Generation">
               {selects.generation}
             </FilterSheetRow>
-            <FilterSheetRow htmlFor="plays-sheet-status" label="Status">
-              {selects.status}
-            </FilterSheetRow>
+            {phone ? null : (
+              <FilterSheetRow htmlFor="plays-sheet-status" label="Status">
+                {selects.status}
+              </FilterSheetRow>
+            )}
             {selectProps.tags.length ? (
               <FilterSheetRow htmlFor="plays-sheet-tag" label="Tag">
                 {selects.tag}
