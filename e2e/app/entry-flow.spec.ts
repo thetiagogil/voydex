@@ -133,10 +133,24 @@ test.describe("Entry flow", () => {
   test("the V in the app's bar leaves for the front page, like Leave the app @phone", async ({
     page,
   }) => {
+    /*
+     * A computer leaves by the V in its bar. A phone's bar names its page
+     * instead, so it leaves by Leave the app, on You.
+     */
+    const leave = async () => {
+      if ((page.viewportSize()?.width ?? 0) >= 768) {
+        await page.getByRole("link", { name: "Voydex home" }).click();
+        return;
+      }
+
+      await page.goto("/app/you");
+      await page.getByRole("link", { name: /^Leave the app/ }).click();
+    };
+
     await page.goto("/app");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-    await page.getByRole("link", { name: "Voydex home" }).click();
+    await leave();
 
     const start = page.getByRole("link", { name: "Start a Play" });
 
@@ -152,7 +166,7 @@ test.describe("Entry flow", () => {
     expect(await sawStartScreen()).toBe(false);
 
     /* It stays the front page, on a reload too, until you go in again. */
-    await page.getByRole("link", { name: "Voydex home" }).click();
+    await leave();
     await expect(start).toBeVisible();
     await page.reload();
     await expect(start).toBeVisible();

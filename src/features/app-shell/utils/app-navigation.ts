@@ -82,13 +82,16 @@ const backTo = (href: string, label: string) => ({
 /*
  * The phone's title bar for a page outside a Play: the page's name, with a
  * back arrow on a page you reach from another (an entry from its list, the
- * pages under You). Null where the bar shows the V and the name (Home).
+ * pages under You). Null for a page the bar has no name for, where it shows
+ * the V and the name.
  */
 export const getPhoneBarPage = (pathname: string): PhoneBarPage | null => {
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
   const you = backTo(appRoutes.you, "You");
 
   switch (path) {
+    /* Where the app opens is the Plays tab on a phone. */
+    case appRoutes.mainline:
     case appRoutes.mainlinePlays:
       return { title: "Plays" };
     case appRoutes.mainlinePlanNew():

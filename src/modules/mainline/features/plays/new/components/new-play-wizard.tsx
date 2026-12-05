@@ -39,6 +39,7 @@ import { FieldLabel } from "@/shared/components/ui/field";
 import { Progress } from "@/shared/components/ui/progress";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
+import { getScrollBehavior } from "@/shared/utils/motion";
 
 type NewPlayWizardProps = {
   data: NewPlayWizardData;
@@ -48,8 +49,22 @@ type NewPlayWizardProps = {
 
 type Step = 1 | 2 | 3;
 
-/* The overlays' one close button, in the same corner, over the band. */
-const closeClassName = "absolute top-4 right-4 z-8";
+/*
+ * The overlays' one close button, in the same corner, over the band. It
+ * belongs to the card, not the band, so it stays put while a phone scrolls.
+ */
+const NewPlayClose = ({ onClose }: { onClose: () => void }) => (
+  <Button
+    type="button"
+    size="icon"
+    variant="secondary"
+    aria-label="Close New Play"
+    onClick={onClose}
+    className="absolute top-4 right-4 z-8"
+  >
+    <AppIcon icon={appIcons.actions.close} />
+  </Button>
+);
 
 /*
  * The head of New Play, on the band's colour with no scenery: the steps,
@@ -60,19 +75,43 @@ const NewPlayStage = ({
   cast,
   castClassName,
   children,
+  fill = false,
 }: {
   cast?: ReactNode;
   /* The row's least height, so the window doesn't jump between steps. */
   castClassName?: string;
   children: ReactNode;
+  /*
+   * On a phone New Play is the whole screen: a step that asks one thing and
+   * has no fields gives the band all of it, down to the buttons.
+   */
+  fill?: boolean;
 }) => (
-  <div className="bg-band relative isolate">
+  <div
+    className={cn(
+      "bg-band relative isolate flex flex-col",
+      fill && "max-sm:grow",
+    )}
+  >
     {children}
     <div className={cn("flex items-end justify-center pb-4", castClassName)}>
       {cast}
     </div>
   </div>
 );
+
+/*
+ * New Play's card: the whole screen on a phone, where its buttons stay at
+ * the foot and what is above them scrolls.
+ */
+const cardClassName =
+  "bg-surface relative mx-auto flex w-full max-w-220 flex-col overflow-hidden rounded-2xl max-sm:h-dvh max-sm:rounded-none";
+/* What scrolls on a phone: the band and the fields, over the buttons. */
+const bodyClassName = "flex min-h-0 flex-1 flex-col max-sm:overflow-y-auto";
+/* The buttons, on a phone over the Home indicator, sharing the row. */
+const footButtonClassName = "max-sm:flex-1";
+const footClassName =
+  "border-line flex shrink-0 flex-wrap items-center gap-3 border-t px-5 py-4 max-sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:px-8";
 
 const stepLabels: Record<Step, string> = { 1: "Game", 2: "Partner", 3: "Name" };
 
@@ -104,7 +143,8 @@ const NewPlaySteps = ({
             <button
               type="button"
               onClick={() => onStepChange(number)}
-              className="text-calm-ink copy-label hover:bg-surface focus-ring inline-flex h-9 items-center gap-1.5 rounded-full px-2.5"
+              /* On a phone it is its tick alone: the reach makes it a 44px tap. */
+              className="text-calm-ink copy-label hover:bg-surface focus-ring relative inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 max-md:after:absolute max-md:after:-inset-x-1.5 max-md:after:-inset-y-1 max-md:after:content-['']"
             >
               <AppIcon
                 icon={appIcons.status.active}
@@ -167,6 +207,10 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
     editedTracking ?? data.trackingDefaults ?? defaultPlayTracking;
   const { isPending, startPlay } = useStartPlay();
   const download = useGameDownload();
+  /* A phone folds tracking and rules away: three screens start a Play. */
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const moreId = useId();
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const titleId = useId();
   const isFirstRender = useRef(true);
@@ -203,6 +247,16 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
 
     titleRef.current?.focus();
   }, [step]);
+
+  /* What More options opens shows under its button, at the top. */
+  useEffect(() => {
+    if (!isMoreOpen) return;
+
+    moreButtonRef.current?.scrollIntoView({
+      behavior: getScrollBehavior(),
+      block: "start",
+    });
+  }, [isMoreOpen]);
 
   const pickGame = (slug: string | null) => {
     const next = data.games.find((candidate) => candidate.slug === slug);
@@ -277,138 +331,161 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
     <section
       aria-labelledby={titleId}
       data-slot="card"
-      className="bg-surface mx-auto flex w-full max-w-220 flex-col overflow-hidden rounded-2xl max-sm:rounded-none"
+      className={cardClassName}
     >
-      <NewPlayStage
-        castClassName={cn(
-          step === 1 && "min-h-6",
-          step === 2 && "min-h-56 sm:min-h-72",
-          step === 3 && "min-h-44 sm:min-h-52",
-        )}
-        cast={
-          step === 2 && starters.length ? (
-            <PartnerCast
-              size="xl"
-              starters={starters}
-              value={partner?.speciesId ?? null}
-              onValueChange={setPartnerId}
-            />
-          ) : step === 3 && game ? (
-            /* The game and its partner, side by side: what this Play is. */
-            <div className="flex items-end gap-6 sm:gap-8">
-              <span className="flex flex-col items-center gap-1.5">
-                <GameCover
-                  alt={game.name}
-                  coverImageUrl={game.coverImageUrl}
-                  gameName={game.name}
-                  gameSlug={game.slug}
-                  shape={game.coverShape}
-                  size="picker"
-                  eager
-                />
-                <PickLabel name={game.shortName} selected />
-              </span>
-              {partner ? (
-                <PartnerCast
-                  size="md"
-                  starters={[partner]}
-                  value={partner.speciesId}
-                />
-              ) : null}
-            </div>
-          ) : null
-        }
-      >
-        <NewPlaySteps step={step} onStepChange={setStep} />
-        <Button
-          type="button"
-          size="icon"
-          variant="secondary"
-          aria-label="Close New Play"
-          onClick={onClose}
-          className={closeClassName}
-        >
-          <AppIcon icon={appIcons.actions.close} />
-        </Button>
-        <div className="px-6 pt-5 text-center sm:px-10">
-          <h1
-            id={titleId}
-            ref={titleRef}
-            tabIndex={-1}
-            className="title-section outline-none"
-          >
-            {title}
-          </h1>
-          {subtitle ? (
-            <p className="text-ink-2 copy-body mx-auto mt-1.5 max-w-[32em]">
-              {subtitle}
-            </p>
-          ) : null}
-        </div>
-        {step === 1 ? (
-          <GameShelfPicker
-            ariaLabel="Games"
-            coverSize="lg"
-            games={data.games}
-            value={gameSlug}
-            onValueChange={pickGame}
-            className="mt-2"
-          />
-        ) : null}
-      </NewPlayStage>
-
-      {step === 3 && game ? (
-        <div className="flex flex-col gap-4 px-5 pt-6 pb-2 sm:px-8">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="flex flex-col gap-1.5">
-              <FieldLabel htmlFor="new-play-name">Play name</FieldLabel>
-              <Input
-                id="new-play-name"
-                required
-                aria-required
-                value={playName}
-                maxLength={200}
-                onChange={(event) => setPlayName(event.currentTarget.value)}
-                placeholder={defaultPlayName}
+      <NewPlayClose onClose={onClose} />
+      <div className={bodyClassName}>
+        <NewPlayStage
+          fill={step !== 3}
+          castClassName={cn(
+            step === 1 && "min-h-6",
+            /* On a phone the partners stand at the band's foot, by the thumb. */
+            step === 2 && "min-h-56 max-sm:grow sm:min-h-72",
+            step === 3 && "min-h-44 sm:min-h-52",
+          )}
+          cast={
+            step === 2 && starters.length ? (
+              <PartnerCast
+                size="xl"
+                starters={starters}
+                value={partner?.speciesId ?? null}
+                onValueChange={setPartnerId}
               />
+            ) : step === 3 && game ? (
+              /* The game and its partner, side by side: what this Play is. */
+              <div className="flex items-end gap-6 sm:gap-8">
+                <span className="flex flex-col items-center gap-1.5">
+                  <GameCover
+                    alt={game.name}
+                    coverImageUrl={game.coverImageUrl}
+                    gameName={game.name}
+                    gameSlug={game.slug}
+                    shape={game.coverShape}
+                    size="picker"
+                    eager
+                  />
+                  <PickLabel name={game.shortName} selected />
+                </span>
+                {partner ? (
+                  <PartnerCast
+                    size="md"
+                    starters={[partner]}
+                    value={partner.speciesId}
+                  />
+                ) : null}
+              </div>
+            ) : null
+          }
+        >
+          <NewPlaySteps step={step} onStepChange={setStep} />
+          <div className="px-6 pt-5 text-center sm:px-10">
+            <h1
+              id={titleId}
+              ref={titleRef}
+              tabIndex={-1}
+              className="title-section outline-none"
+            >
+              {title}
+            </h1>
+            {subtitle ? (
+              <p className="text-ink-2 copy-body mx-auto mt-1.5 max-w-[32em]">
+                {subtitle}
+              </p>
+            ) : null}
+          </div>
+          {step === 1 ? (
+            <GameShelfPicker
+              ariaLabel="Games"
+              coverSize="lg"
+              games={data.games}
+              value={gameSlug}
+              onValueChange={pickGame}
+              /* On a phone the shelf stands in the middle of its band. */
+              className="mt-2 max-sm:my-auto"
+            />
+          ) : null}
+        </NewPlayStage>
+
+        {step === 3 && game ? (
+          <div className="flex flex-col gap-4 px-5 pt-6 pb-2 sm:px-8">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="flex flex-col gap-1.5">
+                <FieldLabel htmlFor="new-play-name">Play name</FieldLabel>
+                <Input
+                  id="new-play-name"
+                  required
+                  aria-required
+                  value={playName}
+                  maxLength={200}
+                  onChange={(event) => setPlayName(event.currentTarget.value)}
+                  placeholder={defaultPlayName}
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <FieldLabel htmlFor="new-play-trainer">
+                  Trainer name (optional)
+                </FieldLabel>
+                <Input
+                  id="new-play-trainer"
+                  value={trainerName}
+                  maxLength={TRAINER_NAME_MAX_LENGTH}
+                  autoComplete="nickname"
+                  onChange={(event) =>
+                    setTrainerName(event.currentTarget.value)
+                  }
+                  placeholder="Trainer name"
+                />
+              </div>
             </div>
-            <div className="flex flex-col gap-1.5">
-              <FieldLabel htmlFor="new-play-trainer">
-                Trainer name (optional)
-              </FieldLabel>
-              <Input
-                id="new-play-trainer"
-                value={trainerName}
-                maxLength={TRAINER_NAME_MAX_LENGTH}
-                autoComplete="nickname"
-                onChange={(event) => setTrainerName(event.currentTarget.value)}
-                placeholder="Trainer name"
+            {expansions.length ? (
+              <NewPlayExpansions
+                expansions={expansions}
+                owned={owned}
+                onOwnedChange={setOwned}
+              />
+            ) : null}
+            {/* Only a phone folds them: a computer has the room. */}
+            <Button
+              type="button"
+              variant="secondary"
+              ref={moreButtonRef}
+              aria-expanded={isMoreOpen}
+              aria-controls={moreId}
+              onClick={() => setIsMoreOpen((current) => !current)}
+              className="self-start sm:hidden"
+            >
+              More options
+              <AppIcon
+                icon={appIcons.actions.expand}
+                inline="end"
+                className={cn(isMoreOpen && "rotate-180")}
+              />
+            </Button>
+            <div
+              id={moreId}
+              className={cn(
+                "flex flex-col gap-4",
+                !isMoreOpen && "max-sm:hidden",
+              )}
+            >
+              <NewPlayTracking
+                hasCollectibles={hasCollectibles}
+                tracking={tracking}
+                onChange={setEditedTracking}
+              />
+              <NewPlayRules
+                ruleChoices={data.rules}
+                presets={data.presets}
+                rules={rules}
+                types={types}
+                onChange={setRules}
               />
             </div>
           </div>
-          {expansions.length ? (
-            <NewPlayExpansions
-              expansions={expansions}
-              owned={owned}
-              onOwnedChange={setOwned}
-            />
-          ) : null}
-          <NewPlayTracking
-            hasCollectibles={hasCollectibles}
-            tracking={tracking}
-            onChange={setEditedTracking}
-          />
-          <NewPlayRules
-            ruleChoices={data.rules}
-            presets={data.presets}
-            rules={rules}
-            types={types}
-            onChange={setRules}
-          />
-        </div>
-      ) : null}
+        ) : null}
+      </div>
 
-      <div className="border-line mt-auto flex flex-wrap items-center gap-3 border-t px-5 py-4 sm:px-8">
+      <div className={footClassName}>
         {download ? (
           <div className="mr-auto flex min-w-0 basis-full flex-col gap-1.5 sm:basis-64">
             <p aria-live="polite" className="text-ink-2 copy-note">
@@ -424,18 +501,24 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
         ) : (
           <p
             aria-live="polite"
-            className="text-ink-2 copy-note mr-auto min-w-0 basis-full sm:basis-auto"
+            className="text-ink-2 copy-note mr-auto min-w-0 basis-full max-sm:empty:hidden sm:basis-auto"
           >
             {summary}
           </p>
         )}
         {step === 1 ? (
-          <Button type="button" variant="secondary" onClick={onClose}>
+          <Button
+            type="button"
+            className={footButtonClassName}
+            variant="secondary"
+            onClick={onClose}
+          >
             Cancel
           </Button>
         ) : (
           <Button
             type="button"
+            className={footButtonClassName}
             variant="secondary"
             disabled={isPending}
             onClick={() => setStep((current) => (current - 1) as Step)}
@@ -444,10 +527,15 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
           </Button>
         )}
         {step === 1 ? (
-          <NeedsInternet needed={needsDownload} reason={gameDownloadReason}>
+          <NeedsInternet
+            className="max-sm:flex-1 max-sm:*:flex-1"
+            needed={needsDownload}
+            reason={gameDownloadReason}
+          >
             {(offline) => (
               <Button
                 type="button"
+                className={footButtonClassName}
                 disabled={!game || offline}
                 onClick={() => setStep(2)}
               >
@@ -457,7 +545,11 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
             )}
           </NeedsInternet>
         ) : step === 2 ? (
-          <Button type="button" onClick={() => setStep(3)}>
+          <Button
+            type="button"
+            className={footButtonClassName}
+            onClick={() => setStep(3)}
+          >
             {partner || !starters.length ? (
               <>
                 Next
@@ -468,10 +560,15 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
             )}
           </Button>
         ) : (
-          <NeedsInternet needed={needsDownload} reason={gameDownloadReason}>
+          <NeedsInternet
+            className="max-sm:flex-1 max-sm:*:flex-1"
+            needed={needsDownload}
+            reason={gameDownloadReason}
+          >
             {(offline) => (
               <Button
                 type="button"
+                className={footButtonClassName}
                 disabled={isPending || offline || !playName.trim()}
                 onClick={start}
               >
@@ -504,48 +601,46 @@ export const NewPlayUnavailable = ({ onClose }: { onClose: () => void }) => {
     <section
       aria-labelledby={titleId}
       data-slot="card"
-      className="bg-surface mx-auto flex w-full max-w-220 flex-col overflow-hidden rounded-2xl max-sm:rounded-none"
+      className={cardClassName}
     >
-      <NewPlayStage castClassName="min-h-6">
-        <NewPlaySteps step={1} onStepChange={() => undefined} />
-        <Button
-          type="button"
-          size="icon"
-          variant="secondary"
-          aria-label="Close New Play"
-          onClick={onClose}
-          className={closeClassName}
-        >
-          <AppIcon icon={appIcons.actions.close} />
-        </Button>
-        <div className="px-6 pt-5 text-center sm:px-10">
-          <h1 id={titleId} className="title-section">
-            Which game are you playing?
-          </h1>
-        </div>
-        <div
-          role="alert"
-          className="text-ink-2 copy-body mt-2 flex min-h-56 flex-col items-center justify-center gap-3 px-6 sm:min-h-64"
-        >
-          <p>Voydex couldn&apos;t load the games right now.</p>
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => router.refresh()}
+      <NewPlayClose onClose={onClose} />
+      <div className={bodyClassName}>
+        <NewPlayStage fill castClassName="min-h-6">
+          <NewPlaySteps step={1} onStepChange={() => undefined} />
+          <div className="px-6 pt-5 text-center sm:px-10">
+            <h1 id={titleId} className="title-section">
+              Which game are you playing?
+            </h1>
+          </div>
+          <div
+            role="alert"
+            className="text-ink-2 copy-body mt-2 flex min-h-56 flex-col items-center justify-center gap-3 px-6 sm:min-h-64"
           >
-            Try again
-          </Button>
-        </div>
-      </NewPlayStage>
+            <p>Voydex couldn&apos;t load the games right now.</p>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => router.refresh()}
+            >
+              Try again
+            </Button>
+          </div>
+        </NewPlayStage>
+      </div>
 
-      <div className="border-line mt-auto flex flex-wrap items-center gap-3 border-t px-5 py-4 sm:px-8">
+      <div className={footClassName}>
         <p className="text-ink-2 copy-note mr-auto min-w-0 basis-full sm:basis-auto">
           Pick a game to continue
         </p>
-        <Button type="button" variant="secondary" onClick={onClose}>
+        <Button
+          type="button"
+          className={footButtonClassName}
+          variant="secondary"
+          onClick={onClose}
+        >
           Cancel
         </Button>
-        <Button type="button" disabled>
+        <Button type="button" className={footButtonClassName} disabled>
           Next
           <AppIcon icon={appIcons.actions.continue} inline="end" />
         </Button>

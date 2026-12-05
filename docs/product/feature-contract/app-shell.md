@@ -68,11 +68,13 @@ everyone, one readable column: the trainer card, which is the profile form (your
 Pokémon icon, display name and default trainer name; the card changes as you
 pick or type and Save appears once it has changed), Look and feel, New Play
 defaults, Account, Your data and About Voydex (How it works, Privacy, Terms
-and the fan-project notice). On phones `/app/you` gathers the trainer card,
-Statistics, Collection, Library and Settings, then Log in, or Log out once
-you've signed in. Leave the app sits on You and in the account
-menu: it returns to the front page, which then shows until you continue
-from it, and leaves everything on the device as it is.
+and the fan-project notice). On phones `/app/you` is your trainer profile:
+the trainer card with your title and figures, Statistics, Collection,
+Library and Settings, Log in, your activity history, games and favourites,
+then Log out once you've signed in. Leave the app sits on You and in the
+account menu: it returns to the front page, which then shows until you
+continue from it, and leaves everything on the device as it is. An
+installed app has no front page, so You doesn't offer it there.
 
 Signed out, Account is one row, Have an account?, with Log in (it
 returns to Settings). Signed in, Account shows your email with Change email (confirmed by a link Supabase

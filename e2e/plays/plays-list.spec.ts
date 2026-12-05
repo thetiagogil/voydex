@@ -112,7 +112,7 @@ test.describe("Plays list", () => {
     await expect(titles).toHaveText([older, newer], forTheAnswer);
   });
 
-  test("filters by tag and shows the Plays as a grid @phone", async ({
+  test("filters by tag, and from 768px shows the Plays as a grid @phone", async ({
     page,
   }) => {
     const label = uniquePlayName("Tag grid");
@@ -178,6 +178,24 @@ test.describe("Plays list", () => {
       expect(Math.abs((tagBox?.y ?? 0) - (displayBox?.y ?? 99))).toBeLessThan(
         20,
       );
+    }
+
+    /* A phone has one look, its short rows: Filters offers no display. */
+    if ((page.viewportSize()?.width ?? 0) < 768) {
+      const phone = await openFilters(page);
+
+      await expect(
+        phone.filters.getByRole("combobox", { name: "Filter Plays by tag" }),
+      ).toBeVisible();
+      await expect(
+        phone.filters.getByRole("group", { name: "Plays display" }),
+      ).toHaveCount(0);
+      await phone.close();
+      await expectAccessible(page);
+
+      await page.getByRole("button", { name: "Reset" }).click();
+      await expect(page).not.toHaveURL(/tag=/);
+      return;
     }
 
     /* The grid keeps the filter and shows one bar per Play. */

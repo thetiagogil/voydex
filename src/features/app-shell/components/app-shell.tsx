@@ -15,6 +15,7 @@ import { SiteFooter } from "@/features/app-shell/components/site-footer";
 import { AppAccountProvider } from "@/features/app-shell/components/app-account-provider";
 import { publicLinks } from "@/features/app-shell/utils/app-navigation";
 import { AccountFoldsProvider } from "@/features/app-shell/components/account-folds-provider";
+import { PhoneBarToolsProvider } from "@/shared/components/phone-title-bar";
 import { Toaster } from "@/shared/components/ui/sonner";
 import { cn } from "@/shared/utils/cn";
 
@@ -114,7 +115,9 @@ export const AppShell = ({
   );
 
   return isApp ? (
-    <AppAccountProvider>{frameTree}</AppAccountProvider>
+    <AppAccountProvider>
+      <PhoneBarToolsProvider>{frameTree}</PhoneBarToolsProvider>
+    </AppAccountProvider>
   ) : (
     frameTree
   );

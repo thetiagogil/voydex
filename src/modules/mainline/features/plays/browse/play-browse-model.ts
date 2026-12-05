@@ -386,3 +386,44 @@ export const getPlayBrowseUrlSearchParams = (filters: PlayBrowseFilters) => {
 
   return searchParams;
 };
+
+/* The parts of the address the list's own choices are written in. */
+const playBrowseParamKeys = [
+  "q",
+  "game",
+  "generation",
+  "status",
+  "tag",
+  "sort",
+  "display",
+] as const;
+
+/*
+ * The address's query with the list's choices written into it, keeping
+ * what else it carries (`?play=`, the Play a phone's Continue shows). Null
+ * when the address already says so: a page that only just opened writes
+ * nothing, so its write can't land on top of a page change on its way (a
+ * first Play that has just started and is opening).
+ */
+export const getPlayBrowseSearch = (
+  currentSearch: string,
+  filters: PlayBrowseFilters,
+): string | null => {
+  const current = new URLSearchParams(currentSearch);
+  const next = new URLSearchParams(currentSearch);
+
+  for (const key of playBrowseParamKeys) {
+    next.delete(key);
+  }
+
+  for (const [key, value] of getPlayBrowseUrlSearchParams(filters)) {
+    next.set(key, value);
+  }
+
+  const search = next.toString();
+
+  current.sort();
+  next.sort();
+
+  return current.toString() === next.toString() ? null : search;
+};

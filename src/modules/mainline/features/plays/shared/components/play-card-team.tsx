@@ -13,8 +13,11 @@ import { cn } from "@/shared/utils/cn";
 
 type PlayCardTeamProps = {
   className?: string;
-  /* `md` on the Plays list, as tall as the ring beside it; `sm` on Home's Continue card. */
-  size?: "md" | "sm";
+  /*
+   * `md` on the Plays list, as tall as the ring beside it; `sm` on Home's
+   * Continue card; `fit` on a phone's Continue card, six across its width.
+   */
+  size?: "fit" | "md" | "sm";
   team: PlayBrowseTeam;
 };
 
@@ -37,9 +40,11 @@ export const PlayCardTeam = ({
     <ul
       aria-label="Active team"
       className={cn(
-        size === "sm"
-          ? "grid grid-cols-[repeat(6,48px)] gap-1.5"
-          : "grid grid-cols-[repeat(6,64px)] gap-2",
+        size === "fit"
+          ? "grid grid-cols-6 gap-1.5"
+          : size === "sm"
+            ? "grid grid-cols-[repeat(6,48px)] gap-1.5"
+            : "grid grid-cols-[repeat(6,64px)] gap-2",
         className,
       )}
     >

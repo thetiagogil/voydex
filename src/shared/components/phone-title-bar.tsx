@@ -3,9 +3,11 @@
 import {
   createContext,
   useContext,
+  useState,
   type ComponentProps,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Link } from "@/shared/components/link";
@@ -47,6 +49,49 @@ export const PhoneBarLink = ({
     <AppIcon icon={icon} size="lg" />
   </Link>
 );
+
+type PhoneBarToolSlot = {
+  element: HTMLDivElement | null;
+  setElement: (element: HTMLDivElement | null) => void;
+};
+
+const PhoneBarToolSlotContext = createContext<PhoneBarToolSlot | null>(null);
+
+/*
+ * Holds where a page's own tools go on the app's title bar (its end), for a
+ * bar the frame draws and a page fills: New Play on Plays.
+ */
+export const PhoneBarToolsProvider = ({
+  children,
+}: {
+  children: ReactNode;
+}) => {
+  const [element, setElement] = useState<HTMLDivElement | null>(null);
+
+  return (
+    <PhoneBarToolSlotContext value={{ element, setElement }}>
+      {children}
+    </PhoneBarToolSlotContext>
+  );
+};
+
+/* The end of the frame's title bar, which the open page's tools fill. */
+export const PhoneBarToolSlot = () => {
+  const slot = useContext(PhoneBarToolSlotContext);
+
+  return <div ref={slot?.setElement} className="flex items-center" />;
+};
+
+/*
+ * A page's few tools on the phone's title bar, each a 44px round tap with a
+ * white icon (`PhoneBarLink`, `phoneBarButtonClassName`). Nothing where the
+ * bar isn't shown (from 768px).
+ */
+export const PhoneBarTools = ({ children }: { children: ReactNode }) => {
+  const slot = useContext(PhoneBarToolSlotContext);
+
+  return slot?.element ? createPortal(children, slot.element) : null;
+};
 
 type PhoneTitleBarProps = {
   /* Where the back arrow leads; no arrow without it. */
