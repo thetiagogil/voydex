@@ -7,15 +7,22 @@ import { signedOut } from "../support/accounts";
 test.use({ storageState: signedOut });
 
 test.describe("Codex", () => {
-  test("finds a Pokémon and opens its entry @phone", async ({ page }) => {
+  test("finds a Pokémon and opens its entry @phone", async ({
+    page,
+    isMobile,
+  }) => {
     await page.goto("/app/codex/pokemon");
     await openSearchBar(page);
-    await expect(page.getByText("Showing all 1,025 Pokémon")).toBeVisible();
+    /* A phone's screen is the list itself: it counts once you search. */
+    await expect(page.getByText("Showing all 1,025 Pokémon")).toHaveCount(
+      isMobile ? 0 : 1,
+    );
     await expectAccessible(page);
 
     await page
       .getByRole("searchbox", { name: "Search Pokémon" })
       .fill("chariz");
+    await expect(page.getByText("Showing 1 of 1,025 Pokémon")).toBeVisible();
     await page
       .getByRole("link", { name: /Charizard/ })
       .first()

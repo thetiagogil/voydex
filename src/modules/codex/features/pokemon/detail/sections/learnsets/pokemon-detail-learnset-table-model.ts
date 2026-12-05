@@ -32,8 +32,31 @@ const getLearnsetSortOrder = (learnset: PokemonLearnsetSummary) => {
   return learnset.learnset.sort_order ?? Number.MAX_SAFE_INTEGER;
 };
 
+/* The method a phone's table opens on, when the Pokémon learns any that way. */
+const LEVEL_UP_METHOD = "level_up";
+
+/*
+ * Where a phone's table opens: the moves learned by level, else the first
+ * way it learns any (a Pokémon with only TMs), else every move.
+ */
+export const getPokemonDetailLearnsetOpeningMethod = (
+  options: PokemonDetailLearnsetMethodOption[],
+): PokemonDetailLearnsetMethodFilter => {
+  const methods = options.filter(
+    (option) => option.value !== POKEMON_DETAIL_LEARNSET_ALL_METHODS,
+  );
+
+  return (
+    methods.find((option) => option.value === LEVEL_UP_METHOD)?.value ??
+    methods[0]?.value ??
+    POKEMON_DETAIL_LEARNSET_ALL_METHODS
+  );
+};
+
 export const getPokemonDetailLearnsetMethodOptions = (
   learnsets: PokemonLearnsetSummary[],
+  /* `allLast`: All follows the ways, for a table that opens on one of them. */
+  { allLast = false }: { allLast?: boolean } = {},
 ): PokemonDetailLearnsetMethodOption[] => {
   const methodsBySlug = new Map<
     string,
@@ -77,14 +100,13 @@ export const getPokemonDetailLearnsetMethodOptions = (
       value,
     }));
 
-  return [
-    {
-      count: learnsets.length,
-      label: "All",
-      value: POKEMON_DETAIL_LEARNSET_ALL_METHODS,
-    },
-    ...methodOptions,
-  ];
+  const all = {
+    count: learnsets.length,
+    label: "All",
+    value: POKEMON_DETAIL_LEARNSET_ALL_METHODS,
+  };
+
+  return allLast ? [...methodOptions, all] : [all, ...methodOptions];
 };
 
 export const getFilteredPokemonDetailLearnsets = ({

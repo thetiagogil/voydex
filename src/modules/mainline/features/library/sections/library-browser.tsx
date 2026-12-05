@@ -26,14 +26,7 @@ import {
   FilterSheetRow,
   FilterToolbar,
 } from "@/shared/components/filter-toolbar";
-import { FilterResultsLine } from "@/shared/components/filter-results-line";
-import {
-  FoldHead,
-  FoldPanel,
-  FoldToggle,
-  useFold,
-} from "@/shared/components/fold";
-import { PageBand } from "@/shared/components/page-band";
+import { ListBand } from "@/shared/components/list-filters";
 import { ResetListButton } from "@/shared/components/reset-list-button";
 import { SearchControl } from "@/shared/components/search-control";
 import { SegmentedControl } from "@/shared/components/segmented-control";
@@ -55,7 +48,6 @@ export const LibraryBrowser = ({
   tab: LibraryTab;
 }) => {
   const [filters, setFilters] = useState<LibraryFilters>(defaultLibraryFilters);
-  const fold = useFold({ defaultOpen: false });
   const isRules = tab === "rules";
   const isPresets = tab === "presets";
   const all = isRules ? data.rules : isPresets ? data.presets : data.tags;
@@ -89,53 +81,24 @@ export const LibraryBrowser = ({
 
   return (
     <>
-      <PageBand>
-        <FoldHead
-          toggle={
-            <FoldToggle
-              controls={fold.panelId}
-              open={fold.open}
-              onOpenChange={fold.setOpen}
-            />
-          }
-        >
-          {head}
-        </FoldHead>
-        {/*
-         * Built here, not handed in by the page: a server-made element loose
-         * among the band's children can reach React unchecked and warn about
-         * a missing key.
-         */}
-        <SegmentedControl
-          ariaLabel="Library sections"
-          className="mt-5"
-          variant="tabs"
-          value={tab}
-          options={[
-            {
-              count: data.rules.length,
-              href: appRoutes.mainlineLibraryTab("rules"),
-              label: "Rules",
-              value: "rules",
-            },
-            {
-              count: data.presets.length,
-              href: appRoutes.mainlineLibraryTab("presets"),
-              label: "Presets",
-              value: "presets",
-            },
-            {
-              count: data.tags.length,
-              href: appRoutes.mainlineLibraryTab("tags"),
-              label: "Tags",
-              value: "tags",
-            },
-          ]}
-        />
-        <FoldPanel id={fold.panelId} open={fold.open}>
+      <ListBand
+        hasActiveFilters={false}
+        head={head}
+        label={`Search and filter your ${noun}`}
+        results={{
+          hasActiveFilters,
+          isReordered: filters.sort !== defaultLibraryFilters.sort,
+          noun,
+          nounOne: noun.slice(0, -1),
+          onReset: resetList,
+          shownCount,
+          totalCount: all.length,
+        }}
+        toolbar={(phone) => (
           <FilterToolbar
             ariaLabel={`Filter your ${noun}`}
-            className="mt-5"
+            bare={phone}
+            className={phone ? undefined : "mt-5"}
             activeCount={countActiveLibraryFilters(tabFilters)}
             resultLabel={`Show ${shownCount} ${shownCount === 1 ? noun.slice(0, -1) : noun}`}
             search={
@@ -222,18 +185,40 @@ export const LibraryBrowser = ({
                   }
             }
           />
-          <FilterResultsLine
-            className="mt-3"
-            hasActiveFilters={hasActiveFilters}
-            isReordered={filters.sort !== defaultLibraryFilters.sort}
-            noun={noun}
-            nounOne={noun.slice(0, -1)}
-            onReset={resetList}
-            shownCount={shownCount}
-            totalCount={all.length}
-          />
-        </FoldPanel>
-      </PageBand>
+        )}
+      >
+        {/*
+         * Built here, not handed in by the page: a server-made element loose
+         * among the band's children can reach React unchecked and warn about
+         * a missing key.
+         */}
+        <SegmentedControl
+          ariaLabel="Library sections"
+          className="mt-5"
+          variant="tabs"
+          value={tab}
+          options={[
+            {
+              count: data.rules.length,
+              href: appRoutes.mainlineLibraryTab("rules"),
+              label: "Rules",
+              value: "rules",
+            },
+            {
+              count: data.presets.length,
+              href: appRoutes.mainlineLibraryTab("presets"),
+              label: "Presets",
+              value: "presets",
+            },
+            {
+              count: data.tags.length,
+              href: appRoutes.mainlineLibraryTab("tags"),
+              label: "Tags",
+              value: "tags",
+            },
+          ]}
+        />
+      </ListBand>
 
       {all.length && !shownCount ? (
         <EmptyState

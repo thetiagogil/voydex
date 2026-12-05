@@ -116,6 +116,16 @@ validation, optional content, plan/play state, warnings, and every mutation.
 Codex never writes Plan, Team, Play, or Collection truth directly. Cancellation
 and failure return to the same Detail context without partial user data.
 
+On a phone (below 768px, #380) the entry is for looking something up mid
+game. Under the hero it reads Where to find, Evolution, Type matchups,
+Abilities and the Learnset, and base stats, training, breeding and the
+Pokédex numbers fold under one button. The section links stay under the red
+bar. Where to find leads with the game the entry is read in (its versions as
+one row when they read the same, each row's first two places with Show all)
+and folds the generation's other games. The Learnset opens on Level up, with
+the other ways and All as tabs. Pokémon Browse keeps its search and one
+Filters button under the red bar, as every list does on a phone.
+
 ## Games Browse, Game Detail, And Game Pokédex
 
 Codex Games is a public, cover-led catalogue of the exact traditional mainline
@@ -192,6 +202,13 @@ one focused status-and-note intent, then may remain on Game Detail with a link
 to Game List. Mainline owns authentication, validation, duplicate prevention,
 atomic personal writes, and every success destination; Codex owns no user-data
 mutation.
+
+On a phone (below 768px, #380) Game Detail shows the version exclusives one
+game at a time behind a switch between the two, the page's own game first.
+`Plan a team` is a link to the Planner tab, open on that game, since a phone
+has no room for a Planner over a page. The Game Pokédex is cards only, three
+across with the name, number and types, and Games Browse and the Game
+Pokédex keep their search and one Filters button under the red bar.
 
 ## Codex Browse
 

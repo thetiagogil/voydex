@@ -1,8 +1,10 @@
 /*
- * The entry's sections, in page order: each card's anchor, and what the
- * docked section bar calls it (`joined`: how it reads after another section
- * in one link). A section the page leaves out (no evolution line, no Plays)
- * simply has no anchor, and the bar skips it.
+ * The entry's sections: each card's anchor, and what the section bar calls
+ * it (`joined`: how it reads after another section in one link). The bar
+ * lists them in the order the page draws them, which a phone changes. A
+ * section the page leaves out (no evolution line, no Plays) simply has no
+ * anchor, and the bar skips it. `more-facts` is a phone's fold of the
+ * sections you rarely need mid game.
  */
 export const pokemonDetailSections = [
   { id: "abilities", label: "Abilities" },
@@ -14,6 +16,7 @@ export const pokemonDetailSections = [
   { id: "pokedex-numbers", label: "Pokédex" },
   { id: "where-to-find", label: "Where to find" },
   { id: "learnset", label: "Learnset" },
+  { id: "more-facts", label: "Stats & more" },
   { id: "in-your-plays", label: "Your Plays" },
 ] as const;
 

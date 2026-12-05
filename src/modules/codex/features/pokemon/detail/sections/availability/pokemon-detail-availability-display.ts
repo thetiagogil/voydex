@@ -14,6 +14,13 @@ import type {
 
 export type PokemonDetailWhereToFindWay = {
   detail: string | null;
+  /*
+   * What a phone keeps of the detail beside a row's places: this game's own
+   * note on a way the places don't cover (a gift, a trade, an evolution).
+   * Null for a way met in the wild or in dens, whose places say it, and for
+   * a way with its general description alone.
+   */
+  noteBesidePlaces: string | null;
   key: string;
   label: string;
 };
@@ -51,14 +58,25 @@ export type PokemonDetailWhereToFindRow = {
   ways: PokemonDetailWhereToFindWay[];
 };
 
+/* Ways whose places are the whole story: where it is met, how and at what level. */
+const METHODS_PLACES_COVER = new Set(["native_encounter", "raid_or_special"]);
+
 const getWay = (
   availability: PokemonAvailabilitySummary,
 ): PokemonDetailWhereToFindWay => {
   const label = availability.method?.name ?? "Available";
-  const detail =
-    availability.availability.notes ?? availability.method?.description ?? null;
+  const note = availability.availability.notes;
+  const detail = note ?? availability.method?.description ?? null;
 
-  return { detail, key: `${label}:${detail ?? ""}`, label };
+  return {
+    detail,
+    noteBesidePlaces:
+      availability.method && METHODS_PLACES_COVER.has(availability.method.slug)
+        ? null
+        : note,
+    key: `${label}:${detail ?? ""}`,
+    label,
+  };
 };
 
 const formatLevels = (min: number | null, max: number | null) => {
@@ -232,4 +250,69 @@ export const getPokemonDetailWhereToFindRows = ({
   });
 
   return [...gameRows, ...expansionRows];
+};
+
+/*
+ * A phone's row: one game or expansion, or the group's versions as one when
+ * they read the same ("Sword and Shield"), which most Pokémon's do.
+ */
+export type PokemonDetailWhereToFindCompactRow = Pick<
+  PokemonDetailWhereToFindRow,
+  "key" | "missingLabel" | "places" | "ways"
+> & {
+  /* Who the row speaks for, in order: each game with its box and its page. */
+  names: Pick<PokemonDetailWhereToFindRow, "cover" | "href" | "label">[];
+};
+
+const isSameList = <Item>(
+  first: Item[],
+  second: Item[],
+  isSame: (first: Item, second: Item) => boolean,
+) =>
+  first.length === second.length &&
+  first.every((item, index) => {
+    const other = second[index];
+
+    return other !== undefined && isSame(item, other);
+  });
+
+/* Two games' rows that say the same: the same ways and the same places. */
+const isSameWhereToFind = (
+  first: Pick<PokemonDetailWhereToFindRow, "missingLabel" | "places" | "ways">,
+  second: Pick<PokemonDetailWhereToFindRow, "missingLabel" | "places" | "ways">,
+) =>
+  first.missingLabel === second.missingLabel &&
+  isSameList(first.ways, second.ways, (way, other) => way.key === other.key) &&
+  isSameList(
+    first.places,
+    second.places,
+    (place, other) => place.key === other.key && place.detail === other.detail,
+  );
+
+/*
+ * One group's rows for a phone: its games that read the same become one row
+ * named for both, so the card is as short as what it has to say. Expansions
+ * keep their own rows.
+ */
+export const getPokemonDetailCompactWhereToFindRows = (
+  rows: PokemonDetailWhereToFindRow[],
+): PokemonDetailWhereToFindCompactRow[] => {
+  const compactRows: PokemonDetailWhereToFindCompactRow[] = [];
+
+  for (const { cover, href, label, ...row } of rows) {
+    const last = compactRows.at(-1);
+
+    if (
+      cover &&
+      last?.names.every((name) => name.cover) &&
+      isSameWhereToFind(last, row)
+    ) {
+      last.names.push({ cover, href, label });
+      continue;
+    }
+
+    compactRows.push({ ...row, names: [{ cover, href, label }] });
+  }
+
+  return compactRows;
 };

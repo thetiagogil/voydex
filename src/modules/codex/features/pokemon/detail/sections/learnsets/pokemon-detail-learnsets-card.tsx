@@ -9,6 +9,7 @@ import {
   getPokemonDetailLearnsetAddedContentName,
   getPokemonDetailLearnsetMethodDetail,
   getPokemonDetailLearnsetMethodOptions,
+  getPokemonDetailLearnsetOpeningMethod,
   POKEMON_DETAIL_LEARNSET_ALL_METHODS,
   type PokemonDetailLearnsetMethodFilter,
 } from "@/modules/codex/features/pokemon/detail/sections/learnsets/pokemon-detail-learnset-table-model";
@@ -42,6 +43,11 @@ type PokemonDetailLearnsetsCardProps = {
   groups: PokemonDetailLearnsetGroup[];
   /* The group the page's address names, picked first. */
   initialSlug: string;
+  /*
+   * A phone: the table opens on the moves learned by level, the other ways
+   * a tab away, instead of every move at once. All stays the last tab.
+   */
+  opensOnLevelUp?: boolean;
 };
 
 /* On phones a row folds into v3's card: how on the left, the figures labelled. */
@@ -124,6 +130,7 @@ const LearnsetRow = ({ learnset }: { learnset: PokemonLearnsetSummary }) => {
 export const PokemonDetailLearnsetsCard = ({
   groups,
   initialSlug,
+  opensOnLevelUp = false,
 }: PokemonDetailLearnsetsCardProps) => {
   const [groupSlug, setGroupSlug] = useState(initialSlug);
   const group =
@@ -131,12 +138,19 @@ export const PokemonDetailLearnsetsCard = ({
   const learnsets = useMemo(() => group?.learnsets ?? [], [group]);
   const scopeName = group?.label ?? "";
   const [query, setQuery] = useState("");
-  const [method, setMethod] = useState<PokemonDetailLearnsetMethodFilter>(
-    POKEMON_DETAIL_LEARNSET_ALL_METHODS,
-  );
+  /* Null until a tab is picked: the game's opening tab shows. */
+  const [pickedMethod, setPickedMethod] =
+    useState<PokemonDetailLearnsetMethodFilter | null>(null);
   const methodOptions = useMemo(() => {
-    return getPokemonDetailLearnsetMethodOptions(learnsets);
-  }, [learnsets]);
+    return getPokemonDetailLearnsetMethodOptions(learnsets, {
+      allLast: opensOnLevelUp,
+    });
+  }, [learnsets, opensOnLevelUp]);
+  const method =
+    pickedMethod ??
+    (opensOnLevelUp
+      ? getPokemonDetailLearnsetOpeningMethod(methodOptions)
+      : POKEMON_DETAIL_LEARNSET_ALL_METHODS);
   const filteredLearnsets = useMemo(() => {
     return getFilteredPokemonDetailLearnsets({
       learnsets,
@@ -167,7 +181,12 @@ export const PokemonDetailLearnsetsCard = ({
             value={group?.slug ?? null}
             onValueChange={(slug) => {
               setGroupSlug(slug);
-              setMethod(POKEMON_DETAIL_LEARNSET_ALL_METHODS);
+              /* A phone's search keeps looking through every move. */
+              setPickedMethod(
+                opensOnLevelUp && query.trim()
+                  ? POKEMON_DETAIL_LEARNSET_ALL_METHODS
+                  : null,
+              );
             }}
           />
         ) : null
@@ -178,7 +197,17 @@ export const PokemonDetailLearnsetsCard = ({
           <div className="mb-2.5 flex flex-wrap items-center gap-3">
             <SearchControl
               value={query}
-              onValueChange={setQuery}
+              onValueChange={(nextQuery) => {
+                /*
+                 * On a phone a search starts on every move, not the open
+                 * tab's alone; a tab picked after it narrows the search.
+                 */
+                if (opensOnLevelUp && nextQuery.trim() && !query.trim()) {
+                  setPickedMethod(POKEMON_DETAIL_LEARNSET_ALL_METHODS);
+                }
+
+                setQuery(nextQuery);
+              }}
               placeholder="Search moves"
               ariaLabel="Search moves"
               className="min-w-0 flex-[1_1_100%] sm:flex-[1_1_220px]"
@@ -188,7 +217,7 @@ export const PokemonDetailLearnsetsCard = ({
               selectedTone="soft"
               ariaLabel="Filter moves by how they're learned"
               value={method}
-              onValueChange={setMethod}
+              onValueChange={setPickedMethod}
               options={methodOptions}
               className="no-scrollbar max-w-full max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:*:shrink-0"
             />

@@ -18,6 +18,7 @@ import { PokemonDetailPokedexNumbersCard } from "@/modules/codex/features/pokemo
 import { getPokemonDetailPokedexNumbers } from "@/modules/codex/features/pokemon/detail/sections/pokedex-numbers/pokemon-detail-pokedex-numbers-model";
 import { PokemonDetailSectionBar } from "@/modules/codex/features/pokemon/detail/components/pokemon-detail-section-bar";
 import { PokemonDetailHead } from "@/modules/codex/features/pokemon/detail/components/pokemon-detail-head";
+import { PokemonDetailMoreFacts } from "@/modules/codex/features/pokemon/detail/components/pokemon-detail-more-facts";
 import { PokemonDetailStatsCard } from "@/modules/codex/features/pokemon/detail/sections/stats/pokemon-detail-stats-card";
 import { getPokemonDetailStats } from "@/modules/codex/features/pokemon/detail/sections/stats/pokemon-detail-stats-model";
 import { getFormFemaleRatioEighths } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-gender-ratio";
@@ -62,6 +63,7 @@ import {
 } from "@/modules/reference/features/games/utils/game-display";
 import type { EggGroup, PokemonDetailData } from "@/modules/reference/types";
 import { PageBand } from "@/shared/components/page-band";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 type PokemonDetailShellProps = {
   data: PokemonDetailData;
@@ -144,6 +146,7 @@ export const PokemonDetailShell = ({
   slots,
 }: PokemonDetailShellProps) => {
   const { form, generation } = scope;
+  const isPhone = useIsMobile();
   const activeVersionGroup = scope.versionGroup.versionGroup;
   const pokemonName = form?.form.name ?? data.species.name;
   const typeSlug = getPokemonDetailFormTypeSlug(form);
@@ -200,6 +203,104 @@ export const PokemonDetailShell = ({
     getGameMechanicAbsence(scope.mechanics, gameMechanics.breeding),
     "breeding",
     getVersionGroupShortName(activeVersionGroup.name),
+  );
+
+  const abilities = (
+    <PokemonDetailAbilitiesCard
+      abilitySlots={abilitySlots}
+      note={abilitiesNote}
+      noteHref={getGenerationHref(abilitiesNote?.arrivesIn ?? null)}
+    />
+  );
+  const training = (
+    <PokemonDetailTrainingCard
+      note={trainingNote}
+      noteHref={getGenerationHref(trainingNote?.arrivesIn ?? null)}
+      training={getFormTraining(data, scope)}
+    />
+  );
+  const breeding = (
+    <PokemonDetailBreedingCard
+      eggCycles={data.species.egg_cycles}
+      eggGroups={getFormEggGroups(data, scope)}
+      femaleRatioEighths={getFormFemaleRatioEighths(
+        form?.form.gender ?? null,
+        data.species.female_ratio_eighths,
+      )}
+      hasGender={supportsGameMechanic(
+        scope.mechanics,
+        gameMechanics.pokemonGender,
+      )}
+      note={breedingNote}
+      noteHref={getGenerationHref(breedingNote?.arrivesIn ?? null)}
+    />
+  );
+  const statsCard = stats.length ? (
+    <PokemonDetailStatsCard
+      generationName={generation.generation.name}
+      stats={stats}
+    />
+  ) : null;
+  const typeMatchups = defendingTypes.length ? (
+    <PokemonDetailTypeMatchupsCard
+      matchups={getPokemonDetailTypeMatchups({
+        defendingTypes,
+        generationOrder: generation.generation.sort_order,
+      })}
+      pokemonName={pokemonName}
+    />
+  ) : null;
+  const evolution = (
+    <PokemonDetailEvolutionSection
+      activeFormId={form?.form.id ?? null}
+      activeGenerationSortOrder={generation.generation.sort_order}
+      activeSpeciesId={data.species.id}
+      activeVersionGroupIds={getVersionGroupFamilyIds(
+        activeVersionGroup,
+        data.generationDetails.flatMap((detail) => detail.versionGroups),
+      )}
+      activeVersionGroupSlug={activeVersionGroup.slug}
+      family={data.evolutionFamily}
+    />
+  );
+  const pokedexNumbersCard = pokedexNumbers.length ? (
+    <PokemonDetailPokedexNumbersCard numbers={pokedexNumbers} />
+  ) : null;
+  const whereToFind = (
+    <PokemonDetailAvailabilityCard
+      compact={isPhone}
+      /* Each group's rows; a phone opens on the group the entry is read in. */
+      groups={scope.generationAvailability.map(
+        ({ availability, encounters, versionGroup }) => ({
+          isOpen: versionGroup.versionGroup.id === activeVersionGroup.id,
+          rows: getPokemonDetailWhereToFindRows({
+            availability,
+            encounters,
+            listWhenAbsent: scope.generationAvailability.some(
+              (group) => group.availability.length > 0,
+            ),
+            versionGroup,
+          }),
+        }),
+      )}
+      scopeName={generation.generation.name}
+    />
+  );
+  const learnset = (
+    <PokemonDetailLearnsetsCard
+      groups={scope.generationLearnsets.map(
+        ({ isFound, learnsets, versionGroup }) => ({
+          disabled: !isFound,
+          label: getVersionGroupShortName(versionGroup.versionGroup.name),
+          learnsets,
+          slug: versionGroup.versionGroup.slug,
+        }),
+      )}
+      initialSlug={activeVersionGroup.slug}
+      /* A phone opens on what it learns by level, the question mid game. */
+      key={isPhone ? "phone" : "wide"}
+      opensOnLevelUp={isPhone}
+    />
   );
 
   return (
@@ -261,104 +362,56 @@ export const PokemonDetailShell = ({
         </PageBand>
       </PokemonDetailSectionBar>
 
-      {/*
-       * Below the band, abilities, training and breeding in one row on wide
-       * screens, then stats beside the type chart from `lg`. Each keeps its place in every game, saying
-       * quietly what a game doesn't have. Then each section across the page, the learnset last
-       * of the reference, and your own Plays at the very end.
-       */}
-      <div className="mt-8 flex flex-col gap-6 sm:mt-10">
-        <div
-          /* Three equal cards from 1280px; Abilities on its own row before. */
-          className="grid gap-6 *:h-full md:grid-cols-2 xl:grid-cols-3"
-        >
-          <div className="min-w-0 md:col-span-2 xl:col-span-1">
-            <PokemonDetailAbilitiesCard
-              abilitySlots={abilitySlots}
-              note={abilitiesNote}
-              noteHref={getGenerationHref(abilitiesNote?.arrivesIn ?? null)}
-            />
+      {isPhone ? (
+        /*
+         * A phone is for looking something up mid game, so what you need
+         * then leads: where to find it, how it evolves, what hits it, its
+         * abilities and its moves. The rest folds under one line.
+         */
+        <div className="mt-6 flex flex-col gap-6">
+          {whereToFind}
+          {evolution}
+          {typeMatchups}
+          {abilities}
+          {learnset}
+          <PokemonDetailMoreFacts>
+            {statsCard}
+            {training}
+            {breeding}
+            {pokedexNumbersCard}
+          </PokemonDetailMoreFacts>
+          {inYourPlays ? <div id="in-your-plays">{inYourPlays}</div> : null}
+        </div>
+      ) : (
+        /*
+         * Below the band, abilities, training and breeding in one row on wide
+         * screens, then stats beside the type chart from `lg`. Each keeps its place in every game, saying
+         * quietly what a game doesn't have. Then each section across the page, the learnset last
+         * of the reference, and your own Plays at the very end.
+         */
+        <div className="mt-8 flex flex-col gap-6 sm:mt-10">
+          <div
+            /* Three equal cards from 1280px; Abilities on its own row before. */
+            className="grid gap-6 *:h-full md:grid-cols-2 xl:grid-cols-3"
+          >
+            <div className="min-w-0 md:col-span-2 xl:col-span-1">
+              {abilities}
+            </div>
+            {training}
+            {breeding}
           </div>
-          <PokemonDetailTrainingCard
-            note={trainingNote}
-            noteHref={getGenerationHref(trainingNote?.arrivesIn ?? null)}
-            training={getFormTraining(data, scope)}
-          />
-          <PokemonDetailBreedingCard
-            eggCycles={data.species.egg_cycles}
-            eggGroups={getFormEggGroups(data, scope)}
-            femaleRatioEighths={getFormFemaleRatioEighths(
-              form?.form.gender ?? null,
-              data.species.female_ratio_eighths,
-            )}
-            hasGender={supportsGameMechanic(
-              scope.mechanics,
-              gameMechanics.pokemonGender,
-            )}
-            note={breedingNote}
-            noteHref={getGenerationHref(breedingNote?.arrivesIn ?? null)}
-          />
-        </div>
-        <div className="grid items-stretch gap-6 *:h-full lg:grid-cols-2">
-          {stats.length ? (
-            <PokemonDetailStatsCard
-              generationName={generation.generation.name}
-              stats={stats}
-            />
-          ) : null}
-          {defendingTypes.length ? (
-            <PokemonDetailTypeMatchupsCard
-              matchups={getPokemonDetailTypeMatchups({
-                defendingTypes,
-                generationOrder: generation.generation.sort_order,
-              })}
-              pokemonName={pokemonName}
-            />
-          ) : null}
-        </div>
+          <div className="grid items-stretch gap-6 *:h-full lg:grid-cols-2">
+            {statsCard}
+            {typeMatchups}
+          </div>
 
-        <PokemonDetailEvolutionSection
-          activeFormId={form?.form.id ?? null}
-          activeGenerationSortOrder={generation.generation.sort_order}
-          activeSpeciesId={data.species.id}
-          activeVersionGroupIds={getVersionGroupFamilyIds(
-            activeVersionGroup,
-            data.generationDetails.flatMap((detail) => detail.versionGroups),
-          )}
-          activeVersionGroupSlug={activeVersionGroup.slug}
-          family={data.evolutionFamily}
-        />
-        {pokedexNumbers.length ? (
-          <PokemonDetailPokedexNumbersCard numbers={pokedexNumbers} />
-        ) : null}
-        <PokemonDetailAvailabilityCard
-          rows={scope.generationAvailability.flatMap(
-            ({ availability, encounters, versionGroup }) => {
-              return getPokemonDetailWhereToFindRows({
-                availability,
-                encounters,
-                listWhenAbsent: scope.generationAvailability.some(
-                  (group) => group.availability.length > 0,
-                ),
-                versionGroup,
-              });
-            },
-          )}
-          scopeName={generation.generation.name}
-        />
-        <PokemonDetailLearnsetsCard
-          groups={scope.generationLearnsets.map(
-            ({ isFound, learnsets, versionGroup }) => ({
-              disabled: !isFound,
-              label: getVersionGroupShortName(versionGroup.versionGroup.name),
-              learnsets,
-              slug: versionGroup.versionGroup.slug,
-            }),
-          )}
-          initialSlug={activeVersionGroup.slug}
-        />
-        {inYourPlays ? <div id="in-your-plays">{inYourPlays}</div> : null}
-      </div>
+          {evolution}
+          {pokedexNumbersCard}
+          {whereToFind}
+          {learnset}
+          {inYourPlays ? <div id="in-your-plays">{inYourPlays}</div> : null}
+        </div>
+      )}
     </div>
   );
 };

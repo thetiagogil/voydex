@@ -5,10 +5,13 @@ import { useState } from "react";
 
 import type { CodexGameVersionExclusives } from "@/modules/codex/features/games/detail/types";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
+import { getGameColourStyle } from "@/modules/reference/features/games/utils/game-color-styles";
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 import { PokemonTile } from "@/modules/reference/features/pokemon/components/pokemon-tile";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import { SegmentedControl } from "@/shared/components/segmented-control";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { cn } from "@/shared/utils/cn";
 
 /* Each column shows this many until Show all. */
@@ -19,26 +22,103 @@ type GameDetailExclusivesSectionProps = {
   exclusives: CodexGameVersionExclusives[];
 };
 
+/* One game's exclusives: its box, "Only in Sword", how many, then the Pokémon. */
+const ExclusivesColumn = ({
+  column,
+  isOther,
+  showAll,
+  stepsBack,
+}: {
+  column: CodexGameVersionExclusives;
+  /* Not the game the page is on: you would trade for these. */
+  isOther: boolean;
+  showAll: boolean;
+  stepsBack: boolean;
+}) => {
+  const shortName = getGameShortName(column.version.game.name);
+  const titleId = `exclusives-${column.version.game.slug}`;
+  const pokemon = showAll
+    ? column.pokemon
+    : column.pokemon.slice(0, EXCLUSIVES_PREVIEW_COUNT);
+
+  return (
+    <section
+      aria-labelledby={titleId}
+      className={cn("min-w-0", stepsBack && "step-back")}
+    >
+      <div className="mb-3 flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1">
+        <GameCover
+          alt=""
+          coverImageUrl={column.version.coverImageUrl}
+          gameName={column.version.game.name}
+          gameSlug={column.version.game.slug}
+          size="row"
+        />
+        <h3 id={titleId} className="copy-strong font-sans tracking-normal">
+          Only in {shortName}
+        </h3>
+        <span className="copy-label text-ink-3 tabular-nums">
+          {column.pokemon.length}
+        </span>
+        {isOther ? (
+          <span className="copy-meta text-ink-2 ml-auto">Trade for these</span>
+        ) : null}
+      </div>
+      {pokemon.length ? (
+        <ul
+          aria-labelledby={titleId}
+          className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-2"
+        >
+          {pokemon.map((entry) => (
+            <li key={entry.key} className="min-w-0">
+              <PokemonTile
+                href={entry.href}
+                imageUrl={entry.imageUrl}
+                name={entry.name}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="copy-note text-ink-2">{shortName} has no exclusives.</p>
+      )}
+    </section>
+  );
+};
+
 /*
  * v3's Version exclusives: one column per game of the pair, the picked game
  * first, then the other's, which you would trade for. Each column shows its
- * first twelve; Show all opens both.
+ * first twelve; Show all opens both. A phone has room for one column, so a
+ * switch between the two games picks which one shows, the page's game first.
  */
 export const GameDetailExclusivesSection = ({
   exclusives,
 }: GameDetailExclusivesSectionProps) => {
+  const isPhone = useIsMobile();
   const [showAll, setShowAll] = useState(false);
+  const [pickedSlug, setPickedSlug] = useState<string | null>(null);
   const total = exclusives.reduce(
     (sum, column) => sum + column.pokemon.length,
     0,
-  );
-  const hasMore = exclusives.some(
-    (column) => column.pokemon.length > EXCLUSIVES_PREVIEW_COUNT,
   );
 
   if (!total) {
     return null;
   }
+
+  const picked =
+    exclusives.find((column) => column.version.game.slug === pickedSlug) ??
+    exclusives[0];
+  const isSwitching = isPhone && exclusives.length > 1 && picked !== undefined;
+  const shownColumns = isSwitching ? [picked] : exclusives;
+  const shownTotal = shownColumns.reduce(
+    (sum, column) => sum + column.pokemon.length,
+    0,
+  );
+  const hasMore = shownColumns.some(
+    (column) => column.pokemon.length > EXCLUSIVES_PREVIEW_COUNT,
+  );
 
   return (
     <DetailSectionCard
@@ -46,68 +126,36 @@ export const GameDetailExclusivesSection = ({
       title="Version exclusives"
       aside="Only catchable in one of the pair"
     >
+      {isSwitching ? (
+        <SegmentedControl
+          ariaLabel="Exclusives of"
+          className="mb-3"
+          fullWidth
+          size="sm"
+          variant="segment"
+          value={picked.version.game.slug}
+          onValueChange={setPickedSlug}
+          options={exclusives.map(({ pokemon, version }) => ({
+            count: pokemon.length,
+            dot: getGameColourStyle(version.game.slug),
+            label: getGameShortName(version.game.name),
+            value: version.game.slug,
+          }))}
+        />
+      ) : null}
       <div className="grid items-start gap-6 md:grid-cols-2">
-        {exclusives.map((column, index) => {
-          const shortName = getGameShortName(column.version.game.name);
-          const titleId = `exclusives-${column.version.game.slug}`;
-          const pokemon = showAll
-            ? column.pokemon
-            : column.pokemon.slice(0, EXCLUSIVES_PREVIEW_COUNT);
+        {shownColumns.map((column) => {
+          const isOther = column !== exclusives[0];
 
           return (
-            <section
+            <ExclusivesColumn
               key={column.version.game.slug}
-              aria-labelledby={titleId}
-              className={cn(
-                "min-w-0",
-                /* v3: the other game's column steps back, until you reach for it. */
-                index > 0 && "step-back",
-              )}
-            >
-              <div className="mb-3 flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1">
-                <GameCover
-                  alt=""
-                  coverImageUrl={column.version.coverImageUrl}
-                  gameName={column.version.game.name}
-                  gameSlug={column.version.game.slug}
-                  size="row"
-                />
-                <h3
-                  id={titleId}
-                  className="copy-strong font-sans tracking-normal"
-                >
-                  Only in {shortName}
-                </h3>
-                <span className="copy-label text-ink-3 tabular-nums">
-                  {column.pokemon.length}
-                </span>
-                {index > 0 ? (
-                  <span className="copy-meta text-ink-2 ml-auto">
-                    Trade for these
-                  </span>
-                ) : null}
-              </div>
-              {pokemon.length ? (
-                <ul
-                  aria-labelledby={titleId}
-                  className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-2"
-                >
-                  {pokemon.map((entry) => (
-                    <li key={entry.key} className="min-w-0">
-                      <PokemonTile
-                        href={entry.href}
-                        imageUrl={entry.imageUrl}
-                        name={entry.name}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="copy-note text-ink-2">
-                  {shortName} has no exclusives.
-                </p>
-              )}
-            </section>
+              column={column}
+              isOther={isOther}
+              showAll={showAll}
+              /* v3: the other game's column steps back, until you reach for it. */
+              stepsBack={isOther && !isSwitching}
+            />
           );
         })}
       </div>
@@ -121,7 +169,7 @@ export const GameDetailExclusivesSection = ({
             setShowAll((current) => !current);
           }}
         >
-          {showAll ? "Show fewer" : `Show all ${total} exclusives`}
+          {showAll ? "Show fewer" : `Show all ${shownTotal} exclusives`}
           <AppIcon
             icon={appIcons.actions.expand}
             size="sm"
