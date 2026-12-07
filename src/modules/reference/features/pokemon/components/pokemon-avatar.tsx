@@ -13,12 +13,7 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
-import {
-  TipBody,
-  TipCard,
-  TipHead,
-  TipMarks,
-} from "@/shared/components/tip-parts";
+import { TipCard, TipHead, TipMarks } from "@/shared/components/tip-parts";
 import {
   Tooltip,
   TooltipContent,
@@ -52,7 +47,7 @@ export const PokemonAvatar = ({
   art?: "pokemon" | "portrait";
   className?: string;
   decorative?: boolean;
-  /* The quiet line under its name in the tip: "Typhlosion · Lv. 48". */
+  /* The quiet line under its name in the tip: "Lv. 48", "#006". */
   detail?: string | null;
   /* `white` for the picture inside a tip card, where the card carries the tint. */
   ground?: "tint" | "white";
@@ -119,10 +114,9 @@ export const PokemonAvatar = ({
 };
 
 /*
- * What a small Pokémon says under the pointer, in the grammar of every tip:
- * its head on the frame in its first type's colour (its picture on a white
- * disc, its name, one quiet line under it: its number, a level), then every
- * type it has on the white inside.
+ * What a small Pokémon says under the pointer, all on the frame in its
+ * first type's colour: its picture on a white disc, then its name, one
+ * quiet line under it (its number, a level) and every type it has.
  */
 export const PokemonTipCard = ({
   detail,
@@ -143,16 +137,20 @@ export const PokemonTipCard = ({
 
   return (
     <TipCard tint={getPokemonTypeColour(types[0] ?? null)} width="fit">
-      <TipHead leading={picture("size-12 shrink-0")} name={name} sub={detail} />
-      {types.length ? (
-        <TipBody>
-          <TipMarks>
-            {types.map((type) => (
-              <PokemonTypeBadge key={type} type={type} size="sm" />
-            ))}
-          </TipMarks>
-        </TipBody>
-      ) : null}
+      <TipHead
+        leading={picture("size-16 shrink-0")}
+        marks={
+          types.length ? (
+            <TipMarks>
+              {types.map((type) => (
+                <PokemonTypeBadge key={type} type={type} size="sm" />
+              ))}
+            </TipMarks>
+          ) : null
+        }
+        name={name}
+        sub={detail}
+      />
     </TipCard>
   );
 };

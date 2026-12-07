@@ -95,11 +95,14 @@ export const TipChip = ({
  */
 export const TipHead = ({
   leading,
+  marks,
   name,
   sub,
   trailing,
 }: {
   leading?: ReactNode;
+  /* Marks under the words, on the frame too: a Pokémon's types. */
+  marks?: ReactNode;
   name: ReactNode;
   sub?: ReactNode;
   trailing?: ReactNode;
@@ -114,6 +117,7 @@ export const TipHead = ({
       {sub ? (
         <span className="text-ink-2 copy-number leading-snug">{sub}</span>
       ) : null}
+      {marks ? <div className="mt-1">{marks}</div> : null}
     </div>
     {trailing}
   </div>
@@ -174,11 +178,11 @@ export const TipRows = ({
 /*
  * A word between two rows of a list, saying how they go together: "and"
  * for things that all hold at once (what one way to evolve needs), "or"
- * before another way. Quiet, lined up with the names of rows that lead
- * with a mark, so the rows read as one sentence.
+ * before another way. Quiet, in the middle of the list, so the rows read
+ * as one sentence.
  */
 export const TipJoin = ({ children }: { children: ReactNode }) => (
-  <li className="text-ink-2 copy-number py-0.5 pl-8">{children}</li>
+  <li className="text-ink-2 copy-number py-0.5 text-center">{children}</li>
 );
 
 /*

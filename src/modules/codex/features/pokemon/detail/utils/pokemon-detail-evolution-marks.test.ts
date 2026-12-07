@@ -99,7 +99,7 @@ describe("getPokemonDetailEvolutionRequirements", () => {
       ),
     ).toEqual([
       { mark: { kind: "friendship" }, text: "Friendship 220+" },
-      { mark: { kind: "time", time: "night" }, text: "Level up at night" },
+      { mark: { kind: "levelUp" }, text: "Level up at night" },
     ]);
   });
 
@@ -165,7 +165,7 @@ describe("getPokemonDetailEvolutionRequirements", () => {
     ]);
   });
 
-  it("marks a level and leaves a line it has no mark for bare", () => {
+  it("marks a level-up, and a line no mark stands for as a special way", () => {
     expect(
       getPokemonDetailEvolutionRequirements(
         edge(from, to, {
@@ -174,8 +174,8 @@ describe("getPokemonDetailEvolutionRequirements", () => {
         }),
       ),
     ).toEqual([
-      { mark: { kind: "level", level: 20 }, text: "Level up to 20" },
-      { mark: null, text: "Attack higher than Defense" },
+      { mark: { kind: "levelUp" }, text: "Level up to 20" },
+      { mark: { kind: "other" }, text: "Attack higher than Defense" },
     ]);
   });
 
@@ -184,6 +184,38 @@ describe("getPokemonDetailEvolutionRequirements", () => {
       getPokemonDetailEvolutionRequirements(
         edge(from, to, { minimum_level: 16 }),
       ),
-    ).toEqual([{ mark: { kind: "level", level: 16 }, text: "Level up to 16" }]);
+    ).toEqual([{ mark: { kind: "levelUp" }, text: "Level up to 16" }]);
+  });
+
+  it("marks which games, and names the item a level-up holds for its picture", () => {
+    const razorClaw = { name: "Razor Claw", slug: "razor-claw" };
+
+    expect(
+      getPokemonDetailEvolutionRequirements(
+        edge(
+          from,
+          to,
+          {
+            condition_data: { source_trigger: "level-up" },
+            condition_summary: "level up holding Razor Claw; during night",
+          },
+          { heldItem: razorClaw },
+        ),
+      ),
+    ).toEqual([
+      {
+        item: razorClaw,
+        mark: { kind: "levelUp" },
+        text: "Level up holding Razor Claw at night",
+      },
+    ]);
+    expect(
+      getPokemonDetailEvolutionRequirements(
+        edge(from, to, {
+          condition_data: { source_trigger: "level-up" },
+          condition_summary: "Level 53; Moon-family games",
+        }),
+      ).map(({ mark }) => mark.kind),
+    ).toEqual(["levelUp", "games"]);
   });
 });

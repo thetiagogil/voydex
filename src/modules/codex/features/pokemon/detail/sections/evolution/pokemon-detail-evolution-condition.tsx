@@ -8,6 +8,8 @@ import {
   getPokemonDetailEvolutionMarks,
   getPokemonDetailEvolutionRequirements,
   type PokemonDetailEvolutionMark,
+  type PokemonDetailEvolutionRequirement,
+  type PokemonDetailEvolutionRequirementMark,
 } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-evolution-marks";
 import { getItemImageUrl } from "@/modules/reference/features/items/data/item-images";
 import { PokemonTypeMark } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
@@ -75,13 +77,13 @@ const EvolutionMark = ({ mark }: { mark: PokemonDetailEvolutionMark }) => {
         />
       );
     case "location":
-      return <AppIcon icon={appIcons.product.location} size="md" />;
+      return <AppIcon icon={appIcons.product.landmark} size="md" />;
     case "time":
       return <AppIcon icon={timeIcons[mark.time]} size="md" />;
     case "trade":
       return <AppIcon icon={appIcons.product.trade} size="md" />;
     case "other":
-      return <AppIcon icon={appIcons.status.unknown} size="md" />;
+      return <AppIcon icon={appIcons.product.special} size="md" />;
   }
 };
 
@@ -94,28 +96,59 @@ const EvolutionMarks = ({ edge }: { edge: PokemonEvolutionEdgeSummary }) => (
 );
 
 /*
- * A requirement's mark in the tip, beside its words: the same marks as on
- * the arrow, but an icon for a level, as the words say which, and a quiet
- * dot for a line no mark stands for ("During rain or fog").
+ * A line's mark in the tip, beside its words, all icons of one kind (the
+ * heart, the moon): the arrow's marks, the level-up arrow for any line that
+ * levels up, a controller for which games, the team for the party.
  */
 const RequirementMark = ({
   mark,
 }: {
-  mark: PokemonDetailEvolutionMark | null;
+  mark: PokemonDetailEvolutionRequirementMark;
 }) => (
   <span
     aria-hidden
     className="text-ink-2 grid size-6 shrink-0 place-items-center"
   >
-    {!mark ? (
-      <span className="bg-ink-3 size-1.5 rounded-full" />
-    ) : mark.kind === "level" ? (
-      <AppIcon icon={appIcons.product.evolved} size="md" />
+    {mark.kind === "level" || mark.kind === "levelUp" ? (
+      <AppIcon icon={appIcons.product.levelUp} size="md" />
+    ) : mark.kind === "games" ? (
+      <AppIcon icon={appIcons.product.game} size="md" />
+    ) : mark.kind === "party" ? (
+      <AppIcon icon={appIcons.product.team} size="md" />
     ) : (
       <EvolutionMark mark={mark} />
     )}
   </span>
 );
+
+/*
+ * A line's words, the item's picture before its name where the line names
+ * one its mark is not ("Level up holding Razor Claw at night").
+ */
+const RequirementWords = ({
+  requirement: { item, text },
+}: {
+  requirement: PokemonDetailEvolutionRequirement;
+}) => {
+  const at = item ? text.indexOf(item.name) : -1;
+
+  if (!item || at < 0) {
+    return text;
+  }
+
+  return (
+    <>
+      {text.slice(0, at)}
+      <ItemIcon
+        kind="held"
+        name={item.name}
+        src={getItemImageUrl(item.slug)}
+        className="my-0 inline-block size-5 align-text-bottom"
+      />{" "}
+      {text.slice(at)}
+    </>
+  );
+};
 
 /*
  * The tip: from which stage to which on the frame, then what it takes, one
@@ -152,7 +185,7 @@ const EvolutionConditionTip = ({
                     {index > 0 ? <TipJoin>and</TipJoin> : null}
                     <TipRow
                       leading={<RequirementMark mark={requirement.mark} />}
-                      name={requirement.text}
+                      name={<RequirementWords requirement={requirement} />}
                     />
                   </Fragment>
                 ),

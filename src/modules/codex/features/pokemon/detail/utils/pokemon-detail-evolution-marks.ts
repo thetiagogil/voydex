@@ -79,9 +79,25 @@ export const getPokemonDetailEvolutionMarks = (
   return shown.length ? shown : [{ kind: "other" }];
 };
 
-/* One thing an evolution needs, in words, with its mark when it has one. */
+/*
+ * A line's mark in the tip: the arrow's marks, and three of its own: a
+ * level-up (any line that says "Level up"), which games, and the party.
+ * "other" is a special way, one no mark stands for.
+ */
+export type PokemonDetailEvolutionRequirementMark =
+  | PokemonDetailEvolutionMark
+  | { kind: "games" }
+  | { kind: "levelUp" }
+  | { kind: "party" };
+
+/*
+ * One thing an evolution needs, in words, with its mark, and the item its
+ * words name when the mark is not the item's (a level-up holding Razor
+ * Claw), so the item's picture can sit beside its name.
+ */
 export type PokemonDetailEvolutionRequirement = {
-  mark: PokemonDetailEvolutionMark | null;
+  item?: PokemonEvolutionNamedThing;
+  mark: PokemonDetailEvolutionRequirementMark;
   text: string;
 };
 
@@ -160,6 +176,26 @@ const getConditionData = ({
 const VERSION_FAMILIES: Record<string, string> = {
   moon: "Moon and Ultra Moon",
   sun: "Sun and Ultra Sun",
+};
+
+/* A line's mark: the arrow's when it has one, else which games, the party or other. */
+const getLineMark = (
+  part: string,
+  summary: PokemonEvolutionEdgeSummary,
+): PokemonDetailEvolutionRequirementMark => {
+  const lower = part.toLowerCase();
+
+  if (
+    /-family games|generation vii|^in (scarlet|violet|sword|shield)/.test(lower)
+  ) {
+    return { kind: "games" };
+  }
+
+  if (/in party$|party slot/.test(lower)) {
+    return { kind: "party" };
+  }
+
+  return getRequirementMark(part, summary) ?? { kind: "other" };
 };
 
 /*
@@ -357,7 +393,7 @@ export const getPokemonDetailEvolutionRequirements = (
     if (edge.minimum_level) {
       return [
         {
-          mark: { kind: "level", level: edge.minimum_level },
+          mark: { kind: "levelUp" },
           text: `Level up to ${edge.minimum_level}`,
         },
       ];
@@ -365,7 +401,7 @@ export const getPokemonDetailEvolutionRequirements = (
 
     return [
       {
-        mark: getPokemonDetailEvolutionMarks(summary)[0] ?? null,
+        mark: getPokemonDetailEvolutionMarks(summary)[0] ?? { kind: "other" },
         text: method?.name ?? "Condition not recorded",
       },
     ];
@@ -390,7 +426,7 @@ export const getPokemonDetailEvolutionRequirements = (
 
   if (!isLevelUp) {
     return parts.map((part) => ({
-      mark: getRequirementMark(part, summary),
+      mark: getLineMark(part, summary),
       text: getRequirementText(part, summary),
     }));
   }
@@ -413,18 +449,24 @@ export const getPokemonDetailEvolutionRequirements = (
   if (!lineParts.length) {
     const carrier = parts.findIndex((part) => getLevelUpCarrier(part));
 
-    return parts.map((part, index) => ({
-      mark: getRequirementMark(part, summary),
-      text:
-        index === carrier
-          ? getLevelUpCarrier(part)!
-          : getRequirementText(part, summary),
-    }));
+    return parts.map((part, index) =>
+      index === carrier
+        ? { mark: { kind: "levelUp" }, text: getLevelUpCarrier(part)! }
+        : {
+            mark: getLineMark(part, summary),
+            text: getRequirementText(part, summary),
+          },
+    );
   }
 
   const first = Math.min(...lineParts);
+  const holding =
+    base >= 0 && /^level up holding /i.test(parts[base]!)
+      ? (summary.heldItem ?? summary.item)
+      : null;
   const levelUpLine: PokemonDetailEvolutionRequirement = {
-    mark: getRequirementMark(parts[lineParts[0]!]!, summary),
+    ...(holding ? { item: holding } : {}),
+    mark: { kind: "levelUp" },
     text: `Level up${[
       ...(base >= 0 ? [levelUpParts[base]!.words] : []),
       ...withParts.map(({ part }) => part.words),
@@ -442,7 +484,7 @@ export const getPokemonDetailEvolutionRequirements = (
 
     return [
       {
-        mark: getRequirementMark(part, summary),
+        mark: getLineMark(part, summary),
         text: getRequirementText(part, summary),
       },
     ];
