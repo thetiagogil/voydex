@@ -84,11 +84,12 @@ const arrowAngles: Record<"across" | "down", number[][]> = {
 };
 
 /*
- * A fan's row is as wide as the card, and the stage sits over its middle
- * at a set height: the row's depth below the stage is 0.178 of its width,
- * so each column's arrow leans by how far its column sits from the middle.
+ * A fan's arrows lean the same small way, out from the stage: those left of
+ * the middle down to the left, those right of it down to the right, the
+ * middle one of an odd count straight down. Each leaning as far as its own
+ * card would ask flattened the outer ones.
  */
-const FAN_DEPTH = 0.178;
+const FAN_LEAN = 20;
 
 const getEvolutionArrowAngle = (
   direction: EvolutionDirection,
@@ -96,9 +97,9 @@ const getEvolutionArrowAngle = (
   count: number,
 ) => {
   if (direction === "fan") {
-    const across = (index - (count - 1) / 2) / count;
+    const fromMiddle = index - (count - 1) / 2;
 
-    return Math.round((Math.atan2(FAN_DEPTH, across) * 180) / Math.PI);
+    return 90 - Math.sign(fromMiddle) * FAN_LEAN;
   }
 
   const angles = arrowAngles[direction];

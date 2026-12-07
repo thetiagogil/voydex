@@ -166,10 +166,10 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
     );
 
     expect(fan).toContain("grid-flow-col");
-    /* Each arrow leans from Eevee toward its own card. */
+    /* Each arrow leans out from Eevee, the same way on each side. */
     expect(
       fan.match(/rotate:\d+deg/g)?.map((angle) => angle.slice(7, -3)),
-    ).toEqual(["158", "150", "136", "109", "71", "44", "30", "22"]);
+    ).toEqual(["110", "110", "110", "110", "70", "70", "70", "70"]);
     expect(fan.match(/>Eevee</g)).toHaveLength(1);
     expect(markup).toContain("Eevee and 8 evolutions");
     expect(markup).toContain("Into Sylveon: Use stone 8");
