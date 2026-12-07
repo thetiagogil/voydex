@@ -6,6 +6,11 @@ export type MyPlanMember = {
 };
 
 export type MyPlan = {
+  /*
+   * The covers the Plan's row stacks: its version alone, or each version of
+   * its game (two at most), since a Plan is for the game, not one run.
+   */
+  coverGameSlugs: string[];
   /* The game's first version, for the game filter's cover. */
   gameSlug: string | null;
   id: string;

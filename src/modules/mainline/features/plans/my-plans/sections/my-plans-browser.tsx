@@ -1,6 +1,5 @@
 "use client";
 
-import { Badge } from "@/shared/components/ui/badge";
 import { Link } from "@/shared/components/link";
 import { useMemo, useState, type ReactNode } from "react";
 
@@ -31,6 +30,9 @@ import {
   FilterToolbar,
 } from "@/shared/components/filter-toolbar";
 import { Card } from "@/shared/components/ui/card";
+import { PlayToken } from "@/modules/mainline/features/plays/shared/components/play-token";
+import { GameCover } from "@/modules/reference/features/games/components/game-cover";
+import { getGameCoverImageUrlBySlug } from "@/modules/reference/features/games/data/game-images";
 import { cn } from "@/shared/utils/cn";
 
 type MyPlansBrowserProps = {
@@ -40,58 +42,139 @@ type MyPlansBrowserProps = {
 };
 
 /*
- * One Plan: the card opens it in the Team Planner (an archived one stays
- * shut and flat); its "⋯" in the corner holds Rename, See Plays, Archive or
- * Restore, and Delete.
+ * A Plan's covers: its version alone, or its game's two versions stacked,
+ * the second behind the first, since a Plan is for the game and a Play is
+ * one run of it.
  */
-const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
-  const content = (
-    <>
-      {/* Room at the end for the menu, which sits over it. */}
-      <div className="flex min-h-9 items-center gap-2 pr-10 max-md:hidden">
-        <Badge>{plan.versionGroupName}</Badge>
-        {plan.updatedAt ? (
-          <span className="text-ink-3 copy-meta ml-auto whitespace-nowrap">
-            Updated <PlayMomentTime value={plan.updatedAt} />
-          </span>
-        ) : null}
-      </div>
-      {/* On a phone a short row: the name and its game beside the menu, then the six. */}
-      <div className="min-w-0 max-md:min-h-9 max-md:pr-10">
-        <h2
+const MyPlanCovers = ({
+  plan,
+  size,
+}: {
+  plan: MyPlan;
+  size: "row" | "token";
+}) => {
+  const [front, back] = plan.coverGameSlugs;
+
+  if (!front) {
+    return (
+      <PlayToken
+        coverImageUrl={null}
+        gameName={plan.versionGroupName}
+        size={size === "token" ? "md" : "row"}
+      />
+    );
+  }
+
+  return (
+    <div className="grid place-items-center">
+      {back ? (
+        <span
+          aria-hidden
           className={cn(
-            "text-20 descender-room line-clamp-2 leading-tight max-md:line-clamp-1",
-            plan.isArchived && "text-ink-3",
+            "col-start-1 row-start-1",
+            size === "token"
+              ? "translate-x-3 -translate-y-2"
+              : "translate-x-2 -translate-y-1",
           )}
         >
-          {plan.name}
-        </h2>
-        <p className="text-ink-2 copy-meta truncate md:hidden">
-          {plan.versionGroupName}
-        </p>
-      </div>
-      <TeamStrip
-        members={plan.members}
-        className={cn(plan.isArchived && "opacity-55")}
-      />
+          <GameCover
+            alt=""
+            coverImageUrl={getGameCoverImageUrlBySlug(back)}
+            gameName={plan.versionGroupName}
+            gameSlug={back}
+            size={size}
+          />
+        </span>
+      ) : null}
       <span
         className={cn(
-          "mt-auto max-md:hidden",
-          plan.linkedPlayCount
-            ? "text-ink copy-label inline-flex items-center gap-1.5"
-            : "text-ink-3 copy-meta",
+          "col-start-1 row-start-1",
+          back &&
+            (size === "token"
+              ? "-translate-x-1.5 translate-y-1.5"
+              : "-translate-x-1 translate-y-1"),
         )}
       >
-        {plan.linkedPlayCount ? (
-          <AppIcon icon={appIcons.milestones.story} size="sm" />
-        ) : null}
-        {getMyPlanFootnote(plan)}
+        <GameCover
+          alt={`${plan.versionGroupName} cover art`}
+          coverImageUrl={getGameCoverImageUrlBySlug(front)}
+          gameName={plan.versionGroupName}
+          gameSlug={front}
+          size={size}
+        />
       </span>
+    </div>
+  );
+};
+
+/*
+ * One Plan, as a Play is on the Plays list: its game's covers, the game over
+ * its name, who follows it, and its six Pokémon. On a phone the six sit
+ * under the name. The row opens the Plan in the Team Planner (an archived
+ * one stays shut and flat); its "⋯" at the end holds Rename, See Plays,
+ * Archive or Restore, and Delete.
+ */
+const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
+  const followers = (
+    <span
+      className={cn(
+        plan.linkedPlayCount
+          ? "text-ink inline-flex items-center gap-1.5"
+          : undefined,
+      )}
+    >
+      {plan.linkedPlayCount ? (
+        <AppIcon icon={appIcons.milestones.story} size="sm" />
+      ) : null}
+      {getMyPlanFootnote(plan)}
+    </span>
+  );
+  const heading = (
+    <div className="min-w-0">
+      <p className="text-ink-2 copy-label truncate">{plan.versionGroupName}</p>
+      <h2
+        className={cn(
+          "title-card descender-room mt-0.5 line-clamp-2 wrap-break-word",
+          plan.isArchived && "text-ink-3",
+        )}
+      >
+        {plan.name}
+      </h2>
+      <p className="text-ink-2 copy-meta mt-1">
+        {followers}
+        {plan.updatedAt ? (
+          <span className="whitespace-nowrap max-md:hidden">
+            {" · "}updated <PlayMomentTime value={plan.updatedAt} />
+          </span>
+        ) : null}
+      </p>
+    </div>
+  );
+  const team = (className: string) => (
+    <TeamStrip
+      members={plan.members}
+      className={cn(className, plan.isArchived && "opacity-55")}
+    />
+  );
+  const content = (
+    <>
+      {/* From 768px one row, as a Play's; the "⋯" keeps the end. */}
+      <div className="grid grid-cols-[100px_minmax(0,1fr)_auto] items-center gap-6 pr-10 max-md:hidden xl:grid-cols-[100px_minmax(0,1fr)_auto]">
+        <MyPlanCovers plan={plan} size="token" />
+        {heading}
+        {team("hidden grid-cols-[repeat(6,64px)] gap-2 xl:grid")}
+      </div>
+      {/* A phone: the covers and the words, then the six across. */}
+      <div className="flex flex-col gap-3 md:hidden">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 pr-10">
+          <MyPlanCovers plan={plan} size="row" />
+          {heading}
+        </div>
+        {team("")}
+      </div>
     </>
   );
-  /* The card's own padding, worn by what fills it. */
-  const bodyClassName =
-    "flex h-full flex-col gap-3 p-(--card-spacing) max-md:gap-2";
+  const bodyClassName = "block p-(--card-spacing)";
 
   return (
     <li className="min-w-0">
@@ -99,16 +182,12 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
       <Card
         size="sm"
         variant={plan.isArchived ? "default" : "interactive"}
-        className="relative h-full p-0"
+        className="relative p-0"
       >
         {/* An archived Plan doesn't open; restore it from its menu first. */}
         {plan.isArchived ? (
           <div className={bodyClassName}>{content}</div>
         ) : (
-          /*
-           * The whole card opens the Plan. The link holds the card's words,
-           * so a Pokémon's name and the time still show under the pointer.
-           */
           <Link
             href={appRoutes.mainlinePlan(plan.id)}
             data-slot="card-open"
@@ -120,18 +199,18 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
         <PlanActionsMenu
           placement="card"
           plan={plan}
-          className="absolute top-3.5 right-3.5 max-md:top-3 max-md:right-3"
+          className="absolute top-3.5 right-3.5 md:top-1/2 md:-translate-y-1/2"
         />
       </Card>
     </li>
   );
 };
 
-/* The Plans' cards, as Plans and its archived list show them. */
+/* The Plans' rows, as Plans and its archived list show them. */
 export const MyPlansGrid = ({ plans }: { plans: MyPlan[] }) => (
-  <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+  <ul className="grid gap-3">
     {plans.map((plan) => (
-      <MyPlanCard key={plan.id} plan={plan} />
+      <MyPlanRow key={plan.id} plan={plan} />
     ))}
   </ul>
 );

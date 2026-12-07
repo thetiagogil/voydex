@@ -10,6 +10,7 @@ import type { MyPlan } from "@/modules/mainline/features/plans/my-plans/data/my-
 import { MyPlansGrid } from "./my-plans-browser";
 
 const plan: MyPlan = {
+  coverGameSlugs: ["sword", "shield"],
   gameSlug: "sword",
   id: "plan-1",
   isArchived: false,

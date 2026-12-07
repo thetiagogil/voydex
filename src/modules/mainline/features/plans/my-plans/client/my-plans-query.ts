@@ -19,7 +19,7 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
     .schema("views")
     .from("mainline_team_plan_summary")
     .select(
-      "game_slug, generation_id, linked_play_count, member_count, status_slug, team_plan_id, team_plan_name, updated_at, version_group_id, version_group_name, version_group_slug",
+      "game_slug, generation_id, is_either_version, linked_play_count, member_count, status_slug, team_plan_id, team_plan_name, updated_at, version_group_id, version_group_name, version_group_slug",
     )
     .eq("user_id", userId)
     .order("updated_at", { ascending: false });
@@ -88,12 +88,14 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
     ]),
   );
 
-  const firstGameSlugByGroup = new Map<number, string>();
+  /* Each game's versions, in order. */
+  const gameSlugsByGroup = new Map<number, string[]>();
 
   for (const game of gamesResult.error ? [] : gamesResult.data) {
-    if (!firstGameSlugByGroup.has(game.version_group_id)) {
-      firstGameSlugByGroup.set(game.version_group_id, game.slug);
-    }
+    gameSlugsByGroup.set(game.version_group_id, [
+      ...(gameSlugsByGroup.get(game.version_group_id) ?? []),
+      game.slug,
+    ]);
   }
 
   return plans.flatMap((plan): MyPlan[] => {
@@ -122,12 +124,22 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
         };
       });
 
+    const groupSlugs =
+      plan.version_group_id === null
+        ? []
+        : (gameSlugsByGroup.get(plan.version_group_id) ?? []);
+
     return [
       {
-        gameSlug:
-          (plan.version_group_id !== null &&
-            firstGameSlugByGroup.get(plan.version_group_id)) ||
-          plan.game_slug,
+        coverGameSlugs:
+          plan.is_either_version === false && plan.game_slug
+            ? [plan.game_slug]
+            : groupSlugs.length
+              ? groupSlugs.slice(0, 2)
+              : plan.game_slug
+                ? [plan.game_slug]
+                : [],
+        gameSlug: groupSlugs[0] || plan.game_slug,
         id: plan.team_plan_id,
         isArchived: plan.status_slug === "archived",
         linkedPlayCount: plan.linked_play_count ?? 0,

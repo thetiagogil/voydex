@@ -11,6 +11,7 @@ import {
 } from "./my-plans-model";
 
 const plan = (overrides: Partial<MyPlan>): MyPlan => ({
+  coverGameSlugs: ["sword", "shield"],
   gameSlug: "sword",
   id: "plan",
   isArchived: false,
