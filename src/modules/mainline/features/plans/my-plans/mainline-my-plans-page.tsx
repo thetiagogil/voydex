@@ -91,25 +91,14 @@ export const MainlineMyPlansPage = ({
   }
 
   const gameCount = new Set(plans.map((plan) => plan.versionGroupSlug)).size;
-  /* On a phone New Plan sits on the red bar and the Planner tab is the way back. */
-  const newPlan = (
+  /* New Plan opens the Team Planner blank; on a phone the head's sits on the red bar. */
+  const newPlan = (className?: string) => (
     <Link
       href={appRoutes.mainlinePlanNew()}
-      className={cn(buttonVariants(), "max-md:hidden")}
+      className={cn(buttonVariants(), className)}
     >
       <AppIcon icon={appIcons.actions.create} inline="start" />
       New Plan
-    </Link>
-  );
-
-  /* Back up a level, as the archived lists go back to theirs. */
-  const backToPlanner = (
-    <Link
-      href={appRoutes.mainlinePlanNew()}
-      className={cn(buttonVariants({ variant: "secondary" }), "max-md:hidden")}
-    >
-      <AppIcon icon={appIcons.actions.back} inline="start" />
-      Team Planner
     </Link>
   );
 
@@ -132,12 +121,7 @@ export const MainlineMyPlansPage = ({
             ? `${formatPlanCount(plans.length)} across ${gameCount} ${gameCount === 1 ? "game" : "games"}`
             : "None yet"
         }
-        action={
-          <>
-            {backToPlanner}
-            {plans.length ? newPlan : null}
-          </>
-        }
+        action={plans.length ? newPlan("max-md:hidden") : undefined}
       />
     </div>
   );
@@ -154,7 +138,7 @@ export const MainlineMyPlansPage = ({
             art={emptyArt}
             title="No Plans yet"
             description="Plan a team for any game, then follow it from a Play to see how close you are."
-            action={newPlan}
+            action={newPlan()}
           />
         </>
       )}

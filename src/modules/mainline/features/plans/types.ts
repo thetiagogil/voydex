@@ -189,8 +189,6 @@ export type PlannerEmbedding = {
 export type PlannerPageData = {
   context: PlannerContext;
   plan: SavedPlan | null;
-  /* How many Plans the trainer has, for My Plans' count. */
-  planCount: number;
   /* Keys this browser's unsaved draft to the signed-in trainer. */
   trainerId: string;
   versionGroups: PlannerVersionGroupOption[];

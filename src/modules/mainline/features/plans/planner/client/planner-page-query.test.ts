@@ -97,7 +97,7 @@ describe("getPlannerPageData", () => {
 
     expect(data?.context.versionGroup.slug).toBe("swsh");
     expect(data?.versionGroups).toBe(games.versionGroups);
-    expect(data).toMatchObject({ plan: null, planCount: 2 });
+    expect(data).toMatchObject({ plan: null });
   });
 
   it("opens an expansion's address on its base game", async () => {

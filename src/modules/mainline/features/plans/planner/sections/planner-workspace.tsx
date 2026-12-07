@@ -445,7 +445,6 @@ export const PlannerWorkspace = ({
         onVersionGroupChange={changeVersionGroup}
         onVersionGameChange={whenUnlocked(setVersionGameSlug)}
         versionGame={versionGame}
-        planCount={data.planCount}
         versionGroup={context.versionGroup}
         versionGroups={data.versionGroups}
       />

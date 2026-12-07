@@ -2,9 +2,7 @@
 
 import { gameDownloadReason } from "@/platform/local-db/game-downloads";
 import { NeedsInternet } from "@/shared/components/needs-internet";
-import { Link } from "@/shared/components/link";
 
-import { appRoutes } from "@/config/routes";
 import {
   PlanActionsMenu,
   type PlanActionsPlan,
@@ -29,7 +27,7 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
 import { selectTriggerVariants } from "@/shared/components/ui/select";
-import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 import { IconTip } from "@/shared/components/icon-tip";
@@ -63,10 +61,9 @@ type PlannerTopSectionProps = {
   onVersionGroupChange: (slug: string) => void;
   /* Picks the version, by its game's slug; null for either. */
   onVersionGameChange: (slug: string | null) => void;
-  planCount: number;
   /* A saved Plan, for its actions menu (Rename, Archive, Delete). */
   savedPlan: PlanActionsPlan | null;
-  /* A page hosts the Planner (the Codex): My Plans would leave it. */
+  /* A page hosts the Planner (the Codex), which has its own heading. */
   embedded: boolean;
   /* The version the Plan is for; null when it is for either. */
   versionGame: PlannerGame | null;
@@ -78,7 +75,7 @@ type PlannerTopSectionProps = {
  * The head of the Planner's band (v3 `.pl-top`): a saved Plan's name on its
  * own line (tap to rename), then one row with the version group it is for (its
  * covers; a menu of every base group; the expansions it includes under its
- * name), and My Plans, the page's main button, Save, and the "⋯" (Share,
+ * name), and the page's main button, Save, and the "⋯" (Share,
  * and for a saved Plan See Plays, Rename, Archive, Delete) at the end. A
  * new Plan has no name yet: Save Plan asks for it.
  */
@@ -99,7 +96,6 @@ export const PlannerTopSection = ({
   onShare,
   onVersionGroupChange,
   onVersionGameChange,
-  planCount,
   savedPlan,
   embedded,
   versionGame,
@@ -238,23 +234,6 @@ export const PlannerTopSection = ({
           />
         ) : null}
         <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
-          {embedded ? null : (
-            <Link
-              href={appRoutes.mainlinePlans}
-              className={cn(
-                buttonVariants({ variant: "secondary" }),
-                /* From 768px the bar's Team Planner menu leads there. */
-                "md:hidden",
-              )}
-            >
-              <AppIcon icon={appIcons.views.mainline.plans} inline="start" />
-              My Plans
-              {/* On a phone the row keeps My Plans, the main button and the "⋯". */}
-              <span className="text-ink-3 tabular-nums max-sm:hidden">
-                {planCount}
-              </span>
-            </Link>
-          )}
           {canEdit ? (
             <NeedsInternet
               needed={saveNeedsDownload}

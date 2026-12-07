@@ -101,23 +101,6 @@ const readSavedPlan = async (
   };
 };
 
-const readPlanCount = async (
-  supabase: ServerSupabaseClient,
-  userId: string,
-) => {
-  const { count, error } = await supabase
-    .schema("planning")
-    .from("mainline_team_plans")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", userId);
-
-  if (error) {
-    throw new Error("Unable to count your Plans.");
-  }
-
-  return count ?? 0;
-};
-
 type PlannerPageInput = {
   planId: string | null;
   versionGroupSlug: string | null;
@@ -144,10 +127,9 @@ export const getPlannerPageData = async ({
 }: PlannerPageInput): Promise<PlannerPageData | null> => {
   const supabase = await getLocalQueryClient();
   const userId = await getSignedInTrainerId(supabase);
-  const [games, plan, planCount] = await Promise.all([
+  const [games, plan] = await Promise.all([
     readPlannerFile<PlannerGamesFile>(plannerFiles.games()),
     planId ? readSavedPlan(supabase, userId, planId) : null,
-    readPlanCount(supabase, userId),
   ]);
 
   if (planId && !plan) {
@@ -164,7 +146,6 @@ export const getPlannerPageData = async ({
   return {
     context,
     plan,
-    planCount,
     trainerId: userId,
     versionGroups: games.versionGroups,
   };
