@@ -626,6 +626,24 @@ test.describe("The Codex and lists on a phone", () => {
     expect(line.Beautifly!.left).toBe(line.Silcoon!.left);
     expect(line.Beautifly!.top).toBeGreaterThan(line.Silcoon!.top);
     expect(line.Dustox!.left).toBe(line.Cascoon!.left);
+
+    /* Two marks on an arrow still leave both cards whole on a 320px phone. */
+    await page.setViewportSize({ width: 320, height: 664 });
+    await page.goto("/app/codex/pokemon/burmy?game=platinum", {
+      waitUntil: "networkidle",
+    });
+
+    const burmy = entryRow(page, "evolution").row;
+    const edges = await burmy.evaluate((row) => {
+      const card = row.closest('[data-slot="card"]')!.getBoundingClientRect();
+      const links = [...row.querySelectorAll("a")].map(
+        (link) => link.getBoundingClientRect().right,
+      );
+
+      return { card: card.right, links: Math.max(...links) };
+    });
+
+    expect(edges.links).toBeLessThanOrEqual(edges.card - 8);
   });
 
   test("where to find opens on the game you read, its versions as one row, with the rest a tap away @phone", async ({

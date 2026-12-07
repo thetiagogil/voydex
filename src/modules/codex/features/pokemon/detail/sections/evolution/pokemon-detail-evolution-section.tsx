@@ -136,10 +136,15 @@ const EvolutionPairs = ({
       {pairs.map(({ child, node }) => {
         const isRepeat = seen.has(node.key);
 
+        /* A stage met before, as a branch or a first stage, is drawn again. */
         seen.add(node.key);
+        seen.add(child.key);
 
         return (
-          <li key={child.key} className="flex items-center gap-2">
+          <li
+            key={`${node.key}>${child.key}`}
+            className="flex items-center gap-2"
+          >
             <PokemonDetailEvolutionNode
               linkScope={linkScope}
               node={node}

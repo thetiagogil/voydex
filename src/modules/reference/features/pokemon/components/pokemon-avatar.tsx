@@ -33,6 +33,7 @@ export const PokemonAvatar = ({
   className,
   decorative = false,
   detail,
+  ground = "tint",
   imageUrl,
   letters,
   name,
@@ -44,6 +45,8 @@ export const PokemonAvatar = ({
   decorative?: boolean;
   /* The quiet line under its name in the tip: "Typhlosion · Lv. 48". */
   detail?: string | null;
+  /* `white` for the picture inside a tip card, where the card carries the tint. */
+  ground?: "tint" | "white";
   imageUrl: string | null;
   /* What its stand-in shows instead of the first letter (a trainer's initials). */
   letters?: string;
@@ -86,7 +89,7 @@ export const PokemonAvatar = ({
 
   /* Nothing to say without a name, as where the words beside it give it. */
   if (decorative || !name) {
-    return picture("tint", className);
+    return picture(ground, className);
   }
 
   return (

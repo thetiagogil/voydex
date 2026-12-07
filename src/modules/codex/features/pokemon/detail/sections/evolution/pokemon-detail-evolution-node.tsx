@@ -92,7 +92,7 @@ export const PokemonDetailEvolutionNode = ({
       aria-current={isActive && !repeated ? "page" : undefined}
       aria-hidden={repeated || undefined}
       tabIndex={repeated ? -1 : undefined}
-      className="focus-ring block w-24 shrink-0 rounded-lg sm:w-28"
+      className="focus-ring block w-24 shrink-0 rounded-lg max-[359px]:w-22 sm:w-28"
     >
       <PokemonCard
         picked={isActive}

@@ -4,6 +4,7 @@ import {
   PokemonAvatar,
   PokemonTipCard,
 } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
+import { formatPokedexNumber } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 import { PokemonShownName } from "@/modules/reference/features/pokemon/components/pokemon-shown-name";
 import {
   Tooltip,
@@ -74,11 +75,12 @@ export const PokemonTile = ({
     </TooltipTrigger>
     <TooltipContent variant="card">
       <PokemonTipCard
-        detail={number ? `#${String(number).padStart(3, "0")}` : null}
+        detail={number ? formatPokedexNumber(number) : null}
         leading={
           <PokemonAvatar
             className="size-12 shrink-0"
             decorative
+            ground="white"
             imageUrl={imageUrl}
             name={name}
             typeSlug={null}
