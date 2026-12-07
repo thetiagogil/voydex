@@ -11,6 +11,11 @@ import { Button } from "@/shared/components/ui/button";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
 import { Input } from "@/shared/components/ui/input";
 import { FieldError, FieldLabel } from "@/shared/components/ui/field";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
+
+/* Whether this browser has its own share sheet, as phones do. */
+const canShareNatively = () =>
+  typeof navigator !== "undefined" && typeof navigator.share === "function";
 
 type PlannerShareDialogProps = {
   link: string;
@@ -50,6 +55,28 @@ export const PlannerShareDialog = ({
     }
   };
 
+  /*
+   * On a phone the link goes to the phone's own share sheet; copying is the
+   * fallback where the browser has none or it fails.
+   */
+  const isPhone = useIsMobile();
+  const sharesNatively = isPhone && canShareNatively();
+  const share = async () => {
+    try {
+      await navigator.share({ title: "Voydex Plan", url: link });
+    } catch (shareError) {
+      /* Closing the share sheet is not a failure. */
+      if (
+        shareError instanceof DOMException &&
+        shareError.name === "AbortError"
+      ) {
+        return;
+      }
+
+      await copy();
+    }
+  };
+
   const importPlan = () => {
     const share = decodePlanShare(pasted);
 
@@ -86,10 +113,10 @@ export const PlannerShareDialog = ({
               type="button"
               size="lg"
               variant="secondary"
-              onClick={copy}
+              onClick={sharesNatively ? share : copy}
               className={actionWidth}
             >
-              Copy link
+              {sharesNatively ? "Share link" : "Copy link"}
             </Button>
           </div>
         </div>

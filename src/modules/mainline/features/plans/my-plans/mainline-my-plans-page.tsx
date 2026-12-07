@@ -14,7 +14,12 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { EmptyState } from "@/shared/components/empty-state";
 import { PageBand } from "@/shared/components/page-band";
 import { PageHeader } from "@/shared/components/page-header";
+import {
+  PhoneBarTools,
+  phoneBarButtonClassName,
+} from "@/shared/components/phone-title-bar";
 import { buttonVariants } from "@/shared/components/ui/button";
+import { cn } from "@/shared/utils/cn";
 
 type MainlineMyPlansPageProps = {
   plans: MyPlan[];
@@ -86,8 +91,12 @@ export const MainlineMyPlansPage = ({
   }
 
   const gameCount = new Set(plans.map((plan) => plan.versionGroupSlug)).size;
+  /* On a phone New Plan sits on the red bar and the Planner tab is the way back. */
   const newPlan = (
-    <Link href={appRoutes.mainlinePlanNew()} className={buttonVariants()}>
+    <Link
+      href={appRoutes.mainlinePlanNew()}
+      className={cn(buttonVariants(), "max-md:hidden")}
+    >
       <AppIcon icon={appIcons.actions.create} inline="start" />
       New Plan
     </Link>
@@ -97,7 +106,7 @@ export const MainlineMyPlansPage = ({
   const backToPlanner = (
     <Link
       href={appRoutes.mainlinePlanNew()}
-      className={buttonVariants({ variant: "secondary" })}
+      className={cn(buttonVariants({ variant: "secondary" }), "max-md:hidden")}
     >
       <AppIcon icon={appIcons.actions.back} inline="start" />
       Team Planner
@@ -106,6 +115,15 @@ export const MainlineMyPlansPage = ({
 
   const head = (
     <div className="flex flex-col gap-1">
+      <PhoneBarTools>
+        <Link
+          href={appRoutes.mainlinePlanNew()}
+          aria-label="New Plan"
+          className={phoneBarButtonClassName}
+        >
+          <AppIcon icon={appIcons.actions.create} size="lg" />
+        </Link>
+      </PhoneBarTools>
       <PageHeader
         title="My Plans"
         quietOnPhones

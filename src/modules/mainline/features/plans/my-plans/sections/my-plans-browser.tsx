@@ -48,7 +48,7 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
   const content = (
     <>
       {/* Room at the end for the menu, which sits over it. */}
-      <div className="flex min-h-9 items-center gap-2 pr-10">
+      <div className="flex min-h-9 items-center gap-2 pr-10 max-md:hidden">
         <Badge>{plan.versionGroupName}</Badge>
         {plan.updatedAt ? (
           <span className="text-ink-3 copy-meta ml-auto whitespace-nowrap">
@@ -56,21 +56,27 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
           </span>
         ) : null}
       </div>
-      <h2
-        className={cn(
-          "text-20 descender-room line-clamp-2 leading-tight",
-          plan.isArchived && "text-ink-3",
-        )}
-      >
-        {plan.name}
-      </h2>
+      {/* On a phone a short row: the name and its game beside the menu, then the six. */}
+      <div className="min-w-0 max-md:min-h-9 max-md:pr-10">
+        <h2
+          className={cn(
+            "text-20 descender-room line-clamp-2 leading-tight max-md:line-clamp-1",
+            plan.isArchived && "text-ink-3",
+          )}
+        >
+          {plan.name}
+        </h2>
+        <p className="text-ink-2 copy-meta truncate md:hidden">
+          {plan.versionGroupName}
+        </p>
+      </div>
       <TeamStrip
         members={plan.members}
         className={cn(plan.isArchived && "opacity-55")}
       />
       <span
         className={cn(
-          "mt-auto",
+          "mt-auto max-md:hidden",
           plan.linkedPlayCount
             ? "text-ink copy-label inline-flex items-center gap-1.5"
             : "text-ink-3 copy-meta",
@@ -84,7 +90,8 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
     </>
   );
   /* The card's own padding, worn by what fills it. */
-  const bodyClassName = "flex h-full flex-col gap-3 p-(--card-spacing)";
+  const bodyClassName =
+    "flex h-full flex-col gap-3 p-(--card-spacing) max-md:gap-2";
 
   return (
     <li className="min-w-0">
@@ -113,7 +120,7 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
         <PlanActionsMenu
           placement="card"
           plan={plan}
-          className="absolute top-3.5 right-3.5"
+          className="absolute top-3.5 right-3.5 max-md:top-3 max-md:right-3"
         />
       </Card>
     </li>

@@ -53,10 +53,17 @@ export const mainlineLinks: readonly MainlineNavigationLink[] = (
  * Phones (below 768px): Plays and the Planner, then the Codex and You.
  * Home opens under Plays; Statistics and Collection are reached from You.
  */
-export const tabBarLinks: readonly MainlineNavigationLink[] =
-  mainlineLinks.filter(
+export const tabBarLinks: readonly MainlineNavigationLink[] = mainlineLinks
+  .filter(
     (link) =>
       link.href !== appRoutes.mainline && !youSectionHrefs.has(link.href),
+  )
+  /*
+   * The Planner tab opens My Plans, which opens the blank Planner while
+   * there is no Plan yet.
+   */
+  .map((link) =>
+    link.slug === "planner" ? { ...link, href: appRoutes.mainlinePlans } : link,
   );
 
 /* Whether a bottom bar tab is the one you are in: Plays holds Home too. */

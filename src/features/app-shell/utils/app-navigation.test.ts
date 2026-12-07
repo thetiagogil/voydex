@@ -71,6 +71,7 @@ describe("app navigation", () => {
     const planner = tabBarLinks.find((link) => link.slug === "planner")!;
 
     expect(planner.shortLabel).toBe("Planner");
+    expect(planner.href).toBe("/app/plans");
     expect(isCurrentBarItem("/app/planner", planner)).toBe(true);
     expect(isCurrentBarItem("/app/plans", planner)).toBe(true);
     expect(isCurrentBarItem("/app/plays", planner)).toBe(false);
