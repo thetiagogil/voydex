@@ -483,6 +483,27 @@ test.describe("The Codex and lists on a phone", () => {
       .getByRole("combobox", { name: /^Choose another generation/ });
 
     await expect(generation).toContainText("Generation VIII");
+    /* Each slash sits as far from what ends before it as the first one does. */
+    const gaps = await page
+      .getByRole("navigation", { name: "Breadcrumb" })
+      .locator("li")
+      .evaluateAll((items) =>
+        items.slice(1).map((item) => {
+          const slash = item.querySelector("[aria-hidden]")!;
+          const before = item.previousElementSibling!.querySelectorAll(
+            "a, button:not([hidden]) svg",
+          );
+          const end = [...before]
+            .map((element) => element.getBoundingClientRect())
+            .filter((box) => box.width > 0)
+            .at(-1)!;
+
+          return Math.round(slash.getBoundingClientRect().left - end.right);
+        }),
+      );
+
+    expect(gaps).toHaveLength(2);
+    expect(Math.abs(gaps[1]! - gaps[0]!)).toBeLessThanOrEqual(2);
     /* No row of nine pills to scroll through. */
     await expect(
       page.getByRole("navigation", { name: "Generation" }),

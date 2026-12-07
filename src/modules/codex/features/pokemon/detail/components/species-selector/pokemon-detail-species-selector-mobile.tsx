@@ -64,7 +64,11 @@ export const PokemonDetailSpeciesSelectorMobile = ({
         <Button
           variant="ghost"
           disabled={!activeVersionGroupSlug}
-          className={cn(codexHeadPickerTriggerClassName, "md:hidden")}
+          className={cn(
+            codexHeadPickerTriggerClassName,
+            /* The button's own room for its chevron would push the next slash away. */
+            "has-data-[icon=inline-end]:pr-1 md:hidden",
+          )}
         >
           <span className="sr-only">Choose another Pokémon. Now showing </span>
           {activePokemon.name}
