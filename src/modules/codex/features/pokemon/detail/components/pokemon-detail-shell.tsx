@@ -155,7 +155,7 @@ export const PokemonDetailShell = ({
 }: PokemonDetailShellProps) => {
   const { form, generation } = scope;
   const isPhone = useIsMobile();
-  /* A phone lists the sections as rows that open, each in one card. */
+  /* A phone lists the sections as cards that open, one for each. */
   const layout = isPhone ? "row" : "card";
   const activeVersionGroup = scope.versionGroup.versionGroup;
   const pokemonName = form?.form.name ?? data.species.name;
@@ -223,7 +223,7 @@ export const PokemonDetailShell = ({
   /*
    * A phone leaves out a row that would only say the game doesn't have it:
    * training a form has no facts for yet, breeding in a game without eggs
-   * or gender. Its group says so in a line.
+   * or gender. One line after the cards says so.
    */
   const trainingLater = trainingFacts ? null : trainingNote;
   const breedingLater = breedingHasGender ? null : breedingNote;
@@ -342,7 +342,7 @@ export const PokemonDetailShell = ({
     />
   );
 
-  /* A phone's line under a group for the sections this game doesn't have. */
+  /* A phone's line after its cards for the sections this game doesn't have. */
   const laterNote = (notes: PokemonDetailMechanicNote[]) =>
     notes.length ? (
       <PokemonDetailLaterSectionsNote
@@ -416,7 +416,7 @@ export const PokemonDetailShell = ({
       {isPhone ? (
         /*
          * A phone is for looking something up mid game, and an entry holds
-         * more than a screen can: its sections are rows of one card, each
+         * more than a screen can: its sections are a list of cards, each
          * saying its answer in a line and opening in place. What you need
          * mid game leads (where to find it, how it evolves, what hits it,
          * its abilities and its moves), then the facts you rarely need.
@@ -427,43 +427,26 @@ export const PokemonDetailShell = ({
           <DetailSectionRows
             defaultOpen={["where-to-find"]}
             storageKey={OPEN_ROWS_STORAGE_KEY}
-            groups={[
-              { rows: [whereToFind, evolution], title: "Finding it" },
-              {
-                note: laterNote(abilitiesNote ? [abilitiesNote] : []),
-                rows: [
-                  typeMatchups,
-                  abilitiesNote ? null : abilities,
-                  learnset,
-                  statsCard,
-                ],
-                title: "Battling",
-              },
-              {
-                note: laterNote(
-                  [trainingLater, breedingLater].filter(
-                    (note): note is PokemonDetailMechanicNote => note !== null,
-                  ),
-                ),
-                rows: [
-                  trainingLater ? null : training,
-                  breedingLater ? null : breeding,
-                ],
-                title: "Raising",
-              },
-              {
-                rows: [
-                  pokedexNumbersCard,
-                  <PokemonDetailPokedexEntryCard
-                    key="pokedex-entry"
-                    entries={pokedexEntries}
-                    sentence={heroSentence}
-                  />,
-                ],
-                title: "Pokédex",
-              },
-            ]}
-          />
+            note={laterNote(
+              [abilitiesNote, trainingLater, breedingLater].filter(
+                (note): note is PokemonDetailMechanicNote => note !== null,
+              ),
+            )}
+          >
+            {whereToFind}
+            {evolution}
+            {typeMatchups}
+            {abilitiesNote ? null : abilities}
+            {learnset}
+            {statsCard}
+            {trainingLater ? null : training}
+            {breedingLater ? null : breeding}
+            {pokedexNumbersCard}
+            <PokemonDetailPokedexEntryCard
+              entries={pokedexEntries}
+              sentence={heroSentence}
+            />
+          </DetailSectionRows>
           {inYourPlays ? <div id="in-your-plays">{inYourPlays}</div> : null}
         </div>
       ) : (

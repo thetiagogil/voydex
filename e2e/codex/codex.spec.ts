@@ -220,4 +220,43 @@ test.describe("Codex", () => {
     ).toBeVisible();
     await expectAccessible(page);
   });
+
+  test("a game's exclusive shows its Pokémon's card on hover", async ({
+    page,
+  }) => {
+    await page.goto("/app/codex/games/swsh", { waitUntil: "networkidle" });
+
+    const exclusives = page.getByRole("region", { name: "Version exclusives" });
+
+    await exclusives
+      .getByRole("link", { name: "Galarian Darumaka" })
+      .first()
+      .hover();
+    /* The tip every Pokémon has: picture, name, number and type. */
+    const tip = page.locator('[data-slot="tooltip-content"]');
+
+    await expect(tip).toContainText("Galarian Darumaka");
+    await expect(tip).toContainText("#554");
+    await expect(tip.locator("[data-type-chip]")).toHaveText(/^ice$/i);
+  });
+
+  test("an evolution shows a mark on its arrow and its words on hover", async ({
+    page,
+  }) => {
+    await page.goto("/app/codex/pokemon/pikachu?game=sv", {
+      waitUntil: "networkidle",
+    });
+
+    const stone = page
+      .locator("#evolution")
+      .getByRole("button", { name: "Into Raichu: Use Thunder Stone" });
+
+    await expect(stone.locator('span[aria-hidden="true"]')).not.toContainText(
+      "Thunder Stone",
+    );
+    await stone.hover();
+    await expect(page.locator('[data-slot="popover-content"]')).toContainText(
+      /Use Thunder Stone[^]*Pikachu → Raichu/,
+    );
+  });
 });

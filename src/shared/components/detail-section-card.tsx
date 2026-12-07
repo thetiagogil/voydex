@@ -77,34 +77,39 @@ export const DetailSectionCard = ({
 
   if (layout === "row") {
     return (
-      <AccordionItem id={id} value={id} style={style}>
-        {/* The ring sits inside the row: the card clips what is outside. */}
-        {/* Left out, the rows' own list sets it (`DetailSectionRows`). */}
-        <AccordionTrigger
-          headingLevel={headingLevel}
-          className="focus-ring-inset min-h-14 min-w-0 rounded-none px-4"
-        >
-          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span>{title}</span>
-            {summary ? (
-              <span className="copy-note text-ink-2 truncate group-aria-expanded/accordion-trigger:hidden">
-                {summary}
-              </span>
-            ) : null}
-          </span>
-        </AccordionTrigger>
-        <AccordionContent plain className={cn("px-4", contentClassName)}>
-          {description || action ? (
-            <div className="mb-3 flex min-w-0 flex-col gap-2">
-              {description ? (
-                <div className="copy-note text-ink-2">{description}</div>
+      /* Each section its own card: a list of separate things, not one block. */
+      <Card className="gap-0 p-0">
+        <AccordionItem id={id} value={id} style={style}>
+          {/*
+           * The ring sits inside the card, which clips what is outside, and
+           * follows its corners. The heading level, left out, is the list's.
+           */}
+          <AccordionTrigger
+            headingLevel={headingLevel}
+            className="focus-ring-inset min-h-14 min-w-0 rounded-2xl px-4 aria-expanded:rounded-b-none"
+          >
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span>{title}</span>
+              {summary ? (
+                <span className="copy-note text-ink-2 truncate group-aria-expanded/accordion-trigger:hidden">
+                  {summary}
+                </span>
               ) : null}
-              {action}
-            </div>
-          ) : null}
-          {children}
-        </AccordionContent>
-      </AccordionItem>
+            </span>
+          </AccordionTrigger>
+          <AccordionContent plain className={cn("px-4", contentClassName)}>
+            {description || action ? (
+              <div className="mb-3 flex min-w-0 flex-col gap-2">
+                {description ? (
+                  <div className="copy-note text-ink-2">{description}</div>
+                ) : null}
+                {action}
+              </div>
+            ) : null}
+            {children}
+          </AccordionContent>
+        </AccordionItem>
+      </Card>
     );
   }
 

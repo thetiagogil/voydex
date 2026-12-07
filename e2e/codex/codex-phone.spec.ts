@@ -285,16 +285,21 @@ test.describe("The Codex and lists on a phone", () => {
     const tops = await Promise.all(order.map((id) => topOf(page, id)));
 
     expect(tops).toEqual([...tops].sort((first, second) => first - second));
-    /* In four groups, each its own card under its title on the wall. */
+    /* Each row is a card of its own, with no group titles over them. */
+    for (const id of order) {
+      expect(
+        await page
+          .locator(`#${id}`)
+          .evaluate((row) => row.parentElement?.dataset.slot),
+        id,
+      ).toBe("card");
+    }
     await expect(
       page.getByRole("heading", {
         level: 2,
-        name: /^(Finding it|Battling|Raising|Pokédex)$/,
+        name: /^(Finding it|Battling|Raising)$/,
       }),
-    ).toHaveText(["Finding it", "Battling", "Raising", "Pokédex"]);
-    await expect(
-      page.getByRole("region", { name: "Battling" }).locator("h3"),
-    ).toHaveText([/^Type matchups/, /^Abilities/, /^Learnset/, /^Base stats/]);
+    ).toHaveCount(0);
 
     /* Only Where to find is open, and every closed row says its answer. */
     for (const id of order) {
@@ -539,7 +544,7 @@ test.describe("The Codex and lists on a phone", () => {
     await expect(first).toHaveAttribute("aria-disabled", "true");
   });
 
-  test("the evolution line reads down the page, branches side by side, each opening its entry @phone", async ({
+  test("the evolution chart draws no arrow between branches, and its marks say their words on a tap @phone", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 664 });
@@ -552,14 +557,13 @@ test.describe("The Codex and lists on a phone", () => {
     await expect(evolution.trigger).toContainText("Eevee and 8 evolutions");
     await evolution.trigger.click();
 
+    /* Eight lines, Eevee repeated as a picture: its link is met once. */
     const stages = evolution.row.getByRole("link");
 
     await expect(stages).toHaveCount(9);
     await expect(stages.first()).toHaveAttribute("aria-current", "page");
     await expect(stages.nth(1)).toContainText("Vaporeon");
-    await expect(evolution.row).toContainText("Use Water Stone");
 
-    /* Eevee over its branches, three side by side in each row under it. */
     const boxes = await stages.evaluateAll((links) =>
       links.map((link) => {
         const box = link.getBoundingClientRect();
@@ -568,10 +572,25 @@ test.describe("The Codex and lists on a phone", () => {
       }),
     );
 
-    expect(boxes[1]!.top).toBeGreaterThan(boxes[0]!.top);
-    expect(boxes[1]!.top).toBe(boxes[3]!.top);
-    expect(boxes[1]!.left).toBeLessThan(boxes[2]!.left);
-    expect(boxes[4]!.top).toBeGreaterThan(boxes[1]!.top);
+    /* Eevee beside Vaporeon, Jolteon on the next line beside Eevee again. */
+    expect(boxes[0]!.top).toBe(boxes[1]!.top);
+    expect(boxes[0]!.left).toBeLessThan(boxes[1]!.left);
+    expect(boxes[2]!.top).toBeGreaterThan(boxes[1]!.top);
+    expect(boxes[2]!.left).toBe(boxes[1]!.left);
+
+    /* The arrow shows a mark, its words open on a tap. */
+    const water = evolution.row.getByRole("button", {
+      name: "Into Vaporeon: Use Water Stone",
+    });
+
+    await expect(water.locator('span[aria-hidden="true"]')).not.toContainText(
+      "Water Stone",
+    );
+    await water.click();
+    await expect(page.locator('[data-slot="popover-content"]')).toContainText(
+      "Use Water Stone",
+    );
+    await page.keyboard.press("Escape");
 
     await stages.nth(1).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -581,6 +600,32 @@ test.describe("The Codex and lists on a phone", () => {
     await expect(
       entryRow(page, "evolution").row.locator('[aria-current="page"]'),
     ).toContainText("Vaporeon");
+
+    /* Three stages read down, two branches side by side, each going on alone. */
+    await page.goto("/app/codex/pokemon/wurmple?game=oras", {
+      waitUntil: "networkidle",
+    });
+
+    const line = await entryRow(page, "evolution")
+      .row.getByRole("link")
+      .evaluateAll((links) =>
+        Object.fromEntries(
+          links.map((link) => {
+            const box = link.getBoundingClientRect();
+
+            return [
+              link.textContent?.replace(/^#\d+/, "").trim(),
+              { left: Math.round(box.left), top: Math.round(box.top) },
+            ];
+          }),
+        ),
+      );
+
+    expect(line.Silcoon!.top).toBeGreaterThan(line.Wurmple!.top);
+    expect(line.Silcoon!.top).toBe(line.Cascoon!.top);
+    expect(line.Beautifly!.left).toBe(line.Silcoon!.left);
+    expect(line.Beautifly!.top).toBeGreaterThan(line.Silcoon!.top);
+    expect(line.Dustox!.left).toBe(line.Cascoon!.left);
   });
 
   test("where to find opens on the game you read, its versions as one row, with the rest a tap away @phone", async ({
@@ -619,7 +664,7 @@ test.describe("The Codex and lists on a phone", () => {
     await expect(swordAndShield.getByRole("listitem").first()).toContainText(
       " — ",
     );
-    /* A thin line sets each game apart from the next. */
+    /* An expansion is part of its games: no line inside the block. */
     expect(
       await whereToFind
         .locator("dl")
@@ -627,7 +672,7 @@ test.describe("The Codex and lists on a phone", () => {
         .locator(":scope > div")
         .first()
         .evaluate((row) => getComputedStyle(row).borderBottomWidth),
-    ).toBe("1px");
+    ).toBe("0px");
 
     await swordAndShield
       .getByRole("button", {
@@ -653,6 +698,13 @@ test.describe("The Codex and lists on a phone", () => {
     await expect(
       whereToFind.locator("#where-to-find-other-games dt").first(),
     ).toBeVisible();
+    /* A thin line sets each block of games apart from the next. */
+    expect(
+      await whereToFind
+        .locator("#where-to-find-other-games dl")
+        .first()
+        .evaluate((block) => getComputedStyle(block).borderBottomWidth),
+    ).toBe("1px");
     await expectAccessible(page);
   });
 

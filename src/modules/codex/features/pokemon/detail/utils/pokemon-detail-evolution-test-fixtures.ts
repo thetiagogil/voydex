@@ -45,11 +45,18 @@ export const species = (
 /*
  * One evolution rule, between default forms unless the forms are given:
  * from Generation 1, in every game, unless the overrides say otherwise.
+ * `named` gives what it names besides the row: its method, item or move.
  */
 export const edge = (
   from: PokemonEvolutionSpeciesSummary,
   to: PokemonEvolutionSpeciesSummary,
   overrides: Partial<PokemonEvolutionEdge> = {},
+  named: Partial<
+    Pick<
+      PokemonEvolutionEdgeSummary,
+      "heldItem" | "item" | "knownMove" | "knownType" | "method"
+    >
+  > = {},
 ): PokemonEvolutionEdgeSummary => ({
   edge: {
     from_form_id: from.defaultForm!.id,
@@ -63,10 +70,15 @@ export const edge = (
   } as PokemonEvolutionEdge,
   fromForm: null,
   fromSpecies: from.species,
+  heldItem: null,
   introducedGeneration: null,
+  item: null,
+  knownMove: null,
+  knownType: null,
   method: null,
   toForm: null,
   toSpecies: to.species,
+  ...named,
 });
 
 export const family = (

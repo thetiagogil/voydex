@@ -60,6 +60,26 @@ const branching = (count: number) => {
   );
 };
 
+const wurmple = species(265, "Wurmple");
+const silcoon = species(266, "Silcoon");
+const beautifly = species(267, "Beautifly");
+const cascoon = species(268, "Cascoon");
+const dustox = species(269, "Dustox");
+/* Two branches of three stages each. */
+const forked = family(
+  [wurmple, silcoon, beautifly, cascoon, dustox],
+  [
+    edge(wurmple, silcoon, { minimum_level: 7 }),
+    edge(silcoon, beautifly, { minimum_level: 10 }),
+    edge(wurmple, cascoon, { minimum_level: 7 }),
+    edge(cascoon, dustox, { minimum_level: 10 }),
+  ],
+  everywhere([wurmple, silcoon, beautifly, cascoon, dustox]),
+);
+
+/* A stage drawn again, for a picture only. */
+const repeatedCard = /aria-hidden="true" tabindex="-1"/g;
+
 /* The section as a phone's row, open. */
 const row = (props: Parameters<typeof PokemonDetailEvolutionSection>[0]) =>
   renderToStaticMarkup(
@@ -69,17 +89,27 @@ const row = (props: Parameters<typeof PokemonDetailEvolutionSection>[0]) =>
   ).replace(/<!-- -->/g, "");
 
 describe("PokemonDetailEvolutionSection as a phone's row", () => {
-  it("draws a line down the page, each stage under what it takes, the one you read picked", () => {
+  it("draws three stages down the page, each arrow marked with the level, the one you read picked", () => {
     const markup = row({ ...scope, activeSpeciesId: 2, family: line });
     /* The chart, after the line the closed row says. */
     const chart = markup.slice(markup.indexOf("href="));
-    const order = ["Bulbasaur", "Level 16", "Ivysaur", "Level 32", "Venusaur"];
+    const order = [
+      ">Bulbasaur<",
+      "Into Ivysaur: Level 16",
+      "Lv. 16",
+      ">Ivysaur<",
+      "Into Venusaur: Level 32",
+      "Lv. 32",
+      ">Venusaur<",
+    ];
     const places = order.map((text) => chart.indexOf(text));
 
+    expect(places).not.toContain(-1);
     expect(places).toEqual(places.toSorted((a, b) => a - b));
     expect(markup.match(/aria-current="page"/g)).toHaveLength(1);
     expect(markup).toMatch(/aria-current="page"[^>]*>(?:(?!<\/a>).)*Ivysaur/);
-    expect(markup.match(/Evolves: /g)).toHaveLength(2);
+    /* The words are the tip's and the button's name, never on the chart. */
+    expect(markup).not.toContain(">Level 16<");
     /* The arrows point down the page. */
     expect(markup.match(/rotate-90/g)).toHaveLength(2);
   });
@@ -90,24 +120,39 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
     );
   });
 
-  it("puts the branches side by side, three to a row, and counts them while closed", () => {
+  it("puts branches of three stages side by side, each going down on its own", () => {
+    const markup = row({ ...scope, activeSpeciesId: 265, family: forked });
+
+    expect(markup).toContain("grid-cols-2");
+    expect(markup.match(/rotate-90/g)).toHaveLength(4);
+    expect(markup).not.toMatch(repeatedCard);
+  });
+
+  it("reads two stages across, the branches stacked beside the stage", () => {
+    const markup = row({
+      ...scope,
+      activeSpeciesId: 133,
+      family: branching(3),
+    });
+
+    expect(markup).not.toContain("rotate-90");
+    expect(markup).not.toContain("grid-cols-");
+    expect(markup).not.toMatch(repeatedCard);
+  });
+
+  it("draws each evolution on its own line past three branches, never an arrow between two", () => {
     const markup = row({
       ...scope,
       activeSpeciesId: 133,
       family: branching(8),
     });
 
-    expect(markup).toContain("grid-cols-3");
-    /* Each branch lines its condition and its card up with the others'. */
-    expect(markup.match(/grid-rows-subgrid/g)).toHaveLength(8);
+    /* Eevee once as a link, seven times as a picture beside its next one. */
+    expect(markup.match(repeatedCard)).toHaveLength(7);
+    expect(markup.match(/<span class="sr-only">Into /g)).toHaveLength(8);
+    expect(markup).not.toContain("rotate-90");
     expect(markup).toContain("Eevee and 8 evolutions");
-    expect(markup).toContain("Use stone 8");
-  });
-
-  it("puts two branches side by side", () => {
-    expect(
-      row({ ...scope, activeSpeciesId: 133, family: branching(2) }),
-    ).toContain("grid-cols-2");
+    expect(markup).toContain("Into Sylveon: Use stone 8");
   });
 
   it("draws nothing for a Pokémon that doesn't evolve", () => {
@@ -122,29 +167,28 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
 });
 
 describe("PokemonDetailEvolutionSection from 768px", () => {
-  const card = (count: number) =>
+  const card = (props: { activeSpeciesId: number; family: typeof line }) =>
     renderToStaticMarkup(
-      <PokemonDetailEvolutionSection
-        {...scope}
-        activeSpeciesId={133}
-        family={branching(count)}
-      />,
+      <PokemonDetailEvolutionSection {...scope} {...props} />,
     );
 
-  it("reads across, many branches stacked in two columns beside the stage", () => {
-    expect(card(8)).toContain("grid-cols-2");
-    expect(card(4)).toContain("grid-cols-2");
-    /* The arrows point across. */
-    expect(card(3)).not.toContain("rotate-90");
+  it("reads three stages across, branches stacked in one column", () => {
+    const markup = card({ activeSpeciesId: 265, family: forked });
+
+    expect(markup).not.toContain("rotate-90");
+    expect(markup).not.toContain("grid-cols-");
+    expect(markup).not.toMatch(repeatedCard);
   });
 
-  it("stacks a few branches in one column", () => {
-    expect(card(3)).toContain("grid-cols-1");
-    expect(card(3)).not.toContain("grid-cols-2");
+  it("draws each evolution on its own line past three branches", () => {
+    const markup = card({ activeSpeciesId: 133, family: branching(4) });
+
+    expect(markup.match(repeatedCard)).toHaveLength(3);
+    expect(markup).not.toContain("rotate-90");
   });
 
   it("stays a card with cards for stages", () => {
-    const markup = card(3);
+    const markup = card({ activeSpeciesId: 133, family: branching(3) });
 
     expect(markup).toMatch(/^<section id="evolution"/);
     expect(markup).not.toContain("tile-link");

@@ -117,18 +117,22 @@ Codex never writes Plan, Team, Play, or Collection truth directly. Cancellation
 and failure return to the same Detail context without partial user data.
 
 On a phone (below 768px, #380) the entry is for looking something up mid
-game: rows that open, in four cards under their titles (Finding it: Where
-to find, Evolution. Battling: Type matchups, Abilities, Learnset, Base
-stats. Raising: Training, Breeding. Pokédex: Pokédex numbers, Pokédex
-entry). A section the game doesn't have yet leaves the rows and its group
-says so in one line ("Abilities arrive in Generation III."). A closed row
+game: rows that open, each a card of its own (Where to find, Evolution,
+Type matchups, Abilities, Learnset, Base stats, Training, Breeding,
+Pokédex numbers, Pokédex entry). A section the game doesn't have yet
+leaves the rows and one line after them says so ("Abilities arrive in
+Generation III."). A closed row
 shows its answer, Where to find is open the first time and the rows you
 open stay open on the next Pokémon. The generation is the path's last
 step (Pokémon / Pikachu / Generation VIII), a menu with each generation's
 games. Where to find leads with the game the entry is read in (its
 versions as one row when they read the same, each row's first two places
-with Show all), a thin line between games, and folds the generation's
-other games. Evolution reads down the page, branches side by side. The Learnset opens on Level up, its game a menu, with the other
+with Show all), an expansion in the same block as its games and a thin
+line between blocks, and folds the generation's other games. Evolution
+reads across for two stages and down for three, past three branches each
+evolution on its own line, and never puts an arrow between two branches.
+Its arrows show a mark (an item, a level, a trade) and say the words in a
+tip. The Learnset opens on Level up, its game a menu, with the other
 ways and All beside it. Nothing on the entry scrolls sideways. Pokémon
 Browse keeps its search and one Filters button under the red bar, as every
 list does on a phone.

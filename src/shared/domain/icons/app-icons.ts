@@ -86,6 +86,7 @@ import {
   Sparkles,
   Star,
   Sun,
+  Sunset,
   Tag,
   Trash2,
   UserRound,
@@ -216,6 +217,10 @@ export const appIcons = {
     teamAdded: UserRoundPlus,
     /* A moment that kept the team as it was (a milestone's snapshot). */
     teamSnapshot: Camera,
+    /* The time of day an evolution needs. */
+    timeDay: Sun,
+    timeDusk: Sunset,
+    timeNight: Moon,
     /* An in-game trade: your Pokémon for theirs. */
     trade: ArrowLeftRight,
     trainer: UserRound,

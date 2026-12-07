@@ -257,26 +257,78 @@ export const loadPokemonDetailRelatedRows = async ({
   };
 };
 
-export const loadPokemonDetailEvolutionMethods = async (
+/* An item an evolution uses or holds, by its sprite's slug. */
+export type PokemonDetailEvolutionItemRow = {
+  id: number;
+  name: string;
+  slug: string;
+};
+
+/* A move an evolution needs known, with its type over the generations. */
+export type PokemonDetailEvolutionMoveRows = {
+  moveAttributes: {
+    generation_start_id: number;
+    move_id: number;
+    type_id: number | null;
+  }[];
+  moves: { id: number; name: string }[];
+};
+
+/*
+ * What the family's evolutions name besides the stages: their methods, the
+ * items they use or hold (for the item's picture) and the moves they need
+ * known (for the move's type).
+ */
+export const loadPokemonDetailEvolutionDetails = async (
   supabase: ServerSupabaseClient,
   evolutionEdges: PokemonEvolutionEdge[],
 ) => {
-  const evolutionMethodIds = [
-    ...new Set(
-      evolutionEdges.map((edge) => edge.evolution_method_id).filter(isNumber),
-    ),
-  ];
-  const evolutionMethodsResult = evolutionMethodIds.length
-    ? await supabase
-        .schema("reference")
-        .from("evolution_methods")
-        .select("*")
-        .in("id", evolutionMethodIds)
-    : { data: [] as EvolutionMethod[], error: null };
+  const unique = (ids: (number | null)[]) => [...new Set(ids.filter(isNumber))];
+  const methodIds = unique(
+    evolutionEdges.map((edge) => edge.evolution_method_id),
+  );
+  const itemIds = unique(
+    evolutionEdges.flatMap((edge) => [edge.item_id, edge.held_item_id]),
+  );
+  const moveIds = unique(evolutionEdges.map((edge) => edge.known_move_id));
+  const reference = supabase.schema("reference");
+  const [methodsResult, itemsResult, movesResult, moveAttributesResult] =
+    await Promise.all([
+      methodIds.length
+        ? reference.from("evolution_methods").select("*").in("id", methodIds)
+        : { data: [] as EvolutionMethod[], error: null },
+      itemIds.length
+        ? reference.from("items").select("id, name, slug").in("id", itemIds)
+        : { data: [] as PokemonDetailEvolutionItemRow[], error: null },
+      moveIds.length
+        ? reference.from("moves").select("id, name").in("id", moveIds)
+        : { data: [] as PokemonDetailEvolutionMoveRows["moves"], error: null },
+      moveIds.length
+        ? reference
+            .from("move_attributes")
+            .select("move_id, type_id, generation_start_id")
+            .in("move_id", moveIds)
+        : {
+            data: [] as PokemonDetailEvolutionMoveRows["moveAttributes"],
+            error: null,
+          },
+    ]);
 
-  if (evolutionMethodsResult.error) {
+  if (
+    methodsResult.error ||
+    itemsResult.error ||
+    movesResult.error ||
+    moveAttributesResult.error
+  ) {
     throw new Error("Unable to load Pokémon evolution methods.");
   }
 
-  return evolutionMethodsResult.data ?? [];
+  return {
+    evolutionItems: itemsResult.data ?? [],
+    evolutionMethods: methodsResult.data ?? [],
+    evolutionMoves: {
+      moveAttributes: moveAttributesResult.data ?? [],
+      moves: movesResult.data ?? [],
+    },
+  };
 };

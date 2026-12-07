@@ -127,7 +127,7 @@ const WhereToFindWays = ({
 const WhereToFindRow = ({ row }: { row: PokemonDetailWhereToFindRow }) => (
   <div
     className={cn(
-      "grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 py-3 first:pt-0 last:pb-0 sm:grid-cols-[3rem_220px_minmax(0,1fr)] sm:gap-x-4",
+      "grid grid-cols-[3rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 pt-4 first:pt-0 sm:grid-cols-[3rem_220px_minmax(0,1fr)] sm:gap-x-4",
       /* A game it isn't in steps back, as the other version's exclusives do. */
       !row.ways.length && !row.places.length && "step-back",
     )}
@@ -187,7 +187,7 @@ const CompactWhereToFindRow = ({
   return (
     <div
       className={cn(
-        "py-3 first:pt-0 last:pb-0",
+        "pt-4 first:pt-0",
         !row.ways.length && !row.places.length && "step-back",
       )}
     >
@@ -266,6 +266,7 @@ export const PokemonDetailAvailabilityCard = ({
 
   if (!compact) {
     const rows = groups.flatMap((group) => group.rows);
+    const gameGroups = groups.filter((group) => group.rows.length);
 
     return (
       <DetailSectionCard
@@ -274,11 +275,14 @@ export const PokemonDetailAvailabilityCard = ({
         aside={scopeName}
       >
         {rows.length ? (
-          <dl className="divide-line divide-y">
-            {rows.map((row) => (
-              <WhereToFindRow key={row.key} row={row} />
-            ))}
-          </dl>
+          <GameGroups
+            groups={gameGroups.map((group) => ({
+              key: group.rows[0]!.key,
+              rows: group.rows.map((row) => (
+                <WhereToFindRow key={row.key} row={row} />
+              )),
+            }))}
+          />
         ) : (
           <WhereToFindMissing scopeName={scopeName} />
         )}
@@ -286,21 +290,27 @@ export const PokemonDetailAvailabilityCard = ({
     );
   }
 
-  const compactGroups = groups.map((group) => ({
-    isOpen: group.isOpen,
-    rows: getPokemonDetailCompactWhereToFindRows(group.rows),
-  }));
-  const openRows = compactGroups.flatMap((group) =>
-    group.isOpen ? group.rows : [],
-  );
+  const compactGroups = groups
+    .map((group) => ({
+      isOpen: group.isOpen,
+      rows: getPokemonDetailCompactWhereToFindRows(group.rows),
+    }))
+    .filter((group) => group.rows.length);
+  const openGroups = compactGroups.filter((group) => group.isOpen);
   /* With nothing in the open group there is nothing to lead with: show all. */
-  const isFolding = openRows.length > 0;
-  const rows = isFolding
-    ? openRows
-    : compactGroups.flatMap((group) => group.rows);
-  const otherRows = isFolding
-    ? compactGroups.flatMap((group) => (group.isOpen ? [] : group.rows))
+  const isFolding = openGroups.length > 0;
+  const shownGroups = isFolding ? openGroups : compactGroups;
+  const otherGroups = isFolding
+    ? compactGroups.filter((group) => !group.isOpen)
     : [];
+  const rows = shownGroups.flatMap((group) => group.rows);
+  const toGameGroups = (list: typeof compactGroups) =>
+    list.map((group) => ({
+      key: group.rows[0]!.key,
+      rows: group.rows.map((row) => (
+        <CompactWhereToFindRow key={row.key} row={row} />
+      )),
+    }));
 
   return (
     <DetailSectionCard
@@ -311,15 +321,11 @@ export const PokemonDetailAvailabilityCard = ({
       summary={getPokemonDetailWhereToFindSummary(rows) ?? "Not recorded yet"}
     >
       {rows.length ? (
-        <dl className="divide-line divide-y">
-          {rows.map((row) => (
-            <CompactWhereToFindRow key={row.key} row={row} />
-          ))}
-        </dl>
+        <GameGroups groups={toGameGroups(shownGroups)} />
       ) : (
         <WhereToFindMissing scopeName={scopeName} />
       )}
-      {otherRows.length ? (
+      {otherGroups.length ? (
         <div className="mt-3 grid">
           <Button
             type="button"
@@ -340,17 +346,34 @@ export const PokemonDetailAvailabilityCard = ({
             />
           </Button>
           <FoldPanel id={OTHER_GAMES_PANEL_ID} open={showOtherGames}>
-            <dl className="divide-line divide-y pt-3">
-              {otherRows.map((row) => (
-                <CompactWhereToFindRow key={row.key} row={row} />
-              ))}
-            </dl>
+            <div className="pt-4">
+              <GameGroups groups={toGameGroups(otherGroups)} />
+            </div>
           </FoldPanel>
         </div>
       ) : null}
     </DetailSectionCard>
   );
 };
+
+/*
+ * One block for each group of games (Sword and Shield with The Isle of
+ * Armor and The Crown Tundra): an expansion is part of its games, never a
+ * game of its own, so the thin line falls between groups only.
+ */
+const GameGroups = ({
+  groups,
+}: {
+  groups: { key: string; rows: ReactNode[] }[];
+}) => (
+  <div className="divide-line divide-y">
+    {groups.map((group) => (
+      <dl key={group.key} className="py-4 first:pt-0 last:pb-0">
+        {group.rows}
+      </dl>
+    ))}
+  </div>
+);
 
 const WhereToFindMissing = ({ scopeName }: { scopeName: string }) => (
   <p className="copy-note text-ink-2">

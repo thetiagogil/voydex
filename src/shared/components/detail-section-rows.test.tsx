@@ -6,47 +6,25 @@ import { DetailSectionRows } from "./detail-section-rows";
 
 const rows = (props: Partial<Parameters<typeof DetailSectionRows>[0]> = {}) =>
   renderToStaticMarkup(
-    <DetailSectionRows
-      defaultOpen={["where-to-find"]}
-      groups={[
-        {
-          title: "Finding it",
-          rows: [
-            <DetailSectionCard
-              key="where-to-find"
-              id="where-to-find"
-              layout="row"
-              summary="Sword and Shield · 10 places"
-              title="Where to find"
-            >
-              <p>Route 1</p>
-            </DetailSectionCard>,
-          ],
-        },
-        {
-          note: "Abilities arrive in Generation III.",
-          title: "Battling",
-          rows: [
-            <DetailSectionCard
-              key="learnset"
-              id="learnset"
-              layout="row"
-              summary="71 moves in Sword and Shield"
-              title="Learnset"
-              action={<button type="button">Game</button>}
-            >
-              <p>Thunderbolt</p>
-            </DetailSectionCard>,
-          ],
-        },
-        {
-          note: "Breeding arrives in Generation II.",
-          rows: [null],
-          title: "Raising",
-        },
-      ]}
-      {...props}
-    />,
+    <DetailSectionRows defaultOpen={["where-to-find"]} {...props}>
+      <DetailSectionCard
+        id="where-to-find"
+        layout="row"
+        summary="Sword and Shield · 10 places"
+        title="Where to find"
+      >
+        <p>Route 1</p>
+      </DetailSectionCard>
+      <DetailSectionCard
+        id="learnset"
+        layout="row"
+        summary="71 moves in Sword and Shield"
+        title="Learnset"
+        action={<button type="button">Game</button>}
+      >
+        <p>Thunderbolt</p>
+      </DetailSectionCard>
+    </DetailSectionRows>,
   ).replace(/<!-- -->/g, "");
 
 afterEach(() => {
@@ -57,11 +35,10 @@ describe("DetailSectionCard as a row", () => {
   it("is a row that opens, its title a heading and its answer under it", () => {
     const markup = rows();
 
-    /* One card for a group's rows: a row has none of its own. */
+    /* A card for each row: separate things, not one block. */
     expect(markup.match(/data-slot="card"/g)).toHaveLength(2);
     expect(markup.match(/data-slot="accordion-item"/g)).toHaveLength(2);
-    /* A row is a heading under its group's title on the wall. */
-    expect(markup).toMatch(/<h3[^>]*><button[^>]*aria-expanded="true"/);
+    expect(markup).toMatch(/<h2[^>]*><button[^>]*aria-expanded="true"/);
     expect(markup).toContain('id="where-to-find"');
     expect(markup).toContain("Sword and Shield · 10 places");
     expect(markup).toContain("71 moves in Sword and Shield");
@@ -104,18 +81,14 @@ describe("DetailSectionCard as a row", () => {
 });
 
 describe("DetailSectionRows", () => {
-  it("puts each group's rows in its own card under its title on the wall", () => {
-    const markup = rows();
+  it("ends on its note, after the last card", () => {
+    const markup = rows({ note: "Abilities arrive in Generation III." });
 
-    expect(markup).toMatch(/<h2[^>]*>Finding it<\/h2>/);
-    expect(markup).toMatch(/<h2[^>]*>Battling<\/h2>/);
-    expect(markup.indexOf("Battling")).toBeGreaterThan(
-      markup.indexOf("Route 1"),
-    );
-    expect(markup).toContain("Abilities arrive in Generation III.");
-    /* A group left without rows keeps its title and its line, no card. */
     expect(markup).toMatch(
-      /Raising<\/h2>.*?Breeding arrives in Generation II\.<\/p><\/section><\/div>$/,
+      /<p class="copy-meta text-ink-2">Abilities arrive in Generation III\.<\/p><\/div>$/,
+    );
+    expect(markup.indexOf("Abilities arrive")).toBeGreaterThan(
+      markup.lastIndexOf('data-slot="card"'),
     );
   });
 

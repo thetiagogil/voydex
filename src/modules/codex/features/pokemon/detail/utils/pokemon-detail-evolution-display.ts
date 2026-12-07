@@ -95,12 +95,16 @@ const toSentenceCase = (text: string) => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
 
-/* What it takes to evolve, as a short phrase: "Level 16", "Use Fire Stone". */
+/*
+ * What it takes to evolve, as a short phrase: "Level 16", "Use Fire Stone".
+ * App text keeps no semicolons, so the record's "friendship 220+; during
+ * night" reads "Friendship 220+, during night".
+ */
 export const getPokemonDetailEvolutionConditionDescription = (
   edge: PokemonEvolutionEdgeSummary,
 ) => {
   if (edge.edge.condition_summary) {
-    return toSentenceCase(edge.edge.condition_summary);
+    return toSentenceCase(edge.edge.condition_summary.replaceAll(";", ","));
   }
 
   if (edge.edge.minimum_level) {

@@ -94,6 +94,8 @@ const ExclusivesColumn = ({
                 imageUrl={entry.imageUrl}
                 name={entry.speciesName}
                 nameReadAs={entry.name}
+                number={entry.nationalNumber}
+                tipTypeSlug={entry.types[0]?.slug ?? null}
               />
             </li>
           ))}

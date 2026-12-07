@@ -92,6 +92,7 @@ export const GameDetailRegionSection = ({
                     imageUrl={pokemon.imageUrl}
                     name={pokemon.speciesName}
                     nameReadAs={pokemon.name}
+                    number={pokemon.nationalNumber}
                     primaryTypeSlug={pokemon.types[0]?.slug}
                   />
                 </li>

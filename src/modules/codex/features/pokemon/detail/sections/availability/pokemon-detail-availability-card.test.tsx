@@ -114,16 +114,20 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
     expect(shown).not.toContain("Native Encounter");
   });
 
-  it("lists each place on one line with how it is met, a line between games", () => {
+  it("lists each place on one line with how it is met, an expansion inside its games' block", () => {
     const shown = beforeFold(render({ compact: true }));
 
     expect(shown).toMatch(
       /<span class="font-bold">Route 1<\/span><span class="text-ink-2"> — Tall grass, Lv 2<\/span>/,
     );
-    expect(shown).toContain('<dl class="divide-line divide-y">');
+    expect(shown).toContain('<div class="divide-line divide-y"><dl');
+    /* No line between Sword and Shield and The Isle of Armor: one block. */
+    expect(shown).toMatch(
+      /<dl class="py-4[^"]*">(?:(?!<\/dl>).)*>Shield<(?:(?!<\/dl>).)*>The Isle of Armor</,
+    );
   });
 
-  it("as a row says its answer while closed and names no card", () => {
+  it("as a row is a card of its own that says its answer while closed", () => {
     const markup = renderToStaticMarkup(
       <Accordion>
         <PokemonDetailAvailabilityCard
@@ -138,7 +142,7 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
     expect(markup).toContain('data-slot="accordion-item"');
     expect(markup).toContain('id="where-to-find"');
     expect(markup).toContain("Sword and Shield · 7 places");
-    expect(markup).not.toContain('data-slot="card"');
+    expect(markup.match(/data-slot="card"/g)).toHaveLength(1);
     /* Closed, its content isn't drawn. */
     expect(markup).not.toContain("Route 1<");
   });

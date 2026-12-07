@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import {
   getPokemonTypeColour,
@@ -91,20 +93,44 @@ export const PokemonAvatar = ({
     <Tooltip>
       <TooltipTrigger render={picture("tint", className)} />
       <TooltipContent variant="card">
-        <TipCard tint={getPokemonTypeColour(tipType)} width="fit">
-          <TipHead
-            leading={picture("white", "size-12 shrink-0")}
-            name={name}
-            sub={detail}
-            trailing={
-              tipType ? (
-                <PokemonTypeBadge type={tipType} size="sm" />
-              ) : undefined
-            }
-          />
-        </TipCard>
+        <PokemonTipCard
+          detail={detail}
+          leading={picture("white", "size-12 shrink-0")}
+          name={name}
+          typeSlug={tipType}
+        />
       </TooltipContent>
     </Tooltip>
+  );
+};
+
+/*
+ * What a small Pokémon says under the pointer: a card in its type's colour
+ * with its picture larger, its name, one quiet line under it and its type.
+ */
+export const PokemonTipCard = ({
+  detail,
+  leading,
+  name,
+  typeSlug,
+}: {
+  detail?: string | null;
+  /* Its picture on white, as the caller draws it. */
+  leading: ReactNode;
+  name: string;
+  typeSlug: string | null;
+}) => {
+  const type = typeSlug && isPokemonTypeSlug(typeSlug) ? typeSlug : null;
+
+  return (
+    <TipCard tint={getPokemonTypeColour(type)} width="fit">
+      <TipHead
+        leading={leading}
+        name={name}
+        sub={detail}
+        trailing={type ? <PokemonTypeBadge type={type} size="sm" /> : undefined}
+      />
+    </TipCard>
   );
 };
 
