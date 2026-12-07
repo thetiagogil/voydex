@@ -34,11 +34,12 @@ type PokemonDetailEvolutionSectionProps = PokemonDetailEvolutionLinkScope & {
  * How the chart reads. `across`: each stage to the right of the one it comes
  * from, its branches stacked in one column beside it. `down`: each stage
  * under the one it comes from, its branches side by side, three at most.
- * `fan`: past three branches (Eevee's eight), the stage over its branches
- * in groups (`EvolutionFan`).
+ * `fan`: past three branches (Eevee's eight), the stage over all of its
+ * branches in one row on a wide screen, each with its own arrow down to
+ * it, and across on anything narrower. Branches never wrap to a second
+ * row, where an arrow would seem to join one branch to another.
  */
 type EvolutionDirection = "across" | "down" | "fan";
-type StageDirection = Exclude<EvolutionDirection, "fan">;
 
 /* Branches past this many fan out. */
 const MAX_BRANCHES = 3;
@@ -46,24 +47,31 @@ const MAX_BRANCHES = 3;
 /* Columns for a stage's branches read down a phone: three at most. */
 const downColumns = ["", "grid-cols-1", "grid-cols-2", "grid-cols-3"];
 
-const stageClassNames: Record<StageDirection, string> = {
+const stageClassNames: Record<EvolutionDirection, string> = {
   across: "flex items-center",
   down: "flex flex-col items-center",
+  fan: "flex items-center xl:flex-col",
 };
 
 /*
  * Across, a stage's branches share two columns, the marks and the cards, so
  * every card lines up however wide the marks over its arrow are.
  */
-const branchListClassNames: Record<StageDirection, string> = {
+const branchListClassNames: Record<EvolutionDirection, string> = {
   across: "grid grid-cols-[auto_auto] gap-y-3",
   down: "grid w-full justify-items-center gap-x-2 gap-y-2",
+  /*
+   * One row from 1280px, where Eevee's eight and Milcery's nine fit: a
+   * column each, as wide as the row allows.
+   */
+  fan: "grid grid-cols-[auto_auto] gap-y-3 xl:w-full xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none xl:gap-x-2",
 };
 
-const branchClassNames: Record<StageDirection, string> = {
+const branchClassNames: Record<EvolutionDirection, string> = {
   across: "col-span-2 grid grid-cols-subgrid items-center gap-x-2 pl-2",
   /* Each branch takes two rows of its grid, so the cards of a row line up. */
   down: "row-span-2 grid grid-rows-subgrid justify-items-center gap-y-2 pt-2",
+  fan: "col-span-2 grid grid-cols-subgrid items-center gap-x-2 pl-2 xl:col-span-1 xl:flex xl:flex-col xl:gap-y-2 xl:pt-2 xl:pl-0",
 };
 
 /*
@@ -75,7 +83,7 @@ const EvolutionStage = ({
   linkScope,
   node,
 }: {
-  direction: StageDirection;
+  direction: EvolutionDirection;
   linkScope: PokemonDetailEvolutionLinkScope;
   node: PokemonDetailEvolutionTreeNode;
 }) => {
@@ -108,7 +116,8 @@ const EvolutionStage = ({
               />
               <div className={direction === "down" ? "self-start" : undefined}>
                 <EvolutionStage
-                  direction={direction}
+                  /* What follows a fan reads across, as it always fits. */
+                  direction={direction === "fan" ? "across" : direction}
                   linkScope={linkScope}
                   node={child}
                 />
@@ -117,98 +126,6 @@ const EvolutionStage = ({
           ))}
         </ul>
       ) : null}
-    </div>
-  );
-};
-
-/*
- * A stage's branches in groups by the generation each arrived in (Eevee's
- * Vaporeon, Jolteon and Flareon, then Espeon and Umbreon), in their order,
- * three at most to a group, so a group always fits a phone (Milcery's nine
- * Alcremie are three groups of three).
- */
-const groupBranchesByGeneration = (
-  children: PokemonDetailEvolutionTreeNode[],
-) => {
-  const groups: PokemonDetailEvolutionTreeNode[][] = [];
-  let lastGeneration: number | null = null;
-
-  for (const child of children) {
-    const generation =
-      child.displayForm?.introduced_generation_id ??
-      child.pokemon.species.introduced_generation_id;
-    const current = groups.at(-1);
-
-    if (
-      current &&
-      generation === lastGeneration &&
-      current.length < MAX_BRANCHES
-    ) {
-      current.push(child);
-    } else {
-      groups.push([child]);
-    }
-
-    lastGeneration = generation;
-  }
-
-  return groups;
-};
-
-/*
- * Past three branches: the stage over all of them, in groups by the
- * generation each arrived in, each branch with its own arrow down from
- * the stage. Under 1280px each group is a tile of its own, so one group's
- * arrows never seem to come from the group above: a row each on a phone,
- * side by side as they fit from 768px. From 1280px, where all eight fit,
- * one row, a wider gap between groups.
- */
-const EvolutionFan = ({
-  linkScope,
-  node,
-}: {
-  linkScope: PokemonDetailEvolutionLinkScope;
-  node: PokemonDetailEvolutionTreeNode;
-}) => {
-  const groups = groupBranchesByGeneration(node.children);
-  const branch = (child: PokemonDetailEvolutionTreeNode) => (
-    /*
-     * A card's width, and narrower when three don't fit (a 320px phone):
-     * the three give way together, never onto each other.
-     */
-    <li
-      key={child.key}
-      className="flex w-24 min-w-0 flex-col items-center gap-2 sm:w-28"
-    >
-      <PokemonDetailEvolutionCondition
-        direction="down"
-        edges={child.incomingEdges}
-        fromName={getPokemonDetailEvolutionNodeName(node)}
-        toName={getPokemonDetailEvolutionNodeName(child)}
-        toTypeSlug={getPokemonDetailEvolutionNodeTypes(child)[0]?.slug ?? null}
-      />
-      {child.children.length ? (
-        /* What follows a branch reads across. */
-        <EvolutionStage direction="across" linkScope={linkScope} node={child} />
-      ) : (
-        <PokemonDetailEvolutionNode fill linkScope={linkScope} node={child} />
-      )}
-    </li>
-  );
-
-  return (
-    <div className="flex w-full flex-col items-center gap-3 xl:gap-2">
-      <PokemonDetailEvolutionNode linkScope={linkScope} node={node} />
-      <div className="flex w-full flex-col gap-3 md:flex-row md:flex-wrap md:justify-center xl:gap-6">
-        {groups.map((group) => (
-          <ul
-            key={group[0]!.key}
-            className="max-xl:tile flex min-w-0 justify-center gap-2 max-xl:py-3 max-sm:px-2"
-          >
-            {group.map(branch)}
-          </ul>
-        ))}
-      </div>
     </div>
   );
 };
@@ -319,18 +236,14 @@ export const PokemonDetailEvolutionSection = ({
        * scrolls would clip the cards' focus rings and their lift.
        */}
       <div className="flex flex-col items-center gap-6">
-        {roots.map((root) =>
-          direction === "fan" ? (
-            <EvolutionFan key={root.key} linkScope={linkScope} node={root} />
-          ) : (
-            <EvolutionStage
-              key={root.key}
-              direction={direction}
-              linkScope={linkScope}
-              node={root}
-            />
-          ),
-        )}
+        {roots.map((root) => (
+          <EvolutionStage
+            key={root.key}
+            direction={direction}
+            linkScope={linkScope}
+            node={root}
+          />
+        ))}
       </div>
     </DetailSectionCard>
   );

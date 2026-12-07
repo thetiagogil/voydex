@@ -23,6 +23,7 @@ import {
   TipHead,
   TipRow,
   TipRows,
+  TipRule,
   TipText,
   TipTitle,
 } from "@/shared/components/tip-parts";
@@ -123,7 +124,8 @@ const EvolutionRequirements = ({
 }: {
   edge: PokemonEvolutionEdgeSummary;
 }) => (
-  <TipRows>
+  /* All of them at once: no line between them, which would read as "or". */
+  <TipRows joined>
     {getPokemonDetailEvolutionRequirements(edge).map((requirement) => (
       <TipRow
         key={requirement.text}
@@ -136,7 +138,8 @@ const EvolutionRequirements = ({
 
 /*
  * The tip: from which stage to which on the frame, then what it takes, one
- * thing per line with its mark, and any other way the same games allow.
+ * thing per line with its mark, all of them needed at once, and after a
+ * line any other way the same games allow, under "Or".
  */
 const EvolutionConditionTip = ({
   edges,
@@ -167,6 +170,7 @@ const EvolutionConditionTip = ({
         )}
         {others.map((edge) => (
           <Fragment key={edge.edge.id}>
+            <TipRule />
             <TipTitle>Or</TipTitle>
             <EvolutionRequirements edge={edge} />
           </Fragment>
@@ -189,8 +193,11 @@ export const PokemonDetailEvolutionCondition = ({
   toName,
   toTypeSlug,
 }: {
-  /* `across`: the arrow points right; `down`: it points down. */
-  direction: "across" | "down";
+  /*
+   * `across`: the arrow points right; `down`: it points down; `fan`: right,
+   * and down from 1280px, where the branches sit in one row.
+   */
+  direction: "across" | "down" | "fan";
   edges: PokemonEvolutionEdgeSummary[];
   fromName: string;
   toName: string;
@@ -243,7 +250,11 @@ export const PokemonDetailEvolutionCondition = ({
         icon={appIcons.actions.continue}
         size="md"
         aria-hidden
-        className={cn("text-ink-3", direction === "down" && "rotate-90")}
+        className={cn(
+          "text-ink-3",
+          direction === "down" && "rotate-90",
+          direction === "fan" && "xl:rotate-90",
+        )}
       />
     </span>
   );

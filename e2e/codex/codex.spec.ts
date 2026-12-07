@@ -277,9 +277,8 @@ test.describe("Codex", () => {
     ]);
 
     /*
-     * Eevee over its eight: one row where they fit, its generations' tiles
-     * side by side as they fit where not, and never past the card (1024px
-     * once was).
+     * Eevee over its eight in one row where they fit, a column beside it
+     * where not, and never past the card (1024px once was).
      */
     for (const width of [1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });
@@ -296,8 +295,13 @@ test.describe("Codex", () => {
       const tops = boxes.map((box) => Math.round(box.top));
 
       expect(tops).toHaveLength(9);
-      expect(tops[1]).toBeGreaterThan(tops[0]!);
-      expect(new Set(tops.slice(1)).size).toBe(width === 1280 ? 1 : 2);
+      /* Under Eevee in one row, or one column to its right. */
+      if (width === 1280) {
+        expect(tops[1]).toBeGreaterThan(tops[0]!);
+      } else {
+        expect(boxes[1]!.left).toBeGreaterThan(boxes[0]!.right);
+      }
+      expect(new Set(tops.slice(1)).size).toBe(width === 1280 ? 1 : 8);
       for (const box of boxes) {
         expect(box.left).toBeGreaterThanOrEqual(card!.x);
         expect(box.right).toBeLessThanOrEqual(card!.x + card!.width);

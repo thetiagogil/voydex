@@ -557,39 +557,26 @@ test.describe("The Codex and lists on a phone", () => {
     await expect(evolution.trigger).toContainText("Eevee and 8 evolutions");
     await evolution.trigger.click();
 
-    /* Eevee once over its eight, a row for each generation they came in. */
+    /* Eevee once, its eight in one column beside it, each card lined up. */
     const stages = evolution.row.getByRole("link");
 
     await expect(stages).toHaveCount(9);
     await expect(stages.first()).toHaveAttribute("aria-current", "page");
     await expect(stages.nth(1)).toContainText("Vaporeon");
 
-    const card = await evolution.row.boundingBox();
     const boxes = await stages.evaluateAll((links) =>
       links.map((link) => {
         const box = link.getBoundingClientRect();
 
-        return {
-          left: Math.round(box.left),
-          right: Math.round(box.right),
-          top: Math.round(box.top),
-        };
+        return { left: Math.round(box.left), top: Math.round(box.top) };
       }),
     );
-    const tops = boxes.map((box) => box.top);
 
-    expect(tops[1]).toBeGreaterThan(tops[0]!);
-    /* Vaporeon, Jolteon, Flareon | Espeon, Umbreon | Leafeon, Glaceon | Sylveon. */
-    expect(new Set(tops.slice(1, 4)).size).toBe(1);
-    expect(tops[4]).toBe(tops[5]);
-    expect(tops[4]).toBeGreaterThan(tops[1]!);
-    expect(tops[6]).toBe(tops[7]);
-    expect(tops[6]).toBeGreaterThan(tops[4]!);
-    expect(tops[8]).toBeGreaterThan(tops[6]!);
-    for (const box of boxes) {
-      expect(box.left).toBeGreaterThanOrEqual(card!.x);
-      expect(box.right).toBeLessThanOrEqual(card!.x + card!.width);
+    expect(boxes[0]!.left).toBeLessThan(boxes[1]!.left);
+    for (const box of boxes.slice(2)) {
+      expect(box.left).toBe(boxes[1]!.left);
     }
+    expect(boxes[2]!.top).toBeGreaterThan(boxes[1]!.top);
 
     /* The arrow shows a mark, its words open on a tap. */
     const water = evolution.row.getByRole("button", {
@@ -658,7 +645,7 @@ test.describe("The Codex and lists on a phone", () => {
 
     expect(edges.links).toBeLessThanOrEqual(edges.card - 8);
 
-    /* Milcery's nine from one generation: rows of three, none squeezed. */
+    /* Milcery's nine in one column beside it, whole on a 320px phone. */
     await page.goto("/app/codex/pokemon/milcery?game=swsh", {
       waitUntil: "networkidle",
     });
@@ -671,26 +658,17 @@ test.describe("The Codex and lists on a phone", () => {
 
       return {
         card: { left: card.left, right: card.right },
-        links: links.map((link) => ({
-          left: link.left,
-          right: link.right,
-          top: Math.round(link.top),
-          width: link.width,
-        })),
+        lefts: new Set(links.slice(1).map((link) => Math.round(link.left)))
+          .size,
+        links: links.map((link) => ({ left: link.left, right: link.right })),
       };
     });
-    const alcremie = milcery.links.slice(1);
 
-    expect(alcremie).toHaveLength(9);
-    expect(new Set(alcremie.map((link) => link.top)).size).toBe(3);
-    for (const [index, link] of alcremie.entries()) {
+    expect(milcery.links).toHaveLength(10);
+    expect(milcery.lefts).toBe(1);
+    for (const link of milcery.links) {
       expect(link.left).toBeGreaterThanOrEqual(milcery.card.left);
       expect(link.right).toBeLessThanOrEqual(milcery.card.right);
-      /* Three give way together on a 320px phone, still a card each. */
-      expect(link.width).toBeGreaterThanOrEqual(64);
-      if (index % 3) {
-        expect(link.left).toBeGreaterThanOrEqual(alcremie[index - 1]!.right);
-      }
     }
   });
 

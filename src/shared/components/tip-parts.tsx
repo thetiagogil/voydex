@@ -156,8 +156,19 @@ export const TipMarks = ({ children }: { children: ReactNode }) => (
   <div className="flex flex-wrap items-center gap-1.5">{children}</div>
 );
 
-export const TipRows = ({ children }: { children: ReactNode }) => (
-  <ul className="divide-line grid divide-y">{children}</ul>
+/*
+ * Rows of one list. A thin line between them says each is its own (the
+ * other ways to evolve); `joined` leaves the lines out for things that all
+ * hold at once (what one way needs), which a line would split.
+ */
+export const TipRows = ({
+  children,
+  joined = false,
+}: {
+  children: ReactNode;
+  joined?: boolean;
+}) => (
+  <ul className={cn("grid", !joined && "divide-line divide-y")}>{children}</ul>
 );
 
 /*
