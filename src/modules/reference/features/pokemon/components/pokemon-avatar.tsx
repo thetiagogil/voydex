@@ -13,7 +13,12 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
-import { TipBody, TipCard, TipMarks } from "@/shared/components/tip-parts";
+import {
+  TipBody,
+  TipCard,
+  TipHead,
+  TipMarks,
+} from "@/shared/components/tip-parts";
 import {
   Tooltip,
   TooltipContent,
@@ -114,10 +119,10 @@ export const PokemonAvatar = ({
 };
 
 /*
- * What a small Pokémon says under the pointer: a small trading card in its
- * first type's colour, its picture large on a pale panel of that type with
- * one quiet line in the corner (its number, a level), then its name and
- * every type it has.
+ * What a small Pokémon says under the pointer, in the grammar of every tip:
+ * its head on the frame in its first type's colour (its picture on a white
+ * disc, its name, one quiet line under it: its number, a level), then every
+ * type it has on the white inside.
  */
 export const PokemonTipCard = ({
   detail,
@@ -135,42 +140,19 @@ export const PokemonTipCard = ({
   const types = typeSlugs.filter(
     (slug): slug is PokemonTypeSlug => !!slug && isPokemonTypeSlug(slug),
   );
-  const badges = types.length ? (
-    <TipMarks>
-      {types.map((type) => (
-        <PokemonTypeBadge key={type} type={type} size="sm" />
-      ))}
-    </TipMarks>
-  ) : null;
 
   return (
-    <TipCard
-      tint={getPokemonTypeColour(types[0] ?? null)}
-      width="fit"
-      className="w-52"
-    >
-      <TipBody>
-        {/*
-         * Its picture on a pale panel of its type across the top of the
-         * white inside, its corners the inside's own, the number in its
-         * corner; then the name and every type, as on a trading card.
-         */}
-        <span
-          style={getPokemonTypeCssVariables(types[0] ?? null)}
-          className="type-tint -mx-3 -mt-3 grid justify-items-center rounded-t-[inherit] pt-2 pb-2"
-        >
-          {detail ? (
-            <span className="text-ink-2 copy-number justify-self-start px-3">
-              {detail}
-            </span>
-          ) : null}
-          {picture("size-24 bg-transparent")}
-        </span>
-        <div className="grid justify-items-center gap-1.5">
-          <b className="copy-strong text-center">{name}</b>
-          {badges}
-        </div>
-      </TipBody>
+    <TipCard tint={getPokemonTypeColour(types[0] ?? null)} width="fit">
+      <TipHead leading={picture("size-12 shrink-0")} name={name} sub={detail} />
+      {types.length ? (
+        <TipBody>
+          <TipMarks>
+            {types.map((type) => (
+              <PokemonTypeBadge key={type} type={type} size="sm" />
+            ))}
+          </TipMarks>
+        </TipBody>
+      ) : null}
     </TipCard>
   );
 };

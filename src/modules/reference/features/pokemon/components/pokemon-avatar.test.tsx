@@ -53,9 +53,12 @@ describe("PokemonTipCard", () => {
 
     expect(markup).toContain("#006");
     expect(markup).toContain("--t:var(--type-fire)");
-    /* Its picture large, on the card's white inside. */
+    /* Its picture leads its head on the frame, its types on the white inside. */
     expect(markup).toMatch(
-      /tip-panel(?:(?!<\/div>).)*<img alt="" class="size-24 bg-transparent"/,
+      /data-slot="tip-head"[^>]*><img alt="" class="size-12 shrink-0"\/>/,
+    );
+    expect(markup.indexOf('data-slot="tip-body"')).toBeLessThan(
+      markup.indexOf("data-type-chip"),
     );
     expect(markup.match(/data-type-chip/g)).toHaveLength(2);
     expect(markup.indexOf(">fire<")).toBeLessThan(markup.indexOf(">flying<"));

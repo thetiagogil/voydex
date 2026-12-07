@@ -126,7 +126,7 @@ describe("getPokemonDetailEvolutionRequirements", () => {
   it("says which games and how likely in words a player reads", () => {
     const texts = (
       condition_summary: string,
-      condition_data: Record<string, unknown>,
+      condition_data: { [key: string]: number | string },
     ) =>
       getPokemonDetailEvolutionRequirements(
         edge(from, to, { condition_data, condition_summary }),

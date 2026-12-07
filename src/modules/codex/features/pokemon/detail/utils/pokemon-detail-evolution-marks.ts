@@ -381,7 +381,8 @@ export const getPokemonDetailEvolutionRequirements = (
 
     return {
       mark: getRequirementMark(part, summary),
-      text: index === carrier && wording.levelUp ? wording.levelUp : wording.text,
+      text:
+        index === carrier && wording.levelUp ? wording.levelUp : wording.text,
     };
   });
 };
