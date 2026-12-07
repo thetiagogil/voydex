@@ -71,20 +71,32 @@ const AccordionTrigger = ({
   );
 };
 
+/*
+ * What a row opens: by default a few quiet lines of words, their links
+ * underlined. `plain` holds a whole section instead (a table, cards, its own
+ * controls), which keeps its own text and links.
+ */
 const AccordionContent = ({
   className,
   children,
+  plain = false,
   ...props
-}: AccordionPrimitive.Panel.Props) => {
+}: AccordionPrimitive.Panel.Props & { plain?: boolean }) => {
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="data-open:animate-accordion-down data-closed:animate-accordion-up text-13 text-ink-2 overflow-hidden"
+      className={cn(
+        "data-open:animate-accordion-down data-closed:animate-accordion-up overflow-hidden",
+        !plain && "text-13 text-ink-2",
+      )}
       {...props}
     >
       <div
         className={cn(
-          "[&_a]:text-link h-(--accordion-panel-height) pt-0 pb-3 data-ending-style:h-0 data-starting-style:h-0 [&_a]:font-extrabold [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-3",
+          "h-(--accordion-panel-height) pt-0 data-ending-style:h-0 data-starting-style:h-0",
+          plain
+            ? "pb-4"
+            : "[&_a]:text-link pb-3 [&_a]:font-extrabold [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-3",
           className,
         )}
       >

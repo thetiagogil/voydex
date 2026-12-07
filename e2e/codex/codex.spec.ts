@@ -33,6 +33,15 @@ test.describe("Codex", () => {
       page.getByRole("heading", { level: 1, name: "Charizard" }),
     ).toBeVisible();
     await expect(page.getByText("Flame Pokémon")).toBeVisible();
+
+    /* A phone keeps the Pokédex's words and the sentence in their own row. */
+    if (isMobile) {
+      await page
+        .locator("#pokedex-entry")
+        .getByRole("button", { name: /Pokédex entry/ })
+        .click();
+    }
+
     await expect(page.getByText("1.7 m tall and 90.5 kg")).toBeVisible();
     await expectAccessible(page);
   });

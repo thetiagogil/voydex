@@ -6,7 +6,15 @@ import {
   SectionHead,
   type SectionHeadProps,
 } from "@/shared/components/section-head";
+import {
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/shared/components/ui/accordion";
 import { Card } from "@/shared/components/ui/card";
+
+/* A section as its own card, or as a row of a page's list of sections. */
+export type DetailSectionLayout = "card" | "row";
 
 type DetailSectionCardProps = {
   action?: ReactNode;
@@ -24,10 +32,19 @@ type DetailSectionCardProps = {
   headingLevel?: 2 | 3;
   icon?: AppIconComponent;
   id?: string;
+  /*
+   * `row` where a page lists its sections as rows that open (a phone's
+   * Pokémon entry, inside `DetailSectionRows`): the title is the row, the
+   * `summary` its answer while closed, and the content opens under it with
+   * no card of its own. Needs `id`, which names the row.
+   */
+  layout?: DetailSectionLayout;
   /* The trailing link onward (v3 `.more`), before `action`. */
   more?: SectionHeadProps["more"];
   /* Variables the content reads, such as a type colour as `--t`. */
   style?: CSSProperties;
+  /* A row's answer in one line, shown while it is closed. */
+  summary?: ReactNode;
   title: ReactNode;
   titleClassName?: string;
 };
@@ -49,12 +66,46 @@ export const DetailSectionCard = ({
   headingLevel = 2,
   icon,
   id,
+  layout = "card",
   more,
   style,
+  summary,
   title,
   titleClassName,
 }: DetailSectionCardProps) => {
   const headingId = useId();
+
+  if (layout === "row") {
+    return (
+      <AccordionItem id={id} value={id} style={style}>
+        {/* The ring sits inside the row: the card clips what is outside. */}
+        <AccordionTrigger
+          headingLevel={headingLevel}
+          className="focus-ring-inset min-h-14 min-w-0 rounded-none px-4"
+        >
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span>{title}</span>
+            {summary ? (
+              <span className="copy-note text-ink-2 truncate group-aria-expanded/accordion-trigger:hidden">
+                {summary}
+              </span>
+            ) : null}
+          </span>
+        </AccordionTrigger>
+        <AccordionContent plain className={cn("px-4", contentClassName)}>
+          {description || action ? (
+            <div className="mb-3 flex min-w-0 flex-col gap-2">
+              {description ? (
+                <div className="copy-note text-ink-2">{description}</div>
+              ) : null}
+              {action}
+            </div>
+          ) : null}
+          {children}
+        </AccordionContent>
+      </AccordionItem>
+    );
+  }
 
   return (
     <section

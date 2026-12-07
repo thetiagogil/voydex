@@ -9,6 +9,7 @@ import { getPokemonDetailWhereToFindRows } from "@/modules/codex/features/pokemo
 import { PokemonDetailEvolutionSection } from "@/modules/codex/features/pokemon/detail/sections/evolution/pokemon-detail-evolution-section";
 import { getVersionGroupFamilyIds } from "@/modules/reference/features/games/domain/version-groups";
 import { PokemonDetailHero } from "@/modules/codex/features/pokemon/detail/sections/hero/pokemon-detail-hero";
+import { PokemonDetailPokedexEntryCard } from "@/modules/codex/features/pokemon/detail/sections/hero/pokemon-detail-pokedex-entry-card";
 import {
   getPokemonDetailHeroEyebrow,
   getPokemonDetailHeroSentence,
@@ -18,7 +19,6 @@ import { PokemonDetailPokedexNumbersCard } from "@/modules/codex/features/pokemo
 import { getPokemonDetailPokedexNumbers } from "@/modules/codex/features/pokemon/detail/sections/pokedex-numbers/pokemon-detail-pokedex-numbers-model";
 import { PokemonDetailSectionBar } from "@/modules/codex/features/pokemon/detail/components/pokemon-detail-section-bar";
 import { PokemonDetailHead } from "@/modules/codex/features/pokemon/detail/components/pokemon-detail-head";
-import { PokemonDetailMoreFacts } from "@/modules/codex/features/pokemon/detail/components/pokemon-detail-more-facts";
 import { PokemonDetailStatsCard } from "@/modules/codex/features/pokemon/detail/sections/stats/pokemon-detail-stats-card";
 import { getPokemonDetailStats } from "@/modules/codex/features/pokemon/detail/sections/stats/pokemon-detail-stats-model";
 import { getFormFemaleRatioEighths } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-gender-ratio";
@@ -45,7 +45,10 @@ import {
   getPokemonDetailFormOptions,
   getPokemonDetailFormTypeSlug,
 } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-form-display";
-import { getPokemonDetailGenerationOptions } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-generation-navigation";
+import {
+  getPokemonDetailGenerationGameNames,
+  getPokemonDetailGenerationOptions,
+} from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-generation-navigation";
 import { selectPokemonDetailPokedexTexts } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-pokedex-text";
 import { getVersionGroupShortName } from "@/modules/codex/shared/utils/game-names";
 import {
@@ -62,6 +65,7 @@ import {
   getGenerationNumeral,
 } from "@/modules/reference/features/games/utils/game-display";
 import type { EggGroup, PokemonDetailData } from "@/modules/reference/types";
+import { DetailSectionRows } from "@/shared/components/detail-section-rows";
 import { PageBand } from "@/shared/components/page-band";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
@@ -135,6 +139,9 @@ const getFormEggGroups = (
   });
 };
 
+/* Where a phone remembers which of an entry's rows you keep open. */
+const OPEN_ROWS_STORAGE_KEY = "voydex:codex-entry-rows";
+
 /*
  * The Codex Pokémon entry, read by generation: the head and the hero on the
  * page's band, then quiet section cards, one a row but the two short ones,
@@ -147,6 +154,8 @@ export const PokemonDetailShell = ({
 }: PokemonDetailShellProps) => {
   const { form, generation } = scope;
   const isPhone = useIsMobile();
+  /* A phone lists the sections as rows that open, each in one card. */
+  const layout = isPhone ? "row" : "card";
   const activeVersionGroup = scope.versionGroup.versionGroup;
   const pokemonName = form?.form.name ?? data.species.name;
   const typeSlug = getPokemonDetailFormTypeSlug(form);
@@ -207,6 +216,7 @@ export const PokemonDetailShell = ({
 
   const abilities = (
     <PokemonDetailAbilitiesCard
+      layout={layout}
       abilitySlots={abilitySlots}
       note={abilitiesNote}
       noteHref={getGenerationHref(abilitiesNote?.arrivesIn ?? null)}
@@ -214,6 +224,7 @@ export const PokemonDetailShell = ({
   );
   const training = (
     <PokemonDetailTrainingCard
+      layout={layout}
       note={trainingNote}
       noteHref={getGenerationHref(trainingNote?.arrivesIn ?? null)}
       training={getFormTraining(data, scope)}
@@ -221,6 +232,7 @@ export const PokemonDetailShell = ({
   );
   const breeding = (
     <PokemonDetailBreedingCard
+      layout={layout}
       eggCycles={data.species.egg_cycles}
       eggGroups={getFormEggGroups(data, scope)}
       femaleRatioEighths={getFormFemaleRatioEighths(
@@ -237,12 +249,14 @@ export const PokemonDetailShell = ({
   );
   const statsCard = stats.length ? (
     <PokemonDetailStatsCard
+      layout={layout}
       generationName={generation.generation.name}
       stats={stats}
     />
   ) : null;
   const typeMatchups = defendingTypes.length ? (
     <PokemonDetailTypeMatchupsCard
+      layout={layout}
       matchups={getPokemonDetailTypeMatchups({
         defendingTypes,
         generationOrder: generation.generation.sort_order,
@@ -252,6 +266,7 @@ export const PokemonDetailShell = ({
   ) : null;
   const evolution = (
     <PokemonDetailEvolutionSection
+      layout={layout}
       activeFormId={form?.form.id ?? null}
       activeGenerationSortOrder={generation.generation.sort_order}
       activeSpeciesId={data.species.id}
@@ -264,10 +279,11 @@ export const PokemonDetailShell = ({
     />
   );
   const pokedexNumbersCard = pokedexNumbers.length ? (
-    <PokemonDetailPokedexNumbersCard numbers={pokedexNumbers} />
+    <PokemonDetailPokedexNumbersCard layout={layout} numbers={pokedexNumbers} />
   ) : null;
   const whereToFind = (
     <PokemonDetailAvailabilityCard
+      layout={layout}
       compact={isPhone}
       /* Each group's rows; a phone opens on the group the entry is read in. */
       groups={scope.generationAvailability.map(
@@ -288,6 +304,7 @@ export const PokemonDetailShell = ({
   );
   const learnset = (
     <PokemonDetailLearnsetsCard
+      layout={layout}
       groups={scope.generationLearnsets.map(
         ({ isFound, learnsets, versionGroup }) => ({
           disabled: !isFound,
@@ -302,6 +319,16 @@ export const PokemonDetailShell = ({
       opensOnLevelUp={isPhone}
     />
   );
+
+  const pokedexEntries = selectPokemonDetailPokedexTexts({
+    defaultFormId:
+      data.forms.find((item) => item.form.is_default)?.form.id ??
+      data.species.id * 100,
+    formId: scope.form?.form.id ?? data.species.id * 100,
+    games: scope.versionGroup.games,
+    texts: data.pokedexTexts,
+  });
+  const heroSentence = getPokemonDetailHeroSentence({ form, stats });
 
   return (
     <div className="flex min-w-0 flex-col">
@@ -320,22 +347,14 @@ export const PokemonDetailShell = ({
                   ? [getVersionGroupShortName(versionGroup.versionGroup.name)]
                   : [],
             )}
+            generationGameNames={getPokemonDetailGenerationGameNames(data)}
             generationOptions={generationOptions}
             generationSlug={generation.generation.slug}
           />
 
           <PokemonDetailHero
-            entries={selectPokemonDetailPokedexTexts({
-              defaultFormId:
-                data.forms.find((item) => item.form.is_default)?.form.id ??
-                data.species.id * 100,
-
-              formId: scope.form?.form.id ?? data.species.id * 100,
-
-              games: scope.versionGroup.games,
-
-              texts: data.pokedexTexts,
-            })}
+            /* A phone's words open from their own row under the band. */
+            entries={isPhone ? [] : pokedexEntries}
             key={form?.form.id ?? data.species.id}
             actions={slots?.heroActions?.(slotContext)}
             favourite={slots?.favourite?.(slotContext)}
@@ -354,7 +373,7 @@ export const PokemonDetailShell = ({
             imageAlt={getPokemonDetailFormImageAlt(form, data.species.name)}
             imageUrl={getPokemonDetailFormImageUrl(form, "art")}
             name={pokemonName}
-            sentence={getPokemonDetailHeroSentence({ form, stats })}
+            sentence={isPhone ? [] : heroSentence}
             shinyImageUrl={getPokemonDetailFormShinyImageUrl(form, "art")}
             typePair={form?.typePair ?? null}
             typeSlug={typeSlug}
@@ -364,22 +383,33 @@ export const PokemonDetailShell = ({
 
       {isPhone ? (
         /*
-         * A phone is for looking something up mid game, so what you need
-         * then leads: where to find it, how it evolves, what hits it, its
-         * abilities and its moves. The rest folds under one line.
+         * A phone is for looking something up mid game, and an entry holds
+         * more than a screen can: its sections are rows of one card, each
+         * saying its answer in a line and opening in place. What you need
+         * mid game leads (where to find it, how it evolves, what hits it,
+         * its abilities and its moves), then the facts you rarely need.
+         * Where to find opens the first time, and the entry remembers the
+         * rows you keep open from one Pokémon to the next.
          */
-        <div className="mt-6 flex flex-col gap-6">
-          {whereToFind}
-          {evolution}
-          {typeMatchups}
-          {abilities}
-          {learnset}
-          <PokemonDetailMoreFacts>
+        <div className="mt-4 flex flex-col gap-6">
+          <DetailSectionRows
+            defaultOpen={["where-to-find"]}
+            storageKey={OPEN_ROWS_STORAGE_KEY}
+          >
+            {whereToFind}
+            {evolution}
+            {typeMatchups}
+            {abilities}
+            {learnset}
             {statsCard}
             {training}
             {breeding}
             {pokedexNumbersCard}
-          </PokemonDetailMoreFacts>
+            <PokemonDetailPokedexEntryCard
+              entries={pokedexEntries}
+              sentence={heroSentence}
+            />
+          </DetailSectionRows>
           {inYourPlays ? <div id="in-your-plays">{inYourPlays}</div> : null}
         </div>
       ) : (

@@ -12,9 +12,7 @@ import { PokemonPortrait } from "@/modules/reference/features/pokemon/components
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { getBarLinkClassName } from "@/shared/components/bar-link";
 import { DockedBar } from "@/shared/components/docked-bar";
-import { PhonePinnedBar } from "@/shared/components/phone-pinned-bar";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
-import { cn } from "@/shared/utils/cn";
 
 type PokemonDetailSectionBarProps = {
   /* The entry's band: once it scrolls away, the bar docks. */
@@ -27,25 +25,17 @@ type PokemonDetailSectionBarProps = {
 /* The room a jumped-to section keeps under the docked bar. */
 const scrollPadding = "88px";
 
-/*
- * A phone's row of sections is 52px under the red title bar: a jumped-to
- * section lands 12px under the two.
- */
+/* On a phone a jumped-to row lands 12px under the red title bar. */
 const phoneScrollPadding =
-  "calc(var(--bar-h) + env(safe-area-inset-top) + 4rem)";
-const PHONE_ROW_HEIGHT = 52;
-
-/* A phone folds these away (`data-section-fold`): the fold is their link. */
-const isFolded = (element: HTMLElement) =>
-  element.closest("[data-section-fold]") !== null;
+  "calc(var(--bar-h) + env(safe-area-inset-top) + 0.75rem)";
 
 /*
  * The entry's docked bar (`DockedBar`, as a Play's): once the band scrolls
  * away it docks with the Pokémon and an index of its sections, the one in
  * view marked; cards that sit side by side share one link. Each link jumps to its section; a section the page left out
- * has no anchor and no link. On a phone the index is there from the start,
- * pinned under the red title bar as a Play's views are, so where to find,
- * the evolution and the moves are one tap from the top.
+ * has no anchor and no link. A phone has no bar: its sections are rows
+ * that open, one under the other, so the list is its own index and nothing
+ * scrolls sideways. It only keeps a jumped-to row clear of the title bar.
  */
 export const PokemonDetailSectionBar = ({
   children,
@@ -64,15 +54,15 @@ export const PokemonDetailSectionBar = ({
    * last whose top has passed under the bar (the first until then).
    */
   useEffect(() => {
+    if (isPhone) {
+      return;
+    }
+
     const getTop = (id: PokemonDetailSectionId) =>
       document.getElementById(id)?.getBoundingClientRect().top ?? 0;
-    /* In the order the page draws them: a phone leads with where to find. */
+    /* In the order the page draws them. */
     const present = pokemonDetailSections
-      .filter((section) => {
-        const element = document.getElementById(section.id);
-
-        return element !== null && !isFolded(element);
-      })
+      .filter((section) => document.getElementById(section.id) !== null)
       .sort((first, second) => getTop(first.id) - getTop(second.id));
     let frame = requestAnimationFrame(() => {
       readLinks();
@@ -93,14 +83,8 @@ export const PokemonDetailSectionBar = ({
     }
 
     function update() {
-      /* Under the docked bar, or a phone's title bar and its row of sections. */
-      const line = isPhone
-        ? (document
-            .querySelector("[data-phone-title-bar]")
-            ?.getBoundingClientRect().bottom ?? 0) +
-          PHONE_ROW_HEIGHT +
-          36
-        : parseFloat(scrollPadding) + 24;
+      /* Under the docked bar. */
+      const line = parseFloat(scrollPadding) + 24;
       let reading: PokemonDetailSectionId | null = present[0]?.id ?? null;
 
       for (const section of present) {
@@ -145,7 +129,7 @@ export const PokemonDetailSectionBar = ({
     };
   }, [isPhone]);
 
-  /* A phone's jumped-to section stays clear of the title bar and the row. */
+  /* A phone's jumped-to row stays clear of the title bar. */
   useEffect(() => {
     if (!isPhone) {
       return;
@@ -185,12 +169,7 @@ export const PokemonDetailSectionBar = ({
         key={link.ids[0]}
         href={`#${link.ids[0]}`}
         aria-current={isCurrent ? "true" : undefined}
-        className={cn(
-          getBarLinkClassName(isCurrent),
-          /* Drawn 36px tall; on a phone its tap reaches 44px. */
-          isPhone &&
-            "relative after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']",
-        )}
+        className={getBarLinkClassName(isCurrent)}
       >
         {link.label}
       </a>
@@ -198,20 +177,7 @@ export const PokemonDetailSectionBar = ({
   });
 
   if (isPhone) {
-    return (
-      <>
-        <PhonePinnedBar navigation pageTop label={`${name}: sections`}>
-          {/* Edge to edge, with room inside the scroller for focus rings. */}
-          <div
-            ref={linksRef}
-            className="no-scrollbar -mx-(--page-gutter) -my-2 flex min-w-0 items-center gap-2 overflow-x-auto px-(--page-gutter) py-2"
-          >
-            {sectionLinks}
-          </div>
-        </PhonePinnedBar>
-        {children}
-      </>
-    );
+    return children;
   }
 
   return (

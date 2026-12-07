@@ -22,14 +22,23 @@ type GameDetailExclusivesSectionProps = {
   exclusives: CodexGameVersionExclusives[];
 };
 
-/* One game's exclusives: its box, "Only in Sword", how many, then the Pokémon. */
+/*
+ * One game's exclusives: its box, its name, how many, then the Pokémon. The
+ * section's title already says they are exclusives, so the column only
+ * names its game. Under a phone's switch the switch names it, and the
+ * column keeps the one line the switch can't say: that you would trade for
+ * the other game's.
+ */
 const ExclusivesColumn = ({
   column,
+  isNamedBySwitch,
   isOther,
   showAll,
   stepsBack,
 }: {
   column: CodexGameVersionExclusives;
+  /* A phone's switch above already names the game and counts its Pokémon. */
+  isNamedBySwitch: boolean;
   /* Not the game the page is on: you would trade for these. */
   isOther: boolean;
   showAll: boolean;
@@ -43,30 +52,39 @@ const ExclusivesColumn = ({
 
   return (
     <section
-      aria-labelledby={titleId}
+      aria-labelledby={isNamedBySwitch ? undefined : titleId}
+      aria-label={isNamedBySwitch ? `${shortName} exclusives` : undefined}
       className={cn("min-w-0", stepsBack && "step-back")}
     >
-      <div className="mb-3 flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1">
-        <GameCover
-          alt=""
-          coverImageUrl={column.version.coverImageUrl}
-          gameName={column.version.game.name}
-          gameSlug={column.version.game.slug}
-          size="row"
-        />
-        <h3 id={titleId} className="copy-strong font-sans tracking-normal">
-          Only in {shortName}
-        </h3>
-        <span className="copy-label text-ink-3 tabular-nums">
-          {column.pokemon.length}
-        </span>
-        {isOther ? (
-          <span className="copy-meta text-ink-2 ml-auto">Trade for these</span>
-        ) : null}
-      </div>
+      {isNamedBySwitch ? (
+        isOther ? (
+          <p className="copy-meta text-ink-2 mb-3">Trade for these</p>
+        ) : null
+      ) : (
+        <div className="mb-3 flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1">
+          <GameCover
+            alt=""
+            coverImageUrl={column.version.coverImageUrl}
+            gameName={column.version.game.name}
+            gameSlug={column.version.game.slug}
+            size="row"
+          />
+          <h3 id={titleId} className="copy-strong font-sans tracking-normal">
+            {shortName}
+          </h3>
+          <span className="copy-label text-ink-3 tabular-nums">
+            {column.pokemon.length}
+          </span>
+          {isOther ? (
+            <span className="copy-meta text-ink-2 ml-auto">
+              Trade for these
+            </span>
+          ) : null}
+        </div>
+      )}
       {pokemon.length ? (
         <ul
-          aria-labelledby={titleId}
+          aria-label={`${shortName} exclusives`}
           className="grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-2"
         >
           {pokemon.map((entry) => (
@@ -90,7 +108,8 @@ const ExclusivesColumn = ({
  * v3's Version exclusives: one column per game of the pair, the picked game
  * first, then the other's, which you would trade for. Each column shows its
  * first twelve; Show all opens both. A phone has room for one column, so a
- * switch between the two games picks which one shows, the page's game first.
+ * switch between the two games picks which one shows, the page's game first,
+ * and the column under it has no heading of its own.
  */
 export const GameDetailExclusivesSection = ({
   exclusives,
@@ -151,6 +170,7 @@ export const GameDetailExclusivesSection = ({
             <ExclusivesColumn
               key={column.version.game.slug}
               column={column}
+              isNamedBySwitch={isSwitching}
               isOther={isOther}
               showAll={showAll}
               /* v3: the other game's column steps back, until you reach for it. */

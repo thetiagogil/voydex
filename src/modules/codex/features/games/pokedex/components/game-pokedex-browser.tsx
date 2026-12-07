@@ -235,7 +235,7 @@ export const GamePokedexBrowser = ({ data, head }: GamePokedexBrowserProps) => {
         aria-label={`${pokedexName} entries`}
         className="mt-5 max-md:mt-0"
       >
-        <div className="mt-4 max-md:mt-3">
+        <div className="mt-4 max-md:mt-0">
           {visiblePokemon.length ? (
             view === "grid" || isPhone ? (
               <PokemonCardGrid>

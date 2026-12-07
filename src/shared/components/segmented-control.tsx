@@ -61,6 +61,13 @@ type SegmentedControlProps<TValue extends string> = {
    */
   phoneScroll?: boolean;
   /*
+   * On phones the options share the whole row and never scroll: each is as
+   * wide as its words and grows to fill the row, so a short switch (a page's
+   * two or three tabs) shows all it has. Under 380px the counts step aside
+   * to keep every label whole.
+   */
+  phoneFit?: boolean;
+  /*
    * Every pill the same width, for a row of short marks that reads as a
    * scale (the generations I to IX), so the row doesn't step in and out.
    */
@@ -130,6 +137,7 @@ export const SegmentedControl = <TValue extends string>({
   iconOnly = false,
   onValueChange,
   options,
+  phoneFit = false,
   phoneScroll = false,
   selectedTone: selectedToneProp,
   size = "md",
@@ -163,6 +171,8 @@ export const SegmentedControl = <TValue extends string>({
                 "bg-ink/6 no-scrollbar gap-0.5 overflow-x-auto rounded-full p-1",
         phoneScroll &&
           "no-scrollbar -mx-(--page-gutter) w-[calc(100%+2*var(--page-gutter))] max-w-none flex-nowrap overflow-x-auto px-(--page-gutter) py-1.5 sm:mx-0 sm:w-auto sm:max-w-full sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0",
+        phoneFit &&
+          "max-md:flex max-md:w-full max-md:flex-nowrap max-md:gap-1.5",
         className,
       )}
     >
@@ -201,6 +211,7 @@ export const SegmentedControl = <TValue extends string>({
           iconOnly && "px-3.5 sm:px-3",
           evenWidth && "w-12 justify-center px-0",
           fullWidth && "flex-1 justify-center",
+          phoneFit && "max-md:flex-auto max-md:justify-center max-md:px-2.5",
           /*
            * The pick is filled, with no band. The weight never changes, so
            * picking one doesn't shift its row.
@@ -248,6 +259,7 @@ export const SegmentedControl = <TValue extends string>({
                 className={cn(
                   "copy-label tabular-nums",
                   isActive ? "text-current" : "text-ink-3",
+                  phoneFit && "max-[380px]:hidden",
                 )}
               >
                 {option.count}

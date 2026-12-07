@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   getPokemonDetailCompactWhereToFindRows,
+  getPokemonDetailWhereToFindSummary,
   getPokemonDetailWhereToFindRows,
   type PokemonDetailWhereToFindRow,
 } from "@/modules/codex/features/pokemon/detail/sections/availability/pokemon-detail-availability-display";
@@ -222,6 +223,7 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
       key: "Gift:Received after becoming Champion.",
       label: "Gift",
       noteBesidePlaces: "Received after becoming Champion.",
+      saidByPlaces: false,
     });
   });
 
@@ -231,6 +233,7 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
       key: "Gift:How this way works.",
       label: "Gift",
       noteBesidePlaces: null,
+      saidByPlaces: false,
     });
   });
 
@@ -239,9 +242,10 @@ describe("getPokemonDetailWhereToFindRows ways", () => {
       { name: "Native Encounter", slug: "native_encounter" },
       { name: "Raid or Special Encounter", slug: "raid_or_special" },
     ]) {
-      expect(
-        getWay(found(method, "Wild in the Isle of Armor."))?.noteBesidePlaces,
-      ).toBeNull();
+      const way = getWay(found(method, "Wild in the Isle of Armor."));
+
+      expect(way?.noteBesidePlaces).toBeNull();
+      expect(way?.saidByPlaces).toBe(true);
     }
   });
 });
@@ -269,6 +273,7 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
     key: "Wild:",
     noteBesidePlaces: null,
     label: "Wild",
+    saidByPlaces: true,
   };
   const route1 = {
     detail: "Tall grass, Lv 2–5",
@@ -346,6 +351,7 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
               key: "Gift:",
               label: "Gift",
               noteBesidePlaces: null,
+              saidByPlaces: false,
             },
           ],
         }),
@@ -369,6 +375,68 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
       ["The Isle of Armor"],
       ["The Crown Tundra"],
     ]);
+  });
+
+  it("says a closed row's answer for the game the entry is read in", () => {
+    const summary = (rows: PokemonDetailWhereToFindRow[]) =>
+      getPokemonDetailWhereToFindSummary(
+        getPokemonDetailCompactWhereToFindRows(rows),
+      );
+    const route2 = { ...route1, key: "place-2", label: "Route 2" };
+    const gift = {
+      detail: null,
+      key: "Gift:",
+      label: "Gift",
+      noteBesidePlaces: null,
+      saidByPlaces: false,
+    };
+
+    /* Several places, counted once across the games and their expansions. */
+    expect(
+      summary([
+        row("Sword", { places: [route1, route2], ways: [wild] }),
+        row("Shield", { places: [route1, route2], ways: [wild] }),
+        row("The Isle of Armor", {
+          cover: null,
+          href: null,
+          places: [route1],
+          ways: [wild],
+        }),
+      ]),
+    ).toBe("Sword and Shield · 2 places");
+    /* One place is named. */
+    expect(summary([row("Sword", { places: [route1], ways: [wild] })])).toBe(
+      "Sword · Route 1",
+    );
+    /* No place recorded: the ways. */
+    expect(summary([row("Brilliant Diamond", { ways: [gift] })])).toBe(
+      "Brilliant Diamond · Gift",
+    );
+    /* Not there at all. */
+    expect(summary([row("Sword"), row("Shield")])).toBe(
+      "Sword and Shield · Not in this version",
+    );
+    expect(summary([])).toBeNull();
+    /* A version exclusive names the game that has it, not the first one. */
+    expect(
+      summary([
+        row("Sword"),
+        row("Shield", { places: [route1, route2], ways: [wild] }),
+      ]),
+    ).toBe("Shield · 2 places");
+    /* Only in an expansion: the expansion, not the base games. */
+    expect(
+      summary([
+        row("Sword", { missingLabel: "Not in the base game" }),
+        row("Shield", { missingLabel: "Not in the base game" }),
+        row("The Crown Tundra", {
+          cover: null,
+          href: null,
+          places: [route1],
+          ways: [wild],
+        }),
+      ]),
+    ).toBe("The Crown Tundra · Route 1");
   });
 
   it("joins three versions that read the same, and leaves the rows it was given alone", () => {

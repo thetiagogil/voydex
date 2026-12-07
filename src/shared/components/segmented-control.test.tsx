@@ -290,4 +290,27 @@ describe("SegmentedControl selected tone", () => {
     expect(html).toContain('aria-pressed="true"');
     expect(html).not.toMatch(/>Moves<\/button>/);
   });
+
+  it("shares a phone's row between a few tabs, never scrolling sideways", () => {
+    const markup = renderToStaticMarkup(
+      <SegmentedControl<Section>
+        ariaLabel="Collection"
+        phoneFit
+        variant="tabs"
+        value="pokemon"
+        options={[
+          option({ count: 99, href: "/pokemon" }),
+          option({ count: 38, href: "/games", label: "Games", value: "games" }),
+        ]}
+      />,
+    );
+    const [nav] = markup.match(/<nav[^>]*>/) ?? [];
+
+    expect(nav).toContain("max-md:flex-nowrap");
+    expect(nav).toContain("max-md:w-full");
+    expect(nav).not.toContain("overflow-x-auto");
+    /* Each tab grows to fill the row, and counts step aside on the narrowest. */
+    expect(markup.match(/max-md:flex-auto/g)).toHaveLength(2);
+    expect(markup.match(/<small[^>]*max-\[380px\]:hidden/g)).toHaveLength(2);
+  });
 });

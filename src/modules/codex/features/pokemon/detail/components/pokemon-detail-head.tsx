@@ -1,8 +1,14 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+
 import { appRoutes } from "@/config/routes";
 import { PokemonDetailSpeciesSelector } from "@/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector";
 import { CodexGenerationPills } from "@/modules/codex/shared/components/codex-generation-pills";
 import { CodexHead } from "@/modules/codex/shared/components/codex-head";
 import type { SegmentedControlOption } from "@/shared/components/segmented-control";
+import { SelectControl } from "@/shared/components/select-control";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 type PokemonDetailHeadProps = {
   activePokemon: {
@@ -12,6 +18,8 @@ type PokemonDetailHeadProps = {
   activeVersionGroupSlug: string;
   /* The games of the generation the entry covers, as in "Sword and Shield". */
   gameNames: string[];
+  /* Each generation's games by its slug, for a phone's menu. */
+  generationGameNames: Record<string, string>;
   generationOptions: SegmentedControlOption<string>[];
   generationSlug: string;
 };
@@ -22,28 +30,75 @@ type PokemonDetailHeadProps = {
  * the path. The entry reads by generation; under the pills, in quiet text
  * with a hairline between each, the games of it the Pokémon (or this form)
  * is in, so a form found in one game
- * only (Hisuian Arcanine in Legends: Arceus) says so.
+ * only (Hisuian Arcanine in Legends: Arceus) says so. A phone has no room
+ * for nine pills in a line, and a row that scrolls sideways hides most of
+ * them: there the generation is one menu beside the path, each generation
+ * with the games it is found in under its name.
  */
 export const PokemonDetailHead = ({
   activePokemon,
   activeVersionGroupSlug,
   gameNames,
+  generationGameNames,
   generationOptions,
   generationSlug,
 }: PokemonDetailHeadProps) => {
-  return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 lg:items-start">
-      <div className="min-w-0">
-        <CodexHead
-          trail={[{ href: appRoutes.codexPokemon, label: "Pokémon" }]}
-          trailEnd={
-            <PokemonDetailSpeciesSelector
-              activePokemon={activePokemon}
-              activeVersionGroupSlug={activeVersionGroupSlug}
-            />
-          }
+  const isPhone = useIsMobile();
+  const router = useRouter();
+  const path = (
+    <CodexHead
+      trail={[{ href: appRoutes.codexPokemon, label: "Pokémon" }]}
+      trailEnd={
+        <PokemonDetailSpeciesSelector
+          activePokemon={activePokemon}
+          activeVersionGroupSlug={activeVersionGroupSlug}
+        />
+      }
+    />
+  );
+
+  if (isPhone) {
+    return (
+      <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
+        <div className="min-w-0">{path}</div>
+        <SelectControl
+          ariaLabel="Generation"
+          size="sm"
+          variant="paper"
+          placeholder="Generation"
+          value={generationSlug}
+          options={generationOptions.map((option) => ({
+            /*
+             * The open generation names the games this form is in, as the
+             * line under a computer's pills does (Hisuian Arcanine: Legends:
+             * Arceus only).
+             */
+            description: option.disabled
+              ? "Not in these games"
+              : option.value === generationSlug && gameNames.length
+                ? gameNames.join(", ")
+                : generationGameNames[option.value],
+            disabled: option.disabled,
+            label: `Generation ${option.label}`,
+            value: option.value,
+          }))}
+          onValueChange={(slug) => {
+            const picked = generationOptions.find(
+              (option) => option.value === slug,
+            );
+
+            if (picked?.href && slug !== generationSlug) {
+              router.push(picked.href, { scroll: false });
+            }
+          }}
         />
       </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 lg:items-start">
+      <div className="min-w-0">{path}</div>
       <div className="flex w-full min-w-0 flex-col gap-2 md:ml-auto md:w-auto md:items-end lg:pt-3.5">
         <CodexGenerationPills
           options={generationOptions}

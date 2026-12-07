@@ -1,5 +1,3 @@
-"use client";
-
 import { Link } from "@/shared/components/link";
 
 import { appRoutes } from "@/config/routes";
@@ -14,7 +12,6 @@ import { formatPokedexName } from "@/modules/reference/features/pokemon/utils/po
 import type { GamePokedexData } from "@/modules/reference/types";
 import { PageHeader } from "@/shared/components/page-header";
 import { SegmentedControl } from "@/shared/components/segmented-control";
-import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 type GamePokedexHeadSectionProps = {
   data: GamePokedexData;
@@ -28,29 +25,14 @@ type GamePokedexHeadSectionProps = {
  * Pokédexes, its expansions' (Galar, Isle of Armor, Crown Tundra) and its
  * own National Pokédex on the right. The sentence names the games, since a
  * Kanto Pokédex in Red and Blue isn't the one in FireRed and LeafGreen. A
- * phone keeps the box, the name and the switch: the path above already says
- * the games, and the screen is for the list.
+ * phone keeps the box and the name: the path above says the games and
+ * picks the Pokédex (`GamePokedexPicker`), and the screen is for the list.
  */
 export const GamePokedexHeadSection = ({
   data,
 }: GamePokedexHeadSectionProps) => {
   const versionGroupTitle = getVersionGroupTitle(data.versionGroup.name);
   const coverGame = data.games[0] ?? null;
-  const isPhone = useIsMobile();
-  const description = (
-    <>
-      The{" "}
-      <b className="text-ink font-extrabold tabular-nums">
-        {data.entries.length.toLocaleString()}
-      </b>{" "}
-      Pokémon of this Pokédex in{" "}
-      <b className="text-ink font-extrabold">
-        {getVersionGroupShortName(data.versionGroup.name)}
-      </b>
-      , numbered the way{" "}
-      {data.games.length > 1 ? "the games list" : "the game lists"} them.
-    </>
-  );
 
   return (
     <section
@@ -78,13 +60,27 @@ export const GamePokedexHeadSection = ({
         headingId="game-pokedex-title"
         title={formatPokedexName(data.pokedex.name)}
         className="min-w-0 flex-1 pt-0 sm:flex-wrap sm:pt-0"
-        description={isPhone ? undefined : description}
+        quietOnPhones
+        description={
+          <>
+            The{" "}
+            <b className="text-ink font-extrabold tabular-nums">
+              {data.entries.length.toLocaleString()}
+            </b>{" "}
+            Pokémon of this Pokédex in{" "}
+            <b className="text-ink font-extrabold">
+              {getVersionGroupShortName(data.versionGroup.name)}
+            </b>
+            , numbered the way{" "}
+            {data.games.length > 1 ? "the games list" : "the game lists"} them.
+          </>
+        }
         action={
           data.pokedexes.length > 1 ? (
             <SegmentedControl
               ariaLabel={`Pokédexes in ${versionGroupTitle}`}
               selectedTone="strong"
-              className="no-scrollbar -mx-4 w-[calc(100%+2rem)] max-w-none flex-nowrap overflow-x-auto px-4 py-1.5 sm:mx-0 sm:w-auto sm:max-w-full sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0"
+              className="no-scrollbar -mx-4 w-[calc(100%+2rem)] max-w-none flex-nowrap overflow-x-auto px-4 py-1.5 max-md:hidden sm:mx-0 sm:w-auto sm:max-w-full sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0"
               value={data.pokedex.slug}
               options={data.pokedexes.map((pokedex) => ({
                 count: data.pokemonCountByPokedexId[pokedex.id],

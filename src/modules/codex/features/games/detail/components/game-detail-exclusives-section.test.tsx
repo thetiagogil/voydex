@@ -51,8 +51,10 @@ describe("GameDetailExclusivesSection", () => {
   it("from 768px shows both games side by side, the other one stepped back", () => {
     const markup = render([sword, shield]);
 
-    expect(markup).toContain("Only in Sword");
-    expect(markup).toContain("Only in Shield");
+    /* The title says they are exclusives: a column only names its game. */
+    expect(markup).not.toContain("Only in");
+    expect(markup).toMatch(/<h3[^>]*>Sword<\/h3>/);
+    expect(markup).toMatch(/<h3[^>]*>Shield<\/h3>/);
     expect(markup).toContain("Seedot");
     expect(markup).toContain("Lotad");
     expect(markup.match(/step-back/g)).toHaveLength(1);
@@ -82,9 +84,11 @@ describe("GameDetailExclusivesSection on a phone", () => {
     expect(markup).toMatch(
       /aria-pressed="true"[^>]*>(?:(?!<\/button>).)*Sword/,
     );
-    expect(markup).toContain("Only in Sword");
+    /* The switch names the game: the column under it has no heading. */
+    expect(markup).not.toContain("Only in");
+    expect(markup).not.toContain("<h3");
+    expect(markup).toContain('aria-label="Sword exclusives"');
     expect(markup).toContain("Seedot");
-    expect(markup).not.toContain("Only in Shield");
     expect(markup).not.toContain("Lotad");
     /* The one you picked is the one you reach for: nothing steps back. */
     expect(markup).not.toContain("step-back");

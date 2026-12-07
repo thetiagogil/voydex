@@ -30,10 +30,11 @@ const formatPlanCount = (count: number) =>
  * Plans until restored, as archived Plays are from your Plays.
  */
 const ArchivedPlansView = ({ plans }: { plans: MyPlan[] }) => (
-  <div className="flex flex-col gap-4 sm:gap-6">
+  <div className="flex flex-col gap-4 md:gap-6">
     <PageBand>
       <PageHeader
         title="Archived Plans"
+        quietOnPhones
         description={
           plans.length
             ? `${formatPlanCount(plans.length)} · hidden from My Plans until you restore them`
@@ -107,6 +108,7 @@ export const MainlineMyPlansPage = ({
     <div className="flex flex-col gap-1">
       <PageHeader
         title="My Plans"
+        quietOnPhones
         description={
           plans.length
             ? `${formatPlanCount(plans.length)} across ${gameCount} ${gameCount === 1 ? "game" : "games"}`
@@ -123,7 +125,7 @@ export const MainlineMyPlansPage = ({
   );
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-6">
+    <div className="flex flex-col gap-4 md:gap-6">
       {plans.length ? (
         <MyPlansBrowser head={head} plans={plans} />
       ) : (

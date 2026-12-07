@@ -13,6 +13,7 @@ import { Link } from "@/shared/components/link";
 
 import {
   getPokemonDetailCompactWhereToFindRows,
+  getPokemonDetailWhereToFindSummary,
   type PokemonDetailWhereToFindCompactRow,
   type PokemonDetailWhereToFindPlace,
   type PokemonDetailWhereToFindRow,
@@ -20,7 +21,10 @@ import {
 } from "@/modules/codex/features/pokemon/detail/sections/availability/pokemon-detail-availability-display";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import {
+  DetailSectionCard,
+  type DetailSectionLayout,
+} from "@/shared/components/detail-section-card";
 import { FoldPanel } from "@/shared/components/fold";
 import { TextLink } from "@/shared/components/text-link";
 import { Button } from "@/shared/components/ui/button";
@@ -45,6 +49,8 @@ type PokemonDetailAvailabilityCardProps = {
     isOpen: boolean;
     rows: PokemonDetailWhereToFindRow[];
   }[];
+  /* `row` on a phone, where the entry lists its sections as rows that open. */
+  layout?: DetailSectionLayout;
   /* What it is read in, as in "Generation VIII". */
   scopeName: string;
 };
@@ -62,8 +68,9 @@ const WhereToFindWays = ({
   ways,
 }: {
   /*
-   * A phone's places say how and where: beside them a way keeps only this
-   * game's own note (`noteBesidePlaces`), never its general description.
+   * A phone's places say how and where: beside them a way met there
+   * (`saidByPlaces`) goes unnamed, and any other keeps only this game's own
+   * note (`noteBesidePlaces`), never its general description.
    */
   besidePlaces?: boolean;
   missingLabel: string;
@@ -79,6 +86,10 @@ const WhereToFindWays = ({
       ways.map((way) => {
         const detail = besidePlaces ? way.noteBesidePlaces : way.detail;
 
+        if (besidePlaces && way.saidByPlaces) {
+          return null;
+        }
+
         return (
           <span key={way.key} className="block">
             <span className="block font-bold">{way.label}</span>
@@ -92,19 +103,24 @@ const WhereToFindWays = ({
       <span className="text-ink-2 font-semibold">{missingLabel}</span>
     )}
     {places.length ? (
-      <ul className="mt-1 flex flex-col gap-1">
+      /*
+       * Two columns every game's list shares: the places down the left
+       * and how each is met down the right, so both read straight down
+       * and line up from one game to the next.
+       */
+      <ul className="mt-1 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-3 gap-y-1.5 lg:grid-cols-[13rem_minmax(0,1fr)]">
         {places.map((place, index) => (
           <li
             key={place.key}
             ref={index === placeToFocus?.index ? placeToFocus.ref : undefined}
             tabIndex={index === placeToFocus?.index ? -1 : undefined}
             className={cn(
-              "text-13 leading-snug",
+              "text-13 col-span-2 grid grid-cols-subgrid leading-snug",
               index === placeToFocus?.index && "focus-ring rounded-xs",
             )}
           >
             <span className="font-bold">{place.label}</span>
-            <span className="text-ink-2"> — {place.detail}</span>
+            <span className="text-ink-2">{place.detail}</span>
           </li>
         ))}
       </ul>
@@ -248,6 +264,7 @@ const CompactWhereToFindRow = ({
 export const PokemonDetailAvailabilityCard = ({
   compact = false,
   groups,
+  layout,
   scopeName,
 }: PokemonDetailAvailabilityCardProps) => {
   const [showOtherGames, setShowOtherGames] = useState(false);
@@ -295,6 +312,8 @@ export const PokemonDetailAvailabilityCard = ({
       id="where-to-find"
       title="Where to find"
       aside={scopeName}
+      layout={layout}
+      summary={getPokemonDetailWhereToFindSummary(rows) ?? "Not recorded yet"}
     >
       {rows.length ? (
         <dl>

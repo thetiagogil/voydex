@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { Accordion } from "@/shared/components/ui/accordion";
+
 import { PokemonDetailAvailabilityCard } from "./pokemon-detail-availability-card";
 import type { PokemonDetailWhereToFindRow } from "./pokemon-detail-availability-display";
 
@@ -9,6 +11,7 @@ const wild = {
   noteBesidePlaces: null,
   key: "Wild",
   label: "Native Encounter",
+  saidByPlaces: true,
 };
 
 const places = (count: number) =>
@@ -107,8 +110,38 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
     expect(shown).toContain(">Shield</a>");
     expect(shown).toContain(">The Isle of Armor<");
     expect(shown).not.toContain("Brilliant Diamond");
-    /* One row for both versions: the way is said once for them. */
-    expect(shown.match(/Native Encounter/g)).toHaveLength(2);
+    /* The places say how it is met: a way met there goes unnamed. */
+    expect(shown).not.toContain("Native Encounter");
+  });
+
+  it("lists places in two columns, the place and how it is met", () => {
+    const shown = beforeFold(render({ compact: true }));
+
+    expect(shown).toContain("grid-cols-subgrid");
+    expect(shown).toMatch(
+      /<span class="font-bold">Route 1<\/span><span class="text-ink-2">Tall grass, Lv 2<\/span>/,
+    );
+    expect(shown).not.toContain(" — ");
+  });
+
+  it("as a row says its answer while closed and names no card", () => {
+    const markup = renderToStaticMarkup(
+      <Accordion>
+        <PokemonDetailAvailabilityCard
+          compact
+          layout="row"
+          groups={[swsh, bdsp]}
+          scopeName="Generation VIII"
+        />
+      </Accordion>,
+    ).replace(/<!-- -->/g, "");
+
+    expect(markup).toContain('data-slot="accordion-item"');
+    expect(markup).toContain('id="where-to-find"');
+    expect(markup).toContain("Sword and Shield · 7 places");
+    expect(markup).not.toContain('data-slot="card"');
+    /* Closed, its content isn't drawn. */
+    expect(markup).not.toContain("Route 1<");
   });
 
   it("folds the generation's other games under one button", () => {
@@ -153,6 +186,7 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
                     noteBesidePlaces: null,
                     key: "Trade",
                     label: "Trade",
+                    saidByPlaces: false,
                   },
                 ],
               }),
@@ -181,6 +215,7 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
                   noteBesidePlaces: "Received after becoming Champion.",
                   key: "Gift",
                   label: "Gift",
+                  saidByPlaces: false,
                 },
                 wild,
               ],

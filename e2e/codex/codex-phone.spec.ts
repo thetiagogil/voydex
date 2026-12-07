@@ -1,18 +1,22 @@
-import { expect, test, type Page } from "../support/test";
+import { expect, test, type Locator, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { waitForAction } from "../support/actions";
+import { expectNoClippedFocusRings } from "../support/clipping";
 import { savePlan } from "../support/plans";
 import { startPlay, uniquePlayName } from "../support/plays";
+import { findSidewaysScrollers } from "../support/sideways";
 import { findSmallTaps } from "../support/taps";
 
 /*
  * The Codex and every list on a phone (below 768px). A list keeps its
  * search and one Filters button on a row under the red bar, the rest in one
- * sheet. A Pokémon's entry leads with what you look up mid game and folds
- * the rest. A game's page switches between its two versions' exclusives and
- * sends Plan a team to the Planner tab (`plan-a-team.spec.ts`). The
- * computer keeps its folding toolbar and its pages (`codex.spec.ts`).
+ * sheet. A Pokémon's entry is one card of rows that open, what you look up
+ * mid game first. Nothing but a table scrolls sideways: a few tabs share
+ * the row, and a longer pick (the generation, a game's Pokédex) is a menu.
+ * A game's page switches between its two versions' exclusives and sends
+ * Plan a team to the Planner tab (`plan-a-team.spec.ts`). The computer
+ * keeps its folding toolbar and its pages (`codex.spec.ts`).
  */
 const titleBar = (page: Page) => page.locator("[data-phone-title-bar]");
 
@@ -22,6 +26,19 @@ const overflow = (page: Page) =>
 /* The dev server's own corner mark is no part of the app. */
 const hideDevMark = (page: Page) =>
   page.addStyleTag({ content: "nextjs-portal{display:none!important}" });
+
+/* A row of a Pokémon's entry, by its id, and the button that opens it. */
+const entryRow = (page: Page, id: string) => {
+  const row = page.locator(`#${id}`);
+
+  return { row, trigger: row.getByRole("button").first() };
+};
+
+/* How many screens tall the page is. */
+const screens = (page: Page) =>
+  page.evaluate(
+    () => document.documentElement.scrollHeight / window.innerHeight,
+  );
 
 /* Where a section starts on the page, in pixels from its top. */
 const topOf = (page: Page, id: string) =>
@@ -34,7 +51,23 @@ const topOf = (page: Page, id: string) =>
     id,
   );
 
+/*
+ * The strip of wall between a page's band and the search row under it, or
+ * null when the row doesn't sit under a band.
+ */
+const gapUnderBand = (row: Locator) =>
+  row.evaluate((element) => {
+    const band = element.previousElementSibling;
+
+    return band?.classList.contains("page-band")
+      ? element.getBoundingClientRect().top -
+          band.getBoundingClientRect().bottom
+      : null;
+  });
+
 type PhoneList = {
+  /* Its row sits right under the page's band (its title and tabs). */
+  band?: boolean;
   label: string | RegExp;
   path: string;
   /* Stays under the red bar as the list scrolls; the Planner's scrolls along. */
@@ -48,7 +81,7 @@ type PhoneList = {
  */
 const expectPhoneFilterRow = async (
   page: Page,
-  { label, path, pinned = true }: PhoneList,
+  { band = false, label, path, pinned = true }: PhoneList,
 ) => {
   await page.goto(path, { waitUntil: "networkidle" });
 
@@ -71,6 +104,22 @@ const expectPhoneFilterRow = async (
     `${path} search and Filters on one line`,
   ).toBeLessThan(2);
   expect(button.x).toBeGreaterThan(search.x + search.width - 1);
+
+  /*
+   * Under a band the row is one piece with it: no strip of the wall shows
+   * between the page's head and its search (the Collection once had one).
+   */
+  const above = await gapUnderBand(row);
+
+  if (band) {
+    expect(above, `${path} row sits under its band`).not.toBeNull();
+  }
+
+  if (above !== null) {
+    expect(Math.abs(above), `${path} row joins its band`).toBeLessThan(1);
+  }
+
+  expect(await findSidewaysScrollers(page), `${path} sideways`).toEqual([]);
 
   if (pinned) {
     const canScroll = await page.evaluate(
@@ -127,6 +176,7 @@ test.describe("The Codex and lists on a phone", () => {
       { label: "Search and filter Pokémon", path: "/app/codex/pokemon" },
       { label: "Search and filter games", path: "/app/codex/games" },
       {
+        band: true,
         label: "Search and filter the Kanto Pokédex",
         path: "/app/codex/games/rb/pokedexes/kanto",
       },
@@ -162,11 +212,23 @@ test.describe("The Codex and lists on a phone", () => {
         label: /^Search and filter /,
         path: `/app/plays/play/progress/pokedex?id=${playId}`,
       },
-      { label: /^Search and filter /, path: "/app/collection" },
-      { label: /^Search and filter /, path: "/app/collection?view=favourites" },
-      { label: /^Search and filter /, path: "/app/collection?view=games" },
-      { label: /^Search and filter /, path: "/app/plans" },
-      { label: /^Search and filter your /, path: "/app/library?tab=rules" },
+      { band: true, label: /^Search and filter /, path: "/app/collection" },
+      {
+        band: true,
+        label: /^Search and filter /,
+        path: "/app/collection?view=favourites",
+      },
+      {
+        band: true,
+        label: /^Search and filter /,
+        path: "/app/collection?view=games",
+      },
+      { band: true, label: /^Search and filter /, path: "/app/plans" },
+      {
+        band: true,
+        label: /^Search and filter your /,
+        path: "/app/library?tab=rules",
+      },
       {
         label: "Search and filter the Pokémon in Red / Blue",
         path: "/app/planner?vg=rb",
@@ -195,7 +257,7 @@ test.describe("The Codex and lists on a phone", () => {
     await expect(page.getByText(/^Showing/)).toHaveCount(0);
   });
 
-  test("a Pokémon's entry leads with where to find and evolution, inside two screens @phone", async ({
+  test("a Pokémon's entry is rows that open, Where to find first and open, inside three screens @phone", async ({
     page,
   }) => {
     test.setTimeout(180_000);
@@ -207,21 +269,54 @@ test.describe("The Codex and lists on a phone", () => {
       waitUntil: "networkidle",
     });
 
-    /* What you look up mid game, in order, then the fold. */
+    /* What you look up mid game, in order, then the facts you rarely need. */
     const order = [
       "where-to-find",
       "evolution",
       "type-matchups",
       "abilities",
       "learnset",
-      "more-facts",
+      "base-stats",
+      "training",
+      "breeding",
+      "pokedex-numbers",
+      "pokedex-entry",
     ];
     const tops = await Promise.all(order.map((id) => topOf(page, id)));
 
     expect(tops).toEqual([...tops].sort((first, second) => first - second));
 
+    /* Only Where to find is open, and every closed row says its answer. */
+    for (const id of order) {
+      await expect(entryRow(page, id).trigger, id).toHaveAttribute(
+        "aria-expanded",
+        id === "where-to-find" ? "true" : "false",
+      );
+    }
+
+    await expect(entryRow(page, "evolution").trigger).toContainText(
+      "Charmander → Charmeleon → Charizard",
+    );
+    await expect(entryRow(page, "type-matchups").trigger).toContainText(
+      /Weak to.*Rock/,
+    );
+    await expect(entryRow(page, "abilities").trigger).toContainText(
+      "Blaze · Solar Power",
+    );
+    await expect(entryRow(page, "learnset").trigger).toContainText(
+      /\d+ moves in Sword and Shield/,
+    );
+    await expect(entryRow(page, "base-stats").trigger).toContainText(
+      "Total 534",
+    );
+
+    /* The band keeps to the Pokémon: its Pokédex words wait in their row. */
+    await expect(
+      page.getByRole("region", { name: "Charizard" }),
+    ).not.toContainText("tall and");
+
     /* Pokémon with many places and long Pokédex words, on the narrower phones too. */
-    for (const width of [390, 360]) {
+    for (const width of [390, 360, 320]) {
       await page.setViewportSize({ width, height });
 
       for (const entry of [
@@ -238,17 +333,17 @@ test.describe("The Codex and lists on a phone", () => {
         await expect(page.locator("#evolution")).toBeVisible();
 
         expect
-          .soft(await topOf(page, "where-to-find"), `${entry} at ${width}`)
-          .toBeLessThan(2 * height);
-        expect
-          .soft(await topOf(page, "evolution"), `${entry} at ${width}`)
-          .toBeLessThan(2 * height);
+          .soft(await screens(page), `${entry} at ${width}`)
+          .toBeLessThan(3.5);
         expect.soft(await overflow(page), `${entry} at ${width}`).toBe(0);
+        expect
+          .soft(await findSidewaysScrollers(page), `${entry} at ${width}`)
+          .toEqual([]);
       }
     }
   });
 
-  test("an entry folds its stats, training and breeding, and the page ends where its content does @phone", async ({
+  test("a row opens in place and the entry remembers it for the next Pokémon @phone", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 664 });
@@ -256,20 +351,76 @@ test.describe("The Codex and lists on a phone", () => {
       waitUntil: "networkidle",
     });
 
-    const more = page.getByRole("button", {
-      name: "Stats, training and breeding",
+    const stats = entryRow(page, "base-stats");
+    const before = await topOf(page, "base-stats");
+
+    await stats.trigger.click();
+    await expect(stats.trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(stats.row.getByRole("meter").first()).toBeVisible();
+    /* It opens where it is: the row doesn't move. */
+    expect(await topOf(page, "base-stats")).toBe(before);
+
+    /* Where to find closes and the page shrinks to its rows. */
+    await entryRow(page, "where-to-find").trigger.click();
+    await expect(entryRow(page, "where-to-find").trigger).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    await expect(entryRow(page, "where-to-find").trigger).toContainText(
+      /Sword and Shield · /,
+    );
+
+    /* The next Pokémon opens the same way. */
+    await page.goto("/app/codex/pokemon/pikachu?game=swsh", {
+      waitUntil: "networkidle",
     });
-    const panel = page.locator("#more-facts-panel");
+    await expect(entryRow(page, "base-stats").trigger).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+    await expect(entryRow(page, "where-to-find").trigger).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
 
-    await expect(more).toHaveAttribute("aria-expanded", "false");
-    await expect(panel).toHaveAttribute("inert", "");
-    expect((await panel.boundingBox())!.height).toBe(0);
+    await expectAccessible(page);
+  });
 
-    /*
-     * A closed fold holds nothing open: the page is as tall as what it
-     * shows. Words kept for screen readers inside a fold once stood below
-     * it, leaving a blank screen under the last section.
-     */
+  test("an entry with every row open still fits, ends where its content does and reads to a screen reader @phone", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 360, height: 664 });
+    await page.goto("/app/codex/pokemon/eevee?game=swsh", {
+      waitUntil: "networkidle",
+    });
+    await hideDevMark(page);
+
+    for (const id of [
+      "evolution",
+      "type-matchups",
+      "abilities",
+      "learnset",
+      "base-stats",
+      "training",
+      "breeding",
+      "pokedex-numbers",
+      "pokedex-entry",
+    ]) {
+      await entryRow(page, id).trigger.click();
+      await expect(entryRow(page, id).trigger).toHaveAttribute(
+        "aria-expanded",
+        "true",
+      );
+    }
+
+    expect(await overflow(page)).toBe(0);
+    expect(await findSidewaysScrollers(page)).toEqual([]);
+    expect(await findSmallTaps(page)).toEqual([]);
+    /* What starts an open row (a stage, the Game menu) shows its whole ring. */
+    await expectNoClippedFocusRings(page);
+
+    /* The page is as tall as what it shows: nothing blank under the last row. */
     const blank = await page.evaluate(() => {
       const main = document.querySelector("main")!;
 
@@ -280,19 +431,10 @@ test.describe("The Codex and lists on a phone", () => {
     });
 
     expect(blank).toBeLessThan(160);
-
-    await more.click();
-    await expect(more).toHaveAttribute("aria-expanded", "true");
-    await expect(panel).not.toHaveAttribute("inert", "");
-
-    for (const name of ["Base stats", "Training", "Breeding"]) {
-      await expect(page.getByRole("region", { name })).toBeVisible();
-    }
-
     await expectAccessible(page);
   });
 
-  test("a link straight to a folded section opens the fold @phone", async ({
+  test("a link straight to a row opens it, clear of the red bar @phone", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 664 });
@@ -300,55 +442,107 @@ test.describe("The Codex and lists on a phone", () => {
       waitUntil: "networkidle",
     });
 
+    const stats = entryRow(page, "base-stats");
+
+    await expect(stats.trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(stats.row.getByRole("meter").first()).toBeVisible();
+
+    const bar = (await titleBar(page).boundingBox())!;
+
+    /* The page went to it: on screen, and not under the bar. */
+    const box = (await stats.row.boundingBox())!;
+
+    expect(box.y).toBeGreaterThanOrEqual(bar.y + bar.height - 1);
+    expect(box.y).toBeLessThan(664 / 2);
+    /* No row of section links: the rows are their own index. */
     await expect(
-      page.getByRole("button", { name: "Stats, training and breeding" }),
-    ).toHaveAttribute("aria-expanded", "true");
-    await expect(
-      page.getByRole("region", { name: "Base stats" }),
-    ).toBeVisible();
+      page.getByRole("navigation", { name: "Charizard: sections" }),
+    ).toHaveCount(0);
   });
 
-  test("an entry's sections are one tap away on a row pinned under the red bar @phone", async ({
+  test("the generation is a menu beside the path, each with its games @phone", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 664 });
-    await page.goto("/app/codex/pokemon/charizard?game=swsh", {
+    await page.goto("/app/codex/pokemon/pikachu?game=swsh", {
       waitUntil: "networkidle",
     });
-    await hideDevMark(page);
 
-    const sections = page.getByRole("navigation", {
-      name: "Charizard: sections",
+    const generation = page.getByRole("combobox", { name: "Generation" });
+
+    await expect(generation).toContainText("Generation VIII");
+    /* No row of nine pills to scroll through. */
+    await expect(
+      page.getByRole("navigation", { name: "Generation" }),
+    ).toHaveCount(0);
+
+    await generation.click();
+
+    const options = page.getByRole("option");
+
+    await expect(options).toHaveCount(9);
+    await expect(options.filter({ hasText: "Generation VIII" })).toContainText(
+      "Sword and Shield",
+    );
+    await options.filter({ hasText: /^Generation I(?!I|V|X)/ }).click();
+    await expect(page).toHaveURL(/game=(rb|yellow)/);
+    await expect(generation).toContainText(/Generation I(?![IVX])/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pikachu");
+  });
+
+  test("a generation the Pokémon isn't in can't be picked @phone", async ({
+    page,
+  }) => {
+    await page.goto("/app/codex/pokemon/wooloo?game=swsh", {
+      waitUntil: "networkidle",
+    });
+    await page.getByRole("combobox", { name: "Generation" }).click();
+
+    const first = page.getByRole("option").first();
+
+    await expect(first).toContainText("Not in these games");
+    await expect(first).toHaveAttribute("aria-disabled", "true");
+  });
+
+  test("the evolution line is a list of stages, a branch a step in, each opening its entry @phone", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto("/app/codex/pokemon/eevee?game=swsh", {
+      waitUntil: "networkidle",
     });
 
-    /* In the order the page draws them; the folded ones under one link. */
-    await expect(sections.getByRole("link")).toHaveText([
-      "Where to find",
-      "Evolution",
-      "Matchups",
-      "Abilities",
-      "Learnset",
-      "Stats & more",
-      "Your Plays",
-    ]);
+    const evolution = entryRow(page, "evolution");
 
-    const bar = (await titleBar(page).boundingBox())!;
-    const row = (await sections.boundingBox())!;
+    await expect(evolution.trigger).toContainText("Eevee and 8 evolutions");
+    await evolution.trigger.click();
 
-    expect(Math.abs(row.y - (bar.y + bar.height))).toBeLessThan(2);
+    const stages = evolution.row.getByRole("listitem");
 
-    await sections.getByRole("link", { name: "Evolution" }).click();
+    await expect(stages).toHaveCount(9);
+    await expect(stages.first().getByRole("link")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(stages.nth(1)).toContainText("Vaporeon");
+    await expect(stages.nth(1)).toContainText("Use Water Stone");
+
+    /* Every branch starts the same step in from Eevee, one under the other. */
+    const lefts = await stages.evaluateAll((items) =>
+      items.map((item) => Math.round(item.getBoundingClientRect().left)),
+    );
+
+    expect(new Set(lefts.slice(1)).size).toBe(1);
+    expect(lefts[1]).toBeGreaterThan(lefts[0]!);
+
+    await stages.nth(1).getByRole("link").click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Vaporeon",
+    );
+    /* The row stays open on the next entry, with Vaporeon the one picked. */
     await expect(
-      sections.getByRole("link", { name: "Evolution" }),
-    ).toHaveAttribute("aria-current", "true");
-
-    /* The section lands under the pinned row, not behind it. */
-    const pinned = (await sections.boundingBox())!;
-    const evolution = (await page.locator("#evolution").boundingBox())!;
-
-    expect(Math.abs(pinned.y - (bar.y + bar.height))).toBeLessThan(2);
-    expect(evolution.y).toBeGreaterThanOrEqual(pinned.y + pinned.height - 1);
-    expect(evolution.y).toBeLessThan(pinned.y + pinned.height + 60);
+      entryRow(page, "evolution").row.locator('[aria-current="page"]'),
+    ).toContainText("Vaporeon");
   });
 
   test("where to find opens on the game you read, its versions as one row, with the rest a tap away @phone", async ({
@@ -359,7 +553,7 @@ test.describe("The Codex and lists on a phone", () => {
       waitUntil: "networkidle",
     });
 
-    const whereToFind = page.getByRole("region", { name: "Where to find" });
+    const whereToFind = page.locator("#where-to-find");
     const rows = whereToFind.locator("dl").first().locator("dt");
 
     await expect(rows).toHaveText([
@@ -380,6 +574,24 @@ test.describe("The Codex and lists on a phone", () => {
       .first();
 
     await expect(swordAndShield.getByRole("listitem")).toHaveCount(2);
+    /* The places say how it is met: no "Native Encounter" over them. */
+    await expect(swordAndShield).not.toContainText("Encounter");
+
+    /* Two straight columns: every place starts on one line, every way on another. */
+    const columns = await swordAndShield
+      .getByRole("listitem")
+      .evaluateAll((items) =>
+        items.map((item) =>
+          [...item.children].map((part) =>
+            Math.round(part.getBoundingClientRect().left),
+          ),
+        ),
+      );
+
+    expect(new Set(columns.map(([place]) => place)).size).toBe(1);
+    expect(new Set(columns.map(([, way]) => way)).size).toBe(1);
+    expect(columns[0]![1]).toBeGreaterThan(columns[0]![0]!);
+
     await swordAndShield
       .getByRole("button", {
         name: /^Show all \d+ places in Sword and Shield$/,
@@ -414,8 +626,21 @@ test.describe("The Codex and lists on a phone", () => {
       waitUntil: "networkidle",
     });
 
-    const learnset = page.getByRole("region", { name: "Learnset" });
+    const { row: learnset, trigger } = entryRow(page, "learnset");
     const ways = learnset.getByRole("group", { name: /learn/i });
+    const game = learnset.getByRole("combobox", { name: "Game" });
+    /* The game is a menu and the ways wrap: nothing to scroll sideways. */
+    const pickAnotherGame = async () => {
+      await game.click();
+      await page
+        .getByRole("option", { selected: false })
+        .and(page.locator(":not([aria-disabled=true])"))
+        .first()
+        .click();
+    };
+
+    await trigger.click();
+    expect(await findSidewaysScrollers(page)).toEqual([]);
 
     await expect(ways.getByRole("button").first()).toContainText("Level up");
     await expect(ways.getByRole("button").first()).toHaveAttribute(
@@ -437,11 +662,7 @@ test.describe("The Codex and lists on a phone", () => {
     );
 
     /* Another game with the search still on: every move again. */
-    await learnset
-      .getByRole("group", { name: "Game" })
-      .getByRole("button", { pressed: false })
-      .first()
-      .click();
+    await pickAnotherGame();
     await expect(ways.getByRole("button").last()).toContainText("All");
     await expect(ways.getByRole("button").last()).toHaveAttribute(
       "aria-pressed",
@@ -450,11 +671,7 @@ test.describe("The Codex and lists on a phone", () => {
 
     /* With no search, another game opens on Level up as the entry did. */
     await learnset.getByRole("searchbox", { name: "Search moves" }).fill("");
-    await learnset
-      .getByRole("group", { name: "Game" })
-      .getByRole("button", { pressed: false })
-      .first()
-      .click();
+    await pickAnotherGame();
     await expect(ways.getByRole("button").first()).toContainText("Level up");
     await expect(ways.getByRole("button").first()).toHaveAttribute(
       "aria-pressed",
@@ -474,20 +691,21 @@ test.describe("The Codex and lists on a phone", () => {
     await expect(
       versions.getByRole("button", { name: /^Sword/ }),
     ).toHaveAttribute("aria-pressed", "true");
+    /* The switch names the game: nothing under it says "Only in Sword" again. */
+    await expect(exclusives.getByText(/Only in/)).toHaveCount(0);
+    await expect(exclusives.getByRole("heading", { level: 3 })).toHaveCount(0);
     await expect(
-      exclusives.getByRole("heading", { name: "Only in Sword" }),
+      exclusives.getByRole("list", { name: "Sword exclusives" }),
     ).toBeVisible();
-    await expect(
-      exclusives.getByRole("heading", { name: "Only in Shield" }),
-    ).toHaveCount(0);
+    await expect(exclusives.getByText("Trade for these")).toHaveCount(0);
 
     await versions.getByRole("button", { name: /^Shield/ }).click();
     await expect(
-      exclusives.getByRole("heading", { name: "Only in Shield" }),
+      exclusives.getByRole("list", { name: "Shield exclusives" }),
     ).toBeVisible();
     await expect(exclusives.getByText("Trade for these")).toBeVisible();
     await expect(
-      exclusives.getByRole("heading", { name: "Only in Sword" }),
+      exclusives.getByRole("list", { name: "Sword exclusives" }),
     ).toHaveCount(0);
     await expectAccessible(page);
 
@@ -527,6 +745,109 @@ test.describe("The Codex and lists on a phone", () => {
 
     await expect(sheet).toBeVisible();
     await expect(sheet.getByText("Display")).toHaveCount(0);
+  });
+
+  test("a game's Pokédexes are a menu at the end of the path @phone", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto("/app/codex/games/swsh/pokedexes/galar", {
+      waitUntil: "networkidle",
+    });
+
+    /* No row of Pokédexes to scroll through, and no line of words over the list. */
+    await expect(
+      page.getByRole("navigation", { name: /Pokédexes/ }),
+    ).toBeHidden();
+    await expect(page.getByText(/Pokémon of this Pokédex in/)).toBeHidden();
+    expect(await findSidewaysScrollers(page)).toEqual([]);
+
+    const picker = page.getByRole("combobox", {
+      name: "Choose another Pokédex. Now showing the Galar Pokédex",
+    });
+
+    await picker.click();
+    await expect(page.getByRole("option")).toHaveText([
+      /Galar.*400 Pokémon/,
+      /Isle of Armor.*Pokémon/,
+      /Crown Tundra.*Pokémon/,
+    ]);
+    await page.getByRole("option", { name: /Isle of Armor/ }).click();
+    await expect(page).toHaveURL(/pokedexes\/isle-of-armor/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Isle of Armor Pokédex",
+    );
+
+    /* A game with one Pokédex has nothing to pick: its name ends the path. */
+    await page.goto("/app/codex/games/rb/pokedexes/kanto", {
+      waitUntil: "networkidle",
+    });
+    await expect(
+      page.getByRole("combobox", { name: /Choose another Pokédex/ }),
+    ).toHaveCount(0);
+  });
+
+  test("a page's few tabs share the row and its words step aside @phone", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+
+    /* 700px is a phone too, where the page's column steps wider from 640px. */
+    for (const width of [700, 390, 360, 320]) {
+      await page.setViewportSize({ width, height: 664 });
+
+      for (const { path, tabs } of [
+        { path: "/app/collection", tabs: "Collection" },
+        { path: "/app/library", tabs: "Library sections" },
+      ]) {
+        await page.goto(path, { waitUntil: "networkidle" });
+
+        /* The search row, where the list has one, is one piece with the band. */
+        const search = page.getByRole("search");
+
+        if (await search.count()) {
+          expect(
+            Math.abs((await gapUnderBand(search.first())) ?? 0),
+            `${path} at ${width}`,
+          ).toBeLessThan(1);
+        }
+
+        const row = page.getByRole("navigation", { name: tabs });
+        const links = row.getByRole("link");
+
+        await expect(links).toHaveCount(3);
+        expect(
+          await findSidewaysScrollers(page),
+          `${path} at ${width}`,
+        ).toEqual([]);
+
+        /* Every tab is on screen, whole, on one line. */
+        const boxes = await links.evaluateAll((items) =>
+          items.map((item) => {
+            const box = item.getBoundingClientRect();
+
+            return {
+              cut: item.scrollWidth > item.clientWidth + 1,
+              left: box.left,
+              right: box.right,
+              top: Math.round(box.top),
+            };
+          }),
+        );
+
+        expect(new Set(boxes.map((box) => box.top)).size).toBe(1);
+        expect(boxes.every((box) => !box.cut)).toBe(true);
+        expect(boxes[0]!.left).toBeGreaterThanOrEqual(0);
+        expect(boxes.at(-1)!.right).toBeLessThanOrEqual(width);
+        expect(await overflow(page), `${path} at ${width}`).toBe(0);
+      }
+    }
+
+    /* The words under a title are for a wider screen. */
+    await page.goto("/app/library", { waitUntil: "networkidle" });
+    await expect(page.getByText(/^Your rules, presets and tags/)).toBeHidden();
+    await page.goto("/app/codex/games/swsh", { waitUntil: "networkidle" });
+    await expect(page.getByText(/^Galar's debut/)).toBeHidden();
   });
 
   test("the Codex fits every phone, each control a 44px tap @phone", async ({

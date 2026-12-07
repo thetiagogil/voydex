@@ -15,7 +15,6 @@ export const PhonePinnedBar = ({
   children,
   joined = false,
   label,
-  navigation = false,
   pageTop = false,
   search = false,
 }: {
@@ -27,8 +26,6 @@ export const PhonePinnedBar = ({
    */
   joined?: boolean;
   label: string;
-  /* Holds links to the page's own parts (an entry's sections): a landmark. */
-  navigation?: boolean;
   /*
    * The first thing on a page outside a Play: flush under the title bar,
    * closing the page's top gap.
@@ -38,7 +35,7 @@ export const PhonePinnedBar = ({
   search?: boolean;
 }) => (
   <div
-    role={search ? "search" : navigation ? "navigation" : "group"}
+    role={search ? "search" : "group"}
     aria-label={label}
     className={cn(
       "bg-band sticky top-[calc(var(--bar-h)+env(safe-area-inset-top))] z-30 -mx-(--page-gutter) grid min-w-0 gap-2 px-(--page-gutter) py-2",

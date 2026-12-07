@@ -194,7 +194,8 @@ export const LibraryBrowser = ({
          */}
         <SegmentedControl
           ariaLabel="Library sections"
-          className="mt-5"
+          className="mt-5 max-md:mt-3"
+          phoneFit
           variant="tabs"
           value={tab}
           options={[

@@ -31,7 +31,8 @@ type ListFiltersProps = {
   phone: boolean;
   /*
    * Phones: what the pinned bar sits flush under. `band`: the page's band,
-   * which ends square for it (`PageBand` `pinnedBarBelow`). `joined`: a
+   * which ends square for it (`PageBand` `pinnedBarBelow`), on a page whose
+   * column steps 16px between its parts, as every list page's does. `joined`: a
    * Play's row of views, or its title bar. `page-top`: the red title bar,
    * on a page whose band has nothing to show. `section`: the same row under
    * a section's title, further down a page, where it scrolls with its list
@@ -78,7 +79,7 @@ export const ListFilters = ({
         </div>
       ) : (
         <PhonePinnedBar
-          joined={place === "joined"}
+          joined={place === "joined" || place === "band"}
           pageTop={place === "page-top"}
           search
           label={label}

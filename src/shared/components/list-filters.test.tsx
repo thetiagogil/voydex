@@ -70,7 +70,8 @@ describe("ListFilters on a phone", () => {
   it("sits flush under whatever is above it", () => {
     expect(renderFilters({ place: "page-top" })).toContain("-mt-(--page-top)");
     expect(renderFilters({ place: "joined" })).toContain("-mt-4");
-    expect(renderFilters({ place: "band" })).not.toMatch(/-mt-/);
+    /* A band page's column steps 16px between its parts: the row closes it. */
+    expect(renderFilters({ place: "band" })).toContain("-mt-4");
   });
 
   it("is the same row under a section's title, where it scrolls with its list", () => {

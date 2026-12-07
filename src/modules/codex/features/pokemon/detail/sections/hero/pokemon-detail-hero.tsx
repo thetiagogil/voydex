@@ -11,6 +11,7 @@ import {
 } from "@/modules/reference/features/pokemon/components/pokemon-form-menu";
 
 import type { PokemonDetailHeroSentencePart } from "@/modules/codex/features/pokemon/detail/sections/hero/pokemon-detail-hero-model";
+import { PokemonDetailHeroWords } from "@/modules/codex/features/pokemon/detail/sections/hero/pokemon-detail-hero-words";
 import { PokemonPortrait } from "@/modules/reference/features/pokemon/components/pokemon-portrait";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
@@ -27,7 +28,10 @@ type PokemonDetailHeroProps = {
    */
   actions?: ReactNode;
   activeFormSlug: string | null;
-  /* What the open game's Pokédex says, one entry per version that has its own words. */
+  /*
+   * What the open game's Pokédex says, one entry per version that has its
+   * own words. A phone hands none: they open from the Pokédex entry row.
+   */
   entries: PokemonDetailPokedexEntryText[];
   eyebrow: PokemonDetailHeroSentencePart[];
   /* The route's heart: a favourite toggle signed in, sign in for a visitor. */
@@ -42,19 +46,6 @@ type PokemonDetailHeroProps = {
   typeSlug: PokemonTypeSlug | null;
 };
 
-/* A sentence's pieces, the figures in bold. */
-const HeroParts = ({ parts }: { parts: PokemonDetailHeroSentencePart[] }) => {
-  return parts.map((part, index) =>
-    part.emphasis ? (
-      <b key={index} className="text-ink font-extrabold">
-        {part.text}
-      </b>
-    ) : (
-      <span key={index}>{part.text}</span>
-    ),
-  );
-};
-
 /*
  * v3's entry hero: the art on its type tint in a white rim, on a lip of its
  * type's shade (v3 `.cx-art`), beside the eyebrow, the name, its types
@@ -64,8 +55,8 @@ const HeroParts = ({ parts }: { parts: PokemonDetailHeroSentencePart[] }) => {
  * page reads for you. Each form is its own page, and the shell remounts the
  * hero for it, so the toggle starts off again. The art and the text sit as
  * one pair centred in the band. On a phone the art is small beside the
- * name and its types, so the hero is one screen and what you came to look
- * up is under it.
+ * name and its types and the words step into a row under the band, so the
+ * hero is a third of a screen and what you came to look up is under it.
  */
 export const PokemonDetailHero = ({
   actions,
@@ -180,33 +171,7 @@ export const PokemonDetailHero = ({
             </div>
           </div>
 
-          {/* The Pokédex's own words, in this game: one paragraph per text, named by version when two differ. */}
-          {entries.length ? (
-            <div className="mt-5 flex flex-col gap-2 max-md:mt-4">
-              {entries.map((entry) => (
-                <p
-                  key={entry.text}
-                  /* A phone reads them a size down, as running text. */
-                  className="text-17 text-ink-2 max-md:text-15 leading-relaxed"
-                >
-                  {entries.length > 1 ? (
-                    <>
-                      <b className="text-ink font-extrabold">
-                        {entry.gameNames.join(" and ")}
-                      </b>{" "}
-                    </>
-                  ) : null}
-                  {entry.text}
-                </p>
-              ))}
-            </div>
-          ) : null}
-
-          {sentence.length ? (
-            <p className="text-17 text-ink-2 max-md:text-15 mt-4 leading-relaxed max-md:mt-3">
-              <HeroParts parts={sentence} />
-            </p>
-          ) : null}
+          <PokemonDetailHeroWords entries={entries} sentence={sentence} />
         </div>
       </div>
     </section>
