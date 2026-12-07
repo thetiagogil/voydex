@@ -1110,7 +1110,8 @@ layout. The look is the same Center look.
   one for their cards, so
   every card lines up. Each arrow points from the middle of its stage's
   card to the middle of the card it becomes: the middle one of three
-  straight on, the others tilted toward theirs. Over each arrow sits the least that says it, on
+  straight on, the others tilted toward theirs, and in a fan each arrow
+  leans from the stage toward its own card. Over each arrow sits the least that says it, on
   the card with no background: the item's sprite, "Lv. 16", a trade, a
   heart for friendship, a move's type, a pin for a place, a gender, the
   sun or moon, two at most, "+1" when there is another way. The words

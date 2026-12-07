@@ -27,7 +27,6 @@ import {
   TipText,
   TipTitle,
 } from "@/shared/components/tip-parts";
-import { cn } from "@/shared/utils/cn";
 
 const timeIcons = {
   day: appIcons.product.timeDay,
@@ -187,17 +186,17 @@ const EvolutionConditionTip = ({
  * on hover, focus or a tap, in a tip like every other.
  */
 export const PokemonDetailEvolutionCondition = ({
-  arrowRotation,
+  arrowAngle,
   edges,
   fromName,
   toName,
   toTypeSlug,
 }: {
   /*
-   * Which way the arrow points, as a rotation from pointing right: toward
-   * the middle of the card it leads to (`getEvolutionArrowRotation`).
+   * Which way the arrow points, in degrees from pointing right: toward the
+   * middle of the card it leads to (`getEvolutionArrowAngle`).
    */
-  arrowRotation: string;
+  arrowAngle: number;
   edges: PokemonEvolutionEdgeSummary[];
   fromName: string;
   toName: string;
@@ -250,7 +249,8 @@ export const PokemonDetailEvolutionCondition = ({
         icon={appIcons.actions.continue}
         size="md"
         aria-hidden
-        className={cn("text-ink-3", arrowRotation)}
+        className="text-ink-3"
+        style={arrowAngle ? { rotate: `${arrowAngle}deg` } : undefined}
       />
     </span>
   );

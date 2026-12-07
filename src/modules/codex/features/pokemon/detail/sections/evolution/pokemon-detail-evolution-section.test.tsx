@@ -117,7 +117,7 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
     /* The words are the tip's and the button's name, never on the chart. */
     expect(markup).not.toContain(">Level 16<");
     /* The arrows point down the page. */
-    expect(markup.match(/rotate-90/g)).toHaveLength(2);
+    expect(markup.match(/rotate:90deg/g)).toHaveLength(2);
   });
 
   it("says the line itself while closed", () => {
@@ -131,9 +131,9 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
 
     expect(markup).toContain("grid-cols-2");
     /* Each arrow points at the middle of its card: out to either side, then down. */
-    expect(markup).toContain("rotate-104");
-    expect(markup).toContain("rotate-76");
-    expect(markup.match(/rotate-90/g)).toHaveLength(2);
+    expect(markup).toContain("rotate:104deg");
+    expect(markup).toContain("rotate:76deg");
+    expect(markup.match(/rotate:90deg/g)).toHaveLength(2);
   });
 
   it("reads two stages across, the branches stacked beside the stage", () => {
@@ -143,13 +143,13 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
       family: branching(3),
     });
 
-    expect(markup).not.toContain("rotate-90");
+    expect(markup).not.toContain("rotate:90deg");
     /* Up to the first, straight to the middle one, down to the last. */
-    const arrows = markup.match(/lucide-arrow-right[^"]*"/g) ?? [];
+    const arrows = markup.match(/lucide-arrow-right[^>]*>/g) ?? [];
 
     expect(
-      arrows.map((arrow) => arrow.match(/-?rotate-\d+/)?.[0] ?? ""),
-    ).toEqual(["-rotate-45", "", "rotate-45"]);
+      arrows.map((arrow) => arrow.match(/rotate:(-?\d+)deg/)?.[1] ?? "0"),
+    ).toEqual(["-45", "0", "45"]);
     /* The branches share the marks' column and the cards', so cards line up. */
     expect(markup.match(/grid-cols-subgrid/g)).toHaveLength(3);
   });
@@ -166,7 +166,10 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
     );
 
     expect(fan).toContain("grid-flow-col");
-    expect(fan.match(/rotate-90/g)).toHaveLength(8);
+    /* Each arrow leans from Eevee toward its own card. */
+    expect(
+      fan.match(/rotate:\d+deg/g)?.map((angle) => angle.slice(7, -3)),
+    ).toEqual(["158", "150", "136", "109", "71", "44", "30", "22"]);
     expect(fan.match(/>Eevee</g)).toHaveLength(1);
     expect(markup).toContain("Eevee and 8 evolutions");
     expect(markup).toContain("Into Sylveon: Use stone 8");
@@ -193,7 +196,7 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
       expect(group).toContain('aria-hidden="true" tabindex="-1"');
     }
     /* Each group reads across, as Tyrogue does. */
-    expect(groups.join("")).not.toContain("rotate-90");
+    expect(groups.join("")).not.toContain("rotate:90deg");
   });
 
   it("cuts a big generation into groups of three", () => {
@@ -246,7 +249,7 @@ describe("PokemonDetailEvolutionSection from 768px", () => {
   it("reads three stages across, branches stacked in one column", () => {
     const markup = card({ activeSpeciesId: 265, family: forked });
 
-    expect(markup).not.toContain("rotate-90");
+    expect(markup).not.toContain("rotate:90deg");
     expect(markup).not.toContain("grid-flow-col");
   });
 

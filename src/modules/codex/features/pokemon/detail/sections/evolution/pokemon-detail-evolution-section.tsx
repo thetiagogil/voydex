@@ -73,31 +73,37 @@ const branchClassNames: Record<EvolutionDirection, string> = {
 
 /*
  * Each arrow points from the middle of its stage's card to the middle of
- * the card it leads to, as measured on the chart: across, the middle branch
- * of three straight on and the others 45° up or down (25° for two); down a
- * phone, 14° to either side for two (33° for the outer of three). A fan's
- * row points straight down, as each branch sits under its own arrow.
- * Listed in full so the styles exist.
+ * the card it leads to, in degrees from pointing right, as measured on the
+ * chart: across, the middle branch of three straight on and the others 45°
+ * up or down (25° for two); down a phone, 14° to either side for two (33°
+ * for the outer of three).
  */
-const arrowRotations: Record<EvolutionDirection, string[][]> = {
-  across: [[""], ["-rotate-25", "rotate-25"], ["-rotate-45", "", "rotate-45"]],
-  down: [
-    ["rotate-90"],
-    ["rotate-104", "rotate-76"],
-    ["rotate-123", "rotate-90", "rotate-57"],
-  ],
-  fan: [["rotate-90"]],
+const arrowAngles: Record<"across" | "down", number[][]> = {
+  across: [[0], [-25, 25], [-45, 0, 45]],
+  down: [[90], [104, 76], [123, 90, 57]],
 };
 
-const getEvolutionArrowRotation = (
+/*
+ * A fan's row is as wide as the card, and the stage sits over its middle
+ * at a set height: the row's depth below the stage is 0.178 of its width,
+ * so each column's arrow leans by how far its column sits from the middle.
+ */
+const FAN_DEPTH = 0.178;
+
+const getEvolutionArrowAngle = (
   direction: EvolutionDirection,
   index: number,
   count: number,
 ) => {
-  const rotations = arrowRotations[direction];
-  const forCount = rotations[count - 1];
+  if (direction === "fan") {
+    const across = (index - (count - 1) / 2) / count;
 
-  return forCount?.[index] ?? rotations[0]![0]!;
+    return Math.round((Math.atan2(FAN_DEPTH, across) * 180) / Math.PI);
+  }
+
+  const angles = arrowAngles[direction];
+
+  return angles[count - 1]?.[index] ?? angles[0]![0]!;
 };
 
 /*
@@ -139,7 +145,7 @@ const EvolutionStage = ({
               className={cn("min-w-0", branchClassNames[direction])}
             >
               <PokemonDetailEvolutionCondition
-                arrowRotation={getEvolutionArrowRotation(
+                arrowAngle={getEvolutionArrowAngle(
                   direction,
                   index,
                   children.length,
