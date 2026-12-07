@@ -26,7 +26,7 @@ const youSectionHrefs = new Set<string>([
   appRoutes.mainlineStats,
 ]);
 
-/* The Team Planner's two pages: the planner itself and My Plans. */
+/* The Team Planner's two pages: the planner itself and Plans. */
 const plannerSections = [appRoutes.mainlinePlanNew(), appRoutes.mainlinePlans];
 
 /*
@@ -97,11 +97,11 @@ export const getPhoneBarPage = (pathname: string): PhoneBarPage | null => {
     case appRoutes.mainlinePlanNew():
     case PLAN_PATH:
       return {
-        back: backTo(appRoutes.mainlinePlans, "My Plans"),
+        back: backTo(appRoutes.mainlinePlans, "Plans"),
         title: "Team Planner",
       };
     case appRoutes.mainlinePlans:
-      return { title: "My Plans" };
+      return { title: "Plans" };
     case appRoutes.codexPokemon:
       return { title: "Pokémon" };
     case appRoutes.codexGames:

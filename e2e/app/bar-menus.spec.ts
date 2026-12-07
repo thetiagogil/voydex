@@ -5,10 +5,10 @@ import { expectAccessible } from "../support/accessibility";
 /*
  * The top bar's menus: Collection and the Codex each open their pages, so
  * the Collection's Games are one step away from anywhere. Planner is a plain
- * link to My Plans, as Plays is to your Plays.
+ * link to Plans, as Plays is to your Plays.
  */
 test.describe("Bar menus", () => {
-  test("Planner opens My Plans and Collection opens its pages from the bar", async ({
+  test("Planner opens Plans and Collection opens its pages from the bar", async ({
     page,
   }) => {
     await page.goto("/app");

@@ -13,7 +13,7 @@ import { openAddPokemon, startPlay, uniquePlayName } from "../support/plays";
 import { findSmallTaps } from "../support/taps";
 
 test.describe("Team Planner", () => {
-  test("builds a Plan, saves it and finds it in My Plans", async ({ page }) => {
+  test("builds a Plan, saves it and finds it in Plans", async ({ page }) => {
     await page.goto("/app/planner?vg=rb");
     await expectAccessible(page);
 
@@ -685,7 +685,7 @@ test.describe("Team Planner", () => {
     await page.getByRole("button", { name: `${name}: more actions` }).click();
     await page.getByRole("menuitem", { name: "Archive" }).click();
 
-    /* Out of My Plans, into Archived. */
+    /* Out of Plans, into Archived. */
     const card = page.getByRole("link", { name: new RegExp(name) });
     await expect(card).toBeHidden();
     await page.getByRole("link", { name: /^Archived · \d+/ }).click();
@@ -700,7 +700,7 @@ test.describe("Team Planner", () => {
     await page.goto(`/app/plans/plan?id=${planId}`);
     await page.waitForURL("**/app/plans?view=archived");
 
-    /* Restored, it's back in My Plans. */
+    /* Restored, it's back in Plans. */
     await page.getByRole("button", { name: `${name}: more actions` }).click();
     await page.getByRole("menuitem", { name: "Restore" }).click();
     await expect(page.getByRole("heading", { name })).toBeHidden();
@@ -708,7 +708,7 @@ test.describe("Team Planner", () => {
     await expect(card).toBeVisible();
   });
 
-  test("renames a Plan from My Plans, followed or not", async ({ page }) => {
+  test("renames a Plan from Plans, followed or not", async ({ page }) => {
     const name = uniquePlayName("Old name");
     const renamed = uniquePlayName("New name");
     await savePlan(page, name, ["Squirtle"]);
@@ -777,7 +777,7 @@ test.describe("Team Planner", () => {
     ).toBeVisible();
   });
 
-  test("deletes a Plan from My Plans", async ({ page }) => {
+  test("deletes a Plan from Plans", async ({ page }) => {
     const name = uniquePlayName("Short-lived plan");
     await savePlan(page, name, ["Pikachu"]);
 

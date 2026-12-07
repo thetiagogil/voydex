@@ -23,7 +23,7 @@ import { cn } from "@/shared/utils/cn";
 
 type MainlineMyPlansPageProps = {
   plans: MyPlan[];
-  /* My Plans, or the Plans you archived (`?view=archived`). */
+  /* Plans, or the Plans you archived (`?view=archived`). */
   view: "active" | "archived";
 };
 
@@ -42,7 +42,7 @@ const ArchivedPlansView = ({ plans }: { plans: MyPlan[] }) => (
         quietOnPhones
         description={
           plans.length
-            ? `${formatPlanCount(plans.length)} · hidden from My Plans until you restore them`
+            ? `${formatPlanCount(plans.length)} · hidden from Plans until you restore them`
             : "None archived"
         }
         action={
@@ -51,7 +51,7 @@ const ArchivedPlansView = ({ plans }: { plans: MyPlan[] }) => (
             className={buttonVariants({ variant: "secondary" })}
           >
             <AppIcon icon={appIcons.actions.back} inline="start" />
-            My Plans
+            Plans
           </Link>
         }
       />
@@ -76,7 +76,7 @@ const emptyArt = {
 };
 
 /*
- * My Plans (v3 `myplans`): every Plan you're keeping as a card with its
+ * Plans (v3 `myplans`): every Plan you're keeping as a card with its
  * game, its six Pokémon and who follows it; New Plan opens the Team Planner
  * blank. Archived Plans wait behind "Archived · N" at the end.
  */
@@ -114,7 +114,7 @@ export const MainlineMyPlansPage = ({
         </Link>
       </PhoneBarTools>
       <PageHeader
-        title="My Plans"
+        title="Plans"
         quietOnPhones
         description={
           plans.length

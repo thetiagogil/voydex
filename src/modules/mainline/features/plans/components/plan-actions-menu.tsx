@@ -66,7 +66,7 @@ type PlanActionsMenuProps = {
  * One Plan's actions behind one button, grouped by what they do: New Plan
  * (in the Planner), See Plays and Share to go and look; Rename and Archive (or Restore, for an archived Plan, which
  * can't be changed) to change it; and Delete, which asks first and says
- * what goes with it. Deleting from the Planner goes back to My Plans.
+ * what goes with it. Deleting from the Planner goes back to Plans.
  */
 export const PlanActionsMenu = ({
   archiveBlockedReason,

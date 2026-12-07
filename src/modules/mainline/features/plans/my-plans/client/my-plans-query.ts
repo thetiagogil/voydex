@@ -9,7 +9,7 @@ import { uniqueNumberIds } from "@/shared/utils/collections";
 import type { MainlinePageRead } from "@/modules/mainline/shared/client/use-local-page-data";
 
 /*
- * My Plans: every Plan with its version group, who follows it and its six
+ * Plans: every Plan with its version group, who follows it and its six
  * Pokémon (each tinted by its primary type, read at the Plan's generation).
  */
 export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
@@ -142,7 +142,7 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
   });
 };
 
-/* My Plans' read, both views. */
+/* Plans' read, both views. */
 export const myPlansPageRead: MainlinePageRead<MyPlan[]> = {
   key: "plans",
   read: getMyPlansPageData,

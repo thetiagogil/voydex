@@ -24,9 +24,9 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   sections sit centred as one row: Home,
   Plays, Planner, Statistics, Collection and the Codex, and your
   account icon sits on the right. Home, Plays, Planner and Statistics are
-  links: Planner opens My Plans (`/app/plans`), as Plays opens your Plays,
+  links: Planner opens Plans (`/app/plans`), as Plays opens your Plays,
   and New Plan there opens the Team Planner (`/app/planner`), whose back
-  arrow on phones leads to My Plans. Collection and the Codex (a name, no
+  arrow on phones leads to Plans. Collection and the Codex (a name, no
   icon) each open a menu of their pages, as a Play's Team and Progress
   tabs open theirs, so every page is one step away: the Collection's
   Pokémon, Favourites and Games
@@ -44,7 +44,7 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   front page. Leave the app changes nothing.
 - **Title bar (phones, below 768px):** the red bar names the page and
   stays at the top: a back arrow on a page reached from another (a Codex
-  entry or game back to its list, a Plan back to My Plans, Statistics,
+  entry or game back to its list, a Plan back to Plans, Statistics,
   Collection, Library and Settings back to You), the page's name, and the
   V with the name on Home, which leads out to the front page. Inside a
   Play the bar is the Play's: back to Plays, its cover and name (which
@@ -183,7 +183,7 @@ Mainline owns:
 
 - Home (`/app`).
 - Plays, New Play and the Play Hub.
-- Plans: the Team Planner and My Plans.
+- Plans: the Team Planner and Plans.
 - Collection.
 - Statistics.
 
@@ -221,7 +221,7 @@ reference/filter context; they are not currently a required top-level view.
       /history
       /settings
   /planner              the Team Planner on a blank Plan: ?vg=
-  /plans                My Plans
+  /plans                Plans
     /plan               ?id= names the Plan, ?vg=
   /statistics
   /collection           ?species=
@@ -311,7 +311,7 @@ Codex is an optional contextual entry, never a required funnel.
 
 ```txt
 Team Planner (/app/planner) -> Save -> /app/plans/plan?id=
-My Plans -> a Plan -> Team Planner
+Plans -> a Plan -> Team Planner
 A Play's Team -> Plan -> Follow a Plan, or Plan a team (the Planner on the
   Play's version group)
 ```

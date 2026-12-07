@@ -36,7 +36,7 @@ const plans = [
   }),
 ];
 
-describe("My Plans model", () => {
+describe("Plans model", () => {
   it("sorts by recent update, name or game", () => {
     expect(
       filterAndSortMyPlans(plans, defaultMyPlansFilters).map((item) => item.id),

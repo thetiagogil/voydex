@@ -127,7 +127,7 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
   );
 };
 
-/* The Plans' cards, as My Plans and its archived list show them. */
+/* The Plans' cards, as Plans and its archived list show them. */
 export const MyPlansGrid = ({ plans }: { plans: MyPlan[] }) => (
   <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
     {plans.map((plan) => (
@@ -137,7 +137,7 @@ export const MyPlansGrid = ({ plans }: { plans: MyPlan[] }) => (
 );
 
 /*
- * My Plans' list: the band with the page's head and the toolbar (what to
+ * Plans' list: the band with the page's head and the toolbar (what to
  * show, which game, the order), then the cards.
  */
 export const MyPlansBrowser = ({ head, plans }: MyPlansBrowserProps) => {

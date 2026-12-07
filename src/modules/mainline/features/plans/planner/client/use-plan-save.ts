@@ -91,7 +91,7 @@ export const usePlanSave = ({
 
         if (result.created) {
           clearPlanDraft(trainerId);
-          toast.success(`${savedName} saved to My Plans`);
+          toast.success(`${savedName} saved to Plans`);
           (embedded ? router.push : router.replace)(
             appRoutes.mainlinePlan(result.planId),
           );

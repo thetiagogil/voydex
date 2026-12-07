@@ -52,9 +52,7 @@ test.describe("Codex: Plan a team", () => {
     await expect(
       planner.getByRole("combobox", { name: /^Game:/ }),
     ).toContainText("Red / Blue");
-    await expect(planner.getByRole("link", { name: /My Plans/ })).toHaveCount(
-      0,
-    );
+    await expect(planner.getByRole("link", { name: /Plans/ })).toHaveCount(0);
     await expectAccessible(page);
 
     await planner.getByRole("button", { name: "Close" }).click();

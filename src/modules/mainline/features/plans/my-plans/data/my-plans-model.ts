@@ -74,7 +74,7 @@ export const filterAndSortMyPlans = (
 };
 
 /*
- * My Plans shows the Plans you're keeping; archived ones wait in their own
+ * Plans shows the Plans you're keeping; archived ones wait in their own
  * list (`?view=archived`) until restored, as archived Plays do.
  */
 export const splitMyPlans = (plans: MyPlan[]) => ({
