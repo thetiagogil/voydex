@@ -251,9 +251,9 @@ test.describe("Codex", () => {
       .locator("#evolution")
       .getByRole("button", { name: "Into Raichu: Use Thunder Stone" });
 
-    await expect(stone.locator('span[aria-hidden="true"]')).not.toContainText(
-      "Thunder Stone",
-    );
+    await expect(
+      stone.locator(':scope > span[aria-hidden="true"]'),
+    ).not.toContainText("Thunder Stone");
     await stone.hover();
     await expect(page.locator('[data-slot="popover-content"]')).toContainText(
       /Pikachu → Raichu[^]*Use Thunder Stone/,

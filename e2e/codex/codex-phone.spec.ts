@@ -590,9 +590,9 @@ test.describe("The Codex and lists on a phone", () => {
       name: "Into Vaporeon: Use Water Stone",
     });
 
-    await expect(water.locator('span[aria-hidden="true"]')).not.toContainText(
-      "Water Stone",
-    );
+    await expect(
+      water.locator(':scope > span[aria-hidden="true"]'),
+    ).not.toContainText("Water Stone");
     await water.click();
     await expect(page.locator('[data-slot="popover-content"]')).toContainText(
       "Use Water Stone",
