@@ -130,7 +130,10 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
     const markup = row({ ...scope, activeSpeciesId: 265, family: forked });
 
     expect(markup).toContain("grid-cols-2");
-    expect(markup.match(/rotate-90/g)).toHaveLength(4);
+    /* Each arrow points at the middle of its card: out to either side, then down. */
+    expect(markup).toContain("rotate-104");
+    expect(markup).toContain("rotate-76");
+    expect(markup.match(/rotate-90/g)).toHaveLength(2);
   });
 
   it("reads two stages across, the branches stacked beside the stage", () => {
@@ -141,6 +144,12 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
     });
 
     expect(markup).not.toContain("rotate-90");
+    /* Up to the first, straight to the middle one, down to the last. */
+    const arrows = markup.match(/lucide-arrow-right[^"]*"/g) ?? [];
+
+    expect(
+      arrows.map((arrow) => arrow.match(/-?rotate-\d+/)?.[0] ?? ""),
+    ).toEqual(["-rotate-45", "", "rotate-45"]);
     /* The branches share the marks' column and the cards', so cards line up. */
     expect(markup.match(/grid-cols-subgrid/g)).toHaveLength(3);
   });

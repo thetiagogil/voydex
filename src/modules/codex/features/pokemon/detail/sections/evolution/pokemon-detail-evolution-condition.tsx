@@ -187,14 +187,17 @@ const EvolutionConditionTip = ({
  * on hover, focus or a tap, in a tip like every other.
  */
 export const PokemonDetailEvolutionCondition = ({
-  direction,
+  arrowRotation,
   edges,
   fromName,
   toName,
   toTypeSlug,
 }: {
-  /* `across`: the arrow points right; `down`: it points down. */
-  direction: "across" | "down";
+  /*
+   * Which way the arrow points, as a rotation from pointing right: toward
+   * the middle of the card it leads to (`getEvolutionArrowRotation`).
+   */
+  arrowRotation: string;
   edges: PokemonEvolutionEdgeSummary[];
   fromName: string;
   toName: string;
@@ -247,7 +250,7 @@ export const PokemonDetailEvolutionCondition = ({
         icon={appIcons.actions.continue}
         size="md"
         aria-hidden
-        className={cn("text-ink-3", direction === "down" && "rotate-90")}
+        className={cn("text-ink-3", arrowRotation)}
       />
     </span>
   );

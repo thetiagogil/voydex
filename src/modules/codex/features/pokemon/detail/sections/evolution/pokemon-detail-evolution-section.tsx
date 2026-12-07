@@ -72,6 +72,35 @@ const branchClassNames: Record<EvolutionDirection, string> = {
 };
 
 /*
+ * Each arrow points from the middle of its stage's card to the middle of
+ * the card it leads to, as measured on the chart: across, the middle branch
+ * of three straight on and the others 45° up or down (25° for two); down a
+ * phone, 14° to either side for two (33° for the outer of three). A fan's
+ * row points straight down, as each branch sits under its own arrow.
+ * Listed in full so the styles exist.
+ */
+const arrowRotations: Record<EvolutionDirection, string[][]> = {
+  across: [[""], ["-rotate-25", "rotate-25"], ["-rotate-45", "", "rotate-45"]],
+  down: [
+    ["rotate-90"],
+    ["rotate-104", "rotate-76"],
+    ["rotate-123", "rotate-90", "rotate-57"],
+  ],
+  fan: [["rotate-90"]],
+};
+
+const getEvolutionArrowRotation = (
+  direction: EvolutionDirection,
+  index: number,
+  count: number,
+) => {
+  const rotations = arrowRotations[direction];
+  const forCount = rotations[count - 1];
+
+  return forCount?.[index] ?? rotations[0]![0]!;
+};
+
+/*
  * A stage and everything after it, as a chart: the stage's card, then each
  * stage it can become, every one with what it takes on the arrow to it.
  */
@@ -104,13 +133,17 @@ const EvolutionStage = ({
               downColumns[Math.min(children.length, MAX_BRANCHES)],
           )}
         >
-          {children.map((child) => (
+          {children.map((child, index) => (
             <li
               key={child.key}
               className={cn("min-w-0", branchClassNames[direction])}
             >
               <PokemonDetailEvolutionCondition
-                direction={direction === "across" ? "across" : "down"}
+                arrowRotation={getEvolutionArrowRotation(
+                  direction,
+                  index,
+                  children.length,
+                )}
                 edges={child.incomingEdges}
                 fromName={getPokemonDetailEvolutionNodeName(node)}
                 toName={getPokemonDetailEvolutionNodeName(child)}
