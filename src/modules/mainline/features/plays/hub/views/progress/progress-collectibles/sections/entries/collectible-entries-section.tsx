@@ -4,8 +4,7 @@ import { useMemo, useRef, useState } from "react";
 
 import { ResetListButton } from "@/shared/components/reset-list-button";
 import { EmptyState } from "@/shared/components/empty-state";
-import { FilterResultsLine } from "@/shared/components/filter-results-line";
-import { FoldPanel } from "@/shared/components/fold";
+import { ListFilters } from "@/shared/components/list-filters";
 import { SearchControl } from "@/shared/components/search-control";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import { SelectControl } from "@/shared/components/select-control";
@@ -187,129 +186,134 @@ export const CollectibleEntriesSection = ({
       tabIndex={-1}
       className="grid min-w-0 grid-cols-1 gap-4 rounded-xs"
     >
-      <FoldPanel id={searchPanelId} open={searchOpen}>
-        <FilterToolbar
-          ariaLabel={`Filter ${group.name}`}
-          activeCount={
-            (progressFilter === "all" ? 0 : 1) + (areaId === "all" ? 0 : 1)
-          }
-          resultLabel={`Show ${group.name}`}
-          render={
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-              }}
-            />
-          }
-          search={
-            <SearchControl
-              ariaLabel={`Search ${group.name}`}
-              onValueChange={setQuery}
-              placeholder="Search number or place"
-              value={query}
-            />
-          }
-          controls={(placement) => {
-            const sortControl = (
-              <SelectControl
-                id={
-                  placement === "line"
-                    ? "collectibles-sort"
-                    : "collectibles-sheet-sort"
-                }
-                ariaLabel="Sort collectibles"
-                resetValue={"canonical"}
-                onValueChange={(value) =>
-                  onSortChange(value as CollectibleSort)
-                }
-                options={sortOptions}
-                placeholder="Game order"
-                prefix={placement === "line" ? "Sort" : undefined}
-                value={sort}
-                variant="ghost"
+      <ListFilters
+        fold={{ open: searchOpen, panelId: searchPanelId }}
+        label={`Search and filter ${group.name}`}
+        /* A phone shows one area at a time instead (`CollectiblesPhoneSection`). */
+        phone={false}
+        place="joined"
+        results={{
+          hasActiveFilters: hasFilters,
+          isReordered,
+          noun: group.name,
+          onReset: resetList,
+          shownCount: filteredEntries.length,
+          totalCount: group.entries.length,
+        }}
+        toolbar={
+          <FilterToolbar
+            ariaLabel={`Filter ${group.name}`}
+            activeCount={
+              (progressFilter === "all" ? 0 : 1) + (areaId === "all" ? 0 : 1)
+            }
+            resultLabel={`Show ${group.name}`}
+            render={
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                }}
               />
-            );
-
-            return placement === "line" ? (
-              sortControl
-            ) : (
-              <FilterSheetRow htmlFor="collectibles-sheet-sort" label="Sort">
-                {sortControl}
-              </FilterSheetRow>
-            );
-          }}
-          filters={(placement) => {
-            const area = hasAreas ? (
-              <SelectControl
-                id={
-                  placement === "line"
-                    ? "collectibles-area"
-                    : "collectibles-sheet-area"
-                }
-                ariaLabel="Show one area"
-                resetValue={"all"}
-                className="w-48 min-w-0"
-                onValueChange={setAreaId}
-                options={areaOptions}
-                placeholder="All areas"
-                value={areaId}
-                variant="ghost"
+            }
+            search={
+              <SearchControl
+                ariaLabel={`Search ${group.name}`}
+                onValueChange={setQuery}
+                placeholder="Search number or place"
+                value={query}
               />
-            ) : null;
-            const show = (
-              <SegmentedControl
-                variant="segment"
-                selectedTone="soft"
-                ariaLabel="Show"
-                onValueChange={setProgressFilter}
-                options={[
-                  { count: progressCounts.all, label: "All", value: "all" },
-                  {
-                    count: progressCounts.collected,
-                    label: "Found",
-                    value: "collected",
-                  },
-                  {
-                    count: progressCounts.missing,
-                    label: "Missing",
-                    value: "missing",
-                  },
-                ]}
-                value={progressFilter}
-              />
-            );
+            }
+            controls={(placement) => {
+              const sortControl = (
+                <SelectControl
+                  id={
+                    placement === "line"
+                      ? "collectibles-sort"
+                      : "collectibles-sheet-sort"
+                  }
+                  ariaLabel="Sort collectibles"
+                  resetValue={"canonical"}
+                  onValueChange={(value) =>
+                    onSortChange(value as CollectibleSort)
+                  }
+                  options={sortOptions}
+                  placeholder="Game order"
+                  prefix={placement === "line" ? "Sort" : undefined}
+                  value={sort}
+                  variant="ghost"
+                />
+              );
 
-            return placement === "line" ? (
-              <>
-                {show}
-                {area}
-              </>
-            ) : (
-              <>
-                <FilterSheetRow label="Show">{show}</FilterSheetRow>
-                {area ? (
-                  <FilterSheetRow
-                    htmlFor="collectibles-sheet-area"
-                    label="Area"
-                  >
-                    {area}
-                  </FilterSheetRow>
-                ) : null}
-              </>
-            );
-          }}
-        />
+              return placement === "line" ? (
+                sortControl
+              ) : (
+                <FilterSheetRow htmlFor="collectibles-sheet-sort" label="Sort">
+                  {sortControl}
+                </FilterSheetRow>
+              );
+            }}
+            filters={(placement) => {
+              const area = hasAreas ? (
+                <SelectControl
+                  id={
+                    placement === "line"
+                      ? "collectibles-area"
+                      : "collectibles-sheet-area"
+                  }
+                  ariaLabel="Show one area"
+                  resetValue={"all"}
+                  className="w-48 min-w-0"
+                  onValueChange={setAreaId}
+                  options={areaOptions}
+                  placeholder="All areas"
+                  value={areaId}
+                  variant="ghost"
+                />
+              ) : null;
+              const show = (
+                <SegmentedControl
+                  variant="segment"
+                  selectedTone="soft"
+                  ariaLabel="Show"
+                  onValueChange={setProgressFilter}
+                  options={[
+                    { count: progressCounts.all, label: "All", value: "all" },
+                    {
+                      count: progressCounts.collected,
+                      label: "Found",
+                      value: "collected",
+                    },
+                    {
+                      count: progressCounts.missing,
+                      label: "Missing",
+                      value: "missing",
+                    },
+                  ]}
+                  value={progressFilter}
+                />
+              );
 
-        <FilterResultsLine
-          className="mt-3"
-          hasActiveFilters={hasFilters}
-          isReordered={isReordered}
-          noun={group.name}
-          onReset={resetList}
-          shownCount={filteredEntries.length}
-          totalCount={group.entries.length}
-        />
-      </FoldPanel>
+              return placement === "line" ? (
+                <>
+                  {show}
+                  {area}
+                </>
+              ) : (
+                <>
+                  <FilterSheetRow label="Show">{show}</FilterSheetRow>
+                  {area ? (
+                    <FilterSheetRow
+                      htmlFor="collectibles-sheet-area"
+                      label="Area"
+                    >
+                      {area}
+                    </FilterSheetRow>
+                  ) : null}
+                </>
+              );
+            }}
+          />
+        }
+      />
 
       <div className="mt-2 min-w-0">
         {areas.length ? (

@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import {
+  DetailSectionCard,
+  type DetailSectionLayout,
+} from "@/shared/components/detail-section-card";
 import type {
   PokemonDetailTypeMatchup,
   PokemonDetailTypeMatchups,
@@ -10,6 +13,8 @@ import { cn } from "@/shared/utils/cn";
 import { IconTip } from "@/shared/components/icon-tip";
 
 type PokemonDetailTypeMatchupsCardProps = {
+  /* `row` on a phone, where the entry lists its sections as rows that open. */
+  layout?: DetailSectionLayout;
   matchups: PokemonDetailTypeMatchups;
   pokemonName: string;
 };
@@ -68,6 +73,36 @@ const MatchupChips = ({
   );
 };
 
+/* A closed row's answer: what hits it hard, as type marks, the worst first. */
+const WeaknessSummary = ({
+  weaknesses,
+}: {
+  weaknesses: PokemonDetailTypeMatchup[];
+}) => {
+  if (!weaknesses.length) {
+    return "No weaknesses";
+  }
+
+  return (
+    <span className="flex items-center gap-1">
+      Weak to
+      <span aria-hidden className="flex items-center gap-0.5 pl-0.5">
+        {weaknesses.map((matchup) => (
+          <PokemonTypeMark
+            key={matchup.attackingType}
+            type={matchup.attackingType}
+            className="size-5"
+            iconClassName="size-3"
+          />
+        ))}
+      </span>
+      <span className="sr-only">
+        {weaknesses.map((matchup) => matchup.typeLabel).join(", ")}
+      </span>
+    </span>
+  );
+};
+
 const MatchupRow = ({
   children,
   label,
@@ -76,8 +111,8 @@ const MatchupRow = ({
   label: string;
 }) => {
   return (
-    <div className="grid gap-1.5 py-3 first:pt-0 last:pb-0 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-3">
-      <dt className="text-ink-2 copy-mark sm:pt-1.5">{label}</dt>
+    <div className="grid grid-cols-[80px_minmax(0,1fr)] gap-3 py-3 first:pt-0 last:pb-0 sm:grid-cols-[96px_minmax(0,1fr)]">
+      <dt className="text-ink-2 copy-mark pt-1.5">{label}</dt>
       <dd>{children}</dd>
     </div>
   );
@@ -89,6 +124,7 @@ const MatchupRow = ({
  * types hit normally as one quiet line.
  */
 export const PokemonDetailTypeMatchupsCard = ({
+  layout,
   matchups,
   pokemonName,
 }: PokemonDetailTypeMatchupsCardProps) => {
@@ -100,6 +136,8 @@ export const PokemonDetailTypeMatchupsCard = ({
       title="Type matchups"
       aside={`When ${pokemonName} is hit`}
       contentClassName="flex flex-1 flex-col"
+      layout={layout}
+      summary={<WeaknessSummary weaknesses={weaknesses} />}
     >
       {/* The rows share the card's height beside Base stats. */}
       <dl className="flex flex-1 flex-col justify-between">

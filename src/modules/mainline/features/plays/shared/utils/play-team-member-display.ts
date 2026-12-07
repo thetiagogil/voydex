@@ -14,22 +14,10 @@ export const getPlayTeamMemberName = (member: PlayTeamMemberDisplay) => {
   return member.nickname ?? member.species_name ?? "Unknown Pokémon";
 };
 
-/*
- * The quiet line under a member's name in its tip: its species when it goes
- * by a nickname, then its level ("Typhlosion · Lv. 48"). Null with neither.
- */
+/* The quiet line under a member's name in its tip: its level, "Lv. 48". */
 export const getPlayTeamMemberDetail = (
-  member: Pick<
-    MainlinePlayTeamMemberRow,
-    "level" | "nickname" | "species_name"
-  >,
-) =>
-  [
-    member.nickname ? member.species_name : null,
-    member.level === null ? null : `Lv. ${member.level}`,
-  ]
-    .filter(Boolean)
-    .join(" · ") || null;
+  member: Pick<MainlinePlayTeamMemberRow, "level">,
+) => (member.level === null ? null : `Lv. ${member.level}`);
 
 export const getPlayTeamMemberImageUrl = (
   member: PlayTeamMemberDisplay,

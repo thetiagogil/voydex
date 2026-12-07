@@ -13,11 +13,16 @@ import {
 import { CodexPendingValue } from "@/modules/codex/shared/components/codex-pending-value";
 import { GenderIcon } from "@/modules/reference/features/pokemon/components/gender-icon";
 import type { EggGroup } from "@/modules/reference/types";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import {
+  DetailSectionCard,
+  type DetailSectionLayout,
+} from "@/shared/components/detail-section-card";
 import { cn } from "@/shared/utils/cn";
 import { Meter } from "@/shared/components/ui/meter";
 
 type PokemonDetailBreedingCardProps = {
+  /* `row` on a phone, where the entry lists its sections as rows that open. */
+  layout?: DetailSectionLayout;
   /* Its egg groups, in slot order; every form has them from Generation II. */
   eggGroups: EggGroup[];
   /* Egg cycles until its egg hatches. */
@@ -50,6 +55,8 @@ const Fact = ({
 };
 
 type PokemonDetailTrainingCardProps = {
+  /* `row` on a phone, where the entry lists its sections as rows that open. */
+  layout?: DetailSectionLayout;
   /* In place of the values when the form arrives after this game. */
   note: PokemonDetailMechanicNote | null;
   noteHref?: string | null;
@@ -65,20 +72,37 @@ type PokemonDetailTrainingCardProps = {
  * doesn't have yet shows the note with the generation it arrives in.
  */
 export const PokemonDetailTrainingCard = ({
+  layout,
   note,
   noteHref,
   training,
 }: PokemonDetailTrainingCardProps) => {
   if (!training && note) {
     return (
-      <DetailSectionCard id="training" title="Training">
+      <DetailSectionCard
+        id="training"
+        title="Training"
+        layout={layout}
+        summary="Not in this game yet"
+      >
         <PokemonDetailMechanicNoteCard arrivesHref={noteHref} note={note} />
       </DetailSectionCard>
     );
   }
 
   return (
-    <DetailSectionCard id="training" title="Training">
+    <DetailSectionCard
+      id="training"
+      title="Training"
+      layout={layout}
+      summary={
+        training
+          ? [`Catch rate ${training.catchRate}`, training.growthRate?.name]
+              .filter(Boolean)
+              .join(" · ")
+          : "Not recorded yet"
+      }
+    >
       <dl className="grid grid-cols-2 gap-2">
         {training?.evYield ? (
           <Fact label="EV yield">
@@ -181,6 +205,7 @@ export const PokemonDetailBreedingCard = ({
   eggGroups,
   femaleRatioEighths,
   hasGender,
+  layout,
   note,
   noteHref,
 }: PokemonDetailBreedingCardProps) => {
@@ -189,6 +214,17 @@ export const PokemonDetailBreedingCard = ({
       id="breeding"
       title="Breeding"
       contentClassName="flex flex-col gap-2"
+      layout={layout}
+      summary={
+        note
+          ? "No eggs in this game"
+          : [
+              eggGroups.map((eggGroup) => eggGroup.name).join(" and "),
+              `${eggCycles} egg cycles`,
+            ]
+              .filter(Boolean)
+              .join(" · ")
+      }
     >
       {note ? (
         <PokemonDetailMechanicNoteCard arrivesHref={noteHref} note={note} />

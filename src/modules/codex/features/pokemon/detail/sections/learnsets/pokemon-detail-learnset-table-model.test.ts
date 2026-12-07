@@ -14,6 +14,7 @@ import {
   getPokemonDetailLearnsetAddedContentName,
   getPokemonDetailLearnsetMethodDetail,
   getPokemonDetailLearnsetMethodOptions,
+  getPokemonDetailLearnsetOpeningMethod,
 } from "./pokemon-detail-learnset-table-model";
 
 const levelUp = { name: "Level up", slug: "level_up", sort_order: 1 };
@@ -79,6 +80,39 @@ describe("getPokemonDetailLearnsetMethodOptions", () => {
       { count: 1, label: "TM", value: "tm" },
       { count: 1, label: "Egg", value: "egg" },
     ]);
+  });
+
+  it("puts All after the ways for a table that opens on one of them (a phone)", () => {
+    expect(
+      getPokemonDetailLearnsetMethodOptions(moves, { allLast: true }).map(
+        (option) => option.label,
+      ),
+    ).toEqual(["Level up", "TM", "Egg", "All"]);
+  });
+});
+
+describe("getPokemonDetailLearnsetOpeningMethod", () => {
+  const opening = (learnsets: typeof moves) =>
+    getPokemonDetailLearnsetOpeningMethod(
+      getPokemonDetailLearnsetMethodOptions(learnsets, { allLast: true }),
+    );
+
+  it("opens on the moves learned by level", () => {
+    expect(opening(moves)).toBe("level_up");
+    /* Wherever All sits among the tabs. */
+    expect(
+      getPokemonDetailLearnsetOpeningMethod(
+        getPokemonDetailLearnsetMethodOptions(moves),
+      ),
+    ).toBe("level_up");
+  });
+
+  it("opens on the first way there is when nothing is learned by level", () => {
+    expect(opening([volt, thunderbolt])).toBe("tm");
+  });
+
+  it("opens on All when no move is recorded", () => {
+    expect(opening([])).toBe(POKEMON_DETAIL_LEARNSET_ALL_METHODS);
   });
 });
 

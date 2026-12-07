@@ -95,11 +95,14 @@ export const TipChip = ({
  */
 export const TipHead = ({
   leading,
+  marks,
   name,
   sub,
   trailing,
 }: {
   leading?: ReactNode;
+  /* Marks under the words, on the frame too: a Pokémon's types. */
+  marks?: ReactNode;
   name: ReactNode;
   sub?: ReactNode;
   trailing?: ReactNode;
@@ -114,6 +117,7 @@ export const TipHead = ({
       {sub ? (
         <span className="text-ink-2 copy-number leading-snug">{sub}</span>
       ) : null}
+      {marks ? <div className="mt-1">{marks}</div> : null}
     </div>
     {trailing}
   </div>
@@ -156,8 +160,29 @@ export const TipMarks = ({ children }: { children: ReactNode }) => (
   <div className="flex flex-wrap items-center gap-1.5">{children}</div>
 );
 
-export const TipRows = ({ children }: { children: ReactNode }) => (
-  <ul className="divide-line grid divide-y">{children}</ul>
+/*
+ * Rows of one list. A thin line between them says each is its own (the
+ * other ways to evolve); `joined` leaves the lines out for things that all
+ * hold at once (what one way needs), which a line would split.
+ */
+export const TipRows = ({
+  children,
+  joined = false,
+}: {
+  children: ReactNode;
+  joined?: boolean;
+}) => (
+  <ul className={cn("grid", !joined && "divide-line divide-y")}>{children}</ul>
+);
+
+/*
+ * A word between two rows of a list, saying how they go together: "and"
+ * for things that all hold at once (what one way to evolve needs), "or"
+ * before another way. Quiet, in the middle of the list, so the rows read
+ * as one sentence.
+ */
+export const TipJoin = ({ children }: { children: ReactNode }) => (
+  <li className="text-ink-2 copy-number py-0.5 text-center">{children}</li>
 );
 
 /*

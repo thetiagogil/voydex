@@ -1,10 +1,15 @@
 import type { PokemonDetailAbilitySlot } from "@/modules/codex/features/pokemon/detail/sections/abilities/pokemon-detail-abilities-model";
 import { PokemonDetailMechanicNoteCard } from "@/modules/codex/features/pokemon/detail/components/pokemon-detail-mechanic-note";
 import type { PokemonDetailMechanicNote } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-mechanic-notes";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import {
+  DetailSectionCard,
+  type DetailSectionLayout,
+} from "@/shared/components/detail-section-card";
 
 type PokemonDetailAbilitiesCardProps = {
   abilitySlots: PokemonDetailAbilitySlot[];
+  /* `row` on a phone, where the entry lists its sections as rows that open. */
+  layout?: DetailSectionLayout;
   /* In place of abilities when the game has none, with the entry where they arrive. */
   note: PokemonDetailMechanicNote | null;
   noteHref?: string | null;
@@ -18,11 +23,24 @@ type PokemonDetailAbilitiesCardProps = {
  */
 export const PokemonDetailAbilitiesCard = ({
   abilitySlots,
+  layout,
   note,
   noteHref,
 }: PokemonDetailAbilitiesCardProps) => {
   return (
-    <DetailSectionCard id="abilities" title="Abilities" className="h-full">
+    <DetailSectionCard
+      id="abilities"
+      title="Abilities"
+      className="h-full"
+      layout={layout}
+      summary={
+        note
+          ? "None in this game"
+          : abilitySlots.length
+            ? abilitySlots.map((slot) => slot.ability.name).join(" · ")
+            : "Not recorded yet"
+      }
+    >
       {note ? (
         <PokemonDetailMechanicNoteCard arrivesHref={noteHref} note={note} />
       ) : !abilitySlots.length ? (

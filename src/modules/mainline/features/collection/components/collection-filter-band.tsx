@@ -5,18 +5,11 @@ import type { ReactNode } from "react";
 import { PokemonTypeFilter } from "@/modules/reference/features/pokemon/components/pokemon-type-filter";
 import type { SpeciesGeneration } from "@/modules/reference/features/pokemon/data/species-generations";
 import type { TrainerPokemonType } from "@/modules/mainline/shared/data/trainer-pokemon-model";
-import { FilterResultsLine } from "@/shared/components/filter-results-line";
 import {
   FilterSheetRow,
   FilterToolbar,
 } from "@/shared/components/filter-toolbar";
-import {
-  FoldHead,
-  FoldPanel,
-  FoldToggle,
-  useFold,
-} from "@/shared/components/fold";
-import { PageBand } from "@/shared/components/page-band";
+import { ListBand } from "@/shared/components/list-filters";
 import { SearchControl } from "@/shared/components/search-control";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import { SelectControl } from "@/shared/components/select-control";
@@ -89,28 +82,28 @@ export const CollectionFilterBand = <Kind extends string, Sort extends string>({
   types,
   viewSwitch,
 }: CollectionFilterBandProps<Kind, Sort>) => {
-  const fold = useFold({ defaultOpen: hasFilters });
   const defaultSortLabel =
     sorts.find((sort) => sort.value === defaults.sort)?.label ?? "";
 
   return (
-    <PageBand>
-      <FoldHead
-        toggle={
-          <FoldToggle
-            controls={fold.panelId}
-            open={fold.open}
-            onOpenChange={fold.setOpen}
-          />
-        }
-      >
-        {head}
-      </FoldHead>
-      {viewSwitch}
-      <FoldPanel id={fold.panelId} open={fold.open}>
+    <ListBand
+      hasActiveFilters={hasFilters}
+      head={head}
+      label={`Search and filter ${listName}`}
+      results={{
+        hasActiveFilters: hasFilters,
+        isReordered: filters.sort !== defaults.sort,
+        noun,
+        nounOne,
+        onReset,
+        shownCount,
+        totalCount,
+      }}
+      toolbar={(phone) => (
         <FilterToolbar
           ariaLabel={`Filter ${listName}`}
-          className="mt-5"
+          bare={phone}
+          className={phone ? undefined : "mt-5"}
           activeCount={activeCount}
           resultLabel={`Show ${shownCount} ${shownCount === 1 ? (nounOne ?? noun) : noun}`}
           search={
@@ -214,17 +207,9 @@ export const CollectionFilterBand = <Kind extends string, Sort extends string>({
               : undefined
           }
         />
-        <FilterResultsLine
-          className="mt-3"
-          hasActiveFilters={hasFilters}
-          isReordered={filters.sort !== defaults.sort}
-          noun={noun}
-          nounOne={nounOne}
-          onReset={onReset}
-          shownCount={shownCount}
-          totalCount={totalCount}
-        />
-      </FoldPanel>
-    </PageBand>
+      )}
+    >
+      {viewSwitch}
+    </ListBand>
   );
 };

@@ -54,18 +54,3 @@ export const getPokemonDetailEvolutionTree = (
 
   return roots;
 };
-
-/* The run of single evolutions from a node, and the branches that end it. */
-export const getPokemonDetailEvolutionChain = (
-  node: PokemonDetailEvolutionTreeNode,
-) => {
-  const chain = [node];
-  let current = node;
-
-  while (current.children.length === 1) {
-    current = current.children[0];
-    chain.push(current);
-  }
-
-  return { branches: current.children, chain };
-};

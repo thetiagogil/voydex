@@ -2,9 +2,14 @@ import { Link } from "@/shared/components/link";
 
 import { appRoutes } from "@/config/routes";
 import type { PokemonDetailPokedexNumber } from "@/modules/codex/features/pokemon/detail/sections/pokedex-numbers/pokemon-detail-pokedex-numbers-model";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import {
+  DetailSectionCard,
+  type DetailSectionLayout,
+} from "@/shared/components/detail-section-card";
 
 type PokemonDetailPokedexNumbersCardProps = {
+  /* `row` on a phone, where the entry lists its sections as rows that open. */
+  layout?: DetailSectionLayout;
   numbers: PokemonDetailPokedexNumber[];
 };
 
@@ -27,15 +32,28 @@ const groupByPokedexName = (numbers: PokemonDetailPokedexNumber[]) => {
  * the Pokédex and its number (it opens that Pokédex), several across, so
  * eight Pokédexes take two short rows instead of a long list. A Pokédex two
  * games number differently shows both numbers. What the Pokédex says is in
- * the hero, per game.
+ * the hero, per game (on a phone, in its own Pokédex entry row).
  */
 export const PokemonDetailPokedexNumbersCard = ({
+  layout,
   numbers,
 }: PokemonDetailPokedexNumbersCardProps) => {
+  const groups = groupByPokedexName(numbers);
+
   return (
-    <DetailSectionCard id="pokedex-numbers" title="Pokédex numbers">
+    <DetailSectionCard
+      id="pokedex-numbers"
+      title="Pokédex numbers"
+      layout={layout}
+      summary={groups
+        .map(
+          ([pokedexName, group]) =>
+            `${pokedexName.replace(/ Pokédex$/, "")} ${group[0]?.numberLabel ?? ""}`,
+        )
+        .join(" · ")}
+    >
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-        {groupByPokedexName(numbers).map(([pokedexName, group]) => (
+        {groups.map(([pokedexName, group]) => (
           <li key={pokedexName} className="tile min-w-0">
             <span className="text-ink-2 copy-mark block truncate">
               {pokedexName}

@@ -14,7 +14,11 @@ import type {
   PokemonDetailBaseRows,
   PokemonDetailSpeciesRows,
 } from "@/modules/codex/features/pokemon/detail/server/pokemon-detail-base-loaders";
-import type { PokemonDetailRelatedRows } from "@/modules/codex/features/pokemon/detail/server/pokemon-detail-related-loaders";
+import type {
+  PokemonDetailEvolutionItemRow,
+  PokemonDetailEvolutionMoveRows,
+  PokemonDetailRelatedRows,
+} from "@/modules/codex/features/pokemon/detail/server/pokemon-detail-related-loaders";
 import type { PokemonDetailLearnsetMoveRows } from "@/modules/codex/features/pokemon/detail/server/pokemon-detail-learnset-loaders";
 import { resolveFormClasses } from "@/modules/reference/features/pokemon/domain/form-classes";
 import { byId } from "@/modules/reference/reference-data";
@@ -26,7 +30,9 @@ import type {
 /* What a species' entry is built from (pre-built per species). */
 export type PokemonDetailRows = {
   baseRows: PokemonDetailBaseRows;
+  evolutionItems: PokemonDetailEvolutionItemRow[];
   evolutionMethods: EvolutionMethod[];
+  evolutionMoves: PokemonDetailEvolutionMoveRows;
   learnsetMoveRows: PokemonDetailLearnsetMoveRows;
   relatedRows: PokemonDetailRelatedRows;
   speciesRows: PokemonDetailSpeciesRows;
@@ -34,7 +40,9 @@ export type PokemonDetailRows = {
 
 export const buildPokemonDetailData = ({
   baseRows,
+  evolutionItems,
   evolutionMethods,
+  evolutionMoves,
   learnsetMoveRows,
   relatedRows,
   speciesRows,
@@ -93,7 +101,9 @@ export const buildPokemonDetailData = ({
       edges: relatedRows.evolutionEdges,
       forms: relatedRows.familyForms,
       generationById,
+      items: evolutionItems,
       methods: evolutionMethods,
+      moves: evolutionMoves,
       species: speciesRows.familySpecies,
       typeById,
     }),

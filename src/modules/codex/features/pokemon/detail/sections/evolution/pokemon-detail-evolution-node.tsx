@@ -15,10 +15,16 @@ export type PokemonDetailEvolutionLinkScope = {
 type PokemonDetailEvolutionNodeProps = {
   linkScope: PokemonDetailEvolutionLinkScope;
   node: PokemonDetailEvolutionTreeNode;
+  /*
+   * The same stage drawn again at the head of another group (Eevee beside
+   * Espeon and Umbreon): it opens on a click, but the keyboard and a
+   * screen reader meet its link once.
+   */
+  repeated?: boolean;
 };
 
 /* The stage's types, from the form it shows when it shows one. */
-const getNodeTypes = ({
+export const getPokemonDetailEvolutionNodeTypes = ({
   displayForm,
   pokemon,
 }: PokemonDetailEvolutionTreeNode) => {
@@ -34,44 +40,69 @@ const getNodeTypes = ({
   );
 };
 
+/* What a stage shows and where it leads, however it is drawn. */
+const getNodeDisplay = (
+  node: PokemonDetailEvolutionTreeNode,
+  linkScope: PokemonDetailEvolutionLinkScope,
+) => {
+  const { displayForm, pokemon } = node;
+
+  return {
+    href: getPokemonDetailScopeHref(pokemon.species.slug, {
+      form: displayForm?.is_default ? undefined : displayForm?.slug,
+      versionGroup: linkScope.activeVersionGroupSlug,
+    }),
+    imageUrl: getPokemonFormImageUrl(displayForm),
+    isActive:
+      pokemon.species.id === linkScope.activeSpeciesId &&
+      (!linkScope.activeFormId ||
+        !displayForm ||
+        displayForm.id === linkScope.activeFormId),
+    name: getPokemonDetailEvolutionNodeName(node),
+    types: getPokemonDetailEvolutionNodeTypes(node),
+  };
+};
+
+/* The stage's name: its form's when the line runs through one (Alolan Vulpix). */
+export const getPokemonDetailEvolutionNodeName = ({
+  displayForm,
+  pokemon,
+}: PokemonDetailEvolutionTreeNode) =>
+  displayForm && !displayForm.is_default
+    ? displayForm.name
+    : pokemon.species.name;
+
 /*
- * A stage of the line as the one Pokémon card the Codex lists use (number,
- * art on its type circle, name, type dots), the Pokémon you're reading
- * picked like a chosen card elsewhere. Every stage opens its own entry.
+ * A stage of the chart as the one small Pokémon card the Codex lists use
+ * (number, art on its type circle, name, type dots), the Pokémon you're
+ * reading picked like a chosen card elsewhere. Every stage opens its entry.
  */
 export const PokemonDetailEvolutionNode = ({
   linkScope,
   node,
+  repeated = false,
 }: PokemonDetailEvolutionNodeProps) => {
-  const { displayForm, pokemon } = node;
-  const name =
-    displayForm && !displayForm.is_default
-      ? displayForm.name
-      : pokemon.species.name;
-  const isActive =
-    pokemon.species.id === linkScope.activeSpeciesId &&
-    (!linkScope.activeFormId ||
-      !displayForm ||
-      displayForm.id === linkScope.activeFormId);
-  const href = getPokemonDetailScopeHref(pokemon.species.slug, {
-    form: displayForm?.is_default ? undefined : displayForm?.slug,
-    versionGroup: linkScope.activeVersionGroupSlug,
-  });
+  const { href, imageUrl, isActive, name, types } = getNodeDisplay(
+    node,
+    linkScope,
+  );
 
   return (
     <Link
       href={href}
-      aria-current={isActive ? "page" : undefined}
-      className="focus-ring block w-28 shrink-0 rounded-lg sm:w-32"
+      aria-current={isActive && !repeated ? "page" : undefined}
+      aria-hidden={repeated || undefined}
+      tabIndex={repeated ? -1 : undefined}
+      className="focus-ring block w-24 shrink-0 rounded-lg max-[359px]:w-22 sm:w-28"
     >
       <PokemonCard
         picked={isActive}
         imageAlt=""
-        imageUrl={getPokemonFormImageUrl(displayForm)}
+        imageUrl={imageUrl}
         name={name}
-        number={formatPokedexNumber(pokemon.species.national_number)}
-        size="fluid"
-        types={getNodeTypes(node)}
+        number={formatPokedexNumber(node.pokemon.species.national_number)}
+        size="sm"
+        types={types}
       />
     </Link>
   );

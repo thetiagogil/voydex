@@ -1,14 +1,37 @@
+"use client";
+
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
+import { createContext, useContext } from "react";
+
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { cn } from "@/shared/utils/cn";
 
-const Accordion = ({ className, ...props }: AccordionPrimitive.Root.Props) => {
+type AccordionHeadingLevel = 2 | 3 | 4 | 5 | 6;
+
+const AccordionHeadingLevelContext = createContext<
+  AccordionHeadingLevel | undefined
+>(undefined);
+
+/*
+ * `headingLevel` makes every row's header a heading of that level, unless a
+ * row says its own: rows under a section's title on the wall are one level
+ * under it.
+ */
+const Accordion = ({
+  className,
+  headingLevel,
+  ...props
+}: AccordionPrimitive.Root.Props & {
+  headingLevel?: AccordionHeadingLevel;
+}) => {
   return (
-    <AccordionPrimitive.Root
-      data-slot="accordion"
-      className={cn("flex w-full flex-col", className)}
-      {...props}
-    />
+    <AccordionHeadingLevelContext value={headingLevel}>
+      <AccordionPrimitive.Root
+        data-slot="accordion"
+        className={cn("flex w-full flex-col", className)}
+        {...props}
+      />
+    </AccordionHeadingLevelContext>
   );
 };
 
@@ -24,8 +47,6 @@ const AccordionItem = ({
     />
   );
 };
-
-type AccordionHeadingLevel = 2 | 3 | 4 | 5 | 6;
 
 const headingTags = {
   2: "h2",
@@ -48,7 +69,9 @@ const AccordionTrigger = ({
 }: AccordionPrimitive.Trigger.Props & {
   headingLevel?: AccordionHeadingLevel;
 }) => {
-  const HeadingTag = headingLevel ? headingTags[headingLevel] : "div";
+  const rootHeadingLevel = useContext(AccordionHeadingLevelContext);
+  const level = headingLevel ?? rootHeadingLevel;
+  const HeadingTag = level ? headingTags[level] : "div";
 
   return (
     <AccordionPrimitive.Header render={<HeadingTag />} className="flex">
@@ -71,20 +94,32 @@ const AccordionTrigger = ({
   );
 };
 
+/*
+ * What a row opens: by default a few quiet lines of words, their links
+ * underlined. `plain` holds a whole section instead (a table, cards, its own
+ * controls), which keeps its own text and links.
+ */
 const AccordionContent = ({
   className,
   children,
+  plain = false,
   ...props
-}: AccordionPrimitive.Panel.Props) => {
+}: AccordionPrimitive.Panel.Props & { plain?: boolean }) => {
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className="data-open:animate-accordion-down data-closed:animate-accordion-up text-13 text-ink-2 overflow-hidden"
+      className={cn(
+        "data-open:animate-accordion-down data-closed:animate-accordion-up overflow-hidden",
+        !plain && "text-13 text-ink-2",
+      )}
       {...props}
     >
       <div
         className={cn(
-          "[&_a]:text-link h-(--accordion-panel-height) pt-0 pb-3 data-ending-style:h-0 data-starting-style:h-0 [&_a]:font-extrabold [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-3",
+          "h-(--accordion-panel-height) pt-0 data-ending-style:h-0 data-starting-style:h-0",
+          plain
+            ? "pb-4"
+            : "[&_a]:text-link pb-3 [&_a]:font-extrabold [&_a]:underline [&_a]:underline-offset-3 [&_p:not(:last-child)]:mb-3",
           className,
         )}
       >

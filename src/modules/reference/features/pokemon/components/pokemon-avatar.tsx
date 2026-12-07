@@ -1,14 +1,19 @@
+import type { ReactNode } from "react";
+
 import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import {
   getPokemonTypeColour,
   getPokemonTypeCssVariables,
 } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
-import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
+import {
+  isPokemonTypeSlug,
+  type PokemonTypeSlug,
+} from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
-import { TipCard, TipHead } from "@/shared/components/tip-parts";
+import { TipCard, TipHead, TipMarks } from "@/shared/components/tip-parts";
 import {
   Tooltip,
   TooltipContent,
@@ -31,17 +36,21 @@ export const PokemonAvatar = ({
   className,
   decorative = false,
   detail,
+  ground = "tint",
   imageUrl,
   letters,
   name,
   tipTypeSlug,
+  tipTypeSlugs,
   typeSlug,
 }: {
   art?: "pokemon" | "portrait";
   className?: string;
   decorative?: boolean;
-  /* The quiet line under its name in the tip: "Typhlosion · Lv. 48". */
+  /* The quiet line under its name in the tip: "Lv. 48", "#006". */
   detail?: string | null;
+  /* `white` for the picture inside a tip card, where the card carries the tint. */
+  ground?: "tint" | "white";
   imageUrl: string | null;
   /* What its stand-in shows instead of the first letter (a trainer's initials). */
   letters?: string;
@@ -52,6 +61,8 @@ export const PokemonAvatar = ({
    * the tip takes `typeSlug`.
    */
   tipTypeSlug?: string | null;
+  /* Every type it has, for the tip, where the caller knows them all. */
+  tipTypeSlugs?: readonly (string | null | undefined)[];
   typeSlug: string | null;
 }) => {
   const type = typeSlug && isPokemonTypeSlug(typeSlug) ? typeSlug : null;
@@ -84,27 +95,71 @@ export const PokemonAvatar = ({
 
   /* Nothing to say without a name, as where the words beside it give it. */
   if (decorative || !name) {
-    return picture("tint", className);
+    return picture(ground, className);
   }
 
   return (
     <Tooltip>
       <TooltipTrigger render={picture("tint", className)} />
       <TooltipContent variant="card">
-        <TipCard tint={getPokemonTypeColour(tipType)} width="fit">
-          <TipHead
-            leading={picture("white", "size-12 shrink-0")}
-            name={name}
-            sub={detail}
-            trailing={
-              tipType ? (
-                <PokemonTypeBadge type={tipType} size="sm" />
-              ) : undefined
-            }
-          />
-        </TipCard>
+        <PokemonTipCard
+          detail={detail}
+          name={name}
+          picture={(pictureClassName) => picture("white", pictureClassName)}
+          typeSlugs={tipTypeSlugs ?? [tipType]}
+        />
       </TooltipContent>
     </Tooltip>
+  );
+};
+
+/*
+ * What a small Pokémon says under the pointer, all on the frame in its
+ * first type's colour: its picture on a white disc, then its name with its
+ * number or level quiet beside it ("Flapple #841"), and every type it has
+ * under them.
+ */
+export const PokemonTipCard = ({
+  detail,
+  name,
+  picture,
+  typeSlugs,
+}: {
+  detail?: string | null;
+  name: string;
+  /* Its picture as the caller draws it, in the size given. */
+  picture: (className: string) => ReactNode;
+  /* Its types in order: the first tints the card. */
+  typeSlugs: readonly (string | null | undefined)[];
+}) => {
+  const types = typeSlugs.filter(
+    (slug): slug is PokemonTypeSlug => !!slug && isPokemonTypeSlug(slug),
+  );
+
+  return (
+    <TipCard tint={getPokemonTypeColour(types[0] ?? null)} width="fit">
+      <TipHead
+        leading={picture("size-16 shrink-0")}
+        marks={
+          types.length ? (
+            <TipMarks>
+              {types.map((type) => (
+                <PokemonTypeBadge key={type} type={type} size="sm" />
+              ))}
+            </TipMarks>
+          ) : null
+        }
+        name={
+          detail ? (
+            <>
+              {name} <span className="text-ink-2 copy-number">{detail}</span>
+            </>
+          ) : (
+            name
+          )
+        }
+      />
+    </TipCard>
   );
 };
 

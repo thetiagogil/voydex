@@ -219,10 +219,11 @@ test.describe("The phone's frame", () => {
       page,
     }) => {
       await page.goto("/app/codex/pokemon");
+      /* The search and Filters are pinned under the bar: nothing to unfold. */
       await page
-        .getByRole("button", { name: "Show search and filters" })
+        .getByRole("search", { name: "Search and filter Pokémon" })
+        .getByRole("button", { name: /^Filters/ })
         .click();
-      await page.getByRole("button", { name: /^Filters/ }).click();
 
       const filters = page.getByRole("dialog", { name: "Filters" });
 

@@ -32,14 +32,7 @@ import type { GamePokedexData } from "@/modules/reference/types";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { ResetListButton } from "@/shared/components/reset-list-button";
 import { EmptyState } from "@/shared/components/empty-state";
-import { FilterResultsLine } from "@/shared/components/filter-results-line";
-import {
-  FoldHead,
-  FoldPanel,
-  FoldToggle,
-  useFold,
-} from "@/shared/components/fold";
-import { PageBand } from "@/shared/components/page-band";
+import { ListBand } from "@/shared/components/list-filters";
 import { SearchControl } from "@/shared/components/search-control";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import { SelectControl } from "@/shared/components/select-control";
@@ -47,6 +40,7 @@ import {
   FilterSheetRow,
   FilterToolbar,
 } from "@/shared/components/filter-toolbar";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 const sortOptions = [
   { label: "Regional number", value: "regional" },
@@ -105,7 +99,7 @@ export const GamePokedexBrowser = ({ data, head }: GamePokedexBrowserProps) => {
     [deferredFilters, searchablePokemon, sortKey],
   );
   const activeFilters = hasActiveGamePokedexFilters(filters);
-  const fold = useFold({ defaultOpen: activeFilters });
+  const isPhone = useIsMobile();
   const pokedexName = formatPokedexName(data.pokedex.name);
   const versionGroupName = getVersionGroupShortName(data.versionGroup.name);
 
@@ -128,22 +122,23 @@ export const GamePokedexBrowser = ({ data, head }: GamePokedexBrowserProps) => {
 
   return (
     <>
-      <PageBand>
-        <FoldHead
-          toggle={
-            <FoldToggle
-              controls={fold.panelId}
-              open={fold.open}
-              onOpenChange={fold.setOpen}
-            />
-          }
-        >
-          {head}
-        </FoldHead>
-        <FoldPanel id={fold.panelId} open={fold.open}>
+      <ListBand
+        hasActiveFilters={activeFilters}
+        head={head}
+        label={`Search and filter the ${pokedexName}`}
+        results={{
+          hasActiveFilters: activeFilters,
+          isReordered,
+          noun: "Pokémon",
+          onReset: resetList,
+          shownCount: visiblePokemon.length,
+          totalCount: data.entries.length,
+        }}
+        toolbar={(phone) => (
           <FilterToolbar
             ariaLabel={`Filter the ${pokedexName}`}
-            className="mt-5"
+            bare={phone}
+            className={phone ? undefined : "mt-5"}
             activeCount={filters.type ? 1 : 0}
             resultLabel={`Show ${visiblePokemon.length} Pokémon`}
             render={
@@ -208,7 +203,10 @@ export const GamePokedexBrowser = ({ data, head }: GamePokedexBrowserProps) => {
                   <FilterSheetRow htmlFor="pokedex-sheet-sort" label="Sort">
                     {sort}
                   </FilterSheetRow>
-                  <FilterSheetRow label="Display">{display}</FilterSheetRow>
+                  {/* A phone shows the cards alone: the table is columns for a wide screen. */}
+                  {phone ? null : (
+                    <FilterSheetRow label="Display">{display}</FilterSheetRow>
+                  )}
                 </>
               );
             }}
@@ -230,22 +228,16 @@ export const GamePokedexBrowser = ({ data, head }: GamePokedexBrowserProps) => {
               );
             }}
           />
-          <FilterResultsLine
-            className="mt-3"
-            hasActiveFilters={activeFilters}
-            isReordered={isReordered}
-            noun="Pokémon"
-            onReset={resetList}
-            shownCount={visiblePokemon.length}
-            totalCount={data.entries.length}
-          />
-        </FoldPanel>
-      </PageBand>
+        )}
+      />
 
-      <section aria-label={`${pokedexName} entries`} className="mt-5">
-        <div className="mt-4">
+      <section
+        aria-label={`${pokedexName} entries`}
+        className="mt-5 max-md:mt-0"
+      >
+        <div className="mt-4 max-md:mt-0">
           {visiblePokemon.length ? (
-            view === "grid" ? (
+            view === "grid" || isPhone ? (
               <PokemonCardGrid>
                 {visiblePokemon.map((entry) => (
                   <PokemonCardLink

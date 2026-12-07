@@ -4,6 +4,7 @@ import {
   ArchiveRestore,
   ArrowDown,
   ArrowLeft,
+  ArrowBigUp,
   ArrowLeftRight,
   ArrowRight,
   ArrowUp,
@@ -68,9 +69,11 @@ import {
   Minus,
   Monitor,
   Moon,
+  Mountain,
   Package,
   Pencil,
   Plus,
+  Puzzle,
   RotateCcw,
   Scale,
   ScrollText,
@@ -86,6 +89,7 @@ import {
   Sparkles,
   Star,
   Sun,
+  Sunset,
   Tag,
   Trash2,
   UserRound,
@@ -196,6 +200,10 @@ export const appIcons = {
     /* A held item's stand-in until it has its own sprite. */
     heldItem: Package,
     journey: Compass,
+    /* A place an evolution happens: a mountain, a cave, a forest. */
+    landmark: Mountain,
+    /* An evolution by levelling up, whatever else it takes. */
+    levelUp: ArrowBigUp,
     location: MapPin,
     milestone: ListChecks,
     optionalEntries: ShieldCheck,
@@ -210,12 +218,18 @@ export const appIcons = {
     rule: ScrollText,
     seen: Eye,
     shiny: Sparkles,
+    /* A special way to evolve, one no other mark stands for (a spin). */
+    special: Puzzle,
     stats: BarChart3,
     tag: Tag,
     team: UsersRound,
     teamAdded: UserRoundPlus,
     /* A moment that kept the team as it was (a milestone's snapshot). */
     teamSnapshot: Camera,
+    /* The time of day an evolution needs. */
+    timeDay: Sun,
+    timeDusk: Sunset,
+    timeNight: Moon,
     /* An in-game trade: your Pokémon for theirs. */
     trade: ArrowLeftRight,
     trainer: UserRound,

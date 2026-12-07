@@ -116,6 +116,30 @@ validation, optional content, plan/play state, warnings, and every mutation.
 Codex never writes Plan, Team, Play, or Collection truth directly. Cancellation
 and failure return to the same Detail context without partial user data.
 
+On a phone (below 768px, #380) the entry is for looking something up mid
+game: rows that open, each a card of its own (Where to find, Evolution,
+Type matchups, Abilities, Learnset, Base stats, Training, Breeding,
+Pokédex numbers, Pokédex entry). A section the game doesn't have yet
+leaves the rows and one line after them says so ("Abilities arrive in
+Generation III."). A closed row
+shows its answer, Where to find is open the first time and the rows you
+open stay open on the next Pokémon. The generation is the path's last
+step (Pokémon / Pikachu / Generation VIII), a menu with each generation's
+games. Where to find leads with the game the entry is read in (its
+versions as one row when they read the same, each row's first two places
+with Show all), an expansion in the same block as its games and a thin
+line between blocks, and folds the generation's other games. Evolution
+reads across for two stages and down for three, past three branches the
+stage over all of them in one row on a wide screen, and on a narrow one
+a group for each generation they arrived in, each led by the stage again,
+and never puts an arrow between two branches. Each arrow points from the
+middle of one card to the middle of the next. Its arrows show a mark (an item, a level, a trade)
+and say the words in a tip, each thing it needs on a line of its own, all of them needed at once,
+as a player reads them ("Level up at night", "Level up at Eterna Forest"). The Learnset opens on Level up, its game a menu, with the other
+ways and All beside it. Nothing on the entry scrolls sideways. Pokémon
+Browse keeps its search and one Filters button under the red bar, as every
+list does on a phone.
+
 ## Games Browse, Game Detail, And Game Pokédex
 
 Codex Games is a public, cover-led catalogue of the exact traditional mainline
@@ -192,6 +216,15 @@ one focused status-and-note intent, then may remain on Game Detail with a link
 to Game List. Mainline owns authentication, validation, duplicate prevention,
 atomic personal writes, and every success destination; Codex owns no user-data
 mutation.
+
+On a phone (below 768px, #380) Game Detail shows the version exclusives one
+game at a time behind a switch between the two, the page's own game first,
+with no heading repeating the game the switch names. `Plan a team` is a link
+to the Planner tab, open on that game, since a phone has no room for a
+Planner over a page. The Game Pokédex is cards only, three across with the
+name, number and types, a game with several Pokédexes picks one from a menu
+at the end of the path, and Games Browse and the Game Pokédex keep their
+search and one Filters button under the red bar.
 
 ## Codex Browse
 

@@ -3,10 +3,13 @@
 import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 
+import { appRoutes } from "@/config/routes";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { Link } from "@/shared/components/link";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
-import { Button } from "@/shared/components/ui/button";
+import { Button, buttonVariants } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 import { MainlinePlannerPage } from "../mainline-planner-page";
 import { openPlannerAction } from "../client/planner-open-action";
@@ -22,8 +25,11 @@ type CodexPlanTeamProps = {
  * slots): the Team Planner opens over the page on this game, blank, and
  * leaving the Codex happens only when the Plan is saved. Closing it, with
  * the corner button, Escape or a tap outside, leaves you where you were.
+ * A phone has no room for a Planner over a page: there it is a link to the
+ * Planner tab, open on this game.
  */
 export const CodexPlanTeam = ({ versionGroupSlug }: CodexPlanTeamProps) => {
+  const isPhone = useIsMobile();
   const [data, setData] = useState<PlannerPageData | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isOpening, startOpening] = useTransition();
@@ -69,6 +75,18 @@ export const CodexPlanTeam = ({ versionGroupSlug }: CodexPlanTeamProps) => {
     setIsOpen(nextOpen);
   };
 
+  if (isPhone) {
+    return (
+      <Link
+        href={appRoutes.mainlinePlanNew(versionGroupSlug)}
+        className={buttonVariants({ variant: "secondary" })}
+      >
+        <AppIcon icon={appIcons.product.team} inline="start" />
+        Plan a team
+      </Link>
+    );
+  }
+
   return (
     <>
       <Button
@@ -89,7 +107,6 @@ export const CodexPlanTeam = ({ versionGroupSlug }: CodexPlanTeamProps) => {
         open={isOpen}
         onOpenChange={changeOpen}
         title="Plan a team"
-        fullScreenOnPhone
         size="full"
       >
         {data ? (

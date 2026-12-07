@@ -20,6 +20,8 @@ type PlayHistoryToolbarProps = {
   onFilterChange: (value: PlayHistoryFilter) => void;
   onQueryChange: (value: string) => void;
   onSortChange: (value: PlayHistorySort) => void;
+  /* A phone (below 768px): the search and the Filters icon, on the pinned row. */
+  phone?: boolean;
   query: string;
   sort: PlayHistorySort;
 };
@@ -39,13 +41,15 @@ export const PlayHistoryToolbar = ({
   onFilterChange,
   onQueryChange,
   onSortChange,
+  phone = false,
   query,
   sort,
 }: PlayHistoryToolbarProps) => {
   return (
     <FilterToolbar
       ariaLabel="Filter History"
-      className="mt-5"
+      bare={phone}
+      className={phone ? undefined : "mt-5"}
       activeCount={filter === "all" ? 0 : 1}
       resultLabel="Show moments"
       render={

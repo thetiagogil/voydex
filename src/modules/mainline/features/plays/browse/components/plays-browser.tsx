@@ -20,15 +20,9 @@ import {
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
 import { ResetListButton } from "@/shared/components/reset-list-button";
 import { EmptyState } from "@/shared/components/empty-state";
-import { FilterResultsLine } from "@/shared/components/filter-results-line";
-import {
-  FoldHead,
-  FoldPanel,
-  FoldToggle,
-  useFold,
-} from "@/shared/components/fold";
+import { FoldHead, FoldToggle, useFold } from "@/shared/components/fold";
+import { ListFilters } from "@/shared/components/list-filters";
 import { PageBand } from "@/shared/components/page-band";
-import { PhonePinnedBar } from "@/shared/components/phone-pinned-bar";
 
 type PlaysBrowserProps = {
   /* The page's head, which opens the band above the toolbar. */
@@ -155,6 +149,25 @@ export const PlaysBrowser = ({
     />
   );
 
+  const listFilters = (
+    <ListFilters
+      fold={fold}
+      label="Search and filter Plays"
+      phone={phone}
+      place="page-top"
+      results={{
+        hasActiveFilters,
+        isReordered,
+        noun: "Plays",
+        nounOne: "Play",
+        onReset: resetList,
+        shownCount: shownPlays.length,
+        totalCount: plays.length,
+      }}
+      toolbar={toolbar}
+    />
+  );
+
   if (phone) {
     const continuePlay = hasActiveFilters
       ? null
@@ -168,22 +181,9 @@ export const PlaysBrowser = ({
         {head}
         {plays.length >= PHONE_TOOLS_FROM_PLAYS ||
         hasActiveFilters ||
-        isReordered ? (
-          <PhonePinnedBar pageTop search label="Search and filter Plays">
-            {toolbar}
-          </PhonePinnedBar>
-        ) : null}
-        {hasActiveFilters || isReordered ? (
-          <FilterResultsLine
-            hasActiveFilters={hasActiveFilters}
-            isReordered={isReordered}
-            noun="Plays"
-            nounOne="Play"
-            onReset={resetList}
-            shownCount={shownPlays.length}
-            totalCount={plays.length}
-          />
-        ) : null}
+        isReordered
+          ? listFilters
+          : null}
 
         {continuePlay ? (
           <section aria-label="Continue">
@@ -233,19 +233,7 @@ export const PlaysBrowser = ({
         >
           {head}
         </FoldHead>
-        <FoldPanel id={fold.panelId} open={fold.open}>
-          {toolbar}
-          <FilterResultsLine
-            className="mt-3"
-            hasActiveFilters={hasActiveFilters}
-            isReordered={isReordered}
-            noun="Plays"
-            nounOne="Play"
-            onReset={resetList}
-            shownCount={shownPlays.length}
-            totalCount={plays.length}
-          />
-        </FoldPanel>
+        {listFilters}
       </PageBand>
 
       <section aria-label="Play library" className="flex flex-col">
