@@ -557,7 +557,7 @@ test.describe("The Codex and lists on a phone", () => {
     await expect(evolution.trigger).toContainText("Eevee and 8 evolutions");
     await evolution.trigger.click();
 
-    /* Eight lines, Eevee repeated as a picture: its link is met once. */
+    /* Eevee once, its eight in one column beside it, each card lined up. */
     const stages = evolution.row.getByRole("link");
 
     await expect(stages).toHaveCount(9);
@@ -572,11 +572,11 @@ test.describe("The Codex and lists on a phone", () => {
       }),
     );
 
-    /* Eevee beside Vaporeon, Jolteon on the next line beside Eevee again. */
-    expect(boxes[0]!.top).toBe(boxes[1]!.top);
     expect(boxes[0]!.left).toBeLessThan(boxes[1]!.left);
+    for (const box of boxes.slice(2)) {
+      expect(box.left).toBe(boxes[1]!.left);
+    }
     expect(boxes[2]!.top).toBeGreaterThan(boxes[1]!.top);
-    expect(boxes[2]!.left).toBe(boxes[1]!.left);
 
     /* The arrow shows a mark, its words open on a tap. */
     const water = evolution.row.getByRole("button", {

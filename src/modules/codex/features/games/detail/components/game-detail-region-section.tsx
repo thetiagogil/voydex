@@ -94,6 +94,7 @@ export const GameDetailRegionSection = ({
                     nameReadAs={pokemon.name}
                     number={pokemon.nationalNumber}
                     primaryTypeSlug={pokemon.types[0]?.slug}
+                    typeSlugs={pokemon.types.map((type) => type.slug)}
                   />
                 </li>
               ))}

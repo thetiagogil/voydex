@@ -95,7 +95,7 @@ const ExclusivesColumn = ({
                 name={entry.speciesName}
                 nameReadAs={entry.name}
                 number={entry.nationalNumber}
-                tipTypeSlug={entry.types[0]?.slug ?? null}
+                typeSlugs={entry.types.map((type) => type.slug)}
               />
             </li>
           ))}

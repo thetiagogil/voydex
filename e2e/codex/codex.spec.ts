@@ -258,5 +258,22 @@ test.describe("Codex", () => {
     await expect(page.locator('[data-slot="popover-content"]')).toContainText(
       /Use Thunder Stone[^]*Pikachu → Raichu/,
     );
+
+    /* Eevee over its eight, all in one row, each with its own arrow. */
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/app/codex/pokemon/eevee?game=sv", {
+      waitUntil: "networkidle",
+    });
+
+    const tops = await page
+      .locator("#evolution")
+      .getByRole("link")
+      .evaluateAll((links) =>
+        links.map((link) => Math.round(link.getBoundingClientRect().top)),
+      );
+
+    expect(tops).toHaveLength(9);
+    expect(new Set(tops.slice(1)).size).toBe(1);
+    expect(tops[1]).toBeGreaterThan(tops[0]!);
   });
 });

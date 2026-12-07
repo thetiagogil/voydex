@@ -129,8 +129,9 @@ games. Where to find leads with the game the entry is read in (its
 versions as one row when they read the same, each row's first two places
 with Show all), an expansion in the same block as its games and a thin
 line between blocks, and folds the generation's other games. Evolution
-reads across for two stages and down for three, past three branches each
-evolution on its own line, and never puts an arrow between two branches.
+reads across for two stages and down for three, past three branches the
+stage over all of them in one row on a wide screen (one column beside it
+on a narrow one), and never puts an arrow between two branches.
 Its arrows show a mark (an item, a level, a trade) and say the words in a
 tip. The Learnset opens on Level up, its game a menu, with the other
 ways and All beside it. Nothing on the entry scrolls sideways. Pokémon

@@ -83,10 +83,12 @@ export const DetailSectionCard = ({
           {/*
            * The ring sits inside the card, which clips what is outside, and
            * follows its corners. The heading level, left out, is the list's.
+           * The words keep well clear of the card's 32px corners: 20px in
+           * from the side and 14px from the top and bottom.
            */}
           <AccordionTrigger
             headingLevel={headingLevel}
-            className="focus-ring-inset min-h-14 min-w-0 rounded-2xl px-4 aria-expanded:rounded-b-none"
+            className="focus-ring-inset min-h-16 min-w-0 rounded-2xl px-5 py-3.5 aria-expanded:rounded-b-none"
           >
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span>{title}</span>
@@ -97,7 +99,7 @@ export const DetailSectionCard = ({
               ) : null}
             </span>
           </AccordionTrigger>
-          <AccordionContent plain className={cn("px-4", contentClassName)}>
+          <AccordionContent plain className={cn("px-5 pb-5", contentClassName)}>
             {description || action ? (
               <div className="mb-3 flex min-w-0 flex-col gap-2">
                 {description ? (

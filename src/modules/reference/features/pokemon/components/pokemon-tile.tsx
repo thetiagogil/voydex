@@ -28,8 +28,11 @@ type PokemonTileProps = {
   number?: number | null;
   /* Tints its portrait; neutral when it isn't known. */
   primaryTypeSlug?: string | null;
-  /* Its type for the tip card where the portrait stays neutral. */
-  tipTypeSlug?: string | null;
+  /*
+   * Every type it has, for its tip card: the first tints the card. Left
+   * out, the tip takes `primaryTypeSlug`.
+   */
+  typeSlugs?: readonly string[];
 };
 
 /*
@@ -38,7 +41,7 @@ type PokemonTileProps = {
  * card's number and type dots would be noise (a game's version exclusives,
  * its first partners). Under the pointer it shows the same card a small
  * Pokémon does everywhere: its own name ("Galarian Darumaka"), number and
- * type.
+ * every type.
  */
 export const PokemonTile = ({
   className,
@@ -48,7 +51,7 @@ export const PokemonTile = ({
   nameReadAs,
   number,
   primaryTypeSlug = null,
-  tipTypeSlug,
+  typeSlugs,
 }: PokemonTileProps) => (
   <Tooltip>
     <TooltipTrigger
@@ -87,7 +90,7 @@ export const PokemonTile = ({
           />
         }
         name={nameReadAs ?? name}
-        typeSlug={tipTypeSlug === undefined ? primaryTypeSlug : tipTypeSlug}
+        typeSlugs={typeSlugs ?? [primaryTypeSlug]}
       />
     </TooltipContent>
   </Tooltip>

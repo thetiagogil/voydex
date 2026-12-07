@@ -5,7 +5,10 @@ import {
   getPokemonTypeColour,
   getPokemonTypeCssVariables,
 } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
-import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
+import {
+  isPokemonTypeSlug,
+  type PokemonTypeSlug,
+} from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { Link } from "@/shared/components/link";
@@ -38,6 +41,7 @@ export const PokemonAvatar = ({
   letters,
   name,
   tipTypeSlug,
+  tipTypeSlugs,
   typeSlug,
 }: {
   art?: "pokemon" | "portrait";
@@ -57,6 +61,8 @@ export const PokemonAvatar = ({
    * the tip takes `typeSlug`.
    */
   tipTypeSlug?: string | null;
+  /* Every type it has, for the tip, where the caller knows them all. */
+  tipTypeSlugs?: readonly (string | null | undefined)[];
   typeSlug: string | null;
 }) => {
   const type = typeSlug && isPokemonTypeSlug(typeSlug) ? typeSlug : null;
@@ -100,7 +106,7 @@ export const PokemonAvatar = ({
           detail={detail}
           leading={picture("white", "size-12 shrink-0")}
           name={name}
-          typeSlug={tipType}
+          typeSlugs={tipTypeSlugs ?? [tipType]}
         />
       </TooltipContent>
     </Tooltip>
@@ -108,30 +114,42 @@ export const PokemonAvatar = ({
 };
 
 /*
- * What a small Pokémon says under the pointer: a card in its type's colour
- * with its picture larger, its name, one quiet line under it and its type.
+ * What a small Pokémon says under the pointer: a card in its first type's
+ * colour with its picture larger, its name, then one quiet line (its
+ * number, a level) and every type it has.
  */
 export const PokemonTipCard = ({
   detail,
   leading,
   name,
-  typeSlug,
+  typeSlugs,
 }: {
   detail?: string | null;
   /* Its picture on white, as the caller draws it. */
   leading: ReactNode;
   name: string;
-  typeSlug: string | null;
+  /* Its types in order: the first tints the card. */
+  typeSlugs: readonly (string | null | undefined)[];
 }) => {
-  const type = typeSlug && isPokemonTypeSlug(typeSlug) ? typeSlug : null;
+  const types = typeSlugs.filter(
+    (slug): slug is PokemonTypeSlug => !!slug && isPokemonTypeSlug(slug),
+  );
 
   return (
-    <TipCard tint={getPokemonTypeColour(type)} width="fit">
+    <TipCard tint={getPokemonTypeColour(types[0] ?? null)} width="fit">
       <TipHead
         leading={leading}
         name={name}
-        sub={detail}
-        trailing={type ? <PokemonTypeBadge type={type} size="sm" /> : undefined}
+        sub={
+          detail || types.length ? (
+            <span className="mt-1 flex flex-wrap items-center gap-1.5">
+              {detail ? <span>{detail}</span> : null}
+              {types.map((type) => (
+                <PokemonTypeBadge key={type} type={type} size="sm" />
+              ))}
+            </span>
+          ) : undefined
+        }
       />
     </TipCard>
   );

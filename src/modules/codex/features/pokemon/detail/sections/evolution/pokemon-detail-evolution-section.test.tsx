@@ -77,9 +77,6 @@ const forked = family(
   everywhere([wurmple, silcoon, beautifly, cascoon, dustox]),
 );
 
-/* A stage drawn again, for a picture only. */
-const repeatedCard = /aria-hidden="true" tabindex="-1"/g;
-
 /* The section as a phone's row, open. */
 const row = (props: Parameters<typeof PokemonDetailEvolutionSection>[0]) =>
   renderToStaticMarkup(
@@ -125,7 +122,6 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
 
     expect(markup).toContain("grid-cols-2");
     expect(markup.match(/rotate-90/g)).toHaveLength(4);
-    expect(markup).not.toMatch(repeatedCard);
   });
 
   it("reads two stages across, the branches stacked beside the stage", () => {
@@ -136,21 +132,22 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
     });
 
     expect(markup).not.toContain("rotate-90");
-    expect(markup).not.toContain("grid-cols-");
-    expect(markup).not.toMatch(repeatedCard);
+    /* The branches share the marks' column and the cards', so cards line up. */
+    expect(markup.match(/grid-cols-subgrid/g)).toHaveLength(3);
   });
 
-  it("draws each evolution on its own line past three branches, never an arrow between two", () => {
+  it("fans eight branches out from the stage, never an arrow between two", () => {
     const markup = row({
       ...scope,
       activeSpeciesId: 133,
       family: branching(8),
     });
 
-    /* Eevee once as a link, seven times as a picture beside its next one. */
-    expect(markup.match(repeatedCard)).toHaveLength(7);
+    /* Across a phone, and in one row under Eevee from 1024px. */
+    expect(markup).toContain("lg:grid-flow-col");
+    expect(markup.match(/lg:rotate-90/g)).toHaveLength(8);
     expect(markup.match(/<span class="sr-only">Into /g)).toHaveLength(8);
-    expect(markup).not.toContain("rotate-90");
+    expect(markup.match(/>Eevee</g)).toHaveLength(1);
     expect(markup).toContain("Eevee and 8 evolutions");
     expect(markup).toContain("Into Sylveon: Use stone 8");
   });
@@ -176,15 +173,14 @@ describe("PokemonDetailEvolutionSection from 768px", () => {
     const markup = card({ activeSpeciesId: 265, family: forked });
 
     expect(markup).not.toContain("rotate-90");
-    expect(markup).not.toContain("grid-cols-");
-    expect(markup).not.toMatch(repeatedCard);
+    expect(markup).not.toContain("lg:grid-flow-col");
   });
 
-  it("draws each evolution on its own line past three branches", () => {
+  it("fans more than three branches out under their stage", () => {
     const markup = card({ activeSpeciesId: 133, family: branching(4) });
 
-    expect(markup.match(repeatedCard)).toHaveLength(3);
-    expect(markup).not.toContain("rotate-90");
+    expect(markup).toContain("lg:grid-flow-col");
+    expect(markup.match(/lg:rotate-90/g)).toHaveLength(4);
   });
 
   it("stays a card with cards for stages", () => {

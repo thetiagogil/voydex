@@ -97,14 +97,16 @@ const toSentenceCase = (text: string) => {
 
 /*
  * What it takes to evolve, as a short phrase: "Level 16", "Use Fire Stone".
- * App text keeps no semicolons, so the record's "friendship 220+; during
- * night" reads "Friendship 220+, during night".
+ * Two things it needs at once are joined by "and": the record's
+ * "friendship 220+; during night" reads "Friendship 220+ and during night".
  */
 export const getPokemonDetailEvolutionConditionDescription = (
   edge: PokemonEvolutionEdgeSummary,
 ) => {
   if (edge.edge.condition_summary) {
-    return toSentenceCase(edge.edge.condition_summary.replaceAll(";", ","));
+    return toSentenceCase(
+      edge.edge.condition_summary.replaceAll(/\s*;\s*/g, " and "),
+    );
   }
 
   if (edge.edge.minimum_level) {

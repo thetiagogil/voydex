@@ -1,5 +1,6 @@
 import {
   getPokemonDetailEvolutionNodeName,
+  getPokemonDetailEvolutionNodeTypes,
   PokemonDetailEvolutionNode,
   type PokemonDetailEvolutionLinkScope,
 } from "@/modules/codex/features/pokemon/detail/sections/evolution/pokemon-detail-evolution-node";
@@ -33,75 +34,87 @@ type PokemonDetailEvolutionSectionProps = PokemonDetailEvolutionLinkScope & {
  * How the chart reads. `across`: each stage to the right of the one it comes
  * from, its branches stacked in one column beside it. `down`: each stage
  * under the one it comes from, its branches side by side, three at most.
- * `pairs`: past three branches (Eevee's eight) every evolution is its own
- * line, the first stage repeated, as an arrow between two branches would
- * read as one evolving into the other.
+ * `fan`: past three branches (Eevee's eight), the stage over all of its
+ * branches in one row on a wide screen, each with its own arrow down to
+ * it, and across on anything narrower. Branches never wrap to a second
+ * row, where an arrow would seem to join one branch to another.
  */
-type EvolutionLayout = "across" | "down" | "pairs";
+type EvolutionDirection = "across" | "down" | "fan";
 
-/* Branches past this many are drawn as pairs. */
+/* Branches past this many fan out. */
 const MAX_BRANCHES = 3;
 
 /* Columns for a stage's branches read down a phone: three at most. */
 const downColumns = ["", "grid-cols-1", "grid-cols-2", "grid-cols-3"];
 
+const stageClassNames: Record<EvolutionDirection, string> = {
+  across: "flex items-center",
+  down: "flex flex-col items-center",
+  fan: "flex items-center lg:flex-col",
+};
+
+/*
+ * Across, a stage's branches share two columns, the marks and the cards, so
+ * every card lines up however wide the marks over its arrow are.
+ */
+const branchListClassNames: Record<EvolutionDirection, string> = {
+  across: "grid grid-cols-[auto_auto] gap-y-3",
+  down: "grid w-full justify-items-center gap-x-2 gap-y-2",
+  /* One row from 1024px: a column each, as wide as the row allows. */
+  fan: "grid grid-cols-[auto_auto] gap-y-3 lg:w-full lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none lg:gap-x-2",
+};
+
+const branchClassNames: Record<EvolutionDirection, string> = {
+  across: "col-span-2 grid grid-cols-subgrid items-center gap-x-2 pl-2",
+  /* Each branch takes two rows of its grid, so the cards of a row line up. */
+  down: "row-span-2 grid grid-rows-subgrid justify-items-center gap-y-2 pt-2",
+  fan: "col-span-2 grid grid-cols-subgrid items-center gap-x-2 pl-2 lg:col-span-1 lg:flex lg:flex-col lg:gap-y-2 lg:pt-2 lg:pl-0",
+};
+
 /*
  * A stage and everything after it, as a chart: the stage's card, then each
  * stage it can become, every one with what it takes on the arrow to it.
- * Across, a stage sits level with the middle of its branches; down, its
- * branches sit side by side under it.
  */
 const EvolutionStage = ({
   direction,
   linkScope,
   node,
 }: {
-  direction: "across" | "down";
+  direction: EvolutionDirection;
   linkScope: PokemonDetailEvolutionLinkScope;
   node: PokemonDetailEvolutionTreeNode;
 }) => {
   const { children } = node;
-  const across = direction === "across";
 
   return (
-    <div
-      className={cn("flex", across ? "items-center" : "flex-col items-center")}
-    >
+    <div className={stageClassNames[direction]}>
       <PokemonDetailEvolutionNode linkScope={linkScope} node={node} />
       {children.length ? (
         <ul
           className={cn(
-            across
-              ? "grid gap-y-3"
-              : cn(
-                  "grid w-full justify-items-center gap-x-2 gap-y-2",
-                  downColumns[Math.min(children.length, MAX_BRANCHES)],
-                ),
+            branchListClassNames[direction],
+            direction === "down" &&
+              downColumns[Math.min(children.length, MAX_BRANCHES)],
           )}
         >
           {children.map((child) => (
             <li
               key={child.key}
-              className={cn(
-                "min-w-0",
-                across
-                  ? "flex items-center gap-2 pl-2"
-                  : /*
-                     * Each branch takes two rows of its grid, so the cards of
-                     * a row line up.
-                     */
-                    "row-span-2 grid grid-rows-subgrid justify-items-center gap-y-2 pt-2",
-              )}
+              className={cn("min-w-0", branchClassNames[direction])}
             >
               <PokemonDetailEvolutionCondition
                 direction={direction}
                 edges={child.incomingEdges}
                 fromName={getPokemonDetailEvolutionNodeName(node)}
                 toName={getPokemonDetailEvolutionNodeName(child)}
+                toTypeSlug={
+                  getPokemonDetailEvolutionNodeTypes(child)[0]?.slug ?? null
+                }
               />
-              <div className={across ? undefined : "self-start"}>
+              <div className={direction === "down" ? "self-start" : undefined}>
                 <EvolutionStage
-                  direction={direction}
+                  /* What follows a fan reads across, as it always fits. */
+                  direction={direction === "fan" ? "across" : direction}
                   linkScope={linkScope}
                   node={child}
                 />
@@ -114,56 +127,6 @@ const EvolutionStage = ({
   );
 };
 
-/*
- * Every evolution on its own line, its first stage repeated: Eevee →
- * Vaporeon, Eevee → Jolteon. The repeated cards are pictures only, so the
- * keyboard and a screen reader meet each stage's link once.
- */
-const EvolutionPairs = ({
-  linkScope,
-  roots,
-}: {
-  linkScope: PokemonDetailEvolutionLinkScope;
-  roots: PokemonDetailEvolutionTreeNode[];
-}) => {
-  const seen = new Set<string>();
-  const pairs = flattenEvolutionTree(roots).flatMap((node) =>
-    node.children.map((child) => ({ child, node })),
-  );
-
-  return (
-    <ul className="grid w-full grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] justify-items-center gap-x-4 gap-y-3">
-      {pairs.map(({ child, node }) => {
-        const isRepeat = seen.has(node.key);
-
-        /* A stage met before, as a branch or a first stage, is drawn again. */
-        seen.add(node.key);
-        seen.add(child.key);
-
-        return (
-          <li
-            key={`${node.key}>${child.key}`}
-            className="flex items-center gap-2"
-          >
-            <PokemonDetailEvolutionNode
-              linkScope={linkScope}
-              node={node}
-              repeated={isRepeat}
-            />
-            <PokemonDetailEvolutionCondition
-              direction="across"
-              edges={child.incomingEdges}
-              fromName={getPokemonDetailEvolutionNodeName(node)}
-              toName={getPokemonDetailEvolutionNodeName(child)}
-            />
-            <PokemonDetailEvolutionNode linkScope={linkScope} node={child} />
-          </li>
-        );
-      })}
-    </ul>
-  );
-};
-
 /* How many stages the longest line has: Charmander's three. */
 const getStageCount = (nodes: PokemonDetailEvolutionTreeNode[]): number =>
   nodes.length
@@ -171,20 +134,20 @@ const getStageCount = (nodes: PokemonDetailEvolutionTreeNode[]): number =>
     : 0;
 
 /*
- * Past three branches, pairs. Otherwise across on a computer, and on a
+ * Past three branches, a fan. Otherwise across on a computer, and on a
  * phone across for two stages (a stage and its branches fit side by side)
  * and down for three.
  */
-const getEvolutionLayout = (
+const getEvolutionDirection = (
   roots: PokemonDetailEvolutionTreeNode[],
   layout: DetailSectionLayout | undefined,
-): EvolutionLayout => {
+): EvolutionDirection => {
   if (
     flattenEvolutionTree(roots).some(
       (node) => node.children.length > MAX_BRANCHES,
     )
   ) {
-    return "pairs";
+    return "fan";
   }
 
   return layout === "row" && getStageCount(roots) > 2 ? "down" : "across";
@@ -256,7 +219,7 @@ export const PokemonDetailEvolutionSection = ({
   } satisfies PokemonDetailEvolutionLinkScope;
 
   const roots = getPokemonDetailEvolutionTree(evolutionPaths);
-  const evolutionLayout = getEvolutionLayout(roots, layout);
+  const direction = getEvolutionDirection(roots, layout);
 
   return (
     <DetailSectionCard
@@ -269,20 +232,16 @@ export const PokemonDetailEvolutionSection = ({
        * No scroll box: the widest chart fits its card, and a box that
        * scrolls would clip the cards' focus rings and their lift.
        */}
-      {evolutionLayout === "pairs" ? (
-        <EvolutionPairs linkScope={linkScope} roots={roots} />
-      ) : (
-        <div className="flex flex-col items-center gap-6">
-          {roots.map((root) => (
-            <EvolutionStage
-              key={root.key}
-              direction={evolutionLayout}
-              linkScope={linkScope}
-              node={root}
-            />
-          ))}
-        </div>
-      )}
+      <div className="flex flex-col items-center gap-6">
+        {roots.map((root) => (
+          <EvolutionStage
+            key={root.key}
+            direction={direction}
+            linkScope={linkScope}
+            node={root}
+          />
+        ))}
+      </div>
     </DetailSectionCard>
   );
 };

@@ -68,11 +68,11 @@ describe("getPokemonDetailEvolutionMarks", () => {
 });
 
 describe("getPokemonDetailEvolutionConditionDescription", () => {
-  it("keeps no semicolon in what it says", () => {
+  it("joins two things it needs with and, never a semicolon", () => {
     expect(
       getPokemonDetailEvolutionConditionDescription(
         edge(from, to, { condition_summary: "friendship 220+; during night" }),
       ),
-    ).toBe("Friendship 220+, during night");
+    ).toBe("Friendship 220+ and during night");
   });
 });
