@@ -115,8 +115,9 @@ export const PokemonAvatar = ({
 
 /*
  * What a small Pokémon says under the pointer, all on the frame in its
- * first type's colour: its picture on a white disc, then its name, one
- * quiet line under it (its number, a level) and every type it has.
+ * first type's colour: its picture on a white disc, then its name with its
+ * number or level quiet beside it ("Flapple #841"), and every type it has
+ * under them.
  */
 export const PokemonTipCard = ({
   detail,
@@ -148,8 +149,15 @@ export const PokemonTipCard = ({
             </TipMarks>
           ) : null
         }
-        name={name}
-        sub={detail}
+        name={
+          detail ? (
+            <>
+              {name} <span className="text-ink-2 copy-number">{detail}</span>
+            </>
+          ) : (
+            name
+          )
+        }
       />
     </TipCard>
   );

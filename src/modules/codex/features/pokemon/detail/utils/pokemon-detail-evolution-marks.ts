@@ -278,7 +278,7 @@ const getLevelUpCarrier = (part: string): string | null => {
 /*
  * Any other part in plain English: the record keeps short notes
  * ("Moon-family games in Generation VII") and the tip says them as a
- * player reads them ("In Gen 7, only in Moon and Ultra Moon").
+ * player reads them ("Only in Moon and Ultra Moon games").
  */
 const getRequirementText = (
   part: string,
@@ -310,10 +310,17 @@ const getRequirementText = (
     return `${toSentenceCase(match[1]!)} ${match[2]}`;
   }
 
-  if ((match = /^(sun|moon)-family games( in generation vii)?$/.exec(lower))) {
+  if (
+    (match = /^(sun|moon)-family games(?: in generation vii)?$/.exec(lower))
+  ) {
     const games = VERSION_FAMILIES[match[1]!]!;
 
-    return match[2] ? `In Gen 7, only in ${games}` : `Only in ${games}`;
+    /*
+     * Said plainly even where the record adds "in Generation VII": that
+     * rule is in force in Generation VII alone (later games have their
+     * own), so wherever it shows it holds as it reads.
+     */
+    return `Only in ${games} games`;
   }
 
   if ((match = /^(sandy|trash|plant) cloak female$/.exec(lower))) {

@@ -135,10 +135,7 @@ describe("getPokemonDetailEvolutionRequirements", () => {
       texts("Level 25; during night; Moon-family games in Generation VII", {
         source_trigger: "level-up",
       }),
-    ).toEqual([
-      "Level up to 25 at night",
-      "In Gen 7, only in Moon and Ultra Moon",
-    ]);
+    ).toEqual(["Level up to 25 at night", "Only in Moon and Ultra Moon games"]);
     expect(
       texts("knows Hyper Drill; rare Three-Segment outcome", {
         chance_percent: 1,

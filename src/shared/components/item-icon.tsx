@@ -46,13 +46,24 @@ export const ItemIcon = ({
     );
   }
 
+  /*
+   * The stand-in is quiet: a small mark in the middle of the sprite's room,
+   * so a missing picture never shouts louder than a real one.
+   */
   return (
-    <AppIcon
-      icon={
-        kind === "ball" ? appIcons.product.caught : appIcons.product.heldItem
-      }
-      size="lg"
-      className={cn("text-ink-3 shrink-0", className)}
-    />
+    <span
+      aria-hidden
+      className={cn(
+        "text-ink-3 grid size-7 shrink-0 place-items-center",
+        className,
+      )}
+    >
+      <AppIcon
+        icon={
+          kind === "ball" ? appIcons.product.caught : appIcons.product.heldItem
+        }
+        size="sm"
+      />
+    </span>
   );
 };
