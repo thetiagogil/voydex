@@ -90,7 +90,8 @@ export const GameDetailRegionSection = ({
                   <PokemonTile
                     href={pokemon.href}
                     imageUrl={pokemon.imageUrl}
-                    name={pokemon.name}
+                    name={pokemon.speciesName}
+                    nameReadAs={pokemon.name}
                     primaryTypeSlug={pokemon.types[0]?.slug}
                   />
                 </li>

@@ -1,18 +1,10 @@
 import { Link } from "@/shared/components/link";
 
-import {
-  getPokemonDetailDistinctEvolutionEdges,
-  getPokemonDetailEvolutionConditionDescription,
-} from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-evolution-display";
 import { getPokemonDetailScopeHref } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-routes";
 import type { PokemonDetailEvolutionTreeNode } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-evolution-tree";
 import { PokemonCard } from "@/modules/reference/features/pokemon/components/pokemon-card";
-import { PokemonPortrait } from "@/modules/reference/features/pokemon/components/pokemon-portrait";
-import { PokemonTypeMark } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
-import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { formatPokedexNumber } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
-import { cn } from "@/shared/utils/cn";
 
 export type PokemonDetailEvolutionLinkScope = {
   activeFormId: number | null;
@@ -75,9 +67,9 @@ export const getPokemonDetailEvolutionNodeName = ({
     : pokemon.species.name;
 
 /*
- * A stage of the line as the one Pokémon card the Codex lists use (number,
- * art on its type circle, name, type dots), the Pokémon you're reading
- * picked like a chosen card elsewhere. Every stage opens its own entry.
+ * A stage of the chart as the one small Pokémon card the Codex lists use
+ * (number, art on its type circle, name, type dots), the Pokémon you're
+ * reading picked like a chosen card elsewhere. Every stage opens its entry.
  */
 export const PokemonDetailEvolutionNode = ({
   linkScope,
@@ -92,7 +84,7 @@ export const PokemonDetailEvolutionNode = ({
     <Link
       href={href}
       aria-current={isActive ? "page" : undefined}
-      className="focus-ring block w-28 shrink-0 rounded-lg sm:w-32"
+      className="focus-ring block w-24 shrink-0 rounded-lg sm:w-28"
     >
       <PokemonCard
         picked={isActive}
@@ -100,85 +92,9 @@ export const PokemonDetailEvolutionNode = ({
         imageUrl={imageUrl}
         name={name}
         number={formatPokedexNumber(node.pokemon.species.national_number)}
-        size="fluid"
+        size="sm"
         types={types}
       />
     </Link>
-  );
-};
-
-/* How far a stage steps in under the one it comes from. */
-const depthClassNames = ["", "ml-4", "ml-8", "ml-12"];
-
-/*
- * A stage of the line as a row, for a phone: its art small on its type's
- * tint, its name, what it takes to get it under the name, and its types at
- * the end. It steps in under the stage it evolves from, so a line reads
- * down the page and a branch (Eevee's eight) is a list, not a wall of
- * cards. The one you're reading is picked. Every row opens its entry.
- */
-export const PokemonDetailEvolutionRow = ({
-  depth,
-  linkScope,
-  node,
-}: PokemonDetailEvolutionNodeProps & { depth: number }) => {
-  const { href, imageUrl, isActive, name, types } = getNodeDisplay(
-    node,
-    linkScope,
-  );
-  const conditions = getPokemonDetailDistinctEvolutionEdges(
-    node.incomingEdges,
-  ).map(getPokemonDetailEvolutionConditionDescription);
-  const typeSlugs = types.flatMap((type) =>
-    isPokemonTypeSlug(type.slug) ? [type.slug] : [],
-  );
-
-  return (
-    <li className={depthClassNames[Math.min(depth, 3)]}>
-      <Link
-        href={href}
-        aria-current={isActive ? "page" : undefined}
-        className={cn(
-          "tile-link focus-ring flex min-w-0 items-center gap-3",
-          isActive && "bg-select-soft! text-select-ink",
-        )}
-      >
-        <PokemonPortrait
-          alt=""
-          imageUrl={imageUrl}
-          name={name}
-          type={typeSlugs[0] ?? null}
-          className="size-10 shrink-0"
-          imageClassName="p-0.5"
-        />
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="copy-strong truncate">{name}</span>
-          {conditions.length ? (
-            <span
-              className={cn(
-                "copy-note",
-                isActive ? "text-select-ink" : "text-ink-2",
-              )}
-            >
-              <span className="sr-only">Evolves: </span>
-              {conditions.join(" or ")}
-            </span>
-          ) : null}
-        </span>
-        <span className="flex shrink-0 items-center gap-1">
-          {typeSlugs.map((type) => (
-            <PokemonTypeMark
-              key={type}
-              type={type}
-              className="size-5"
-              iconClassName="size-3"
-            />
-          ))}
-          <span className="sr-only">
-            {types.map((type) => type.name).join(" and ")}
-          </span>
-        </span>
-      </Link>
-    </li>
   );
 };

@@ -92,7 +92,8 @@ const ExclusivesColumn = ({
               <PokemonTile
                 href={entry.href}
                 imageUrl={entry.imageUrl}
-                name={entry.name}
+                name={entry.speciesName}
+                nameReadAs={entry.name}
               />
             </li>
           ))}

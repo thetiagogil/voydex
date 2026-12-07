@@ -103,24 +103,19 @@ const WhereToFindWays = ({
       <span className="text-ink-2 font-semibold">{missingLabel}</span>
     )}
     {places.length ? (
-      /*
-       * Two columns every game's list shares: the places down the left
-       * and how each is met down the right, so both read straight down
-       * and line up from one game to the next.
-       */
-      <ul className="mt-1 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-3 gap-y-1.5 lg:grid-cols-[13rem_minmax(0,1fr)]">
+      <ul className="mt-1 flex flex-col gap-1">
         {places.map((place, index) => (
           <li
             key={place.key}
             ref={index === placeToFocus?.index ? placeToFocus.ref : undefined}
             tabIndex={index === placeToFocus?.index ? -1 : undefined}
             className={cn(
-              "text-13 col-span-2 grid grid-cols-subgrid leading-snug",
+              "text-13 leading-snug",
               index === placeToFocus?.index && "focus-ring rounded-xs",
             )}
           >
             <span className="font-bold">{place.label}</span>
-            <span className="text-ink-2">{place.detail}</span>
+            <span className="text-ink-2"> — {place.detail}</span>
           </li>
         ))}
       </ul>
@@ -279,7 +274,7 @@ export const PokemonDetailAvailabilityCard = ({
         aside={scopeName}
       >
         {rows.length ? (
-          <dl>
+          <dl className="divide-line divide-y">
             {rows.map((row) => (
               <WhereToFindRow key={row.key} row={row} />
             ))}
@@ -316,7 +311,7 @@ export const PokemonDetailAvailabilityCard = ({
       summary={getPokemonDetailWhereToFindSummary(rows) ?? "Not recorded yet"}
     >
       {rows.length ? (
-        <dl>
+        <dl className="divide-line divide-y">
           {rows.map((row) => (
             <CompactWhereToFindRow key={row.key} row={row} />
           ))}
@@ -345,7 +340,7 @@ export const PokemonDetailAvailabilityCard = ({
             />
           </Button>
           <FoldPanel id={OTHER_GAMES_PANEL_ID} open={showOtherGames}>
-            <dl className="pt-3">
+            <dl className="divide-line divide-y pt-3">
               {otherRows.map((row) => (
                 <CompactWhereToFindRow key={row.key} row={row} />
               ))}

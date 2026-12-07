@@ -9,6 +9,7 @@ import { getPokemonDetailWhereToFindRows } from "@/modules/codex/features/pokemo
 import { PokemonDetailEvolutionSection } from "@/modules/codex/features/pokemon/detail/sections/evolution/pokemon-detail-evolution-section";
 import { getVersionGroupFamilyIds } from "@/modules/reference/features/games/domain/version-groups";
 import { PokemonDetailHero } from "@/modules/codex/features/pokemon/detail/sections/hero/pokemon-detail-hero";
+import { PokemonDetailLaterSectionsNote } from "@/modules/codex/features/pokemon/detail/components/pokemon-detail-later-sections-note";
 import { PokemonDetailPokedexEntryCard } from "@/modules/codex/features/pokemon/detail/sections/hero/pokemon-detail-pokedex-entry-card";
 import {
   getPokemonDetailHeroEyebrow,
@@ -214,8 +215,22 @@ export const PokemonDetailShell = ({
     getVersionGroupShortName(activeVersionGroup.name),
   );
 
+  const trainingFacts = getFormTraining(data, scope);
+  const breedingHasGender = supportsGameMechanic(
+    scope.mechanics,
+    gameMechanics.pokemonGender,
+  );
+  /*
+   * A phone leaves out a row that would only say the game doesn't have it:
+   * training a form has no facts for yet, breeding in a game without eggs
+   * or gender. Its group says so in a line.
+   */
+  const trainingLater = trainingFacts ? null : trainingNote;
+  const breedingLater = breedingHasGender ? null : breedingNote;
+
   const abilities = (
     <PokemonDetailAbilitiesCard
+      key="abilities"
       layout={layout}
       abilitySlots={abilitySlots}
       note={abilitiesNote}
@@ -224,14 +239,16 @@ export const PokemonDetailShell = ({
   );
   const training = (
     <PokemonDetailTrainingCard
+      key="training"
       layout={layout}
       note={trainingNote}
       noteHref={getGenerationHref(trainingNote?.arrivesIn ?? null)}
-      training={getFormTraining(data, scope)}
+      training={trainingFacts}
     />
   );
   const breeding = (
     <PokemonDetailBreedingCard
+      key="breeding"
       layout={layout}
       eggCycles={data.species.egg_cycles}
       eggGroups={getFormEggGroups(data, scope)}
@@ -239,16 +256,14 @@ export const PokemonDetailShell = ({
         form?.form.gender ?? null,
         data.species.female_ratio_eighths,
       )}
-      hasGender={supportsGameMechanic(
-        scope.mechanics,
-        gameMechanics.pokemonGender,
-      )}
+      hasGender={breedingHasGender}
       note={breedingNote}
       noteHref={getGenerationHref(breedingNote?.arrivesIn ?? null)}
     />
   );
   const statsCard = stats.length ? (
     <PokemonDetailStatsCard
+      key="stats"
       layout={layout}
       generationName={generation.generation.name}
       stats={stats}
@@ -256,6 +271,7 @@ export const PokemonDetailShell = ({
   ) : null;
   const typeMatchups = defendingTypes.length ? (
     <PokemonDetailTypeMatchupsCard
+      key="type-matchups"
       layout={layout}
       matchups={getPokemonDetailTypeMatchups({
         defendingTypes,
@@ -266,6 +282,7 @@ export const PokemonDetailShell = ({
   ) : null;
   const evolution = (
     <PokemonDetailEvolutionSection
+      key="evolution"
       layout={layout}
       activeFormId={form?.form.id ?? null}
       activeGenerationSortOrder={generation.generation.sort_order}
@@ -279,10 +296,15 @@ export const PokemonDetailShell = ({
     />
   );
   const pokedexNumbersCard = pokedexNumbers.length ? (
-    <PokemonDetailPokedexNumbersCard layout={layout} numbers={pokedexNumbers} />
+    <PokemonDetailPokedexNumbersCard
+      key="pokedex-numbers"
+      layout={layout}
+      numbers={pokedexNumbers}
+    />
   ) : null;
   const whereToFind = (
     <PokemonDetailAvailabilityCard
+      key="where-to-find"
       layout={layout}
       compact={isPhone}
       /* Each group's rows; a phone opens on the group the entry is read in. */
@@ -320,6 +342,16 @@ export const PokemonDetailShell = ({
     />
   );
 
+  /* A phone's line under a group for the sections this game doesn't have. */
+  const laterNote = (notes: PokemonDetailMechanicNote[]) =>
+    notes.length ? (
+      <PokemonDetailLaterSectionsNote
+        sections={notes.map((note) => ({
+          href: getGenerationHref(note.arrivesIn),
+          note,
+        }))}
+      />
+    ) : undefined;
   const pokedexEntries = selectPokemonDetailPokedexTexts({
     defaultFormId:
       data.forms.find((item) => item.form.is_default)?.form.id ??
@@ -395,21 +427,43 @@ export const PokemonDetailShell = ({
           <DetailSectionRows
             defaultOpen={["where-to-find"]}
             storageKey={OPEN_ROWS_STORAGE_KEY}
-          >
-            {whereToFind}
-            {evolution}
-            {typeMatchups}
-            {abilities}
-            {learnset}
-            {statsCard}
-            {training}
-            {breeding}
-            {pokedexNumbersCard}
-            <PokemonDetailPokedexEntryCard
-              entries={pokedexEntries}
-              sentence={heroSentence}
-            />
-          </DetailSectionRows>
+            groups={[
+              { rows: [whereToFind, evolution], title: "Finding it" },
+              {
+                note: laterNote(abilitiesNote ? [abilitiesNote] : []),
+                rows: [
+                  typeMatchups,
+                  abilitiesNote ? null : abilities,
+                  learnset,
+                  statsCard,
+                ],
+                title: "Battling",
+              },
+              {
+                note: laterNote(
+                  [trainingLater, breedingLater].filter(
+                    (note): note is PokemonDetailMechanicNote => note !== null,
+                  ),
+                ),
+                rows: [
+                  trainingLater ? null : training,
+                  breedingLater ? null : breeding,
+                ],
+                title: "Raising",
+              },
+              {
+                rows: [
+                  pokedexNumbersCard,
+                  <PokemonDetailPokedexEntryCard
+                    key="pokedex-entry"
+                    entries={pokedexEntries}
+                    sentence={heroSentence}
+                  />,
+                ],
+                title: "Pokédex",
+              },
+            ]}
+          />
           {inYourPlays ? <div id="in-your-plays">{inYourPlays}</div> : null}
         </div>
       ) : (

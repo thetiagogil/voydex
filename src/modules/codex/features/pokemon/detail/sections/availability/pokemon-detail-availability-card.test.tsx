@@ -114,14 +114,13 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
     expect(shown).not.toContain("Native Encounter");
   });
 
-  it("lists places in two columns, the place and how it is met", () => {
+  it("lists each place on one line with how it is met, a line between games", () => {
     const shown = beforeFold(render({ compact: true }));
 
-    expect(shown).toContain("grid-cols-subgrid");
     expect(shown).toMatch(
-      /<span class="font-bold">Route 1<\/span><span class="text-ink-2">Tall grass, Lv 2<\/span>/,
+      /<span class="font-bold">Route 1<\/span><span class="text-ink-2"> — Tall grass, Lv 2<\/span>/,
     );
-    expect(shown).not.toContain(" — ");
+    expect(shown).toContain('<dl class="divide-line divide-y">');
   });
 
   it("as a row says its answer while closed and names no card", () => {

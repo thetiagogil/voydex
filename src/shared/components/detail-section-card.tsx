@@ -63,7 +63,7 @@ export const DetailSectionCard = ({
   contentClassName,
   description,
   headerClassName,
-  headingLevel = 2,
+  headingLevel,
   icon,
   id,
   layout = "card",
@@ -79,6 +79,7 @@ export const DetailSectionCard = ({
     return (
       <AccordionItem id={id} value={id} style={style}>
         {/* The ring sits inside the row: the card clips what is outside. */}
+        {/* Left out, the rows' own list sets it (`DetailSectionRows`). */}
         <AccordionTrigger
           headingLevel={headingLevel}
           className="focus-ring-inset min-h-14 min-w-0 rounded-none px-4"
@@ -118,7 +119,7 @@ export const DetailSectionCard = ({
         title={title}
         titleId={headingId}
         titleClassName={titleClassName}
-        headingLevel={headingLevel}
+        headingLevel={headingLevel ?? 2}
         icon={icon}
         aside={aside}
         description={description}

@@ -23,6 +23,7 @@ const column = (
       key: `${slug}-${index}`,
       name: pokemonName,
       nationalNumber: index + 1,
+      speciesName: pokemonName.replace(/^Galarian /, ""),
       types: [],
     })),
     version: { coverImageUrl: null, game: { name, slug } },
@@ -46,6 +47,16 @@ beforeEach(() => {
 describe("GameDetailExclusivesSection", () => {
   it("draws nothing for a game with no exclusives", () => {
     expect(render([column("legends-arceus", "Legends: Arceus", [])])).toBe("");
+  });
+
+  it("names a form by its species, with its own name read out", () => {
+    const markup = render([
+      column("sword", "Pokémon Sword", ["Galarian Darumaka"]),
+      shield,
+    ]);
+
+    expect(markup).toContain('<span aria-hidden="true">Darumaka</span>');
+    expect(markup).toContain('<span class="sr-only">Galarian Darumaka</span>');
   });
 
   it("from 768px shows both games side by side, the other one stepped back", () => {

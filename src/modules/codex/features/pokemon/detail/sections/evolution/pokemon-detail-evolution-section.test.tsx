@@ -69,22 +69,19 @@ const row = (props: Parameters<typeof PokemonDetailEvolutionSection>[0]) =>
   ).replace(/<!-- -->/g, "");
 
 describe("PokemonDetailEvolutionSection as a phone's row", () => {
-  it("lists a line's stages down the page, each a step in, the one you read picked", () => {
+  it("draws a line down the page, each stage under what it takes, the one you read picked", () => {
     const markup = row({ ...scope, activeSpeciesId: 2, family: line });
-    const stages = markup.match(/<li[^>]*>/g) ?? [];
+    /* The chart, after the line the closed row says. */
+    const chart = markup.slice(markup.indexOf("href="));
+    const order = ["Bulbasaur", "Level 16", "Ivysaur", "Level 32", "Venusaur"];
+    const places = order.map((text) => chart.indexOf(text));
 
-    expect(stages).toHaveLength(3);
-    expect(stages[0]).not.toContain("ml-");
-    expect(stages[1]).toContain("ml-4");
-    expect(stages[2]).toContain("ml-8");
+    expect(places).toEqual(places.toSorted((a, b) => a - b));
     expect(markup.match(/aria-current="page"/g)).toHaveLength(1);
     expect(markup).toMatch(/aria-current="page"[^>]*>(?:(?!<\/a>).)*Ivysaur/);
-    /* What it takes sits under the stage it leads to; the first has none. */
-    expect(markup).toContain("Level 16");
-    expect(markup).toContain("Level 32");
     expect(markup.match(/Evolves: /g)).toHaveLength(2);
-    /* No cards and no arrows between them: a list of rows. */
-    expect(markup.match(/tile-link/g)).toHaveLength(3);
+    /* The arrows point down the page. */
+    expect(markup.match(/rotate-90/g)).toHaveLength(2);
   });
 
   it("says the line itself while closed", () => {
@@ -93,18 +90,24 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
     );
   });
 
-  it("lists every branch under its first stage and counts them while closed", () => {
+  it("puts the branches side by side, three to a row, and counts them while closed", () => {
     const markup = row({
       ...scope,
       activeSpeciesId: 133,
       family: branching(8),
     });
-    const stages = markup.match(/<li[^>]*>/g) ?? [];
 
-    expect(stages).toHaveLength(9);
-    expect(stages.slice(1).every((stage) => stage.includes("ml-4"))).toBe(true);
+    expect(markup).toContain("grid-cols-3");
+    /* Each branch lines its condition and its card up with the others'. */
+    expect(markup.match(/grid-rows-subgrid/g)).toHaveLength(8);
     expect(markup).toContain("Eevee and 8 evolutions");
     expect(markup).toContain("Use stone 8");
+  });
+
+  it("puts two branches side by side", () => {
+    expect(
+      row({ ...scope, activeSpeciesId: 133, family: branching(2) }),
+    ).toContain("grid-cols-2");
   });
 
   it("draws nothing for a Pokémon that doesn't evolve", () => {
@@ -128,16 +131,16 @@ describe("PokemonDetailEvolutionSection from 768px", () => {
       />,
     );
 
-  it("wraps many branches into two even rows", () => {
-    /* Eight: four and four. Seven: four and three. */
-    expect(card(8)).toMatch(/<ul style="max-width:40rem"/);
-    expect(card(7)).toMatch(/<ul style="max-width:40rem"/);
-    expect(card(6)).toMatch(/<ul style="max-width:30rem"/);
+  it("reads across, many branches stacked in two columns beside the stage", () => {
+    expect(card(8)).toContain("grid-cols-2");
+    expect(card(4)).toContain("grid-cols-2");
+    /* The arrows point across. */
+    expect(card(3)).not.toContain("rotate-90");
   });
 
-  it("keeps a few branches on one row", () => {
-    expect(card(5)).not.toContain("max-width");
-    expect(card(3)).not.toContain("max-width");
+  it("stacks a few branches in one column", () => {
+    expect(card(3)).toContain("grid-cols-1");
+    expect(card(3)).not.toContain("grid-cols-2");
   });
 
   it("stays a card with cards for stages", () => {
@@ -145,6 +148,8 @@ describe("PokemonDetailEvolutionSection from 768px", () => {
 
     expect(markup).toMatch(/^<section id="evolution"/);
     expect(markup).not.toContain("tile-link");
+    /* Nothing clips the cards' focus rings or their lift. */
+    expect(markup).not.toContain("overflow-x-auto");
     expect(markup).not.toContain("accordion");
   });
 });

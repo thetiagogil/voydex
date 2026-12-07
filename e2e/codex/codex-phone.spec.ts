@@ -285,6 +285,16 @@ test.describe("The Codex and lists on a phone", () => {
     const tops = await Promise.all(order.map((id) => topOf(page, id)));
 
     expect(tops).toEqual([...tops].sort((first, second) => first - second));
+    /* In four groups, each its own card under its title on the wall. */
+    await expect(
+      page.getByRole("heading", {
+        level: 2,
+        name: /^(Finding it|Battling|Raising|Pokédex)$/,
+      }),
+    ).toHaveText(["Finding it", "Battling", "Raising", "Pokédex"]);
+    await expect(
+      page.getByRole("region", { name: "Battling" }).locator("h3"),
+    ).toHaveText([/^Type matchups/, /^Abilities/, /^Learnset/, /^Base stats/]);
 
     /* Only Where to find is open, and every closed row says its answer. */
     for (const id of order) {
@@ -460,7 +470,7 @@ test.describe("The Codex and lists on a phone", () => {
     ).toHaveCount(0);
   });
 
-  test("the generation is a menu beside the path, each with its games @phone", async ({
+  test("the generation is the path's last step, a menu with each generation's games @phone", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 664 });
@@ -468,7 +478,9 @@ test.describe("The Codex and lists on a phone", () => {
       waitUntil: "networkidle",
     });
 
-    const generation = page.getByRole("combobox", { name: "Generation" });
+    const generation = page
+      .getByRole("navigation", { name: "Breadcrumb" })
+      .getByRole("combobox", { name: /^Choose another generation/ });
 
     await expect(generation).toContainText("Generation VIII");
     /* No row of nine pills to scroll through. */
@@ -496,7 +508,9 @@ test.describe("The Codex and lists on a phone", () => {
     await page.goto("/app/codex/pokemon/wooloo?game=swsh", {
       waitUntil: "networkidle",
     });
-    await page.getByRole("combobox", { name: "Generation" }).click();
+    await page
+      .getByRole("combobox", { name: /^Choose another generation/ })
+      .click();
 
     const first = page.getByRole("option").first();
 
@@ -504,7 +518,7 @@ test.describe("The Codex and lists on a phone", () => {
     await expect(first).toHaveAttribute("aria-disabled", "true");
   });
 
-  test("the evolution line is a list of stages, a branch a step in, each opening its entry @phone", async ({
+  test("the evolution line reads down the page, branches side by side, each opening its entry @phone", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 664 });
@@ -517,25 +531,28 @@ test.describe("The Codex and lists on a phone", () => {
     await expect(evolution.trigger).toContainText("Eevee and 8 evolutions");
     await evolution.trigger.click();
 
-    const stages = evolution.row.getByRole("listitem");
+    const stages = evolution.row.getByRole("link");
 
     await expect(stages).toHaveCount(9);
-    await expect(stages.first().getByRole("link")).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await expect(stages.first()).toHaveAttribute("aria-current", "page");
     await expect(stages.nth(1)).toContainText("Vaporeon");
-    await expect(stages.nth(1)).toContainText("Use Water Stone");
+    await expect(evolution.row).toContainText("Use Water Stone");
 
-    /* Every branch starts the same step in from Eevee, one under the other. */
-    const lefts = await stages.evaluateAll((items) =>
-      items.map((item) => Math.round(item.getBoundingClientRect().left)),
+    /* Eevee over its branches, three side by side in each row under it. */
+    const boxes = await stages.evaluateAll((links) =>
+      links.map((link) => {
+        const box = link.getBoundingClientRect();
+
+        return { left: Math.round(box.left), top: Math.round(box.top) };
+      }),
     );
 
-    expect(new Set(lefts.slice(1)).size).toBe(1);
-    expect(lefts[1]).toBeGreaterThan(lefts[0]!);
+    expect(boxes[1]!.top).toBeGreaterThan(boxes[0]!.top);
+    expect(boxes[1]!.top).toBe(boxes[3]!.top);
+    expect(boxes[1]!.left).toBeLessThan(boxes[2]!.left);
+    expect(boxes[4]!.top).toBeGreaterThan(boxes[1]!.top);
 
-    await stages.nth(1).getByRole("link").click();
+    await stages.nth(1).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Vaporeon",
     );
@@ -577,20 +594,19 @@ test.describe("The Codex and lists on a phone", () => {
     /* The places say how it is met: no "Native Encounter" over them. */
     await expect(swordAndShield).not.toContainText("Encounter");
 
-    /* Two straight columns: every place starts on one line, every way on another. */
-    const columns = await swordAndShield
-      .getByRole("listitem")
-      .evaluateAll((items) =>
-        items.map((item) =>
-          [...item.children].map((part) =>
-            Math.round(part.getBoundingClientRect().left),
-          ),
-        ),
-      );
-
-    expect(new Set(columns.map(([place]) => place)).size).toBe(1);
-    expect(new Set(columns.map(([, way]) => way)).size).toBe(1);
-    expect(columns[0]![1]).toBeGreaterThan(columns[0]![0]!);
+    /* A place and how it is met share a line. */
+    await expect(swordAndShield.getByRole("listitem").first()).toContainText(
+      " — ",
+    );
+    /* A thin line sets each game apart from the next. */
+    expect(
+      await whereToFind
+        .locator("dl")
+        .first()
+        .locator(":scope > div")
+        .first()
+        .evaluate((row) => getComputedStyle(row).borderBottomWidth),
+    ).toBe("1px");
 
     await swordAndShield
       .getByRole("button", {
@@ -698,6 +714,17 @@ test.describe("The Codex and lists on a phone", () => {
       exclusives.getByRole("list", { name: "Sword exclusives" }),
     ).toBeVisible();
     await expect(exclusives.getByText("Trade for these")).toHaveCount(0);
+
+    /* A form shows its species' name, read out by its own. */
+    await exclusives.getByRole("button", { name: /^Show all/ }).click();
+    const darumaka = exclusives.getByRole("link", {
+      name: "Galarian Darumaka",
+    });
+
+    await expect(darumaka.locator("b")).toHaveText(/^Darumaka/);
+    await expect(darumaka.locator('b [aria-hidden="true"]')).toHaveText(
+      "Darumaka",
+    );
 
     await versions.getByRole("button", { name: /^Shield/ }).click();
     await expect(
