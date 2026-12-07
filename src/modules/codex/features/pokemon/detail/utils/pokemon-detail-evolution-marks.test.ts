@@ -74,27 +74,79 @@ describe("getPokemonDetailEvolutionConditionDescription", () => {
   it("joins two things it needs with and, never a semicolon", () => {
     expect(
       getPokemonDetailEvolutionConditionDescription(
-        edge(from, to, { condition_summary: "friendship 220+; during night" }),
+        edge(from, to, {
+          condition_data: { source_trigger: "level-up" },
+          condition_summary: "friendship 220+; during night",
+        }),
       ),
-    ).toBe("Friendship 220+ and during night");
+    ).toBe("Friendship 220+ and level up at night");
   });
 });
 
 describe("getPokemonDetailEvolutionRequirements", () => {
-  it("puts each thing it needs on its own line, with its mark", () => {
+  it("puts each thing it needs on its own line, and says a level-up once", () => {
     expect(
       getPokemonDetailEvolutionRequirements(
         edge(
           from,
           to,
-          { condition_summary: "friendship 220+; during night" },
+          {
+            condition_data: { source_trigger: "level-up" },
+            condition_summary: "friendship 220+; during night",
+          },
           { method: method("friendship") },
         ),
       ),
     ).toEqual([
       { mark: { kind: "friendship" }, text: "Friendship 220+" },
-      { mark: { kind: "time", time: "night" }, text: "During night" },
+      { mark: { kind: "time", time: "night" }, text: "Level up at night" },
     ]);
+  });
+
+  it("says a place or friendship alone is a level-up", () => {
+    const levelUp = (condition_summary: string) =>
+      getPokemonDetailEvolutionRequirements(
+        edge(from, to, {
+          condition_data: { source_trigger: "level-up" },
+          condition_summary,
+          location_label: "Eterna Forest",
+        }),
+      ).map(({ text }) => text);
+
+    expect(levelUp("at Eterna Forest")).toEqual(["Level up at Eterna Forest"]);
+    expect(levelUp("friendship 220+")).toEqual([
+      "Level up with friendship 220+",
+    ]);
+    expect(levelUp("level up holding Razor Claw; during night")).toEqual([
+      "Level up holding Razor Claw",
+      "At night",
+    ]);
+  });
+
+  it("says which games and how likely in words a player reads", () => {
+    const texts = (
+      condition_summary: string,
+      condition_data: Record<string, unknown>,
+    ) =>
+      getPokemonDetailEvolutionRequirements(
+        edge(from, to, { condition_data, condition_summary }),
+      ).map(({ text }) => text);
+
+    expect(
+      texts("Level 25; during night; Moon-family games in Generation VII", {
+        source_trigger: "level-up",
+      }),
+    ).toEqual([
+      "Level 25",
+      "At night",
+      "In Generation VII, only in Moon and Ultra Moon",
+    ]);
+    expect(
+      texts("knows Hyper Drill; rare Three-Segment outcome", {
+        chance_percent: 1,
+        source_trigger: "level-up",
+      }),
+    ).toEqual(["Level up knowing Hyper Drill", "Rarely (1 in 100)"]);
   });
 
   it("splits a trade from the item it holds", () => {
@@ -125,7 +177,7 @@ describe("getPokemonDetailEvolutionRequirements", () => {
       ),
     ).toEqual([
       { mark: { kind: "level", level: 50 }, text: "Level 50" },
-      { mark: null, text: "During rain or fog" },
+      { mark: null, text: "In rain or fog" },
     ]);
   });
 

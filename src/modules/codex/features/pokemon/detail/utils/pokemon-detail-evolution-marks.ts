@@ -148,10 +148,189 @@ const getRequirementMark = (
 };
 
 /*
- * What it takes, one thing per line for the tip: the record's
- * "friendship 220+; during night" is "Friendship 220+" and "During night",
- * and "trade holding Metal Coat" is "Trade" and "Holding Metal Coat". Each
- * line has its mark (the item's sprite, the time of day), when there is one.
+ * One part of the record's words in plain English: `text` when another part
+ * already says it is a level-up, `levelUp` when this part has to say it.
+ * `levelUp` is left out where the part can't carry it.
+ */
+type RequirementWording = { levelUp?: string; text: string };
+
+const TIMES: Record<string, { levelUp: string; text: string }> = {
+  day: { levelUp: "Level up during the day", text: "During the day" },
+  dusk: { levelUp: "Level up at dusk", text: "At dusk" },
+  night: { levelUp: "Level up at night", text: "At night" },
+};
+
+const VERSION_FAMILIES: Record<string, string> = {
+  moon: "Moon and Ultra Moon",
+  sun: "Sun and Ultra Sun",
+};
+
+const lowerFirst = (text: string) =>
+  text.charAt(0).toLowerCase() + text.slice(1);
+
+/*
+ * The record keeps short notes ("during night", "Moon-family games in
+ * Generation VII"), and the tip says them as a player would read them:
+ * "Level up at night", "In Generation VII, only in Moon and Ultra Moon".
+ */
+const getRequirementWording = (
+  part: string,
+  summary: PokemonEvolutionEdgeSummary,
+): RequirementWording => {
+  const lower = part.toLowerCase();
+  const data = getConditionData(summary);
+  const chance =
+    typeof data.chance_percent === "number" ? data.chance_percent : null;
+  let match: RegExpExecArray | null;
+
+  if ((match = /^during (day|dusk|night)$/.exec(lower))) {
+    return TIMES[match[1]!]!;
+  }
+
+  if (lower === "during full-moon") {
+    return { text: "During a full moon" };
+  }
+
+  if (lower === "during rain or fog") {
+    return { levelUp: "Level up in rain or fog", text: "In rain or fog" };
+  }
+
+  if ((match = /^at (.+)$/.exec(part))) {
+    return { levelUp: `Level up at ${match[1]}`, text: `At ${match[1]}` };
+  }
+
+  if ((match = /^knows (.+)$/.exec(part))) {
+    return {
+      levelUp: `Level up knowing ${match[1]}`,
+      text: `Knows ${match[1]}`,
+    };
+  }
+
+  if ((match = /^(friendship|affection|beauty) (\d+\+)$/.exec(lower))) {
+    const stat = `${toSentenceCase(match[1]!)} ${match[2]}`;
+
+    return { levelUp: `Level up with ${lowerFirst(stat)}`, text: stat };
+  }
+
+  if ((match = /^(sun|moon)-family games( in generation vii)?$/.exec(lower))) {
+    const games = VERSION_FAMILIES[match[1]!]!;
+
+    return {
+      text: match[2]
+        ? `In Generation VII, only in ${games}`
+        : `Only in ${games}`,
+    };
+  }
+
+  if ((match = /^(sandy|trash|plant) cloak female$/.exec(lower))) {
+    return { text: `Female, with its ${toSentenceCase(match[1]!)} Cloak` };
+  }
+
+  if ((match = /^attack (greater|less) than defense$/.exec(lower))) {
+    return {
+      text: `Attack ${match[1] === "greater" ? "higher" : "lower"} than Defense`,
+    };
+  }
+
+  if ((match = /^(.+) in party$/.exec(part))) {
+    const what = match[1]!;
+    const article = /^[aeiou]/i.test(what) ? "An" : "A";
+
+    return {
+      levelUp: `Level up with ${lowerFirst(article)} ${what} in the party`,
+      text: `${article} ${what} in the party`,
+    };
+  }
+
+  if (lower === "empty party slot") {
+    return { text: "An empty spot in the party" };
+  }
+
+  if (lower === "empty party slot and regular poke ball") {
+    return { text: "An empty spot in the party and a spare Poké Ball" };
+  }
+
+  if (lower.startsWith("personality/encryption branch")) {
+    return { text: "Each Wurmple is set to one at random" };
+  }
+
+  if ((match = /^(common|rare) .+ outcome$/.exec(lower))) {
+    const odds = chance === null ? "" : ` (${chance} in 100)`;
+
+    return { text: `${match[1] === "common" ? "Usually" : "Rarely"}${odds}` };
+  }
+
+  if ((match = /^level (\d+) in battle$/.exec(lower))) {
+    return { text: `Level ${match[1]}, at the end of a battle` };
+  }
+
+  if ((match = /^(level \d+) with an? (.+) nature group$/i.exec(part))) {
+    return {
+      text: `${toSentenceCase(match[1]!)} with one of the ${match[2]!.replace(/ Form$/, "")} natures`,
+    };
+  }
+
+  if (lower === "own tempo rockruff") {
+    return { text: "Only a Rockruff with Own Tempo" };
+  }
+
+  if (lower === "if it came through an ultra wormhole") {
+    return { text: "Only if it came through an Ultra Wormhole" };
+  }
+
+  if (lower === "turn system upside down") {
+    return { text: "Hold the console upside down" };
+  }
+
+  if (lower === "size is preserved") {
+    return { text: "It keeps its size" };
+  }
+
+  if ((match = /^trade for (.+)$/.exec(part))) {
+    return { text: `Trade for a ${match[1]}` };
+  }
+
+  if ((match = /^walk (\d+\+) steps using let's go feature$/.exec(lower))) {
+    return {
+      levelUp: `Level up after walking ${match[1]} steps with it out in Let's Go`,
+      text: `Walk ${match[1]} steps with it out in Let's Go`,
+    };
+  }
+
+  return { text: toSentenceCase(part) };
+};
+
+const getConditionData = ({
+  edge,
+}: PokemonEvolutionEdgeSummary): Record<string, unknown> => {
+  const data = edge.condition_data;
+
+  return data && typeof data === "object" && !Array.isArray(data)
+    ? (data as Record<string, unknown>)
+    : {};
+};
+
+/*
+ * A level-up says so once: "Level 25" already does, and so does "level up
+ * holding Razor Claw". Otherwise the first part that can carry it does, in
+ * this order: the time of day, the place, the move, then friendship.
+ */
+const LEVEL_UP_ORDER = [
+  /^during (day|dusk|night)$/i,
+  /^at /i,
+  /^during rain or fog$/i,
+  /^knows /i,
+  /^(friendship|affection|beauty) /i,
+  /in party$/i,
+  /^walk /i,
+];
+
+/*
+ * What it takes, one thing per line for the tip: Umbreon's
+ * "friendship 220+; during night" is "Friendship 220+" and "Level up at
+ * night", and "trade holding Metal Coat" is "Trade" and "Holding Metal
+ * Coat". Each line has its mark (the item's sprite, the time of day), when
+ * there is one.
  */
 export const getPokemonDetailEvolutionRequirements = (
   summary: PokemonEvolutionEdgeSummary,
@@ -176,7 +355,7 @@ export const getPokemonDetailEvolutionRequirements = (
     ];
   }
 
-  return edge.condition_summary
+  const parts = edge.condition_summary
     .split(";")
     .map((part) => part.trim())
     .filter(Boolean)
@@ -184,9 +363,25 @@ export const getPokemonDetailEvolutionRequirements = (
       const tradeHolding = /^trade (holding .+)$/i.exec(part);
 
       return tradeHolding ? ["trade", tradeHolding[1]!] : [part];
-    })
-    .map((part) => ({
+    });
+  const trigger = getConditionData(summary).source_trigger;
+  const isLevelUp =
+    trigger === "level-up" ||
+    (trigger === undefined && method?.slug === "friendship");
+  const saysLevelUp = parts.some((part) => /^level (\d+|up)\b/i.test(part));
+  const carrier =
+    isLevelUp && !saysLevelUp
+      ? LEVEL_UP_ORDER.map((pattern) =>
+          parts.findIndex((part) => pattern.test(part)),
+        ).find((index) => index >= 0)
+      : undefined;
+
+  return parts.map((part, index) => {
+    const wording = getRequirementWording(part, summary);
+
+    return {
       mark: getRequirementMark(part, summary),
-      text: toSentenceCase(part),
-    }));
+      text: index === carrier && wording.levelUp ? wording.levelUp : wording.text,
+    };
+  });
 };

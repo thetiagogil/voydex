@@ -1,3 +1,4 @@
+import { getPokemonDetailEvolutionRequirements } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-evolution-marks";
 import type {
   PokemonEvolutionEdgeSummary,
   PokemonEvolutionSpeciesSummary,
@@ -91,27 +92,17 @@ export const getPokemonDetailDistinctEvolutionEdges = (
   });
 };
 
-const toSentenceCase = (text: string) => {
-  return text.charAt(0).toUpperCase() + text.slice(1);
-};
-
 /*
- * What it takes to evolve, as a short phrase: "Level 16", "Use Fire Stone".
- * Two things it needs at once are joined by "and": the record's
- * "friendship 220+; during night" reads "Friendship 220+ and during night".
+ * What it takes to evolve, as a short phrase in the tip's words: "Level 16",
+ * "Use Fire Stone". Two things it needs at once are joined by "and":
+ * Umbreon's "friendship 220+; during night" reads "Friendship 220+ and
+ * level up at night".
  */
 export const getPokemonDetailEvolutionConditionDescription = (
   edge: PokemonEvolutionEdgeSummary,
-) => {
-  if (edge.edge.condition_summary) {
-    return toSentenceCase(
-      edge.edge.condition_summary.replaceAll(/\s*;\s*/g, " and "),
-    );
-  }
-
-  if (edge.edge.minimum_level) {
-    return `Level ${edge.edge.minimum_level}`;
-  }
-
-  return edge.method?.name ?? "Condition not recorded";
-};
+) =>
+  getPokemonDetailEvolutionRequirements(edge)
+    .map(({ text }, index) =>
+      index === 0 ? text : text.charAt(0).toLowerCase() + text.slice(1),
+    )
+    .join(" and ");

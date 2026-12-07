@@ -268,12 +268,12 @@ test.describe("Codex", () => {
     });
     await evolution
       .getByRole("button", {
-        name: "Into Umbreon: Friendship 220+ and during night",
+        name: "Into Umbreon: Friendship 220+ and level up at night",
       })
       .hover();
     await expect(page.locator('[data-slot="popover-content"] li')).toHaveText([
       "Friendship 220+",
-      "During night",
+      "Level up at night",
     ]);
 
     /*
