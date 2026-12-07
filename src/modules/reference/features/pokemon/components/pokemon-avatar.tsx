@@ -13,7 +13,12 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
-import { TipCard, TipHead } from "@/shared/components/tip-parts";
+import {
+  TipBody,
+  TipCard,
+  TipHead,
+  TipMarks,
+} from "@/shared/components/tip-parts";
 import {
   Tooltip,
   TooltipContent,
@@ -104,8 +109,8 @@ export const PokemonAvatar = ({
       <TooltipContent variant="card">
         <PokemonTipCard
           detail={detail}
-          leading={picture("white", "size-12 shrink-0")}
           name={name}
+          picture={(pictureClassName) => picture("white", pictureClassName)}
           typeSlugs={tipTypeSlugs ?? [tipType]}
         />
       </TooltipContent>
@@ -115,42 +120,46 @@ export const PokemonAvatar = ({
 
 /*
  * What a small Pokémon says under the pointer: a card in its first type's
- * colour with its picture larger, its name, then one quiet line (its
- * number, a level) and every type it has.
+ * colour, its name and one quiet line (its number, a level) on the frame,
+ * and inside it its picture large over every type it has.
  */
 export const PokemonTipCard = ({
   detail,
-  leading,
   name,
+  picture,
   typeSlugs,
 }: {
   detail?: string | null;
-  /* Its picture on white, as the caller draws it. */
-  leading: ReactNode;
   name: string;
+  /* Its picture on white, as the caller draws it, in the size given. */
+  picture: (className: string) => ReactNode;
   /* Its types in order: the first tints the card. */
   typeSlugs: readonly (string | null | undefined)[];
 }) => {
   const types = typeSlugs.filter(
     (slug): slug is PokemonTypeSlug => !!slug && isPokemonTypeSlug(slug),
   );
+  const badges = types.length ? (
+    <TipMarks>
+      {types.map((type) => (
+        <PokemonTypeBadge key={type} type={type} size="sm" />
+      ))}
+    </TipMarks>
+  ) : null;
 
   return (
-    <TipCard tint={getPokemonTypeColour(types[0] ?? null)} width="fit">
-      <TipHead
-        leading={leading}
-        name={name}
-        sub={
-          detail || types.length ? (
-            <span className="mt-1 flex flex-wrap items-center gap-1.5">
-              {detail ? <span>{detail}</span> : null}
-              {types.map((type) => (
-                <PokemonTypeBadge key={type} type={type} size="sm" />
-              ))}
-            </span>
-          ) : undefined
-        }
-      />
+    <TipCard
+      tint={getPokemonTypeColour(types[0] ?? null)}
+      width="fit"
+      className="min-w-40"
+    >
+      <TipHead name={name} sub={detail} />
+      <TipBody>
+        <div className="grid justify-items-center gap-2">
+          {picture("size-24")}
+          {badges}
+        </div>
+      </TipBody>
     </TipCard>
   );
 };

@@ -79,16 +79,16 @@ export const PokemonTile = ({
     <TooltipContent variant="card">
       <PokemonTipCard
         detail={number ? formatPokedexNumber(number) : null}
-        leading={
+        picture={(pictureClassName) => (
           <PokemonAvatar
-            className="size-12 shrink-0"
+            className={pictureClassName}
             decorative
             ground="white"
             imageUrl={imageUrl}
             name={name}
             typeSlug={null}
           />
-        }
+        )}
         name={nameReadAs ?? name}
         typeSlugs={typeSlugs ?? [primaryTypeSlug]}
       />

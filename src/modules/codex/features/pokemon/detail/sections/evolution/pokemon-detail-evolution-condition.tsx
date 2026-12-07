@@ -1,9 +1,12 @@
+import { Fragment } from "react";
+
 import {
   getPokemonDetailDistinctEvolutionEdges,
   getPokemonDetailEvolutionConditionDescription,
 } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-evolution-display";
 import {
   getPokemonDetailEvolutionMarks,
+  getPokemonDetailEvolutionRequirements,
   type PokemonDetailEvolutionMark,
 } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-evolution-marks";
 import { getItemImageUrl } from "@/modules/reference/features/items/data/item-images";
@@ -20,6 +23,7 @@ import {
   TipHead,
   TipRow,
   TipRows,
+  TipText,
   TipTitle,
 } from "@/shared/components/tip-parts";
 import { cn } from "@/shared/utils/cn";
@@ -91,8 +95,48 @@ const EvolutionMarks = ({ edge }: { edge: PokemonEvolutionEdgeSummary }) => (
 );
 
 /*
- * The tip: what it takes in words, from which stage to which, and any other
- * way the same games allow, each with its marks.
+ * A requirement's mark in the tip, beside its words: the same marks as on
+ * the arrow, but an icon for a level, as the words say which, and a quiet
+ * dot for a line no mark stands for ("During rain or fog").
+ */
+const RequirementMark = ({
+  mark,
+}: {
+  mark: PokemonDetailEvolutionMark | null;
+}) => (
+  <span
+    aria-hidden
+    className="text-ink-2 grid size-6 shrink-0 place-items-center"
+  >
+    {!mark ? (
+      <span className="bg-ink-3 size-1.5 rounded-full" />
+    ) : mark.kind === "level" ? (
+      <AppIcon icon={appIcons.product.evolved} size="md" />
+    ) : (
+      <EvolutionMark mark={mark} />
+    )}
+  </span>
+);
+
+const EvolutionRequirements = ({
+  edge,
+}: {
+  edge: PokemonEvolutionEdgeSummary;
+}) => (
+  <TipRows>
+    {getPokemonDetailEvolutionRequirements(edge).map((requirement) => (
+      <TipRow
+        key={requirement.text}
+        leading={<RequirementMark mark={requirement.mark} />}
+        name={requirement.text}
+      />
+    ))}
+  </TipRows>
+);
+
+/*
+ * The tip: from which stage to which on the frame, then what it takes, one
+ * thing per line with its mark, and any other way the same games allow.
  */
 const EvolutionConditionTip = ({
   edges,
@@ -114,29 +158,20 @@ const EvolutionConditionTip = ({
       )}
       width="fit"
     >
-      <TipHead
-        leading={first ? <EvolutionMarks edge={first} /> : null}
-        name={
-          first
-            ? getPokemonDetailEvolutionConditionDescription(first)
-            : "Condition not recorded"
-        }
-        sub={`${fromName} → ${toName}`}
-      />
-      {others.length ? (
-        <TipBody>
-          <TipTitle>Also</TipTitle>
-          <TipRows>
-            {others.map((edge) => (
-              <TipRow
-                key={edge.edge.id}
-                leading={<EvolutionMarks edge={edge} />}
-                name={getPokemonDetailEvolutionConditionDescription(edge)}
-              />
-            ))}
-          </TipRows>
-        </TipBody>
-      ) : null}
+      <TipHead name={`${fromName} → ${toName}`} />
+      <TipBody>
+        {first ? (
+          <EvolutionRequirements edge={first} />
+        ) : (
+          <TipText>Condition not recorded</TipText>
+        )}
+        {others.map((edge) => (
+          <Fragment key={edge.edge.id}>
+            <TipTitle>Or</TipTitle>
+            <EvolutionRequirements edge={edge} />
+          </Fragment>
+        ))}
+      </TipBody>
     </TipCard>
   );
 };
@@ -154,11 +189,8 @@ export const PokemonDetailEvolutionCondition = ({
   toName,
   toTypeSlug,
 }: {
-  /*
-   * `across`: the arrow points right; `down`: it points down; `fan`: right,
-   * and down from 1024px, where the branches sit in one row.
-   */
-  direction: "across" | "down" | "fan";
+  /* `across`: the arrow points right; `down`: it points down. */
+  direction: "across" | "down";
   edges: PokemonEvolutionEdgeSummary[];
   fromName: string;
   toName: string;
@@ -211,11 +243,7 @@ export const PokemonDetailEvolutionCondition = ({
         icon={appIcons.actions.continue}
         size="md"
         aria-hidden
-        className={cn(
-          "text-ink-3",
-          direction === "down" && "rotate-90",
-          direction === "fan" && "lg:rotate-90",
-        )}
+        className={cn("text-ink-3", direction === "down" && "rotate-90")}
       />
     </span>
   );

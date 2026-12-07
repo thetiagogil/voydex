@@ -5,6 +5,7 @@ import type { PokemonDetailEvolutionTreeNode } from "@/modules/codex/features/po
 import { PokemonCard } from "@/modules/reference/features/pokemon/components/pokemon-card";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import { formatPokedexNumber } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
+import { cn } from "@/shared/utils/cn";
 
 export type PokemonDetailEvolutionLinkScope = {
   activeFormId: number | null;
@@ -13,6 +14,11 @@ export type PokemonDetailEvolutionLinkScope = {
 };
 
 type PokemonDetailEvolutionNodeProps = {
+  /*
+   * As wide as its place, where a row of them gives way together on a small
+   * phone (a fan's group of three). Otherwise its own width.
+   */
+  fill?: boolean;
   linkScope: PokemonDetailEvolutionLinkScope;
   node: PokemonDetailEvolutionTreeNode;
 };
@@ -72,6 +78,7 @@ export const getPokemonDetailEvolutionNodeName = ({
  * reading picked like a chosen card elsewhere. Every stage opens its entry.
  */
 export const PokemonDetailEvolutionNode = ({
+  fill = false,
   linkScope,
   node,
 }: PokemonDetailEvolutionNodeProps) => {
@@ -84,7 +91,10 @@ export const PokemonDetailEvolutionNode = ({
     <Link
       href={href}
       aria-current={isActive ? "page" : undefined}
-      className="focus-ring block w-24 shrink-0 rounded-lg max-[359px]:w-22 sm:w-28"
+      className={cn(
+        "focus-ring block rounded-lg",
+        fill ? "w-full" : "w-24 shrink-0 max-[359px]:w-22 sm:w-28",
+      )}
     >
       <PokemonCard
         picked={isActive}

@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { getPokemonDetailEvolutionConditionDescription } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-evolution-display";
-import { getPokemonDetailEvolutionMarks } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-evolution-marks";
+import {
+  getPokemonDetailEvolutionMarks,
+  getPokemonDetailEvolutionRequirements,
+} from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-evolution-marks";
 import {
   edge,
   species,
@@ -74,5 +77,63 @@ describe("getPokemonDetailEvolutionConditionDescription", () => {
         edge(from, to, { condition_summary: "friendship 220+; during night" }),
       ),
     ).toBe("Friendship 220+ and during night");
+  });
+});
+
+describe("getPokemonDetailEvolutionRequirements", () => {
+  it("puts each thing it needs on its own line, with its mark", () => {
+    expect(
+      getPokemonDetailEvolutionRequirements(
+        edge(
+          from,
+          to,
+          { condition_summary: "friendship 220+; during night" },
+          { method: method("friendship") },
+        ),
+      ),
+    ).toEqual([
+      { mark: { kind: "friendship" }, text: "Friendship 220+" },
+      { mark: { kind: "time", time: "night" }, text: "During night" },
+    ]);
+  });
+
+  it("splits a trade from the item it holds", () => {
+    const metalCoat = { name: "Metal Coat", slug: "metal-coat" };
+
+    expect(
+      getPokemonDetailEvolutionRequirements(
+        edge(
+          from,
+          to,
+          { condition_summary: "trade holding Metal Coat" },
+          { heldItem: metalCoat, method: method("trade") },
+        ),
+      ),
+    ).toEqual([
+      { mark: { kind: "trade" }, text: "Trade" },
+      { mark: { item: metalCoat, kind: "item" }, text: "Holding Metal Coat" },
+    ]);
+  });
+
+  it("marks a level and leaves a line it has no mark for bare", () => {
+    expect(
+      getPokemonDetailEvolutionRequirements(
+        edge(from, to, {
+          condition_summary: "Level 50; during rain or fog",
+          minimum_level: 50,
+        }),
+      ),
+    ).toEqual([
+      { mark: { kind: "level", level: 50 }, text: "Level 50" },
+      { mark: null, text: "During rain or fog" },
+    ]);
+  });
+
+  it("says the level when the record has no words", () => {
+    expect(
+      getPokemonDetailEvolutionRequirements(
+        edge(from, to, { minimum_level: 16 }),
+      ),
+    ).toEqual([{ mark: { kind: "level", level: 16 }, text: "Level 16" }]);
   });
 });

@@ -45,13 +45,18 @@ describe("PokemonTipCard", () => {
     const markup = renderToStaticMarkup(
       <PokemonTipCard
         detail="#006"
-        leading={null}
         name="Charizard"
+        picture={(className) => <img alt="" className={className} />}
         typeSlugs={["fire", "flying"]}
       />,
     );
 
     expect(markup).toContain("#006");
+    expect(markup).toContain("--t:var(--type-fire)");
+    /* Its picture large, on the card's white inside. */
+    expect(markup).toMatch(
+      /tip-panel(?:(?!<\/div>).)*<img alt="" class="size-24"/,
+    );
     expect(markup.match(/data-type-chip/g)).toHaveLength(2);
     expect(markup.indexOf(">fire<")).toBeLessThan(markup.indexOf(">flying<"));
   });

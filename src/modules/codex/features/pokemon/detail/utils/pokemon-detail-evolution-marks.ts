@@ -78,3 +78,115 @@ export const getPokemonDetailEvolutionMarks = (
 
   return shown.length ? shown : [{ kind: "other" }];
 };
+
+/* One thing an evolution needs, in words, with its mark when it has one. */
+export type PokemonDetailEvolutionRequirement = {
+  mark: PokemonDetailEvolutionMark | null;
+  text: string;
+};
+
+const toSentenceCase = (text: string) =>
+  text.charAt(0).toUpperCase() + text.slice(1);
+
+const getTypeOf = ({ knownMove, knownType }: PokemonEvolutionEdgeSummary) =>
+  knownMove?.type ?? knownType;
+
+/* The mark one part of the record's words stands for, if any. */
+const getRequirementMark = (
+  part: string,
+  summary: PokemonEvolutionEdgeSummary,
+): PokemonDetailEvolutionMark | null => {
+  const { edge, heldItem, item } = summary;
+  const lower = part.toLowerCase();
+  const level = /^level (\d+)/.exec(lower);
+  const time = /during (day|dusk|night|full-moon)/.exec(lower);
+  const gender = /\b(female|male)\b/.exec(lower);
+  const type = getTypeOf(summary);
+
+  if (lower.startsWith("trade")) {
+    return { kind: "trade" };
+  }
+
+  if (lower.includes("holding") && (heldItem ?? item)) {
+    return { item: (heldItem ?? item)!, kind: "item" };
+  }
+
+  if (lower.startsWith("use ") && (item ?? heldItem)) {
+    return { item: (item ?? heldItem)!, kind: "item" };
+  }
+
+  if (level) {
+    return { kind: "level", level: Number(level[1]) };
+  }
+
+  if (/friendship|affection/.test(lower)) {
+    return { kind: "friendship" };
+  }
+
+  if (lower.startsWith("knows") && type) {
+    return { kind: "type", type };
+  }
+
+  if (time) {
+    const kind = getTime(time[1]!);
+
+    return kind ? { kind: "time", time: kind } : null;
+  }
+
+  if (gender) {
+    return { gender: gender[1] as "female" | "male", kind: "gender" };
+  }
+
+  if (
+    edge.location_label &&
+    lower.includes(edge.location_label.toLowerCase())
+  ) {
+    return { kind: "location" };
+  }
+
+  return null;
+};
+
+/*
+ * What it takes, one thing per line for the tip: the record's
+ * "friendship 220+; during night" is "Friendship 220+" and "During night",
+ * and "trade holding Metal Coat" is "Trade" and "Holding Metal Coat". Each
+ * line has its mark (the item's sprite, the time of day), when there is one.
+ */
+export const getPokemonDetailEvolutionRequirements = (
+  summary: PokemonEvolutionEdgeSummary,
+): PokemonDetailEvolutionRequirement[] => {
+  const { edge, method } = summary;
+
+  if (!edge.condition_summary) {
+    if (edge.minimum_level) {
+      return [
+        {
+          mark: { kind: "level", level: edge.minimum_level },
+          text: `Level ${edge.minimum_level}`,
+        },
+      ];
+    }
+
+    return [
+      {
+        mark: getPokemonDetailEvolutionMarks(summary)[0] ?? null,
+        text: method?.name ?? "Condition not recorded",
+      },
+    ];
+  }
+
+  return edge.condition_summary
+    .split(";")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .flatMap((part) => {
+      const tradeHolding = /^trade (holding .+)$/i.exec(part);
+
+      return tradeHolding ? ["trade", tradeHolding[1]!] : [part];
+    })
+    .map((part) => ({
+      mark: getRequirementMark(part, summary),
+      text: toSentenceCase(part),
+    }));
+};

@@ -256,24 +256,52 @@ test.describe("Codex", () => {
     );
     await stone.hover();
     await expect(page.locator('[data-slot="popover-content"]')).toContainText(
-      /Use Thunder Stone[^]*Pikachu → Raichu/,
+      /Pikachu → Raichu[^]*Use Thunder Stone/,
     );
+    await page.keyboard.press("Escape");
 
-    /* Eevee over its eight, all in one row, each with its own arrow. */
-    await page.setViewportSize({ width: 1280, height: 900 });
+    /* Two things it needs, a line each. */
+    const evolution = page.locator("#evolution");
+
     await page.goto("/app/codex/pokemon/eevee?game=sv", {
       waitUntil: "networkidle",
     });
+    await evolution
+      .getByRole("button", {
+        name: "Into Umbreon: Friendship 220+ and during night",
+      })
+      .hover();
+    await expect(page.locator('[data-slot="popover-content"] li')).toHaveText([
+      "Friendship 220+",
+      "During night",
+    ]);
 
-    const tops = await page
-      .locator("#evolution")
-      .getByRole("link")
-      .evaluateAll((links) =>
-        links.map((link) => Math.round(link.getBoundingClientRect().top)),
-      );
+    /*
+     * Eevee over its eight: one row where they fit, its generations' tiles
+     * side by side as they fit where not, and never past the card (1024px
+     * once was).
+     */
+    for (const width of [1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/app/codex/pokemon/eevee?game=sv", {
+        waitUntil: "networkidle",
+      });
 
-    expect(tops).toHaveLength(9);
-    expect(new Set(tops.slice(1)).size).toBe(1);
-    expect(tops[1]).toBeGreaterThan(tops[0]!);
+      const card = await evolution.boundingBox();
+      const boxes = await evolution
+        .getByRole("link")
+        .evaluateAll((links) =>
+          links.map((link) => link.getBoundingClientRect().toJSON() as DOMRect),
+        );
+      const tops = boxes.map((box) => Math.round(box.top));
+
+      expect(tops).toHaveLength(9);
+      expect(tops[1]).toBeGreaterThan(tops[0]!);
+      expect(new Set(tops.slice(1)).size).toBe(width === 1280 ? 1 : 2);
+      for (const box of boxes) {
+        expect(box.left).toBeGreaterThanOrEqual(card!.x);
+        expect(box.right).toBeLessThanOrEqual(card!.x + card!.width);
+      }
+    }
   });
 });
