@@ -21,11 +21,10 @@ import {
   TipBody,
   TipCard,
   TipHead,
+  TipJoin,
   TipRow,
   TipRows,
-  TipRule,
   TipText,
-  TipTitle,
 } from "@/shared/components/tip-parts";
 
 const timeIcons = {
@@ -118,27 +117,10 @@ const RequirementMark = ({
   </span>
 );
 
-const EvolutionRequirements = ({
-  edge,
-}: {
-  edge: PokemonEvolutionEdgeSummary;
-}) => (
-  /* All of them at once: no line between them, which would read as "or". */
-  <TipRows joined>
-    {getPokemonDetailEvolutionRequirements(edge).map((requirement) => (
-      <TipRow
-        key={requirement.text}
-        leading={<RequirementMark mark={requirement.mark} />}
-        name={requirement.text}
-      />
-    ))}
-  </TipRows>
-);
-
 /*
  * The tip: from which stage to which on the frame, then what it takes, one
- * thing per line with its mark, all of them needed at once, and after a
- * line any other way the same games allow, under "Or".
+ * thing per line with its mark, "and" between the things one way needs and
+ * "or" before any other way the same games allow.
  */
 const EvolutionConditionTip = ({
   edges,
@@ -150,34 +132,40 @@ const EvolutionConditionTip = ({
   fromName: string;
   toName: string;
   toTypeSlug: string | null;
-}) => {
-  const [first, ...others] = edges;
-
-  return (
-    <TipCard
-      tint={getPokemonTypeColour(
-        toTypeSlug && isPokemonTypeSlug(toTypeSlug) ? toTypeSlug : null,
+}) => (
+  <TipCard
+    tint={getPokemonTypeColour(
+      toTypeSlug && isPokemonTypeSlug(toTypeSlug) ? toTypeSlug : null,
+    )}
+    width="fit"
+  >
+    <TipHead name={`${fromName} → ${toName}`} />
+    <TipBody>
+      {edges.length ? (
+        <TipRows joined>
+          {edges.map((edge, wayIndex) => (
+            <Fragment key={edge.edge.id}>
+              {wayIndex > 0 ? <TipJoin>or</TipJoin> : null}
+              {getPokemonDetailEvolutionRequirements(edge).map(
+                (requirement, index) => (
+                  <Fragment key={requirement.text}>
+                    {index > 0 ? <TipJoin>and</TipJoin> : null}
+                    <TipRow
+                      leading={<RequirementMark mark={requirement.mark} />}
+                      name={requirement.text}
+                    />
+                  </Fragment>
+                ),
+              )}
+            </Fragment>
+          ))}
+        </TipRows>
+      ) : (
+        <TipText>Condition not recorded</TipText>
       )}
-      width="fit"
-    >
-      <TipHead name={`${fromName} → ${toName}`} />
-      <TipBody>
-        {first ? (
-          <EvolutionRequirements edge={first} />
-        ) : (
-          <TipText>Condition not recorded</TipText>
-        )}
-        {others.map((edge) => (
-          <Fragment key={edge.edge.id}>
-            <TipRule />
-            <TipTitle>Or</TipTitle>
-            <EvolutionRequirements edge={edge} />
-          </Fragment>
-        ))}
-      </TipBody>
-    </TipCard>
-  );
-};
+    </TipBody>
+  </TipCard>
+);
 
 /*
  * What it takes to evolve, between two stages of the chart: the marks of the
@@ -208,8 +196,12 @@ export const PokemonDetailEvolutionCondition = ({
   const otherCount = distinctEdges.length - 1;
   const spoken = distinctEdges.length
     ? distinctEdges
-        .map((edge) => getPokemonDetailEvolutionConditionDescription(edge))
-        .join(", or ")
+        .map((edge, index) => {
+          const words = getPokemonDetailEvolutionConditionDescription(edge);
+
+          return index ? words.charAt(0).toLowerCase() + words.slice(1) : words;
+        })
+        .join(" or ")
     : "Condition not recorded";
 
   return (

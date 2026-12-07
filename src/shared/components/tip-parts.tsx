@@ -172,6 +172,16 @@ export const TipRows = ({
 );
 
 /*
+ * A word between two rows of a list, saying how they go together: "and"
+ * for things that all hold at once (what one way to evolve needs), "or"
+ * before another way. Quiet, lined up with the names of rows that lead
+ * with a mark, so the rows read as one sentence.
+ */
+export const TipJoin = ({ children }: { children: ReactNode }) => (
+  <li className="text-ink-2 copy-number py-0.5 pl-8">{children}</li>
+);
+
+/*
  * One row: a picture or mark, a name, a quieter line under it for the
  * detail, and the figure as a chip on the right. `tone` with no chip and no
  * picture is a dot before the name (a list of things to check).

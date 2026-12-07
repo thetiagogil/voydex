@@ -260,7 +260,7 @@ test.describe("Codex", () => {
     );
     await page.keyboard.press("Escape");
 
-    /* Two things it needs, a line each. */
+    /* Two things it needs, a line each, "and" between them. */
     const evolution = page.locator("#evolution");
 
     await page.goto("/app/codex/pokemon/eevee?game=sv", {
@@ -273,6 +273,7 @@ test.describe("Codex", () => {
       .hover();
     await expect(page.locator('[data-slot="popover-content"] li')).toHaveText([
       "Friendship 220+",
+      "and",
       "Level up at night",
     ]);
 

@@ -101,10 +101,10 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
     const chart = markup.slice(markup.indexOf("href="));
     const order = [
       ">Bulbasaur<",
-      "Into Ivysaur: Level 16",
+      "Into Ivysaur: Level up to 16",
       "Lv. 16",
       ">Ivysaur<",
-      "Into Venusaur: Level 32",
+      "Into Venusaur: Level up to 32",
       "Lv. 32",
       ">Venusaur<",
     ];

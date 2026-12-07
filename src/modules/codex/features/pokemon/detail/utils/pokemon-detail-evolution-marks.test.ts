@@ -103,7 +103,7 @@ describe("getPokemonDetailEvolutionRequirements", () => {
     ]);
   });
 
-  it("says a place or friendship alone is a level-up", () => {
+  it("says a level-up in one line, a place or friendship alone saying it too", () => {
     const levelUp = (condition_summary: string) =>
       getPokemonDetailEvolutionRequirements(
         edge(from, to, {
@@ -118,8 +118,7 @@ describe("getPokemonDetailEvolutionRequirements", () => {
       "Level up with friendship 220+",
     ]);
     expect(levelUp("level up holding Razor Claw; during night")).toEqual([
-      "Level up holding Razor Claw",
-      "At night",
+      "Level up holding Razor Claw at night",
     ]);
   });
 
@@ -137,9 +136,8 @@ describe("getPokemonDetailEvolutionRequirements", () => {
         source_trigger: "level-up",
       }),
     ).toEqual([
-      "Level 25",
-      "At night",
-      "In Generation VII, only in Moon and Ultra Moon",
+      "Level up to 25 at night",
+      "In Gen 7, only in Moon and Ultra Moon",
     ]);
     expect(
       texts("knows Hyper Drill; rare Three-Segment outcome", {
@@ -171,13 +169,13 @@ describe("getPokemonDetailEvolutionRequirements", () => {
     expect(
       getPokemonDetailEvolutionRequirements(
         edge(from, to, {
-          condition_summary: "Level 50; during rain or fog",
-          minimum_level: 50,
+          condition_summary: "Level 20; Attack greater than Defense",
+          minimum_level: 20,
         }),
       ),
     ).toEqual([
-      { mark: { kind: "level", level: 50 }, text: "Level 50" },
-      { mark: null, text: "In rain or fog" },
+      { mark: { kind: "level", level: 20 }, text: "Level up to 20" },
+      { mark: null, text: "Attack higher than Defense" },
     ]);
   });
 
@@ -186,6 +184,6 @@ describe("getPokemonDetailEvolutionRequirements", () => {
       getPokemonDetailEvolutionRequirements(
         edge(from, to, { minimum_level: 16 }),
       ),
-    ).toEqual([{ mark: { kind: "level", level: 16 }, text: "Level 16" }]);
+    ).toEqual([{ mark: { kind: "level", level: 16 }, text: "Level up to 16" }]);
   });
 });
