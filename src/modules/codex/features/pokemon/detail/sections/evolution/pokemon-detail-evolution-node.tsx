@@ -15,6 +15,12 @@ export type PokemonDetailEvolutionLinkScope = {
 type PokemonDetailEvolutionNodeProps = {
   linkScope: PokemonDetailEvolutionLinkScope;
   node: PokemonDetailEvolutionTreeNode;
+  /*
+   * The same stage drawn again at the head of another group (Eevee beside
+   * Espeon and Umbreon): it opens on a click, but the keyboard and a
+   * screen reader meet its link once.
+   */
+  repeated?: boolean;
 };
 
 /* The stage's types, from the form it shows when it shows one. */
@@ -74,6 +80,7 @@ export const getPokemonDetailEvolutionNodeName = ({
 export const PokemonDetailEvolutionNode = ({
   linkScope,
   node,
+  repeated = false,
 }: PokemonDetailEvolutionNodeProps) => {
   const { href, imageUrl, isActive, name, types } = getNodeDisplay(
     node,
@@ -83,7 +90,9 @@ export const PokemonDetailEvolutionNode = ({
   return (
     <Link
       href={href}
-      aria-current={isActive ? "page" : undefined}
+      aria-current={isActive && !repeated ? "page" : undefined}
+      aria-hidden={repeated || undefined}
+      tabIndex={repeated ? -1 : undefined}
       className="focus-ring block w-24 shrink-0 rounded-lg max-[359px]:w-22 sm:w-28"
     >
       <PokemonCard

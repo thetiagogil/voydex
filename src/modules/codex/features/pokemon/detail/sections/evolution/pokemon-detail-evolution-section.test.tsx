@@ -47,7 +47,16 @@ const eeveelutions = [
   "Leafeon",
   "Glaceon",
   "Sylveon",
-].map((name, index) => species(134 + index, name));
+].map((name, index) => {
+  const evolution = species(134 + index, name);
+  /* The generation each arrived in: three, two, two and one. */
+  const generation = [1, 1, 1, 2, 2, 4, 4, 6][index]!;
+
+  return {
+    ...evolution,
+    species: { ...evolution.species, introduced_generation_id: generation },
+  };
+});
 const branching = (count: number) => {
   const evolutions = eeveelutions.slice(0, count);
 
@@ -136,20 +145,76 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
     expect(markup.match(/grid-cols-subgrid/g)).toHaveLength(3);
   });
 
-  it("fans eight branches out from the stage, never an arrow between two", () => {
+  it("fans eight branches out in one row from 1280px, never an arrow between two", () => {
     const markup = row({
       ...scope,
       activeSpeciesId: 133,
       family: branching(8),
     });
+    const fan = markup.slice(
+      markup.indexOf("hidden w-full xl:block"),
+      markup.indexOf("xl:hidden"),
+    );
 
-    /* Across a phone, and in one row under Eevee from 1280px, where all eight fit. */
-    expect(markup).toContain("xl:grid-flow-col");
-    expect(markup.match(/xl:rotate-90/g)).toHaveLength(8);
-    expect(markup.match(/<span class="sr-only">Into /g)).toHaveLength(8);
-    expect(markup.match(/>Eevee</g)).toHaveLength(1);
+    expect(fan).toContain("grid-flow-col");
+    expect(fan.match(/rotate-90/g)).toHaveLength(8);
+    expect(fan.match(/>Eevee</g)).toHaveLength(1);
     expect(markup).toContain("Eevee and 8 evolutions");
     expect(markup).toContain("Into Sylveon: Use stone 8");
+  });
+
+  it("groups them by generation below 1280px, Eevee before each group, its link met once", () => {
+    const markup = row({
+      ...scope,
+      activeSpeciesId: 133,
+      family: branching(8),
+    });
+    const groups = markup
+      .slice(markup.indexOf("xl:hidden"))
+      .split('<li class="flex py-4')
+      .slice(1);
+
+    expect(
+      groups.map((group) => group.match(/sr-only">Into /g)?.length),
+    ).toEqual([3, 2, 2, 1]);
+    expect(groups.every((group) => group.includes(">Eevee<"))).toBe(true);
+    /* Only the first Eevee is a link the keyboard and a screen reader meet. */
+    expect(groups[0]).not.toContain('aria-hidden="true" tabindex="-1"');
+    for (const group of groups.slice(1)) {
+      expect(group).toContain('aria-hidden="true" tabindex="-1"');
+    }
+    /* Each group reads across, as Tyrogue does. */
+    expect(groups.join("")).not.toContain("rotate-90");
+  });
+
+  it("cuts a big generation into groups of three", () => {
+    /* Milcery's nine Alcremie, all from one generation. */
+    const milcery = species(868, "Milcery");
+    const alcremie = Array.from({ length: 9 }, (_, index) => {
+      const form = species(869 + index, `Alcremie ${index + 1}`);
+
+      return {
+        ...form,
+        species: { ...form.species, introduced_generation_id: 8 },
+      };
+    });
+    const markup = row({
+      ...scope,
+      activeSpeciesId: 868,
+      family: family(
+        [milcery, ...alcremie],
+        alcremie.map((form) => edge(milcery, form)),
+        everywhere([milcery, ...alcremie]),
+      ),
+    });
+    const groups = markup
+      .slice(markup.indexOf("xl:hidden"))
+      .split('<li class="flex py-4')
+      .slice(1);
+
+    expect(
+      groups.map((group) => group.match(/sr-only">Into /g)?.length),
+    ).toEqual([3, 3, 3]);
   });
 
   it("draws nothing for a Pokémon that doesn't evolve", () => {
@@ -173,14 +238,14 @@ describe("PokemonDetailEvolutionSection from 768px", () => {
     const markup = card({ activeSpeciesId: 265, family: forked });
 
     expect(markup).not.toContain("rotate-90");
-    expect(markup).not.toContain("xl:grid-flow-col");
+    expect(markup).not.toContain("grid-flow-col");
   });
 
   it("fans more than three branches out under their stage", () => {
     const markup = card({ activeSpeciesId: 133, family: branching(4) });
 
-    expect(markup).toContain("xl:grid-flow-col");
-    expect(markup.match(/xl:rotate-90/g)).toHaveLength(4);
+    expect(markup).toContain("hidden w-full xl:block");
+    expect(markup).toContain("grid-flow-col");
   });
 
   it("stays a card with cards for stages", () => {

@@ -193,11 +193,8 @@ export const PokemonDetailEvolutionCondition = ({
   toName,
   toTypeSlug,
 }: {
-  /*
-   * `across`: the arrow points right; `down`: it points down; `fan`: right,
-   * and down from 1280px, where the branches sit in one row.
-   */
-  direction: "across" | "down" | "fan";
+  /* `across`: the arrow points right; `down`: it points down. */
+  direction: "across" | "down";
   edges: PokemonEvolutionEdgeSummary[];
   fromName: string;
   toName: string;
@@ -250,11 +247,7 @@ export const PokemonDetailEvolutionCondition = ({
         icon={appIcons.actions.continue}
         size="md"
         aria-hidden
-        className={cn(
-          "text-ink-3",
-          direction === "down" && "rotate-90",
-          direction === "fan" && "xl:rotate-90",
-        )}
+        className={cn("text-ink-3", direction === "down" && "rotate-90")}
       />
     </span>
   );

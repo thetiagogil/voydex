@@ -130,8 +130,9 @@ versions as one row when they read the same, each row's first two places
 with Show all), an expansion in the same block as its games and a thin
 line between blocks, and folds the generation's other games. Evolution
 reads across for two stages and down for three, past three branches the
-stage over all of them in one row on a wide screen (one column beside it
-on a narrow one), and never puts an arrow between two branches. Its arrows show a mark (an item, a level, a trade)
+stage over all of them in one row on a wide screen, and on a narrow one
+a group for each generation they arrived in, each led by the stage again,
+and never puts an arrow between two branches. Its arrows show a mark (an item, a level, a trade)
 and say the words in a tip, each thing it needs on a line of its own, all of them needed at once. The Learnset opens on Level up, its game a menu, with the other
 ways and All beside it. Nothing on the entry scrolls sideways. Pokémon
 Browse keeps its search and one Filters button under the red bar, as every

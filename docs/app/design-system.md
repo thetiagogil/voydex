@@ -1101,8 +1101,12 @@ layout. The look is the same Center look.
   (Tyrogue and its three beside it) and down for three, the branches
   side by side under their stage. Past three branches (Eevee's eight,
   Milcery's nine) the stage sits over all of them in one row from
-  1280px, each with its own arrow down to it, and beside one column of
-  them on anything narrower. Branches share a column for their marks and
+  1280px, each with its own arrow down to it. Narrower, they fall into a
+  group for each generation they arrived in, three at most, each led by
+  the stage again and read across as Tyrogue's are (Eevee → Vaporeon,
+  Jolteon, Flareon, then Eevee → Espeon, Umbreon), a thin line between
+  groups. The stage drawn again is a link for a click only, so the
+  keyboard meets it once. Branches share a column for their marks and
   one for their cards, so
   every card lines up. Over each arrow sits the least that says it, on
   the card with no background: the item's sprite, "Lv. 16", a trade, a

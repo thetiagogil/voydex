@@ -36,8 +36,8 @@ type PokemonDetailEvolutionSectionProps = PokemonDetailEvolutionLinkScope & {
  * under the one it comes from, its branches side by side, three at most.
  * `fan`: past three branches (Eevee's eight), the stage over all of its
  * branches in one row on a wide screen, each with its own arrow down to
- * it, and across on anything narrower. Branches never wrap to a second
- * row, where an arrow would seem to join one branch to another.
+ * it (`EvolutionFan`). Branches never wrap to a second row, where an
+ * arrow would seem to join one branch to another.
  */
 type EvolutionDirection = "across" | "down" | "fan";
 
@@ -50,7 +50,7 @@ const downColumns = ["", "grid-cols-1", "grid-cols-2", "grid-cols-3"];
 const stageClassNames: Record<EvolutionDirection, string> = {
   across: "flex items-center",
   down: "flex flex-col items-center",
-  fan: "flex items-center xl:flex-col",
+  fan: "flex flex-col items-center",
 };
 
 /*
@@ -60,18 +60,15 @@ const stageClassNames: Record<EvolutionDirection, string> = {
 const branchListClassNames: Record<EvolutionDirection, string> = {
   across: "grid grid-cols-[auto_auto] gap-y-3",
   down: "grid w-full justify-items-center gap-x-2 gap-y-2",
-  /*
-   * One row from 1280px, where Eevee's eight and Milcery's nine fit: a
-   * column each, as wide as the row allows.
-   */
-  fan: "grid grid-cols-[auto_auto] gap-y-3 xl:w-full xl:auto-cols-fr xl:grid-flow-col xl:grid-cols-none xl:gap-x-2",
+  /* One row, a column each, as wide as the row allows. */
+  fan: "grid w-full auto-cols-fr grid-flow-col gap-x-2",
 };
 
 const branchClassNames: Record<EvolutionDirection, string> = {
   across: "col-span-2 grid grid-cols-subgrid items-center gap-x-2 pl-2",
   /* Each branch takes two rows of its grid, so the cards of a row line up. */
   down: "row-span-2 grid grid-rows-subgrid justify-items-center gap-y-2 pt-2",
-  fan: "col-span-2 grid grid-cols-subgrid items-center gap-x-2 pl-2 xl:col-span-1 xl:flex xl:flex-col xl:gap-y-2 xl:pt-2 xl:pl-0",
+  fan: "flex flex-col items-center gap-y-2 pt-2",
 };
 
 /*
@@ -82,16 +79,23 @@ const EvolutionStage = ({
   direction,
   linkScope,
   node,
+  repeated = false,
 }: {
   direction: EvolutionDirection;
   linkScope: PokemonDetailEvolutionLinkScope;
   node: PokemonDetailEvolutionTreeNode;
+  /* The stage's card is drawn again for another group (`EvolutionGroups`). */
+  repeated?: boolean;
 }) => {
   const { children } = node;
 
   return (
     <div className={stageClassNames[direction]}>
-      <PokemonDetailEvolutionNode linkScope={linkScope} node={node} />
+      <PokemonDetailEvolutionNode
+        linkScope={linkScope}
+        node={node}
+        repeated={repeated}
+      />
       {children.length ? (
         <ul
           className={cn(
@@ -106,7 +110,7 @@ const EvolutionStage = ({
               className={cn("min-w-0", branchClassNames[direction])}
             >
               <PokemonDetailEvolutionCondition
-                direction={direction}
+                direction={direction === "across" ? "across" : "down"}
                 edges={child.incomingEdges}
                 fromName={getPokemonDetailEvolutionNodeName(node)}
                 toName={getPokemonDetailEvolutionNodeName(child)}
@@ -129,6 +133,76 @@ const EvolutionStage = ({
     </div>
   );
 };
+
+/*
+ * A stage's branches in groups by the generation each arrived in (Eevee's
+ * Vaporeon, Jolteon and Flareon, then Espeon and Umbreon), in their order,
+ * three at most to a group (Milcery's nine Alcremie are three groups).
+ */
+const groupBranchesByGeneration = (
+  children: PokemonDetailEvolutionTreeNode[],
+) => {
+  const groups: PokemonDetailEvolutionTreeNode[][] = [];
+  let lastGeneration: number | null = null;
+
+  for (const child of children) {
+    const generation =
+      child.displayForm?.introduced_generation_id ??
+      child.pokemon.species.introduced_generation_id;
+    const current = groups.at(-1);
+
+    if (
+      current &&
+      generation === lastGeneration &&
+      current.length < MAX_BRANCHES
+    ) {
+      current.push(child);
+    } else {
+      groups.push([child]);
+    }
+
+    lastGeneration = generation;
+  }
+
+  return groups;
+};
+
+/*
+ * Past three branches. From 1280px, where they all fit, the stage over all
+ * of them in one row, each with its own arrow down to it. Narrower, a group
+ * for each generation they arrived in, each led by the stage again and read
+ * across as Tyrogue's three are (Eevee → Vaporeon, Jolteon, Flareon, then
+ * Eevee → Espeon, Umbreon), a thin line between groups.
+ */
+const EvolutionFan = ({
+  linkScope,
+  node,
+}: {
+  linkScope: PokemonDetailEvolutionLinkScope;
+  node: PokemonDetailEvolutionTreeNode;
+}) => (
+  <>
+    <div className="hidden w-full xl:block">
+      <EvolutionStage direction="fan" linkScope={linkScope} node={node} />
+    </div>
+    {/*
+     * One column as wide as the widest group, so every group's stage card
+     * stands in the same place.
+     */}
+    <ul className="divide-line grid justify-center divide-y xl:hidden">
+      {groupBranchesByGeneration(node.children).map((group, index) => (
+        <li key={group[0]!.key} className="flex py-4 first:pt-0 last:pb-0">
+          <EvolutionStage
+            direction="across"
+            linkScope={linkScope}
+            node={{ ...node, children: group }}
+            repeated={index > 0}
+          />
+        </li>
+      ))}
+    </ul>
+  </>
+);
 
 /* How many stages the longest line has: Charmander's three. */
 const getStageCount = (nodes: PokemonDetailEvolutionTreeNode[]): number =>
@@ -236,14 +310,18 @@ export const PokemonDetailEvolutionSection = ({
        * scrolls would clip the cards' focus rings and their lift.
        */}
       <div className="flex flex-col items-center gap-6">
-        {roots.map((root) => (
-          <EvolutionStage
-            key={root.key}
-            direction={direction}
-            linkScope={linkScope}
-            node={root}
-          />
-        ))}
+        {roots.map((root) =>
+          direction === "fan" ? (
+            <EvolutionFan key={root.key} linkScope={linkScope} node={root} />
+          ) : (
+            <EvolutionStage
+              key={root.key}
+              direction={direction}
+              linkScope={linkScope}
+              node={root}
+            />
+          ),
+        )}
       </div>
     </DetailSectionCard>
   );
