@@ -1,6 +1,5 @@
 "use client";
 
-import { PageBand } from "@/shared/components/page-band";
 import { useMemo, useState } from "react";
 
 import { GamesShelf } from "@/modules/codex/features/games/browse/components/games-shelf";
@@ -18,13 +17,7 @@ import {
 import type { GamesPageData } from "@/modules/reference/types";
 import { ResetListButton } from "@/shared/components/reset-list-button";
 import { EmptyState } from "@/shared/components/empty-state";
-import { FilterResultsLine } from "@/shared/components/filter-results-line";
-import {
-  FoldHead,
-  FoldPanel,
-  FoldToggle,
-  useFold,
-} from "@/shared/components/fold";
+import { ListBand } from "@/shared/components/list-filters";
 import { PageHeader } from "@/shared/components/page-header";
 
 const countWords = [
@@ -75,7 +68,6 @@ export const GamesBrowser = ({ data }: GamesBrowserProps) => {
     [data.regions, filteredGames, groupBy, sortOrder],
   );
   const hasActiveFilters = hasActiveGamesFilters(filters);
-  const fold = useFold({ defaultOpen: hasActiveFilters });
 
   const updateFilter = <FilterKey extends keyof GamesBrowseFilters>(
     key: FilterKey,
@@ -97,16 +89,9 @@ export const GamesBrowser = ({ data }: GamesBrowserProps) => {
 
   return (
     <>
-      <PageBand>
-        <FoldHead
-          toggle={
-            <FoldToggle
-              controls={fold.panelId}
-              open={fold.open}
-              onOpenChange={fold.setOpen}
-            />
-          }
-        >
+      <ListBand
+        hasActiveFilters={hasActiveFilters}
+        head={
           <PageHeader
             title="Games"
             description={
@@ -118,9 +103,18 @@ export const GamesBrowser = ({ data }: GamesBrowserProps) => {
               </>
             }
           />
-        </FoldHead>
-
-        <FoldPanel id={fold.panelId} open={fold.open}>
+        }
+        label="Search and filter games"
+        phoneTitle="Games"
+        results={{
+          hasActiveFilters,
+          isReordered,
+          noun: "games",
+          onReset: resetList,
+          shownCount: filteredGames.length,
+          totalCount: data.games.length,
+        }}
+        toolbar={(phone) => (
           <GamesToolbar
             filters={filters}
             games={data.games}
@@ -129,26 +123,18 @@ export const GamesBrowser = ({ data }: GamesBrowserProps) => {
             onFilterChange={updateFilter}
             onGroupByChange={setGroupBy}
             onSortOrderChange={setSortOrder}
+            phone={phone}
             sortOrder={sortOrder}
           />
-          <FilterResultsLine
-            className="mt-3"
-            hasActiveFilters={hasActiveFilters}
-            isReordered={isReordered}
-            noun="games"
-            onReset={resetList}
-            shownCount={filteredGames.length}
-            totalCount={data.games.length}
-          />
-        </FoldPanel>
-      </PageBand>
+        )}
+      />
 
       {sections.length ? (
         <GamesShelf sections={sections} />
       ) : (
         <EmptyState
           variant="bare"
-          className="mt-6"
+          className="mt-6 max-md:mt-3"
           title="No games match that search or filter."
           action={<ResetListButton onClick={resetList} />}
         />

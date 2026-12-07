@@ -31,6 +31,8 @@ type GamesToolbarProps = {
   ) => void;
   onGroupByChange: (groupBy: GamesGroupBy) => void;
   onSortOrderChange: (sortOrder: GamesSortOrder) => void;
+  /* A phone (below 768px): the search and the Filters icon, on the pinned row. */
+  phone?: boolean;
   sortOrder: GamesSortOrder;
 };
 
@@ -67,6 +69,7 @@ export const GamesToolbar = ({
   onFilterChange,
   onGroupByChange,
   onSortOrderChange,
+  phone = false,
   sortOrder,
 }: GamesToolbarProps) => {
   const kindCounts = countGamesByKind(games);
@@ -96,7 +99,8 @@ export const GamesToolbar = ({
   return (
     <FilterToolbar
       ariaLabel="Filter games"
-      className="mt-5"
+      bare={phone}
+      className={phone ? undefined : "mt-5"}
       activeCount={activeCount}
       resultLabel={`Show ${matchingCount} ${matchingCount === 1 ? "game" : "games"}`}
       render={

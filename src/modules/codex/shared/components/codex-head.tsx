@@ -1,6 +1,8 @@
 import { TextLink } from "@/shared/components/text-link";
 import type { ReactNode } from "react";
 
+import { cn } from "@/shared/utils/cn";
+
 /*
  * A last step that opens a picker (the Pokémon's or the game's name): the
  * page's name in ink, a quiet pill under the pointer, its chevron after it.
@@ -25,8 +27,11 @@ export type CodexCrumb = {
 type CodexHeadProps = {
   /* The path from the Codex page, as in "Games / Sword and Shield / Galar Pokédex". */
   trail: readonly CodexCrumb[];
-  /* A last step that is more than a label, such as the Pokémon or game picker. */
-  trailEnd?: ReactNode;
+  /*
+   * Last steps that are more than a label, such as the Pokémon or game
+   * picker, then a phone's generation menu: each after its own slash.
+   */
+  trailEnd?: ReactNode | readonly ReactNode[];
 };
 
 /*
@@ -35,6 +40,8 @@ type CodexHeadProps = {
  * between them.
  */
 export const CodexHead = ({ trail, trailEnd }: CodexHeadProps) => {
+  const ends = Array.isArray(trailEnd) ? trailEnd : trailEnd ? [trailEnd] : [];
+
   return (
     <nav aria-label="Breadcrumb" className="copy-note text-ink-3 pt-2.5">
       <ol className="flex min-w-0 flex-wrap items-center gap-2">
@@ -55,12 +62,19 @@ export const CodexHead = ({ trail, trailEnd }: CodexHeadProps) => {
             )}
           </li>
         ))}
-        {trailEnd ? (
-          <li className="inline-flex min-w-0 items-center gap-0.5">
+        {ends.map((end, index) => (
+          <li
+            key={index}
+            className={cn(
+              "inline-flex min-w-0 items-center gap-0.5",
+              /* A picker's own padding already spaces it from the slash. */
+              index > 0 && "-ml-1",
+            )}
+          >
             <span aria-hidden>/</span>
-            {trailEnd}
+            {end}
           </li>
-        ) : null}
+        ))}
       </ol>
     </nav>
   );

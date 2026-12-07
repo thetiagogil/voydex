@@ -105,7 +105,11 @@ export const GameDetailPage = ({
         />
       </PageBand>
       <GameDetailRegionSection data={data} />
-      <GameDetailExclusivesSection exclusives={data.versionExclusives} />
+      <GameDetailExclusivesSection
+        /* Opening the other version starts the phone's switch on it. */
+        key={data.version.game.slug}
+        exclusives={data.versionExclusives}
+      />
       <GameDetailRelatedGamesSection data={data} />
       {slots?.yourPlays ? (
         <div id="your-plays" className="mt-8 sm:mt-10">

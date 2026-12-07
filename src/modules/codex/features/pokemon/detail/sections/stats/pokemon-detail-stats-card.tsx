@@ -1,4 +1,7 @@
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import {
+  DetailSectionCard,
+  type DetailSectionLayout,
+} from "@/shared/components/detail-section-card";
 import {
   getPokemonDetailStatsTotal,
   POKEMON_DETAIL_STAT_BAR_FULL_AT,
@@ -10,6 +13,8 @@ import { cn } from "@/shared/utils/cn";
 
 type PokemonDetailStatsCardProps = {
   generationName: string;
+  /* `row` on a phone, where the entry lists its sections as rows that open. */
+  layout?: DetailSectionLayout;
   stats: PokemonDetailStat[];
 };
 
@@ -20,6 +25,7 @@ type PokemonDetailStatsCardProps = {
  */
 export const PokemonDetailStatsCard = ({
   generationName,
+  layout,
   stats,
 }: PokemonDetailStatsCardProps) => {
   const best = Math.max(...stats.map((stat) => stat.value));
@@ -30,6 +36,8 @@ export const PokemonDetailStatsCard = ({
       id="base-stats"
       title="Base stats"
       aside={generationName}
+      layout={layout}
+      summary={`Total ${total}`}
     >
       <div>
         {stats.map((stat) => (

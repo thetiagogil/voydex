@@ -9,8 +9,11 @@ export type CodexGamePokemon = {
   href: string;
   imageUrl: string | null;
   key: string;
+  /* Its own name: "Alolan Raichu", a form's or the species'. */
   name: string;
   nationalNumber: number;
+  /* The species' name alone, which a tile shows ("Raichu"). */
+  speciesName: string;
   types: { name: string; slug: string }[];
 };
 

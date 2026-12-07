@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { PokemonAvatar } from "./pokemon-avatar";
+import { PokemonAvatar, PokemonTipCard } from "./pokemon-avatar";
 
 const render = (props: Partial<Parameters<typeof PokemonAvatar>[0]>) =>
   renderToStaticMarkup(
@@ -37,5 +37,28 @@ describe("PokemonAvatar", () => {
     expect(render({})).toContain("--t:var(--type-fire)");
     expect(render({ typeSlug: "shadow" })).toContain("--t:var(--mute)");
     expect(render({ typeSlug: null })).toContain("--t:var(--mute)");
+  });
+});
+
+describe("PokemonTipCard", () => {
+  it("shows every type the Pokémon has, the first tinting the card", () => {
+    const markup = renderToStaticMarkup(
+      <PokemonTipCard
+        detail="#006"
+        name="Charizard"
+        picture={(className) => <img alt="" className={className} />}
+        typeSlugs={["fire", "flying"]}
+      />,
+    );
+
+    expect(markup).toContain("#006");
+    expect(markup).toContain("--t:var(--type-fire)");
+    /* All on the frame: its picture first, then its name, number and types. */
+    expect(markup).toMatch(
+      /data-slot="tip-head"[^>]*><img alt="" class="size-16 shrink-0"\/>/,
+    );
+    expect(markup).not.toContain('data-slot="tip-body"');
+    expect(markup.match(/data-type-chip/g)).toHaveLength(2);
+    expect(markup.indexOf(">fire<")).toBeLessThan(markup.indexOf(">flying<"));
   });
 });

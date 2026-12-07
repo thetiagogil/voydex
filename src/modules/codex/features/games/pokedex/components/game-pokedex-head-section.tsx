@@ -24,7 +24,9 @@ type GamePokedexHeadSectionProps = {
  * one sentence on what it lists, with the switch between the group's
  * Pokédexes, its expansions' (Galar, Isle of Armor, Crown Tundra) and its
  * own National Pokédex on the right. The sentence names the games, since a
- * Kanto Pokédex in Red and Blue isn't the one in FireRed and LeafGreen.
+ * Kanto Pokédex in Red and Blue isn't the one in FireRed and LeafGreen. A
+ * phone keeps the box and the name: the path above says the games and
+ * picks the Pokédex (`GamePokedexPicker`), and the screen is for the list.
  */
 export const GamePokedexHeadSection = ({
   data,
@@ -58,6 +60,7 @@ export const GamePokedexHeadSection = ({
         headingId="game-pokedex-title"
         title={formatPokedexName(data.pokedex.name)}
         className="min-w-0 flex-1 pt-0 sm:flex-wrap sm:pt-0"
+        quietOnPhones
         description={
           <>
             The{" "}
@@ -77,7 +80,7 @@ export const GamePokedexHeadSection = ({
             <SegmentedControl
               ariaLabel={`Pokédexes in ${versionGroupTitle}`}
               selectedTone="strong"
-              className="no-scrollbar -mx-4 w-[calc(100%+2rem)] max-w-none flex-nowrap overflow-x-auto px-4 py-1.5 sm:mx-0 sm:w-auto sm:max-w-full sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0"
+              className="no-scrollbar -mx-4 w-[calc(100%+2rem)] max-w-none flex-nowrap overflow-x-auto px-4 py-1.5 max-md:hidden sm:mx-0 sm:w-auto sm:max-w-full sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0"
               value={data.pokedex.slug}
               options={data.pokedexes.map((pokedex) => ({
                 count: data.pokemonCountByPokedexId[pokedex.id],

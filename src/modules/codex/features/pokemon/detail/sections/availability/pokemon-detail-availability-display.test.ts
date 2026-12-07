@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
 
-import { getPokemonDetailWhereToFindRows } from "@/modules/codex/features/pokemon/detail/sections/availability/pokemon-detail-availability-display";
+import {
+  getPokemonDetailCompactWhereToFindRows,
+  getPokemonDetailWhereToFindSummary,
+  getPokemonDetailWhereToFindRows,
+  type PokemonDetailWhereToFindRow,
+} from "@/modules/codex/features/pokemon/detail/sections/availability/pokemon-detail-availability-display";
 import type { PokemonDetailVersionGroupScope } from "@/modules/codex/features/pokemon/detail/types";
 import type {
   EncounterWay,
   Game,
   Location,
+  PokemonAvailabilitySummary,
   PokemonEncounter,
   PokemonEncounterSummary,
   VersionGroup,
@@ -183,5 +189,261 @@ describe("getPokemonDetailWhereToFindRows places", () => {
       [0, 0],
       [0, 0],
     ]);
+  });
+});
+
+describe("getPokemonDetailWhereToFindRows ways", () => {
+  const found = (
+    method: { name: string; slug: string },
+    notes: string | null,
+  ): PokemonAvailabilitySummary =>
+    ({
+      availability: { notes },
+      game: null,
+      method: { ...method, description: "How this way works." },
+      sourceVersionGroup: null,
+      targetVersionGroup: swsh,
+    }) as PokemonAvailabilitySummary;
+  const getWay = (row: PokemonAvailabilitySummary) =>
+    getPokemonDetailWhereToFindRows({
+      availability: [row],
+      versionGroup: scope,
+    })[0]?.ways[0];
+
+  it("keeps a game's own note for a phone to show beside the places", () => {
+    expect(
+      getWay(
+        found(
+          { name: "Gift", slug: "gift" },
+          "Received after becoming Champion.",
+        ),
+      ),
+    ).toEqual({
+      detail: "Received after becoming Champion.",
+      key: "Gift:Received after becoming Champion.",
+      label: "Gift",
+      noteBesidePlaces: "Received after becoming Champion.",
+      saidByPlaces: false,
+    });
+  });
+
+  it("keeps no note for a way with its general description alone", () => {
+    expect(getWay(found({ name: "Gift", slug: "gift" }, null))).toEqual({
+      detail: "How this way works.",
+      key: "Gift:How this way works.",
+      label: "Gift",
+      noteBesidePlaces: null,
+      saidByPlaces: false,
+    });
+  });
+
+  it("keeps no note for a way met in the wild or in dens, whose places say it", () => {
+    for (const method of [
+      { name: "Native Encounter", slug: "native_encounter" },
+      { name: "Raid or Special Encounter", slug: "raid_or_special" },
+    ]) {
+      const way = getWay(found(method, "Wild in the Isle of Armor."));
+
+      expect(way?.noteBesidePlaces).toBeNull();
+      expect(way?.saidByPlaces).toBe(true);
+    }
+  });
+});
+
+describe("getPokemonDetailCompactWhereToFindRows", () => {
+  const row = (
+    label: string,
+    options: Partial<PokemonDetailWhereToFindRow> = {},
+  ): PokemonDetailWhereToFindRow => ({
+    cover: {
+      coverImageUrl: null,
+      gameName: `Pokémon ${label}`,
+      gameSlug: label.toLowerCase(),
+    },
+    href: `/games/${label.toLowerCase()}`,
+    key: `game-${label}`,
+    label,
+    missingLabel: "Not in this version",
+    places: [],
+    ways: [],
+    ...options,
+  });
+  const wild = {
+    detail: null,
+    key: "Wild:",
+    noteBesidePlaces: null,
+    label: "Wild",
+    saidByPlaces: true,
+  };
+  const route1 = {
+    detail: "Tall grass, Lv 2–5",
+    key: "place-1",
+    label: "Route 1",
+  };
+  const names = (rows: PokemonDetailWhereToFindRow[]) =>
+    getPokemonDetailCompactWhereToFindRows(rows).map((compact) =>
+      compact.names.map((name) => name.label),
+    );
+
+  it("names the two versions on one row when they read the same", () => {
+    const rows = getPokemonDetailCompactWhereToFindRows([
+      row("Sword", { places: [route1], ways: [wild] }),
+      row("Shield", { places: [route1], ways: [wild] }),
+    ]);
+
+    expect(rows).toHaveLength(1);
+    expect(rows[0]?.names.map((name) => name.label)).toEqual([
+      "Sword",
+      "Shield",
+    ]);
+    /* Each game keeps its own box and its own page. */
+    expect(rows[0]?.names.map((name) => name.href)).toEqual([
+      "/games/sword",
+      "/games/shield",
+    ]);
+    expect(rows[0]?.names.map((name) => name.cover?.gameSlug)).toEqual([
+      "sword",
+      "shield",
+    ]);
+    expect(rows[0]?.places).toEqual([route1]);
+    expect(rows[0]?.key).toBe("game-Sword");
+  });
+
+  it("joins two versions that both lack it", () => {
+    expect(names([row("Sword"), row("Shield")])).toEqual([["Sword", "Shield"]]);
+  });
+
+  it("keeps a version exclusive's two rows apart", () => {
+    expect(
+      names([row("Sword", { places: [route1], ways: [wild] }), row("Shield")]),
+    ).toEqual([["Sword"], ["Shield"]]);
+  });
+
+  it("keeps versions apart when a place, its levels or a way differs", () => {
+    const sword = row("Sword", { places: [route1], ways: [wild] });
+
+    expect(
+      names([
+        sword,
+        row("Shield", {
+          places: [{ ...route1, detail: "Tall grass, Lv 3–6" }],
+          ways: [wild],
+        }),
+      ]),
+    ).toHaveLength(2);
+    expect(
+      names([
+        sword,
+        row("Shield", {
+          places: [route1, { ...route1, key: "place-2", label: "Route 2" }],
+          ways: [wild],
+        }),
+      ]),
+    ).toHaveLength(2);
+    expect(
+      names([
+        sword,
+        row("Shield", {
+          places: [route1],
+          ways: [
+            {
+              detail: null,
+              key: "Gift:",
+              label: "Gift",
+              noteBesidePlaces: null,
+              saidByPlaces: false,
+            },
+          ],
+        }),
+      ]),
+    ).toHaveLength(2);
+  });
+
+  it("gives an expansion its own row, even when it reads as a game does", () => {
+    const expansion = (label: string) =>
+      row(label, { cover: null, href: null, places: [route1], ways: [wild] });
+
+    expect(
+      names([
+        row("Sword", { places: [route1], ways: [wild] }),
+        row("Shield", { places: [route1], ways: [wild] }),
+        expansion("The Isle of Armor"),
+        expansion("The Crown Tundra"),
+      ]),
+    ).toEqual([
+      ["Sword", "Shield"],
+      ["The Isle of Armor"],
+      ["The Crown Tundra"],
+    ]);
+  });
+
+  it("says a closed row's answer for the game the entry is read in", () => {
+    const summary = (rows: PokemonDetailWhereToFindRow[]) =>
+      getPokemonDetailWhereToFindSummary(
+        getPokemonDetailCompactWhereToFindRows(rows),
+      );
+    const route2 = { ...route1, key: "place-2", label: "Route 2" };
+    const gift = {
+      detail: null,
+      key: "Gift:",
+      label: "Gift",
+      noteBesidePlaces: null,
+      saidByPlaces: false,
+    };
+
+    /* Several places, counted once across the games and their expansions. */
+    expect(
+      summary([
+        row("Sword", { places: [route1, route2], ways: [wild] }),
+        row("Shield", { places: [route1, route2], ways: [wild] }),
+        row("The Isle of Armor", {
+          cover: null,
+          href: null,
+          places: [route1],
+          ways: [wild],
+        }),
+      ]),
+    ).toBe("Sword and Shield · 2 places");
+    /* One place is named. */
+    expect(summary([row("Sword", { places: [route1], ways: [wild] })])).toBe(
+      "Sword · Route 1",
+    );
+    /* No place recorded: the ways. */
+    expect(summary([row("Brilliant Diamond", { ways: [gift] })])).toBe(
+      "Brilliant Diamond · Gift",
+    );
+    /* Not there at all. */
+    expect(summary([row("Sword"), row("Shield")])).toBe(
+      "Sword and Shield · Not in this version",
+    );
+    expect(summary([])).toBeNull();
+    /* A version exclusive names the game that has it, not the first one. */
+    expect(
+      summary([
+        row("Sword"),
+        row("Shield", { places: [route1, route2], ways: [wild] }),
+      ]),
+    ).toBe("Shield · 2 places");
+    /* Only in an expansion: the expansion, not the base games. */
+    expect(
+      summary([
+        row("Sword", { missingLabel: "Not in the base game" }),
+        row("Shield", { missingLabel: "Not in the base game" }),
+        row("The Crown Tundra", {
+          cover: null,
+          href: null,
+          places: [route1],
+          ways: [wild],
+        }),
+      ]),
+    ).toBe("The Crown Tundra · Route 1");
+  });
+
+  it("joins three versions that read the same, and leaves the rows it was given alone", () => {
+    const rows = [row("Red"), row("Blue"), row("Yellow")];
+
+    expect(names(rows)).toEqual([["Red", "Blue", "Yellow"]]);
+    expect(rows).toHaveLength(3);
+    expect(rows[0]?.label).toBe("Red");
   });
 });

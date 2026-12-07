@@ -44,6 +44,7 @@ const ArchivedPlaysView = ({ plays }: { plays: PlaysPageData["plays"] }) => (
     <PageBand>
       <PageHeader
         title="Archived Plays"
+        quietOnPhones
         description={
           plays.length
             ? `${formatPlayCount(plays.length)} · hidden from Home and your list until you restore them`

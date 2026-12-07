@@ -1,8 +1,9 @@
 /*
- * The entry's sections, in page order: each card's anchor, and what the
- * docked section bar calls it (`joined`: how it reads after another section
- * in one link). A section the page leaves out (no evolution line, no Plays)
- * simply has no anchor, and the bar skips it.
+ * The entry's sections: each card's anchor, and what the section bar calls
+ * it (`joined`: how it reads after another section in one link). The bar
+ * lists them in the order the page draws them. A section the page leaves
+ * out (no evolution line, no Plays) simply has no anchor, and the bar skips
+ * it. A phone has no bar: its sections are rows that open, their own index.
  */
 export const pokemonDetailSections = [
   { id: "abilities", label: "Abilities" },

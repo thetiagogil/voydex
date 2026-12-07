@@ -5,20 +5,18 @@ import { useCallback, useMemo, useState } from "react";
 import type { PokedexMode } from "@/config/play-tracking";
 import { ResetListButton } from "@/shared/components/reset-list-button";
 import { EmptyState } from "@/shared/components/empty-state";
-import { FilterResultsLine } from "@/shared/components/filter-results-line";
 import { LoadMoreTrigger } from "@/shared/components/load-more-trigger";
 import { SearchControl } from "@/shared/components/search-control";
 import {
   SegmentedControl,
   type SegmentedControlOption,
 } from "@/shared/components/segmented-control";
-import { FoldPanel } from "@/shared/components/fold";
 import {
   FilterSheetRow,
   FilterToolbar,
 } from "@/shared/components/filter-toolbar";
 import { ChoiceChip } from "@/shared/components/choice-chip";
-import { PhonePinnedBar } from "@/shared/components/phone-pinned-bar";
+import { ListFilters } from "@/shared/components/list-filters";
 import { SelectControl } from "@/shared/components/select-control";
 import { cn } from "@/shared/utils/cn";
 
@@ -326,50 +324,33 @@ export const PokedexProgressBrowserSection = ({
       aria-label="Pokédex entries"
       className={cn("grid min-w-0 grid-cols-1", phone ? "gap-3" : "gap-4")}
     >
-      {phone ? (
-        <>
-          {/* Pinned under the title bar: the search and Filters, nothing else. */}
-          <PhonePinnedBar
-            joined
-            search
-            label={`Search and filter ${scope.name}`}
-          >
-            {toolbar}
-            {updateMode === "seen" ? (
-              /* Never a hidden state: marking Seen says so, and a tap ends it. */
-              <ChoiceChip
-                className="justify-self-start"
-                pressed
-                onClick={() => setUpdateMode("caught")}
-              >
-                A tap marks Seen
-              </ChoiceChip>
-            ) : null}
-          </PhonePinnedBar>
-          {hasFilters ? (
-            <FilterResultsLine
-              hasActiveFilters={hasFilters}
-              noun="Pokémon"
-              onReset={resetList}
-              shownCount={filteredEntries.length}
-              totalCount={scope.entries.length}
-            />
-          ) : null}
-        </>
-      ) : null}
-      {phone ? null : (
-        <FoldPanel id={searchPanelId} open={searchOpen}>
-          {toolbar}
-          <FilterResultsLine
-            className="mt-3"
-            hasActiveFilters={hasFilters}
-            noun="Pokémon"
-            onReset={resetList}
-            shownCount={filteredEntries.length}
-            totalCount={scope.entries.length}
-          />
-        </FoldPanel>
-      )}
+      {/* A phone pins the search and Filters under the views, nothing else. */}
+      <ListFilters
+        fold={{ open: searchOpen, panelId: searchPanelId }}
+        label={`Search and filter ${scope.name}`}
+        note={
+          updateMode === "seen" ? (
+            /* Never a hidden state: marking Seen says so, and a tap ends it. */
+            <ChoiceChip
+              className="justify-self-start"
+              pressed
+              onClick={() => setUpdateMode("caught")}
+            >
+              A tap marks Seen
+            </ChoiceChip>
+          ) : null
+        }
+        phone={phone}
+        place="joined"
+        results={{
+          hasActiveFilters: hasFilters,
+          noun: "Pokémon",
+          onReset: resetList,
+          shownCount: filteredEntries.length,
+          totalCount: scope.entries.length,
+        }}
+        toolbar={toolbar}
+      />
 
       {visibleSections.length ? (
         <>

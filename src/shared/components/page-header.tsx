@@ -19,6 +19,11 @@ type PageHeaderProps = {
    * view), so its title steps out of sight there, as one the bar names.
    */
   namedByTab?: boolean;
+  /*
+   * On phones the head keeps its title and its action: the line under the
+   * title steps aside, since the screen is for what the page lists.
+   */
+  quietOnPhones?: boolean;
   /* A second, optional line under the description, such as a reward. */
   note?: ReactNode;
   title: ReactNode;
@@ -27,7 +32,8 @@ type PageHeaderProps = {
 /*
  * A page head: the Baloo 2 title, one line under it (and an optional note
  * below that), and an optional action that sits at the end of the row from
- * `sm` up. A tool handed down by the
+ * `sm` up (on phones a page may keep the title alone, `quietOnPhones`).
+ * A tool handed down by the
  * page (`PageHeadToolProvider`) sits just before the action, so the main
  * action keeps the row's edge. On phones, where the red bar or a tab
  * (`namedByTab`) already names the page, the same title steps out of sight
@@ -41,6 +47,7 @@ export const PageHeader = ({
   headingLevel: Heading = "h1",
   namedByTab = false,
   note,
+  quietOnPhones = false,
   title,
 }: PageHeaderProps) => {
   const barTitle = usePhoneBarTitle();
@@ -53,6 +60,8 @@ export const PageHeader = ({
         "flex flex-col gap-x-6 gap-y-4 pt-4 sm:flex-row sm:items-end sm:justify-between sm:pt-6",
         isOnBar && "max-md:gap-y-3 max-md:pt-1",
         namedByTab && "max-md:gap-y-3",
+        /* With the title out of sight and no line, nothing stands over the action. */
+        isNamed && quietOnPhones && "max-md:gap-y-0",
         className,
       )}
     >
@@ -68,6 +77,7 @@ export const PageHeader = ({
             className={cn(
               "text-ink-2 copy-body mt-1.5 max-w-3xl",
               namedByTab && "max-md:mt-0",
+              quietOnPhones && "max-md:hidden",
             )}
           >
             {description}

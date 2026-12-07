@@ -22,15 +22,8 @@ import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/compone
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { ResetListButton } from "@/shared/components/reset-list-button";
 import { EmptyState } from "@/shared/components/empty-state";
-import { PageBand } from "@/shared/components/page-band";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
-import { FilterResultsLine } from "@/shared/components/filter-results-line";
-import {
-  FoldHead,
-  FoldPanel,
-  FoldToggle,
-  useFold,
-} from "@/shared/components/fold";
+import { ListBand } from "@/shared/components/list-filters";
 import { SearchControl } from "@/shared/components/search-control";
 import { SelectControl } from "@/shared/components/select-control";
 import {
@@ -153,26 +146,27 @@ export const MyPlansBrowser = ({ head, plans }: MyPlansBrowserProps) => {
   const resetList = () => setFilters(defaultMyPlansFilters);
   const hasActiveFilters = hasActiveMyPlansFilters(filters);
   const isReordered = filters.sort !== defaultMyPlansFilters.sort;
-  const fold = useFold({ defaultOpen: hasActiveFilters });
 
   return (
     <>
-      <PageBand>
-        <FoldHead
-          toggle={
-            <FoldToggle
-              controls={fold.panelId}
-              open={fold.open}
-              onOpenChange={fold.setOpen}
-            />
-          }
-        >
-          {head}
-        </FoldHead>
-        <FoldPanel id={fold.panelId} open={fold.open}>
+      <ListBand
+        hasActiveFilters={hasActiveFilters}
+        head={head}
+        label="Search and filter your Plans"
+        results={{
+          hasActiveFilters,
+          isReordered,
+          noun: "Plans",
+          nounOne: "Plan",
+          onReset: resetList,
+          shownCount: shown.length,
+          totalCount: plans.length,
+        }}
+        toolbar={(phone) => (
           <FilterToolbar
             ariaLabel="Filter your Plans"
-            className="mt-5"
+            bare={phone}
+            className={phone ? undefined : "mt-5"}
             activeCount={filters.game ? 1 : 0}
             resultLabel={`Show ${shown.length} ${shown.length === 1 ? "Plan" : "Plans"}`}
             search={
@@ -261,18 +255,8 @@ export const MyPlansBrowser = ({ head, plans }: MyPlansBrowserProps) => {
               );
             }}
           />
-          <FilterResultsLine
-            className="mt-3"
-            hasActiveFilters={hasActiveFilters}
-            isReordered={isReordered}
-            noun="Plans"
-            nounOne="Plan"
-            onReset={resetList}
-            shownCount={shown.length}
-            totalCount={plans.length}
-          />
-        </FoldPanel>
-      </PageBand>
+        )}
+      />
 
       <section aria-label="Your Plans" className="flex flex-col gap-4">
         {shown.length ? (

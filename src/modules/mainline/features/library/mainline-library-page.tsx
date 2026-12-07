@@ -20,7 +20,7 @@ export const MainlineLibraryPage = ({
   data: LibraryPageData;
   tab: LibraryTab;
 }) => (
-  <div className="flex flex-col gap-4 sm:gap-6">
+  <div className="flex flex-col gap-4 md:gap-6">
     <LibraryBrowser
       key={tab}
       data={data}
@@ -29,6 +29,7 @@ export const MainlineLibraryPage = ({
         <PageHeader
           title="Library"
           description="Your rules, presets and tags, ready for every Play. Fix a name here and it changes everywhere."
+          quietOnPhones
           action={
             tab === "rules" ? (
               <LibraryNewButton noun="rule" kinds={data.kinds} />

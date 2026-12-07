@@ -1,9 +1,13 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { Accordion } from "@/shared/components/ui/accordion";
 import type { EggGroup } from "@/modules/reference/types";
 
-import { PokemonDetailBreedingCard } from "./pokemon-detail-training-card";
+import {
+  PokemonDetailBreedingCard,
+  PokemonDetailTrainingCard,
+} from "./pokemon-detail-training-card";
 
 const eggGroup = (id: number, name: string): EggGroup => ({
   created_at: "2026-01-01T00:00:00Z",
@@ -59,5 +63,17 @@ describe("PokemonDetailBreedingCard", () => {
 
     expect(html).toContain("Eggs arrive in");
     expect(html).not.toContain("Egg groups");
+  });
+});
+
+describe("PokemonDetailTrainingCard as a phone's row", () => {
+  it("says the closed row's answer when nothing is recorded, never a bare title", () => {
+    const html = renderToStaticMarkup(
+      <Accordion>
+        <PokemonDetailTrainingCard layout="row" note={null} training={null} />
+      </Accordion>,
+    );
+
+    expect(html).toContain("Not recorded yet");
   });
 });

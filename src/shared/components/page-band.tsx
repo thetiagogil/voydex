@@ -16,6 +16,11 @@ type PageBandProps = {
    * Poké Ball unless the page has its own (a Specialist's type).
    */
   mark?: ReactNode;
+  /*
+   * The page's pinned row follows (`ListFilters`, on a phone), so the band
+   * ends square and close above it and the two read as one band.
+   */
+  pinnedBarBelow?: boolean;
 };
 
 /*
@@ -32,10 +37,12 @@ export const PageBand = ({
   className,
   fill = false,
   mark,
+  pinnedBarBelow = false,
 }: PageBandProps) => (
   <div
     className={cn(
-      "page-band bg-band relative isolate rounded-b-2xl",
+      "page-band bg-band relative isolate",
+      !pinnedBarBelow && "rounded-b-2xl",
       fill && "flex flex-1 flex-col",
     )}
   >
@@ -48,7 +55,10 @@ export const PageBand = ({
      */}
     <span
       aria-hidden
-      className="pointer-events-none absolute inset-0 -z-1 overflow-hidden rounded-b-2xl"
+      className={cn(
+        "pointer-events-none absolute inset-0 -z-1 overflow-hidden",
+        !pinnedBarBelow && "rounded-b-2xl",
+      )}
     >
       <span className="text-calm absolute -top-24 -right-16 flex size-96 -rotate-12 opacity-6 max-sm:-top-16 max-sm:size-64">
         {mark ?? (
@@ -62,7 +72,8 @@ export const PageBand = ({
     </span>
     <div
       className={cn(
-        "mx-auto w-full max-w-(--page-width) px-(--page-gutter) pb-6 sm:pb-8",
+        "mx-auto w-full max-w-(--page-width) px-(--page-gutter)",
+        pinnedBarBelow ? "pb-1" : "pb-6 sm:pb-8",
         fill && "flex-1",
         className,
       )}

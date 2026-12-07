@@ -5,7 +5,7 @@ import {
   loadPokemonDetailSpeciesRows,
 } from "@/modules/codex/features/pokemon/detail/server/pokemon-detail-base-loaders";
 import {
-  loadPokemonDetailEvolutionMethods,
+  loadPokemonDetailEvolutionDetails,
   loadPokemonDetailRelatedRows,
 } from "@/modules/codex/features/pokemon/detail/server/pokemon-detail-related-loaders";
 import { loadPokemonDetailLearnsetMoveRows } from "@/modules/codex/features/pokemon/detail/server/pokemon-detail-learnset-loaders";
@@ -51,14 +51,14 @@ export const readPokemonDetailRows = async (
     }),
     loadPokemonDetailLearnsetMoveRows(supabase, speciesRows.learnsetRows),
   ]);
-  const evolutionMethods = await loadPokemonDetailEvolutionMethods(
+  const evolutionDetails = await loadPokemonDetailEvolutionDetails(
     supabase,
     relatedRows.evolutionEdges,
   );
 
   return {
     baseRows,
-    evolutionMethods,
+    ...evolutionDetails,
     learnsetMoveRows,
     relatedRows,
     speciesRows,

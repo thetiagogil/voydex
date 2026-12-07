@@ -1,7 +1,3 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-
 import {
   SegmentedControl,
   type SegmentedControlOption,
@@ -21,9 +17,9 @@ type CodexGenerationPillsProps<TValue extends string> = {
 /*
  * v3 `.gens`: the labelled generation pills of a Pokémon's entry, which pick
  * the generation it is read at, a scope, so the pick is strong (the
- * Pokémon list filters by generation from its toolbar's menu instead). On
- * phones the row scrolls sideways, edge to edge, and keeps the current pill
- * in view with the one before it.
+ * Pokémon list filters by generation from its toolbar's menu instead). From
+ * 768px only: a phone picks the generation from a menu, since nine pills
+ * don't fit its width and a row that scrolls sideways hides most of them.
  */
 export const CodexGenerationPills = <TValue extends string>({
   className,
@@ -32,32 +28,8 @@ export const CodexGenerationPills = <TValue extends string>({
   selectedTone,
   value,
 }: CodexGenerationPillsProps<TValue>) => {
-  const rowRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const row = rowRef.current;
-    const current = row?.querySelector<HTMLElement>(
-      '[aria-current], [aria-pressed="true"]',
-    );
-
-    if (!row || !current || row.scrollWidth <= row.clientWidth) {
-      return;
-    }
-
-    const previous = current.previousElementSibling;
-    const anchor = previous instanceof HTMLElement ? previous : current;
-
-    row.scrollLeft = Math.max(anchor.offsetLeft - row.offsetLeft, 0);
-  }, [value]);
-
   return (
-    <div
-      ref={rowRef}
-      className={cn(
-        "no-scrollbar flex items-center gap-2 max-sm:-mx-4 max-sm:-my-1.5 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1.5",
-        className,
-      )}
-    >
+    <div className={cn("flex items-center gap-2", className)}>
       <span aria-hidden className="copy-label text-ink-3 shrink-0">
         Generation
       </span>

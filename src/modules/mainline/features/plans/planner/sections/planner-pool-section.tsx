@@ -32,12 +32,9 @@ import {
   FilterSheetRow,
   FilterToolbar,
 } from "@/shared/components/filter-toolbar";
-import {
-  FoldHead,
-  FoldPanel,
-  FoldToggle,
-  useFold,
-} from "@/shared/components/fold";
+import { FoldHead, FoldToggle, useFold } from "@/shared/components/fold";
+import { ListFilters } from "@/shared/components/list-filters";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { cn } from "@/shared/utils/cn";
 import { IconTip } from "@/shared/components/icon-tip";
 
@@ -124,137 +121,158 @@ export const PlannerPoolSection = ({
       Math.min(count + VISIBLE_POKEMON_INCREMENT, listedCount),
     );
 
+  const isPhone = useIsMobile();
   /* The search and filter bar folds under the heading, opened from its row. */
   const fold = useFold({
     defaultOpen:
       Boolean(filters.query) || filters.fullyEvolved || Boolean(filters.type),
   });
 
+  const head = (
+    <SectionHead
+      title="Pick your Pokémon"
+      titleId="planner-pool"
+      className="flex-wrap gap-y-3"
+      titleClassName="whitespace-nowrap"
+      aside={
+        isFull
+          ? "Team is full. Tap one to swap it in"
+          : "Tap to add, tap again to take it off"
+      }
+    />
+  );
+
   return (
     <section aria-labelledby="planner-pool" className="flex flex-col gap-4">
-      <FoldHead
-        toggle={
-          <FoldToggle
-            controls={fold.panelId}
-            open={fold.open}
-            onOpenChange={fold.setOpen}
-          />
-        }
-      >
-        <SectionHead
-          title="Pick your Pokémon"
-          titleId="planner-pool"
-          className="flex-wrap gap-y-3"
-          titleClassName="whitespace-nowrap"
-          aside={
-            isFull
-              ? "Team is full. Tap one to swap it in"
-              : "Tap to add, tap again to take it off"
-          }
-        />
-      </FoldHead>
-      <FoldPanel id={fold.panelId} open={fold.open}>
-        <FilterToolbar
-          ariaLabel="Filter the Pokémon"
-          activeCount={
-            (filters.fullyEvolved ? 1 : 0) +
-            (filters.type ? 1 : 0) +
-            (filters.dex ? 1 : 0)
-          }
-          resultLabel="Show Pokémon"
-          search={
-            <SearchControl
-              id="planner-search"
-              ariaLabel={`Search every Pokémon in ${versionGroup.name}`}
-              placeholder={`Search every Pokémon in ${versionGroup.name}`}
-              value={filters.query}
-              onValueChange={(query) => onFiltersChange({ ...filters, query })}
+      {/* A phone has no fold: its search and Filters stand under the title. */}
+      {isPhone ? (
+        head
+      ) : (
+        <FoldHead
+          toggle={
+            <FoldToggle
+              controls={fold.panelId}
+              open={fold.open}
+              onOpenChange={fold.setOpen}
             />
           }
-          filters={(placement) => {
-            const fullyEvolved = (
-              <ChoiceChip
-                size="lg"
-                pressed={filters.fullyEvolved}
-                onClick={() =>
-                  onFiltersChange({
-                    ...filters,
-                    fullyEvolved: !filters.fullyEvolved,
-                  })
+        >
+          {head}
+        </FoldHead>
+      )}
+      <ListFilters
+        fold={fold}
+        label={`Search and filter the Pokémon in ${versionGroup.name}`}
+        phone={isPhone}
+        place="section"
+        toolbar={
+          <FilterToolbar
+            ariaLabel="Filter the Pokémon"
+            bare={isPhone}
+            activeCount={
+              (filters.fullyEvolved ? 1 : 0) +
+              (filters.type ? 1 : 0) +
+              (filters.dex ? 1 : 0)
+            }
+            resultLabel="Show Pokémon"
+            search={
+              <SearchControl
+                id="planner-search"
+                ariaLabel={`Search every Pokémon in ${versionGroup.name}`}
+                placeholder={`Search every Pokémon in ${versionGroup.name}`}
+                value={filters.query}
+                onValueChange={(query) =>
+                  onFiltersChange({ ...filters, query })
                 }
-              >
-                Fully evolved only
-              </ChoiceChip>
-            );
-
-            /* The Pokédexes are filters here, so they sit with the rest. */
-            const dex =
-              sections.length > 1 ? (
-                <SelectControl
-                  id={
-                    placement === "line" ? "planner-dex" : "planner-sheet-dex"
-                  }
-                  ariaLabel="Pokédex"
-                  resetValue=""
-                  variant="ghost"
-                  placeholder="Every Pokédex"
-                  value={filters.dex}
-                  onValueChange={(value) =>
-                    onFiltersChange({ ...filters, dex: value })
-                  }
-                  options={[
-                    {
-                      description: `${shownSections.reduce(
-                        (total, section) => total + section.pokemon.length,
-                        0,
-                      )} Pokémon`,
-                      label: "Every Pokédex",
-                      value: "",
-                    },
-                    ...shownSections.map((section) => ({
-                      description: `${section.pokemon.length} Pokémon`,
-                      label: section.name,
-                      value: section.key,
-                    })),
-                  ]}
-                />
-              ) : null;
-
-            return placement === "line" ? (
-              <>
-                {dex}
-                {fullyEvolved}
-              </>
-            ) : (
-              <>
-                {dex ? (
-                  <FilterSheetRow htmlFor="planner-sheet-dex" label="Pokédex">
-                    {dex}
-                  </FilterSheetRow>
-                ) : null}
-                <FilterSheetRow label="Evolution">
-                  {fullyEvolved}
-                </FilterSheetRow>
-              </>
-            );
-          }}
-          row={(placement) => {
-            const type = (
-              <PokemonTypeFilter
-                types={types}
-                value={filters.type}
-                onValueChange={(type) => onFiltersChange({ ...filters, type })}
               />
-            );
+            }
+            filters={(placement) => {
+              const fullyEvolved = (
+                <ChoiceChip
+                  size="lg"
+                  pressed={filters.fullyEvolved}
+                  onClick={() =>
+                    onFiltersChange({
+                      ...filters,
+                      fullyEvolved: !filters.fullyEvolved,
+                    })
+                  }
+                >
+                  Fully evolved only
+                </ChoiceChip>
+              );
 
-            return placement === "line" ? (
-              type
-            ) : (
-              <FilterSheetRow label="Type">{type}</FilterSheetRow>
-            );
-          }}
-        />
-      </FoldPanel>
+              /* The Pokédexes are filters here, so they sit with the rest. */
+              const dex =
+                sections.length > 1 ? (
+                  <SelectControl
+                    id={
+                      placement === "line" ? "planner-dex" : "planner-sheet-dex"
+                    }
+                    ariaLabel="Pokédex"
+                    resetValue=""
+                    variant="ghost"
+                    placeholder="Every Pokédex"
+                    value={filters.dex}
+                    onValueChange={(value) =>
+                      onFiltersChange({ ...filters, dex: value })
+                    }
+                    options={[
+                      {
+                        description: `${shownSections.reduce(
+                          (total, section) => total + section.pokemon.length,
+                          0,
+                        )} Pokémon`,
+                        label: "Every Pokédex",
+                        value: "",
+                      },
+                      ...shownSections.map((section) => ({
+                        description: `${section.pokemon.length} Pokémon`,
+                        label: section.name,
+                        value: section.key,
+                      })),
+                    ]}
+                  />
+                ) : null;
+
+              return placement === "line" ? (
+                <>
+                  {dex}
+                  {fullyEvolved}
+                </>
+              ) : (
+                <>
+                  {dex ? (
+                    <FilterSheetRow htmlFor="planner-sheet-dex" label="Pokédex">
+                      {dex}
+                    </FilterSheetRow>
+                  ) : null}
+                  <FilterSheetRow label="Evolution">
+                    {fullyEvolved}
+                  </FilterSheetRow>
+                </>
+              );
+            }}
+            row={(placement) => {
+              const type = (
+                <PokemonTypeFilter
+                  types={types}
+                  value={filters.type}
+                  onValueChange={(type) =>
+                    onFiltersChange({ ...filters, type })
+                  }
+                />
+              );
+
+              return placement === "line" ? (
+                type
+              ) : (
+                <FilterSheetRow label="Type">{type}</FilterSheetRow>
+              );
+            }}
+          />
+        }
+      />
 
       {hasAny ? (
         drawnSections.map((section, index) => (

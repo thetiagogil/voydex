@@ -156,6 +156,7 @@ export const buildGameFirstPartners = (
       key: String(starter.formId),
       name: starter.isDefaultForm ? starter.name : starter.formName,
       nationalNumber: starter.nationalNumber,
+      speciesName: starter.name,
       types: toCardTypes(starter.typePair),
     })),
   };
@@ -196,6 +197,7 @@ const buildVersionExclusives = (
       key: String(form.id),
       name: form.is_default ? speciesRow.name : form.name,
       nationalNumber: speciesRow.national_number,
+      speciesName: speciesRow.name,
       types: toCardTypes(
         resolveTypePair(
           selectAttributesInGeneration({

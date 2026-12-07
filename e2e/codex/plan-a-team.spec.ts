@@ -16,7 +16,35 @@ const openPlanner = async (page: Page) => {
 
 /* Signed in, the Codex plans a team without leaving the game page. */
 test.describe("Codex: Plan a team", () => {
-  test("opens the Planner on this game and closes back to the page @phone", async ({
+  test("on a phone opens the Planner tab on this game @phone", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "The computer opens the Planner over the page.");
+
+    await page.goto(gamePage, { waitUntil: "networkidle" });
+    /* A link, not a dialog: a phone has no room for a Planner over a page. */
+    await expect(page.getByRole("button", { name: "Plan a team" })).toHaveCount(
+      0,
+    );
+    await page.getByRole("link", { name: "Plan a team" }).click();
+
+    await page.waitForURL("**/app/planner?vg=rb");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.getByRole("combobox", { name: /^Game:/ })).toContainText(
+      "Red / Blue",
+    );
+    await expect(
+      page.getByRole("region", { name: "Pick your Pokémon" }),
+    ).toBeVisible();
+    await expectAccessible(page);
+
+    /* Back returns to the game page. */
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${gamePage}$`));
+  });
+
+  test("opens the Planner on this game and closes back to the page", async ({
     page,
   }) => {
     const planner = await openPlanner(page);

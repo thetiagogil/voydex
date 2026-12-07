@@ -48,6 +48,7 @@ export const SettingsPage = ({
     <PageBand className="max-w-[calc(47.25rem+2*var(--page-gutter))]">
       <PageHeader
         title="Settings"
+        quietOnPhones
         description="How Voydex looks and behaves for you"
       />
       <div className="mt-5">

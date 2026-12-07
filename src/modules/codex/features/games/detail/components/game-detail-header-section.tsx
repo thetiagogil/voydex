@@ -91,7 +91,8 @@ export const GameDetailHeaderSection = ({
             {actions}
           </div>
         ) : null}
-        <p className="copy-body text-ink-2 max-w-[60ch]">
+        {/* A phone keeps the head to what you act on: the words wait for a wider screen. */}
+        <p className="copy-body text-ink-2 max-w-[60ch] max-md:hidden">
           {versionGroup.description}
         </p>
         {data.pokedexes.length ? (

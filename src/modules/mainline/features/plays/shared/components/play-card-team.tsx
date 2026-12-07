@@ -2,7 +2,6 @@ import type { PlayBrowseTeam } from "@/modules/mainline/features/plays/shared/ty
 import {
   getPlayTeamMemberDetail,
   getPlayTeamMemberImageUrl,
-  getPlayTeamMemberName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { getPlayTeamSlots } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
 import {
@@ -54,7 +53,11 @@ export const PlayCardTeam = ({
             <PokemonAvatar
               detail={getPlayTeamMemberDetail(member)}
               imageUrl={getPlayTeamMemberImageUrl(member)}
-              name={getPlayTeamMemberName(member)}
+              /*
+               * Its tip looks the Pokémon over, so it names the species,
+               * never the Play's nickname for it.
+               */
+              name={member.species_name}
               typeSlug={
                 member.form_id
                   ? (team.typeSlugByFormId[member.form_id] ?? null)

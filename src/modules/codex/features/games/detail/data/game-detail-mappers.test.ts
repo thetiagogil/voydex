@@ -150,6 +150,7 @@ describe("buildGameFirstPartners", () => {
           key: "2501",
           name: "Pikachu (Partner)",
           nationalNumber: 25,
+          speciesName: "Pikachu",
           types: [{ name: "Electric", slug: "electric" }],
         },
       ],
@@ -173,6 +174,7 @@ describe("buildGameDetailData version exclusives", () => {
     ).toEqual(["Galarian Farfetch'd", "Deino"]);
     expect(data?.versionExclusives[1].pokemon[0]).toMatchObject({
       href: "/app/codex/pokemon/farfetch'd?game=swsh&form=galarian-farfetch-d",
+      speciesName: "Farfetch'd",
       types: [{ name: "Fighting", slug: "fighting" }],
     });
     expect(data?.versionExclusives[1].pokemon[1].href).toBe(

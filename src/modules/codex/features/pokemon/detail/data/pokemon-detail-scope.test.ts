@@ -7,7 +7,10 @@ import {
   getDefaultVersionGroup,
   getFirstFoundBaseVersionGroup,
 } from "@/modules/codex/features/pokemon/detail/data/pokemon-detail-scope-defaults";
-import { getPokemonDetailGenerationOptions } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-generation-navigation";
+import {
+  getPokemonDetailGenerationGameNames,
+  getPokemonDetailGenerationOptions,
+} from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-generation-navigation";
 import { gameMechanics } from "@/modules/reference/features/games/domain/game-mechanics";
 import type {
   Game,
@@ -466,5 +469,14 @@ describe("getPokemonDetailGenerationOptions", () => {
       ["VIII", false],
       ["IX", true],
     ]);
+  });
+});
+
+describe("getPokemonDetailGenerationGameNames", () => {
+  it("names only the generation's games the Pokémon is found in", () => {
+    /* Found in Sword and Shield (and its expansion), not in Brilliant Diamond. */
+    expect(getPokemonDetailGenerationGameNames(data)).toEqual({
+      [generationEight.generation.slug]: "Sword and Shield",
+    });
   });
 });

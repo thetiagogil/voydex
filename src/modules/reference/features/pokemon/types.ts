@@ -177,11 +177,22 @@ export type PokemonEvolutionSpeciesSummary = {
   typePair: PokemonTypePair;
 };
 
+/* A thing an evolution names (an item, a type), by its name and slug. */
+export type PokemonEvolutionNamedThing = { name: string; slug: string };
+
 export type PokemonEvolutionEdgeSummary = {
   edge: PokemonEvolutionEdge;
   fromForm: PokemonForm | null;
   fromSpecies: PokemonSpecies | null;
+  /* The item it holds: traded holding a Metal Coat, levelled holding an Oval Stone. */
+  heldItem: PokemonEvolutionNamedThing | null;
   introducedGeneration: Generation | null;
+  /* The item used on it: a Thunder Stone. */
+  item: PokemonEvolutionNamedThing | null;
+  /* The move it must know, with that move's type. */
+  knownMove: { name: string; type: PokemonEvolutionNamedThing | null } | null;
+  /* The type of move it must know (a Fairy-type move for Sylveon). */
+  knownType: PokemonEvolutionNamedThing | null;
   method: EvolutionMethod | null;
   toForm: PokemonForm | null;
   toSpecies: PokemonSpecies | null;

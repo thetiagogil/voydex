@@ -1,6 +1,5 @@
 "use client";
 
-import { PageBand } from "@/shared/components/page-band";
 import { useCallback, useDeferredValue, useMemo, useState } from "react";
 
 import { appRoutes } from "@/config/routes";
@@ -34,13 +33,7 @@ import type {
 } from "@/modules/reference/types";
 import { ResetListButton } from "@/shared/components/reset-list-button";
 import { EmptyState } from "@/shared/components/empty-state";
-import { FilterResultsLine } from "@/shared/components/filter-results-line";
-import {
-  FoldHead,
-  FoldPanel,
-  FoldToggle,
-  useFold,
-} from "@/shared/components/fold";
+import { ListBand } from "@/shared/components/list-filters";
 import { LoadMoreTrigger } from "@/shared/components/load-more-trigger";
 import { takePokemonFromGroups } from "@/modules/reference/features/pokemon/utils/take-pokemon-from-groups";
 import { PageHeader } from "@/shared/components/page-header";
@@ -132,7 +125,6 @@ export const PokedexBrowser = ({ data }: PokedexBrowserProps) => {
   );
 
   const hasActiveFilters = hasActivePokedexFilters(filters);
-  const fold = useFold({ defaultOpen: hasActiveFilters });
   const canLoadMore = visibleCount < filteredPokemon.length;
 
   const loadMorePokemon = useCallback(() => {
@@ -176,26 +168,30 @@ export const PokedexBrowser = ({ data }: PokedexBrowserProps) => {
 
   return (
     <>
-      <PageBand>
-        <FoldHead
-          toggle={
-            <FoldToggle
-              controls={fold.panelId}
-              open={fold.open}
-              onOpenChange={fold.setOpen}
-            />
-          }
-        >
+      <ListBand
+        hasActiveFilters={hasActiveFilters}
+        head={
           <PageHeader
             title="Pokémon"
             description={`Every species in the National Pokédex, ${countFormat.format(data.pokemon.length)} in all.`}
           />
-        </FoldHead>
-
-        <FoldPanel id={fold.panelId} open={fold.open}>
+        }
+        label="Search and filter Pokémon"
+        phoneTitle="Pokémon"
+        /* Counts every match, not just the ones loaded so far. */
+        results={{
+          hasActiveFilters,
+          isReordered,
+          noun: "Pokémon",
+          onReset: resetList,
+          shownCount: filteredPokemon.length,
+          totalCount: data.pokemon.length,
+        }}
+        toolbar={(phone) => (
           <FilterToolbar
             ariaLabel="Filter Pokémon"
-            className="mt-5.5"
+            bare={phone}
+            className={phone ? undefined : "mt-5.5"}
             activeCount={(filters.generation ? 1 : 0) + (filters.type ? 1 : 0)}
             resultLabel={`Show ${countFormat.format(filteredPokemon.length)} Pokémon`}
             render={
@@ -318,21 +314,11 @@ export const PokedexBrowser = ({ data }: PokedexBrowserProps) => {
               );
             }}
           />
-          {/* Counts every match, not just the ones loaded so far. */}
-          <FilterResultsLine
-            className="mt-3"
-            hasActiveFilters={hasActiveFilters}
-            isReordered={isReordered}
-            noun="Pokémon"
-            onReset={resetList}
-            shownCount={filteredPokemon.length}
-            totalCount={data.pokemon.length}
-          />
-        </FoldPanel>
-      </PageBand>
+        )}
+      />
 
       {filteredPokemon.length ? (
-        <div className="mt-7.5 flex min-w-0 flex-col gap-8">
+        <div className="mt-7.5 flex min-w-0 flex-col gap-8 max-md:mt-3">
           {visiblePokemonGroups.map((group, index) => {
             const matchCount =
               filteredPokemonGroups[index]?.pokemon.length ?? 0;
@@ -386,7 +372,7 @@ export const PokedexBrowser = ({ data }: PokedexBrowserProps) => {
       ) : (
         <EmptyState
           variant="bare"
-          className="mt-7.5"
+          className="mt-7.5 max-md:mt-3"
           title="Nothing matches."
           action={
             hasActiveFilters ? <ResetListButton onClick={resetList} /> : null

@@ -31,4 +31,38 @@ describe("PageHeader", () => {
     /* The line starts where the title did. */
     expect(markup).toMatch(/max-md:mt-0">Active team<\/p>/);
   });
+
+  it("keeps only the title and the action on a phone where the page asks for quiet", () => {
+    const markup = renderToStaticMarkup(
+      <PageHeader
+        quietOnPhones
+        title="Library"
+        description="Your rules, presets and tags"
+        action={<button type="button">New rule</button>}
+      />,
+    );
+
+    expect(markup).toMatch(/max-md:hidden[^"]*">Your rules, presets and tags/);
+    expect(markup).toMatch(/<h1 class="title-page">Library<\/h1>/);
+    expect(markup).toContain("New rule");
+    /* The line is there from 768px: only a phone leaves it out. */
+    expect(
+      renderToStaticMarkup(
+        <PageHeader title="Library" description="Your rules" />,
+      ),
+    ).not.toContain("max-md:hidden");
+  });
+
+  it("leaves no gap over the action when a tab names a quiet page", () => {
+    expect(
+      renderToStaticMarkup(
+        <PageHeader
+          namedByTab
+          quietOnPhones
+          title="Your Pokémon"
+          description="99 Pokémon"
+        />,
+      ),
+    ).toContain("max-md:gap-y-0");
+  });
 });

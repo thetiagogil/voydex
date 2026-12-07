@@ -39,6 +39,7 @@ export const MainlinePlaySettings = ({
     <PageHeader
       headingLevel="h2"
       title="Play settings"
+      quietOnPhones
       description="What this Play is and what it keeps track of"
       className="pt-0 sm:pt-0"
     />

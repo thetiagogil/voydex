@@ -27,7 +27,9 @@ const FOLD_MS = 200;
  * What folds: it grows open, then its contents fade in; it folds back the
  * other way. Opening moves focus to its search. Once fully open it stops
  * clipping, so a bar's shadow and focus rings show whole. Closed, its
- * contents are inert, so the keyboard skips them.
+ * contents are inert, so the keyboard skips them. The contents are placed
+ * from the fold itself (`relative`), so words kept for screen readers fold
+ * away with it instead of holding the page open under a closed fold.
  */
 export const FoldPanel = ({
   children,
@@ -73,7 +75,7 @@ export const FoldPanel = ({
         <div
           ref={contentRef}
           className={cn(
-            "transition-opacity duration-200 ease-out motion-reduce:transition-none",
+            "relative transition-opacity duration-200 ease-out motion-reduce:transition-none",
             open ? "opacity-100 delay-100" : "opacity-0",
           )}
         >
