@@ -10,7 +10,6 @@ import {
   appIcons,
   type AppIconComponent,
 } from "@/shared/components/app-icon";
-import { FallbackImage } from "@/shared/components/fallback-image";
 import { cn } from "@/shared/utils/cn";
 
 import {
@@ -34,34 +33,6 @@ export const getTeamPlanPlannedImageUrl = (
     name: comparison.plannedName,
     slug: comparison.plannedFormSlug,
   });
-
-/*
- * The art alone; a dark silhouette when the Pokémon isn't yours. Without art
- * it shows the first letter of `name`, readable even as a silhouette.
- */
-export const TeamPlanArt = ({
-  className,
-  imageUrl,
-  name,
-  silhouette = false,
-}: {
-  className?: string;
-  imageUrl: string | null;
-  name: string;
-  silhouette?: boolean;
-}) => (
-  <FallbackImage
-    src={imageUrl}
-    name={name}
-    loading="lazy"
-    className={cn(
-      "block shrink-0 object-contain",
-      silhouette && "opacity-10 brightness-0",
-      className,
-    )}
-    fallbackClassName="opacity-100 brightness-100"
-  />
-);
 
 const placementIcons: Record<TeamPlanMemberPlacement, AppIconComponent> = {
   past: teamPlanPastIcon,

@@ -1,13 +1,12 @@
 "use client";
 
-import type { ReactNode } from "react";
-
 import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import { getTeamPlanStatusDescription } from "../../team-plan-display";
 import {
   getPlayTeamMemberImageUrl,
   getPlayTeamMemberName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+import { PokemonSheetArt } from "@/modules/mainline/shared/components/pokemon-sheet-head";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Button } from "@/shared/components/ui/button";
@@ -20,13 +19,10 @@ import { TeamPlanStatusPill } from "../../components/team-plan-pill";
 import {
   getTeamPlanPlannedImageUrl,
   getTeamPlanTypeStyle,
-  TeamPlanArt,
 } from "../../components/team-plan-pokemon";
 import {
   getTeamPlanCompareRows,
-  getTeamPlanMemberPlacement,
   getTeamPlanTradeNote,
-  isTeamPlanTargetOwned,
   type TeamPlanCompareState,
 } from "../../team-plan-model";
 
@@ -73,91 +69,85 @@ const RecordedValue = ({
   return <span className="sr-only">Not caught yet</span>;
 };
 
-const artBoxClassName =
-  "grid size-20 place-items-center rounded-lg sm:size-27.5";
-const artClassName = "size-17 sm:size-23";
-
-/* One side of the head: a label, the Pokémon and its name. */
+/*
+ * One side of the head: a label, then the Pokémon's art and its name. Both
+ * sides draw the art the same plain way: nothing opens here, so neither
+ * wears the edge of what you can open.
+ */
 const CompareSide = ({
-  art,
+  imageUrl,
   label,
   name,
-  nameClassName,
-  placement,
+  missing = false,
 }: {
-  art: ReactNode;
+  imageUrl: string | null;
   label: string;
+  /* Not caught yet: the planned art as a silhouette, and the words. */
+  missing?: boolean;
   name: string;
-  nameClassName?: string;
-  placement?: string;
 }) => (
   <div className="flex min-w-0 flex-col items-center gap-1.5 text-center">
     <span className="copy-label text-ink-tint">{label}</span>
-    {art}
+    <PokemonSheetArt
+      imageUrl={imageUrl}
+      name={name}
+      plain
+      silhouette={missing}
+    />
     <b
       className={cn(
         "font-display text-20 descender-room w-full truncate leading-tight font-semibold",
-        nameClassName,
+        missing && "text-ink-tint",
       )}
     >
-      {name}
+      {missing ? "Not caught yet" : name}
     </b>
-    {placement ? (
-      <span className="copy-meta text-ink-tint">{placement}</span>
-    ) : null}
   </div>
 );
 
-const RecordedSide = ({
+/*
+ * The dialog's head: the planned target beside what this Play recorded for
+ * it, on the target's type tint.
+ */
+export const TeamPlanCompareHead = ({
   comparison,
 }: {
   comparison: MainlinePlayTeamPlanMemberComparison;
 }) => {
   const member = comparison.playMember;
 
-  if (!member) {
-    return (
-      <CompareSide
-        label="In this Play"
-        name="Not caught yet"
-        nameClassName="text-ink-tint"
-        art={
-          <span className={cn(artBoxClassName, "empty-slot")}>
-            <TeamPlanArt
-              imageUrl={getTeamPlanPlannedImageUrl(comparison)}
-              name={comparison.plannedName}
-              silhouette
-              className={artClassName}
-            />
-          </span>
-        }
-      />
-    );
-  }
-
-  const owned = isTeamPlanTargetOwned(comparison);
-
   return (
-    <CompareSide
-      label="In this Play"
-      name={getPlayTeamMemberName(member)}
-      placement={getTeamPlanMemberPlacement(member).label}
-      art={
-        <span
-          style={getTeamPlanTypeStyle(member.primaryType)}
-          className={cn(
-            artBoxClassName,
-            owned ? "sticker" : "bg-surface border-line border",
-          )}
-        >
-          <TeamPlanArt
-            imageUrl={getPlayTeamMemberImageUrl(member)}
-            name={getPlayTeamMemberName(member)}
-            className={artClassName}
-          />
-        </span>
-      }
-    />
+    <div
+      /* The dialog is about these two: its head says all a tip would. */
+      data-no-pokemon-tip="subject"
+      style={getTeamPlanTypeStyle(comparison.plannedPrimaryType)}
+      className="type-tint grid shrink-0 grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] items-start gap-3 p-4.5 sm:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)] sm:px-7 sm:py-6"
+    >
+      <CompareSide
+        label="Planned"
+        imageUrl={getTeamPlanPlannedImageUrl(comparison)}
+        name={comparison.plannedName}
+      />
+      <AppIcon
+        icon={appIcons.actions.continue}
+        size="md"
+        className="text-ink-tint mt-13 justify-self-center sm:mt-17"
+      />
+      {member ? (
+        <CompareSide
+          label="In this Play"
+          imageUrl={getPlayTeamMemberImageUrl(member)}
+          name={getPlayTeamMemberName(member)}
+        />
+      ) : (
+        <CompareSide
+          label="In this Play"
+          imageUrl={getTeamPlanPlannedImageUrl(comparison)}
+          name={comparison.plannedName}
+          missing
+        />
+      )}
+    </div>
   );
 };
 
@@ -176,7 +166,7 @@ type TeamPlanCompareDialogProps = {
 /*
  * v3 compare dialog: the planned target beside what this Play recorded, then
  * what the Plan asks for against what was recorded, row by row. Both sides
- * are stickers, as in v3, and line up at the top.
+ * line up at the top, each its art in the same plain square, then its name.
  */
 export const TeamPlanCompareDialog = ({
   comparison,
@@ -197,37 +187,7 @@ export const TeamPlanCompareDialog = ({
       titleHidden
       description={getTeamPlanStatusDescription(comparison.status)}
       headBleed
-      head={() => (
-        <div
-          /* The dialog is about these two: its head says all a tip would. */
-          data-no-pokemon-tip="subject"
-          style={getTeamPlanTypeStyle(comparison.plannedPrimaryType)}
-          className="type-tint grid shrink-0 grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] items-start gap-3 p-4.5 sm:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)] sm:px-7 sm:py-6"
-        >
-          <CompareSide
-            label={`Planned · Target ${comparison.slot}`}
-            name={comparison.plannedName}
-            art={
-              <span
-                style={getTeamPlanTypeStyle(comparison.plannedPrimaryType)}
-                className={cn(artBoxClassName, "type-tint")}
-              >
-                <TeamPlanArt
-                  imageUrl={getTeamPlanPlannedImageUrl(comparison)}
-                  name={comparison.plannedName}
-                  className={artClassName}
-                />
-              </span>
-            }
-          />
-          <AppIcon
-            icon={appIcons.actions.continue}
-            size="md"
-            className="text-ink-tint mt-13 justify-self-center sm:mt-17"
-          />
-          <RecordedSide comparison={comparison} />
-        </div>
-      )}
+      head={() => <TeamPlanCompareHead comparison={comparison} />}
       footer={
         <>
           <span className="copy-meta text-ink-2 mr-auto">

@@ -540,6 +540,36 @@ test.describe("Team Planner", () => {
     const compare = page.getByRole("dialog", {
       name: /Target 1, Charizard, compared with this Play/,
     });
+    /*
+     * The head reads label, art, name on each side: no target number and
+     * no place line ("Team, slot 1").
+     */
+    const compareHead = compare
+      .locator('[data-no-pokemon-tip="subject"]')
+      .first();
+    await expect(compareHead).toHaveText(
+      /^Planned\s*Charizard\s*In this Play\s*Charmander$/,
+    );
+    /* Both Pokémon stand in the same plain square: nothing opens here. */
+    const squares = await compareHead
+      .locator('span[aria-hidden="true"].rounded-lg')
+      .evaluateAll((spans) =>
+        spans.map((span) => {
+          const style = getComputedStyle(span);
+          const box = span.getBoundingClientRect();
+
+          return [
+            style.backgroundColor,
+            style.borderTopWidth,
+            style.boxShadow,
+            box.width,
+            box.height,
+          ].join(" ");
+        }),
+      );
+    expect(squares).toHaveLength(2);
+    expect(squares[0]).toBe(squares[1]);
+    expect(squares[0]).toMatch(/ 0px none /);
     await expect(
       compare.getByRole("cell", { name: "Charmander" }),
     ).toBeVisible();
