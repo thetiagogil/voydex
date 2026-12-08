@@ -80,6 +80,8 @@ export const buildTeamPlanMemberComparison = ({
 
   return {
     build,
+    /* The road to it is the mapper's to draw, from the game's evolutions. */
+    guide: { catchSpots: [], evolve: [], placesKnown: false },
     memberNotes: planned.team_plan_member_notes,
     moves: moves.rows,
     planMemberId: planned.team_plan_member_id ?? "",

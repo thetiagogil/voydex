@@ -76,9 +76,7 @@ describe("TeamPlanCompareHead", () => {
     const html = renderHead([buildPlanRow(2)], []);
     const squares = artSquaresOf(html);
 
-    expect(wordsOf(html)).toBe(
-      "In this Play Not caught yet Planned Planned 2 Catch Planned 2 or one of its family to start this target.",
-    );
+    expect(wordsOf(html)).toBe("In this Play Not caught yet Planned Planned 2");
     expect(squares).toHaveLength(2);
     expect(squares[0]).toBe(squares[1]);
     /* Only the side in this Play is darkened. */

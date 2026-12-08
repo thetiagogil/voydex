@@ -1,4 +1,9 @@
 import { buildTeamPlanMemberComparison } from "./team-plan-comparison-builder";
+import {
+  emptyTeamPlanGuideSource,
+  getTeamPlanGuide,
+  type TeamPlanGuideSource,
+} from "./team-plan-guide";
 import { matchTeamPlanMembers } from "./team-plan-member-matching";
 import type {
   MainlinePlayTeamPlanRow,
@@ -18,6 +23,9 @@ import type {
 
 type PlannedReferences = {
   attributes: PokemonAttributes[];
+  /* The forms on the targets' roads and where this game has them. */
+  /* Null or left out when it couldn't be read: no road then. */
+  guide?: TeamPlanGuideSource | null;
   mechanics: GameMechanicsProfile;
   types: Type[];
 };
@@ -56,10 +64,13 @@ export const buildMainlinePlayTeamPlanSummary = (
     roster,
     evolutionEdges,
   );
+  const guideSource: TeamPlanGuideSource = plannedReferences.guide ?? {
+    ...emptyTeamPlanGuideSource,
+    edges: evolutionEdges,
+  };
   const comparisons = plannedMembers.map((planned) => {
     const match = matchByPlanMemberId.get(planned.team_plan_member_id ?? "");
-
-    return buildTeamPlanMemberComparison({
+    const comparison = buildTeamPlanMemberComparison({
       mechanics: plannedReferences.mechanics,
       member: match?.member ?? null,
       planned,
@@ -69,6 +80,8 @@ export const buildMainlinePlayTeamPlanSummary = (
       ),
       relation: match?.relation ?? null,
     });
+
+    return { ...comparison, guide: getTeamPlanGuide(comparison, guideSource) };
   });
   const offPlanMembers = roster.filter(
     (member) =>

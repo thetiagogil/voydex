@@ -589,18 +589,25 @@ test.describe("Team Planner", () => {
     expect(squares[0]).toBe(squares[1]);
     expect(squares[0]).toMatch(/^rgba\(0, 0, 0, 0\) 0px none /);
     /*
-     * The head says the species, and this Plan sets nothing more (Red has
-     * no abilities or natures): no table.
+     * Then the road to Charizard as steps: caught (ticked), then each
+     * evolution with its level. This Plan sets nothing more (Red has no
+     * abilities or natures), so nothing follows.
      */
     await expect(compare.getByRole("table")).toHaveCount(0);
     await expect(compare.getByText("In progress")).toHaveCount(0);
+    const steps = compare.getByRole("list", { name: "Steps to the Plan" });
+    await expect(steps.getByRole("listitem")).toHaveText([
+      /^Catch Charmander, done$/,
+      /^2Evolve into Charmeleon, to do\s*Level 16\b/,
+      /^3Evolve into Charizard, to do\s*Level 36$/,
+    ]);
     await expectAccessible(page);
     await page.keyboard.press("Escape");
     await expect(compare).toBeHidden();
 
     /*
-     * A target not caught yet, with nothing more set by the Plan: no
-     * table, and "Not caught yet" shows once.
+     * A target not caught yet, with nothing more set by the Plan: "Not
+     * caught yet" shows once, and its one step says where Red has it.
      */
     await planned.getByRole("button", { name: /^Pikachu\b/ }).click();
     const missing = page.getByRole("dialog", {
@@ -608,11 +615,14 @@ test.describe("Team Planner", () => {
     });
     await expect(missing.getByRole("table")).toHaveCount(0);
     await expect(missing.getByText("Not caught yet")).toHaveCount(1);
-    await expect(
-      missing.getByText(
-        "Catch Pikachu or one of its family to start this target.",
-      ),
-    ).toBeVisible();
+    const catchIt = missing
+      .getByRole("list", { name: "Steps to the Plan" })
+      /* The steps, not the places listed inside one. */
+      .locator(":scope > li");
+    await expect(catchIt).toHaveCount(1);
+    await expect(catchIt).toContainText(/^1Catch Pikachu, to do/);
+    await expect(catchIt).toContainText(/Viridian Forest, Tall grass, Lv\. 3/);
+    await expectAccessible(page);
     await page.keyboard.press("Escape");
     await expect(missing).toBeHidden();
 
