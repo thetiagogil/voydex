@@ -542,13 +542,14 @@ test.describe("Team Planner", () => {
     });
     /*
      * The head reads label, art, name on each side: no target number and
-     * no place line ("Team, slot 1").
+     * no place line ("Team, slot 1"), then how the target stands in one
+     * sentence instead of the card's status pill.
      */
     const compareHead = compare
       .locator('[data-no-pokemon-tip="subject"]')
       .first();
     await expect(compareHead).toHaveText(
-      /^Planned\s*Charizard\s*In this Play\s*Charmander$/,
+      /^Planned\s*Charizard\s*In this Play\s*Charmander\s*Charmander still has to evolve into Charizard\.$/,
     );
     /*
      * Both Pokémon are drawn the same way, bare on the white head: nothing
@@ -577,14 +578,31 @@ test.describe("Team Planner", () => {
     await expect(
       compare.getByRole("cell", { name: "Charmander" }),
     ).toBeVisible();
-    await expect(
-      compare.getByText(
-        "The matched Pokémon is earlier in the planned evolution path.",
-      ),
-    ).toBeVisible();
+    await expect(compare.getByText("In progress")).toHaveCount(0);
     await expectAccessible(page);
     await page.keyboard.press("Escape");
     await expect(compare).toBeHidden();
+
+    /*
+     * A target not caught yet has nothing recorded: the table says only
+     * what the Plan asks for, and "Not caught yet" shows once.
+     */
+    await planned.getByRole("button", { name: /^Pikachu\b/ }).click();
+    const missing = page.getByRole("dialog", {
+      name: /Target 3, Pikachu, compared with this Play/,
+    });
+    await expect(missing.getByRole("columnheader")).toHaveText([
+      "Field",
+      "Plan asks for",
+    ]);
+    await expect(missing.getByText("Not caught yet")).toHaveCount(1);
+    await expect(
+      missing.getByText(
+        "Catch Pikachu or one of its family to start this target.",
+      ),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(missing).toBeHidden();
 
     /* Outside the Plan draws what it has: no box for an empty reserve. */
     const outside = page.getByRole("region", { name: "Outside the Plan" });
