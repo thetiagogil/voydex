@@ -224,6 +224,19 @@ export const getTeamPlanCompareRows = (
 };
 
 /*
+ * The rows the compare dialog lists: only what the Plan sets. The species is
+ * left out (the dialog's head and its sentence say it), and so is a field
+ * the Plan leaves open. Nothing left means no table.
+ */
+export const getTeamPlanDetailRows = (
+  comparison: MainlinePlayTeamPlanMemberComparison,
+  mechanics: GameMechanicsProfile,
+) =>
+  getTeamPlanCompareRows(comparison, mechanics).filter(
+    (row) => row.kind !== "species" && row.state !== "free",
+  );
+
+/*
  * Differences in plain words, counted from the dialog's rows so the card and
  * the dialog agree, as v3's `drift()` does: a different species or form, each
  * recorded build field that differs, and any missing or swapped move as one.

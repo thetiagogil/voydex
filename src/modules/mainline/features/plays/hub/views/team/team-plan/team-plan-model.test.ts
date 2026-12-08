@@ -12,6 +12,7 @@ import {
   countTeamPlanDifferences,
   getTeamPlanCompareLabel,
   getTeamPlanCompareRows,
+  getTeamPlanDetailRows,
   getTeamPlanMatchText,
   getTeamPlanMemberPlacement,
   getTeamPlanStatusTone,
@@ -226,5 +227,68 @@ describe("team plan model", () => {
 
   it("says what to do about a target only the other game has", () => {
     expect(getTeamPlanTradeNote("Shield")).toBe("Shield only: trade for it");
+  });
+
+  describe("the compare dialog's rows", () => {
+    it("lists nothing when the Plan sets nothing past the species", () => {
+      const { comparison, mechanics } = summarize(
+        [buildPlanRow(1)],
+        [buildMember("member-1")],
+      );
+
+      /* The species and every open field ("Any") stay out: no table. */
+      expect(
+        getTeamPlanCompareRows(comparison, mechanics).length,
+      ).toBeGreaterThan(1);
+      expect(getTeamPlanDetailRows(comparison, mechanics)).toEqual([]);
+    });
+
+    it("lists only the fields the Plan sets, against what was recorded", () => {
+      const { comparison, mechanics } = summarize(
+        [buildPlanRow(1, { planned_ability_name: "Blaze" })],
+        [buildMember("member-1", { ability_name: "Solar Power" })],
+      );
+
+      expect(getTeamPlanDetailRows(comparison, mechanics)).toEqual([
+        {
+          kind: "build",
+          label: "Ability",
+          planned: "Blaze",
+          recorded: "Solar Power",
+          state: "differs",
+        },
+      ]);
+    });
+
+    it("keeps what the Plan asks for while the target isn't caught", () => {
+      const { comparison, mechanics } = summarize(
+        [buildPlanRow(1, { planned_moves: [plannedMove(10, 1, "Ember")] })],
+        [],
+      );
+
+      expect(getTeamPlanDetailRows(comparison, mechanics)).toEqual([
+        {
+          kind: "move",
+          label: "Move 1",
+          planned: "Ember",
+          recorded: null,
+          state: "empty",
+        },
+      ]);
+    });
+
+    it("lists nothing for a retired match", () => {
+      const { comparison, mechanics } = summarize(
+        [buildPlanRow(1, { planned_ability_name: "Blaze" })],
+        [
+          buildMember("member-1", {
+            roster_state_name: "Retired",
+            roster_state_slug: "retired",
+          }),
+        ],
+      );
+
+      expect(getTeamPlanDetailRows(comparison, mechanics)).toEqual([]);
+    });
   });
 });

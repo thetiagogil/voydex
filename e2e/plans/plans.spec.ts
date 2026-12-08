@@ -575,26 +575,25 @@ test.describe("Team Planner", () => {
     expect(squares).toHaveLength(2);
     expect(squares[0]).toBe(squares[1]);
     expect(squares[0]).toMatch(/^rgba\(0, 0, 0, 0\) 0px none /);
-    await expect(
-      compare.getByRole("cell", { name: "Charmander" }),
-    ).toBeVisible();
+    /*
+     * The head says the species, and this Plan sets nothing more (Red has
+     * no abilities or natures): no table.
+     */
+    await expect(compare.getByRole("table")).toHaveCount(0);
     await expect(compare.getByText("In progress")).toHaveCount(0);
     await expectAccessible(page);
     await page.keyboard.press("Escape");
     await expect(compare).toBeHidden();
 
     /*
-     * A target not caught yet has nothing recorded: the table says only
-     * what the Plan asks for, and "Not caught yet" shows once.
+     * A target not caught yet, with nothing more set by the Plan: no
+     * table, and "Not caught yet" shows once.
      */
     await planned.getByRole("button", { name: /^Pikachu\b/ }).click();
     const missing = page.getByRole("dialog", {
       name: /Target 3, Pikachu, compared with this Play/,
     });
-    await expect(missing.getByRole("columnheader")).toHaveText([
-      "Field",
-      "Plan asks for",
-    ]);
+    await expect(missing.getByRole("table")).toHaveCount(0);
     await expect(missing.getByText("Not caught yet")).toHaveCount(1);
     await expect(
       missing.getByText(

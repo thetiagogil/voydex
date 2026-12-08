@@ -17,7 +17,7 @@ import { cn } from "@/shared/utils/cn";
 
 import { getTeamPlanPlannedImageUrl } from "../../components/team-plan-pokemon";
 import {
-  getTeamPlanCompareRows,
+  getTeamPlanDetailRows,
   getTeamPlanTradeNote,
   type TeamPlanCompareState,
 } from "../../team-plan-model";
@@ -170,6 +170,7 @@ export const TeamPlanCompareDialog = ({
   if (!comparison) return null;
 
   const caught = comparison.playMember !== null;
+  const rows = getTeamPlanDetailRows(comparison, mechanics);
 
   return (
     <OverlayDialog
@@ -197,86 +198,86 @@ export const TeamPlanCompareDialog = ({
       }
     >
       {/*
-       * Not caught yet, nothing is recorded: the table says only what the
-       * Plan asks for.
+       * Only what the Plan sets: none of it means no table. Not caught yet,
+       * nothing is recorded, so it says only what the Plan asks for.
        */}
-      <table className="text-13 sm:text-15 w-full border-collapse">
-        <caption className="sr-only">
-          {caught
-            ? "What the Plan asks for and what this Play recorded"
-            : "What the Plan asks for"}
-        </caption>
-        <thead>
-          <tr className="border-line copy-label text-ink-3 border-b text-left">
-            <th scope="col" className="w-22 px-2 py-2.5 sm:w-27.5">
-              <span className="sr-only">Field</span>
-            </th>
-            <th scope="col" className="px-2 py-2.5">
-              Plan asks for
-            </th>
-            {caught ? (
-              <>
-                <th scope="col" className="px-2 py-2.5">
-                  Recorded
-                </th>
-                <th scope="col" className="w-7.5 py-2.5">
-                  <span className="sr-only">Result</span>
-                </th>
-              </>
-            ) : null}
-          </tr>
-        </thead>
-        <tbody>
-          {getTeamPlanCompareRows(comparison, mechanics).map((row, index) => (
-            <tr
-              /* "Extra move" can repeat, so rows key by position. */
-              key={index}
-              className={cn(
-                "border-line border-b",
-                /* Quieter than the warn pill: the "≠" carries the meaning. */
-                row.state === "differs" &&
-                  "bg-[color-mix(in_oklab,var(--warn-soft)_55%,var(--surface))]",
-              )}
-            >
-              <th
-                scope="row"
-                className="copy-label text-ink-2 px-2 py-2.5 text-left"
-              >
-                {row.label}
+      {rows.length > 0 ? (
+        <table className="text-13 sm:text-15 w-full border-collapse">
+          <caption className="sr-only">
+            {caught
+              ? "What the Plan asks for and what this Play recorded"
+              : "What the Plan asks for"}
+          </caption>
+          <thead>
+            <tr className="border-line copy-label text-ink-3 border-b text-left">
+              <th scope="col" className="w-22 px-2 py-2.5 sm:w-27.5">
+                <span className="sr-only">Field</span>
               </th>
-              <td
-                className={cn(
-                  "px-2 py-2.5 font-bold",
-                  row.state === "free" && "text-ink-3 font-semibold",
-                )}
-              >
-                {row.planned}
-              </td>
+              <th scope="col" className="px-2 py-2.5">
+                Plan asks for
+              </th>
               {caught ? (
                 <>
-                  <td
-                    className={cn(
-                      "px-2 py-2.5 font-bold",
-                      row.state === "differs" && "text-warn-ink",
-                      (row.state === "empty" || !row.recorded) &&
-                        "text-ink-3 font-semibold",
-                    )}
-                  >
-                    {/* A field the Play left blank. */}
-                    {row.recorded ?? "Not recorded"}
-                  </td>
-                  <td className="py-2.5 text-center">
-                    <CompareMark state={row.state} />
-                  </td>
+                  <th scope="col" className="px-2 py-2.5">
+                    Recorded
+                  </th>
+                  <th scope="col" className="w-7.5 py-2.5">
+                    <span className="sr-only">Result</span>
+                  </th>
                 </>
               ) : null}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row, index) => (
+              <tr
+                /* "Extra move" can repeat, so rows key by position. */
+                key={index}
+                className={cn(
+                  "border-line border-b",
+                  /* Quieter than the warn pill: the "≠" carries the meaning. */
+                  row.state === "differs" &&
+                    "bg-[color-mix(in_oklab,var(--warn-soft)_55%,var(--surface))]",
+                )}
+              >
+                <th
+                  scope="row"
+                  className="copy-label text-ink-2 px-2 py-2.5 text-left"
+                >
+                  {row.label}
+                </th>
+                <td className={cn("px-2 py-2.5 font-bold")}>{row.planned}</td>
+                {caught ? (
+                  <>
+                    <td
+                      className={cn(
+                        "px-2 py-2.5 font-bold",
+                        row.state === "differs" && "text-warn-ink",
+                        (row.state === "empty" || !row.recorded) &&
+                          "text-ink-3 font-semibold",
+                      )}
+                    >
+                      {/* A field the Play left blank. */}
+                      {row.recorded ?? "Not recorded"}
+                    </td>
+                    <td className="py-2.5 text-center">
+                      <CompareMark state={row.state} />
+                    </td>
+                  </>
+                ) : null}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : null}
 
       {comparison.memberNotes ? (
-        <p className="tile text-ink-2 copy-body mt-4.5 leading-relaxed">
+        <p
+          className={cn(
+            "tile text-ink-2 copy-body leading-relaxed",
+            rows.length > 0 && "mt-4.5",
+          )}
+        >
           “{comparison.memberNotes}”
         </p>
       ) : null}
