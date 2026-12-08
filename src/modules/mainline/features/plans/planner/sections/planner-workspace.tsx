@@ -77,6 +77,8 @@ type PlannerWorkspaceProps = {
   data: PlannerPageData;
   /* Set when a page hosts the Planner (the Codex): nothing here navigates away. */
   embedding?: PlannerEmbedding;
+  /* A new Plan's version, as New Plan's shelf picked it; null for both. */
+  initialVersionGameSlug?: string | null;
 };
 
 const defaultFilters: PlannerPoolFilters = {
@@ -94,6 +96,7 @@ const defaultFilters: PlannerPoolFilters = {
 export const PlannerWorkspace = ({
   data,
   embedding,
+  initialVersionGameSlug = null,
 }: PlannerWorkspaceProps) => {
   const router = useRouter();
   const { context, plan } = data;
@@ -129,9 +132,11 @@ export const PlannerWorkspace = ({
   );
   /* The version the Plan is for, by its game's slug; null for either. */
   const [versionGameSlug, setVersionGameSlug] = useState<string | null>(
-    plan?.versionGroupSlug === context.versionGroup.slug
-      ? plan.versionGameSlug
-      : null,
+    plan
+      ? plan.versionGroupSlug === context.versionGroup.slug
+        ? plan.versionGameSlug
+        : null
+      : initialVersionGameSlug,
   );
   const versionGame =
     context.versionGroup.games.find((game) => game.slug === versionGameSlug) ??

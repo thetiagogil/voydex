@@ -97,9 +97,9 @@ test.describe("Team Planner", () => {
       await page.getByRole("option", { name: option }).click();
     };
 
-    await expect(version).toContainText("Both versions");
+    await expect(version).toHaveAccessibleName("Version: Both versions");
     await pickVersion("Shield only");
-    await expect(version).toContainText("Shield only");
+    await expect(version).toHaveAccessibleName("Version: Shield only");
     await expect(sirfetchd).toHaveAccessibleName(/Sword only: trade for it\./);
 
     const name = uniquePlayName("Shield run");
@@ -113,9 +113,9 @@ test.describe("Team Planner", () => {
 
     /* It reopens as a Shield Plan; going back to both is a change to save. */
     await page.reload();
-    await expect(version).toContainText("Shield only");
+    await expect(version).toHaveAccessibleName("Version: Shield only");
     await pickVersion("Both versions");
-    await expect(version).toContainText("Both versions");
+    await expect(version).toHaveAccessibleName("Version: Both versions");
     const saveChanges = page.getByRole("button", { name: "Save changes" });
     await expect(saveChanges).toBeEnabled();
     /* Written to the device before the reload reads it back. */
@@ -126,7 +126,7 @@ test.describe("Team Planner", () => {
     ).toBeVisible();
     await saved;
     await page.reload();
-    await expect(version).toContainText("Both versions");
+    await expect(version).toHaveAccessibleName("Version: Both versions");
   });
 
   test("offers a Galarian bird beside its Kantonian form", async ({ page }) => {

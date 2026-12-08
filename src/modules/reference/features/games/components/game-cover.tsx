@@ -71,6 +71,14 @@ const coverSizeClassNames = {
     fallback: "text-12 h-8 w-6 rounded-xs border-2",
     image: "max-h-8 max-w-8 rounded-xs border-2",
   },
+  /*
+   * A cover inside a 36px control, such as the Planner's version picker:
+   * it fits a 28px square.
+   */
+  chip: {
+    fallback: "text-12 h-7 w-5 rounded-xs border-[1.5px]",
+    image: "max-h-7 max-w-7 rounded-xs border-[1.5px]",
+  },
   /* The Codex's game card: the cover fits a 124px square (90px on phones). */
   shelf: {
     fallback: "text-20 sm:text-24 h-22.5 sm:h-31",

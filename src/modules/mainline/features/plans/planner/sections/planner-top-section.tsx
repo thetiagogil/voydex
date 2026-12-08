@@ -14,10 +14,8 @@ import type {
   PlannerVersionGroupOption,
 } from "@/modules/mainline/features/plans/types";
 import { untitledPlanName } from "@/modules/mainline/features/plans/planner/utils/plan-save-input";
-import {
-  GameOptionCover,
-  GamePairOptionCover,
-} from "@/modules/reference/features/games/components/game-option-cover";
+import { GameCoverPair } from "@/modules/reference/features/games/components/game-cover-pair";
+import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
 import { getVersionGroupShortName } from "@/modules/reference/features/games/utils/game-display";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { IconTip } from "@/shared/components/icon-tip";
@@ -78,10 +76,9 @@ type PlannerTopSectionProps = {
 
 /*
  * The head of the Planner's band, as a page a level down: the path back
- * ("Plans / Red and Blue / Both versions", the game and the version each a
- * picker, as a Codex game page's path is), then the Plan's name (tap to
- * rename) with its "⋯" and Save at the row's end, the main action last, as
- * New Plan sits on Plans. On a phone Save moves to the red bar, where Plans
+ * ("Plans / Red and Blue", the game a picker, as a Codex game page's path
+ * is), then the Plan's name (tap to rename) with the version, its "⋯" and
+ * Save at the row's end, the main action last, as New Plan sits on Plans. On a phone Save moves to the red bar, where Plans
  * has its "+". A new Plan has no name yet: Save Plan asks for it.
  */
 export const PlannerTopSection = ({
@@ -112,10 +109,9 @@ export const PlannerTopSection = ({
   const gameLabel = getVersionGroupShortName(versionGroup.name);
 
   /*
-   * The game: every game a Plan can be for, each once, on its cover. It
-   * carries the path's weight, in full ink, and the version after it reads
-   * lighter until the pointer or focus reaches it. A switch shows nothing
-   * here: the page stays until the new game's Planner replaces it.
+   * The game: every game a Plan can be for, each once, on its cover, in
+   * full ink as the path's end. A switch shows nothing here: the page stays
+   * until the new game's Planner replaces it.
    */
   const gameStep = gameFixedReason ? (
     /* While Plays follow the Plan its game stays; the step only reads. */
@@ -160,26 +156,32 @@ export const PlannerTopSection = ({
   );
 
   /*
-   * The version, for a game with two: both (the default), or one alone,
-   * whose exclusives then need nothing and the other's need a trade.
+   * The version, for a game with two: a setting of the Plan, not a place, so
+   * it sits by the title, not in the path. Its two covers stacked, as the
+   * Plan's row on Plans shows them: both lit for both versions (the
+   * default), or one in front and the other greyed for one alone, whose
+   * exclusives then need nothing and the other's need a trade.
    */
   const versionLabel = versionGame
     ? `${versionGame.shortName} only`
     : "Both versions";
-  const versionStep =
-    versionGroup.games.length > 1 ? (
+  const [firstGame, secondGame] = versionGroup.games;
+  const frontGame = versionGame ?? firstGame;
+  const backGame = versionGroup.games.find((game) => game !== frontGame);
+  const versionPicker =
+    firstGame && secondGame && frontGame && backGame ? (
       <SelectControl
         ariaLabel={`Version: ${versionLabel}`}
-        className={cn(
-          pageTrailPickerTriggerClassName,
-          "text-ink-3 focus-visible:text-ink aria-expanded:text-ink",
-        )}
+        className="gap-1.5 pr-2.5 pl-3"
+        size="sm"
         options={[
           {
             icon: (
-              <GamePairOptionCover
+              <GameCoverPair
+                backSlug={secondGame.slug}
+                frontSlug={firstGame.slug}
                 gameName={versionGroup.name}
-                gameSlugs={versionGroup.games.map((game) => game.slug)}
+                size="option"
               />
             ),
             label: "Both versions",
@@ -192,7 +194,15 @@ export const PlannerTopSection = ({
           })),
         ]}
         placeholder={versionLabel}
-        triggerContent={<span className="truncate">{versionLabel}</span>}
+        triggerContent={
+          <GameCoverPair
+            backDimmed={Boolean(versionGame)}
+            backSlug={backGame.slug}
+            frontSlug={frontGame.slug}
+            gameName={versionGroup.name}
+            size="chip"
+          />
+        }
         value={versionGame?.slug ?? bothVersions}
         variant="ghost"
         onValueChange={(slug) =>
@@ -209,7 +219,7 @@ export const PlannerTopSection = ({
         trail={
           embedded ? [] : [{ href: appRoutes.mainlinePlans, label: "Plans" }]
         }
-        trailEnd={versionStep ? [gameStep, versionStep] : gameStep}
+        trailEnd={gameStep}
       />
       <div className="flex min-w-0 items-center justify-between gap-4">
         {savedPlan ? (
@@ -235,6 +245,7 @@ export const PlannerTopSection = ({
           <HeadingTag className="title-page min-w-0">New Plan</HeadingTag>
         )}
         <div className="flex shrink-0 items-center gap-2">
+          {versionPicker}
           {savedPlan ? (
             <PlanActionsMenu
               placement="planner"

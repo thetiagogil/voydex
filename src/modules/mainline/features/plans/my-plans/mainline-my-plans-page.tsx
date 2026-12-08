@@ -1,4 +1,7 @@
+"use client";
+
 import { Link } from "@/shared/components/link";
+import { useState } from "react";
 
 import { appRoutes } from "@/config/routes";
 import {
@@ -9,6 +12,7 @@ import {
   MyPlansBrowser,
   MyPlansGrid,
 } from "@/modules/mainline/features/plans/my-plans/sections/my-plans-browser";
+import { NewPlanDialog } from "@/modules/mainline/features/plans/my-plans/sections/new-plan-dialog";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { EmptyState } from "@/shared/components/empty-state";
@@ -18,8 +22,7 @@ import {
   PhoneBarTools,
   phoneBarButtonClassName,
 } from "@/shared/components/phone-title-bar";
-import { buttonVariants } from "@/shared/components/ui/button";
-import { cn } from "@/shared/utils/cn";
+import { Button, buttonVariants } from "@/shared/components/ui/button";
 
 type MainlineMyPlansPageProps = {
   plans: MyPlan[];
@@ -77,41 +80,44 @@ const emptyArt = {
 
 /*
  * Plans (v3 `myplans`): every Plan you're keeping as a card with its
- * game, its six Pokémon and who follows it; New Plan opens the Team Planner
- * blank. Archived Plans wait behind "Archived · N" at the end.
+ * game, its six Pokémon and who follows it; New Plan asks for the game,
+ * then opens the Team Planner on it. Archived Plans wait behind "Archived · N" at the end.
  */
 export const MainlineMyPlansPage = ({
   plans: allPlans,
   view,
 }: MainlineMyPlansPageProps) => {
   const { active: plans, archived } = splitMyPlans(allPlans);
+  const [isNewPlanOpen, setIsNewPlanOpen] = useState(false);
 
   if (view === "archived") {
     return <ArchivedPlansView plans={archived} />;
   }
 
   const gameCount = new Set(plans.map((plan) => plan.versionGroupSlug)).size;
-  /* New Plan opens the Team Planner blank; on a phone the head's sits on the red bar. */
+  /* New Plan asks for the game first; on a phone the head's sits on the red bar. */
   const newPlan = (className?: string) => (
-    <Link
-      href={appRoutes.mainlinePlanNew()}
-      className={cn(buttonVariants(), className)}
+    <Button
+      type="button"
+      className={className}
+      onClick={() => setIsNewPlanOpen(true)}
     >
       <AppIcon icon={appIcons.actions.create} inline="start" />
       New Plan
-    </Link>
+    </Button>
   );
 
   const head = (
     <div className="flex flex-col gap-1">
       <PhoneBarTools>
-        <Link
-          href={appRoutes.mainlinePlanNew()}
+        <button
+          type="button"
           aria-label="New Plan"
           className={phoneBarButtonClassName}
+          onClick={() => setIsNewPlanOpen(true)}
         >
           <AppIcon icon={appIcons.actions.create} size="lg" />
-        </Link>
+        </button>
       </PhoneBarTools>
       <PageHeader
         title="Plans"
@@ -155,6 +161,7 @@ export const MainlineMyPlansPage = ({
           Archived · {archived.length}
         </Link>
       ) : null}
+      <NewPlanDialog open={isNewPlanOpen} onOpenChange={setIsNewPlanOpen} />
     </div>
   );
 };

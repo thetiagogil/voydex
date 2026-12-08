@@ -134,15 +134,19 @@ test.describe("Page changes", () => {
     expect(await emptyFrames(page)).toEqual([]);
 
     /*
-     * The newest game isn't: the Planner opens from its file, with no
-     * download to wait on.
+     * A game picked from New Plan isn't either: the Planner opens from its
+     * file, on the version picked, with no download to wait on.
      */
     await page.goto("/app/plans", { waitUntil: "networkidle" });
-    const newPlan = page.getByRole("link", { name: "New Plan" }).first();
+    const newPlan = page.getByRole("button", { name: "New Plan" }).first();
 
     await expect(newPlan).toBeVisible();
-    await watchFrames(page);
     await newPlan.click();
+    const games = page.getByRole("dialog", { name: "New Plan" });
+
+    await watchFrames(page);
+    await games.getByRole("option", { name: "Pokémon Scarlet, 2022" }).click();
+    await expect(page).toHaveURL("/app/planner?vg=sv&version=scarlet");
     await expect(pool).toBeVisible();
     await expect(page.getByText(/^Downloading /)).toHaveCount(0);
     expect(await emptyFrames(page)).toEqual([]);

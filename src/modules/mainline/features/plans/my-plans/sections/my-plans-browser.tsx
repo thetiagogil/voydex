@@ -41,8 +41,7 @@ import {
 } from "@/shared/components/filter-toolbar";
 import { Card } from "@/shared/components/ui/card";
 import { PlayToken } from "@/modules/mainline/features/plays/shared/components/play-token";
-import { GameCover } from "@/modules/reference/features/games/components/game-cover";
-import { getGameCoverImageUrlBySlug } from "@/modules/reference/features/games/data/game-images";
+import { GameCoverPair } from "@/modules/reference/features/games/components/game-cover-pair";
 import { cn } from "@/shared/utils/cn";
 
 type MyPlansBrowserProps = {
@@ -78,45 +77,14 @@ const MyPlanCovers = ({
   }
 
   return (
-    <div className="grid place-items-center">
-      {back ? (
-        <span
-          aria-hidden
-          className={cn(
-            "col-start-1 row-start-1",
-            size === "token"
-              ? "translate-x-3 -translate-y-2"
-              : "translate-x-2 -translate-y-1",
-            plan.versionGameSlug && "opacity-55 grayscale",
-          )}
-        >
-          <GameCover
-            alt=""
-            coverImageUrl={getGameCoverImageUrlBySlug(back)}
-            gameName={plan.versionGroupName}
-            gameSlug={back}
-            size={size}
-          />
-        </span>
-      ) : null}
-      <span
-        className={cn(
-          "col-start-1 row-start-1",
-          back &&
-            (size === "token"
-              ? "-translate-x-1.5 translate-y-1.5"
-              : "-translate-x-1 translate-y-1"),
-        )}
-      >
-        <GameCover
-          alt={`${plan.versionGroupName} cover art`}
-          coverImageUrl={getGameCoverImageUrlBySlug(front)}
-          gameName={plan.versionGroupName}
-          gameSlug={front}
-          size={size}
-        />
-      </span>
-    </div>
+    <GameCoverPair
+      alt={`${plan.versionGroupName} cover art`}
+      backDimmed={Boolean(plan.versionGameSlug)}
+      backSlug={back}
+      frontSlug={front}
+      gameName={plan.versionGroupName}
+      size={size}
+    />
   );
 };
 

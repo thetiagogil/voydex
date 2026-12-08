@@ -49,21 +49,24 @@ As built (v3):
   when it was updated, its six Pokémon, and where a Play has its ring how
   many Plays follow it (a plain figure, 0 in grey). On a phone the six sit
   under the name. They are filtered by game and sorted by
-  update, name or game; New Plan opens the Planner blank. Archived Plans leave the list for their own (`?view=archived`, behind "Archived · N"), as archived Plays do. Each Plan has one "⋯" menu, on its card and in the Planner, grouped by what each action does: See Plays and Share (on a card it shares the saved six straight away: the phone's share sheet, or the clipboard on a computer); then Rename and Archive (or Restore); then Delete; Archive in the Planner waits until unsaved changes are saved or undone. An archived Plan doesn't open: its card stays shut, its link leads back to the archived list, it keeps its Play links, and the save refuses it until it's restored.
+  update, name or game; New Plan asks for the game first, on New Play's
+  cover shelf, and a tap opens the Planner on it (on that version, for a
+  game with two: you play Scarlet, so the Plan is for Scarlet). Plan a team
+  from the Codex or a Play already knows its game and skips the shelf. Archived Plans leave the list for their own (`?view=archived`, behind "Archived · N"), as archived Plays do. Each Plan has one "⋯" menu, on its card and in the Planner, grouped by what each action does: See Plays and Share (on a card it shares the saved six straight away: the phone's share sheet, or the clipboard on a computer); then Rename and Archive (or Restore); then Delete; Archive in the Planner waits until unsaved changes are saved or undone. An archived Plan doesn't open: its card stays shut, its link leads back to the archived list, it keeps its Play links, and the save refuses it until it's restored.
 - A Plan is for Both versions (the default) or one version of its group
   (#225). The Planner's head is a path, as a Codex game page's is: "Plans /
-  Red and Blue / Both versions" (a slash divides the steps, so a pair of
-  versions reads "and", as in the Codex), the game and the version each a quiet
-  picker (the game list holds each game once, with its cover and
-  generation; the version list Both versions on both covers, Red only, Blue
-  only). The game reads in full ink and the version lighter, until the
-  pointer or focus reaches it. The
+  Red and Blue" (a slash divides the steps, so a pair of versions reads
+  "and", as in the Codex), the game a quiet picker (each game once, with
+  its cover and generation). The version is a setting of the Plan, not a
+  place, so it sits by the title: a small picker showing the two covers
+  stacked as on Plans, both lit for Both versions, or the one in front and
+  the other greyed (its list Both versions, Red only, Blue only). The
   Plan saves and reopens with its version. Both is stored under the
   group's first game, a version under its own game (the Plans list then
   names it, its cover in front and the other greyed). While Plays follow
   the Plan its game stays (the step only reads, with why) and its version
-  can still change. Under the path the Plan's name, then its "⋯" and Save
-  at the row's end, the main action last as New Plan on Plans; on a phone
+  can still change. Under the path the Plan's name, then the version, its
+  "⋯" and Save at the row's end, the main action last as New Plan on Plans; on a phone
   Save (or Unlock) is on the red bar where Plans has its "+". For one version, its own exclusives need nothing
   and the other's read "Sword only: trade for it" on the tile and as one
   Team check step; Both keeps the "needs both" reading. Any Play of the version group can

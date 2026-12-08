@@ -12,6 +12,8 @@ import { ensureVersionGroupData } from "@/platform/local-db/game-downloads";
 type MainlinePlannerPageProps = {
   data: PlannerPageData;
   embedding?: PlannerEmbedding;
+  /* A new Plan's version from the address; null for both. */
+  initialVersionGameSlug?: string | null;
 };
 
 /* The games this visit already has on the device, so going back asks nothing. */
@@ -32,6 +34,7 @@ const ensureAfterMs = 1000;
 export const MainlinePlannerPage = ({
   data,
   embedding,
+  initialVersionGameSlug = null,
 }: MainlinePlannerPageProps) => {
   const versionGroupId = data.context.versionGroup.id;
 
@@ -54,6 +57,7 @@ export const MainlinePlannerPage = ({
       key={`${data.plan?.id ?? "new"}:${data.plan?.updatedAt ?? ""}:${data.context.versionGroup.slug}`}
       data={data}
       embedding={embedding}
+      initialVersionGameSlug={initialVersionGameSlug}
     />
   );
 };
