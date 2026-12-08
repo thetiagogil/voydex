@@ -143,13 +143,6 @@ export const collectorCardSizeClassNames: Record<
 };
 
 /*
- * The Collection's grid of collector cards (its Pokémon, its favourites, its
- * games): two across on phones, then as many 172px columns as fit.
- */
-export const collectorCardGridClassName =
-  "grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-[repeat(auto-fill,minmax(172px,1fr))] sm:gap-x-4";
-
-/*
  * Collector cards on a phone, three across as the Team Planner's from a
  * 360px phone up (two on a smaller one, where a third card would leave its
  * Pokémon too small and cut a long name): the Roster, a Plan's targets and
@@ -158,6 +151,13 @@ export const collectorCardGridClassName =
  */
 export const collectorCardPhoneGridClassName =
   "grid grid-cols-2 gap-3 min-[22.5rem]:grid-cols-3 min-[22.5rem]:gap-2";
+
+/*
+ * The Collection's grid of collector cards (its Pokémon, its favourites, its
+ * games): on a phone the same three across as a team's (two below 360px),
+ * then from 768px as many 172px columns as fit.
+ */
+export const collectorCardGridClassName = `${collectorCardPhoneGridClassName} md:grid-cols-[repeat(auto-fill,minmax(172px,1fr))] md:gap-x-4 md:gap-y-4`;
 
 /*
  * A glint that crosses a collector card under the pointer, as light across

@@ -19,6 +19,11 @@ import { appIcons, type AppIconComponent } from "@/shared/components/app-icon";
  */
 export type PlayMomentRecord = {
   description: string | null;
+  /*
+   * The description is the game's own words (a milestone's), not the
+   * player's: a phone may cut it to two lines, as Story says it whole.
+   */
+  descriptionIsGameText?: boolean;
   /* Retired and removed Pokémon wear a faded medallion. */
   faded: boolean;
   headline: PlayMomentTextPart[];
@@ -160,6 +165,7 @@ const getOtherDescription = (event: MainlinePlayTimelineEvent) => {
     case "journal_note":
       return getNoteRest(event);
     case "story_milestone":
+      /* What the player wrote with the moment, else the game's own words. */
       return (
         getDescription(event) ?? event.milestone_description?.trim() ?? null
       );
@@ -237,8 +243,14 @@ export const getPlayMomentRecord = (
   const label = kind.label ?? event.event_type_name ?? "Timeline event";
   const line = event.title ?? event.milestone_name ?? label;
 
+  const description = getOtherDescription(event);
+
   return {
-    description: getOtherDescription(event),
+    description,
+    descriptionIsGameText:
+      description !== null &&
+      eventTypeSlug === "story_milestone" &&
+      !getDescription(event),
     faded: false,
     headline: [{ text: getOtherHeadline(eventTypeSlug, line) }],
     label,

@@ -14,6 +14,8 @@ import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 
 import { PlayPlaytimeFields } from "@/modules/mainline/features/plays/hub/components/play-playtime-fields";
+import { PlayStatusRadioGroup } from "@/modules/mainline/features/plays/hub/components/play-status-radio-group";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { updatePlayGeneralSettingsAction } from "../../client/play-settings-actions";
 import type { MainlinePlaySettingsData } from "../../types";
 import type { PlayGeneralSettingsInput } from "@/modules/mainline/features/plays/shared/utils/play-general-settings";
@@ -62,6 +64,7 @@ export const PlaySettingsGeneralSection = ({
   playId: string;
 }) => {
   const id = useId();
+  const isPhone = useIsMobile();
   const initial = toFormValues(data.general);
   const [values, setValues] = useState(initial);
   const [error, setError] = useState<string | null>(null);
@@ -170,16 +173,26 @@ export const PlaySettingsGeneralSection = ({
           titleId={`${id}-status`}
           description="Where this Play stands. Status changes join its History."
         >
-          <SegmentedControl
-            ariaLabel="Status"
-            variant="segment"
-            value={String(values.statusId)}
-            onValueChange={(value) => change("statusId", Number(value))}
-            options={data.statuses.map((status) => ({
-              label: status.name,
-              value: String(status.id),
-            }))}
-          />
+          {/* Five side by side don't fit a phone, so there it's a row each. */}
+          {isPhone ? (
+            <PlayStatusRadioGroup
+              aria-labelledby={`${id}-status`}
+              statuses={data.statuses}
+              value={values.statusId}
+              onValueChange={(statusId) => change("statusId", statusId)}
+            />
+          ) : (
+            <SegmentedControl
+              ariaLabel="Status"
+              variant="segment"
+              value={String(values.statusId)}
+              onValueChange={(value) => change("statusId", Number(value))}
+              options={data.statuses.map((status) => ({
+                label: status.name,
+                value: String(status.id),
+              }))}
+            />
+          )}
         </SettingsRow>
 
         {error ? <FieldError className="mt-3">{error}</FieldError> : null}

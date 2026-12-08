@@ -1,5 +1,6 @@
 "use client";
 
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { useRef, useState, type CSSProperties } from "react";
 
 import { appRoutes } from "@/config/routes";
@@ -27,8 +28,12 @@ type StatsTimeSectionProps = {
 
 type TimeRow = StatsModel["time"][number];
 
-/* The donut names the five Plays with the most time; the rest share a slice. */
+/*
+ * The donut names the five Plays with the most time (three on a phone); the
+ * rest share a slice.
+ */
 const shownByDefault = 5;
+const shownOnPhones = 3;
 
 const RADIUS = 42;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -189,7 +194,7 @@ const TimeDonut = ({
 
 /*
  * Where your time went: one ring with a slice per Play (the five with the
- * most time, then the rest together) beside a card for each, picked out
+ * most time, three on a phone, then the rest together) beside a card for each, picked out
  * together on hover; a card opens its Play, and See all opens every Play's
  * card in a dialog. Plays without playtime are named under it,
  * not counted.
@@ -207,8 +212,9 @@ export const StatsTimeSection = ({ stats }: StatsTimeSectionProps) => {
   /* Set briefly while the closed dialog returns focus to See all. */
   const returningFocus = useRef(false);
   const colours = getRowColours(stats.time);
-  const rows = stats.time.slice(0, shownByDefault);
-  const hidden = stats.time.slice(shownByDefault);
+  const shown = useIsMobile() ? shownOnPhones : shownByDefault;
+  const rows = stats.time.slice(0, shown);
+  const hidden = stats.time.slice(shown);
   const otherMinutes = hidden.reduce((total, row) => total + row.minutes, 0);
   const untracked = stats.untrackedPlayLabels;
   const hours = Math.round(stats.minutes / 60);

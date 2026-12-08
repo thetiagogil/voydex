@@ -117,7 +117,8 @@ export const MainlinePlayHistory = ({
           "Nothing recorded yet"
         )
       }
-      action={<AddNoteDialog playId={playId} />}
+      /* A phone adds a note from the red +, so the page has no button of its own. */
+      action={isPhone ? undefined : <AddNoteDialog playId={playId} />}
     />
   );
   const filters = totalCount ? (

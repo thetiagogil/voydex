@@ -1,5 +1,9 @@
 "use client";
 
+import {
+  PhoneBarTools,
+  phoneBarButtonClassName,
+} from "@/shared/components/phone-title-bar";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -27,7 +31,22 @@ export const LibraryNewButton = (
 
   return (
     <>
-      <Button type="button" onClick={() => setIsOpen(true)}>
+      {/* A phone has it as the plus on the red bar, as New Play is. */}
+      <PhoneBarTools>
+        <button
+          type="button"
+          aria-label={isRule ? "New rule" : "New tag"}
+          className={phoneBarButtonClassName}
+          onClick={() => setIsOpen(true)}
+        >
+          <AppIcon icon={appIcons.actions.create} size="lg" />
+        </button>
+      </PhoneBarTools>
+      <Button
+        type="button"
+        className="max-md:hidden"
+        onClick={() => setIsOpen(true)}
+      >
         <AppIcon icon={appIcons.actions.create} inline="start" />
         {isRule ? "New rule" : "New tag"}
       </Button>

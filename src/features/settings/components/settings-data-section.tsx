@@ -200,7 +200,12 @@ export const SettingsDataSection = ({ signedIn }: { signedIn: boolean }) => {
   };
 
   return (
-    <DetailSectionCard title="Your data" id="your-data">
+    /* A phone puts installing first: what keeps the data on the device. */
+    <DetailSectionCard
+      title="Your data"
+      id="your-data"
+      contentClassName="max-md:flex max-md:flex-col"
+    >
       {signedIn ? (
         <>
           <AccountBackupRow />
@@ -258,7 +263,7 @@ export const SettingsDataSection = ({ signedIn }: { signedIn: boolean }) => {
           }}
         />
       </SettingsRow>
-      <SettingsKeepDataRow />
+      <SettingsKeepDataRow className="max-md:order-first" />
       <SettingsOfflineDataRow />
       {/*
        * Delete your account gets its row when a reviewed, server-owned
