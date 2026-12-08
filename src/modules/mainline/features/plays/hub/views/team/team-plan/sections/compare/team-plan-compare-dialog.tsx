@@ -9,10 +9,8 @@ import {
 import { PokemonSheetArt } from "@/modules/mainline/shared/components/pokemon-sheet-head";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { Button } from "@/shared/components/ui/button";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
 import { StatusBadge } from "@/shared/components/status-badge";
-import { DialogClose } from "@/shared/components/ui/dialog";
 import { cn } from "@/shared/utils/cn";
 
 import { getTeamPlanPlannedImageUrl } from "../../components/team-plan-pokemon";
@@ -103,7 +101,8 @@ export const TeamPlanCompareHead = ({
     <div
       /* The dialog is about these two: its head says all a tip would. */
       data-no-pokemon-tip="subject"
-      className="grid shrink-0 grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)]"
+      /* On a phone the two sides span the dialog: they start under its close. */
+      className="grid shrink-0 grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] items-start gap-3 pt-8 sm:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)] sm:pt-0"
     >
       <CompareSide
         label="Planned"
@@ -176,7 +175,6 @@ export const TeamPlanCompareDialog = ({
     <OverlayDialog
       open={open}
       onOpenChange={onOpenChange}
-      fullScreenOnPhone
       size="xl"
       title={`Target ${comparison.slot}, ${comparison.plannedName}, compared with this Play`}
       titleHidden
@@ -186,16 +184,6 @@ export const TeamPlanCompareDialog = ({
           otherVersionName={otherVersionName}
         />
       )}
-      footer={
-        <>
-          <span className="copy-meta text-ink-2 mr-auto">
-            Plans are read only inside a Play
-          </span>
-          <DialogClose render={<Button variant="secondary" />}>
-            Close
-          </DialogClose>
-        </>
-      }
     >
       {/*
        * Only what the Plan sets: none of it means no table. Not caught yet,
