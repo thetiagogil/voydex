@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { PlayCard } from "@/modules/mainline/features/plays/shared/components/play-card";
 import { getContinuePlay } from "@/modules/mainline/features/plays/shared/utils/continue-play";
 import { PlayGridCard } from "@/modules/mainline/features/plays/browse/components/play-grid-card";
+import { PlayRowActions } from "@/modules/mainline/features/plays/browse/components/play-actions-menu";
 import { PlaysToolbar } from "@/modules/mainline/features/plays/browse/components/plays-toolbar";
 import {
   defaultPlayBrowseFilters,
@@ -187,7 +188,13 @@ export const PlaysBrowser = ({
 
         {continuePlay ? (
           <section aria-label="Continue">
-            <PlayCard phone eyebrow="Continue" play={continuePlay} size="sm" />
+            <PlayCard
+              actions={<PlayRowActions play={continuePlay} />}
+              phone
+              eyebrow="Continue"
+              play={continuePlay}
+              size="sm"
+            />
           </section>
         ) : null}
 
@@ -200,6 +207,7 @@ export const PlaysBrowser = ({
                 {listedPlays.map((play) => (
                   <PlayCard
                     key={play.play_id ?? `${play.game_id}-${play.created_at}`}
+                    actions={<PlayRowActions play={play} />}
                     phone
                     play={play}
                   />
@@ -242,16 +250,19 @@ export const PlaysBrowser = ({
           <ul
             className={
               filters.display === "grid"
-                ? "mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-[repeat(auto-fill,minmax(210px,1fr))]"
-                : "mt-6 grid gap-3 sm:mt-8"
+                ? "grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(210px,1fr))]"
+                : "grid gap-3"
             }
           >
             {shownPlays.map((play) => {
-              const Item = filters.display === "grid" ? PlayGridCard : PlayCard;
+              const key = play.play_id ?? `${play.game_id}-${play.created_at}`;
 
-              return (
-                <Item
-                  key={play.play_id ?? `${play.game_id}-${play.created_at}`}
+              return filters.display === "grid" ? (
+                <PlayGridCard key={key} play={play} />
+              ) : (
+                <PlayCard
+                  key={key}
+                  actions={<PlayRowActions play={play} />}
                   play={play}
                 />
               );

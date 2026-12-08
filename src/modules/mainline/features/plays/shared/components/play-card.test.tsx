@@ -77,7 +77,7 @@ describe("PlayCard on a phone", () => {
     expect(markup).not.toContain("<circle");
     /* One line under the name: the status and the time, no date. */
     expect(markup).toContain("2h 5m");
-    expect(markup).not.toContain("updated");
+    expect(markup).not.toContain("Updated");
   });
 
   it("stays shut without an id", () => {
@@ -99,7 +99,10 @@ describe("PlayCard on a computer", () => {
 
     expect(markup).toContain("<circle");
     expect(markup).toContain('aria-label="Active team"');
-    expect(markup).toContain("updated");
+    expect(markup).toContain("2h 5m played");
+    expect(markup).toContain("Updated Feb 1");
+    /* Its parts are spaced apart, never strung on dots. */
+    expect(markup).not.toContain(" · ");
     expect(markup).not.toContain('role="progressbar"');
   });
 });

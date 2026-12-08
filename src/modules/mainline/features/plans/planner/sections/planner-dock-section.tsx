@@ -33,6 +33,7 @@ import {
 import { getPlannerFormTip } from "@/modules/mainline/features/plans/planner/data/planner-pool-model";
 import { cardTiltClassName, cardTiltHandlers } from "@/shared/utils/card-tilt";
 import { cn } from "@/shared/utils/cn";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { TipBody, TipCard, TipHead } from "@/shared/components/tip-parts";
 
 /* The tip's mark on the band: its tint in a white band, as a corner mark. */
@@ -123,6 +124,8 @@ export const PlannerDockSection = ({
   slots,
   tip,
 }: PlannerDockSectionProps) => {
+  /* Phones move a slot from its sheet's Move instead of a drag. */
+  const isPhone = useIsMobile();
   const drag = useSlotDrag<number, number>({ onDrop: onMove });
   const filled = slots.filter(Boolean).length;
 
@@ -259,7 +262,9 @@ export const PlannerDockSection = ({
           return (
             <li
               key={`${member.formId}-${index}`}
-              {...drag.sourceProps(index, { disabled: Boolean(replacing) })}
+              {...drag.sourceProps(index, {
+                disabled: Boolean(replacing) || isPhone,
+              })}
               {...dropProps}
               /*
                * Always on, so a slot turned before replace mode began still
@@ -349,9 +354,34 @@ export const PlannerDockSection = ({
        * The one tip that matters most, then a link to Team check for the
        * rest; an empty team has nothing to check yet.
        */}
+      {/*
+       * On a phone Team check is one button that shows its result and
+       * opens the check in a sheet.
+       */}
+      {filled ? (
+        <button
+          type="button"
+          onClick={onOpenCheck}
+          className="tile-link focus-ring text-ink-2 copy-note flex items-center gap-2 text-left md:hidden"
+        >
+          <TipMark tone={tip.tone} />
+          <span className="min-w-0 flex-1">
+            <b className="text-ink copy-strong block">Team check</b>
+            {tip.text}
+          </span>
+          <AppIcon
+            icon={appIcons.actions.next}
+            size="md"
+            className="shrink-0"
+          />
+        </button>
+      ) : null}
       <p
         aria-live="polite"
-        className="text-ink-2 copy-note flex items-center gap-2"
+        className={cn(
+          "text-ink-2 copy-note flex items-center gap-2",
+          filled && "max-md:sr-only",
+        )}
       >
         <TipMark tone={tip.tone} />
         <span className="min-w-0 flex-1">

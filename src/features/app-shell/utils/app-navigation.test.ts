@@ -67,10 +67,11 @@ describe("app navigation", () => {
     expect(tabBarLinks.length).toBeGreaterThan(0);
   });
 
-  it("calls the planner Planner on the bottom bar and keeps it current on My Plans", () => {
+  it("calls the planner Planner on the bottom bar and keeps it current on Plans", () => {
     const planner = tabBarLinks.find((link) => link.slug === "planner")!;
 
     expect(planner.shortLabel).toBe("Planner");
+    expect(planner.href).toBe("/app/plans");
     expect(isCurrentBarItem("/app/planner", planner)).toBe(true);
     expect(isCurrentBarItem("/app/plans", planner)).toBe(true);
     expect(isCurrentBarItem("/app/plays", planner)).toBe(false);
@@ -92,33 +93,31 @@ describe("app navigation", () => {
     ]);
   });
 
-  it("gives Team Planner, Collection and the Codex a menu of their pages", () => {
+  it("gives Collection and the Codex a menu of their pages, Planner a link to Plans", () => {
     const withMenus = appBarItems.filter((item) => item.views);
 
     expect(appBarItems.map((item) => item.label)).toEqual([
       "Home",
       "Plays",
-      "Team Planner",
+      "Planner",
       "Statistics",
       "Collection",
       "Codex",
     ]);
     expect(withMenus.map((item) => item.label)).toEqual([
-      "Team Planner",
       "Collection",
       "Codex",
     ]);
     expect(
       withMenus.map((item) => item.views?.map((view) => view.label)),
     ).toEqual([
-      ["Team Planner", "My Plans"],
       ["Pokémon", "Favourites", "Games"],
       ["Pokémon", "Games"],
     ]);
   });
 
-  it("keeps Team Planner current on the planner and on My Plans", () => {
-    const planner = appBarItems.find((item) => item.label === "Team Planner")!;
+  it("keeps Planner current on the planner and on Plans", () => {
+    const planner = appBarItems.find((item) => item.label === "Planner")!;
 
     expect(isCurrentBarItem("/app/planner", planner)).toBe(true);
     expect(isCurrentBarItem("/app/plans", planner)).toBe(true);
@@ -176,9 +175,12 @@ describe("app navigation", () => {
     expect(getPhoneBarPage("/app/")).toEqual({ title: "Plays" });
     expect(getPhoneBarPage("/app/plays")).toEqual({ title: "Plays" });
     expect(getPhoneBarPage("/app/plays/")).toEqual({ title: "Plays" });
-    expect(getPhoneBarPage("/app/planner")).toEqual({ title: "Team Planner" });
+    expect(getPhoneBarPage("/app/planner")).toEqual({
+      back: { href: "/app/plans", label: "Back to Plans" },
+      title: "Team Planner",
+    });
     expect(getPhoneBarPage("/app/plans/plan")).toEqual({
-      back: { href: "/app/plans", label: "Back to My Plans" },
+      back: { href: "/app/plans", label: "Back to Plans" },
       title: "Team Planner",
     });
     expect(getPhoneBarPage("/app/settings")).toEqual({

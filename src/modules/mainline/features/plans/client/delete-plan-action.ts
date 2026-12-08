@@ -8,7 +8,7 @@ export type DeletePlanResult =
   { status: "success" } | { message: string; status: "error" };
 
 /*
- * Delete a Plan from My Plans. One row: its Pokémon, moves, expansions, tags
+ * Delete a Plan from Plans. One row: its Pokémon, moves, expansions, tags
  * and the links of the Plays following it go with it (they cascade), so
  * those Plays stop comparing against it.
  */

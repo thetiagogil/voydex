@@ -73,14 +73,20 @@ describe("buildPlannerVersionGroupOptions", () => {
   it("offers each base game with games, newest generation first", () => {
     expect(buildPlannerVersionGroupOptions(catalogue)).toEqual([
       {
-        gameSlugs: ["sword", "shield"],
+        games: [
+          { name: "Pokémon Sword", slug: "sword" },
+          { name: "Pokémon Shield", slug: "shield" },
+        ],
         generationNumeral: "VIII",
         name: "Sword and Shield",
         regionName: "Galar",
         slug: "swsh",
       },
       {
-        gameSlugs: ["red", "blue"],
+        games: [
+          { name: "Pokémon Red", slug: "red" },
+          { name: "Pokémon Blue", slug: "blue" },
+        ],
         generationNumeral: "I",
         name: "Red and Blue",
         regionName: "Kanto",

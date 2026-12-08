@@ -56,8 +56,8 @@ type PlannerPoolSectionProps = {
   types: PlanType[];
   /* The expansions the Plan includes, which can end a version exclusive. */
   includedExpansionIds: number[];
-  /* The version the Plan is for; null when it is for either. */
-  versionGame: PlannerGame | null;
+  /* The version the Plan is for. */
+  versionGame: PlannerGame;
   versionGroup: PlannerVersionGroup;
 };
 

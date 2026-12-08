@@ -318,6 +318,7 @@ export const buildMainlinePlayTeamPlanData = (
 
   return {
     followablePlans: params.followablePlans ?? [],
+    gameSlug: params.play.game_slug ?? null,
     versionGroupSlug: params.play.version_group_slug ?? null,
     teamPlan: teamPlan && {
       ...teamPlan,

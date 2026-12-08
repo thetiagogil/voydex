@@ -1,4 +1,7 @@
+"use client";
+
 import { Link } from "@/shared/components/link";
+import { useState } from "react";
 
 import { appRoutes } from "@/config/routes";
 import {
@@ -9,16 +12,21 @@ import {
   MyPlansBrowser,
   MyPlansGrid,
 } from "@/modules/mainline/features/plans/my-plans/sections/my-plans-browser";
+import { NewPlanDialog } from "@/modules/mainline/features/plans/my-plans/sections/new-plan-dialog";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { EmptyState } from "@/shared/components/empty-state";
 import { PageBand } from "@/shared/components/page-band";
 import { PageHeader } from "@/shared/components/page-header";
-import { buttonVariants } from "@/shared/components/ui/button";
+import {
+  PhoneBarTools,
+  phoneBarButtonClassName,
+} from "@/shared/components/phone-title-bar";
+import { Button, buttonVariants } from "@/shared/components/ui/button";
 
 type MainlineMyPlansPageProps = {
   plans: MyPlan[];
-  /* My Plans, or the Plans you archived (`?view=archived`). */
+  /* Plans, or the Plans you archived (`?view=archived`). */
   view: "active" | "archived";
 };
 
@@ -30,14 +38,14 @@ const formatPlanCount = (count: number) =>
  * Plans until restored, as archived Plays are from your Plays.
  */
 const ArchivedPlansView = ({ plans }: { plans: MyPlan[] }) => (
-  <div className="flex flex-col gap-4 md:gap-6">
+  <div className="flex flex-col gap-4 sm:gap-6">
     <PageBand>
       <PageHeader
         title="Archived Plans"
         quietOnPhones
         description={
           plans.length
-            ? `${formatPlanCount(plans.length)} · hidden from My Plans until you restore them`
+            ? `${formatPlanCount(plans.length)} · hidden from Plans until you restore them`
             : "None archived"
         }
         action={
@@ -46,7 +54,7 @@ const ArchivedPlansView = ({ plans }: { plans: MyPlan[] }) => (
             className={buttonVariants({ variant: "secondary" })}
           >
             <AppIcon icon={appIcons.actions.back} inline="start" />
-            My Plans
+            Plans
           </Link>
         }
       />
@@ -71,61 +79,61 @@ const emptyArt = {
 };
 
 /*
- * My Plans (v3 `myplans`): every Plan you're keeping as a card with its
- * game, its six Pokémon and who follows it; New Plan opens the Team Planner
- * blank. Archived Plans wait behind "Archived · N" at the end.
+ * Plans (v3 `myplans`): every Plan you're keeping as a card with its
+ * game, its six Pokémon and who follows it; New Plan asks for the game,
+ * then opens the Team Planner on it. Archived Plans wait behind "Archived · N" at the end.
  */
 export const MainlineMyPlansPage = ({
   plans: allPlans,
   view,
 }: MainlineMyPlansPageProps) => {
   const { active: plans, archived } = splitMyPlans(allPlans);
+  const [isNewPlanOpen, setIsNewPlanOpen] = useState(false);
 
   if (view === "archived") {
     return <ArchivedPlansView plans={archived} />;
   }
 
   const gameCount = new Set(plans.map((plan) => plan.versionGroupSlug)).size;
-  const newPlan = (
-    <Link href={appRoutes.mainlinePlanNew()} className={buttonVariants()}>
+  /* New Plan asks for the game first; on a phone the head's sits on the red bar. */
+  const newPlan = (className?: string) => (
+    <Button
+      type="button"
+      className={className}
+      onClick={() => setIsNewPlanOpen(true)}
+    >
       <AppIcon icon={appIcons.actions.create} inline="start" />
       New Plan
-    </Link>
-  );
-
-  /* Back up a level, as the archived lists go back to theirs. */
-  const backToPlanner = (
-    <Link
-      href={appRoutes.mainlinePlanNew()}
-      className={buttonVariants({ variant: "secondary" })}
-    >
-      <AppIcon icon={appIcons.actions.back} inline="start" />
-      Team Planner
-    </Link>
+    </Button>
   );
 
   const head = (
     <div className="flex flex-col gap-1">
+      <PhoneBarTools>
+        <button
+          type="button"
+          aria-label="New Plan"
+          className={phoneBarButtonClassName}
+          onClick={() => setIsNewPlanOpen(true)}
+        >
+          <AppIcon icon={appIcons.actions.create} size="lg" />
+        </button>
+      </PhoneBarTools>
       <PageHeader
-        title="My Plans"
+        title="Plans"
         quietOnPhones
         description={
           plans.length
             ? `${formatPlanCount(plans.length)} across ${gameCount} ${gameCount === 1 ? "game" : "games"}`
             : "None yet"
         }
-        action={
-          <>
-            {backToPlanner}
-            {plans.length ? newPlan : null}
-          </>
-        }
+        action={plans.length ? newPlan("max-md:hidden") : undefined}
       />
     </div>
   );
 
   return (
-    <div className="flex flex-col gap-4 md:gap-6">
+    <div className="flex flex-col gap-4 sm:gap-6">
       {plans.length ? (
         <MyPlansBrowser head={head} plans={plans} />
       ) : (
@@ -136,7 +144,7 @@ export const MainlineMyPlansPage = ({
             art={emptyArt}
             title="No Plans yet"
             description="Plan a team for any game, then follow it from a Play to see how close you are."
-            action={newPlan}
+            action={newPlan()}
           />
         </>
       )}
@@ -153,6 +161,7 @@ export const MainlineMyPlansPage = ({
           Archived · {archived.length}
         </Link>
       ) : null}
+      <NewPlanDialog open={isNewPlanOpen} onOpenChange={setIsNewPlanOpen} />
     </div>
   );
 };

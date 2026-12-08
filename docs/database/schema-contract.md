@@ -230,9 +230,10 @@ Use reviewed security-invoker functions for atomic workflows:
   realization helpers.
 - `planning.save_mainline_team_plan` creates (no Plan id) or rewrites a Plan's
   row, ordered members, planned move slots and expansions in one transaction.
-  With no game it saves the Plan for either version (`is_either_version`,
-  stored under the group's first game, for its cover); with a game, for that
-  version. It refuses a version group change while a Play follows the Plan;
+  The app always passes the Plan's version, so it saves for that version.
+  With no game it still saves for either version (`is_either_version`,
+  stored under the group's first game), which only Plans saved before #381
+  carry; the app opens those on that first game. It refuses a version group change while a Play follows the Plan;
   the version may change, since each Play checks its own game. Build validation against reference data stays with the
   caller.
 

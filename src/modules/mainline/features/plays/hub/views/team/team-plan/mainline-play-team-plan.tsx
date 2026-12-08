@@ -42,6 +42,11 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
   const [selectedComparison, setSelectedComparison] =
     useState<MainlinePlayTeamPlanMemberComparison | null>(null);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
+  /* A new Plan from here is for this Play's version. */
+  const newPlanHref = appRoutes.mainlinePlanNew(
+    data.versionGroupSlug ?? undefined,
+    data.gameSlug ?? undefined,
+  );
 
   const empty = (
     <EmptyState
@@ -50,16 +55,7 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
       description="A Plan is the team you're aiming for in this Play. Make one in the Team Planner and follow it here to see how close your team is."
       action={
         <>
-          <Button
-            render={
-              <Link
-                href={appRoutes.mainlinePlanNew(
-                  data.versionGroupSlug ?? undefined,
-                )}
-              />
-            }
-            nativeButton={false}
-          >
+          <Button render={<Link href={newPlanHref} />} nativeButton={false}>
             Plan a team
           </Button>
           <Button
@@ -86,7 +82,7 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
                 label="Follow a Plan"
                 plans={data.followablePlans}
                 playId={playId}
-                versionGroupSlug={data.versionGroupSlug}
+                newPlanHref={newPlanHref}
               />
             </div>
           </PhonePinnedBar>
@@ -108,7 +104,7 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
               label="Follow a Plan"
               plans={data.followablePlans}
               playId={playId}
-              versionGroupSlug={data.versionGroupSlug}
+              newPlanHref={newPlanHref}
             />
           }
         />
@@ -193,7 +189,7 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
               label={plan.planName}
               plans={data.followablePlans}
               playId={playId}
-              versionGroupSlug={data.versionGroupSlug}
+              newPlanHref={newPlanHref}
             />
             {/* Outlined: leaving for the Planner is not this page's action. */}
             <Button
@@ -229,7 +225,7 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
                 currentPlanId={plan.planId}
                 plans={data.followablePlans}
                 playId={playId}
-                versionGroupSlug={data.versionGroupSlug}
+                newPlanHref={newPlanHref}
               />
               <span className="inline-flex items-center gap-2">
                 <Button

@@ -55,14 +55,20 @@ const games: PlannerGamesFile = {
   },
   versionGroups: [
     {
-      gameSlugs: ["sword", "shield"],
+      games: [
+        { name: "Pokémon Sword", slug: "sword" },
+        { name: "Pokémon Shield", slug: "shield" },
+      ],
       generationNumeral: "VIII",
       name: "Sword and Shield",
       regionName: "Galar",
       slug: "swsh",
     },
     {
-      gameSlugs: ["red", "blue"],
+      games: [
+        { name: "Pokémon Red", slug: "red" },
+        { name: "Pokémon Blue", slug: "blue" },
+      ],
       generationNumeral: "I",
       name: "Red and Blue",
       regionName: "Kanto",
@@ -97,7 +103,7 @@ describe("getPlannerPageData", () => {
 
     expect(data?.context.versionGroup.slug).toBe("swsh");
     expect(data?.versionGroups).toBe(games.versionGroups);
-    expect(data).toMatchObject({ plan: null, planCount: 2 });
+    expect(data).toMatchObject({ plan: null });
   });
 
   it("opens an expansion's address on its base game", async () => {
@@ -107,6 +113,16 @@ describe("getPlannerPageData", () => {
     });
 
     expect(data?.context.versionGroup.slug).toBe("swsh");
+  });
+
+  it("opens the game of the version a shared link names", async () => {
+    const data = await getPlannerPageData({
+      planId: null,
+      versionGameSlug: "blue",
+      versionGroupSlug: null,
+    });
+
+    expect(data?.context.versionGroup.slug).toBe("rb");
   });
 
   it("falls back to the newest game for an address it doesn't know", async () => {
@@ -121,7 +137,6 @@ describe("getPlannerPageData", () => {
   it("opens a saved Plan on its own game", async () => {
     savedPlan = {
       game_slug: "red",
-      is_either_version: true,
       linked_play_count: 0,
       status_slug: "active",
       team_plan_id: "4f0a7c1e-3b9d-4c2a-8e6f-1a2b3c4d5e6f",
@@ -137,6 +152,8 @@ describe("getPlannerPageData", () => {
 
     expect(data?.plan?.name).toBe("Kanto run");
     expect(data?.context.versionGroup.slug).toBe("rb");
+    /* Saved for either version, it opens on the one its game names. */
+    expect(data?.plan?.versionGameSlug).toBe("red");
   });
 
   it("is null for a Plan that isn't the trainer's", async () => {

@@ -186,8 +186,8 @@ export const buildPlanTeamCheck = ({
   includedExpansionIds: number[];
   team: PlannerPokemon[];
   types: PlanType[];
-  /* The version the Plan is for; null when it is for either. */
-  versionGame: PlannerGame | null;
+  /* The version the Plan is for. */
+  versionGame: PlannerGame;
   versionGroup: PlannerVersionGroup;
 }) => {
   const issues = buildPlanIssues({

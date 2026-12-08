@@ -5,6 +5,8 @@ import { TextLink } from "@/shared/components/text-link";
 import { Link } from "@/shared/components/link";
 import { useState } from "react";
 
+import { useIsMobile } from "@/shared/hooks/use-mobile";
+
 import { appRoutes } from "@/config/routes";
 import type { PlannerSlots } from "@/modules/mainline/features/plans/planner/client/use-planner-team";
 import { emptyPlanMoveSlots } from "@/modules/mainline/features/plans/types";
@@ -109,6 +111,12 @@ export const PlannerSlotSheet = ({
   const [draftSlot, setDraftSlot] = useState<number | null>(null);
   const [draftFor, setDraftFor] = useState<number | null>(null);
   const [isDiscardOpen, setIsDiscardOpen] = useState(false);
+  /*
+   * On a phone the slot picker waits behind Move, so the Pokémon and its
+   * note come first.
+   */
+  const isPhone = useIsMobile();
+  const [moveOpenFor, setMoveOpenFor] = useState<number | null>(null);
   const nextShown = getShownPlanSlot(shown, index, slots);
 
   if (nextShown !== shown) {
@@ -160,6 +168,8 @@ export const PlannerSlotSheet = ({
     member.moveIds.some((moveId) => moveId !== null),
   );
   const isBuildOpen = buildOpenFor === slotIndex || hasBuild;
+  const isSlotShown =
+    !isPhone || moveOpenFor === slotIndex || targetSlot !== slotIndex;
   const primaryType = pokemon.types[0]?.slug;
   const unsupported = [
     !buildFields.ability && "abilities",
@@ -209,6 +219,16 @@ export const PlannerSlotSheet = ({
                 Swap Pokémon
               </Button>
             )}
+            {isPhone && !readOnly && !isSlotShown ? (
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => setMoveOpenFor(slotIndex)}
+              >
+                <AppIcon icon={appIcons.actions.move} inline="start" />
+                Move
+              </Button>
+            ) : null}
             <Link
               href={appRoutes.codexPokemonEntry(
                 versionGroup.slug,
@@ -251,40 +271,49 @@ export const PlannerSlotSheet = ({
       {/* Locked, every field reads and none changes. */}
       <fieldset disabled={readOnly} className="m-0 min-w-0 border-0 p-0">
         <div className="grid gap-6">
-          <SheetSection title="Slot" aside="Where it sits in the team">
-            <SlotPicker
-              ariaLabel="Move to slot"
-              selected={targetSlot}
-              onPick={setDraftSlot}
-              groups={[
-                {
-                  slots: slots.map((other, otherIndex) => {
-                    const isHere = otherIndex === targetSlot;
-                    /* Every slot shows who sits in it, this one included. */
-                    const slotPokemon = other
-                      ? byId.get(other.formId)
-                      : undefined;
-                    const otherPokemon = isHere ? undefined : slotPokemon;
+          {isSlotShown ? (
+            <SheetSection title="Slot" aside="Where it sits in the team">
+              <SlotPicker
+                ariaLabel="Move to slot"
+                selected={targetSlot}
+                onPick={setDraftSlot}
+                groups={[
+                  {
+                    slots: slots.map((other, otherIndex) => {
+                      const isHere = otherIndex === targetSlot;
+                      /* Every slot shows who sits in it, this one included. */
+                      const slotPokemon = other
+                        ? byId.get(other.formId)
+                        : undefined;
+                      const otherPokemon = isHere ? undefined : slotPokemon;
 
-                    return {
-                      image: slotPokemon
-                        ? { name: slotPokemon.name, url: slotPokemon.imageUrl }
-                        : null,
-                      label: isHere
-                        ? `Slot ${otherIndex + 1}`
-                        : otherPokemon
-                          ? `Move to slot ${otherIndex + 1}, swapping with ${otherPokemon.name}`
-                          : `Move to slot ${otherIndex + 1}`,
-                      mark: String(otherIndex + 1),
-                      value: otherIndex,
-                    };
-                  }),
-                },
-              ]}
-            />
-          </SheetSection>
+                      return {
+                        image: slotPokemon
+                          ? {
+                              name: slotPokemon.name,
+                              url: slotPokemon.imageUrl,
+                            }
+                          : null,
+                        label: isHere
+                          ? `Slot ${otherIndex + 1}`
+                          : otherPokemon
+                            ? `Move to slot ${otherIndex + 1}, swapping with ${otherPokemon.name}`
+                            : `Move to slot ${otherIndex + 1}`,
+                        mark: String(otherIndex + 1),
+                        value: otherIndex,
+                      };
+                    }),
+                  },
+                ]}
+              />
+            </SheetSection>
+          ) : null}
 
-          <SheetSection title="Note" aside="Its role, or why this one">
+          <SheetSection
+            title="Note"
+            aside="Its role, or why this one"
+            className="max-md:order-first"
+          >
             <Textarea
               id="plan-slot-note"
               aria-label="Note"

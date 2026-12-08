@@ -39,7 +39,7 @@ Each area has its own contract:
 | [Team](./feature-contract/team.md)                                       | Team management: the Roster, the editor, Plan comparison and Analysis.                 |
 | [Progress](./feature-contract/progress.md)                               | Progress navigation, Story, the Pokédex and Collectibles.                              |
 | [History And Play Settings](./feature-contract/history-and-settings.md)  | A Play's timeline and journal, and its settings.                                       |
-| [Plans](./feature-contract/plans.md)                                     | The Team Planner and My Plans.                                                         |
+| [Plans](./feature-contract/plans.md)                                     | The Team Planner and Plans.                                                            |
 | [Collection And Statistics](./feature-contract/collection-and-stats.md)  | Collection and Statistics across every Play.                                           |
 | [Codex](./feature-contract/codex.md)                                     | Pokémon browse and detail, Games, game Pokédexes and Codex browse.                     |
 | [Accounts, Settings And System States](./feature-contract/app-shell.md)  | Authentication, global settings and the shared system states.                          |

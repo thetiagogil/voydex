@@ -1,0 +1,77 @@
+import type { ReactNode } from "react";
+
+import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { Button } from "@/shared/components/ui/button";
+import { cn } from "@/shared/utils/cn";
+
+/*
+ * The card that starts something from a pick (New Play, New Plan): a band
+ * with the question and what you pick from, then a foot with its buttons.
+ * The whole screen on a phone, where the buttons stay at the foot and what
+ * is above them scrolls.
+ */
+export const pickCardClassName =
+  "bg-surface relative mx-auto flex w-full max-w-220 flex-col overflow-hidden rounded-2xl max-sm:h-dvh max-sm:rounded-none";
+/* What scrolls on a phone: the band and the fields, over the buttons. */
+export const pickCardBodyClassName =
+  "flex min-h-0 flex-1 flex-col max-sm:overflow-y-auto";
+/* The buttons, on a phone over the Home indicator, sharing the row. */
+export const pickCardFootButtonClassName = "max-sm:flex-1";
+export const pickCardFootClassName =
+  "border-line flex shrink-0 flex-wrap items-center gap-3 border-t px-5 py-4 max-sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:px-8";
+
+/*
+ * The card's one close button, in the same corner, over the band. It
+ * belongs to the card, not the band, so it stays put while a phone scrolls.
+ */
+export const PickCardClose = ({
+  label,
+  onClose,
+}: {
+  label: string;
+  onClose: () => void;
+}) => (
+  <Button
+    type="button"
+    size="icon"
+    variant="secondary"
+    aria-label={label}
+    onClick={onClose}
+    className="absolute top-4 right-4 z-8"
+  >
+    <AppIcon icon={appIcons.actions.close} />
+  </Button>
+);
+
+/*
+ * The band, on its colour with no scenery: the steps, the question and what
+ * you pick from, then who stands for the pick in a row at its foot.
+ */
+export const PickCardStage = ({
+  cast,
+  castClassName,
+  children,
+  fill = false,
+}: {
+  cast?: ReactNode;
+  /* The row's least height, so the window doesn't jump between steps. */
+  castClassName?: string;
+  children: ReactNode;
+  /*
+   * On a phone the card is the whole screen: a step that asks one thing and
+   * has no fields gives the band all of it, down to the buttons.
+   */
+  fill?: boolean;
+}) => (
+  <div
+    className={cn(
+      "bg-band relative isolate flex flex-col",
+      fill && "max-sm:grow",
+    )}
+  >
+    {children}
+    <div className={cn("flex items-end justify-center pb-4", castClassName)}>
+      {cast}
+    </div>
+  </div>
+);

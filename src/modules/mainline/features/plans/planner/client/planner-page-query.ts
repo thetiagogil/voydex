@@ -37,7 +37,7 @@ const readSavedPlan = async (
       .schema("views")
       .from("mainline_team_plan_summary")
       .select(
-        "game_slug, is_either_version, linked_play_count, status_slug, team_plan_id, team_plan_name, updated_at, version_group_slug",
+        "game_slug, linked_play_count, status_slug, team_plan_id, team_plan_name, updated_at, version_group_slug",
       )
       .eq("team_plan_id", planId)
       .eq("user_id", userId)
@@ -95,31 +95,16 @@ const readSavedPlan = async (
     name: summary.team_plan_name ?? "Untitled Plan",
     statusSlug: summary.status_slug,
     updatedAt: summary.updated_at,
-    versionGameSlug:
-      summary.is_either_version === false ? summary.game_slug : null,
+    /* A Plan is for one version: one saved for either opens on the first. */
+    versionGameSlug: summary.game_slug,
     versionGroupSlug: summary.version_group_slug,
   };
 };
 
-const readPlanCount = async (
-  supabase: ServerSupabaseClient,
-  userId: string,
-) => {
-  const { count, error } = await supabase
-    .schema("planning")
-    .from("mainline_team_plans")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", userId);
-
-  if (error) {
-    throw new Error("Unable to count your Plans.");
-  }
-
-  return count ?? 0;
-};
-
 type PlannerPageInput = {
   planId: string | null;
+  /* A new Plan's version (`?version=`), which names its game too. */
+  versionGameSlug?: string | null;
   versionGroupSlug: string | null;
 };
 
@@ -133,30 +118,38 @@ const readPlannerFile = async <Data>(path: string | null) => {
 
 /*
  * The Team Planner: a saved Plan (by id) or a blank one, read in the
- * version group asked for (`?vg=`), else the Plan's own, else the newest.
+ * version group asked for (`?vg=`), else the one of the version asked for
+ * (`?version=`, as a shared link has it), else the Plan's own, else the
+ * newest.
  * The game's Pokémon come from its pre-built file, so nothing waits on the
  * game's download (the page starts it in the background). Null when the
  * Plan doesn't exist or isn't the trainer's.
  */
 export const getPlannerPageData = async ({
   planId,
+  versionGameSlug = null,
   versionGroupSlug,
 }: PlannerPageInput): Promise<PlannerPageData | null> => {
   const supabase = await getLocalQueryClient();
   const userId = await getSignedInTrainerId(supabase);
-  const [games, plan, planCount] = await Promise.all([
+  const [games, plan] = await Promise.all([
     readPlannerFile<PlannerGamesFile>(plannerFiles.games()),
     planId ? readSavedPlan(supabase, userId, planId) : null,
-    readPlanCount(supabase, userId),
   ]);
 
   if (planId && !plan) {
     return null;
   }
 
+  const versionsGroupSlug = versionGameSlug
+    ? games.versionGroups.find((group) =>
+        group.games.some((game) => game.slug === versionGameSlug),
+      )?.slug
+    : undefined;
   const slug =
-    games.baseSlugBySlug[versionGroupSlug ?? plan?.versionGroupSlug ?? ""] ??
-    games.versionGroups[0]?.slug;
+    games.baseSlugBySlug[
+      versionGroupSlug ?? versionsGroupSlug ?? plan?.versionGroupSlug ?? ""
+    ] ?? games.versionGroups[0]?.slug;
   const { context } = await readPlannerFile<PlannerGameFile>(
     slug ? plannerFiles.game(slug) : null,
   );
@@ -164,7 +157,6 @@ export const getPlannerPageData = async ({
   return {
     context,
     plan,
-    planCount,
     trainerId: userId,
     versionGroups: games.versionGroups,
   };
@@ -174,6 +166,6 @@ export const getPlannerPageData = async ({
 export const plannerPageRead = (
   input: PlannerPageInput,
 ): MainlinePageRead<PlannerPageData> => ({
-  key: `planner:${input.planId ?? "new"}:${input.versionGroupSlug ?? ""}`,
+  key: `planner:${input.planId ?? "new"}:${input.versionGroupSlug ?? ""}:${input.versionGameSlug ?? ""}`,
   read: () => getPlannerPageData(input),
 });

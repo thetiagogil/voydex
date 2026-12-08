@@ -45,8 +45,8 @@ export const modules = {
         slug: "plays",
       },
       {
-        href: appRoutes.mainlinePlanNew(),
-        label: "Team Planner",
+        href: appRoutes.mainlinePlans,
+        label: "Planner",
         slug: "planner",
       },
       {

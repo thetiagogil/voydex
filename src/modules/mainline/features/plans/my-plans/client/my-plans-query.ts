@@ -3,13 +3,14 @@ import type {
   MyPlan,
   MyPlanMember,
 } from "@/modules/mainline/features/plans/my-plans/data/my-plans-model";
+import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
 import { uniqueNumberIds } from "@/shared/utils/collections";
 import type { MainlinePageRead } from "@/modules/mainline/shared/client/use-local-page-data";
 
 /*
- * My Plans: every Plan with its version group, who follows it and its six
+ * Plans: every Plan with its version group, who follows it and its six
  * Pokémon (each tinted by its primary type, read at the Plan's generation).
  */
 export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
@@ -64,17 +65,15 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
           .order("generation_start_id", { ascending: false })
       : null,
     supabase.schema("reference").from("types").select("id, slug"),
-    /* Each game's first version, for its cover: a Plan may be for the other. */
+    /* The versions the Plans are for, for their names. */
     supabase
       .schema("reference")
       .from("games")
-      .select("slug, version_group_id")
+      .select("name, slug")
       .in(
-        "version_group_id",
-        uniqueNumberIds(plans.map((plan) => plan.version_group_id)),
-      )
-      .order("sort_order")
-      .order("id"),
+        "slug",
+        plans.flatMap((plan) => (plan.game_slug ? [plan.game_slug] : [])),
+      ),
   ]);
 
   /* A missing tint falls back to neutral; it never hides a Plan. */
@@ -88,13 +87,12 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
     ]),
   );
 
-  const firstGameSlugByGroup = new Map<number, string>();
-
-  for (const game of gamesResult.error ? [] : gamesResult.data) {
-    if (!firstGameSlugByGroup.has(game.version_group_id)) {
-      firstGameSlugByGroup.set(game.version_group_id, game.slug);
-    }
-  }
+  const gameNameBySlug = new Map(
+    (gamesResult.error ? [] : gamesResult.data).map((game) => [
+      game.slug,
+      game.name,
+    ]),
+  );
 
   return plans.flatMap((plan): MyPlan[] => {
     if (!plan.team_plan_id) return [];
@@ -110,6 +108,7 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
         );
 
         return {
+          formSlug: member.target_form_slug ?? "",
           imageUrl: getPokemonFormImageUrl({
             name: member.target_form_name ?? member.target_species_name ?? "",
             slug: member.target_form_slug,
@@ -122,12 +121,17 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
         };
       });
 
+    /* The version the Plan is for: one saved for either is its first. */
+    const versionGroupName = plan.version_group_name ?? "Unknown game";
+    const gameName =
+      (plan.game_slug && gameNameBySlug.get(plan.game_slug)) ||
+      versionGroupName;
+
     return [
       {
-        gameSlug:
-          (plan.version_group_id !== null &&
-            firstGameSlugByGroup.get(plan.version_group_id)) ||
-          plan.game_slug,
+        gameName,
+        gameShortName: getGameShortName(gameName),
+        gameSlug: plan.game_slug,
         id: plan.team_plan_id,
         isArchived: plan.status_slug === "archived",
         linkedPlayCount: plan.linked_play_count ?? 0,
@@ -135,14 +139,14 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
         members: planMembers,
         name: plan.team_plan_name ?? "Untitled Plan",
         updatedAt: plan.updated_at,
-        versionGroupName: plan.version_group_name ?? "Unknown game",
+        versionGroupName,
         versionGroupSlug: plan.version_group_slug ?? "",
       },
     ];
   });
 };
 
-/* My Plans' read, both views. */
+/* Plans' read, both views. */
 export const myPlansPageRead: MainlinePageRead<MyPlan[]> = {
   key: "plans",
   read: getMyPlansPageData,

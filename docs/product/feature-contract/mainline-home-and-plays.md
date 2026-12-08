@@ -92,7 +92,10 @@ As built, an archived Play is hidden from Home and the Plays list. Plays
 shows `Archived · N` when there are any, opening an Archived list where each
 Play has Restore; an archived Play still opens (from that list or
 Collection) with an "Archived" note and Restore over its pages, and its
-Settings offers Restore in place of Archive.
+Settings offers Restore in place of Archive. Each row of the Plays list
+(not the grid) has a "⋯" with Rename, Change status and Archive (its
+toast can undo it), so a Play changes without opening it. Delete stays in
+the Play's Settings, where it says what goes with it.
 
 Plays should support:
 

@@ -175,7 +175,7 @@ exclusives: one column per game of the pair, the picked game first, counting
 only what each game gives you itself. Its head has no actions; signed in,
 the last section, Your Plays, lists your Plays of these games with `Start a
 {Version} Play` and `Plan a team` beside its title; `Plan a team` opens the Team Planner over the page on
-that game (its game picker switches in place, and there is no My Plans link),
+that game (its game picker switches in place, and there is no Plans link),
 and only saving the Plan leaves the Codex. Games Browse stays reference: one
 toolbar row (Search, Kind, Group: none by default, or generation or region,
 Sort) and no mark
