@@ -19,7 +19,7 @@ import {
   PokemonCardGrid,
 } from "@/modules/reference/features/pokemon/components/pokemon-card-link";
 import { PokemonTypeFilter } from "@/modules/reference/features/pokemon/components/pokemon-type-filter";
-import { getVersionGroupShortName } from "@/modules/codex/shared/utils/game-names";
+import { getVersionGroupShortName } from "@/modules/reference/features/games/utils/game-display";
 import {
   gameMechanics,
   supportsGameMechanic,

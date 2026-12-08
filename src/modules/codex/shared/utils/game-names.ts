@@ -1,4 +1,4 @@
-import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
+import { getVersionGroupShortName } from "@/modules/reference/features/games/utils/game-display";
 
 const POKEDEX_SUFFIX_PATTERN = /\s+Pok(?:e|\u00e9)dex$/i;
 
@@ -14,14 +14,6 @@ const listFormatter = new Intl.ListFormat("en", {
 
 export const formatNameList = (names: string[]) => {
   return listFormatter.format(names);
-};
-
-/*
- * A version group's name as the Codex reads it: "Red / Blue" is "Red and
- * Blue"; "Pokémon Legends: Arceus" is "Legends: Arceus".
- */
-export const getVersionGroupShortName = (name: string) => {
-  return formatNameList(getGameShortName(name).split(" / "));
 };
 
 /* A version group page's title: "Pokémon Sword and Shield". */

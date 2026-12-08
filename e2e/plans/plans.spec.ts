@@ -650,7 +650,7 @@ test.describe("Team Planner", () => {
     };
 
     /* Sun and Moon have Pikachu but neither Kanto starter. */
-    await pickGame("Sun / Moon");
+    await pickGame("Sun and Moon");
     const confirm = page.getByRole("alertdialog", { name: "Switch game?" });
     const leaving = confirm.getByRole("region", { name: "Leaves the team" });
     await expect(leaving.getByText("Venusaur")).toBeVisible();
@@ -661,7 +661,7 @@ test.describe("Team Planner", () => {
     await expect(confirm).toBeHidden();
     expect(page.url()).not.toContain("vg=sm");
 
-    await pickGame("Sun / Moon");
+    await pickGame("Sun and Moon");
     await confirm.getByRole("button", { name: "Switch game" }).click();
     await page.waitForURL(`**/app/plans/plan?id=${planId}&vg=sm`);
     await expect(

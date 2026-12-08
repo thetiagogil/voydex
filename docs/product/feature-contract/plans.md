@@ -42,7 +42,7 @@ As built (v3):
   Plan. Switching game carries the team over, unsaved edits included, as
   the new game can have it: a Pokémon it doesn't have leaves the team, and
   one that stays loses what the game doesn't offer it (an ability, held
-  item, nature, gender or a move it can't learn there). A Plan with a team always asks first ("Switch game?"), listing each Pokémon with its picture under "Leaves the team" or "Loses part of its build"; the switch waits on a save. A followed Plan opens locked ("Locked: followed by 2 Plays."): its first edit asks "Unlock this Plan?", saying that a save changes how each Play compares with it, and its game stays the same while Plays follow it. See Plays in its "⋯" menu lists each Play with its current team; a card opens the Play. While a switch is checked and opens, the game picker shows a spinner.
+  item, nature, gender or a move it can't learn there). A Plan with a team always asks first ("Switch game?"), listing each Pokémon with its picture under "Leaves the team" or "Loses part of its build"; the switch waits on a save. A followed Plan opens locked ("Locked: followed by 2 Plays."): its first edit asks "Unlock this Plan?", saying that a save changes how each Play compares with it, and its game stays the same while Plays follow it. See Plays in its "⋯" menu lists each Play with its current team; a card opens the Play. While a switch is checked and opens, the page stays as it was, with no spinner, until the new game's Planner replaces it.
 - **Plans** (`/app/plans`): every Plan as a row like a Play's on the Plays
   list: its game's two covers stacked (a Plan for one version puts that
   cover in front and greys the other), the short game name over its name,
@@ -52,9 +52,12 @@ As built (v3):
   update, name or game; New Plan opens the Planner blank. Archived Plans leave the list for their own (`?view=archived`, behind "Archived · N"), as archived Plays do. Each Plan has one "⋯" menu, on its card and in the Planner, grouped by what each action does: See Plays and Share (on a card it shares the saved six straight away: the phone's share sheet, or the clipboard on a computer); then Rename and Archive (or Restore); then Delete; Archive in the Planner waits until unsaved changes are saved or undone. An archived Plan doesn't open: its card stays shut, its link leads back to the archived list, it keeps its Play links, and the save refuses it until it's restored.
 - A Plan is for Both versions (the default) or one version of its group
   (#225). The Planner's head is a path, as a Codex game page's is: "Plans /
-  Red / Blue / Both versions", the game and the version each a quiet
+  Red and Blue / Both versions" (a slash divides the steps, so a pair of
+  versions reads "and", as in the Codex), the game and the version each a quiet
   picker (the game list holds each game once, with its cover and
-  generation; the version list Both versions, Red only, Blue only). The
+  generation; the version list Both versions on both covers, Red only, Blue
+  only). The game reads in full ink and the version lighter, until the
+  pointer or focus reaches it. The
   Plan saves and reopens with its version. Both is stored under the
   group's first game, a version under its own game (the Plans list then
   names it, its cover in front and the other greyed). While Plays follow

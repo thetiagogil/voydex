@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   formatNameList,
   getPokedexShortName,
-  getVersionGroupShortName,
   getVersionGroupTitle,
 } from "@/modules/codex/shared/utils/game-names";
+import { getVersionGroupShortName } from "@/modules/reference/features/games/utils/game-display";
 
 describe("formatNameList", () => {
   it("joins names in plain English", () => {

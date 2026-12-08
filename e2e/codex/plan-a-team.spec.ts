@@ -32,7 +32,7 @@ test.describe("Codex: Plan a team", () => {
     await page.waitForURL("**/app/planner?vg=rb");
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(page.getByRole("combobox", { name: /^Game:/ })).toContainText(
-      "Red / Blue",
+      "Red and Blue",
     );
     await expect(
       page.getByRole("region", { name: "Pick your Pokémon" }),
@@ -51,7 +51,7 @@ test.describe("Codex: Plan a team", () => {
 
     await expect(
       planner.getByRole("combobox", { name: /^Game:/ }),
-    ).toContainText("Red / Blue");
+    ).toContainText("Red and Blue");
     await expect(planner.getByRole("link", { name: /Plans/ })).toHaveCount(0);
     await expectAccessible(page);
 
@@ -109,11 +109,11 @@ test.describe("Codex: Plan a team", () => {
     const planner = await openPlanner(page);
 
     await planner.getByRole("combobox", { name: /^Game:/ }).click();
-    await page.getByRole("option", { name: /^Sun \/ Moon/ }).click();
+    await page.getByRole("option", { name: /^Sun and Moon/ }).click();
 
     await expect(
       planner.getByRole("combobox", { name: /^Game:/ }),
-    ).toContainText("Sun / Moon");
+    ).toContainText("Sun and Moon");
     await expect(page).toHaveURL(new RegExp(`${gamePage}$`));
     await expect(planner).toBeVisible();
   });
@@ -127,7 +127,7 @@ test.describe("Codex: Plan a team", () => {
     await picker.getByRole("button", { name: /^Pikachu\b(?!:)/ }).click();
 
     await planner.getByRole("combobox", { name: /^Game:/ }).click();
-    await page.getByRole("option", { name: /^Sun \/ Moon/ }).click();
+    await page.getByRole("option", { name: /^Sun and Moon/ }).click();
     await page
       .getByRole("alertdialog", { name: "Switch game?" })
       .getByRole("button", { name: "Switch game" })
@@ -135,7 +135,7 @@ test.describe("Codex: Plan a team", () => {
 
     await expect(
       planner.getByRole("combobox", { name: /^Game:/ }),
-    ).toContainText("Sun / Moon");
+    ).toContainText("Sun and Moon");
     await expect(
       planner.getByRole("region", { name: "Your team" }).getByText("1 of 6"),
     ).toBeVisible();
@@ -163,7 +163,7 @@ test.describe("Codex: Plan a team", () => {
 
     await expect(
       planner.getByRole("combobox", { name: /^Game:/ }),
-    ).toContainText("Sun / Moon");
+    ).toContainText("Sun and Moon");
     await expect(
       planner.getByRole("region", { name: "Your team" }).getByText("1 of 6"),
     ).toBeVisible();

@@ -14,7 +14,11 @@ import type {
   PlannerVersionGroupOption,
 } from "@/modules/mainline/features/plans/types";
 import { untitledPlanName } from "@/modules/mainline/features/plans/planner/utils/plan-save-input";
-import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
+import {
+  GameOptionCover,
+  GamePairOptionCover,
+} from "@/modules/reference/features/games/components/game-option-cover";
+import { getVersionGroupShortName } from "@/modules/reference/features/games/utils/game-display";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { IconTip } from "@/shared/components/icon-tip";
 import {
@@ -74,7 +78,7 @@ type PlannerTopSectionProps = {
 
 /*
  * The head of the Planner's band, as a page a level down: the path back
- * ("Plans / Red / Blue / Both versions", the game and the version each a
+ * ("Plans / Red and Blue / Both versions", the game and the version each a
  * picker, as a Codex game page's path is), then the Plan's name (tap to
  * rename) with its "⋯" and Save at the row's end, the main action last, as
  * New Plan sits on Plans. On a phone Save moves to the red bar, where Plans
@@ -104,34 +108,31 @@ export const PlannerTopSection = ({
   /* The dialog that hosts the Planner already has the page's heading. */
   const HeadingTag = embedded ? "p" : "h1";
   const saveLabel = isSaved ? "Save changes" : "Save Plan";
+  /* "Red and Blue": in a path a slash divides the steps. */
+  const gameLabel = getVersionGroupShortName(versionGroup.name);
 
-  /* The game: every game a Plan can be for, each once, on its cover. */
-  const gameName = (
-    <span className="inline-flex min-w-0 items-center gap-1.5">
-      <span className="truncate">{versionGroup.name}</span>
-      {isSwitching ? (
-        <span role="status" className="inline-flex">
-          <Spinner aria-hidden className="text-progress size-4" />
-          <span className="sr-only">Switching game</span>
-        </span>
-      ) : null}
-    </span>
-  );
+  /*
+   * The game: every game a Plan can be for, each once, on its cover. It
+   * carries the path's weight, in full ink, and the version after it reads
+   * lighter until the pointer or focus reaches it. A switch shows nothing
+   * here: the page stays until the new game's Planner replaces it.
+   */
   const gameStep = gameFixedReason ? (
     /* While Plays follow the Plan its game stays; the step only reads. */
     <IconTip
       label={gameFixedReason}
       trigger={
         <span tabIndex={0} className="text-ink focus-ring rounded-xs px-1">
-          {versionGroup.name}
+          {gameLabel}
         </span>
       }
     />
   ) : (
     <SelectControl
-      ariaLabel={`Game: ${versionGroup.name}`}
+      ariaLabel={`Game: ${gameLabel}`}
       className={cn(
         pageTrailPickerTriggerClassName,
+        "text-ink",
         isSwitching && "pointer-events-none",
       )}
       options={versionGroups.map((group) => ({
@@ -142,12 +143,12 @@ export const PlannerTopSection = ({
             gameSlug={group.games[0].slug}
           />
         ) : undefined,
-        label: group.name,
+        label: getVersionGroupShortName(group.name),
         value: group.slug,
       }))}
-      placeholder={versionGroup.name}
+      placeholder={gameLabel}
       searchPlaceholder="Search games"
-      triggerContent={gameName}
+      triggerContent={<span className="truncate">{gameLabel}</span>}
       value={versionGroup.slug}
       variant="ghost"
       onValueChange={(slug) => {
@@ -169,9 +170,21 @@ export const PlannerTopSection = ({
     versionGroup.games.length > 1 ? (
       <SelectControl
         ariaLabel={`Version: ${versionLabel}`}
-        className={pageTrailPickerTriggerClassName}
+        className={cn(
+          pageTrailPickerTriggerClassName,
+          "text-ink-3 focus-visible:text-ink aria-expanded:text-ink",
+        )}
         options={[
-          { label: "Both versions", value: bothVersions },
+          {
+            icon: (
+              <GamePairOptionCover
+                gameName={versionGroup.name}
+                gameSlugs={versionGroup.games.map((game) => game.slug)}
+              />
+            ),
+            label: "Both versions",
+            value: bothVersions,
+          },
           ...versionGroup.games.map((game) => ({
             icon: <GameOptionCover gameName={game.name} gameSlug={game.slug} />,
             label: `${game.shortName} only`,

@@ -20,3 +20,31 @@ export const GameOptionCover = ({
     size="option"
   />
 );
+
+/*
+ * A game's two versions as one option's picture ("Both versions"): the
+ * covers stacked, the second behind the first, as a Plan's row shows them.
+ */
+export const GamePairOptionCover = ({
+  gameName,
+  gameSlugs,
+}: {
+  gameName: string;
+  gameSlugs: string[];
+}) => {
+  const [front, back] = gameSlugs;
+
+  if (!front) return null;
+  if (!back) return <GameOptionCover gameName={gameName} gameSlug={front} />;
+
+  return (
+    <span className="grid place-items-center">
+      <span className="col-start-1 row-start-1 translate-x-1 -translate-y-0.5">
+        <GameOptionCover gameName={gameName} gameSlug={back} />
+      </span>
+      <span className="col-start-1 row-start-1 -translate-x-1 translate-y-0.5">
+        <GameOptionCover gameName={gameName} gameSlug={front} />
+      </span>
+    </span>
+  );
+};
