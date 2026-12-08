@@ -7,7 +7,7 @@ import { appRoutes } from "@/config/routes";
 import {
   defaultMyPlansFilters,
   filterAndSortMyPlans,
-  getMyPlanFootnote,
+  getMyPlanFollowers,
   getMyPlansGames,
   hasActiveMyPlansFilters,
   myPlansSortLabels,
@@ -17,7 +17,8 @@ import {
 } from "@/modules/mainline/features/plans/my-plans/data/my-plans-model";
 import { PlanActionsMenu } from "@/modules/mainline/features/plans/components/plan-actions-menu";
 import { TeamStrip } from "@/modules/mainline/shared/components/team-strip";
-import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
+import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
+import { formatPlayUpdatedDate } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { ResetListButton } from "@/shared/components/reset-list-button";
 import { EmptyState } from "@/shared/components/empty-state";
@@ -30,6 +31,7 @@ import {
   FilterToolbar,
 } from "@/shared/components/filter-toolbar";
 import { Card } from "@/shared/components/ui/card";
+import { StatusBadge } from "@/shared/components/status-badge";
 import { PlayToken } from "@/modules/mainline/features/plays/shared/components/play-token";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { getGameCoverImageUrlBySlug } from "@/modules/reference/features/games/data/game-images";
@@ -115,20 +117,11 @@ const MyPlanCovers = ({
  * Archive or Restore, and Delete.
  */
 const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
-  const followers = (
-    <span
-      className={cn(
-        plan.linkedPlayCount
-          ? "text-ink inline-flex items-center gap-1.5"
-          : undefined,
-      )}
-    >
-      {plan.linkedPlayCount ? (
-        <AppIcon icon={appIcons.milestones.story} size="sm" />
-      ) : null}
-      {getMyPlanFootnote(plan)}
-    </span>
-  );
+  /* In a Play's status place: how many Plays follow it, when any do. */
+  const followers = getMyPlanFollowers(plan);
+  /* When it last changed, as a Play's row says it: "Dec 7". */
+  const { timeZone } = useViewerClock();
+  const updatedLabel = formatPlayUpdatedDate(plan.updatedAt, timeZone);
   const heading = (
     <div className="min-w-0">
       <p className="text-ink-2 copy-label truncate">{plan.versionGroupName}</p>
@@ -141,11 +134,13 @@ const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
         {plan.name}
       </h2>
       <p className="text-ink-2 copy-meta mt-1">
-        {followers}
-        {plan.updatedAt ? (
-          <span className="whitespace-nowrap max-md:hidden">
-            {" · "}updated <PlayMomentTime value={plan.updatedAt} />
-          </span>
+        {followers ? (
+          <StatusBadge size="sm" tone="calm" className="mr-2 align-middle">
+            {followers}
+          </StatusBadge>
+        ) : null}
+        {updatedLabel ? (
+          <span className="whitespace-nowrap">updated {updatedLabel}</span>
         ) : null}
       </p>
     </div>

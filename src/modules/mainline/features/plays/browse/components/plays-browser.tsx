@@ -242,8 +242,8 @@ export const PlaysBrowser = ({
           <ul
             className={
               filters.display === "grid"
-                ? "mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:grid-cols-[repeat(auto-fill,minmax(210px,1fr))]"
-                : "mt-6 grid gap-3 sm:mt-8"
+                ? "grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(210px,1fr))]"
+                : "grid gap-3"
             }
           >
             {shownPlays.map((play) => {

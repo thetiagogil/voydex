@@ -3,6 +3,7 @@ import type {
   PlayBrowseStoryPosition,
 } from "@/modules/mainline/features/plays/shared/types";
 import { formatPlayMinutes } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
+import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 
 export const formatPlayCount = (count: number) => {
   return `${count} ${count === 1 ? "Play" : "Plays"}`;
@@ -62,13 +63,9 @@ export const getPlayLibraryDescription = (
     : formatPlayCount(plays.length);
 };
 
-export const getPlayCardEyebrow = (
-  play: Pick<PlayBrowseItem, "game_name" | "regionName">,
-) => {
-  return [play.game_name ?? "Unknown game", play.regionName]
-    .filter(Boolean)
-    .join(" · ");
-};
+/* The game over a Play's name, as short as Plans name theirs: "Violet". */
+export const getPlayCardEyebrow = (play: Pick<PlayBrowseItem, "game_name">) =>
+  play.game_name ? getGameShortName(play.game_name) : "Unknown game";
 
 /* "Next: Zephyr Badge", or "Story complete" once the story is done. */
 export const getPlayStoryPositionLabel = (position: PlayBrowseStoryPosition) =>

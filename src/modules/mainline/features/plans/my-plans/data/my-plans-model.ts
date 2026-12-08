@@ -118,13 +118,8 @@ export const getMyPlansGames = (plans: MyPlan[]) => {
     .toSorted((left, right) => left.label.localeCompare(right.label));
 };
 
-/* "Followed by 2 Plays", "Not followed by any Play yet" or "Empty, just named". */
-export const getMyPlanFootnote = (plan: MyPlan) => {
-  if (plan.linkedPlayCount) {
-    return `Followed by ${plan.linkedPlayCount} ${plan.linkedPlayCount === 1 ? "Play" : "Plays"}`;
-  }
-
-  return plan.memberCount
-    ? "Not followed by any Play yet"
-    : "Empty, just named";
-};
+/* "Followed by 2 Plays", or null when no Play follows the Plan. */
+export const getMyPlanFollowers = (plan: Pick<MyPlan, "linkedPlayCount">) =>
+  plan.linkedPlayCount
+    ? `Followed by ${plan.linkedPlayCount} ${plan.linkedPlayCount === 1 ? "Play" : "Plays"}`
+    : null;

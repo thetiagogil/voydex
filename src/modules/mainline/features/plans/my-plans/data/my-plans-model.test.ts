@@ -4,7 +4,7 @@ import {
   defaultMyPlansFilters,
   hasActiveMyPlansFilters,
   filterAndSortMyPlans,
-  getMyPlanFootnote,
+  getMyPlanFollowers,
   getMyPlansGames,
   splitMyPlans,
   type MyPlan,
@@ -103,14 +103,14 @@ describe("Plans model", () => {
     expect(search("missingno")).toEqual([]);
   });
 
-  it("says who follows a Plan, or that it is empty", () => {
-    expect(getMyPlanFootnote(plan({ linkedPlayCount: 2 }))).toBe(
+  it("says how many Plays follow a Plan, and nothing when none do", () => {
+    expect(getMyPlanFollowers(plan({ linkedPlayCount: 2 }))).toBe(
       "Followed by 2 Plays",
     );
-    expect(getMyPlanFootnote(plan({}))).toBe("Not followed by any Play yet");
-    expect(getMyPlanFootnote(plan({ memberCount: 0 }))).toBe(
-      "Empty, just named",
+    expect(getMyPlanFollowers(plan({ linkedPlayCount: 1 }))).toBe(
+      "Followed by 1 Play",
     );
+    expect(getMyPlanFollowers(plan({}))).toBeNull();
   });
 });
 
