@@ -44,7 +44,7 @@ export type TipWidth = keyof typeof widthClassNames;
 /*
  * The card's frame, in the colour of what the tip is about: `tint` is a CSS
  * colour for a thing that has one (a type: `var(--type-fire)`), `tone` a
- * verdict. Without either it is the app's pale blue. A Pokémon inside it
+ * verdict. Without either it is the app's blue. A Pokémon inside it
  * opens no tip of its own (`TipScope`).
  */
 export const TipCard = ({
@@ -97,6 +97,7 @@ export const TipChip = ({
 /*
  * The head, on the frame: what the tip is about. `leading` is its picture
  * or icon, `sub` one quiet line under the name, `trailing` a chip or mark.
+ * Quiet words on the frame are `text-ink-tint`: ink-2 is too light on it.
  */
 export const TipHead = ({
   leading,
@@ -120,7 +121,7 @@ export const TipHead = ({
     <div className="grid min-w-0 flex-1">
       <b className="copy-strong leading-tight wrap-break-word">{name}</b>
       {sub ? (
-        <span className="text-ink-2 copy-number leading-snug">{sub}</span>
+        <span className="text-ink-tint copy-number leading-snug">{sub}</span>
       ) : null}
       {marks ? <div className="mt-1">{marks}</div> : null}
     </div>
