@@ -86,6 +86,30 @@ const lists = [
   ["Team Planner", "/app/planner?vg=rb"],
 ] as const;
 
+/* Every list, the ones in a Play included, on the page's own screen. */
+const expectEveryListAt36 = async (page: Page, phone = false) => {
+  for (const [label, path] of lists) {
+    await page.goto(path);
+    await expectFilterBarsAt36(page, label);
+  }
+
+  const playId = await startPlay(page, {
+    game: "Pokémon Red, 1996",
+    name: uniquePlayName("Filter bars"),
+    partner: "Squirtle",
+  });
+
+  for (const [label, path] of [
+    /* A phone's Plays tab shows its search from nine Plays on. */
+    ...(phone ? [] : ([["Plays", "/app/plays"]] as const)),
+    ["Collection", "/app/collection"],
+    ["A Play's Pokédex", `/app/plays/play/progress/pokedex?id=${playId}`],
+  ] as const) {
+    await page.goto(path);
+    await expectFilterBarsAt36(page, label);
+  }
+};
+
 /* From 1280px the bar holds every filter; below it, the search and Filters. */
 const widths = [1440, 1024] as const;
 
@@ -93,36 +117,37 @@ test.describe("Filter bars", () => {
   for (const width of widths) {
     test(`every list's bar is 36px at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ height: 900, width });
-
-      for (const [label, path] of lists) {
-        await page.goto(path);
-        await expectFilterBarsAt36(page, label);
-      }
-
-      const playId = await startPlay(page, {
-        game: "Pokémon Red, 1996",
-        name: uniquePlayName("Filter bars"),
-        partner: "Squirtle",
-      });
-
-      for (const [label, path] of [
-        ["Plays", "/app/plays"],
-        ["Collection", "/app/collection"],
-        ["A Play's Pokédex", `/app/plays/play/progress/pokedex?id=${playId}`],
-      ] as const) {
-        await page.goto(path);
-        await expectFilterBarsAt36(page, label);
-      }
+      await expectEveryListAt36(page);
     });
   }
 
   test("every list's bar is 36px at the screen's own width, a phone's pinned one too @phone", async ({
+    isMobile,
     page,
   }) => {
-    for (const [label, path] of lists) {
-      await page.goto(path);
-      await expectFilterBarsAt36(page, label);
-    }
+    await expectEveryListAt36(page, isMobile);
+  });
+
+  test("a learnset's own filter row is 36px", async ({ page }) => {
+    await page.setViewportSize({ height: 900, width: 1440 });
+    await page.goto("/app/codex/pokemon/pikachu");
+
+    const search = page.getByRole("searchbox", { name: "Search moves" });
+    const methods = page.getByRole("group", {
+      name: "Filter moves by how they're learned",
+    });
+
+    await search.scrollIntoViewIfNeeded();
+
+    expect(
+      await search.evaluate(
+        (input) =>
+          input.closest('[data-slot="input-group"]')?.getBoundingClientRect()
+            .height,
+      ),
+      "Search moves",
+    ).toBe(36);
+    expect((await methods.boundingBox())?.height, "How it's learned").toBe(36);
   });
 
   test("a form's fields stay 48px", async ({ page }) => {

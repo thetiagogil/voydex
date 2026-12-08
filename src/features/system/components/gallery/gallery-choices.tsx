@@ -181,10 +181,7 @@ export const GalleryChoices = () => {
             ))}
             <ChoiceChip variant="add">Add a rule</ChoiceChip>
           </Specimen>
-          <Specimen
-            label="ChoiceChip, lg"
-            note="48px, beside fields on a toolbar"
-          >
+          <Specimen label="ChoiceChip, lg" note="48px, beside a form's fields">
             <ChoiceChip
               size="lg"
               pressed={boxed}

@@ -116,9 +116,9 @@ export const FilterToolbar = ({
                   >
                     <AppIcon icon={appIcons.actions.filter} inline="start" />
                     <span className="max-md:sr-only">Filters</span>
-                    {/* Its disc sits on the centre of the pill's round end. */}
+                    {/* Its disc sits on the centre of the pill's round end, past the outline. */}
                     {activeCount ? (
-                      <span className="bg-calm copy-mark -mr-1.5 grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-white tabular-nums max-md:-mr-0.5">
+                      <span className="bg-calm copy-mark -mr-[7px] grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-white tabular-nums max-md:-mr-[3px]">
                         {activeCount}
                       </span>
                     ) : null}

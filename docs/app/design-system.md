@@ -533,7 +533,8 @@ control is 48px tall (inputs, a form's search, select triggers and the
 `segment` track), so controls side by side line up. A filter bar's fields
 are 36px instead, level with its buttons and pills: every `Toolbar`
 (`FilterBarControls`) gives its search, selects and `segment` switches the
-36px size, its Filters sheet included, and a field given a size keeps it. Don't style a field
+36px size, its Filters sheet included (on a phone a `segment` option
+stays 44px tall, as everywhere), and a field given a size keeps it. Don't style a field
 locally; extend the shared surface. A selected option changes colour, never
 weight, so picking one doesn't shift its row.
 
@@ -704,8 +705,9 @@ There are no site-only stills: a public picture uses the app's own component.
   tracks, `ChoiceChip` `lg`), so controls side by side line up. A filter bar
   (every `Toolbar`, and a list's own filter row wrapped in
   `FilterBarControls`) is 36px end to end: its search, selects, `segment`
-  tracks, chips and the Filters button, on every screen, each tap reaching
-  44px on phones. 36px buttons and pills everywhere else. A set of
+  tracks, chips and the Filters button. On a phone the pinned row is the
+  search and the Filters icon, drawn 36px with a 44px tap, and a `segment`
+  option in the Filters sheet stays 44px tall. 36px buttons and pills everywhere else. A set of
   filters inside a toolbar is a `segment` track with `selectedTone="soft"`.
   Two to four choices share a `segment` track (a light ink wash, so it shows
   on the ground, a band and a white card alike); long sets that wrap
