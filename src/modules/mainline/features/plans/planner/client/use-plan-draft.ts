@@ -24,7 +24,7 @@ export type PlanDraft = {
   versionGroupSlug: string;
 };
 
-/* How a draft's Pokémon show in the offer: art, name, slot and first type. */
+/* How a draft's Pokémon show in the offer: art, name, slot and types. */
 export const toPlanDraftPreview = (
   members: PlanMember[],
   byId: Map<
@@ -40,7 +40,7 @@ export const toPlanDraftPreview = (
             imageUrl: pokemon.imageUrl,
             name: pokemon.name,
             slot: member.slot,
-            typeSlug: pokemon.types[0]?.slug ?? null,
+            typeSlugs: pokemon.types.map((type) => type.slug),
           },
         ]
       : [];
@@ -52,6 +52,35 @@ export const toPlanDraftPreview = (
  */
 const legacyDraftKey = "voydex.team-planner.draft";
 const getDraftKey = (trainerId: string) => `${legacyDraftKey}:${trainerId}`;
+
+/*
+ * A saved preview member, as this version draws it. A draft from before
+ * every type was kept has its first type alone, and an entry that is not a
+ * member at all is left out rather than losing the whole draft.
+ */
+export const readDraftPreviewMembers = (preview: unknown): TeamStripMember[] =>
+  Array.isArray(preview)
+    ? preview.flatMap((entry: unknown): TeamStripMember[] => {
+        if (!entry || typeof entry !== "object") return [];
+
+        const member = entry as Partial<TeamStripMember> & {
+          typeSlug?: string | null;
+        };
+
+        return [
+          {
+            imageUrl: member.imageUrl ?? null,
+            name: typeof member.name === "string" ? member.name : "",
+            slot: typeof member.slot === "number" ? member.slot : 0,
+            typeSlugs: Array.isArray(member.typeSlugs)
+              ? member.typeSlugs
+              : member.typeSlug
+                ? [member.typeSlug]
+                : [],
+          },
+        ];
+      })
+    : [];
 
 const readDraft = (trainerId: string): PlanDraft | null => {
   try {
@@ -78,7 +107,7 @@ const readDraft = (trainerId: string): PlanDraft | null => {
             moveIds: member.moveIds ?? emptyPlanMoveSlots(),
           })),
           name: typeof draft.name === "string" ? draft.name : "",
-          preview: Array.isArray(draft.preview) ? draft.preview : [],
+          preview: readDraftPreviewMembers(draft.preview),
           versionGroupName:
             typeof draft.versionGroupName === "string"
               ? draft.versionGroupName

@@ -30,7 +30,7 @@ export const StoryMilestoneMemento = ({
           className="bubble size-10"
           imageUrl={choice.imageUrl}
           name={choice.speciesName ?? choice.label}
-          typeSlugs={[]}
+          typeSlugs={choice.typeSlugs}
         />
       ) : milestone.selectedDecisionLabel ? (
         <span className="text-ink-2 copy-label">
@@ -49,7 +49,7 @@ export const StoryMilestoneMemento = ({
               decorative
               imageUrl={member.imageUrl}
               name={getPlayTeamSnapshotMemberName(member)}
-              typeSlugs={[]}
+              typeSlugs={member.typeSlugs}
             />
           ))}
         </span>

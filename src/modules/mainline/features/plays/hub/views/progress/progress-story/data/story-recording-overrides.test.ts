@@ -62,6 +62,7 @@ const data: MainlinePlayProgressStoryData = {
   placePokemon: [],
   steps: [],
   decisionForms: [],
+  formTypeSlugs: {},
   milestones: [
     milestone({ completed_at: "2026-01-01", is_completed: true }),
     milestone({

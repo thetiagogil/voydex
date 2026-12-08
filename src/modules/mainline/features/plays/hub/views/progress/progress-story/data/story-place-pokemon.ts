@@ -11,8 +11,8 @@ export type StoryHandover = {
   nickname: string | null;
   /* A prize's or a bought Pokémon's cost ("180 coins"). */
   price: string | null;
-  /* A trade's ask: the Pokémon you hand over for it. */
-  tradeFor: { name: string; slug: string } | null;
+  /* A trade's ask: the Pokémon you hand over for it, with its types. */
+  tradeFor: { name: string; slug: string; typeSlugs: readonly string[] } | null;
 };
 
 /* One encounter row at a place, as the reader hands it over. */
@@ -25,6 +25,8 @@ export type StoryPlaceEncounterRow = {
   /* Null where the level isn't known (a gift's, say). */
   levelMax: number | null;
   levelMin: number | null;
+  /* Every type it has, as the Play's game has them. */
+  typeSlugs: readonly string[];
   wayName: string;
   /* The way's slug ("gift", "tall-grass"). */
   waySlug: string;
@@ -41,6 +43,8 @@ export type StoryPlacePokemon = {
   levels: string | null;
   name: string;
   slug: string;
+  /* Every type it has, as the Play's game has them. */
+  typeSlugs: readonly string[];
 };
 
 /* The Pokémon met one way at a place (in the tall grass, by fishing). */
@@ -217,6 +221,7 @@ export const groupStoryPlacePokemon = (
           min: number | null;
           name: string;
           slug: string;
+          typeSlugs: readonly string[];
         }
       >;
     }
@@ -241,6 +246,7 @@ export const groupStoryPlacePokemon = (
         min: row.levelMin,
         name: row.formName,
         slug: row.formSlug,
+        typeSlugs: row.typeSlugs,
       });
       continue;
     }
@@ -264,6 +270,7 @@ export const groupStoryPlacePokemon = (
         levels: formatLevels(form.min, form.max),
         name: form.name,
         slug: form.slug,
+        typeSlugs: form.typeSlugs,
       })),
       way,
       waySlug: group.slug,

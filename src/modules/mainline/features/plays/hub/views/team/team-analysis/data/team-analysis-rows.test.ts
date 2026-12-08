@@ -66,6 +66,7 @@ describe("buildTeamAnalysisRows coverage", () => {
         memberId: "Bulba",
         memberName: "Bulba",
         moves: [{ name: "vine-whip", stab: true, typeSlug: "grass" }],
+        typeSlugs: ["grass", undefined],
       },
     ]);
     expect(water?.moveCount).toBe(1);

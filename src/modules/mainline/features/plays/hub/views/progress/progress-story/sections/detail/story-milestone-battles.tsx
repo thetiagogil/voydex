@@ -114,7 +114,15 @@ export const StoryMilestoneBattles = ({
                 className="focus-ring tile-link flex w-full items-center gap-4 text-left"
               >
                 <OpponentAvatar
-                  ace={lead}
+                  ace={
+                    lead
+                      ? {
+                          imageUrl: lead.imageUrl,
+                          name: lead.name,
+                          typeSlugs: lead.types.map((type) => type.slug),
+                        }
+                      : null
+                  }
                   className="size-10"
                   decorative
                   isTrainer={battle.isTrainer}

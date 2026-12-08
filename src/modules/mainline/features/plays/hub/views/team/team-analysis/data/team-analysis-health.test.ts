@@ -294,6 +294,7 @@ describe("buildTeamAnalysisHealth", () => {
                 memberId: "a",
                 memberName: "A",
                 moves: [{ name: "Move", stab, typeSlug: "fire" }],
+                typeSlugs: ["fire"],
               },
             ],
       moveCount: stab === null ? 0 : 1,

@@ -18,6 +18,7 @@ const row = (
   formSlug: "pidgey",
   levelMax: 5,
   levelMin: 2,
+  typeSlugs: ["normal", "flying"],
   wayName: "Tall grass",
   waySlug: "tall-grass",
   waySortOrder: 1,
@@ -57,6 +58,7 @@ describe("groupStoryPlacePokemon", () => {
         levels: "Lv. 2–7",
         name: "Pidgey",
         slug: "pidgey",
+        typeSlugs: ["normal", "flying"],
       },
     ]);
   });
@@ -102,10 +104,11 @@ const trade = row({
   handover: handover({
     giver: "A boy in the trade house",
     nickname: "MARCEL",
-    tradeFor: { name: "Abra", slug: "abra" },
+    tradeFor: { name: "Abra", slug: "abra", typeSlugs: ["psychic"] },
   }),
   levelMax: null,
   levelMin: null,
+  typeSlugs: ["psychic"],
   wayName: "In-game trade",
   waySlug: "trade",
   waySortOrder: 31,

@@ -20,9 +20,12 @@ const toneDotClassNames: Record<TipTone, string> = {
   warn: "bg-warn",
 };
 
-/* `fit` hugs a head with no inside (a Pokémon, a type); the rest are fixed. */
+/*
+ * `fit` hugs a head with no inside (a Pokémon, a type), growing on a computer
+ * so a long form name and both types keep to their lines; the rest are fixed.
+ */
 const widthClassNames = {
-  fit: "w-fit max-w-72",
+  fit: "w-fit max-w-72 md:max-w-96",
   lg: "w-80",
   md: "w-72",
   sm: "w-64",

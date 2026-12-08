@@ -29,6 +29,7 @@ describe("CoverageTip", () => {
             imageUrl: null,
             memberId: "a",
             memberName: "Lapras",
+            typeSlugs: ["water", "ice"],
             moves: [
               { name: "Surf", stab: true, typeSlug: "water" },
               { name: "Body Slam", stab: false, typeSlug: "normal" },
@@ -52,6 +53,7 @@ describe("CoverageTip", () => {
             imageUrl: null,
             memberId: "a",
             memberName: "Lapras",
+            typeSlugs: ["water", "ice"],
             moves: [{ name: "Surf", stab: true, typeSlug: "water" }],
           },
         ])}

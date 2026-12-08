@@ -46,6 +46,7 @@ const toStringValue = (value: unknown) => {
 const parseDecisionOptions = (
   value: unknown,
   formSlugByFormId: Map<number, string | null>,
+  formTypeSlugs: Readonly<Record<number, readonly string[]>>,
 ): StoryDecisionOption[] => {
   if (!Array.isArray(value)) {
     return [];
@@ -77,6 +78,9 @@ const parseDecisionOptions = (
                 : null,
             label,
             speciesName,
+            typeSlugs: Number.isFinite(formId)
+              ? (formTypeSlugs[formId] ?? [])
+              : [],
           },
         ]
       : [];
@@ -279,6 +283,7 @@ export const buildStoryProgressModel = ({
   badgeTypes,
   categories,
   decisionForms,
+  formTypeSlugs,
   milestones,
   placePokemon,
   snapshotEvents,
@@ -310,7 +315,7 @@ export const buildStoryProgressModel = ({
     ) {
       snapshotMembersByMilestoneId.set(
         milestoneId,
-        parsePlayTeamSnapshot(event.team_snapshots),
+        parsePlayTeamSnapshot(event.team_snapshots, formTypeSlugs),
       );
     }
   }
@@ -351,6 +356,7 @@ export const buildStoryProgressModel = ({
             decisionOptions: parseDecisionOptions(
               milestone.decision_options,
               formSlugByDecisionFormId,
+              formTypeSlugs,
             ),
             description: milestone.description,
             earlierToRecord: [],

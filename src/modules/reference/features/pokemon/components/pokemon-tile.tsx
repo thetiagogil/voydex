@@ -19,13 +19,11 @@ type PokemonTileProps = {
   nameReadAs?: string | null;
   /* Its National Pokédex number, the quiet line of its tip card. */
   number?: number | null;
-  /* Tints its portrait; neutral when it isn't known. */
-  primaryTypeSlug?: string | null;
   /*
-   * Every type it has, for its tip card: the first tints the card. Left
-   * out, the tip takes `primaryTypeSlug`.
+   * Every type it has: the first tints its portrait and its tip card, the
+   * tip shows them all. Empty where they aren't known (neutral).
    */
-  typeSlugs?: readonly string[];
+  typeSlugs: readonly string[];
 };
 
 /*
@@ -43,39 +41,34 @@ export const PokemonTile = ({
   name,
   nameReadAs,
   number,
-  primaryTypeSlug = null,
   typeSlugs,
-}: PokemonTileProps) => {
-  const types = typeSlugs ?? [primaryTypeSlug];
-
-  return (
-    <PokemonTip
-      pokemon={{
-        detail: number ? formatPokedexNumber(number) : null,
-        imageUrl,
-        name: nameReadAs ?? name,
-        typeSlugs: types,
-      }}
-      trigger={
-        <Link
-          href={href}
-          className={cn(
-            "flex h-full min-w-0 flex-col items-center gap-1.5 rounded-sm px-1 py-1.5 text-center transition-transform duration-150 hover:-translate-y-0.75",
-            className,
-          )}
-        >
-          <PokemonAvatar
-            className="w-full max-w-18"
-            decorative
-            imageUrl={imageUrl}
-            name={name}
-            typeSlugs={types}
-          />
-          <b className="copy-label line-clamp-2 w-full leading-tight text-balance wrap-break-word">
-            <PokemonShownName name={name} readAs={nameReadAs} />
-          </b>
-        </Link>
-      }
-    />
-  );
-};
+}: PokemonTileProps) => (
+  <PokemonTip
+    pokemon={{
+      detail: number ? formatPokedexNumber(number) : null,
+      imageUrl,
+      name: nameReadAs ?? name,
+      typeSlugs,
+    }}
+    trigger={
+      <Link
+        href={href}
+        className={cn(
+          "flex h-full min-w-0 flex-col items-center gap-1.5 rounded-sm px-1 py-1.5 text-center transition-transform duration-150 hover:-translate-y-0.75",
+          className,
+        )}
+      >
+        <PokemonAvatar
+          className="w-full max-w-18"
+          decorative
+          imageUrl={imageUrl}
+          name={name}
+          typeSlugs={typeSlugs}
+        />
+        <b className="copy-label line-clamp-2 w-full leading-tight text-balance wrap-break-word">
+          <PokemonShownName name={name} readAs={nameReadAs} />
+        </b>
+      </Link>
+    }
+  />
+);

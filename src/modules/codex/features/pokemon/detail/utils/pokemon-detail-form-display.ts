@@ -74,7 +74,8 @@ export type PokemonDetailFormOption = {
   label: string;
   /* The full form name, for the art's stand-in. */
   name: string;
-  typeSlug: string | null;
+  /* Every type it has: the first tints its art, its tip shows them all. */
+  typeSlugs: (string | undefined)[];
   value: string;
 };
 
@@ -121,7 +122,10 @@ export const getPokemonDetailFormOptions = ({
         imageUrl: getPokemonFormImageUrl(form.form, "sm"),
         label,
         name: form.form.name,
-        typeSlug: getPokemonDetailFormTypeSlug(form),
+        typeSlugs: [
+          form.typePair.primaryType?.slug,
+          form.typePair.secondaryType?.slug,
+        ],
         value: form.form.slug,
       },
     };

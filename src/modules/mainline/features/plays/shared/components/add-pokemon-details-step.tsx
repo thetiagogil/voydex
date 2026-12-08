@@ -105,7 +105,10 @@ export const AddPokemonDetailsStep = ({
                   ? formatShortFormName(pattern.formName, pattern.speciesName)
                   : pattern.speciesName,
                 name: pattern.formName ?? pattern.speciesName,
-                typeSlug: pattern.primaryType?.slug ?? null,
+                typeSlugs: [
+                  pattern.primaryType?.slug,
+                  pattern.secondaryType?.slug,
+                ],
                 value: String(pattern.formId),
               }),
             )}

@@ -6,6 +6,7 @@ import { OpponentAvatar } from "./opponent-avatar";
 const ace = {
   imageUrl: "https://assets.test/pokemon/starmie.webp",
   name: "Starmie",
+  typeSlugs: ["water", "psychic"],
 };
 
 describe("OpponentAvatar", () => {
@@ -51,6 +52,7 @@ describe("OpponentAvatar", () => {
         ace={{
           imageUrl: "https://assets.test/pokemon/zapdos.webp",
           name: "Zapdos",
+          typeSlugs: ["electric", "flying"],
         }}
         className="size-10"
         decorative

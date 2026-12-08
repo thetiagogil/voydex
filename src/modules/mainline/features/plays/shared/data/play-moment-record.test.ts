@@ -4,7 +4,7 @@ import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/play
 
 import {
   getPlayMomentRecord,
-  getPlayMomentTypeByFormId,
+  getPlayMomentTypeSlugsByFormId,
 } from "./play-moment-record";
 
 const event = (fields: Partial<Record<string, unknown>>) =>
@@ -48,15 +48,19 @@ describe("getPlayMomentRecord", () => {
     );
   });
 
-  it("tints the medallion with the type of a form on the roster", () => {
-    const typeByFormId = getPlayMomentTypeByFormId([
-      { form_id: 2, primaryType: { slug: "electric" } },
-      { form_id: null, primaryType: { slug: "grass" } },
+  it("gives the medallion every type of a form on the roster", () => {
+    const typeSlugsByFormId = getPlayMomentTypeSlugsByFormId([
+      {
+        form_id: 2,
+        primaryType: { slug: "electric" },
+        secondaryType: { slug: "poison" },
+      },
+      { form_id: null, primaryType: { slug: "grass" }, secondaryType: null },
     ]);
 
     expect(
-      getPlayMomentRecord(evolution, { typeByFormId }).medallion,
-    ).toMatchObject({ kind: "pokemon", typeSlugs: ["electric"] });
+      getPlayMomentRecord(evolution, { typeSlugsByFormId }).medallion,
+    ).toMatchObject({ kind: "pokemon", typeSlugs: ["electric", "poison"] });
   });
 
   it("fades a retired Pokémon and keeps the note that came with it", () => {

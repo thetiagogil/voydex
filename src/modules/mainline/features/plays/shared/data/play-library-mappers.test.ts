@@ -98,6 +98,56 @@ describe("buildMainlinePlayBrowseItems", () => {
     expect(buildItems({ games: [] })[0]?.regionName).toBeNull();
   });
 
+  it("gives the team the types each Play's own game has", () => {
+    /* Clefairy is Normal until Gen 6, then Fairy. Lucario is two types. */
+    const teamTypes = {
+      attributes: [
+        {
+          form_id: 35,
+          generation_start_id: 6,
+          primary_type_id: 18,
+          secondary_type_id: null,
+        },
+        {
+          form_id: 35,
+          generation_start_id: 1,
+          primary_type_id: 1,
+          secondary_type_id: null,
+        },
+        {
+          form_id: 448,
+          generation_start_id: 4,
+          primary_type_id: 2,
+          secondary_type_id: 9,
+        },
+      ],
+      typeSlugById: new Map([
+        [1, "normal"],
+        [2, "fighting"],
+        [9, "steel"],
+        [18, "fairy"],
+      ] as const),
+    };
+    const items = buildItems({
+      plays: [
+        buildPlay({ generation_id: 1, play_id: "red" }),
+        buildPlay({ generation_id: 9, play_id: "scarlet" }),
+      ],
+      teamMembers: [
+        { form_id: 35, play_id: "red", slot: 1 },
+        { form_id: 35, play_id: "scarlet", slot: 1 },
+        { form_id: 448, play_id: "scarlet", slot: 2 },
+      ] as MainlinePlayTeamMemberRow[],
+      teamTypes,
+    });
+
+    expect(items[0]?.activeTeam.typeSlugsByFormId).toEqual({ 35: ["normal"] });
+    expect(items[1]?.activeTeam.typeSlugsByFormId).toEqual({
+      35: ["fairy"],
+      448: ["fighting", "steel"],
+    });
+  });
+
   it("keeps unrecorded progress distinct from unavailable enrichment", () => {
     const notRecordedItem = buildItems()[0];
     const unavailableItem = buildItems({

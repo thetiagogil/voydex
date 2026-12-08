@@ -31,7 +31,7 @@ export const publicArt = {
       className={className}
       imageUrl={getPokemonFormImageUrl(pokemon)}
       name={pokemon.name}
-      typeSlugs={[pokemon.type]}
+      typeSlugs={pokemon.types}
     />
   ),
   pokemonAvatarSlot: ({ className }) => (

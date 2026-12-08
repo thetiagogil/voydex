@@ -1,5 +1,10 @@
 import type { OverviewPartnerFormRows } from "@/modules/mainline/features/plays/hub/views/overview/data/partner-choice-mapper";
+import {
+  getFormTypeSlugs,
+  toTypeSlugById,
+} from "@/modules/reference/features/pokemon/data/form-type-slugs";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
+import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 
 /* A caught Pokédex entry, as the Play's Pokédex view lists it. */
 export type OverviewCatchRow = {
@@ -14,8 +19,8 @@ export type OverviewCatch = {
   imageUrl: string | null;
   name: string;
   speciesId: number;
-  /* Its first type, for the tint behind it; null when it isn't known. */
-  typeSlug: string | null;
+  /* Every type it has, the first tinting it; empty when they aren't known. */
+  typeSlugs: PokemonTypeSlug[];
 };
 
 /* How many the Pokédex card shows: two rows of six. */
@@ -94,28 +99,17 @@ export const getLatestCatchForms = (
   );
 };
 
-/* The picked rows with their art and, where the types were read, their tint. */
+/* The picked rows with their art and, where they were read, their types. */
 export const buildOverviewLatestCatches = (
   rows: OverviewCatchRow[],
   formBySpeciesId: Map<number, OverviewCatchForm>,
   formRows: OverviewPartnerFormRows | null,
 ): OverviewCatch[] => {
-  const typeSlugById = new Map(
-    (formRows?.types ?? []).map((type) => [type.id, type.slug]),
-  );
-  /* Newest generation first, so each form keeps the first row it meets. */
-  const typeSlugByFormId = new Map<number, string | null>();
-
-  for (const attribute of (formRows?.attributes ?? []).toSorted(
-    (left, right) => right.generation_start_id - left.generation_start_id,
-  )) {
-    if (!typeSlugByFormId.has(attribute.form_id)) {
-      typeSlugByFormId.set(
-        attribute.form_id,
-        typeSlugById.get(attribute.primary_type_id) ?? null,
-      );
-    }
-  }
+  /* Read at the Play's generation already: its latest is the game's. */
+  const types = {
+    attributes: formRows?.attributes ?? [],
+    typeSlugById: toTypeSlugById(formRows?.types ?? []),
+  };
 
   return rows.flatMap((row): OverviewCatch[] => {
     if (row.species_id === null) {
@@ -131,7 +125,7 @@ export const buildOverviewLatestCatches = (
           : null,
         name: row.species_name ?? form?.name ?? "Pokémon",
         speciesId: row.species_id,
-        typeSlug: form ? (typeSlugByFormId.get(form.id) ?? null) : null,
+        typeSlugs: getFormTypeSlugs(types, form?.id, null),
       },
     ];
   });

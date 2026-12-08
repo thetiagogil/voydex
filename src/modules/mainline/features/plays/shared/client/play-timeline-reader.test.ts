@@ -96,7 +96,7 @@ describe("readMainlinePlayPokemonMoments", () => {
   const context = {
     badgeByMilestoneId: [],
     trophyMilestoneIds: [],
-    typeByFormId: [[25, "electric"]] as [number, "electric"][],
+    typeSlugsByFormId: [[25, ["electric"]]] as [number, "electric"[]][],
   };
   const row = (eventId: string, refs: unknown[] = []) => ({
     event_id: eventId,
@@ -183,7 +183,7 @@ describe("readMainlinePlayPokemonMoments", () => {
       context: {
         badgeByMilestoneId: [],
         trophyMilestoneIds: [],
-        typeByFormId: [],
+        typeSlugsByFormId: [],
       },
     });
     expect(readMomentContext).not.toHaveBeenCalled();

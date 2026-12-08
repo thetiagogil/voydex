@@ -56,9 +56,12 @@ export type PublicArt = {
   pokemonAvatarSlot: (props: { className?: string }) => ReactNode;
 };
 
-/* A Pokémon the public pages show: its name, render and type colour. */
+/*
+ * A Pokémon the public pages show: its name, render and every type it has
+ * in the example Play's game (Red), the first its colour.
+ */
 export type PublicPokemon = PublicPokemonForm & {
-  type: PublicTypeSlug;
+  types: readonly PublicTypeSlug[];
 };
 
 /*

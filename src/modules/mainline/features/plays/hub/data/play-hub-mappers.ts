@@ -271,7 +271,7 @@ export const buildMainlinePlayTeamRosterData = (
       context: {
         badgeByMilestoneId: [],
         trophyMilestoneIds: [],
-        typeByFormId: [],
+        typeSlugsByFormId: [],
       },
     },
     play: params.play,

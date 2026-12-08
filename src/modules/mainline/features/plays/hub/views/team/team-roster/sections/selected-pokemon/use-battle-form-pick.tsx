@@ -60,7 +60,7 @@ export const useBattleFormPick = (
             imageUrl: getPlayTeamMemberImageUrl(member, "sm"),
             label: "Base",
             name: getPlayTeamMemberName(member),
-            typeSlug: member.primaryType?.slug ?? null,
+            typeSlugs: [member.primaryType?.slug, member.secondaryType?.slug],
             value: baseFormValue,
           }),
           ...battle.forms.map((form) => {
@@ -77,7 +77,7 @@ export const useBattleFormPick = (
                 ),
                 label: form.label,
                 name: form.name,
-                typeSlug: form.primaryType?.slug ?? null,
+                typeSlugs: [form.primaryType?.slug, form.secondaryType?.slug],
                 value: form.slug,
               }),
               disabled: noFactor,

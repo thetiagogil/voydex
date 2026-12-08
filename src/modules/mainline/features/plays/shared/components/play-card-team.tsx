@@ -55,11 +55,11 @@ export const PlayCardTeam = ({
               detail={getPlayTeamMemberDetail(member)}
               imageUrl={getPlayTeamMemberImageUrl(member)}
               name={getPlayTeamMemberPokemonName(member)}
-              typeSlugs={[
+              typeSlugs={
                 member.form_id
-                  ? (team.typeSlugByFormId[member.form_id] ?? null)
-                  : null,
-              ]}
+                  ? (team.typeSlugsByFormId[member.form_id] ?? [])
+                  : []
+              }
             />
           ) : (
             <PokemonAvatarSlot label={`Open slot ${position}`} />

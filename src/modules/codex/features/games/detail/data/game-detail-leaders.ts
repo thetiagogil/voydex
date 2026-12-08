@@ -1,4 +1,9 @@
 import type { CodexGameLeader } from "@/modules/codex/features/games/detail/types";
+import {
+  getFormTypeSlugs,
+  toTypeSlugById,
+  type FormTypeAttributeRow,
+} from "@/modules/reference/features/pokemon/data/form-type-slugs";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import { getTrainerPortraitUrl } from "@/modules/reference/features/trainers/data/trainer-portraits";
 import type {
@@ -40,6 +45,8 @@ export type CodexLeaderTeamMemberRow = {
 };
 
 export type CodexLeaderRows = {
+  /* The forms' types up to the game's generation. */
+  attributes: FormTypeAttributeRow[];
   /* Which stored form reaches each battle form an opponent's Pokémon takes (Gigantamax Charizard: Charizard). */
   battleFormBases: { base_form_id: number; battle_form_id: number }[];
   forms: Pick<PokemonForm, "id" | "is_default" | "name" | "slug">[];
@@ -138,6 +145,11 @@ export const buildGameLeaders = (
   gameId: number,
 ): CodexGameLeader[] => {
   const typeById = new Map(rows.types.map((type) => [type.id, type]));
+  /* Read up to the game's generation: a form's latest is the game's. */
+  const formTypes = {
+    attributes: rows.attributes,
+    typeSlugById: toTypeSlugById(rows.types),
+  };
   const formById = new Map(rows.forms.map((form) => [form.id, form]));
   const speciesById = new Map(
     rows.species.map((species) => [species.id, species]),
@@ -201,6 +213,7 @@ export const buildGameLeaders = (
             ? {
                 imageUrl: getPokemonFormImageUrl(aceForm, "sm"),
                 name: aceForm.is_default ? aceSpecies.name : aceForm.name,
+                typeSlugs: getFormTypeSlugs(formTypes, aceForm.id, null),
               }
             : null,
         key: String(opponent.id),

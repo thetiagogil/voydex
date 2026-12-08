@@ -19,7 +19,7 @@ export const toPokemonFormOption = ({
   imageUrl,
   label,
   name,
-  typeSlug,
+  typeSlugs,
   types,
   value,
 }: {
@@ -31,7 +31,8 @@ export const toPokemonFormOption = ({
   label: string;
   /* The full form name, for the art's stand-in. */
   name: string;
-  typeSlug: string | null;
+  /* Every type it has: the first tints its art, its tip shows them all. */
+  typeSlugs: readonly (string | null | undefined)[];
   /* Its types as small marks at the end of the row. */
   types?: { name: string; slug: string }[];
   value: string;
@@ -46,7 +47,7 @@ export const toPokemonFormOption = ({
       name={name}
       /* Its types are at the end of its row: the row says all a tip would. */
       noTip={types?.length ? "shown" : undefined}
-      typeSlugs={[typeSlug]}
+      typeSlugs={typeSlugs}
       className="size-8"
     />
   ),

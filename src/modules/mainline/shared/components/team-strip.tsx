@@ -9,7 +9,8 @@ export type TeamStripMember = {
   name: string;
   /* 1 to 6. */
   slot: number;
-  typeSlug: string | null;
+  /* Every type it has, as the team's game has them. */
+  typeSlugs: readonly string[];
 };
 
 /*
@@ -37,7 +38,7 @@ export const TeamStrip = ({
             <PokemonAvatar
               imageUrl={member.imageUrl}
               name={member.name}
-              typeSlugs={[member.typeSlug]}
+              typeSlugs={member.typeSlugs}
             />
           ) : (
             <PokemonAvatarSlot label={`Open slot ${index + 1}`} />

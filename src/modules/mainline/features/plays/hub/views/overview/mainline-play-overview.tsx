@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { toPokedexMode } from "@/config/play-tracking";
 import { appRoutes } from "@/config/routes";
-import { getPlayMomentTypeByFormId } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
+import { getPlayMomentTypeSlugsByFormId } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type { MainlinePlayOverviewData } from "@/modules/mainline/features/plays/hub/types";
 import type { MilestoneBadge } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 
@@ -68,7 +68,7 @@ export const MainlinePlayOverview = ({
           ),
         ),
         trophyMilestoneIds: new Set(data.trophyMilestoneIds),
-        typeByFormId: getPlayMomentTypeByFormId(data.teamPreview),
+        typeSlugsByFormId: getPlayMomentTypeSlugsByFormId(data.teamPreview),
       }}
       events={data.timelinePreview}
       historyHref={appRoutes.mainlinePlayHistory(playId)}

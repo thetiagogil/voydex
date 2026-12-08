@@ -131,7 +131,7 @@ export const readMainlinePlayPokemonMoments = async (
       context: {
         badgeByMilestoneId: [],
         trophyMilestoneIds: [],
-        typeByFormId: [],
+        typeSlugsByFormId: [],
       },
     };
   }

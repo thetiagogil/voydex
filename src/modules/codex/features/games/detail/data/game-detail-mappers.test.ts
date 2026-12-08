@@ -66,6 +66,7 @@ const rows = (): GameDetailRows => ({
     { id: 8, name: "Generation VIII", sort_order: 8 },
   ] as Generation[],
   leaders: {
+    attributes: [],
     battleFormBases: [],
     forms: [],
     members: [],

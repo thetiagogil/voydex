@@ -872,7 +872,7 @@ export const StoryBattleReport = ({
                     <SmallSticker
                       imageUrl={member.imageUrl}
                       name={member.formName ?? member.speciesName}
-                      typeSlugs={[]}
+                      typeSlugs={member.typeSlugs}
                     />
                   </li>
                 ))}

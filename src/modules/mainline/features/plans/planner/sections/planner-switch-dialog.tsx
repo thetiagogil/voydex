@@ -19,7 +19,7 @@ export type PlannerSwitchPokemon = {
   /* What it loses, such as "Ability: Illuminate · Move: Psychic"; none when it leaves. */
   lost?: string;
   name: string;
-  typeSlug: string | null;
+  typeSlugs: readonly string[];
 };
 
 const SwitchList = ({
@@ -42,7 +42,7 @@ const SwitchList = ({
             className="size-10 shrink-0"
             imageUrl={entry.imageUrl}
             name={entry.name}
-            typeSlugs={[entry.typeSlug]}
+            typeSlugs={entry.typeSlugs}
           />
           <span className="min-w-0">
             <span className="text-ink copy-strong block truncate">

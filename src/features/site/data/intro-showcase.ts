@@ -5,9 +5,13 @@ import type { PublicGame, PublicPokemon } from "@/config/public-art";
  * Charmander on day one, Charmeleon along the way, Charizard months later.
  */
 export const stepPartners = {
-  dayOne: { name: "Charmander", slug: "charmander", type: "fire" },
-  alongTheWay: { name: "Charmeleon", slug: "charmeleon", type: "fire" },
-  monthsLater: { name: "Charizard", slug: "charizard", type: "fire" },
+  dayOne: { name: "Charmander", slug: "charmander", types: ["fire"] },
+  alongTheWay: { name: "Charmeleon", slug: "charmeleon", types: ["fire"] },
+  monthsLater: {
+    name: "Charizard",
+    slug: "charizard",
+    types: ["fire", "flying"],
+  },
 } as const satisfies Record<string, PublicPokemon>;
 
 /* The games on the "Pick a game" shelf; the example Play's game is the one picked. */
@@ -27,17 +31,17 @@ export const introPlan: {
 } = {
   name: "Kanto sweep",
   picks: [
-    { name: "Gengar", slug: "gengar", type: "ghost" },
-    { name: "Lapras", slug: "lapras", type: "water" },
-    { name: "Dragonite", slug: "dragonite", type: "dragon" },
+    { name: "Gengar", slug: "gengar", types: ["ghost", "poison"] },
+    { name: "Lapras", slug: "lapras", types: ["water", "ice"] },
+    { name: "Dragonite", slug: "dragonite", types: ["dragon", "flying"] },
   ],
   slots: 5,
 };
 
 /* A few Codex entries, as its list draws them. */
 export const introCodexEntries: readonly PublicPokemon[] = [
-  { name: "Arcanine", slug: "arcanine", type: "fire" },
-  { name: "Eevee", slug: "eevee", type: "normal" },
-  { name: "Mewtwo", slug: "mewtwo", type: "psychic" },
-  { name: "Bulbasaur", slug: "bulbasaur", type: "grass" },
+  { name: "Arcanine", slug: "arcanine", types: ["fire"] },
+  { name: "Eevee", slug: "eevee", types: ["normal"] },
+  { name: "Mewtwo", slug: "mewtwo", types: ["psychic"] },
+  { name: "Bulbasaur", slug: "bulbasaur", types: ["grass", "poison"] },
 ];

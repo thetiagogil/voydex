@@ -172,6 +172,7 @@ export const StoryMilestoneDetail = ({
             <StoryPokemonEvidence
               imageUrl={selectedDecision.imageUrl}
               name={selectedDecision.speciesName}
+              typeSlugs={selectedDecision.typeSlugs}
             />
           ) : (
             <p className="copy-strong">

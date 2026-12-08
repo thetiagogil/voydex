@@ -4,14 +4,15 @@ import type {
   MyPlanMember,
 } from "@/modules/mainline/features/plans/my-plans/data/my-plans-model";
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
+import { getFormTypeSlugs } from "@/modules/reference/features/pokemon/data/form-type-slugs";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
+import { readFormTypeSource } from "@/modules/reference/features/pokemon/server/form-type-reader";
 import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
-import { uniqueNumberIds } from "@/shared/utils/collections";
 import type { MainlinePageRead } from "@/modules/mainline/shared/client/use-local-page-data";
 
 /*
  * Plans: every Plan with its version group, who follows it and its six
- * Pokémon (each tinted by its primary type, read at the Plan's generation).
+ * Pokémon (each with its types, read at the Plan's generation).
  */
 export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
   const supabase = await getLocalQueryClient();
@@ -52,19 +53,12 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
   }
 
   const members = membersResult.data ?? [];
-  const formIds = uniqueNumberIds(
-    members.map((member) => member.target_form_id),
-  );
-  const [attributesResult, typesResult, gamesResult] = await Promise.all([
-    formIds.length
-      ? supabase
-          .schema("reference")
-          .from("pokemon_attributes")
-          .select("form_id, generation_start_id, primary_type_id")
-          .in("form_id", formIds)
-          .order("generation_start_id", { ascending: false })
-      : null,
-    supabase.schema("reference").from("types").select("id, slug"),
+  const [types, gamesResult] = await Promise.all([
+    /* A missing tint falls back to neutral; it never hides a Plan. */
+    readFormTypeSource(
+      supabase,
+      members.map((member) => member.target_form_id),
+    ),
     /* The versions the Plans are for, for their names. */
     supabase
       .schema("reference")
@@ -75,17 +69,6 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
         plans.flatMap((plan) => (plan.game_slug ? [plan.game_slug] : [])),
       ),
   ]);
-
-  /* A missing tint falls back to neutral; it never hides a Plan. */
-  const attributes = attributesResult?.error
-    ? []
-    : (attributesResult?.data ?? []);
-  const typeSlugById = new Map(
-    (typesResult.error ? [] : typesResult.data).map((type) => [
-      type.id,
-      type.slug,
-    ]),
-  );
 
   const gameNameBySlug = new Map(
     (gamesResult.error ? [] : gamesResult.data).map((game) => [
@@ -99,27 +82,20 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
 
     const planMembers = members
       .filter((member) => member.team_plan_id === plan.team_plan_id)
-      .map((member): MyPlanMember => {
-        const attribute = attributes.find(
-          (row) =>
-            row.form_id === member.target_form_id &&
-            (plan.generation_id === null ||
-              row.generation_start_id <= plan.generation_id),
-        );
-
-        return {
-          formSlug: member.target_form_slug ?? "",
-          imageUrl: getPokemonFormImageUrl({
-            name: member.target_form_name ?? member.target_species_name ?? "",
-            slug: member.target_form_slug,
-          }),
-          name: member.target_species_name ?? "Pokémon",
-          slot: member.slot ?? 0,
-          typeSlug: attribute
-            ? (typeSlugById.get(attribute.primary_type_id) ?? null)
-            : null,
-        };
-      });
+      .map((member): MyPlanMember => ({
+        formSlug: member.target_form_slug ?? "",
+        imageUrl: getPokemonFormImageUrl({
+          name: member.target_form_name ?? member.target_species_name ?? "",
+          slug: member.target_form_slug,
+        }),
+        name: member.target_species_name ?? "Pokémon",
+        slot: member.slot ?? 0,
+        typeSlugs: getFormTypeSlugs(
+          types,
+          member.target_form_id,
+          plan.generation_id,
+        ),
+      }));
 
     /* The version the Plan is for: one saved for either is its first. */
     const versionGroupName = plan.version_group_name ?? "Unknown game";

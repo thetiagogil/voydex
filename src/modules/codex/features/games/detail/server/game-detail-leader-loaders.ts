@@ -9,12 +9,14 @@ const readFailure = "Unable to load the game's leaders.";
 
 /*
  * One version group's Gym Leaders, kahunas and Champion, with every team
- * they field (the builder keeps the first battle) and the Pokémon in them.
+ * they field (the builder keeps the first battle) and the Pokémon in them,
+ * with their types as the game's generation has them.
  * Readable signed out, as the whole Codex is.
  */
 export const loadGameLeaderRows = async (
   supabase: ServerSupabaseClient,
   versionGroupId: number,
+  generationId: number,
 ): Promise<CodexLeaderRows> => {
   const tracking = supabase.schema("tracking");
   const reference = supabase.schema("reference");
@@ -38,6 +40,7 @@ export const loadGameLeaderRows = async (
 
   if (!opponents.length) {
     return {
+      attributes: [],
       battleFormBases: [],
       forms: [],
       members: [],
@@ -87,7 +90,7 @@ export const loadGameLeaderRows = async (
     ...memberFormIds,
     ...battleFormBases.map((base) => base.base_form_id),
   ]);
-  const [formsResult, speciesResult] = await Promise.all([
+  const [formsResult, speciesResult, attributesResult] = await Promise.all([
     formIds.length
       ? reference
           .from("pokemon_forms")
@@ -100,13 +103,23 @@ export const loadGameLeaderRows = async (
           .select("id, name")
           .in("id", speciesIds)
       : null,
+    formIds.length
+      ? reference
+          .from("pokemon_attributes")
+          .select(
+            "form_id, generation_start_id, primary_type_id, secondary_type_id",
+          )
+          .in("form_id", formIds)
+          .lte("generation_start_id", generationId)
+      : null,
   ]);
 
-  if (formsResult?.error || speciesResult?.error) {
+  if (formsResult?.error || speciesResult?.error || attributesResult?.error) {
     throw new Error(readFailure);
   }
 
   return {
+    attributes: attributesResult?.data ?? [],
     battleFormBases,
     forms: formsResult?.data ?? [],
     members,

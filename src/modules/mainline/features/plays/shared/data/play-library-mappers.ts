@@ -13,8 +13,14 @@ import type {
   PlayBrowseTag,
 } from "@/modules/mainline/features/plays/shared/types";
 import { getGameCoverImageUrl } from "@/modules/reference/features/games/data/game-images";
+import {
+  emptyFormTypeSource,
+  getFormTypeSlugsByFormId,
+  type FormTypeSource,
+} from "@/modules/reference/features/pokemon/data/form-type-slugs";
 import type { Game } from "@/modules/reference/types";
 import type { ReferenceRow, ViewRow } from "@/shared/types/database-helpers";
+import { uniqueNumberIds } from "@/shared/utils/collections";
 
 export type PlayBrowseRegion = Pick<ReferenceRow<"regions">, "id" | "name">;
 
@@ -58,8 +64,8 @@ type BuildMainlinePlayBrowseItemsParams = {
   /* Each Play's tags by Play id; empty when they couldn't be read. */
   tagsByPlayId?: ReadonlyMap<string, PlayBrowseTag[]>;
   teamMembers: MainlinePlayTeamMemberRow[];
-  /* Each team member's primary type slug by form id; empty when unknown. */
-  teamTypeSlugByFormId?: Record<number, string>;
+  /* The team's types in every generation, read at each Play's game. */
+  teamTypes?: FormTypeSource;
 };
 
 const clampPercent = (value: number) => {
@@ -190,7 +196,7 @@ export const buildMainlinePlayBrowseItems = ({
   storyRows,
   tagsByPlayId = new Map(),
   teamMembers,
-  teamTypeSlugByFormId = {},
+  teamTypes = emptyFormTypeSource,
 }: BuildMainlinePlayBrowseItemsParams): PlayBrowseItem[] => {
   const milestonesByPlayId = groupByPlayId(storyRows.milestones);
   const categoriesByPlayId = groupByPlayId(storyRows.categories);
@@ -209,6 +215,13 @@ export const buildMainlinePlayBrowseItems = ({
     const playId = play.play_id;
     const game = play.game_id ? gameById.get(play.game_id) : undefined;
     const playTeam = playId ? (teamByPlayId.get(playId) ?? []) : [];
+    const activeMembers = playTeam
+      .toSorted(
+        (firstMember, secondMember) =>
+          (firstMember.slot ?? Number.MAX_SAFE_INTEGER) -
+          (secondMember.slot ?? Number.MAX_SAFE_INTEGER),
+      )
+      .slice(0, 6);
     const overview = playId ? overviewByPlayId.get(playId) : undefined;
     /* Story turned off: no next objective, as Play Overview shows it. */
     const storyTracked = overview?.story_tracking_enabled ?? true;
@@ -216,15 +229,14 @@ export const buildMainlinePlayBrowseItems = ({
     return {
       ...play,
       activeTeam: {
-        members: playTeam
-          .toSorted(
-            (firstMember, secondMember) =>
-              (firstMember.slot ?? Number.MAX_SAFE_INTEGER) -
-              (secondMember.slot ?? Number.MAX_SAFE_INTEGER),
-          )
-          .slice(0, 6),
+        members: activeMembers,
         state: availability.team ? "available" : "unavailable",
-        typeSlugByFormId: teamTypeSlugByFormId,
+        /* As the Play's game has them: Clefairy is Normal in Red. */
+        typeSlugsByFormId: getFormTypeSlugsByFormId(
+          teamTypes,
+          uniqueNumberIds(activeMembers.map((member) => member.form_id)),
+          play.generation_id,
+        ),
       },
       coverImageUrl: game ? getGameCoverImageUrl(game) : null,
       progress: buildProgress(overview, availability.progress),

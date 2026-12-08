@@ -79,6 +79,7 @@ const getCoverageHits = ({
             memberId: getTeamAnalysisMemberId(member),
             memberName: getPlayTeamMemberName(member),
             moves,
+            typeSlugs: [member.primaryType?.slug, member.secondaryType?.slug],
           },
         ]
       : [];

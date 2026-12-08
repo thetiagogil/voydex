@@ -1,17 +1,17 @@
-import { getPokemonTypeSlugAtGeneration } from "@/modules/mainline/shared/data/pokemon-type-at-generation";
 import type { PlayTeam } from "@/modules/mainline/shared/types";
 import {
   getPlayTeamMemberImageUrl,
   getPlayTeamMemberName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+import { getFormTypeSlugs } from "@/modules/reference/features/pokemon/data/form-type-slugs";
+import { readFormTypeSource } from "@/modules/reference/features/pokemon/server/form-type-reader";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
-import { uniqueNumberIds } from "@/shared/utils/collections";
 
 const readFailure = "Unable to load those Plays.";
 
 /*
  * Plays by name, each with its current team: its active Pokémon by slot,
- * tinted by primary type as it stood in that Play's generation (Clefairy is
+ * with their types as they stood in that Play's generation (Clefairy is
  * Normal in Red). Plays you can't read are left out.
  */
 export const readPlayTeams = async (
@@ -47,17 +47,12 @@ export const readPlayTeams = async (
 
   const plays = playsResult.data ?? [];
   const team = teamResult.data ?? [];
-  const formIds = uniqueNumberIds(team.map((member) => member.form_id));
   const groupIds = [...new Set(plays.map((play) => play.version_group_id))];
-  const [attributesResult, typesResult, groupsResult] = await Promise.all([
-    formIds.length
-      ? supabase
-          .schema("reference")
-          .from("pokemon_attributes")
-          .select("form_id, generation_start_id, primary_type_id")
-          .in("form_id", formIds)
-      : Promise.resolve({ data: [], error: null }),
-    supabase.schema("reference").from("types").select("id, slug"),
+  const [types, groupsResult] = await Promise.all([
+    readFormTypeSource(
+      supabase,
+      team.map((member) => member.form_id),
+    ),
     supabase
       .schema("reference")
       .from("version_groups")
@@ -65,13 +60,10 @@ export const readPlayTeams = async (
       .in("id", groupIds),
   ]);
 
-  if (attributesResult.error || typesResult.error || groupsResult.error) {
+  if (groupsResult.error) {
     throw new Error(readFailure);
   }
 
-  const typeSlugById = new Map(
-    (typesResult.data ?? []).map((type) => [type.id, type.slug]),
-  );
   const generationByGroup = new Map(
     (groupsResult.data ?? []).map((group) => [group.id, group.generation_id]),
   );
@@ -84,12 +76,11 @@ export const readPlayTeams = async (
           imageUrl: getPlayTeamMemberImageUrl(member),
           name: getPlayTeamMemberName(member),
           slot: member.slot ?? 0,
-          typeSlug: getPokemonTypeSlugAtGeneration({
-            attributes: attributesResult.data ?? [],
-            formId: member.form_id,
-            generationId: generationByGroup.get(play.version_group_id) ?? null,
-            typeSlugById,
-          }),
+          typeSlugs: getFormTypeSlugs(
+            types,
+            member.form_id,
+            generationByGroup.get(play.version_group_id) ?? null,
+          ),
         })),
       playId: play.id,
       playName: play.name,

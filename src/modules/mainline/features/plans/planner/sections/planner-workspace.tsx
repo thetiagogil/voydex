@@ -393,7 +393,7 @@ export const PlannerWorkspace = ({
       key: `${slot}-${formId}`,
       lost,
       name: pokemon?.name ?? "Pokémon",
-      typeSlug: pokemon?.types[0]?.slug ?? null,
+      typeSlugs: pokemon?.types.map((type) => type.slug) ?? [],
     };
   };
 

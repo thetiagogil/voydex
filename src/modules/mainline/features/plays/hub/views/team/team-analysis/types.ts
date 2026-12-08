@@ -13,6 +13,8 @@ export type TeamAnalysisCoverageHit = {
   memberName: string;
   /* `stab` when the move shares a type with its user. */
   moves: { name: string; stab: boolean; typeSlug: string }[];
+  /* Its own types, the first tinting its picture. */
+  typeSlugs: readonly (string | null | undefined)[];
 };
 
 export type TeamAnalysisCoverageRow = {

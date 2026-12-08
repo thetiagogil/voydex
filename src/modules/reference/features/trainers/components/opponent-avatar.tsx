@@ -2,7 +2,12 @@ import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/p
 import { getTrainerInitials } from "@/modules/reference/features/trainers/data/trainer-initials";
 import { cn } from "@/shared/utils/cn";
 
-type OpponentAce = { imageUrl: string | null; name: string };
+type OpponentAce = {
+  imageUrl: string | null;
+  name: string;
+  /* Its own types, for its tip; the disc wears the trainer's. */
+  typeSlugs: readonly (string | null | undefined)[];
+};
 
 /*
  * Who you battle, at a glance: the trainer's portrait on a disc tinted by
@@ -53,7 +58,7 @@ export const OpponentAvatar = ({
           name={ace.name}
           /* The tint is the trainer's type, not the ace's own. */
           tint={typeSlug}
-          typeSlugs={[]}
+          typeSlugs={ace.typeSlugs}
         />
       ) : null}
     </span>
@@ -63,6 +68,7 @@ export const OpponentAvatar = ({
       decorative={decorative || ace === null}
       imageUrl={ace?.imageUrl ?? null}
       name={ace?.name ?? name}
-      typeSlugs={[typeSlug]}
+      tint={typeSlug}
+      typeSlugs={ace?.typeSlugs ?? []}
     />
   );
