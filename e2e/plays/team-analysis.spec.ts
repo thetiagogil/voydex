@@ -47,11 +47,14 @@ test.describe("Team analysis", () => {
     await expectAccessible(page);
   });
 
-  test("shows the four grades two by two on a phone's first screen, level with each other @phone", async ({
+  test("shows the four grades one a row on a phone's first screen, none wrapping @phone", async ({
     isMobile,
     page,
   }) => {
-    test.skip(!isMobile, "The computer shows them four across.");
+    test.skip(
+      !isMobile,
+      "The computer shows them two by two, then four across.",
+    );
     const playId = await startPlay(page, {
       game: "Pokémon Red, 1996",
       name: uniquePlayName("Analysis phone run"),
@@ -87,6 +90,8 @@ test.describe("Team analysis", () => {
 
           return {
             bottom: box.bottom,
+            /* The title on one line: no wrap on a phone. */
+            headingLines: range.getClientRects().length,
             left: box.left,
             /* The "i" against the middle of the title's first line. */
             tipOffLine: tip.top + tip.height / 2 - (line.top + line.height / 2),
@@ -108,18 +113,19 @@ test.describe("Team analysis", () => {
       const size = `at ${width}px`;
 
       expect(cards, size).toHaveLength(4);
-      /* Two rows of two, and a row's cards agree line by line. */
-      for (const [first, second] of [
-        [cards[0], cards[1]],
-        [cards[2], cards[3]],
-      ]) {
-        expect(second.left, size).toBeGreaterThan(first.left);
-        expect(second.top, size).toBe(first.top);
-        expect(second.bottom, size).toBe(first.bottom);
-        expect(second.verdictTop, size).toBe(first.verdictTop);
-        expect(second.scaleTop, size).toBe(first.scaleTop);
+      /* One a row, the same height, each title on one line beside its verdict. */
+      for (const [index, card] of cards.entries()) {
+        expect(card.left, size).toBe(cards[0].left);
+        /* A line with a type's dot in it may sit a pixel or two taller. */
+        expect(
+          Math.abs(card.bottom - card.top - (cards[0].bottom - cards[0].top)),
+          size,
+        ).toBeLessThan(2);
+        expect(card.headingLines, size).toBe(1);
+        expect(card.scaleTop, size).toBeGreaterThan(card.verdictTop);
+        if (index)
+          expect(card.top, size).toBeGreaterThan(cards[index - 1].bottom);
       }
-      expect(cards[2].top, size).toBeGreaterThan(cards[0].bottom);
       for (const card of cards) {
         expect(Math.abs(card.tipOffLine), size).toBeLessThan(1);
       }

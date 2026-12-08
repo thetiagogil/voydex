@@ -1153,6 +1153,13 @@ layout. The look is the same Center look.
   head's Status dialog), the whole row a tap. Settings
   starts with Your data, and Your data with Install, the row that keeps
   the data. A computer keeps every card on one page.
+- **Side by side only when it fits at 320px** (Tiago's rule,
+  2026-12-08). A card or a figure whose words would wrap in half a phone
+  stands one a row instead, in as few lines as it can: Team analysis's
+  four cards are each two lines (the title and its verdict, then its line
+  and the grade's steps), and Statistics' four figures put the label
+  beside the number (`StatTile` `phoneRow`). A settings row's button fills
+  the row under its words (`SettingsRow`), as do a Play's Status rows.
 - **The rest, shorter on a phone**: History's rows sit closer, a game's
   own milestone words take two lines at most, and Add a note is the red
   +. Team analysis keeps its verdict and four cards, and its matchups
