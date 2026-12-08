@@ -13,7 +13,7 @@ export type TeamStripMember = {
 };
 
 /*
- * A team's six slots at a glance (My Plans' cards, the unsaved Plan offer,
+ * A team's six slots at a glance (Plans' cards, the unsaved Plan offer,
  * a Play that follows a Plan or keeps a rule):
  * each Pokémon as the one small Pokémon (`PokemonAvatar`), open slots
  * dashed.

@@ -59,7 +59,7 @@ The active source follows these ownership rules:
   every Codex address resolves through. The Pokémon type filter is the
   reference module's `PokemonTypeFilter`, shared with Mainline.
 - Mainline's features are `home` (Mainline Home), `plays`, `plans` (the Team
-  Planner and My Plans), `stats` and `collection`. `src/modules/mainline/shared`
+  Planner and Plans), `stats` and `collection`. `src/modules/mainline/shared`
   holds what several of them read: the team type analysis (Team Analysis and
   the Planner), the trainer's Pokémon reader and model (Collection and
   Statistics), the build-option readers (the roster editor and the Planner's slot
@@ -761,7 +761,7 @@ Current route groups remain:
   Games browse/detail, and game Pokedex routes;
 - app (open to everyone, data on the device, `src/app/(app)/app`): Home (`/app`), Plays and New Play, every Play
   Hub view (Overview, Team Roster, Plan and Analysis, Story, Pokédex,
-  Collectibles, History, Settings), the Team Planner and My Plans
+  Collectibles, History, Settings), the Team Planner and Plans
   (`/app/planner`, `/app/plans`), `/app/statistics`, `/app/collection`,
   `/app/library`, `/app/settings` and `/app/you`.
 

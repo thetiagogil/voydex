@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 
 import { appRoutes } from "@/config/routes";
-import { codexHeadPickerTriggerClassName } from "@/modules/codex/shared/components/codex-head";
+import { pageTrailPickerTriggerClassName } from "@/shared/components/page-trail";
 import { getPokedexShortName } from "@/modules/codex/shared/utils/game-names";
 import { formatPokedexName } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 import type { GamePokedexData } from "@/modules/reference/types";
@@ -26,7 +26,7 @@ export const GamePokedexPicker = ({ data }: GamePokedexPickerProps) => {
   return (
     <SelectControl
       ariaLabel={`Choose another Pokédex. Now showing the ${label}`}
-      className={codexHeadPickerTriggerClassName}
+      className={pageTrailPickerTriggerClassName}
       options={data.pokedexes.map((pokedex) => {
         const count = data.pokemonCountByPokedexId[pokedex.id];
 

@@ -132,7 +132,8 @@ export type PlannerVersionGroup = {
 
 /* A version group in the Planner's picker. */
 export type PlannerVersionGroupOption = {
-  gameSlugs: string[];
+  /* Its versions, in order, each a version a Plan can be for. */
+  games: { name: string; slug: string }[];
   generationNumeral: string;
   name: string;
   regionName: string | null;
@@ -175,7 +176,7 @@ export type SavedPlan = {
   statusSlug: string | null;
   /* When it was last saved; a new save remounts the Planner on fresh ids. */
   updatedAt: string | null;
-  /* The version it is for, by its game's slug; null for either. */
+  /* The version it is for, by its game's slug. */
   versionGameSlug: string | null;
   versionGroupSlug: string;
 };
@@ -189,8 +190,6 @@ export type PlannerEmbedding = {
 export type PlannerPageData = {
   context: PlannerContext;
   plan: SavedPlan | null;
-  /* How many Plans the trainer has, for My Plans' count. */
-  planCount: number;
   /* Keys this browser's unsaved draft to the signed-in trainer. */
   trainerId: string;
   versionGroups: PlannerVersionGroupOption[];

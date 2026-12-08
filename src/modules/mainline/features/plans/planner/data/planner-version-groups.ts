@@ -35,7 +35,10 @@ export const buildPlannerVersionGroupOptions = (
       return games.length && generation
         ? [
             {
-              gameSlugs: games.map((game) => game.slug),
+              games: games.map((game) => ({
+                name: game.name,
+                slug: game.slug,
+              })),
               generationNumeral: getGenerationNumeral(generation.name),
               generationOrder: generation.sort_order,
               name: group.name,
@@ -51,8 +54,8 @@ export const buildPlannerVersionGroupOptions = (
         right.generationOrder - left.generationOrder ||
         right.sortOrder - left.sortOrder,
     )
-    .map(({ gameSlugs, generationNumeral, name, regionName, slug }) => ({
-      gameSlugs,
+    .map(({ games, generationNumeral, name, regionName, slug }) => ({
+      games,
       generationNumeral,
       name,
       regionName,

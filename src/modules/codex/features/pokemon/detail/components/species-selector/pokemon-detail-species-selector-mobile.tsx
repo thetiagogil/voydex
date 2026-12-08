@@ -14,7 +14,7 @@ import {
   getPokemonMenuEmptyLabel,
   type PokemonMenuLoadState,
 } from "@/modules/codex/features/pokemon/detail/client/pokemon-detail-species-menu-model";
-import { codexHeadPickerTriggerClassName } from "@/modules/codex/shared/components/codex-head";
+import { pageTrailPickerTriggerClassName } from "@/shared/components/page-trail";
 import type { PokemonDetailMenuPokemon } from "@/modules/reference/types";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Button } from "@/shared/components/ui/button";
@@ -65,7 +65,7 @@ export const PokemonDetailSpeciesSelectorMobile = ({
           variant="ghost"
           disabled={!activeVersionGroupSlug}
           className={cn(
-            codexHeadPickerTriggerClassName,
+            pageTrailPickerTriggerClassName,
             /* The button's own room for its chevron would push the next slash away. */
             "has-data-[icon=inline-end]:pr-1 md:hidden",
           )}

@@ -12,11 +12,16 @@ import { useLocalPageData } from "@/modules/mainline/shared/client/use-local-pag
  * Pokémon come from its pre-built file and the Plan from the device
  * (`useLocalPageData`), with no download to wait on.
  */
-export const MainlinePlannerRoute = (input: {
+export const MainlinePlannerRoute = ({
+  versionGameSlug = null,
+  ...input
+}: {
   planId: string | null;
+  /* A new Plan's version, as New Plan's shelf or a shared link has it. */
+  versionGameSlug?: string | null;
   versionGroupSlug: string | null;
 }) => {
-  const { key, read } = plannerPageRead(input);
+  const { key, read } = plannerPageRead({ ...input, versionGameSlug });
   const data = useLocalPageData(key, read);
 
   /* An archived Plan stays in the archived list; it doesn't open. */
@@ -24,5 +29,7 @@ export const MainlinePlannerRoute = (input: {
     redirect(appRoutes.mainlinePlansArchived);
   }
 
-  return <MainlinePlannerPage data={data} />;
+  return (
+    <MainlinePlannerPage data={data} initialVersionGameSlug={versionGameSlug} />
+  );
 };

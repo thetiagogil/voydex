@@ -18,8 +18,8 @@ import {
 } from "@/modules/codex/features/games/detail/data/game-detail-mappers";
 import { useCodexFile } from "@/modules/codex/shared/client/use-codex-file";
 import { useCodexVersionGroupRoute } from "@/modules/codex/shared/client/use-codex-version-group-route";
-import { CodexHead } from "@/modules/codex/shared/components/codex-head";
-import { getVersionGroupShortName } from "@/modules/codex/shared/utils/game-names";
+import { PageTrail } from "@/shared/components/page-trail";
+import { getVersionGroupShortName } from "@/modules/reference/features/games/utils/game-display";
 import { useGameCatalogue } from "@/modules/reference/features/games/client/game-catalogue";
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 import { PageBand } from "@/shared/components/page-band";
@@ -89,7 +89,7 @@ export const GameDetailPage = ({
   return (
     <div className="flex w-full min-w-0 flex-col">
       <PageBand>
-        <CodexHead
+        <PageTrail
           trail={[{ href: appRoutes.codexGames, label: "Games" }]}
           trailEnd={
             <GameDetailGamePicker

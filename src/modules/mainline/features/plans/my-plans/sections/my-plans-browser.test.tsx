@@ -10,6 +10,8 @@ import type { MyPlan } from "@/modules/mainline/features/plans/my-plans/data/my-
 import { MyPlansGrid } from "./my-plans-browser";
 
 const plan: MyPlan = {
+  gameName: "Pokémon Sword",
+  gameShortName: "Sword",
   gameSlug: "sword",
   id: "plan-1",
   isArchived: false,
@@ -40,6 +42,14 @@ describe("MyPlansGrid", () => {
 
     expect(menu).toBeGreaterThan(markup.indexOf("</a>"));
     expect(menu).toBeLessThan(markup.lastIndexOf("</div></li>"));
+  });
+
+  it("names the version the Plan is for, on its one cover", () => {
+    const markup = renderToStaticMarkup(<MyPlansGrid plans={[plan]} />);
+
+    expect(markup).toContain(">Sword</p>");
+    expect(markup).toContain('alt="Pokémon Sword cover art"');
+    expect(markup).not.toContain("Shield");
   });
 
   it("keeps an archived Plan flat and shut", () => {

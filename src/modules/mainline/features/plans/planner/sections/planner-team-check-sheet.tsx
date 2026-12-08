@@ -17,11 +17,10 @@ import {
   type PlanMatchupRow,
 } from "@/modules/mainline/features/plans/planner/data/plan-team-analysis";
 import type {
+  PlannerGame,
   PlannerPokemon,
-  PlannerVersionGroup,
 } from "@/modules/mainline/features/plans/types";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { OverlaySheet } from "@/shared/components/overlay-sheet";
 import { SheetSection } from "@/shared/components/sheet-section";
@@ -32,8 +31,6 @@ import {
 } from "@/shared/components/status-badge";
 import { Button } from "@/shared/components/ui/button";
 import { IconTip } from "@/shared/components/icon-tip";
-import { cn } from "@/shared/utils/cn";
-import type { ReactNode } from "react";
 
 type PlannerTeamCheckProps = {
   coverage: PlanCoverage[];
@@ -47,32 +44,9 @@ type PlannerTeamCheckSheetProps = PlannerTeamCheckProps & {
   onOpenChange: (open: boolean) => void;
   open: boolean;
   planName: string;
-  versionGroup: PlannerVersionGroup;
+  /* The version the Plan is for. */
+  versionGame: PlannerGame;
 };
-
-type CheckSectionProps = {
-  action?: ReactNode;
-  children: ReactNode;
-  className?: string;
-  title: string;
-};
-
-/* On the page each part of the check is a section card of its own. */
-const PageSection = ({
-  action,
-  children,
-  className,
-  title,
-}: CheckSectionProps) => (
-  <DetailSectionCard
-    title={title}
-    action={action}
-    className={className}
-    contentClassName="grid gap-4"
-  >
-    {children}
-  </DetailSectionCard>
-);
 
 const groups: { severity: PlanIssueSeverity; title: string }[] = [
   { severity: "block", title: "Won't fit in one save" },
@@ -95,19 +69,15 @@ const verdictTones: Record<
  * v3's Team check: whether the team can be built in one save, how it holds
  * up and its defensive matchups, read from each Pokémon's own types since
  * moves aren't planned yet. Its matchups and coverage are the same pieces as
- * a Play's Team analysis. In the sheet (`placement="sheet"`) its parts stack;
- * on a locked Plan's page they are section cards, the first two side by side.
+ * a Play's Team analysis. Its parts stack in the sheet.
  */
 export const PlannerTeamCheck = ({
   coverage,
   issues,
   matchups,
   onIncludeExpansion,
-  placement,
   team,
-}: PlannerTeamCheckProps & { placement: "page" | "sheet" }) => {
-  const Section = placement === "page" ? PageSection : SheetSection;
-  const wide = cn(placement === "page" && "lg:col-span-2");
+}: PlannerTeamCheckProps) => {
   const verdict = getPlanVerdict(issues);
   const byId = new Map(team.map((pokemon) => [pokemon.formId, pokemon]));
   const pressure = matchups.filter((row) => row.isPressure);
@@ -120,7 +90,7 @@ export const PlannerTeamCheck = ({
 
   return (
     <>
-      <Section
+      <SheetSection
         title="Can you build it?"
         action={
           <StatusBadge size="md" dot={false} tone={verdictTones[verdict.level]}>
@@ -208,9 +178,9 @@ export const PlannerTeamCheck = ({
             Every Pokémon here can be caught in one save.
           </p>
         )}
-      </Section>
+      </SheetSection>
 
-      <Section title="How it holds up">
+      <SheetSection title="How it holds up">
         <div className="grid gap-3 sm:grid-cols-2">
           <StatTile label="Shared weaknesses" value={pressure.length}>
             {pressure.length
@@ -226,21 +196,9 @@ export const PlannerTeamCheck = ({
               : `Nothing super effective against ${describeUncovered(coverage)}.`}
           </StatTile>
         </div>
-      </Section>
+      </SheetSection>
 
-      <Section
-        title="Defensive matchups"
-        /* On the page the key sits beside the title only where it fits. */
-        action={
-          <TypeMatchupLegend
-            className={cn(placement === "page" && "hidden lg:flex")}
-          />
-        }
-        className={wide}
-      >
-        {placement === "page" ? (
-          <TypeMatchupLegend className="lg:hidden" />
-        ) : null}
+      <SheetSection title="Defensive matchups" action={<TypeMatchupLegend />}>
         <DefensiveMatchupsTable
           caption="How much damage each attacking type does to each Pokémon"
           className="hidden md:block"
@@ -252,9 +210,9 @@ export const PlannerTeamCheck = ({
           members={matchupMembers}
           rows={matchups}
         />
-      </Section>
+      </SheetSection>
 
-      <Section title="Coverage from their own types" className={wide}>
+      <SheetSection title="Coverage from their own types">
         <ul aria-label="Coverage by type" className="flex flex-wrap gap-2">
           {coverage.map((entry) => {
             const names = entry.coveredByFormIds
@@ -273,7 +231,7 @@ export const PlannerTeamCheck = ({
             );
           })}
         </ul>
-      </Section>
+      </SheetSection>
     </>
   );
 };
@@ -287,7 +245,7 @@ export const PlannerTeamCheckSheet = ({
   open,
   planName,
   team,
-  versionGroup,
+  versionGame,
 }: PlannerTeamCheckSheetProps) => {
   if (!open) return null;
 
@@ -297,7 +255,7 @@ export const PlannerTeamCheckSheet = ({
       size="xl"
       onOpenChange={onOpenChange}
       title="Team check"
-      meta={`${planName} · ${versionGroup.name}`}
+      meta={`${planName} · ${versionGame.shortName}`}
       description="Whether it can be built, and how it holds up. Moves aren't planned yet, so coverage uses each Pokémon's own types."
       bodyClassName="grid content-start gap-6"
     >
@@ -307,7 +265,6 @@ export const PlannerTeamCheckSheet = ({
           issues={issues}
           matchups={matchups}
           onIncludeExpansion={onIncludeExpansion}
-          placement="sheet"
           team={team}
         />
       ) : (

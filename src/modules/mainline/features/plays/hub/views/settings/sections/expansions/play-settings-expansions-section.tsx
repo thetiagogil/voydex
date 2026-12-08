@@ -5,7 +5,7 @@ import { ChoiceChip } from "@/shared/components/choice-chip";
 import { SettingsChoiceSection } from "@/shared/components/settings-choice-section";
 import { updatePlayExpansionsAction } from "../../client/play-settings-actions";
 import type { MainlinePlaySettingsData } from "../../types";
-import { diffIdSets } from "../../utils/play-settings-validation";
+import { diffIdSets } from "../../utils/play-settings-diff";
 
 /*
  * Expansions (a game with DLC only): the ones you own add their Pokédexes

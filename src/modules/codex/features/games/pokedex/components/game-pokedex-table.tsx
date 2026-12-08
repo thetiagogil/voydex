@@ -13,10 +13,8 @@ import {
   getGamePokedexStatColumns,
   getGamePokedexTableMinWidthClassName,
 } from "@/modules/codex/features/games/pokedex/data/game-pokedex-browser-model";
-import {
-  getVersionGroupShortName,
-  getVersionGroupTitle,
-} from "@/modules/codex/shared/utils/game-names";
+import { getVersionGroupTitle } from "@/modules/codex/shared/utils/game-names";
+import { getVersionGroupShortName } from "@/modules/reference/features/games/utils/game-display";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import {
   formatPokedexName,

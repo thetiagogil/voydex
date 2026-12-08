@@ -9,9 +9,9 @@ import type {
   MainlinePlayShellData,
   PlayHeaderEditing,
 } from "@/modules/mainline/features/plays/hub/types";
-import { updatePlayHeaderFieldAction } from "@/modules/mainline/features/plays/hub/views/settings/client/play-settings-actions";
+import { updatePlayHeaderFieldAction } from "@/modules/mainline/features/plays/shared/client/play-header-action";
 import { PlayHeaderBadgeButton } from "@/modules/mainline/features/plays/hub/shell/top-section/play-header-badge-button";
-import type { PlayHeaderChange } from "@/modules/mainline/features/plays/hub/views/settings/utils/play-settings-validation";
+import type { PlayHeaderChange } from "@/modules/mainline/features/plays/shared/utils/play-general-settings";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
 import { getPlayStatusTone } from "@/modules/mainline/shared/utils/play-status-tone";
 import { ChoiceChip } from "@/shared/components/choice-chip";

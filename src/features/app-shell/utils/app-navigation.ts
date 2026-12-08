@@ -26,12 +26,12 @@ const youSectionHrefs = new Set<string>([
   appRoutes.mainlineStats,
 ]);
 
-/* The Team Planner's two pages: the planner itself and My Plans. */
+/* The Team Planner's two pages: the planner itself and Plans. */
 const plannerSections = [appRoutes.mainlinePlanNew(), appRoutes.mainlinePlans];
 
 /*
  * The app's bar: Mainline's views sit in the middle in the order the module
- * lists them (Home, Plays, Team Planner, Statistics, Collection as each
+ * lists them (Home, Plays, Planner, Statistics, Collection as each
  * ships) and the Codex sits beside your account.
  */
 export const mainlineLinks: readonly MainlineNavigationLink[] = (
@@ -95,14 +95,13 @@ export const getPhoneBarPage = (pathname: string): PhoneBarPage | null => {
     case appRoutes.mainlinePlays:
       return { title: "Plays" };
     case appRoutes.mainlinePlanNew():
-      return { title: "Team Planner" };
     case PLAN_PATH:
       return {
-        back: backTo(appRoutes.mainlinePlans, "My Plans"),
+        back: backTo(appRoutes.mainlinePlans, "Plans"),
         title: "Team Planner",
       };
     case appRoutes.mainlinePlans:
-      return { title: "My Plans" };
+      return { title: "Plans" };
     case appRoutes.codexPokemon:
       return { title: "Pokémon" };
     case appRoutes.codexGames:
@@ -195,20 +194,6 @@ const barMenuViews: Partial<Record<string, readonly BarMenuView[]>> = {
       href: appRoutes.mainlineCollectionGames,
       icon: "games",
       label: "Games",
-    },
-  ],
-  planner: [
-    {
-      description: "Build a team for any game",
-      href: appRoutes.mainlinePlanNew(),
-      icon: "planner",
-      label: "Team Planner",
-    },
-    {
-      description: "The teams you saved",
-      href: appRoutes.mainlinePlans,
-      icon: "plans",
-      label: "My Plans",
     },
   ],
 };

@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  diffIdSets,
-  parsePlayGeneralSettings,
-} from "./play-settings-validation";
+import { parsePlayGeneralSettings } from "./play-general-settings";
 
 const input = {
   name: "  Sword run ",
@@ -65,11 +62,5 @@ describe("parsePlayGeneralSettings", () => {
     expect(() =>
       parsePlayGeneralSettings({ ...input, trainerName: "a".repeat(13) }, [2]),
     ).toThrow("A trainer name can be 12 characters at most.");
-  });
-});
-
-describe("diffIdSets", () => {
-  it("lists what was added and removed", () => {
-    expect(diffIdSets([1, 2], [2, 3])).toEqual({ added: [3], removed: [1] });
   });
 });

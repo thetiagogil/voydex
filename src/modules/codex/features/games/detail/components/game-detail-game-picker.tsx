@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 
 import { appRoutes } from "@/config/routes";
-import { codexHeadPickerTriggerClassName } from "@/modules/codex/shared/components/codex-head";
+import { pageTrailPickerTriggerClassName } from "@/shared/components/page-trail";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
 import type { GameShelfGame } from "@/modules/reference/features/games/types";
 import { SelectControl } from "@/shared/components/select-control";
@@ -34,7 +34,7 @@ export const GameDetailGamePicker = ({
   return (
     <SelectControl
       ariaLabel={`Choose another game. Now showing ${label}`}
-      className={codexHeadPickerTriggerClassName}
+      className={pageTrailPickerTriggerClassName}
       options={games.map((game) => ({
         description: [game.releaseYear, game.regionName]
           .filter(Boolean)

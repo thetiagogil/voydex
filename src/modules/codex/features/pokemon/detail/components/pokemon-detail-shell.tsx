@@ -51,7 +51,7 @@ import {
   getPokemonDetailGenerationOptions,
 } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-generation-navigation";
 import { selectPokemonDetailPokedexTexts } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-pokedex-text";
-import { getVersionGroupShortName } from "@/modules/codex/shared/utils/game-names";
+import { getVersionGroupShortName } from "@/modules/reference/features/games/utils/game-display";
 import {
   gameMechanics,
   getGameMechanicAbsence,

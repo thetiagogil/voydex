@@ -52,13 +52,8 @@ describe("play browse display", () => {
     );
   });
 
-  it("names the game and its region", () => {
-    expect(
-      getPlayCardEyebrow({ game_name: "Pokémon Violet", regionName: "Paldea" }),
-    ).toBe("Pokémon Violet · Paldea");
-    expect(
-      getPlayCardEyebrow({ game_name: "Pokémon Violet", regionName: null }),
-    ).toBe("Pokémon Violet");
+  it("names the game short, without its region", () => {
+    expect(getPlayCardEyebrow({ game_name: "Pokémon Violet" })).toBe("Violet");
   });
 
   it("reads the story position as the card shows it", () => {

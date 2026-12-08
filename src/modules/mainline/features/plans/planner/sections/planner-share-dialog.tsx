@@ -1,16 +1,21 @@
 "use client";
 
 import { useId, useState } from "react";
-import { toast } from "sonner";
 
 import {
   decodePlanShare,
   type PlanShare,
 } from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
+import {
+  canShareNatively,
+  copyPlanLink,
+  sendPlanLink,
+} from "@/modules/mainline/features/plans/planner/client/send-plan-link";
 import { Button } from "@/shared/components/ui/button";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
 import { Input } from "@/shared/components/ui/input";
 import { FieldError, FieldLabel } from "@/shared/components/ui/field";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 type PlannerShareDialogProps = {
   link: string;
@@ -39,16 +44,9 @@ export const PlannerShareDialog = ({
   const importId = useId();
   const errorId = useId();
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(link);
-      toast.success("Link copied");
-    } catch {
-      toast.error(
-        "Your browser didn't allow copying. Select the link instead.",
-      );
-    }
-  };
+  /* On a phone the link goes to the phone's own share sheet. */
+  const isPhone = useIsMobile();
+  const sharesNatively = isPhone && canShareNatively();
 
   const importPlan = () => {
     const share = decodePlanShare(pasted);
@@ -86,10 +84,12 @@ export const PlannerShareDialog = ({
               type="button"
               size="lg"
               variant="secondary"
-              onClick={copy}
+              onClick={() =>
+                sharesNatively ? sendPlanLink(link) : copyPlanLink(link)
+              }
               className={actionWidth}
             >
-              Copy link
+              {sharesNatively ? "Share link" : "Copy link"}
             </Button>
           </div>
         </div>

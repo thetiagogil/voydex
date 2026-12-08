@@ -3,9 +3,9 @@ import { Link } from "@/shared/components/link";
 import { appRoutes } from "@/config/routes";
 import {
   getPokedexShortName,
-  getVersionGroupShortName,
   getVersionGroupTitle,
 } from "@/modules/codex/shared/utils/game-names";
+import { getVersionGroupShortName } from "@/modules/reference/features/games/utils/game-display";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { getGameCoverImageUrl } from "@/modules/reference/features/games/data/game-images";
 import { formatPokedexName } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";

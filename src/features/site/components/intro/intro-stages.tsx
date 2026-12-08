@@ -139,7 +139,7 @@ export const LookBackStage = ({ playArt }: { playArt: PublicPlayArt }) => (
 
 const tileClassName = "size-13 sm:size-14";
 
-/* A Plan in the making, as My Plans shows one: its picks, then the slots still open. */
+/* A Plan in the making, as Plans shows one: its picks, then the slots still open. */
 export const PlanATeamStage = ({ art }: { art: PublicArt }) => (
   <div
     role="img"

@@ -89,7 +89,7 @@ const BarMenu = ({
 
 /*
  * The app bar's sections (v3 `.links`), inside the top bar's pill: Home,
- * Plays and Statistics are links; Team Planner, Collection and the Codex
+ * Plays, Planner and Statistics are links; Collection and the Codex
  * open a menu of their pages, so each of those is one step away. The current
  * one is a plain white pill in the selected ink; it swaps at once, never
  * fades.

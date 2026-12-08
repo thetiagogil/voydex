@@ -107,10 +107,13 @@ export const appRoutes = {
     versionGroupSlug
       ? `${PLAN_PATH}?id=${encodeURIComponent(planId)}&vg=${encodeURIComponent(versionGroupSlug)}`
       : `${PLAN_PATH}?id=${encodeURIComponent(planId)}`,
-  /* The Team Planner on a blank Plan, optionally for one version group. */
-  mainlinePlanNew: (versionGroupSlug?: string) =>
+  /*
+   * The Team Planner on a blank Plan, optionally for one version group and,
+   * picked from New Plan's shelf, one version of it.
+   */
+  mainlinePlanNew: (versionGroupSlug?: string, versionGameSlug?: string) =>
     versionGroupSlug
-      ? `/app/planner?vg=${encodeURIComponent(versionGroupSlug)}`
+      ? `/app/planner?vg=${encodeURIComponent(versionGroupSlug)}${versionGameSlug ? `&version=${encodeURIComponent(versionGameSlug)}` : ""}`
       : "/app/planner",
   mainlinePlans: "/app/plans",
   mainlinePlansArchived: "/app/plans?view=archived",

@@ -205,6 +205,7 @@ describe("Play page data mappers", () => {
 
     expect(data).toEqual({
       followablePlans: [],
+      gameSlug: null,
       teamPlan: null,
       versionGroupSlug: null,
     });

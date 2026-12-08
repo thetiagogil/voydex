@@ -1,6 +1,5 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -10,7 +9,7 @@ import {
   PlayTeamsDialog,
   usePlayTeamsDialog,
 } from "@/modules/mainline/shared/components/play-teams-dialog";
-import { PlanNameDialog } from "@/modules/mainline/features/plans/components/plan-name-dialog";
+import { NameDialog } from "@/modules/mainline/shared/components/name-dialog";
 import { deletePlanAction } from "@/modules/mainline/features/plans/client/delete-plan-action";
 import { readPlanFollowersAction } from "@/modules/mainline/features/plans/client/plan-followers-action";
 import { setPlanArchivedAction } from "@/modules/mainline/features/plans/client/plan-archive-action";
@@ -58,15 +57,15 @@ type PlanActionsMenuProps = {
    * it too); without it Rename opens its own dialog.
    */
   onRename?: () => void;
-  /* Share, in the Planner: a link to the team, beside See Plays. */
+  /* Share: a link to the team, beside See Plays. */
   onShare?: () => void;
 };
 
 /*
- * One Plan's actions behind one button, grouped by what they do: New Plan
- * (in the Planner), See Plays and Share to go and look; Rename and Archive (or Restore, for an archived Plan, which
- * can't be changed) to change it; and Delete, which asks first and says
- * what goes with it. Deleting from the Planner goes back to My Plans.
+ * One Plan's actions behind one button, grouped by what they do: See Plays
+ * and Share to go and look; Rename and Archive (or Restore, for an archived
+ * Plan, which can't be changed) to change it; and Delete, which asks first and says
+ * what goes with it. Deleting from the Planner goes back to Plans.
  */
 export const PlanActionsMenu = ({
   archiveBlockedReason,
@@ -133,14 +132,6 @@ export const PlanActionsMenu = ({
           {isWorking ? <Spinner /> : <AppIcon icon={appIcons.actions.more} />}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-auto min-w-52">
-          {placement === "planner" ? (
-            <DropdownMenuItem
-              render={<Link href={appRoutes.mainlinePlanNew()} />}
-            >
-              <AppIcon icon={appIcons.actions.create} />
-              New Plan
-            </DropdownMenuItem>
-          ) : null}
           {plan.linkedPlayCount ? (
             <DropdownMenuItem onClick={plays.show}>
               <AppIcon icon={appIcons.views.mainline.plays} />
@@ -153,9 +144,7 @@ export const PlanActionsMenu = ({
               Share
             </DropdownMenuItem>
           ) : null}
-          {plan.linkedPlayCount || onShare || placement === "planner" ? (
-            <DropdownMenuSeparator />
-          ) : null}
+          {plan.linkedPlayCount || onShare ? <DropdownMenuSeparator /> : null}
           {plan.isArchived ? null : (
             <DropdownMenuItem
               onClick={() => (onRename ? onRename() : setIsRenameOpen(true))}
@@ -200,7 +189,9 @@ export const PlanActionsMenu = ({
       </DropdownMenu>
 
       {isRenameOpen ? (
-        <PlanNameDialog
+        <NameDialog
+          label="Plan name"
+          placeholder="For example, Mono Water team"
           open
           onOpenChange={setIsRenameOpen}
           initialName={plan.name}

@@ -9,24 +9,29 @@ import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";
 
 /*
- * A Plan's name, in one dialog: Save Plan asks for it on a new Plan, and
- * Rename changes it on a saved one. Nothing changes until its button.
+ * A Plan's or a Play's name, in one dialog: Save Plan asks for it on a new
+ * Plan, and Rename changes either. Nothing changes until its button.
  */
-export const PlanNameDialog = ({
+export const NameDialog = ({
   description,
   initialName,
+  label,
   onOpenChange,
   onSubmit,
   open,
+  placeholder,
   submitLabel,
   title,
 }: {
   description?: string;
   initialName: string;
+  /* What the field names: "Plan name" or "Play name". */
+  label: string;
   onOpenChange: (open: boolean) => void;
   /* Saves the name; a message keeps the dialog open and shows it. */
   onSubmit: (name: string) => Promise<string | null>;
   open: boolean;
+  placeholder?: string;
   submitLabel: string;
   title: string;
 }) => {
@@ -89,13 +94,13 @@ export const PlanNameDialog = ({
     >
       <div className="grid gap-4">
         <Field>
-          <FieldLabel htmlFor={nameId}>Plan name</FieldLabel>
+          <FieldLabel htmlFor={nameId}>{label}</FieldLabel>
           <Input
             id={nameId}
             autoFocus
             autoComplete="off"
             maxLength={200}
-            placeholder="For example, Mono Water team"
+            placeholder={placeholder}
             value={name}
             onChange={(event) => {
               setName(event.currentTarget.value);

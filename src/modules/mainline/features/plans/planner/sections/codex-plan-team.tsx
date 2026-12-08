@@ -16,19 +16,23 @@ import { openPlannerAction } from "../client/planner-open-action";
 import type { PlannerPageData } from "@/modules/mainline/features/plans/types";
 
 type CodexPlanTeamProps = {
-  /* The game the new Plan starts on. */
+  /* The version the new Plan starts on (the page's pick) and its game. */
+  versionGameSlug: string;
   versionGroupSlug: string;
 };
 
 /*
  * A game page's "Plan a team" (Mainline's piece, injected through the Codex's
- * slots): the Team Planner opens over the page on this game, blank, and
+ * slots): the Team Planner opens over the page on this version, blank, and
  * leaving the Codex happens only when the Plan is saved. Closing it, with
  * the corner button, Escape or a tap outside, leaves you where you were.
  * A phone has no room for a Planner over a page: there it is a link to the
- * Planner tab, open on this game.
+ * Planner tab, open on this version.
  */
-export const CodexPlanTeam = ({ versionGroupSlug }: CodexPlanTeamProps) => {
+export const CodexPlanTeam = ({
+  versionGameSlug,
+  versionGroupSlug,
+}: CodexPlanTeamProps) => {
   const isPhone = useIsMobile();
   const [data, setData] = useState<PlannerPageData | null>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -78,7 +82,7 @@ export const CodexPlanTeam = ({ versionGroupSlug }: CodexPlanTeamProps) => {
   if (isPhone) {
     return (
       <Link
-        href={appRoutes.mainlinePlanNew(versionGroupSlug)}
+        href={appRoutes.mainlinePlanNew(versionGroupSlug, versionGameSlug)}
         className={buttonVariants({ variant: "secondary" })}
       >
         <AppIcon icon={appIcons.product.team} inline="start" />
@@ -112,6 +116,7 @@ export const CodexPlanTeam = ({ versionGroupSlug }: CodexPlanTeamProps) => {
         {data ? (
           <MainlinePlannerPage
             data={data}
+            initialVersionGameSlug={versionGameSlug}
             embedding={{
               onSwitchVersionGroup: async (slug) => {
                 const current = opening.current;

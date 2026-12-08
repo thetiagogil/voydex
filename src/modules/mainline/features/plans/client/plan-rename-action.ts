@@ -13,7 +13,7 @@ export type PlanRenameResult =
 const nameMaxLength = 200;
 
 /*
- * Rename a Plan, from My Plans or the Planner: its name only, so a followed
+ * Rename a Plan, from Plans or the Planner: its name only, so a followed
  * Plan needs no unlocking. An empty name reads as "Untitled Plan"; an
  * archived Plan is restored first.
  */

@@ -441,9 +441,9 @@ A Team Plan is separate from a play's current team.
 As built, the Team Planner saves a Plan's name, game, version and Pokémon
 with their planned moves in one transaction
 (`planning.save_mainline_team_plan`). A
-Plan is for either game of its version group (stored under the group's first
-game, for its cover) or for one version (`is_either_version` false, stored
-under that game), and a Play of either game can follow it. An unsaved new
+Plan is for one version, stored under that game (`is_either_version` false;
+a Plan saved for either version before #381 opens on its group's first
+game), and a Play of either game can follow it. An unsaved new
 Plan lives only in the browser's local storage, and a shared Plan lives only
 in a link's hash; neither is user-owned truth until saved. Following a Plan
 from a Play links it through `link_mainline_team_plan_to_play`, or re-points

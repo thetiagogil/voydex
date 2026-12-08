@@ -8,7 +8,7 @@ import {
   updatePlayTagsAction,
 } from "../../client/play-settings-actions";
 import type { MainlinePlaySettingsData } from "../../types";
-import { diffIdSets } from "../../utils/play-settings-validation";
+import { diffIdSets } from "../../utils/play-settings-diff";
 
 /*
  * Tags: your own labels for a Play ("Nuzlocke", "Shiny hunt"), shared by all

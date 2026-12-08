@@ -168,7 +168,7 @@ export const GalleryActions = () => {
               className={buttonVariants({ variant: "secondary" })}
             >
               <AppIcon icon={appIcons.actions.back} inline="start" />
-              My Plans
+              Plans
             </Link>
           </Specimen>
         </GalleryGroup>

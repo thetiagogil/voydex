@@ -394,7 +394,10 @@ export const CodexGameYourPlays = onDevice(
                 <AppIcon icon={appIcons.actions.create} inline="start" />
                 Start a {gameShortName} Play
               </NewPlayTrigger>
-              <CodexPlanTeam versionGroupSlug={versionGroupSlug} />
+              <CodexPlanTeam
+                versionGameSlug={gameSlug}
+                versionGroupSlug={versionGroupSlug}
+              />
             </div>
           }
         >

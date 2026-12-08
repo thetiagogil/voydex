@@ -9,7 +9,7 @@ import {
   type PokemonMenuLoadState,
 } from "@/modules/codex/features/pokemon/detail/client/pokemon-detail-species-menu-model";
 import { PokemonDetailSpeciesSelectorOption } from "@/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector-option";
-import { codexHeadPickerTriggerClassName } from "@/modules/codex/shared/components/codex-head";
+import { pageTrailPickerTriggerClassName } from "@/shared/components/page-trail";
 import type { PokemonDetailMenuPokemon } from "@/modules/reference/types";
 import { Button } from "@/shared/components/ui/button";
 import {
@@ -89,7 +89,7 @@ export const PokemonDetailSpeciesSelectorDesktop = ({
             <Button
               variant="ghost"
               disabled={!activeVersionGroupSlug}
-              className={codexHeadPickerTriggerClassName}
+              className={pageTrailPickerTriggerClassName}
             />
           }
         >

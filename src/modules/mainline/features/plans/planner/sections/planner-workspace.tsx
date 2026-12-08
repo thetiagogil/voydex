@@ -47,19 +47,16 @@ import {
   matchesPoolFilters,
   type PlannerPoolFilters,
 } from "@/modules/mainline/features/plans/planner/data/planner-pool-model";
-import { PlanNameDialog } from "@/modules/mainline/features/plans/components/plan-name-dialog";
+import { NameDialog } from "@/modules/mainline/shared/components/name-dialog";
 import { renamePlanAction } from "@/modules/mainline/features/plans/client/plan-rename-action";
 import { PlannerRemoveDialog } from "@/modules/mainline/features/plans/planner/sections/planner-remove-dialog";
 import { PlannerShareDialog } from "@/modules/mainline/features/plans/planner/sections/planner-share-dialog";
 import { PlannerSlotSheet } from "@/modules/mainline/features/plans/planner/sections/planner-slot-sheet";
-import {
-  PlannerTeamCheck,
-  PlannerTeamCheckSheet,
-} from "@/modules/mainline/features/plans/planner/sections/planner-team-check-sheet";
+import { PlannerTeamCheckSheet } from "@/modules/mainline/features/plans/planner/sections/planner-team-check-sheet";
 import { PlannerTopSection } from "@/modules/mainline/features/plans/planner/sections/planner-top-section";
 import { PlannerUnlockDialog } from "@/modules/mainline/features/plans/planner/sections/planner-unlock-dialog";
 import {
-  encodePlanShare,
+  getPlanSharePath,
   toPlannerSlugIndex,
   toPlanShare,
 } from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
@@ -80,6 +77,8 @@ type PlannerWorkspaceProps = {
   data: PlannerPageData;
   /* Set when a page hosts the Planner (the Codex): nothing here navigates away. */
   embedding?: PlannerEmbedding;
+  /* A new Plan's version, as New Plan's shelf picked it; null for both. */
+  initialVersionGameSlug?: string | null;
 };
 
 const defaultFilters: PlannerPoolFilters = {
@@ -97,6 +96,7 @@ const defaultFilters: PlannerPoolFilters = {
 export const PlannerWorkspace = ({
   data,
   embedding,
+  initialVersionGameSlug = null,
 }: PlannerWorkspaceProps) => {
   const router = useRouter();
   const { context, plan } = data;
@@ -130,15 +130,22 @@ export const PlannerWorkspace = ({
         (expansion) => expansion.versionGroupId,
       ),
   );
-  /* The version the Plan is for, by its game's slug; null for either. */
+  /*
+   * The version the Plan is for, by its game's slug. A Plan is for one
+   * version: one saved before that for either, or a game opened without
+   * one, takes the group's first.
+   */
   const [versionGameSlug, setVersionGameSlug] = useState<string | null>(
-    plan?.versionGroupSlug === context.versionGroup.slug
-      ? plan.versionGameSlug
-      : null,
+    plan
+      ? plan.versionGroupSlug === context.versionGroup.slug
+        ? plan.versionGameSlug
+        : null
+      : initialVersionGameSlug,
   );
+  const firstGame = context.versionGroup.games[0];
   const versionGame =
     context.versionGroup.games.find((game) => game.slug === versionGameSlug) ??
-    null;
+    firstGame;
   const [filters, setFilters] = useState(defaultFilters);
   const [swapIndex, setSwapIndex] = useState<number | null>(null);
   const [openSlot, setOpenSlot] = useState<number | null>(null);
@@ -154,6 +161,7 @@ export const PlannerWorkspace = ({
     kept: PlanMember[];
     removed: PlannerSwitchPokemon[];
     slug: string;
+    versionGameSlug: string;
     versionGroupName: string;
   } | null>(null);
   /*
@@ -206,7 +214,7 @@ export const PlannerWorkspace = ({
     members,
     name,
     preview: toPlanDraftPreview(members, byId),
-    versionGameSlug: versionGame?.slug ?? null,
+    versionGameSlug: versionGame.slug,
     versionGroupName: context.versionGroup.name,
     versionGroupSlug: context.versionGroup.slug,
   };
@@ -222,10 +230,22 @@ export const PlannerWorkspace = ({
         setExpansions(continued.expansionVersionGroupIds);
         setVersionGameSlug(continued.versionGameSlug);
       },
-      onShareImported: () => setIsShareOpen(false),
+      onShareImported: (share) => {
+        setIsShareOpen(false);
+        /* A link for the game's other version opens on that version. */
+        if (
+          share.versionGameSlug &&
+          context.versionGroup.games.some(
+            (game) => game.slug === share.versionGameSlug,
+          )
+        ) {
+          setVersionGameSlug(share.versionGameSlug);
+        }
+      },
       setSlots: team.setSlots,
       trainerId: data.trainerId,
       versionGroup: context.versionGroup,
+      versionGroups: data.versionGroups,
     });
   /* A save downloads a game not on the device yet: online only. */
   const gameOnDevice = useLocalRead(
@@ -240,7 +260,7 @@ export const PlannerWorkspace = ({
         expansions,
         members,
         name,
-        versionGameSlug: versionGame?.slug ?? null,
+        versionGameSlug: versionGame.slug,
         versionGroupSlug: context.versionGroup.slug,
       },
       embedded: Boolean(embedding),
@@ -250,7 +270,11 @@ export const PlannerWorkspace = ({
             expansions: plan.expansionVersionGroupIds,
             members: toPlanMembers(toPlannerSlots(plan.members)),
             name: plan.name,
-            versionGameSlug: plan.versionGameSlug,
+            /* One saved for either reads as the version it opens on. */
+            versionGameSlug:
+              plan.versionGroupSlug === context.versionGroup.slug
+                ? (plan.versionGameSlug ?? firstGame.slug)
+                : plan.versionGameSlug,
             versionGroupSlug: plan.versionGroupSlug,
           }
         : null,
@@ -311,8 +335,16 @@ export const PlannerWorkspace = ({
   };
 
   /* The new game's Planner opens on this team, unsaved edits included. */
-  const switchVersionGroup = (slug: string, kept: PlanMember[]) => {
-    writePlanSwitchHandoff(plan?.id ?? null, slug, { members: kept, name });
+  const switchVersionGroup = (
+    slug: string,
+    kept: PlanMember[],
+    nextVersionGameSlug: string,
+  ) => {
+    writePlanSwitchHandoff(plan?.id ?? null, slug, {
+      members: kept,
+      name,
+      versionGameSlug: nextVersionGameSlug,
+    });
     startOpeningSwitch(async () => {
       if (embedding) {
         /* A game that couldn't open takes its hand-over back. */
@@ -326,7 +358,7 @@ export const PlannerWorkspace = ({
       router.push(
         plan
           ? appRoutes.mainlinePlan(plan.id, slug)
-          : appRoutes.mainlinePlanNew(slug),
+          : appRoutes.mainlinePlanNew(slug, nextVersionGameSlug),
       );
     });
   };
@@ -370,11 +402,18 @@ export const PlannerWorkspace = ({
    * new game would change (a Pokémon it doesn't have, or part of a build it
    * doesn't offer); an empty one switches at once.
    */
-  const changeVersionGroup = (slug: string) => {
-    if (slug === context.versionGroup.slug || isSwitching) return;
+  /* The path's pick: a version, by its game group's slug and its own. */
+  const changeGame = (slug: string, nextVersionGameSlug: string) => {
+    if (isSwitching) return;
+
+    /* The other version of the same game: the same Pokémon, nothing to check. */
+    if (slug === context.versionGroup.slug) {
+      whenUnlocked(setVersionGameSlug)(nextVersionGameSlug);
+      return;
+    }
 
     if (!members.length) {
-      switchVersionGroup(slug, []);
+      switchVersionGroup(slug, [], nextVersionGameSlug);
       return;
     }
 
@@ -398,13 +437,17 @@ export const PlannerWorkspace = ({
           .filter((member) => check.removedFormIds.includes(member.formId))
           .map((member) => toSwitchPokemon(member.formId, member.slot)),
         slug,
+        versionGameSlug: nextVersionGameSlug,
         versionGroupName: check.versionGroupName,
       });
     });
   };
 
-  const shareLink = `${origin}${appRoutes.mainlinePlanNew(context.versionGroup.slug)}#${encodePlanShare(
-    toPlanShare(team.slots, byId, context.versionGroup.slug),
+  const shareLink = `${origin}${getPlanSharePath(
+    toPlanShare(team.slots, byId, {
+      versionGameSlug: versionGame.slug,
+      versionGroupSlug: context.versionGroup.slug,
+    }),
   )}`;
 
   const band = (
@@ -413,9 +456,6 @@ export const PlannerWorkspace = ({
         canSave={members.length > 0 && isDirty}
         saveNeedsDownload={saveNeedsDownload}
         canEdit={isUnlocked}
-        includedExpansions={context.versionGroup.expansions
-          .filter((expansion) => expansions.includes(expansion.versionGroupId))
-          .map((expansion) => expansion.name)}
         onLockedEdit={askToUnlock}
         gameFixedReason={
           followerCount
@@ -442,10 +482,8 @@ export const PlannerWorkspace = ({
         name={name}
         onSave={save}
         onShare={() => setIsShareOpen(true)}
-        onVersionGroupChange={changeVersionGroup}
-        onVersionGameChange={whenUnlocked(setVersionGameSlug)}
+        onGameChange={changeGame}
         versionGame={versionGame}
-        planCount={data.planCount}
         versionGroup={context.versionGroup}
         versionGroups={data.versionGroups}
       />
@@ -472,17 +510,7 @@ export const PlannerWorkspace = ({
         onCancelReplace={cancelReplace}
         onClear={whenUnlocked(team.clearSlots)}
         onMove={whenUnlocked(team.moveSlot)}
-        onOpenCheck={() => {
-          /* Locked, the check is already on the page. */
-          if (isUnlocked) {
-            setIsCheckOpen(true);
-            return;
-          }
-
-          document.getElementById("planner-check")?.scrollIntoView({
-            behavior: getScrollBehavior(),
-          });
-        }}
+        onOpenCheck={() => setIsCheckOpen(true)}
         onOpenSlot={setOpenSlot}
         onPlace={place}
         onRandom={(mode) => whenUnlocked(() => random(mode))()}
@@ -521,16 +549,12 @@ export const PlannerWorkspace = ({
           slots={team.slots}
           title={plan ? name.trim() || plan.name : "New Plan"}
           versionGame={versionGame}
-          versionGroup={context.versionGroup}
         >
           {band}
         </PlannerDockedBar>
       )}
 
-      {/*
-       * A locked Plan reads its team, so its Team check is on the page;
-       * picking waits on Unlock.
-       */}
+      {/* Picking waits on Unlock; a locked Plan's check opens in its sheet. */}
       {isUnlocked ? (
         <PlannerPoolSection
           byId={byId}
@@ -546,25 +570,6 @@ export const PlannerWorkspace = ({
           versionGame={versionGame}
           versionGroup={context.versionGroup}
         />
-      ) : teamPokemon.length ? (
-        <section
-          id="planner-check"
-          aria-label="Team check"
-          className="grid gap-4 sm:gap-6 lg:grid-cols-2"
-        >
-          <PlannerTeamCheck
-            coverage={coverage}
-            issues={issues}
-            matchups={matchups}
-            onIncludeExpansion={whenUnlocked((versionGroupId: number) =>
-              setExpansions((current) => [
-                ...new Set([...current, versionGroupId]),
-              ]),
-            )}
-            placement="page"
-            team={teamPokemon}
-          />
-        </section>
       ) : null}
 
       <PlannerSlotSheet
@@ -626,11 +631,13 @@ export const PlannerWorkspace = ({
         open={isCheckOpen}
         planName={name.trim() || untitledPlanName}
         team={teamPokemon}
-        versionGroup={context.versionGroup}
+        versionGame={versionGame}
       />
 
       {isDetailsOpen ? (
-        <PlanNameDialog
+        <NameDialog
+          label="Plan name"
+          placeholder="For example, Mono Water team"
           open
           onOpenChange={setIsDetailsOpen}
           initialName={plan ? name : ""}
@@ -680,7 +687,11 @@ export const PlannerWorkspace = ({
         }}
         onConfirm={() => {
           if (pendingSwitch) {
-            switchVersionGroup(pendingSwitch.slug, pendingSwitch.kept);
+            switchVersionGroup(
+              pendingSwitch.slug,
+              pendingSwitch.kept,
+              pendingSwitch.versionGameSlug,
+            );
           }
 
           setPendingSwitch(null);

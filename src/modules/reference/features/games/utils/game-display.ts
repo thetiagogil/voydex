@@ -16,6 +16,20 @@ export const getGameShortName = (name: string) => {
   return name.replace(POKEMON_NAME_PREFIX_PATTERN, "");
 };
 
+const versionListFormatter = new Intl.ListFormat("en", {
+  style: "long",
+  type: "conjunction",
+});
+
+/*
+ * A version group's name as a path or a page reads it: "Red / Blue" is "Red
+ * and Blue" (a slash in a path divides its steps); "Pokémon Legends:
+ * Arceus" is "Legends: Arceus".
+ */
+export const getVersionGroupShortName = (name: string) => {
+  return versionListFormatter.format(getGameShortName(name).split(" / "));
+};
+
 const generationNumerals = [
   "I",
   "II",

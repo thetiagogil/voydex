@@ -8,7 +8,6 @@ import type { PlannerSlots } from "@/modules/mainline/features/plans/planner/cli
 import type {
   PlannerGame,
   PlannerPokemon,
-  PlannerVersionGroup,
 } from "@/modules/mainline/features/plans/types";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { getGameCoverImageUrlBySlug } from "@/modules/reference/features/games/data/game-images";
@@ -35,9 +34,8 @@ type PlannerDockedBarProps = {
   slots: PlannerSlots;
   /* The Plan's name; a new Plan has none yet. */
   title: string;
-  /* The version the Plan is for; null when it is for either. */
-  versionGame: PlannerGame | null;
-  versionGroup: PlannerVersionGroup;
+  /* The version the Plan is for. */
+  versionGame: PlannerGame;
 };
 
 /*
@@ -59,23 +57,19 @@ export const PlannerDockedBar = ({
   slots,
   title,
   versionGame,
-  versionGroup,
 }: PlannerDockedBarProps) => {
-  const coverGame = versionGame ?? versionGroup.games[0];
   const filled = slots.filter(Boolean).length;
 
   return (
     <DockedBar
       picture={
-        coverGame ? (
-          <GameCover
-            alt=""
-            coverImageUrl={getGameCoverImageUrlBySlug(coverGame.slug)}
-            gameName={coverGame.name}
-            gameSlug={coverGame.slug}
-            size="dock"
-          />
-        ) : undefined
+        <GameCover
+          alt=""
+          coverImageUrl={getGameCoverImageUrlBySlug(versionGame.slug)}
+          gameName={versionGame.name}
+          gameSlug={versionGame.slug}
+          size="dock"
+        />
       }
       scrollPadding="92px"
       title={title}

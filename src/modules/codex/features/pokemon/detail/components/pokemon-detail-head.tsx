@@ -6,9 +6,9 @@ import { appRoutes } from "@/config/routes";
 import { PokemonDetailSpeciesSelector } from "@/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector";
 import { CodexGenerationPills } from "@/modules/codex/shared/components/codex-generation-pills";
 import {
-  CodexHead,
-  codexHeadPickerTriggerClassName,
-} from "@/modules/codex/shared/components/codex-head";
+  PageTrail,
+  pageTrailPickerTriggerClassName,
+} from "@/shared/components/page-trail";
 import type { SegmentedControlOption } from "@/shared/components/segmented-control";
 import { SelectControl } from "@/shared/components/select-control";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
@@ -68,14 +68,14 @@ export const PokemonDetailHead = ({
      * beside it: a link with a chevron, never a field that outweighs it.
      */
     return (
-      <CodexHead
+      <PageTrail
         trail={trail}
         trailEnd={[
           speciesPicker,
           <SelectControl
             key="generation"
             ariaLabel={`Choose another generation. Now showing ${generationLabel}`}
-            className={codexHeadPickerTriggerClassName}
+            className={pageTrailPickerTriggerClassName}
             placeholder={generationLabel}
             triggerContent={<span className="truncate">{generationLabel}</span>}
             value={generationSlug}
@@ -113,7 +113,7 @@ export const PokemonDetailHead = ({
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-3 lg:items-start">
       <div className="min-w-0">
-        <CodexHead trail={trail} trailEnd={speciesPicker} />
+        <PageTrail trail={trail} trailEnd={speciesPicker} />
       </div>
       <div className="flex w-full min-w-0 flex-col gap-2 md:ml-auto md:w-auto md:items-end lg:pt-3.5">
         <CodexGenerationPills

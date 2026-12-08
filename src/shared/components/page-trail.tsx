@@ -15,18 +15,18 @@ import { cn } from "@/shared/utils/cn";
  * phones its tap reaches 12px past its words above and below, counted from
  * inside its outline, so the reach is a whole 44px.
  */
-export const codexHeadPickerTriggerClassName =
+export const pageTrailPickerTriggerClassName =
   "copy-label! text-ink-2 hover:text-ink h-auto! max-w-full gap-1 rounded-xs border-transparent! bg-transparent! px-1 py-0.5 underline-offset-3 hover:bg-transparent! hover:underline aria-expanded:bg-transparent! max-md:after:absolute max-md:after:-inset-y-3 max-md:after:content-['']";
 
-export type CodexCrumb = {
+export type PageCrumb = {
   /* Omitted on the last step, the page you're on. */
   href?: string;
   label: string;
 };
 
-type CodexHeadProps = {
-  /* The path from the Codex page, as in "Games / Sword and Shield / Galar Pokédex". */
-  trail: readonly CodexCrumb[];
+type PageTrailProps = {
+  /* The path back, as in "Games / Sword and Shield / Galar Pokédex" or "Plans". */
+  trail: readonly PageCrumb[];
   /*
    * Last steps that are more than a label, such as the Pokémon or game
    * picker, then a phone's generation menu: each after its own slash.
@@ -35,11 +35,11 @@ type CodexHeadProps = {
 };
 
 /*
- * The path at the top of a Codex page inside Pokémon or Games, back to its
- * list. The lists open on their own title: the bar's Codex menu moves
- * between them.
+ * The path at the top of a page a level or more down, back to its list: a
+ * Codex page inside Pokémon or Games, and the Team Planner (Plans, then the
+ * Plan's game and version as pickers). The lists open on their own title.
  */
-export const CodexHead = ({ trail, trailEnd }: CodexHeadProps) => {
+export const PageTrail = ({ trail, trailEnd }: PageTrailProps) => {
   const ends = Array.isArray(trailEnd) ? trailEnd : trailEnd ? [trailEnd] : [];
 
   return (
@@ -71,7 +71,7 @@ export const CodexHead = ({ trail, trailEnd }: CodexHeadProps) => {
               index > 0 && "-ml-1",
             )}
           >
-            <span aria-hidden>/</span>
+            {trail.length || index ? <span aria-hidden>/</span> : null}
             {end}
           </li>
         ))}

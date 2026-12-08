@@ -69,7 +69,7 @@ const ArchivedPlaysView = ({ plays }: { plays: PlaysPageData["plays"] }) => (
         <EmptyState
           headingLevel="h2"
           title="Nothing archived"
-          description="Plays you archive from their settings wait here until you restore them."
+          description="Plays you archive wait here until you restore them."
         />
       )}
     </section>

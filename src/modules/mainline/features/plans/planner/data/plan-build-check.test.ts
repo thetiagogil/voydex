@@ -61,6 +61,9 @@ const versionGroup: PlannerVersionGroup = {
   slug: "sword-shield",
 };
 
+/* A Plan is for one version: Sword, unless a test picks Shield. */
+const [sword, shield] = versionGroup.games;
+
 const pokemon = (
   speciesId: number,
   name: string,
@@ -114,13 +117,14 @@ describe("buildPlanIssues", () => {
     const issues = buildPlanIssues({
       includedExpansionIds: [],
       team: [corviknight],
+      versionGame: sword,
       versionGroup,
     });
 
     expect(issues).toEqual([]);
     expect(getPlanVerdict(issues)).toEqual({
       count: 0,
-      label: "Ready to build",
+      label: "All catchable in one save",
       level: "good",
     });
   });
@@ -129,6 +133,7 @@ describe("buildPlanIssues", () => {
     const issues = buildPlanIssues({
       includedExpansionIds: [],
       team: [kubfu],
+      versionGame: sword,
       versionGroup,
     });
 
@@ -142,37 +147,13 @@ describe("buildPlanIssues", () => {
       buildPlanIssues({
         includedExpansionIds: [19],
         team: [kubfu],
+        versionGame: sword,
         versionGroup,
       })[0].severity,
     ).toBe("info");
   });
 
-  it("reads both versions' exclusives as a trade step, one version's as info", () => {
-    const both = buildPlanIssues({
-      includedExpansionIds: [],
-      team: [sirfetchd, goodra],
-      versionGroup,
-    });
-
-    expect(both[0]).toMatchObject({
-      severity: "step",
-      title: "Needs both Sword and Shield exclusives",
-    });
-
-    const one = buildPlanIssues({
-      includedExpansionIds: [],
-      team: [sirfetchd],
-      versionGroup,
-    });
-
-    expect(one[0]).toMatchObject({
-      severity: "info",
-      title: "Sirfetch'd is Sword only",
-    });
-  });
-
-  it("for one version, flags only the other version's exclusives, as a trade", () => {
-    const [sword, shield] = versionGroup.games;
+  it("flags only the other version's exclusives, as a trade", () => {
     const forShield = buildPlanIssues({
       includedExpansionIds: [],
       team: [sirfetchd, goodra],
@@ -204,6 +185,7 @@ describe("buildPlanIssues", () => {
     const issues = buildPlanIssues({
       includedExpansionIds: [],
       team: [zarude, slowkingLine, slowbro],
+      versionGame: sword,
       versionGroup,
     });
 
@@ -244,7 +226,12 @@ describe("buildPlanIssues with one-of groups", () => {
     14401,
   );
   const check = (team: PlannerPokemon[]) =>
-    buildPlanIssues({ includedExpansionIds: [19, 20], team, versionGroup })
+    buildPlanIssues({
+      includedExpansionIds: [19, 20],
+      team,
+      versionGame: sword,
+      versionGroup,
+    })
       .filter((issue) => issue.kind === "one-per-save")
       .map((issue) => [issue.title, issue.severity, issue.formIds]);
 
@@ -271,6 +258,7 @@ describe("buildPlanIssues with one-of groups", () => {
     const issues = buildPlanIssues({
       includedExpansionIds: [19, 20],
       team: [articuno, galarianArticuno],
+      versionGame: sword,
       versionGroup,
     });
 
@@ -279,6 +267,7 @@ describe("buildPlanIssues with one-of groups", () => {
       buildPlanIssues({
         includedExpansionIds: [19, 20],
         team: [articuno, articuno],
+        versionGame: sword,
         versionGroup,
       }).map((issue) => issue.kind),
     ).toEqual(["line"]);
@@ -287,6 +276,7 @@ describe("buildPlanIssues with one-of groups", () => {
       buildPlanIssues({
         includedExpansionIds: [19, 20],
         team: [articuno, galarianArticuno, galarianArticuno],
+        versionGame: sword,
         versionGroup,
       }).map((issue) => issue.kind),
     ).toEqual(["one-per-save"]);
@@ -300,6 +290,7 @@ describe("buildPlanIssues with one-of groups", () => {
           { ...kubfu, evolutionFamilyId: 891 },
           { ...urshifu, evolutionFamilyId: 891 },
         ],
+        versionGame: sword,
         versionGroup,
       }).map((issue) => issue.kind),
     ).not.toContain("line");
@@ -311,16 +302,10 @@ describe("buildPlanIssues with one-of groups", () => {
 });
 
 describe("getPoolTileNotes", () => {
-  it("advises without blocking", () => {
-    expect(getPoolTileNotes(goodra, versionGroup)).toEqual([
-      "Shield only. Trade for it if you play another version.",
-    ]);
-    expect(getPoolTileNotes(corviknight, versionGroup)).toEqual([]);
-  });
-
   it("follows the Plan's version: its own exclusives need no note", () => {
-    const [sword, shield] = versionGroup.games;
-
+    expect(
+      getPoolTileNotes(corviknight, versionGroup, { versionGame: sword }),
+    ).toEqual([]);
     expect(
       getPoolTileNotes(goodra, versionGroup, { versionGame: shield }),
     ).toEqual([]);
@@ -330,8 +315,6 @@ describe("getPoolTileNotes", () => {
   });
 
   it("drops an exclusive an included expansion hands out in both versions", () => {
-    const [sword] = versionGroup.games;
-
     expect(
       getPoolTileNotes(goodra, versionGroup, {
         includedExpansionIds: [19],

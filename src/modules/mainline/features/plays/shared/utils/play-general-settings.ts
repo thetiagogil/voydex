@@ -14,8 +14,12 @@ export type PlayGeneralSettingsInput = {
   trainerName: string;
 };
 
-/* One fact the Play head changes by itself, as the rest of General stays. */
+/*
+ * One fact changed by itself, as the rest of General stays: the Play head's
+ * status, trainer or playtime, or a Plays row's name or status.
+ */
 export type PlayHeaderChange =
+  | { field: "name"; name: string }
   | { field: "playtime"; hours: string; minutes: string }
   | { field: "status"; statusId: number }
   | { field: "trainer"; trainerName: string };
@@ -111,12 +115,3 @@ export const parsePlayGeneralSettings = (
     trainer_name: settings.trainerName || null,
   };
 };
-
-/* What changed between two id sets, for chip sections (expansions, rules). */
-export const diffIdSets = <TId>(
-  before: readonly TId[],
-  after: readonly TId[],
-) => ({
-  added: after.filter((id) => !before.includes(id)),
-  removed: before.filter((id) => !after.includes(id)),
-});
