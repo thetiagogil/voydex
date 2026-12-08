@@ -50,7 +50,7 @@ describe("TeamPlanCompareHead", () => {
     );
   });
 
-  it("draws both Pokémon in the same plain square, with no edge", () => {
+  it("draws both Pokémon the same way, bare on a white head", () => {
     const html = renderHead(
       [buildPlanRow(1)],
       [buildMember("member-1", { slot: 1 })],
@@ -61,11 +61,13 @@ describe("TeamPlanCompareHead", () => {
     expect(squares[0]).toBe(squares[1]);
     /* Nothing opens here: no sticker, card edge or outline. */
     expect(squares[0]).not.toMatch(
-      /sticker|plain-card|card-frame|border|empty-slot/,
+      /sticker|plain-card|card-frame|border|empty-slot|bg-/,
     );
+    /* No type tint: the two can be of different types. */
+    expect(html).not.toContain("type-tint");
   });
 
-  it("shows a target not caught yet as a silhouette in the same square", () => {
+  it("shows a target not caught yet as a silhouette, drawn the same way", () => {
     const html = renderHead([buildPlanRow(2)], []);
     const squares = artSquaresOf(html);
 

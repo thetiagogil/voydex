@@ -550,7 +550,11 @@ test.describe("Team Planner", () => {
     await expect(compareHead).toHaveText(
       /^Planned\s*Charizard\s*In this Play\s*Charmander$/,
     );
-    /* Both Pokémon stand in the same plain square: nothing opens here. */
+    /*
+     * Both Pokémon are drawn the same way, bare on the white head: nothing
+     * opens here, and the head takes neither one's type colour.
+     */
+    await expect(compareHead).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     const squares = await compareHead
       .locator('span[aria-hidden="true"].rounded-lg')
       .evaluateAll((spans) =>
@@ -569,7 +573,7 @@ test.describe("Team Planner", () => {
       );
     expect(squares).toHaveLength(2);
     expect(squares[0]).toBe(squares[1]);
-    expect(squares[0]).toMatch(/ 0px none /);
+    expect(squares[0]).toMatch(/^rgba\(0, 0, 0, 0\) 0px none /);
     await expect(
       compare.getByRole("cell", { name: "Charmander" }),
     ).toBeVisible();

@@ -17,13 +17,23 @@ describe("PokemonSheetArt", () => {
     expect(html).not.toContain("brightness-0");
   });
 
-  it("draws a plain square with no edge when asked", () => {
+  it("draws a plain square, or the art alone, with no edge when asked", () => {
     const html = renderToStaticMarkup(
-      <PokemonSheetArt imageUrl="/pikachu.webp" name="Pikachu" plain />,
+      <PokemonSheetArt imageUrl="/pikachu.webp" name="Pikachu" look="plain" />,
     );
 
     expect(squareOf(html)).toContain("bg-white/70");
     expect(squareOf(html)).not.toMatch(/sticker|border/);
+
+    const bare = squareOf(
+      renderToStaticMarkup(
+        <PokemonSheetArt imageUrl="/pikachu.webp" name="Pikachu" look="bare" />,
+      ),
+    );
+
+    expect(bare).not.toMatch(/sticker|border|bg-/);
+    /* It keeps the square's room, so the head never moves. */
+    expect(bare).toContain("size-20 sm:size-27.5");
   });
 
   it("darkens a Pokémon not caught yet, but never its stand-in letter", () => {
@@ -31,12 +41,12 @@ describe("PokemonSheetArt", () => {
       <PokemonSheetArt
         imageUrl="/pikachu.webp"
         name="Pikachu"
-        plain
+        look="bare"
         silhouette
       />,
     );
     const letter = renderToStaticMarkup(
-      <PokemonSheetArt imageUrl={null} name="Pikachu" plain silhouette />,
+      <PokemonSheetArt imageUrl={null} name="Pikachu" look="bare" silhouette />,
     );
 
     expect(art).toContain("brightness-0");

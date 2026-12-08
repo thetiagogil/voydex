@@ -1,10 +1,7 @@
 import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
-import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
-import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import type { Type } from "@/modules/reference/types";
 import {
   AppIcon,
   appIcons,
@@ -17,14 +14,6 @@ import {
   type TeamPlanMemberPlacement,
 } from "../team-plan-model";
 import { teamPlanPastIcon } from "./team-plan-pill";
-
-type PokemonType = Pick<Type, "name" | "slug">;
-
-/* `--t` for a Pokémon's first type, the colour every type tint reads. */
-export const getTeamPlanTypeStyle = (type: PokemonType | null) =>
-  getPokemonTypeCssVariables(
-    type && isPokemonTypeSlug(type.slug) ? type.slug : null,
-  );
 
 export const getTeamPlanPlannedImageUrl = (
   comparison: MainlinePlayTeamPlanMemberComparison,

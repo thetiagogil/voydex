@@ -16,10 +16,7 @@ import { DialogClose } from "@/shared/components/ui/dialog";
 import { cn } from "@/shared/utils/cn";
 
 import { TeamPlanStatusPill } from "../../components/team-plan-pill";
-import {
-  getTeamPlanPlannedImageUrl,
-  getTeamPlanTypeStyle,
-} from "../../components/team-plan-pokemon";
+import { getTeamPlanPlannedImageUrl } from "../../components/team-plan-pokemon";
 import {
   getTeamPlanCompareRows,
   getTeamPlanTradeNote,
@@ -71,8 +68,8 @@ const RecordedValue = ({
 
 /*
  * One side of the head: a label, then the Pokémon's art and its name. Both
- * sides draw the art the same plain way: nothing opens here, so neither
- * wears the edge of what you can open.
+ * sides draw the art the same way, bare on the white head: nothing opens
+ * here, so neither wears the edge of what you can open.
  */
 const CompareSide = ({
   imageUrl,
@@ -90,8 +87,8 @@ const CompareSide = ({
     <span className="copy-label text-ink-tint">{label}</span>
     <PokemonSheetArt
       imageUrl={imageUrl}
+      look="bare"
       name={name}
-      plain
       silhouette={missing}
     />
     <b
@@ -107,7 +104,8 @@ const CompareSide = ({
 
 /*
  * The dialog's head: the planned target beside what this Play recorded for
- * it, on the target's type tint.
+ * it. It stays white: the two can be of different types, and one type's
+ * tint would claim both.
  */
 export const TeamPlanCompareHead = ({
   comparison,
@@ -120,8 +118,7 @@ export const TeamPlanCompareHead = ({
     <div
       /* The dialog is about these two: its head says all a tip would. */
       data-no-pokemon-tip="subject"
-      style={getTeamPlanTypeStyle(comparison.plannedPrimaryType)}
-      className="type-tint grid shrink-0 grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] items-start gap-3 p-4.5 sm:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)] sm:px-7 sm:py-6"
+      className="grid shrink-0 grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)]"
     >
       <CompareSide
         label="Planned"
@@ -166,7 +163,7 @@ type TeamPlanCompareDialogProps = {
 /*
  * v3 compare dialog: the planned target beside what this Play recorded, then
  * what the Plan asks for against what was recorded, row by row. Both sides
- * line up at the top, each its art in the same plain square, then its name.
+ * line up at the top, each its art bare on the white head, then its name.
  */
 export const TeamPlanCompareDialog = ({
   comparison,
@@ -186,7 +183,6 @@ export const TeamPlanCompareDialog = ({
       title={`Target ${comparison.slot}, ${comparison.plannedName}, compared with this Play`}
       titleHidden
       description={getTeamPlanStatusDescription(comparison.status)}
-      headBleed
       head={() => <TeamPlanCompareHead comparison={comparison} />}
       footer={
         <>

@@ -26,22 +26,23 @@ type PokemonSheetHeadProps = {
 
 /*
  * The art of a sheet about a Pokémon, in its rounded square: yours as a
- * sticker, or `plain` (white over the head's tint, with no edge) for one you
- * mean to have or set beside another, as a Plan's target and what a Play
- * recorded for it. `silhouette` darkens one not caught yet. `size="inset"` is
- * the smaller square of a bottom sheet's inset head.
+ * `sticker`; `plain` (white over the head's tint, with no edge) for one you
+ * mean to have, as a Plan's slot; `bare` (the art alone, in the square's
+ * room) on a white head, as a Plan's target beside what a Play recorded for
+ * it. `silhouette` darkens one not caught yet. `size="inset"` is the smaller
+ * square of a bottom sheet's inset head.
  */
 export const PokemonSheetArt = ({
   imageUrl,
+  look = "sticker",
   name,
-  plain = false,
   silhouette = false,
   size = "flush",
 }: {
   imageUrl: string | null;
+  look?: "bare" | "plain" | "sticker";
   /* The Pokémon pictured: its first letter stands in when there is no art. */
   name: string;
-  plain?: boolean;
   silhouette?: boolean;
   size?: "flush" | "inset";
 }) => (
@@ -49,7 +50,8 @@ export const PokemonSheetArt = ({
     aria-hidden
     className={cn(
       "grid shrink-0 place-items-center rounded-lg",
-      plain ? "bg-white/70" : "sticker",
+      look === "sticker" && "sticker",
+      look === "plain" && "bg-white/70",
       size === "inset" ? "size-21" : "size-20 sm:size-27.5",
     )}
   >
@@ -98,7 +100,7 @@ const PokemonSheetHead = ({
         <PokemonSheetArt
           imageUrl={imageUrl}
           name={name}
-          plain={planned}
+          look={planned ? "plain" : "sticker"}
           size={layout}
         />
         {children}
