@@ -106,19 +106,19 @@ export const FilterToolbar = ({
                   <Button
                     type="button"
                     variant="secondary"
-                    size="lg"
                     /*
-                     * Phones: the icon alone, drawn 36px round like the
-                     * search beside it, its tap reaching 44px round it as an
-                     * `icon` button's does (6px past its outline every way);
-                     * its word is still read.
+                     * 36px like the search beside it. Phones: the icon
+                     * alone, drawn round, its tap reaching 44px round it as
+                     * an `icon` button's does (6px past its outline every
+                     * way); its word is still read.
                      */
-                    className="max-md:h-9 max-md:min-w-9 max-md:px-2 max-md:after:absolute max-md:after:-inset-1.5 max-md:after:content-[''] max-md:has-data-[icon=inline-start]:pl-2 xl:hidden"
+                    className="max-md:min-w-9 max-md:px-2 max-md:after:-inset-1.5 max-md:has-data-[icon=inline-start]:pl-2 xl:hidden"
                   >
                     <AppIcon icon={appIcons.actions.filter} inline="start" />
                     <span className="max-md:sr-only">Filters</span>
+                    {/* Its disc sits on the centre of the pill's round end, past the outline. */}
                     {activeCount ? (
-                      <span className="bg-calm copy-mark -mr-1 grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-white tabular-nums">
+                      <span className="bg-calm copy-mark -mr-1.75 grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-white tabular-nums max-md:-mr-0.75">
                         {activeCount}
                       </span>
                     ) : null}

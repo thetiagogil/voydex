@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { IconTip } from "@/shared/components/icon-tip";
 import { getTabPillClassName } from "@/shared/components/tab-pill";
+import { useInFilterBar } from "@/shared/components/filter-bar-controls";
 import { cn } from "@/shared/utils/cn";
 
 export type SegmentedControlOption<TValue extends string> = {
@@ -72,7 +73,8 @@ type SegmentedControlProps<TValue extends string> = {
   /*
    * Pills are 36px tall on every screen, so they line up with small buttons;
    * `sm` has the tighter padding, for a short row. A `segment` track is 48px
-   * with its options, or 36px as `sm`. `tabs` have one size.
+   * with its options, or 36px as `sm`, as it is in a filter bar unless
+   * given. `tabs` have one size.
    */
   size?: "md" | "sm";
   /*
@@ -136,10 +138,12 @@ export const SegmentedControl = <TValue extends string>({
   phoneFit = false,
   phoneScroll = false,
   selectedTone: selectedToneProp,
-  size = "md",
+  size: sizeProp,
   value,
   variant = "pills",
 }: SegmentedControlProps<TValue>) => {
+  const inFilterBar = useInFilterBar();
+  const size = sizeProp ?? (inFilterBar && variant === "segment" ? "sm" : "md");
   const selectedTone =
     variant === "tabs"
       ? "strong"

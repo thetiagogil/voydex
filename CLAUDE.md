@@ -206,7 +206,8 @@ Voydex is quiet where you work and loud where you remember. The
   one picked never changes weight. The bar sits on the red strip, which
   steps down round the logo: white words, a white tab for the page you are
   on.
-  Toolbars and form rows are 48px; below 1024px sheets open from the
+  Form rows are 48px and filter bars 36px end to end (every `Toolbar`
+  sizes its fields through `FilterBarControls`); below 1024px sheets open from the
   bottom; every overlay, confirms included, has the corner close button and
   closes on Escape or a tap outside.
 - One place for each style: screens never type a style by hand. Text takes

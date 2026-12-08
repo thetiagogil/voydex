@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 
+import { FilterBarControls } from "@/shared/components/filter-bar-controls";
 import { cn } from "@/shared/utils/cn";
 
 type ToolbarProps = Omit<useRender.ComponentProps<"div">, "children"> & {
@@ -82,7 +83,7 @@ const getTrailingGroups = (trailing: ReactNode) => {
 
 /*
  * The toolbar card (v3 `.toolbar`), its corner following the pills inside it
- * (a 48px field's half height plus the padding): the search, then each group of controls
+ * (a 36px field's half height plus the padding): the search, then each group of controls
  * at its own width with a hairline between groups, wrapping on narrow
  * screens; the search fills whatever the controls leave (never narrower
  * than 220px: the controls wrap first) and takes the whole first row on
@@ -90,7 +91,7 @@ const getTrailingGroups = (trailing: ReactNode) => {
  * line sits a hairline's space to the left of the card's clip, so the
  * hairline of a group that starts a line is never seen. It counts as a card;
  * fields and quiet buttons inside look as they do anywhere, white with
- * the thin outline. Wrap a filter
+ * the thin outline, and 36px tall (`FilterBarControls`). Wrap a filter
  * form in it with `render={<form />}`.
  */
 export const Toolbar = ({
@@ -105,11 +106,11 @@ export const Toolbar = ({
   const ownProps: ComponentProps<"div"> & { "data-slot": string } = {
     "data-slot": "card",
     className: cn(
-      "bg-surface text-ink shadow-card grid min-w-0 gap-y-2 overflow-hidden rounded-[34px] p-2.5",
+      "bg-surface text-ink shadow-card grid min-w-0 gap-y-2 overflow-hidden rounded-[28px] p-2.5",
       className,
     ),
     children: (
-      <>
+      <FilterBarControls>
         <div
           className={cn(
             "-ml-2 flex min-w-0 items-center gap-y-2 sm:-ml-7",
@@ -131,7 +132,7 @@ export const Toolbar = ({
           {getTrailingGroups(trailing)}
         </div>
         {children}
-      </>
+      </FilterBarControls>
     ),
   };
 

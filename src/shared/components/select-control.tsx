@@ -3,6 +3,7 @@
 import { useState, type ComponentProps, type ReactNode } from "react";
 
 import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
+import { useInFilterBar } from "@/shared/components/filter-bar-controls";
 import { HoverInfo } from "@/shared/components/hover-info";
 import { MenuOptionContent } from "@/shared/components/menu-option-content";
 import {
@@ -87,6 +88,10 @@ type SelectControlProps = {
    * otherwise "Search", named after `ariaLabel`.
    */
   searchPlaceholder?: string;
+  /*
+   * 48px (`default`) in a form, 36px (`sm`) beside round buttons; in a
+   * filter bar it is `sm` unless given.
+   */
   size?: "default" | "sm";
   /*
    * The caller's own trigger in place of the prefix and value, such as the
@@ -232,7 +237,7 @@ const SelectControlField = ({
   resetValue,
   searchable = options.length > SEARCH_FROM_OPTION_COUNT,
   searchPlaceholder,
-  size = "default",
+  size: sizeProp,
   triggerContent,
   value,
   variant,
@@ -241,6 +246,8 @@ const SelectControlField = ({
   /* Read with the field and shown on hover, such as the picked ability's effect. */
   triggerDescription?: string;
 }) => {
+  const inFilterBar = useInFilterBar();
+  const size = sizeProp ?? (inFilterBar ? "sm" : "default");
   const isControlled = value !== undefined;
   const normalizedDefaultValue = normalizeSelectValue(defaultValue);
   const [uncontrolledValue, setUncontrolledValue] = useState(
