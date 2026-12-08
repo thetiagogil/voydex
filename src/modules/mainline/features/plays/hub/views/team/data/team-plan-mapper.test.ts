@@ -25,8 +25,6 @@ describe("buildMainlinePlayTeamPlanSummary", () => {
     );
 
     expect(plan).toMatchObject({
-      exactMatchCount: 1,
-      followingState: "following",
       foundCount: 1,
       offPlanCount: 0,
     });
@@ -116,7 +114,8 @@ describe("buildMainlinePlayTeamPlanSummary", () => {
     );
 
     expect(plan?.comparisons[0]?.status).toBe("retired");
-    expect(plan?.followingState).toBe("following-with-changes");
+    /* Found counts what is still yours: the page's bar stays empty. */
+    expect(plan?.foundCount).toBe(0);
   });
 
   it("resolves planned types from the latest attributes in the Play generation", () => {

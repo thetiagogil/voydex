@@ -3,11 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { MainlinePlayTeamPlanStatus } from "@/modules/mainline/features/plays/hub/types";
 import { buildMember } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-test-fixtures";
 
-import {
-  getTeamPlanFollowingLabel,
-  getTeamPlanStatusLabel,
-  getTeamPlanVerdict,
-} from "./team-plan-display";
+import { getTeamPlanVerdict } from "./team-plan-display";
 
 const charmander = buildMember("member-1", { species_name: "Charmander" });
 const verdictOf = (status: MainlinePlayTeamPlanStatus, caught = true) =>
@@ -18,14 +14,6 @@ const verdictOf = (status: MainlinePlayTeamPlanStatus, caught = true) =>
   });
 
 describe("team Plan display", () => {
-  it("describes aggregate and row statuses", () => {
-    expect(getTeamPlanFollowingLabel("following-with-changes")).toBe(
-      "Following with changes",
-    );
-    expect(getTeamPlanStatusLabel("earlier-evolution")).toBe("In progress");
-    expect(getTeamPlanStatusLabel("retired")).toBe("Previously used · retired");
-  });
-
   it("says how a target stands in one sentence naming both Pokémon", () => {
     expect(verdictOf("earlier-evolution")).toBe(
       "Charmander still has to evolve into Charizard.",

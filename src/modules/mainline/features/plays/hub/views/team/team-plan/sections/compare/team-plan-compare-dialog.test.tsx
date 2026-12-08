@@ -41,7 +41,7 @@ describe("TeamPlanCompareHead", () => {
 
     /* No target number and no place line ("Team, slot 3"). */
     expect(wordsOf(html)).toBe(
-      "Planned Planned 3 In this Play Current Current took another branch of Planned 3's family.",
+      "In this Play Current Planned Planned 3 Current took another branch of Planned 3's family.",
     );
     expect(html).not.toMatch(/Target|slot/i);
     /* The verdict is words, not the card's status pill. */
@@ -77,14 +77,14 @@ describe("TeamPlanCompareHead", () => {
     const squares = artSquaresOf(html);
 
     expect(wordsOf(html)).toBe(
-      "Planned Planned 2 In this Play Not caught yet Catch Planned 2 or one of its family to start this target.",
+      "In this Play Not caught yet Planned Planned 2 Catch Planned 2 or one of its family to start this target.",
     );
     expect(squares).toHaveLength(2);
     expect(squares[0]).toBe(squares[1]);
     /* Only the side in this Play is darkened. */
     expect(html.match(/brightness-0/g)).toHaveLength(1);
-    expect(html.indexOf("brightness-0")).toBeGreaterThan(
-      html.indexOf("In this Play"),
+    expect(html.indexOf("brightness-0")).toBeLessThan(
+      html.indexOf(">Planned<"),
     );
   });
 });

@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 
+import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { PokemonShownName } from "@/modules/reference/features/pokemon/components/pokemon-shown-name";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import type { PokemonCardTip } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
@@ -16,6 +17,7 @@ import {
   ShinyMark,
   WarningMark,
 } from "@/shared/components/corner-bubble";
+import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Link } from "@/shared/components/link";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { cardTiltClassName, cardTiltHandlers } from "@/shared/utils/card-tilt";
@@ -54,6 +56,19 @@ type PokemonCollectorCardProps = {
    * "Your partner". No caller passes it with a `level`.
    */
   count?: string;
+  /*
+   * A Pokémon on its way to another, such as a Plan's target in a Play
+   * (the card shows Charmander, the Plan asks for Charizard): the one it is
+   * heading for, small after an arrow at the right end of the top line.
+   * It takes that end, so a card with a goal shows no count or level. Say
+   * it in `detail` too: the picture is not read and opens no tip of its own
+   * (the card is the one button).
+   */
+  goal?: {
+    imageUrl: string | null;
+    name: string;
+    typeSlugs: readonly string[];
+  };
   /* With `href`, the card is a link; with `onClick`, a button you can pick. */
   href?: string;
   /*
@@ -195,6 +210,7 @@ export const PokemonCollectorCard = ({
   count,
   detail,
   dexState,
+  goal,
   href,
   imageUrl,
   keepTopLine: keepTopLineProp,
@@ -220,8 +236,11 @@ export const PokemonCollectorCard = ({
   const sizeClassName = collectorCardSizeClassNames[size];
   /* The top line's right end: the count, else the level (a team card). */
   const topRight = count || (level ? `Lv. ${level}` : null);
-  /* The top line's words: a number at its left end, a count or level at its right. */
-  const hasWords = Boolean(number || topRight);
+  /*
+   * The top line's words: a number at its left end, a count or level at its
+   * right, or the Pokémon it is heading for.
+   */
+  const hasWords = Boolean(number || topRight || goal);
   /* Its marks, which stand at its left end, after the number. */
   const hasMarks = shiny || Boolean(warning);
   const hasTopLine = hasWords || hasMarks;
@@ -365,7 +384,23 @@ export const PokemonCollectorCard = ({
                   {shiny ? <ShinyMark /> : null}
                 </span>
               ) : null}
-              {topRight ? (
+              {goal ? (
+                <span
+                  aria-hidden
+                  data-slot="collector-goal"
+                  className="text-ink-tint ml-auto flex shrink-0 items-center gap-0.5"
+                >
+                  <AppIcon icon={appIcons.actions.continue} size="sm" />
+                  <PokemonAvatar
+                    decorative
+                    noTip="covered"
+                    className="size-5"
+                    imageUrl={goal.imageUrl}
+                    name={goal.name}
+                    typeSlugs={goal.typeSlugs}
+                  />
+                </span>
+              ) : topRight ? (
                 <span className="ml-auto truncate">
                   {count || (
                     <>

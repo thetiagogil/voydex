@@ -104,16 +104,7 @@ export const TeamPlanCompareHead = ({
       /* On a phone the two sides span the dialog: they start under its close. */
       className="grid shrink-0 grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] items-start gap-3 pt-8 sm:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)] sm:pt-0"
     >
-      <CompareSide
-        label="Planned"
-        imageUrl={getTeamPlanPlannedImageUrl(comparison)}
-        name={comparison.plannedName}
-      />
-      <AppIcon
-        icon={appIcons.actions.continue}
-        size="md"
-        className="text-ink-tint mt-13 justify-self-center sm:mt-17"
-      />
+      {/* What you have, on its way to the Plan's: as the target's card reads. */}
       {member ? (
         <CompareSide
           label="In this Play"
@@ -128,6 +119,16 @@ export const TeamPlanCompareHead = ({
           missing
         />
       )}
+      <AppIcon
+        icon={appIcons.actions.continue}
+        size="md"
+        className="text-ink-tint mt-13 justify-self-center sm:mt-17"
+      />
+      <CompareSide
+        label="Planned"
+        imageUrl={getTeamPlanPlannedImageUrl(comparison)}
+        name={comparison.plannedName}
+      />
       {/* How the target stands, in words, under the two of them. */}
       <p className="copy-body text-ink-2 col-span-3 flex flex-col items-center gap-2 text-center">
         {getTeamPlanVerdict(comparison)}
@@ -234,7 +235,7 @@ export const TeamPlanCompareDialog = ({
                 >
                   {row.label}
                 </th>
-                <td className={cn("px-2 py-2.5 font-bold")}>{row.planned}</td>
+                <td className="px-2 py-2.5 font-bold">{row.planned}</td>
                 {caught ? (
                   <>
                     <td

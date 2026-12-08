@@ -1,49 +1,5 @@
-import type {
-  MainlinePlayTeamPlanFollowingState,
-  MainlinePlayTeamPlanMemberComparison,
-  MainlinePlayTeamPlanStatus,
-} from "@/modules/mainline/features/plays/hub/types";
+import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
-
-export const getTeamPlanFollowingLabel = (
-  state: MainlinePlayTeamPlanFollowingState,
-) => {
-  switch (state) {
-    case "following":
-      return "Following the plan";
-    case "following-with-changes":
-      return "Following with changes";
-    case "not-following":
-      return "Not following the plan";
-    case "not-started":
-      return "Plan not started";
-  }
-};
-
-export const getTeamPlanStatusLabel = (status: MainlinePlayTeamPlanStatus) => {
-  switch (status) {
-    case "exact-match":
-      return "Exact match";
-    case "build-differs":
-      return "Build differs";
-    case "alternate-form":
-      return "Alternate form";
-    case "earlier-evolution":
-      return "In progress";
-    case "later-evolution":
-      return "Evolved beyond plan";
-    case "branched-evolution":
-      return "Branched evolution";
-    case "retired":
-      return "Previously used · retired";
-    case "replaced":
-      return "Previously used · replaced";
-    case "not-found":
-      return "Not found";
-    case "exact":
-      return "Exact identity";
-  }
-};
 
 /*
  * How a Plan's target stands in this Play, in one plain sentence that names

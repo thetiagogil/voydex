@@ -16,10 +16,9 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
-import { TeamPlanFollowingPill } from "./components/team-plan-pill";
 import { TeamPlanCompareDialog } from "./sections/compare/team-plan-compare-dialog";
 import { TeamPlanFollowMenu } from "./sections/head/team-plan-follow-menu";
-import { TeamPlanSharedTip } from "./sections/head/team-plan-head";
+import { TeamPlanProgress } from "./sections/head/team-plan-progress";
 import { TeamPlanOffPlanSection } from "./sections/off-plan/team-plan-off-plan-section";
 import { TeamPlanTargetsSection } from "./sections/targets/team-plan-targets-section";
 
@@ -28,12 +27,13 @@ type MainlinePlayTeamPlanProps = {
 };
 
 /*
- * Team Plan: how this Play compares with the Plan it follows. Nothing here is
- * loud; the targets are lively (stickers once found, silhouettes until then)
- * and each one's detail opens in the compare dialog. On a phone the Plan tab
- * names the page, so there is no title: one pinned row holds which Plan
- * (the picker, showing its name) and Edit, then the status line and the six
- * targets as the Roster's cards, in its grid.
+ * Team Plan: how this Play compares with the Plan it follows, kept to what
+ * you need to follow it. The Plan's name, how much of it is found, then its
+ * targets as cards alone (yours in colour, the rest as silhouettes), each
+ * one's detail in the compare dialog. On a phone the Plan tab names the
+ * page, so there is no title: one pinned row holds which Plan (the picker,
+ * showing its name) and Edit, then the same line and the six targets in
+ * the Roster's grid.
  */
 export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
   const plan = data.teamPlan;
@@ -113,22 +113,9 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
     );
   }
 
-  /*
-   * One line, as Story's and Pokédex's: how this Play follows the Plan,
-   * then how much of it is found. The card that repeated both as a pill
-   * and a bar is gone.
-   */
-  const status = (
-    <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-      <TeamPlanFollowingPill state={plan.followingState} />
-      <span>
-        <b className="text-ink font-extrabold tabular-nums">
-          {plan.foundCount} of {plan.targetCount}
-        </b>{" "}
-        targets found ·{" "}
-        <span className="tabular-nums">{plan.exactMatchCount}</span> exact
-      </span>
-    </span>
+  /* One line under the Plan's name: how much of it is found. */
+  const progress = (
+    <TeamPlanProgress found={plan.foundCount} total={plan.targetCount} />
   );
   const notes = plan.notes ? (
     <p className="text-ink-2 text-15 max-w-prose leading-relaxed whitespace-pre-line">
@@ -203,7 +190,7 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
             </Button>
           </div>
         </PhonePinnedBar>
-        <p className="text-ink-2 copy-body">{status}</p>
+        {progress}
         {targets}
         {notes}
         {rest}
@@ -218,7 +205,6 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
           headingLevel="h2"
           title={plan.planName}
           className="pt-0 sm:pt-0"
-          description={status}
           action={
             <div className="flex flex-wrap items-center gap-2 sm:justify-end">
               <TeamPlanFollowMenu
@@ -227,19 +213,19 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
                 playId={playId}
                 newPlanHref={newPlanHref}
               />
-              <span className="inline-flex items-center gap-2">
-                <Button
-                  render={<Link href={appRoutes.mainlinePlan(plan.planId)} />}
-                  nativeButton={false}
-                >
-                  <AppIcon icon={appIcons.actions.edit} inline="start" />
-                  Edit in Team Planner
-                </Button>
-                <TeamPlanSharedTip linkedPlayCount={plan.linkedPlayCount} />
-              </span>
+              {/* Outlined: leaving for the Planner is not this page's action. */}
+              <Button
+                variant="secondary"
+                render={<Link href={appRoutes.mainlinePlan(plan.planId)} />}
+                nativeButton={false}
+              >
+                <AppIcon icon={appIcons.actions.edit} inline="start" />
+                Edit in Team Planner
+              </Button>
             </div>
           }
         />
+        {progress}
         {notes}
       </div>
 

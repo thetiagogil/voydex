@@ -330,7 +330,11 @@ glass.
   stands at one place and size on every team card, with a level or
   without one (chosen 2026-12-04). The Team Planner's cards never show a
   level and leave it out, so its small cards on a phone keep a big
-  picture. Browser tests measure all of this. A
+  picture. A Plan's target you have on its way (an earlier stage,
+  another form or branch) is the card of the Pokémon you have, its top
+  line's right end an arrow and the planned Pokémon small (`goal`, 20px,
+  chosen 2026-12-08), so the card tells you what to do next with no words
+  under it. Browser tests measure all of this. A
   collector card says its count in words ("4 Plays"), not in a mark, and shows no slot
   number: only a pool tile says which slot it took. A mark that is not in
   a collector card's panel is a disc in the one `bubble` white band (24px:

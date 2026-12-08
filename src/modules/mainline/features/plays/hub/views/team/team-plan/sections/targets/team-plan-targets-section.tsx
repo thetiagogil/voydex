@@ -7,8 +7,8 @@ import { TeamPlanTargetCard } from "./team-plan-target-card";
 
 type TeamPlanTargetsSectionProps = {
   /*
-   * On a phone: the six as the Roster's cards, in the Roster's grid with no
-   * words under them, so they show on the first screen.
+   * On a phone: the six in the Roster's grid, so they show on the first
+   * screen, with no section title (the Plan tab names the page).
    */
   compact?: boolean;
   comparisons: MainlinePlayTeamPlanMemberComparison[];
@@ -33,15 +33,7 @@ export const TeamPlanTargetsSection = ({
           Planned team
         </h2>
       ) : (
-        <SectionHead
-          title="Planned team"
-          titleId="team-plan-targets-title"
-          aside={
-            comparisons.length
-              ? "Choose a target to compare it with what you recorded"
-              : undefined
-          }
-        />
+        <SectionHead title="Planned team" titleId="team-plan-targets-title" />
       )}
 
       {comparisons.length ? (
@@ -50,7 +42,6 @@ export const TeamPlanTargetsSection = ({
           {comparisons.map((comparison) => (
             <li key={comparison.planMemberId} className="min-w-0">
               <TeamPlanTargetCard
-                compact={compact}
                 comparison={comparison}
                 mechanics={mechanics}
                 onSelect={onSelect}

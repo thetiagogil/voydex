@@ -1,8 +1,6 @@
 import { buildTeamPlanMemberComparison } from "./team-plan-comparison-builder";
 import { matchTeamPlanMembers } from "./team-plan-member-matching";
 import type {
-  MainlinePlayTeamPlanFollowingState,
-  MainlinePlayTeamPlanMemberComparison,
   MainlinePlayTeamPlanRow,
   MainlinePlayTeamPlanSummary,
 } from "@/modules/mainline/features/plays/hub/types";
@@ -22,27 +20,6 @@ type PlannedReferences = {
   attributes: PokemonAttributes[];
   mechanics: GameMechanicsProfile;
   types: Type[];
-};
-
-const getFollowingState = (
-  comparisons: MainlinePlayTeamPlanMemberComparison[],
-  rosterCount: number,
-): MainlinePlayTeamPlanFollowingState => {
-  if (
-    !comparisons.length ||
-    (!rosterCount && comparisons.every((row) => !row.playMember))
-  ) {
-    return "not-started";
-  }
-
-  const found = comparisons.filter((row) => row.playMember);
-
-  if (!found.length) return "not-following";
-  if (comparisons.every((row) => row.status === "exact-match")) {
-    return "following";
-  }
-
-  return "following-with-changes";
 };
 
 const getPlannedMembers = (rows: MainlinePlayTeamPlanRow[]) => {
@@ -101,11 +78,11 @@ export const buildMainlinePlayTeamPlanSummary = (
 
   return {
     comparisons,
-    exactMatchCount: comparisons.filter((row) => row.status === "exact-match")
-      .length,
-    foundCount: comparisons.filter((row) => row.playMember).length,
-    followingState: getFollowingState(comparisons, roster.length),
-    linkedPlayCount: Number(plan.linked_play_count ?? 0),
+    /* Found while still yours: a retired or replaced match no longer counts. */
+    foundCount: comparisons.filter(
+      (row) =>
+        row.playMember && row.status !== "retired" && row.status !== "replaced",
+    ).length,
     mechanics: plannedReferences.mechanics,
     notes: plan.team_plan_notes,
     offPlanCount: offPlanMembers.length,

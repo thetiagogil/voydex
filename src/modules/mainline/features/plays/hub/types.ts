@@ -111,9 +111,6 @@ export type MainlinePlayTeamPlanRows = {
   types: Type[];
 };
 
-export type MainlinePlayTeamPlanFollowingState =
-  "following" | "following-with-changes" | "not-following" | "not-started";
-
 export type MainlinePlayTeamPlanRelation =
   | "exact"
   | "alternate-form"
@@ -172,10 +169,7 @@ export type MainlinePlayTeamPlanMemberComparison = {
 
 export type MainlinePlayTeamPlanSummary = {
   comparisons: MainlinePlayTeamPlanMemberComparison[];
-  exactMatchCount: number;
   foundCount: number;
-  followingState: MainlinePlayTeamPlanFollowingState;
-  linkedPlayCount: number;
   mechanics: GameMechanicsProfile;
   notes: string | null;
   offPlanCount: number;

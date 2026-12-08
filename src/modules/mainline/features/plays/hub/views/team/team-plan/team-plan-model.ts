@@ -1,58 +1,17 @@
-import type {
-  MainlinePlayTeamPlanFollowingState,
-  MainlinePlayTeamPlanMemberComparison,
-  MainlinePlayTeamPlanStatus,
-} from "@/modules/mainline/features/plays/hub/types";
-import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
-import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import {
   gameMechanics,
   supportsGameMechanic,
   type GameMechanicsProfile,
 } from "@/modules/reference/features/games/domain/game-mechanics";
 
-/*
- * v3's four Plan states: exact, the build differs, an evolution or form of
- * the target, and nothing usable recorded. Each shows as a small pill.
- */
-export type TeamPlanTone = "info" | "mute" | "ok" | "warn";
-
-const statusTones: Record<MainlinePlayTeamPlanStatus, TeamPlanTone> = {
-  "alternate-form": "info",
-  "branched-evolution": "info",
-  "build-differs": "warn",
-  "earlier-evolution": "info",
-  exact: "ok",
-  "exact-match": "ok",
-  "later-evolution": "info",
-  "not-found": "mute",
-  replaced: "mute",
-  retired: "mute",
-};
-
-export const getTeamPlanStatusTone = (status: MainlinePlayTeamPlanStatus) =>
-  statusTones[status];
-
-export const getTeamPlanFollowingTone = (
-  state: MainlinePlayTeamPlanFollowingState,
-): TeamPlanTone => {
-  switch (state) {
-    case "following":
-      return "ok";
-    case "following-with-changes":
-      return "warn";
-    case "not-following":
-    case "not-started":
-      return "mute";
-  }
-};
-
 /* A target counts as yours while its match is still on the team or in reserve. */
 export const isTeamPlanTargetOwned = (
   comparison: MainlinePlayTeamPlanMemberComparison,
 ) =>
   comparison.playMember !== null &&
-  getTeamPlanStatusTone(comparison.status) !== "mute";
+  comparison.status !== "retired" &&
+  comparison.status !== "replaced";
 
 /* A retired or replaced match is history: its build is no longer compared. */
 const comparesBuild = (comparison: MainlinePlayTeamPlanMemberComparison) =>
@@ -89,34 +48,9 @@ export const getTeamPlanPlannedFormLabel = (
   return formName;
 };
 
-export type TeamPlanMemberPlacement = "reserve" | "team" | "past";
-
-/* Where the match sits now: on the team, in reserve or no longer used. */
-export const getTeamPlanMemberPlacement = (
-  member: MainlinePlayTeamMember,
-): { kind: TeamPlanMemberPlacement; label: string } => {
-  switch (member.roster_state_slug) {
-    case "active":
-      return {
-        kind: "team",
-        label: member.slot ? `Team, slot ${member.slot}` : "Team",
-      };
-    case "reserve":
-      return { kind: "reserve", label: "Reserve" };
-    default:
-      return { kind: "past", label: member.roster_state_name ?? "Retired" };
-  }
-};
-
 /* What to do about a target only the version group's other game has. */
 export const getTeamPlanTradeNote = (otherVersionName: string) =>
   `${otherVersionName} only: trade for it`;
-
-/* The match line in words, for a target's accessible name. */
-export const getTeamPlanMatchText = (member: MainlinePlayTeamMember | null) =>
-  member
-    ? `${getPlayTeamMemberName(member)}, ${getTeamPlanMemberPlacement(member).label}`
-    : "Not caught yet";
 
 /*
  * How a recorded field compares: it matches, it differs, the Plan leaves it
@@ -237,39 +171,30 @@ export const getTeamPlanDetailRows = (
   );
 
 /*
- * Differences in plain words, counted from the dialog's rows so the card and
- * the dialog agree, as v3's `drift()` does: a different species or form, each
- * recorded build field that differs, and any missing or swapped move as one.
+ * Whether what you have differs from what the Plan sets: a build field
+ * that differs, or a planned move missing or swapped. The amber mark on the
+ * target's card. A different species is not counted: the card shows the
+ * Pokémon you have, and the one the Plan asks for beside it.
  */
-export const countTeamPlanDifferences = (
+export const hasTeamPlanBuildDifference = (
   comparison: MainlinePlayTeamPlanMemberComparison,
   mechanics: GameMechanicsProfile,
-) => {
-  if (!comparesBuild(comparison)) return 0;
-
-  const rows = getTeamPlanCompareRows(comparison, mechanics);
-  const fieldDifferences = rows.filter(
-    (row) => row.kind !== "move" && row.state === "differs",
-  ).length;
-  const movesDiffer = rows.some(
+) =>
+  getTeamPlanDetailRows(comparison, mechanics).some(
     (row) =>
-      row.kind === "move" && (row.state === "differs" || row.state === "none"),
-  )
-    ? 1
-    : 0;
+      row.state === "differs" || (row.kind === "move" && row.state === "none"),
+  );
 
-  return fieldDifferences + movesDiffer;
-};
-
-export const getTeamPlanCompareLabel = (
+/*
+ * A target you have on its way: an earlier stage, another branch or another
+ * form, so its card shows yours and points to the Plan's. One evolved past
+ * the target is not: an arrow back to an earlier stage would read as
+ * "evolve into it", so that card is the planned one, the verdict saying so.
+ */
+export const isTeamPlanTargetOnItsWay = (
   comparison: MainlinePlayTeamPlanMemberComparison,
-  mechanics: GameMechanicsProfile,
-) => {
-  if (!comparison.playMember) return "See the Plan";
-
-  const differences = countTeamPlanDifferences(comparison, mechanics);
-
-  if (!differences) return "Compare";
-
-  return `${differences} ${differences === 1 ? "difference" : "differences"}`;
-};
+) =>
+  isTeamPlanTargetOwned(comparison) &&
+  comparison.status !== "later-evolution" &&
+  comparison.relation !== null &&
+  comparison.relation !== "exact";

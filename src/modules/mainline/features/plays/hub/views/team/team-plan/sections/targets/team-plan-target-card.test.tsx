@@ -11,10 +11,13 @@ import { TeamPlanTargetCard } from "./team-plan-target-card";
 
 const render = (
   roster: Parameters<typeof buildTeamPlanSummary>[1],
-  props: { compact?: boolean; otherVersionName?: string | null } = {},
+  {
+    otherVersionName = null,
+    slot = 1,
+  }: { otherVersionName?: string | null; slot?: number } = {},
 ) => {
   const plan = buildTeamPlanSummary(
-    [buildPlanRow(1, { planned_ability_name: "Blaze" })],
+    [buildPlanRow(slot, { planned_ability_name: "Blaze" })],
     roster,
   );
 
@@ -22,29 +25,43 @@ const render = (
 
   return renderToStaticMarkup(
     <TeamPlanTargetCard
-      compact={props.compact}
       comparison={plan.comparisons[0]}
       mechanics={plan.mechanics}
       onSelect={() => {}}
-      otherVersionName={props.otherVersionName ?? null}
+      otherVersionName={otherVersionName}
     />,
   );
 };
 
 const exact = [buildMember("member-1", { ability_name: "Blaze" })];
 const differing = [buildMember("member-1", { ability_name: "Solar Power" })];
+const charmander = [
+  buildMember("member-1", {
+    ability_name: "Blaze",
+    species_name: "Charmander",
+  }),
+];
+
+/* The card's name, as it is drawn. */
+const nameOf = (markup: string) =>
+  markup.match(/data-slot="collector-name"[^>]*>(?:<[^>]+>)*([^<]+)</)?.[1];
 
 describe("TeamPlanTargetCard", () => {
-  it("says how the target stands under its card on a computer, with no mark on the card", () => {
-    const markup = render(differing);
+  it("is the card alone: nothing under it, no pill and no place line", () => {
+    const markup = render(exact);
 
-    expect(markup).toContain("Build differs");
-    expect(markup).toContain(">1 difference<");
-    expect(markup).not.toContain("Differs from the Plan");
+    /* Its button is the whole of it. */
+    expect(markup).toMatch(/^(<link[^>]*>)?<button/);
+    expect(markup).toMatch(/<\/button>$/);
+    expect(markup).not.toMatch(/Exact match|In progress|Team, slot|difference/);
+    expect(markup).not.toContain("collector-marks");
+    expect(markup).not.toContain("collector-goal");
+    /* A screen reader hears how it stands, in the dialog's words. */
+    expect(markup).toContain("target 1. Current matches the Plan");
   });
 
-  it("is the card alone on a phone, marked only where it differs from the Plan", () => {
-    const markup = render(differing, { compact: true });
+  it("marks a build that differs from the Plan, on every screen", () => {
+    const markup = render(differing);
 
     /* The amber mark, its words read and not seen. */
     expect(markup).toMatch(
@@ -53,23 +70,31 @@ describe("TeamPlanTargetCard", () => {
     expect(markup).toContain(
       '<span class="sr-only">, Differs from the Plan</span>',
     );
-    /* Nothing under the card: its button is the whole of it. */
-    expect(markup).toMatch(/^(<link[^>]*>)?<button/);
-    expect(markup).toMatch(/<\/button>$/);
-    expect(markup).not.toContain(">1 difference<");
-    /* A screen reader still hears how it stands. */
-    expect(markup).toContain("Build differs. 1 difference");
-
-    expect(render(exact, { compact: true })).not.toContain("collector-marks");
-    expect(render([], { compact: true })).not.toContain("collector-marks");
   });
 
-  it("reads the trade note of a target only the other game has", () => {
-    const markup = render([], { compact: true, otherVersionName: "Shield" });
+  it("shows the Pokémon you have on its way, with the planned one after an arrow", () => {
+    const markup = render(charmander, { slot: 3 });
 
-    expect(markup).toContain("Not found. Shield only: trade for it.");
-    expect(
-      render(exact, { compact: true, otherVersionName: "Shield" }),
-    ).not.toContain("Shield only");
+    expect(nameOf(markup)).toBe("Charmander");
+    expect(markup).toContain('data-slot="collector-goal"');
+    /* The species alone is no build difference: no amber mark. */
+    expect(markup).not.toContain("collector-marks");
+    expect(markup).toContain(
+      "target 3, Planned 3. Charmander took another branch of Planned 3&#x27;s family",
+    );
+  });
+
+  it("draws a target not caught yet as the planned silhouette, with its trade note read", () => {
+    const markup = render([], { otherVersionName: "Shield" });
+
+    expect(nameOf(markup)).toBe("Planned 1");
+    expect(markup).toContain("empty-slot");
+    expect(markup).not.toContain("collector-goal");
+    expect(markup).toContain(
+      "Catch Planned 1 or one of its family to start this target. Shield only: trade for it",
+    );
+    expect(render(exact, { otherVersionName: "Shield" })).not.toContain(
+      "Shield only",
+    );
   });
 });

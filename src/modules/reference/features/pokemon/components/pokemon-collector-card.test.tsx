@@ -579,4 +579,25 @@ describe("PokemonCollectorCard", () => {
       expect(mark).not.toContain("bg-");
     }
   });
+
+  it("points to a goal with an arrow and its small Pokémon, at the top line's end, unread", () => {
+    const html = render({
+      name: "Dratini",
+      goal: { imageUrl: null, name: "Dragonite", typeSlugs: ["dragon"] },
+    });
+    const start = html.indexOf('data-slot="collector-goal"');
+    const goal = html.slice(start, html.indexOf("order-4", start));
+
+    expect(start).toBeGreaterThan(-1);
+    /* Hidden from a screen reader: the card's detail says it in words. */
+    expect(html.slice(start - 40, start)).toContain('aria-hidden="true"');
+    expect(goal).toContain("ml-auto");
+    /* The arrow first, then the goal in its type's tint, at 20px. */
+    expect(goal.indexOf("lucide-arrow-right")).toBeLessThan(
+      goal.indexOf("type-tint"),
+    );
+    expect(goal).toContain("--t:var(--type-dragon)");
+    expect(goal).toContain("size-5");
+    expect(render()).not.toContain("collector-goal");
+  });
 });

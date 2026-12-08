@@ -9,14 +9,11 @@ import {
 } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-test-fixtures";
 
 import {
-  countTeamPlanDifferences,
-  getTeamPlanCompareLabel,
   getTeamPlanCompareRows,
   getTeamPlanDetailRows,
-  getTeamPlanMatchText,
-  getTeamPlanMemberPlacement,
-  getTeamPlanStatusTone,
   getTeamPlanTradeNote,
+  hasTeamPlanBuildDifference,
+  isTeamPlanTargetOnItsWay,
   isTeamPlanTargetOwned,
 } from "./team-plan-model";
 
@@ -35,10 +32,8 @@ describe("team plan model", () => {
       [buildMember("member-1", { ability_name: "Blaze", slot: 2 })],
     );
 
-    expect(getTeamPlanStatusTone(comparison.status)).toBe("ok");
     expect(isTeamPlanTargetOwned(comparison)).toBe(true);
-    expect(countTeamPlanDifferences(comparison, mechanics)).toBe(0);
-    expect(getTeamPlanCompareLabel(comparison, mechanics)).toBe("Compare");
+    expect(hasTeamPlanBuildDifference(comparison, mechanics)).toBe(false);
     expect(getTeamPlanCompareRows(comparison, mechanics)[0]).toEqual({
       kind: "species",
       label: "Species",
@@ -66,12 +61,8 @@ describe("team plan model", () => {
     );
     const rows = getTeamPlanCompareRows(comparison, mechanics);
 
-    expect(getTeamPlanStatusTone(comparison.status)).toBe("warn");
-    /* Ability differs and moves are missing; the blank held item is not a difference. */
-    expect(countTeamPlanDifferences(comparison, mechanics)).toBe(2);
-    expect(getTeamPlanCompareLabel(comparison, mechanics)).toBe(
-      "2 differences",
-    );
+    /* Ability differs and moves are missing: the amber mark. */
+    expect(hasTeamPlanBuildDifference(comparison, mechanics)).toBe(true);
     expect(
       rows.filter((row) => row.state === "differs" && row.kind !== "move"),
     ).toHaveLength(1);
@@ -113,8 +104,6 @@ describe("team plan model", () => {
     const rows = getTeamPlanCompareRows(comparison, mechanics);
 
     expect(isTeamPlanTargetOwned(comparison)).toBe(false);
-    expect(getTeamPlanCompareLabel(comparison, mechanics)).toBe("See the Plan");
-    expect(getTeamPlanMatchText(comparison.playMember)).toBe("Not caught yet");
     expect(rows[0]).toMatchObject({
       recorded: "Not caught yet",
       state: "empty",
@@ -149,7 +138,9 @@ describe("team plan model", () => {
         (row) => row.label,
       ),
     ).not.toContain("Gender");
-    expect(countTeamPlanDifferences(unset.comparison, unset.mechanics)).toBe(0);
+    expect(hasTeamPlanBuildDifference(unset.comparison, unset.mechanics)).toBe(
+      false,
+    );
     expect(
       getTeamPlanCompareRows(set.comparison, set.mechanics).find(
         (row) => row.label === "Gender",
@@ -161,7 +152,9 @@ describe("team plan model", () => {
       recorded: "Male",
       state: "differs",
     });
-    expect(countTeamPlanDifferences(set.comparison, set.mechanics)).toBe(1);
+    expect(hasTeamPlanBuildDifference(set.comparison, set.mechanics)).toBe(
+      true,
+    );
   });
 
   it("keeps a retired match out of the build comparison", () => {
@@ -177,7 +170,7 @@ describe("team plan model", () => {
 
     expect(comparison.status).toBe("retired");
     expect(isTeamPlanTargetOwned(comparison)).toBe(false);
-    expect(countTeamPlanDifferences(comparison, mechanics)).toBe(0);
+    expect(hasTeamPlanBuildDifference(comparison, mechanics)).toBe(false);
     expect(getTeamPlanCompareRows(comparison, mechanics)).toHaveLength(1);
   });
 
@@ -200,29 +193,38 @@ describe("team plan model", () => {
       { label: "Move 4", planned: "Move 10", state: "ok" },
       { label: "Extra move", planned: "Not in the Plan", state: "free" },
     ]);
-    expect(countTeamPlanDifferences(comparison, mechanics)).toBe(0);
+    expect(hasTeamPlanBuildDifference(comparison, mechanics)).toBe(false);
   });
 
-  it("says where a match sits now", () => {
+  it("knows a target you have on its way from one you have exactly", () => {
+    const exact = summarize([buildPlanRow(1)], [buildMember("member-1")]);
+    /* Planned 3 in the same family as the species-1 member: another branch. */
+    const branched = summarize([buildPlanRow(3)], [buildMember("member-1")]);
+    const missing = summarize([buildPlanRow(1)], []);
+    /* Planned 1 evolves into the member's species 2: evolved past it. */
+    const evolvedPast = summarize(
+      [buildPlanRow(1)],
+      [buildMember("member-1", { form_id: 2, species_id: 2 })],
+      [
+        {
+          from_form_id: 1,
+          from_species_id: 1,
+          to_form_id: 2,
+          to_species_id: 2,
+        } as NonNullable<Parameters<typeof buildTeamPlanSummary>[2]>[number],
+      ],
+    );
+
+    expect(isTeamPlanTargetOnItsWay(exact.comparison)).toBe(false);
+    expect(isTeamPlanTargetOnItsWay(branched.comparison)).toBe(true);
+    expect(isTeamPlanTargetOnItsWay(missing.comparison)).toBe(false);
+    /* No arrow back to an earlier stage: that card is the planned one. */
+    expect(evolvedPast.comparison.status).toBe("later-evolution");
+    expect(isTeamPlanTargetOnItsWay(evolvedPast.comparison)).toBe(false);
+    /* The species alone is no build difference. */
     expect(
-      getTeamPlanMemberPlacement(buildMember("team", { slot: 3 })),
-    ).toEqual({ kind: "team", label: "Team, slot 3" });
-    expect(
-      getTeamPlanMatchText(buildMember("team", { nickname: "Buddy", slot: 1 })),
-    ).toBe("Buddy, Team, slot 1");
-    expect(
-      getTeamPlanMemberPlacement(
-        buildMember("reserve", { roster_state_slug: "reserve", slot: 8 }),
-      ),
-    ).toEqual({ kind: "reserve", label: "Reserve" });
-    expect(
-      getTeamPlanMemberPlacement(
-        buildMember("gone", {
-          roster_state_name: "Replaced",
-          roster_state_slug: "replaced",
-        }),
-      ),
-    ).toEqual({ kind: "past", label: "Replaced" });
+      hasTeamPlanBuildDifference(branched.comparison, branched.mechanics),
+    ).toBe(false);
   });
 
   it("says what to do about a target only the other game has", () => {
