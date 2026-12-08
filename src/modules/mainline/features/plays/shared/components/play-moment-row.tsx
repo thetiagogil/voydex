@@ -31,6 +31,7 @@ export const PlayMomentRow = ({
 
   return (
     <RecordRow
+      clampDescriptionOnPhones={record.descriptionIsGameText}
       medallionFaded={record.faded}
       variant={variant}
       when={onTimeline ? when : undefined}

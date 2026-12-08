@@ -9,6 +9,15 @@ import { SettingsLookSection } from "@/features/settings/components/settings-loo
 import { SettingsNewPlayDefaultsSection } from "@/features/settings/components/settings-new-play-defaults-section";
 import { SettingsProfileSection } from "@/features/settings/components/settings-profile-section";
 import { PageHeader } from "@/shared/components/page-header";
+import { appRoutes } from "@/config/routes";
+import {
+  findSettingsSection,
+  settingsSections,
+  type SettingsSectionKey,
+} from "@/config/settings-sections";
+import { appIcons, type AppIconComponent } from "@/shared/components/app-icon";
+import { PageRow, PageRows } from "@/shared/components/page-rows";
+import { cn } from "@/shared/utils/cn";
 
 type SettingsPageProps = {
   /* The Pokémon you can pick as your icon. */
@@ -22,16 +31,57 @@ type SettingsPageProps = {
   lookAndFeel: LookAndFeel;
   /* What a new Play starts tracking. */
   newPlayDefaults: PlayTracking;
+  /* The section a phone opens as its own page; null lists them all. */
+  section: SettingsSectionKey | null;
   /* The route's log out action, shared with the app shell's account menu. */
   signOutAction: () => Promise<void>;
   /* "November 2024"; null when it couldn't be read. */
   trainerSince: string | null;
 };
 
+/* Each section's row on a phone: its icon and what it holds. */
+const sectionRows: Record<
+  SettingsSectionKey,
+  {
+    description: (props: { email: string | null }) => string;
+    icon: AppIconComponent;
+  }
+> = {
+  about: {
+    description: () => "How it works, Privacy and Terms",
+    icon: appIcons.status.info,
+  },
+  account: {
+    description: ({ email }) => email ?? "Log in to back up your Plays online",
+    icon: appIcons.devices.account,
+  },
+  data: {
+    description: ({ email }) =>
+      email
+        ? "Install, back up, export and import"
+        : "Install, export and import",
+    icon: appIcons.actions.install,
+  },
+  defaults: {
+    description: () => "What a new Play keeps track of",
+    icon: appIcons.product.play,
+  },
+  look: {
+    description: () => "Motion",
+    icon: appIcons.product.activity,
+  },
+  profile: {
+    description: () => "Your icon and names",
+    icon: appIcons.product.trainer,
+  },
+};
+
 /*
  * Settings: one column, the trainer card on the band (it is the profile
  * form), then quiet sections: Look and feel, New Play defaults, Account,
- * Your data and About Voydex.
+ * Your data and About Voydex. A phone lists the sections as rows, Your data
+ * (install and backups) first, and opens each as a page of its own
+ * (`section`), whose name the title bar says.
  */
 export const SettingsPage = ({
   choices,
@@ -41,33 +91,80 @@ export const SettingsPage = ({
   iconFormId,
   lookAndFeel,
   newPlayDefaults,
+  section,
   signOutAction,
   trainerSince,
-}: SettingsPageProps) => (
-  <div className="mx-auto flex w-full max-w-189 flex-col">
-    <PageBand className="max-w-[calc(47.25rem+2*var(--page-gutter))]">
-      <PageHeader
-        title="Settings"
-        quietOnPhones
-        description="How Voydex looks and behaves for you"
-      />
-      <div className="mt-5">
-        <SettingsProfileSection
-          choices={choices}
-          defaultTrainerName={defaultTrainerName}
-          displayName={displayName}
-          email={email}
-          iconFormId={iconFormId}
-          trainerSince={trainerSince}
-        />
+}: SettingsPageProps) => {
+  /* On a phone, only the open section shows; from 768px every one does. */
+  const onPhone = (key: SettingsSectionKey) =>
+    cn(
+      section !== key && "max-md:hidden",
+      /* The title bar names the section, so its own title is for screen readers. */
+      "max-md:[&>section>[data-slot=section-head]]:sr-only",
+    );
+
+  return (
+    <div className="mx-auto flex w-full max-w-189 flex-col">
+      {section && section !== "profile" ? (
+        /* The page's name on a phone, where the band shows only for Profile. */
+        <h1 className="sr-only md:hidden">
+          {findSettingsSection(section)?.title}
+        </h1>
+      ) : null}
+      {/* A phone shows the band, which is the profile form, on Profile alone. */}
+      <div className={cn(section !== "profile" && "max-md:hidden")}>
+        <PageBand className="max-w-[calc(47.25rem+2*var(--page-gutter))]">
+          <PageHeader
+            title="Settings"
+            quietOnPhones
+            description="How Voydex looks and behaves for you"
+          />
+          <div id="profile" className="mt-5 max-md:mt-0">
+            <SettingsProfileSection
+              choices={choices}
+              defaultTrainerName={defaultTrainerName}
+              displayName={displayName}
+              email={email}
+              iconFormId={iconFormId}
+              trainerSince={trainerSince}
+            />
+          </div>
+        </PageBand>
       </div>
-    </PageBand>
-    <div className="mt-6 flex flex-col gap-6">
-      <SettingsLookSection lookAndFeel={lookAndFeel} />
-      <SettingsNewPlayDefaultsSection defaults={newPlayDefaults} />
-      <SettingsAccountSection email={email} signOutAction={signOutAction} />
-      <SettingsDataSection signedIn={email !== null} />
-      <SettingsAboutSection />
+      {section ? null : (
+        <>
+          {/* The band names the page on a computer; a phone's title bar does here. */}
+          <h1 className="sr-only md:hidden">Settings</h1>
+          <PageRows label="Settings" className="md:hidden">
+            {settingsSections.map((row) => (
+              <PageRow
+                key={row.key}
+                href={appRoutes.settingsSection(row.key)}
+                icon={sectionRows[row.key].icon}
+                title={row.title}
+                description={sectionRows[row.key].description({ email })}
+              />
+            ))}
+          </PageRows>
+        </>
+      )}
+      <div className="mt-6 flex flex-col gap-6 max-md:mt-0">
+        <div className={onPhone("look")}>
+          <SettingsLookSection lookAndFeel={lookAndFeel} />
+        </div>
+        <div className={onPhone("defaults")}>
+          <SettingsNewPlayDefaultsSection defaults={newPlayDefaults} />
+        </div>
+        <div id="account" className={onPhone("account")}>
+          <SettingsAccountSection email={email} signOutAction={signOutAction} />
+        </div>
+        <div className={cn(onPhone("data"), "max-md:order-first")}>
+          <SettingsDataSection signedIn={email !== null} />
+        </div>
+        <div id="about" className={onPhone("about")}>
+          <SettingsAboutSection />
+        </div>
+      </div>
     </div>
-  </div>
-);
+  );
+};

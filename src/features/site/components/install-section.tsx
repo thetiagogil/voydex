@@ -66,7 +66,10 @@ export const InstallSection = () => (
       text="Add Voydex to your Home Screen and it opens like any other app, offline too."
     />
     <Card className="grid items-center gap-x-10 gap-y-6 md:grid-cols-[auto_minmax(0,1fr)]">
-      <HomeScreenPicture />
+      {/* A phone is already holding what the picture shows. */}
+      <div className="max-md:hidden">
+        <HomeScreenPicture />
+      </div>
       <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
         {installWays.map((way) => (
           <div key={way.title}>

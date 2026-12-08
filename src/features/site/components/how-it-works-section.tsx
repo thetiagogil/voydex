@@ -38,7 +38,7 @@ type StepCardProps = {
 
 /*
  * One step of How it works: its number and when it happens, the words, then a
- * small picture of the screen. The partner stands on the card's top edge,
+ * small picture of the screen (from 768px, so a phone's page stays short). The partner stands on the card's top edge,
  * growing from step to step.
  */
 const StepCard = ({
@@ -62,8 +62,11 @@ const StepCard = ({
         {when}
       </p>
       <h3 className="title-card mt-4">{title}</h3>
-      <p className="copy-body text-ink-2 mt-2 mb-4.5 leading-relaxed">{text}</p>
-      <div className="mt-auto">{children}</div>
+      <p className="copy-body text-ink-2 mt-2 leading-relaxed md:mb-4.5">
+        {text}
+      </p>
+      {/* A phone keeps the words: the picture of the screen is on a computer. */}
+      <div className="mt-auto max-md:hidden">{children}</div>
     </Card>
   </article>
 );
@@ -82,7 +85,7 @@ const AlsoCard = ({
       <h3 className="title-card">{title}</h3>
       <p className="copy-body text-ink-2 mt-1.5 leading-relaxed">{text}</p>
     </div>
-    {children}
+    <div className="max-md:hidden">{children}</div>
   </Card>
 );
 

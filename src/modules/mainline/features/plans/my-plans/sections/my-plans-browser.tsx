@@ -15,6 +15,7 @@ import {
   type MyPlansFilters,
   type MyPlansSort,
 } from "@/modules/mainline/features/plans/my-plans/data/my-plans-model";
+import { CardMenuSlot } from "@/modules/mainline/shared/components/card-menu-slot";
 import { PlanActionsMenu } from "@/modules/mainline/features/plans/components/plan-actions-menu";
 import {
   copyPlanLink,
@@ -170,12 +171,13 @@ const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
             {content}
           </Link>
         )}
-        <PlanActionsMenu
-          placement="card"
-          plan={plan}
-          onShare={() => sharePlan(plan, isPhone)}
-          className="absolute top-3.5 right-3.5 md:top-1/2 md:-translate-y-1/2"
-        />
+        <CardMenuSlot at="top-on-phones">
+          <PlanActionsMenu
+            placement="card"
+            plan={plan}
+            onShare={() => sharePlan(plan, isPhone)}
+          />
+        </CardMenuSlot>
       </Card>
     </li>
   );

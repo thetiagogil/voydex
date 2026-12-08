@@ -49,7 +49,8 @@ export const logIn = async (
  * then take its own backup for another device's). Ends on Settings.
  */
 export const waitForFirstBackup = async (page: Page) => {
-  await page.goto("/app/settings");
+  /* Your data, a page of its own on a phone. */
+  await page.goto("/app/settings?section=data");
   await expect(
     page
       .getByRole("region", { name: "Your data" })

@@ -9,8 +9,18 @@ import { startPlay, uniquePlayName } from "../support/plays";
 /* Each test makes its own account, so no other test's backups mix in. */
 test.use({ storageState: signedOut });
 
+/*
+ * Each part of Settings at its own address, which a phone opens as a page
+ * of its own (a computer shows the whole of Settings there).
+ */
+const settings = {
+  account: "/app/settings?section=account",
+  data: "/app/settings?section=data",
+  profile: "/app/settings?section=profile",
+} as const;
+
 const rename = async (page: Page, name: string) => {
-  await page.goto("/app/settings", { waitUntil: "networkidle" });
+  await page.goto(settings.profile, { waitUntil: "networkidle" });
   await page.getByRole("textbox", { name: "Display name" }).fill(name);
 
   const saved = waitForAction(page);
@@ -26,7 +36,7 @@ const yourData = (page: Page) =>
   page.getByRole("region", { name: "Your data" });
 
 const askToLogOut = async (page: Page) => {
-  await page.goto("/app/settings", { waitUntil: "networkidle" });
+  await page.goto(settings.account, { waitUntil: "networkidle" });
   await page
     .getByRole("region", { name: "Account" })
     .getByRole("button", { name: "Log out" })
@@ -37,7 +47,7 @@ const askToLogOut = async (page: Page) => {
 
 /* Waits for this device's changes to be in the account. */
 const waitForBackup = async (page: Page) => {
-  await page.goto("/app/settings", { waitUntil: "networkidle" });
+  await page.goto(settings.data, { waitUntil: "networkidle" });
   await expect(yourData(page).getByText(/Backed up today/)).toBeVisible(
     forTheAnswer,
   );
@@ -45,7 +55,7 @@ const waitForBackup = async (page: Page) => {
 
 /* Backs up now, and waits for it to finish. */
 const backUpNow = async (page: Page) => {
-  await page.goto("/app/settings", { waitUntil: "networkidle" });
+  await page.goto(settings.data, { waitUntil: "networkidle" });
 
   const button = yourData(page).getByRole("button", { name: "Back up now" });
 
@@ -130,7 +140,7 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
     await expect(
       page.getByRole("heading", { name: "Your first Play starts here" }),
     ).toBeVisible(forTheAnswer);
-    await page.goto("/app/settings", { waitUntil: "networkidle" });
+    await page.goto(settings.profile, { waitUntil: "networkidle" });
     await expect(
       page.getByRole("textbox", { name: "Display name" }),
     ).toHaveValue("Ash");
@@ -138,7 +148,7 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
     /* Logging in again brings everything back. */
     await logIn(page, email);
     await page.waitForURL("**/app**");
-    await page.goto("/app/settings", { waitUntil: "networkidle" });
+    await page.goto(settings.profile, { waitUntil: "networkidle" });
     await expect(
       page.getByRole("textbox", { name: "Display name" }),
     ).toHaveValue("Sam", forTheAnswer);
@@ -270,7 +280,7 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
     try {
       await logIn(laptop, email);
       await laptop.waitForURL("**/app**");
-      await laptop.goto("/app/settings", { waitUntil: "networkidle" });
+      await laptop.goto(settings.profile, { waitUntil: "networkidle" });
       await expect(
         laptop.getByRole("textbox", { name: "Display name" }),
       ).toHaveValue("Red", forTheAnswer);

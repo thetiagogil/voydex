@@ -4,6 +4,7 @@ import { Link } from "@/shared/components/link";
 import type { ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
+import { CardMenuSlot } from "@/modules/mainline/shared/components/card-menu-slot";
 import { PlayCardProgress } from "@/modules/mainline/features/plays/shared/components/play-card-progress";
 import { PlayCardTeam } from "@/modules/mainline/features/plays/shared/components/play-card-team";
 import { PlayCardStatus } from "@/modules/mainline/features/plays/shared/components/play-card-status";
@@ -128,21 +129,13 @@ export const PlayCard = ({
             actionsAt === "top"
               ? undefined
               : cardSize === "row"
-                ? "pr-12"
-                : "pr-14",
+                ? "pr-14"
+                : "pr-16",
           )}
         >
           {children}
         </Link>
-        <div
-          className={
-            actionsAt === "top"
-              ? "absolute top-2 right-2"
-              : "absolute top-1/2 right-2 -translate-y-1/2"
-          }
-        >
-          {actions}
-        </div>
+        <CardMenuSlot at={actionsAt}>{actions}</CardMenuSlot>
       </Card>
     ) : (
       <Card size={cardSize} variant={variant} className={layoutClassName}>
@@ -201,7 +194,7 @@ export const PlayCard = ({
             <div
               className={cn(
                 "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3",
-                withActions && "pr-8",
+                withActions && "pr-10",
               )}
             >
               <PlayToken

@@ -24,14 +24,20 @@ test.describe("Plays list", () => {
       partner: null,
     });
 
-    await page.goto(`/app/plays/play/settings?id=${pausedId}`, {
+    await page.goto(`/app/plays/play/settings?id=${pausedId}&section=general`, {
       waitUntil: "networkidle",
     });
     const saved = waitForAction(page);
-    await page
-      .getByRole("region", { name: "General" })
-      .getByRole("group", { name: "Status" })
-      .getByRole("button", { name: "Paused" })
+    const general = page.getByRole("region", { name: "General" });
+
+    /* A segment on a computer, a row each on a phone. */
+    await general
+      .getByRole("radio", { name: "Paused" })
+      .or(
+        general
+          .getByRole("group", { name: "Status" })
+          .getByRole("button", { name: "Paused" }),
+      )
       .click();
     await page
       .getByRole("region", { name: "General" })
@@ -132,7 +138,7 @@ test.describe("Plays list", () => {
       partner: null,
     });
 
-    await page.goto(`/app/plays/play/settings?id=${taggedId}`, {
+    await page.goto(`/app/plays/play/settings?id=${taggedId}&section=tags`, {
       waitUntil: "networkidle",
     });
     const tags = page.getByRole("region", { name: "Tags" });

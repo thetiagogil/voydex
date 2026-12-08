@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from "react";
 
-import { Link } from "@/shared/components/link";
 import { useIsInstalled } from "@/platform/local-db/install-prompt";
 import { useOfflineData } from "@/platform/offline/use-offline-data";
 import {
@@ -22,16 +21,15 @@ import {
   plural,
   type YouStatistics,
 } from "@/features/settings/utils/you-summary-lines";
-import {
-  AppIcon,
-  appIcons,
-  type AppIconComponent,
-} from "@/shared/components/app-icon";
+import { appIcons } from "@/shared/components/app-icon";
 import { PageHeader } from "@/shared/components/page-header";
-import { Card } from "@/shared/components/ui/card";
-import { rowInteractionVariants } from "@/shared/components/ui/row-interaction";
+import {
+  PageRow,
+  PageRowContent,
+  PageRows,
+  pageRowClassName,
+} from "@/shared/components/page-rows";
 import { cn } from "@/shared/utils/cn";
-import { IconDisc } from "@/shared/components/icon-disc";
 
 /* The figures Mainline gives the You page, through its route. */
 export type YouPageSummary = {
@@ -59,44 +57,6 @@ const getCollectionLine = (collection: YouPageSummary["collection"]) =>
     ? `${plural(collection.speciesCount, "Pokémon has", "Pokémon have")} joined your teams`
     : "Every Pokémon that joins your teams";
 
-type YouRowProps = {
-  description: string;
-  href: string;
-  icon: AppIconComponent;
-  /* Runs as the row is followed, such as marking that you left the app. */
-  onFollow?: () => void;
-  title: string;
-};
-
-const youRowClassName = cn(
-  rowInteractionVariants({ interaction: "action" }),
-  "grid min-h-16 w-full grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-4 rounded-sm px-2.5 py-3 text-left",
-);
-
-const YouRowContent = ({
-  description,
-  icon,
-  title,
-}: Pick<YouRowProps, "description" | "icon" | "title">) => (
-  <>
-    <IconDisc size="lg">
-      <AppIcon icon={icon} size="lg" />
-    </IconDisc>
-    <span className="flex min-w-0 flex-col gap-0.5">
-      <span className="copy-strong">{title}</span>
-      <span className="copy-meta text-ink-2">{description}</span>
-    </span>
-    <AppIcon icon={appIcons.actions.next} size="sm" className="text-ink-3" />
-  </>
-);
-
-/* A page about you: its icon, its name, one line, and an arrow onward. */
-const YouRow = ({ description, href, icon, onFollow, title }: YouRowProps) => (
-  <Link href={href} onClick={onFollow} className={youRowClassName}>
-    <YouRowContent description={description} icon={icon} title={title} />
-  </Link>
-);
-
 /*
  * Phones: what Voydex keeps for offline, as a row that opens the same
  * dialog as the bar's status and Settings. The You tab carries its mark.
@@ -116,8 +76,8 @@ const YouOfflineDataRow = () => {
       usageBytes={data.usageBytes}
       waitingForWifi={data.waitingForWifi}
       trigger={
-        <button type="button" className={cn(youRowClassName, "md:hidden")}>
-          <YouRowContent
+        <button type="button" className={cn(pageRowClassName, "md:hidden")}>
+          <PageRowContent
             description={offlineDataSummaries[data.state]}
             icon={appIcons.actions.download}
             title="Offline data"
@@ -170,53 +130,51 @@ export const YouPage = ({
           }
         />
       </PageBand>
-      <Card className="mt-5.5 gap-0 p-0">
-        <nav aria-label="About you" className="flex flex-col px-2.5 py-1.5">
-          <YouRow
-            href={appRoutes.mainlineStats}
-            icon={appIcons.product.stats}
-            title="Statistics"
-            description={getStatisticsLine(statistics)}
+      <PageRows label="About you" className="mt-5.5">
+        <PageRow
+          href={appRoutes.mainlineStats}
+          icon={appIcons.product.stats}
+          title="Statistics"
+          description={getStatisticsLine(statistics)}
+        />
+        <PageRow
+          href={appRoutes.mainlineCollection}
+          icon={appIcons.product.caught}
+          title="Collection"
+          description={getCollectionLine(collection)}
+        />
+        <PageRow
+          href={appRoutes.mainlineLibrary}
+          icon={appIcons.views.mainline.library}
+          title="Library"
+          description="Your rules and tags"
+        />
+        <YouOfflineDataRow />
+        <PageRow
+          href={appRoutes.settings}
+          icon={appIcons.actions.settings}
+          title="Settings"
+          description="Your data, profile, look and feel"
+        />
+        {/* Signing in is only for backups: the way in until you have. */}
+        {email ? null : (
+          <PageRow
+            href={appRoutes.loginFrom(appRoutes.you)}
+            icon={appIcons.actions.login}
+            title="Log in"
+            description="Bring your Plays from your account"
           />
-          <YouRow
-            href={appRoutes.mainlineCollection}
-            icon={appIcons.product.caught}
-            title="Collection"
-            description={getCollectionLine(collection)}
+        )}
+        {installed ? null : (
+          <PageRow
+            href={appRoutes.home}
+            icon={appIcons.actions.leave}
+            onFollow={leaveApp}
+            title="Leave the app"
+            description="Your Plays stay on this device"
           />
-          <YouRow
-            href={appRoutes.mainlineLibrary}
-            icon={appIcons.views.mainline.library}
-            title="Library"
-            description="Your rules and tags"
-          />
-          <YouOfflineDataRow />
-          <YouRow
-            href={appRoutes.settings}
-            icon={appIcons.actions.settings}
-            title="Settings"
-            description="Profile, look and feel, New Play defaults"
-          />
-          {/* Signing in is only for backups: the way in until you have. */}
-          {email ? null : (
-            <YouRow
-              href={appRoutes.loginFrom(appRoutes.you)}
-              icon={appIcons.actions.login}
-              title="Log in"
-              description="Bring your Plays from your account"
-            />
-          )}
-          {installed ? null : (
-            <YouRow
-              href={appRoutes.home}
-              icon={appIcons.actions.leave}
-              onFollow={leaveApp}
-              title="Leave the app"
-              description="Your Plays stay on this device"
-            />
-          )}
-        </nav>
-      </Card>
+        )}
+      </PageRows>
       {/*
        * Under the pages, not over them: this tab is the one way to those
        * pages on a phone, so they stay a thumb away from the top.

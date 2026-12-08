@@ -1,5 +1,8 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
+
+import { findSettingsSection } from "@/config/settings-sections";
 import { useAppAccount } from "@/features/app-shell/components/app-account-provider";
 import { useAskLogOut } from "@/features/app-shell/client/sign-out";
 import { readUserPreferences } from "@/features/settings/client/preferences-query";
@@ -10,6 +13,7 @@ import { useLocalPageRead } from "@/platform/local-db/local-db-context";
 
 /* Settings, read on this device; the account part only when signed in. */
 export const SettingsRoute = () => {
+  const section = findSettingsSection(useSearchParams().get("section"));
   const account = useAppAccount();
   const signOutAction = useAskLogOut();
   const [profile, preferences, choices] = useLocalPageRead(
@@ -34,6 +38,7 @@ export const SettingsRoute = () => {
         searchFilters: preferences.searchFilters,
       }}
       newPlayDefaults={preferences.newPlayDefaults}
+      section={section?.key ?? null}
       signOutAction={signOutAction}
       trainerSince={account.trainerSince}
     />

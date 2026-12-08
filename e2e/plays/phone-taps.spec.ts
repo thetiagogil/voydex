@@ -35,15 +35,22 @@ test.describe("Taps on a Play's phone screens", () => {
       "/progress/collectibles",
       "/history",
       "/settings",
+      /* A phone opens each card of a Play's settings on its own page. */
+      "/settings?section=rules",
     ];
 
     for (const width of [390, 360, 320]) {
       await page.setViewportSize({ width, height: 800 });
 
       for (const view of views) {
-        await page.goto(`/app/plays/play${view}?id=${playId}`, {
-          waitUntil: "networkidle",
-        });
+        const [path, query] = view.split("?");
+
+        await page.goto(
+          `/app/plays/play${path}?id=${playId}${query ? `&${query}` : ""}`,
+          {
+            waitUntil: "networkidle",
+          },
+        );
         await expect(page.locator("main")).toBeVisible();
 
         expect
@@ -60,7 +67,7 @@ test.describe("Taps on a Play's phone screens", () => {
                 .getByRole("list", { name: / milestones$/ })
                 .first()
                 .getByRole("button")
-            : view === "/settings"
+            : view === "/settings?section=rules"
               ? page.getByRole("button", { name: "Remove Level caps" })
               : null;
 

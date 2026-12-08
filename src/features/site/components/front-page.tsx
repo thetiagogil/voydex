@@ -95,15 +95,19 @@ const FrontBand = ({ art, playArt }: FrontPageProps) => (
 
 /*
  * The website, which is this one page: the band with the one way into
- * the app, then how Voydex works and how to install it. Everything else is the
- * app.
+ * the app, then how Voydex works and how to install it (on a phone, how to
+ * install it first, and without the pictures of the screens). Everything
+ * else is the app.
  */
 export const FrontPage = ({ art, playArt }: FrontPageProps) => (
   <div className="flex min-w-0 flex-col">
     <FrontBand art={art} playArt={playArt} />
+    {/* A phone, the device it installs on, has Install first. */}
     <div className="mt-10 flex flex-col gap-12 sm:mt-14 sm:gap-16">
       <HowItWorksSection art={art} playArt={playArt} />
-      <InstallSection />
+      <div className="max-md:order-first">
+        <InstallSection />
+      </div>
     </div>
   </div>
 );

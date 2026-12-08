@@ -1,5 +1,6 @@
 import { modules } from "@/config/modules";
 import { appRoutes, PLAN_PATH, PLAY_PATH } from "@/config/routes";
+import { findSettingsSection } from "@/config/settings-sections";
 
 export type AppNavigationLink = {
   /* Current only on its own page, not under it (Home, whose path holds every view). */
@@ -85,9 +86,24 @@ const backTo = (href: string, label: string) => ({
  * pages under You). Null for a page the bar has no name for, where it shows
  * the V and the name.
  */
-export const getPhoneBarPage = (pathname: string): PhoneBarPage | null => {
+export const getPhoneBarPage = (
+  pathname: string,
+  /* The address's query: a Settings section is a page of its own. */
+  search?: Pick<URLSearchParams, "get"> | null,
+): PhoneBarPage | null => {
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
   const you = backTo(appRoutes.you, "You");
+
+  if (path === appRoutes.settings) {
+    const section = findSettingsSection(search?.get("section"));
+
+    if (section) {
+      return {
+        back: backTo(appRoutes.settings, "Settings"),
+        title: section.title,
+      };
+    }
+  }
 
   switch (path) {
     /* Where the app opens is the Plays tab on a phone. */

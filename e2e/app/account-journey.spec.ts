@@ -139,7 +139,7 @@ const logOutAndOpenApp = async (page: Page) => {
 
 /* Exports everything on the device as a file; returns its bytes. */
 const exportFile = async (page: Page) => {
-  await page.goto("/app/settings#your-data", { waitUntil: "networkidle" });
+  await page.goto("/app/settings?section=data", { waitUntil: "networkidle" });
 
   const download = page.waitForEvent("download");
 
@@ -158,7 +158,7 @@ const importAdding = async (
   page: Page,
   file: { bytes: Buffer; name: string },
 ) => {
-  await page.goto("/app/settings#your-data", { waitUntil: "networkidle" });
+  await page.goto("/app/settings?section=data", { waitUntil: "networkidle" });
   await yourData(page).getByLabel("File to import").setInputFiles({
     buffer: file.bytes,
     mimeType: "application/gzip",

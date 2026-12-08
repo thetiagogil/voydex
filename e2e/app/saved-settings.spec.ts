@@ -15,19 +15,22 @@ test.describe("Saved settings: look and feel, New Play defaults and tracking", (
     page,
   }) => {
     await logInToNewAccount(page, newTestEmail("motion"));
-    await page.goto("/app/settings", { waitUntil: "networkidle" });
-
-    const look = page.getByRole("region", { name: "Look and feel" });
-
-    await look.getByRole("button", { name: "None" }).click();
-    /* No row promises what Voydex can't do yet, here or under Your data. */
+    /* No row promises what Voydex can't do yet under Your data. */
+    await page.goto("/app/settings?section=data", { waitUntil: "networkidle" });
     await expect(
       page
         .getByRole("region", { name: "Your data" })
         .getByRole("button", { name: "Export" }),
     ).toBeVisible();
-    await expect(page.getByText("Not in Voydex yet")).toHaveCount(0);
     await expect(page.getByText("Delete your account")).toHaveCount(0);
+
+    /* Look and feel, a page of its own on a phone. */
+    await page.goto("/app/settings?section=look", { waitUntil: "networkidle" });
+
+    const look = page.getByRole("region", { name: "Look and feel" });
+
+    await look.getByRole("button", { name: "None" }).click();
+    await expect(page.getByText("Not in Voydex yet")).toHaveCount(0);
     await expectAccessible(page);
     const saved = waitForAction(page);
     await look.getByRole("button", { name: "Save" }).click();
@@ -41,7 +44,7 @@ test.describe("Saved settings: look and feel, New Play defaults and tracking", (
     await page.goto("/app");
     await expect(page.locator("html")).toHaveAttribute("data-motion", "none");
 
-    await page.goto("/app/settings", { waitUntil: "networkidle" });
+    await page.goto("/app/settings?section=look", { waitUntil: "networkidle" });
     await look.getByRole("button", { name: "Full" }).click();
     const reset = waitForAction(page);
     await look.getByRole("button", { name: "Save" }).click();

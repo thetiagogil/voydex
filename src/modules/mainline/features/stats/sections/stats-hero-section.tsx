@@ -234,7 +234,17 @@ export const StatsHeroSection = ({
             icon={appIcons.product.game}
             style={{ "--i": 1 } as CSSProperties}
             className={figureClassName}
-            label={firstPlay ? `${playsLabel} since ${firstPlay}` : playsLabel}
+            label={
+              firstPlay ? (
+                <>
+                  {playsLabel}
+                  {/* Two across on a phone: the short word, so it never wraps. */}
+                  <span className="max-md:hidden"> since {firstPlay}</span>
+                </>
+              ) : (
+                playsLabel
+              )
+            }
             value={String(stats.playCount)}
           />
           <StatTile

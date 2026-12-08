@@ -1,5 +1,6 @@
 "use client";
 
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { useId, useState, useTransition } from "react";
 
 import { LibraryPresetBoard } from "@/modules/mainline/features/library/components/library-preset-board";
@@ -62,6 +63,7 @@ export const LibraryPresetDetails = ({
     ruleIds: preset?.ruleIds ?? [],
   };
   const [draft, setDraft] = useState(initial);
+  const isPhone = useIsMobile();
   const [error, setError] = useState<string | null>(null);
   const [isSaving, startSaving] = useTransition();
   const isBuiltIn = preset?.isBuiltIn ?? false;
@@ -175,7 +177,12 @@ export const LibraryPresetDetails = ({
               }
             />
           </Field>
-          <SheetSection title="Its rules" aside="Drag them in, or tap +">
+          <SheetSection
+            title="Its rules"
+            aside={
+              isPhone ? "Tick the ones it keeps" : "Drag them in, or tap +"
+            }
+          >
             <LibraryPresetBoard
               kinds={kinds}
               rules={rules}

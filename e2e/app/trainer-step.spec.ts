@@ -73,7 +73,8 @@ test.describe("Trainer step", () => {
     await expect(trainerCard).toContainText("Ash");
     await expect(trainerStep(page)).toHaveCount(0);
 
-    await page.goto("/app/settings");
+    /* A phone opens Settings' Profile as a page of its own. */
+    await page.goto("/app/settings?section=profile");
     const profile = page.getByRole("form", { name: "Profile" });
 
     await expect(
@@ -124,7 +125,8 @@ test.describe("Trainer step", () => {
     await expect(pickedIcons(page)).toHaveAccessibleName("Squirtle");
     await finishStep(page);
 
-    await page.goto("/app/settings");
+    /* A phone opens Settings' Profile as a page of its own. */
+    await page.goto("/app/settings?section=profile");
     const profile = page.getByRole("form", { name: "Profile" });
 
     await expect(
