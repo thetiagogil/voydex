@@ -55,6 +55,61 @@ test.describe("Log in", () => {
     await expect(page.getByRole("button", { name: "Log out" })).toBeHidden();
   });
 
+  test("the menu's way out looks the same before and after logging in, and both end on Log in", async ({
+    page,
+  }) => {
+    /* The way out's look: the row and its icon tile, as drawn. */
+    const openWayOut = async () => {
+      await page.getByRole("button", { name: "You" }).click();
+
+      const items = page.getByRole("menuitem");
+      const wayOut = items.last();
+
+      return {
+        items,
+        look: await wayOut.evaluate((item) => ({
+          row: item.className,
+          tile: item.querySelector("[aria-hidden]")?.className,
+        })),
+        wayOut,
+      };
+    };
+
+    await page.goto("/app");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+    const local = await openWayOut();
+
+    await expect(local.items).toHaveText([
+      /^Library/,
+      /^Settings/,
+      /^Leave the app/,
+    ]);
+    await page.keyboard.press("Escape");
+
+    await logInToNewAccount(page, newTestEmail("way-out"));
+
+    const online = await openWayOut();
+
+    /* Logged in: Log out in its place, and no Leave the app. */
+    await expect(online.items).toHaveText([
+      /^Library/,
+      /^Settings/,
+      /^Log out/,
+    ]);
+    expect(online.look).toEqual(local.look);
+
+    await online.wayOut.click();
+    await page
+      .getByRole("dialog", { name: "Log out?" })
+      .getByRole("button", { name: "Log out" })
+      .click();
+    await page.waitForURL("**/login");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Welcome back" }),
+    ).toBeVisible();
+  });
+
   test("logged in, the front page offers the app instead of Log in", async ({
     page,
   }) => {

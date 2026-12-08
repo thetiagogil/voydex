@@ -475,7 +475,7 @@ wall over its card.
 Restyled primitives under `src/shared/components/ui` keep their names:
 `Button` (two looks: `default` is the page's main action, solid in the
 one red on a soft shadow; every other button is white with a thin outline: `secondary` the quiet action, `destructive` the same button for an action that
-removes something, its words in wine (`text-danger-deep`), `quiet` that button stepped back for a small tool beside a section's title or at a list's foot (Mark all, Collapse, See details, Archived: the outline alone with softer words and no white fill, so it never draws the eye from what the section holds), `inverse` an action on the red top bar (Log in: white, with the action's ink); `ghost` is bare words or a bare
+removes something, and for the way out (`useWayOut`: Leave the app keeps Log out's look), its words in wine (`text-danger-deep`), `quiet` that button stepped back for a small tool beside a section's title or at a list's foot (Mark all, Collapse, See details, Archived: the outline alone with softer words and no white fill, so it never draws the eye from what the section holds), `inverse` an action on the red top bar (Log in: white, with the action's ink); `ghost` is bare words or a bare
 icon inside something that has its own outline (a field, a calendar, a
 menu's row, a breadcrumb's picker, the more-actions dots in a card's corner) and shows `aria-pressed`. One height: a button is 36px
 wherever it sits (a page's head, a card, a row, a sheet, a dialog), as tabs,
@@ -898,11 +898,12 @@ layout. The look is the same Center look.
 - **You is your trainer profile** (`YouPage` with `profile`, which Home is
   from 768px): the trainer card with your title and four figures, the
   pages about you (Statistics, Collection, Library, Offline data,
-  Settings, Log in), then your activity history, games and favourites
-  (`TrainerProfileSections`, the parts Home draws), then Log out. The
+  Settings), then your activity history, games and favourites
+  (`TrainerProfileSections`, the parts Home draws), then the way out. The
   pages come before the sections because the tab is the one way to them on
-  a phone. Leave the app shows only in a browser: an installed app has no
-  front page to go back to (`useIsInstalled`).
+  a phone. The way out (`useWayOut`) is one danger button and one menu
+  row, the same look before and after logging in: Leave the app, then Log
+  out, both ending on Log in, so there is no Log in row.
 - **New Play is the whole screen, one question a screen**: the game, the
   partner, the name. Its buttons stay at the foot, sharing the row, and the
   close button stays in its corner while the rest scrolls. A step with

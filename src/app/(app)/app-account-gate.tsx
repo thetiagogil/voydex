@@ -1,11 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { leaveApp, rememberSignedIn } from "@/config/front-door";
-import { appRoutes } from "@/config/routes";
-import { logOutWithoutBackup } from "@/features/app-shell/client/sign-out";
+import {
+  logOutWithoutBackup,
+  useEndOnLogIn,
+} from "@/features/app-shell/client/sign-out";
 import { AccountGate } from "@/features/settings/components/account-gate";
 import { useAuthSession } from "@/platform/local-db/account-session";
 
@@ -17,7 +17,7 @@ import { prepareMainlineTabs } from "./prepare-mainline-tabs";
  * when you log out from a step that couldn't open the account.
  */
 export const AppAccountGate = ({ children }: { children: ReactNode }) => {
-  const router = useRouter();
+  const endOnLogIn = useEndOnLogIn();
   const userId = useAuthSession()?.userId ?? null;
 
   return (
@@ -26,9 +26,7 @@ export const AppAccountGate = ({ children }: { children: ReactNode }) => {
       onLogOut={async () => {
         if (userId) await logOutWithoutBackup(userId);
 
-        rememberSignedIn(false);
-        leaveApp();
-        router.push(appRoutes.login);
+        endOnLogIn();
       }}
     >
       {children}

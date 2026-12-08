@@ -70,11 +70,12 @@ pick or type and Save appears once it has changed), Look and feel, New Play
 defaults, Account, Your data and About Voydex (How it works, Privacy, Terms
 and the fan-project notice). On phones `/app/you` is your trainer profile:
 the trainer card with your title and figures, Statistics, Collection,
-Library and Settings, Log in, your activity history, games and favourites,
-then Log out once you've signed in. Leave the app sits on You and in the
-account menu: it returns to the front page, which then shows until you
-continue from it, and leaves everything on the device as it is. An
-installed app has no front page, so You doesn't offer it there.
+Library and Settings, your activity history, games and favourites, then
+one way out. It is the same on You and in the account menu, in a browser
+and installed: Leave the app before you log in, Log out after, with one
+look, and both end on Log in (so neither has a Log in row). Leave the app
+leaves everything on the device as it is, and the front page then shows
+until you continue from it.
 
 Signed out, Account is one row, Have an account?, with Log in (it
 returns to Settings). Signed in, Account shows your email with Change email (confirmed by a link Supabase

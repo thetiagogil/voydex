@@ -215,8 +215,6 @@ test.describe("Outside a Play on a phone", () => {
       /^Collection/,
       /^Library/,
       /^Settings/,
-      /^Log in/,
-      /^Leave the app/,
     ]);
 
     /* The pages stay a thumb from the top: the profile's sections follow them. */
@@ -234,31 +232,27 @@ test.describe("Outside a Play on a phone", () => {
     await expectFitsEveryPhone(page, "/app/you");
   });
 
-  test("an installed app has no front page to leave to @phone", async ({
+  test("You ends on one way out: Leave the app, the same button as Log out @phone", async ({
     page,
   }) => {
-    /* Opened from the Home Screen: the browser says it stands alone. */
-    await page.addInitScript(() => {
-      const matchMedia = window.matchMedia.bind(window);
-
-      window.matchMedia = (query: string) =>
-        query === "(display-mode: standalone)"
-          ? ({
-              addEventListener: () => undefined,
-              matches: true,
-              media: query,
-              removeEventListener: () => undefined,
-            } as unknown as MediaQueryList)
-          : matchMedia(query);
-    });
     await page.goto("/app/you", { waitUntil: "networkidle" });
 
-    const pages = page.getByRole("navigation", { name: "About you" });
+    /* No Log in row: Leave the app ends on Log in. */
+    await expect(page.getByRole("link", { name: /^Log in/ })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Log out" })).toHaveCount(0);
 
-    await expect(pages.getByRole("link", { name: /^Settings/ })).toBeVisible();
-    await expect(
-      pages.getByRole("link", { name: /^Leave the app/ }),
-    ).toHaveCount(0);
+    const leave = page.getByRole("button", { name: "Leave the app" });
+
+    /* Below the pages and the profile, full width for the thumb. */
+    const pages = page.getByRole("navigation", { name: "About you" });
+    const width = page.viewportSize()!.width;
+    const box = (await leave.boundingBox())!;
+
+    expect(box.y).toBeGreaterThan((await pages.boundingBox())!.y);
+    expect(box.width).toBeGreaterThan(width * 0.8);
+
+    await leave.click();
+    await page.waitForURL("**/login");
   });
 
   test("New Play starts a Play in three screens, its buttons always in reach @phone", async ({

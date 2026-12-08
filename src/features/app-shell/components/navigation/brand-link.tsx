@@ -7,9 +7,9 @@ import { Link } from "@/shared/components/link";
 
 /*
  * The V tile and the name in the bar: on every page they lead to the front
- * page. From inside the app that is Leave the app's own way out
- * (`leavesApp`): the front page shows, with Continue, and nothing on the
- * device changes.
+ * page. From inside the app they leave it (`leavesApp`), as Leave the app
+ * does, but go straight to the front page (with Continue) rather than Log
+ * in, and keep you logged in. Nothing on the device changes.
  */
 export const BrandLink = ({ leavesApp = false }: { leavesApp?: boolean }) => (
   <Link

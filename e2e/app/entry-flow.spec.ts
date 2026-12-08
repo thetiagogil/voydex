@@ -1,3 +1,5 @@
+import type { Page } from "@playwright/test";
+
 import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
@@ -6,6 +8,18 @@ import { watchForStartScreen } from "../support/actions";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 test.use({ storageState: newDevice });
+
+/* Leave the app: in the account menu on a wide screen, at the foot of You on a phone. */
+const leaveTheApp = async (page: Page) => {
+  if ((page.viewportSize()?.width ?? 0) >= 1024) {
+    await page.getByRole("button", { name: "You" }).click();
+    await page.getByRole("menuitem", { name: /^Leave the app/ }).click();
+    return;
+  }
+
+  await page.goto("/app/you");
+  await page.getByRole("button", { name: "Leave the app" }).click();
+};
 
 /*
  * The way in: the website is one page, and one button leads into the app.
@@ -69,20 +83,20 @@ test.describe("Entry flow", () => {
     expect(new URL(page.url()).pathname).toBe("/");
   });
 
-  test("Leave the app brings the front page back until you go in again @phone", async ({
+  test("Leave the app ends on Log in, then the front page shows until you go in again @phone", async ({
     page,
   }) => {
     await page.goto("/app");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-    /* The account menu on a wide screen, the You page on a phone. */
-    if ((page.viewportSize()?.width ?? 0) >= 1024) {
-      await page.getByRole("button", { name: "You" }).click();
-      await page.getByRole("menuitem", { name: /Leave the app/ }).click();
-    } else {
-      await page.goto("/app/you");
-      await page.getByRole("link", { name: /Leave the app/ }).click();
-    }
+    await leaveTheApp(page);
+
+    /* The same end as Log out: the Log in page, with a way back home. */
+    await page.waitForURL("**/login");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Welcome back" }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: "Back home" }).click();
 
     const start = page.getByRole("link", { name: "Start a Play" });
 
@@ -99,6 +113,39 @@ test.describe("Entry flow", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await page.goto("/");
     await page.waitForURL("**/app");
+  });
+
+  test("Leave the app's Log in page goes straight back in without an account @phone", async ({
+    page,
+  }) => {
+    await page.goto("/app");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+    await leaveTheApp(page);
+    await page.waitForURL("**/login");
+    await page
+      .getByRole("link", { name: "Continue without an account" })
+      .click();
+    await page.waitForURL("**/app");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+    /* Back in: `/` skips the front page again. */
+    await page.goto("/");
+    await page.waitForURL("**/app");
+  });
+
+  test("without an account the menu has no Log in, only Leave the app", async ({
+    page,
+  }) => {
+    await page.goto("/app");
+    await page.getByRole("button", { name: "You" }).click();
+
+    await expect(page.getByRole("menuitem")).toHaveText([
+      /^Library/,
+      /^Settings/,
+      /^Leave the app/,
+    ]);
+    await expectAccessible(page);
   });
 
   test("a Codex visit alone keeps the front page", async ({ page }) => {
@@ -144,7 +191,7 @@ test.describe("Entry flow", () => {
   }) => {
     /*
      * A computer leaves by the V in its bar. A phone's bar names its page
-     * instead, so it leaves by Leave the app, on You.
+     * instead, so it leaves by Leave the app, on You, then Back home.
      */
     const leave = async () => {
       if ((page.viewportSize()?.width ?? 0) >= 768) {
@@ -152,8 +199,9 @@ test.describe("Entry flow", () => {
         return;
       }
 
-      await page.goto("/app/you");
-      await page.getByRole("link", { name: /^Leave the app/ }).click();
+      await leaveTheApp(page);
+      await page.waitForURL("**/login");
+      await page.getByRole("link", { name: "Back home" }).click();
     };
 
     await page.goto("/app");
