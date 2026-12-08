@@ -51,16 +51,19 @@ As built (v3):
   under the name. They are filtered by game and sorted by
   update, name or game; New Plan opens the Planner blank. Archived Plans leave the list for their own (`?view=archived`, behind "Archived · N"), as archived Plays do. Each Plan has one "⋯" menu, on its card and in the Planner, grouped by what each action does: See Plays and Share (on a card it shares the saved six straight away: the phone's share sheet, or the clipboard on a computer); then Rename and Archive (or Restore); then Delete; Archive in the Planner waits until unsaved changes are saved or undone. An archived Plan doesn't open: its card stays shut, its link leads back to the archived list, it keeps its Play links, and the save refuses it until it's restored.
 - A Plan is for Both versions (the default) or one version of its group
-  (#225), picked with the game: the game picker lists each game once,
-  with its versions one step in under it ("Sword only", "Shield only"),
-  and the Plan saves and reopens with it. Both is stored under the
-  group's first game, a version under its own game (the Planner's game
-  card then reads "Shield" and shows its cover in front, the other greyed
-  behind, as the Plans list does). While Plays follow the Plan the picker
-  offers only its own game's versions. For one version, its own exclusives need nothing
+  (#225). The Planner's head is a path, as a Codex game page's is: "Plans /
+  Red / Blue / Both versions", the game and the version each a quiet
+  picker (the game list holds each game once, with its cover and
+  generation; the version list Both versions, Red only, Blue only). The
+  Plan saves and reopens with its version. Both is stored under the
+  group's first game, a version under its own game (the Plans list then
+  names it, its cover in front and the other greyed). While Plays follow
+  the Plan its game stays (the step only reads, with why) and its version
+  can still change. Under the path the Plan's name, then its "⋯" and Save
+  at the row's end, the main action last as New Plan on Plans; on a phone
+  Save (or Unlock) is on the red bar where Plans has its "+". For one version, its own exclusives need nothing
   and the other's read "Sword only: trade for it" on the tile and as one
-  Team check step; Both keeps the "needs both" reading. The version can
-  change while Plays follow the Plan. Any Play of the version group can
+  Team check step; Both keeps the "needs both" reading. Any Play of the version group can
   follow it, and a following Play checks the Plan against its own game
   (#23). A share link carries no version: it opens as Both. A team every Pokémon of which can be caught in one save reads "All catchable in one save". Plan Detail,
   Create Play from a Plan, cloning, drafts and the Game List below are

@@ -427,9 +427,6 @@ export const PlannerWorkspace = ({
         canSave={members.length > 0 && isDirty}
         saveNeedsDownload={saveNeedsDownload}
         canEdit={isUnlocked}
-        includedExpansions={context.versionGroup.expansions
-          .filter((expansion) => expansions.includes(expansion.versionGroupId))
-          .map((expansion) => expansion.name)}
         onLockedEdit={askToUnlock}
         gameFixedReason={
           followerCount

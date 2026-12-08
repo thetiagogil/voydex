@@ -3,6 +3,7 @@
 import { gameDownloadReason } from "@/platform/local-db/game-downloads";
 import { NeedsInternet } from "@/shared/components/needs-internet";
 
+import { appRoutes } from "@/config/routes";
 import {
   PlanActionsMenu,
   type PlanActionsPlan,
@@ -13,60 +14,30 @@ import type {
   PlannerVersionGroupOption,
 } from "@/modules/mainline/features/plans/types";
 import { untitledPlanName } from "@/modules/mainline/features/plans/planner/utils/plan-save-input";
-import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
-import { getGameCoverImageUrlBySlug } from "@/modules/reference/features/games/data/game-images";
-import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { IconTip } from "@/shared/components/icon-tip";
 import {
-  SelectControl,
-  type SelectControlOption,
-} from "@/shared/components/select-control";
+  PageTrail,
+  pageTrailPickerTriggerClassName,
+} from "@/shared/components/page-trail";
+import {
+  PhoneBarTools,
+  phoneBarButtonClassName,
+} from "@/shared/components/phone-title-bar";
+import { SelectControl } from "@/shared/components/select-control";
+import { Button } from "@/shared/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
-import { selectTriggerVariants } from "@/shared/components/ui/select";
-import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
-import { IconTip } from "@/shared/components/icon-tip";
 
-/* A version's option is its game's slug after the group's: "rb:red". */
-const gameOptionSeparator = ":";
-
-const toGameOptionValue = (groupSlug: string, versionGameSlug?: string) =>
-  versionGameSlug
-    ? `${groupSlug}${gameOptionSeparator}${versionGameSlug}`
-    : groupSlug;
-
-/*
- * A game in the picker, for both its versions, then one step in under it
- * each version alone ("Red only"): a Plan for one version counts its
- * exclusives, and the other's need a trade.
- */
-const toGameOptions = (
-  group: PlannerVersionGroupOption,
-): SelectControlOption[] => [
-  {
-    description: `Gen ${group.generationNumeral}`,
-    icon: group.games[0] ? (
-      <GameOptionCover gameName={group.name} gameSlug={group.games[0].slug} />
-    ) : undefined,
-    label: group.name,
-    value: group.slug,
-  },
-  ...(group.games.length > 1
-    ? group.games.map((game) => ({
-        icon: <GameOptionCover gameName={game.name} gameSlug={game.slug} />,
-        indent: true,
-        label: `${getGameShortName(game.name)} only`,
-        value: toGameOptionValue(group.slug, game.slug),
-      }))
-    : []),
-];
+/* The version step's value for a Plan that is for both versions. */
+const bothVersions = "both";
 
 type PlannerTopSectionProps = {
   /* False while the Plan is locked: an edit asks to unlock it first. */
@@ -82,8 +53,6 @@ type PlannerTopSectionProps = {
   isSwitching: boolean;
   /* Why the game can't change, such as Plays following the Plan. */
   gameFixedReason?: string;
-  /* The names of the expansions the Plan includes. */
-  includedExpansions: string[];
   /* An edit on a locked Plan: ask to unlock, then carry on with `resume`. */
   onLockedEdit: (resume: () => void) => void;
   name: string;
@@ -91,7 +60,7 @@ type PlannerTopSectionProps = {
   onRename: () => void;
   onSave: () => void;
   onShare: () => void;
-  /* The game picker's pick: a game, and the one version it is for or null for both. */
+  /* A pick in the path: a game, and the one version it is for or null for both. */
   onGameChange: (slug: string, versionGameSlug: string | null) => void;
   /* A saved Plan, for its actions menu (Rename, Archive, Delete). */
   savedPlan: PlanActionsPlan | null;
@@ -104,18 +73,17 @@ type PlannerTopSectionProps = {
 };
 
 /*
- * The head of the Planner's band (v3 `.pl-top`): a saved Plan's name on its
- * own line (tap to rename), then one row with the version group it is for (its
- * covers; a menu of every base group; the expansions it includes under its
- * name), and the page's main button, Save, and the "⋯" (Share,
- * and for a saved Plan See Plays, Rename, Archive, Delete) at the end. A
- * new Plan has no name yet: Save Plan asks for it.
+ * The head of the Planner's band, as a page a level down: the path back
+ * ("Plans / Red / Blue / Both versions", the game and the version each a
+ * picker, as a Codex game page's path is), then the Plan's name (tap to
+ * rename) with its "⋯" and Save at the row's end, the main action last, as
+ * New Plan sits on Plans. On a phone Save moves to the red bar, where Plans
+ * has its "+". A new Plan has no name yet: Save Plan asks for it.
  */
 export const PlannerTopSection = ({
   canArchive,
   canEdit,
   gameFixedReason,
-  includedExpansions,
   onLockedEdit,
   canSave,
   saveNeedsDownload,
@@ -133,63 +101,104 @@ export const PlannerTopSection = ({
   versionGroup,
   versionGroups,
 }: PlannerTopSectionProps) => {
-  const pickedName = versionGame ? versionGame.shortName : versionGroup.name;
   /* The dialog that hosts the Planner already has the page's heading. */
   const HeadingTag = embedded ? "p" : "h1";
-  /* A Plan for one version puts it in front, the other greyed behind. */
-  const frontGame = versionGame ?? versionGroup.games[0];
-  const backGame = versionGroup.games.find((game) => game !== frontGame);
-  const gameCard = (
-    <>
-      <span aria-hidden className="flex shrink-0 items-center pl-1">
-        {[frontGame, backGame].map((game, index) =>
-          game ? (
-            <GameCover
-              key={game.slug}
-              alt=""
-              coverImageUrl={getGameCoverImageUrlBySlug(game.slug)}
-              eager
-              gameName={game.name}
-              gameSlug={game.slug}
-              size="dock"
-              className={cn(
-                index === 1 && "-ml-3",
-                index === 1 && versionGame && "opacity-55 grayscale",
-              )}
-            />
-          ) : null,
-        )}
-      </span>
-      <span className="min-w-0">
-        <span className="text-ink-2 copy-mark block">
-          Gen {versionGroup.generationNumeral}
-        </span>
-        <b className="text-ink copy-strong block">
-          {versionGame ? versionGame.shortName : versionGroup.name}
-        </b>
-        {/* The expansions the Plan includes, so it's clear where they count. */}
-        {includedExpansions.length ? (
-          <span className="text-ink-2 copy-mark block">
-            + {includedExpansions.join(", ")}
-          </span>
-        ) : null}
-      </span>
-      {/* The whole card waits while a switch is checked and opens. */}
+  const saveLabel = isSaved ? "Save changes" : "Save Plan";
+
+  /* The game: every game a Plan can be for, each once, on its cover. */
+  const gameName = (
+    <span className="inline-flex min-w-0 items-center gap-1.5">
+      <span className="truncate">{versionGroup.name}</span>
       {isSwitching ? (
-        <span
-          role="status"
-          className="bg-surface/80 absolute inset-0 grid place-items-center rounded-[inherit]"
-        >
-          <Spinner aria-hidden className="text-progress size-7" />
+        <span role="status" className="inline-flex">
+          <Spinner aria-hidden className="text-progress size-4" />
           <span className="sr-only">Switching game</span>
         </span>
       ) : null}
-    </>
+    </span>
+  );
+  const gameStep = gameFixedReason ? (
+    /* While Plays follow the Plan its game stays; the step only reads. */
+    <IconTip
+      label={gameFixedReason}
+      trigger={
+        <span tabIndex={0} className="text-ink focus-ring rounded-xs px-1">
+          {versionGroup.name}
+        </span>
+      }
+    />
+  ) : (
+    <SelectControl
+      ariaLabel={`Game: ${versionGroup.name}`}
+      className={cn(
+        pageTrailPickerTriggerClassName,
+        isSwitching && "pointer-events-none",
+      )}
+      options={versionGroups.map((group) => ({
+        description: `Gen ${group.generationNumeral}`,
+        icon: group.games[0] ? (
+          <GameOptionCover
+            gameName={group.name}
+            gameSlug={group.games[0].slug}
+          />
+        ) : undefined,
+        label: group.name,
+        value: group.slug,
+      }))}
+      placeholder={versionGroup.name}
+      searchPlaceholder="Search games"
+      triggerContent={gameName}
+      value={versionGroup.slug}
+      variant="ghost"
+      onValueChange={(slug) => {
+        if (slug !== versionGroup.slug) {
+          onGameChange(slug, null);
+        }
+      }}
+    />
   );
 
+  /*
+   * The version, for a game with two: both (the default), or one alone,
+   * whose exclusives then need nothing and the other's need a trade.
+   */
+  const versionLabel = versionGame
+    ? `${versionGame.shortName} only`
+    : "Both versions";
+  const versionStep =
+    versionGroup.games.length > 1 ? (
+      <SelectControl
+        ariaLabel={`Version: ${versionLabel}`}
+        className={pageTrailPickerTriggerClassName}
+        options={[
+          { label: "Both versions", value: bothVersions },
+          ...versionGroup.games.map((game) => ({
+            icon: <GameOptionCover gameName={game.name} gameSlug={game.slug} />,
+            label: `${game.shortName} only`,
+            value: game.slug,
+          })),
+        ]}
+        placeholder={versionLabel}
+        triggerContent={<span className="truncate">{versionLabel}</span>}
+        value={versionGame?.slug ?? bothVersions}
+        variant="ghost"
+        onValueChange={(slug) =>
+          onGameChange(versionGroup.slug, slug === bothVersions ? null : slug)
+        }
+      />
+    ) : null;
+
+  const unlock = () => onLockedEdit(() => {});
+
   return (
-    <div className="flex flex-col gap-4 pt-4 sm:pt-7">
-      <div className="flex min-w-0 flex-col gap-1.5">
+    <div className="flex flex-col gap-3 sm:gap-4">
+      <PageTrail
+        trail={
+          embedded ? [] : [{ href: appRoutes.mainlinePlans, label: "Plans" }]
+        }
+        trailEnd={versionStep ? [gameStep, versionStep] : gameStep}
+      />
+      <div className="flex min-w-0 items-center justify-between gap-4">
         {savedPlan ? (
           <h1 className="min-w-0">
             <button
@@ -210,76 +219,9 @@ export const PlannerTopSection = ({
           </h1>
         ) : (
           /* A new Plan gets its name when it's saved. */
-          <HeadingTag className="sr-only">New Plan</HeadingTag>
+          <HeadingTag className="title-page min-w-0">New Plan</HeadingTag>
         )}
-      </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        {gameFixedReason && versionGroup.games.length < 2 ? (
-          /*
-           * While Plays follow the Plan its game stays; with one version
-           * there is nothing else to pick, so the card only reads.
-           */
-          <IconTip
-            label={gameFixedReason}
-            trigger={
-              <div
-                className={cn(
-                  selectTriggerVariants({ variant: "card" }),
-                  "relative",
-                )}
-              >
-                {gameCard}
-              </div>
-            }
-          />
-        ) : (
-          <SelectControl
-            ariaLabel={`Game: ${pickedName}`}
-            className={cn("relative", isSwitching && "pointer-events-none")}
-            searchPlaceholder="Search games"
-            placeholder={pickedName}
-            value={toGameOptionValue(versionGroup.slug, versionGame?.slug)}
-            onValueChange={(value) => {
-              const [slug, versionGameSlug] = value.split(gameOptionSeparator);
-              onGameChange(slug, versionGameSlug ?? null);
-            }}
-            options={
-              gameFixedReason
-                ? /* Plays follow it: only its versions, under why. */
-                  versionGroups
-                    .filter((group) => group.slug === versionGroup.slug)
-                    .flatMap(toGameOptions)
-                    .map((option) => ({ ...option, group: gameFixedReason }))
-                : versionGroups.flatMap(toGameOptions)
-            }
-            variant="card"
-            triggerContent={gameCard}
-          />
-        )}
-        <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
-          {canEdit ? (
-            <NeedsInternet
-              needed={saveNeedsDownload}
-              reason={gameDownloadReason}
-            >
-              {(offline) => (
-                <Button
-                  type="button"
-                  disabled={!canSave || isSaving || offline}
-                  onClick={onSave}
-                >
-                  {isSaving ? <Spinner data-icon="inline-start" /> : null}
-                  {isSaved ? "Save changes" : "Save Plan"}
-                </Button>
-              )}
-            </NeedsInternet>
-          ) : (
-            /* Locked, Save's place unlocks the Plan first. */
-            <Button type="button" onClick={() => onLockedEdit(() => {})}>
-              <AppIcon icon={appIcons.actions.unlock} inline="start" />
-              Unlock to edit
-            </Button>
-          )}
+        <div className="flex shrink-0 items-center gap-2">
           {savedPlan ? (
             <PlanActionsMenu
               placement="planner"
@@ -313,8 +255,69 @@ export const PlannerTopSection = ({
               </DropdownMenuContent>
             </DropdownMenu>
           )}
+          {/* The main action ends the row; on a phone it's on the red bar. */}
+          <div className={cn(!embedded && "max-md:hidden")}>
+            {canEdit ? (
+              <NeedsInternet
+                needed={saveNeedsDownload}
+                reason={gameDownloadReason}
+              >
+                {(offline) => (
+                  <Button
+                    type="button"
+                    disabled={!canSave || isSaving || offline}
+                    onClick={onSave}
+                  >
+                    {isSaving ? <Spinner data-icon="inline-start" /> : null}
+                    {saveLabel}
+                  </Button>
+                )}
+              </NeedsInternet>
+            ) : (
+              /* Locked, Save's place unlocks the Plan first. */
+              <Button type="button" onClick={unlock}>
+                <AppIcon icon={appIcons.actions.unlock} inline="start" />
+                Unlock to edit
+              </Button>
+            )}
+          </div>
         </div>
       </div>
+      {embedded ? null : (
+        <PhoneBarTools>
+          {canEdit ? (
+            <NeedsInternet
+              needed={saveNeedsDownload}
+              reason={gameDownloadReason}
+            >
+              {(offline) => (
+                <button
+                  type="button"
+                  aria-label={saveLabel}
+                  disabled={!canSave || isSaving || offline}
+                  onClick={onSave}
+                  className={cn(phoneBarButtonClassName, "disabled:opacity-50")}
+                >
+                  {isSaving ? (
+                    <Spinner className="size-5" />
+                  ) : (
+                    <AppIcon icon={appIcons.actions.save} size="lg" />
+                  )}
+                </button>
+              )}
+            </NeedsInternet>
+          ) : (
+            <button
+              type="button"
+              aria-label="Unlock to edit"
+              onClick={unlock}
+              className={phoneBarButtonClassName}
+            >
+              <AppIcon icon={appIcons.actions.unlock} size="lg" />
+            </button>
+          )}
+        </PhoneBarTools>
+      )}
     </div>
   );
 };

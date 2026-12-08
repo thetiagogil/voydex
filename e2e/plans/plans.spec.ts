@@ -90,17 +90,16 @@ test.describe("Team Planner", () => {
     );
     await sirfetchd.click();
 
-    /* The version is picked with the game: its versions sit under it. */
-    const game = page.getByRole("combobox", { name: /^Game:/ });
-    const pickGame = async (option: RegExp) => {
-      await game.click();
+    /* The version is the last step of the path, after the game. */
+    const version = page.getByRole("combobox", { name: /^Version:/ });
+    const pickVersion = async (option: string) => {
+      await version.click();
       await page.getByRole("option", { name: option }).click();
     };
 
-    await expect(game).toContainText("Sword / Shield");
-    await pickGame(/^Shield only/);
-    await expect(game).toContainText("Shield");
-    await expect(game).not.toContainText("Sword");
+    await expect(version).toContainText("Both versions");
+    await pickVersion("Shield only");
+    await expect(version).toContainText("Shield only");
     await expect(sirfetchd).toHaveAccessibleName(/Sword only: trade for it\./);
 
     const name = uniquePlayName("Shield run");
@@ -114,10 +113,9 @@ test.describe("Team Planner", () => {
 
     /* It reopens as a Shield Plan; going back to both is a change to save. */
     await page.reload();
-    await expect(game).toContainText("Shield");
-    await expect(game).not.toContainText("Sword");
-    await pickGame(/^Sword \/ Shield/);
-    await expect(game).toContainText("Sword / Shield");
+    await expect(version).toContainText("Shield only");
+    await pickVersion("Both versions");
+    await expect(version).toContainText("Both versions");
     const saveChanges = page.getByRole("button", { name: "Save changes" });
     await expect(saveChanges).toBeEnabled();
     /* Written to the device before the reload reads it back. */
@@ -128,7 +126,7 @@ test.describe("Team Planner", () => {
     ).toBeVisible();
     await saved;
     await page.reload();
-    await expect(game).toContainText("Sword / Shield");
+    await expect(version).toContainText("Both versions");
   });
 
   test("offers a Galarian bird beside its Kantonian form", async ({ page }) => {
