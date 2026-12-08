@@ -34,7 +34,6 @@ import {
   Compass,
   Crown,
   Dices,
-  DoorOpen,
   Dna,
   Download,
   Eraser,
@@ -59,7 +58,6 @@ import {
   ListChecks,
   Lock,
   LockOpen,
-  LogIn,
   LogOut,
   Mail,
   Map,
@@ -125,7 +123,6 @@ export const appIcons = {
     /* Add Voydex to the Home Screen. */
     install: Smartphone,
     /* Leave the app for the front page; your data stays on the device. */
-    leave: DoorOpen,
     edit: Pencil,
     expand: ChevronDown,
     filter: SlidersHorizontal,
@@ -133,7 +130,6 @@ export const appIcons = {
     hide: EyeOff,
     home: Home,
     learnMore: Sparkles,
-    login: LogIn,
     mail: Mail,
     menu: Menu,
     more: EllipsisVertical,

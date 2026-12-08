@@ -3,7 +3,7 @@
 import type { ComponentProps } from "react";
 
 import { useAppAccount } from "@/features/app-shell/components/app-account-provider";
-import { useAskLogOut } from "@/features/app-shell/client/sign-out";
+import { useWayOut } from "@/features/app-shell/client/sign-out";
 import { YouPage } from "@/features/settings/components/you-page";
 import {
   TrainerFigures,
@@ -18,7 +18,7 @@ type YouPageProfile = ComponentProps<typeof YouPage>["profile"];
 /* The You page: you and your figures, read on this device. */
 const You = ({ profile }: { profile?: YouPageProfile }) => {
   const account = useAppAccount();
-  const signOutAction = useAskLogOut();
+  const wayOut = useWayOut(Boolean(account.email));
   const summary = useYouSummary();
 
   return (
@@ -28,9 +28,9 @@ const You = ({ profile }: { profile?: YouPageProfile }) => {
       email={account.email}
       icon={account.icon}
       profile={profile}
-      signOutAction={signOutAction}
       statistics={summary?.statistics}
       trainerSince={account.trainerSince}
+      wayOut={wayOut}
     />
   );
 };

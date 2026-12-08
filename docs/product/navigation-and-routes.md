@@ -36,12 +36,14 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   between those pages from 768px: the Collection's views switch shows
   only on phones, where there is no top bar.
 - **Account menu:** Library (`/app/library`, your rules and tags),
-  Settings (`/app/settings`), Log in (back up your Plays to an
-  account) or, once you've signed in, Log out, and Leave the app. Log
+  Settings (`/app/settings`) and one way out, the same row in the same
+  place: Leave the app on a device used without an account, Log out once
+  you've logged in. There is no Log in row, since both end on Log in. Log
   out asks first, wherever it is tapped: your Plays stay in your account
-  and leave this device (see [Data Ownership](./data-ownership.md)); then
-  Log in opens, and the device has left the app, so Back home shows the
-  front page. Leave the app changes nothing.
+  and leave this device (see [Data Ownership](./data-ownership.md)). Leave
+  the app goes at once and changes nothing on the device. Either way Log
+  in opens, and the device has left the app, so Back home shows the front
+  page and Continue without an account goes back in.
 - **Title bar (phones, below 768px):** the red bar names the page and
   stays at the top: a back arrow on a page reached from another (a Codex
   entry or game back to its list, a Plan back to Plans, Statistics,
@@ -57,8 +59,8 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   is on You. Codex opens the same Pokémon and
   Games menu upward. You opens `/app/you` (the trainer card with your
   title and figures, Statistics, Collection, Library, Settings, offline
-  data, Leave the app in a browser and Log in, your activity, games and
-  favourites, then Log out once you've signed in), carries the offline mark while games
+  data, your activity, games and favourites, then the way out: Leave the
+  app, or Log out once you've logged in), carries the offline mark while games
   download or the device is offline, and stays current on You, Settings,
   Library, Statistics and Collection. Inside a Play the bar is the Play's:
   Overview, Team, the red + (Record the next objective, Add a Pokémon,
@@ -129,11 +131,11 @@ log-in pages beside it. Everything else is the app.
   you're logged in. The front page opens neither the device's data nor the
   account: the app notes both for it (`src/config/front-door.ts`), after
   every save and on Log in and Log out.
-- **Leave the app** (the account menu, You on phones, and the V in the
-  app's bar) goes back to the
-  front page and stops the skip, so `/` shows the front page again until
-  you go back in from it. Nothing on the device changes: your Plays stay,
-  and you stay logged in.
+- **Leave the app** (the account menu and You on phones, before you log
+  in) opens Log in and stops the skip, so `/` shows the front page again
+  until you go back in. The V in the app's bar leaves the same way but
+  goes straight to the front page, and leaves you logged in. Nothing on
+  the device changes: your Plays stay.
 - **The start screen:** the app's pages (`/app`, `/app/settings`, `/app/you`
   and everything under them) open on this device's data behind one short
   start screen, alone on the page with no bars, while its database opens

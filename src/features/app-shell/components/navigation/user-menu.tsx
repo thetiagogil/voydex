@@ -3,10 +3,8 @@
 import { Link } from "@/shared/components/link";
 import { usePathname } from "next/navigation";
 
-import { leaveApp } from "@/config/front-door";
-import { appRoutes } from "@/config/routes";
 import { useAppAccount } from "@/features/app-shell/components/app-account-provider";
-import { useAskLogOut } from "@/features/app-shell/client/sign-out";
+import { useWayOut } from "@/features/app-shell/client/sign-out";
 import { AccountAvatar } from "@/features/app-shell/components/navigation/account-avatar";
 import {
   accountLink,
@@ -24,15 +22,16 @@ import {
 } from "@/shared/components/ui/dropdown-menu";
 
 /*
- * You on the top bar: your icon opens Library, Settings, Log in (Log out
- * once you're signed in) and Leave the app, nothing more (your profile lives
- * on its page). A floating layer, so it takes the
- * float shadow and no edge. Phones reach the same things from the You
- * page instead.
+ * You on the top bar: your icon opens Library, Settings and the one way
+ * out, nothing more (your profile lives on its page). The way out is Log
+ * out once you're logged in and Leave the app before that, the same row in
+ * the same place, and both end on Log in, so there is no Log in row. A
+ * floating layer, so it takes the float shadow and no edge. Phones reach
+ * the same things from the You page instead.
  */
 export const UserMenu = () => {
   const account = useAppAccount();
-  const signOut = useAskLogOut();
+  const wayOut = useWayOut(Boolean(account.email));
   const pathname = usePathname();
   const isSettingsCurrent = isCurrentLink(pathname, accountLink);
   const isLibraryCurrent = isCurrentLink(pathname, libraryLink);
@@ -90,46 +89,22 @@ export const UserMenu = () => {
           </DropdownMenuItem>
         </DropdownMenuGroup>
 
-        {/* Signing in is only for backups: Log in until you have, Log out after. */}
-        {account.email ? (
-          <form action={signOut}>
-            <DropdownMenuItem
-              variant="destructive"
-              render={<button type="submit" className="w-full" />}
-              nativeButton
-              className="mt-1"
-            >
-              {/* The same row as Settings: its icon on the 36px tile. */}
-              <MenuOptionContent
-                leading={<AppIcon icon={appIcons.actions.signOut} size="lg" />}
-                leadingClassName="bg-danger-soft text-danger-deep"
-                title="Log out"
-              />
-            </DropdownMenuItem>
-          </form>
-        ) : (
-          <DropdownMenuGroup className="mt-1">
-            <DropdownMenuItem render={<Link href={appRoutes.login} />}>
-              <MenuOptionContent
-                description="Bring your Plays from your account"
-                leading={<AppIcon icon={appIcons.actions.login} size="lg" />}
-                title="Log in"
-              />
-            </DropdownMenuItem>
-          </DropdownMenuGroup>
-        )}
-        {/* Out to the front page; nothing on the device changes. */}
-        <DropdownMenuGroup className="mt-1">
+        <form action={wayOut.action}>
           <DropdownMenuItem
-            render={<Link href={appRoutes.home} onClick={leaveApp} />}
+            variant="destructive"
+            render={<button type="submit" className="w-full" />}
+            nativeButton
+            className="mt-1"
           >
+            {/* The same row as Settings: its icon on the 36px tile. */}
             <MenuOptionContent
-              description="Your Plays stay on this device"
-              leading={<AppIcon icon={appIcons.actions.leave} size="lg" />}
-              title="Leave the app"
+              description={wayOut.description}
+              leading={<AppIcon icon={appIcons.actions.signOut} size="lg" />}
+              leadingClassName="bg-danger-soft text-danger-deep"
+              title={wayOut.title}
             />
           </DropdownMenuItem>
-        </DropdownMenuGroup>
+        </form>
       </DropdownMenuContent>
     </DropdownMenu>
   );

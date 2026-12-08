@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from "react";
 
-import { useIsInstalled } from "@/platform/local-db/install-prompt";
 import { useOfflineData } from "@/platform/offline/use-offline-data";
 import {
   OfflineDataDialog,
@@ -12,7 +11,6 @@ import { useOnline } from "@/shared/hooks/use-online";
 
 import type { TrainerIcon } from "@/features/settings/types";
 import { PageBand } from "@/shared/components/page-band";
-import { leaveApp } from "@/config/front-door";
 import { appRoutes } from "@/config/routes";
 import { SettingsLogOutButton } from "@/features/settings/components/settings-log-out-button";
 import { TrainerCard } from "@/features/settings/components/trainer-card";
@@ -48,7 +46,11 @@ type YouPageProps = YouPageSummary & {
    * under the pages about you.
    */
   profile?: { figures: ReactNode; sections: ReactNode; title: string };
-  signOutAction: () => Promise<void>;
+  /*
+   * The one way out, at the foot: Log out once you're logged in, Leave the
+   * app before that. Both end on Log in, so there is no Log in row.
+   */
+  wayOut: { action: () => Promise<void>; title: "Leave the app" | "Log out" };
   trainerSince: string | null;
 };
 
@@ -91,11 +93,10 @@ const YouOfflineDataRow = () => {
 /*
  * You, the last tab on phones: your trainer card on the band (with your
  * title and figures where the route passes `profile`), then the pages about
- * you (Statistics, Collection, Library, Settings), Log in while you're signed
- * out and Leave the app, your profile's sections where there is one, then
- * Log out once you're signed in. Leave the app goes back to the front page, which an
- * installed app doesn't have, so it shows only in a browser. On a wide screen
- * the same things sit in the account menu, but the page still works there.
+ * you (Statistics, Collection, Library, Settings), your profile's sections
+ * where there is one, then the way out: Log out once you're logged in,
+ * Leave the app before that. On a wide screen the same things sit in the
+ * account menu, but the page still works there.
  */
 export const YouPage = ({
   collection,
@@ -103,12 +104,11 @@ export const YouPage = ({
   email,
   icon,
   profile,
-  signOutAction,
   statistics,
   trainerSince,
+  wayOut,
 }: YouPageProps) => {
   const name = displayName ?? email;
-  const installed = useIsInstalled();
 
   return (
     <div className="mx-auto flex w-full max-w-160 flex-col">
@@ -156,24 +156,6 @@ export const YouPage = ({
           title="Settings"
           description="Your data, profile, look and feel"
         />
-        {/* Signing in is only for backups: the way in until you have. */}
-        {email ? null : (
-          <PageRow
-            href={appRoutes.loginFrom(appRoutes.you)}
-            icon={appIcons.actions.login}
-            title="Log in"
-            description="Bring your Plays from your account"
-          />
-        )}
-        {installed ? null : (
-          <PageRow
-            href={appRoutes.home}
-            icon={appIcons.actions.leave}
-            onFollow={leaveApp}
-            title="Leave the app"
-            description="Your Plays stay on this device"
-          />
-        )}
       </PageRows>
       {/*
        * Under the pages, not over them: this tab is the one way to those
@@ -182,13 +164,10 @@ export const YouPage = ({
       {profile ? (
         <div className="mt-6 flex flex-col gap-6">{profile.sections}</div>
       ) : null}
-      {/* Log out shows once you've signed in. */}
-      {email ? (
-        <form action={signOutAction} className="mt-5.5">
-          {/* A button hugs its words. A phone keeps it full width for the thumb. */}
-          <SettingsLogOutButton className="max-sm:w-full" />
-        </form>
-      ) : null}
+      <form action={wayOut.action} className="mt-5.5">
+        {/* A button hugs its words. A phone keeps it full width for the thumb. */}
+        <SettingsLogOutButton className="max-sm:w-full" label={wayOut.title} />
+      </form>
     </div>
   );
 };

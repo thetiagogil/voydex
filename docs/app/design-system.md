@@ -898,11 +898,12 @@ layout. The look is the same Center look.
 - **You is your trainer profile** (`YouPage` with `profile`, which Home is
   from 768px): the trainer card with your title and four figures, the
   pages about you (Statistics, Collection, Library, Offline data,
-  Settings, Log in), then your activity history, games and favourites
-  (`TrainerProfileSections`, the parts Home draws), then Log out. The
+  Settings), then your activity history, games and favourites
+  (`TrainerProfileSections`, the parts Home draws), then the way out. The
   pages come before the sections because the tab is the one way to them on
-  a phone. Leave the app shows only in a browser: an installed app has no
-  front page to go back to (`useIsInstalled`).
+  a phone. The way out (`useWayOut`) is one danger button and one menu
+  row, the same look before and after logging in: Leave the app, then Log
+  out, both ending on Log in, so there is no Log in row.
 - **New Play is the whole screen, one question a screen**: the game, the
   partner, the name. Its buttons stay at the foot, sharing the row, and the
   close button stays in its corner while the rest scrolls. A step with
