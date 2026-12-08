@@ -35,6 +35,8 @@ import { cardTiltClassName, cardTiltHandlers } from "@/shared/utils/card-tilt";
 import { cn } from "@/shared/utils/cn";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { TipBody, TipCard, TipHead } from "@/shared/components/tip-parts";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
+import { toFormNameTip } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
 
 /* The tip's mark on the band: its tint in a white band, as a corner mark. */
 const TipMark = ({ tone }: { tone: PlanTeamTip["tone"] }) => (
@@ -133,11 +135,22 @@ export const PlannerDockSection = ({
     <section aria-labelledby="planner-team" className="flex flex-col gap-3">
       {replacing ? (
         <div className="flex flex-wrap items-center gap-3">
-          <FallbackImage
-            src={replacing.imageUrl}
-            name={replacing.name}
-            fallback="badge"
-            className="size-10"
+          <PokemonTip
+            pokemon={{
+              imageUrl: replacing.imageUrl,
+              name: replacing.name,
+              typeSlugs: replacing.types.map((type) => type.slug),
+            }}
+            trigger={
+              <span className="inline-flex">
+                <FallbackImage
+                  src={replacing.imageUrl}
+                  name={replacing.name}
+                  fallback="badge"
+                  className="size-10"
+                />
+              </span>
+            }
           />
           <p
             id="planner-team"
@@ -292,7 +305,7 @@ export const PlannerDockSection = ({
                   /* The species' name; a form's own is read and shows on hover. */
                   name={pokemon.speciesName}
                   nameReadAs={pokemon.name}
-                  tip={getPlannerFormTip(pokemon)}
+                  tip={toFormNameTip(getPlannerFormTip(pokemon))}
                   count={replacing ? "Replace" : undefined}
                   /* Never a level: the picture takes the line's room too. */
                   keepTopLine={false}

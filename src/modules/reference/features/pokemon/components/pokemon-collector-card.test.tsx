@@ -227,7 +227,7 @@ describe("PokemonCollectorCard", () => {
 
   it("keeps one art box with or without a top line, the art below the line", () => {
     const artBoxOf = (html: string) =>
-      /data-slot="collector-art" class="([^"]*)"/.exec(html)?.[1];
+      /data-slot="collector-art"[^>]* class="([^"]*)"/.exec(html)?.[1];
 
     expect(artBoxOf(render({ number: "#149", count: "2 Plays" }))).toBe(
       artBoxOf(render()),
@@ -388,14 +388,14 @@ describe("PokemonCollectorCard", () => {
     expect(html).not.toContain('aria-hidden="true">Raichu');
   });
 
-  it("carries a hover note only when it has one", () => {
+  it("opens its Pokémon tip only where its words leave something out", () => {
     expect(render({ onClick: () => {} })).not.toContain("tooltip-trigger");
     expect(render({ onClick: () => {}, tip: null })).not.toContain(
       "tooltip-trigger",
     );
-    expect(render({ onClick: () => {}, tip: "Alolan Raichu" })).toContain(
-      'data-slot="tooltip-trigger"',
-    );
+    expect(
+      render({ onClick: () => {}, tip: { name: "Alolan Raichu" } }),
+    ).toContain('data-slot="tooltip-trigger"');
   });
 
   it("stands its art below the line when it has a mark but no top line, so the mark stays off it", () => {

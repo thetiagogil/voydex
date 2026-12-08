@@ -28,6 +28,7 @@ describe("buildMainlinePlayOverviewTeamPreview", () => {
         {
           form_id: 25,
           form_name: "Default",
+          is_default_form: true,
           is_shiny: false,
           level: 50,
           nickname: "Sparky",
@@ -62,6 +63,7 @@ describe("buildMainlinePlayOverviewTeamPreview", () => {
         {
           form_id: 25,
           form_name: "Pikachu",
+          is_default_form: true,
           is_shiny: false,
           level: null,
           nickname: null,

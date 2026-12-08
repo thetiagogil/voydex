@@ -1,14 +1,14 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { PokemonAvatar, PokemonTipCard } from "./pokemon-avatar";
+import { PokemonAvatar, PokemonAvatarTile } from "./pokemon-avatar";
 
 const render = (props: Partial<Parameters<typeof PokemonAvatar>[0]>) =>
   renderToStaticMarkup(
     <PokemonAvatar
       imageUrl="/art/typhlosion.png"
       name="Comet"
-      typeSlug="fire"
+      typeSlugs={["fire"]}
       {...props}
     />,
   );
@@ -22,10 +22,10 @@ describe("PokemonAvatar", () => {
     expect(markup).not.toContain("title=");
   });
 
-  it("has no tip where the words beside it name it", () => {
+  it("still opens its tip where the words beside it name it", () => {
     const markup = render({ decorative: true });
 
-    expect(markup).not.toContain("tooltip-trigger");
+    expect(markup).toContain('data-slot="tooltip-trigger"');
     expect(markup).toContain('alt=""');
   });
 
@@ -33,32 +33,53 @@ describe("PokemonAvatar", () => {
     expect(render({ name: "" })).not.toContain("tooltip-trigger");
   });
 
-  it("wears its type's tint, and the neutral one for a type it doesn't know", () => {
-    expect(render({})).toContain("--t:var(--type-fire)");
-    expect(render({ typeSlug: "shadow" })).toContain("--t:var(--mute)");
-    expect(render({ typeSlug: null })).toContain("--t:var(--mute)");
+  it("has no Pokémon tip for a trainer's portrait", () => {
+    const markup = render({ art: "portrait", name: "Brock" });
+
+    expect(markup).not.toContain("tooltip-trigger");
+    expect(markup).toContain("object-cover");
+  });
+
+  it("wears its first type's tint, and the neutral one for a type it doesn't know", () => {
+    expect(render({ typeSlugs: ["fire", "flying"] })).toContain(
+      "--t:var(--type-fire)",
+    );
+    expect(render({ typeSlugs: ["shadow"] })).toContain("--t:var(--mute)");
+    expect(render({ typeSlugs: [] })).toContain("--t:var(--mute)");
+  });
+
+  it("wears the tint it is given where it stands on someone else's colour", () => {
+    const markup = render({ tint: "rock", typeSlugs: [] });
+
+    expect(markup).toContain("--t:var(--type-rock)");
+    expect(markup).not.toContain("--t:var(--type-fire)");
+  });
+
+  it("opens no tip of its own where another covers it, and says why", () => {
+    const markup = render({ noTip: "covered" });
+
+    expect(markup).not.toContain("tooltip-trigger");
+    expect(markup).toContain('data-no-pokemon-tip="covered"');
   });
 });
 
-describe("PokemonTipCard", () => {
-  it("shows every type the Pokémon has, the first tinting the card", () => {
+describe("PokemonAvatarTile", () => {
+  it("is read by its nickname and tips as its species", () => {
     const markup = renderToStaticMarkup(
-      <PokemonTipCard
-        detail="#006"
-        name="Charizard"
-        picture={(className) => <img alt="" className={className} />}
-        typeSlugs={["fire", "flying"]}
+      <PokemonAvatarTile
+        href="/app/plays/play/team?id=1"
+        imageUrl="/art/typhlosion.png"
+        level={48}
+        name="Comet"
+        tipName="Typhlosion"
+        typeSlugs={["fire"]}
       />,
     );
 
-    expect(markup).toContain("#006");
-    expect(markup).toContain("--t:var(--type-fire)");
-    /* All on the frame: its picture first, then its name, number and types. */
-    expect(markup).toMatch(
-      /data-slot="tip-head"[^>]*><img alt="" class="size-16 shrink-0"\/>/,
-    );
-    expect(markup).not.toContain('data-slot="tip-body"');
-    expect(markup.match(/data-type-chip/g)).toHaveLength(2);
-    expect(markup.indexOf(">fire<")).toBeLessThan(markup.indexOf(">flying<"));
+    /* The link is the trigger, so a keyboard opens the tip too. */
+    expect(markup).toMatch(/<a [^>]*data-slot="tooltip-trigger"/);
+    expect(markup.match(/data-slot="tooltip-trigger"/g)).toHaveLength(1);
+    expect(markup).toContain('<span class="sr-only">Comet </span>');
+    expect(markup).toContain("Lv. 48");
   });
 });

@@ -8,11 +8,12 @@ import type {
   RuleBreaker,
   RuleBreaks,
 } from "@/modules/mainline/features/plays/shared/data/rule-checks";
+import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { PlayHeaderBadgeButton } from "@/modules/mainline/features/plays/hub/shell/top-section/play-header-badge-button";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { FallbackImage } from "@/shared/components/fallback-image";
 import { OverlaySheet } from "@/shared/components/overlay-sheet";
 import { Button } from "@/shared/components/ui/button";
 import { RuleWarningText } from "@/modules/mainline/features/plays/shared/components/rule-warning-text";
@@ -30,8 +31,9 @@ const listNames = (names: string[]) =>
 /*
  * One Pokémon that breaks the rules: its art on its type's tint, its name,
  * and each rule it breaks with why, its warning mark centred on the line's
- * first row. The whole card opens that Pokémon on the Team page; a link in
- * a reason (No Pokémon reuse's Plays) sits above it.
+ * first row. The whole card opens that Pokémon on the Team page, and under
+ * the pointer its tip; a link in a reason (No Pokémon reuse's Plays) sits
+ * above it.
  */
 const RuleBreakerRow = ({
   breaker,
@@ -41,55 +43,64 @@ const RuleBreakerRow = ({
   breaker: RuleBreaker;
   onNavigate: () => void;
   playId: string;
-}) => (
-  <li>
-    <Card
-      size="sm"
-      variant="interactive"
-      style={getPokemonTypeCssVariables(
-        breaker.typeSlug && isPokemonTypeSlug(breaker.typeSlug)
-          ? breaker.typeSlug
-          : null,
-      )}
-      className="relative flex-row items-center gap-4"
-    >
-      <span className="type-tint grid size-16 shrink-0 place-items-center rounded-full">
-        <FallbackImage
-          src={breaker.imageUrl}
-          name={breaker.name}
-          className="size-14"
+}) => {
+  const [firstType] = breaker.pokemon.typeSlugs;
+
+  return (
+    <li>
+      <Card
+        size="sm"
+        variant="interactive"
+        style={getPokemonTypeCssVariables(
+          firstType && isPokemonTypeSlug(firstType) ? firstType : null,
+        )}
+        className="relative flex-row items-center gap-4"
+      >
+        {/* The card's link covers it and opens its tip. */}
+        <PokemonAvatar
+          className="size-16 shrink-0"
+          decorative
+          imageUrl={breaker.pokemon.imageUrl}
+          name={breaker.pokemon.name}
+          noTip="covered"
+          typeSlugs={breaker.pokemon.typeSlugs}
         />
-      </span>
-      <span className="grid min-w-0 flex-1 gap-1">
-        <Link
-          href={appRoutes.mainlinePlayTeamPokemon(
-            playId,
-            breaker.playPokemonId,
-          )}
-          onClick={onNavigate}
-          data-slot="card-open"
-          className="font-display text-18 truncate leading-tight font-semibold outline-none after:absolute after:inset-0 after:content-['']"
-        >
-          {breaker.name}
-        </Link>
-        <ul className="text-warn-ink copy-note grid gap-1">
-          {breaker.warnings.map((warning) => (
-            <li key={warning.key} className="flex gap-1.5">
-              <span className="flex h-lh shrink-0 items-center">
-                <AppIcon icon={appIcons.status.warning} size="md" />
-              </span>
-              <span>
-                <span className="font-extrabold">{warning.ruleName}:</span>{" "}
-                <RuleWarningText warning={warning} />
-              </span>
-            </li>
-          ))}
-        </ul>
-      </span>
-      <AppIcon icon={appIcons.actions.next} className="text-ink-3 shrink-0" />
-    </Card>
-  </li>
-);
+        <span className="grid min-w-0 flex-1 gap-1">
+          <PokemonTip
+            pokemon={breaker.pokemon}
+            trigger={
+              <Link
+                href={appRoutes.mainlinePlayTeamPokemon(
+                  playId,
+                  breaker.playPokemonId,
+                )}
+                onClick={onNavigate}
+                data-slot="card-open"
+                className="font-display text-18 truncate leading-tight font-semibold outline-none after:absolute after:inset-0 after:content-['']"
+              >
+                {breaker.name}
+              </Link>
+            }
+          />
+          <ul className="text-warn-ink copy-note grid gap-1">
+            {breaker.warnings.map((warning) => (
+              <li key={warning.key} className="flex gap-1.5">
+                <span className="flex h-lh shrink-0 items-center">
+                  <AppIcon icon={appIcons.status.warning} size="md" />
+                </span>
+                <span>
+                  <span className="font-extrabold">{warning.ruleName}:</span>{" "}
+                  <RuleWarningText warning={warning} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </span>
+        <AppIcon icon={appIcons.actions.next} className="text-ink-3 shrink-0" />
+      </Card>
+    </li>
+  );
+};
 
 /*
  * The head's chip when the team breaks the Play's own rules, counting the
