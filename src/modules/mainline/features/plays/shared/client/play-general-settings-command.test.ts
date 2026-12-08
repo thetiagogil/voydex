@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 
-import type { PlayGeneralSettingsInput } from "../utils/play-settings-validation";
+import type { PlayGeneralSettingsInput } from "@/modules/mainline/features/plays/shared/utils/play-general-settings";
 import {
   updatePlayGeneralSettings,
   updatePlayHeaderField,
-} from "./play-settings-commands";
+} from "./play-general-settings-command";
 
 type Result = { data: unknown; error: unknown };
 
@@ -144,6 +144,15 @@ describe("updatePlayHeaderField", () => {
       p_status_id: 3,
       p_trainer_name: "Red",
     });
+  });
+
+  it("renames the Play, and refuses an empty name", async () => {
+    expect(await savedWith({ field: "name", name: " Alola again " })).toEqual(
+      expect.objectContaining({ p_name: "Alola again", p_status_id: 2 }),
+    );
+    await expect(savedWith({ field: "name", name: "  " })).rejects.toThrow(
+      "Give the Play a name.",
+    );
   });
 
   it("changes the trainer name, and clears it when empty", async () => {

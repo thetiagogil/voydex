@@ -122,7 +122,7 @@ test.describe("Outside a Play on a phone", () => {
       await expect(
         library.getByRole("progressbar", { name: "Overall progress" }),
       ).toHaveCount(2);
-      await expect(library.locator("svg circle")).toHaveCount(0);
+      await expect(library.getByRole("meter")).toHaveCount(0);
       /* A handful of Plays needs no search. */
       await expect(page.getByRole("search")).toHaveCount(0);
       await expect(

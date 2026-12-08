@@ -1,4 +1,5 @@
 import type { MainlinePlaySummary } from "@/modules/mainline/features/plays/shared/types";
+import { readPlayStatuses } from "@/modules/mainline/features/plays/shared/client/play-statuses-reader";
 import { getTrainerNameSuggestions } from "@/modules/mainline/features/plays/hub/data/play-header-trainer-names";
 import type {
   MainlinePlayGameContextRows,
@@ -197,12 +198,8 @@ export const readPlayHeaderEditing = async (
     userId,
   }: { currentTrainerName: string | null; playId: string; userId: string },
 ): Promise<PlayHeaderEditing> => {
-  const [statusesResult, namesResult] = await Promise.all([
-    supabase
-      .schema("gameplay")
-      .from("mainline_play_statuses")
-      .select("id, name, slug")
-      .order("sort_order", { ascending: true }),
+  const [statuses, namesResult] = await Promise.all([
+    readPlayStatuses(supabase),
     supabase
       .schema("gameplay")
       .from("mainline_plays")
@@ -212,12 +209,12 @@ export const readPlayHeaderEditing = async (
       .not("trainer_name", "is", null),
   ]);
 
-  if (statusesResult.error || namesResult.error) {
+  if (namesResult.error) {
     throw new Error("Unable to load the Play's status and trainer options.");
   }
 
   return {
-    statuses: statusesResult.data ?? [],
+    statuses,
     trainerNames: getTrainerNameSuggestions(
       (namesResult.data ?? []).map((row) => row.trainer_name),
       currentTrainerName,

@@ -16,7 +16,7 @@ import { Input } from "@/shared/components/ui/input";
 import { PlayPlaytimeFields } from "@/modules/mainline/features/plays/hub/components/play-playtime-fields";
 import { updatePlayGeneralSettingsAction } from "../../client/play-settings-actions";
 import type { MainlinePlaySettingsData } from "../../types";
-import type { PlayGeneralSettingsInput } from "../../utils/play-settings-validation";
+import type { PlayGeneralSettingsInput } from "@/modules/mainline/features/plays/shared/utils/play-general-settings";
 
 const toFormValues = (
   general: MainlinePlaySettingsData["general"],

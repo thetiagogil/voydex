@@ -49,9 +49,12 @@ const render = (
     <PlaysBrowser phone head={<h1>Plays</h1>} plays={plays} {...props} />,
   );
 
-/* The names in the order the page says them. */
+/* The names in the order the page says them (not a row's "⋯" label). */
 const namesIn = (markup: string) =>
-  Array.from(markup.matchAll(/Run \d+/g), (match) => match[0]);
+  Array.from(
+    markup.matchAll(/Run \d+(?!: more actions)/g),
+    (match) => match[0],
+  );
 
 const section = (markup: string, label: string) =>
   markup.match(
@@ -133,7 +136,7 @@ describe("PlaysBrowser on a phone", () => {
     const library = section(render(buildPlays(3)), "Play library");
 
     expect(library.match(/role="progressbar"/g)).toHaveLength(2);
-    expect(library).not.toContain("<circle");
+    expect(library).not.toContain('role="meter"');
     expect(library).not.toContain("Active team");
   });
 });
