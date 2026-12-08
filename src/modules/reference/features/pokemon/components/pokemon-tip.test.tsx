@@ -35,7 +35,14 @@ describe("PokemonTipCard", () => {
     );
   });
 
-  it("leaves out unknown types and is the pale blue with none", () => {
+  it("writes its number quiet beside the name, in ink-tint for the frame", () => {
+    const markup = renderToStaticMarkup(<PokemonTipCard pokemon={charizard} />);
+
+    expect(markup).toMatch(/class="text-ink-tint[^"]*">#006</);
+    expect(markup).not.toContain("text-ink-2");
+  });
+
+  it("leaves out unknown types and is the app's blue with none", () => {
     const markup = renderToStaticMarkup(
       <PokemonTipCard
         pokemon={{ ...charizard, typeSlugs: [null, "shadow", undefined] }}

@@ -13,7 +13,7 @@ import {
 } from "./tip-parts";
 
 describe("tip parts", () => {
-  it("frames a card in the pale blue when it is about nothing with a colour", () => {
+  it("frames a card in the app's blue when it is about nothing with a colour", () => {
     const markup = renderToStaticMarkup(
       <TipCard>
         <TipHead name="Kanto" />
@@ -34,6 +34,15 @@ describe("tip parts", () => {
 
     expect(markup).toContain("data-tint");
     expect(markup).toContain("--t:var(--type-fire)");
+  });
+
+  it("writes the head's quiet line in ink-tint, which holds 4.5:1 on the frame", () => {
+    const markup = renderToStaticMarkup(
+      <TipHead name="Flamethrower" sub="Fire · Special" />,
+    );
+
+    expect(markup).toMatch(/class="text-ink-tint[^"]*">Fire · Special</);
+    expect(markup).not.toContain("text-ink-2");
   });
 
   it("lets a verdict's tone win over a tint", () => {

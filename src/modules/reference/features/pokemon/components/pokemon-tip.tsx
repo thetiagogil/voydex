@@ -58,7 +58,8 @@ export const PokemonTipCard = ({
           name={
             detail ? (
               <>
-                {name} <span className="text-ink-2 copy-number">{detail}</span>
+                {name}{" "}
+                <span className="text-ink-tint copy-number">{detail}</span>
               </>
             ) : (
               name

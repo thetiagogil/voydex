@@ -183,7 +183,7 @@ Voydex is quiet where you work and loud where you remember. The
   floats (menus, sheets, dialogs, toasts, tips). A tip is for what the
   screen doesn't already show: a bare name is a white tag (`IconTip`),
   anything with more to say a small card in the colour of what it is about
-  (`TipCard`: a type, a verdict's soft tone, else the pale blue) that shows
+  (`TipCard`: a type, a verdict's tone, else the blue, all at one strength) that shows
   things, not sentences. Two Pokémon cards, by whose it
   is: one you look up is a `PokemonCard`, white with a thin line (the
   Codex, the Planner's list); one that is yours is a
