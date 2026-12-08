@@ -46,6 +46,7 @@ export type MainlinePlayTeamPreviewRow = Pick<
   MainlinePlayTeamMemberRow,
   | "form_id"
   | "form_name"
+  | "is_default_form"
   | "is_shiny"
   | "level"
   | "nickname"

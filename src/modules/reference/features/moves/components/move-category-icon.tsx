@@ -2,11 +2,7 @@
 
 import { useState } from "react";
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
+import { IconTip } from "@/shared/components/icon-tip";
 import { getMoveCategoryImageUrl } from "@/modules/reference/features/moves/data/move-category-images";
 import { getMoveCategory } from "@/modules/reference/features/moves/domain/move-categories";
 import { cn } from "@/shared/utils/cn";
@@ -60,12 +56,5 @@ export const MoveCategoryIcon = ({
     />
   );
 
-  return tip ? (
-    <Tooltip>
-      <TooltipTrigger render={icon} />
-      <TooltipContent>{category.label}</TooltipContent>
-    </Tooltip>
-  ) : (
-    icon
-  );
+  return tip ? <IconTip label={category.label} trigger={icon} /> : icon;
 };

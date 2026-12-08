@@ -86,7 +86,7 @@ export const StoryPokemonRows = ({
                       decorative
                       imageUrl={imageOf(tradeFor)}
                       name={tradeFor.name}
-                      typeSlug={null}
+                      typeSlugs={[]}
                     />
                     <AppIcon icon={appIcons.product.trade} size="sm" />
                   </span>
@@ -96,7 +96,7 @@ export const StoryPokemonRows = ({
                   decorative
                   imageUrl={imageOf(pokemon)}
                   name={pokemon.name}
-                  typeSlug={null}
+                  typeSlugs={[]}
                 />
                 <span className="grid min-w-0">
                   <b className="text-ink copy-strong truncate">
@@ -140,7 +140,7 @@ export const StoryPokemonSprites = ({
                 className="size-11"
                 imageUrl={imageOf(pokemon)}
                 name={pokemon.name}
-                typeSlug={null}
+                typeSlugs={[]}
               />
             </li>
           ))}

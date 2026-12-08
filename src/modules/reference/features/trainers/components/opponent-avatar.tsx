@@ -10,8 +10,8 @@ type OpponentAce = { imageUrl: string | null; name: string };
  * as a small sticker on its corner. A Pokémon you meet alone (a legendary)
  * has no trainer, so its art fills the disc. Sized by the caller
  * (`className` for the disc, `markClassName` for the ace's sticker, about
- * half the disc). `decorative` where the words beside it name both;
- * otherwise the ace's sticker names it in its tip.
+ * half the disc). `decorative` where the words beside it name both. The
+ * ace opens its Pokémon tip; the trainer's portrait has none.
  */
 export const OpponentAvatar = ({
   ace,
@@ -42,7 +42,8 @@ export const OpponentAvatar = ({
         imageUrl={portraitUrl}
         letters={getTrainerInitials(name)}
         name={name}
-        typeSlug={typeSlug}
+        tint={typeSlug}
+        typeSlugs={[]}
       />
       {ace ? (
         <PokemonAvatar
@@ -51,8 +52,8 @@ export const OpponentAvatar = ({
           imageUrl={ace.imageUrl}
           name={ace.name}
           /* The tint is the trainer's type, not the ace's own. */
-          tipTypeSlug={null}
-          typeSlug={typeSlug}
+          tint={typeSlug}
+          typeSlugs={[]}
         />
       ) : null}
     </span>
@@ -62,6 +63,6 @@ export const OpponentAvatar = ({
       decorative={decorative || ace === null}
       imageUrl={ace?.imageUrl ?? null}
       name={ace?.name ?? name}
-      typeSlug={typeSlug}
+      typeSlugs={[typeSlug]}
     />
   );

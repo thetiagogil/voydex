@@ -59,6 +59,8 @@ const PokemonSheetHead = ({
           )}
         >
           <FallbackImage
+            /* The sheet is about it: its head says all a tip would. */
+            data-no-pokemon-tip="subject"
             src={imageUrl}
             name={name}
             className={cn(

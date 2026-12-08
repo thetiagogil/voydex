@@ -70,6 +70,8 @@ export const TrainerCard = ({
         >
           {icon ? (
             <FallbackImage
+              /* The trainer's own icon, not a Pokémon to look over. */
+              data-no-pokemon-tip="trainer"
               src={icon.url}
               name={initial ?? icon.name}
               className="size-full object-contain"

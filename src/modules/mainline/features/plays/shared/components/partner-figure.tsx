@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { cn } from "@/shared/utils/cn";
@@ -10,8 +11,11 @@ type PartnerFigureProps = {
   /* The visible name under the art. */
   name: string;
   imageUrl: string | null;
-  /* Its primary type, for the tint of the stand-in shown when the art can't load. */
-  typeSlug?: string | null;
+  /*
+   * Its types, in order: the first tints the stand-in shown when the art
+   * can't load, and its tip shows them all.
+   */
+  typeSlugs: readonly (string | null | undefined)[];
   /* The accessible name when it is a control, such as "Grookey is my partner". */
   label?: string;
   /* Makes it a button that can be picked (see `selected`). */
@@ -59,7 +63,7 @@ export const PickLabel = ({
 /*
  * A first partner standing on its own: its art over a soft shadow and its
  * name on a pill under it. As a control it hops on hover; picked, its pill
- * takes the blue fill with a check.
+ * takes the blue fill with a check. Under the pointer it opens its tip.
  */
 export const PartnerFigure = ({
   className,
@@ -71,8 +75,9 @@ export const PartnerFigure = ({
   size = "md",
   hop = false,
   style,
-  typeSlug,
+  typeSlugs,
 }: PartnerFigureProps) => {
+  const [typeSlug] = typeSlugs;
   const content = (
     <>
       <span className="relative isolate grid max-w-full grid-cols-[minmax(0,1fr)] place-items-end justify-items-center">
@@ -108,24 +113,36 @@ export const PartnerFigure = ({
     className,
   );
 
+  const tip = { imageUrl, name, typeSlugs };
+
   if (onClick) {
     return (
-      <button
-        type="button"
-        aria-label={label}
-        aria-pressed={selected}
-        onClick={onClick}
-        style={style}
-        className={baseClassName}
-      >
-        {content}
-      </button>
+      <PokemonTip
+        pokemon={tip}
+        trigger={
+          <button
+            type="button"
+            aria-label={label}
+            aria-pressed={selected}
+            onClick={onClick}
+            style={style}
+            className={baseClassName}
+          >
+            {content}
+          </button>
+        }
+      />
     );
   }
 
   return (
-    <span style={style} className={baseClassName}>
-      {content}
-    </span>
+    <PokemonTip
+      pokemon={tip}
+      trigger={
+        <span style={style} className={baseClassName}>
+          {content}
+        </span>
+      }
+    />
   );
 };

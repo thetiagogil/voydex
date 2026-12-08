@@ -36,7 +36,7 @@ import { FoldHead, FoldToggle, useFold } from "@/shared/components/fold";
 import { ListFilters } from "@/shared/components/list-filters";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { cn } from "@/shared/utils/cn";
-import { IconTip } from "@/shared/components/icon-tip";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 
 /* About the rows a phone or a wide window shows at once, then a page more. */
 const INITIAL_VISIBLE_POKEMON = 48;
@@ -315,8 +315,16 @@ export const PlannerPoolSection = ({
                     key={pokemon.formId}
                     className="relative h-full min-w-0 transition-transform duration-150 hover:-translate-y-0.75 motion-reduce:transition-none"
                   >
-                    <IconTip
-                      label={formTip}
+                    <PokemonTip
+                      pokemon={
+                        formTip
+                          ? {
+                              imageUrl: pokemon.imageUrl,
+                              name: formTip,
+                              typeSlugs: pokemon.types.map((type) => type.slug),
+                            }
+                          : null
+                      }
                       trigger={
                         <button
                           type="button"

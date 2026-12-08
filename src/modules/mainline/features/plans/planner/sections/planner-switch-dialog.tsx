@@ -42,7 +42,7 @@ const SwitchList = ({
             className="size-10 shrink-0"
             imageUrl={entry.imageUrl}
             name={entry.name}
-            typeSlug={entry.typeSlug}
+            typeSlugs={[entry.typeSlug]}
           />
           <span className="min-w-0">
             <span className="text-ink copy-strong block truncate">

@@ -6,9 +6,21 @@ import { toTypeMatchupRows } from "@/modules/mainline/shared/data/type-matchup-r
 import { DefensiveMatchupsTable } from "./defensive-matchups-table";
 
 const members = [
-  { id: "scout", imageUrl: null, name: "Scout" },
-  { id: "staraptor", imageUrl: null, name: "Staraptor" },
-  { id: "garchomp", imageUrl: null, name: "Garchomp" },
+  {
+    id: "scout",
+    name: "Scout",
+    pokemon: { imageUrl: null, name: "Luxray", typeSlugs: ["electric"] },
+  },
+  {
+    id: "staraptor",
+    name: "Staraptor",
+    pokemon: { imageUrl: null, name: "Staraptor", typeSlugs: [] },
+  },
+  {
+    id: "garchomp",
+    name: "Garchomp",
+    pokemon: { imageUrl: null, name: "Garchomp", typeSlugs: [] },
+  },
 ];
 
 const rows = toTypeMatchupRows(
@@ -45,5 +57,12 @@ describe("DefensiveMatchupsTable", () => {
 
   it("lets the keyboard reach each Pokémon's head", () => {
     expect(markup.match(/tabindex="0"/g)).toHaveLength(members.length);
+  });
+
+  it("opens each Pokémon's tip from its picture as well as its name", () => {
+    /* A picture and a name for each, both triggers. */
+    expect(markup.match(/data-slot="tooltip-trigger"/g)).toHaveLength(
+      members.length * 2,
+    );
   });
 });

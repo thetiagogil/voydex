@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { appIcons } from "@/shared/components/app-icon";
+
 import { Medallion } from "./medallion";
 
 describe("Medallion", () => {
@@ -11,7 +13,7 @@ describe("Medallion", () => {
           imageUrl: "https://assets.test/rillaboom.webp",
           kind: "pokemon",
           name: "Rillaboom",
-          type: "grass",
+          typeSlugs: ["grass"],
         }}
       />,
     );
@@ -23,5 +25,29 @@ describe("Medallion", () => {
     expect(art).toContain("top-1/2");
     expect(art).toContain("left-1/2");
     expect(art).toContain("-translate-1/2");
+  });
+
+  it("opens a Pokémon's tip, tinted by its first type", () => {
+    const markup = renderToStaticMarkup(
+      <Medallion
+        content={{
+          imageUrl: "https://assets.test/charizard.webp",
+          kind: "pokemon",
+          name: "Charizard",
+          typeSlugs: ["fire", "flying"],
+        }}
+      />,
+    );
+
+    expect(markup).toContain('data-slot="tooltip-trigger"');
+    expect(markup).toContain("--t:var(--type-fire)");
+  });
+
+  it("opens no tip for anything but a Pokémon", () => {
+    const markup = renderToStaticMarkup(
+      <Medallion content={{ icon: appIcons.product.event, kind: "status" }} />,
+    );
+
+    expect(markup).not.toContain("tooltip-trigger");
   });
 });

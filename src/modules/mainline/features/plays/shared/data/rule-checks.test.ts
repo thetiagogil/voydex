@@ -416,10 +416,9 @@ describe("collectRuleBreaks", () => {
     name: string,
     warnings: { kind: "monotype" | "shiny_only"; text: string }[],
   ) => ({
-    imageUrl: null,
     name,
     playPokemonId: name,
-    typeSlug: null,
+    pokemon: { imageUrl: null, name, typeSlugs: [] },
     warnings: warnings.map(({ kind, text }) => ({
       key: `${name}:${kind}`,
       ruleId: kind,

@@ -37,7 +37,7 @@ export const TeamStrip = ({
             <PokemonAvatar
               imageUrl={member.imageUrl}
               name={member.name}
-              typeSlug={member.typeSlug}
+              typeSlugs={[member.typeSlug]}
             />
           ) : (
             <PokemonAvatarSlot label={`Open slot ${index + 1}`} />

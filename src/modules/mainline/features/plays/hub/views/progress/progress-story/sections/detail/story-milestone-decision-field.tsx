@@ -8,7 +8,7 @@ import {
   FieldLabel,
   FieldSet,
 } from "@/shared/components/ui/field";
-import { PokemonPortrait } from "@/modules/reference/features/pokemon/components/pokemon-portrait";
+import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
 import { cn } from "@/shared/utils/cn";
 
@@ -60,12 +60,12 @@ const StoryMilestoneDecisionRadioGroup = ({
                 <span className="absolute top-2.5 left-2.5 flex w-auto">
                   <RadioGroupItem value={String(option.id)} />
                 </span>
-                <PokemonPortrait
-                  alt=""
+                <PokemonAvatar
+                  className="mt-3 size-14 sm:mt-2 sm:size-18"
+                  decorative
                   imageUrl={option.imageUrl}
                   name={option.speciesName}
-                  className="mt-3 size-14 sm:mt-2 sm:size-18"
-                  imageClassName="p-1.5"
+                  typeSlugs={[]}
                 />
                 <span className="copy-strong max-w-full">
                   {option.speciesName}

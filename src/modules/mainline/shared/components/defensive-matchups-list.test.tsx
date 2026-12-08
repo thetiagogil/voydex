@@ -6,8 +6,16 @@ import { toTypeMatchupRows } from "@/modules/mainline/shared/data/type-matchup-r
 import { DefensiveMatchupsList } from "./defensive-matchups-list";
 
 const members = [
-  { id: "staraptor", imageUrl: null, name: "Staraptor" },
-  { id: "garchomp", imageUrl: null, name: "Garchomp" },
+  {
+    id: "staraptor",
+    name: "Staraptor",
+    pokemon: { imageUrl: null, name: "Staraptor", typeSlugs: [] },
+  },
+  {
+    id: "garchomp",
+    name: "Garchomp",
+    pokemon: { imageUrl: null, name: "Garchomp", typeSlugs: [] },
+  },
 ];
 
 const electric = {

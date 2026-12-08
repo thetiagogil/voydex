@@ -13,11 +13,7 @@ import {
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { PageHeadToolProvider } from "@/shared/components/page-head-tool";
 import { Button } from "@/shared/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
+import { IconTip } from "@/shared/components/icon-tip";
 import { cn } from "@/shared/utils/cn";
 
 /* How long the fold takes, so it stops clipping once it has opened. */
@@ -113,28 +109,25 @@ export const FoldToggle = ({
   open: boolean;
 }) => (
   <span className="relative shrink-0">
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button
-            type="button"
-            variant="secondary"
-            size="icon"
-            aria-expanded={open}
-            aria-controls={controls}
-            aria-label={foldLabel(open)}
-            onClick={() => onOpenChange(!open)}
+    <IconTip
+      label={open ? "Hide search and filter" : "Search and filter"}
+      side="bottom"
+      trigger={
+        <Button
+          type="button"
+          variant="secondary"
+          size="icon"
+          aria-expanded={open}
+          aria-controls={controls}
+          aria-label={foldLabel(open)}
+          onClick={() => onOpenChange(!open)}
+        >
+          <AppIcon
+            icon={open ? appIcons.actions.close : appIcons.actions.search}
           />
-        }
-      >
-        <AppIcon
-          icon={open ? appIcons.actions.close : appIcons.actions.search}
-        />
-      </TooltipTrigger>
-      <TooltipContent side="bottom">
-        {open ? "Hide search and filter" : "Search and filter"}
-      </TooltipContent>
-    </Tooltip>
+        </Button>
+      }
+    />
     {!open && activeCount ? <FilterDot /> : null}
   </span>
 );

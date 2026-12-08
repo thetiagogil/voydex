@@ -51,7 +51,10 @@ export const PartnerCast = ({
             key={starter.speciesId}
             name={starter.name}
             imageUrl={starter.imageUrl}
-            typeSlug={starter.typePair.primaryType?.slug ?? null}
+            typeSlugs={[
+              starter.typePair.primaryType?.slug,
+              starter.typePair.secondaryType?.slug,
+            ]}
             size={size}
             selected={isPicked}
             hop={isPicked && hoppingId === starter.speciesId}

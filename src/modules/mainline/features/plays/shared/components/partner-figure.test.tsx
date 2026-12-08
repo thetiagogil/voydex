@@ -33,6 +33,7 @@ describe("PartnerFigure", () => {
       <PartnerFigure
         name="Totodile"
         imageUrl={null}
+        typeSlugs={["water"]}
         label="Totodile is my partner"
         selected
         onClick={() => undefined}
@@ -49,6 +50,7 @@ describe("PartnerFigure", () => {
       <PartnerFigure
         name="Totodile"
         imageUrl={null}
+        typeSlugs={["water"]}
         onClick={() => undefined}
       />,
     );
@@ -59,10 +61,32 @@ describe("PartnerFigure", () => {
 
   it("only stands there without a way to pick it", () => {
     const markup = renderToStaticMarkup(
-      <PartnerFigure name="Totodile" imageUrl={null} selected />,
+      <PartnerFigure
+        name="Totodile"
+        imageUrl={null}
+        typeSlugs={["water"]}
+        selected
+      />,
     );
 
     expect(markup).toMatch(/^<span/);
     expect(markup).not.toContain("aria-pressed");
+  });
+
+  it("opens its tip, picked or standing there", () => {
+    const button = renderToStaticMarkup(
+      <PartnerFigure
+        name="Totodile"
+        imageUrl={null}
+        typeSlugs={["water"]}
+        onClick={() => undefined}
+      />,
+    );
+    const standing = renderToStaticMarkup(
+      <PartnerFigure name="Totodile" imageUrl={null} typeSlugs={["water"]} />,
+    );
+
+    expect(button).toMatch(/^<button[^>]*data-slot="tooltip-trigger"/);
+    expect(standing).toMatch(/^<span[^>]*data-slot="tooltip-trigger"/);
   });
 });

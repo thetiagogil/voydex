@@ -51,6 +51,8 @@ export const ProfileIconPicker = ({
               )}
             >
               <FallbackImage
+                /* An icon for the trainer, named by its own tag. */
+                data-no-pokemon-tip="trainer"
                 src={choice.url}
                 name={choice.name}
                 className="size-full object-contain"

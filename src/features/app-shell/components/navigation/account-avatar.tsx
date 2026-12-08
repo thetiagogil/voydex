@@ -33,7 +33,14 @@ export const AccountAvatar = ({
         : undefined
     }
   >
-    {account.icon?.url ? <AvatarImage src={account.icon.url} alt="" /> : null}
+    {account.icon?.url ? (
+      /* The trainer's own icon, not a Pokémon to look over. */
+      <AvatarImage
+        data-no-pokemon-tip="trainer"
+        src={account.icon.url}
+        alt=""
+      />
+    ) : null}
     <AvatarFallback className={fallbackClassName}>
       {getAccountInitial(account)}
     </AvatarFallback>
