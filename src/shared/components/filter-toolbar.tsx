@@ -118,7 +118,7 @@ export const FilterToolbar = ({
                     <span className="max-md:sr-only">Filters</span>
                     {/* Its disc sits on the centre of the pill's round end, past the outline. */}
                     {activeCount ? (
-                      <span className="bg-calm copy-mark -mr-[7px] grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-white tabular-nums max-md:-mr-[3px]">
+                      <span className="bg-calm copy-mark -mr-1.75 grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-white tabular-nums max-md:-mr-0.75">
                         {activeCount}
                       </span>
                     ) : null}
