@@ -18,7 +18,7 @@ type YouPageProfile = ComponentProps<typeof YouPage>["profile"];
 /* The You page: you and your figures, read on this device. */
 const You = ({ profile }: { profile?: YouPageProfile }) => {
   const account = useAppAccount();
-  const wayOut = useWayOut(Boolean(account.email));
+  const wayOut = useWayOut();
   const summary = useYouSummary();
 
   return (

@@ -39,8 +39,8 @@ type AppShellProps = {
 };
 
 /*
- * The two bars. The app's: the V tile and the name (out to the front page,
- * as Leave the app goes),
+ * The two bars. The app's: the V tile and the name (out of the app, as
+ * Leave the app goes, but straight to the front page),
  * Mainline's views and the Codex in the middle (Team Planner, Collection and
  * the Codex each open a menu of their pages), and your icon on the right,
  * from 768px. On phones the red bar is the page's title (or a Play's) and

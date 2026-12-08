@@ -5,6 +5,7 @@ import { useCallback, useSyncExternalStore } from "react";
 
 import { leaveApp, rememberSignedIn } from "@/config/front-door";
 import { appRoutes } from "@/config/routes";
+import { useAuthSession } from "@/platform/local-db/account-session";
 import {
   logOutAnyway,
   logOutClean,
@@ -97,17 +98,24 @@ export const getWayOut = (signedIn: boolean) =>
         title: "Leave the app",
       } as const);
 
-/* The way out with its action: asks to log out, or leaves for Log in. */
-export const useWayOut = (signedIn: boolean) => {
+/* What the way out does: asks to log out, or leaves for Log in at once. */
+export const getWayOutAction =
+  (signedIn: boolean, ask: () => void, endOnLogIn: () => void) => async () => {
+    if (signedIn) ask();
+    else endOnLogIn();
+  };
+
+/*
+ * The way out with its action, by this browser's session (what Log out
+ * itself needs), not by the account's email.
+ */
+export const useWayOut = () => {
+  const signedIn = Boolean(useAuthSession());
   const endOnLogIn = useEndOnLogIn();
 
   return {
     ...getWayOut(signedIn),
-    action: signedIn
-      ? async () => askLogOut()
-      : async () => {
-          endOnLogIn();
-        },
+    action: getWayOutAction(signedIn, askLogOut, endOnLogIn),
   };
 };
 

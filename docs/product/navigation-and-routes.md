@@ -19,7 +19,8 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
 
 - **Top bar (tablets and computers, from 768px):** the "V" tile and the
   name on the left (the tile alone below 1024px, so the sections fit) lead
-  out to the front page (`/`), exactly as Leave the app does; Home in the
+  out to the front page (`/`), leaving the app as Leave the app does but
+  without the stop on Log in; Home in the
   row is the way to Mainline Home (`/app`). The
   sections sit centred as one row: Home,
   Plays, Planner, Statistics, Collection and the Codex, and your

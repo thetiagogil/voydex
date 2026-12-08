@@ -475,7 +475,7 @@ wall over its card.
 Restyled primitives under `src/shared/components/ui` keep their names:
 `Button` (two looks: `default` is the page's main action, solid in the
 one red on a soft shadow; every other button is white with a thin outline: `secondary` the quiet action, `destructive` the same button for an action that
-removes something, its words in wine (`text-danger-deep`), `quiet` that button stepped back for a small tool beside a section's title or at a list's foot (Mark all, Collapse, See details, Archived: the outline alone with softer words and no white fill, so it never draws the eye from what the section holds), `inverse` an action on the red top bar (Log in: white, with the action's ink); `ghost` is bare words or a bare
+removes something, and for the way out (`useWayOut`: Leave the app keeps Log out's look), its words in wine (`text-danger-deep`), `quiet` that button stepped back for a small tool beside a section's title or at a list's foot (Mark all, Collapse, See details, Archived: the outline alone with softer words and no white fill, so it never draws the eye from what the section holds), `inverse` an action on the red top bar (Log in: white, with the action's ink); `ghost` is bare words or a bare
 icon inside something that has its own outline (a field, a calendar, a
 menu's row, a breadcrumb's picker, the more-actions dots in a card's corner) and shows `aria-pressed`. One height: a button is 36px
 wherever it sits (a page's head, a card, a row, a sheet, a dialog), as tabs,

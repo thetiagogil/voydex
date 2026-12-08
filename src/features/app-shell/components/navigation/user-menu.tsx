@@ -31,7 +31,7 @@ import {
  */
 export const UserMenu = () => {
   const account = useAppAccount();
-  const wayOut = useWayOut(Boolean(account.email));
+  const wayOut = useWayOut();
   const pathname = usePathname();
   const isSettingsCurrent = isCurrentLink(pathname, accountLink);
   const isLibraryCurrent = isCurrentLink(pathname, libraryLink);

@@ -12,7 +12,10 @@ import { useOnline } from "@/shared/hooks/use-online";
 import type { TrainerIcon } from "@/features/settings/types";
 import { PageBand } from "@/shared/components/page-band";
 import { appRoutes } from "@/config/routes";
-import { SettingsLogOutButton } from "@/features/settings/components/settings-log-out-button";
+import {
+  SettingsLogOutButton,
+  type WayOutTitle,
+} from "@/features/settings/components/settings-log-out-button";
 import { TrainerCard } from "@/features/settings/components/trainer-card";
 import {
   getStatisticsLine,
@@ -50,7 +53,7 @@ type YouPageProps = YouPageSummary & {
    * The one way out, at the foot: Log out once you're logged in, Leave the
    * app before that. Both end on Log in, so there is no Log in row.
    */
-  wayOut: { action: () => Promise<void>; title: "Leave the app" | "Log out" };
+  wayOut: { action: () => Promise<void>; title: WayOutTitle };
   trainerSince: string | null;
 };
 
