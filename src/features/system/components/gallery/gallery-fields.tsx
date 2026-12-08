@@ -208,7 +208,6 @@ export const GalleryFields = () => {
                 <>
                   <ToolbarGroup>
                     <ChoiceChip
-                      size="lg"
                       pressed={onlyShiny}
                       onClick={() => setOnlyShiny((value) => !value)}
                     >

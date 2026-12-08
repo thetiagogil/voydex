@@ -10,7 +10,7 @@ type ChoiceChipProps = Omit<
   children: ReactNode;
   /* Picked: the selected tint, with a check. */
   pressed?: boolean;
-  /* `lg` (48px) where it sits in a toolbar or a form row beside fields. */
+  /* `lg` (48px) beside a form's fields; a filter bar's chip stays 36px. */
   size?: "lg" | "md";
   /* `add` is the dashed chip that adds one more choice to the set. */
   variant?: "add" | "choice";
@@ -19,7 +19,7 @@ type ChoiceChipProps = Omit<
 /*
  * One choice in a set you can pick several of (expansions, challenge rules,
  * a Plan slot's role, a toolbar's one on/off filter): a 36px pill on its
- * own (its tap reaching 44px on phones), 48px (`lg`) beside fields, white with a thin outline. Picked, it
+ * own or in a filter bar (its tap reaching 44px on phones), 48px (`lg`) beside a form's fields, white with a thin outline. Picked, it
  * takes the selected tint and a check, so the state never rests on colour
  * alone; its weight never changes, so picking one doesn't shift the row.
  * `add` opens a way to add another.

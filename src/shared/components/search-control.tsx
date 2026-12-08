@@ -3,6 +3,7 @@
 import type { ComponentProps } from "react";
 
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { useInFilterBar } from "@/shared/components/filter-bar-controls";
 import {
   InputGroup,
   InputGroupAddon,
@@ -29,13 +30,17 @@ export const SearchControl = ({
   onValueChange,
   ...inputProps
 }: SearchControlProps) => {
+  const inFilterBar = useInFilterBar();
+
   return (
     /*
-     * A pill, like every field and every control on a toolbar. On phones it
-     * is drawn 36px tall like the tabs and buttons beside it, and its field
-     * still takes a 44px tap, reaching past the pill.
+     * A pill, like every field and every control on a toolbar. In a filter
+     * bar it is 36px tall like the selects, tabs and buttons beside it, and
+     * so is every search on a phone; elsewhere (a form's search, a sheet's)
+     * it is a 48px field from 768px. On phones its field still takes a 44px
+     * tap, reaching past the pill.
      */
-    <InputGroup className={cn("max-md:h-9", className)}>
+    <InputGroup className={cn(inFilterBar ? "h-9" : "max-md:h-9", className)}>
       <InputGroupAddon>
         <AppIcon icon={appIcons.actions.search} aria-hidden />
       </InputGroupAddon>

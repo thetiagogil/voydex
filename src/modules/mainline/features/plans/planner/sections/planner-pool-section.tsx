@@ -189,7 +189,6 @@ export const PlannerPoolSection = ({
             filters={(placement) => {
               const fullyEvolved = (
                 <ChoiceChip
-                  size="lg"
                   pressed={filters.fullyEvolved}
                   onClick={() =>
                     onFiltersChange({

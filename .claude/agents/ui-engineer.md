@@ -51,7 +51,8 @@ they win.
   (menus, sheets, dialogs, toasts, tips). Never draw an edge or a band by
   hand.
 - **Controls**: 36px, the same as tabs, pills and chips. 48px (`lg`) only
-  beside fields. The main action is solid red. Every other control is white
+  beside a form's fields; a filter bar's fields are 36px
+  (`FilterBarControls`). The main action is solid red. Every other control is white
   with a thin outline, the same on the wall and inside a card.
 - **Selection**: the one picked is filled and never changes weight. Rows,
   chips and filter pills take `bg-select-soft text-select-ink`. A mode
