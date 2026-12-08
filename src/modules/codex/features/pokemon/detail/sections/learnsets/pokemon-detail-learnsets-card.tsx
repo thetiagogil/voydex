@@ -21,6 +21,7 @@ import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/
 import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { PokemonLearnsetSummary } from "@/modules/reference/types";
+import { FilterBarControls } from "@/shared/components/filter-bar-controls";
 import { SearchControl } from "@/shared/components/search-control";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import { SelectControl } from "@/shared/components/select-control";
@@ -230,46 +231,49 @@ export const PokemonDetailLearnsetsCard = ({
     >
       {learnsets.length ? (
         <>
-          <div className="mb-2.5 flex flex-wrap items-center gap-3">
-            <SearchControl
-              value={query}
-              onValueChange={(nextQuery) => {
-                /*
-                 * On a phone a search starts on every move, not the open
-                 * tab's alone; a tab picked after it narrows the search.
-                 */
-                if (opensOnLevelUp && nextQuery.trim() && !query.trim()) {
-                  setPickedMethod(POKEMON_DETAIL_LEARNSET_ALL_METHODS);
-                }
+          {/* The list's filter bar: its search and switch are 36px. */}
+          <FilterBarControls>
+            <div className="mb-2.5 flex flex-wrap items-center gap-3">
+              <SearchControl
+                value={query}
+                onValueChange={(nextQuery) => {
+                  /*
+                   * On a phone a search starts on every move, not the open
+                   * tab's alone; a tab picked after it narrows the search.
+                   */
+                  if (opensOnLevelUp && nextQuery.trim() && !query.trim()) {
+                    setPickedMethod(POKEMON_DETAIL_LEARNSET_ALL_METHODS);
+                  }
 
-                setQuery(nextQuery);
-              }}
-              placeholder="Search moves"
-              ariaLabel="Search moves"
-              className="min-w-0 flex-[1_1_100%] sm:flex-[1_1_220px]"
-            />
-            {isRow ? (
-              /* Pills that wrap, with room between lines for a 44px tap. */
-              <SegmentedControl
-                size="sm"
-                ariaLabel="Filter moves by how they're learned"
-                value={method}
-                onValueChange={setPickedMethod}
-                options={methodOptions}
-                className="gap-y-2"
+                  setQuery(nextQuery);
+                }}
+                placeholder="Search moves"
+                ariaLabel="Search moves"
+                className="min-w-0 flex-[1_1_100%] sm:flex-[1_1_220px]"
               />
-            ) : (
-              <SegmentedControl
-                variant="segment"
-                selectedTone="soft"
-                ariaLabel="Filter moves by how they're learned"
-                value={method}
-                onValueChange={setPickedMethod}
-                options={methodOptions}
-                className="no-scrollbar max-w-full max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:*:shrink-0"
-              />
-            )}
-          </div>
+              {isRow ? (
+                /* Pills that wrap, with room between lines for a 44px tap. */
+                <SegmentedControl
+                  size="sm"
+                  ariaLabel="Filter moves by how they're learned"
+                  value={method}
+                  onValueChange={setPickedMethod}
+                  options={methodOptions}
+                  className="gap-y-2"
+                />
+              ) : (
+                <SegmentedControl
+                  variant="segment"
+                  selectedTone="soft"
+                  ariaLabel="Filter moves by how they're learned"
+                  value={method}
+                  onValueChange={setPickedMethod}
+                  options={methodOptions}
+                  className="no-scrollbar max-w-full max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:*:shrink-0"
+                />
+              )}
+            </div>
+          </FilterBarControls>
 
           {query ? (
             <p aria-live="polite" className="copy-meta text-ink-2 mb-2">

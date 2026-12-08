@@ -256,8 +256,6 @@ export const PokedexProgressBrowserSection = ({
           <SegmentedControl
             variant="segment"
             selectedTone="soft"
-            /* A phone's sheet fits all four with their counts on one line. */
-            size={phone ? "sm" : "md"}
             ariaLabel="Filter by progress"
             onValueChange={pickProgress}
             options={progressOptions}
