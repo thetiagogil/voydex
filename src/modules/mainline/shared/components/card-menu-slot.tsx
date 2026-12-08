@@ -6,9 +6,9 @@ const placements = {
   /* A row: halfway down the card's end. */
   middle: "top-1/2 -translate-y-1/2",
   /* A tall card: the top corner, its words making room. */
-  top: "top-2",
+  top: "top-3.5",
   /* One card that is tall on a phone and a row from 768px. */
-  "top-on-phones": "top-2 md:top-1/2 md:-translate-y-1/2",
+  "top-on-phones": "top-3.5 md:top-1/2 md:-translate-y-1/2",
 } as const;
 
 /*
@@ -21,4 +21,6 @@ export const CardMenuSlot = ({
 }: {
   at: keyof typeof placements;
   children: ReactNode;
-}) => <div className={cn("absolute right-2", placements[at])}>{children}</div>;
+}) => (
+  <div className={cn("absolute right-3.5", placements[at])}>{children}</div>
+);

@@ -141,7 +141,7 @@ const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
       </div>
       {/* A phone: the cover and the words, then the six across. */}
       <div className="flex flex-col gap-3 md:hidden">
-        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 pr-8">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 pr-10">
           <MyPlanCover plan={plan} size="row" />
           {heading}
         </div>

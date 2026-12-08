@@ -84,6 +84,8 @@ test.describe("Team Planner", () => {
     const plan = await measure("/app/plans", planName);
 
     expect(plan.fromRight).toBe(play.fromRight);
+    /* With room round it: 14px in from the card's edge. */
+    expect(play.fromRight).toBe(14);
     /* A phone's tall card keeps it in the top corner, a row halfway down. */
     if (isMobile) {
       expect(plan.middleFromTop).toBe(play.middleFromTop);

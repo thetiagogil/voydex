@@ -129,8 +129,8 @@ export const PlayCard = ({
             actionsAt === "top"
               ? undefined
               : cardSize === "row"
-                ? "pr-12"
-                : "pr-14",
+                ? "pr-14"
+                : "pr-16",
           )}
         >
           {children}
@@ -194,7 +194,7 @@ export const PlayCard = ({
             <div
               className={cn(
                 "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3",
-                withActions && "pr-8",
+                withActions && "pr-10",
               )}
             >
               <PlayToken
