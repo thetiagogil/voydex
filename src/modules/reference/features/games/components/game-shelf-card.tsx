@@ -3,34 +3,50 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
-import type { GameShelfCardGame } from "@/modules/reference/types";
+import type {
+  GameShelfCardGame,
+  GameShelfGame,
+} from "@/modules/reference/types";
 import { getGameCardColour } from "@/modules/reference/features/games/utils/game-color-styles";
 import {
+  CollectorCardFace,
   CollectorCardGlint,
+  collectorCardClassName,
+} from "@/modules/reference/features/pokemon/components/collector-card-face";
+import {
   collectorCardGridClassName,
   collectorCardSizeClassNames,
 } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { cardTiltClassName, cardTiltHandlers } from "@/shared/utils/card-tilt";
 import { cn } from "@/shared/utils/cn";
 
+/* A game you've played also says its generation, as a Pokémon its number. */
+type GameShelfPlayedGame = GameShelfCardGame &
+  Pick<GameShelfGame, "generation">;
+
 type GameShelfCardProps = {
   eager?: boolean;
-  game: GameShelfCardGame;
-  /*
-   * A game you've played (Collection): its count in words, such as "2
-   * Plays". The card is then a collector card, framed in the game's own
-   * colour as the Collection's Pokémon are in their type's. Without one the
-   * card is a reference card.
-   */
-  count?: string;
 } & (
-  | { href: string; onClick?: never }
+  | { count?: never; game: GameShelfCardGame }
   | {
-      href?: never;
-      /* Opens the game in place (its Collection sheet) instead of a page. */
-      onClick: () => void;
+      /*
+       * A game you've played (Collection): its count in words, such as "2
+       * Plays". The card is then a collector card, framed in the game's own
+       * colour as the Collection's Pokémon are in their type's. Without one
+       * the card is a reference card.
+       */
+      count: string;
+      game: GameShelfPlayedGame;
     }
-);
+) &
+  (
+    | { href: string; onClick?: never }
+    | {
+        href?: never;
+        /* Opens the game in place (its Collection sheet) instead of a page. */
+        onClick: () => void;
+      }
+  );
 
 const stageClassName =
   "grid h-30 place-items-center overflow-hidden rounded-sm sm:h-37";
@@ -74,66 +90,107 @@ const GameShelfName = ({
   </b>
 );
 
-/*
- * v3's game card, the one card for a game (the Codex's Games list and Related
- * games, Collection's Games): the framed cover in a fixed-height stage (so a
- * tall Game Boy box and a square DS box keep the cards level), the short
- * name, and when and where it is set. In the Codex it is a reference card
- * (`plain-card`, as a Codex Pokémon card) and never marks the games you have
- * Plays of (a game's page has "Your Plays (N)"). Collection shows a played
- * game as a collector card laid out as a Pokémon one: a frame in the game's
- * card colour, its year and count on the top line, the cover standing on
- * the card's face with no window behind it, the name centred under it, and
- * the Pokémon card's glint. In the Codex the name and the year and region
- * are centred, as a Codex Pokémon card's name is. In the Codex hover lifts
- * the card as one, the cover still in it; a played game's card turns toward
- * the pointer as a Pokémon one does. A link opens a page; with
- * `onClick` it is a button.
- */
-export const GameShelfCard = ({
-  count,
-  eager = false,
+/* When and where it is set: "2019 · Galar". */
+const GameShelfFacts = ({
+  className,
   game,
-  href,
-  onClick,
-}: GameShelfCardProps) => {
-  const facts = (
-    <span className="copy-meta text-ink-2 max-w-full truncate">
-      <span className="tabular-nums">{game.releaseYear}</span>
-      {game.regionName ? ` · ${game.regionName}` : null}
-    </span>
-  );
-  const className = cn(
-    "relative flex min-w-0 flex-col rounded-lg text-left",
-    count
-      ? cn(
-          "group/collector @container/collector card-frame overflow-hidden p-1.5",
-          cardTiltClassName,
-        )
-      : "plain-card gap-3 p-2 pb-3.5 transition-transform duration-150 motion-safe:hover:-translate-y-0.75",
-  );
-  /*
-   * A played game reads as the Collection's Pokémon card does: the top line
-   * (its year, its count), the cover, then the name centred, and the same
-   * glint under the pointer. Read name first, as that card is.
-   */
-  const content = count ? (
-    <>
-      <span className="card-face flex min-w-0 flex-1 flex-col rounded-[1.125rem] p-2 pb-3">
-        <span className="order-3 mt-2 flex min-w-0 justify-center">
-          <GameShelfName
-            className={collectorCardSizeClassNames.md.name}
-            game={game}
+}: {
+  className: string;
+  game: GameShelfCardGame;
+}) => (
+  <span className={cn("max-w-full truncate", className)}>
+    <span className="tabular-nums">{game.releaseYear}</span>
+    {game.regionName ? ` · ${game.regionName}` : null}
+  </span>
+);
+
+/*
+ * A game you've played, as the Collection's Pokémon are: the collector
+ * card's face (`CollectorCardFace`) in the game's card colour, its
+ * generation where a Pokémon has its number and its Plays where a Pokémon
+ * has its own, the cover where a Pokémon's art stands, the name centred
+ * under it and when and where it is set where a Pokémon's types are. The
+ * generation reads in full ("Generation VIII"); a card three across on a
+ * phone shows its numeral alone, so the count beside it stays whole.
+ */
+const PlayedGameFace = ({
+  count,
+  eager,
+  game,
+}: {
+  count: string;
+  eager: boolean;
+  game: GameShelfPlayedGame;
+}) => {
+  const sizeClassName = collectorCardSizeClassNames.md;
+
+  return (
+    <CollectorCardFace
+      name={
+        /* Room for the display face's descenders, as a Pokémon's name has. */
+        <GameShelfName
+          className={cn("descender-room", sizeClassName.name)}
+          game={game}
+        />
+      }
+      topLine={
+        <>
+          <span className="shrink-0">
+            <span aria-hidden>
+              <span className="@max-[7.5rem]/collector:hidden">Gen </span>
+              {game.generation.numeral}
+            </span>
+            <span className="sr-only">{game.generation.name}</span>
+          </span>
+          <span className="ml-auto truncate">{count}</span>
+        </>
+      }
+      foot={<GameShelfFacts className="copy-meta text-ink-tint" game={game} />}
+      footClassName={sizeClassName.typesLine}
+      artClassName={sizeClassName.art}
+      art={
+        /*
+         * The cover stands below the top line and fits what the box
+         * leaves, its own shape kept (a tall Switch box, a square Game Boy
+         * one), as a Pokémon's art does.
+         */
+        <span className="absolute inset-x-0 top-6 bottom-0 flex items-center justify-center">
+          <GameCover
+            alt=""
+            coverImageUrl={game.coverImageUrl}
+            eager={eager}
+            gameName={game.name}
+            gameSlug={game.slug}
+            size="card"
           />
         </span>
-        <span className="text-ink-tint copy-mark order-1 mb-1.5 flex min-w-0 items-baseline justify-between gap-2 tabular-nums">
-          <span className="shrink-0">{game.releaseYear}</span>
-          <span className="truncate">{count}</span>
-        </span>
-        <span className="order-2">
-          <GameShelfCover eager={eager} game={game} />
-        </span>
-      </span>
+      }
+    />
+  );
+};
+
+/*
+ * v3's game card, the one card for a game (the Codex's Games list and Related
+ * games, Collection's Games). In the Codex it is a reference card
+ * (`plain-card`, as a Codex Pokémon card): the framed cover in a
+ * fixed-height stage (so a tall Game Boy box and a square DS box keep the
+ * cards level), the short name and when and where it is set, centred as a
+ * Codex Pokémon card's name is, and it never marks the games you have Plays
+ * of (a game's page has "Your Plays (N)"); hover lifts it as one, the cover
+ * still in it. With `count`, a game you've played, it is the Collection's
+ * collector card (`PlayedGameFace`), turning toward the pointer under the
+ * same glint as a Pokémon one. A link opens a page; with `onClick` it is a
+ * button.
+ */
+export const GameShelfCard = (props: GameShelfCardProps) => {
+  const { eager = false, game, href, onClick } = props;
+  const played = props.count === undefined ? null : props;
+  const className = played
+    ? cn(collectorCardClassName, "card-frame", cardTiltClassName)
+    : "plain-card relative flex min-w-0 flex-col gap-3 rounded-lg p-2 pb-3.5 text-left transition-transform duration-150 motion-safe:hover:-translate-y-0.75";
+  const content = played ? (
+    <>
+      <PlayedGameFace count={played.count} eager={eager} game={played.game} />
       <CollectorCardGlint />
     </>
   ) : (
@@ -141,7 +198,7 @@ export const GameShelfCard = ({
       <GameShelfCover eager={eager} game={game} />
       <span className="flex min-w-0 flex-col items-center gap-0.5 px-2 text-center">
         <GameShelfName className="copy-strong max-w-full" game={game} />
-        {facts}
+        <GameShelfFacts className="copy-meta text-ink-2" game={game} />
       </span>
     </>
   );
@@ -149,10 +206,10 @@ export const GameShelfCard = ({
    * The frame takes the game's card colour through `--t`, as a type does:
    * as lively as a type's, so a game card sits beside a Pokémon one.
    */
-  const style = count
+  const style = played
     ? ({ "--t": getGameCardColour(game.slug) } as CSSProperties)
     : undefined;
-  const tiltHandlers = count ? cardTiltHandlers : undefined;
+  const tiltHandlers = played ? cardTiltHandlers : undefined;
 
   return onClick ? (
     <button

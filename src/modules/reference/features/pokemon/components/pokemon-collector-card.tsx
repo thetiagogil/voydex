@@ -1,5 +1,10 @@
 import type { ReactElement } from "react";
 
+import {
+  CollectorCardFace,
+  CollectorCardGlint,
+  collectorCardClassName,
+} from "@/modules/reference/features/pokemon/components/collector-card-face";
 import { PokemonShownName } from "@/modules/reference/features/pokemon/components/pokemon-shown-name";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import type { PokemonCardTip } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
@@ -164,19 +169,6 @@ export const collectorCardPhoneGridClassName =
 export const collectorCardGridClassName = `${collectorCardPhoneGridClassName} md:grid-cols-[repeat(auto-fill,minmax(172px,1fr))] md:gap-x-4 md:gap-y-4`;
 
 /*
- * A glint that crosses a collector card under the pointer, as light across
- * a real one, while the card turns toward the pointer: the Pokémon card and
- * the played game card share it. The card is `group/collector`, `relative`
- * and clips its overflow.
- */
-export const CollectorCardGlint = () => (
-  <span
-    aria-hidden
-    className="pointer-events-none absolute inset-y-0 w-1/4 translate-x-[-150%] -skew-x-12 bg-white/50 blur-md transition-transform duration-500 group-hover/collector:translate-x-[500%] motion-reduce:hidden"
-  />
-);
-
-/*
  * The card of a Pokémon that is yours, everywhere it is one: in the
  * Collection, on a team, in a Plan, as your partner. It reads as a real
  * card, all in its type's colour: a frame, then the paler face as a band
@@ -250,7 +242,7 @@ export const PokemonCollectorCard = ({
   const plain = missing || white;
 
   const cardClassName = cn(
-    "group/collector focus-ring @container/collector relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-lg p-1.5 text-left transition-colors duration-150",
+    collectorCardClassName,
     tilt && cardTiltClassName,
     white
       ? "plain-card p-1.25"
@@ -271,83 +263,40 @@ export const PokemonCollectorCard = ({
   const tiltHandlers = tilt ? cardTiltHandlers : undefined;
   const content = (
     <>
-      {/*
-       * The face is a band in the type's colour round one light panel that
-       * holds the art, the name and the types. The band and the panel's
-       * own edge add up to the face's old padding, so the card keeps its
-       * height and the open slot still matches it.
-       */}
-      <span
-        className={cn(
-          "flex min-w-0 flex-1 flex-col rounded-[1.125rem] p-1.5",
-          !plain && "card-face",
-          /*
-           * A Pokédex card three across on a phone gives its name the
-           * band's room, so the longest name stays whole on one line.
-           */
-          dexState && "@max-[7.5rem]/collector:p-0.5",
-        )}
-      >
-        <span
-          className={cn(
-            "relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-sm p-0.5",
-            !plain && "card-panel",
-            dexState && "@max-[7.5rem]/collector:px-0",
-          )}
-        >
-          {/* The panel's one flourish: a pale arc behind the art, from its top corner. */}
-          {plain ? null : (
-            <span
-              aria-hidden
-              className="absolute inset-0 mx-auto mb-auto aspect-square w-[112%] translate-x-2/5 -translate-y-2/5 rounded-full border-[10cqw] border-(--t)/10"
-            />
-          )}
-          <span className="relative order-3 mt-2 flex min-w-0 items-baseline justify-center gap-2">
-            <span
-              data-slot="collector-name"
-              className={cn(
-                "descender-room leading-tight",
-                /*
-                 * A Pokédex entry's name wraps to a second line rather than
-                 * cut, as a missing one is only a silhouette; the grid's
-                 * row keeps the cards beside it level. A one-word name fits
-                 * one line on every card the grid draws.
-                 */
-                dexState
-                  ? "line-clamp-2 text-center text-balance wrap-break-word"
-                  : "truncate",
-                sizeClassName.name,
-                missing && "text-ink-3",
-              )}
-            >
-              <PokemonShownName name={name} readAs={nameReadAs} />
-            </span>
+      <CollectorCardFace
+        plain={plain}
+        tight={Boolean(dexState)}
+        name={
+          <span
+            data-slot="collector-name"
+            className={cn(
+              "descender-room leading-tight",
+              /*
+               * A Pokédex entry's name wraps to a second line rather than
+               * cut, as a missing one is only a silhouette; the grid's
+               * row keeps the cards beside it level. A one-word name fits
+               * one line on every card the grid draws.
+               */
+              dexState
+                ? "line-clamp-2 text-center text-balance wrap-break-word"
+                : "truncate",
+              sizeClassName.name,
+              missing && "text-ink-3",
+            )}
+          >
+            <PokemonShownName name={name} readAs={nameReadAs} />
           </span>
-          {hasTopLine ? (
+        }
+        topLine={
+          hasTopLine ? (
             /*
-             * Drawn over the top of the art's box (it takes back its own
-             * height), so a card with a top line and one without keep one
-             * art box and one height: the art stands below it.
+             * Its left end: the number where the card has one, then its
+             * marks (a warning, then the shiny mark), bare 14px icons, so a
+             * card without a number has its first mark on the corner's
+             * centre. Its right end is the level or the count, and nothing
+             * ever moves it: a mark never stands on that side.
              */
-            <span
-              data-slot="collector-top-line"
-              className={cn(
-                /*
-                 * One line on every card, at every size, centred on the
-                 * centre of the panel's round corners (14px down). Its left
-                 * end starts 7px in: the number where the card has one, then
-                 * its marks (a warning, then the shiny mark), bare 14px
-                 * icons, so a card without a number has its first mark on
-                 * the corner's centre. Its right end is the level or the
-                 * count, 7px in, and nothing ever moves it: a mark never
-                 * stands on that side. (A Pokédex card three across on a
-                 * phone has no side padding on its panel, so its line
-                 * brings all 7px.)
-                 */
-                "text-ink-tint copy-mark relative z-10 order-1 -mb-6 flex h-6 min-w-0 items-center gap-1.5 px-1.25 pt-0.5 tabular-nums",
-                dexState && "@max-[7.5rem]/collector:px-1.75",
-              )}
-            >
+            <>
               {number ? <span className="shrink-0">{number}</span> : null}
               {hasMarks ? (
                 /*
@@ -386,15 +335,12 @@ export const PokemonCollectorCard = ({
                   )}
                 </span>
               ) : null}
-            </span>
-          ) : null}
-          {showTypes ? (
-            <span
-              className={cn(
-                "relative order-4 mt-auto box-content flex items-end justify-center pt-1.5",
-                sizeClassName.typesLine,
-              )}
-            >
+            </>
+          ) : null
+        }
+        foot={
+          showTypes ? (
+            <>
               <PokemonTypeList
                 types={types}
                 badgeDisplay="icon"
@@ -412,62 +358,62 @@ export const PokemonCollectorCard = ({
                   className="hidden gap-1 @min-[9.5rem]/collector:flex"
                 />
               )}
-            </span>
-          ) : null}
-          <span
-            data-slot="collector-art"
-            /* The card says its name, number and types: its tip is `tip`. */
-            data-no-pokemon-tip="shown"
-            className={cn("relative order-2", sizeClassName.art)}
+            </>
+          ) : null
+        }
+        footClassName={sizeClassName.typesLine}
+        artClassName={sizeClassName.art}
+        /* The card says its name, number and types: its tip is `tip`. */
+        artTip="shown"
+        art={
+          <FallbackImage
+            src={imageUrl}
+            name={name}
+            /* A Pokédex draws its entries in long batches: load as they come near. */
+            loading={dexState ? "lazy" : undefined}
+            /*
+             * Placed by its box, so a capped box still holds it; under a
+             * top line it stands below the line's words.
+             */
+            className={cn(
+              "absolute inset-0 mx-auto aspect-square",
+              missing && "opacity-10 brightness-0",
+              artFillsBelowLine
+                ? "mt-6 h-[calc(100%-1.5rem)]"
+                : artBelowLine
+                  ? "mt-6 mb-auto h-[calc(90%-1.5rem)]"
+                  : dexState
+                    ? /*
+                       * A Pokédex entry: the whole box, a little room
+                       * under its number.
+                       */
+                      "mt-4 mb-auto h-[calc(100%-1rem)]"
+                    : "my-auto h-[90%]",
+            )}
+            /* A missing Pokémon's art is a silhouette; its stand-in letter stays readable. */
+            fallbackClassName={
+              missing ? "opacity-100 brightness-100" : undefined
+            }
+          />
+        }
+      >
+        {/*
+         * What the top line's marks say, read last, after the types. A
+         * Pokédex entry's Play state takes the panel's top-right corner,
+         * where that card has no words, level with its number.
+         */}
+        {warning ? <span className="sr-only">, {warning}</span> : null}
+        {dexState === "caught" || dexState === "seen" ? (
+          <CornerBubble
+            border="sticker"
+            corner="inside-top-right"
+            className="pointer-events-none"
           >
-            <FallbackImage
-              src={imageUrl}
-              name={name}
-              /* A Pokédex draws its entries in long batches: load as they come near. */
-              loading={dexState ? "lazy" : undefined}
-              /*
-               * Placed by its box, so a capped box still holds it; under a
-               * top line it stands below the line's words.
-               */
-              className={cn(
-                "absolute inset-0 mx-auto aspect-square",
-                missing && "opacity-10 brightness-0",
-                artFillsBelowLine
-                  ? "mt-6 h-[calc(100%-1.5rem)]"
-                  : artBelowLine
-                    ? "mt-6 mb-auto h-[calc(90%-1.5rem)]"
-                    : dexState
-                      ? /*
-                         * A Pokédex entry: the whole box, a little room
-                         * under its number.
-                         */
-                        "mt-4 mb-auto h-[calc(100%-1rem)]"
-                      : "my-auto h-[90%]",
-              )}
-              /* A missing Pokémon's art is a silhouette; its stand-in letter stays readable. */
-              fallbackClassName={
-                missing ? "opacity-100 brightness-100" : undefined
-              }
-            />
-          </span>
-          {/*
-           * What the top line's marks say, read last, after the types. A
-           * Pokédex entry's Play state takes the panel's top-right corner,
-           * where that card has no words, level with its number.
-           */}
-          {warning ? <span className="sr-only">, {warning}</span> : null}
-          {dexState === "caught" || dexState === "seen" ? (
-            <CornerBubble
-              border="sticker"
-              corner="inside-top-right"
-              className="pointer-events-none"
-            >
-              <PlayStateMark state={dexState} />
-            </CornerBubble>
-          ) : null}
-          {shiny ? <span className="sr-only">, Shiny</span> : null}
-        </span>
-      </span>
+            <PlayStateMark state={dexState} />
+          </CornerBubble>
+        ) : null}
+        {shiny ? <span className="sr-only">, Shiny</span> : null}
+      </CollectorCardFace>
       {/* A Pokédex card's button covers it, so its glint could never play. */}
       {dexState ? null : <CollectorCardGlint />}
       {detail && (href || onClick) ? (
