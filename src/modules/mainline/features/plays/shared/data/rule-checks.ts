@@ -9,6 +9,7 @@ import {
   type ReuseScope,
 } from "@/modules/mainline/shared/data/challenge-rule-options";
 import type { LegendaryRarity } from "@/modules/reference/features/pokemon/types";
+import type { PokemonTipFacts } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
 
 /*
  * Soft rule checks: what a Play's own rules say about a Pokémon on its team.
@@ -284,11 +285,11 @@ export const checkPokemonRules = (
 
 /* A Pokémon you have now that breaks the Play's rules, and how. */
 export type RuleBreaker = {
-  imageUrl: string | null;
+  /* What the row calls it: its nickname, else its species. */
   name: string;
   playPokemonId: string;
-  /* Its first type, for its art's tint. */
-  typeSlug: string | null;
+  /* Its picture, and what its tip says. */
+  pokemon: PokemonTipFacts;
   warnings: (RuleWarning & { key: string })[];
 };
 

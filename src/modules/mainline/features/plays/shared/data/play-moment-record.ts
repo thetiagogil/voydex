@@ -202,6 +202,8 @@ export const getPlayMomentRecord = (
   if (teamEventTypeSlugs.has(eventTypeSlug)) {
     const line = getPlayMomentTeamLine(event);
     const { formId, imageUrl, name } = line.outcome;
+    const type =
+      formId === null ? null : (context.typeByFormId?.get(formId) ?? null);
 
     return {
       description: getDescription(event),
@@ -214,10 +216,7 @@ export const getPlayMomentRecord = (
             imageUrl,
             kind: "pokemon",
             name,
-            type:
-              formId === null
-                ? null
-                : (context.typeByFormId?.get(formId) ?? null),
+            typeSlugs: type ? [type] : [],
           }
         : { icon: line.icon, kind: "status" },
     };

@@ -30,7 +30,7 @@ import {
   type StatusBadgeTone,
 } from "@/shared/components/status-badge";
 import { Button } from "@/shared/components/ui/button";
-import { IconTip } from "@/shared/components/icon-tip";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 
 type PlannerTeamCheckProps = {
   coverage: PlanCoverage[];
@@ -84,8 +84,12 @@ export const PlannerTeamCheck = ({
   const covered = coverage.filter((entry) => entry.coveredByFormIds.length);
   const matchupMembers = team.map((pokemon, index) => ({
     id: getPlanMatchupMemberId(pokemon, index),
-    imageUrl: pokemon.imageUrl,
     name: pokemon.name,
+    pokemon: {
+      imageUrl: pokemon.imageUrl,
+      name: pokemon.name,
+      typeSlugs: pokemon.types.map((type) => type.slug),
+    },
   }));
 
   return (
@@ -148,10 +152,16 @@ export const PlannerTeamCheck = ({
                           const pokemon = byId.get(formId);
 
                           return pokemon ? (
-                            <IconTip
+                            <PokemonTip
                               /* A pair of one Pokémon shows it twice. */
                               key={`${formId}-${index}`}
-                              label={pokemon.name}
+                              pokemon={{
+                                imageUrl: pokemon.imageUrl,
+                                name: pokemon.name,
+                                typeSlugs: pokemon.types.map(
+                                  (type) => type.slug,
+                                ),
+                              }}
                               trigger={
                                 <span className="inline-flex">
                                   <FallbackImage

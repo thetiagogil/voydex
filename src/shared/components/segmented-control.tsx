@@ -3,11 +3,7 @@
 import { Link } from "@/shared/components/link";
 import type { CSSProperties, ReactNode } from "react";
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
+import { IconTip } from "@/shared/components/icon-tip";
 import { getTabPillClassName } from "@/shared/components/tab-pill";
 import { cn } from "@/shared/utils/cn";
 
@@ -283,45 +279,43 @@ export const SegmentedControl = <TValue extends string>({
 
         if (isDisabled && option.disabledReason) {
           return (
-            <Tooltip key={option.value}>
-              <TooltipTrigger
-                render={
-                  <button
-                    type="button"
-                    aria-disabled="true"
-                    aria-pressed={false}
-                    aria-label={`${option.label}, ${option.disabledReason}`}
-                    className={optionClassName}
-                  />
-                }
-              >
-                {content}
-              </TooltipTrigger>
-              <TooltipContent side="bottom">
-                {option.disabledReason}
-              </TooltipContent>
-            </Tooltip>
+            <IconTip
+              key={option.value}
+              label={option.disabledReason}
+              side="bottom"
+              trigger={
+                <button
+                  type="button"
+                  aria-disabled="true"
+                  aria-pressed={false}
+                  aria-label={`${option.label}, ${option.disabledReason}`}
+                  className={optionClassName}
+                >
+                  {content}
+                </button>
+              }
+            />
           );
         }
 
         if (iconOnly && option.href === undefined) {
           return (
-            <Tooltip key={option.value}>
-              <TooltipTrigger
-                render={
-                  <button
-                    type="button"
-                    aria-pressed={isSelected}
-                    disabled={isDisabled}
-                    onClick={() => onValueChange?.(option.value)}
-                    className={optionClassName}
-                  />
-                }
-              >
-                {content}
-              </TooltipTrigger>
-              <TooltipContent side="bottom">{option.label}</TooltipContent>
-            </Tooltip>
+            <IconTip
+              key={option.value}
+              label={option.label}
+              side="bottom"
+              trigger={
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
+                  disabled={isDisabled}
+                  onClick={() => onValueChange?.(option.value)}
+                  className={optionClassName}
+                >
+                  {content}
+                </button>
+              }
+            />
           );
         }
 

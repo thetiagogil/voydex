@@ -24,6 +24,8 @@ export const PokemonRender = ({
 }: PokemonRenderProps) => (
   // Renders are square but sit differently in their squares, so they keep their own size.
   <FallbackImage
+    /* The front page's pictures: art, not Pokémon to look over. */
+    data-no-pokemon-tip="art"
     src={art.pokemon(pokemon)}
     name={pokemon.name}
     fallback={fallback}

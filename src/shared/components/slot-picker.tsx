@@ -1,11 +1,7 @@
 import { Fragment } from "react";
 
 import { FallbackImage } from "@/shared/components/fallback-image";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
+import { IconTip } from "@/shared/components/icon-tip";
 import { cn } from "@/shared/utils/cn";
 
 export type SlotPickerSlot = {
@@ -79,6 +75,11 @@ export const SlotPicker = ({
               >
                 {slot.image ? (
                   <FallbackImage
+                    /*
+                     * Who sits in the slot, named by the slot's label: the
+                     * slot's own tip says why it can't be picked.
+                     */
+                    data-no-pokemon-tip="slot"
                     src={slot.image.url}
                     name={slot.image.name}
                     className="size-8"
@@ -98,12 +99,11 @@ export const SlotPicker = ({
              * a wrapper, since a disabled button hears no pointer.
              */
             return slot.disabledReason ? (
-              <Tooltip key={slot.value}>
-                <TooltipTrigger render={<span className="grid min-w-0" />}>
-                  {button}
-                </TooltipTrigger>
-                <TooltipContent>{slot.disabledReason}</TooltipContent>
-              </Tooltip>
+              <IconTip
+                key={slot.value}
+                label={slot.disabledReason}
+                trigger={<span className="grid min-w-0">{button}</span>}
+              />
             ) : (
               <Fragment key={slot.value}>{button}</Fragment>
             );

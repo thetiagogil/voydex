@@ -17,6 +17,7 @@ import {
   getTeamPlanTradeNote,
   isTeamPlanTargetOwned,
 } from "../../team-plan-model";
+import { toFormNameTip } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
 
 type TeamPlanTargetCardProps = {
   /*
@@ -65,7 +66,7 @@ export const TeamPlanTargetCard = ({
       imageUrl={getTeamPlanPlannedImageUrl(comparison)}
       /* The species' name; a form's own shows on hover, as in the Planner. */
       name={comparison.plannedName}
-      tip={formLabel}
+      tip={toFormNameTip(formLabel)}
       types={[
         comparison.plannedPrimaryType,
         comparison.plannedSecondaryType,

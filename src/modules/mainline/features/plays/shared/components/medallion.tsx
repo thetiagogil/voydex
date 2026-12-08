@@ -2,7 +2,11 @@ import type { CSSProperties } from "react";
 
 import type { MilestoneBadge } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
-import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
+import {
+  isPokemonTypeSlug,
+  type PokemonTypeSlug,
+} from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, type AppIconComponent } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { cn } from "@/shared/utils/cn";
@@ -14,7 +18,8 @@ import { BadgeArt } from "./badge-art";
  * soft drop (`--moment-drop`). Only what's inside changes: a gym badge in its
  * type (its picture, or its type's icon), a League or trial trophy in gold,
  * any other milestone in the calm blue, a Pokémon on its type tint, a note
- * warm, a status neutral, and where the Play began in the accent.
+ * warm, a status neutral, and where the Play began in the accent. A
+ * Pokémon's opens its tip under the pointer.
  */
 export type MedallionContent =
   | (MilestoneBadge & { kind: "badge" })
@@ -24,7 +29,8 @@ export type MedallionContent =
       kind: "pokemon";
       /* The Pokémon pictured: its first letter stands in if the art fails. */
       name: string;
-      type: PokemonTypeSlug | null;
+      /* Every type it has, in order: the first tints the medallion. */
+      typeSlugs: readonly (string | null | undefined)[];
     }
   | { icon: AppIconComponent; kind: "note" | "start" | "status" };
 
@@ -40,6 +46,14 @@ const imageSizeClassNames: Record<MedallionSize, string> = {
   md: "size-14.5",
   sm: "size-10.5",
   xs: "size-8",
+};
+
+const getFirstType = (
+  typeSlugs: readonly (string | null | undefined)[],
+): PokemonTypeSlug | null => {
+  const first = typeSlugs[0];
+
+  return first && isPokemonTypeSlug(first) ? first : null;
 };
 
 const getMedallionStyle = (content: MedallionContent): CSSProperties => {
@@ -64,7 +78,7 @@ const getMedallionStyle = (content: MedallionContent): CSSProperties => {
       } as CSSProperties;
     case "pokemon":
       return {
-        ...getPokemonTypeCssVariables(content.type),
+        ...getPokemonTypeCssVariables(getFirstType(content.typeSlugs)),
         "--mf": "color-mix(in oklab, var(--t) 16%, var(--surface))",
       } as CSSProperties;
     case "note":
@@ -111,7 +125,7 @@ export const Medallion = ({
   label,
   size = "md",
 }: MedallionProps) => {
-  return (
+  const medallion = (
     <span
       role={label ? "img" : undefined}
       aria-label={label}
@@ -148,5 +162,18 @@ export const Medallion = ({
         <AppIcon icon={content.icon} aria-hidden />
       )}
     </span>
+  );
+
+  return content.kind === "pokemon" ? (
+    <PokemonTip
+      pokemon={{
+        imageUrl: content.imageUrl,
+        name: content.name,
+        typeSlugs: content.typeSlugs,
+      }}
+      trigger={medallion}
+    />
+  ) : (
+    medallion
   );
 };

@@ -5,8 +5,8 @@ import { useState } from "react";
 import { DetailSectionCard } from "@/shared/components/detail-section-card";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import {
-  getPlayTeamMemberImageUrl,
   getPlayTeamMemberName,
+  getPlayTeamMemberTip,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { DefensiveMatchupsList } from "@/modules/mainline/shared/components/defensive-matchups-list";
 import { DefensiveMatchupsTable } from "@/modules/mainline/shared/components/defensive-matchups-table";
@@ -38,8 +38,8 @@ export const TeamAnalysisDefensiveSection = ({
   const visibleRows = sortDefensiveMatchupRows(rows, sort);
   const matchupMembers = members.map((member) => ({
     id: getTeamAnalysisMemberId(member),
-    imageUrl: getPlayTeamMemberImageUrl(member),
     name: getPlayTeamMemberName(member),
+    pokemon: getPlayTeamMemberTip(member),
   }));
 
   return (

@@ -250,7 +250,10 @@ export const GamePokedexBrowser = ({ data, head }: GamePokedexBrowserProps) => {
                     imageUrl={entry.imageUrl}
                     name={entry.species.name}
                     number={formatPokedexNumber(entry.entry.pokedex_number)}
-                    tip={`National ${formatPokedexNumber(entry.species.national_number)}`}
+                    tip={{
+                      detail: `National ${formatPokedexNumber(entry.species.national_number)}`,
+                      name: entry.species.name,
+                    }}
                     types={[
                       entry.typePair.primaryType,
                       entry.typePair.secondaryType,

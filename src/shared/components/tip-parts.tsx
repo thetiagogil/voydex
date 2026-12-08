@@ -1,6 +1,7 @@
 import { Children, type CSSProperties, type ReactNode } from "react";
 
 import { getLitGradeCount, GradePart } from "@/shared/components/grade-scale";
+import { TipScope } from "@/shared/components/tip-scope";
 import { cn } from "@/shared/utils/cn";
 
 export type TipTone = "danger" | "ok" | "warn";
@@ -40,7 +41,8 @@ export type TipWidth = keyof typeof widthClassNames;
 /*
  * The card's frame, in the colour of what the tip is about: `tint` is a CSS
  * colour for a thing that has one (a type: `var(--type-fire)`), `tone` a
- * verdict. Without either it is the app's pale blue.
+ * verdict. Without either it is the app's pale blue. A Pokémon inside it
+ * opens no tip of its own (`TipScope`).
  */
 export const TipCard = ({
   children,
@@ -66,7 +68,7 @@ export const TipCard = ({
       className,
     )}
   >
-    {children}
+    <TipScope>{children}</TipScope>
   </div>
 );
 

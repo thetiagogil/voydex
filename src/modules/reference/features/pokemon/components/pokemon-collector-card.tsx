@@ -1,7 +1,8 @@
 import type { ReactElement } from "react";
 
 import { PokemonShownName } from "@/modules/reference/features/pokemon/components/pokemon-shown-name";
-import { IconTip } from "@/shared/components/icon-tip";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
+import type { PokemonCardTip } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
 import { dropTargetRingClassName } from "@/modules/reference/features/pokemon/components/drop-target-ring";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
@@ -94,8 +95,11 @@ type PokemonCollectorCardProps = {
   size?: PokemonCollectorCardSize;
   /* Where a dragged Pokémon would land: the accent ring round its frame. */
   target?: boolean;
-  /* A hover and focus note on the card, such as a form's full name. */
-  tip?: string | null;
+  /*
+   * Its Pokémon tip, where the card's words leave something out (a form's
+   * full name): the card's picture and types fill in the rest.
+   */
+  tip?: PokemonCardTip | null;
   /*
    * Off where the card's place turns instead, carrying what sits on its
    * corners (a team slot's ×, Old friends' family tip).
@@ -412,6 +416,8 @@ export const PokemonCollectorCard = ({
           ) : null}
           <span
             data-slot="collector-art"
+            /* The card says its name, number and types: its tip is `tip`. */
+            data-no-pokemon-tip="shown"
             className={cn("relative order-2", sizeClassName.art)}
           >
             <FallbackImage
@@ -504,5 +510,14 @@ export const PokemonCollectorCard = ({
     );
   }
 
-  return <IconTip label={tip} trigger={card} />;
+  return (
+    <PokemonTip
+      pokemon={
+        tip
+          ? { ...tip, imageUrl, typeSlugs: types.map((type) => type.slug) }
+          : null
+      }
+      trigger={card}
+    />
+  );
 };

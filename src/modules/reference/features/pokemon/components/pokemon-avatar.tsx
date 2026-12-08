@@ -1,172 +1,87 @@
-import type { ReactNode } from "react";
-
-import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
-import {
-  getPokemonTypeColour,
-  getPokemonTypeCssVariables,
-} from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
-import {
-  isPokemonTypeSlug,
-  type PokemonTypeSlug,
-} from "@/modules/reference/features/pokemon/domain/type-slugs";
+import { PokemonPicture } from "@/modules/reference/features/pokemon/components/pokemon-picture";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { FallbackImage } from "@/shared/components/fallback-image";
 import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
-import { TipCard, TipHead, TipMarks } from "@/shared/components/tip-parts";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
 
 /*
- * The one small Pokémon: its art on a round pale tint of its type (neutral
- * when the type isn't known), sized by the caller. A team at a glance (a
- * Plan's strip, a Play card) is a row of these; an open slot beside them is
- * a dashed ring of the same size (`PokemonAvatarSlot`). Without art it shows
- * the name's first letter. `decorative` where the words beside it name it.
- * `art="portrait"` holds a trainer's head-and-shoulders portrait instead: it
- * fills the disc, cut at the bottom, where a Pokémon floats inside it.
- * Under the pointer it says who it is on a small card in its type's colour:
- * its picture larger, its name, `detail` under it and its type.
+ * The one small Pokémon: its art on a round pale tint of its first type
+ * (neutral when the type isn't known), sized by the caller. A team at a
+ * glance (a Plan's strip, a Play card) is a row of these; an open slot beside
+ * them is a dashed ring of the same size (`PokemonAvatarSlot`). Without art
+ * it shows the name's first letter. `decorative` where the words beside it
+ * name it. Under the pointer it shows the Pokémon's tip (`PokemonTip`), its
+ * name beside it or not: its picture larger, its name, `detail` and every
+ * type it has. `art="portrait"` holds a trainer's head-and-shoulders
+ * portrait instead: it fills the disc, cut at the bottom, where a Pokémon
+ * floats inside it, and a person has no Pokémon tip.
  */
 export const PokemonAvatar = ({
   art = "pokemon",
   className,
   decorative = false,
   detail,
-  ground = "tint",
   imageUrl,
   letters,
   name,
-  tipTypeSlug,
-  tipTypeSlugs,
-  typeSlug,
+  noTip,
+  tint,
+  typeSlugs,
 }: {
   art?: "pokemon" | "portrait";
   className?: string;
   decorative?: boolean;
-  /* The quiet line under its name in the tip: "Lv. 48", "#006". */
+  /* The quiet words beside its name in the tip: "Lv. 48", "#006". */
   detail?: string | null;
-  /* `white` for the picture inside a tip card, where the card carries the tint. */
-  ground?: "tint" | "white";
   imageUrl: string | null;
   /* What its stand-in shows instead of the first letter (a trainer's initials). */
   letters?: string;
   name: string;
   /*
-   * Its own type for the tip, where the disc's tint is someone else's (a
-   * trainer's ace on the trainer's colour): null says none there. Left out,
-   * the tip takes `typeSlug`.
+   * Why it opens no tip of its own: `covered`, a tip round it already
+   * looks it over (its card's link, a hit's tip); `shown`, its row prints
+   * its name and every type.
    */
-  tipTypeSlug?: string | null;
-  /* Every type it has, for the tip, where the caller knows them all. */
-  tipTypeSlugs?: readonly (string | null | undefined)[];
-  typeSlug: string | null;
-}) => {
-  const type = typeSlug && isPokemonTypeSlug(typeSlug) ? typeSlug : null;
-  const ownTypeSlug = tipTypeSlug === undefined ? typeSlug : tipTypeSlug;
-  const tipType =
-    ownTypeSlug && isPokemonTypeSlug(ownTypeSlug) ? ownTypeSlug : null;
-  const picture = (ground: "tint" | "white", pictureClassName?: string) => (
-    <span
-      style={getPokemonTypeCssVariables(type)}
-      className={cn(
-        "grid aspect-square place-items-center overflow-hidden rounded-full",
-        ground === "tint" ? "type-tint" : "bg-surface",
-        pictureClassName,
-      )}
-    >
-      <FallbackImage
-        src={imageUrl}
-        letters={letters}
-        name={name}
-        alt={decorative || ground === "white" ? "" : name}
-        loading="lazy"
-        className={
-          art === "portrait"
-            ? "size-full object-cover object-top"
-            : "size-[88%] object-contain"
-        }
-      />
-    </span>
-  );
-
-  /* Nothing to say without a name, as where the words beside it give it. */
-  if (decorative || !name) {
-    return picture(ground, className);
-  }
-
-  return (
-    <Tooltip>
-      <TooltipTrigger render={picture("tint", className)} />
-      <TooltipContent variant="card">
-        <PokemonTipCard
-          detail={detail}
-          name={name}
-          picture={(pictureClassName) => picture("white", pictureClassName)}
-          typeSlugs={tipTypeSlugs ?? [tipType]}
-        />
-      </TooltipContent>
-    </Tooltip>
-  );
-};
-
-/*
- * What a small Pokémon says under the pointer, all on the frame in its
- * first type's colour: its picture on a white disc, then its name with its
- * number or level quiet beside it ("Flapple #841"), and every type it has
- * under them.
- */
-export const PokemonTipCard = ({
-  detail,
-  name,
-  picture,
-  typeSlugs,
-}: {
-  detail?: string | null;
-  name: string;
-  /* Its picture as the caller draws it, in the size given. */
-  picture: (className: string) => ReactNode;
-  /* Its types in order: the first tints the card. */
+  noTip?: "covered" | "shown";
+  /*
+   * The disc's colour where it isn't the Pokémon's own (a trainer's ace on
+   * the trainer's type). Left out, the first of `typeSlugs` tints it.
+   */
+  tint?: string | null;
+  /*
+   * Every type it has, in order: the first tints the disc and its tip, and
+   * the tip shows them all. Empty where the caller doesn't know them.
+   */
   typeSlugs: readonly (string | null | undefined)[];
 }) => {
-  const types = typeSlugs.filter(
-    (slug): slug is PokemonTypeSlug => !!slug && isPokemonTypeSlug(slug),
+  const picture = (
+    <PokemonPicture
+      alt={decorative ? "" : name}
+      data-no-pokemon-tip={art === "portrait" ? "trainer" : noTip}
+      art={art}
+      className={className}
+      imageUrl={imageUrl}
+      letters={letters}
+      name={name}
+      tintSlug={tint === undefined ? typeSlugs[0] : tint}
+    />
   );
 
-  return (
-    <TipCard tint={getPokemonTypeColour(types[0] ?? null)} width="fit">
-      <TipHead
-        leading={picture("size-16 shrink-0")}
-        marks={
-          types.length ? (
-            <TipMarks>
-              {types.map((type) => (
-                <PokemonTypeBadge key={type} type={type} size="sm" />
-              ))}
-            </TipMarks>
-          ) : null
-        }
-        name={
-          detail ? (
-            <>
-              {name} <span className="text-ink-2 copy-number">{detail}</span>
-            </>
-          ) : (
-            name
-          )
-        }
-      />
-    </TipCard>
+  return art === "portrait" || noTip ? (
+    picture
+  ) : (
+    <PokemonTip
+      pokemon={{ detail, imageUrl, name, typeSlugs }}
+      trigger={picture}
+    />
   );
 };
 
 /*
  * A small Pokémon you can open, its level under it: a team at a glance on a
  * phone (Overview's team). Six across a 320px phone it is 42px wide: its tap
- * reaches 4px round it, into the gap, so it is at least 44px.
+ * reaches 4px round it, into the gap, so it is at least 44px. The link opens
+ * the Pokémon's tip, so a keyboard gets it too.
  */
 const avatarReachClassName =
   "relative max-md:after:absolute max-md:after:-inset-1 max-md:after:content-['']";
@@ -176,34 +91,48 @@ export const PokemonAvatarTile = ({
   imageUrl,
   level,
   name,
-  typeSlug,
+  tipName,
+  typeSlugs,
 }: {
   href: string;
   imageUrl: string | null;
   level: number | null;
+  /* What the link is read as: on a team, its nickname. */
   name: string;
-  typeSlug: string | null;
-}) => (
-  <Link
-    href={href}
-    className={cn(
-      "focus-ring flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl",
-      avatarReachClassName,
-    )}
-  >
-    <PokemonAvatar
-      decorative
-      className="w-full"
-      imageUrl={imageUrl}
-      name={name}
-      typeSlug={typeSlug}
+  /* The name its tip gives, where that is another (the species). */
+  tipName?: string | null;
+  typeSlugs: readonly (string | null | undefined)[];
+}) => {
+  const detail = level === null ? null : `Lv. ${level}`;
+
+  return (
+    <PokemonTip
+      pokemon={{ detail, imageUrl, name: tipName ?? name, typeSlugs }}
+      trigger={
+        <Link
+          href={href}
+          className={cn(
+            "focus-ring flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl",
+            avatarReachClassName,
+          )}
+        >
+          <PokemonAvatar
+            decorative
+            className="w-full"
+            imageUrl={imageUrl}
+            name={tipName ?? name}
+            noTip="covered"
+            typeSlugs={typeSlugs}
+          />
+          <span className="sr-only">{name} </span>
+          {detail === null ? null : (
+            <span className="text-ink-2 copy-mark tabular-nums">{detail}</span>
+          )}
+        </Link>
+      }
     />
-    <span className="sr-only">{name} </span>
-    {level === null ? null : (
-      <span className="text-ink-2 copy-mark tabular-nums">Lv. {level}</span>
-    )}
-  </Link>
-);
+  );
+};
 
 /*
  * An open slot beside avatars: a dashed ring of the same size. With `href`

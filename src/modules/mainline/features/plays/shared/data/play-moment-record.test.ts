@@ -41,7 +41,7 @@ describe("getPlayMomentRecord", () => {
       imageUrl: "https://assets.test/pokemon/home/md/toxtricity-amped.webp",
       kind: "pokemon",
       name: "Toxtricity",
-      type: null,
+      typeSlugs: [],
     });
     expect(record.headline.map((part) => part.text).join("")).toBe(
       "Toxtricity evolved from Toxel.",
@@ -56,7 +56,7 @@ describe("getPlayMomentRecord", () => {
 
     expect(
       getPlayMomentRecord(evolution, { typeByFormId }).medallion,
-    ).toMatchObject({ kind: "pokemon", type: "electric" });
+    ).toMatchObject({ kind: "pokemon", typeSlugs: ["electric"] });
   });
 
   it("fades a retired Pokémon and keeps the note that came with it", () => {

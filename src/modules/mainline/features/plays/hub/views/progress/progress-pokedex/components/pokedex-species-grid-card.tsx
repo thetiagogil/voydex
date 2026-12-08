@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { formatPokedexNumber } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
-import { IconTip } from "@/shared/components/icon-tip";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import { cn } from "@/shared/utils/cn";
 
 import { type PokedexSpeciesPresentationProps } from "./pokedex-species-item-shared";
@@ -71,8 +71,16 @@ export const PokedexSpeciesGridCard = ({
           (type) => type !== null,
         )}
       />
-      <IconTip
-        label={formName}
+      <PokemonTip
+        pokemon={
+          formName
+            ? {
+                imageUrl: entry.imageUrl,
+                name: formName,
+                typeSlugs: [entry.primaryType?.slug, entry.secondaryType?.slug],
+              }
+            : null
+        }
         trigger={
           <button
             type="button"

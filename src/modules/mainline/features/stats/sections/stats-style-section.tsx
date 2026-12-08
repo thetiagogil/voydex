@@ -379,7 +379,9 @@ export const StatsStyleSection = ({
                                       name={member.name}
                                       className="size-8 shrink-0"
                                       imageUrl={member.imageUrl}
-                                      typeSlug={member.types[0]?.slug ?? null}
+                                      typeSlugs={member.types.map(
+                                        (type) => type.slug,
+                                      )}
                                     />
                                   }
                                   name={member.name}

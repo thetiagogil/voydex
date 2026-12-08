@@ -2,6 +2,7 @@ import type { PlayBrowseTeam } from "@/modules/mainline/features/plays/shared/ty
 import {
   getPlayTeamMemberDetail,
   getPlayTeamMemberImageUrl,
+  getPlayTeamMemberPokemonName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { getPlayTeamSlots } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
 import {
@@ -53,16 +54,12 @@ export const PlayCardTeam = ({
             <PokemonAvatar
               detail={getPlayTeamMemberDetail(member)}
               imageUrl={getPlayTeamMemberImageUrl(member)}
-              /*
-               * Its tip looks the Pokémon over, so it names the species,
-               * never the Play's nickname for it.
-               */
-              name={member.species_name}
-              typeSlug={
+              name={getPlayTeamMemberPokemonName(member)}
+              typeSlugs={[
                 member.form_id
                   ? (team.typeSlugByFormId[member.form_id] ?? null)
-                  : null
-              }
+                  : null,
+              ]}
             />
           ) : (
             <PokemonAvatarSlot label={`Open slot ${position}`} />

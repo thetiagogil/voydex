@@ -3,6 +3,7 @@ import type { MainlinePlayTeamPreviewMember } from "@/modules/mainline/features/
 import {
   getPlayTeamMemberImageUrl,
   getPlayTeamMemberName,
+  getPlayTeamMemberPokemonName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { getPlayTeamSlots } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
 import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
@@ -199,7 +200,8 @@ const TeamRow = ({
             imageUrl={getPlayTeamMemberImageUrl(member)}
             level={member.level}
             name={getPlayTeamMemberName(member)}
-            typeSlug={member.primaryType?.slug ?? null}
+            tipName={getPlayTeamMemberPokemonName(member)}
+            typeSlugs={[member.primaryType?.slug, member.secondaryType?.slug]}
           />
         </li>
       );

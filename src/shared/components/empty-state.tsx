@@ -60,6 +60,7 @@ export const EmptyState = (props: EmptyStateProps) => {
           >
             <span className="bg-hill absolute inset-x-0 bottom-0 h-7 rounded-[50%]" />
             <FallbackImage
+              data-no-pokemon-tip="art"
               src={art.url}
               name={art.name}
               fallback="badge"

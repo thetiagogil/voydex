@@ -92,7 +92,7 @@ export const CoverageTip = ({ row }: { row: TeamAnalysisCoverageRow }) => {
                     name={hit.memberName}
                     className="size-8 shrink-0"
                     imageUrl={hit.imageUrl}
-                    typeSlug={null}
+                    typeSlugs={[]}
                   />
                 }
                 name={hit.memberName}

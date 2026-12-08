@@ -7,8 +7,8 @@ import {
 } from "@/modules/mainline/features/plays/shared/components/objective-card";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
 import {
-  getPlayTeamMemberImageUrl,
   getPlayTeamMemberName,
+  getPlayTeamMemberTip,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { TypeName } from "@/modules/mainline/shared/components/type-name";
 import { PokemonCard } from "@/modules/reference/features/pokemon/components/pokemon-card";
@@ -38,6 +38,7 @@ import {
   TipRows,
 } from "@/shared/components/tip-parts";
 import { Button } from "@/shared/components/ui/button";
+import { IconTip } from "@/shared/components/icon-tip";
 import {
   Tooltip,
   TooltipContent,
@@ -70,19 +71,25 @@ import { MatchupStateLabel, matchupStates } from "./story-matchup-state";
 
 /* A small owned Pokémon (v3 `.dh-mon`): its art on the type-tinted sticker. */
 const SmallSticker = ({
+  decorative = false,
+  detail,
   imageUrl,
   name,
-  typeSlug,
+  typeSlugs,
 }: {
+  decorative?: boolean;
+  detail?: string | null;
   imageUrl: string | null;
   name: string;
-  typeSlug: string | null;
+  typeSlugs: readonly (string | null | undefined)[];
 }) => (
   <PokemonAvatar
+    decorative={decorative}
+    detail={detail}
     name={name}
     className="size-12 shrink-0"
     imageUrl={imageUrl}
-    typeSlug={typeSlug}
+    typeSlugs={typeSlugs}
   />
 );
 
@@ -126,7 +133,7 @@ const HitLines = ({
                 name={hit.pokemon.name}
                 className="size-8 shrink-0"
                 imageUrl={hit.pokemon.imageUrl}
-                typeSlug={hit.pokemon.types[0]?.slug ?? null}
+                typeSlugs={hit.pokemon.types.map((type) => type.slug)}
               />
             }
             name={hit.pokemon.name}
@@ -154,12 +161,14 @@ const HitMark = ({
   tone: "danger" | "ok";
 }) => (
   <>
+    {/* The hit's own tip, round it, names the Pokémon and says more. */}
     <PokemonAvatar
       decorative
       name={pokemon.name}
+      noTip="covered"
       className="size-10 shrink-0"
       imageUrl={pokemon.imageUrl}
-      typeSlug={pokemon.types[0]?.slug ?? null}
+      typeSlugs={pokemon.types.map((type) => type.slug)}
     />
     <CornerBubble corner="bottom">
       <span
@@ -406,25 +415,23 @@ const OpponentMoves = ({ pokemon }: { pokemon: StoryOpponentPokemon }) => (
               ) : null}
               <span className="min-w-0 wrap-break-word">{move.name}</span>
               {move.zMoveName && pokemon.heldItem ? (
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <span
-                        role="img"
-                        aria-label={`Becomes ${move.zMoveName} with ${pokemon.heldItem.name}`}
-                        className="-my-1 ml-auto inline-flex shrink-0"
+                <IconTip
+                  label={move.zMoveName}
+                  trigger={
+                    <span
+                      role="img"
+                      aria-label={`Becomes ${move.zMoveName} with ${pokemon.heldItem.name}`}
+                      className="-my-1 ml-auto inline-flex shrink-0"
+                    >
+                      <ItemIcon
+                        kind="held"
+                        name={pokemon.heldItem.name}
+                        src={getItemImageUrl(pokemon.heldItem.slug)}
+                        className="my-0 size-6"
                       />
-                    }
-                  >
-                    <ItemIcon
-                      kind="held"
-                      name={pokemon.heldItem.name}
-                      src={getItemImageUrl(pokemon.heldItem.slug)}
-                      className="my-0 size-6"
-                    />
-                  </TooltipTrigger>
-                  <TooltipContent>{move.zMoveName}</TooltipContent>
-                </Tooltip>
+                    </span>
+                  }
+                />
               ) : null}
             </li>
           );
@@ -577,11 +584,7 @@ const TeamRow = ({
     <tr className="align-middle">
       <th scope="row" className="py-2 pr-2 font-normal">
         <span className="flex min-w-0 items-center gap-2">
-          <SmallSticker
-            imageUrl={getPlayTeamMemberImageUrl(member)}
-            name=""
-            typeSlug={member.primaryType?.slug ?? null}
-          />
+          <SmallSticker decorative {...getPlayTeamMemberTip(member)} />
           <span className="grid min-w-0">
             <b className="copy-strong truncate">{name}</b>
             {member.level ? (
@@ -720,7 +723,8 @@ export const StoryBattleReport = ({
             imageUrl={battle.portraitUrl}
             letters={getTrainerInitials(battle.name)}
             name={battle.name}
-            typeSlug={battle.specialtyTypes[0]?.slug ?? null}
+            tint={battle.specialtyTypes[0]?.slug ?? null}
+            typeSlugs={[]}
           />
         ) : null}
         <div className="min-w-0">
@@ -868,7 +872,7 @@ export const StoryBattleReport = ({
                     <SmallSticker
                       imageUrl={member.imageUrl}
                       name={member.formName ?? member.speciesName}
-                      typeSlug={null}
+                      typeSlugs={[]}
                     />
                   </li>
                 ))}

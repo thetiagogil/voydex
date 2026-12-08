@@ -49,6 +49,7 @@ export const SystemState = ({
            * not-found boundary is rendered ahead of time with each layout.
            */}
           <FallbackImage
+            data-no-pokemon-tip="art"
             src={art.url}
             name={art.name}
             fallback="badge"

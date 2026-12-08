@@ -2,11 +2,7 @@
 
 import { PokemonTypeMark } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
+import { IconTip } from "@/shared/components/icon-tip";
 import { cn } from "@/shared/utils/cn";
 
 type PokemonTypeFilterProps = {
@@ -36,30 +32,29 @@ export const PokemonTypeFilter = ({
         const isSelected = type.slug === value;
 
         return (
-          <Tooltip key={type.slug}>
-            <TooltipTrigger
-              render={
-                <button
-                  type="button"
-                  aria-label={type.name}
-                  aria-pressed={isSelected}
-                  onClick={() => onValueChange(isSelected ? "" : type.slug)}
-                  className={cn(
-                    "grid size-9 place-items-center rounded-full transition-[scale,opacity] duration-150 hover:scale-110",
-                    value && !isSelected && "opacity-30",
-                    isSelected && "scale-112 hover:scale-112",
-                  )}
+          <IconTip
+            key={type.slug}
+            label={type.name}
+            trigger={
+              <button
+                type="button"
+                aria-label={type.name}
+                aria-pressed={isSelected}
+                onClick={() => onValueChange(isSelected ? "" : type.slug)}
+                className={cn(
+                  "grid size-9 place-items-center rounded-full transition-[scale,opacity] duration-150 hover:scale-110",
+                  value && !isSelected && "opacity-30",
+                  isSelected && "scale-112 hover:scale-112",
+                )}
+              >
+                <PokemonTypeMark
+                  type={type.slug}
+                  className="size-7.5"
+                  iconClassName="size-4"
                 />
-              }
-            >
-              <PokemonTypeMark
-                type={type.slug}
-                className="size-7.5"
-                iconClassName="size-4"
-              />
-            </TooltipTrigger>
-            <TooltipContent>{type.name}</TooltipContent>
-          </Tooltip>
+              </button>
+            }
+          />
         );
       })}
     </div>

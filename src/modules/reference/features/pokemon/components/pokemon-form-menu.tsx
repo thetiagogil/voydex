@@ -44,7 +44,9 @@ export const toPokemonFormOption = ({
       decorative
       imageUrl={imageUrl}
       name={name}
-      typeSlug={typeSlug}
+      /* Its types are at the end of its row: the row says all a tip would. */
+      noTip={types?.length ? "shown" : undefined}
+      typeSlugs={[typeSlug]}
       className="size-8"
     />
   ),

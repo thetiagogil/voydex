@@ -16,16 +16,19 @@ import {
  */
 export const IconTip = ({
   label,
+  side,
   trigger,
 }: {
   /* Without a label there is no tip, only the trigger. */
   label: string | null | undefined;
+  /* Where it opens: above unless the trigger needs it elsewhere. */
+  side?: "bottom" | "right" | "top";
   trigger: ReactElement;
 }) =>
   label ? (
     <Tooltip>
       <TooltipTrigger render={trigger} />
-      <TooltipContent>{label}</TooltipContent>
+      <TooltipContent side={side}>{label}</TooltipContent>
     </Tooltip>
   ) : (
     trigger

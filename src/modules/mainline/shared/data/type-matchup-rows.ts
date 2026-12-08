@@ -1,4 +1,5 @@
 import type { TeamTypeMatchupRow } from "./team-type-analysis";
+import type { PokemonTipFacts } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
 
 /*
  * How one attacking type lands on each member of a team, ready to draw: the
@@ -22,11 +23,14 @@ export type TypeMatchupType = { name: string; slug: string };
 export type TypeMatchupRow<TType extends TypeMatchupType = TypeMatchupType> =
   Omit<TeamTypeMatchupRow<TType>, "cells"> & { cells: TypeMatchupCell[] };
 
-/* A member of the team as the matchups name and draw it. */
+/*
+ * A member of the team as the matchups name and draw it: `name` is the one
+ * shown (a nickname), `pokemon` its picture and what its tip says.
+ */
 export type TypeMatchupMember = {
   id: string;
-  imageUrl: string | null;
   name: string;
+  pokemon: PokemonTipFacts;
 };
 
 export const formatTypeMultiplier = (multiplier: number | null) => {

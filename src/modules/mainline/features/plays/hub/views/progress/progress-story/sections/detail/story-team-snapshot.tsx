@@ -26,7 +26,7 @@ export const StoryTeamSnapshot = ({
             <PokemonAvatar
               name={name}
               imageUrl={member.imageUrl}
-              typeSlug={null}
+              typeSlugs={[]}
             />
           </li>
         );

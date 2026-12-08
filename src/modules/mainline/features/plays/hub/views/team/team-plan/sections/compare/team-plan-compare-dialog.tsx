@@ -199,6 +199,8 @@ export const TeamPlanCompareDialog = ({
       headBleed
       head={() => (
         <div
+          /* The dialog is about these two: its head says all a tip would. */
+          data-no-pokemon-tip="subject"
           style={getTeamPlanTypeStyle(comparison.plannedPrimaryType)}
           className="type-tint grid shrink-0 grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)] items-start gap-3 p-4.5 sm:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)] sm:px-7 sm:py-6"
         >

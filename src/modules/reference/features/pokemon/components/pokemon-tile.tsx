@@ -1,16 +1,9 @@
 import { Link } from "@/shared/components/link";
 
-import {
-  PokemonAvatar,
-  PokemonTipCard,
-} from "@/modules/reference/features/pokemon/components/pokemon-avatar";
+import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { formatPokedexNumber } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 import { PokemonShownName } from "@/modules/reference/features/pokemon/components/pokemon-shown-name";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import { cn } from "@/shared/utils/cn";
 
 type PokemonTileProps = {
@@ -52,46 +45,37 @@ export const PokemonTile = ({
   number,
   primaryTypeSlug = null,
   typeSlugs,
-}: PokemonTileProps) => (
-  <Tooltip>
-    <TooltipTrigger
-      render={
+}: PokemonTileProps) => {
+  const types = typeSlugs ?? [primaryTypeSlug];
+
+  return (
+    <PokemonTip
+      pokemon={{
+        detail: number ? formatPokedexNumber(number) : null,
+        imageUrl,
+        name: nameReadAs ?? name,
+        typeSlugs: types,
+      }}
+      trigger={
         <Link
           href={href}
           className={cn(
             "flex h-full min-w-0 flex-col items-center gap-1.5 rounded-sm px-1 py-1.5 text-center transition-transform duration-150 hover:-translate-y-0.75",
             className,
           )}
-        />
-      }
-    >
-      <PokemonAvatar
-        className="w-full max-w-18"
-        decorative
-        imageUrl={imageUrl}
-        name={name}
-        typeSlug={primaryTypeSlug}
-      />
-      <b className="copy-label line-clamp-2 w-full leading-tight text-balance wrap-break-word">
-        <PokemonShownName name={name} readAs={nameReadAs} />
-      </b>
-    </TooltipTrigger>
-    <TooltipContent variant="card">
-      <PokemonTipCard
-        detail={number ? formatPokedexNumber(number) : null}
-        picture={(pictureClassName) => (
+        >
           <PokemonAvatar
-            className={pictureClassName}
+            className="w-full max-w-18"
             decorative
-            ground="white"
             imageUrl={imageUrl}
             name={name}
-            typeSlug={null}
+            typeSlugs={types}
           />
-        )}
-        name={nameReadAs ?? name}
-        typeSlugs={typeSlugs ?? [primaryTypeSlug]}
-      />
-    </TooltipContent>
-  </Tooltip>
-);
+          <b className="copy-label line-clamp-2 w-full leading-tight text-balance wrap-break-word">
+            <PokemonShownName name={name} readAs={nameReadAs} />
+          </b>
+        </Link>
+      }
+    />
+  );
+};

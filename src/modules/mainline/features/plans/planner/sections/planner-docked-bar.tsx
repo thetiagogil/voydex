@@ -99,7 +99,7 @@ export const PlannerDockedBar = ({
                         decorative
                         imageUrl={pokemon.imageUrl}
                         name={pokemon.name}
-                        typeSlug={pokemon.types[0]?.slug ?? null}
+                        typeSlugs={pokemon.types.map((type) => type.slug)}
                         className="bubble"
                       />
                       <span className="sr-only">

@@ -6,8 +6,8 @@ import {
   type RuleCheckPokemon,
 } from "@/modules/mainline/features/plays/shared/data/rule-checks";
 import {
-  getPlayTeamMemberImageUrl,
   getPlayTeamMemberName,
+  getPlayTeamMemberTip,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import {
   getPlayTeamSlots,
@@ -222,10 +222,9 @@ export const getTeamRuleBreakers = (
       return member?.play_pokemon_id && warnings.length
         ? [
             {
-              imageUrl: getPlayTeamMemberImageUrl(member),
               name: getPlayTeamMemberName(member),
               playPokemonId: member.play_pokemon_id,
-              typeSlug: member.primaryType?.slug ?? null,
+              pokemon: getPlayTeamMemberTip(member),
               warnings,
             },
           ]

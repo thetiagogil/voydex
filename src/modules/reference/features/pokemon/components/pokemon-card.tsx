@@ -106,6 +106,8 @@ export const PokemonCard = ({
 
   return (
     <div
+      /* It says its name, number and types: a caller adds a tip it needs. */
+      data-no-pokemon-tip="shown"
       style={getPokemonTypeCssVariables(
         (primaryType?.slug as PokemonTypeSlug | undefined) ?? null,
       )}

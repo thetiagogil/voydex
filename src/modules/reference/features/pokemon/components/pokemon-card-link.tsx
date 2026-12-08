@@ -6,7 +6,8 @@ import {
   type PokemonCardSize,
 } from "@/modules/reference/features/pokemon/components/pokemon-card";
 import { cn } from "@/shared/utils/cn";
-import { IconTip } from "@/shared/components/icon-tip";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
+import type { PokemonCardTip } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
 
 type PokemonCardLinkType = { name: string; slug: string };
 
@@ -24,8 +25,11 @@ type PokemonCardLinkProps = {
   size?: PokemonCardSize;
   /* A line under the name, such as "Not on a team yet". */
   subtitle?: string;
-  /* A hover note, such as the other numbering. */
-  tip?: string;
+  /*
+   * Its Pokémon tip, where the card's words leave something out (its other
+   * number): the card's picture and types fill in the rest.
+   */
+  tip?: PokemonCardTip | null;
   types: (PokemonCardLinkType | null)[];
 };
 
@@ -47,8 +51,16 @@ export const PokemonCardLink = memo(
     types,
   }: PokemonCardLinkProps) => {
     return (
-      <IconTip
-        label={tip}
+      <PokemonTip
+        pokemon={
+          tip
+            ? {
+                ...tip,
+                imageUrl,
+                typeSlugs: types.map((type) => type?.slug),
+              }
+            : null
+        }
         trigger={
           <Link href={href} className="block h-full min-w-0 rounded-lg">
             <PokemonCard

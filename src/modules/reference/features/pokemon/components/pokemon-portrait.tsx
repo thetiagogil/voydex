@@ -10,7 +10,10 @@ import { cn } from "@/shared/utils/cn";
 
 /*
  * A Pokémon's art on its soft type-tint circle; without art, or when it
- * fails to load, the first letter of its name in the circle.
+ * fails to load, the first letter of its name in the circle. Only where the
+ * words beside it say its name and every type (the head of its own Codex
+ * entry, a picker's row): it opens no tip. Anywhere else a small Pokémon is
+ * a `PokemonAvatar`, which does.
  */
 type PokemonPortraitProps = {
   alt: string;
@@ -53,6 +56,7 @@ export const PokemonPortrait = ({
 
   return (
     <div
+      data-no-pokemon-tip="shown"
       style={typeStyle}
       className={cn(
         "bg-surface-2 relative isolate flex aspect-square items-center justify-center overflow-hidden rounded-full border border-transparent",

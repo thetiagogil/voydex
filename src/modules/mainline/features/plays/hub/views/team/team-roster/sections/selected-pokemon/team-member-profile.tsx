@@ -126,6 +126,8 @@ export const TeamMemberProfile = ({
           <div className="absolute right-3 bottom-3 z-10">{formMenu}</div>
         ) : null}
         <FallbackImage
+          /* The panel is about it: its words say all a tip would. */
+          data-no-pokemon-tip="subject"
           src={imageUrl}
           name={getPlayTeamMemberName(member)}
           fallback="badge"

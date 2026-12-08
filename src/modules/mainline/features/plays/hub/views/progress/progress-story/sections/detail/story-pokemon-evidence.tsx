@@ -1,6 +1,6 @@
-import { PokemonPortrait } from "@/modules/reference/features/pokemon/components/pokemon-portrait";
+import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 
-/* A decision's Pokémon: its art on the portrait circle and its name. */
+/* A decision's Pokémon: the one small Pokémon, with its name beside it. */
 export const StoryPokemonEvidence = ({
   imageUrl,
   name,
@@ -10,12 +10,12 @@ export const StoryPokemonEvidence = ({
 }) => {
   return (
     <span className="flex min-w-0 items-center gap-2">
-      <PokemonPortrait
-        alt=""
+      <PokemonAvatar
+        className="size-11 shrink-0"
+        decorative
         imageUrl={imageUrl}
         name={name}
-        className="size-11 shrink-0"
-        imageClassName="p-1"
+        typeSlugs={[]}
       />
 
       <span className="copy-strong min-w-0 truncate">{name}</span>

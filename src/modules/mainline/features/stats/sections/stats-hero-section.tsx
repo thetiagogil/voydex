@@ -18,6 +18,7 @@ import {
 import { appIcons } from "@/shared/components/app-icon";
 import { PageBand } from "@/shared/components/page-band";
 import { useFirstVisit } from "@/shared/hooks/use-first-visit";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { cn } from "@/shared/utils/cn";
 import { StatTile } from "@/shared/components/stat-tile";
@@ -93,25 +94,36 @@ const TitlePicture = ({
                   index === 2 && "order-3 -ml-3",
                 )}
               >
-                <button
-                  type="button"
-                  aria-label={`${entry.name}, in ${playCount} ${playCount === 1 ? "Play" : "Plays"}: open its details`}
-                  onClick={() => onOpenPokemon(pokemon)}
-                  className="group/art focus-ring block rounded-full"
-                >
-                  <FallbackImage
-                    src={entry.imageUrl}
-                    name={entry.name}
-                    fallback="badge"
-                    style={getPokemonTypeCssVariables(
-                      toTypeSlug(entry.types[0]?.slug ?? ""),
-                    )}
-                    className={cn(
-                      "ease-hop transition-transform duration-250 group-hover/art:-translate-y-2 group-hover/art:scale-[1.04]",
-                      index === 0 ? "size-26 sm:size-32" : "size-20 sm:size-24",
-                    )}
-                  />
-                </button>
+                <PokemonTip
+                  pokemon={{
+                    imageUrl: entry.imageUrl,
+                    name: entry.name,
+                    typeSlugs: entry.types.map((type) => type.slug),
+                  }}
+                  trigger={
+                    <button
+                      type="button"
+                      aria-label={`${entry.name}, in ${playCount} ${playCount === 1 ? "Play" : "Plays"}: open its details`}
+                      onClick={() => onOpenPokemon(pokemon)}
+                      className="group/art focus-ring block rounded-full"
+                    >
+                      <FallbackImage
+                        src={entry.imageUrl}
+                        name={entry.name}
+                        fallback="badge"
+                        style={getPokemonTypeCssVariables(
+                          toTypeSlug(entry.types[0]?.slug ?? ""),
+                        )}
+                        className={cn(
+                          "ease-hop transition-transform duration-250 group-hover/art:-translate-y-2 group-hover/art:scale-[1.04]",
+                          index === 0
+                            ? "size-26 sm:size-32"
+                            : "size-20 sm:size-24",
+                        )}
+                      />
+                    </button>
+                  }
+                />
               </li>
             );
           })}

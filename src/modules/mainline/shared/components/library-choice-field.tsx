@@ -26,11 +26,7 @@ import {
 } from "@/shared/components/ui/combobox";
 import { menuOptionShapeClassName } from "@/shared/components/ui/menu-surface";
 import { Spinner } from "@/shared/components/ui/spinner";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
+import { IconTip } from "@/shared/components/icon-tip";
 import { cn } from "@/shared/utils/cn";
 
 export type LibraryCreateResult =
@@ -96,19 +92,18 @@ const ChoiceOptionLabel = ({
       ) : null}
     </span>
     {description ? (
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <span
-              aria-hidden
-              className="text-ink-3 hover:text-ink inline-grid size-6 shrink-0 cursor-help place-items-center pointer-coarse:hidden"
-            />
-          }
-        >
-          <AppIcon icon={appIcons.status.info} size="sm" />
-        </TooltipTrigger>
-        <TooltipContent side="right">{description}</TooltipContent>
-      </Tooltip>
+      <IconTip
+        label={description}
+        side="right"
+        trigger={
+          <span
+            aria-hidden
+            className="text-ink-3 hover:text-ink inline-grid size-6 shrink-0 cursor-help place-items-center pointer-coarse:hidden"
+          >
+            <AppIcon icon={appIcons.status.info} size="sm" />
+          </span>
+        }
+      />
     ) : null}
   </span>
 );
