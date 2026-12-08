@@ -4,9 +4,11 @@ import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/p
 export const StoryPokemonEvidence = ({
   imageUrl,
   name,
+  typeSlugs,
 }: {
   imageUrl: string | null;
   name: string;
+  typeSlugs: readonly string[];
 }) => {
   return (
     <span className="flex min-w-0 items-center gap-2">
@@ -15,7 +17,7 @@ export const StoryPokemonEvidence = ({
         decorative
         imageUrl={imageUrl}
         name={name}
-        typeSlugs={[]}
+        typeSlugs={typeSlugs}
       />
 
       <span className="copy-strong min-w-0 truncate">{name}</span>

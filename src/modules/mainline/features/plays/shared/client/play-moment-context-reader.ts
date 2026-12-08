@@ -7,17 +7,16 @@ import {
   getTypedStampKind,
   type MilestoneBadge,
 } from "@/modules/mainline/features/plays/shared/data/play-stamps";
-import {
-  isPokemonTypeSlug,
-  type PokemonTypeSlug,
-} from "@/modules/reference/features/pokemon/domain/type-slugs";
+import { toTypeSlugById } from "@/modules/reference/features/pokemon/data/form-type-slugs";
+import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
+import { readFormTypeSlugs } from "@/modules/reference/features/pokemon/server/form-type-reader";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 import { uniqueNumberIds } from "@/shared/utils/collections";
 
 /*
  * What moment medallions need beyond the events themselves: each gym's (or
- * Alola trial's) badge, and the type of every form the moments name (read
- * at the Play's generation), so a Pokémon medallion sits on its type's tint.
+ * Alola trial's) badge, and the types of every form the moments name (read
+ * at the Play's generation), so a Pokémon medallion's tip shows them all.
  */
 export const readMainlinePlayMomentContext = async (
   supabase: ServerSupabaseClient,
@@ -36,36 +35,23 @@ export const readMainlinePlayMomentContext = async (
   );
   const formIds = getMainlineTimelinePokemonFormIds(events);
 
-  let attributesQuery = supabase
-    .schema("reference")
-    .from("pokemon_attributes")
-    .select("form_id, generation_start_id, primary_type_id")
-    .in("form_id", formIds.length ? formIds : [-1]);
-
-  if (generationId) {
-    attributesQuery = attributesQuery.lte("generation_start_id", generationId);
-  }
-
-  const [milestonesResult, attributesResult, typesResult] = await Promise.all([
+  const [milestonesResult, typeSlugsByFormId, typesResult] = await Promise.all([
     supabase
       .schema("views")
       .from("mainline_play_milestone_detail")
       .select("milestone_id, milestone_type_slug, badge_refs")
       .eq("play_id", playId)
       .in("milestone_id", milestoneIds.length ? milestoneIds : [-1]),
-    attributesQuery.order("generation_start_id", { ascending: false }),
+    readFormTypeSlugs(supabase, formIds, generationId),
+    /* Badges need the types even when no Pokémon is in the moments. */
     supabase.schema("reference").from("types").select("id, slug"),
   ]);
 
-  if (milestonesResult.error || attributesResult.error || typesResult.error) {
+  if (milestonesResult.error || typesResult.error) {
     throw new Error("Unable to load the Play's moment details.");
   }
 
-  const typeSlugById = new Map(
-    (typesResult.data ?? []).flatMap((type): [number, PokemonTypeSlug][] =>
-      isPokemonTypeSlug(type.slug) ? [[type.id, type.slug]] : [],
-    ),
-  );
+  const typeSlugById = toTypeSlugById(typesResult.data ?? []);
   const badgeByMilestoneId = (milestonesResult.data ?? []).flatMap(
     (milestone): [number, MilestoneBadge][] => {
       const badge = getMilestoneBadge({
@@ -81,17 +67,6 @@ export const readMainlinePlayMomentContext = async (
         : [];
     },
   );
-  /* Newest generation first, so each form keeps the first row it meets. */
-  const typeByFormId = new Map<number, PokemonTypeSlug>();
-
-  for (const attribute of attributesResult.data ?? []) {
-    const typeSlug = typeSlugById.get(attribute.primary_type_id);
-
-    if (typeSlug && !typeByFormId.has(attribute.form_id)) {
-      typeByFormId.set(attribute.form_id, typeSlug);
-    }
-  }
-
   return {
     badgeByMilestoneId,
     trophyMilestoneIds: (milestonesResult.data ?? []).flatMap((milestone) =>
@@ -100,6 +75,11 @@ export const readMainlinePlayMomentContext = async (
         ? [milestone.milestone_id]
         : [],
     ),
-    typeByFormId: [...typeByFormId.entries()],
+    typeSlugsByFormId: Object.entries(typeSlugsByFormId).map(
+      ([formId, typeSlugs]): [number, PokemonTypeSlug[]] => [
+        Number(formId),
+        typeSlugs,
+      ],
+    ),
   };
 };

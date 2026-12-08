@@ -95,7 +95,7 @@ export const PokedexSummarySection = ({
                   <PokemonAvatar
                     imageUrl={caught.imageUrl}
                     name={caught.name}
-                    typeSlugs={[caught.typeSlug]}
+                    typeSlugs={caught.typeSlugs}
                   />
                 </li>
               ))}

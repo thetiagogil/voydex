@@ -72,7 +72,7 @@ const FormActionSelect = ({
         imageUrl: target.imageUrl,
         label: target.name,
         name: target.name,
-        typeSlug: target.types[0]?.slug ?? null,
+        typeSlugs: target.types.map((type) => type.slug),
         types: target.types,
         value: String(target.formId),
       }),

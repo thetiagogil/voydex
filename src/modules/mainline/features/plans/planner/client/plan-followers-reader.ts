@@ -4,7 +4,7 @@ import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 
 /*
  * The Plays that follow a Plan, by name, each with its current team (its
- * active Pokémon by slot, tinted by primary type in the Play's generation).
+ * active Pokémon by slot, with every type it has in the Play's generation).
  */
 export const readPlanFollowers = async (
   supabase: ServerSupabaseClient,

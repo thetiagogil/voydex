@@ -32,7 +32,11 @@ export type CodexGameVersionExclusives = {
 /* A Gym Leader, kahuna or Champion of the picked game, as the region card lists them. */
 export type CodexGameLeader = {
   /* The strongest Pokémon of your first battle with them; null when no team is seeded. */
-  ace: { imageUrl: string | null; name: string } | null;
+  ace: {
+    imageUrl: string | null;
+    name: string;
+    typeSlugs: readonly string[];
+  } | null;
   key: string;
   name: string;
   /* Where you face them: a Gym's town, a grand trial's site, the League. */

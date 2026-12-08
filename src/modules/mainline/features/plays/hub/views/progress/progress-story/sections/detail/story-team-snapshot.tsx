@@ -5,8 +5,8 @@ import {
 } from "@/modules/mainline/features/plays/shared/data/play-team-snapshot";
 
 /*
- * The team as it stood when the milestone was recorded: small stickers. The
- * snapshot carries no types, so they wear the neutral tint.
+ * The team as it stood when the milestone was recorded: small stickers, each
+ * on its first type's tint, its tip naming every type.
  */
 export const StoryTeamSnapshot = ({
   members,
@@ -26,7 +26,7 @@ export const StoryTeamSnapshot = ({
             <PokemonAvatar
               name={name}
               imageUrl={member.imageUrl}
-              typeSlugs={[]}
+              typeSlugs={member.typeSlugs}
             />
           </li>
         );

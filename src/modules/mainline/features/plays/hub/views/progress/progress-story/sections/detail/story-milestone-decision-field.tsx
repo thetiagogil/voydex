@@ -65,7 +65,7 @@ const StoryMilestoneDecisionRadioGroup = ({
                   decorative
                   imageUrl={option.imageUrl}
                   name={option.speciesName}
-                  typeSlugs={[]}
+                  typeSlugs={option.typeSlugs}
                 />
                 <span className="copy-strong max-w-full">
                   {option.speciesName}
@@ -93,6 +93,7 @@ const StoryMilestoneDecisionRadioGroup = ({
                     <StoryPokemonEvidence
                       imageUrl={option.imageUrl}
                       name={option.speciesName}
+                      typeSlugs={option.typeSlugs}
                     />
                   ) : (
                     <span className="copy-strong">{option.label}</span>

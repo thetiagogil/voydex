@@ -1,6 +1,7 @@
 import type { GameCatalogue } from "@/modules/reference/features/games/types";
 import type { MoveAttribute, Type } from "@/modules/reference/types";
 import type { BaseStats } from "@/modules/reference/features/pokemon/domain/battle-math";
+import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { GameplayRow, ViewRow } from "@/shared/types/database-helpers";
 
 export type MainlinePlaySummary = ViewRow<"mainline_play_summary">;
@@ -87,8 +88,8 @@ export type PlayBrowseProgress =
 export type PlayBrowseTeam = {
   members: MainlinePlayTeamMemberRow[];
   state: "available" | "unavailable";
-  /* Each member's primary type slug by form id, for its portrait's tint. */
-  typeSlugByFormId: Record<number, string>;
+  /* Each member's types by form id, as the Play's game has them. */
+  typeSlugsByFormId: Record<number, PokemonTypeSlug[]>;
 };
 
 /*

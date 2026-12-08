@@ -25,12 +25,12 @@ export const samplePlayProgress = [
 ] as const;
 
 export const samplePlayTeam: readonly PublicPokemon[] = [
-  { name: "Charizard", slug: "charizard", type: "fire" },
-  { name: "Pikachu", slug: "pikachu", type: "electric" },
-  { name: "Lapras", slug: "lapras", type: "water" },
-  { name: "Snorlax", slug: "snorlax", type: "normal" },
-  { name: "Gengar", slug: "gengar", type: "ghost" },
-  { name: "Dragonite", slug: "dragonite", type: "dragon" },
+  { name: "Charizard", slug: "charizard", types: ["fire", "flying"] },
+  { name: "Pikachu", slug: "pikachu", types: ["electric"] },
+  { name: "Lapras", slug: "lapras", types: ["water", "ice"] },
+  { name: "Snorlax", slug: "snorlax", types: ["normal"] },
+  { name: "Gengar", slug: "gengar", types: ["ghost", "poison"] },
+  { name: "Dragonite", slug: "dragonite", types: ["dragon", "flying"] },
 ];
 
 /* Kanto's eight gym badges, in order, by their gyms' types. */

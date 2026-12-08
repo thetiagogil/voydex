@@ -12,7 +12,7 @@ import { PHONE_TOOLS_FROM_PLAYS, PlaysBrowser } from "./plays-browser";
 
 const buildPlay = (index: number, overrides: Partial<PlayBrowseItem> = {}) =>
   ({
-    activeTeam: { members: [], state: "available", typeSlugByFormId: {} },
+    activeTeam: { members: [], state: "available", typeSlugsByFormId: {} },
     coverImageUrl: null,
     created_at: "2026-01-01T00:00:00Z",
     game_name: "Pokémon Red",

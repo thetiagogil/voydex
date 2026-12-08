@@ -290,7 +290,11 @@ export const getMainlinePlayOverviewData = async (
     Array.isArray(next.decision_options) &&
     next.decision_options.length > 0
   ) {
-    const story = await readMainlinePlayStoryProgress(context.supabase, playId);
+    const story = await readMainlinePlayStoryProgress(
+      context.supabase,
+      playId,
+      context.play.generation_id,
+    );
 
     return {
       ...data,
@@ -522,7 +526,11 @@ export const getMainlinePlayProgressStoryData = async (
     return null;
   }
 
-  return readMainlinePlayStoryProgress(context.supabase, playId);
+  return readMainlinePlayStoryProgress(
+    context.supabase,
+    playId,
+    context.play.generation_id,
+  );
 };
 
 /*

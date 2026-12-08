@@ -32,7 +32,7 @@ const toMedallionContent = (moment: PublicMoment): MedallionContent => {
             imageUrl,
             kind: "pokemon",
             name: moment.pokemon.name,
-            typeSlugs: [moment.pokemon.type],
+            typeSlugs: moment.pokemon.types,
           }
         : { icon: appIcons.product.event, kind: "status" };
     }

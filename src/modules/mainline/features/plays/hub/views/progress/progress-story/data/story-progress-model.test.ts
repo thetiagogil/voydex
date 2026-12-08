@@ -66,6 +66,7 @@ describe("buildStoryProgressModel", () => {
             levels: "Lv. 2–5",
             name: "Pidgey",
             slug: "pidgey",
+            typeSlugs: ["normal", "flying"],
           },
         ],
         way: "Walking",
@@ -76,6 +77,7 @@ describe("buildStoryProgressModel", () => {
       badgeTypes: [],
       categories: [category()],
       decisionForms: [],
+      formTypeSlugs: {},
       milestones: [milestone()],
       placePokemon: [
         { groups, location_id: 38, version_group_id: 1 },
@@ -106,6 +108,7 @@ describe("buildStoryProgressModel", () => {
       placePokemon: [],
       steps: [],
       decisionForms: [],
+      formTypeSlugs: {},
       milestones: [
         milestone({
           category_id: 2,
@@ -145,6 +148,7 @@ describe("buildStoryProgressModel", () => {
       placePokemon: [],
       steps: [],
       decisionForms: [],
+      formTypeSlugs: {},
       milestones: [
         milestone({ is_completed: true }),
         milestone({
@@ -174,6 +178,7 @@ describe("buildStoryProgressModel", () => {
         placePokemon: [],
         steps: [],
         decisionForms: [],
+        formTypeSlugs: {},
         milestones: [
           milestone({
             is_completed: true,
@@ -250,6 +255,7 @@ describe("buildStoryProgressModel", () => {
       placePokemon: [],
       steps: [],
       decisionForms: [],
+      formTypeSlugs: {},
       milestones: [
         milestone({
           milestone_id: 1,
@@ -280,13 +286,14 @@ describe("buildStoryProgressModel", () => {
     expect(model.nextMilestone?.name).toBe("Missing unlock");
   });
 
-  it("hydrates decision, prerequisite, and snapshot evidence", () => {
+  it("hydrates decision, prerequisite, and snapshot evidence with every type", () => {
     const model = buildStoryProgressModel({
       categories: [category()],
       badgeTypes: [],
       placePokemon: [],
       steps: [],
       decisionForms: [{ id: 906, slug: "sprigatito" }],
+      formTypeSlugs: { 906: ["grass"], 1008: ["electric", "dragon"] },
       milestones: [
         milestone({
           completion_event_team_snapshot_count: 6,
@@ -345,6 +352,7 @@ describe("buildStoryProgressModel", () => {
           imageUrl: "https://assets.test/pokemon/home/md/sprigatito.webp",
           label: "Sprigatito",
           speciesName: "Sprigatito",
+          typeSlugs: ["grass"],
         },
       ],
       selectedDecisionId: 5,
@@ -357,6 +365,7 @@ describe("buildStoryProgressModel", () => {
           isShiny: false,
           position: 1,
           speciesName: "Sprigatito",
+          typeSlugs: ["grass"],
         },
         {
           formName: "Miraidon (Drive Mode)",
@@ -364,6 +373,7 @@ describe("buildStoryProgressModel", () => {
           isShiny: true,
           position: 2,
           speciesName: "Miraidon",
+          typeSlugs: ["electric", "dragon"],
         },
       ],
     });
@@ -403,6 +413,7 @@ describe("buildStoryProgressModel", () => {
       placePokemon: [],
       steps: [],
       decisionForms: [],
+      formTypeSlugs: {},
       milestones: [
         milestone(),
         milestone({
@@ -439,6 +450,7 @@ describe("buildStoryProgressModel", () => {
       placePokemon: [],
       steps: [],
       decisionForms: [],
+      formTypeSlugs: {},
       milestones: [
         milestone(),
         milestone({
@@ -490,6 +502,7 @@ describe("buildStoryProgressModel", () => {
       placePokemon: [],
       steps: [],
       decisionForms: [],
+      formTypeSlugs: {},
       milestones: [
         milestone({
           completed_at: "2026-01-01T12:00:00Z",
@@ -581,6 +594,7 @@ describe("buildStoryProgressModel", () => {
       placePokemon: [],
       steps: [],
       decisionForms: [],
+      formTypeSlugs: {},
       milestones: [
         milestone({ milestone_id: 1 }),
         milestone({
@@ -658,6 +672,7 @@ describe("buildStoryProgressModel", () => {
       placePokemon: [],
       steps: [],
       decisionForms: [],
+      formTypeSlugs: {},
       milestones: [
         milestone({
           badge_refs: [{ sprite_slug: "normalium-z", type_id: 1 }],
@@ -711,6 +726,7 @@ describe("buildStoryProgressModel", () => {
       placePokemon: [],
       steps: [],
       decisionForms: [],
+      formTypeSlugs: {},
       milestones: [milestone()],
       snapshotEvents: [],
     });
@@ -730,6 +746,7 @@ describe("findStoryMilestone", () => {
       placePokemon: [],
       steps: [],
       decisionForms: [],
+      formTypeSlugs: {},
       milestones: [
         milestone(),
         milestone({

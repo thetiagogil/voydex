@@ -37,7 +37,7 @@ describe("getStoryHandoverSource", () => {
   });
 
   it("names a trade's ask, with the trader when there is one", () => {
-    const abra = { name: "Abra", slug: "abra" };
+    const abra = { name: "Abra", slug: "abra", typeSlugs: ["psychic"] };
 
     expect(
       getStoryHandoverSource(
@@ -70,11 +70,16 @@ describe("StoryPokemonRows", () => {
                   giver: "Forest",
                   heldItem: "Metal Coat",
                   nickname: "MAGGIE",
-                  tradeFor: { name: "Dugtrio", slug: "dugtrio" },
+                  tradeFor: {
+                    name: "Dugtrio",
+                    slug: "dugtrio",
+                    typeSlugs: ["ground"],
+                  },
                 }),
                 levels: null,
                 name: "Magneton",
                 slug: "magneton",
+                typeSlugs: ["electric"],
               },
             ],
             way: "In-game trade",
