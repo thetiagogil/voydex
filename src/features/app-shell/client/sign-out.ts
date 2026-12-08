@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 import { leaveApp, rememberSignedIn } from "@/config/front-door";
 import { appRoutes } from "@/config/routes";
@@ -70,9 +70,20 @@ export const useAskLogOut = () => async () => askLogOut();
  * Where every way out of the app ends: this browser noted as logged out,
  * the device out of the app (Back home shows the front page) and the Log in
  * page open, to log in or continue without an account.
+ *
+ * Log in's page is fetched ahead as soon as a way out is on hand, as a link
+ * on screen is (the V in the bar, the tabs): a way out is a button, which
+ * Next.js never fetches ahead. Fetched only on the tap, a release that went
+ * live while the app was open would make that tap load the whole page. Like
+ * a link's, the copy is kept for an hour (`staleTimes`), so a release after
+ * that still loads the page once.
  */
 export const useEndOnLogIn = () => {
   const router = useRouter();
+
+  useEffect(() => {
+    router.prefetch(appRoutes.login);
+  }, [router]);
 
   return useCallback(() => {
     rememberSignedIn(false);

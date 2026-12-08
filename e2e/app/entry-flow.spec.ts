@@ -231,6 +231,83 @@ test.describe("Entry flow", () => {
     await page.waitForURL("**/app");
   });
 
+  test("the V and Leave the app change the page without loading it again @phone", async ({
+    page,
+    request,
+  }) => {
+    /*
+     * Only the built app fetches pages ahead (`next dev` fetches each on
+     * the tap): this runs against `npm run build` then `npm run start`.
+     */
+    const built = await request.get("/sw.js");
+
+    test.skip(
+      !built.ok(),
+      "Only the built app fetches pages ahead: npm run build, then npm run start.",
+    );
+
+    /* A computer checks the V in its bar too, a phone Leave the app on You. */
+    const wide = (page.viewportSize()?.width ?? 0) >= 1024;
+    /*
+     * Log in's page, fetched ahead with no tap: a release that goes live
+     * while the app is open then can't make Leave the app load the page.
+     */
+    const logInFetchedAhead = page.waitForRequest(
+      (asked) =>
+        asked.resourceType() !== "document" &&
+        new URL(asked.url()).pathname.startsWith("/login"),
+    );
+
+    await page.goto(wide ? "/app" : "/app/you");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await logInFetchedAhead;
+
+    /* A whole load asks for a document and wipes what the page held. */
+    const loads: string[] = [];
+
+    page.on("request", (asked) => {
+      if (asked.resourceType() === "document") loads.push(asked.url());
+    });
+
+    const markPage = () =>
+      page.evaluate(() => {
+        (window as { voydexSamePage?: boolean }).voydexSamePage = true;
+      });
+    const isSamePage = () =>
+      page.evaluate(
+        () => (window as { voydexSamePage?: boolean }).voydexSamePage === true,
+      );
+
+    if (wide) {
+      await markPage();
+      await page.getByRole("link", { name: "Voydex home" }).click();
+      await expect(
+        page.getByRole("link", { name: "Start a Play" }),
+      ).toBeVisible();
+      expect(await isSamePage()).toBe(true);
+
+      await page.goBack();
+      await page.waitForURL("**/app");
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    }
+
+    await markPage();
+
+    if (wide) {
+      await page.getByRole("button", { name: "You" }).click();
+      await page.getByRole("menuitem", { name: /^Leave the app/ }).click();
+    } else {
+      await page.getByRole("button", { name: "Leave the app" }).click();
+    }
+
+    await page.waitForURL("**/login");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Welcome back" }),
+    ).toBeVisible();
+    expect(await isSamePage()).toBe(true);
+    expect(loads).toEqual([]);
+  });
+
   test("the front page says Continue once this device holds a Play", async ({
     page,
   }) => {
