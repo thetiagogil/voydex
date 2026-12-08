@@ -218,11 +218,9 @@ export const StatsHeroSection = ({
             />
           </div>
         </div>
-        {/* One a row on a phone, so no label wraps under its number. */}
-        <div className="grid gap-2 sm:gap-3 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
           <StatTile
             ground="band"
-            phoneRow
             size="lg"
             icon={appIcons.product.playtime}
             style={{ "--i": 0 } as CSSProperties}
@@ -232,17 +230,25 @@ export const StatsHeroSection = ({
           />
           <StatTile
             ground="band"
-            phoneRow
             size="lg"
             icon={appIcons.product.game}
             style={{ "--i": 1 } as CSSProperties}
             className={figureClassName}
-            label={firstPlay ? `${playsLabel} since ${firstPlay}` : playsLabel}
+            label={
+              firstPlay ? (
+                <>
+                  {playsLabel}
+                  {/* Two across on a phone: the short word, so it never wraps. */}
+                  <span className="max-md:hidden"> since {firstPlay}</span>
+                </>
+              ) : (
+                playsLabel
+              )
+            }
             value={String(stats.playCount)}
           />
           <StatTile
             ground="band"
-            phoneRow
             size="lg"
             icon={appIcons.product.caught}
             style={{ "--i": 2 } as CSSProperties}
@@ -252,7 +258,6 @@ export const StatsHeroSection = ({
           />
           <StatTile
             ground="band"
-            phoneRow
             size="lg"
             icon={appIcons.product.shiny}
             style={{ "--i": 3 } as CSSProperties}

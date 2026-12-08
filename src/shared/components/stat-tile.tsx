@@ -10,8 +10,6 @@ import { cn } from "@/shared/utils/cn";
  * its plain label under it, then an optional line saying what it means. On
  * a card it sits on the inset fill; on a page's band (`ground="band"`) it is
  * white. `size="lg"` is a page's headline figures, which may carry an icon.
- * `phoneRow` puts the label beside the number on a phone, for figures that
- * stand one a row there instead of wrapping their words in a half.
  */
 export const StatTile = ({
   align = "start",
@@ -20,7 +18,6 @@ export const StatTile = ({
   ground = "card",
   icon,
   label,
-  phoneRow = false,
   size = "md",
   style,
   value,
@@ -31,7 +28,6 @@ export const StatTile = ({
   ground?: "band" | "card";
   icon?: AppIconComponent;
   label: ReactNode;
-  phoneRow?: boolean;
   size?: "lg" | "md";
   style?: CSSProperties;
   value: ReactNode;
@@ -40,6 +36,8 @@ export const StatTile = ({
     style={style}
     className={cn(
       "tile flex min-w-0 items-center gap-3",
+      /* Sized by its grid, so a narrow one can let its icon go. */
+      icon && "@container/stat",
       ground === "band" && "bg-surface",
       className,
     )}
@@ -48,7 +46,6 @@ export const StatTile = ({
       className={cn(
         "flex min-w-0 flex-1 flex-col gap-1",
         align === "center" && "text-center",
-        phoneRow && "max-md:flex-row max-md:items-baseline max-md:gap-2",
       )}
     >
       <p
@@ -65,7 +62,8 @@ export const StatTile = ({
       {children ? <p className="text-ink-2 copy-note">{children}</p> : null}
     </div>
     {icon ? (
-      <IconDisc size="xl" className="text-calm">
+      /* A narrow tile (two across on a small phone) keeps its words whole instead. */
+      <IconDisc size="xl" className="text-calm @max-[9rem]/stat:hidden">
         <AppIcon icon={icon} size="xl" />
       </IconDisc>
     ) : null}

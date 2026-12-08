@@ -196,5 +196,27 @@ test.describe("Pages outside a Play on a phone", () => {
 
     await expectFitsEveryPhone(page, "/app/collection");
     await expectFitsEveryPhone(page, "/app/statistics");
+
+    // The four figures stay two across, each label on one line: a narrow
+    // tile lets its icon go rather than wrap its words.
+    for (const width of [320, 375, 390, 430]) {
+      await page.setViewportSize({ width, height: 664 });
+      await page.goto("/app/statistics", { waitUntil: "networkidle" });
+      const label = page.getByText("Pokémon met", { exact: true });
+
+      await expect(label).toBeVisible();
+      const lines = await label
+        .locator("xpath=ancestor::div[contains(@class,'tile')][1]")
+        .evaluate((tile) =>
+          [...tile.querySelectorAll("p")].map((line) =>
+            Math.round(
+              line.getBoundingClientRect().height /
+                parseFloat(getComputedStyle(line).lineHeight),
+            ),
+          ),
+        );
+
+      expect(lines, `at ${width}px`).toEqual([1, 1]);
+    }
   });
 });
