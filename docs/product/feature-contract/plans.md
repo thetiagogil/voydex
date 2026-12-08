@@ -49,10 +49,11 @@ As built (v3):
   when it was updated, its six Pokémon, and where a Play has its ring how
   many Plays follow it (a plain figure, 0 in grey). On a phone the six sit
   under the name. They are filtered by game and sorted by
-  update, name or game; New Plan asks for the game first, on New Play's
-  cover shelf, and a tap opens the Planner on it (on that version, for a
-  game with two: you play Scarlet, so the Plan is for Scarlet). Plan a team
-  from the Codex or a Play already knows its game and skips the shelf. Archived Plans leave the list for their own (`?view=archived`, behind "Archived · N"), as archived Plays do. Each Plan has one "⋯" menu, on its card and in the Planner, grouped by what each action does: See Plays and Share (on a card it shares the saved six straight away: the phone's share sheet, or the clipboard on a computer); then Rename and Archive (or Restore); then Delete; Archive in the Planner waits until unsaved changes are saved or undone. An archived Plan doesn't open: its card stays shut, its link leads back to the archived list, it keeps its Play links, and the save refuses it until it's restored.
+  update, name or game; New Plan asks for the game first, on New Play's card
+  and cover shelf ("Which game is this Plan for?"); Plan a team opens the
+  Planner on it (on that version, for a game with two: you play Scarlet,
+  so the Plan is for Scarlet). Plan a team from the Codex or a Play
+  already knows its game and skips the shelf. Archived Plans leave the list for their own (`?view=archived`, behind "Archived · N"), as archived Plays do. Each Plan has one "⋯" menu, on its card and in the Planner, grouped by what each action does: See Plays and Share (on a card it shares the saved six straight away: the phone's share sheet, or the clipboard on a computer); then Rename and Archive (or Restore); then Delete; Archive in the Planner waits until unsaved changes are saved or undone. An archived Plan doesn't open: its card stays shut, its link leads back to the archived list, it keeps its Play links, and the save refuses it until it's restored.
 - A Plan is for Both versions (the default) or one version of its group
   (#225). The Planner's head is a path, as a Codex game page's is: "Plans /
   Red and Blue" (a slash divides the steps, so a pair of versions reads

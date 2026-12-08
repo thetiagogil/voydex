@@ -146,6 +146,7 @@ test.describe("Page changes", () => {
 
     await watchFrames(page);
     await games.getByRole("option", { name: "Pokémon Scarlet, 2022" }).click();
+    await games.getByRole("button", { name: "Plan a team" }).click();
     await expect(page).toHaveURL("/app/planner?vg=sv&version=scarlet");
     await expect(pool).toBeVisible();
     await expect(page.getByText(/^Downloading /)).toHaveCount(0);
