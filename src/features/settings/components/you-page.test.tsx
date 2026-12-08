@@ -1,11 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-const installed = vi.hoisted(() => ({ value: false }));
-
-vi.mock("@/platform/local-db/install-prompt", () => ({
-  useIsInstalled: () => installed.value,
-}));
 vi.mock("@/platform/offline/use-offline-data", () => ({
   useOfflineData: () => ({
     counts: {
@@ -22,14 +17,20 @@ vi.mock("@/platform/offline/use-offline-data", () => ({
 
 import { YouPage } from "./you-page";
 
+const leave = {
+  action: async () => undefined,
+  title: "Leave the app",
+} as const;
+const logOut = { action: async () => undefined, title: "Log out" } as const;
+
 const render = (props: Partial<Parameters<typeof YouPage>[0]> = {}) =>
   renderToStaticMarkup(
     <YouPage
       displayName="Ash"
       email={null}
       icon={null}
-      signOutAction={async () => undefined}
       trainerSince="November 2026"
+      wayOut={leave}
       {...props}
     />,
   );
@@ -68,33 +69,36 @@ describe("YouPage", () => {
     expect(sections).toBeGreaterThan(pages);
   });
 
-  it("offers Log in until you have, then Log out at the foot", () => {
-    const signedOut = render({ profile });
-    const signedIn = render({ email: "ash@example.test", profile });
+  it("ends on one way out: Leave the app before you log in, Log out after", () => {
+    const local = render({ profile });
+    const online = render({
+      email: "ash@example.test",
+      profile,
+      wayOut: logOut,
+    });
 
-    expect(signedOut).toContain("Log in");
-    expect(signedOut).not.toContain("Log out");
-    expect(signedIn).not.toContain("Bring your Plays from your account");
-    /* Log out is the last thing on the page, after the profile. */
-    expect(signedIn.indexOf("Log out")).toBeGreaterThan(
-      signedIn.indexOf("data-sections"),
-    );
-  });
+    /* Leave the app ends on Log in, so there is no Log in row. */
+    expect(local).not.toContain("Log in");
+    expect(local).toContain("Leave the app");
+    expect(local).not.toContain("Log out");
+    expect(online).toContain("Log out");
+    expect(online).not.toContain("Leave the app");
+    expect(online).not.toContain("Log in");
 
-  it("offers Leave the app in a browser and not once installed", () => {
-    installed.value = false;
-    expect(render()).toContain("Leave the app");
+    /* Both are the same button, the last thing on the page. */
+    for (const [markup, title] of [
+      [local, "Leave the app"],
+      [online, "Log out"],
+    ] as const) {
+      const button = markup.lastIndexOf("<button");
 
-    installed.value = true;
-    try {
-      const markup = render();
-
-      expect(markup).not.toContain("Leave the app");
-      /* Everything else stays. */
-      expect(markup).toContain("Settings");
-      expect(markup).toContain("Log in");
-    } finally {
-      installed.value = false;
+      expect(button).toBeGreaterThan(markup.indexOf("data-sections"));
+      expect(markup.indexOf(title, button)).toBeGreaterThan(button);
     }
+    expect(local.slice(local.lastIndexOf("<button"))).toBe(
+      online
+        .slice(online.lastIndexOf("<button"))
+        .replace("Log out", "Leave the app"),
+    );
   });
 });

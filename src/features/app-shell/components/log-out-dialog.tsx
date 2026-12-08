@@ -1,18 +1,13 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import {
-  leaveApp,
-  rememberHasPlays,
-  rememberSignedIn,
-} from "@/config/front-door";
-import { appRoutes } from "@/config/routes";
+import { rememberHasPlays } from "@/config/front-door";
 import {
   closeLogOut,
   logOutAndClear,
   logOutWithoutBackup,
+  useEndOnLogIn,
   useLogOutAsked,
 } from "@/features/app-shell/client/sign-out";
 import { useAuthSession } from "@/platform/local-db/account-session";
@@ -55,8 +50,8 @@ const stuckCopy = {
  * home shows the front page, not the app.
  */
 export const LogOutDialog = () => {
-  const router = useRouter();
   const asked = useLogOutAsked();
+  const endOnLogIn = useEndOnLogIn();
   const userId = useAuthSession()?.userId ?? null;
   const [pending, setPending] = useState<Pending>(null);
   const [stuck, setStuck] = useState<Stuck>(null);
@@ -92,12 +87,10 @@ export const LogOutDialog = () => {
         : "That didn't work, so you're still logged in. Try again.",
     );
 
+  /* Logged out is out of the app too, as Leave the app is. */
   const leave = () => {
-    rememberSignedIn(false);
-    /* Logged out is out of the app too: Back home shows the front page. */
-    leaveApp();
     close();
-    router.push(appRoutes.login);
+    endOnLogIn();
   };
 
   const logOut = async () => {

@@ -1,7 +1,11 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useSyncExternalStore } from "react";
 
+import { leaveApp, rememberSignedIn } from "@/config/front-door";
+import { appRoutes } from "@/config/routes";
+import { useAuthSession } from "@/platform/local-db/account-session";
 import {
   logOutAnyway,
   logOutClean,
@@ -61,6 +65,59 @@ export const useLogOutAsked = () =>
 
 /* A Log out button's action: it asks, and the dialog does the rest. */
 export const useAskLogOut = () => async () => askLogOut();
+
+/*
+ * Where every way out of the app ends: this browser noted as logged out,
+ * the device out of the app (Back home shows the front page) and the Log in
+ * page open, to log in or continue without an account.
+ */
+export const useEndOnLogIn = () => {
+  const router = useRouter();
+
+  return useCallback(() => {
+    rememberSignedIn(false);
+    leaveApp();
+    router.push(appRoutes.login);
+  }, [router]);
+};
+
+/*
+ * The one way out in the account menu and on You, the same row in the same
+ * place for both: Log out once you're logged in (it asks first, then backs
+ * up), Leave the app on a device used without an account (nothing to back
+ * up or remove, so it goes at once). Both end on Log in.
+ */
+export const getWayOut = (signedIn: boolean) =>
+  signedIn
+    ? ({
+        description: "Your Plays are backed up first",
+        title: "Log out",
+      } as const)
+    : ({
+        description: "Your Plays stay on this device",
+        title: "Leave the app",
+      } as const);
+
+/* What the way out does: asks to log out, or leaves for Log in at once. */
+export const getWayOutAction =
+  (signedIn: boolean, ask: () => void, endOnLogIn: () => void) => async () => {
+    if (signedIn) ask();
+    else endOnLogIn();
+  };
+
+/*
+ * The way out with its action, by this browser's session (what Log out
+ * itself needs), not by the account's email.
+ */
+export const useWayOut = () => {
+  const signedIn = Boolean(useAuthSession());
+  const endOnLogIn = useEndOnLogIn();
+
+  return {
+    ...getWayOut(signedIn),
+    action: getWayOutAction(signedIn, askLogOut, endOnLogIn),
+  };
+};
 
 const signOutHere = () => signOutOfAccount(getBrowserSupabaseClient().auth);
 
