@@ -40,7 +40,7 @@ export type PlayMomentContext = {
   badgeByMilestoneId?: ReadonlyMap<number, MilestoneBadge>;
   /* Milestones that are trophies (the League, trials), in gold. */
   trophyMilestoneIds?: ReadonlySet<number>;
-  typeByFormId?: ReadonlyMap<number, PokemonTypeSlug>;
+  typeSlugsByFormId?: ReadonlyMap<number, readonly PokemonTypeSlug[]>;
 };
 
 /*
@@ -50,7 +50,7 @@ export type PlayMomentContext = {
 export type PlayMomentContextEntries = {
   badgeByMilestoneId: [number, MilestoneBadge][];
   trophyMilestoneIds: number[];
-  typeByFormId: [number, PokemonTypeSlug][];
+  typeSlugsByFormId: [number, PokemonTypeSlug[]][];
 };
 
 export const toPlayMomentContext = (
@@ -58,29 +58,30 @@ export const toPlayMomentContext = (
 ): PlayMomentContext => ({
   badgeByMilestoneId: new Map(entries.badgeByMilestoneId),
   trophyMilestoneIds: new Set(entries.trophyMilestoneIds),
-  typeByFormId: new Map(entries.typeByFormId),
+  typeSlugsByFormId: new Map(entries.typeSlugsByFormId),
 });
 
 /* The types of the forms on a team, for moment medallions. */
-export const getPlayMomentTypeByFormId = (
+export const getPlayMomentTypeSlugsByFormId = (
   members: readonly {
     form_id: number | null;
     primaryType: { slug: string } | null;
+    secondaryType: { slug: string } | null;
   }[],
-): ReadonlyMap<number, PokemonTypeSlug> => {
-  const typeByFormId = new Map<number, PokemonTypeSlug>();
+): ReadonlyMap<number, readonly PokemonTypeSlug[]> => {
+  const typeSlugsByFormId = new Map<number, PokemonTypeSlug[]>();
 
   for (const member of members) {
-    if (
-      member.form_id !== null &&
-      member.primaryType &&
-      isPokemonTypeSlug(member.primaryType.slug)
-    ) {
-      typeByFormId.set(member.form_id, member.primaryType.slug);
+    const typeSlugs = [member.primaryType, member.secondaryType].flatMap(
+      (type) => (type && isPokemonTypeSlug(type.slug) ? [type.slug] : []),
+    );
+
+    if (member.form_id !== null && typeSlugs.length) {
+      typeSlugsByFormId.set(member.form_id, typeSlugs);
     }
   }
 
-  return typeByFormId;
+  return typeSlugsByFormId;
 };
 
 const teamEventTypeSlugs = new Set([
@@ -202,8 +203,8 @@ export const getPlayMomentRecord = (
   if (teamEventTypeSlugs.has(eventTypeSlug)) {
     const line = getPlayMomentTeamLine(event);
     const { formId, imageUrl, name } = line.outcome;
-    const type =
-      formId === null ? null : (context.typeByFormId?.get(formId) ?? null);
+    const typeSlugs =
+      formId === null ? [] : (context.typeSlugsByFormId?.get(formId) ?? []);
 
     return {
       description: getDescription(event),
@@ -216,7 +217,7 @@ export const getPlayMomentRecord = (
             imageUrl,
             kind: "pokemon",
             name,
-            typeSlugs: type ? [type] : [],
+            typeSlugs,
           }
         : { icon: line.icon, kind: "status" },
     };

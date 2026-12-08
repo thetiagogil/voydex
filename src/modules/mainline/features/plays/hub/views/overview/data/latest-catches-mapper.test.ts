@@ -90,7 +90,7 @@ describe("buildOverviewLatestCatches", () => {
   const rows = [row(35, "2026-01-01T10:00:00Z")];
   const forms = getLatestCatchForms(rows, [form(350, 35, "Clefairy")]);
 
-  it("gives each catch its art and the tint of its newest type", () => {
+  it("gives each catch its art and its newest types", () => {
     const catches = buildOverviewLatestCatches(rows, forms, {
       attributes: [
         {
@@ -118,14 +118,39 @@ describe("buildOverviewLatestCatches", () => {
         imageUrl: expect.stringContaining("clefairy.webp"),
         name: "Species 35",
         speciesId: 35,
-        typeSlug: "fairy",
+        typeSlugs: ["fairy"],
       },
     ]);
   });
 
+  it("gives a catch every type it has", () => {
+    const lucarioRows = [row(448, "2026-01-01T10:00:00Z")];
+    const catches = buildOverviewLatestCatches(
+      lucarioRows,
+      getLatestCatchForms(lucarioRows, [form(4480, 448, "Lucario")]),
+      {
+        attributes: [
+          {
+            form_id: 4480,
+            generation_start_id: 4,
+            primary_type_id: 2,
+            secondary_type_id: 9,
+          },
+        ],
+        forms: [],
+        types: [
+          { id: 2, name: "Fighting", slug: "fighting" },
+          { id: 9, name: "Steel", slug: "steel" },
+        ],
+      },
+    );
+
+    expect(catches[0]?.typeSlugs).toEqual(["fighting", "steel"]);
+  });
+
   it("still lists a catch when its form or types were not read", () => {
     expect(buildOverviewLatestCatches(rows, new Map(), null)).toEqual([
-      { imageUrl: null, name: "Species 35", speciesId: 35, typeSlug: null },
+      { imageUrl: null, name: "Species 35", speciesId: 35, typeSlugs: [] },
     ]);
   });
 });

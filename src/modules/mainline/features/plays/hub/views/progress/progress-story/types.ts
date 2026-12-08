@@ -8,6 +8,7 @@ import type {
   PlayStamp,
 } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import type { PlayTeamSnapshotMember } from "@/modules/mainline/features/plays/shared/data/play-team-snapshot";
+import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { PokemonForm } from "@/modules/reference/types";
 
 import type { StoryPlacePokemonGroup } from "./data/story-place-pokemon";
@@ -76,6 +77,8 @@ export type StoryDecisionOption = {
   imageUrl: string | null;
   label: string;
   speciesName: string | null;
+  /* Its Pokémon's types, as the Play's game has them; empty without one. */
+  typeSlugs: readonly string[];
 };
 
 export type StoryMilestonePrerequisite = {
@@ -219,6 +222,8 @@ export type MainlinePlayProgressStoryData = {
   badgeTypes: { id: number; slug: string }[];
   categories: StoryCategorySource[];
   decisionForms: Pick<PokemonForm, "id" | "slug">[];
+  /* The snapshots' and the choices' Pokémon types, at the Play's game. */
+  formTypeSlugs: Record<number, PokemonTypeSlug[]>;
   milestones: StoryMilestoneSource[];
   placePokemon: StoryPlacePokemonSource[];
   steps: StoryRoadmapStepSource[];

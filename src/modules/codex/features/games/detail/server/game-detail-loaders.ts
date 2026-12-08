@@ -104,7 +104,7 @@ export const loadGameDetailRows = async (
     : [];
   const [versionExclusives, leaders] = await Promise.all([
     loadVersionExclusiveRows(supabase, versionGroup, versions),
-    loadGameLeaderRows(supabase, versionGroup.id),
+    loadGameLeaderRows(supabase, versionGroup.id, versionGroup.generation_id),
   ]);
 
   return {

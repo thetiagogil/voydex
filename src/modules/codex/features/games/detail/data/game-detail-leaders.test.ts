@@ -84,6 +84,21 @@ describe("pickLeaderAce", () => {
 
 describe("buildGameLeaders", () => {
   const rows: CodexLeaderRows = {
+    attributes: [
+      /* Drednaw: Water and Rock; its ace reads by the stored form. */
+      {
+        form_id: 83400,
+        generation_start_id: 8,
+        primary_type_id: 3,
+        secondary_type_id: 6,
+      },
+      {
+        form_id: 86100,
+        generation_start_id: 8,
+        primary_type_id: 17,
+        secondary_type_id: 18,
+      },
+    ],
     battleFormBases: [{ base_form_id: 83400, battle_form_id: 83401 }],
     forms: [
       { id: 83400, is_default: true, name: "Drednaw", slug: "drednaw" },
@@ -198,8 +213,11 @@ describe("buildGameLeaders", () => {
     ],
     types: [
       { id: 3, name: "Water", slug: "water" },
+      { id: 6, name: "Rock", slug: "rock" },
       { id: 7, name: "Fighting", slug: "fighting" },
       { id: 9, name: "Ghost", slug: "ghost" },
+      { id: 17, name: "Dark", slug: "dark" },
+      { id: 18, name: "Fairy", slug: "fairy" },
     ],
   };
 
@@ -212,16 +230,23 @@ describe("buildGameLeaders", () => {
       "Leon",
     ]);
     expect(leaders[0]).toMatchObject({
-      ace: { imageUrl: expect.stringContaining("/drednaw"), name: "Drednaw" },
+      ace: {
+        imageUrl: expect.stringContaining("/drednaw"),
+        name: "Drednaw",
+        typeSlugs: ["water", "rock"],
+      },
       place: "Hulbury",
       portraitUrl: expect.stringContaining("/trainers/nessa.webp"),
       role: "gym-leader",
       type: { name: "Water", slug: "water" },
     });
-    expect(leaders[1].ace?.name).toBe("Grimmsnarl");
+    expect(leaders[1].ace).toMatchObject({
+      name: "Grimmsnarl",
+      typeSlugs: ["dark", "fairy"],
+    });
     /* A variant ace reads by its form's name; a Champion has no type. */
     expect(leaders[2]).toMatchObject({
-      ace: { name: "Galarian Meowth" },
+      ace: { name: "Galarian Meowth", typeSlugs: [] },
       type: null,
     });
   });

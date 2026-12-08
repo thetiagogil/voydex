@@ -4,7 +4,8 @@ export type MyPlanMember = {
   imageUrl: string | null;
   name: string;
   slot: number;
-  typeSlug: string | null;
+  /* Every type it has, as the Plan's game has them. */
+  typeSlugs: readonly string[];
 };
 
 export type MyPlan = {

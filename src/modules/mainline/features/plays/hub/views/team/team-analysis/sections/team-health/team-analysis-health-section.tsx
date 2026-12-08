@@ -93,7 +93,7 @@ const TeamHealthTipRow = ({
             name={subject.pokemon}
             className="size-8 shrink-0"
             imageUrl={member ? getPlayTeamMemberImageUrl(member) : null}
-            typeSlugs={[]}
+            typeSlugs={[member?.primaryType?.slug, member?.secondaryType?.slug]}
           />
         }
         name={subject.pokemon}

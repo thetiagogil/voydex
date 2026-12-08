@@ -1,5 +1,6 @@
 import { readMainlinePlayMilestoneTimelineSnapshots } from "@/modules/mainline/features/plays/shared/client/play-timeline-reader";
 import {
+  getPlayTeamSnapshotFormIds,
   parsePlayTeamSnapshot,
   type PlayTeamSnapshotMember,
 } from "@/modules/mainline/features/plays/shared/data/play-team-snapshot";
@@ -15,6 +16,7 @@ import { toBaseStats } from "@/modules/reference/features/pokemon/domain/battle-
 import { applyMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/data/move-attribute-overrides";
 import { readMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/server/move-override-reader";
 import { readLegendarySpecies } from "@/modules/reference/features/pokemon/server/legendary-species-reader";
+import { readFormTypeSlugs } from "@/modules/reference/features/pokemon/server/form-type-reader";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 import { uniqueNumberIds } from "@/shared/utils/collections";
 
@@ -513,6 +515,14 @@ export const readMainlinePlayStoryMatchupRows = async (
     throw new Error("Unable to load the Play's Story opponents.");
   }
 
+  /* The teams then, each Pokémon with its types as the Play's game has them. */
+  const snapshotTypeSlugs = await readFormTypeSlugs(
+    supabase,
+    snapshotEvents.flatMap((event) =>
+      getPlayTeamSnapshotFormIds(event.team_snapshots),
+    ),
+    generationId,
+  );
   const snapshotsByMilestoneId = new Map<number, PlayTeamSnapshotMember[]>();
 
   for (const event of snapshotEvents) {
@@ -522,7 +532,7 @@ export const readMainlinePlayStoryMatchupRows = async (
     ) {
       snapshotsByMilestoneId.set(
         event.milestone_id,
-        parsePlayTeamSnapshot(event.team_snapshots),
+        parsePlayTeamSnapshot(event.team_snapshots, snapshotTypeSlugs),
       );
     }
   }

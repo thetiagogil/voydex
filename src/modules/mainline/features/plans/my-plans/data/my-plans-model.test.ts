@@ -91,7 +91,7 @@ describe("Plans model", () => {
             imageUrl: null,
             name: "Charizard",
             slot: 1,
-            typeSlug: "fire",
+            typeSlugs: ["fire", "flying"],
           },
         ],
         name: "Fire run",

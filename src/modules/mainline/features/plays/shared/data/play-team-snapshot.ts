@@ -5,11 +5,14 @@ import {
 
 /* One Pokémon of the team saved with a milestone when it was recorded. */
 export type PlayTeamSnapshotMember = {
+  formId: number | null;
   formName: string | null;
   imageUrl: string | null;
   isShiny: boolean;
   position: number;
   speciesName: string;
+  /* Every type it has, as the Play's game has them; empty when not read. */
+  typeSlugs: readonly string[];
 };
 
 type UnknownRecord = Record<string, unknown>;
@@ -20,12 +23,32 @@ const isRecord = (value: unknown): value is UnknownRecord =>
 const toText = (value: unknown) =>
   typeof value === "string" && value.trim() ? value : null;
 
+const toFormId = (value: unknown) => {
+  const formId = Number(value);
+
+  return value !== null && Number.isInteger(formId) && formId > 0
+    ? formId
+    : null;
+};
+
+/* The forms a timeline event's `team_snapshots` name, for their types. */
+export const getPlayTeamSnapshotFormIds = (value: unknown): number[] =>
+  Array.isArray(value)
+    ? value.flatMap((member) => {
+        const formId = isRecord(member) ? toFormId(member.form_id) : null;
+
+        return formId === null ? [] : [formId];
+      })
+    : [];
+
 /*
- * A timeline event's `team_snapshots`, in team order. Entries without a
- * position or a species are dropped; a shiny Pokémon gets its shiny art.
+ * A timeline event's `team_snapshots`, in team order, each with its types
+ * from `typeSlugsByFormId`. Entries without a position or a species are
+ * dropped; a shiny Pokémon gets its shiny art.
  */
 export const parsePlayTeamSnapshot = (
   value: unknown,
+  typeSlugsByFormId: Readonly<Record<number, readonly string[]>> = {},
 ): PlayTeamSnapshotMember[] => {
   if (!Array.isArray(value)) {
     return [];
@@ -41,6 +64,7 @@ export const parsePlayTeamSnapshot = (
       const speciesName = toText(member.species_name);
       const formName = toText(member.form_name);
       const isShiny = member.is_shiny === true;
+      const formId = toFormId(member.form_id);
 
       if (!Number.isFinite(position) || !speciesName) {
         return [];
@@ -53,6 +77,7 @@ export const parsePlayTeamSnapshot = (
 
       return [
         {
+          formId,
           formName,
           imageUrl: isShiny
             ? getPokemonFormShinyImageUrl(imageForm)
@@ -60,6 +85,7 @@ export const parsePlayTeamSnapshot = (
           isShiny,
           position,
           speciesName,
+          typeSlugs: formId === null ? [] : (typeSlugsByFormId[formId] ?? []),
         },
       ];
     })

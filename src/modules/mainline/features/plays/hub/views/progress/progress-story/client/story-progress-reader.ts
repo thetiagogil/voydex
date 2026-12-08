@@ -4,6 +4,8 @@ import { loadChunkedReferenceRows } from "@/modules/reference/reference-rows";
 import { uniqueNumberIds } from "@/shared/utils/collections";
 
 import { getMilestoneBadgeTypeId } from "@/modules/mainline/features/plays/shared/data/play-stamps";
+import { getPlayTeamSnapshotFormIds } from "@/modules/mainline/features/plays/shared/data/play-team-snapshot";
+import { readFormTypeSlugs } from "@/modules/reference/features/pokemon/server/form-type-reader";
 import { getStoryStepsForGame } from "../data/story-route-model";
 import {
   getRuledOutDecisionFormIds,
@@ -28,7 +30,7 @@ type PlaceEncounterRow = {
   nickname: string | null;
   pokemon_forms: { name: string; slug: string } | null;
   price: string | null;
-  trade_for: { name: string; slug: string } | null;
+  trade_for: { id: number; name: string; slug: string } | null;
   version_group_id: number;
 };
 
@@ -42,6 +44,7 @@ type PlaceEncounterRow = {
 const readStoryPlacePokemon = async (
   supabase: ServerSupabaseClient,
   gameId: number | null,
+  generationId: number | null,
   versionGroupIds: number[],
   locationIds: number[],
   ruledOutFormIds: ReadonlyMap<number, ReadonlySet<number>>,
@@ -57,7 +60,7 @@ const readStoryPlacePokemon = async (
         .schema("reference")
         .from("pokemon_encounters")
         .select(
-          "condition, form_id, game_id, giver, level_min, level_max, location_id, nickname, price, version_group_id, pokemon_forms!form_id(name, slug), trade_for:pokemon_forms!trade_for_form_id(name, slug), held_item:items(name), encounter_ways(name, slug, sort_order)",
+          "condition, form_id, game_id, giver, level_min, level_max, location_id, nickname, price, version_group_id, pokemon_forms!form_id(name, slug), trade_for:pokemon_forms!trade_for_form_id(id, name, slug), held_item:items(name), encounter_ways(name, slug, sort_order)",
         )
         .in("location_id", ids)
         .in("version_group_id", versionGroupIds)
@@ -67,6 +70,11 @@ const readStoryPlacePokemon = async (
         .order("id", { ascending: true })
         .range(from, to),
     "Unable to load the Pokémon found on the Story's way.",
+  );
+  const typeSlugsByFormId = await readFormTypeSlugs(
+    supabase,
+    rows.flatMap((row) => [row.form_id, row.trade_for?.id ?? null]),
+    generationId,
   );
   const byPlace = new Map<
     string,
@@ -100,10 +108,17 @@ const readStoryPlacePokemon = async (
         heldItem: row.held_item?.name ?? null,
         nickname: row.nickname,
         price: row.price,
-        tradeFor: row.trade_for,
+        tradeFor: row.trade_for
+          ? {
+              name: row.trade_for.name,
+              slug: row.trade_for.slug,
+              typeSlugs: typeSlugsByFormId[row.trade_for.id] ?? [],
+            }
+          : null,
       },
       levelMax: row.level_max ?? row.level_min ?? null,
       levelMin: row.level_min ?? row.level_max ?? null,
+      typeSlugs: typeSlugsByFormId[row.form_id] ?? [],
       wayName: row.encounter_ways.name,
       waySlug: row.encounter_ways.slug,
       waySortOrder: row.encounter_ways.sort_order,
@@ -147,12 +162,15 @@ const getDecisionPokemonFormIds = (
 
 /*
  * Story's read: the Play's categories and milestones, its game's roadmap
- * (places and milestones in the walkthrough's order), the team snapshots recorded with them, the decision Pokémon's art and the badge types, so a
- * gym badge (or Alola trial) wears its type on the stamp card and in its row.
+ * (places and milestones in the walkthrough's order), the team snapshots
+ * recorded with them, the decision Pokémon's art, every Pokémon's types as
+ * the Play's game has them, and the badge types, so a gym badge (or Alola
+ * trial) wears its type on the stamp card and in its row.
  */
 export const readMainlinePlayStoryProgress = async (
   supabase: ServerSupabaseClient,
   playId: string,
+  generationId: number | null,
 ): Promise<MainlinePlayProgressStoryData> => {
   const [categoriesResult, milestonesResult, snapshotEvents, playResult] =
     await Promise.all([
@@ -197,7 +215,7 @@ export const readMainlinePlayStoryProgress = async (
       getMilestoneBadgeTypeId(milestone.badge_refs),
     ),
   );
-  const [decisionFormsResult, badgeTypesResult, stepsResult] =
+  const [decisionFormsResult, badgeTypesResult, stepsResult, formTypeSlugs] =
     await Promise.all([
       decisionFormIds.length
         ? supabase
@@ -223,6 +241,17 @@ export const readMainlinePlayStoryProgress = async (
             .in("version_group_id", versionGroupIds)
             .order("sort_order", { ascending: true })
         : { data: [], error: null },
+      /* The snapshots' and the choices' Pokémon, as the Play's game has them. */
+      readFormTypeSlugs(
+        supabase,
+        [
+          ...snapshotEvents.flatMap((event) =>
+            getPlayTeamSnapshotFormIds(event.team_snapshots),
+          ),
+          ...decisionFormIds,
+        ],
+        generationId,
+      ),
     ]);
 
   if (decisionFormsResult.error) {
@@ -256,6 +285,7 @@ export const readMainlinePlayStoryProgress = async (
     readStoryPlacePokemon(
       supabase,
       gameId,
+      generationId,
       versionGroupIds,
       pokemonLocationIds,
       getRuledOutDecisionFormIds(milestones),
@@ -277,6 +307,7 @@ export const readMainlinePlayStoryProgress = async (
     badgeTypes: badgeTypesResult.data ?? [],
     categories: categoriesResult.data ?? [],
     decisionForms: decisionFormsResult.data ?? [],
+    formTypeSlugs,
     milestones,
     placePokemon,
     snapshotEvents,
