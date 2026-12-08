@@ -230,10 +230,22 @@ export const PlannerWorkspace = ({
         setExpansions(continued.expansionVersionGroupIds);
         setVersionGameSlug(continued.versionGameSlug);
       },
-      onShareImported: () => setIsShareOpen(false),
+      onShareImported: (share) => {
+        setIsShareOpen(false);
+        /* A link for the game's other version opens on that version. */
+        if (
+          share.versionGameSlug &&
+          context.versionGroup.games.some(
+            (game) => game.slug === share.versionGameSlug,
+          )
+        ) {
+          setVersionGameSlug(share.versionGameSlug);
+        }
+      },
       setSlots: team.setSlots,
       trainerId: data.trainerId,
       versionGroup: context.versionGroup,
+      versionGroups: data.versionGroups,
     });
   /* A save downloads a game not on the device yet: online only. */
   const gameOnDevice = useLocalRead(
@@ -432,8 +444,10 @@ export const PlannerWorkspace = ({
   };
 
   const shareLink = `${origin}${getPlanSharePath(
-    toPlanShare(team.slots, byId, context.versionGroup.slug),
-    versionGame.slug,
+    toPlanShare(team.slots, byId, {
+      versionGameSlug: versionGame.slug,
+      versionGroupSlug: context.versionGroup.slug,
+    }),
   )}`;
 
   const band = (

@@ -17,11 +17,11 @@ export const MainlinePlannerRoute = ({
   ...input
 }: {
   planId: string | null;
-  /* A new Plan's version, as New Play's shelf picked it; null for both. */
+  /* A new Plan's version, as New Plan's shelf or a shared link has it. */
   versionGameSlug?: string | null;
   versionGroupSlug: string | null;
 }) => {
-  const { key, read } = plannerPageRead(input);
+  const { key, read } = plannerPageRead({ ...input, versionGameSlug });
   const data = useLocalPageData(key, read);
 
   /* An archived Plan stays in the archived list; it doesn't open. */

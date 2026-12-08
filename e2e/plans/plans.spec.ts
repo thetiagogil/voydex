@@ -129,6 +129,28 @@ test.describe("Team Planner", () => {
     await expect(game).toHaveAccessibleName("Game: Sword");
   });
 
+  test("shares a readable link that opens as a new Plan on its version", async ({
+    page,
+  }) => {
+    await page.goto("/app/planner?version=shield&team=corviknight,pikachu");
+
+    /* The team is in, the address keeps only the version. */
+    await expect(
+      page.getByRole("combobox", { name: /^Game:/ }),
+    ).toHaveAccessibleName("Game: Shield");
+    await expect(
+      page.getByRole("region", { name: "Your team" }).getByText("2 of 6"),
+    ).toBeVisible();
+    await expect(page).toHaveURL("/app/planner?version=shield");
+
+    /* A new Plan shares the same link, read as it is. */
+    await page.getByRole("button", { name: "Share" }).click();
+    const dialog = page.getByRole("dialog", { name: "Share or import a Plan" });
+    await expect(dialog.getByRole("textbox", { name: "Export" })).toHaveValue(
+      /\/app\/planner\?version=shield&team=corviknight,pikachu$/,
+    );
+  });
+
   test("offers a Galarian bird beside its Kantonian form", async ({ page }) => {
     await page.goto("/app/planner?vg=swsh");
     const picker = page.getByRole("region", { name: "Pick your Pokémon" });

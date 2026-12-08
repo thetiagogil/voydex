@@ -38,9 +38,12 @@ As built (v3):
   its "⋯", renames it without Unlock, since the lock guards only the team
   Plays compare against. A Plan is a team, so it keeps no challenge rules or
   tags: those belong to Plays (and rule sets to the Library). Share (beside
-  Save on a new Plan, in the "⋯" of a saved one) puts the version in the
-  link and the six Pokémon in its hash; importing opens it as a new unsaved
-  Plan on that version. Switching game carries the team over, unsaved edits included, as
+  Save on a new Plan, in the "⋯" of a saved one) gives a link you can read,
+  the version and the team by name
+  (`/app/planner?version=scarlet&team=koraidon,skeledirge`, gaps left out);
+  opening or importing it makes a new unsaved Plan on that version, and the
+  address then keeps only the version. Older links (the game, and the team
+  as a code after "#plan=") still import. Switching game carries the team over, unsaved edits included, as
   the new game can have it: a Pokémon it doesn't have leaves the team, and
   one that stays loses what the game doesn't offer it (an ability, held
   item, nature, gender or a move it can't learn there). A Plan with a team always asks first ("Switch game?"), listing each Pokémon with its picture under "Leaves the team" or "Loses part of its build"; the switch waits on a save. A followed Plan opens locked ("Locked: followed by 2 Plays."): its first edit asks "Unlock this Plan?", saying that a save changes how each Play compares with it, and its game stays the same while Plays follow it. See Plays in its "⋯" menu lists each Play with its current team; a card opens the Play. While a switch is checked and opens, the page stays as it was, with no spinner, until the new game's Planner replaces it.

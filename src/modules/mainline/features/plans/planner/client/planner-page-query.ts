@@ -103,6 +103,8 @@ const readSavedPlan = async (
 
 type PlannerPageInput = {
   planId: string | null;
+  /* A new Plan's version (`?version=`), which names its game too. */
+  versionGameSlug?: string | null;
   versionGroupSlug: string | null;
 };
 
@@ -116,13 +118,16 @@ const readPlannerFile = async <Data>(path: string | null) => {
 
 /*
  * The Team Planner: a saved Plan (by id) or a blank one, read in the
- * version group asked for (`?vg=`), else the Plan's own, else the newest.
+ * version group asked for (`?vg=`), else the one of the version asked for
+ * (`?version=`, as a shared link has it), else the Plan's own, else the
+ * newest.
  * The game's Pokémon come from its pre-built file, so nothing waits on the
  * game's download (the page starts it in the background). Null when the
  * Plan doesn't exist or isn't the trainer's.
  */
 export const getPlannerPageData = async ({
   planId,
+  versionGameSlug = null,
   versionGroupSlug,
 }: PlannerPageInput): Promise<PlannerPageData | null> => {
   const supabase = await getLocalQueryClient();
@@ -136,9 +141,15 @@ export const getPlannerPageData = async ({
     return null;
   }
 
+  const versionsGroupSlug = versionGameSlug
+    ? games.versionGroups.find((group) =>
+        group.games.some((game) => game.slug === versionGameSlug),
+      )?.slug
+    : undefined;
   const slug =
-    games.baseSlugBySlug[versionGroupSlug ?? plan?.versionGroupSlug ?? ""] ??
-    games.versionGroups[0]?.slug;
+    games.baseSlugBySlug[
+      versionGroupSlug ?? versionsGroupSlug ?? plan?.versionGroupSlug ?? ""
+    ] ?? games.versionGroups[0]?.slug;
   const { context } = await readPlannerFile<PlannerGameFile>(
     slug ? plannerFiles.game(slug) : null,
   );
@@ -155,6 +166,6 @@ export const getPlannerPageData = async ({
 export const plannerPageRead = (
   input: PlannerPageInput,
 ): MainlinePageRead<PlannerPageData> => ({
-  key: `planner:${input.planId ?? "new"}:${input.versionGroupSlug ?? ""}`,
+  key: `planner:${input.planId ?? "new"}:${input.versionGroupSlug ?? ""}:${input.versionGameSlug ?? ""}`,
   read: () => getPlannerPageData(input),
 });

@@ -115,6 +115,16 @@ describe("getPlannerPageData", () => {
     expect(data?.context.versionGroup.slug).toBe("swsh");
   });
 
+  it("opens the game of the version a shared link names", async () => {
+    const data = await getPlannerPageData({
+      planId: null,
+      versionGameSlug: "blue",
+      versionGroupSlug: null,
+    });
+
+    expect(data?.context.versionGroup.slug).toBe("rb");
+  });
+
   it("falls back to the newest game for an address it doesn't know", async () => {
     const data = await getPlannerPageData({
       planId: null,

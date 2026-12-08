@@ -183,15 +183,17 @@ const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
 
 /*
  * Shares a Plan's link straight from its row: the phone's share sheet, or
- * the clipboard on a computer. The link carries only its six Pokémon.
+ * the clipboard on a computer. The link carries its version and six Pokémon.
  */
 const sharePlan = (plan: MyPlan, isPhone: boolean) => {
   const link = `${window.location.origin}${getPlanSharePath(
     toSavedPlanShare(
       plan.members.filter((member) => member.formSlug),
-      plan.versionGroupSlug,
+      {
+        versionGameSlug: plan.gameSlug,
+        versionGroupSlug: plan.versionGroupSlug,
+      },
     ),
-    plan.gameSlug ?? undefined,
   )}`;
 
   return isPhone ? sendPlanLink(link) : copyPlanLink(link);

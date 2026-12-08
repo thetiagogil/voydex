@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import {
   decodePlanShare,
-  encodePlanShare,
   getPlanSharePath,
   toPlannerSlugIndex,
   toPlanShare,
@@ -14,19 +13,56 @@ describe("plan share code", () => {
   const share: PlanShare = {
     slots: [
       { slug: "corviknight" },
-      null,
       { slug: "galarian-articuno" },
       null,
       null,
       null,
+      null,
     ],
+    versionGameSlug: "shield",
     versionGroupSlug: "sword-shield",
   };
 
-  it("round-trips through a full link", () => {
-    const link = `https://voydex.app/mainline/plans/new?vg=sword-shield#${encodePlanShare(share)}`;
+  it("is a link you can read: the version and the team by name", () => {
+    expect(getPlanSharePath(share)).toBe(
+      "/app/planner?version=shield&team=corviknight,galarian-articuno",
+    );
+  });
 
-    expect(decodePlanShare(link)).toEqual(share);
+  it("round-trips through a full link, its gaps closed up", () => {
+    const link = `https://voydex.app${getPlanSharePath({
+      ...share,
+      slots: [{ slug: "corviknight" }, null, { slug: "galarian-articuno" }],
+    })}`;
+
+    expect(decodePlanShare(link)).toEqual({
+      ...share,
+      versionGroupSlug: null,
+    });
+  });
+
+  it("reads an older link, its team a code after #plan=", () => {
+    const code = btoa(
+      JSON.stringify({
+        s: [["corviknight"], 0, ["galarian-articuno"]],
+        v: "swsh",
+      }),
+    ).replace(/=+$/, "");
+
+    expect(
+      decodePlanShare(`https://voydex.app/app/planner?vg=swsh#plan=${code}`),
+    ).toEqual({
+      slots: [
+        { slug: "corviknight" },
+        null,
+        { slug: "galarian-articuno" },
+        null,
+        null,
+        null,
+      ],
+      versionGameSlug: null,
+      versionGroupSlug: "swsh",
+    });
   });
 
   it("reads an older link that also carried roles, and ignores them", () => {
@@ -43,6 +79,12 @@ describe("plan share code", () => {
   it("is null for anything that isn't a Plan", () => {
     expect(decodePlanShare("https://example.com")).toBeNull();
     expect(decodePlanShare("plan=bm90LWpzb24")).toBeNull();
+    expect(decodePlanShare("/app/planner?version=scarlet")).toBeNull();
+    /* A team needs a version or a game, and six at most. */
+    expect(decodePlanShare("/app/planner?team=pikachu")).toBeNull();
+    expect(
+      decodePlanShare("/app/planner?version=scarlet&team=a,b,c,d,e,f,g"),
+    ).toBeNull();
   });
 });
 
@@ -57,7 +99,7 @@ describe("toPlanShare", () => {
       toPlanShare(
         [{ formId: 82300 }, null, { formId: 14401 }, { formId: 1 }],
         slugs,
-        "sword-shield",
+        { versionGameSlug: "shield", versionGroupSlug: "sword-shield" },
       ),
     ).toEqual({
       slots: [
@@ -66,6 +108,7 @@ describe("toPlanShare", () => {
         { slug: "galarian-articuno" },
         null,
       ],
+      versionGameSlug: "shield",
       versionGroupSlug: "sword-shield",
     });
   });
@@ -101,13 +144,13 @@ describe("toPlannerSlugIndex", () => {
 });
 
 describe("toSavedPlanShare", () => {
-  it("puts each saved member in its slot and opens as a new Plan", () => {
+  it("puts each saved member in its slot and shares them in order", () => {
     const share = toSavedPlanShare(
       [
         { formSlug: "pikachu", slot: 2 },
         { formSlug: "galarian-articuno", slot: 6 },
       ],
-      "rb",
+      { versionGameSlug: "blue", versionGroupSlug: "rb" },
     );
 
     expect(share.slots).toEqual([
@@ -118,12 +161,8 @@ describe("toSavedPlanShare", () => {
       null,
       { slug: "galarian-articuno" },
     ]);
-    expect(decodePlanShare(getPlanSharePath(share))).toEqual(share);
-  });
-
-  it("opens a shared Plan on its version", () => {
-    const path = getPlanSharePath(toSavedPlanShare([], "rb"), "blue");
-
-    expect(path.startsWith("/app/planner?vg=rb&version=blue#")).toBe(true);
+    expect(getPlanSharePath(share)).toBe(
+      "/app/planner?version=blue&team=pikachu,galarian-articuno",
+    );
   });
 });

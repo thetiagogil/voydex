@@ -28,6 +28,7 @@ import type {
   PlanMember,
   PlannerPokemon,
   PlannerVersionGroup,
+  PlannerVersionGroupOption,
 } from "@/modules/mainline/features/plans/types";
 
 /* The address mark that opens the unsaved Plan on arrival. */
@@ -39,6 +40,20 @@ const clearAddressHash = () =>
     "",
     window.location.pathname + window.location.search,
   );
+
+/* Once a shared team is in, the address keeps only its version or game. */
+const clearSharedTeam = () => {
+  const query = new URLSearchParams(window.location.search);
+
+  query.delete("team");
+  const rest = query.toString();
+
+  window.history.replaceState(
+    null,
+    "",
+    `${window.location.pathname}${rest ? `?${rest}` : ""}`,
+  );
+};
 
 /*
  * What can come into the Planner from outside: the unsaved Plan kept in this
@@ -57,6 +72,7 @@ export const usePlannerImports = ({
   setSlots,
   trainerId,
   versionGroup,
+  versionGroups,
 }: {
   /* By form slug, and by species slug for older links. */
   bySlug: Map<string, PlannerPokemon>;
@@ -67,10 +83,12 @@ export const usePlannerImports = ({
   fitToVersionGroup: (members: PlanMember[]) => PlanMember[];
   hasSavedPlan: boolean;
   onDraftContinued: (draft: PlanDraft) => void;
-  onShareImported: () => void;
+  onShareImported: (share: PlanShare) => void;
   setSlots: (slots: PlannerSlots) => void;
   trainerId: string;
   versionGroup: PlannerVersionGroup;
+  /* Every game, to find which one a shared version belongs to. */
+  versionGroups: PlannerVersionGroupOption[];
 }) => {
   const router = useRouter();
   const [origin, setOrigin] = useState("");
@@ -133,8 +151,20 @@ export const usePlannerImports = ({
   }, [offered]);
 
   const applyShare = (share: PlanShare) => {
+    /* A link names its version (older ones only their game). */
+    const shareGroupSlug =
+      share.versionGroupSlug ??
+      versionGroups.find((group) =>
+        group.games.some((game) => game.slug === share.versionGameSlug),
+      )?.slug;
+
+    if (!shareGroupSlug) {
+      toast.error("That link is for a game Voydex doesn't have.");
+      return;
+    }
+
     /* A shared Plan always opens as a new one, never over a saved Plan. */
-    if (hasSavedPlan || share.versionGroupSlug !== versionGroup.slug) {
+    if (hasSavedPlan || shareGroupSlug !== versionGroup.slug) {
       if (embedding) {
         toast.error(
           "That link is for another game. Switch to its game first, then import it.",
@@ -156,7 +186,7 @@ export const usePlannerImports = ({
         return pokemon ? newPlanMember(pokemon) : null;
       }),
     );
-    onShareImported();
+    onShareImported(share);
     toast.success(
       missing
         ? `Plan imported. ${missing} Pokémon aren't in ${versionGroup.name}.`
@@ -177,11 +207,14 @@ export const usePlannerImports = ({
       return;
     }
 
-    const share = decodePlanShare(window.location.hash);
+    /* A link's team is in its address (an older link's after "#plan="). */
+    const share = decodePlanShare(
+      window.location.search + window.location.hash,
+    );
 
     if (!share) return;
 
-    clearAddressHash();
+    clearSharedTeam();
     applyShare(share);
     // Only on arrival.
     // eslint-disable-next-line react-hooks/exhaustive-deps
