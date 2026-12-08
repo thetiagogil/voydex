@@ -66,6 +66,14 @@ const coverSizeClassNames = {
       "text-32 md:text-44 w-27.5 border-4 border-white md:h-71 md:w-auto",
     image: "h-auto w-27.5 max-w-full border-4 border-white md:h-71 md:w-auto",
   },
+  /*
+   * A played game's collector card: the cover fits the card's picture box,
+   * as a Pokémon's art fits its own, so the two cards stand as tall.
+   */
+  card: {
+    fallback: "text-20 sm:text-24 h-full",
+    image: "max-h-full max-w-full",
+  },
   /* A picker option's picture: the cover fits its 36px tile. */
   option: {
     fallback: "text-12 h-8 w-6 rounded-xs border-2",

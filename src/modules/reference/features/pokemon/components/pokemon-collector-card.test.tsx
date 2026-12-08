@@ -4,7 +4,11 @@ import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { PokemonCollectorCard } from "./pokemon-collector-card";
+import {
+  collectorCardGridClassName,
+  collectorCardPhoneGridClassName,
+  PokemonCollectorCard,
+} from "./pokemon-collector-card";
 
 const render = (
   props: Partial<Parameters<typeof PokemonCollectorCard>[0]> = {},
@@ -578,5 +582,20 @@ describe("PokemonCollectorCard", () => {
       expect(mark).not.toContain("bubble");
       expect(mark).not.toContain("bg-");
     }
+  });
+});
+
+describe("collectorCardGridClassName", () => {
+  it("lays the Collection two across on a phone, while a team stays three", () => {
+    const classes = collectorCardGridClassName.split(" ");
+
+    expect(classes).toContain("grid-cols-2");
+    /* Three across only from 640px, never on a phone. */
+    expect(classes.filter((name) => name.endsWith("grid-cols-3"))).toEqual([
+      "sm:grid-cols-3",
+    ]);
+    expect(collectorCardPhoneGridClassName).toContain(
+      "min-[22.5rem]:grid-cols-3",
+    );
   });
 });
