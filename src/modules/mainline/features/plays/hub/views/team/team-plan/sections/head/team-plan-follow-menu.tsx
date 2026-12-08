@@ -4,7 +4,6 @@ import { Link } from "@/shared/components/link";
 import { useTransition } from "react";
 import { toast } from "sonner";
 
-import { appRoutes } from "@/config/routes";
 import type { MainlinePlayFollowablePlan } from "@/modules/mainline/features/plays/hub/types";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Button } from "@/shared/components/ui/button";
@@ -34,18 +33,18 @@ export const TeamPlanFollowMenu = ({
   label = "Follow a different Plan",
   picker = false,
   plans,
+  newPlanHref,
   playId,
-  versionGroupSlug,
 }: {
   /* What the button is, where its words are only a Plan's name. */
   ariaLabel?: string;
   currentPlanId: string | null;
   label?: string;
   picker?: boolean;
+  /* Starts a new Plan for this Play's version. */
+  newPlanHref: string;
   plans: MainlinePlayFollowablePlan[];
   playId: string;
-  /* Starts a new Plan for this Play's game. */
-  versionGroupSlug: string | null;
 }) => {
   const [isPending, startTransition] = useTransition();
   const otherPlans = plans.filter((plan) => plan.planId !== currentPlanId);
@@ -110,13 +109,7 @@ export const TeamPlanFollowMenu = ({
               </span>
             </DropdownMenuItem>
           ))}
-          <DropdownMenuItem
-            render={
-              <Link
-                href={appRoutes.mainlinePlanNew(versionGroupSlug ?? undefined)}
-              />
-            }
-          >
+          <DropdownMenuItem render={<Link href={newPlanHref} />}>
             <AppIcon icon={appIcons.actions.create} inline="start" />
             Make a new Plan
           </DropdownMenuItem>

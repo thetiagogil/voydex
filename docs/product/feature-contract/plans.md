@@ -9,8 +9,8 @@ Team plans are separate from plays.
 As built (v3):
 
 - **Team Planner** (`/app/planner`, a saved Plan at
-  `/app/plans/plan?id=`, `?vg=` for the version group): pick a version
-  group on the cover shelf menu (the expansions it includes read under its name), fill six slots from its Pokédexes (one range
+  `/app/plans/plan?id=`, `?vg=` for the game and `&version=` for its
+  version): pick a version in the path's picker, fill six slots from its Pokédexes (one range
   per Pokédex, a Pokédex filter, search, Fully evolved only, type dots; each
   species in its Pokédex form, then every other variant the group has beside
   it, as Galarian Articuno beside Articuno with The Crown Tundra; a variant
@@ -37,42 +37,42 @@ As built (v3):
   browser until saved. A saved Plan shows its name; tapping it, or Rename in
   its "⋯", renames it without Unlock, since the lock guards only the team
   Plays compare against. A Plan is a team, so it keeps no challenge rules or
-  tags: those belong to Plays (and rule sets to the Library). Share (in the "⋯" menu) puts the version group, six
-  Pokémon in a link's hash; importing opens it as a new unsaved
-  Plan. Switching game carries the team over, unsaved edits included, as
+  tags: those belong to Plays (and rule sets to the Library). Share (beside
+  Save on a new Plan, in the "⋯" of a saved one) puts the version in the
+  link and the six Pokémon in its hash; importing opens it as a new unsaved
+  Plan on that version. Switching game carries the team over, unsaved edits included, as
   the new game can have it: a Pokémon it doesn't have leaves the team, and
   one that stays loses what the game doesn't offer it (an ability, held
   item, nature, gender or a move it can't learn there). A Plan with a team always asks first ("Switch game?"), listing each Pokémon with its picture under "Leaves the team" or "Loses part of its build"; the switch waits on a save. A followed Plan opens locked ("Locked: followed by 2 Plays."): its first edit asks "Unlock this Plan?", saying that a save changes how each Play compares with it, and its game stays the same while Plays follow it. See Plays in its "⋯" menu lists each Play with its current team; a card opens the Play. While a switch is checked and opens, the page stays as it was, with no spinner, until the new game's Planner replaces it.
 - **Plans** (`/app/plans`): every Plan as a row like a Play's on the Plays
-  list: its game's two covers stacked (a Plan for one version puts that
-  cover in front and greys the other), the short game name over its name,
+  list: its version's cover, the version's short name over its name,
   when it was updated, its six Pokémon, and where a Play has its ring how
   many Plays follow it (a plain figure, 0 in grey). On a phone the six sit
-  under the name. They are filtered by game and sorted by
+  under the name. They are filtered by version and sorted by
   update, name or game; New Plan asks for the game first, on New Play's card
   and cover shelf ("Which game is this Plan for?"); Plan a team opens the
   Planner on it (on that version, for a game with two: you play Scarlet,
   so the Plan is for Scarlet). Plan a team from the Codex or a Play
-  already knows its game and skips the shelf. Archived Plans leave the list for their own (`?view=archived`, behind "Archived · N"), as archived Plays do. Each Plan has one "⋯" menu, on its card and in the Planner, grouped by what each action does: See Plays and Share (on a card it shares the saved six straight away: the phone's share sheet, or the clipboard on a computer); then Rename and Archive (or Restore); then Delete; Archive in the Planner waits until unsaved changes are saved or undone. An archived Plan doesn't open: its card stays shut, its link leads back to the archived list, it keeps its Play links, and the save refuses it until it's restored.
-- A Plan is for Both versions (the default) or one version of its group
-  (#225). The Planner's head is a path, as a Codex game page's is: "Plans /
-  Red and Blue" (a slash divides the steps, so a pair of versions reads
-  "and", as in the Codex), the game a quiet picker (each game once, with
-  its cover and generation). The version is a setting of the Plan, not a
-  place, so it sits by the title: a small picker showing the two covers
-  stacked as on Plans, both lit for Both versions, or the one in front and
-  the other greyed (its list Both versions, Red only, Blue only). The
-  Plan saves and reopens with its version. Both is stored under the
-  group's first game, a version under its own game (the Plans list then
-  names it, its cover in front and the other greyed). While Plays follow
-  the Plan its game stays (the step only reads, with why) and its version
-  can still change. Under the path the Plan's name, then the version, its
-  "⋯" and Save at the row's end, the main action last as New Plan on Plans; on a phone
-  Save (or Unlock) is on the red bar where Plans has its "+". For one version, its own exclusives need nothing
-  and the other's read "Sword only: trade for it" on the tile and as one
-  Team check step; Both keeps the "needs both" reading. Any Play of the version group can
-  follow it, and a following Play checks the Plan against its own game
-  (#23). A share link carries no version: it opens as Both. A team every Pokémon of which can be caught in one save reads "All catchable in one save". Plan Detail,
+  already knows its version and skips the shelf. Archived Plans leave the list for their own (`?view=archived`, behind "Archived · N"), as archived Plays do. Each Plan has one "⋯" menu, on its card and in the Planner, grouped by what each action does: See Plays and Share (on a card it shares the saved six straight away: the phone's share sheet, or the clipboard on a computer); then Rename and Archive (or Restore); then Delete; Archive in the Planner waits until unsaved changes are saved or undone. An archived Plan doesn't open: its card stays shut, its link leads back to the archived list, it keeps its Play links, and the save refuses it until it's restored.
+- A Plan is for one version, as a Play is (#225, made simpler in #381): you
+  play Scarlet, so the Plan is for Scarlet. The Planner's head is a path,
+  as a Codex game page's is: "Plans / Scarlet", the version a quiet picker
+  listing every version once, with its cover and generation; the other
+  version of the same game keeps the team as it is, another game asks
+  first. There is no version control besides it. The Plan saves and
+  reopens with its version, stored under that version's game; a Plan saved
+  for either version before this opens on its game's first version. While
+  Plays follow the Plan its game stays, so the picker keeps to its own
+  versions (the step only reads, with why, when there is one). Under the
+  path the Plan's name, then Share (a new Plan) or its "⋯" (a saved one)
+  and Save at the row's end, the main action last as New Plan on Plans; on
+  a phone Save (or Unlock) is on the red bar where Plans has its "+". The
+  version's own exclusives need nothing, and the other version's read
+  "Sword only: trade for it" on the tile and as one Team check step. Any
+  Play of the game can follow it, and a following Play checks the Plan
+  against its own version (#23). A Plan made from a Play, the Codex or a
+  share link opens on that version. A team every Pokémon of which can be
+  caught in one save reads "All catchable in one save". Plan Detail,
   Create Play from a Plan, cloning, drafts and the Game List below are
   accepted but not built.
 

@@ -120,4 +120,10 @@ describe("toSavedPlanShare", () => {
     ]);
     expect(decodePlanShare(getPlanSharePath(share))).toEqual(share);
   });
+
+  it("opens a shared Plan on its version", () => {
+    const path = getPlanSharePath(toSavedPlanShare([], "rb"), "blue");
+
+    expect(path.startsWith("/app/planner?vg=rb&version=blue#")).toBe(true);
+  });
 });

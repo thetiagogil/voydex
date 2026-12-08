@@ -127,7 +127,6 @@ describe("getPlannerPageData", () => {
   it("opens a saved Plan on its own game", async () => {
     savedPlan = {
       game_slug: "red",
-      is_either_version: true,
       linked_play_count: 0,
       status_slug: "active",
       team_plan_id: "4f0a7c1e-3b9d-4c2a-8e6f-1a2b3c4d5e6f",
@@ -143,6 +142,8 @@ describe("getPlannerPageData", () => {
 
     expect(data?.plan?.name).toBe("Kanto run");
     expect(data?.context.versionGroup.slug).toBe("rb");
+    /* Saved for either version, it opens on the one its game names. */
+    expect(data?.plan?.versionGameSlug).toBe("red");
   });
 
   it("is null for a Plan that isn't the trainer's", async () => {

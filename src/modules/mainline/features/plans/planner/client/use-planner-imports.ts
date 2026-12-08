@@ -106,7 +106,10 @@ export const usePlannerImports = ({
       }
 
       router.push(
-        `${appRoutes.mainlinePlanNew(draftToOpen.versionGroupSlug)}#${continueDraftHash}`,
+        `${appRoutes.mainlinePlanNew(
+          draftToOpen.versionGroupSlug,
+          draftToOpen.versionGameSlug ?? undefined,
+        )}#${continueDraftHash}`,
       );
       return;
     }

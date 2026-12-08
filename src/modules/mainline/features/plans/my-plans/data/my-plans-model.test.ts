@@ -11,7 +11,8 @@ import {
 } from "./my-plans-model";
 
 const plan = (overrides: Partial<MyPlan>): MyPlan => ({
-  coverGameSlugs: ["sword", "shield"],
+  gameName: "Pokémon Sword",
+  gameShortName: "Sword",
   gameSlug: "sword",
   id: "plan",
   isArchived: false,
@@ -20,8 +21,6 @@ const plan = (overrides: Partial<MyPlan>): MyPlan => ({
   members: [],
   name: "Galar sweep",
   updatedAt: "2026-10-01T10:00:00Z",
-  versionGameName: null,
-  versionGameSlug: null,
   versionGroupName: "Sword and Shield",
   versionGroupSlug: "sword-shield",
   ...overrides,
@@ -32,6 +31,9 @@ const plans = [
   plan({ id: "b", isArchived: true, name: "Alpha" }),
   plan({
     id: "c",
+    gameName: "Pokémon Blue",
+    gameShortName: "Blue",
+    gameSlug: "blue",
     name: "Kanto",
     updatedAt: "2026-10-05T10:00:00Z",
     versionGroupName: "Red and Blue",
@@ -59,11 +61,11 @@ describe("Plans model", () => {
     expect(archived.map((item) => item.id)).toEqual(["b"]);
   });
 
-  it("filters by game", () => {
+  it("filters by the version a Plan is for", () => {
     expect(
       filterAndSortMyPlans(plans, {
         ...defaultMyPlansFilters,
-        game: "red-blue",
+        game: "blue",
       }).map((item) => item.id),
     ).toEqual(["c"]);
     expect(
@@ -73,12 +75,8 @@ describe("Plans model", () => {
         value,
       })),
     ).toEqual([
-      { description: "1 Plan", label: "Red and Blue", value: "red-blue" },
-      {
-        description: "2 Plans",
-        label: "Sword and Shield",
-        value: "sword-shield",
-      },
+      { description: "1 Plan", label: "Pokémon Blue", value: "blue" },
+      { description: "2 Plans", label: "Pokémon Sword", value: "sword" },
     ]);
   });
 
@@ -107,6 +105,7 @@ describe("Plans model", () => {
 
     expect(search("  kan ")).toEqual(["c"]);
     expect(search("RED AND")).toEqual(["c"]);
+    expect(search("blue")).toEqual(["c"]);
     expect(search("chari")).toEqual(["d"]);
     expect(search("missingno")).toEqual([]);
   });

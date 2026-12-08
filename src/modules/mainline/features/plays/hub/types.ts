@@ -288,6 +288,8 @@ export type MainlinePlayFollowablePlan = {
 export type MainlinePlayTeamPlanData = {
   /* Your other Plans for this game, for "Follow a different Plan". */
   followablePlans: MainlinePlayFollowablePlan[];
+  /* The Play's version, which a new Plan from here is for. */
+  gameSlug: string | null;
   teamPlan: MainlinePlayTeamPlanSummary | null;
   versionGroupSlug: string | null;
 };

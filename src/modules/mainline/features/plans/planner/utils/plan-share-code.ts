@@ -125,6 +125,9 @@ export const toSavedPlanShare = (
   versionGroupSlug,
 });
 
-/* Where a share opens: a new Plan for its game, the team in the hash. */
-export const getPlanSharePath = (share: PlanShare) =>
-  `${appRoutes.mainlinePlanNew(share.versionGroupSlug)}#${encodePlanShare(share)}`;
+/*
+ * Where a share opens: a new Plan for its version (in the address, as New
+ * Plan's shelf opens one), the team in the hash.
+ */
+export const getPlanSharePath = (share: PlanShare, versionGameSlug?: string) =>
+  `${appRoutes.mainlinePlanNew(share.versionGroupSlug, versionGameSlug)}#${encodePlanShare(share)}`;

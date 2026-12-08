@@ -124,7 +124,8 @@ test.describe("Page changes", () => {
     await expect(planTeam).toBeVisible();
     await watchFrames(page);
     await planTeam.click();
-    await expect(page).toHaveURL("/app/planner?vg=rb");
+    /* A Plan from a Play is for the Play's version. */
+    await expect(page).toHaveURL("/app/planner?vg=rb&version=blue");
     await expect(
       page.getByRole("main").locator("[aria-busy='true']"),
     ).toBeVisible();

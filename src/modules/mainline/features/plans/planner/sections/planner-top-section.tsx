@@ -14,9 +14,8 @@ import type {
   PlannerVersionGroupOption,
 } from "@/modules/mainline/features/plans/types";
 import { untitledPlanName } from "@/modules/mainline/features/plans/planner/utils/plan-save-input";
-import { GameCoverPair } from "@/modules/reference/features/games/components/game-cover-pair";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
-import { getVersionGroupShortName } from "@/modules/reference/features/games/utils/game-display";
+import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { IconTip } from "@/shared/components/icon-tip";
 import {
@@ -29,17 +28,8 @@ import {
 } from "@/shared/components/phone-title-bar";
 import { SelectControl } from "@/shared/components/select-control";
 import { Button } from "@/shared/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/shared/components/ui/dropdown-menu";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
-
-/* The version step's value for a Plan that is for both versions. */
-const bothVersions = "both";
 
 type PlannerTopSectionProps = {
   /* False while the Plan is locked: an edit asks to unlock it first. */
@@ -51,7 +41,7 @@ type PlannerTopSectionProps = {
   saveNeedsDownload: boolean;
   isSaved: boolean;
   isSaving: boolean;
-  /* A game switch being checked or opening: the picker shows it's working. */
+  /* A game switch being checked or opening: the picker waits. */
   isSwitching: boolean;
   /* Why the game can't change, such as Plays following the Plan. */
   gameFixedReason?: string;
@@ -62,24 +52,25 @@ type PlannerTopSectionProps = {
   onRename: () => void;
   onSave: () => void;
   onShare: () => void;
-  /* A pick in the path: a game, and the one version it is for or null for both. */
-  onGameChange: (slug: string, versionGameSlug: string | null) => void;
+  /* A pick in the path: a version, by its game group's slug and its own. */
+  onGameChange: (versionGroupSlug: string, versionGameSlug: string) => void;
   /* A saved Plan, for its actions menu (Rename, Archive, Delete). */
   savedPlan: PlanActionsPlan | null;
   /* A page hosts the Planner (the Codex), which has its own heading. */
   embedded: boolean;
-  /* The version the Plan is for; null when it is for either. */
-  versionGame: PlannerGame | null;
+  /* The version the Plan is for. */
+  versionGame: PlannerGame;
   versionGroup: PlannerVersionGroup;
   versionGroups: PlannerVersionGroupOption[];
 };
 
 /*
  * The head of the Planner's band, as a page a level down: the path back
- * ("Plans / Red and Blue", the game a picker, as a Codex game page's path
- * is), then the Plan's name (tap to rename) with the version, its "⋯" and
- * Save at the row's end, the main action last, as New Plan sits on Plans. On a phone Save moves to the red bar, where Plans
- * has its "+". A new Plan has no name yet: Save Plan asks for it.
+ * ("Plans / Scarlet", the version a picker, as a Codex game page's path
+ * is), then the Plan's name (tap to rename) with Share (a new Plan) or its
+ * "⋯" (a saved one) and Save at the row's end, the main action last, as New
+ * Plan sits on Plans. On a phone Save moves to the red bar, where Plans has
+ * its "+". A new Plan has no name yet: Save Plan asks for it.
  */
 export const PlannerTopSection = ({
   canArchive,
@@ -105,111 +96,61 @@ export const PlannerTopSection = ({
   /* The dialog that hosts the Planner already has the page's heading. */
   const HeadingTag = embedded ? "p" : "h1";
   const saveLabel = isSaved ? "Save changes" : "Save Plan";
-  /* "Red and Blue": in a path a slash divides the steps. */
-  const gameLabel = getVersionGroupShortName(versionGroup.name);
+  const gameLabel = versionGame.shortName;
 
   /*
-   * The game: every game a Plan can be for, each once, on its cover, in
-   * full ink as the path's end. A switch shows nothing here: the page stays
-   * until the new game's Planner replaces it.
+   * A Plan is for one version, as a Play is: every version a Plan can be
+   * for, each on its cover, newest first. While Plays follow the Plan its
+   * game stays, so the list keeps to its own versions (the step only reads
+   * when it has one). A switch shows nothing here: the page stays until the
+   * new game's Planner replaces it.
    */
-  const gameStep = gameFixedReason ? (
-    /* While Plays follow the Plan its game stays; the step only reads. */
-    <IconTip
-      label={gameFixedReason}
-      trigger={
-        <span tabIndex={0} className="text-ink focus-ring rounded-xs px-1">
-          {gameLabel}
-        </span>
-      }
-    />
-  ) : (
-    <SelectControl
-      ariaLabel={`Game: ${gameLabel}`}
-      className={cn(
-        pageTrailPickerTriggerClassName,
-        "text-ink",
-        isSwitching && "pointer-events-none",
-      )}
-      options={versionGroups.map((group) => ({
-        description: `Gen ${group.generationNumeral}`,
-        icon: group.games[0] ? (
-          <GameOptionCover
-            gameName={group.name}
-            gameSlug={group.games[0].slug}
-          />
-        ) : undefined,
-        label: getVersionGroupShortName(group.name),
-        value: group.slug,
-      }))}
-      placeholder={gameLabel}
-      searchPlaceholder="Search games"
-      triggerContent={<span className="truncate">{gameLabel}</span>}
-      value={versionGroup.slug}
-      variant="ghost"
-      onValueChange={(slug) => {
-        if (slug !== versionGroup.slug) {
-          onGameChange(slug, null);
-        }
-      }}
-    />
+  const shownGroups = gameFixedReason
+    ? versionGroups.filter((group) => group.slug === versionGroup.slug)
+    : versionGroups;
+  const options = shownGroups.flatMap((group) =>
+    group.games.map((game) => ({
+      description: `Gen ${group.generationNumeral}`,
+      icon: <GameOptionCover gameName={game.name} gameSlug={game.slug} />,
+      label: getGameShortName(game.name),
+      value: game.slug,
+    })),
   );
-
-  /*
-   * The version, for a game with two: a setting of the Plan, not a place, so
-   * it sits by the title, not in the path. Its two covers stacked, as the
-   * Plan's row on Plans shows them: both lit for both versions (the
-   * default), or one in front and the other greyed for one alone, whose
-   * exclusives then need nothing and the other's need a trade.
-   */
-  const versionLabel = versionGame
-    ? `${versionGame.shortName} only`
-    : "Both versions";
-  const [firstGame, secondGame] = versionGroup.games;
-  const frontGame = versionGame ?? firstGame;
-  const backGame = versionGroup.games.find((game) => game !== frontGame);
-  const versionPicker =
-    firstGame && secondGame && frontGame && backGame ? (
-      <SelectControl
-        ariaLabel={`Version: ${versionLabel}`}
-        className="gap-1.5 pr-2.5 pl-3"
-        size="sm"
-        options={[
-          {
-            icon: (
-              <GameCoverPair
-                backSlug={secondGame.slug}
-                frontSlug={firstGame.slug}
-                gameName={versionGroup.name}
-                size="option"
-              />
-            ),
-            label: "Both versions",
-            value: bothVersions,
-          },
-          ...versionGroup.games.map((game) => ({
-            icon: <GameOptionCover gameName={game.name} gameSlug={game.slug} />,
-            label: `${game.shortName} only`,
-            value: game.slug,
-          })),
-        ]}
-        placeholder={versionLabel}
-        triggerContent={
-          <GameCoverPair
-            backDimmed={Boolean(versionGame)}
-            backSlug={backGame.slug}
-            frontSlug={frontGame.slug}
-            gameName={versionGroup.name}
-            size="chip"
-          />
-        }
-        value={versionGame?.slug ?? bothVersions}
-        variant="ghost"
-        onValueChange={(slug) =>
-          onGameChange(versionGroup.slug, slug === bothVersions ? null : slug)
+  const gameStep =
+    options.length < 2 ? (
+      <IconTip
+        label={gameFixedReason ?? gameLabel}
+        trigger={
+          <span tabIndex={0} className="text-ink focus-ring rounded-xs px-1">
+            {gameLabel}
+          </span>
         }
       />
-    ) : null;
+    ) : (
+      <SelectControl
+        ariaLabel={`Game: ${gameLabel}`}
+        className={cn(
+          pageTrailPickerTriggerClassName,
+          "text-ink",
+          isSwitching && "pointer-events-none",
+        )}
+        options={options}
+        placeholder={gameLabel}
+        searchPlaceholder="Search games"
+        triggerContent={<span className="truncate">{gameLabel}</span>}
+        value={versionGame.slug}
+        variant="ghost"
+        onValueChange={(slug) => {
+          const group = shownGroups.find((candidate) =>
+            candidate.games.some((game) => game.slug === slug),
+          );
+
+          if (group && slug !== versionGame.slug) {
+            onGameChange(group.slug, slug);
+          }
+        }}
+      />
+    );
 
   const unlock = () => onLockedEdit(() => {});
 
@@ -245,7 +186,6 @@ export const PlannerTopSection = ({
           <HeadingTag className="title-page min-w-0">New Plan</HeadingTag>
         )}
         <div className="flex shrink-0 items-center gap-2">
-          {versionPicker}
           {savedPlan ? (
             <PlanActionsMenu
               placement="planner"
@@ -257,27 +197,16 @@ export const PlannerTopSection = ({
               }
             />
           ) : (
-            /* A Plan not saved yet has only Share behind its "⋯". */
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="icon"
-                    aria-label="More actions"
-                  />
-                }
-              >
-                <AppIcon icon={appIcons.actions.more} />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-auto min-w-52">
-                <DropdownMenuItem onClick={onShare}>
-                  <AppIcon icon={appIcons.actions.share} />
-                  Share
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            /* A Plan not saved yet has nothing else to do: Share alone. */
+            <Button
+              type="button"
+              variant="secondary"
+              size="icon"
+              aria-label="Share"
+              onClick={onShare}
+            >
+              <AppIcon icon={appIcons.actions.share} />
+            </Button>
           )}
           {/* The main action ends the row; on a phone it's on the red bar. */}
           <div className={cn(!embedded && "max-md:hidden")}>

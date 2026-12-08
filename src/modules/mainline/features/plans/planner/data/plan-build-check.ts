@@ -78,13 +78,13 @@ const verb = (team: unknown[], one: string, many: string) =>
 export const buildPlanIssues = ({
   includedExpansionIds,
   team,
-  versionGame = null,
+  versionGame,
   versionGroup,
 }: {
   includedExpansionIds: number[];
   team: PlannerPokemon[];
-  /* The version the Plan is for; null when it is for either. */
-  versionGame?: PlannerGame | null;
+  /* The version the Plan is for. */
+  versionGame: PlannerGame;
   versionGroup: PlannerVersionGroup;
 }): PlanIssue[] => {
   const issues: PlanIssue[] = [];
@@ -145,57 +145,25 @@ export const buildPlanIssues = ({
       ),
     }))
     .filter((group) => group.team.length);
-  /* For one version, its own exclusives need nothing; the others' a trade. */
+  /* The version's own exclusives need nothing; the others' a trade. */
   const otherExclusives = exclusivesByGame.filter(
-    (group) => group.game.id !== versionGame?.id,
+    (group) => group.game.id !== versionGame.id,
   );
+  const fromOtherVersions = otherExclusives.flatMap((group) => group.team);
 
-  if (versionGame) {
-    const traded = otherExclusives.flatMap((group) => group.team);
-
-    if (traded.length) {
-      issues.push({
-        body: `You're playing ${versionGame.shortName}: trade for ${verb(traded, "it", "them")}.`,
-        includeExpansionId: null,
-        kind: "exclusives",
-        severity: "step",
-        formIds: traded.map((pokemon) => pokemon.formId),
-        title: otherExclusives
-          .map(
-            (group) =>
-              `${joinPlanList(names(group.team))} ${verb(group.team, "is", "are")} ${group.game.shortName} only`,
-          )
-          .join(" · "),
-      });
-    }
-  } else if (exclusivesByGame.length > 1) {
+  if (fromOtherVersions.length) {
     issues.push({
-      body: `Whichever you play, trade for the others: ${exclusivesByGame
-        .map(
-          (group) =>
-            `${joinPlanList(names(group.team))} (${group.game.shortName})`,
-        )
-        .join(" · ")}.`,
+      body: `You're playing ${versionGame.shortName}: trade for ${verb(fromOtherVersions, "it", "them")}.`,
       includeExpansionId: null,
       kind: "exclusives",
       severity: "step",
-      formIds: exclusivesByGame.flatMap((group) =>
-        group.team.map((pokemon) => pokemon.formId),
-      ),
-      title: `Needs both ${joinPlanList(
-        exclusivesByGame.map((group) => group.game.shortName),
-      )} exclusives`,
-    });
-  } else if (exclusivesByGame.length === 1) {
-    const [{ game, team: exclusives }] = exclusivesByGame;
-
-    issues.push({
-      body: `Play ${game.shortName}, or trade from it.`,
-      includeExpansionId: null,
-      kind: "exclusives",
-      severity: "info",
-      formIds: exclusives.map((pokemon) => pokemon.formId),
-      title: `${joinPlanList(names(exclusives))} ${verb(exclusives, "is", "are")} ${game.shortName} only`,
+      formIds: fromOtherVersions.map((pokemon) => pokemon.formId),
+      title: otherExclusives
+        .map(
+          (group) =>
+            `${joinPlanList(names(group.team))} ${verb(group.team, "is", "are")} ${group.game.shortName} only`,
+        )
+        .join(" · "),
     });
   }
 
@@ -329,13 +297,13 @@ export const getPoolTileNotes = (
   versionGroup: PlannerVersionGroup,
   {
     includedExpansionIds = [],
-    versionGame = null,
+    versionGame,
   }: {
     /* The expansions the Plan includes. */
     includedExpansionIds?: number[];
-    /* The version the Plan is for; null when it is for either. */
-    versionGame?: PlannerGame | null;
-  } = {},
+    /* The version the Plan is for. */
+    versionGame: PlannerGame;
+  },
 ): string[] => {
   const notes: string[] = [];
 
@@ -359,11 +327,7 @@ export const getPoolTileNotes = (
     getExclusiveGameIds(pokemon, includedExpansionIds).includes(game.id),
   );
 
-  if (exclusiveGame && !versionGame) {
-    notes.push(
-      `${exclusiveGame.shortName} only. Trade for it if you play another version.`,
-    );
-  } else if (exclusiveGame && exclusiveGame.id !== versionGame?.id) {
+  if (exclusiveGame && exclusiveGame.id !== versionGame.id) {
     notes.push(`${exclusiveGame.shortName} only: trade for it.`);
   }
 

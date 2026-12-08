@@ -8,12 +8,9 @@ export type MyPlanMember = {
 };
 
 export type MyPlan = {
-  /* Its game's versions, in order (two at most), for the row's stacked covers. */
-  coverGameSlugs: string[];
-  /* The one version the Plan is for, its slug and short name ("Blue"); null when it is for both. */
-  versionGameName: string | null;
-  versionGameSlug: string | null;
-  /* The game's first version, for the game filter's cover. */
+  /* The version the Plan is for: its full name, short name ("Blue") and slug. */
+  gameName: string;
+  gameShortName: string;
   gameSlug: string | null;
   id: string;
   isArchived: boolean;
@@ -27,7 +24,7 @@ export type MyPlan = {
 };
 
 export type MyPlansFilters = {
-  /* A version group's slug, or "" for every game. */
+  /* A version's slug, or "" for every game. */
   game: string;
   /* Matches a Plan's name, its game or one of its Pokémon. */
   query: string;
@@ -54,8 +51,7 @@ export const myPlansSortLabels: Record<MyPlansSort, string> = {
 
 const sorters: Record<MyPlansSort, (left: MyPlan, right: MyPlan) => number> = {
   game: (left, right) =>
-    left.versionGroupName.localeCompare(right.versionGroupName) ||
-    sorters.updated(left, right),
+    left.gameName.localeCompare(right.gameName) || sorters.updated(left, right),
   name: (left, right) => left.name.localeCompare(right.name),
   updated: (left, right) =>
     (right.updatedAt ?? "").localeCompare(left.updatedAt ?? ""),
@@ -64,6 +60,7 @@ const sorters: Record<MyPlansSort, (left: MyPlan, right: MyPlan) => number> = {
 const matchesQuery = (plan: MyPlan, query: string) =>
   [
     plan.name,
+    plan.gameName,
     plan.versionGroupName,
     ...plan.members.map((member) => member.name),
   ].some((text) => text.toLocaleLowerCase().includes(query));
@@ -76,7 +73,7 @@ export const filterAndSortMyPlans = (
 
   return plans
     .filter((plan) => !query || matchesQuery(plan, query))
-    .filter((plan) => !filters.game || plan.versionGroupSlug === filters.game)
+    .filter((plan) => !filters.game || plan.gameSlug === filters.game)
     .toSorted(sorters[filters.sort]);
 };
 
@@ -89,31 +86,25 @@ export const splitMyPlans = (plans: MyPlan[]) => ({
   archived: plans.filter((plan) => plan.isArchived),
 });
 
-/* The games the Plans are for, for the game filter. */
 /*
- * The games your Plans are for, by name: each with the first game's slug for
- * its cover and how many Plans it has.
+ * The versions your Plans are for, as Plays' game filter lists them: each by
+ * name with how many Plans it has.
  */
 export const getMyPlansGames = (plans: MyPlan[]) => {
-  const games = new Map<
-    string,
-    { count: number; gameSlug: string | null; label: string }
-  >();
+  const games = new Map<string, { count: number; label: string }>();
 
   for (const plan of plans) {
-    const game = games.get(plan.versionGroupSlug);
+    if (!plan.gameSlug) continue;
 
-    games.set(plan.versionGroupSlug, {
-      count: (game?.count ?? 0) + 1,
-      gameSlug: game?.gameSlug ?? plan.gameSlug,
-      label: plan.versionGroupName,
+    games.set(plan.gameSlug, {
+      count: (games.get(plan.gameSlug)?.count ?? 0) + 1,
+      label: plan.gameName,
     });
   }
 
   return [...games]
-    .map(([value, { count, gameSlug, label }]) => ({
+    .map(([value, { count, label }]) => ({
       description: `${count} ${count === 1 ? "Plan" : "Plans"}`,
-      gameSlug,
       label,
       value,
     }))

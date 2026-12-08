@@ -32,6 +32,7 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { ResetListButton } from "@/shared/components/reset-list-button";
 import { EmptyState } from "@/shared/components/empty-state";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
+import { getGameCoverImageUrlBySlug } from "@/modules/reference/features/games/data/game-images";
 import { ListBand } from "@/shared/components/list-filters";
 import { SearchControl } from "@/shared/components/search-control";
 import { SelectControl } from "@/shared/components/select-control";
@@ -41,7 +42,6 @@ import {
 } from "@/shared/components/filter-toolbar";
 import { Card } from "@/shared/components/ui/card";
 import { PlayToken } from "@/modules/mainline/features/plays/shared/components/play-token";
-import { GameCoverPair } from "@/modules/reference/features/games/components/game-cover-pair";
 import { cn } from "@/shared/utils/cn";
 
 type MyPlansBrowserProps = {
@@ -50,43 +50,16 @@ type MyPlansBrowserProps = {
   plans: MyPlan[];
 };
 
-/*
- * A Plan's covers: its version alone, or its game's two versions stacked,
- * the second behind the first, since a Plan is for the game and a Play is
- * one run of it.
- */
-const MyPlanCovers = ({
-  plan,
-  size,
-}: {
-  plan: MyPlan;
-  size: "row" | "token";
-}) => {
-  /* A Plan for one version puts it in front, the other greyed behind. */
-  const front = plan.versionGameSlug ?? plan.coverGameSlugs[0];
-  const back = plan.coverGameSlugs.find((slug) => slug !== front);
-
-  if (!front) {
-    return (
-      <PlayToken
-        coverImageUrl={null}
-        gameName={plan.versionGroupName}
-        size={size === "token" ? "md" : "row"}
-      />
-    );
-  }
-
-  return (
-    <GameCoverPair
-      alt={`${plan.versionGroupName} cover art`}
-      backDimmed={Boolean(plan.versionGameSlug)}
-      backSlug={back}
-      frontSlug={front}
-      gameName={plan.versionGroupName}
-      size={size}
-    />
-  );
-};
+/* A Plan's cover: the version it is for, as a Play's row shows its game. */
+const MyPlanCover = ({ plan, size }: { plan: MyPlan; size: "md" | "row" }) => (
+  <PlayToken
+    coverImageUrl={
+      plan.gameSlug ? getGameCoverImageUrlBySlug(plan.gameSlug) : null
+    }
+    gameName={plan.gameName}
+    size={size}
+  />
+);
 
 /*
  * Where a Play's row has its progress ring: how many Plays follow the Plan,
@@ -113,9 +86,9 @@ const MyPlanFollowerCount = ({ count }: { count: number }) => (
 );
 
 /*
- * One Plan, as a Play is on the Plays list: its game's covers, the game over
- * its name, who follows it, and its six Pokémon. On a phone the six sit
- * under the name. The row opens the Plan in the Team Planner (an archived
+ * One Plan, as a Play is on the Plays list: its version's cover, the
+ * version over its name, who follows it, and its six Pokémon. On a phone the
+ * six sit under the name. The row opens the Plan in the Team Planner (an archived
  * one stays shut and flat); its "⋯" at the end holds See Plays, Share,
  * Rename, Archive or Restore, and Delete.
  */
@@ -127,10 +100,8 @@ const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
   const followers = getMyPlanFollowers(plan);
   const heading = (
     <div className="min-w-0">
-      {/* A Plan for one version names it, as the Planner's game card does. */}
-      <p className="text-ink-2 copy-label truncate">
-        {plan.versionGameName ?? plan.versionGroupName}
-      </p>
+      {/* The version it is for, as a Play's row names its game. */}
+      <p className="text-ink-2 copy-label truncate">{plan.gameShortName}</p>
       <h2
         className={cn(
           "title-card descender-room mt-0.5 line-clamp-2 wrap-break-word",
@@ -162,15 +133,15 @@ const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
     <>
       {/* From 768px one row, as a Play's; the "⋯" keeps the end. */}
       <div className="grid grid-cols-[100px_minmax(0,1fr)_auto] items-center gap-6 pr-10 max-md:hidden xl:grid-cols-[100px_minmax(0,1fr)_auto_auto]">
-        <MyPlanCovers plan={plan} size="token" />
+        <MyPlanCover plan={plan} size="md" />
         {heading}
         {team("hidden grid-cols-[repeat(6,64px)] gap-2 xl:grid")}
         <MyPlanFollowerCount count={plan.linkedPlayCount} />
       </div>
-      {/* A phone: the covers and the words, then the six across. */}
+      {/* A phone: the cover and the words, then the six across. */}
       <div className="flex flex-col gap-3 md:hidden">
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 pr-10">
-          <MyPlanCovers plan={plan} size="row" />
+          <MyPlanCover plan={plan} size="row" />
           {heading}
         </div>
         {team("")}
@@ -220,6 +191,7 @@ const sharePlan = (plan: MyPlan, isPhone: boolean) => {
       plan.members.filter((member) => member.formSlug),
       plan.versionGroupSlug,
     ),
+    plan.gameSlug ?? undefined,
   )}`;
 
   return isPhone ? sendPlanLink(link) : copyPlanLink(link);
@@ -337,14 +309,14 @@ export const MyPlansBrowser = ({ head, plans }: MyPlansBrowserProps) => {
                       label: "All games",
                       value: "",
                     },
-                    ...games.map(({ gameSlug, ...game }) => ({
+                    ...games.map((game) => ({
                       ...game,
-                      icon: gameSlug ? (
+                      icon: (
                         <GameOptionCover
                           gameName={game.label}
-                          gameSlug={gameSlug}
+                          gameSlug={game.value}
                         />
-                      ) : undefined,
+                      ),
                     })),
                   ]}
                   searchPlaceholder="Search games"

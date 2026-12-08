@@ -130,7 +130,11 @@ export const PlannerWorkspace = ({
         (expansion) => expansion.versionGroupId,
       ),
   );
-  /* The version the Plan is for, by its game's slug; null for either. */
+  /*
+   * The version the Plan is for, by its game's slug. A Plan is for one
+   * version: one saved before that for either, or a game opened without
+   * one, takes the group's first.
+   */
   const [versionGameSlug, setVersionGameSlug] = useState<string | null>(
     plan
       ? plan.versionGroupSlug === context.versionGroup.slug
@@ -138,9 +142,10 @@ export const PlannerWorkspace = ({
         : null
       : initialVersionGameSlug,
   );
+  const firstGame = context.versionGroup.games[0];
   const versionGame =
     context.versionGroup.games.find((game) => game.slug === versionGameSlug) ??
-    null;
+    firstGame;
   const [filters, setFilters] = useState(defaultFilters);
   const [swapIndex, setSwapIndex] = useState<number | null>(null);
   const [openSlot, setOpenSlot] = useState<number | null>(null);
@@ -156,7 +161,7 @@ export const PlannerWorkspace = ({
     kept: PlanMember[];
     removed: PlannerSwitchPokemon[];
     slug: string;
-    versionGameSlug: string | null;
+    versionGameSlug: string;
     versionGroupName: string;
   } | null>(null);
   /*
@@ -209,7 +214,7 @@ export const PlannerWorkspace = ({
     members,
     name,
     preview: toPlanDraftPreview(members, byId),
-    versionGameSlug: versionGame?.slug ?? null,
+    versionGameSlug: versionGame.slug,
     versionGroupName: context.versionGroup.name,
     versionGroupSlug: context.versionGroup.slug,
   };
@@ -243,7 +248,7 @@ export const PlannerWorkspace = ({
         expansions,
         members,
         name,
-        versionGameSlug: versionGame?.slug ?? null,
+        versionGameSlug: versionGame.slug,
         versionGroupSlug: context.versionGroup.slug,
       },
       embedded: Boolean(embedding),
@@ -253,7 +258,11 @@ export const PlannerWorkspace = ({
             expansions: plan.expansionVersionGroupIds,
             members: toPlanMembers(toPlannerSlots(plan.members)),
             name: plan.name,
-            versionGameSlug: plan.versionGameSlug,
+            /* One saved for either reads as the version it opens on. */
+            versionGameSlug:
+              plan.versionGroupSlug === context.versionGroup.slug
+                ? (plan.versionGameSlug ?? firstGame.slug)
+                : plan.versionGameSlug,
             versionGroupSlug: plan.versionGroupSlug,
           }
         : null,
@@ -317,7 +326,7 @@ export const PlannerWorkspace = ({
   const switchVersionGroup = (
     slug: string,
     kept: PlanMember[],
-    nextVersionGameSlug: string | null,
+    nextVersionGameSlug: string,
   ) => {
     writePlanSwitchHandoff(plan?.id ?? null, slug, {
       members: kept,
@@ -337,7 +346,7 @@ export const PlannerWorkspace = ({
       router.push(
         plan
           ? appRoutes.mainlinePlan(plan.id, slug)
-          : appRoutes.mainlinePlanNew(slug),
+          : appRoutes.mainlinePlanNew(slug, nextVersionGameSlug),
       );
     });
   };
@@ -381,11 +390,11 @@ export const PlannerWorkspace = ({
    * new game would change (a Pokémon it doesn't have, or part of a build it
    * doesn't offer); an empty one switches at once.
    */
-  /* The game picker's pick: a game, and the one version it is for or null for both. */
-  const changeGame = (slug: string, nextVersionGameSlug: string | null) => {
+  /* The path's pick: a version, by its game group's slug and its own. */
+  const changeGame = (slug: string, nextVersionGameSlug: string) => {
     if (isSwitching) return;
 
-    /* The same game: only its version changes, with nothing to check. */
+    /* The other version of the same game: the same Pokémon, nothing to check. */
     if (slug === context.versionGroup.slug) {
       whenUnlocked(setVersionGameSlug)(nextVersionGameSlug);
       return;
@@ -424,6 +433,7 @@ export const PlannerWorkspace = ({
 
   const shareLink = `${origin}${getPlanSharePath(
     toPlanShare(team.slots, byId, context.versionGroup.slug),
+    versionGame.slug,
   )}`;
 
   const band = (
@@ -525,7 +535,6 @@ export const PlannerWorkspace = ({
           slots={team.slots}
           title={plan ? name.trim() || plan.name : "New Plan"}
           versionGame={versionGame}
-          versionGroup={context.versionGroup}
         >
           {band}
         </PlannerDockedBar>
@@ -609,7 +618,6 @@ export const PlannerWorkspace = ({
         planName={name.trim() || untitledPlanName}
         team={teamPokemon}
         versionGame={versionGame}
-        versionGroup={context.versionGroup}
       />
 
       {isDetailsOpen ? (

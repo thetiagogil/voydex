@@ -84,22 +84,22 @@ test.describe("Team Planner", () => {
       name: /^Sirfetch'd\b(?!:)/,
     });
 
-    /* A Plan is for both versions, so Sword's exclusive asks for a trade only if you play Shield. */
-    await expect(sirfetchd).toHaveAccessibleName(
-      /Sword only\. Trade for it if you play another version\./,
-    );
-    await sirfetchd.click();
-
-    /* The version is the last step of the path, after the game. */
-    const version = page.getByRole("combobox", { name: /^Version:/ });
-    const pickVersion = async (option: string) => {
-      await version.click();
-      await page.getByRole("option", { name: option }).click();
+    /* A Plan opens on the game's first version, whose own exclusive needs nothing. */
+    const game = page.getByRole("combobox", { name: /^Game:/ });
+    const pickGame = async (option: string) => {
+      await game.click();
+      await page
+        .getByRole("option", { name: new RegExp(`^${option}`) })
+        .click();
     };
 
-    await expect(version).toHaveAccessibleName("Version: Both versions");
-    await pickVersion("Shield only");
-    await expect(version).toHaveAccessibleName("Version: Shield only");
+    await expect(game).toHaveAccessibleName("Game: Sword");
+    await expect(sirfetchd).not.toHaveAccessibleName(/ only/);
+    await sirfetchd.click();
+
+    /* Shield is the same game: the team stays, and Sword's exclusive is a trade. */
+    await pickGame("Shield");
+    await expect(game).toHaveAccessibleName("Game: Shield");
     await expect(sirfetchd).toHaveAccessibleName(/Sword only: trade for it\./);
 
     const name = uniquePlayName("Shield run");
@@ -111,11 +111,11 @@ test.describe("Team Planner", () => {
     await page.waitForURL(/\/app\/plans\/plan\?id=[0-9a-f-]{36}/);
     await created;
 
-    /* It reopens as a Shield Plan; going back to both is a change to save. */
+    /* It reopens as a Shield Plan; moving it to Sword is a change to save. */
     await page.reload();
-    await expect(version).toHaveAccessibleName("Version: Shield only");
-    await pickVersion("Both versions");
-    await expect(version).toHaveAccessibleName("Version: Both versions");
+    await expect(game).toHaveAccessibleName("Game: Shield");
+    await pickGame("Sword");
+    await expect(game).toHaveAccessibleName("Game: Sword");
     const saveChanges = page.getByRole("button", { name: "Save changes" });
     await expect(saveChanges).toBeEnabled();
     /* Written to the device before the reload reads it back. */
@@ -126,7 +126,7 @@ test.describe("Team Planner", () => {
     ).toBeVisible();
     await saved;
     await page.reload();
-    await expect(version).toHaveAccessibleName("Version: Both versions");
+    await expect(game).toHaveAccessibleName("Game: Sword");
   });
 
   test("offers a Galarian bird beside its Kantonian form", async ({ page }) => {
@@ -649,8 +649,8 @@ test.describe("Team Planner", () => {
       await page.getByRole("option", { name: new RegExp(`^${game}`) }).click();
     };
 
-    /* Sun and Moon have Pikachu but neither Kanto starter. */
-    await pickGame("Sun and Moon");
+    /* Sun has Pikachu but neither Kanto starter. */
+    await pickGame("Sun");
     const confirm = page.getByRole("alertdialog", { name: "Switch game?" });
     const leaving = confirm.getByRole("region", { name: "Leaves the team" });
     await expect(leaving.getByText("Venusaur")).toBeVisible();
@@ -661,7 +661,7 @@ test.describe("Team Planner", () => {
     await expect(confirm).toBeHidden();
     expect(page.url()).not.toContain("vg=sm");
 
-    await pickGame("Sun and Moon");
+    await pickGame("Sun");
     await confirm.getByRole("button", { name: "Switch game" }).click();
     await page.waitForURL(`**/app/plans/plan?id=${planId}&vg=sm`);
     await expect(

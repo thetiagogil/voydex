@@ -29,10 +29,11 @@ test.describe("Codex: Plan a team", () => {
     );
     await page.getByRole("link", { name: "Plan a team" }).click();
 
-    await page.waitForURL("**/app/planner?vg=rb");
+    /* On the version the game page shows. */
+    await page.waitForURL("**/app/planner?vg=rb&version=red");
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await expect(page.getByRole("combobox", { name: /^Game:/ })).toContainText(
-      "Red and Blue",
+      "Red",
     );
     await expect(
       page.getByRole("region", { name: "Pick your Pokémon" }),
@@ -51,7 +52,7 @@ test.describe("Codex: Plan a team", () => {
 
     await expect(
       planner.getByRole("combobox", { name: /^Game:/ }),
-    ).toContainText("Red and Blue");
+    ).toContainText("Red");
     await expect(planner.getByRole("link", { name: /Plans/ })).toHaveCount(0);
     await expectAccessible(page);
 
@@ -109,11 +110,11 @@ test.describe("Codex: Plan a team", () => {
     const planner = await openPlanner(page);
 
     await planner.getByRole("combobox", { name: /^Game:/ }).click();
-    await page.getByRole("option", { name: /^Sun and Moon/ }).click();
+    await page.getByRole("option", { name: /^Sun/ }).click();
 
     await expect(
       planner.getByRole("combobox", { name: /^Game:/ }),
-    ).toContainText("Sun and Moon");
+    ).toContainText("Sun");
     await expect(page).toHaveURL(new RegExp(`${gamePage}$`));
     await expect(planner).toBeVisible();
   });
@@ -127,7 +128,7 @@ test.describe("Codex: Plan a team", () => {
     await picker.getByRole("button", { name: /^Pikachu\b(?!:)/ }).click();
 
     await planner.getByRole("combobox", { name: /^Game:/ }).click();
-    await page.getByRole("option", { name: /^Sun and Moon/ }).click();
+    await page.getByRole("option", { name: /^Sun/ }).click();
     await page
       .getByRole("alertdialog", { name: "Switch game?" })
       .getByRole("button", { name: "Switch game" })
@@ -135,7 +136,7 @@ test.describe("Codex: Plan a team", () => {
 
     await expect(
       planner.getByRole("combobox", { name: /^Game:/ }),
-    ).toContainText("Sun and Moon");
+    ).toContainText("Sun");
     await expect(
       planner.getByRole("region", { name: "Your team" }).getByText("1 of 6"),
     ).toBeVisible();
@@ -145,7 +146,7 @@ test.describe("Codex: Plan a team", () => {
   test("continues an unsaved Plan of another game without leaving", async ({
     page,
   }) => {
-    /* A draft of a Sun / Moon Plan, kept by the Planner's own page. */
+    /* A draft of a Sun Plan, kept by the Planner's own page. */
     await page.goto("/app/planner?vg=sm", { waitUntil: "networkidle" });
     await openSearchBar(page);
     const standalone = page.getByRole("region", { name: "Pick your Pokémon" });
@@ -163,7 +164,7 @@ test.describe("Codex: Plan a team", () => {
 
     await expect(
       planner.getByRole("combobox", { name: /^Game:/ }),
-    ).toContainText("Sun and Moon");
+    ).toContainText("Sun");
     await expect(
       planner.getByRole("region", { name: "Your team" }).getByText("1 of 6"),
     ).toBeVisible();
