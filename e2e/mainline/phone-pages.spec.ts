@@ -10,7 +10,7 @@ import { findSmallTaps } from "../support/taps";
  * The pages outside a Play you open now and then, on a phone (#382):
  * Settings is a list of rows, each a page of its own, the Library's New
  * button is the + on the red bar and a preset is a list to tick, and the
- * Collection is three across. The computer keeps its layouts.
+ * Collection is two across. The computer keeps its layouts.
  */
 const titleBar = (page: Page) => page.locator("[data-phone-title-bar]");
 
@@ -173,7 +173,7 @@ test.describe("Pages outside a Play on a phone", () => {
     await expectFitsEveryPhone(page, "/app/library?tab=rules");
   });
 
-  test("the Collection is three across, and Statistics fits @phone", async ({
+  test("the Collection is two across, and Statistics fits @phone", async ({
     page,
   }) => {
     await startPlay(page, {
@@ -192,7 +192,7 @@ test.describe("Pages outside a Play on a phone", () => {
           getComputedStyle(card.closest("ul")!).gridTemplateColumns.split(" ")
             .length,
       ),
-    ).toBe(3);
+    ).toBe(2);
 
     await expectFitsEveryPhone(page, "/app/collection");
     await expectFitsEveryPhone(page, "/app/statistics");

@@ -163,10 +163,13 @@ export const collectorCardPhoneGridClassName =
 
 /*
  * The Collection's grid of collector cards (its Pokémon, its favourites, its
- * games): on a phone the same three across as a team's (two below 360px),
- * then from 768px as many 172px columns as fit.
+ * games): two across on a phone, unlike a team's three, as a card there is
+ * for looking at, so its number and count stand well apart and a game's
+ * cover is big (chosen 2026-12-08), three from 640px, then from 768px as
+ * many 172px columns as fit.
  */
-export const collectorCardGridClassName = `${collectorCardPhoneGridClassName} md:grid-cols-[repeat(auto-fill,minmax(172px,1fr))] md:gap-x-4 md:gap-y-4`;
+export const collectorCardGridClassName =
+  "grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-[repeat(auto-fill,minmax(172px,1fr))] md:gap-x-4 md:gap-y-4";
 
 /*
  * The card of a Pokémon that is yours, everywhere it is one: in the

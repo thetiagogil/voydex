@@ -110,8 +110,8 @@ const GameShelfFacts = ({
  * generation where a Pokémon has its number and its Plays where a Pokémon
  * has its own, the cover where a Pokémon's art stands, the name centred
  * under it and when and where it is set where a Pokémon's types are. The
- * generation reads in full ("Generation VIII"); a card three across on a
- * phone shows its numeral alone, so the count beside it stays whole.
+ * generation reads in full ("Generation VIII"); a card under 7.5rem shows
+ * its numeral alone, so the count beside it stays whole.
  */
 const PlayedGameFace = ({
   count,

@@ -454,10 +454,13 @@ so they never fight the chrome:
   (`GameShelfCard` with `count`) wears a livelier version of its own colour
   on the same face (`CollectorCardFace`, chosen 2026-12-08): frame, paler
   band, light panel with the arc, its generation ("Gen VIII", the numeral
-  alone on a card three across on a phone) where a Pokémon has its number
+  alone on a card under 7.5rem) where a Pokémon has its number
   and its Plays at the right, the cover in the Pokémon's picture box, the
   name centred under it, then its year and region where a Pokémon has its
-  types, so the two stand equally tall.
+  types, so the two stand equally tall. The Collection's cards are two
+  across on a phone (`collectorCardGridClassName`, chosen 2026-12-08), not
+  a team's three: a card there is for looking at, so its number and count
+  stand well apart and a cover is big.
 - **A tag** (`TagLabel`, `RemovableChip`) is something a Play carries: its
   tags and challenge rules. It is a label like a status, a white pill with a
   thin line (the paper tags were retired 2026-11-20). Never a control:
