@@ -76,12 +76,7 @@ test.describe("Team Planner", () => {
     page,
   }) => {
     await page.goto("/app/planner?vg=swsh");
-    const version = page.getByRole("group", { name: "Version" });
-    await expect(
-      version.getByRole("button", { name: "Either" }),
-    ).toHaveAttribute("aria-pressed", "true");
 
-    /* The first test checks the Version switch with axe on Red / Blue. */
     const picker = page.getByRole("region", { name: "Pick your Pokémon" });
     await openSearchBar(page);
     await picker.getByRole("searchbox").fill("Sirfetch");
@@ -89,18 +84,35 @@ test.describe("Team Planner", () => {
       name: /^Sirfetch'd\b(?!:)/,
     });
 
-    /* Either reads both versions; Shield trades for Sword's; Sword needs nothing. */
+    /* A Plan is for both versions, so Sword's exclusive asks for a trade only if you play Shield. */
     await expect(sirfetchd).toHaveAccessibleName(
       /Sword only\. Trade for it if you play another version\./,
     );
+    await sirfetchd.click();
+
+    /* The version sits in Team check, which the team's tip line opens. */
+    const openVersion = async () => {
+      await page
+        .getByRole("region", { name: "Your team" })
+        .getByRole("button", { name: /^(Team check|See more)/ })
+        .filter({ visible: true })
+        .first()
+        .click();
+      const check = page.getByRole("dialog", { name: "Team check" });
+      return { check, version: check.getByRole("group", { name: "Version" }) };
+    };
+
+    let { check, version } = await openVersion();
+    await expect(version.getByRole("button", { name: "Both" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await version.getByRole("button", { name: "Shield" }).click();
+    await page.keyboard.press("Escape");
+    await expect(check).toBeHidden();
     await expect(sirfetchd).toHaveAccessibleName(/Sword only: trade for it\./);
-    await version.getByRole("button", { name: "Sword" }).click();
-    await expect(sirfetchd).not.toHaveAccessibleName(/Sword only/);
 
     const name = uniquePlayName("Shield run");
-    await version.getByRole("button", { name: "Shield" }).click();
-    await sirfetchd.click();
     await page.getByRole("button", { name: "Save Plan" }).click();
     const details = page.getByRole("dialog", { name: "Save Plan" });
     await details.getByRole("textbox", { name: "Plan name" }).fill(name);
@@ -109,14 +121,16 @@ test.describe("Team Planner", () => {
     await page.waitForURL(/\/app\/plans\/plan\?id=[0-9a-f-]{36}/);
     await created;
 
-    /* It reopens as a Shield Plan; going back to Either is a change to save. */
+    /* It reopens as a Shield Plan; going back to both is a change to save. */
     await page.reload();
+    ({ check, version } = await openVersion());
     await expect(
       version.getByRole("button", { name: "Shield" }),
     ).toHaveAttribute("aria-pressed", "true");
+    await version.getByRole("button", { name: "Both" }).click();
+    await page.keyboard.press("Escape");
+    await expect(check).toBeHidden();
     const saveChanges = page.getByRole("button", { name: "Save changes" });
-    await expect(saveChanges).toBeDisabled();
-    await version.getByRole("button", { name: "Either" }).click();
     await expect(saveChanges).toBeEnabled();
     /* Written to the device before the reload reads it back. */
     const saved = waitForAction(page);
@@ -126,9 +140,11 @@ test.describe("Team Planner", () => {
     ).toBeVisible();
     await saved;
     await page.reload();
-    await expect(
-      version.getByRole("button", { name: "Either" }),
-    ).toHaveAttribute("aria-pressed", "true");
+    ({ version } = await openVersion());
+    await expect(version.getByRole("button", { name: "Both" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
   });
 
   test("offers a Galarian bird beside its Kantonian form", async ({ page }) => {

@@ -131,14 +131,11 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
 
     return [
       {
-        coverGameSlugs:
-          plan.is_either_version === false && plan.game_slug
+        coverGameSlugs: groupSlugs.length
+          ? groupSlugs.slice(0, 2)
+          : plan.game_slug
             ? [plan.game_slug]
-            : groupSlugs.length
-              ? groupSlugs.slice(0, 2)
-              : plan.game_slug
-                ? [plan.game_slug]
-                : [],
+            : [],
         gameSlug: groupSlugs[0] || plan.game_slug,
         id: plan.team_plan_id,
         isArchived: plan.status_slug === "archived",
@@ -148,6 +145,8 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
         name: plan.team_plan_name ?? "Untitled Plan",
         updatedAt: plan.updated_at,
         versionGroupName: plan.version_group_name ?? "Unknown game",
+        versionGameSlug:
+          plan.is_either_version === false ? plan.game_slug : null,
         versionGroupSlug: plan.version_group_slug ?? "",
       },
     ];

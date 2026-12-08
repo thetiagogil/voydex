@@ -120,7 +120,7 @@ describe("buildPlanIssues", () => {
     expect(issues).toEqual([]);
     expect(getPlanVerdict(issues)).toEqual({
       count: 0,
-      label: "Ready to build",
+      label: "All catchable in one save",
       level: "good",
     });
   });

@@ -31,7 +31,6 @@ import {
   FilterToolbar,
 } from "@/shared/components/filter-toolbar";
 import { Card } from "@/shared/components/ui/card";
-import { StatusBadge } from "@/shared/components/status-badge";
 import { PlayToken } from "@/modules/mainline/features/plays/shared/components/play-token";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { getGameCoverImageUrlBySlug } from "@/modules/reference/features/games/data/game-images";
@@ -55,7 +54,9 @@ const MyPlanCovers = ({
   plan: MyPlan;
   size: "row" | "token";
 }) => {
-  const [front, back] = plan.coverGameSlugs;
+  /* A Plan for one version puts it in front, the other greyed behind. */
+  const front = plan.versionGameSlug ?? plan.coverGameSlugs[0];
+  const back = plan.coverGameSlugs.find((slug) => slug !== front);
 
   if (!front) {
     return (
@@ -77,6 +78,7 @@ const MyPlanCovers = ({
             size === "token"
               ? "translate-x-3 -translate-y-2"
               : "translate-x-2 -translate-y-1",
+            plan.versionGameSlug && "opacity-55 grayscale",
           )}
         >
           <GameCover
@@ -110,6 +112,30 @@ const MyPlanCovers = ({
 };
 
 /*
+ * Where a Play's row has its progress ring: how many Plays follow the Plan,
+ * a plain figure, since it counts and has no "out of". None is a quiet 0.
+ */
+const MyPlanFollowerCount = ({ count }: { count: number }) => (
+  <p className="grid w-14 place-items-center text-center sm:w-18">
+    <span
+      aria-hidden
+      className={cn(
+        "title-card tabular-nums",
+        count ? "text-ink" : "text-ink-3",
+      )}
+    >
+      {count}
+    </span>
+    <span aria-hidden className="text-ink-2 copy-meta">
+      {count === 1 ? "Play" : "Plays"}
+    </span>
+    <span className="sr-only">
+      {getMyPlanFollowers({ linkedPlayCount: count }) ?? "No Play follows it"}
+    </span>
+  </p>
+);
+
+/*
  * One Plan, as a Play is on the Plays list: its game's covers, the game over
  * its name, who follows it, and its six Pokémon. On a phone the six sit
  * under the name. The row opens the Plan in the Team Planner (an archived
@@ -117,11 +143,10 @@ const MyPlanCovers = ({
  * Archive or Restore, and Delete.
  */
 const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
-  /* In a Play's status place: how many Plays follow it, when any do. */
-  const followers = getMyPlanFollowers(plan);
   /* When it last changed, as a Play's row says it: "Dec 7". */
   const { timeZone } = useViewerClock();
   const updatedLabel = formatPlayUpdatedDate(plan.updatedAt, timeZone);
+  const followers = getMyPlanFollowers(plan);
   const heading = (
     <div className="min-w-0">
       <p className="text-ink-2 copy-label truncate">{plan.versionGroupName}</p>
@@ -134,13 +159,14 @@ const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
         {plan.name}
       </h2>
       <p className="text-ink-2 copy-meta mt-1">
+        {/* A phone has no room for the figure, so it says it here. */}
         {followers ? (
-          <StatusBadge size="sm" tone="calm" className="mr-2 align-middle">
+          <span className="text-ink mr-3 inline-block md:hidden">
             {followers}
-          </StatusBadge>
+          </span>
         ) : null}
         {updatedLabel ? (
-          <span className="whitespace-nowrap">updated {updatedLabel}</span>
+          <span className="inline-block">Updated {updatedLabel}</span>
         ) : null}
       </p>
     </div>
@@ -154,10 +180,11 @@ const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
   const content = (
     <>
       {/* From 768px one row, as a Play's; the "⋯" keeps the end. */}
-      <div className="grid grid-cols-[100px_minmax(0,1fr)_auto] items-center gap-6 pr-10 max-md:hidden xl:grid-cols-[100px_minmax(0,1fr)_auto]">
+      <div className="grid grid-cols-[100px_minmax(0,1fr)_auto] items-center gap-6 pr-10 max-md:hidden xl:grid-cols-[100px_minmax(0,1fr)_auto_auto]">
         <MyPlanCovers plan={plan} size="token" />
         {heading}
         {team("hidden grid-cols-[repeat(6,64px)] gap-2 xl:grid")}
+        <MyPlanFollowerCount count={plan.linkedPlayCount} />
       </div>
       {/* A phone: the covers and the words, then the six across. */}
       <div className="flex flex-col gap-3 md:hidden">

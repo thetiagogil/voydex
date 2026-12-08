@@ -311,7 +311,7 @@ export const getPlanVerdict = (issues: PlanIssue[]): PlanVerdict => {
     return { count, label: "Needs a few extra steps", level: "step" };
   }
 
-  return { count: 0, label: "Ready to build", level: "good" };
+  return { count: 0, label: "All catchable in one save", level: "good" };
 };
 
 /* The worst effortful issue a slot's Pokémon is part of, for its flag. */

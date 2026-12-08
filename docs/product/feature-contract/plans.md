@@ -26,7 +26,7 @@ As built (v3):
   and Clear, and open a slot to set its note (its role, or why it's there; Plans keep no separate roles) and build (the sheet keeps its edits until Save, and closing with unsaved ones asks "Discard your changes?"; on a locked Plan it only reads, with Unlock to edit) (ability, nature,
   gender and held item where the version group has them, four moves it
   learns). Team check says whether the team can be built in one save and
-  reads its defensive matchups from its types. While you pick, the team follows you: once the band scrolls away, the game's cover, the Plan's name, the six slots as small Pokémon (one opens its slot; in the middle of the bar from 1280px) and Save dock to the top edge. On a phone the team stands three across. The list to pick from shows each Pokémon's art, its species name and its type icons, with no number (a form's own name shows on hover and is read out), so a whole Pokédex reads at a glance: four across on a phone, as many 104px tiles as fit from 640px. A locked Plan has no list to pick from, so its Team check is on the page under the team, as section cards. Among what it checks: two
+  reads its defensive matchups from its types. While you pick, the team follows you: once the band scrolls away, the game's cover, the Plan's name, the six slots as small Pokémon (one opens its slot; in the middle of the bar from 1280px) and Save dock to the top edge. On a phone the team stands three across. The list to pick from shows each Pokémon's art, its species name and its type icons, with no number (a form's own name shows on hover and is read out), so a whole Pokédex reads at a glance: four across on a phone, as many 104px tiles as fit from 640px. A locked Plan has no list to pick from: under the team it shows the one tip, and its Team check opens in the sheet, as an unlocked Plan's does. Among what it checks: two
   Pokémon a save hands out only one of block the team, whether a one-per-save
   gift and what it becomes (Kubfu and either Urshifu, one Calyrex, each
   legendary bird of The Crown Tundra) or an either-or pick (Glastrier or
@@ -43,19 +43,24 @@ As built (v3):
   the new game can have it: a Pokémon it doesn't have leaves the team, and
   one that stays loses what the game doesn't offer it (an ability, held
   item, nature, gender or a move it can't learn there). A Plan with a team always asks first ("Switch game?"), listing each Pokémon with its picture under "Leaves the team" or "Loses part of its build"; the switch waits on a save. A followed Plan opens locked ("Locked: followed by 2 Plays."): its first edit asks "Unlock this Plan?", saying that a save changes how each Play compares with it, and its game stays the same while Plays follow it. See Plays in its "⋯" menu lists each Play with its current team; a card opens the Play. While a switch is checked and opens, the game picker shows a spinner.
-- **Plans** (`/app/plans`): every Plan as a card with its game, six
-  Pokémon and who follows it, filtered by game and sorted by
+- **Plans** (`/app/plans`): every Plan as a row like a Play's on the Plays
+  list: its game's two covers stacked (a Plan for one version puts that
+  cover in front and greys the other), the short game name over its name,
+  when it was updated, its six Pokémon, and where a Play has its ring how
+  many Plays follow it (a plain figure, 0 in grey). On a phone the six sit
+  under the name. They are filtered by game and sorted by
   update, name or game; New Plan opens the Planner blank. Archived Plans leave the list for their own (`?view=archived`, behind "Archived · N"), as archived Plays do. Each Plan has one "⋯" menu, on its card and in the Planner, grouped by what each action does: New Plan (in the Planner), See Plays and Share; then Rename and Archive (or Restore); then Delete; Archive in the Planner waits until unsaved changes are saved or undone. An archived Plan doesn't open: its card stays shut, its link leads back to the archived list, it keeps its Play links, and the save refuses it until it's restored.
-- A Plan is for Either (the default) or one version of its group (#225): a
-  Version switch (Either, Sword, Shield) sits beside the game card when the
-  group has two games, and the Plan saves and reopens with it. Either is
+- A Plan is for Both versions (the default) or one version of its group
+  (#225): the Version switch (Both, Sword, Shield) sits at the top of Team
+  check when the group has two games ("Playing only one? Its exclusives
+  then need a trade"), and the Plan saves and reopens with it. Both is
   stored under the group's first game, a version under its own game (the
   Planner's game card then shows that version's cover). For one version, its own exclusives need nothing
   and the other's read "Sword only: trade for it" on the tile and as one
-  Team check step; Either keeps the "needs both" reading. The version can
+  Team check step; Both keeps the "needs both" reading. The version can
   change while Plays follow the Plan. Any Play of the version group can
   follow it, and a following Play checks the Plan against its own game
-  (#23). A share link carries no version: it opens as Either. Plan Detail,
+  (#23). A share link carries no version: it opens as Both. A team every Pokémon of which can be caught in one save reads "All catchable in one save". Plan Detail,
   Create Play from a Plan, cloning, drafts and the Game List below are
   accepted but not built.
 

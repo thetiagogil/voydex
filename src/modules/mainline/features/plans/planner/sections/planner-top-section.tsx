@@ -16,9 +16,7 @@ import { untitledPlanName } from "@/modules/mainline/features/plans/planner/util
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
 import { getGameCoverImageUrlBySlug } from "@/modules/reference/features/games/data/game-images";
-import { getGameColourStyle } from "@/modules/reference/features/games/utils/game-color-styles";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { SegmentedControl } from "@/shared/components/segmented-control";
 import { SelectControl } from "@/shared/components/select-control";
 import {
   DropdownMenu,
@@ -31,9 +29,6 @@ import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 import { IconTip } from "@/shared/components/icon-tip";
-
-/* The version picker's value for a Plan that is for either version. */
-const eitherVersion = "either";
 
 type PlannerTopSectionProps = {
   /* False while the Plan is locked: an edit asks to unlock it first. */
@@ -59,8 +54,6 @@ type PlannerTopSectionProps = {
   onSave: () => void;
   onShare: () => void;
   onVersionGroupChange: (slug: string) => void;
-  /* Picks the version, by its game's slug; null for either. */
-  onVersionGameChange: (slug: string | null) => void;
   /* A saved Plan, for its actions menu (Rename, Archive, Delete). */
   savedPlan: PlanActionsPlan | null;
   /* A page hosts the Planner (the Codex), which has its own heading. */
@@ -95,7 +88,6 @@ export const PlannerTopSection = ({
   onSave,
   onShare,
   onVersionGroupChange,
-  onVersionGameChange,
   savedPlan,
   embedded,
   versionGame,
@@ -213,26 +205,6 @@ export const PlannerTopSection = ({
             triggerContent={gameCard}
           />
         )}
-        {/* Either version, or one: its exclusives then need no trade. */}
-        {versionGroup.games.length > 1 ? (
-          <SegmentedControl
-            ariaLabel="Version"
-            className={cn(isSwitching && "pointer-events-none")}
-            variant="segment"
-            value={versionGame?.slug ?? eitherVersion}
-            onValueChange={(slug) =>
-              onVersionGameChange(slug === eitherVersion ? null : slug)
-            }
-            options={[
-              { label: "Either", value: eitherVersion },
-              ...versionGroup.games.map((game) => ({
-                dot: getGameColourStyle(game.slug),
-                label: game.shortName,
-                value: game.slug,
-              })),
-            ]}
-          />
-        ) : null}
         <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
           {canEdit ? (
             <NeedsInternet

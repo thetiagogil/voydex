@@ -49,11 +49,11 @@ const PlayCardMeta = ({
   const parts: ReactNode[] = [
     typeof play.playtime_minutes === "number" ? (
       <span className="tabular-nums">
-        {formatPlayMinutes(play.playtime_minutes)}
+        {formatPlayMinutes(play.playtime_minutes)} played
       </span>
     ) : null,
     updatedLabel ? (
-      <span className="whitespace-nowrap">updated {updatedLabel}</span>
+      <span className="whitespace-nowrap">Updated {updatedLabel}</span>
     ) : null,
   ].filter(Boolean);
 
@@ -67,9 +67,9 @@ const PlayCardMeta = ({
   return (
     <>
       {status}
+      {/* Spaced apart, never strung on dots. */}
       {parts.map((part, index) => (
-        <span key={index}>
-          {index ? " · " : null}
+        <span key={index} className="mr-3 inline-block last:mr-0">
           {part}
         </span>
       ))}
@@ -100,7 +100,7 @@ export const PlayCard = ({
       className={
         isSmall
           ? "grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 sm:gap-6 xl:grid-cols-[64px_minmax(0,1fr)_auto_auto_24px]"
-          : "grid grid-cols-[80px_minmax(0,1fr)_auto] items-center gap-3 sm:grid-cols-[100px_minmax(0,1fr)_auto] sm:gap-6 xl:grid-cols-[100px_minmax(0,1fr)_auto_auto_24px]"
+          : "grid grid-cols-[80px_minmax(0,1fr)_auto] items-center gap-3 sm:grid-cols-[100px_minmax(0,1fr)_auto] sm:gap-6 xl:grid-cols-[100px_minmax(0,1fr)_auto_auto]"
       }
     >
       <PlayToken
@@ -130,7 +130,8 @@ export const PlayCard = ({
         className={isSmall ? "w-12 sm:w-14" : undefined}
       />
 
-      {play.play_id ? (
+      {/* The whole row opens the Play; Home's Continue card says so with an arrow. */}
+      {isSmall && play.play_id ? (
         <AppIcon
           icon={appIcons.actions.continue}
           size="lg"

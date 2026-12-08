@@ -52,10 +52,7 @@ import { renamePlanAction } from "@/modules/mainline/features/plans/client/plan-
 import { PlannerRemoveDialog } from "@/modules/mainline/features/plans/planner/sections/planner-remove-dialog";
 import { PlannerShareDialog } from "@/modules/mainline/features/plans/planner/sections/planner-share-dialog";
 import { PlannerSlotSheet } from "@/modules/mainline/features/plans/planner/sections/planner-slot-sheet";
-import {
-  PlannerTeamCheck,
-  PlannerTeamCheckSheet,
-} from "@/modules/mainline/features/plans/planner/sections/planner-team-check-sheet";
+import { PlannerTeamCheckSheet } from "@/modules/mainline/features/plans/planner/sections/planner-team-check-sheet";
 import { PlannerTopSection } from "@/modules/mainline/features/plans/planner/sections/planner-top-section";
 import { PlannerUnlockDialog } from "@/modules/mainline/features/plans/planner/sections/planner-unlock-dialog";
 import {
@@ -443,7 +440,6 @@ export const PlannerWorkspace = ({
         onSave={save}
         onShare={() => setIsShareOpen(true)}
         onVersionGroupChange={changeVersionGroup}
-        onVersionGameChange={whenUnlocked(setVersionGameSlug)}
         versionGame={versionGame}
         versionGroup={context.versionGroup}
         versionGroups={data.versionGroups}
@@ -471,17 +467,7 @@ export const PlannerWorkspace = ({
         onCancelReplace={cancelReplace}
         onClear={whenUnlocked(team.clearSlots)}
         onMove={whenUnlocked(team.moveSlot)}
-        onOpenCheck={() => {
-          /* Locked, the check is already on the page. */
-          if (isUnlocked) {
-            setIsCheckOpen(true);
-            return;
-          }
-
-          document.getElementById("planner-check")?.scrollIntoView({
-            behavior: getScrollBehavior(),
-          });
-        }}
+        onOpenCheck={() => setIsCheckOpen(true)}
         onOpenSlot={setOpenSlot}
         onPlace={place}
         onRandom={(mode) => whenUnlocked(() => random(mode))()}
@@ -526,10 +512,7 @@ export const PlannerWorkspace = ({
         </PlannerDockedBar>
       )}
 
-      {/*
-       * A locked Plan reads its team, so its Team check is on the page;
-       * picking waits on Unlock.
-       */}
+      {/* Picking waits on Unlock; a locked Plan's check opens in its sheet. */}
       {isUnlocked ? (
         <PlannerPoolSection
           byId={byId}
@@ -545,25 +528,6 @@ export const PlannerWorkspace = ({
           versionGame={versionGame}
           versionGroup={context.versionGroup}
         />
-      ) : teamPokemon.length ? (
-        <section
-          id="planner-check"
-          aria-label="Team check"
-          className="grid gap-4 sm:gap-6 lg:grid-cols-2"
-        >
-          <PlannerTeamCheck
-            coverage={coverage}
-            issues={issues}
-            matchups={matchups}
-            onIncludeExpansion={whenUnlocked((versionGroupId: number) =>
-              setExpansions((current) => [
-                ...new Set([...current, versionGroupId]),
-              ]),
-            )}
-            placement="page"
-            team={teamPokemon}
-          />
-        </section>
       ) : null}
 
       <PlannerSlotSheet
@@ -622,9 +586,11 @@ export const PlannerWorkspace = ({
           ]),
         )}
         onOpenChange={setIsCheckOpen}
+        onVersionGameChange={whenUnlocked(setVersionGameSlug)}
         open={isCheckOpen}
         planName={name.trim() || untitledPlanName}
         team={teamPokemon}
+        versionGame={versionGame}
         versionGroup={context.versionGroup}
       />
 

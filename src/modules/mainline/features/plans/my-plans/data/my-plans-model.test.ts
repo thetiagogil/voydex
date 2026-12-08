@@ -20,6 +20,7 @@ const plan = (overrides: Partial<MyPlan>): MyPlan => ({
   members: [],
   name: "Galar sweep",
   updatedAt: "2026-10-01T10:00:00Z",
+  versionGameSlug: null,
   versionGroupName: "Sword and Shield",
   versionGroupSlug: "sword-shield",
   ...overrides,
