@@ -85,7 +85,7 @@ describe("TeamAnalysisHealthSection", () => {
     expect(stepsOf(markup)).toEqual(["bg-track", "bg-track", "bg-track"]);
   });
 
-  it("lays the cards two across until there is room for four, their lines on shared rows", () => {
+  it("stands the cards one a row on a phone, two across from 768px until there is room for four, their lines on shared rows", () => {
     const markup = render([
       metric("strong"),
       metric("strong"),
@@ -94,20 +94,21 @@ describe("TeamAnalysisHealthSection", () => {
     ]);
     const cards = [...markup.matchAll(/data-slot="card"[^>]*class="([^"]*)"/g)];
 
-    expect(markup).toMatch(/class="grid grid-cols-2 [^"]*lg:grid-cols-4"/);
+    expect(markup).toMatch(
+      /class="grid gap-2 md:grid-cols-2 [^"]*lg:grid-cols-4"/,
+    );
     expect(cards).toHaveLength(4);
     for (const [, className] of cards) {
       /* Title, verdict, scale and line: one row of the grid each. */
       expect(className).toContain("row-span-4");
       expect(className).toContain("grid-rows-subgrid");
+      /* A phone's card is two lines of its own. */
+      expect(className).toContain("max-md:grid-cols-[minmax(0,1fr)_auto]");
     }
-    /* Only the second row of cards stands off the first. */
-    expect(cards.map(([, className]) => className.includes("mt-3"))).toEqual([
-      false,
-      false,
-      true,
-      true,
-    ]);
+    /* Only the second row of cards stands off the first, from 768px. */
+    expect(cards.map(([, className]) => className.includes("md:mt-4"))).toEqual(
+      [false, false, true, true],
+    );
   });
 
   it("keeps the tip on the title's first line", () => {

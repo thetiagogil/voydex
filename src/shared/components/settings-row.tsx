@@ -15,7 +15,8 @@ type SettingsRowProps = {
 /*
  * A settings row (v3 `.trow`): what it is, one line on what it means, and its
  * control at the end; space separates the rows. On phones the control drops
- * below the words. App settings and Play settings.
+ * below the words, a button as wide as the row. App settings and Play
+ * settings.
  */
 export const SettingsRow = ({
   children,
@@ -38,7 +39,11 @@ export const SettingsRow = ({
         <div className="text-ink-2 copy-meta wrap-anywhere">{description}</div>
       ) : null}
     </div>
-    <div className="flex max-w-full min-w-0 shrink-0 flex-wrap items-center gap-2">
+    {/*
+     * On a phone the control takes the row's width under the words, and a
+     * button fills it, so every row's button lines up for a thumb.
+     */}
+    <div className="flex max-w-full min-w-0 shrink-0 flex-wrap items-center gap-2 max-sm:w-full max-sm:*:data-[slot=button]:w-full max-sm:[&>a]:w-full">
       {children}
     </div>
   </div>

@@ -44,6 +44,57 @@ test.describe("Team Planner", () => {
     await expectAccessible(page);
   });
 
+  test("puts a Plan's ⋯ where a Play's is, on a computer and a phone @phone", async ({
+    isMobile,
+    page,
+  }) => {
+    const playName = uniquePlayName("Menu place run");
+    const planName = uniquePlayName("Menu place plan");
+
+    await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: playName,
+      partner: "Squirtle",
+    });
+    await page.goto("/app/planner?vg=rb");
+    await savePlan(page, planName, ["Venusaur", "Charizard", "Blastoise"]);
+
+    /* The ⋯ against its card's top right corner. */
+    const measure = async (path: string, name: string) => {
+      await page.goto(path, { waitUntil: "networkidle" });
+      const menu = page.getByRole("button", { name: `${name}: more actions` });
+
+      await expect(menu).toBeVisible();
+
+      return menu.evaluate((button) => {
+        const card = button.closest('[data-slot="card"]')!;
+        const box = button.getBoundingClientRect();
+        const edge = card.getBoundingClientRect();
+
+        return {
+          fromRight: edge.right - box.right,
+          middleFromTop: box.top + box.height / 2 - edge.top,
+          middleFromCentre:
+            box.top + box.height / 2 - (edge.top + edge.height / 2),
+        };
+      });
+    };
+
+    const play = await measure("/app/plays", playName);
+    const plan = await measure("/app/plans", planName);
+
+    expect(plan.fromRight).toBe(play.fromRight);
+    /* With room round it: 14px in from the card's edge. */
+    expect(play.fromRight).toBe(14);
+    /* A phone's tall card keeps it in the top corner, a row halfway down. */
+    if (isMobile) {
+      expect(plan.middleFromTop).toBe(play.middleFromTop);
+    } else {
+      expect(Math.abs(plan.middleFromCentre)).toBeLessThan(1);
+      expect(Math.abs(play.middleFromCentre)).toBeLessThan(1);
+    }
+  });
+
   test("opens from its game's file, before the game downloads, and draws its Pokémon as you scroll", async ({
     page,
   }) => {

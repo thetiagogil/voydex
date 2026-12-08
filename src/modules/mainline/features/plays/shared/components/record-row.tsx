@@ -8,6 +8,11 @@ import { Medallion, type MedallionContent } from "./medallion";
 type RecordRowProps = {
   className?: string;
   description?: ReactNode;
+  /*
+   * With `wrap`, a phone still cuts the description to two lines: it is the
+   * game's own words, said whole elsewhere (a milestone's, in Story).
+   */
+  clampDescriptionOnPhones?: boolean;
   headline: ReactNode;
   kicker: ReactNode;
   medallion?: MedallionContent;
@@ -48,6 +53,7 @@ type RecordRowProps = {
  */
 export const RecordRow = ({
   className,
+  clampDescriptionOnPhones = false,
   description,
   headline,
   kicker,
@@ -81,7 +87,13 @@ export const RecordRow = ({
         {headline}
       </p>
       {description ? (
-        <p className={cn("text-ink-2 copy-note", !wrap && "line-clamp-2")}>
+        <p
+          className={cn(
+            "text-ink-2 copy-note",
+            !wrap && "line-clamp-2",
+            wrap && clampDescriptionOnPhones && "max-md:line-clamp-2",
+          )}
+        >
           {description}
         </p>
       ) : null}

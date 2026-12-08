@@ -20,7 +20,7 @@ test.describe("Export and Import: your data as a file", () => {
       name,
       partner: null,
     });
-    await page.goto("/app/settings#your-data", { waitUntil: "networkidle" });
+    await page.goto("/app/settings?section=data", { waitUntil: "networkidle" });
 
     const data = page.getByRole("region", { name: "Your data" });
 
@@ -49,7 +49,9 @@ test.describe("Export and Import: your data as a file", () => {
     await passTrainerStep(fresh);
 
     try {
-      await fresh.goto("/app/settings#your-data", { waitUntil: "networkidle" });
+      await fresh.goto("/app/settings?section=data", {
+        waitUntil: "networkidle",
+      });
       await fresh
         .getByRole("region", { name: "Your data" })
         .getByLabel("File to import")
@@ -94,7 +96,7 @@ test.describe("Export and Import: your data as a file", () => {
       name: theirs,
       partner: null,
     });
-    await page.goto("/app/settings#your-data", { waitUntil: "networkidle" });
+    await page.goto("/app/settings?section=data", { waitUntil: "networkidle" });
 
     const download = page.waitForEvent("download");
 
@@ -118,7 +120,7 @@ test.describe("Export and Import: your data as a file", () => {
         name: mine,
         partner: null,
       });
-      await second.goto("/app/settings#your-data", {
+      await second.goto("/app/settings?section=data", {
         waitUntil: "networkidle",
       });
       await second
@@ -149,7 +151,7 @@ test.describe("Export and Import: your data as a file", () => {
   });
 
   test("a file that isn't a backup is refused", async ({ page }) => {
-    await page.goto("/app/settings#your-data", { waitUntil: "networkidle" });
+    await page.goto("/app/settings?section=data", { waitUntil: "networkidle" });
     await page
       .getByRole("region", { name: "Your data" })
       .getByLabel("File to import")
@@ -176,6 +178,6 @@ test.describe("Export and Import: your data as a file", () => {
 
     await expect(page.getByText(/No backup yet\./)).toBeVisible();
     await page.getByRole("link", { name: "Export your data" }).click();
-    await page.waitForURL("**/app/settings#your-data");
+    await page.waitForURL(/\/app\/settings\?section=data#your-data$/);
   });
 });

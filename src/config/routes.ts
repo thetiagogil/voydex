@@ -1,3 +1,8 @@
+import {
+  findSettingsSection,
+  type SettingsSectionKey,
+} from "@/config/settings-sections";
+
 /* Mainline's parameter that opens New Play: a game slug, or `1` for none. */
 export const NEW_PLAY_PARAM = "new";
 /* With `?new=<game>`, the first partner New Play opens with picked. */
@@ -135,7 +140,9 @@ export const appRoutes = {
     playHref("/progress/story", playId),
   mainlinePlayProgressStoryRecord: (playId: string, milestoneId: number) =>
     playHref("/progress/story", playId, { record: String(milestoneId) }),
-  mainlinePlaySettings: (playId: string) => playHref("/settings", playId),
+  /* Play settings; on a phone, one of its cards as a page of its own. */
+  mainlinePlaySettings: (playId: string, section?: string) =>
+    playHref("/settings", playId, section ? { section } : {}),
   mainlinePlayTeam: (playId: string) => playHref("/team", playId),
   /*
    * The Roster with the Add Pokémon sheet open, optionally on one species
@@ -164,6 +171,12 @@ export const appRoutes = {
   /* Choose a new password, from the reset link. */
   resetPassword: "/reset-password",
   settings: "/app/settings",
+  /*
+   * One section of Settings: a page of its own on a phone, the place to
+   * scroll to from 768px.
+   */
+  settingsSection: (key: SettingsSectionKey) =>
+    `/app/settings?section=${key}#${findSettingsSection(key)!.anchor}`,
   terms: "/terms",
   /* The You page on phones: trainer card, Statistics, Collection, Settings. */
   you: "/app/you",

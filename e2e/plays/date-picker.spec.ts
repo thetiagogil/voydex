@@ -12,7 +12,8 @@ const openSettings = async (page: Page) => {
     partner: null,
   });
 
-  await page.goto(`/app/plays/play/settings?id=${playId}`, {
+  /* A phone opens each card of a Play's settings on its own page. */
+  await page.goto(`/app/plays/play/settings?id=${playId}&section=general`, {
     waitUntil: "networkidle",
   });
 

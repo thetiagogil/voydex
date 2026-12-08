@@ -12,8 +12,8 @@ import {
 } from "../client/preferences-actions";
 
 /*
- * Look and feel: Motion and Search and filters, saved and shown on every
- * page. Mode and Colour theme get their rows when the dark look exists
+ * Look and feel: Motion and Search and filters (not on a phone), saved and
+ * shown on every page. Mode and Colour theme get their rows when the dark look exists
  * (#38): a row with nothing behind it is left out, not shown as a promise.
  */
 export const SettingsLookSection = ({
@@ -46,7 +46,9 @@ export const SettingsLookSection = ({
             variant="segment"
           />
         </SettingsRow>
+        {/* A phone keeps a list's search and Filters on its band, always. */}
         <SettingsRow
+          className="max-md:hidden"
           title="Search and filters"
           description="Folded keeps a list's search and filters under its search button. Always open shows them on every list."
         >

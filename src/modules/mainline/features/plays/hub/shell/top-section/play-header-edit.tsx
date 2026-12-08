@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { TRAINER_NAME_MAX_LENGTH } from "@/config/trainer-name";
 import { PlayPlaytimeFields } from "@/modules/mainline/features/plays/hub/components/play-playtime-fields";
+import { PlayStatusRadioGroup } from "@/modules/mainline/features/plays/hub/components/play-status-radio-group";
 import type {
   MainlinePlayShellData,
   PlayHeaderEditing,
@@ -18,14 +19,12 @@ import { ChoiceChip } from "@/shared/components/choice-chip";
 import { Button } from "@/shared/components/ui/button";
 import {
   Field,
-  FieldContent,
   FieldError,
   FieldLabel,
   FieldLegend,
   FieldSet,
 } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
-import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
 import { Spinner } from "@/shared/components/ui/spinner";
 
 type PlayHeaderEditProps = {
@@ -201,22 +200,11 @@ export const PlayHeaderStatusEdit = ({
         savedMessage="Status saved"
       >
         <FieldSet>
-          <RadioGroup
-            aria-label="Status"
-            value={String(edit.value)}
-            onValueChange={(value) => edit.setValue(Number(value))}
-          >
-            {editing.statuses.map((status) => (
-              <FieldLabel key={status.id} className="cursor-pointer">
-                <Field orientation="horizontal" className="min-h-12 gap-3">
-                  <RadioGroupItem value={String(status.id)} />
-                  <FieldContent>
-                    <span className="copy-strong">{status.name}</span>
-                  </FieldContent>
-                </Field>
-              </FieldLabel>
-            ))}
-          </RadioGroup>
+          <PlayStatusRadioGroup
+            statuses={editing.statuses}
+            value={edit.value}
+            onValueChange={edit.setValue}
+          />
         </FieldSet>
       </HeaderEditDialog>
     </>

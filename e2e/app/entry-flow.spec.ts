@@ -14,6 +14,7 @@ test.use({ storageState: newDevice });
  */
 test.describe("Entry flow", () => {
   test("the front page explains, and Start a Play opens the app @phone", async ({
+    isMobile,
     page,
   }) => {
     await page.goto("/");
@@ -30,6 +31,14 @@ test.describe("Entry flow", () => {
     await expect(
       page.getByRole("heading", { level: 2, name: "Install" }),
     ).toBeVisible();
+    /* A phone is already in hand, so Install comes first there. */
+    const tops = await page.evaluate(() =>
+      ["install-title", "how-it-works-title"].map(
+        (id) => document.getElementById(id)!.getBoundingClientRect().top,
+      ),
+    );
+
+    expect(tops[0] < tops[1]).toBe(isMobile);
     await expectAccessible(page);
 
     await page.getByRole("link", { name: "Start a Play" }).click();
@@ -275,7 +284,8 @@ test.describe("Entry flow", () => {
   test("Settings offers Log in when signed out, and comes back @phone", async ({
     page,
   }) => {
-    await page.goto("/app/settings");
+    /* A phone keeps each card behind its own row, the computer shows them all. */
+    await page.goto("/app/settings?section=account");
 
     const account = page.getByRole("region", { name: "Account" });
     const logIn = account.getByRole("link", { name: "Log in" });
@@ -284,13 +294,16 @@ test.describe("Entry flow", () => {
       "href",
       "/login?next=%2Fapp%2Fsettings",
     );
+    await expectAccessible(page);
+
+    await page.goto("/app/settings?section=about");
     await expect(
       page
         .getByRole("navigation", { name: "About Voydex" })
         .getByRole("link", { name: "How it works" }),
     ).toHaveAttribute("href", "/#how-it-works");
-    await expectAccessible(page);
 
+    await page.goto("/app/settings?section=account");
     await logIn.click();
     await expect(
       page.getByRole("heading", { name: "Welcome back" }),

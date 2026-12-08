@@ -36,6 +36,8 @@ export const StatTile = ({
     style={style}
     className={cn(
       "tile flex min-w-0 items-center gap-3",
+      /* Sized by its grid, so a narrow one can let its icon go. */
+      icon && "@container/stat",
       ground === "band" && "bg-surface",
       className,
     )}
@@ -60,7 +62,8 @@ export const StatTile = ({
       {children ? <p className="text-ink-2 copy-note">{children}</p> : null}
     </div>
     {icon ? (
-      <IconDisc size="xl" className="text-calm">
+      /* A narrow tile (two across on a small phone) keeps its words whole instead. */
+      <IconDisc size="xl" className="text-calm @max-[9rem]/stat:hidden">
         <AppIcon icon={icon} size="xl" />
       </IconDisc>
     ) : null}

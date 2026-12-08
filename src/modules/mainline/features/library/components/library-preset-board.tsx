@@ -12,7 +12,9 @@ import type {
   LibraryRuleKind,
 } from "@/modules/mainline/features/library/types";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { CheckboxCard } from "@/shared/components/checkbox-card";
 import { Button } from "@/shared/components/ui/button";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { cn } from "@/shared/utils/cn";
 
 const dragType = "application/x-voydex-rule";
@@ -99,11 +101,100 @@ const BoardColumn = ({
 );
 
 /*
- * A preset's board (#84): the rules in it beside the rules you can add, each
- * shown by kind then name. Drag a rule across to put it in or take it out;
- * on a phone or with a keyboard, each rule's button does the same.
+ * A phone's preset: every rule as one list to tick, by kind then name, the
+ * ticked ones in the preset. No board and no dragging.
  */
-export const LibraryPresetBoard = ({
+const PresetChecklist = ({
+  kinds,
+  onChange,
+  ruleIds,
+  rules,
+}: {
+  kinds: LibraryRuleKind[];
+  onChange: (ruleIds: string[]) => void;
+  ruleIds: string[];
+  rules: LibraryRule[];
+}) => {
+  const ordered = orderPresetRules(
+    rules.map((rule) => rule.id),
+    rules,
+    kinds,
+  );
+  const groups = kinds
+    .map((kind) => ({
+      kind,
+      rules: ordered.filter((rule) => rule.kind.id === kind.id),
+    }))
+    .filter((group) => group.rules.length);
+  const kindIds = new Set(kinds.map((kind) => kind.id));
+  const unsorted = ordered.filter((rule) => !kindIds.has(rule.kind.id));
+
+  return (
+    <div className="grid gap-4">
+      <p className="text-ink-2 copy-note" aria-live="polite">
+        {ruleIds.length
+          ? `${ruleIds.length} ${ruleIds.length === 1 ? "rule" : "rules"} in this preset`
+          : "No rules in this preset yet"}
+      </p>
+      {[
+        ...groups,
+        ...(unsorted.length ? [{ kind: null, rules: unsorted }] : []),
+      ].map((group) => (
+        <section
+          key={group.kind?.id ?? "other"}
+          aria-label={group.kind?.name ?? "Other rules"}
+          className="grid gap-2"
+        >
+          {group.kind ? (
+            <h4 className="text-ink-2 copy-label px-1">{group.kind.name}</h4>
+          ) : null}
+          <ul className="grid gap-2">
+            {group.rules.map((rule) => {
+              const checked = ruleIds.includes(rule.id);
+
+              return (
+                <li key={rule.id}>
+                  <CheckboxCard
+                    id={`preset-rule-${rule.id}`}
+                    checked={checked}
+                    onCheckedChange={(next) =>
+                      onChange(
+                        next
+                          ? putPresetRule(ruleIds, rule.id)
+                          : takePresetRule(ruleIds, rule.id),
+                      )
+                    }
+                    title={rule.name}
+                    description={rule.description ?? undefined}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+};
+
+/*
+ * A preset's rules (#84). From 768px a board: the rules in it beside the
+ * rules you can add, each shown by kind then name. Drag a rule across to
+ * put it in or take it out; with a keyboard, each rule's button does the
+ * same. A phone shows one list to tick instead (`PresetChecklist`).
+ */
+export const LibraryPresetBoard = (props: {
+  /* The rule kinds in their order, to group the rules. */
+  kinds: LibraryRuleKind[];
+  onChange: (ruleIds: string[]) => void;
+  /* The rules in the preset. */
+  ruleIds: string[];
+  /* Every rule you can put in a preset. */
+  rules: LibraryRule[];
+}) =>
+  useIsMobile() ? <PresetChecklist {...props} /> : <PresetBoard {...props} />;
+
+const PresetBoard = ({
   kinds,
   onChange,
   ruleIds,

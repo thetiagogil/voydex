@@ -91,6 +91,32 @@ describe("getPlayMomentRecord", () => {
 });
 
 describe("getPlayMomentRecord for other moments", () => {
+  it("marks a milestone's words as the game's only when the player wrote none", () => {
+    const milestone = {
+      event_type_slug: "story_milestone",
+      milestone_description: "Beat Misty at the Cerulean Gym.",
+      title: "Cascade Badge",
+    };
+    const gameWords = getPlayMomentRecord(event(milestone));
+    const ownWords = getPlayMomentRecord(
+      event({ ...milestone, body: "Took three tries." }),
+    );
+
+    expect(gameWords).toMatchObject({
+      description: "Beat Misty at the Cerulean Gym.",
+      descriptionIsGameText: true,
+    });
+    expect(ownWords).toMatchObject({
+      description: "Took three tries.",
+      descriptionIsGameText: false,
+    });
+    expect(
+      getPlayMomentRecord(
+        event({ event_type_slug: "story_milestone", title: "Cascade Badge" }),
+      ).descriptionIsGameText,
+    ).toBe(false);
+  });
+
   it("gives a gym milestone its badge, a trophy gold and the rest calm blue", () => {
     const milestone = event({
       event_type_name: "Milestone completed",

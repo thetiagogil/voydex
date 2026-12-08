@@ -187,6 +187,19 @@ describe("app navigation", () => {
       back: { href: "/app/you", label: "Back to You" },
       title: "Settings",
     });
+    /* A section of Settings is a page of its own, back to the list. */
+    expect(
+      getPhoneBarPage("/app/settings", new URLSearchParams("section=look")),
+    ).toEqual({
+      back: { href: "/app/settings", label: "Back to Settings" },
+      title: "Look and feel",
+    });
+    expect(
+      getPhoneBarPage("/app/settings", new URLSearchParams("section=nowhere")),
+    ).toEqual({
+      back: { href: "/app/you", label: "Back to You" },
+      title: "Settings",
+    });
     expect(getPhoneBarPage("/app/codex/pokemon/pikachu")).toEqual({
       back: { href: "/app/codex/pokemon", label: "Back to Pokémon" },
       title: "Pokémon",

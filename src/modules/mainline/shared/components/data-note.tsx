@@ -91,7 +91,7 @@ export const DataNote = () => {
       <AppIcon icon={note.icon} className="text-ink-3" />
       <span>{note.text}</span>
       {note.link ? (
-        <TextLink href={`${appRoutes.settings}#your-data`}>
+        <TextLink href={appRoutes.settingsSection("data")}>
           {note.link}
         </TextLink>
       ) : null}

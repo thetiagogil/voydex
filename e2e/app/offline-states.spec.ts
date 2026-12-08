@@ -141,22 +141,20 @@ test.describe("Offline states", () => {
     page,
   }) => {
     await logInToNewAccount(page, newTestEmail("offline-account"));
-    await page.goto("/app/settings", { waitUntil: "networkidle" });
+    /* Your data first: a phone opens each part of Settings on its own page. */
+    await page.goto("/app/settings?section=data", { waitUntil: "networkidle" });
 
     const yourData = page.getByRole("region", { name: "Your data" });
-    const account = page.getByRole("region", { name: "Account" });
-    const accountButtons = [
+    const dataButtons = [
       yourData.getByRole("button", { name: "Back up now", exact: true }),
       yourData.getByRole("button", { name: "Restore", exact: true }),
-      account.getByRole("button", { name: "Change email", exact: true }),
-      account.getByRole("button", { name: "Change password", exact: true }),
     ];
 
-    for (const button of accountButtons) await expect(button).toBeEnabled();
+    for (const button of dataButtons) await expect(button).toBeEnabled();
 
     await context.setOffline(true);
 
-    for (const button of accountButtons) await expect(button).toBeDisabled();
+    for (const button of dataButtons) await expect(button).toBeDisabled();
     /* A file on this device needs no connection. */
     await expect(
       yourData.getByRole("button", { name: "Export", exact: true }),
@@ -172,6 +170,23 @@ test.describe("Offline states", () => {
 
     await context.setOffline(false);
 
+    for (const button of dataButtons) await expect(button).toBeEnabled();
+
+    /* Then the Account's own buttons, the same way. */
+    await page.goto("/app/settings?section=account", {
+      waitUntil: "networkidle",
+    });
+
+    const account = page.getByRole("region", { name: "Account" });
+    const accountButtons = [
+      account.getByRole("button", { name: "Change email", exact: true }),
+      account.getByRole("button", { name: "Change password", exact: true }),
+    ];
+
+    for (const button of accountButtons) await expect(button).toBeEnabled();
+    await context.setOffline(true);
+    for (const button of accountButtons) await expect(button).toBeDisabled();
+    await context.setOffline(false);
     for (const button of accountButtons) await expect(button).toBeEnabled();
   });
 });

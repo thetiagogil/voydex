@@ -1,8 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 
 import { BrandLink } from "@/features/app-shell/components/navigation/brand-link";
 import {
@@ -22,12 +22,28 @@ import {
  * end (`PhoneBarTools`: New Play on Plays). A page the bar
  * has no name for shows the V and the name. A Play draws its own.
  */
-export const AppPhoneBar = () => {
+export const AppPhoneBar = () => (
+  /*
+   * The query is read on the device only: the build draws the bar from the
+   * path, and a Settings section's own name follows once the page opens.
+   */
+  <Suspense fallback={<PhoneBar search={null} />}>
+    <PhoneBarWithQuery />
+  </Suspense>
+);
+
+const PhoneBarWithQuery = () => <PhoneBar search={useSearchParams()} />;
+
+const PhoneBar = ({
+  search,
+}: {
+  search: Pick<URLSearchParams, "get"> | null;
+}) => {
   const pathname = usePathname();
 
   if (isPlayPath(pathname)) return null;
 
-  const page = getPhoneBarPage(pathname);
+  const page = getPhoneBarPage(pathname, search);
 
   return (
     <PhoneTitleBar

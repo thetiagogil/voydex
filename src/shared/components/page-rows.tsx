@@ -1,0 +1,84 @@
+import type { ReactNode } from "react";
+
+import {
+  AppIcon,
+  appIcons,
+  type AppIconComponent,
+} from "@/shared/components/app-icon";
+import { IconDisc } from "@/shared/components/icon-disc";
+import { Link } from "@/shared/components/link";
+import { Card } from "@/shared/components/ui/card";
+import { rowInteractionVariants } from "@/shared/components/ui/row-interaction";
+import { cn } from "@/shared/utils/cn";
+
+type PageRowContentProps = {
+  /* One line under the name: what the page holds, or its answer. */
+  description: ReactNode;
+  icon: AppIconComponent;
+  title: string;
+};
+
+/* A row's look, for a row that is a button (it opens a dialog). */
+export const pageRowClassName = cn(
+  rowInteractionVariants({ interaction: "action" }),
+  "grid min-h-16 w-full grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-4 rounded-sm px-2.5 py-3 text-left",
+);
+
+export const PageRowContent = ({
+  description,
+  icon,
+  title,
+}: PageRowContentProps) => (
+  <>
+    <IconDisc size="lg">
+      <AppIcon icon={icon} size="lg" />
+    </IconDisc>
+    <span className="flex min-w-0 flex-col gap-0.5">
+      <span className="copy-strong">{title}</span>
+      <span className="copy-meta text-ink-2">{description}</span>
+    </span>
+    <AppIcon icon={appIcons.actions.next} size="sm" className="text-ink-3" />
+  </>
+);
+
+/*
+ * A page you go to from a list of them: its icon, its name, one line, and
+ * an arrow onward (You's pages, the sections of Settings and of a Play's
+ * settings on a phone).
+ */
+export const PageRow = ({
+  className,
+  href,
+  onFollow,
+  ...content
+}: PageRowContentProps & {
+  className?: string;
+  href: string;
+  /* Runs as the row is followed, such as marking that you left the app. */
+  onFollow?: () => void;
+}) => (
+  <Link
+    href={href}
+    onClick={onFollow}
+    className={cn(pageRowClassName, className)}
+  >
+    <PageRowContent {...content} />
+  </Link>
+);
+
+/* The rows in one card, named for a screen reader. */
+export const PageRows = ({
+  children,
+  className,
+  label,
+}: {
+  children: ReactNode;
+  className?: string;
+  label: string;
+}) => (
+  <Card className={cn("gap-0 p-0", className)}>
+    <nav aria-label={label} className="flex flex-col px-2.5 py-1.5">
+      {children}
+    </nav>
+  </Card>
+);

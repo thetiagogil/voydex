@@ -1144,6 +1144,33 @@ layout. The look is the same Center look.
   the title, and a game with several Pokédexes picks one from a menu at
   the end of the path. Plan a team is a link to the Planner tab, open on
   that game, where a computer opens the Planner over the page.
+- **A page of cards you open now and then is a list of rows**
+  (`PageRows`, `PageRow`, the rows You is made of): Settings and a Play's
+  settings show one row a card, its name and a line of what is in it,
+  and each opens on a page of its own (`?section=`), with the way back
+  on the red bar (Settings) or on the band (a Play's settings). A Play's
+  Status is a row each there (`PlayStatusRadioGroup`, as in the Play
+  head's Status dialog), the whole row a tap. Settings
+  starts with Your data, and Your data with Install, the row that keeps
+  the data. A computer keeps every card on one page.
+- **Side by side only when it fits at 320px** (Tiago's rule,
+  2026-12-08). A card or a figure whose words would wrap in half a phone
+  stands one a row instead, in as few lines as it can: Team analysis's
+  four cards are each two lines (the title and its verdict, then its line
+  and the grade's steps). Where short words fit, keep them side by side
+  and shorten the words instead: Statistics' four figures stay two across
+  with "Plays" for "Plays since Jan 2025". A settings row's button fills
+  the row under its words (`SettingsRow`), as do a Play's Status rows.
+- **The rest, shorter on a phone**: History's rows sit closer, a game's
+  own milestone words take two lines at most, and Add a note is the red
+  +. Team analysis keeps its verdict and four cards, and its matchups
+  list only the types to watch, with "See all 18 types" (the Team
+  Planner's check does the same). Statistics shows six types, one row of
+  old friends (two under 360px) and three Plays by time. The Collection
+  is three across from 360px, as a Play's team is. A Library preset is a
+  list of rules to tick, grouped by kind, and the Library's New button is
+  the + on the red bar. The front page drops its stage pictures and the
+  Home Screen picture, and Install comes first.
 - Cut on phones only: Home's latest moments (each Play's History has
   them), drag and drop, hover highlights, the Plays grid, the
   Pokédex grid or list switch (a Play's and a game's), the "Search and

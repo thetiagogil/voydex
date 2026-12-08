@@ -57,7 +57,7 @@ const describe = (state: KeepDataState) => {
  * at risk (Safari's 7-day clear-out, an app's own browser), with the way
  * to install where there is one.
  */
-export const SettingsKeepDataRow = () => {
+export const SettingsKeepDataRow = ({ className }: { className?: string }) => {
   const [state, setState] = useState<KeepDataState | null>(null);
   const install = useInstallPrompt();
 
@@ -79,6 +79,7 @@ export const SettingsKeepDataRow = () => {
 
   return (
     <SettingsRow
+      className={className}
       title={
         state.inAppBrowser ? (
           <span className="flex items-center gap-1.5">
