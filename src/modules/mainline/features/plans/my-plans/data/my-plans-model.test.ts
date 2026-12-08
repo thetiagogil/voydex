@@ -20,6 +20,7 @@ const plan = (overrides: Partial<MyPlan>): MyPlan => ({
   members: [],
   name: "Galar sweep",
   updatedAt: "2026-10-01T10:00:00Z",
+  versionGameName: null,
   versionGameSlug: null,
   versionGroupName: "Sword and Shield",
   versionGroupSlug: "sword-shield",
@@ -87,7 +88,13 @@ describe("Plans model", () => {
       plan({
         id: "d",
         members: [
-          { imageUrl: null, name: "Charizard", slot: 1, typeSlug: "fire" },
+          {
+            formSlug: "charizard",
+            imageUrl: null,
+            name: "Charizard",
+            slot: 1,
+            typeSlug: "fire",
+          },
         ],
         name: "Fire run",
       }),

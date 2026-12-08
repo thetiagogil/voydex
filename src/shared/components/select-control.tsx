@@ -48,6 +48,8 @@ export type SelectControlOption = {
   group?: string;
   /* A picture on the option's tile: an icon, a game or type mark. */
   icon?: ReactNode;
+  /* One step in, under the option before it: a game's version under the game. */
+  indent?: boolean;
   /*
    * What the option is, behind an "i" beside its name in the list and beside
    * the picked value in the field (an ability's effect). Read aloud with the
@@ -184,30 +186,35 @@ const SelectedOption = ({
 );
 
 const OptionContent = ({ option }: { option: SelectControlOption }) => (
-  <MenuOptionContent
-    description={option.description}
-    leading={option.icon}
-    title={
-      <>
-        {option.label}
-        {option.info ? <span className="sr-only">, {option.info}</span> : null}
-      </>
-    }
-    trailing={
-      option.trailing || option.info ? (
-        <span className="flex items-center gap-2">
-          {option.trailing}
+  <>
+    {option.indent ? <span aria-hidden className="w-6 shrink-0" /> : null}
+    <MenuOptionContent
+      description={option.description}
+      leading={option.icon}
+      title={
+        <>
+          {option.label}
           {option.info ? (
-            <ExplanatoryTip
-              inert
-              content={<TipNamed name={option.label}>{option.info}</TipNamed>}
-              triggerVariant="subtle"
-            />
+            <span className="sr-only">, {option.info}</span>
           ) : null}
-        </span>
-      ) : undefined
-    }
-  />
+        </>
+      }
+      trailing={
+        option.trailing || option.info ? (
+          <span className="flex items-center gap-2">
+            {option.trailing}
+            {option.info ? (
+              <ExplanatoryTip
+                inert
+                content={<TipNamed name={option.label}>{option.info}</TipNamed>}
+                triggerVariant="subtle"
+              />
+            ) : null}
+          </span>
+        ) : undefined
+      }
+    />
+  </>
 );
 
 /*

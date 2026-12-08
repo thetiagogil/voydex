@@ -1,4 +1,6 @@
 export type MyPlanMember = {
+  /* Its form's slug, for the Plan's share link. */
+  formSlug: string;
   imageUrl: string | null;
   name: string;
   slot: number;
@@ -8,7 +10,8 @@ export type MyPlanMember = {
 export type MyPlan = {
   /* Its game's versions, in order (two at most), for the row's stacked covers. */
   coverGameSlugs: string[];
-  /* The one version the Plan is for; null when it is for both. */
+  /* The one version the Plan is for, its slug and short name ("Blue"); null when it is for both. */
+  versionGameName: string | null;
   versionGameSlug: string | null;
   /* The game's first version, for the game filter's cover. */
   gameSlug: string | null;

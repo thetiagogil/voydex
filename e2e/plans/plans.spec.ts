@@ -90,26 +90,17 @@ test.describe("Team Planner", () => {
     );
     await sirfetchd.click();
 
-    /* The version sits in Team check, which the team's tip line opens. */
-    const openVersion = async () => {
-      await page
-        .getByRole("region", { name: "Your team" })
-        .getByRole("button", { name: /^(Team check|See more)/ })
-        .filter({ visible: true })
-        .first()
-        .click();
-      const check = page.getByRole("dialog", { name: "Team check" });
-      return { check, version: check.getByRole("group", { name: "Version" }) };
+    /* The version is picked with the game: its versions sit under it. */
+    const game = page.getByRole("combobox", { name: /^Game:/ });
+    const pickGame = async (option: RegExp) => {
+      await game.click();
+      await page.getByRole("option", { name: option }).click();
     };
 
-    let { check, version } = await openVersion();
-    await expect(version.getByRole("button", { name: "Both" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    await version.getByRole("button", { name: "Shield" }).click();
-    await page.keyboard.press("Escape");
-    await expect(check).toBeHidden();
+    await expect(game).toContainText("Sword / Shield");
+    await pickGame(/^Shield only/);
+    await expect(game).toContainText("Shield");
+    await expect(game).not.toContainText("Sword");
     await expect(sirfetchd).toHaveAccessibleName(/Sword only: trade for it\./);
 
     const name = uniquePlayName("Shield run");
@@ -123,13 +114,10 @@ test.describe("Team Planner", () => {
 
     /* It reopens as a Shield Plan; going back to both is a change to save. */
     await page.reload();
-    ({ check, version } = await openVersion());
-    await expect(
-      version.getByRole("button", { name: "Shield" }),
-    ).toHaveAttribute("aria-pressed", "true");
-    await version.getByRole("button", { name: "Both" }).click();
-    await page.keyboard.press("Escape");
-    await expect(check).toBeHidden();
+    await expect(game).toContainText("Shield");
+    await expect(game).not.toContainText("Sword");
+    await pickGame(/^Sword \/ Shield/);
+    await expect(game).toContainText("Sword / Shield");
     const saveChanges = page.getByRole("button", { name: "Save changes" });
     await expect(saveChanges).toBeEnabled();
     /* Written to the device before the reload reads it back. */
@@ -140,11 +128,7 @@ test.describe("Team Planner", () => {
     ).toBeVisible();
     await saved;
     await page.reload();
-    ({ version } = await openVersion());
-    await expect(version.getByRole("button", { name: "Both" })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
+    await expect(game).toContainText("Sword / Shield");
   });
 
   test("offers a Galarian bird beside its Kantonian form", async ({ page }) => {

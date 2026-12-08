@@ -132,7 +132,8 @@ export type PlannerVersionGroup = {
 
 /* A version group in the Planner's picker. */
 export type PlannerVersionGroupOption = {
-  gameSlugs: string[];
+  /* Its versions, in order, each a version a Plan can be for. */
+  games: { name: string; slug: string }[];
   generationNumeral: string;
   name: string;
   regionName: string | null;

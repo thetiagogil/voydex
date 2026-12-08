@@ -49,13 +49,15 @@ As built (v3):
   when it was updated, its six Pokémon, and where a Play has its ring how
   many Plays follow it (a plain figure, 0 in grey). On a phone the six sit
   under the name. They are filtered by game and sorted by
-  update, name or game; New Plan opens the Planner blank. Archived Plans leave the list for their own (`?view=archived`, behind "Archived · N"), as archived Plays do. Each Plan has one "⋯" menu, on its card and in the Planner, grouped by what each action does: New Plan (in the Planner), See Plays and Share; then Rename and Archive (or Restore); then Delete; Archive in the Planner waits until unsaved changes are saved or undone. An archived Plan doesn't open: its card stays shut, its link leads back to the archived list, it keeps its Play links, and the save refuses it until it's restored.
+  update, name or game; New Plan opens the Planner blank. Archived Plans leave the list for their own (`?view=archived`, behind "Archived · N"), as archived Plays do. Each Plan has one "⋯" menu, on its card and in the Planner, grouped by what each action does: See Plays and Share (on a card it shares the saved six straight away: the phone's share sheet, or the clipboard on a computer); then Rename and Archive (or Restore); then Delete; Archive in the Planner waits until unsaved changes are saved or undone. An archived Plan doesn't open: its card stays shut, its link leads back to the archived list, it keeps its Play links, and the save refuses it until it's restored.
 - A Plan is for Both versions (the default) or one version of its group
-  (#225): the Version switch (Both, Sword, Shield) sits at the top of Team
-  check when the group has two games ("Playing only one? Its exclusives
-  then need a trade"), and the Plan saves and reopens with it. Both is
-  stored under the group's first game, a version under its own game (the
-  Planner's game card then shows that version's cover). For one version, its own exclusives need nothing
+  (#225), picked with the game: the game picker lists each game once,
+  with its versions one step in under it ("Sword only", "Shield only"),
+  and the Plan saves and reopens with it. Both is stored under the
+  group's first game, a version under its own game (the Planner's game
+  card then reads "Shield" and shows its cover in front, the other greyed
+  behind, as the Plans list does). While Plays follow the Plan the picker
+  offers only its own game's versions. For one version, its own exclusives need nothing
   and the other's read "Sword only: trade for it" on the tile and as one
   Team check step; Both keeps the "needs both" reading. The version can
   change while Plays follow the Plan. Any Play of the version group can

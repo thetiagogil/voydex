@@ -3,6 +3,7 @@ import type {
   MyPlan,
   MyPlanMember,
 } from "@/modules/mainline/features/plans/my-plans/data/my-plans-model";
+import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
 import { uniqueNumberIds } from "@/shared/utils/collections";
@@ -68,7 +69,7 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
     supabase
       .schema("reference")
       .from("games")
-      .select("slug, version_group_id")
+      .select("name, slug, version_group_id")
       .in(
         "version_group_id",
         uniqueNumberIds(plans.map((plan) => plan.version_group_id)),
@@ -88,10 +89,12 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
     ]),
   );
 
-  /* Each game's versions, in order. */
+  /* Each game's versions, in order, and each version's short name. */
   const gameSlugsByGroup = new Map<number, string[]>();
+  const gameNameBySlug = new Map<string, string>();
 
   for (const game of gamesResult.error ? [] : gamesResult.data) {
+    gameNameBySlug.set(game.slug, getGameShortName(game.name));
     gameSlugsByGroup.set(game.version_group_id, [
       ...(gameSlugsByGroup.get(game.version_group_id) ?? []),
       game.slug,
@@ -112,6 +115,7 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
         );
 
         return {
+          formSlug: member.target_form_slug ?? "",
           imageUrl: getPokemonFormImageUrl({
             name: member.target_form_name ?? member.target_species_name ?? "",
             slug: member.target_form_slug,
@@ -145,6 +149,10 @@ export const getMyPlansPageData = async (): Promise<MyPlan[]> => {
         name: plan.team_plan_name ?? "Untitled Plan",
         updatedAt: plan.updated_at,
         versionGroupName: plan.version_group_name ?? "Unknown game",
+        versionGameName:
+          plan.is_either_version === false && plan.game_slug
+            ? (gameNameBySlug.get(plan.game_slug) ?? null)
+            : null,
         versionGameSlug:
           plan.is_either_version === false ? plan.game_slug : null,
         versionGroupSlug: plan.version_group_slug ?? "",

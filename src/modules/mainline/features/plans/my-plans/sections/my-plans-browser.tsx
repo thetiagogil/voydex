@@ -16,6 +16,15 @@ import {
   type MyPlansSort,
 } from "@/modules/mainline/features/plans/my-plans/data/my-plans-model";
 import { PlanActionsMenu } from "@/modules/mainline/features/plans/components/plan-actions-menu";
+import {
+  copyPlanLink,
+  sendPlanLink,
+} from "@/modules/mainline/features/plans/planner/client/send-plan-link";
+import {
+  getPlanSharePath,
+  toSavedPlanShare,
+} from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { TeamStrip } from "@/modules/mainline/shared/components/team-strip";
 import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
 import { formatPlayUpdatedDate } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
@@ -139,17 +148,21 @@ const MyPlanFollowerCount = ({ count }: { count: number }) => (
  * One Plan, as a Play is on the Plays list: its game's covers, the game over
  * its name, who follows it, and its six Pokémon. On a phone the six sit
  * under the name. The row opens the Plan in the Team Planner (an archived
- * one stays shut and flat); its "⋯" at the end holds Rename, See Plays,
- * Archive or Restore, and Delete.
+ * one stays shut and flat); its "⋯" at the end holds See Plays, Share,
+ * Rename, Archive or Restore, and Delete.
  */
 const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
+  const isPhone = useIsMobile();
   /* When it last changed, as a Play's row says it: "Dec 7". */
   const { timeZone } = useViewerClock();
   const updatedLabel = formatPlayUpdatedDate(plan.updatedAt, timeZone);
   const followers = getMyPlanFollowers(plan);
   const heading = (
     <div className="min-w-0">
-      <p className="text-ink-2 copy-label truncate">{plan.versionGroupName}</p>
+      {/* A Plan for one version names it, as the Planner's game card does. */}
+      <p className="text-ink-2 copy-label truncate">
+        {plan.versionGameName ?? plan.versionGroupName}
+      </p>
       <h2
         className={cn(
           "title-card descender-room mt-0.5 line-clamp-2 wrap-break-word",
@@ -221,11 +234,27 @@ const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
         <PlanActionsMenu
           placement="card"
           plan={plan}
+          onShare={() => sharePlan(plan, isPhone)}
           className="absolute top-3.5 right-3.5 md:top-1/2 md:-translate-y-1/2"
         />
       </Card>
     </li>
   );
+};
+
+/*
+ * Shares a Plan's link straight from its row: the phone's share sheet, or
+ * the clipboard on a computer. The link carries only its six Pokémon.
+ */
+const sharePlan = (plan: MyPlan, isPhone: boolean) => {
+  const link = `${window.location.origin}${getPlanSharePath(
+    toSavedPlanShare(
+      plan.members.filter((member) => member.formSlug),
+      plan.versionGroupSlug,
+    ),
+  )}`;
+
+  return isPhone ? sendPlanLink(link) : copyPlanLink(link);
 };
 
 /* The Plans' rows, as Plans and its archived list show them. */

@@ -21,8 +21,6 @@ import type {
   PlannerPokemon,
   PlannerVersionGroup,
 } from "@/modules/mainline/features/plans/types";
-import { getGameColourStyle } from "@/modules/reference/features/games/utils/game-color-styles";
-import { SegmentedControl } from "@/shared/components/segmented-control";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { OverlaySheet } from "@/shared/components/overlay-sheet";
@@ -45,17 +43,12 @@ type PlannerTeamCheckProps = {
 
 type PlannerTeamCheckSheetProps = PlannerTeamCheckProps & {
   onOpenChange: (open: boolean) => void;
-  /* Picks the version, by its game's slug; null for both. */
-  onVersionGameChange: (slug: string | null) => void;
   open: boolean;
   planName: string;
   /* The version the Plan is for; null when it is for both. */
   versionGame: PlannerGame | null;
   versionGroup: PlannerVersionGroup;
 };
-
-/* The version switch's value for a Plan that is for both versions. */
-const bothVersions = "both";
 
 const groups: { severity: PlanIssueSeverity; title: string }[] = [
   { severity: "block", title: "Won't fit in one save" },
@@ -251,7 +244,6 @@ export const PlannerTeamCheckSheet = ({
   matchups,
   onIncludeExpansion,
   onOpenChange,
-  onVersionGameChange,
   open,
   planName,
   team,
@@ -266,38 +258,10 @@ export const PlannerTeamCheckSheet = ({
       size="xl"
       onOpenChange={onOpenChange}
       title="Team check"
-      meta={`${planName} · ${versionGroup.name}`}
+      meta={`${planName} · ${versionGame?.shortName ?? versionGroup.name}`}
       description="Whether it can be built, and how it holds up. Moves aren't planned yet, so coverage uses each Pokémon's own types."
       bodyClassName="grid content-start gap-6"
     >
-      {/*
-       * A Plan is for both versions. Playing only one, its other version's
-       * exclusives need a trade, and the check and the list say so.
-       */}
-      {versionGroup.games.length > 1 ? (
-        <SheetSection
-          title="Version"
-          aside="Playing only one? Its exclusives then need a trade"
-        >
-          <SegmentedControl
-            ariaLabel="Version"
-            className="justify-self-start"
-            variant="segment"
-            value={versionGame?.slug ?? bothVersions}
-            onValueChange={(slug) =>
-              onVersionGameChange(slug === bothVersions ? null : slug)
-            }
-            options={[
-              { label: "Both", value: bothVersions },
-              ...versionGroup.games.map((game) => ({
-                dot: getGameColourStyle(game.slug),
-                label: game.shortName,
-                value: game.slug,
-              })),
-            ]}
-          />
-        </SheetSection>
-      ) : null}
       {team.length ? (
         <PlannerTeamCheck
           coverage={coverage}

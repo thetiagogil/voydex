@@ -1,21 +1,21 @@
 "use client";
 
 import { useId, useState } from "react";
-import { toast } from "sonner";
 
 import {
   decodePlanShare,
   type PlanShare,
 } from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
+import {
+  canShareNatively,
+  copyPlanLink,
+  sendPlanLink,
+} from "@/modules/mainline/features/plans/planner/client/send-plan-link";
 import { Button } from "@/shared/components/ui/button";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
 import { Input } from "@/shared/components/ui/input";
 import { FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
-
-/* Whether this browser has its own share sheet, as phones do. */
-const canShareNatively = () =>
-  typeof navigator !== "undefined" && typeof navigator.share === "function";
 
 type PlannerShareDialogProps = {
   link: string;
@@ -44,38 +44,9 @@ export const PlannerShareDialog = ({
   const importId = useId();
   const errorId = useId();
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(link);
-      toast.success("Link copied");
-    } catch {
-      toast.error(
-        "Your browser didn't allow copying. Select the link instead.",
-      );
-    }
-  };
-
-  /*
-   * On a phone the link goes to the phone's own share sheet; copying is the
-   * fallback where the browser has none or it fails.
-   */
+  /* On a phone the link goes to the phone's own share sheet. */
   const isPhone = useIsMobile();
   const sharesNatively = isPhone && canShareNatively();
-  const share = async () => {
-    try {
-      await navigator.share({ title: "Voydex Plan", url: link });
-    } catch (shareError) {
-      /* Closing the share sheet is not a failure. */
-      if (
-        shareError instanceof DOMException &&
-        shareError.name === "AbortError"
-      ) {
-        return;
-      }
-
-      await copy();
-    }
-  };
 
   const importPlan = () => {
     const share = decodePlanShare(pasted);
@@ -113,7 +84,9 @@ export const PlannerShareDialog = ({
               type="button"
               size="lg"
               variant="secondary"
-              onClick={sharesNatively ? share : copy}
+              onClick={() =>
+                sharesNatively ? sendPlanLink(link) : copyPlanLink(link)
+              }
               className={actionWidth}
             >
               {sharesNatively ? "Share link" : "Copy link"}

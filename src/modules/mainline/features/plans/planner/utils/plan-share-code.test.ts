@@ -3,8 +3,10 @@ import { describe, expect, it } from "vitest";
 import {
   decodePlanShare,
   encodePlanShare,
+  getPlanSharePath,
   toPlannerSlugIndex,
   toPlanShare,
+  toSavedPlanShare,
   type PlanShare,
 } from "./plan-share-code";
 
@@ -95,5 +97,27 @@ describe("toPlannerSlugIndex", () => {
     expect(toPlannerSlugIndex([galarian, articuno]).get("articuno")).toBe(
       articuno,
     );
+  });
+});
+
+describe("toSavedPlanShare", () => {
+  it("puts each saved member in its slot and opens as a new Plan", () => {
+    const share = toSavedPlanShare(
+      [
+        { formSlug: "pikachu", slot: 2 },
+        { formSlug: "galarian-articuno", slot: 6 },
+      ],
+      "rb",
+    );
+
+    expect(share.slots).toEqual([
+      null,
+      { slug: "pikachu" },
+      null,
+      null,
+      null,
+      { slug: "galarian-articuno" },
+    ]);
+    expect(decodePlanShare(getPlanSharePath(share))).toEqual(share);
   });
 });

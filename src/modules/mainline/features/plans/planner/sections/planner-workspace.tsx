@@ -47,7 +47,7 @@ import {
   matchesPoolFilters,
   type PlannerPoolFilters,
 } from "@/modules/mainline/features/plans/planner/data/planner-pool-model";
-import { PlanNameDialog } from "@/modules/mainline/features/plans/components/plan-name-dialog";
+import { NameDialog } from "@/modules/mainline/shared/components/name-dialog";
 import { renamePlanAction } from "@/modules/mainline/features/plans/client/plan-rename-action";
 import { PlannerRemoveDialog } from "@/modules/mainline/features/plans/planner/sections/planner-remove-dialog";
 import { PlannerShareDialog } from "@/modules/mainline/features/plans/planner/sections/planner-share-dialog";
@@ -56,7 +56,7 @@ import { PlannerTeamCheckSheet } from "@/modules/mainline/features/plans/planner
 import { PlannerTopSection } from "@/modules/mainline/features/plans/planner/sections/planner-top-section";
 import { PlannerUnlockDialog } from "@/modules/mainline/features/plans/planner/sections/planner-unlock-dialog";
 import {
-  encodePlanShare,
+  getPlanSharePath,
   toPlannerSlugIndex,
   toPlanShare,
 } from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
@@ -151,6 +151,7 @@ export const PlannerWorkspace = ({
     kept: PlanMember[];
     removed: PlannerSwitchPokemon[];
     slug: string;
+    versionGameSlug: string | null;
     versionGroupName: string;
   } | null>(null);
   /*
@@ -308,8 +309,16 @@ export const PlannerWorkspace = ({
   };
 
   /* The new game's Planner opens on this team, unsaved edits included. */
-  const switchVersionGroup = (slug: string, kept: PlanMember[]) => {
-    writePlanSwitchHandoff(plan?.id ?? null, slug, { members: kept, name });
+  const switchVersionGroup = (
+    slug: string,
+    kept: PlanMember[],
+    nextVersionGameSlug: string | null,
+  ) => {
+    writePlanSwitchHandoff(plan?.id ?? null, slug, {
+      members: kept,
+      name,
+      versionGameSlug: nextVersionGameSlug,
+    });
     startOpeningSwitch(async () => {
       if (embedding) {
         /* A game that couldn't open takes its hand-over back. */
@@ -367,11 +376,18 @@ export const PlannerWorkspace = ({
    * new game would change (a Pokémon it doesn't have, or part of a build it
    * doesn't offer); an empty one switches at once.
    */
-  const changeVersionGroup = (slug: string) => {
-    if (slug === context.versionGroup.slug || isSwitching) return;
+  /* The game picker's pick: a game, and the one version it is for or null for both. */
+  const changeGame = (slug: string, nextVersionGameSlug: string | null) => {
+    if (isSwitching) return;
+
+    /* The same game: only its version changes, with nothing to check. */
+    if (slug === context.versionGroup.slug) {
+      whenUnlocked(setVersionGameSlug)(nextVersionGameSlug);
+      return;
+    }
 
     if (!members.length) {
-      switchVersionGroup(slug, []);
+      switchVersionGroup(slug, [], nextVersionGameSlug);
       return;
     }
 
@@ -395,12 +411,13 @@ export const PlannerWorkspace = ({
           .filter((member) => check.removedFormIds.includes(member.formId))
           .map((member) => toSwitchPokemon(member.formId, member.slot)),
         slug,
+        versionGameSlug: nextVersionGameSlug,
         versionGroupName: check.versionGroupName,
       });
     });
   };
 
-  const shareLink = `${origin}${appRoutes.mainlinePlanNew(context.versionGroup.slug)}#${encodePlanShare(
+  const shareLink = `${origin}${getPlanSharePath(
     toPlanShare(team.slots, byId, context.versionGroup.slug),
   )}`;
 
@@ -439,7 +456,7 @@ export const PlannerWorkspace = ({
         name={name}
         onSave={save}
         onShare={() => setIsShareOpen(true)}
-        onVersionGroupChange={changeVersionGroup}
+        onGameChange={changeGame}
         versionGame={versionGame}
         versionGroup={context.versionGroup}
         versionGroups={data.versionGroups}
@@ -586,7 +603,6 @@ export const PlannerWorkspace = ({
           ]),
         )}
         onOpenChange={setIsCheckOpen}
-        onVersionGameChange={whenUnlocked(setVersionGameSlug)}
         open={isCheckOpen}
         planName={name.trim() || untitledPlanName}
         team={teamPokemon}
@@ -595,7 +611,9 @@ export const PlannerWorkspace = ({
       />
 
       {isDetailsOpen ? (
-        <PlanNameDialog
+        <NameDialog
+          label="Plan name"
+          placeholder="For example, Mono Water team"
           open
           onOpenChange={setIsDetailsOpen}
           initialName={plan ? name : ""}
@@ -645,7 +663,11 @@ export const PlannerWorkspace = ({
         }}
         onConfirm={() => {
           if (pendingSwitch) {
-            switchVersionGroup(pendingSwitch.slug, pendingSwitch.kept);
+            switchVersionGroup(
+              pendingSwitch.slug,
+              pendingSwitch.kept,
+              pendingSwitch.versionGameSlug,
+            );
           }
 
           setPendingSwitch(null);

@@ -20,7 +20,7 @@ import {
 } from "@/modules/mainline/features/plans/planner/client/use-planner-team";
 import {
   decodePlanShare,
-  encodePlanShare,
+  getPlanSharePath,
   type PlanShare,
 } from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
 import type {
@@ -139,9 +139,7 @@ export const usePlannerImports = ({
         return;
       }
 
-      router.push(
-        `${appRoutes.mainlinePlanNew(share.versionGroupSlug)}#${encodePlanShare(share)}`,
-      );
+      router.push(getPlanSharePath(share));
       return;
     }
 

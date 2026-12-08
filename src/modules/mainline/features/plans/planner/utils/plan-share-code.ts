@@ -1,3 +1,5 @@
+import { appRoutes } from "@/config/routes";
+
 /*
  * A Plan as a link (v3's Share): the version group and the six Pokémon, each
  * by its form's slug ("galarian-articuno"; older links carried the species'
@@ -110,3 +112,19 @@ export const toPlanShare = (
   }),
   versionGroupSlug,
 });
+
+/* A saved Plan's members as a share: each by its slot, one to six. */
+export const toSavedPlanShare = (
+  members: { formSlug: string; slot: number }[],
+  versionGroupSlug: string,
+): PlanShare => ({
+  slots: Array.from({ length: 6 }, (_, index) => {
+    const member = members.find((candidate) => candidate.slot === index + 1);
+    return member ? { slug: member.formSlug } : null;
+  }),
+  versionGroupSlug,
+});
+
+/* Where a share opens: a new Plan for its game, the team in the hash. */
+export const getPlanSharePath = (share: PlanShare) =>
+  `${appRoutes.mainlinePlanNew(share.versionGroupSlug)}#${encodePlanShare(share)}`;

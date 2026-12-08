@@ -19,6 +19,7 @@ const plan: MyPlan = {
   members: [],
   name: "Galar team",
   updatedAt: null,
+  versionGameName: null,
   versionGameSlug: null,
   versionGroupName: "Sword / Shield",
   versionGroupSlug: "swsh",
