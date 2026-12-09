@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import { getTeamPlanVerdict } from "../../team-plan-display";
 import {
@@ -154,13 +152,9 @@ export const TeamPlanCompareDialog = ({
   open,
   otherVersionName,
 }: TeamPlanCompareDialogProps) => {
-  /* The stage picked to catch, for the target it was picked on. */
-  const [stage, setStage] = useState<{ id: number; slot: number } | null>(null);
-
   if (!comparison) return null;
 
-  const stageId = stage?.slot === comparison.slot ? stage.id : null;
-  const steps = getTeamPlanSteps(comparison, mechanics, stageId);
+  const steps = getTeamPlanSteps(comparison, mechanics);
 
   return (
     <OverlayDialog
@@ -177,11 +171,7 @@ export const TeamPlanCompareDialog = ({
       )}
     >
       {/* The road to the target: what is done and what is left. */}
-      <TeamPlanStepsList
-        onStageChange={(id) => setStage({ id, slot: comparison.slot })}
-        stageId={stageId}
-        steps={steps}
-      />
+      <TeamPlanStepsList steps={steps} />
 
       {comparison.memberNotes ? (
         <p

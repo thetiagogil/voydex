@@ -10,11 +10,10 @@ const form = (name: string) => ({
   typeSlugs: ["bug"],
 });
 const step = (overrides: Partial<TeamPlanStep>): TeamPlanStep => ({
-  form: null,
+  catchOptions: [],
+  chain: [],
   key: overrides.title ?? "step",
   note: null,
-  places: [],
-  stages: [],
   state: "todo",
   title: "Step",
   ...overrides,
@@ -75,59 +74,88 @@ describe("TeamPlanStepsList", () => {
     );
   });
 
-  it("leads a catch with its Pokémon beside the number, three places then the rest on a tap", () => {
+  it("shows a stage to catch as a tile: its picture, name and places, three then the rest on a tap", () => {
     const html = renderToStaticMarkup(
       <TeamPlanStepsList
         steps={[
           step({
-            form: form("Caterpie"),
-            places: spots(5),
+            catchOptions: [
+              { chain: [], places: spots(5), pokemon: form("Caterpie") },
+            ],
             title: "Catch Caterpie",
           }),
         ]}
       />,
     );
 
+    expect(html).toContain('aria-label="Ways to catch it"');
+    expect(html).toMatch(/<li class="tile /);
     expect(html).toContain("Route 3");
     expect(html).not.toContain("Route 4");
     /* The rest open on a tap. */
     expect(html).toMatch(/<button[^>]*>Show 2 more places<\/button>/);
     /* Each place led by its way's icon, which a long line never squeezes. */
     expect(html.match(/lucide-sprout[^"]*shrink-0/g)).toHaveLength(3);
-    /* The picture comes before the title, the number level with its middle. */
     expect(html.match(/type-tint size-8/g)).toHaveLength(1);
-    expect(html.indexOf("type-tint size-8")).toBeLessThan(
-      html.indexOf("Catch Caterpie"),
-    );
-    expect(html).toMatch(
-      /class="[^"]*\bh-8\b[^"]*"><span[^>]*data-slot="step-number"/,
-    );
+    /* The target itself: nothing to evolve. */
+    expect(html).not.toContain("Then");
   });
 
-  it("offers the stages to catch as one pick, the earliest picked unless told", () => {
-    const stages = [
-      { id: 10, name: "Caterpie" },
-      { id: 11, name: "Metapod" },
-    ];
-    const render = (stageId: number | null) =>
-      renderToStaticMarkup(
-        <TeamPlanStepsList
-          onStageChange={() => undefined}
-          stageId={stageId}
-          steps={[step({ stages, title: "Catch Caterpie" })]}
-        />,
-      );
-    const picked = (html: string) =>
-      /aria-pressed="true"[^>]*>(?:<[^>]+>)*([A-Za-z]+)/.exec(html)?.[1];
+  it("spells out each stage's own road to the target", () => {
+    const html = renderToStaticMarkup(
+      <TeamPlanStepsList
+        steps={[
+          step({
+            catchOptions: [
+              {
+                chain: [
+                  { condition: "Level 7", pokemon: form("Metapod") },
+                  { condition: "Level 10", pokemon: form("Butterfree") },
+                ],
+                places: spots(1),
+                pokemon: form("Caterpie"),
+              },
+              {
+                chain: [{ condition: "Level 10", pokemon: form("Butterfree") }],
+                places: spots(1),
+                pokemon: form("Metapod"),
+              },
+            ],
+            title: "Catch one",
+          }),
+        ]}
+      />,
+    );
 
-    expect(render(null)).toContain('aria-label="Catch it as"');
-    expect(picked(render(null))).toBe("Caterpie");
-    expect(picked(render(11))).toBe("Metapod");
-    /* Nothing to pick without a way to change it, or with one stage. */
-    expect(
-      renderToStaticMarkup(
-        <TeamPlanStepsList steps={[step({ stages, title: "Catch" })]} />,
-      ),
-    ).not.toContain("Catch it as");
+    expect(wordsOf(html)).toBe(
+      "Catch one , to do Caterpie Route 1 , Tall grass, Lv. 3 Then Level 7 Metapod Level 10 Butterfree Metapod Route 1 , Tall grass, Lv. 3 Then Level 10 Butterfree",
+    );
+    /* Every stage on a road comes after an arrow. */
+    expect(html.match(/lucide-arrow-right/g)).toHaveLength(3);
+  });
+
+  it("draws an evolution's chain in order, each later stage after what it takes", () => {
+    const html = renderToStaticMarkup(
+      <TeamPlanStepsList
+        steps={[
+          step({
+            chain: [
+              { condition: null, pokemon: form("Caterpie") },
+              { condition: "Level 7", pokemon: form("Metapod") },
+              { condition: "Level 10", pokemon: form("Butterfree") },
+            ],
+            title: "Evolve into Butterfree",
+          }),
+        ]}
+      />,
+    );
+
+    expect(html).toContain('aria-label="Evolutions"');
+    expect(wordsOf(html)).toBe(
+      "Evolve into Butterfree , to do Caterpie Level 7 Metapod Level 10 Butterfree",
+    );
+    expect(html.match(/type-tint size-8/g)).toHaveLength(3);
+    /* An arrow before each later stage. */
+    expect(html.match(/lucide-arrow-right/g)).toHaveLength(2);
   });
 });

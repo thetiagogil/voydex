@@ -4,13 +4,16 @@ import { useState } from "react";
 
 import { getEncounterWayIcon } from "@/modules/reference/features/games/utils/encounter-way-icons";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
-import { AppIcon } from "@/shared/components/app-icon";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { StepNumber } from "@/shared/components/step-number";
 import { TextLink } from "@/shared/components/text-link";
 import { cn } from "@/shared/utils/cn";
 
-import type { TeamPlanStep, TeamPlanStepSpot } from "../../team-plan-steps";
+import type {
+  TeamPlanStep,
+  TeamPlanStepPokemon,
+  TeamPlanStepSpot,
+} from "../../team-plan-steps";
 
 /* A catch step shows this many places for a stage, then opens the rest. */
 const shownPlaces = 3;
@@ -21,19 +24,85 @@ const stateWords: Record<TeamPlanStep["state"], string> = {
   todo: "to do",
 };
 
-const SmallPokemon = ({
-  className,
-  form,
-}: {
-  className: string;
-  form: NonNullable<TeamPlanStep["form"]>;
-}) => (
+/* A step's Pokémon, small and with its tip, as every small Pokémon. */
+const SmallPokemon = ({ pokemon }: { pokemon: TeamPlanStepPokemon }) => (
   <PokemonAvatar
-    className={className}
-    imageUrl={form.imageUrl}
-    name={form.name}
-    typeSlugs={form.typeSlugs}
+    className="size-8 shrink-0"
+    imageUrl={pokemon.imageUrl}
+    name={pokemon.name}
+    typeSlugs={pokemon.typeSlugs}
   />
+);
+
+/*
+ * The stages to catch, earliest first, each a tile: its picture beside its
+ * name and places, then the evolutions it still needs ("Then Level 7,
+ * Metapod, Level 10, Butterfree"), none for the target itself. Every way to
+ * get there is spelled out on its own.
+ */
+const CatchOptions = ({
+  options,
+}: {
+  options: TeamPlanStep["catchOptions"];
+}) => (
+  <ul aria-label="Ways to catch it" className="flex flex-col gap-2">
+    {options.map(({ chain, places, pokemon }) => (
+      <li key={pokemon.name} className="tile flex items-start gap-3">
+        <SmallPokemon pokemon={pokemon} />
+        <div className="flex min-w-0 flex-col gap-2 pt-1">
+          <div className="flex flex-col gap-1">
+            <p className="copy-strong text-ink">{pokemon.name}</p>
+            <Places spots={places} />
+          </div>
+          {chain.length ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="copy-note text-ink-2">Then</span>
+              <EvolutionChain chain={chain} lead />
+            </div>
+          ) : null}
+        </div>
+      </li>
+    ))}
+  </ul>
+);
+
+/*
+ * An evolution's chain on one line: each stage's picture, and before each
+ * later one what it takes ("Level 7"), wrapping on a narrow screen. `lead`
+ * when the stage it starts at is drawn elsewhere (a catch option's own
+ * picture): then every stage listed comes after what it takes.
+ */
+const EvolutionChain = ({
+  chain,
+  lead = false,
+}: {
+  chain: TeamPlanStep["chain"];
+  lead?: boolean;
+}) => (
+  <ol
+    aria-label="Evolutions"
+    className="flex flex-wrap items-center gap-x-2 gap-y-1"
+  >
+    {chain.map(({ condition, pokemon }, index) => (
+      <li key={`${pokemon.name}-${index}`} className="flex items-center gap-2">
+        {lead || index > 0 ? (
+          <>
+            {condition ? (
+              <span className="copy-note text-ink-2">{condition}</span>
+            ) : null}
+            <AppIcon
+              icon={appIcons.actions.continue}
+              size="sm"
+              aria-hidden
+              className="text-ink-3"
+            />
+          </>
+        ) : null}
+        <SmallPokemon pokemon={pokemon} />
+        <span className="sr-only">{pokemon.name}</span>
+      </li>
+    ))}
+  </ol>
 );
 
 /*
@@ -74,26 +143,15 @@ const Places = ({ spots }: { spots: TeamPlanStepSpot[] }) => {
 };
 
 /*
- * The road to a Plan's target as numbered steps on one line: catch it
- * (where this game has it, at the stage you pick when it has more than one),
- * evolve it (at what level or with what), then each thing the Plan sets. A
- * step that is done wears a tick, one done otherwise than the Plan asks
- * keeps its number on the amber, the next one to do is in the blue and the
- * rest stay pale. The line between two steps is blue once the first is
- * done, so the road shows how far you are. A catch or an evolution leads
- * with its Pokémon, small beside the number, with its tip.
+ * The road to a Plan's target as numbered steps on one line: catch one
+ * (each stage this game has, with where and the evolutions it needs), or
+ * once caught, evolve yours (the chain left), then each thing the Plan
+ * sets. Every step is one you take, whichever stage you catch. A step that is done wears a tick, one
+ * done otherwise than the Plan asks keeps its number on the amber, the next
+ * one to do is in the blue and the rest stay pale. The line between two
+ * steps is blue once the first is done, so the road shows how far you are.
  */
-export const TeamPlanStepsList = ({
-  onStageChange,
-  stageId = null,
-  steps,
-}: {
-  /* Picks the stage to catch: the evolutions after it follow. */
-  onStageChange?: (formId: number) => void;
-  /* The stage picked to catch; null for the earliest. */
-  stageId?: number | null;
-  steps: TeamPlanStep[];
-}) => {
+export const TeamPlanStepsList = ({ steps }: { steps: TeamPlanStep[] }) => {
   if (!steps.length) return null;
 
   const next = steps.findIndex((step) => step.state === "todo");
@@ -106,22 +164,17 @@ export const TeamPlanStepsList = ({
         return (
           <li key={step.key} className="flex gap-3">
             <span className="flex flex-col items-center gap-1">
-              {/* Level with the picture's middle when there is one. */}
-              <span
-                className={cn("flex items-center", step.form ? "h-8" : "h-6")}
-              >
-                <StepNumber
-                  number={index + 1}
-                  quiet={index !== next}
-                  mark={
-                    step.state === "done"
-                      ? "done"
-                      : step.state === "differs"
-                        ? "warn"
-                        : undefined
-                  }
-                />
-              </span>
+              <StepNumber
+                number={index + 1}
+                quiet={index !== next}
+                mark={
+                  step.state === "done"
+                    ? "done"
+                    : step.state === "differs"
+                      ? "warn"
+                      : undefined
+                }
+              />
               {last ? null : (
                 <span
                   aria-hidden
@@ -133,16 +186,13 @@ export const TeamPlanStepsList = ({
                 />
               )}
             </span>
-            <div className={cn("flex min-w-0 flex-1 gap-2", !last && "pb-4")}>
-              {step.form ? (
-                <SmallPokemon className="size-8 shrink-0" form={step.form} />
-              ) : null}
-              <div
-                className={cn(
-                  "flex min-w-0 flex-1 flex-col gap-1",
-                  step.form ? "pt-1" : "pt-0.5",
-                )}
-              >
+            <div
+              className={cn(
+                "flex min-w-0 flex-1 flex-col gap-2 pt-0.5",
+                !last && "pb-4",
+              )}
+            >
+              <div className="flex flex-col gap-1">
                 <p className="copy-strong text-ink">
                   {step.title}
                   <span className="sr-only">{`, ${stateWords[step.state]}`}</span>
@@ -157,23 +207,11 @@ export const TeamPlanStepsList = ({
                     {step.note}
                   </p>
                 ) : null}
-                {step.stages.length && onStageChange ? (
-                  <SegmentedControl
-                    ariaLabel="Catch it as"
-                    className="my-1"
-                    onValueChange={(value) => onStageChange(Number(value))}
-                    options={step.stages.map((stage) => ({
-                      label: stage.name,
-                      value: String(stage.id),
-                    }))}
-                    selectedTone="strong"
-                    size="sm"
-                    value={String(stageId ?? step.stages[0]!.id)}
-                    variant="pills"
-                  />
-                ) : null}
-                {step.places.length ? <Places spots={step.places} /> : null}
               </div>
+              {step.catchOptions.length ? (
+                <CatchOptions options={step.catchOptions} />
+              ) : null}
+              {step.chain.length ? <EvolutionChain chain={step.chain} /> : null}
             </div>
           </li>
         );

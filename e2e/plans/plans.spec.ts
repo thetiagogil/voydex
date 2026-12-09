@@ -589,17 +589,24 @@ test.describe("Team Planner", () => {
     expect(squares[0]).toBe(squares[1]);
     expect(squares[0]).toMatch(/^rgba\(0, 0, 0, 0\) 0px none /);
     /*
-     * Then the road to Charizard as steps: caught (ticked), then each
-     * evolution with its level. This Plan sets nothing more (Red has no
-     * abilities or natures), so nothing follows.
+     * Then the road to Charizard as steps: caught (ticked), then one
+     * evolve step whose chain runs from yours, each stage after its level.
+     * This Plan sets nothing more (Red has no abilities or natures), so
+     * nothing follows.
      */
     await expect(compare.getByRole("table")).toHaveCount(0);
     await expect(compare.getByText("In progress")).toHaveCount(0);
     const steps = compare.getByRole("list", { name: "Steps to the Plan" });
-    await expect(steps.getByRole("listitem")).toHaveText([
+    await expect(steps.locator(":scope > li")).toHaveText([
       /^Catch Charmander, done$/,
-      /^2Evolve into Charmeleon, to do\s*Level 16\b/,
-      /^3Evolve into Charizard, to do\s*Level 36$/,
+      /^2Evolve into Charizard, to do/,
+    ]);
+    await expect(
+      steps.getByRole("list", { name: "Evolutions" }).getByRole("listitem"),
+    ).toHaveText([
+      /Charmander$/,
+      /^Level 16\s*Charmeleon$/,
+      /^Level 36\s*Charizard$/,
     ]);
     await expectAccessible(page);
     await page.keyboard.press("Escape");

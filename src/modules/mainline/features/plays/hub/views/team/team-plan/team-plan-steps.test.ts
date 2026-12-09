@@ -42,14 +42,23 @@ const stepsOf = (
   return getTeamPlanSteps(plan.comparisons[0], plan.mechanics);
 };
 
+const chainOf = (
+  step: ReturnType<typeof getTeamPlanSteps>[number] | undefined,
+) =>
+  (step?.chain ?? []).map(({ condition, pokemon }) => ({
+    condition,
+    name: pokemon.name,
+  }));
+
 const brief = (steps: ReturnType<typeof getTeamPlanSteps>) =>
   steps.map(({ note, state, title }) => ({ note, state, title }));
 
 describe("getTeamPlanSteps", () => {
-  it("walks a target on its way through each evolution left", () => {
+  it("walks a target on its way through one evolve step, its chain starting at yours", () => {
     const steps = stepsOf({}, [
       buildMember("member-1", {
         form_id: 1,
+        form_slug: "stage-1",
         level: 12,
         species_id: 1,
         species_name: "Stage 1",
@@ -58,38 +67,61 @@ describe("getTeamPlanSteps", () => {
 
     expect(brief(steps)).toEqual([
       { note: null, state: "done", title: "Catch Stage 1" },
-      {
-        note: "Level 20",
-        state: "todo",
-        title: "Evolve into Stage 2",
-      },
-      { note: "Level 30", state: "todo", title: "Evolve into Stage 3" },
+      { note: null, state: "todo", title: "Evolve into Stage 3" },
     ]);
-    expect(steps[1]?.form?.name).toBe("Stage 2");
+    expect(chainOf(steps[1])).toEqual([
+      { condition: null, name: "Stage 1" },
+      { condition: "Level 20", name: "Stage 2" },
+      { condition: "Level 30", name: "Stage 3" },
+    ]);
+    /* The chain starts with your own Pokémon's picture. */
+    expect(steps[1]?.chain[0]?.pokemon.imageUrl).toContain("stage-1");
+    expect(steps[0]?.catchOptions).toEqual([]);
   });
 
-  it("starts a target not caught yet with where to catch it, then what the Plan sets", () => {
+  it("starts a target not caught yet with where to catch it and the evolutions it needs, then what the Plan sets", () => {
     const steps = stepsOf({ planned_ability_name: "Blaze" }, []);
 
+    /* No evolve step before it's caught: the catch carries its road. */
     expect(brief(steps)).toEqual([
       { note: null, state: "todo", title: "Catch Stage 1" },
-      { note: "Level 20", state: "todo", title: "Evolve into Stage 2" },
-      { note: "Level 30", state: "todo", title: "Evolve into Stage 3" },
       { note: null, state: "todo", title: "Ability: Blaze" },
     ]);
-    expect(steps[0]?.form?.name).toBe("Stage 1");
-    expect(steps[0]?.places).toEqual([
+    expect(steps[0]?.catchOptions).toEqual([
       {
-        levels: "Lv. 3 to 5",
-        place: "Forest",
-        waySlug: "tall-grass",
-        ways: "Tall grass",
+        chain: [
+          {
+            condition: "Level 20",
+            pokemon: expect.objectContaining({ name: "Stage 2" }),
+          },
+          {
+            condition: "Level 30",
+            pokemon: expect.objectContaining({ name: "Stage 3" }),
+          },
+        ],
+        places: [
+          {
+            levels: "Lv. 3 to 5",
+            place: "Forest",
+            waySlug: "tall-grass",
+            ways: "Tall grass",
+          },
+        ],
+        pokemon: expect.objectContaining({ name: "Stage 1" }),
       },
     ]);
-    expect(steps[1]?.places).toEqual([]);
   });
 
-  it("starts from the earliest stage, or the one picked, and runs only the evolutions after it", () => {
+  it("lists every stage the game has as one catch, each with its own road, the target with none", () => {
+    const spot = (formId: number, place: string) => ({
+      formId,
+      levelMax: 7,
+      levelMin: 7,
+      place,
+      way: "Cave",
+      waySlug: "cave",
+      waySortOrder: 3,
+    });
     const plan = buildTeamPlanSummary(
       [buildPlanRow(3, { target_form_id: 3, target_species_id: 3 })],
       [],
@@ -97,51 +129,29 @@ describe("getTeamPlanSteps", () => {
       {
         guide: {
           ...guide,
-          spots: [
-            ...guide.spots,
-            {
-              formId: 2,
-              levelMax: 7,
-              levelMin: 7,
-              place: "Cave",
-              way: "Cave",
-              waySlug: "cave",
-              waySortOrder: 3,
-            },
-          ],
+          spots: [...guide.spots, spot(2, "Cave"), spot(3, "Lake")],
         },
       },
     );
-    const road = (stageId: number | null) =>
-      getTeamPlanSteps(plan!.comparisons[0]!, plan!.mechanics, stageId).map(
-        ({ places, stages, title }) => ({
-          places: places.map(({ place }) => place),
-          stages: stages.map(({ name }) => name),
-          title,
-        }),
-      );
+    const steps = getTeamPlanSteps(plan!.comparisons[0]!, plan!.mechanics);
 
-    /* The earliest stage by default, with the stages to pick from. */
-    expect(road(null)).toEqual([
+    expect(steps.map(({ title }) => title)).toEqual(["Catch one"]);
+    /* Earliest first, each with its places and the evolutions it needs. */
+    expect(
+      steps[0]?.catchOptions.map(({ chain, places, pokemon }) => ({
+        chain: chain.map((link) => `${link.condition} ${link.pokemon.name}`),
+        name: pokemon.name,
+        places: places.map(({ place }) => place),
+      })),
+    ).toEqual([
       {
+        chain: ["Level 20 Stage 2", "Level 30 Stage 3"],
+        name: "Stage 1",
         places: ["Forest"],
-        stages: ["Stage 1", "Stage 2"],
-        title: "Catch Stage 1",
       },
-      { places: [], stages: [], title: "Evolve into Stage 2" },
-      { places: [], stages: [], title: "Evolve into Stage 3" },
+      { chain: ["Level 30 Stage 3"], name: "Stage 2", places: ["Cave"] },
+      { chain: [], name: "Stage 3", places: ["Lake"] },
     ]);
-    /* Caught later on, the road skips the evolutions before it. */
-    expect(road(2)).toEqual([
-      {
-        places: ["Cave"],
-        stages: ["Stage 1", "Stage 2"],
-        title: "Catch Stage 2",
-      },
-      { places: [], stages: [], title: "Evolve into Stage 3" },
-    ]);
-    /* A stage it doesn't have falls back to the earliest. */
-    expect(road(9)[0]?.title).toBe("Catch Stage 1");
   });
 
   it("says when the game's places don't list a target, and nothing when they couldn't be read", () => {
@@ -162,7 +172,9 @@ describe("getTeamPlanSteps", () => {
       state: "todo",
       title: "Catch Planned 9",
     });
-    expect(only?.form?.name).toBe("Planned 9");
+    /* Nothing to show where: no picture rows, no chain. */
+    expect(only?.catchOptions).toEqual([]);
+    expect(only?.chain).toEqual([]);
     expect(summarize(false)[0]?.note).toBeNull();
   });
 
@@ -186,10 +198,12 @@ describe("getTeamPlanSteps", () => {
       { note: null, state: "done", title: "Ability: Blaze" },
       { note: "Yours: Jolly", state: "differs", title: "Nature: Adamant" },
     ]);
-    /* A ticked catch leads with yours, so every step's title lines up. */
-    expect(steps[0]?.form).toMatchObject({ name: "Stage 3" });
-    expect(steps[0]?.form?.imageUrl).toBeTruthy();
-    expect(steps[1]?.form).toBeNull();
+    /* A ticked catch needs no places, and a match no evolutions. */
+    expect(
+      steps.every(
+        ({ catchOptions, chain }) => !catchOptions.length && !chain.length,
+      ),
+    ).toBe(true);
   });
 
   it("has no steps for a match with nothing more to do, or a retired one", () => {
