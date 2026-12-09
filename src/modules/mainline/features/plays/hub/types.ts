@@ -159,6 +159,8 @@ export type TeamPlanCatchSpot = {
   levelMin: number | null;
   place: string;
   way: string;
+  /* The way's slug ("old-rod"), for its icon. */
+  waySlug: string;
   waySortOrder: number;
 };
 

@@ -12,6 +12,8 @@ import { getTeamPlanDetailRows } from "./team-plan-model";
 export type TeamPlanStepSpot = {
   levels: string | null;
   place: string;
+  /* The first way's slug, for the line's icon. */
+  waySlug: string;
   ways: string;
 };
 
@@ -60,13 +62,16 @@ export const foldTeamPlanSpots = (
   return [...byPlace].map(([place, here]) => {
     const ways = [...new Set(here.map((spot) => spot.way))];
 
+    const waySlug = here[0]!.waySlug;
+
     if (ways.length === 1) {
-      return { levels: levelsOf(here), place, ways: ways[0]! };
+      return { levels: levelsOf(here), place, waySlug, ways: ways[0]! };
     }
 
     return {
       levels: null,
       place,
+      waySlug,
       ways: ways
         .map((way) =>
           [way, levelsOf(here.filter((spot) => spot.way === way))]
@@ -76,6 +81,22 @@ export const foldTeamPlanSpots = (
         .join(" or "),
     };
   });
+};
+
+/* "Level 16, 11 to go", or "ready" once yours is there. */
+const withLevelsToGo = (
+  condition: string | null,
+  level: number | null | undefined,
+) => {
+  const needed = /^Level (\d+)$/.exec(condition ?? "")?.[1];
+
+  if (!needed || level == null) return condition;
+
+  const toGo = Number(needed) - level;
+
+  return toGo > 0
+    ? `${condition}, ${toGo} to go`
+    : `${condition}, ready to evolve`;
 };
 
 const orList = (names: string[]) =>
@@ -139,10 +160,7 @@ export const getTeamPlanSteps = (
       form,
       key: `evolve-${index}`,
       /* The next evolution says how far yours is from its level. */
-      note:
-        index === 0 && member?.level != null && condition?.startsWith("Level ")
-          ? `${condition}, yours is Lv. ${member.level}`
-          : condition,
+      note: index === 0 ? withLevelsToGo(condition, member?.level) : condition,
       places: [],
       state: "todo",
       title: `Evolve into ${form.name}`,

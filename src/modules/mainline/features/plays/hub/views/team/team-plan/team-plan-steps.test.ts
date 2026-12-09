@@ -20,6 +20,7 @@ const guide = {
       levelMin: 3,
       place: "Forest",
       way: "Tall grass",
+      waySlug: "tall-grass",
       waySortOrder: 1,
     },
   ],
@@ -58,7 +59,7 @@ describe("getTeamPlanSteps", () => {
     expect(brief(steps)).toEqual([
       { note: null, state: "done", title: "Catch Stage 1" },
       {
-        note: "Level 20, yours is Lv. 12",
+        note: "Level 20, 8 to go",
         state: "todo",
         title: "Evolve into Stage 2",
       },
@@ -79,7 +80,14 @@ describe("getTeamPlanSteps", () => {
     expect(steps[0]?.places).toEqual([
       {
         form: buildGuideForm(1),
-        spots: [{ levels: "Lv. 3 to 5", place: "Forest", ways: "Tall grass" }],
+        spots: [
+          {
+            levels: "Lv. 3 to 5",
+            place: "Forest",
+            waySlug: "tall-grass",
+            ways: "Tall grass",
+          },
+        ],
       },
     ]);
   });
@@ -154,6 +162,7 @@ describe("getTeamPlanSteps", () => {
       levelMin,
       place,
       way,
+      waySlug: way.toLowerCase().replace(" ", "-"),
       waySortOrder: 1,
     });
 
@@ -170,11 +179,18 @@ describe("getTeamPlanSteps", () => {
       {
         levels: null,
         place: "Lake",
+        /* The first way's icon leads the line. */
+        waySlug: "old-rod",
         ways: "Old Rod, Lv. 5 or Good Rod, Lv. 10 to 15",
       },
-      { levels: "Lv. 5", place: "Town", ways: "Gift" },
-      { levels: "Lv. 3 to 6", place: "Forest", ways: "Tall grass" },
-      { levels: null, place: "Shop", ways: "Purchase" },
+      { levels: "Lv. 5", place: "Town", waySlug: "gift", ways: "Gift" },
+      {
+        levels: "Lv. 3 to 6",
+        place: "Forest",
+        waySlug: "tall-grass",
+        ways: "Tall grass",
+      },
+      { levels: null, place: "Shop", waySlug: "purchase", ways: "Purchase" },
     ]);
   });
 });

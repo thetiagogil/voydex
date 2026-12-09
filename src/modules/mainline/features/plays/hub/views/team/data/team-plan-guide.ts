@@ -182,7 +182,7 @@ export const getTeamPlanGuide = (
         (a, b) =>
           a.waySortOrder - b.waySortOrder ||
           (a.levelMin ?? 0) - (b.levelMin ?? 0) ||
-          a.place.localeCompare(b.place),
+          a.place.localeCompare(b.place, undefined, { numeric: true }),
       );
 
     return form && here.length ? [{ form, spots: here }] : [];

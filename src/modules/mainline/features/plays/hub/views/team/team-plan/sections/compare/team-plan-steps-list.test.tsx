@@ -23,6 +23,7 @@ const spots = (count: number) =>
   Array.from({ length: count }, (_, index) => ({
     levels: "Lv. 3",
     place: `Route ${index + 1}`,
+    waySlug: "tall-grass",
     ways: "Tall grass",
   }));
 
@@ -55,6 +56,13 @@ describe("TeamPlanStepsList", () => {
     );
 
     expect(html).toContain('aria-label="Steps to the Plan"');
+    /* The next step to do is the blue one, the rest pale. */
+    expect(html).toMatch(/bg-calm text-white[^"]*"[^>]*>2</);
+    /* The road: blue after a done step, pale after one to do. */
+    const lines = html.match(/data-slot="step-line" class="[^"]*"/g) ?? [];
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toContain("bg-calm");
+    expect(lines[1]).toContain("bg-line");
     expect(html.match(/data-slot="step-number"/g)).toHaveLength(3);
     /* The first wears a tick, the second its number, the third the amber. */
     expect(html).not.toContain(">1<");
@@ -80,7 +88,10 @@ describe("TeamPlanStepsList", () => {
 
     expect(html).toContain("Route 3");
     expect(html).not.toContain("Route 4");
-    expect(html).toContain("And 2 more places");
+    /* The rest open on a tap. */
+    expect(html).toMatch(/<button[^>]*>Show 2 more places<\/button>/);
+    /* Each place led by its way's icon, which a long line never squeezes. */
+    expect(html.match(/lucide-sprout[^"]*shrink-0/g)).toHaveLength(3);
     expect(html.match(/type-tint size-10/g)).toHaveLength(1);
     expect(html).not.toContain("As Caterpie");
   });

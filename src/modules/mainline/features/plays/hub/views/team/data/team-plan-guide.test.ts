@@ -21,6 +21,7 @@ const spot = (formId: number, place: string, waySortOrder = 1) => ({
   levelMin: 3,
   place,
   way: "Tall grass",
+  waySlug: "tall-grass",
   waySortOrder,
 });
 
@@ -118,6 +119,19 @@ describe("team plan guide", () => {
 
     expect(catchable.catchSpots.map(({ form }) => form.id)).toEqual([3, 1]);
     expect(catchable.evolve).toEqual([]);
+
+    /* Routes in their numbers' order, not their letters'. */
+    expect(
+      getTeamPlanGuide(
+        { playMember: null, plannedFormId: 3, status: "not-found" },
+        {
+          edges,
+          forms,
+          read: true,
+          spots: [spot(3, "Route 25"), spot(3, "Route 4")],
+        },
+      ).catchSpots[0]?.spots.map((one) => one.place),
+    ).toEqual(["Route 4", "Route 25"]);
 
     for (const status of [
       "exact-match",
