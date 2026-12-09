@@ -1,25 +1,18 @@
-"use client";
-
-import { useState } from "react";
-
-import { getEncounterWayIcon } from "@/modules/reference/features/games/utils/encounter-way-icons";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { SheetSection } from "@/shared/components/sheet-section";
-import { TextLink } from "@/shared/components/text-link";
-import { Badge } from "@/shared/components/ui/badge";
 import { cn } from "@/shared/utils/cn";
 
 import type {
-  TeamPlanCatchGroup,
   TeamPlanCheck,
+  TeamPlanEvolution,
+  TeamPlanFind,
   TeamPlanSheet,
   TeamPlanSheetPokemon,
-  TeamPlanWay,
 } from "../../team-plan-sheet";
 
-/* A way of catching shows this many places, then opens the rest. */
-const shownPlaces = 4;
+/* A Pokémon's places show this many, then "and 4 more". */
+const shownPlaces = 3;
 
 /* A small Pokémon with its tip, as every small Pokémon. */
 const SmallPokemon = ({ pokemon }: { pokemon: TeamPlanSheetPokemon }) => (
@@ -31,92 +24,57 @@ const SmallPokemon = ({ pokemon }: { pokemon: TeamPlanSheetPokemon }) => (
   />
 );
 
-/*
- * One way of catching it: its icon, the way and the levels ("Tall grass,
- * Lv. 2 to 5"), then its places as labels that wrap. Past four, the rest
- * open on a tap.
- */
-const CatchGroup = ({ group }: { group: TeamPlanCatchGroup }) => {
-  const [open, setOpen] = useState(false);
-  const shown = open ? group.places : group.places.slice(0, shownPlaces);
-  const rest = group.places.length - shown.length;
-  const title = [group.way, group.levels].filter(Boolean).join(", ");
+/* "Viridian Forest, Route 25 and 4 more": the first few, then a count. */
+const placesLine = (places: readonly string[]) => {
+  const shown = places.slice(0, shownPlaces).join(", ");
+  const rest = places.length - shownPlaces;
 
-  return (
-    <div className="flex flex-col gap-1.5">
-      <p className="copy-note text-ink-2 flex items-center gap-1.5">
-        <AppIcon
-          icon={getEncounterWayIcon(group.waySlug)}
-          size="sm"
-          aria-hidden
-          className="text-ink-3 shrink-0"
-        />
-        {title}
-      </p>
-      <ul aria-label={title} className="flex flex-wrap items-center gap-1.5">
-        {shown.map((place) => (
-          <li key={place}>
-            <Badge size="md">{place}</Badge>
-          </li>
-        ))}
-        {rest > 0 ? (
-          <li>
-            <TextLink tone="quiet" onClick={() => setOpen(true)}>
-              {`${rest} more`}
-            </TextLink>
-          </li>
-        ) : null}
-      </ul>
-    </div>
-  );
+  return rest > 0 ? `${shown} and ${rest} more` : shown;
 };
 
-/*
- * One way to the target, top to bottom: the Pokémon to catch with how and
- * where, then an arrow down to each stage after it with what it takes on
- * the arrow ("Level 7"). Yours, already caught, starts at the arrow: the
- * sheet's head shows it. Each way is whole on its own, so none is skipped.
- */
-const Way = ({ way }: { way: TeamPlanWay }) => (
-  <li className="tile">
-    <ol aria-label={`From ${way.pokemon.name}`} className="flex flex-col gap-1">
-      {way.yours ? null : (
-        <li className="flex items-start gap-3">
-          <SmallPokemon pokemon={way.pokemon} />
-          <div className="flex min-w-0 flex-col gap-2 pt-1">
-            <p className="copy-strong text-ink">{`Catch ${way.pokemon.name}`}</p>
-            {way.catchBy.map((group) => (
-              <CatchGroup key={group.way} group={group} />
-            ))}
-          </div>
-        </li>
-      )}
-      {way.chain.map(({ condition, pokemon }, index) => (
-        <li key={`${pokemon.name}-${index}`} className="flex flex-col gap-1">
-          <p className="flex items-center gap-3">
-            <span className="flex w-8 shrink-0 justify-center">
-              <AppIcon
-                icon={appIcons.product.evolvesInto}
-                size="sm"
-                aria-hidden
-                className="text-ink-3"
-              />
-            </span>
-            <span className="copy-note text-ink-2">
-              {condition ?? "Evolves"}
-            </span>
-          </p>
-          <p className="flex items-center gap-3">
-            <SmallPokemon pokemon={pokemon} />
-            <span className="copy-strong text-ink">
-              <span className="sr-only">Evolve into </span>
-              {pokemon.name}
-            </span>
-          </p>
-        </li>
-      ))}
-    </ol>
+/* One Pokémon to catch: its picture, its name, then where, in plain words. */
+const Find = ({ find }: { find: TeamPlanFind }) => (
+  <li className="flex items-center gap-3">
+    <SmallPokemon pokemon={find.pokemon} />
+    <p className="copy-body text-ink-2 min-w-0">
+      <span className="copy-strong text-ink">{find.pokemon.name}</span>
+      {`: ${placesLine(find.places)}`}
+    </p>
   </li>
+);
+
+/*
+ * The evolution line once, left to right: each stage's picture, with what
+ * it takes on the arrow before it ("Lv. 7"). It wraps on a narrow screen.
+ */
+const EvolutionLine = ({ evolution }: { evolution: TeamPlanEvolution }) => (
+  <ol aria-label="Evolution" className="flex flex-wrap items-center gap-2">
+    <li className="flex items-center">
+      <SmallPokemon pokemon={evolution.start} />
+      <span className="sr-only">{evolution.start.name}</span>
+    </li>
+    {evolution.links.map(({ condition, pokemon }, index) => (
+      <li key={`${pokemon.name}-${index}`} className="flex items-center gap-2">
+        <AppIcon
+          icon={appIcons.actions.continue}
+          size="sm"
+          aria-hidden
+          className="text-ink-3"
+        />
+        {condition ? (
+          <span className="copy-note text-ink-2">{condition}</span>
+        ) : null}
+        <AppIcon
+          icon={appIcons.actions.continue}
+          size="sm"
+          aria-hidden
+          className="text-ink-3"
+        />
+        <SmallPokemon pokemon={pokemon} />
+        <span className="sr-only">{pokemon.name}</span>
+      </li>
+    ))}
+  </ol>
 );
 
 const checkMarks: Record<
@@ -145,30 +103,39 @@ const checkMarks: Record<
 };
 
 /*
- * The sheet under the two Pokémon, in two parts, each only when it has
- * something to say. How to get it: one tile per way, the same however many
- * there are (what to catch, how and where, then an arrow down to each
- * stage after it with what it takes). What the Plan
- * sets: a plain checklist, a tick for what matches, a ring for what is still
- * to do, amber with yours beside it when it differs.
+ * The sheet under the two Pokémon, plain parts, each only when it has
+ * something to say. Where to find it: one line per Pokémon this game has,
+ * its places in words. Evolution: the line once, from the earliest stage
+ * you can catch, or from yours. What the Plan sets: a plain checklist, a
+ * tick for what matches, a ring for what is still to do, amber with yours
+ * beside it when it differs.
  */
 export const TeamPlanSheetBody = ({ sheet }: { sheet: TeamPlanSheet }) => {
-  const { checks, ways, waysNote } = sheet;
+  const { checks, evolution, finds, findsNote } = sheet;
 
-  if (!ways.length && !waysNote && !checks.length) return null;
+  if (!finds.length && !findsNote && !evolution && !checks.length) {
+    return null;
+  }
 
   return (
     <div className="flex flex-col gap-6">
-      {ways.length || waysNote ? (
-        <SheetSection title="How to get it">
-          {waysNote ? <p className="copy-note text-ink-2">{waysNote}</p> : null}
-          {ways.length ? (
+      {finds.length || findsNote ? (
+        <SheetSection title="Where to find it">
+          {findsNote ? (
+            <p className="copy-note text-ink-2">{findsNote}</p>
+          ) : null}
+          {finds.length ? (
             <ul className="flex flex-col gap-2">
-              {ways.map((way) => (
-                <Way key={way.pokemon.name} way={way} />
+              {finds.map((find) => (
+                <Find key={find.pokemon.name} find={find} />
               ))}
             </ul>
           ) : null}
+        </SheetSection>
+      ) : null}
+      {evolution ? (
+        <SheetSection title="Evolution">
+          <EvolutionLine evolution={evolution} />
         </SheetSection>
       ) : null}
       {checks.length ? (

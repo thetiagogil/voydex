@@ -1,6 +1,5 @@
 import type {
   MainlinePlayTeamPlanMemberComparison,
-  TeamPlanCatchSpot,
   TeamPlanGuideForm,
 } from "@/modules/mainline/features/plays/hub/types";
 import {
@@ -12,18 +11,7 @@ import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/dat
 
 import { getTeamPlanDetailRows } from "./team-plan-model";
 
-/*
- * One way of catching a form ("Tall grass"), the levels it is found at
- * across them, and every place it is found that way.
- */
-export type TeamPlanCatchGroup = {
-  levels: string | null;
-  places: string[];
-  way: string;
-  waySlug: string;
-};
-
-/* A Pokémon drawn small in the sheet: a way's own, one in a chain. */
+/* A Pokémon drawn small in the sheet: one to catch, one on the line. */
 export type TeamPlanSheetPokemon = {
   imageUrl: string | null;
   name: string;
@@ -36,17 +24,19 @@ export type TeamPlanChainLink = {
   pokemon: TeamPlanSheetPokemon;
 };
 
-/*
- * One way to get a Plan's target: a Pokémon (one to catch, or yours), how
- * and where this game has it, then the evolutions it still needs (none for
- * the target itself). Every way looks the same, however many there are.
- */
-export type TeamPlanWay = {
-  catchBy: TeamPlanCatchGroup[];
-  chain: TeamPlanChainLink[];
+/* A Pokémon this game has to catch, and the places it is found. */
+export type TeamPlanFind = {
+  places: string[];
   pokemon: TeamPlanSheetPokemon;
-  /* Yours, already caught: nothing to catch, only what is left. */
-  yours: boolean;
+};
+
+/*
+ * The evolution line to the target, once: where it starts (the earliest
+ * stage you can catch, or yours) and each stage after with what it takes.
+ */
+export type TeamPlanEvolution = {
+  links: TeamPlanChainLink[];
+  start: TeamPlanSheetPokemon;
 };
 
 /* One thing the Plan sets: matches, still to do, or done otherwise. */
@@ -58,14 +48,15 @@ export type TeamPlanCheck = {
 };
 
 /*
- * The sheet's two parts, each only when it has something to say: how to get
- * the target (`ways`, or `waysNote` when this game's places don't list it)
- * and what the Plan sets (`checks`).
+ * The sheet's parts, each only when it has something to say: where to find
+ * the target or a stage before it (`finds`, or `findsNote` when this game's
+ * places don't list it), its evolution line, and what the Plan sets.
  */
 export type TeamPlanSheet = {
   checks: TeamPlanCheck[];
-  ways: TeamPlanWay[];
-  waysNote: string | null;
+  evolution: TeamPlanEvolution | null;
+  finds: TeamPlanFind[];
+  findsNote: string | null;
 };
 
 const pictureOf = (
@@ -84,57 +75,24 @@ const toLink = ({
   form: TeamPlanGuideForm;
 }): TeamPlanChainLink => ({ condition, pokemon: pictureOf(form) });
 
-const levelsOf = (spots: readonly TeamPlanCatchSpot[]) => {
-  const levels = spots.flatMap((spot) =>
-    [spot.levelMin, spot.levelMax].filter(
-      (level): level is number => level !== null,
-    ),
-  );
-
-  if (!levels.length) return null;
-
-  const low = Math.min(...levels);
-  const high = Math.max(...levels);
-
-  return low === high ? `Lv. ${low}` : `Lv. ${low} to ${high}`;
-};
-
 /*
- * A form's spots by how they are caught, in the game's order of ways: each
- * way with its levels across its places, and each place once, in the order
- * they came. A place with two ways (an Old Rod and a Good Rod) is under both.
- */
-export const groupTeamPlanSpots = (
-  spots: readonly TeamPlanCatchSpot[],
-): TeamPlanCatchGroup[] => {
-  const byWay = new Map<string, TeamPlanCatchSpot[]>();
-
-  for (const spot of [...spots].sort(
-    (left, right) => left.waySortOrder - right.waySortOrder,
-  )) {
-    byWay.set(spot.way, [...(byWay.get(spot.way) ?? []), spot]);
-  }
-
-  return [...byWay].map(([way, here]) => ({
-    levels: levelsOf(here),
-    places: [...new Set(here.map((spot) => spot.place))],
-    way,
-    waySlug: here[0]!.waySlug,
-  }));
-};
-
-/*
- * The sheet for one target. Not caught, a way per stage this game has,
- * earliest first, each with the evolutions it still needs. Caught and on its
- * way, one way: yours, with the evolutions left. A match, another branch, or
- * a retired or replaced one has no way to show: the verdict says how it
- * stands. A retired or replaced one checks nothing either.
+ * The sheet for one target. Not caught: where this game has it or a stage
+ * before it, earliest first, each place once, then the evolution line from
+ * the earliest of them. Caught and on its way: the evolution line from
+ * yours. A match, another branch, or a retired or replaced one has neither:
+ * the verdict says how it stands. A retired or replaced one checks nothing
+ * either.
  */
 export const getTeamPlanSheet = (
   comparison: MainlinePlayTeamPlanMemberComparison,
   mechanics: GameMechanicsProfile,
 ): TeamPlanSheet => {
-  const empty: TeamPlanSheet = { checks: [], ways: [], waysNote: null };
+  const empty: TeamPlanSheet = {
+    checks: [],
+    evolution: null,
+    finds: [],
+    findsNote: null,
+  };
 
   if (comparison.status === "retired" || comparison.status === "replaced") {
     return empty;
@@ -142,36 +100,25 @@ export const getTeamPlanSheet = (
 
   const member = comparison.playMember;
   const { catchSpots, evolve, placesKnown } = comparison.guide;
-  const yours: TeamPlanWay[] =
-    member && evolve.length
-      ? [
-          {
-            chain: evolve.map(toLink),
-            catchBy: [],
-            yours: true,
-            pokemon: {
-              imageUrl: getPlayTeamMemberImageUrl(member),
-              name: getPlayTeamMemberName(member),
-              typeSlugs: [
-                member.primaryType?.slug,
-                member.secondaryType?.slug,
-              ].filter((slug) => slug != null),
-            },
-          },
-        ]
-      : [];
   /* Earliest stage first: the order you'd meet them evolving. */
-  const toCatch: TeamPlanWay[] = member
+  const finds: TeamPlanFind[] = member
     ? []
     : [...catchSpots].reverse().map(({ form, spots }) => ({
-        /* The evolutions after this stage: all of them from the earliest. */
-        chain: evolve
-          .slice(evolve.findIndex((link) => link.form.id === form.id) + 1)
-          .map(toLink),
-        catchBy: groupTeamPlanSpots(spots),
+        places: [...new Set(spots.map((spot) => spot.place))],
         pokemon: pictureOf(form),
-        yours: false,
       }));
+  const start = member
+    ? {
+        imageUrl: getPlayTeamMemberImageUrl(member),
+        name: getPlayTeamMemberName(member),
+        typeSlugs: [
+          member.primaryType?.slug,
+          member.secondaryType?.slug,
+        ].filter((slug) => slug != null),
+      }
+    : finds[0]?.pokemon;
+  const evolution =
+    start && evolve.length ? { links: evolve.map(toLink), start } : null;
   const checks = getTeamPlanDetailRows(comparison, mechanics).map(
     (row, index): TeamPlanCheck => ({
       key: `${row.kind}-${index}`,
@@ -198,9 +145,10 @@ export const getTeamPlanSheet = (
 
   return {
     checks,
-    ways: [...yours, ...toCatch],
+    evolution,
+    finds,
     /* Only when the places were read: a failed read says nothing. */
-    waysNote:
+    findsNote:
       member || catchSpots.length || !placesKnown
         ? null
         : "This game's places don't list it",

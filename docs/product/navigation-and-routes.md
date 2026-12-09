@@ -396,10 +396,10 @@ recommendation and target concepts remain in the [Backlog](./backlog.md).
   section at `/app/plays/play/team/plan?id=`. The Play shell and primary
   navigation remain visible. It shows the Plan's name, how many targets are
   found and the targets as cards. A target opens its sheet: what this Play
-  has beside it, then how to get it (one way per stage this game has, or
-  yours once caught: its places grouped by how they are caught, then an
-  arrow down to each evolution it still needs) and what the Plan sets,
-  ticked or still to do.
+  has beside it, then where to find it (one plain line per stage this
+  game has, with its places), its evolution line (from the earliest of
+  those, or from yours once caught) and what the Plan sets, ticked or still
+  to do.
 - History is the Play's History tab at `/app/plays/play/history?id=`;
   its search and its Story, Team, Notes and Status filters are local state. Team History is
   retired: its old address is gone and its events are History's Team filter.

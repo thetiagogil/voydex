@@ -9,18 +9,11 @@ const pokemon = (name: string) => ({
   name,
   typeSlugs: ["bug"],
 });
-const grass = (count: number) => [
-  {
-    levels: "Lv. 3",
-    places: Array.from({ length: count }, (_, index) => `Route ${index + 1}`),
-    way: "Tall grass",
-    waySlug: "tall-grass",
-  },
-];
 const sheet = (overrides: Partial<TeamPlanSheet>): TeamPlanSheet => ({
   checks: [],
-  ways: [],
-  waysNote: null,
+  evolution: null,
+  finds: [],
+  findsNote: null,
   ...overrides,
 });
 const render = (overrides: Partial<TeamPlanSheet>) =>
@@ -40,85 +33,70 @@ describe("TeamPlanSheetBody", () => {
     expect(render({})).toBe("");
   });
 
-  it("draws every way the same, one or many: what to catch and where, then an arrow down to each stage with what it takes", () => {
+  it("says where to find it in plain words, one line per Pokémon, then the evolution line once", () => {
     const html = render({
-      ways: [
+      evolution: {
+        links: [
+          { condition: "Level 7", pokemon: pokemon("Metapod") },
+          { condition: "Level 10", pokemon: pokemon("Butterfree") },
+        ],
+        start: pokemon("Caterpie"),
+      },
+      finds: [
         {
-          chain: [
-            { condition: "Level 7", pokemon: pokemon("Metapod") },
-            { condition: "Level 10", pokemon: pokemon("Butterfree") },
-          ],
-          catchBy: grass(1),
+          places: ["Viridian Forest", "Route 25"],
           pokemon: pokemon("Caterpie"),
-          yours: false,
         },
         {
-          chain: [{ condition: "Level 10", pokemon: pokemon("Butterfree") }],
-          catchBy: grass(1),
+          places: ["Viridian Forest", "Route 25"],
           pokemon: pokemon("Metapod"),
-          yours: false,
         },
       ],
     });
 
     expect(wordsOf(html)).toBe(
-      "How to get it Catch Caterpie Tall grass, Lv. 3 Route 1 Level 7 Evolve into Metapod Level 10 Evolve into Butterfree Catch Metapod Tall grass, Lv. 3 Route 1 Level 10 Evolve into Butterfree",
+      "Where to find it Caterpie : Viridian Forest, Route 25 Metapod : Viridian Forest, Route 25 Evolution Caterpie Level 7 Metapod Level 10 Butterfree",
     );
-    expect(html.match(/<li class="tile"/g)).toHaveLength(2);
-    /* A picture on every stage, an arrow down to each after the first. */
+    /* A picture on every find and every stage of the line. */
     expect(html.match(/type-tint size-8/g)).toHaveLength(5);
-    expect(html.match(/lucide-arrow-down/g)).toHaveLength(3);
-    expect(html).toContain('aria-label="From Caterpie"');
-    expect(html).not.toContain("step-number");
-    /* A part of the sheet, titled as every sheet's parts are. */
-    expect(html).toMatch(/<h3 class="title-card">How to get it<\/h3>/);
+    expect(html).toContain('aria-label="Evolution"');
+    /* Parts of the sheet, titled as every sheet's parts are. */
+    expect(html).toMatch(/<h3 class="title-card">Where to find it<\/h3>/);
+    expect(html).toMatch(/<h3 class="title-card">Evolution<\/h3>/);
   });
 
-  it("lists places as labels under how they are caught, four, then the rest on a tap", () => {
+  it("names three places, then how many more", () => {
     const html = render({
-      ways: [
+      finds: [
         {
-          chain: [],
-          catchBy: grass(6),
-          pokemon: pokemon("Caterpie"),
-          yours: false,
+          places: ["Route 1", "Route 2", "Route 3", "Route 4", "Route 5"],
+          pokemon: pokemon("Rattata"),
         },
       ],
     });
 
-    expect(html).toContain("Route 4");
-    expect(html).not.toContain("Route 5");
-    expect(html).toMatch(/<button[^>]*>2 more<\/button>/);
-    /* The way's icon once, leading its line, then the places. */
-    expect(html.match(/lucide-sprout/g)).toHaveLength(1);
-    expect(html).toMatch(/<ul aria-label="Tall grass, Lv. 3"/);
-    /* Each place a label of its own. */
-    expect(html.match(/<li><span[^>]*rounded-full[^>]*>Route/g)).toHaveLength(
-      4,
+    expect(wordsOf(html)).toBe(
+      "Where to find it Rattata : Route 1, Route 2, Route 3 and 2 more",
     );
-    /* The target itself: nothing to evolve. */
-    expect(html).not.toContain("Evolve");
+    /* Only the target itself is found: no line. */
+    expect(html).not.toContain("Evolution");
   });
 
-  it("starts a way from yours once caught at the arrow, since the sheet's head shows yours", () => {
+  it("draws only the line for yours once caught, from yours", () => {
     const html = render({
-      ways: [
-        {
-          chain: [{ condition: "Level 36", pokemon: pokemon("Pidgeot") }],
-          catchBy: [],
-          pokemon: pokemon("Pidgeotto"),
-          yours: true,
-        },
-      ],
+      evolution: {
+        links: [{ condition: "Level 36", pokemon: pokemon("Pidgeot") }],
+        start: pokemon("Pidgeotto"),
+      },
     });
 
-    expect(wordsOf(html)).toBe("How to get it Level 36 Evolve into Pidgeot");
+    expect(wordsOf(html)).toBe("Evolution Pidgeotto Level 36 Pidgeot");
   });
 
   it("says when the game's places don't list it", () => {
     expect(
-      wordsOf(render({ waysNote: "This game's places don't list it" })),
-    ).toBe("How to get it This game's places don't list it");
+      wordsOf(render({ findsNote: "This game's places don't list it" })),
+    ).toBe("Where to find it This game's places don't list it");
   });
 
   it("checks what the Plan sets: a tick, a ring for what is to do, amber with yours when it differs", () => {
@@ -146,7 +124,7 @@ describe("TeamPlanSheetBody", () => {
     expect(html).toMatch(/lucide-circle-check[^"]*text-calm/);
     expect(html).toMatch(/class="lucide lucide-circle [^"]*text-ink-3/);
     expect(html).toMatch(/text-warn-ink">Yours: Jolly/);
-    /* Nothing to get: no first part. */
-    expect(html).not.toContain("How to get it");
+    /* Nothing to find: no first part. */
+    expect(html).not.toContain("Where to find it");
   });
 });

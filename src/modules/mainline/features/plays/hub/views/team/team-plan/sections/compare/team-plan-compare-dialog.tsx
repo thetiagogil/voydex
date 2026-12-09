@@ -156,7 +156,10 @@ export const TeamPlanCompareDialog = ({
 
   const sheet = getTeamPlanSheet(comparison, mechanics);
   const hasBody =
-    sheet.ways.length > 0 || sheet.waysNote !== null || sheet.checks.length > 0;
+    sheet.finds.length > 0 ||
+    sheet.findsNote !== null ||
+    sheet.evolution !== null ||
+    sheet.checks.length > 0;
 
   return (
     <OverlayDialog
