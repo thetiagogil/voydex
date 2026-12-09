@@ -1,24 +1,25 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 
 import { getEncounterWayIcon } from "@/modules/reference/features/games/utils/encounter-way-icons";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { SheetSection } from "@/shared/components/sheet-section";
 import { TextLink } from "@/shared/components/text-link";
+import { Badge } from "@/shared/components/ui/badge";
 import { cn } from "@/shared/utils/cn";
 
 import type {
+  TeamPlanCatchGroup,
   TeamPlanCheck,
   TeamPlanSheet,
   TeamPlanSheetPokemon,
-  TeamPlanSpot,
   TeamPlanWay,
 } from "../../team-plan-sheet";
 
-/* A way shows this many places, then opens the rest. */
-const shownPlaces = 3;
+/* A way of catching shows this many places, then opens the rest. */
+const shownPlaces = 4;
 
 /* A small Pokémon with its tip, as every small Pokémon. */
 const SmallPokemon = ({ pokemon }: { pokemon: TeamPlanSheetPokemon }) => (
@@ -31,94 +32,92 @@ const SmallPokemon = ({ pokemon }: { pokemon: TeamPlanSheetPokemon }) => (
 );
 
 /*
- * One row of a way, as a step you take: the Pokémon small, then what to do
- * ("Catch Caterpie", "Evolve into Metapod"), then what it takes or where.
+ * One way of catching it: its icon, the way and the levels ("Tall grass,
+ * Lv. 2 to 5"), then its places as labels that wrap. Past four, the rest
+ * open on a tap.
  */
-const WayRow = ({
-  children,
-  pokemon,
-  title,
-}: {
-  children?: ReactNode;
-  pokemon: TeamPlanSheetPokemon;
-  title: string;
-}) => (
-  <li className="flex items-start gap-3">
-    <SmallPokemon pokemon={pokemon} />
-    <div className="flex min-w-0 flex-col gap-1 pt-1">
-      <p className="copy-strong text-ink">{title}</p>
-      {children}
+const CatchGroup = ({ group }: { group: TeamPlanCatchGroup }) => {
+  const [open, setOpen] = useState(false);
+  const shown = open ? group.places : group.places.slice(0, shownPlaces);
+  const rest = group.places.length - shown.length;
+  const title = [group.way, group.levels].filter(Boolean).join(", ");
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      <p className="copy-note text-ink-2 flex items-center gap-1.5">
+        <AppIcon
+          icon={getEncounterWayIcon(group.waySlug)}
+          size="sm"
+          aria-hidden
+          className="text-ink-3 shrink-0"
+        />
+        {title}
+      </p>
+      <ul aria-label={title} className="flex flex-wrap items-center gap-1.5">
+        {shown.map((place) => (
+          <li key={place}>
+            <Badge size="md">{place}</Badge>
+          </li>
+        ))}
+        {rest > 0 ? (
+          <li>
+            <TextLink tone="quiet" onClick={() => setOpen(true)}>
+              {`${rest} more`}
+            </TextLink>
+          </li>
+        ) : null}
+      </ul>
     </div>
-  </li>
-);
+  );
+};
 
 /*
- * One way to the target, written as the steps you take, top to bottom: catch
- * it (where this game has it), or yours already caught, then each evolution
- * with what it takes. Each way is whole on its own, so none is skipped.
+ * One way to the target, top to bottom: the Pokémon to catch with how and
+ * where, then an arrow down to each stage after it with what it takes on
+ * the arrow ("Level 7"). Yours, already caught, starts at the arrow: the
+ * sheet's head shows it. Each way is whole on its own, so none is skipped.
  */
 const Way = ({ way }: { way: TeamPlanWay }) => (
   <li className="tile">
-    <ol aria-label={`From ${way.pokemon.name}`} className="flex flex-col gap-3">
-      <WayRow
-        pokemon={way.pokemon}
-        title={
-          way.yours ? `Your ${way.pokemon.name}` : `Catch ${way.pokemon.name}`
-        }
-      >
-        {way.places.length ? <Places spots={way.places} /> : null}
-      </WayRow>
+    <ol aria-label={`From ${way.pokemon.name}`} className="flex flex-col gap-1">
+      {way.yours ? null : (
+        <li className="flex items-start gap-3">
+          <SmallPokemon pokemon={way.pokemon} />
+          <div className="flex min-w-0 flex-col gap-2 pt-1">
+            <p className="copy-strong text-ink">{`Catch ${way.pokemon.name}`}</p>
+            {way.catchBy.map((group) => (
+              <CatchGroup key={group.way} group={group} />
+            ))}
+          </div>
+        </li>
+      )}
       {way.chain.map(({ condition, pokemon }, index) => (
-        <WayRow
-          key={`${pokemon.name}-${index}`}
-          pokemon={pokemon}
-          title={`Evolve into ${pokemon.name}`}
-        >
-          {condition ? (
-            <p className="copy-note text-ink-2">{condition}</p>
-          ) : null}
-        </WayRow>
+        <li key={`${pokemon.name}-${index}`} className="flex flex-col gap-1">
+          <p className="flex items-center gap-3">
+            <span className="flex w-8 shrink-0 justify-center">
+              <AppIcon
+                icon={appIcons.product.evolvesInto}
+                size="sm"
+                aria-hidden
+                className="text-ink-3"
+              />
+            </span>
+            <span className="copy-note text-ink-2">
+              {condition ?? "Evolves"}
+            </span>
+          </p>
+          <p className="flex items-center gap-3">
+            <SmallPokemon pokemon={pokemon} />
+            <span className="copy-strong text-ink">
+              <span className="sr-only">Evolve into </span>
+              {pokemon.name}
+            </span>
+          </p>
+        </li>
       ))}
     </ol>
   </li>
 );
-
-/*
- * A stage's places, each led by its way's icon (the grass, a rod, a gift),
- * then its name, how and at what level ("Tall grass, Lv. 3"). Past three,
- * the rest open on a tap.
- */
-const Places = ({ spots }: { spots: TeamPlanSpot[] }) => {
-  const [open, setOpen] = useState(false);
-  const shown = open ? spots : spots.slice(0, shownPlaces);
-  const rest = spots.length - shown.length;
-
-  return (
-    <ul className="copy-note text-ink-2 flex flex-col gap-1">
-      {shown.map((spot) => (
-        <li key={spot.place} className="flex items-start gap-1.5">
-          <AppIcon
-            icon={getEncounterWayIcon(spot.waySlug)}
-            size="sm"
-            aria-hidden
-            className="text-ink-3 mt-0.5 shrink-0"
-          />
-          <span className="min-w-0">
-            <span className="text-ink">{spot.place}</span>
-            {`, ${[spot.ways, spot.levels].filter(Boolean).join(", ")}`}
-          </span>
-        </li>
-      ))}
-      {rest > 0 ? (
-        <li className="pl-5">
-          <TextLink tone="quiet" onClick={() => setOpen(true)}>
-            {rest === 1 ? "Show 1 more place" : `Show ${rest} more places`}
-          </TextLink>
-        </li>
-      ) : null}
-    </ul>
-  );
-};
 
 const checkMarks: Record<
   TeamPlanCheck["state"],
@@ -148,8 +147,8 @@ const checkMarks: Record<
 /*
  * The sheet under the two Pokémon, in two parts, each only when it has
  * something to say. How to get it: one tile per way, the same however many
- * there are, each the steps you take (catch it and where, then each
- * evolution and what it takes). What the Plan
+ * there are (what to catch, how and where, then an arrow down to each
+ * stage after it with what it takes). What the Plan
  * sets: a plain checklist, a tick for what matches, a ring for what is still
  * to do, amber with yours beside it when it differs.
  */

@@ -12,13 +12,15 @@ import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/dat
 
 import { getTeamPlanDetailRows } from "./team-plan-model";
 
-/* One place, all its ways and levels for one form folded together. */
-export type TeamPlanSpot = {
+/*
+ * One way of catching a form ("Tall grass"), the levels it is found at
+ * across them, and every place it is found that way.
+ */
+export type TeamPlanCatchGroup = {
   levels: string | null;
-  place: string;
-  /* The first way's slug, for the line's icon. */
+  places: string[];
+  way: string;
   waySlug: string;
-  ways: string;
 };
 
 /* A Pokémon drawn small in the sheet: a way's own, one in a chain. */
@@ -35,13 +37,13 @@ export type TeamPlanChainLink = {
 };
 
 /*
- * One way to get a Plan's target: a Pokémon (one to catch, or yours), where
- * this game has it, then the evolutions it still needs (none for the
- * target itself). Every way looks the same, however many there are.
+ * One way to get a Plan's target: a Pokémon (one to catch, or yours), how
+ * and where this game has it, then the evolutions it still needs (none for
+ * the target itself). Every way looks the same, however many there are.
  */
 export type TeamPlanWay = {
+  catchBy: TeamPlanCatchGroup[];
   chain: TeamPlanChainLink[];
-  places: TeamPlanSpot[];
   pokemon: TeamPlanSheetPokemon;
   /* Yours, already caught: nothing to catch, only what is left. */
   yours: boolean;
@@ -97,39 +99,28 @@ const levelsOf = (spots: readonly TeamPlanCatchSpot[]) => {
   return low === high ? `Lv. ${low}` : `Lv. ${low} to ${high}`;
 };
 
-/* A form's spots as one line per place, in the order they came. */
-export const foldTeamPlanSpots = (
-  spots: TeamPlanCatchSpot[],
-): TeamPlanSpot[] => {
-  const byPlace = new Map<string, TeamPlanCatchSpot[]>();
+/*
+ * A form's spots by how they are caught, in the game's order of ways: each
+ * way with its levels across its places, and each place once, in the order
+ * they came. A place with two ways (an Old Rod and a Good Rod) is under both.
+ */
+export const groupTeamPlanSpots = (
+  spots: readonly TeamPlanCatchSpot[],
+): TeamPlanCatchGroup[] => {
+  const byWay = new Map<string, TeamPlanCatchSpot[]>();
 
-  for (const spot of spots) {
-    byPlace.set(spot.place, [...(byPlace.get(spot.place) ?? []), spot]);
+  for (const spot of [...spots].sort(
+    (left, right) => left.waySortOrder - right.waySortOrder,
+  )) {
+    byWay.set(spot.way, [...(byWay.get(spot.way) ?? []), spot]);
   }
 
-  /* Each way with its own levels: an Old Rod's are not a Super Rod's. */
-  return [...byPlace].map(([place, here]) => {
-    const ways = [...new Set(here.map((spot) => spot.way))];
-
-    const waySlug = here[0]!.waySlug;
-
-    if (ways.length === 1) {
-      return { levels: levelsOf(here), place, waySlug, ways: ways[0]! };
-    }
-
-    return {
-      levels: null,
-      place,
-      waySlug,
-      ways: ways
-        .map((way) =>
-          [way, levelsOf(here.filter((spot) => spot.way === way))]
-            .filter(Boolean)
-            .join(", "),
-        )
-        .join(" or "),
-    };
-  });
+  return [...byWay].map(([way, here]) => ({
+    levels: levelsOf(here),
+    places: [...new Set(here.map((spot) => spot.place))],
+    way,
+    waySlug: here[0]!.waySlug,
+  }));
 };
 
 /*
@@ -156,7 +147,7 @@ export const getTeamPlanSheet = (
       ? [
           {
             chain: evolve.map(toLink),
-            places: [],
+            catchBy: [],
             yours: true,
             pokemon: {
               imageUrl: getPlayTeamMemberImageUrl(member),
@@ -177,7 +168,7 @@ export const getTeamPlanSheet = (
         chain: evolve
           .slice(evolve.findIndex((link) => link.form.id === form.id) + 1)
           .map(toLink),
-        places: foldTeamPlanSpots(spots),
+        catchBy: groupTeamPlanSpots(spots),
         pokemon: pictureOf(form),
         yours: false,
       }));

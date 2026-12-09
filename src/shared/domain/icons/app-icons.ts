@@ -203,6 +203,8 @@ export const appIcons = {
     decision: Signpost,
     details: ClipboardList,
     evolved: ChevronsUp,
+    /* One stage on to the next, down a way to get a Pokémon. */
+    evolvesInto: ArrowDown,
     favourite: Heart,
     family: Dna,
     event: Circle,

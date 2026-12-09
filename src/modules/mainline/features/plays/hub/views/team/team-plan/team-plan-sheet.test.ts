@@ -8,7 +8,7 @@ import {
   buildTeamPlanSummary,
 } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-test-fixtures";
 
-import { foldTeamPlanSpots, getTeamPlanSheet } from "./team-plan-sheet";
+import { getTeamPlanSheet, groupTeamPlanSpots } from "./team-plan-sheet";
 
 const edges = [buildEdge(1, 2), buildEdge(2, 3)];
 const guide = {
@@ -45,10 +45,10 @@ const sheetOf = (
 
 /* Each way as its name, its places and its chain, in words. */
 const waysOf = (sheet: ReturnType<typeof getTeamPlanSheet>) =>
-  sheet.ways.map(({ chain, places, pokemon }) => ({
+  sheet.ways.map(({ catchBy, chain, pokemon }) => ({
     chain: chain.map((link) => `${link.condition} ${link.pokemon.name}`),
     name: pokemon.name,
-    places: places.map(({ place }) => place),
+    places: catchBy.flatMap(({ places }) => places),
   }));
 
 const spotAt = (formId: number, place: string) => ({
@@ -80,12 +80,14 @@ describe("getTeamPlanSheet", () => {
       { chain: [], name: "Stage 3", places: ["Lake"] },
     ]);
     expect(sheet.waysNote).toBeNull();
-    expect(sheet.ways[0]?.places[0]).toEqual({
-      levels: "Lv. 3 to 5",
-      place: "Forest",
-      waySlug: "tall-grass",
-      ways: "Tall grass",
-    });
+    expect(sheet.ways[0]?.catchBy).toEqual([
+      {
+        levels: "Lv. 3 to 5",
+        places: ["Forest"],
+        way: "Tall grass",
+        waySlug: "tall-grass",
+      },
+    ]);
   });
 
   it("gives a target on its way one way: yours, with the evolutions left", () => {
@@ -178,10 +180,11 @@ describe("getTeamPlanSheet", () => {
     ).toEqual(empty);
   });
 
-  it("folds a place into one line, each way with its own levels", () => {
+  it("groups places by how they are caught, in the game's order of ways, each with its levels", () => {
     const spot = (
       place: string,
       way: string,
+      waySortOrder: number,
       levelMin: number | null,
       levelMax: number | null,
     ) => ({
@@ -191,34 +194,36 @@ describe("getTeamPlanSheet", () => {
       place,
       way,
       waySlug: way.toLowerCase().replace(" ", "-"),
-      waySortOrder: 1,
+      waySortOrder,
     });
 
     expect(
-      foldTeamPlanSpots([
-        spot("Lake", "Old Rod", 5, 5),
-        spot("Lake", "Good Rod", 10, 15),
-        spot("Town", "Gift", 5, 5),
-        spot("Forest", "Tall grass", 3, 4),
-        spot("Forest", "Tall grass", 5, 6),
-        spot("Shop", "Purchase", null, null),
+      groupTeamPlanSpots([
+        spot("Lake", "Old Rod", 5, 5, 5),
+        spot("Lake", "Good Rod", 6, 10, 15),
+        spot("Route 1", "Tall grass", 1, 3, 4),
+        spot("Route 1", "Tall grass", 1, 5, 6),
+        spot("Route 2", "Tall grass", 1, 2, 2),
+        spot("Lake", "Tall grass", 1, 7, 7),
+        spot("Shop", "Purchase", 9, null, null),
       ]),
     ).toEqual([
       {
-        levels: null,
-        place: "Lake",
-        /* The first way's icon leads the line. */
-        waySlug: "old-rod",
-        ways: "Old Rod, Lv. 5 or Good Rod, Lv. 10 to 15",
-      },
-      { levels: "Lv. 5", place: "Town", waySlug: "gift", ways: "Gift" },
-      {
-        levels: "Lv. 3 to 6",
-        place: "Forest",
+        levels: "Lv. 2 to 7",
+        /* Each place once, in the order they came. */
+        places: ["Route 1", "Route 2", "Lake"],
+        way: "Tall grass",
         waySlug: "tall-grass",
-        ways: "Tall grass",
       },
-      { levels: null, place: "Shop", waySlug: "purchase", ways: "Purchase" },
+      /* A place with two rods is under each, with that rod's levels. */
+      { levels: "Lv. 5", places: ["Lake"], way: "Old Rod", waySlug: "old-rod" },
+      {
+        levels: "Lv. 10 to 15",
+        places: ["Lake"],
+        way: "Good Rod",
+        waySlug: "good-rod",
+      },
+      { levels: null, places: ["Shop"], way: "Purchase", waySlug: "purchase" },
     ]);
   });
 });
