@@ -38,13 +38,13 @@ export type TeamPlanStep = {
   form: TeamPlanStepPokemon | null;
   key: string;
   note: string | null;
-  /*
-   * Where this game has the step's Pokémon: a catch's places, or on an
-   * evolution, the places to catch it already evolved instead.
-   */
+  /* Where this game has a catch's Pokémon, one line per place. */
   places: TeamPlanStepSpot[];
-  /* Over the places on an evolution ("Or catch one"), else null. */
-  placesLabel: string | null;
+  /*
+   * On a catch, the stages this game has, earliest first, when there is
+   * more than one: which you catch decides the evolutions after it.
+   */
+  stages: { id: number; name: string }[];
   state: "differs" | "done" | "todo";
   title: string;
 };
@@ -107,31 +107,18 @@ export const foldTeamPlanSpots = (
   });
 };
 
-/* "Level 16, 11 to go", or "ready" once yours is there. */
-const withLevelsToGo = (
-  condition: string | null,
-  level: number | null | undefined,
-) => {
-  const needed = /^Level (\d+)$/.exec(condition ?? "")?.[1];
-
-  if (!needed || level == null) return condition;
-
-  const toGo = Number(needed) - level;
-
-  return toGo > 0
-    ? `${condition}, ${toGo} to go`
-    : `${condition}, ready to evolve`;
-};
-
 /*
  * The steps from where this Play stands to the Plan's target. A retired or
  * replaced match has none: the verdict says what happened. A Pokémon on
  * another branch or past the target can't get there by evolving, so after
- * its catch come only the things the Plan sets.
+ * its catch come only the things the Plan sets. Not caught, the road starts
+ * at the stage picked to catch (`stageId`), else the earliest this game
+ * has, and runs through only the evolutions after it.
  */
 export const getTeamPlanSteps = (
   comparison: MainlinePlayTeamPlanMemberComparison,
   mechanics: GameMechanicsProfile,
+  stageId: number | null = null,
 ): TeamPlanStep[] => {
   if (comparison.status === "retired" || comparison.status === "replaced") {
     return [];
@@ -146,8 +133,12 @@ export const getTeamPlanSteps = (
       .filter((type) => type !== null)
       .map((type) => type.slug),
   };
-  /* The earliest stage this game has: where the road starts. */
-  const first = catchSpots.at(-1);
+  /* The stage the road starts at: the one picked, else the earliest. */
+  const first =
+    catchSpots.find((stage) => stage.form.id === stageId) ?? catchSpots.at(-1);
+  /* Its evolutions: those after it, all of them from the earliest. */
+  const startsAt = evolve.findIndex(({ form }) => form.id === first?.form.id);
+  const road = member ? evolve : evolve.slice(startsAt + 1);
   const caughtStep: TeamPlanStep = member
     ? {
         form: {
@@ -161,7 +152,7 @@ export const getTeamPlanSteps = (
         key: "catch",
         note: null,
         places: [],
-        placesLabel: null,
+        stages: [],
         state: "done",
         title: `Catch ${getPlayTeamMemberName(member)}`,
       }
@@ -171,27 +162,24 @@ export const getTeamPlanSteps = (
         /* Only when the places were read: a failed read says nothing. */
         note: first || !placesKnown ? null : "This game's places don't list it",
         places: first ? foldTeamPlanSpots(first.spots) : [],
-        placesLabel: null,
+        stages:
+          catchSpots.length > 1
+            ? catchSpots
+                .map(({ form }) => ({ id: form.id, name: form.name }))
+                .reverse()
+            : [],
         state: "todo",
         title: `Catch ${first?.form.name ?? comparison.plannedName}`,
       };
-  const evolveSteps = evolve.map(({ condition, form }, index): TeamPlanStep => {
-    /* A later stage the game has too: catch it and skip to here. */
-    const already = member
-      ? undefined
-      : catchSpots.find((stage) => stage.form.id === form.id);
-
-    return {
-      form: pictureOf(form),
-      key: `evolve-${index}`,
-      /* The next evolution says how far yours is from its level. */
-      note: index === 0 ? withLevelsToGo(condition, member?.level) : condition,
-      places: already ? foldTeamPlanSpots(already.spots) : [],
-      placesLabel: already ? "Or catch one" : null,
-      state: "todo",
-      title: `Evolve into ${form.name}`,
-    };
-  });
+  const evolveSteps = road.map(({ condition, form }, index): TeamPlanStep => ({
+    form: pictureOf(form),
+    key: `evolve-${form.id}-${index}`,
+    note: condition,
+    places: [],
+    stages: [],
+    state: "todo",
+    title: `Evolve into ${form.name}`,
+  }));
   const planSteps = getTeamPlanDetailRows(comparison, mechanics).map(
     (row, index): TeamPlanStep => ({
       form: null,
@@ -205,7 +193,7 @@ export const getTeamPlanSteps = (
               ? "Not learned yet"
               : "Not recorded yet",
       places: [],
-      placesLabel: null,
+      stages: [],
       state:
         row.state === "ok"
           ? "done"

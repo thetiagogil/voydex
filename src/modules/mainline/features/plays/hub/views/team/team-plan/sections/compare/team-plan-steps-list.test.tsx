@@ -14,7 +14,7 @@ const step = (overrides: Partial<TeamPlanStep>): TeamPlanStep => ({
   key: overrides.title ?? "step",
   note: null,
   places: [],
-  placesLabel: null,
+  stages: [],
   state: "todo",
   title: "Step",
   ...overrides,
@@ -104,23 +104,30 @@ describe("TeamPlanStepsList", () => {
     );
   });
 
-  it("names the places on an evolution as the way to skip to it", () => {
-    const html = renderToStaticMarkup(
-      <TeamPlanStepsList
-        steps={[
-          step({
-            form: form("Metapod"),
-            note: "Level 7",
-            places: spots(1),
-            placesLabel: "Or catch one",
-            title: "Evolve into Metapod",
-          }),
-        ]}
-      />,
-    );
+  it("offers the stages to catch as one pick, the earliest picked unless told", () => {
+    const stages = [
+      { id: 10, name: "Caterpie" },
+      { id: 11, name: "Metapod" },
+    ];
+    const render = (stageId: number | null) =>
+      renderToStaticMarkup(
+        <TeamPlanStepsList
+          onStageChange={() => undefined}
+          stageId={stageId}
+          steps={[step({ stages, title: "Catch Caterpie" })]}
+        />,
+      );
+    const picked = (html: string) =>
+      /aria-pressed="true"[^>]*>(?:<[^>]+>)*([A-Za-z]+)/.exec(html)?.[1];
 
-    expect(wordsOf(html)).toBe(
-      "Evolve into Metapod , to do Level 7 Or catch one Route 1 , Tall grass, Lv. 3",
-    );
+    expect(render(null)).toContain('aria-label="Catch it as"');
+    expect(picked(render(null))).toBe("Caterpie");
+    expect(picked(render(11))).toBe("Metapod");
+    /* Nothing to pick without a way to change it, or with one stage. */
+    expect(
+      renderToStaticMarkup(
+        <TeamPlanStepsList steps={[step({ stages, title: "Catch" })]} />,
+      ),
+    ).not.toContain("Catch it as");
   });
 });

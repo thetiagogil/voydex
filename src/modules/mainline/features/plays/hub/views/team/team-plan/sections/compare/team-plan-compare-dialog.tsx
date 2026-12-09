@@ -1,8 +1,11 @@
 "use client";
 
+import { useState } from "react";
+
 import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import { getTeamPlanVerdict } from "../../team-plan-display";
 import {
+  getPlayTeamMemberDetail,
   getPlayTeamMemberImageUrl,
   getPlayTeamMemberName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
@@ -24,11 +27,14 @@ import { TeamPlanStepsList } from "./team-plan-steps-list";
  * here, so neither wears the edge of what you can open.
  */
 const CompareSide = ({
+  detail = null,
   imageUrl,
   label,
   name,
   missing = false,
 }: {
+  /* Under the name: your Pokémon's level, "Lv. 22". */
+  detail?: string | null;
   imageUrl: string | null;
   label: string;
   /* Not caught yet: the planned art as a silhouette, and the words. */
@@ -51,6 +57,7 @@ const CompareSide = ({
     >
       {missing ? "Not caught yet" : name}
     </b>
+    {detail ? <span className="copy-meta text-ink-2">{detail}</span> : null}
   </div>
 );
 
@@ -79,6 +86,7 @@ export const TeamPlanCompareHead = ({
       {/* What you have, on its way to the Plan's: as the target's card reads. */}
       {member ? (
         <CompareSide
+          detail={getPlayTeamMemberDetail(member)}
           label="In this Play"
           imageUrl={getPlayTeamMemberImageUrl(member)}
           name={getPlayTeamMemberName(member)}
@@ -146,9 +154,13 @@ export const TeamPlanCompareDialog = ({
   open,
   otherVersionName,
 }: TeamPlanCompareDialogProps) => {
+  /* The stage picked to catch, for the target it was picked on. */
+  const [stage, setStage] = useState<{ id: number; slot: number } | null>(null);
+
   if (!comparison) return null;
 
-  const steps = getTeamPlanSteps(comparison, mechanics);
+  const stageId = stage?.slot === comparison.slot ? stage.id : null;
+  const steps = getTeamPlanSteps(comparison, mechanics, stageId);
 
   return (
     <OverlayDialog
@@ -165,7 +177,11 @@ export const TeamPlanCompareDialog = ({
       )}
     >
       {/* The road to the target: what is done and what is left. */}
-      <TeamPlanStepsList steps={steps} />
+      <TeamPlanStepsList
+        onStageChange={(id) => setStage({ id, slot: comparison.slot })}
+        stageId={stageId}
+        steps={steps}
+      />
 
       {comparison.memberNotes ? (
         <p

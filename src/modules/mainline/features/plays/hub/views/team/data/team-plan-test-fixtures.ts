@@ -77,6 +77,7 @@ export const buildMember = (
     form_id: 1,
     gender: "unknown",
     held_item_id: null,
+    level: null,
     moves: [],
     nature_id: null,
     play_pokemon_id: id,

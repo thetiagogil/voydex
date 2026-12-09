@@ -5,6 +5,7 @@ import { useState } from "react";
 import { getEncounterWayIcon } from "@/modules/reference/features/games/utils/encounter-way-icons";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { AppIcon } from "@/shared/components/app-icon";
+import { SegmentedControl } from "@/shared/components/segmented-control";
 import { StepNumber } from "@/shared/components/step-number";
 import { TextLink } from "@/shared/components/text-link";
 import { cn } from "@/shared/utils/cn";
@@ -74,15 +75,25 @@ const Places = ({ spots }: { spots: TeamPlanStepSpot[] }) => {
 
 /*
  * The road to a Plan's target as numbered steps on one line: catch it
- * (where this game has it), evolve it (at what level or with what, and
- * where to catch it already evolved), then each thing the Plan sets. A
+ * (where this game has it, at the stage you pick when it has more than one),
+ * evolve it (at what level or with what), then each thing the Plan sets. A
  * step that is done wears a tick, one done otherwise than the Plan asks
  * keeps its number on the amber, the next one to do is in the blue and the
  * rest stay pale. The line between two steps is blue once the first is
  * done, so the road shows how far you are. A catch or an evolution leads
  * with its Pokémon, small beside the number, with its tip.
  */
-export const TeamPlanStepsList = ({ steps }: { steps: TeamPlanStep[] }) => {
+export const TeamPlanStepsList = ({
+  onStageChange,
+  stageId = null,
+  steps,
+}: {
+  /* Picks the stage to catch: the evolutions after it follow. */
+  onStageChange?: (formId: number) => void;
+  /* The stage picked to catch; null for the earliest. */
+  stageId?: number | null;
+  steps: TeamPlanStep[];
+}) => {
   if (!steps.length) return null;
 
   const next = steps.findIndex((step) => step.state === "todo");
@@ -146,10 +157,20 @@ export const TeamPlanStepsList = ({ steps }: { steps: TeamPlanStep[] }) => {
                     {step.note}
                   </p>
                 ) : null}
-                {step.placesLabel && step.places.length ? (
-                  <p className="copy-label text-ink-2 mt-1">
-                    {step.placesLabel}
-                  </p>
+                {step.stages.length && onStageChange ? (
+                  <SegmentedControl
+                    ariaLabel="Catch it as"
+                    className="my-1"
+                    onValueChange={(value) => onStageChange(Number(value))}
+                    options={step.stages.map((stage) => ({
+                      label: stage.name,
+                      value: String(stage.id),
+                    }))}
+                    selectedTone="strong"
+                    size="sm"
+                    value={String(stageId ?? step.stages[0]!.id)}
+                    variant="pills"
+                  />
                 ) : null}
                 {step.places.length ? <Places spots={step.places} /> : null}
               </div>

@@ -46,7 +46,7 @@ const brief = (steps: ReturnType<typeof getTeamPlanSteps>) =>
   steps.map(({ note, state, title }) => ({ note, state, title }));
 
 describe("getTeamPlanSteps", () => {
-  it("walks a target on its way through each evolution left, with how far its level is", () => {
+  it("walks a target on its way through each evolution left", () => {
     const steps = stepsOf({}, [
       buildMember("member-1", {
         form_id: 1,
@@ -59,7 +59,7 @@ describe("getTeamPlanSteps", () => {
     expect(brief(steps)).toEqual([
       { note: null, state: "done", title: "Catch Stage 1" },
       {
-        note: "Level 20, 8 to go",
+        note: "Level 20",
         state: "todo",
         title: "Evolve into Stage 2",
       },
@@ -89,7 +89,7 @@ describe("getTeamPlanSteps", () => {
     expect(steps[1]?.places).toEqual([]);
   });
 
-  it("starts from the earliest stage and puts a later stage's places on its own evolution", () => {
+  it("starts from the earliest stage, or the one picked, and runs only the evolutions after it", () => {
     const plan = buildTeamPlanSummary(
       [buildPlanRow(3, { target_form_id: 3, target_species_id: 3 })],
       [],
@@ -112,23 +112,36 @@ describe("getTeamPlanSteps", () => {
         },
       },
     );
-    const steps = getTeamPlanSteps(plan!.comparisons[0]!, plan!.mechanics);
+    const road = (stageId: number | null) =>
+      getTeamPlanSteps(plan!.comparisons[0]!, plan!.mechanics, stageId).map(
+        ({ places, stages, title }) => ({
+          places: places.map(({ place }) => place),
+          stages: stages.map(({ name }) => name),
+          title,
+        }),
+      );
 
-    expect(
-      steps.map(({ places, placesLabel, title }) => ({
-        places: places.map(({ place }) => place),
-        placesLabel,
-        title,
-      })),
-    ).toEqual([
-      { places: ["Forest"], placesLabel: null, title: "Catch Stage 1" },
+    /* The earliest stage by default, with the stages to pick from. */
+    expect(road(null)).toEqual([
+      {
+        places: ["Forest"],
+        stages: ["Stage 1", "Stage 2"],
+        title: "Catch Stage 1",
+      },
+      { places: [], stages: [], title: "Evolve into Stage 2" },
+      { places: [], stages: [], title: "Evolve into Stage 3" },
+    ]);
+    /* Caught later on, the road skips the evolutions before it. */
+    expect(road(2)).toEqual([
       {
         places: ["Cave"],
-        placesLabel: "Or catch one",
-        title: "Evolve into Stage 2",
+        stages: ["Stage 1", "Stage 2"],
+        title: "Catch Stage 2",
       },
-      { places: [], placesLabel: null, title: "Evolve into Stage 3" },
+      { places: [], stages: [], title: "Evolve into Stage 3" },
     ]);
+    /* A stage it doesn't have falls back to the earliest. */
+    expect(road(9)[0]?.title).toBe("Catch Stage 1");
   });
 
   it("says when the game's places don't list a target, and nothing when they couldn't be read", () => {

@@ -55,6 +55,15 @@ describe("TeamPlanCompareHead", () => {
     );
   });
 
+  it("puts your Pokémon's level under its name", () => {
+    const html = renderHead(
+      [buildPlanRow(3)],
+      [buildMember("member-1", { level: 22, slot: 3 })],
+    );
+
+    expect(html).toMatch(/<b[^>]*>Current<\/b><span[^>]*>Lv\. 22<\/span>/);
+  });
+
   it("draws both Pokémon the same way, bare on a white head", () => {
     const html = renderHead(
       [buildPlanRow(1)],
