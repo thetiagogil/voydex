@@ -141,7 +141,8 @@ const toEvolveSteps = (
  * How to reach a target from where this Play stands. One on its way (an
  * earlier stage) only has to evolve. One not caught yet lists where this
  * game has it or an earlier stage, nearest stage first, and the evolutions
- * from the earliest one it can be caught as. Anything else (a match, a
+ * from the earliest one it can be caught as, even when a later one can be
+ * caught too. Anything else (a match, a
  * branch, a retired one) has no road: the verdict says how it stands.
  */
 export const getTeamPlanGuide = (
@@ -188,19 +189,16 @@ export const getTeamPlanGuide = (
     return form && here.length ? [{ form, spots: here }] : [];
   });
   /*
-   * Caught as itself, it needn't evolve. Otherwise every evolution from the
-   * earliest stage listed: one caught later skips the first of them.
+   * Every evolution from the earliest stage it can be caught as: a later
+   * stage that can be caught too is the way to skip the ones before it.
    */
   const earliest = catchSpots.at(-1)?.form.id;
-  const catchable = catchSpots.some(
-    ({ form }) => form.id === comparison.plannedFormId,
-  );
 
   return {
     ...none,
     catchSpots,
     evolve:
-      earliest === undefined || catchable
+      earliest === undefined
         ? []
         : toEvolveSteps(
             getTeamPlanEvolutionPath(earliest, comparison.plannedFormId, edges),

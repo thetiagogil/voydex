@@ -106,7 +106,7 @@ describe("team plan guide", () => {
     expect(formatTeamPlanCondition(null)).toBeNull();
   });
 
-  it("has no evolutions when the target itself can be caught, and no road for a match or a retired one", () => {
+  it("still walks from the earliest stage when the target itself can be caught, and has no road for a match or a retired one", () => {
     const catchable = getTeamPlanGuide(
       { playMember: null, plannedFormId: 3, status: "not-found" },
       {
@@ -118,7 +118,16 @@ describe("team plan guide", () => {
     );
 
     expect(catchable.catchSpots.map(({ form }) => form.id)).toEqual([3, 1]);
-    expect(catchable.evolve).toEqual([]);
+    /* Catching the target itself is shown on its own evolution's step. */
+    expect(catchable.evolve.map(({ form }) => form.id)).toEqual([2, 3]);
+
+    /* Only the target can be caught: nothing to evolve. */
+    expect(
+      getTeamPlanGuide(
+        { playMember: null, plannedFormId: 3, status: "not-found" },
+        { edges, forms, read: true, spots: [spot(3, "Tower")] },
+      ).evolve,
+    ).toEqual([]);
 
     /* Routes in their numbers' order, not their letters'. */
     expect(

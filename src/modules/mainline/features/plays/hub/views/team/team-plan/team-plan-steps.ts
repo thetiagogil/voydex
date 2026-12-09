@@ -3,8 +3,12 @@ import type {
   TeamPlanCatchSpot,
   TeamPlanGuideForm,
 } from "@/modules/mainline/features/plays/hub/types";
-import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+import {
+  getPlayTeamMemberImageUrl,
+  getPlayTeamMemberName,
+} from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
+import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 
 import { getTeamPlanDetailRows } from "./team-plan-model";
 
@@ -22,16 +26,36 @@ export type TeamPlanStepSpot = {
  * catch it, evolve it, then each thing the Plan sets. Done, to do, or done
  * differently from the Plan (`differs`).
  */
+/* A step's Pokémon, drawn small beside its number. */
+export type TeamPlanStepPokemon = {
+  imageUrl: string | null;
+  name: string;
+  typeSlugs: readonly string[];
+};
+
 export type TeamPlanStep = {
-  /* The Pokémon it is about, drawn small beside a catch or an evolution. */
-  form: Pick<TeamPlanGuideForm, "name" | "slug" | "typeSlugs"> | null;
+  /* The Pokémon it is about: a catch's (yours once caught), an evolution's. */
+  form: TeamPlanStepPokemon | null;
   key: string;
-  /* A catch step's places, by the stage you'd catch. */
-  places: { form: TeamPlanGuideForm; spots: TeamPlanStepSpot[] }[];
   note: string | null;
+  /*
+   * Where this game has the step's Pokémon: a catch's places, or on an
+   * evolution, the places to catch it already evolved instead.
+   */
+  places: TeamPlanStepSpot[];
+  /* Over the places on an evolution ("Or catch one"), else null. */
+  placesLabel: string | null;
   state: "differs" | "done" | "todo";
   title: string;
 };
+
+const pictureOf = (
+  form: Pick<TeamPlanGuideForm, "name" | "slug" | "typeSlugs">,
+): TeamPlanStepPokemon => ({
+  imageUrl: getPokemonFormImageUrl({ name: form.name, slug: form.slug }),
+  name: form.name,
+  typeSlugs: form.typeSlugs,
+});
 
 const levelsOf = (spots: readonly TeamPlanCatchSpot[]) => {
   const levels = spots.flatMap((spot) =>
@@ -99,11 +123,6 @@ const withLevelsToGo = (
     : `${condition}, ready to evolve`;
 };
 
-const orList = (names: string[]) =>
-  names.length < 2
-    ? (names[0] ?? "")
-    : `${names.slice(0, -1).join(", ")} or ${names.at(-1)}`;
-
 /*
  * The steps from where this Play stands to the Plan's target. A retired or
  * replaced match has none: the verdict says what happened. A Pokémon on
@@ -127,45 +146,52 @@ export const getTeamPlanSteps = (
       .filter((type) => type !== null)
       .map((type) => type.slug),
   };
+  /* The earliest stage this game has: where the road starts. */
+  const first = catchSpots.at(-1);
   const caughtStep: TeamPlanStep = member
     ? {
-        form: null,
+        form: {
+          imageUrl: getPlayTeamMemberImageUrl(member),
+          name: getPlayTeamMemberName(member),
+          typeSlugs: [
+            member.primaryType?.slug,
+            member.secondaryType?.slug,
+          ].filter((slug) => slug != null),
+        },
         key: "catch",
         note: null,
         places: [],
+        placesLabel: null,
         state: "done",
         title: `Catch ${getPlayTeamMemberName(member)}`,
       }
     : {
-        form: catchSpots.length ? null : planned,
+        form: pictureOf(first?.form ?? planned),
         key: "catch",
         /* Only when the places were read: a failed read says nothing. */
-        note:
-          catchSpots.length || !placesKnown
-            ? null
-            : "This game's places don't list it",
-        places: catchSpots.map(({ form, spots }) => ({
-          form,
-          spots: foldTeamPlanSpots(spots),
-        })),
+        note: first || !placesKnown ? null : "This game's places don't list it",
+        places: first ? foldTeamPlanSpots(first.spots) : [],
+        placesLabel: null,
         state: "todo",
-        title: `Catch ${
-          catchSpots.length
-            ? orList(catchSpots.map(({ form }) => form.name))
-            : comparison.plannedName
-        }`,
+        title: `Catch ${first?.form.name ?? comparison.plannedName}`,
       };
-  const evolveSteps = evolve.map(
-    ({ condition, form }, index): TeamPlanStep => ({
-      form,
+  const evolveSteps = evolve.map(({ condition, form }, index): TeamPlanStep => {
+    /* A later stage the game has too: catch it and skip to here. */
+    const already = member
+      ? undefined
+      : catchSpots.find((stage) => stage.form.id === form.id);
+
+    return {
+      form: pictureOf(form),
       key: `evolve-${index}`,
       /* The next evolution says how far yours is from its level. */
       note: index === 0 ? withLevelsToGo(condition, member?.level) : condition,
-      places: [],
+      places: already ? foldTeamPlanSpots(already.spots) : [],
+      placesLabel: already ? "Or catch one" : null,
       state: "todo",
       title: `Evolve into ${form.name}`,
-    }),
-  );
+    };
+  });
   const planSteps = getTeamPlanDetailRows(comparison, mechanics).map(
     (row, index): TeamPlanStep => ({
       form: null,
@@ -179,6 +205,7 @@ export const getTeamPlanSteps = (
               ? "Not learned yet"
               : "Not recorded yet",
       places: [],
+      placesLabel: null,
       state:
         row.state === "ok"
           ? "done"

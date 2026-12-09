@@ -4,10 +4,9 @@ import { describe, expect, it } from "vitest";
 import type { TeamPlanStep } from "../../team-plan-steps";
 import { TeamPlanStepsList } from "./team-plan-steps-list";
 
-const form = (id: number, name: string) => ({
-  id,
+const form = (name: string) => ({
+  imageUrl: `/${name.toLowerCase()}.webp`,
   name,
-  slug: name.toLowerCase(),
   typeSlugs: ["bug"],
 });
 const step = (overrides: Partial<TeamPlanStep>): TeamPlanStep => ({
@@ -15,6 +14,7 @@ const step = (overrides: Partial<TeamPlanStep>): TeamPlanStep => ({
   key: overrides.title ?? "step",
   note: null,
   places: [],
+  placesLabel: null,
   state: "todo",
   title: "Step",
   ...overrides,
@@ -30,7 +30,8 @@ const spots = (count: number) =>
 /* What a screen reader meets, in order. */
 const wordsOf = (html: string) =>
   html
-    .replace(/<[^>]*aria-hidden="true"[^>]*>.*?<\/span>/g, " ")
+    .replace(/<svg.*?<\/svg>/g, " ")
+    .replace(/<span[^>]*aria-hidden="true"[^>]*>.*?<\/span>/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
@@ -74,12 +75,13 @@ describe("TeamPlanStepsList", () => {
     );
   });
 
-  it("shows one stage's places under its catch and its picture at the end, three places then a count", () => {
+  it("leads a catch with its Pokémon beside the number, three places then the rest on a tap", () => {
     const html = renderToStaticMarkup(
       <TeamPlanStepsList
         steps={[
           step({
-            places: [{ form: form(10, "Caterpie"), spots: spots(5) }],
+            form: form("Caterpie"),
+            places: spots(5),
             title: "Catch Caterpie",
           }),
         ]}
@@ -92,30 +94,33 @@ describe("TeamPlanStepsList", () => {
     expect(html).toMatch(/<button[^>]*>Show 2 more places<\/button>/);
     /* Each place led by its way's icon, which a long line never squeezes. */
     expect(html.match(/lucide-sprout[^"]*shrink-0/g)).toHaveLength(3);
-    expect(html.match(/type-tint size-10/g)).toHaveLength(1);
-    expect(html).not.toContain("As Caterpie");
+    /* The picture comes before the title, the number level with its middle. */
+    expect(html.match(/type-tint size-8/g)).toHaveLength(1);
+    expect(html.indexOf("type-tint size-8")).toBeLessThan(
+      html.indexOf("Catch Caterpie"),
+    );
+    expect(html).toMatch(
+      /class="[^"]*\bh-8\b[^"]*"><span[^>]*data-slot="step-number"/,
+    );
   });
 
-  it("names each stage over its places when more than one can be caught", () => {
+  it("names the places on an evolution as the way to skip to it", () => {
     const html = renderToStaticMarkup(
       <TeamPlanStepsList
         steps={[
           step({
-            places: [
-              { form: form(11, "Metapod"), spots: spots(1) },
-              { form: form(10, "Caterpie"), spots: spots(2) },
-            ],
-            title: "Catch Metapod or Caterpie",
+            form: form("Metapod"),
+            note: "Level 7",
+            places: spots(1),
+            placesLabel: "Or catch one",
+            title: "Evolve into Metapod",
           }),
         ]}
       />,
     );
 
-    expect(html.indexOf("As Metapod")).toBeLessThan(
-      html.indexOf("As Caterpie"),
+    expect(wordsOf(html)).toBe(
+      "Evolve into Metapod , to do Level 7 Or catch one Route 1 , Tall grass, Lv. 3",
     );
-    /* A small picture per stage, none at the end. */
-    expect(html.match(/type-tint size-6/g)).toHaveLength(2);
-    expect(html).not.toContain("type-tint size-10");
   });
 });

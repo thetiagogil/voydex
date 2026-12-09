@@ -77,18 +77,57 @@ describe("getTeamPlanSteps", () => {
       { note: "Level 30", state: "todo", title: "Evolve into Stage 3" },
       { note: null, state: "todo", title: "Ability: Blaze" },
     ]);
+    expect(steps[0]?.form?.name).toBe("Stage 1");
     expect(steps[0]?.places).toEqual([
       {
-        form: buildGuideForm(1),
-        spots: [
-          {
-            levels: "Lv. 3 to 5",
-            place: "Forest",
-            waySlug: "tall-grass",
-            ways: "Tall grass",
-          },
-        ],
+        levels: "Lv. 3 to 5",
+        place: "Forest",
+        waySlug: "tall-grass",
+        ways: "Tall grass",
       },
+    ]);
+    expect(steps[1]?.places).toEqual([]);
+  });
+
+  it("starts from the earliest stage and puts a later stage's places on its own evolution", () => {
+    const plan = buildTeamPlanSummary(
+      [buildPlanRow(3, { target_form_id: 3, target_species_id: 3 })],
+      [],
+      edges,
+      {
+        guide: {
+          ...guide,
+          spots: [
+            ...guide.spots,
+            {
+              formId: 2,
+              levelMax: 7,
+              levelMin: 7,
+              place: "Cave",
+              way: "Cave",
+              waySlug: "cave",
+              waySortOrder: 3,
+            },
+          ],
+        },
+      },
+    );
+    const steps = getTeamPlanSteps(plan!.comparisons[0]!, plan!.mechanics);
+
+    expect(
+      steps.map(({ places, placesLabel, title }) => ({
+        places: places.map(({ place }) => place),
+        placesLabel,
+        title,
+      })),
+    ).toEqual([
+      { places: ["Forest"], placesLabel: null, title: "Catch Stage 1" },
+      {
+        places: ["Cave"],
+        placesLabel: "Or catch one",
+        title: "Evolve into Stage 2",
+      },
+      { places: [], placesLabel: null, title: "Evolve into Stage 3" },
     ]);
   });
 
@@ -121,6 +160,7 @@ describe("getTeamPlanSteps", () => {
         buildMember("member-1", {
           ability_name: "Blaze",
           form_id: 3,
+          form_slug: "stage-3",
           nature_name: "Jolly",
           species_id: 3,
           species_name: "Stage 3",
@@ -133,6 +173,10 @@ describe("getTeamPlanSteps", () => {
       { note: null, state: "done", title: "Ability: Blaze" },
       { note: "Yours: Jolly", state: "differs", title: "Nature: Adamant" },
     ]);
+    /* A ticked catch leads with yours, so every step's title lines up. */
+    expect(steps[0]?.form).toMatchObject({ name: "Stage 3" });
+    expect(steps[0]?.form?.imageUrl).toBeTruthy();
+    expect(steps[1]?.form).toBeNull();
   });
 
   it("has no steps for a match with nothing more to do, or a retired one", () => {

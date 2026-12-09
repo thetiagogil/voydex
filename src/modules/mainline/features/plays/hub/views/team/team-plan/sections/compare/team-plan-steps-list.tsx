@@ -4,7 +4,6 @@ import { useState } from "react";
 
 import { getEncounterWayIcon } from "@/modules/reference/features/games/utils/encounter-way-icons";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
-import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import { AppIcon } from "@/shared/components/app-icon";
 import { StepNumber } from "@/shared/components/step-number";
 import { TextLink } from "@/shared/components/text-link";
@@ -30,7 +29,7 @@ const SmallPokemon = ({
 }) => (
   <PokemonAvatar
     className={className}
-    imageUrl={getPokemonFormImageUrl({ name: form.name, slug: form.slug })}
+    imageUrl={form.imageUrl}
     name={form.name}
     typeSlugs={form.typeSlugs}
   />
@@ -75,13 +74,13 @@ const Places = ({ spots }: { spots: TeamPlanStepSpot[] }) => {
 
 /*
  * The road to a Plan's target as numbered steps on one line: catch it
- * (where this game has it), evolve it (at what level or with what), then
- * each thing the Plan sets. A step that is done wears a tick, one done
- * otherwise than the Plan asks keeps its number on the amber, the next one
- * to do is in the blue and the rest stay pale. The line between two steps
- * is blue once the first is done, so the road shows how far you are. A
- * catch or an evolution shows its Pokémon small at the end, as every small
- * Pokémon, with its tip.
+ * (where this game has it), evolve it (at what level or with what, and
+ * where to catch it already evolved), then each thing the Plan sets. A
+ * step that is done wears a tick, one done otherwise than the Plan asks
+ * keeps its number on the amber, the next one to do is in the blue and the
+ * rest stay pale. The line between two steps is blue once the first is
+ * done, so the road shows how far you are. A catch or an evolution leads
+ * with its Pokémon, small beside the number, with its tip.
  */
 export const TeamPlanStepsList = ({ steps }: { steps: TeamPlanStep[] }) => {
   if (!steps.length) return null;
@@ -91,25 +90,27 @@ export const TeamPlanStepsList = ({ steps }: { steps: TeamPlanStep[] }) => {
   return (
     <ol aria-label="Steps to the Plan" className="flex flex-col">
       {steps.map((step, index) => {
-        /* One stage to catch: its picture at the end, as an evolution's. */
-        const [onlyStage] = step.places.length === 1 ? step.places : [];
-        const form = onlyStage?.form ?? step.form;
         const last = index === steps.length - 1;
 
         return (
           <li key={step.key} className="flex gap-3">
             <span className="flex flex-col items-center gap-1">
-              <StepNumber
-                number={index + 1}
-                quiet={index !== next}
-                mark={
-                  step.state === "done"
-                    ? "done"
-                    : step.state === "differs"
-                      ? "warn"
-                      : undefined
-                }
-              />
+              {/* Level with the picture's middle when there is one. */}
+              <span
+                className={cn("flex items-center", step.form ? "h-8" : "h-6")}
+              >
+                <StepNumber
+                  number={index + 1}
+                  quiet={index !== next}
+                  mark={
+                    step.state === "done"
+                      ? "done"
+                      : step.state === "differs"
+                        ? "warn"
+                        : undefined
+                  }
+                />
+              </span>
               {last ? null : (
                 <span
                   aria-hidden
@@ -121,42 +122,38 @@ export const TeamPlanStepsList = ({ steps }: { steps: TeamPlanStep[] }) => {
                 />
               )}
             </span>
-            <div
-              className={cn(
-                "flex min-w-0 flex-1 flex-col gap-1 pt-0.5",
-                !last && "pb-4",
-              )}
-            >
-              <p className="copy-strong text-ink">
-                {step.title}
-                <span className="sr-only">{`, ${stateWords[step.state]}`}</span>
-              </p>
-              {step.note ? (
-                <p
-                  className={cn(
-                    "copy-note",
-                    step.state === "differs" ? "text-warn-ink" : "text-ink-2",
-                  )}
-                >
-                  {step.note}
-                </p>
+            <div className={cn("flex min-w-0 flex-1 gap-2", !last && "pb-4")}>
+              {step.form ? (
+                <SmallPokemon className="size-8 shrink-0" form={step.form} />
               ) : null}
-              {onlyStage ? <Places spots={onlyStage.spots} /> : null}
-              {step.places.length > 1
-                ? step.places.map((stage) => (
-                    <div key={stage.form.id} className="flex items-start gap-2">
-                      <SmallPokemon className="size-6" form={stage.form} />
-                      <div className="flex min-w-0 flex-col gap-1">
-                        <p className="copy-label text-ink-2">
-                          As {stage.form.name}
-                        </p>
-                        <Places spots={stage.spots} />
-                      </div>
-                    </div>
-                  ))
-                : null}
+              <div
+                className={cn(
+                  "flex min-w-0 flex-1 flex-col gap-1",
+                  step.form ? "pt-1" : "pt-0.5",
+                )}
+              >
+                <p className="copy-strong text-ink">
+                  {step.title}
+                  <span className="sr-only">{`, ${stateWords[step.state]}`}</span>
+                </p>
+                {step.note ? (
+                  <p
+                    className={cn(
+                      "copy-note",
+                      step.state === "differs" ? "text-warn-ink" : "text-ink-2",
+                    )}
+                  >
+                    {step.note}
+                  </p>
+                ) : null}
+                {step.placesLabel && step.places.length ? (
+                  <p className="copy-label text-ink-2 mt-1">
+                    {step.placesLabel}
+                  </p>
+                ) : null}
+                {step.places.length ? <Places spots={step.places} /> : null}
+              </div>
             </div>
-            {form ? <SmallPokemon className="size-10" form={form} /> : null}
           </li>
         );
       })}
