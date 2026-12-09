@@ -589,32 +589,30 @@ test.describe("Team Planner", () => {
     expect(squares[0]).toBe(squares[1]);
     expect(squares[0]).toMatch(/^rgba\(0, 0, 0, 0\) 0px none /);
     /*
-     * Then the road to Charizard as steps: caught (ticked), then one
-     * evolve step whose chain runs from yours, each stage after its level.
-     * This Plan sets nothing more (Red has no abilities or natures), so
-     * nothing follows.
+     * Then how to get Charizard: one way, yours, with the evolutions left,
+     * each stage after its level. This Plan sets nothing more (Red has no
+     * abilities or natures), so there is nothing to check.
      */
     await expect(compare.getByRole("table")).toHaveCount(0);
     await expect(compare.getByText("In progress")).toHaveCount(0);
-    const steps = compare.getByRole("list", { name: "Steps to the Plan" });
-    await expect(steps.locator(":scope > li")).toHaveText([
-      /^Catch Charmander, done$/,
-      /^2Evolve into Charizard, to do/,
-    ]);
+    const ways = compare.locator("section", {
+      has: page.getByRole("heading", { name: "How to get it" }),
+    });
+    await expect(ways.locator("li.tile")).toHaveCount(1);
+    await expect(ways.locator("li.tile")).toContainText(/^Charmander/);
     await expect(
-      steps.getByRole("list", { name: "Evolutions" }).getByRole("listitem"),
-    ).toHaveText([
-      /Charmander$/,
-      /^Level 16\s*Charmeleon$/,
-      /^Level 36\s*Charizard$/,
-    ]);
+      ways.getByRole("list", { name: "Evolutions" }).getByRole("listitem"),
+    ).toHaveText([/^Level 16\s*Charmeleon$/, /^Level 36\s*Charizard$/]);
+    await expect(
+      compare.getByRole("heading", { name: "What the Plan sets" }),
+    ).toHaveCount(0);
     await expectAccessible(page);
     await page.keyboard.press("Escape");
     await expect(compare).toBeHidden();
 
     /*
      * A target not caught yet, with nothing more set by the Plan: "Not
-     * caught yet" shows once, and its one step says where Red has it.
+     * caught yet" shows once, and its one way says where Red has it.
      */
     await planned.getByRole("button", { name: /^Pikachu\b/ }).click();
     const missing = page.getByRole("dialog", {
@@ -623,11 +621,12 @@ test.describe("Team Planner", () => {
     await expect(missing.getByRole("table")).toHaveCount(0);
     await expect(missing.getByText("Not caught yet")).toHaveCount(1);
     const catchIt = missing
-      .getByRole("list", { name: "Steps to the Plan" })
-      /* The steps, not the places listed inside one. */
-      .locator(":scope > li");
+      .locator("section", {
+        has: page.getByRole("heading", { name: "How to get it" }),
+      })
+      .locator("li.tile");
     await expect(catchIt).toHaveCount(1);
-    await expect(catchIt).toContainText(/^1Catch Pikachu, to do/);
+    await expect(catchIt).toContainText(/^Pikachu/);
     await expect(catchIt).toContainText(/Viridian Forest, Tall grass, Lv\. 3/);
     await expectAccessible(page);
     await page.keyboard.press("Escape");

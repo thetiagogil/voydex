@@ -16,8 +16,8 @@ import { cn } from "@/shared/utils/cn";
 
 import { getTeamPlanPlannedImageUrl } from "../../components/team-plan-pokemon";
 import { getTeamPlanTradeNote } from "../../team-plan-model";
-import { getTeamPlanSteps } from "../../team-plan-steps";
-import { TeamPlanStepsList } from "./team-plan-steps-list";
+import { getTeamPlanSheet } from "../../team-plan-sheet";
+import { TeamPlanSheetBody } from "./team-plan-sheet-body";
 
 /*
  * One side of the head: a label, then the Pokémon's art and its name. Both
@@ -109,7 +109,7 @@ export const TeamPlanCompareHead = ({
       />
       {/*
        * How the target stands, in words, under the two of them. Not caught,
-       * the first step says what to catch and where, so only a trade note
+       * "How to get it" says what to catch and where, so only a trade note
        * stays here.
        */}
       {member ? (
@@ -141,8 +141,8 @@ type TeamPlanCompareDialogProps = {
 
 /*
  * The compare dialog: what this Play has beside the Plan's target, a
- * sentence on how it stands, then the road between them as steps (catch it,
- * evolve it, then what the Plan sets), each done or still to do. Both sides
+ * sentence on how it stands, then how to get it (each way, with where and
+ * the evolutions it needs) and what the Plan sets, ticked or still to do. Both sides
  * line up at the top, each its art bare on the white head, then its name.
  */
 export const TeamPlanCompareDialog = ({
@@ -154,7 +154,9 @@ export const TeamPlanCompareDialog = ({
 }: TeamPlanCompareDialogProps) => {
   if (!comparison) return null;
 
-  const steps = getTeamPlanSteps(comparison, mechanics);
+  const sheet = getTeamPlanSheet(comparison, mechanics);
+  const hasBody =
+    sheet.ways.length > 0 || sheet.waysNote !== null || sheet.checks.length > 0;
 
   return (
     <OverlayDialog
@@ -170,14 +172,14 @@ export const TeamPlanCompareDialog = ({
         />
       )}
     >
-      {/* The road to the target: what is done and what is left. */}
-      <TeamPlanStepsList steps={steps} />
+      {/* How to get the target, and what the Plan sets. */}
+      <TeamPlanSheetBody sheet={sheet} />
 
       {comparison.memberNotes ? (
         <p
           className={cn(
             "tile text-ink-2 copy-body leading-relaxed",
-            steps.length > 0 && "mt-6",
+            hasBody && "mt-6",
           )}
         >
           “{comparison.memberNotes}”

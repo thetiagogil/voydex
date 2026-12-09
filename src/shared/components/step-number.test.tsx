@@ -26,26 +26,3 @@ describe("StepNumber", () => {
     );
   });
 });
-
-describe("StepNumber marks", () => {
-  it("shows a tick on the blue for a step that is done, even among quiet ones", () => {
-    const markup = renderToStaticMarkup(
-      <StepNumber number={2} mark="done" quiet />,
-    );
-
-    expect(markup).toContain("bg-calm");
-    expect(markup).toContain("<svg");
-    expect(markup).not.toContain(">2<");
-  });
-
-  it("keeps its number on the amber for a step done otherwise than asked", () => {
-    const markup = renderToStaticMarkup(
-      <StepNumber number={4} mark="warn" quiet />,
-    );
-
-    expect(markup).toContain(">4<");
-    expect(markup).toContain("bg-warn-soft");
-    expect(markup).toContain("text-warn-ink");
-    expect(markup).not.toContain("bg-calm");
-  });
-});
