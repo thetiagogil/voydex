@@ -120,7 +120,7 @@ export const TeamPlanSheetBody = ({ sheet }: { sheet: TeamPlanSheet }) => {
   return (
     <div className="flex flex-col gap-6">
       {finds.length || findsNote ? (
-        <SheetSection title="Where to find it">
+        <SheetSection heading="label" title="Where to find it">
           {findsNote ? (
             <p className="copy-note text-ink-2">{findsNote}</p>
           ) : null}
@@ -134,12 +134,12 @@ export const TeamPlanSheetBody = ({ sheet }: { sheet: TeamPlanSheet }) => {
         </SheetSection>
       ) : null}
       {evolution ? (
-        <SheetSection title="Evolution">
+        <SheetSection heading="label" title="Evolution">
           <EvolutionLine evolution={evolution} />
         </SheetSection>
       ) : null}
       {checks.length ? (
-        <SheetSection title="What the Plan sets">
+        <SheetSection heading="label" title="What the Plan sets">
           <ul className="flex flex-col gap-2">
             {checks.map((check) => {
               const mark = checkMarks[check.state];

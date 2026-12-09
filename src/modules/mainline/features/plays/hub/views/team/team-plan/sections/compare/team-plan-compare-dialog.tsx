@@ -67,10 +67,13 @@ const CompareSide = ({
 export const TeamPlanCompareHead = ({
   comparison,
   otherVersionName = null,
+  showVerdict = true,
 }: {
   comparison: MainlinePlayTeamPlanMemberComparison;
   /* The other game that has this target to itself, when it isn't caught. */
   otherVersionName?: string | null;
+  /* Off when the sheet below already says it (its evolution line). */
+  showVerdict?: boolean;
 }) => {
   const member = comparison.playMember;
 
@@ -109,10 +112,10 @@ export const TeamPlanCompareHead = ({
       />
       {/*
        * How the target stands, in words, under the two of them. Not caught,
-       * "How to get it" says what to catch and where, so only a trade note
-       * stays here.
+       * "Where to find it" says what to catch and where, so only a trade
+       * note stays here. Still to evolve, the Evolution line says it.
        */}
-      {member ? (
+      {member && showVerdict ? (
         <p className="copy-body text-ink-2 col-span-3 text-center">
           {getTeamPlanVerdict(comparison)}
         </p>
@@ -141,8 +144,8 @@ type TeamPlanCompareDialogProps = {
 
 /*
  * The compare dialog: what this Play has beside the Plan's target, a
- * sentence on how it stands, then how to get it (each way, with where and
- * the evolutions it needs) and what the Plan sets, ticked or still to do. Both sides
+ * sentence on how it stands, then where to find it, its evolution line and
+ * what the Plan sets, ticked or still to do. Both sides
  * line up at the top, each its art bare on the white head, then its name.
  */
 export const TeamPlanCompareDialog = ({
@@ -172,10 +175,13 @@ export const TeamPlanCompareDialog = ({
         <TeamPlanCompareHead
           comparison={comparison}
           otherVersionName={otherVersionName}
+          showVerdict={
+            !(comparison.status === "earlier-evolution" && sheet.evolution)
+          }
         />
       )}
     >
-      {/* How to get the target, and what the Plan sets. */}
+      {/* Where to find the target, its line, and what the Plan sets. */}
       <TeamPlanSheetBody sheet={sheet} />
 
       {comparison.memberNotes ? (

@@ -555,14 +555,14 @@ test.describe("Team Planner", () => {
     });
     /*
      * The head reads label, art, name on each side: no target number and
-     * no place line ("Team, slot 1"), then how the target stands in one
-     * sentence instead of the card's status pill.
+     * no place line ("Team, slot 1"), and no status pill. Still to evolve,
+     * no sentence either: the Evolution line below says it.
      */
     const compareHead = compare
       .locator('[data-no-pokemon-tip="subject"]')
       .first();
     await expect(compareHead).toHaveText(
-      /^In this Play\s*Charmander\s*Planned\s*Charizard\s*Charmander still has to evolve into Charizard\.$/,
+      /^In this Play\s*Charmander\s*Planned\s*Charizard$/,
     );
     /*
      * Both Pokémon are drawn the same way, bare on the white head: nothing

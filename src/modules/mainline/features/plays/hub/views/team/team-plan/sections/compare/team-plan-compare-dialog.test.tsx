@@ -55,6 +55,21 @@ describe("TeamPlanCompareHead", () => {
     );
   });
 
+  it("leaves the verdict out when the sheet below already says it", () => {
+    const comparison = buildTeamPlanSummary(
+      [buildPlanRow(3)],
+      [buildMember("member-1", { slot: 3 })],
+    )?.comparisons[0];
+
+    if (!comparison) throw new Error("Expected one comparison");
+
+    const html = renderToStaticMarkup(
+      <TeamPlanCompareHead comparison={comparison} showVerdict={false} />,
+    );
+
+    expect(wordsOf(html)).toBe("In this Play Current Planned Planned 3");
+  });
+
   it("puts your Pokémon's level under its name", () => {
     const html = renderHead(
       [buildPlanRow(3)],

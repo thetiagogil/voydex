@@ -60,9 +60,13 @@ describe("TeamPlanSheetBody", () => {
     /* A picture on every find and every stage of the line. */
     expect(html.match(/type-tint size-8/g)).toHaveLength(5);
     expect(html).toContain('aria-label="Evolution"');
-    /* Parts of the sheet, titled as every sheet's parts are. */
-    expect(html).toMatch(/<h3 class="title-card">Where to find it<\/h3>/);
-    expect(html).toMatch(/<h3 class="title-card">Evolution<\/h3>/);
+    /* Quiet labels, so the two Pokémon above lead. */
+    expect(html).toMatch(
+      /<h3 class="text-ink-3 copy-label font-sans">Where to find it<\/h3>/,
+    );
+    expect(html).toMatch(
+      /<h3 class="text-ink-3 copy-label font-sans">Evolution<\/h3>/,
+    );
   });
 
   it("names three places, then how many more", () => {
