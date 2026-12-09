@@ -43,6 +43,8 @@ export type TeamPlanWay = {
   chain: TeamPlanChainLink[];
   places: TeamPlanSpot[];
   pokemon: TeamPlanSheetPokemon;
+  /* Yours, already caught: nothing to catch, only what is left. */
+  yours: boolean;
 };
 
 /* One thing the Plan sets: matches, still to do, or done otherwise. */
@@ -155,6 +157,7 @@ export const getTeamPlanSheet = (
           {
             chain: evolve.map(toLink),
             places: [],
+            yours: true,
             pokemon: {
               imageUrl: getPlayTeamMemberImageUrl(member),
               name: getPlayTeamMemberName(member),
@@ -176,6 +179,7 @@ export const getTeamPlanSheet = (
           .map(toLink),
         places: foldTeamPlanSpots(spots),
         pokemon: pictureOf(form),
+        yours: false,
       }));
   const checks = getTeamPlanDetailRows(comparison, mechanics).map(
     (row, index): TeamPlanCheck => ({

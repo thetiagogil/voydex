@@ -589,8 +589,8 @@ test.describe("Team Planner", () => {
     expect(squares[0]).toBe(squares[1]);
     expect(squares[0]).toMatch(/^rgba\(0, 0, 0, 0\) 0px none /);
     /*
-     * Then how to get Charizard: one way, yours, with the evolutions left,
-     * each stage after its level. This Plan sets nothing more (Red has no
+     * Then how to get Charizard: one way, yours, then each evolution left
+     * as a row with its level. This Plan sets nothing more (Red has no
      * abilities or natures), so there is nothing to check.
      */
     await expect(compare.getByRole("table")).toHaveCount(0);
@@ -599,10 +599,13 @@ test.describe("Team Planner", () => {
       has: page.getByRole("heading", { name: "How to get it" }),
     });
     await expect(ways.locator("li.tile")).toHaveCount(1);
-    await expect(ways.locator("li.tile")).toContainText(/^Charmander/);
     await expect(
-      ways.getByRole("list", { name: "Evolutions" }).getByRole("listitem"),
-    ).toHaveText([/^Level 16\s*Charmeleon$/, /^Level 36\s*Charizard$/]);
+      ways.getByRole("list", { name: "From Charmander" }).getByRole("listitem"),
+    ).toHaveText([
+      /^Your Charmander$/,
+      /^Evolve into Charmeleon\s*Level 16$/,
+      /^Evolve into Charizard\s*Level 36$/,
+    ]);
     await expect(
       compare.getByRole("heading", { name: "What the Plan sets" }),
     ).toHaveCount(0);
@@ -626,7 +629,7 @@ test.describe("Team Planner", () => {
       })
       .locator("li.tile");
     await expect(catchIt).toHaveCount(1);
-    await expect(catchIt).toContainText(/^Pikachu/);
+    await expect(catchIt).toContainText(/^Catch Pikachu/);
     await expect(catchIt).toContainText(/Viridian Forest, Tall grass, Lv\. 3/);
     await expectAccessible(page);
     await page.keyboard.press("Escape");

@@ -39,7 +39,7 @@ describe("TeamPlanSheetBody", () => {
     expect(render({})).toBe("");
   });
 
-  it("draws every way the same, one or many: picture, name, places, then the evolutions it needs", () => {
+  it("writes every way the same, one or many, as the steps you take: catch it and where, then each evolution", () => {
     const html = render({
       ways: [
         {
@@ -49,21 +49,24 @@ describe("TeamPlanSheetBody", () => {
           ],
           places: spots(1),
           pokemon: pokemon("Caterpie"),
+          yours: false,
         },
         {
           chain: [{ condition: "Level 10", pokemon: pokemon("Butterfree") }],
           places: spots(1),
           pokemon: pokemon("Metapod"),
+          yours: false,
         },
       ],
     });
 
     expect(wordsOf(html)).toBe(
-      "How to get it Caterpie Route 1 , Tall grass, Lv. 3 Then Level 7 Metapod Level 10 Butterfree Metapod Route 1 , Tall grass, Lv. 3 Then Level 10 Butterfree",
+      "How to get it Catch Caterpie Route 1 , Tall grass, Lv. 3 Evolve into Metapod Level 7 Evolve into Butterfree Level 10 Catch Metapod Route 1 , Tall grass, Lv. 3 Evolve into Butterfree Level 10",
     );
-    expect(html.match(/<li class="tile /g)).toHaveLength(2);
-    /* An arrow before every stage on a road, no step numbers anywhere. */
-    expect(html.match(/lucide-arrow-right/g)).toHaveLength(3);
+    expect(html.match(/<li class="tile"/g)).toHaveLength(2);
+    /* A picture on every row, each way a list of its own, no numbers. */
+    expect(html.match(/type-tint size-8/g)).toHaveLength(5);
+    expect(html).toContain('aria-label="From Caterpie"');
     expect(html).not.toContain("step-number");
     /* A part of the sheet, titled as every sheet's parts are. */
     expect(html).toMatch(/<h3 class="title-card">How to get it<\/h3>/);
@@ -71,7 +74,14 @@ describe("TeamPlanSheetBody", () => {
 
   it("shows three places, then the rest on a tap, each led by its way's icon", () => {
     const html = render({
-      ways: [{ chain: [], places: spots(5), pokemon: pokemon("Caterpie") }],
+      ways: [
+        {
+          chain: [],
+          places: spots(5),
+          pokemon: pokemon("Caterpie"),
+          yours: false,
+        },
+      ],
     });
 
     expect(html).toContain("Route 3");
@@ -79,7 +89,24 @@ describe("TeamPlanSheetBody", () => {
     expect(html).toMatch(/<button[^>]*>Show 2 more places<\/button>/);
     expect(html.match(/lucide-sprout[^"]*shrink-0/g)).toHaveLength(3);
     /* The target itself: nothing to evolve. */
-    expect(html).not.toContain("Then");
+    expect(html).not.toContain("Evolve");
+  });
+
+  it("starts a way from yours once caught, with only the evolutions left", () => {
+    const html = render({
+      ways: [
+        {
+          chain: [{ condition: "Level 36", pokemon: pokemon("Pidgeot") }],
+          places: [],
+          pokemon: pokemon("Pidgeotto"),
+          yours: true,
+        },
+      ],
+    });
+
+    expect(wordsOf(html)).toBe(
+      "How to get it Your Pidgeotto Evolve into Pidgeot Level 36",
+    );
   });
 
   it("says when the game's places don't list it", () => {

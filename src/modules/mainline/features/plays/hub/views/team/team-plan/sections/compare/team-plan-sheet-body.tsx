@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { getEncounterWayIcon } from "@/modules/reference/features/games/utils/encounter-way-icons";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
@@ -10,11 +10,11 @@ import { TextLink } from "@/shared/components/text-link";
 import { cn } from "@/shared/utils/cn";
 
 import type {
-  TeamPlanChainLink,
   TeamPlanCheck,
   TeamPlanSheet,
   TeamPlanSheetPokemon,
   TeamPlanSpot,
+  TeamPlanWay,
 } from "../../team-plan-sheet";
 
 /* A way shows this many places, then opens the rest. */
@@ -31,32 +31,56 @@ const SmallPokemon = ({ pokemon }: { pokemon: TeamPlanSheetPokemon }) => (
 );
 
 /*
- * An evolution's chain on one line: each stage's picture, and before each
- * later one what it takes ("Level 7"), wrapping on a narrow screen. The
- * stage it starts at is the way's own picture, so every stage listed comes
- * after what it takes.
+ * One row of a way, as a step you take: the Pokémon small, then what to do
+ * ("Catch Caterpie", "Evolve into Metapod"), then what it takes or where.
  */
-const EvolutionChain = ({ chain }: { chain: TeamPlanChainLink[] }) => (
-  <ol
-    aria-label="Evolutions"
-    className="flex flex-wrap items-center gap-x-2 gap-y-1"
-  >
-    {chain.map(({ condition, pokemon }, index) => (
-      <li key={`${pokemon.name}-${index}`} className="flex items-center gap-2">
-        {condition ? (
-          <span className="copy-note text-ink-2">{condition}</span>
-        ) : null}
-        <AppIcon
-          icon={appIcons.actions.continue}
-          size="sm"
-          aria-hidden
-          className="text-ink-3"
-        />
-        <SmallPokemon pokemon={pokemon} />
-        <span className="sr-only">{pokemon.name}</span>
-      </li>
-    ))}
-  </ol>
+const WayRow = ({
+  children,
+  pokemon,
+  title,
+}: {
+  children?: ReactNode;
+  pokemon: TeamPlanSheetPokemon;
+  title: string;
+}) => (
+  <li className="flex items-start gap-3">
+    <SmallPokemon pokemon={pokemon} />
+    <div className="flex min-w-0 flex-col gap-1 pt-1">
+      <p className="copy-strong text-ink">{title}</p>
+      {children}
+    </div>
+  </li>
+);
+
+/*
+ * One way to the target, written as the steps you take, top to bottom: catch
+ * it (where this game has it), or yours already caught, then each evolution
+ * with what it takes. Each way is whole on its own, so none is skipped.
+ */
+const Way = ({ way }: { way: TeamPlanWay }) => (
+  <li className="tile">
+    <ol aria-label={`From ${way.pokemon.name}`} className="flex flex-col gap-3">
+      <WayRow
+        pokemon={way.pokemon}
+        title={
+          way.yours ? `Your ${way.pokemon.name}` : `Catch ${way.pokemon.name}`
+        }
+      >
+        {way.places.length ? <Places spots={way.places} /> : null}
+      </WayRow>
+      {way.chain.map(({ condition, pokemon }, index) => (
+        <WayRow
+          key={`${pokemon.name}-${index}`}
+          pokemon={pokemon}
+          title={`Evolve into ${pokemon.name}`}
+        >
+          {condition ? (
+            <p className="copy-note text-ink-2">{condition}</p>
+          ) : null}
+        </WayRow>
+      ))}
+    </ol>
+  </li>
 );
 
 /*
@@ -124,8 +148,8 @@ const checkMarks: Record<
 /*
  * The sheet under the two Pokémon, in two parts, each only when it has
  * something to say. How to get it: one tile per way, the same however many
- * there are (its picture, name and places, then the evolutions it still
- * needs, "Then Level 7, Metapod, Level 10, Butterfree"). What the Plan
+ * there are, each the steps you take (catch it and where, then each
+ * evolution and what it takes). What the Plan
  * sets: a plain checklist, a tick for what matches, a ring for what is still
  * to do, amber with yours beside it when it differs.
  */
@@ -141,22 +165,8 @@ export const TeamPlanSheetBody = ({ sheet }: { sheet: TeamPlanSheet }) => {
           {waysNote ? <p className="copy-note text-ink-2">{waysNote}</p> : null}
           {ways.length ? (
             <ul className="flex flex-col gap-2">
-              {ways.map(({ chain, places, pokemon }) => (
-                <li key={pokemon.name} className="tile flex items-start gap-3">
-                  <SmallPokemon pokemon={pokemon} />
-                  <div className="flex min-w-0 flex-col gap-2 pt-1">
-                    <div className="flex flex-col gap-1">
-                      <p className="copy-strong text-ink">{pokemon.name}</p>
-                      {places.length ? <Places spots={places} /> : null}
-                    </div>
-                    {chain.length ? (
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="copy-note text-ink-2">Then</span>
-                        <EvolutionChain chain={chain} />
-                      </div>
-                    ) : null}
-                  </div>
-                </li>
+              {ways.map((way) => (
+                <Way key={way.pokemon.name} way={way} />
               ))}
             </ul>
           ) : null}
