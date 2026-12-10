@@ -24,9 +24,11 @@ to Statistics), and it owns no mutation of its own.
     deeper for more; pointing at, tabbing to or tapping a day opens its tip
     card: the day and how many moments on the frame, then each Play with a
     moment that day (its cover and name, the Play with the latest moment
-    first) and its moments, newest first, each with its medallion and what
-    happened, every one, scrolling on a busy day; the line under it sums
-    the weeks up; 13 weeks on phones), **your games** (one cover per game,
+    first) and, up to six moments, its moments one by one, newest first,
+    each with its medallion and what happened; a busier day gives each Play
+    one row with its count and its moments by kind ("Story 3 · Notes 15"),
+    so nothing is cut; the line under it sums the weeks up; 13 weeks on
+    phones), **your games** (one cover per game,
     the latest first) and **favourite Pokémon**, each short with a link to
     the Collection; and **latest moments**: the newest six across
     every Play, in one column, each with its Play's cover, its kind and

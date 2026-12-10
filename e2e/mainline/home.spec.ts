@@ -1,6 +1,7 @@
 import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
+import { waitForAction } from "../support/actions";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /*
@@ -97,6 +98,52 @@ test.describe("Home", () => {
     await page.keyboard.press("Escape");
     await expect(tip).toBeHidden();
     await expect(today).toBeFocused();
+  });
+
+  test("a busy day sums each Play up by kind instead of listing every moment", async ({
+    page,
+  }) => {
+    const name = uniquePlayName("Busy day");
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name,
+      partner: "Bulbasaur",
+    });
+
+    /* The partner's moment and six notes: seven in all, one more than a list holds. */
+    await page.goto(`/app/plays/play/history?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    for (let note = 1; note <= 6; note += 1) {
+      await page
+        .getByRole("main")
+        .getByRole("button", { name: "Add a note" })
+        .click();
+      const dialog = page.getByRole("dialog", { name: "Add a note" });
+
+      await dialog.getByRole("textbox", { name: "Note" }).fill(`Note ${note}`);
+      const saved = waitForAction(page);
+
+      await dialog.getByRole("button", { name: "Save note" }).click();
+      await saved;
+      await expect(dialog).toBeHidden();
+    }
+
+    await page.goto("/app", { waitUntil: "networkidle" });
+    const today = page
+      .getByRole("region", { name: "Activity history" })
+      .getByRole("button", { name: / · 7 moments$/ });
+
+    await today.hover();
+    const tip = page.locator('[data-slot="popover-content"]');
+
+    await expect(tip).toContainText(name);
+    await expect(tip).toContainText("Story 1 · Notes 6");
+    await expect(tip.locator('[data-slot="tip-chip"]')).toHaveText("7");
+    /* One row for the Play, no moment listed. */
+    await expect(tip).not.toContainText("Note 3");
+    await expectAccessible(page);
   });
 
   test("Continue opens the Play you're on, under your trainer card", async ({

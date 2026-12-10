@@ -5,6 +5,7 @@ import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/play
 
 import {
   buildHomeActivityWeeks,
+  countHomeActivityKinds,
   formatHomeActivityDay,
   formatHomeMomentAge,
   getHomeActivityMonthLabels,
@@ -50,6 +51,48 @@ describe("getHomeActivityStart", () => {
     expect(Date.parse(`${firstWeek[0].day}T00:00:00+14:00`)).toBeGreaterThan(
       start.getTime(),
     );
+  });
+});
+
+describe("countHomeActivityKinds", () => {
+  const kind = (slug: string, index: number) => {
+    const entry = moment(`2026-11-18T0${index}:00:00Z`);
+
+    return {
+      ...entry,
+      event: {
+        ...entry.event,
+        event_type_name: "Something new",
+        event_type_slug: slug,
+        pokemon_refs: [],
+        title: "A moment",
+      },
+    };
+  };
+
+  it("counts a Play's moments by kind, in History's order, unknown kinds last", () => {
+    expect(
+      countHomeActivityKinds(
+        [
+          "pokemon_added",
+          "journal_note",
+          "pokemon_evolved",
+          "something_new",
+          "story_milestone",
+          "hall_of_fame",
+          "pokemon_retired",
+        ].map(kind),
+      ),
+    ).toEqual([
+      { count: 2, label: "Story" },
+      { count: 3, label: "Team" },
+      { count: 1, label: "Notes" },
+      { count: 1, label: "Something new" },
+    ]);
+  });
+
+  it("counts nothing for no moments", () => {
+    expect(countHomeActivityKinds([])).toEqual([]);
   });
 });
 

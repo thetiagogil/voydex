@@ -148,7 +148,53 @@ describe("HomeActivityDayTip", () => {
     expect(plain).not.toContain("--type-electric");
   });
 
-  it("scrolls inside the card on a busy day", () => {
+  it("scrolls inside the card when it runs long", () => {
     expect(markup).toContain('data-slot="tip-scroll"');
+  });
+});
+
+describe("HomeActivityDayTip on a busy day", () => {
+  /* Six moments in Red run on top of the three: nine in all. */
+  const more = Array.from({ length: 6 }, (_, index) =>
+    moment(`more-${index}`, "red", `0${index}:30`, {
+      event_type_slug: "pokemon_evolved",
+      pokemon_refs: [
+        { form_id: 26, role: "from", slug: "pichu", species_name: "Pichu" },
+        { form_id: 25, role: "to", slug: "pikachu", species_name: "Pikachu" },
+      ],
+    }),
+  );
+  const busy = renderToStaticMarkup(
+    <HomeActivityDayTip
+      contextByPlayId={contextByPlayId}
+      day={day([badge, note, caught, ...more])}
+    />,
+  );
+
+  it("gives each Play one row, its moments counted by kind, instead of listing them", () => {
+    expect(busy).toContain("9 moments in 2 Plays");
+    expect(busy).toContain("Red run");
+    expect(busy).toContain("Story 1 · Team 7");
+    expect(busy).toContain("Blue Nuzlocke");
+    expect(busy).toContain("Notes 1");
+    /* Each Play's own count, on a quiet chip. */
+    expect(busy.match(/data-slot="tip-chip"[^>]*>(\d+)</g)).toEqual([
+      expect.stringMatching(/>8<$/),
+      expect.stringMatching(/>1<$/),
+    ]);
+    expect(busy).not.toContain("evolved from");
+    expect(busy).not.toContain("moment-ring-small");
+  });
+
+  it("lists every moment one by one up to six", () => {
+    const six = renderToStaticMarkup(
+      <HomeActivityDayTip
+        contextByPlayId={contextByPlayId}
+        day={day([badge, note, caught, ...more.slice(0, 3)])}
+      />,
+    );
+
+    expect(six.match(/moment-ring-small/g)).toHaveLength(6);
+    expect(six).not.toContain("Team 4");
   });
 });

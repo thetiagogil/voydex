@@ -3,8 +3,11 @@
 import { Fragment } from "react";
 
 import {
+  countHomeActivityKinds,
   formatHomeActivityDay,
   groupHomeActivityDay,
+  HOME_ACTIVITY_LISTED_MOMENTS,
+  type HomeActivityPlay,
   type HomeActivityDay,
 } from "@/modules/mainline/features/home/data/home-activity-model";
 import { Medallion } from "@/modules/mainline/features/plays/shared/components/medallion";
@@ -38,13 +41,28 @@ export const describeHomeActivityCount = (day: HomeActivityDay) => {
     : moments;
 };
 
+/* A Play's cover, as wide as a medallion, so a Play and its moments line up. */
+const PlayCover = ({ play }: { play: HomeActivityPlay }) => (
+  <span className="grid w-7 shrink-0 place-items-center">
+    <GameCover
+      alt=""
+      coverImageUrl={play.coverImageUrl}
+      gameName={play.gameName}
+      gameSlug={play.gameSlug ?? undefined}
+      className="text-12 h-8 w-auto max-w-7 rounded-xs"
+    />
+  </span>
+);
+
 /*
  * What happened on a day of the activity history: the day and how many
- * moments on the frame, then each Play with a moment that day (its cover
- * and name, the Play with the latest moment first) and its moments, newest
- * first, each with its medallion (a badge's picture, a Pokémon on its
- * type, as History draws it) and what happened, as its card says it. Every
- * moment shows: a busy day scrolls inside the tip.
+ * moments on the frame, then each Play with a moment that day, the Play
+ * with the latest moment first. Up to six moments, each Play (its cover and
+ * name) lists its own, newest first, each with its medallion (a badge's
+ * picture, a Pokémon on its type, as History draws it) and what happened,
+ * as its card says it. A busier day gives each Play one row instead, its
+ * moments counted by kind ("Story 3 · Team 12"), so the tip stays short
+ * and nothing is cut. Many Plays still scroll inside the tip.
  */
 export const HomeActivityDayTip = ({
   contextByPlayId,
@@ -60,50 +78,58 @@ export const HomeActivityDayTip = ({
     />
     <TipBody>
       <TipScroll>
-        {groupHomeActivityDay(day.moments).map((play, index) => {
-          const entries = contextByPlayId[play.playId];
-          const context = entries ? toPlayMomentContext(entries) : undefined;
+        {day.count > HOME_ACTIVITY_LISTED_MOMENTS ? (
+          <TipRows>
+            {groupHomeActivityDay(day.moments).map((play) => (
+              <TipRow
+                key={play.playId}
+                chip={play.moments.length}
+                detail={countHomeActivityKinds(play.moments)
+                  .map(({ count, label }) => `${label} ${count}`)
+                  .join(" · ")}
+                leading={<PlayCover play={play} />}
+                name={play.playName}
+                tone="plain"
+              />
+            ))}
+          </TipRows>
+        ) : (
+          groupHomeActivityDay(day.moments).map((play, index) => {
+            const entries = contextByPlayId[play.playId];
+            const context = entries ? toPlayMomentContext(entries) : undefined;
 
-          return (
-            <Fragment key={play.playId}>
-              {index ? <TipRule /> : null}
-              <TipLine>
-                {/* As wide as a medallion, so the Play and its moments line up. */}
-                <span className="grid w-7 shrink-0 place-items-center">
-                  <GameCover
-                    alt=""
-                    coverImageUrl={play.coverImageUrl}
-                    gameName={play.gameName}
-                    gameSlug={play.gameSlug ?? undefined}
-                    className="text-12 h-8 w-auto max-w-7 rounded-xs"
-                  />
-                </span>
-                <span className="min-w-0 flex-1 wrap-break-word">
-                  {play.playName}
-                </span>
-              </TipLine>
-              <TipRows>
-                {play.moments.map((moment, momentIndex) => {
-                  const record = getPlayMomentRecord(moment.event, context);
+            return (
+              <Fragment key={play.playId}>
+                {index ? <TipRule /> : null}
+                <TipLine>
+                  <PlayCover play={play} />
+                  <span className="min-w-0 flex-1 wrap-break-word">
+                    {play.playName}
+                  </span>
+                </TipLine>
+                <TipRows>
+                  {play.moments.map((moment, momentIndex) => {
+                    const record = getPlayMomentRecord(moment.event, context);
 
-                  return (
-                    <TipRow
-                      key={moment.event.event_id ?? momentIndex}
-                      leading={
-                        <Medallion
-                          content={record.medallion}
-                          faded={record.faded}
-                          size="xs"
-                        />
-                      }
-                      name={record.headline.map((part) => part.text).join("")}
-                    />
-                  );
-                })}
-              </TipRows>
-            </Fragment>
-          );
-        })}
+                    return (
+                      <TipRow
+                        key={moment.event.event_id ?? momentIndex}
+                        leading={
+                          <Medallion
+                            content={record.medallion}
+                            faded={record.faded}
+                            size="xs"
+                          />
+                        }
+                        name={record.headline.map((part) => part.text).join("")}
+                      />
+                    );
+                  })}
+                </TipRows>
+              </Fragment>
+            );
+          })
+        )}
       </TipScroll>
     </TipBody>
   </TipCard>

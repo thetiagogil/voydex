@@ -1,4 +1,5 @@
 import type { HomeMoment } from "@/modules/mainline/features/home/types";
+import { getPlayMomentRecord } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import {
   comparePlayMoments,
   getPlayCalendarDay,
@@ -7,6 +8,12 @@ import {
 
 /* How many weeks of days Home's activity history shows. */
 export const HOME_ACTIVITY_WEEKS = 26;
+
+/*
+ * The most moments a day's tip lists one by one. A busier day sums each
+ * Play up by kind instead, so the tip stays short and nothing is cut.
+ */
+export const HOME_ACTIVITY_LISTED_MOMENTS = 6;
 
 export type HomeActivityDay = {
   count: number;
@@ -201,4 +208,37 @@ export const getHomeActivityMonthLabels = (weeks: HomeActivityDay[][]) => {
   if (labels.slice(1, monthLabelWeeks).some(Boolean)) labels[0] = null;
 
   return labels;
+};
+
+/* The kinds as History's filters name and order them. */
+const kindOrder = ["Story", "Team", "Notes"];
+
+/*
+ * A Play's moments on a busy day, counted by kind as History's filters name
+ * them: "Story 3", "Team 12", "Notes 1", in that order, any other kind
+ * after.
+ */
+export const countHomeActivityKinds = (moments: HomeMoment[]) => {
+  const counts = new Map<string, number>();
+
+  for (const moment of moments) {
+    const { label } = getPlayMomentRecord(moment.event);
+    const kind = label === "Note" ? "Notes" : label;
+
+    counts.set(kind, (counts.get(kind) ?? 0) + 1);
+  }
+
+  const rank = (kind: string) => {
+    const index = kindOrder.indexOf(kind);
+
+    return index === -1 ? kindOrder.length : index;
+  };
+
+  return [...counts]
+    .map(([label, count]) => ({ count, label }))
+    .sort(
+      (left, right) =>
+        rank(left.label) - rank(right.label) ||
+        left.label.localeCompare(right.label),
+    );
 };
