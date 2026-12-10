@@ -2,6 +2,7 @@ import type {
   MainlinePlayTimelineEvent,
   PlayBrowseItem,
 } from "@/modules/mainline/features/plays/shared/types";
+import type { PlayMomentContextEntries } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type { FavouritePokemon } from "@/modules/mainline/shared/data/favourite-pokemon-model";
 import type { StatsCover } from "@/modules/mainline/shared/data/stats-model";
 
@@ -14,8 +15,20 @@ export type HomeMoment = {
   playName: string;
 };
 
+/*
+ * Every moment of the activity history's weeks across every Play, in no
+ * set order (the grid sorts each day): the grid counts them by day and each
+ * day's tip names them, their
+ * medallions drawn with what each Play knows (badges, the team's types).
+ */
+export type HomeActivity = {
+  contextByPlayId: Record<string, PlayMomentContextEntries>;
+  moments: HomeMoment[];
+};
+
 /* Who you are as a trainer, as Home's profile shows it. */
 export type HomeProfile = {
+  activity: HomeActivity;
   /* One cover per game you've played, the latest first. */
   covers: StatsCover[];
   /* Newest heart first. */
@@ -28,8 +41,6 @@ export type HomeProfile = {
     regionCount: number;
     visitedRegionCount: number;
   };
-  /* When every moment happened, for the activity history. */
-  momentInstants: string[];
   /* The latest moments across every Play, newest first. */
   moments: HomeMoment[];
   /* Your trainer title, such as "Region Hopper". */

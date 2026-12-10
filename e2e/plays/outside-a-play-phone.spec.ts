@@ -194,9 +194,11 @@ test.describe("Outside a Play on a phone", () => {
   }) => {
     test.setTimeout(120_000);
 
+    const name = uniquePlayName("Phone you");
+
     await startPlay(page, {
       game: "Pokémon Red, 1996",
-      name: uniquePlayName("Phone you"),
+      name,
       partner: "Squirtle",
     });
     await page.goto("/app/you", { waitUntil: "networkidle" });
@@ -228,6 +230,19 @@ test.describe("Outside a Play on a phone", () => {
       (await pages.boundingBox())!.y,
     );
     await expectAccessible(page);
+
+    /* A tap on today opens what happened, whole on the screen. */
+    await activity.getByRole("button", { name: / · 1 moment$/ }).tap();
+    const tip = page.locator('[data-slot="popover-content"]');
+
+    await expect(tip).toContainText(name);
+    await expect(tip).toContainText("Squirtle chose you");
+    const box = (await tip.boundingBox())!;
+
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    await page.keyboard.press("Escape");
+    await expect(tip).toBeHidden();
 
     await expectFitsEveryPhone(page, "/app/you");
   });

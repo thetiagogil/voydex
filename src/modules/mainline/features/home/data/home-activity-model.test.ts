@@ -1,11 +1,84 @@
 import { describe, expect, it } from "vitest";
 
+import type { HomeMoment } from "@/modules/mainline/features/home/types";
+import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
+
 import {
   buildHomeActivityWeeks,
   formatHomeActivityDay,
   formatHomeMomentAge,
   getHomeActivityMonthLabels,
+  getHomeActivityStart,
+  groupHomeActivityDay,
 } from "./home-activity-model";
+
+/* A moment in a Play, recorded at one time and dated another (or not). */
+const moment = (
+  createdAt: string,
+  {
+    happenedAt = null,
+    id = createdAt,
+    playId = "red",
+  }: { happenedAt?: string | null; id?: string; playId?: string } = {},
+): HomeMoment => ({
+  coverImageUrl: null,
+  event: {
+    created_at: createdAt,
+    event_id: id,
+    happened_at: happenedAt,
+    play_id: playId,
+    timeline_order: 0,
+  } as unknown as MainlinePlayTimelineEvent,
+  gameName: `Game of ${playId}`,
+  gameSlug: null,
+  playName: `Play ${playId}`,
+});
+
+describe("getHomeActivityStart", () => {
+  it("reads from a day before the grid's first day, so no time zone cuts it short", () => {
+    /*
+     * The furthest back the grid reaches from now: the first minute of a
+     * Saturday in the zone furthest ahead, whose first day starts 181 days
+     * earlier.
+     */
+    const now = new Date("2026-11-20T10:00:00Z");
+    const start = getHomeActivityStart(now);
+    const [firstWeek] = buildHomeActivityWeeks([], "Pacific/Kiritimati", now);
+
+    expect(firstWeek[0].day).toBe("2026-05-24");
+    expect(start.toISOString()).toBe("2026-05-21T10:00:00.000Z");
+    expect(Date.parse(`${firstWeek[0].day}T00:00:00+14:00`)).toBeGreaterThan(
+      start.getTime(),
+    );
+  });
+});
+
+describe("groupHomeActivityDay", () => {
+  it("lists the Play with the day's latest moment first, each Play's moments newest first", () => {
+    const plays = groupHomeActivityDay([
+      moment("2026-11-18T08:00:00Z", { id: "red-1" }),
+      moment("2026-11-18T09:00:00Z", { id: "blue-1", playId: "blue" }),
+      moment("2026-11-18T10:00:00Z", { id: "red-2" }),
+      moment("2026-11-18T07:00:00Z", { id: "blue-0", playId: "blue" }),
+    ]);
+
+    expect(plays.map((play) => play.playName)).toEqual([
+      "Play red",
+      "Play blue",
+    ]);
+    expect(plays[0]).toMatchObject({ gameName: "Game of red", playId: "red" });
+    expect(
+      plays.map((play) => play.moments.map((entry) => entry.event.event_id)),
+    ).toEqual([
+      ["red-2", "red-1"],
+      ["blue-1", "blue-0"],
+    ]);
+  });
+
+  it("has no Plays for a day with nothing", () => {
+    expect(groupHomeActivityDay([])).toEqual([]);
+  });
+});
 
 describe("buildHomeActivityWeeks", () => {
   /* Thursday 20 November 2026, midday UTC. */
@@ -24,7 +97,7 @@ describe("buildHomeActivityWeeks", () => {
   });
 
   it("counts moments per day in the viewer's time zone", () => {
-    const instants = [
+    const moments = [
       "2026-11-18T10:00:00Z",
       "2026-11-18T11:00:00Z",
       "2026-11-18T12:00:00Z",
@@ -32,9 +105,9 @@ describe("buildHomeActivityWeeks", () => {
       /* 23:30 UTC is the next day in Tokyo. */
       "2026-11-16T23:30:00Z",
       "2025-01-01T10:00:00Z",
-    ];
-    const utc = buildHomeActivityWeeks(instants, "UTC", now, 2).flat();
-    const tokyo = buildHomeActivityWeeks(instants, "Asia/Tokyo", now, 2).flat();
+    ].map((instant) => moment(instant));
+    const utc = buildHomeActivityWeeks(moments, "UTC", now, 2).flat();
+    const tokyo = buildHomeActivityWeeks(moments, "Asia/Tokyo", now, 2).flat();
     const find = (days: typeof utc, day: string) =>
       days.find((entry) => entry.day === day);
 
@@ -42,6 +115,48 @@ describe("buildHomeActivityWeeks", () => {
     expect(find(utc, "2026-11-16")).toMatchObject({ count: 1, level: 1 });
     expect(find(tokyo, "2026-11-17")).toMatchObject({ count: 1, level: 1 });
     expect(utc.reduce((total, entry) => total + entry.count, 0)).toBe(5);
+  });
+
+  it("counts a moment on the date it was given, not when it was recorded", () => {
+    const days = buildHomeActivityWeeks(
+      [
+        moment("2026-11-19T09:00:00Z", { happenedAt: "2026-11-17T09:00:00Z" }),
+        /* Dated before the grid: it draws nowhere. */
+        moment("2026-11-19T10:00:00Z", { happenedAt: "2024-03-01T09:00:00Z" }),
+        moment("not a time"),
+      ],
+      "UTC",
+      now,
+      2,
+    ).flat();
+
+    expect(days.find((entry) => entry.day === "2026-11-17")?.count).toBe(1);
+    expect(days.find((entry) => entry.day === "2026-11-19")?.count).toBe(0);
+    expect(days.reduce((total, entry) => total + entry.count, 0)).toBe(1);
+  });
+
+  it("keeps each day's moments, newest first, whatever order they came in", () => {
+    const days = buildHomeActivityWeeks(
+      [
+        moment("2026-11-18T08:00:00Z", { id: "morning" }),
+        moment("2026-11-18T20:00:00Z", { id: "evening" }),
+        moment("2026-11-18T12:00:00Z", { id: "noon" }),
+      ],
+      "UTC",
+      now,
+      2,
+    ).flat();
+    const day = days.find((entry) => entry.day === "2026-11-18");
+
+    expect(day?.moments.map((entry) => entry.event.event_id)).toEqual([
+      "evening",
+      "noon",
+      "morning",
+    ]);
+    expect(day?.count).toBe(3);
+    expect(days.find((entry) => entry.day === "2026-11-17")?.moments).toEqual(
+      [],
+    );
   });
 
   it("labels a week column where its month starts", () => {

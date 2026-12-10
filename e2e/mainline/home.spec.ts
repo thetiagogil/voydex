@@ -53,6 +53,52 @@ test.describe("Home", () => {
     ).toHaveCount(0);
   });
 
+  test("a day in the activity history opens what happened in each Play", async ({
+    page,
+  }) => {
+    const redName = uniquePlayName("Day red");
+    const blueName = uniquePlayName("Day blue");
+
+    await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: redName,
+      partner: "Squirtle",
+    });
+    await startPlay(page, {
+      game: "Pokémon Blue, 1996",
+      name: blueName,
+      partner: "Charmander",
+    });
+
+    await page.goto("/app", { waitUntil: "networkidle" });
+    const activity = page.getByRole("region", { name: "Activity history" });
+    /* Today: one moment in each Play, named in full for a screen reader. */
+    const today = activity.getByRole("button", {
+      name: /^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4} · 2 moments in 2 Plays$/,
+    });
+
+    await expect(today).toHaveCount(1);
+    await today.hover();
+
+    const tip = page.locator('[data-slot="popover-content"]');
+
+    await expect(tip).toBeVisible();
+    await expect(tip).toContainText("2 moments in 2 Plays");
+    /* The Play with the latest moment first, each with what happened. */
+    await expect(tip).toContainText(
+      new RegExp(
+        `${blueName}\\s*Charmander chose you\\s*${redName}\\s*Squirtle chose you`,
+      ),
+    );
+    await expectAccessible(page);
+
+    /* Escape closes it and leaves the day focused. */
+    await today.focus();
+    await page.keyboard.press("Escape");
+    await expect(tip).toBeHidden();
+    await expect(today).toBeFocused();
+  });
+
   test("Continue opens the Play you're on, under your trainer card", async ({
     page,
   }) => {

@@ -1,13 +1,18 @@
 "use client";
 
 import {
+  describeHomeActivityCount,
+  HomeActivityDayTip,
+} from "@/modules/mainline/features/home/components/home-activity-day-tip";
+import {
   buildHomeActivityWeeks,
   formatHomeActivityDay,
   getHomeActivityMonthLabels,
   type HomeActivityDay,
 } from "@/modules/mainline/features/home/data/home-activity-model";
+import type { HomeActivity } from "@/modules/mainline/features/home/types";
 import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
-import { IconTip } from "@/shared/components/icon-tip";
+import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
 import { cn } from "@/shared/utils/cn";
 
 /* Phones show the last half of the weeks, so each day stays a fair size. */
@@ -26,17 +31,21 @@ const levelClassNames = [
 ] as const;
 
 const describeDay = (day: HomeActivityDay) =>
-  `${formatHomeActivityDay(day.day)} · ${day.count} ${day.count === 1 ? "moment" : "moments"}`;
+  `${formatHomeActivityDay(day.day)} · ${describeHomeActivityCount(day)}`;
 
 /*
  * A square for each of the last 26 weeks' days, Sunday at the top, with the
- * months over the columns and a legend. Pointing at (or tabbing to) a day
- * with moments shows the app's white tip with the day and how many, and the
- * line under the grid always sums the weeks up.
+ * months over the columns and a legend. Pointing at, tabbing to or tapping
+ * a day with moments opens its tip card: what happened that day, in which
+ * Plays. The line under the grid always sums the weeks up.
  */
-export const HomeActivityHistory = ({ instants }: { instants: string[] }) => {
+export const HomeActivityHistory = ({
+  activity,
+}: {
+  activity: HomeActivity;
+}) => {
   const { timeZone } = useViewerClock();
-  const weeks = buildHomeActivityWeeks(instants, timeZone);
+  const weeks = buildHomeActivityWeeks(activity.moments, timeZone);
   const months = getHomeActivityMonthLabels(weeks);
   const activeDays = weeks.flat().filter((day) => day.count > 0);
   const hiddenOnPhone = (weekIndex: number) =>
@@ -76,9 +85,14 @@ export const HomeActivityHistory = ({ instants }: { instants: string[] }) => {
             );
 
             return day.count ? (
-              <IconTip
+              <ExplanatoryTip
                 key={day.day}
-                label={describeDay(day)}
+                content={
+                  <HomeActivityDayTip
+                    contextByPlayId={activity.contextByPlayId}
+                    day={day}
+                  />
+                }
                 trigger={
                   <button
                     type="button"

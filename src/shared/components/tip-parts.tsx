@@ -151,6 +151,35 @@ export const TipNote = ({ children }: { children: ReactNode }) => (
   <p className="text-ink-2 copy-number">{children}</p>
 );
 
+/*
+ * A tip's inside that can run long (a note, a busy day): it scrolls past a
+ * fair height instead of running off the screen, and takes the focus when
+ * it does, so a keyboard scrolls it too. It sets that on the page, so only a
+ * Client Component draws it.
+ */
+export const TipScroll = ({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) => (
+  <div
+    ref={(node) => {
+      if (node && node.scrollHeight > node.clientHeight) {
+        node.tabIndex = 0;
+      }
+    }}
+    data-slot="tip-scroll"
+    className={cn(
+      "focus-ring-inset grid max-h-72 gap-2 overflow-y-auto",
+      className,
+    )}
+  >
+    {children}
+  </div>
+);
+
 /* A hairline between two parts of one tip. */
 export const TipRule = () => <div aria-hidden className="bg-line h-px" />;
 

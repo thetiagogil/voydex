@@ -1,5 +1,19 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+import type { PGlite } from "@electric-sql/pglite";
 
+import {
+  addTestGameData,
+  createTestDevice,
+} from "@/platform/local-db/local-db-test-support";
+import { createLocalQueryClient } from "@/platform/local-db/local-query-client";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 
 const readMomentContext = vi.hoisted(() => vi.fn());
@@ -10,6 +24,7 @@ vi.mock(
 );
 
 import {
+  readMainlineMomentsSince,
   readMainlinePlayPokemonMoments,
   readMainlinePlayTimelinePreview,
 } from "./play-timeline-reader";
@@ -204,5 +219,85 @@ describe("readMainlinePlayPokemonMoments", () => {
         playPokemonIds: ["pokemon-1"],
       }),
     ).rejects.toThrow("Unable to load the Pokémon's latest moments.");
+  });
+});
+
+const red = "10000000-0000-4000-8000-000000000001";
+const blue = "10000000-0000-4000-8000-000000000002";
+const other = "10000000-0000-4000-8000-000000000003";
+
+/*
+ * The read the activity history makes, against the real device schema and
+ * its timeline view: which moments count from when.
+ */
+describe("readMainlineMomentsSince", () => {
+  let db: PGlite;
+  let client: ServerSupabaseClient;
+
+  beforeAll(async () => {
+    db = await createTestDevice();
+    await addTestGameData(db);
+    client = createLocalQueryClient(db) as unknown as ServerSupabaseClient;
+    await db.exec(`
+      SET session_replication_role = replica;
+      INSERT INTO gameplay.mainline_play_event_types (id, slug, name, sort_order)
+        VALUES (9, 'status_change', 'Status Change', 9);
+      SET session_replication_role = origin;
+      INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, name)
+        VALUES ('${red}', auth.uid(), 1, 1, 'Red run'),
+               ('${blue}', auth.uid(), 1, 1, 'Blue run'),
+               ('${other}', auth.uid(), 1, 1, 'Not asked for');
+      INSERT INTO gameplay.mainline_play_events
+        (play_id, event_type_id, event_origin_id, title, timeline_order, happened_at, created_at)
+      VALUES
+        ('${red}', 1, 1, 'Recent', 1, NULL, '2026-11-18T10:00:00Z'),
+        ('${red}', 1, 1, 'Dated recently, recorded later', 2, '2026-11-17T09:00:00Z', '2026-11-19T09:00:00Z'),
+        ('${red}', 1, 1, 'Dated long ago, recorded recently', 3, '2025-01-01T09:00:00Z', '2026-11-19T10:00:00Z'),
+        ('${red}', 1, 1, 'Long ago', 4, NULL, '2025-01-01T09:00:00Z'),
+        ('${red}', 1, 1, 'Recorded long ago, dated recently', 6, '2026-11-16T09:00:00Z', '2025-01-01T09:00:00Z'),
+        ('${red}', 9, 1, 'Paused', 5, NULL, '2026-11-18T11:00:00Z'),
+        ('${blue}', 1, 1, 'Blue moment', 1, '2026-11-18T12:00:00Z', '2026-11-18T12:00:00Z'),
+        ('${other}', 1, 1, 'Other Play', 1, NULL, '2026-11-18T12:00:00Z');
+    `);
+  });
+
+  afterAll(() => db.close());
+
+  const since = new Date("2026-11-01T00:00:00Z");
+
+  it("reads the asked Plays' moments since a time, status changes left out", async () => {
+    const events = await readMainlineMomentsSince(client, [red, blue], since);
+
+    expect(events.map((event) => event.title).sort()).toEqual([
+      "Blue moment",
+      "Dated long ago, recorded recently",
+      "Dated recently, recorded later",
+      "Recent",
+      "Recorded long ago, dated recently",
+    ]);
+    /* The calendar drops one dated before its weeks by its own date. */
+    expect(
+      events.find(
+        (event) => event.title === "Dated long ago, recorded recently",
+      )?.happened_at,
+    ).toMatch(/^2025-01-01/);
+  });
+
+  it("brings what a moment card needs, without the team snapshots", async () => {
+    const [event] = await readMainlineMomentsSince(client, [blue], since);
+
+    expect(event).toMatchObject({
+      event_type_slug: "note",
+      play_id: blue,
+      pokemon_refs: [],
+      team_snapshots: [],
+      title: "Blue moment",
+    });
+  });
+
+  it("reads nothing without Plays", async () => {
+    await expect(readMainlineMomentsSince(client, [], since)).resolves.toEqual(
+      [],
+    );
   });
 });
