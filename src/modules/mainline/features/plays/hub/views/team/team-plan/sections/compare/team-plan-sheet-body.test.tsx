@@ -85,9 +85,10 @@ describe("TeamPlanSheetBody", () => {
       "Where to find it Rattata : Route 1, Route 2, Route 3 and 2 more",
     );
     /* The count is a control, named for what it opens. */
-    expect(html).toMatch(
-      /<button type="button" aria-label="2 more places"[^>]*data-more-tip=""[^>]*aria-haspopup="dialog"[^>]*>2 more<\/button>/,
-    );
+    const more = html.match(/<button[^>]*>2 more<\/button>/)?.[0] ?? "";
+    expect(more).toContain('aria-label="2 more places"');
+    expect(more).toContain("data-more-tip");
+    expect(more).toContain('aria-haspopup="dialog"');
     /* Only the target itself is found: no line. */
     expect(html).not.toContain("Evolution");
   });

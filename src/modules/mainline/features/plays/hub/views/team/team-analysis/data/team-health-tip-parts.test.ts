@@ -39,6 +39,27 @@ describe("getTeamHealthTipParts", () => {
     expect(parts.map((part) => part.kind)).toEqual(["types", "types"]);
   });
 
+  it("says the same words once, even with other words between", () => {
+    const parts = getTeamHealthTipParts([
+      typeRow(1, "Normal", "No super-effective move"),
+      typeRow(2, "Fire", "Super effective, but not strong enough"),
+      typeRow(3, "Rock", "No super-effective move"),
+    ]);
+
+    expect(parts).toEqual([
+      {
+        kind: "types",
+        title: "No super-effective move",
+        types: [type(1, "Normal"), type(3, "Rock")],
+      },
+      {
+        kind: "types",
+        title: "Super effective, but not strong enough",
+        types: [type(2, "Fire")],
+      },
+    ]);
+  });
+
   it("keeps words alone as a note, even after a line of types", () => {
     const parts = getTeamHealthTipParts([
       typeRow(1, "Normal", "Harder to beat than the rest"),

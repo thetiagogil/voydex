@@ -13,7 +13,8 @@ export type TeamHealthTipPart =
 /*
  * The rows as parts: types that all say the same thing ("Harder to beat
  * than the rest") become one line of type badges under those words, every
- * one of them (a tip never cuts its list), other words alone are a note,
+ * one of them (a tip never cuts its list) and the words once, even where
+ * other words came between them, other words alone are a note,
  * and everything else stays a row with its picture.
  */
 export const getTeamHealthTipParts = (
@@ -25,8 +26,13 @@ export const getTeamHealthTipParts = (
     const last = parts.at(-1);
 
     if ("type" in row.subject && row.detail && !row.chip) {
-      if (last?.kind === "types" && last.title === row.detail) {
-        last.types.push(row.subject.type);
+      /* Wherever the same words came before, so each title shows once. */
+      const same = parts.find(
+        (part) => part.kind === "types" && part.title === row.detail,
+      );
+
+      if (same?.kind === "types") {
+        same.types.push(row.subject.type);
       } else {
         parts.push({
           kind: "types",

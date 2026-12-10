@@ -30,10 +30,13 @@ import { PendingData } from "@/shared/components/pending-data";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import { SheetSection } from "@/shared/components/sheet-section";
 import { StatTile } from "@/shared/components/stat-tile";
+import { MoreTip } from "@/shared/components/more-tip";
 import {
   TipBody,
   TipCard,
+  TipChip,
   TipHead,
+  TipMarks,
   TipRow,
   TipRows,
 } from "@/shared/components/tip-parts";
@@ -279,13 +282,58 @@ const WeakTo = ({
 };
 
 /* A list of types in a sentence: "Ice, Ground, Fire or Fighting". */
-const TypeNames = ({ types }: { types: { name: string; slug: string }[] }) =>
-  types.map((type, index) => (
-    <span key={type.slug}>
-      {index === 0 ? null : index === types.length - 1 ? " or " : ", "}
-      <TypeName size="sm" type={type} className="align-[-1px]" />
-    </span>
-  ));
+/* How many types a sentence names before "or 3 more", which opens the rest. */
+const shownTypeNames = 4;
+
+export const TypeNames = ({ types }: { types: Type[] }) => {
+  const shown = types.slice(0, shownTypeNames);
+  const rest = types.slice(shownTypeNames);
+
+  return (
+    <>
+      {shown.map((type, index) => (
+        <span key={type.slug}>
+          {index === 0
+            ? null
+            : index === shown.length - 1 && !rest.length
+              ? " or "
+              : ", "}
+          <TypeName size="sm" type={type} className="align-[-1px]" />
+        </span>
+      ))}
+      {rest.length ? (
+        <>
+          {" or "}
+          <MoreTip
+            count={rest.length}
+            label={`${rest.length} more ${rest.length === 1 ? "type" : "types"}`}
+            content={
+              <TipCard width="sm">
+                <TipHead name="Also weak to" />
+                <TipBody>
+                  <TipMarks>
+                    {rest.map((type) =>
+                      isPokemonTypeSlug(type.slug) ? (
+                        <PokemonTypeBadge
+                          key={type.slug}
+                          type={type.slug}
+                          label={type.name}
+                          size="sm"
+                        />
+                      ) : (
+                        <TipChip key={type.slug}>{type.name}</TipChip>
+                      ),
+                    )}
+                  </TipMarks>
+                </TipBody>
+              </TipCard>
+            }
+          />
+        </>
+      ) : null}
+    </>
+  );
+};
 
 /* Why a battle you don't fight with your team has no reading. */
 const playerSideNotes = {
@@ -851,9 +899,8 @@ export const StoryBattleReport = ({
         )}
         {reading?.uncoveredTypes.length ? (
           <p className="text-ink-2 copy-note max-md:hidden">
-            {wording.weakness}{" "}
-            <TypeNames types={reading.uncoveredTypes.slice(0, 4)} />, and none
-            of your moves is one of those types.
+            {wording.weakness} <TypeNames types={reading.uncoveredTypes} />, and
+            none of your moves is one of those types.
           </p>
         ) : null}
       </SheetSection>
