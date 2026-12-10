@@ -83,6 +83,18 @@ const toLink = ({
  * the verdict says how it stands. A retired or replaced one checks nothing
  * either.
  */
+/* Whether the sheet has any part to show under the two Pokémon. */
+export const hasTeamPlanSheetBody = ({
+  checks,
+  evolution,
+  finds,
+  findsNote,
+}: TeamPlanSheet) =>
+  finds.length > 0 ||
+  findsNote !== null ||
+  evolution !== null ||
+  checks.length > 0;
+
 export const getTeamPlanSheet = (
   comparison: MainlinePlayTeamPlanMemberComparison,
   mechanics: GameMechanicsProfile,

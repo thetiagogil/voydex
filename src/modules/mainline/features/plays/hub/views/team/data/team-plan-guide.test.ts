@@ -17,11 +17,8 @@ const edges = [buildEdge(1, 2), buildEdge(2, 3), buildEdge(2, 4)];
 const forms = new Map([1, 2, 3, 4].map((id) => [id, buildGuideForm(id)]));
 const spot = (formId: number, place: string, waySortOrder = 1) => ({
   formId,
-  levelMax: 5,
   levelMin: 3,
   place,
-  way: "Tall grass",
-  waySlug: "tall-grass",
   waySortOrder,
 });
 

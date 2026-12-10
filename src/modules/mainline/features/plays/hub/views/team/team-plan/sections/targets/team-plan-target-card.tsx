@@ -11,7 +11,7 @@ import { getTeamPlanStanding } from "@/modules/mainline/features/plays/hub/views
 import {
   getTeamPlanPlannedFormLabel,
   getTeamPlanTradeNote,
-  getTeamPlanStandingLine,
+  getTeamPlanLine,
   hasTeamPlanBuildDifference,
 } from "../../team-plan-model";
 
@@ -41,49 +41,33 @@ const sentences = (parts: (string | null)[]) =>
     .join(". ");
 
 /*
- * The plain line under a target's card, led by the Plan's mark: a tick
- * and "Done" (amber, "Build differs"), a ring with a dot and "In progress" while
- * you have one of its family (the sheet says what is left), an empty ring
- * and "Not caught", "Retired" or "Replaced".
+ * The plain line under a target's card, led by the Plan's mark (see
+ * `getTeamPlanLine`). Hidden from a screen reader: the card's button
+ * already says it in the dialog's words.
  */
-const standingMarks = {
-  done: "done",
-  missing: "todo",
-  past: "todo",
-  yours: "progress",
-} as const;
-
 const StandingLine = ({
-  comparison,
+  done,
+  line,
 }: {
-  comparison: MainlinePlayTeamPlanMemberComparison;
-}) => {
-  const standing = getTeamPlanStanding(comparison);
-
-  return (
-    <p className="copy-meta text-ink-2 flex min-w-0 items-center justify-center gap-1">
-      <TeamPlanMark
-        size="sm"
-        state={
-          comparison.status === "build-differs"
-            ? "differs"
-            : standingMarks[standing]
-        }
-      />
-      <span className={cn("truncate", standing === "done" && "text-ink")}>
-        {getTeamPlanStandingLine(comparison)}
-      </span>
-    </p>
-  );
-};
+  done: boolean;
+  line: ReturnType<typeof getTeamPlanLine>;
+}) => (
+  <p
+    aria-hidden
+    className="copy-meta text-ink-2 flex min-w-0 items-center justify-center gap-1"
+  >
+    <TeamPlanMark size="sm" state={line.mark} />
+    <span className={cn("truncate", done && "text-ink")}>{line.text}</span>
+  </p>
+);
 
 /*
  * One planned target: always the Pokémon the Plan asks for, so the cards
  * read as the Plan, with one plain line under it on where you stand.
  * Done, it is in its type's colour ("Done", or "Build differs" beside the
  * amber mark). Yours in part (an earlier stage, another form or branch, or
- * one evolved past it), it is the same card in white with "Yours:
- * Charmander" with yours small. Retired or replaced, white too, saying which. Not caught
+ * one evolved past it), it is the same card in white ("In progress",
+ * "Other form"). Retired or replaced, white too, saying which. Not caught
  * yet, its dashed silhouette with "Not caught". The card opens the compare
  * dialog, and its button reads how it stands in the dialog's words.
  */
@@ -132,7 +116,10 @@ export const TeamPlanTargetCard = ({
         onClick={() => onSelect(comparison)}
         warning={warning}
       />
-      <StandingLine comparison={comparison} />
+      <StandingLine
+        done={standing === "done"}
+        line={getTeamPlanLine(comparison, mechanics)}
+      />
     </div>
   );
 };

@@ -86,15 +86,15 @@ describe("TeamPlanTargetCard", () => {
     expect(markOf(markup)).toMatch(/lucide-triangle-alert.*text-warn-ink/);
   });
 
-  it("shows the Plan's Pokémon in white while you have another of its family, in progress", () => {
+  it("shows the Plan's Pokémon in white while you have another of its family, saying which", () => {
     const markup = render(charmander, { slot: 3 });
 
     /* The Plan's Pokémon, never the one you have. */
     expect(nameOf(markup)).toBe("Planned 3");
     expect(markup).toContain("plain-card");
-    expect(lineOf(markup)).toBe("In progress");
-    /* The sheet says what is left: the card only says it is under way. */
-    expect(markOf(markup)).toMatch(/lucide-circle-dot.*text-calm/);
+    /* Another branch is no step toward the Plan: amber, not in progress. */
+    expect(lineOf(markup)).toBe("Other branch");
+    expect(markOf(markup)).toMatch(/lucide-triangle-alert.*text-warn-ink/);
     /* The species alone is no build difference: no amber mark. */
     expect(markup).not.toContain("collector-marks");
     expect(markup).toContain(

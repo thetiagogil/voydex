@@ -11,6 +11,7 @@ import type {
   TeamPlanSheet,
   TeamPlanSheetPokemon,
 } from "../../team-plan-sheet";
+import { hasTeamPlanSheetBody } from "../../team-plan-sheet";
 
 /* A Pokémon's places show this many, then "and 4 more". */
 const shownPlaces = 3;
@@ -63,14 +64,16 @@ const EvolutionLine = ({ evolution }: { evolution: TeamPlanEvolution }) => (
           className="text-ink-3"
         />
         {condition ? (
-          <span className="copy-note text-ink-2">{condition}</span>
+          <>
+            <span className="copy-note text-ink-2">{condition}</span>
+            <AppIcon
+              icon={appIcons.actions.continue}
+              size="sm"
+              aria-hidden
+              className="text-ink-3"
+            />
+          </>
         ) : null}
-        <AppIcon
-          icon={appIcons.actions.continue}
-          size="sm"
-          aria-hidden
-          className="text-ink-3"
-        />
         <SmallPokemon pokemon={pokemon} />
         <span className="sr-only">{pokemon.name}</span>
       </li>
@@ -96,7 +99,7 @@ const checkWords: Record<TeamPlanCheck["state"], string> = {
 export const TeamPlanSheetBody = ({ sheet }: { sheet: TeamPlanSheet }) => {
   const { checks, evolution, finds, findsNote } = sheet;
 
-  if (!finds.length && !findsNote && !evolution && !checks.length) {
+  if (!hasTeamPlanSheetBody(sheet)) {
     return null;
   }
 

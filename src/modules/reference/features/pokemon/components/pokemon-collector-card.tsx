@@ -224,7 +224,7 @@ export const PokemonCollectorCard = ({
   const topRight = count || (level ? `Lv. ${level}` : null);
   /*
    * The top line's words: a number at its left end, a count or level at its
-   * right, or the Pokémon it is heading for.
+   * right.
    */
   const hasWords = Boolean(number || topRight);
   /* Its marks, which stand at its left end, after the number. */

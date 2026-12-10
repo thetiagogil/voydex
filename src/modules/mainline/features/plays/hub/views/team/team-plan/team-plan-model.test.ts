@@ -12,10 +12,9 @@ import { getTeamPlanStanding } from "@/modules/mainline/features/plays/hub/views
 import {
   getTeamPlanCompareRows,
   getTeamPlanDetailRows,
-  getTeamPlanStandingLine,
+  getTeamPlanLine,
   getTeamPlanTradeNote,
   hasTeamPlanBuildDifference,
-  isTeamPlanTargetOwned,
 } from "./team-plan-model";
 
 const summarize = (...args: Parameters<typeof buildTeamPlanSummary>) => {
@@ -33,7 +32,6 @@ describe("team plan model", () => {
       [buildMember("member-1", { ability_name: "Blaze", slot: 2 })],
     );
 
-    expect(isTeamPlanTargetOwned(comparison)).toBe(true);
     expect(hasTeamPlanBuildDifference(comparison, mechanics)).toBe(false);
     expect(getTeamPlanCompareRows(comparison, mechanics)[0]).toEqual({
       kind: "species",
@@ -104,7 +102,6 @@ describe("team plan model", () => {
     );
     const rows = getTeamPlanCompareRows(comparison, mechanics);
 
-    expect(isTeamPlanTargetOwned(comparison)).toBe(false);
     expect(rows[0]).toMatchObject({
       recorded: "Not caught yet",
       state: "empty",
@@ -170,7 +167,6 @@ describe("team plan model", () => {
     );
 
     expect(comparison.status).toBe("retired");
-    expect(isTeamPlanTargetOwned(comparison)).toBe(false);
     expect(hasTeamPlanBuildDifference(comparison, mechanics)).toBe(false);
     expect(getTeamPlanCompareRows(comparison, mechanics)).toHaveLength(1);
   });
@@ -225,22 +221,52 @@ describe("team plan model", () => {
         }),
       ],
     );
+    /* Planned 2, and you have species 1, which evolves into it. */
+    const earlier = summarize(
+      [buildPlanRow(2)],
+      [buildMember("member-1")],
+      [
+        {
+          from_form_id: 1,
+          from_species_id: 1,
+          to_form_id: 2,
+          to_species_id: 2,
+        } as NonNullable<Parameters<typeof buildTeamPlanSummary>[2]>[number],
+      ],
+    );
     const standingOf = ({
       comparison,
-    }: {
-      comparison: Parameters<typeof getTeamPlanStandingLine>[0];
-    }) => [
+      mechanics,
+    }: ReturnType<typeof summarize>) => [
       getTeamPlanStanding(comparison),
-      getTeamPlanStandingLine(comparison),
+      getTeamPlanLine(comparison, mechanics),
     ];
 
-    expect(standingOf(exact)).toEqual(["done", "Done"]);
+    expect(standingOf(exact)).toEqual(["done", { mark: "done", text: "Done" }]);
+    /* Only an earlier stage is on its way. */
+    expect(earlier.comparison.status).toBe("earlier-evolution");
+    expect(standingOf(earlier)).toEqual([
+      "yours",
+      { mark: "progress", text: "In progress" },
+    ]);
     /* Another branch, or evolved past it, is yours but not the Plan's. */
-    expect(standingOf(branched)).toEqual(["yours", "In progress"]);
+    expect(standingOf(branched)).toEqual([
+      "yours",
+      { mark: "differs", text: "Other branch" },
+    ]);
     expect(evolvedPast.comparison.status).toBe("later-evolution");
-    expect(standingOf(evolvedPast)[0]).toBe("yours");
-    expect(standingOf(missing)).toEqual(["missing", "Not caught"]);
-    expect(standingOf(retired)).toEqual(["past", "Retired"]);
+    expect(standingOf(evolvedPast)).toEqual([
+      "yours",
+      { mark: "differs", text: "Evolved past" },
+    ]);
+    expect(standingOf(missing)).toEqual([
+      "missing",
+      { mark: "todo", text: "Not caught" },
+    ]);
+    expect(standingOf(retired)).toEqual([
+      "past",
+      { mark: "todo", text: "Retired" },
+    ]);
     /* The species alone is no build difference. */
     expect(
       hasTeamPlanBuildDifference(branched.comparison, branched.mechanics),

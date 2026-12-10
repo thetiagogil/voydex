@@ -6,14 +6,6 @@ import {
   type GameMechanicsProfile,
 } from "@/modules/reference/features/games/domain/game-mechanics";
 
-/* A target counts as yours while its match is still on the team or in reserve. */
-export const isTeamPlanTargetOwned = (
-  comparison: MainlinePlayTeamPlanMemberComparison,
-) =>
-  comparison.playMember !== null &&
-  comparison.status !== "retired" &&
-  comparison.status !== "replaced";
-
 /* A retired or replaced match is history: its build is no longer compared. */
 const comparesBuild = (comparison: MainlinePlayTeamPlanMemberComparison) =>
   comparison.playMember !== null &&
@@ -186,22 +178,47 @@ export const hasTeamPlanBuildDifference = (
       row.state === "differs" || (row.kind === "move" && row.state === "none"),
   );
 
+/* Where a target's line stands, as the Plan's marks draw it. */
+export type TeamPlanLineMark = "differs" | "done" | "progress" | "todo";
+
+const familyLines: Partial<
+  Record<MainlinePlayTeamPlanMemberComparison["status"], string>
+> = {
+  "alternate-form": "Other form",
+  "branched-evolution": "Other branch",
+  "later-evolution": "Evolved past",
+};
+
 /*
- * The one plain line under a target's card: "Done", "Build differs",
- * "In progress" (the sheet says what is left), "Retired", "Replaced" or
- * "Not caught".
+ * The one plain line under a target's card, and its mark. Done: "Done",
+ * or "Build differs" in amber where a recorded value differs (the card's
+ * own amber mark reads the same rule). An earlier stage: "In progress",
+ * the one kind the page counts on its way. Another form, another branch or
+ * one evolved past it: amber, saying which. Then "Retired", "Replaced" or
+ * "Not caught" on the empty ring.
  */
-export const getTeamPlanStandingLine = (
+export const getTeamPlanLine = (
   comparison: MainlinePlayTeamPlanMemberComparison,
-) => {
+  mechanics: GameMechanicsProfile,
+): { mark: TeamPlanLineMark; text: string } => {
   switch (getTeamPlanStanding(comparison)) {
     case "done":
-      return comparison.status === "build-differs" ? "Build differs" : "Done";
-    case "yours":
-      return "In progress";
+      return hasTeamPlanBuildDifference(comparison, mechanics)
+        ? { mark: "differs", text: "Build differs" }
+        : { mark: "done", text: "Done" };
+    case "yours": {
+      const family = familyLines[comparison.status];
+
+      return family
+        ? { mark: "differs", text: family }
+        : { mark: "progress", text: "In progress" };
+    }
     case "past":
-      return comparison.status === "retired" ? "Retired" : "Replaced";
+      return {
+        mark: "todo",
+        text: comparison.status === "retired" ? "Retired" : "Replaced",
+      };
     case "missing":
-      return "Not caught";
+      return { mark: "todo", text: "Not caught" };
   }
 };

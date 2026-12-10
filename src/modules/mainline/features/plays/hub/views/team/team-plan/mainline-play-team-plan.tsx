@@ -29,8 +29,8 @@ type MainlinePlayTeamPlanProps = {
 /*
  * Team Plan: how this Play compares with the Plan it follows, kept to what
  * you need to follow it. The Plan's name, how much of it is done, then its
- * targets as cards alone (yours in colour, the rest as silhouettes), each
- * one's detail in the compare dialog. On a phone the Plan tab names the
+ * targets as the Plan's own cards, each with one line on where it stands
+ * and its detail in the compare dialog. On a phone the Plan tab names the
  * page, so there is no title: one pinned row holds which Plan (the picker,
  * showing its name) and Edit, then the same line and the six targets in
  * the Roster's grid.

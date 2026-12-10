@@ -13,10 +13,9 @@ import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 import { uniqueNumberIds } from "@/shared/utils/collections";
 
 type SpotRow = {
-  encounter_ways: { name: string; slug: string; sort_order: number } | null;
+  encounter_ways: { sort_order: number } | null;
   form_id: number;
   game_id: number | null;
-  level_max: number | null;
   level_min: number | null;
   locations: { name: string } | null;
 };
@@ -76,7 +75,7 @@ export const readMainlinePlayTeamPlanGuide = async (
             .schema("reference")
             .from("pokemon_encounters")
             .select(
-              "form_id, game_id, level_min, level_max, locations(name), encounter_ways(name, slug, sort_order)",
+              "form_id, game_id, level_min, locations(name), encounter_ways(sort_order)",
             )
             .in("form_id", formIds)
             .eq("version_group_id", versionGroupId)
@@ -105,11 +104,8 @@ export const readMainlinePlayTeamPlanGuide = async (
         ? [
             {
               formId: row.form_id,
-              levelMax: row.level_max,
               levelMin: row.level_min,
               place: row.locations.name,
-              way: row.encounter_ways.name,
-              waySlug: row.encounter_ways.slug,
               waySortOrder: row.encounter_ways.sort_order,
             },
           ]

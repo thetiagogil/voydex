@@ -16,7 +16,7 @@ import { cn } from "@/shared/utils/cn";
 
 import { getTeamPlanPlannedImageUrl } from "../../components/team-plan-pokemon";
 import { getTeamPlanTradeNote } from "../../team-plan-model";
-import { getTeamPlanSheet } from "../../team-plan-sheet";
+import { getTeamPlanSheet, hasTeamPlanSheetBody } from "../../team-plan-sheet";
 import { TeamPlanSheetBody } from "./team-plan-sheet-body";
 
 /*
@@ -158,11 +158,7 @@ export const TeamPlanCompareDialog = ({
   if (!comparison) return null;
 
   const sheet = getTeamPlanSheet(comparison, mechanics);
-  const hasBody =
-    sheet.finds.length > 0 ||
-    sheet.findsNote !== null ||
-    sheet.evolution !== null ||
-    sheet.checks.length > 0;
+  const hasBody = hasTeamPlanSheetBody(sheet);
 
   return (
     <OverlayDialog

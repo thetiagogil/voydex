@@ -152,15 +152,11 @@ export type TeamPlanGuideForm = {
   typeSlugs: readonly string[];
 };
 
-/* One place this Play's game has a form, and how ("Viridian Forest, Tall grass"). */
+/* One place this Play's game has a form, in the order its ways sort. */
 export type TeamPlanCatchSpot = {
   formId: number;
-  levelMax: number | null;
   levelMin: number | null;
   place: string;
-  way: string;
-  /* The way's slug ("old-rod"), for its icon. */
-  waySlug: string;
   waySortOrder: number;
 };
 

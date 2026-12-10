@@ -16,11 +16,8 @@ const guide = {
   spots: [
     {
       formId: 1,
-      levelMax: 5,
       levelMin: 3,
       place: "Forest",
-      way: "Tall grass",
-      waySlug: "tall-grass",
       waySortOrder: 1,
     },
   ],
@@ -60,11 +57,8 @@ const wordsOf = (sheet: ReturnType<typeof getTeamPlanSheet>) => ({
 
 const spotAt = (formId: number, place: string) => ({
   formId,
-  levelMax: 7,
   levelMin: 7,
   place,
-  way: "Cave",
-  waySlug: "cave",
   waySortOrder: 3,
 });
 

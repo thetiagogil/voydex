@@ -46,13 +46,6 @@ import {
   Gauge,
   Gem,
   Gift,
-  Egg,
-  Bone,
-  Fish,
-  ShoppingBag,
-  Sprout,
-  TreeDeciduous,
-  Waves,
   Grid2X2,
   Heart,
   HeartPulse,
@@ -161,20 +154,6 @@ export const appIcons = {
     /* Your account, where its backups live. */
     account: Cloud,
   },
-  /* How a game hands a Pokémon over, by the kind of way (see encounter ways). */
-  encounterWays: {
-    bought: ShoppingBag,
-    cave: Mountain,
-    egg: Egg,
-    fishing: Fish,
-    fossil: Bone,
-    gift: Gift,
-    grass: Sprout,
-    special: Sparkles,
-    trade: ArrowLeftRight,
-    tree: TreeDeciduous,
-    water: Waves,
-  },
   /* A matchup's reading: a battle's verdict, one of your Pokémon, the levels. */
   matchup: {
     balanced: Scale,
@@ -254,7 +233,7 @@ export const appIcons = {
     trainer: UserRound,
     uncaught: Circle,
     uncollected: Circle,
-    /* Half way: you have one of a Plan target's family, not the target yet. */
+    /* On its way: you have an earlier stage of a Plan target. */
     inProgress: CircleDot,
   },
   status: {
