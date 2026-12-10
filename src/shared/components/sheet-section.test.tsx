@@ -21,5 +21,7 @@ describe("SheetSection", () => {
 
     expect(markup).toMatch(/<h3 class="[^"]*copy-label[^"]*">The battle here</);
     expect(markup).not.toContain("title-card");
+    /* In Nunito: an h3 is Baloo 2 by default, and a label is under 16px. */
+    expect(markup).toMatch(/<h3 class="[^"]*font-sans[^"]*">The battle here</);
   });
 });

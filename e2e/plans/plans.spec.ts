@@ -333,18 +333,26 @@ test.describe("Team Planner", () => {
       .getByRole("menuitem", { name: new RegExp(planName) })
       .click();
 
-    /* Charmander counts toward Charizard through its evolution line. */
+    /*
+     * The cards are the Plan: Charizard's, in progress while you have
+     * Charmander (its sheet says the rest), and a target not caught yet the
+     * planned silhouette. Each says where it stands in one plain line.
+     */
     const planned = page.getByRole("region", { name: "Planned team" });
     await expect(
       planned.getByRole("button", {
-        name: /^Charizard\b.*target 1\. Charmander, Team, slot 1\. In progress/,
+        name: /^Charizard\b.*target 1\. Charmander still has to evolve into Charizard$/,
       }),
     ).toBeVisible();
     await expect(
       planned.getByRole("button", {
-        name: /^Rapidash\b.*target 2\. Not caught yet\. Not found/,
+        name: /^Rapidash\b.*target 2\. Catch Rapidash or one of its family to start this target$/,
       }),
     ).toBeVisible();
+    await expect(planned.locator("li p").first()).toHaveText("In progress");
+    await expect(planned.locator("li p").nth(1)).toHaveText("Not caught");
+    /* No pill, no place line. */
+    await expect(planned.getByText(/Not found|Team, slot/)).toHaveCount(0);
     await expectAccessible(page);
 
     /* Followed, the Plan opens locked: it reads, and Unlock comes first. */
@@ -470,8 +478,15 @@ test.describe("Team Planner", () => {
     expect(pickerBox.x).toBe(16);
     expect(editBox.x + editBox.width).toBe(390 - 16);
     await expect(edit).toHaveText("Edit");
-    /* Then one line: how the Play follows it and how much is found. */
-    await expect(page.getByText(/1 of 6\s+targets found/)).toBeVisible();
+    /*
+     * Then one line: how much is done. Charmander is Charizard's earlier
+     * stage, so nothing is done yet: it is on its way.
+     */
+    await expect(page.getByText(/^0 of 6\s+done, 1 on its way$/)).toBeVisible();
+    await expect(
+      page.getByRole("progressbar", { name: "Targets done" }),
+    ).toBeVisible();
+    await expect(page.getByText("Following with changes")).toHaveCount(0);
 
     const planned = page.getByRole("region", { name: "Planned team" });
     const barOf = async () =>
@@ -525,32 +540,105 @@ test.describe("Team Planner", () => {
     }
 
     /*
-     * Only a target that differs wears the amber mark (Charmander stands in
-     * for Charizard). The words stay in what a tap opens.
+     * Charizard's card, in progress while you have Charmander, and
+     * no amber mark (a species on its way is no build difference). The
+     * rest stays in what a tap opens.
      */
     await expect(
       planned.getByRole("button", {
-        name: /^Charizard\b.*Differs from the Plan.*target 1\. Charmander, Team, slot 1\. In progress/,
+        name: /^Charizard\b.*target 1\. Charmander still has to evolve into Charizard$/,
       }),
     ).toBeVisible();
-    await expect(planned.getByText("Differs from the Plan")).toHaveCount(1);
-    /* Each place holds its card and nothing under it. */
-    await expect(planned.locator("li > :not(:first-child)")).toHaveCount(0);
+    await expect(planned.getByText("Differs from the Plan")).toHaveCount(0);
+    /* Each place holds its card and its one line. */
+    await expect(planned.locator("li p")).toHaveCount(6);
     await planned.getByRole("button", { name: /^Charizard\b/ }).click();
     const compare = page.getByRole("dialog", {
       name: /Target 1, Charizard, compared with this Play/,
     });
+    /*
+     * The head reads label, art, name on each side: no target number and
+     * no place line ("Team, slot 1"), and no status pill. Still to evolve,
+     * no sentence either: the Evolution line below says it.
+     */
+    const compareHead = compare
+      .locator('[data-no-pokemon-tip="subject"]')
+      .first();
+    await expect(compareHead).toHaveText(
+      /^In this Play\s*Charmander\s*Planned\s*Charizard$/,
+    );
+    /*
+     * Both Pokémon are drawn the same way, bare on the white head: nothing
+     * opens here, and the head takes neither one's type colour.
+     */
+    await expect(compareHead).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    const squares = await compareHead
+      .locator('span[aria-hidden="true"].rounded-lg')
+      .evaluateAll((spans) =>
+        spans.map((span) => {
+          const style = getComputedStyle(span);
+          const box = span.getBoundingClientRect();
+
+          return [
+            style.backgroundColor,
+            style.borderTopWidth,
+            style.boxShadow,
+            box.width,
+            box.height,
+          ].join(" ");
+        }),
+      );
+    expect(squares).toHaveLength(2);
+    expect(squares[0]).toBe(squares[1]);
+    expect(squares[0]).toMatch(/^rgba\(0, 0, 0, 0\) 0px none /);
+    /*
+     * Then only Charmander's evolution line, from yours (nothing to find:
+     * it's caught), each stage after its level. This Plan sets nothing
+     * more (Red has no abilities or natures), so there is nothing to check.
+     */
+    await expect(compare.getByRole("table")).toHaveCount(0);
+    await expect(compare.getByText("In progress")).toHaveCount(0);
     await expect(
-      compare.getByRole("cell", { name: "Charmander" }),
-    ).toBeVisible();
+      compare.getByRole("heading", { name: "Where to find it" }),
+    ).toHaveCount(0);
     await expect(
-      compare.getByText(
-        "The matched Pokémon is earlier in the planned evolution path.",
-      ),
-    ).toBeVisible();
+      compare.getByRole("list", { name: "Evolution" }).getByRole("listitem"),
+    ).toHaveText([
+      /^Charmander$/,
+      /^Level 16\s*Charmeleon$/,
+      /^Level 36\s*Charizard$/,
+    ]);
+    await expect(
+      compare.getByRole("heading", { name: "What the Plan sets" }),
+    ).toHaveCount(0);
     await expectAccessible(page);
     await page.keyboard.press("Escape");
     await expect(compare).toBeHidden();
+
+    /*
+     * A target not caught yet, with nothing more set by the Plan: "Not
+     * caught yet" shows once, then where Red has it, in plain words.
+     */
+    await planned.getByRole("button", { name: /^Pikachu\b/ }).click();
+    const missing = page.getByRole("dialog", {
+      name: /Target 3, Pikachu, compared with this Play/,
+    });
+    await expect(missing.getByRole("table")).toHaveCount(0);
+    await expect(missing.getByText("Not caught yet")).toHaveCount(1);
+    const finds = missing
+      .locator("section", {
+        has: page.getByRole("heading", { name: "Where to find it" }),
+      })
+      .getByRole("listitem");
+    await expect(finds).toHaveCount(1);
+    await expect(finds).toContainText(/^Pikachu: Viridian Forest/);
+    /* Pikachu is the start of its line in Red: no line to show. */
+    await expect(
+      missing.getByRole("heading", { name: "Evolution" }),
+    ).toHaveCount(0);
+    await expectAccessible(page);
+    await page.keyboard.press("Escape");
+    await expect(missing).toBeHidden();
 
     /* Outside the Plan draws what it has: no box for an empty reserve. */
     const outside = page.getByRole("region", { name: "Outside the Plan" });
@@ -622,8 +710,8 @@ test.describe("Team Planner", () => {
     const widths = isMobile ? [390, 360, 320] : [768, 1440];
     const planned = page.getByRole("region", { name: "Planned team" });
     /*
-     * In colour (Charmander and Ponyta count toward them), and Ninetales
-     * not caught yet.
+     * The Plan's Charizard and Rapidash, with Charmander and Ponyta on
+     * their way, and Ninetales not caught yet.
      */
     const targets = ["Charizard", "Rapidash", "Ninetales"].map((name) =>
       planned.getByRole("button", { name: new RegExp(`^${name}\\b`) }),

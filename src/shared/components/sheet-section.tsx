@@ -38,7 +38,10 @@ export const SheetSection = ({
       <div className="flex min-w-0 items-baseline gap-3">
         <h3
           className={
-            heading === "label" ? "text-ink-3 copy-label" : "title-card"
+            /* A label is Nunito: nothing under 16px is Baloo 2. */
+            heading === "label"
+              ? "text-ink-3 copy-label font-sans"
+              : "title-card"
           }
         >
           {title}

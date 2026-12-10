@@ -11,10 +11,13 @@ import { TeamPlanTargetCard } from "./team-plan-target-card";
 
 const render = (
   roster: Parameters<typeof buildTeamPlanSummary>[1],
-  props: { compact?: boolean; otherVersionName?: string | null } = {},
+  {
+    otherVersionName = null,
+    slot = 1,
+  }: { otherVersionName?: string | null; slot?: number } = {},
 ) => {
   const plan = buildTeamPlanSummary(
-    [buildPlanRow(1, { planned_ability_name: "Blaze" })],
+    [buildPlanRow(slot, { planned_ability_name: "Blaze" })],
     roster,
   );
 
@@ -22,29 +25,55 @@ const render = (
 
   return renderToStaticMarkup(
     <TeamPlanTargetCard
-      compact={props.compact}
       comparison={plan.comparisons[0]}
       mechanics={plan.mechanics}
       onSelect={() => {}}
-      otherVersionName={props.otherVersionName ?? null}
+      otherVersionName={otherVersionName}
     />,
   );
 };
 
 const exact = [buildMember("member-1", { ability_name: "Blaze" })];
 const differing = [buildMember("member-1", { ability_name: "Solar Power" })];
+const charmander = [
+  buildMember("member-1", {
+    ability_name: "Blaze",
+    species_name: "Charmander",
+  }),
+];
+
+/* The card's name, as it is drawn. */
+const nameOf = (markup: string) =>
+  markup.match(/data-slot="collector-name"[^>]*>(?:<[^>]+>)*([^<]+)</)?.[1];
+
+/* The line under the card: its words, as a screen reader meets them. */
+const lineOf = (markup: string) =>
+  markup
+    .match(/<\/button>(<p .*<\/p>)<\/div>$/)?.[1]
+    ?.replace(/<svg.*?<\/svg>/g, "")
+    .replace(/<[^>]+>/g, "")
+    .trim();
+/* The mark leading the line. */
+const markOf = (markup: string) =>
+  /<\/button><p [^>]*><svg [^>]*class="([^"]*)"/.exec(markup)?.[1] ?? "";
 
 describe("TeamPlanTargetCard", () => {
-  it("says how the target stands under its card on a computer, with no mark on the card", () => {
-    const markup = render(differing);
+  it("is the planned Pokémon's card with one plain line under it: done in its colour", () => {
+    const markup = render(exact);
 
-    expect(markup).toContain("Build differs");
-    expect(markup).toContain(">1 difference<");
-    expect(markup).not.toContain("Differs from the Plan");
+    expect(nameOf(markup)).toBe("Planned 1");
+    expect(lineOf(markup)).toBe("Done");
+    /* The Plan's blue tick leads it. */
+    expect(markOf(markup)).toMatch(/lucide-circle-check.*text-calm/);
+    expect(markup).toContain("card-frame");
+    expect(markup).not.toMatch(/Exact match|In progress|Team, slot|difference/);
+    expect(markup).not.toContain("collector-marks");
+    /* A screen reader hears the dialog's words on the card, then the line. */
+    expect(markup).toContain("target 1. Current matches the Plan");
   });
 
-  it("is the card alone on a phone, marked only where it differs from the Plan", () => {
-    const markup = render(differing, { compact: true });
+  it("marks a build that differs from the Plan, and says so under it", () => {
+    const markup = render(differing);
 
     /* The amber mark, its words read and not seen. */
     expect(markup).toMatch(
@@ -53,23 +82,50 @@ describe("TeamPlanTargetCard", () => {
     expect(markup).toContain(
       '<span class="sr-only">, Differs from the Plan</span>',
     );
-    /* Nothing under the card: its button is the whole of it. */
-    expect(markup).toMatch(/^(<link[^>]*>)?<button/);
-    expect(markup).toMatch(/<\/button>$/);
-    expect(markup).not.toContain(">1 difference<");
-    /* A screen reader still hears how it stands. */
-    expect(markup).toContain("Build differs. 1 difference");
-
-    expect(render(exact, { compact: true })).not.toContain("collector-marks");
-    expect(render([], { compact: true })).not.toContain("collector-marks");
+    expect(lineOf(markup)).toBe("Build differs");
+    expect(markOf(markup)).toMatch(/lucide-triangle-alert.*text-warn-ink/);
   });
 
-  it("reads the trade note of a target only the other game has", () => {
-    const markup = render([], { compact: true, otherVersionName: "Shield" });
+  it("shows the Plan's Pokémon in white while you have another of its family, saying which", () => {
+    const markup = render(charmander, { slot: 3 });
 
-    expect(markup).toContain("Not found. Shield only: trade for it.");
-    expect(
-      render(exact, { compact: true, otherVersionName: "Shield" }),
-    ).not.toContain("Shield only");
+    /* The Plan's Pokémon, never the one you have. */
+    expect(nameOf(markup)).toBe("Planned 3");
+    expect(markup).toContain("plain-card");
+    /* Another branch is no step toward the Plan: amber, not in progress. */
+    expect(lineOf(markup)).toBe("Other branch");
+    expect(markOf(markup)).toMatch(/lucide-triangle-alert.*text-warn-ink/);
+    /* The species alone is no build difference: no amber mark. */
+    expect(markup).not.toContain("collector-marks");
+    expect(markup).toContain(
+      "target 3. Charmander took another branch of Planned 3&#x27;s family",
+    );
+  });
+
+  it("draws a target not caught yet as the planned silhouette, with its trade note read", () => {
+    const markup = render([], { otherVersionName: "Shield" });
+
+    expect(nameOf(markup)).toBe("Planned 1");
+    expect(markup).toContain("empty-slot");
+    expect(lineOf(markup)).toBe("Not caught");
+    expect(markOf(markup)).toMatch(/lucide-circle .*text-ink-3/);
+    expect(markup).toContain(
+      "Catch Planned 1 or one of its family to start this target. Shield only: trade for it",
+    );
+    expect(render(exact, { otherVersionName: "Shield" })).not.toContain(
+      "Shield only",
+    );
+  });
+
+  it("draws a retired one in white, saying so", () => {
+    const markup = render([
+      buildMember("member-1", {
+        roster_state_name: "Retired",
+        roster_state_slug: "retired",
+      }),
+    ]);
+
+    expect(markup).toContain("plain-card");
+    expect(lineOf(markup)).toBe("Retired");
   });
 });

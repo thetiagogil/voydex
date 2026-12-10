@@ -35,11 +35,13 @@ type PokemonCollectorCardProps = {
    * A card standing for a Pokémon that isn't yours right now, such as a
    * Plan's target in a Play: `missing` (not caught yet) is the Pokédex's
    * dashed outline round its silhouette, `past` (it was yours here, then
-   * retired or was replaced) the same card in white. `unowned` is one you
-   * never had on a team (a favourite at no Plays): the same white card, as
-   * the colour is for what is yours.
+   * retired or was replaced) the same card in white. `pending` is one you
+   * have only part of the way (another of its family: an earlier stage, a
+   * form or a branch), and `unowned` one you never had on a team (a
+   * favourite at no Plays): the same white card, as the colour is for what
+   * is yours.
    */
-  absent?: "missing" | "past" | "unowned";
+  absent?: "missing" | "past" | "pending" | "unowned";
   className?: string;
   /*
    * In a Play's Pokédex: caught is the card of yours with the Poké Ball,
@@ -215,7 +217,10 @@ export const PokemonCollectorCard = ({
   const sizeClassName = collectorCardSizeClassNames[size];
   /* The top line's right end: the count, else the level (a team card). */
   const topRight = count || (level ? `Lv. ${level}` : null);
-  /* The top line's words: a number at its left end, a count or level at its right. */
+  /*
+   * The top line's words: a number at its left end, a count or level at its
+   * right.
+   */
   const hasWords = Boolean(number || topRight);
   /* Its marks, which stand at its left end, after the number. */
   const hasMarks = shiny || Boolean(warning);
@@ -238,9 +243,12 @@ export const PokemonCollectorCard = ({
     artBelowLine && !number && (hasWords || keepTopLine);
   /* Not caught, or not yours now: a dashed outline round the silhouette. */
   const missing = dexState === "missing" || absent === "missing";
-  /* Seen, yours before, or never yours: the card in white. */
+  /* Seen, yours before or only in part, or never yours: in white. */
   const white =
-    dexState === "seen" || absent === "past" || absent === "unowned";
+    dexState === "seen" ||
+    absent === "past" ||
+    absent === "pending" ||
+    absent === "unowned";
   /* Either keeps the shape without the colour. */
   const plain = missing || white;
 
@@ -432,6 +440,7 @@ export const PokemonCollectorCard = ({
       <Link
         href={href}
         style={style}
+        data-collector-card
         className={cardClassName}
         {...tiltHandlers}
       >
@@ -445,6 +454,7 @@ export const PokemonCollectorCard = ({
         aria-pressed={selected}
         onClick={onClick}
         style={style}
+        data-collector-card
         className={cardClassName}
         {...tiltHandlers}
       >
@@ -453,7 +463,12 @@ export const PokemonCollectorCard = ({
     );
   } else {
     card = (
-      <article style={style} className={cardClassName} {...tiltHandlers}>
+      <article
+        style={style}
+        data-collector-card
+        className={cardClassName}
+        {...tiltHandlers}
+      >
         {content}
       </article>
     );

@@ -1,8 +1,12 @@
 import { buildTeamPlanMemberComparison } from "./team-plan-comparison-builder";
+import { getTeamPlanStanding } from "./team-plan-standing";
+import {
+  emptyTeamPlanGuideSource,
+  getTeamPlanGuide,
+  type TeamPlanGuideSource,
+} from "./team-plan-guide";
 import { matchTeamPlanMembers } from "./team-plan-member-matching";
 import type {
-  MainlinePlayTeamPlanFollowingState,
-  MainlinePlayTeamPlanMemberComparison,
   MainlinePlayTeamPlanRow,
   MainlinePlayTeamPlanSummary,
 } from "@/modules/mainline/features/plays/hub/types";
@@ -20,29 +24,11 @@ import type {
 
 type PlannedReferences = {
   attributes: PokemonAttributes[];
+  /* The forms on the targets' roads and where this game has them. */
+  /* Null or left out when it couldn't be read: no road then. */
+  guide?: TeamPlanGuideSource | null;
   mechanics: GameMechanicsProfile;
   types: Type[];
-};
-
-const getFollowingState = (
-  comparisons: MainlinePlayTeamPlanMemberComparison[],
-  rosterCount: number,
-): MainlinePlayTeamPlanFollowingState => {
-  if (
-    !comparisons.length ||
-    (!rosterCount && comparisons.every((row) => !row.playMember))
-  ) {
-    return "not-started";
-  }
-
-  const found = comparisons.filter((row) => row.playMember);
-
-  if (!found.length) return "not-following";
-  if (comparisons.every((row) => row.status === "exact-match")) {
-    return "following";
-  }
-
-  return "following-with-changes";
 };
 
 const getPlannedMembers = (rows: MainlinePlayTeamPlanRow[]) => {
@@ -79,10 +65,13 @@ export const buildMainlinePlayTeamPlanSummary = (
     roster,
     evolutionEdges,
   );
+  const guideSource: TeamPlanGuideSource = plannedReferences.guide ?? {
+    ...emptyTeamPlanGuideSource,
+    edges: evolutionEdges,
+  };
   const comparisons = plannedMembers.map((planned) => {
     const match = matchByPlanMemberId.get(planned.team_plan_member_id ?? "");
-
-    return buildTeamPlanMemberComparison({
+    const comparison = buildTeamPlanMemberComparison({
       mechanics: plannedReferences.mechanics,
       member: match?.member ?? null,
       planned,
@@ -92,6 +81,8 @@ export const buildMainlinePlayTeamPlanSummary = (
       ),
       relation: match?.relation ?? null,
     });
+
+    return { ...comparison, guide: getTeamPlanGuide(comparison, guideSource) };
   });
   const offPlanMembers = roster.filter(
     (member) =>
@@ -101,11 +92,13 @@ export const buildMainlinePlayTeamPlanSummary = (
 
   return {
     comparisons,
-    exactMatchCount: comparisons.filter((row) => row.status === "exact-match")
+    /* The Pokémon the Plan asks for, still yours (whatever its build). */
+    doneCount: comparisons.filter((row) => getTeamPlanStanding(row) === "done")
       .length,
-    foundCount: comparisons.filter((row) => row.playMember).length,
-    followingState: getFollowingState(comparisons, roster.length),
-    linkedPlayCount: Number(plan.linked_play_count ?? 0),
+    /* Yours at an earlier stage: it only has to evolve. */
+    onItsWayCount: comparisons.filter(
+      (row) => row.status === "earlier-evolution",
+    ).length,
     mechanics: plannedReferences.mechanics,
     notes: plan.team_plan_notes,
     offPlanCount: offPlanMembers.length,

@@ -111,9 +111,6 @@ export type MainlinePlayTeamPlanRows = {
   types: Type[];
 };
 
-export type MainlinePlayTeamPlanFollowingState =
-  "following" | "following-with-changes" | "not-following" | "not-started";
-
 export type MainlinePlayTeamPlanRelation =
   | "exact"
   | "alternate-form"
@@ -147,6 +144,32 @@ export type MainlinePlayTeamPlanMoveComparison = {
   planned: MainlinePlayTeamPlanMoveTarget | null;
 };
 
+/* A form on a target's road, with what it takes to draw it. */
+export type TeamPlanGuideForm = {
+  id: number;
+  name: string;
+  slug: string;
+  typeSlugs: readonly string[];
+};
+
+/* One place this Play's game has a form, in the order its ways sort. */
+export type TeamPlanCatchSpot = {
+  formId: number;
+  levelMin: number | null;
+  place: string;
+  waySortOrder: number;
+};
+
+/* How to reach a target: where to catch it, then what to evolve it into. */
+export type TeamPlanGuide = {
+  /* Where this game has the target or a stage before it, nearest first. */
+  catchSpots: { form: TeamPlanGuideForm; spots: TeamPlanCatchSpot[] }[];
+  /* Each evolution still to go, with its condition ("Level 36"). */
+  evolve: { condition: string | null; form: TeamPlanGuideForm }[];
+  /* Whether this game's places were read: none found then means none listed. */
+  placesKnown: boolean;
+};
+
 export type MainlinePlayTeamPlanMemberComparison = {
   build: {
     ability: MainlinePlayTeamPlanCriterion;
@@ -154,6 +177,8 @@ export type MainlinePlayTeamPlanMemberComparison = {
     heldItem: MainlinePlayTeamPlanCriterion;
     nature: MainlinePlayTeamPlanCriterion;
   };
+  /* How to reach it from where this Play stands; empty when there is no road. */
+  guide: TeamPlanGuide;
   memberNotes: string | null;
   moves: MainlinePlayTeamPlanMoveComparison[];
   planMemberId: string;
@@ -172,13 +197,11 @@ export type MainlinePlayTeamPlanMemberComparison = {
 
 export type MainlinePlayTeamPlanSummary = {
   comparisons: MainlinePlayTeamPlanMemberComparison[];
-  exactMatchCount: number;
-  foundCount: number;
-  followingState: MainlinePlayTeamPlanFollowingState;
-  linkedPlayCount: number;
+  doneCount: number;
   mechanics: GameMechanicsProfile;
   notes: string | null;
   offPlanCount: number;
+  onItsWayCount: number;
   /* Recorded in the Play, but not matched to any of the Plan's targets. */
   offPlanMembers: MainlinePlayTeamMember[];
   planId: string;

@@ -33,7 +33,7 @@ export const TeamPlanOffPlanSection = ({
     <SectionHead
       title="Outside the Plan"
       titleId="team-plan-off-plan-title"
-      aside="Recorded in this Play, but not one of the Plan's targets"
+      aside="Caught, but not in the Plan"
     />
     {groups.map((group) => {
       const groupMembers = members.filter(
