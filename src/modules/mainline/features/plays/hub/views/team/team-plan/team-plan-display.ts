@@ -1,71 +1,40 @@
-import type {
-  MainlinePlayTeamPlanFollowingState,
-  MainlinePlayTeamPlanStatus,
-} from "@/modules/mainline/features/plays/hub/types";
+import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
+import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 
-export const getTeamPlanFollowingLabel = (
-  state: MainlinePlayTeamPlanFollowingState,
+/*
+ * How a Plan's target stands in this Play, in one plain sentence that names
+ * both Pokémon: the compare dialog's verdict under the two of them.
+ */
+export const getTeamPlanVerdict = (
+  comparison: Pick<
+    MainlinePlayTeamPlanMemberComparison,
+    "plannedName" | "playMember" | "status"
+  >,
 ) => {
-  switch (state) {
-    case "following":
-      return "Following the plan";
-    case "following-with-changes":
-      return "Following with changes";
-    case "not-following":
-      return "Not following the plan";
-    case "not-started":
-      return "Plan not started";
-  }
-};
+  const planned = comparison.plannedName;
+  const recorded = comparison.playMember
+    ? getPlayTeamMemberName(comparison.playMember)
+    : planned;
 
-export const getTeamPlanStatusLabel = (status: MainlinePlayTeamPlanStatus) => {
-  switch (status) {
-    case "exact-match":
-      return "Exact match";
-    case "build-differs":
-      return "Build differs";
-    case "alternate-form":
-      return "Alternate form";
-    case "earlier-evolution":
-      return "In progress";
-    case "later-evolution":
-      return "Evolved beyond plan";
-    case "branched-evolution":
-      return "Branched evolution";
-    case "retired":
-      return "Previously used · retired";
-    case "replaced":
-      return "Previously used · replaced";
-    case "not-found":
-      return "Not found";
+  switch (comparison.status) {
     case "exact":
-      return "Exact identity";
-  }
-};
-
-export const getTeamPlanStatusDescription = (
-  status: MainlinePlayTeamPlanStatus,
-) => {
-  switch (status) {
     case "exact-match":
-      return "Species, form, and every specified build field match the Plan.";
+      return `${recorded} matches the Plan.`;
     case "build-differs":
-      return "Species and form match, but at least one specified build field differs.";
+      return `${recorded} is here, but its build differs from the Plan.`;
     case "alternate-form":
-      return "The Play uses the planned species in a different form.";
+      return `${recorded} is here, in another form than the Plan's.`;
     case "earlier-evolution":
-      return "The matched Pokémon is earlier in the planned evolution path.";
+      return `${recorded} still has to evolve into ${planned}.`;
     case "later-evolution":
-      return "The matched Pokémon evolved beyond the species recorded in the Plan.";
+      return `${recorded} has evolved past ${planned}.`;
     case "branched-evolution":
-      return "The matched Pokémon belongs to the same family on another branch.";
+      return `${recorded} took another branch of ${planned}'s family.`;
     case "retired":
-      return "This planned family was used earlier in the Play, then retired.";
+      return `${recorded} was on this Play's team, then retired.`;
     case "replaced":
-      return "This planned family was used earlier in the Play, then replaced.";
+      return `${recorded} was on this Play's team, then replaced.`;
     case "not-found":
-      return "No existing Play Pokémon belongs to this planned family.";
-    case "exact":
-      return "Species and form match.";
+      return `Catch ${planned} or one of its family to start this target.`;
   }
 };

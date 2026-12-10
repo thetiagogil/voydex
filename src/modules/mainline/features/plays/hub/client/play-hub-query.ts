@@ -44,6 +44,7 @@ import type {
   MainlinePlayTeamRosterData,
   MainlinePlayHistoryData,
   MainlinePlayTeamPlanData,
+  MainlinePlayTeamPlanRows,
   PlayHeaderEditing,
 } from "@/modules/mainline/features/plays/hub/types";
 import { readMainlinePlayMomentContext } from "@/modules/mainline/features/plays/shared/client/play-moment-context-reader";
@@ -57,6 +58,7 @@ import {
   readMainlinePlayOtherVersionExclusives,
   readMainlinePlayTeamPlanRows,
 } from "@/modules/mainline/features/plays/hub/views/team/client/team-plan-reader";
+import { readMainlinePlayTeamPlanGuide } from "@/modules/mainline/features/plays/hub/views/team/client/team-plan-guide-reader";
 import { emptyRuleCheckContext } from "@/modules/mainline/features/plays/shared/data/rule-checks";
 import { readPlayRuleCheckContext } from "@/modules/mainline/features/plays/hub/views/team/team-roster/client/rule-check-reader";
 import { resolveGameMechanics } from "@/modules/reference/features/games/domain/game-mechanics";
@@ -425,6 +427,11 @@ export const getMainlinePlayAddPokemonData = async (
     : null;
 };
 
+const plannedFormIdsOf = (rows: MainlinePlayTeamPlanRows) =>
+  rows.rows.flatMap((row) =>
+    row.target_form_id === null ? [] : [row.target_form_id],
+  );
+
 export const getMainlinePlayTeamPlanData = async (
   playId: string,
 ): Promise<MainlinePlayTeamPlanData | null> => {
@@ -440,34 +447,49 @@ export const getMainlinePlayTeamPlanData = async (
     playId,
     context.play.generation_id,
   );
-  const [teamRows, teamPlanRows, followablePlans, otherVersionExclusives] =
-    await Promise.all([
-      readMainlinePlayTeamRows(
-        context.supabase,
+  const teamRowsPromise = readMainlinePlayTeamRows(
+    context.supabase,
+    playId,
+    context.play.generation_id,
+    context.play.version_group_id,
+  );
+  const [
+    teamRows,
+    teamPlanRows,
+    followablePlans,
+    otherVersionExclusives,
+    guide,
+  ] = await Promise.all([
+    teamRowsPromise,
+    teamPlanRowsPromise,
+    readMainlinePlayFollowablePlans(context.supabase, {
+      userId: context.userId,
+      versionGroupId: context.play.version_group_id,
+    }),
+    /* Chained on the Plan's rows: it needs their planned forms. */
+    teamPlanRowsPromise.then((rows) =>
+      readMainlinePlayOtherVersionExclusives(context.supabase, {
+        formIds: plannedFormIdsOf(rows),
+        gameId: context.play.game_id,
         playId,
-        context.play.generation_id,
-        context.play.version_group_id,
-      ),
-      teamPlanRowsPromise,
-      readMainlinePlayFollowablePlans(context.supabase, {
-        userId: context.userId,
         versionGroupId: context.play.version_group_id,
       }),
-      /* Chained on the Plan's rows: it needs their planned forms. */
-      teamPlanRowsPromise.then((rows) =>
-        readMainlinePlayOtherVersionExclusives(context.supabase, {
-          formIds: rows.rows.flatMap((row) =>
-            row.target_form_id === null ? [] : [row.target_form_id],
-          ),
-          gameId: context.play.game_id,
-          playId,
-          versionGroupId: context.play.version_group_id,
-        }),
-      ),
-    ]);
+    ),
+    /* And on the game's evolutions, for the stages before each target. */
+    Promise.all([teamRowsPromise, teamPlanRowsPromise]).then(([team, rows]) =>
+      readMainlinePlayTeamPlanGuide(context.supabase, {
+        edges: team?.evolutionEdges ?? [],
+        gameId: context.play.game_id,
+        generationId: context.play.generation_id,
+        plannedFormIds: plannedFormIdsOf(rows),
+        versionGroupId: context.play.version_group_id,
+      }),
+    ),
+  ]);
 
   return buildMainlinePlayTeamPlanData({
     followablePlans,
+    guide,
     otherVersionExclusives,
     play: context.play,
     teamPlanRows,

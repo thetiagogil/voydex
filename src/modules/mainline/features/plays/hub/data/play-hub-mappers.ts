@@ -3,6 +3,7 @@ import type { PlayTracking } from "@/config/play-tracking";
 import { buildMainlinePlayTeamPreview } from "@/modules/mainline/features/plays/hub/data/team-member-mappers";
 import { buildMainlinePlayOverviewTeamPreview } from "@/modules/mainline/features/plays/hub/views/overview/data/team-preview-mapper";
 import { buildMainlinePlayTeamPlanSummary } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-mapper";
+import type { TeamPlanGuideSource } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-guide";
 import type {
   MainlinePlayAddPokemonData,
   MainlinePlayFollowablePlan,
@@ -299,6 +300,8 @@ export const buildMainlinePlayAddPokemonData = (
 export const buildMainlinePlayTeamPlanData = (
   params: MainlinePlayTeamContextParams & {
     followablePlans?: MainlinePlayFollowablePlan[];
+    /* The forms on the targets' roads and where this game has them. */
+    guide?: TeamPlanGuideSource | null;
     /* Planned forms another game has to itself (see the summary's field). */
     otherVersionExclusives?: Record<number, string>;
     teamPlanRows: MainlinePlayTeamPlanRows;
@@ -311,6 +314,7 @@ export const buildMainlinePlayTeamPlanData = (
     params.teamRows.evolutionEdges ?? [],
     {
       attributes: params.teamPlanRows.attributes,
+      guide: params.guide,
       mechanics: resolvePlayMechanics(params.play),
       types: params.teamPlanRows.types,
     },

@@ -330,7 +330,14 @@ glass.
   stands at one place and size on every team card, with a level or
   without one (chosen 2026-12-04). The Team Planner's cards never show a
   level and leave it out, so its small cards on a phone keep a big
-  picture. Browser tests measure all of this. A
+  picture. A Plan's target in a Play is always the planned Pokémon's
+  card, so the cards read as the Plan, with one plain line under it
+  (`copy-meta`) led by a mark: the blue tick and "Done" in its colour, the
+  blue ring with a dot and "In progress" in white (`absent="pending"`) while you
+  have another of its family (its sheet says what is left), the empty ring
+  and "Retired", "Replaced" or "Not caught" (the dashed silhouette). The
+  sheet's checklist takes the same marks (`TeamPlanMark`, chosen
+  2026-12-10). Browser tests measure all of this. A
   collector card says its count in words ("4 Plays"), not in a mark, and shows no slot
   number: only a pool tile says which slot it took. A mark that is not in
   a collector card's panel is a disc in the one `bubble` white band (24px:

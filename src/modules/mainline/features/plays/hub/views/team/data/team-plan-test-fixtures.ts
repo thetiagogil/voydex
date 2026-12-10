@@ -1,3 +1,4 @@
+import type { TeamPlanGuideSource } from "./team-plan-guide";
 import { buildMainlinePlayTeamPlanSummary as mapMainlinePlayTeamPlanSummary } from "./team-plan-mapper";
 import type { MainlinePlayTeamPlanRow } from "@/modules/mainline/features/plays/hub/types";
 import type {
@@ -27,12 +28,18 @@ export const buildTeamPlanSummary = (
   evolutionEdges: PokemonEvolutionEdge[] = [],
   references: {
     attributes?: PokemonAttributes[];
+    guide?: Omit<TeamPlanGuideSource, "edges" | "read">;
     mechanics?: GameMechanicsProfile;
     types?: Type[];
   } = {},
 ) => {
   return mapMainlinePlayTeamPlanSummary(rows, roster, evolutionEdges, {
     attributes: references.attributes ?? [],
+    guide: references.guide && {
+      ...references.guide,
+      edges: evolutionEdges,
+      read: true,
+    },
     mechanics: references.mechanics ?? modernMechanics,
     types: references.types ?? [],
   });
@@ -70,6 +77,7 @@ export const buildMember = (
     form_id: 1,
     gender: "unknown",
     held_item_id: null,
+    level: null,
     moves: [],
     nature_id: null,
     play_pokemon_id: id,
@@ -100,4 +108,29 @@ export const plannedMove = (
   move_id: moveId,
   name,
   slot,
+});
+
+/* An evolution from one form to the next, as the game's edges hold it. */
+export const buildEdge = (
+  fromFormId: number,
+  toFormId: number,
+  overrides: Partial<PokemonEvolutionEdge> = {},
+) =>
+  ({
+    condition_summary: `Level ${toFormId * 10}`,
+    from_form_id: fromFormId,
+    from_species_id: fromFormId,
+    sort_order: 1,
+    to_form_id: toFormId,
+    to_species_id: toFormId,
+    version_group_id: null,
+    ...overrides,
+  }) as PokemonEvolutionEdge;
+
+/* A form on a target's road: "Stage 2" for form 2. */
+export const buildGuideForm = (id: number) => ({
+  id,
+  name: `Stage ${id}`,
+  slug: `stage-${id}`,
+  typeSlugs: ["fire"],
 });
