@@ -51,6 +51,7 @@ const MomentCard = ({ moment }: { moment: HomeProfile["moments"][number] }) => {
   return (
     <RecordRow
       variant="card"
+      preview
       href={appRoutes.mainlinePlayHistoryMoment(
         moment.event.play_id ?? "",
         moment.event.event_id ?? "",

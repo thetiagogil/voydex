@@ -93,4 +93,15 @@ describe("RecordRow's tip", () => {
   it("lays its lines out as spans, which a button may hold", () => {
     expect(row({ description })).not.toMatch(/<p[ >]/);
   });
+
+  it("prints the text, cut at two lines, in a short list's preview", () => {
+    const markup = row({ description, preview: true });
+
+    expect(markup).toContain(
+      `<span class="text-ink-2 copy-note line-clamp-2">${description}</span>`,
+    );
+    /* Printed once, so it is no screen reader's description as well. */
+    expect(markup).not.toContain("aria-description");
+    expect(markup).toContain('data-slot="moment-tip-trigger"');
+  });
 });

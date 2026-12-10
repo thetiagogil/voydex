@@ -16,6 +16,8 @@ type PlayMomentRowProps = {
   variant?: "row" | "timeline";
   /* When it happened, after the kind in the kicker. */
   when?: ReactNode;
+  /* A short list's card prints the text too, cut at two lines. */
+  preview?: boolean;
   /* Let what happened wrap in full. */
   wrap?: boolean;
 };
@@ -24,6 +26,7 @@ type PlayMomentRowProps = {
 export const PlayMomentRow = ({
   context,
   event,
+  preview,
   variant,
   when,
   wrap,
@@ -35,6 +38,7 @@ export const PlayMomentRow = ({
   return (
     <RecordRow
       medallionFaded={record.faded}
+      preview={preview}
       tipWhen={
         happenedAt ? (
           <PlayMomentTime value={happenedAt} format="dayTime" />

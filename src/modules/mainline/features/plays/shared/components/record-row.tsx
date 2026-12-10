@@ -17,8 +17,8 @@ type RecordRowProps = {
   className?: string;
   /*
    * The text that explains the moment (the player's note, or the game's own
-   * words for a milestone). The card never prints it: it opens in a tip
-   * card (`MomentTip`) from anywhere on the card.
+   * words for a milestone). It opens whole in a tip card (`MomentTip`) from
+   * anywhere on the card, and only a `preview` prints it.
    */
   description?: string | null;
   headline: ReactNode;
@@ -60,6 +60,12 @@ type RecordRowProps = {
    * covers its own `when`, so a time that showed on hovering it shows here.
    */
   tipWhen?: ReactNode;
+  /*
+   * A short list of the latest moments (Overview, Home, a Pokémon's own)
+   * prints the text too, cut at two lines. A long list (History) keeps to
+   * the quick facts.
+   */
+  preview?: boolean;
   /* Let what happened wrap in full instead of truncating. */
   wrap?: boolean;
 };
@@ -82,6 +88,7 @@ export const RecordRow = ({
   medallion,
   medallionFaded = false,
   picture,
+  preview = false,
   tipWhen,
   variant = "row",
   when,
@@ -117,8 +124,13 @@ export const RecordRow = ({
       <span className={cn("text-ink copy-strong block", !wrap && "truncate")}>
         {headline}
       </span>
+      {preview && description ? (
+        <span className="text-ink-2 copy-note line-clamp-2">{description}</span>
+      ) : null}
     </>
   );
+  /* A screen reader hears the tip's text with the card, unless it prints. */
+  const tipDescription = preview ? undefined : (description ?? undefined);
   /*
    * The words open the tip, their press stretched over the whole card (or
    * row); a medallion keeps its own tip above it. A link card's words stay
@@ -132,8 +144,7 @@ export const RecordRow = ({
           <button
             type="button"
             data-slot="moment-tip-trigger"
-            /* A screen reader hears the tip's text with the card. */
-            aria-description={description ?? undefined}
+            aria-description={tipDescription}
             className="focus-ring block w-full min-w-0 cursor-help rounded-xs text-left after:absolute after:inset-0"
           />
         }
@@ -211,8 +222,7 @@ export const RecordRow = ({
           render={
             <Link
               href={href}
-              /* A screen reader hears the tip's text with the link. */
-              aria-description={description ?? undefined}
+              aria-description={tipDescription}
               className={linkClassName}
             />
           }

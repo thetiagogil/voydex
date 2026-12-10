@@ -100,7 +100,7 @@ test.describe("Moment tips", () => {
     await expect(trigger).toBeFocused();
   });
 
-  test("a recorded milestone's own words open from Latest moments", async ({
+  test("Latest moments prints the words, and its tip holds them whole", async ({
     page,
     isMobile,
   }) => {
@@ -122,11 +122,19 @@ test.describe("Moment tips", () => {
     /* The card says only the day, the tip the time too. */
     await expect(latest).not.toContainText(/\d:\d{2}/);
     await expect(momentTip(page)).toContainText(/Today · \d{1,2}:\d{2}/);
-    /* What the tip explains is nowhere on the card. */
-    await expect(latest).not.toContainText(await words.innerText());
+    /* A short list prints the words too, cut at two lines. */
+    const text = await words.innerText();
+    const preview = latest.locator(".line-clamp-2");
+
+    await expect(preview).toHaveText(text);
+    /* Printed, so a screen reader reads them once, not again as a description. */
+    await expect(latest.getByRole("button")).not.toHaveAttribute(
+      "aria-description",
+      /.+/,
+    );
   });
 
-  test("Home's card opens its moment, with its words in a tip on hover", async ({
+  test("Home's card opens its moment, its words printed and in a tip", async ({
     page,
     isMobile,
   }) => {
@@ -145,9 +153,9 @@ test.describe("Moment tips", () => {
     await expect(words).not.toHaveText("");
     const text = await words.innerText();
 
-    await expect(link).not.toContainText(text);
-    /* A screen reader hears the words with the link. */
-    await expect(link).toHaveAttribute("aria-description", text);
+    /* Printed on the card, so the link's own words carry them. */
+    await expect(link).toContainText(text);
+    await expect(link).not.toHaveAttribute("aria-description", /.+/);
 
     /* A click still opens the moment in its Play's History. */
     await link.click();
