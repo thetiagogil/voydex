@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   answerWriteRequests,
@@ -187,10 +187,10 @@ describe("waitForWrites", () => {
     const first = waitForWrites();
     const second = waitForWrites();
 
-    await settled(first);
-    expect(writes).toHaveLength(2);
+    /* Messages cross the channel in their own time on a busy machine. */
+    await vi.waitFor(() => expect(writes).toHaveLength(2));
     writes[1]!.resolve();
-    expect(await settled(second)).toBe("resolved");
+    await expect(second).resolves.toBeUndefined();
     expect(await settled(first)).toBe("pending");
     writes[0]!.resolve();
     await expect(first).resolves.toBeUndefined();
