@@ -21,14 +21,17 @@ to Statistics), and it owns no mutation of its own.
   - Then, in two columns from 1024px: **activity history** (a square for
     each of the last 26 weeks' days, by when the moments happened: an empty
     square with a thin line for a day with none, filled in blue for any,
-    deeper for more; pointing at, tabbing to or tapping a day opens its tip
-    card: the day and how many moments on the frame, then each Play with a
+    deeper for more; pointing at or tabbing to a day opens its tip card:
+    the day and how many moments on the frame, then each Play with a
     moment that day (its cover and name, the Play with the latest moment
     first) and, up to six moments, its moments one by one, newest first,
     each with its medallion and what happened; a busier day gives each Play
     one row with its count and its moments by kind ("Story 3 · Notes 15"),
-    so nothing is cut; the line under it sums the weeks up; 13 weeks on
-    phones), **your games** (one cover per game,
+    the first five Plays and then "and 3 more Plays", so the tip never
+    scrolls; pressing a day (a tap on a phone) opens the whole day in a
+    sheet: each Play's name with a link to its History, then every moment
+    card of that day, newest first, with its time; the line under it sums
+    the weeks up; 13 weeks on phones), **your games** (one cover per game,
     the latest first) and **favourite Pokémon**, each short with a link to
     the Collection; and **latest moments**: the newest six across
     every Play, in one column, each with its Play's cover, its kind and

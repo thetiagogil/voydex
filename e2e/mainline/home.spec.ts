@@ -98,6 +98,37 @@ test.describe("Home", () => {
     await page.keyboard.press("Escape");
     await expect(tip).toBeHidden();
     await expect(today).toBeFocused();
+
+    /* Enter (or a click) opens the whole day in a sheet, by Play. */
+    await page.keyboard.press("Enter");
+    const sheet = page.getByRole("dialog", {
+      name: /^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4}$/,
+    });
+
+    await expect(sheet).toContainText("2 moments in 2 Plays");
+    await expect(
+      sheet.getByRole("heading", { level: 3, name: blueName }),
+    ).toBeVisible();
+    await expect(
+      sheet.getByRole("list", { name: redName }).getByRole("listitem"),
+    ).toHaveCount(1);
+    await expect(sheet).toContainText("Squirtle chose you");
+    await expect(
+      sheet.getByRole("link", { name: /History/ }).first(),
+    ).toHaveAttribute("href", /\/app\/plays\/play\/history\?id=/);
+    await expect(tip).toBeHidden();
+    await expectAccessible(page);
+
+    /*
+     * Escape gives the focus back to the day, which shows its tip again as
+     * any day does on a keyboard's focus. A second Escape closes that.
+     */
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await expect(tip).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(tip).toBeHidden();
+    await expect(today).toBeFocused();
   });
 
   test("a busy day sums each Play up by kind instead of listing every moment", async ({

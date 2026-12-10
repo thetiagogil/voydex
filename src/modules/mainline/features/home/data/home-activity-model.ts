@@ -15,6 +15,9 @@ export const HOME_ACTIVITY_WEEKS = 26;
  */
 export const HOME_ACTIVITY_LISTED_MOMENTS = 6;
 
+/* The most Plays a busy day's tip names: the rest are counted. */
+export const HOME_ACTIVITY_LISTED_PLAYS = 5;
+
 export type HomeActivityDay = {
   count: number;
   /* "YYYY-MM-DD" in the viewer's time zone. */

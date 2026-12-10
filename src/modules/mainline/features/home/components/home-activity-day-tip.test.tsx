@@ -1,74 +1,19 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import type { HomeActivityDay } from "@/modules/mainline/features/home/data/home-activity-model";
-import type { HomeMoment } from "@/modules/mainline/features/home/types";
-import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
+import {
+  badge,
+  caught,
+  contextByPlayId,
+  day,
+  moment,
+  note,
+} from "./home-activity-test-fixtures";
 
 import {
   describeHomeActivityCount,
   HomeActivityDayTip,
 } from "./home-activity-day-tip";
-
-const plays = {
-  blue: { gameName: "Pokémon Blue", playName: "Blue Nuzlocke" },
-  red: { gameName: "Pokémon Red", playName: "Red run" },
-};
-
-const moment = (
-  id: string,
-  playId: keyof typeof plays,
-  time: string,
-  fields: Partial<Record<string, unknown>>,
-): HomeMoment => ({
-  coverImageUrl: null,
-  event: {
-    body: null,
-    created_at: `2026-11-18T${time}:00Z`,
-    event_id: id,
-    event_type_name: null,
-    happened_at: null,
-    milestone_id: null,
-    play_id: playId,
-    pokemon_refs: [],
-    timeline_order: 0,
-    title: null,
-    ...fields,
-  } as unknown as MainlinePlayTimelineEvent,
-  gameSlug: null,
-  ...plays[playId],
-});
-
-const caught = moment("caught", "red", "09:00", {
-  event_type_slug: "pokemon_added",
-  pokemon_refs: [
-    {
-      form_id: 25,
-      image_url: "https://assets.test/pikachu.webp",
-      role: "subject",
-      slug: "pikachu",
-      species_name: "Pikachu",
-    },
-  ],
-});
-const badge = moment("badge", "red", "11:00", {
-  event_type_slug: "story_milestone",
-  milestone_id: 3,
-  milestone_name: "Boulder Badge",
-  title: "Boulder Badge",
-});
-const note = moment("note", "blue", "10:00", {
-  event_type_slug: "journal_note",
-  title: "Lost Rattata to a crit",
-});
-
-const day = (moments: HomeMoment[]): HomeActivityDay => ({
-  count: moments.length,
-  day: "2026-11-18",
-  future: false,
-  level: 2,
-  moments,
-});
 
 describe("describeHomeActivityCount", () => {
   it("names how many moments, and in how many Plays only when more than one", () => {
@@ -79,23 +24,6 @@ describe("describeHomeActivityCount", () => {
     );
   });
 });
-
-/* What Red run knows: Brock's badge and Pikachu's type. */
-const contextByPlayId = {
-  red: {
-    badgeByMilestoneId: [
-      [
-        3,
-        {
-          imageUrl: "https://assets.test/badges/boulder-badge.webp",
-          type: "rock",
-        },
-      ],
-    ],
-    trophyMilestoneIds: [],
-    typeSlugsByFormId: [[25, ["electric"]]],
-  },
-} satisfies Parameters<typeof HomeActivityDayTip>[0]["contextByPlayId"];
 
 describe("HomeActivityDayTip", () => {
   const markup = renderToStaticMarkup(
@@ -148,8 +76,8 @@ describe("HomeActivityDayTip", () => {
     expect(plain).not.toContain("--type-electric");
   });
 
-  it("scrolls inside the card when it runs long", () => {
-    expect(markup).toContain('data-slot="tip-scroll"');
+  it("never scrolls: a day it lists fits the tip", () => {
+    expect(markup).not.toContain("tip-scroll");
   });
 });
 
@@ -196,5 +124,36 @@ describe("HomeActivityDayTip on a busy day", () => {
 
     expect(six.match(/moment-ring-small/g)).toHaveLength(6);
     expect(six).not.toContain("Team 4");
+  });
+});
+
+describe("HomeActivityDayTip on a day in many Plays", () => {
+  /* Eight Plays with a moment each: five named, three counted. */
+  const ids = ["a", "b", "c", "d", "e", "f", "g", "h"];
+  const many = renderToStaticMarkup(
+    <HomeActivityDayTip
+      contextByPlayId={{}}
+      day={day(
+        ids.map((id, index) => ({
+          ...moment(`m-${id}`, "red", `1${index}:00`, {
+            event_type_slug: "journal_note",
+            play_id: id,
+            title: "A note",
+          }),
+          playName: `Play ${id.toUpperCase()}`,
+        })),
+      )}
+    />,
+  );
+
+  it("names the five Plays with the latest moments, then how many more", () => {
+    for (const name of ["Play H", "Play G", "Play F", "Play E", "Play D"]) {
+      expect(many).toContain(name);
+    }
+    for (const name of ["Play C", "Play B", "Play A"]) {
+      expect(many).not.toContain(name);
+    }
+    expect(many).toContain("and 3 more Plays");
+    expect(many).toContain("8 moments in 8 Plays");
   });
 });

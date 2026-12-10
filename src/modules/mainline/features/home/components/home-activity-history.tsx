@@ -1,5 +1,8 @@
 "use client";
 
+import { useRef, useState } from "react";
+
+import { HomeActivityDaySheet } from "@/modules/mainline/features/home/components/home-activity-day-sheet";
 import {
   describeHomeActivityCount,
   HomeActivityDayTip,
@@ -35,9 +38,10 @@ const describeDay = (day: HomeActivityDay) =>
 
 /*
  * A square for each of the last 26 weeks' days, Sunday at the top, with the
- * months over the columns and a legend. Pointing at, tabbing to or tapping
- * a day with moments opens its tip card: what happened that day, in which
- * Plays. The line under the grid always sums the weeks up.
+ * months over the columns and a legend. Pointing at or tabbing to a day
+ * with moments opens its tip card: what happened that day, in which Plays.
+ * Pressing it (a tap on a phone) opens every moment of the day in a sheet.
+ * The line under the grid always sums the weeks up.
  */
 export const HomeActivityHistory = ({
   activity,
@@ -46,6 +50,11 @@ export const HomeActivityHistory = ({
 }) => {
   const { timeZone } = useViewerClock();
   const weeks = buildHomeActivityWeeks(activity.moments, timeZone);
+  /* The day the sheet shows, kept while it closes. */
+  const [sheetDay, setSheetDay] = useState<string | null>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  /* The day that opened it, where focus goes back as it closes. */
+  const opener = useRef<HTMLButtonElement | null>(null);
   const months = getHomeActivityMonthLabels(weeks);
   const activeDays = weeks.flat().filter((day) => day.count > 0);
   const hiddenOnPhone = (weekIndex: number) =>
@@ -87,6 +96,8 @@ export const HomeActivityHistory = ({
             return day.count ? (
               <ExplanatoryTip
                 key={day.day}
+                /* A press opens the whole day, not a pinned tip. */
+                pinOnPress={false}
                 content={
                   <HomeActivityDayTip
                     contextByPlayId={activity.contextByPlayId}
@@ -97,7 +108,13 @@ export const HomeActivityHistory = ({
                   <button
                     type="button"
                     aria-label={describeDay(day)}
+                    aria-haspopup="dialog"
                     className={cn(className, "focus-ring")}
+                    onClick={(event) => {
+                      opener.current = event.currentTarget;
+                      setSheetDay(day.day);
+                      setSheetOpen(true);
+                    }}
                   />
                 }
               />
@@ -124,6 +141,13 @@ export const HomeActivityHistory = ({
           More
         </p>
       </div>
+      <HomeActivityDaySheet
+        contextByPlayId={activity.contextByPlayId}
+        day={activeDays.find((day) => day.day === sheetDay) ?? null}
+        finalFocus={opener}
+        open={sheetOpen}
+        onOpenChange={setSheetOpen}
+      />
     </div>
   );
 };

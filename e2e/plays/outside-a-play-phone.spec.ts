@@ -231,18 +231,23 @@ test.describe("Outside a Play on a phone", () => {
     );
     await expectAccessible(page);
 
-    /* A tap on today opens what happened, whole on the screen. */
+    /* A tap on today opens every moment of the day in a bottom sheet. */
     await activity.getByRole("button", { name: / · 1 moment$/ }).tap();
-    const tip = page.locator('[data-slot="popover-content"]');
+    const sheet = page.getByRole("dialog", {
+      name: /^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4}$/,
+    });
 
-    await expect(tip).toContainText(name);
-    await expect(tip).toContainText("Squirtle chose you");
-    const box = (await tip.boundingBox())!;
+    await expect(sheet).toContainText(name);
+    await expect(sheet).toContainText("Squirtle chose you");
+    await expect(page.locator('[data-slot="popover-content"]')).toHaveCount(0);
+    const box = (await sheet.boundingBox())!;
 
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
-    await page.keyboard.press("Escape");
-    await expect(tip).toBeHidden();
+    await sheet.getByRole("button", { name: "Close" }).tap();
+    await expect(sheet).toBeHidden();
+    /* Closing by touch opens no tip over the grid. */
+    await expect(page.locator('[data-slot="popover-content"]')).toHaveCount(0);
 
     await expectFitsEveryPhone(page, "/app/you");
   });
