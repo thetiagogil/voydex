@@ -57,6 +57,7 @@ export const RecentHistorySection = ({
               <PlayMomentRow
                 context={context}
                 event={event}
+                preview
                 variant="timeline"
                 when={happenedAt ? <PlayMomentTime value={happenedAt} /> : null}
               />

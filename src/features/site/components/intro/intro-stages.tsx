@@ -121,7 +121,6 @@ export const LookBackStage = ({ playArt }: { playArt: PublicPlayArt }) => (
         className="bg-surface shadow-card rounded-lg px-3.5"
       >
         {playArt.recordRow({
-          description: record.description,
           headline: record.headline.map((part) =>
             typeof part === "string" ? (
               part

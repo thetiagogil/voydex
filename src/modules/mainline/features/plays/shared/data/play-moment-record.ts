@@ -18,12 +18,11 @@ import { appIcons, type AppIconComponent } from "@/shared/components/app-icon";
  * with it and one medallion.
  */
 export type PlayMomentRecord = {
-  description: string | null;
   /*
-   * The description is the game's own words (a milestone's), not the
-   * player's: a phone may cut it to two lines, as Story says it whole.
+   * What explains it, which its card opens in a tip: the player's own words,
+   * a note's full text or a milestone's description from the game.
    */
-  descriptionIsGameText?: boolean;
+  description: string | null;
   /* Retired and removed Pokémon wear a faded medallion. */
   faded: boolean;
   headline: PlayMomentTextPart[];
@@ -142,14 +141,15 @@ const getDescription = (event: MainlinePlayTimelineEvent) => {
 };
 
 /*
- * A note keeps its full text as the body when the title can't hold it all;
- * under the quoted title it reads on from where the title stops.
+ * What a note's tip shows under its quoted title. A title that is the
+ * note's whole first line leaves the lines after it. A title cut short
+ * leaves the full text, so the tip never starts mid-sentence.
  */
 const getNoteRest = (event: MainlinePlayTimelineEvent) => {
   const body = getDescription(event);
-  const title = event.title?.trim().replace(/…$/, "") ?? "";
+  const title = event.title?.trim() ?? "";
 
-  if (!body || !title || !body.startsWith(title)) {
+  if (!body || !title || body.split("\n", 1)[0].trim() !== title) {
     return body;
   }
 
@@ -157,9 +157,9 @@ const getNoteRest = (event: MainlinePlayTimelineEvent) => {
 };
 
 /*
- * Under each kind of moment: a milestone's own description from the game
- * data, a note's text past its first line, and otherwise only what the
- * player wrote with it. Never filler.
+ * What each kind of moment's tip explains: a milestone's own description
+ * from the game data, a note's text past its title, and otherwise only what
+ * the player wrote with it. Never filler.
  */
 const getOtherDescription = (event: MainlinePlayTimelineEvent) => {
   switch (event.event_type_slug) {
@@ -247,10 +247,6 @@ export const getPlayMomentRecord = (
 
   return {
     description,
-    descriptionIsGameText:
-      description !== null &&
-      eventTypeSlug === "story_milestone" &&
-      !getDescription(event),
     faded: false,
     headline: [{ text: getOtherHeadline(eventTypeSlug, line) }],
     label,

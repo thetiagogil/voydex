@@ -50,9 +50,8 @@ export const publicPlayArt = {
       tilt={tilt}
     />
   ),
-  recordRow: ({ description, headline, kicker, moment }) => (
+  recordRow: ({ headline, kicker, moment }) => (
     <RecordRow
-      description={description}
       headline={headline}
       kicker={kicker}
       medallion={toMedallionContent(moment)}

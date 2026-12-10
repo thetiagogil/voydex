@@ -94,7 +94,6 @@ export type PublicPlayArt = {
   badgeStamp: (props: PublicBadge & { tilt: number }) => ReactNode;
   /* One moment as the Play's history lists it. */
   recordRow: (props: {
-    description?: ReactNode;
     headline: ReactNode;
     kicker: ReactNode;
     moment: PublicMoment;

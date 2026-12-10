@@ -95,32 +95,6 @@ describe("getPlayMomentRecord", () => {
 });
 
 describe("getPlayMomentRecord for other moments", () => {
-  it("marks a milestone's words as the game's only when the player wrote none", () => {
-    const milestone = {
-      event_type_slug: "story_milestone",
-      milestone_description: "Beat Misty at the Cerulean Gym.",
-      title: "Cascade Badge",
-    };
-    const gameWords = getPlayMomentRecord(event(milestone));
-    const ownWords = getPlayMomentRecord(
-      event({ ...milestone, body: "Took three tries." }),
-    );
-
-    expect(gameWords).toMatchObject({
-      description: "Beat Misty at the Cerulean Gym.",
-      descriptionIsGameText: true,
-    });
-    expect(ownWords).toMatchObject({
-      description: "Took three tries.",
-      descriptionIsGameText: false,
-    });
-    expect(
-      getPlayMomentRecord(
-        event({ event_type_slug: "story_milestone", title: "Cascade Badge" }),
-      ).descriptionIsGameText,
-    ).toBe(false);
-  });
-
   it("gives a gym milestone its badge, a trophy gold and the rest calm blue", () => {
     const milestone = event({
       event_type_name: "Milestone completed",
@@ -164,7 +138,7 @@ describe("getPlayMomentRecord for other moments", () => {
     expect(record.headline).toEqual([{ text: "“Saved before Leon”" }]);
   });
 
-  it("reads a note on from where its quoted title stops", () => {
+  it("explains a note with what its quoted title leaves out", () => {
     const short = event({
       body: "Saved before Leon\nBring Full Restores.",
       event_type_slug: "journal_note",
@@ -177,14 +151,25 @@ describe("getPlayMomentRecord for other moments", () => {
     });
 
     expect(getPlayMomentRecord(short).description).toBe("Bring Full Restores.");
+    /* A title cut short leaves the whole note, never a tail mid-sentence. */
     expect(getPlayMomentRecord(clipped).description).toBe(
-      "line that keeps going",
+      "A very long first line that keeps going",
     );
     expect(
       getPlayMomentRecord(
         event({ event_type_slug: "journal_note", title: "Just this" }),
       ).description,
     ).toBeNull();
+    /* A first line that ends in "…" of its own is still the whole line. */
+    expect(
+      getPlayMomentRecord(
+        event({
+          body: "Wait for it…\nBring Full Restores.",
+          event_type_slug: "journal_note",
+          title: "Wait for it…",
+        }),
+      ).description,
+    ).toBe("Bring Full Restores.");
   });
 
   it("describes a milestone with its own description unless the player wrote one", () => {

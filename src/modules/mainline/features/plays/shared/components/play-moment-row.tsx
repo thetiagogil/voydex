@@ -1,11 +1,13 @@
 import { Fragment, type ReactNode } from "react";
 
+import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
 import { RecordRow } from "@/modules/mainline/features/plays/shared/components/record-row";
 import {
   getPlayMomentRecord,
   type PlayMomentContext,
 } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
+import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
 
 type PlayMomentRowProps = {
   context?: PlayMomentContext;
@@ -14,7 +16,9 @@ type PlayMomentRowProps = {
   variant?: "row" | "timeline";
   /* When it happened, after the kind in the kicker. */
   when?: ReactNode;
-  /* Let the line and note wrap in full. */
+  /* A short list's card prints the text too, cut at two lines. */
+  preview?: boolean;
+  /* Let what happened wrap in full. */
   wrap?: boolean;
 };
 
@@ -22,17 +26,24 @@ type PlayMomentRowProps = {
 export const PlayMomentRow = ({
   context,
   event,
+  preview,
   variant,
   when,
   wrap,
 }: PlayMomentRowProps) => {
   const record = getPlayMomentRecord(event, context);
   const onTimeline = variant === "timeline";
+  const happenedAt = getPlayMomentInstant(event);
 
   return (
     <RecordRow
-      clampDescriptionOnPhones={record.descriptionIsGameText}
       medallionFaded={record.faded}
+      preview={preview}
+      tipWhen={
+        happenedAt ? (
+          <PlayMomentTime value={happenedAt} format="dayTime" />
+        ) : undefined
+      }
       variant={variant}
       when={onTimeline ? when : undefined}
       wrap={wrap}
