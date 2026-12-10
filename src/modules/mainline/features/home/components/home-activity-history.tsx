@@ -142,7 +142,6 @@ export const HomeActivityHistory = ({
         </p>
       </div>
       <HomeActivityDaySheet
-        contextByPlayId={activity.contextByPlayId}
         day={activeDays.find((day) => day.day === sheetDay) ?? null}
         finalFocus={opener}
         open={sheetOpen}

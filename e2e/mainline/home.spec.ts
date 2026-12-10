@@ -114,7 +114,7 @@ test.describe("Home", () => {
     ).toHaveCount(1);
     await expect(sheet).toContainText("Squirtle chose you");
     await expect(
-      sheet.getByRole("link", { name: /History/ }).first(),
+      sheet.getByRole("link", { name: /Squirtle chose you/ }),
     ).toHaveAttribute("href", /\/app\/plays\/play\/history\?id=/);
     await expect(tip).toBeHidden();
     await expectAccessible(page);

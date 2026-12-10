@@ -2,25 +2,18 @@
 
 import type { ReactNode } from "react";
 
-import { appRoutes } from "@/config/routes";
 import {
   TrainerFigures,
   TrainerProfileSections,
 } from "@/modules/mainline/features/home/components/trainer-profile";
+import { HomeMomentCard } from "@/modules/mainline/features/home/components/home-moment-card";
 import { DataNote } from "@/modules/mainline/shared/components/data-note";
 import type {
   HomePageData,
   HomeProfile,
 } from "@/modules/mainline/features/home/types";
-import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
 import { FirstPlayStart } from "@/modules/mainline/features/plays/shared/components/first-play-start";
 import { PlayCard } from "@/modules/mainline/features/plays/shared/components/play-card";
-import { getPlayMomentRecord } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
-import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
-import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
-import { formatHomeMomentAge } from "@/modules/mainline/features/home/data/home-activity-model";
-import { RecordRow } from "@/modules/mainline/features/plays/shared/components/record-row";
-import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { PageBand } from "@/shared/components/page-band";
 import { SectionHead } from "@/shared/components/section-head";
 import { Card } from "@/shared/components/ui/card";
@@ -36,57 +29,6 @@ type HomeDashboardProps = {
   renderTrainerCard: HomeTrainerCardRender;
 };
 
-/*
- * One moment, as the moment card every page draws (`RecordRow`), with two
- * things only Home needs: the moments come from every Play, so the Play's
- * cover stands where the medallion would and its name follows the kind; and
- * the card opens the moment in its Play's History.
- */
-const MomentCard = ({ moment }: { moment: HomeProfile["moments"][number] }) => {
-  const { timeZone } = useViewerClock();
-  const record = getPlayMomentRecord(moment.event);
-  const happenedAt = getPlayMomentInstant(moment.event);
-  const age = formatHomeMomentAge(happenedAt, timeZone);
-
-  return (
-    <RecordRow
-      variant="card"
-      preview
-      href={appRoutes.mainlinePlayHistoryMoment(
-        moment.event.play_id ?? "",
-        moment.event.event_id ?? "",
-      )}
-      picture={
-        <GameCover
-          alt=""
-          coverImageUrl={moment.coverImageUrl}
-          gameName={moment.gameName}
-          gameSlug={moment.gameSlug ?? undefined}
-          size="slim"
-        />
-      }
-      /* Drawn in the tip only, where the cover would say less. */
-      medallion={record.medallion}
-      medallionFaded={record.faded}
-      kicker={
-        <>
-          {record.label ? `${record.label} · ` : null}
-          <span className="text-select-ink">{moment.playName}</span>
-        </>
-      }
-      /* "Today", "A year ago": capitalised like every moment's date. */
-      when={age ? age.charAt(0).toUpperCase() + age.slice(1) : null}
-      tipWhen={
-        happenedAt ? (
-          <PlayMomentTime value={happenedAt} format="dayTime" />
-        ) : undefined
-      }
-      headline={record.headline.map((part) => part.text).join("")}
-      description={record.description}
-    />
-  );
-};
-
 const LatestMoments = ({ profile }: { profile: HomeProfile }) => {
   return (
     <section aria-labelledby="home-moments" className="flex flex-col gap-3">
@@ -95,7 +37,7 @@ const LatestMoments = ({ profile }: { profile: HomeProfile }) => {
         <ul className="flex flex-col gap-3">
           {profile.moments.map((moment) => (
             <li key={moment.event.event_id} className="min-w-0">
-              <MomentCard moment={moment} />
+              <HomeMomentCard moment={moment} />
             </li>
           ))}
         </ul>
