@@ -28,9 +28,7 @@ import {
   TipNote,
   TipRule,
 } from "@/shared/components/tip-parts";
-
-export const plural = (count: number, one: string, many: string) =>
-  `${count} ${count === 1 ? one : many}`;
+import { plural } from "@/shared/utils/plural";
 
 /* "3 moments", and in how many Plays when more than one. */
 export const describeHomeActivityCount = (day: HomeActivityDay) => {

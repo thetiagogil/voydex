@@ -152,7 +152,7 @@ export const TipNote = ({ children }: { children: ReactNode }) => (
 );
 
 /*
- * A tip's inside that can run long (a note, a busy day): it scrolls past a
+ * A tip's inside that can run long (a moment's note): it scrolls past a
  * fair height instead of running off the screen, and takes the focus when
  * it does, so a keyboard scrolls it too. It sets that on the page, so only a
  * Client Component draws it.

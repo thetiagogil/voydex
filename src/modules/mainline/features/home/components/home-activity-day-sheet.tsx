@@ -3,10 +3,7 @@
 import type { RefObject } from "react";
 
 import { appRoutes } from "@/config/routes";
-import {
-  describeHomeActivityCount,
-  plural,
-} from "@/modules/mainline/features/home/components/home-activity-day-tip";
+import { describeHomeActivityCount } from "@/modules/mainline/features/home/components/home-activity-day-tip";
 import {
   formatHomeActivityDay,
   groupHomeActivityDay,
@@ -20,6 +17,7 @@ import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/u
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { OverlaySheet } from "@/shared/components/overlay-sheet";
 import { SheetSection } from "@/shared/components/sheet-section";
+import { plural } from "@/shared/utils/plural";
 
 /*
  * Every moment of a day, by Play: each Play with a moment that day (the Play

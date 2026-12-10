@@ -245,3 +245,13 @@ export const countHomeActivityKinds = (moments: HomeMoment[]) => {
         left.label.localeCompare(right.label),
     );
 };
+
+/*
+ * The day a day's sheet shows: the day as it is now, so a moment recorded
+ * meanwhile shows. Gone from the weeks (a backup replaced them, or the
+ * weeks moved on at midnight), the day it opened on, never a blank sheet.
+ */
+export const findHomeActivitySheetDay = (
+  days: HomeActivityDay[],
+  opened: HomeActivityDay | null,
+) => days.find((day) => day.day === opened?.day) ?? opened;

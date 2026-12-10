@@ -9,6 +9,7 @@ import {
 } from "@/modules/mainline/features/home/components/home-activity-day-tip";
 import {
   buildHomeActivityWeeks,
+  findHomeActivitySheetDay,
   formatHomeActivityDay,
   getHomeActivityMonthLabels,
   type HomeActivityDay,
@@ -51,7 +52,7 @@ export const HomeActivityHistory = ({
   const { timeZone } = useViewerClock();
   const weeks = buildHomeActivityWeeks(activity.moments, timeZone);
   /* The day the sheet shows, kept while it closes. */
-  const [sheetDay, setSheetDay] = useState<string | null>(null);
+  const [sheetDay, setSheetDay] = useState<HomeActivityDay | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   /* The day that opened it, where focus goes back as it closes. */
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -112,7 +113,7 @@ export const HomeActivityHistory = ({
                     className={cn(className, "focus-ring")}
                     onClick={(event) => {
                       opener.current = event.currentTarget;
-                      setSheetDay(day.day);
+                      setSheetDay(day);
                       setSheetOpen(true);
                     }}
                   />
@@ -143,7 +144,7 @@ export const HomeActivityHistory = ({
       </div>
       <HomeActivityDaySheet
         contextByPlayId={activity.contextByPlayId}
-        day={activeDays.find((day) => day.day === sheetDay) ?? null}
+        day={findHomeActivitySheetDay(activeDays, sheetDay)}
         finalFocus={opener}
         open={sheetOpen}
         onOpenChange={setSheetOpen}

@@ -6,11 +6,13 @@ import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/play
 import {
   buildHomeActivityWeeks,
   countHomeActivityKinds,
+  findHomeActivitySheetDay,
   formatHomeActivityDay,
   formatHomeMomentAge,
   getHomeActivityMonthLabels,
   getHomeActivityStart,
   groupHomeActivityDay,
+  type HomeActivityDay,
 } from "./home-activity-model";
 
 /* A moment in a Play, recorded at one time and dated another (or not). */
@@ -244,5 +246,29 @@ describe("formatHomeMomentAge", () => {
 
   it("reads a day in full", () => {
     expect(formatHomeActivityDay("2026-11-16")).toBe("Mon, Nov 16, 2026");
+  });
+});
+
+describe("findHomeActivitySheetDay", () => {
+  const opened: HomeActivityDay = {
+    count: 1,
+    day: "2026-12-10",
+    future: false,
+    level: 1,
+    moments: [],
+  };
+
+  it("shows the day as it is now, once it has new moments", () => {
+    const now: HomeActivityDay = { ...opened, count: 2, level: 2 };
+
+    expect(findHomeActivitySheetDay([now], opened)).toBe(now);
+  });
+
+  it("keeps the day it opened on when that day left the weeks", () => {
+    expect(findHomeActivitySheetDay([], opened)).toBe(opened);
+  });
+
+  it("shows nothing before a day was opened", () => {
+    expect(findHomeActivitySheetDay([opened], null)).toBeNull();
   });
 });

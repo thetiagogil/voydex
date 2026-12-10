@@ -99,7 +99,23 @@ test.describe("Home", () => {
     await expect(tip).toBeHidden();
     await expect(today).toBeFocused();
 
-    /* Enter (or a click) opens the whole day in a sheet, by Play. */
+    /* A click while its tip shows opens the whole day, and the tip goes. */
+    await page.mouse.move(0, 0);
+    await today.hover();
+    await expect(tip).toBeVisible();
+    await today.click();
+    const clicked = page.locator('[data-slot="sheet-content"]');
+
+    await expect(clicked).toBeVisible();
+    await expect(tip).toBeHidden();
+    await page.keyboard.press("Escape");
+    await expect(clicked).toBeHidden();
+    await page.mouse.move(0, 0);
+    await today.focus();
+    await page.keyboard.press("Escape");
+    await expect(tip).toBeHidden();
+
+    /* Enter opens the whole day in a sheet too, by Play. */
     await page.keyboard.press("Enter");
     const sheet = page.getByRole("dialog", {
       name: /^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4}$/,
