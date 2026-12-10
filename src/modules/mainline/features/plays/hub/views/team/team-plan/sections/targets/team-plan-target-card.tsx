@@ -1,9 +1,15 @@
 import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
+import {
+  getPlayTeamMemberImageUrl,
+  getPlayTeamMemberName,
+} from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { toFormNameTip } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
 import { cn } from "@/shared/utils/cn";
 
+import { TeamPlanMark } from "../../components/team-plan-mark";
 import { getTeamPlanPlannedImageUrl } from "../../components/team-plan-pokemon";
 import { getTeamPlanVerdict } from "../../team-plan-display";
 import { getTeamPlanStanding } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-standing";
@@ -40,14 +46,67 @@ const sentences = (parts: (string | null)[]) =>
     .join(". ");
 
 /*
+ * The plain line under a target's card, led by a mark: your Pokémon's own
+ * small picture while you have one of its family ("Charmander" under
+ * Charizard), else the Plan's tick ("Done"), amber ("Build differs") or
+ * empty ring ("Not caught", "Retired"). Read after the card.
+ */
+const StandingLine = ({
+  comparison,
+}: {
+  comparison: MainlinePlayTeamPlanMemberComparison;
+}) => {
+  const standing = getTeamPlanStanding(comparison);
+  const member = comparison.playMember;
+
+  return (
+    <p className="copy-meta text-ink-2 flex min-w-0 items-center justify-center gap-1">
+      {standing === "yours" && member ? (
+        <>
+          <PokemonAvatar
+            className="size-5 shrink-0"
+            imageUrl={getPlayTeamMemberImageUrl(member)}
+            name={getPlayTeamMemberName(member)}
+            typeSlugs={[
+              member.primaryType?.slug,
+              member.secondaryType?.slug,
+            ].filter((slug) => slug != null)}
+          />
+          <span className="truncate">
+            <span className="sr-only">Yours: </span>
+            {getPlayTeamMemberName(member)}
+          </span>
+        </>
+      ) : (
+        <>
+          <TeamPlanMark
+            size="sm"
+            state={
+              standing === "done"
+                ? comparison.status === "build-differs"
+                  ? "differs"
+                  : "done"
+                : "todo"
+            }
+          />
+          <span className={cn("truncate", standing === "done" && "text-ink")}>
+            {getTeamPlanStandingLine(comparison)}
+          </span>
+        </>
+      )}
+    </p>
+  );
+};
+
+/*
  * One planned target: always the Pokémon the Plan asks for, so the cards
  * read as the Plan, with one plain line under it on where you stand.
  * Done, it is in its type's colour ("Done", or "Build differs" beside the
  * amber mark). Yours in part (an earlier stage, another form or branch, or
  * one evolved past it), it is the same card in white with "Yours:
- * Charmander". Retired or replaced, white too, saying which. Not caught
+ * Charmander" with yours small. Retired or replaced, white too, saying which. Not caught
  * yet, its dashed silhouette with "Not caught". The card opens the compare
- * dialog, and its button reads the line with the rest.
+ * dialog, and its button reads how it stands in the dialog's words.
  */
 export const TeamPlanTargetCard = ({
   comparison,
@@ -58,7 +117,6 @@ export const TeamPlanTargetCard = ({
   const standing = getTeamPlanStanding(comparison);
   const member = comparison.playMember;
   const formLabel = getTeamPlanPlannedFormLabel(comparison);
-  const line = getTeamPlanStandingLine(comparison);
   const tradeNote =
     otherVersionName && !member ? getTeamPlanTradeNote(otherVersionName) : null;
   const warning = hasTeamPlanBuildDifference(comparison, mechanics)
@@ -89,23 +147,13 @@ export const TeamPlanTargetCard = ({
         detail={sentences([
           formLabel,
           `target ${comparison.slot}`,
-          line,
           getTeamPlanVerdict(comparison),
           tradeNote,
         ])}
         onClick={() => onSelect(comparison)}
         warning={warning}
       />
-      {/* Read in the card's own words, so not twice. */}
-      <p
-        aria-hidden
-        className={cn(
-          "copy-meta text-center",
-          standing === "done" ? "text-ink" : "text-ink-2",
-        )}
-      >
-        {line}
-      </p>
+      <StandingLine comparison={comparison} />
     </div>
   );
 };

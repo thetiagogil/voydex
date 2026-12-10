@@ -335,18 +335,18 @@ test.describe("Team Planner", () => {
 
     /*
      * The cards are the Plan: Charizard's, with the Charmander you have
-     * named under it, and a target not caught yet the planned silhouette.
+     * small under it, and a target not caught yet the planned silhouette.
      * Each says where it stands in one plain line.
      */
     const planned = page.getByRole("region", { name: "Planned team" });
     await expect(
       planned.getByRole("button", {
-        name: /^Charizard\b.*target 1\. Yours: Charmander\. Charmander still has to evolve into Charizard$/,
+        name: /^Charizard\b.*target 1\. Charmander still has to evolve into Charizard$/,
       }),
     ).toBeVisible();
     await expect(
       planned.getByRole("button", {
-        name: /^Rapidash\b.*target 2\. Not caught\. Catch Rapidash or one of its family to start this target$/,
+        name: /^Rapidash\b.*target 2\. Catch Rapidash or one of its family to start this target$/,
       }),
     ).toBeVisible();
     await expect(planned.locator("li p").first()).toHaveText(
@@ -550,7 +550,7 @@ test.describe("Team Planner", () => {
      */
     await expect(
       planned.getByRole("button", {
-        name: /^Charizard\b.*target 1\. Yours: Charmander\. Charmander still has to evolve into Charizard$/,
+        name: /^Charizard\b.*target 1\. Charmander still has to evolve into Charizard$/,
       }),
     ).toBeVisible();
     await expect(planned.getByText("Differs from the Plan")).toHaveCount(0);

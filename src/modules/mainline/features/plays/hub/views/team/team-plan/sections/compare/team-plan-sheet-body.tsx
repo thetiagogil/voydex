@@ -3,6 +3,7 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { SheetSection } from "@/shared/components/sheet-section";
 import { cn } from "@/shared/utils/cn";
 
+import { TeamPlanMark } from "../../components/team-plan-mark";
 import type {
   TeamPlanCheck,
   TeamPlanEvolution,
@@ -77,29 +78,11 @@ const EvolutionLine = ({ evolution }: { evolution: TeamPlanEvolution }) => (
   </ol>
 );
 
-const checkMarks: Record<
-  TeamPlanCheck["state"],
-  {
-    className: string;
-    icon: (typeof appIcons)["product"]["collected"];
-    words: string;
-  }
-> = {
-  differs: {
-    className: "text-warn-ink",
-    icon: appIcons.status.warning,
-    words: "differs from the Plan",
-  },
-  done: {
-    className: "text-calm",
-    icon: appIcons.product.collected,
-    words: "matches",
-  },
-  todo: {
-    className: "text-ink-3",
-    icon: appIcons.product.uncollected,
-    words: "to do",
-  },
+/* What a screen reader hears after a check, for its mark. */
+const checkWords: Record<TeamPlanCheck["state"], string> = {
+  differs: "differs from the Plan",
+  done: "matches",
+  todo: "to do",
 };
 
 /*
@@ -142,20 +125,13 @@ export const TeamPlanSheetBody = ({ sheet }: { sheet: TeamPlanSheet }) => {
         <SheetSection heading="label" title="What the Plan sets">
           <ul className="flex flex-col gap-2">
             {checks.map((check) => {
-              const mark = checkMarks[check.state];
-
               return (
                 <li key={check.key} className="flex items-start gap-2">
-                  <AppIcon
-                    icon={mark.icon}
-                    size="md"
-                    aria-hidden
-                    className={cn("mt-0.5 shrink-0", mark.className)}
-                  />
+                  <TeamPlanMark state={check.state} className="mt-0.5" />
                   <div className="flex min-w-0 flex-col gap-0.5">
                     <p className="copy-body text-ink">
                       {check.title}
-                      <span className="sr-only">{`, ${mark.words}`}</span>
+                      <span className="sr-only">{`, ${checkWords[check.state]}`}</span>
                     </p>
                     {check.note ? (
                       <p
