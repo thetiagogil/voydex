@@ -1,12 +1,11 @@
+import { plural } from "@/shared/utils/plural";
+
 /* The You page's Statistics figures: Plays and recorded playtime. */
 export type YouStatistics = {
   playCount: number;
   /* Null when no Play has playtime recorded. */
   playtimeMinutes: number | null;
 };
-
-export const plural = (count: number, one: string, many: string) =>
-  `${count} ${count === 1 ? one : many}`;
 
 /*
  * "130 hours across 5 Plays"; a new account's line until there is a Play,

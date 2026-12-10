@@ -116,7 +116,7 @@ test.describe("Moment tips", () => {
 
     await expect(latest).toContainText("Story", forTheAnswer);
     await latest.getByRole("button").hover();
-    const words = momentTip(page).locator('[data-slot="moment-tip-text"]');
+    const words = momentTip(page).locator('[data-slot="tip-scroll"]');
 
     await expect(words).not.toHaveText("");
     /* The card says only the day, the tip the time too. */
@@ -148,7 +148,7 @@ test.describe("Moment tips", () => {
       .getByRole("link", { name: /Bulbasaur chose you/ });
 
     await link.hover();
-    const words = momentTip(page).locator('[data-slot="moment-tip-text"]');
+    const words = momentTip(page).locator('[data-slot="tip-scroll"]');
 
     await expect(words).not.toHaveText("");
     const text = await words.innerText();

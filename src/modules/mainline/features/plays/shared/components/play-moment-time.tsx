@@ -8,7 +8,9 @@ import { IconTip } from "@/shared/components/icon-tip";
  * When a moment happened, in the viewer's time zone without a hydration
  * mismatch; its time shows on hover. `day` reads "Today", "Yesterday" or
  * "Aug 12"; `date` always reads "Aug 12, 2025"; `dayTime` reads
- * "Today · 12:41 PM" whole, so it needs no hover (a moment tip's head).
+ * "Today · 12:41 PM" whole, so it needs no hover (a moment tip's head);
+ * `time` reads "12:41 PM" alone, where the day is already said (a day's
+ * moments).
  * `fallback` shows when the moment has no date.
  */
 export const PlayMomentTime = ({
@@ -17,13 +19,17 @@ export const PlayMomentTime = ({
   value,
 }: {
   fallback?: string | null;
-  format?: "date" | "day" | "dayTime";
+  format?: "date" | "day" | "dayTime" | "time";
   value: string | null;
 }) => {
   const moment = formatPlayMoment(value, useViewerClock());
 
   if (!moment) {
     return fallback;
+  }
+
+  if (format === "time") {
+    return <time dateTime={moment.dateTime}>{moment.time}</time>;
   }
 
   if (format === "dayTime") {

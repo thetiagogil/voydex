@@ -1,11 +1,16 @@
+import { getHomeActivityStart } from "@/modules/mainline/features/home/data/home-activity-model";
 import type {
+  HomeActivity,
+  HomeMoment,
   HomePageData,
   HomeProfile,
 } from "@/modules/mainline/features/home/types";
+import { readMainlinePlayMomentContext } from "@/modules/mainline/features/plays/shared/client/play-moment-context-reader";
 import {
-  readMainlineMomentInstants,
+  readMainlineMomentsSince,
   readMainlineTimelineAcrossPlays,
 } from "@/modules/mainline/features/plays/shared/client/play-timeline-reader";
+import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
 import { readFavouritePokemonRows } from "@/modules/mainline/shared/client/favourite-pokemon-reader";
 import { readTrainerPokemonRows } from "@/modules/mainline/shared/client/trainer-pokemon-reader";
 import { buildFavouritePokemon } from "@/modules/mainline/shared/data/favourite-pokemon-model";
@@ -27,6 +32,45 @@ const HOME_COVER_COUNT = 5;
 const HOME_FAVOURITE_COUNT = 4;
 
 /*
+ * The activity history's moments across every Play, and for each Play with
+ * one what its medallions draw (its badges, its team's types), read side by
+ * side.
+ */
+const readHomeActivity = async (
+  supabase: ServerSupabaseClient,
+  plays: PlayBrowseItem[],
+  toHomeMoment: (event: MainlinePlayTimelineEvent) => HomeMoment,
+): Promise<HomeActivity> => {
+  const events = await readMainlineMomentsSince(
+    supabase,
+    plays.flatMap((play) => (play.play_id ? [play.play_id] : [])),
+    getHomeActivityStart(),
+  );
+  const contexts = await Promise.all(
+    plays.flatMap((play) => {
+      const playEvents = events.filter(
+        (event) => event.play_id === play.play_id,
+      );
+
+      return play.play_id && playEvents.length
+        ? [
+            readMainlinePlayMomentContext(supabase, {
+              events: playEvents,
+              generationId: play.generation_id,
+              playId: play.play_id,
+            }).then((context) => [play.play_id, context] as const),
+          ]
+        : [];
+    }),
+  );
+
+  return {
+    contextByPlayId: Object.fromEntries(contexts),
+    moments: events.map(toHomeMoment),
+  };
+};
+
+/*
  * Home's trainer profile: what Statistics and the Collection read, cut
  * short, and the latest moments across every Play.
  */
@@ -37,16 +81,28 @@ const readHomeProfile = async (
 ): Promise<HomeProfile> => {
   const playIds = plays.flatMap((play) => (play.play_id ? [play.play_id] : []));
   const playById = new Map(plays.map((play) => [play.play_id, play]));
-  const [trainerRows, favouriteRows, events, momentInstants] =
-    await Promise.all([
-      readTrainerPokemonRows(supabase, userId),
-      readFavouritePokemonRows(supabase, userId),
-      readMainlineTimelineAcrossPlays(supabase, playIds, HOME_MOMENT_COUNT),
-      readMainlineMomentInstants(supabase, playIds),
-    ]);
+  /* A moment with the Play it was recorded in. */
+  const toHomeMoment = (event: MainlinePlayTimelineEvent): HomeMoment => {
+    const play = playById.get(event.play_id);
+
+    return {
+      coverImageUrl: play?.coverImageUrl ?? null,
+      event,
+      gameName: play?.game_name ?? "Unknown game",
+      gameSlug: play?.game_slug ?? null,
+      playName: play?.play_name ?? "Untitled Play",
+    };
+  };
+  const [trainerRows, favouriteRows, events, activity] = await Promise.all([
+    readTrainerPokemonRows(supabase, userId),
+    readFavouritePokemonRows(supabase, userId),
+    readMainlineTimelineAcrossPlays(supabase, playIds, HOME_MOMENT_COUNT),
+    readHomeActivity(supabase, plays, toHomeMoment),
+  ]);
   const entries = buildTrainerPokemonEntries(trainerRows);
   const stats = buildStatsModel(trainerRows, entries);
   return {
+    activity,
     covers: stats.playCovers.slice(0, HOME_COVER_COUNT),
     favourites: buildFavouritePokemon(
       favouriteRows,
@@ -62,18 +118,7 @@ const readHomeProfile = async (
         (region) => region.playLabels.length,
       ).length,
     },
-    momentInstants,
-    moments: events.map((event) => {
-      const play = playById.get(event.play_id);
-
-      return {
-        coverImageUrl: play?.coverImageUrl ?? null,
-        event,
-        gameName: play?.game_name ?? "Unknown game",
-        gameSlug: play?.game_slug ?? null,
-        playName: play?.play_name ?? "Untitled Play",
-      };
-    }),
+    moments: events.map(toHomeMoment),
     title: stats.title.title,
   };
 };

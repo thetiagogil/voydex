@@ -67,10 +67,10 @@ export const readMainlinePlayTimelinePreview = async (
 };
 
 /*
- * What a Pokémon's moments read: every column but the team snapshots, which
- * only History's team line draws.
+ * What a moment card reads: every column but the team snapshots, which only
+ * History's team line draws.
  */
-const pokemonMomentColumns =
+const momentColumns =
   "event_id, play_id, event_type_id, event_type_slug, event_type_name, event_origin_id, event_origin_slug, event_origin_name, title, body, happened_at, timeline_order, milestone_id, milestone_slug, milestone_name, milestone_description, is_pinned, created_at, updated_at, pokemon_refs";
 
 /*
@@ -101,7 +101,7 @@ export const readMainlinePlayPokemonMoments = async (
       supabase
         .schema("views")
         .from("mainline_play_timeline_detail")
-        .select(pokemonMomentColumns)
+        .select(momentColumns)
         .eq("play_id", playId)
         /* A JSON string: an array here would be sent as a Postgres array, not as jsonb. */
         .contains(
@@ -240,31 +240,42 @@ export const readMainlineTimelineAcrossPlays = async (
 };
 
 /*
- * When every moment across these Plays happened (the date it was given,
- * else when it was recorded), for a calendar of the days you played.
+ * Every moment across these Plays since a time, the dated ones first, newest
+ * first, with what
+ * their medallions draw: for a calendar of the days you played, which names
+ * what happened on each. A moment counts from the date it was given, else
+ * from when it was recorded. Status changes are left out.
  */
-export const readMainlineMomentInstants = async (
+export const readMainlineMomentsSince = async (
   supabase: ServerSupabaseClient,
   playIds: string[],
-): Promise<string[]> => {
+  since: Date,
+): Promise<MainlinePlayTimelineEvent[]> => {
   if (!playIds.length) {
     return [];
   }
 
+  const from = since.toISOString();
+  /*
+   * Either time from `since` on: a moment given an older date but recorded
+   * since comes too, and the calendar drops it by its own date.
+   */
   const { data, error } = await supabase
     .schema("views")
     .from("mainline_play_timeline_detail")
-    .select("happened_at, created_at")
+    .select(momentColumns)
     .in("play_id", playIds)
-    .neq("event_type_slug", "status_change");
+    .neq("event_type_slug", "status_change")
+    .or(`happened_at.gte.${from},created_at.gte.${from}`)
+    .order("happened_at", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false });
 
   if (error) {
     throw new Error("Unable to load your activity.", { cause: error });
   }
 
-  return (data ?? []).flatMap((row) => {
-    const instant = row.happened_at ?? row.created_at;
-
-    return instant ? [instant] : [];
-  });
+  return hydrateTimelineEventImages(
+    supabase,
+    (data ?? []).map((row) => ({ ...row, team_snapshots: [] })),
+  );
 };

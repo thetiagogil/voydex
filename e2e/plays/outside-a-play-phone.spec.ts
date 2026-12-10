@@ -194,9 +194,11 @@ test.describe("Outside a Play on a phone", () => {
   }) => {
     test.setTimeout(120_000);
 
+    const name = uniquePlayName("Phone you");
+
     await startPlay(page, {
       game: "Pokémon Red, 1996",
-      name: uniquePlayName("Phone you"),
+      name,
       partner: "Squirtle",
     });
     await page.goto("/app/you", { waitUntil: "networkidle" });
@@ -228,6 +230,24 @@ test.describe("Outside a Play on a phone", () => {
       (await pages.boundingBox())!.y,
     );
     await expectAccessible(page);
+
+    /* A tap on today opens every moment of the day in a bottom sheet. */
+    await activity.getByRole("button", { name: / · 1 moment$/ }).tap();
+    const sheet = page.getByRole("dialog", {
+      name: /^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4}$/,
+    });
+
+    await expect(sheet).toContainText(name);
+    await expect(sheet).toContainText("Squirtle chose you");
+    await expect(page.locator('[data-slot="popover-content"]')).toHaveCount(0);
+    const box = (await sheet.boundingBox())!;
+
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    await sheet.getByRole("button", { name: "Close" }).tap();
+    await expect(sheet).toBeHidden();
+    /* Closing by touch opens no tip over the grid. */
+    await expect(page.locator('[data-slot="popover-content"]')).toHaveCount(0);
 
     await expectFitsEveryPhone(page, "/app/you");
   });
