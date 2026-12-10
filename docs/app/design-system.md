@@ -684,8 +684,10 @@ a thin `line` and the small edge) and `empty-slot` (the one open slot: 2px dashe
 `dash`, no fill). Don't hand-roll any of them. `step-back` fades and greys
 the art of what belongs to another game than the one picked (the other
 version's exclusives, a game a Pokémon isn't in) while its words stay
-readable; it comes back on hover or focus. A detail panel that
-follows the scroll beside a longer list (the roster panel) takes
+readable; it comes back on hover or focus. A list with a detail panel
+beside it (Team's roster, Story's route) is one `ListWithPanel`: the
+list's own title (`head`) takes a row above the list, so the panel's top
+is level with the list's first card, never with the title. Its panel takes
 `sticky-panel` with `useStickyPanel`: it
 sticks under the docked bar when it fits, and when it is taller than the
 screen it scrolls with the page and sticks at its bottom, never scrolling on
@@ -814,7 +816,7 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   (the Pokémon you chose, the team then); stops still ahead sink back (a grey
   ring on `bg-surface-2`, a quieter name that keeps 4.5:1), and the one open
   wears a `ring-select-ink` ring. From 1024px the open stop or place shows
-  in a sticky panel beside the route (`useStickyPanel`, as Team's roster)
+  in a sticky panel beside the route (`ListWithPanel`, as Team's roster)
   and a battle opens in a sheet over it; below, everything opens in an
   `OverlaySheet`.
 - Keep `src/app` routes thin; real UI lives in `src/modules`, `src/features`

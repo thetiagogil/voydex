@@ -51,7 +51,7 @@ test.describe("Team", () => {
 
     const activeTeam = page.getByRole("region", { name: /^Active team/ });
     /* The sheet closes once it's saved; the team redraws after. */
-    await expect(activeTeam).toContainText("2 / 6", forTheAnswer);
+    await expect(activeTeam).toHaveAccessibleDescription("2 / 6", forTheAnswer);
     const sparky = activeTeam.getByRole("button", {
       name: /^Sparky Lv\. 12.*, Active slot 2$/,
     });
@@ -153,7 +153,7 @@ test.describe("Team", () => {
 
     await expect(
       page.getByRole("region", { name: /^Active team/ }),
-    ).toContainText("2 / 6", forTheAnswer);
+    ).toHaveAccessibleDescription("2 / 6", forTheAnswer);
     await openEditor(page, "Pidgey");
     await expect(
       page.getByRole("combobox", { name: "Move 1: Gust" }),
@@ -191,7 +191,7 @@ test.describe("Team", () => {
     await expect(page.getByText("Wartortle retired")).toBeVisible(forTheAnswer);
     await expect(
       page.getByRole("region", { name: /^Active team/ }),
-    ).toContainText("0 / 6");
+    ).toHaveAccessibleDescription("0 / 6");
   });
   test("moves Pokémon between slots from the editor", async ({ page }) => {
     const activeTeam = page.getByRole("region", { name: /^Active team/ });
