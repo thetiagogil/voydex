@@ -48,7 +48,7 @@ describe("RegionTip", () => {
     expect(markup).toContain("1 Play in 1 game");
   });
 
-  it("lists four Plays, then how many more", () => {
+  it("lists every Play, however many, and never cuts the list", () => {
     const markup = renderToStaticMarkup(
       <RegionTip
         region={region(
@@ -59,8 +59,8 @@ describe("RegionTip", () => {
       />,
     );
 
-    expect(markup.match(/<li/g)).toHaveLength(4);
-    expect(markup).toContain("and 2 more");
-    expect(markup).not.toContain("Play e");
+    expect(markup.match(/<li/g)).toHaveLength(6);
+    expect(markup).toContain("Play f");
+    expect(markup).not.toContain("more");
   });
 });

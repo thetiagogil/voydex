@@ -57,6 +57,8 @@ describe("TeamPlanSheetBody", () => {
     expect(wordsOf(html)).toBe(
       "Where to find it Caterpie : Viridian Forest, Route 25 Metapod : Viridian Forest, Route 25 Evolution Caterpie Level 7 Metapod Level 10 Butterfree",
     );
+    /* Three places or fewer are all said: nothing to open. */
+    expect(html).not.toContain("more");
     /* A picture on every find and every stage of the line. */
     expect(html.match(/type-tint size-8/g)).toHaveLength(5);
     expect(html).toContain('aria-label="Evolution"');
@@ -69,7 +71,7 @@ describe("TeamPlanSheetBody", () => {
     );
   });
 
-  it("names three places, then how many more", () => {
+  it("names three places, then how many more, a count that opens the rest", () => {
     const html = render({
       finds: [
         {
@@ -81,6 +83,10 @@ describe("TeamPlanSheetBody", () => {
 
     expect(wordsOf(html)).toBe(
       "Where to find it Rattata : Route 1, Route 2, Route 3 and 2 more",
+    );
+    /* The count is a control, named for what it opens. */
+    expect(html).toMatch(
+      /<button type="button" aria-label="2 more places"[^>]*data-more-tip=""[^>]*aria-haspopup="dialog"[^>]*>2 more<\/button>/,
     );
     /* Only the target itself is found: no line. */
     expect(html).not.toContain("Evolution");

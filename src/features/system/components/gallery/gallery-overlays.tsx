@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { IconTip } from "@/shared/components/icon-tip";
+import { MoreTip } from "@/shared/components/more-tip";
 import {
   TipBody,
   TipCard,
@@ -200,6 +201,30 @@ export const GalleryOverlays = () => {
               />
             </TipBody>
           </TipCard>
+        </Specimen>
+        <Specimen
+          label="MoreTip"
+          note="The end of a cut list opens the rest: hover, tap or Enter. A tip never cuts its own list"
+        >
+          <p className="copy-body text-ink-2">
+            <span className="copy-strong text-ink">Rattata</span>
+            {": Route 1, Route 2, Route 22 and "}
+            <MoreTip
+              count={2}
+              label="2 more places"
+              content={
+                <TipCard width="sm">
+                  <TipHead name="Rattata" sub="Also found in" />
+                  <TipBody>
+                    <TipRows>
+                      <TipRow name="Pokémon Mansion" />
+                      <TipRow name="Route 9" />
+                    </TipRows>
+                  </TipBody>
+                </TipCard>
+              }
+            />
+          </p>
         </Specimen>
         <Specimen
           label="Toasts"

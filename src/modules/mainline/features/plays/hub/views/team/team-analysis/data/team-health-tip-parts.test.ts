@@ -23,7 +23,6 @@ describe("getTeamHealthTipParts", () => {
     expect(parts).toHaveLength(1);
     expect(parts[0]).toMatchObject({
       kind: "types",
-      more: 0,
       title: "Harder to beat than the rest",
     });
     expect(
@@ -40,24 +39,18 @@ describe("getTeamHealthTipParts", () => {
     expect(parts.map((part) => part.kind)).toEqual(["types", "types"]);
   });
 
-  it("turns the row that closes a cut list into a count on that list", () => {
+  it("keeps words alone as a note, even after a line of types", () => {
     const parts = getTeamHealthTipParts([
       typeRow(1, "Normal", "Harder to beat than the rest"),
-      { more: 2, subject: { text: "and 2 more" } },
-    ]);
-
-    expect(parts).toHaveLength(1);
-    expect(parts[0]).toMatchObject({ kind: "types", more: 2 });
-  });
-
-  it("keeps other words alone as a note, a count with no list too", () => {
-    const parts = getTeamHealthTipParts([
-      { more: 2, subject: { text: "and 2 more" } },
       { subject: { text: "A rough read: 1 of yours has no damaging move." } },
     ]);
 
     expect(parts).toEqual([
-      { kind: "note", text: "and 2 more" },
+      {
+        kind: "types",
+        title: "Harder to beat than the rest",
+        types: [type(1, "Normal")],
+      },
       { kind: "note", text: "A rough read: 1 of yours has no damaging move." },
     ]);
   });
@@ -74,15 +67,6 @@ describe("getTeamHealthTipParts", () => {
     ];
 
     expect(getTeamHealthTipParts(rows)).toEqual([{ kind: "rows", rows }]);
-  });
-
-  it("reads the count from the row, never from its words", () => {
-    const parts = getTeamHealthTipParts([
-      typeRow(1, "Normal", "Harder to beat than the rest"),
-      { subject: { text: "and 2 more" } },
-    ]);
-
-    expect(parts.map((part) => part.kind)).toEqual(["types", "note"]);
   });
 
   it("keeps the order the parts were found in", () => {

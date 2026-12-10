@@ -6,17 +6,15 @@ export type TeamHealthTipPart =
   | { kind: "rows"; rows: TeamAnalysisTipRow[] }
   | {
       kind: "types";
-      /* How many more types say the same, past the ones listed. */
-      more: number;
       title: string;
       types: Type[];
     };
 
 /*
  * The rows as parts: types that all say the same thing ("Harder to beat
- * than the rest") become one line of type badges under those words (with
- * "and 2 more" as a count beside them), other words alone are a note, and
- * everything else stays a row with its picture.
+ * than the rest") become one line of type badges under those words, every
+ * one of them (a tip never cuts its list), other words alone are a note,
+ * and everything else stays a row with its picture.
  */
 export const getTeamHealthTipParts = (
   rows: TeamAnalysisTipRow[],
@@ -32,18 +30,13 @@ export const getTeamHealthTipParts = (
       } else {
         parts.push({
           kind: "types",
-          more: 0,
           title: row.detail,
           types: [row.subject.type],
         });
       }
     } else if ("text" in row.subject && !row.chip && !row.detail) {
-      if (last?.kind === "types" && row.more) {
-        last.more = row.more;
-      } else {
-        /* Words alone are a note, not a thing in your team. */
-        parts.push({ kind: "note", text: row.subject.text });
-      }
+      /* Words alone are a note, not a thing in your team. */
+      parts.push({ kind: "note", text: row.subject.text });
     } else if (last?.kind === "rows") {
       last.rows.push(row);
     } else {

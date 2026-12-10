@@ -94,30 +94,11 @@ export const getTeamFieldRoughNote = ({
   return parts.length ? `A rough read: ${parts.join(" and ")} recorded.` : null;
 };
 
-/* How many of the types fit in a tip before the rest are counted. */
-const TIP_TYPES = 3;
-
 /* Types tied with or behind the hardest are close calls, not "the one to watch". */
 const CLEAR_LEAD = 0.1;
 
 /* How much more than an average type one costs before it stands out. */
 const STANDOUT_COST = 0.15;
-
-/* Three types at most, then how many more. */
-const firstTypes = (
-  readings: TeamFieldTypeReading[],
-  toRow: (reading: TeamFieldTypeReading) => TeamAnalysisTipRow,
-): TeamAnalysisTipRow[] => [
-  ...readings.slice(0, TIP_TYPES).map(toRow),
-  ...(readings.length > TIP_TYPES
-    ? [
-        {
-          more: readings.length - TIP_TYPES,
-          subject: { text: `and ${readings.length - TIP_TYPES} more` },
-        },
-      ]
-    : []),
-];
 
 /* Team health in general words: how the team holds up, no figures. */
 const teamHealthSummaries: Record<
@@ -271,7 +252,7 @@ export const buildTeamAnalysisHealth = ({
                     },
                   ]
                 : []),
-              ...firstTypes(toWatch, (reading) => ({
+              ...toWatch.map((reading): TeamAnalysisTipRow => ({
                 detail: "Harder to beat than the rest",
                 subject: { type: reading.type },
                 tone: "danger",
@@ -305,7 +286,7 @@ export const buildTeamAnalysisHealth = ({
     tip: canRead
       ? {
           rows: withRoughNote(
-            firstTypes(openReadings, (reading) => ({
+            openReadings.map((reading): TeamAnalysisTipRow => ({
               detail: "Your best Pokémon against it faints beating one",
               subject: { type: reading.type },
               tone: "danger",
@@ -349,7 +330,7 @@ export const buildTeamAnalysisHealth = ({
     tip: canRead
       ? {
           rows: withRoughNote([
-            ...firstTypes(slowTypes, (reading) => ({
+            ...slowTypes.map((reading): TeamAnalysisTipRow => ({
               detail: getSlowReason(coverageBySlug.get(reading.type.slug)),
               subject: { type: reading.type },
               tone: "warn",
@@ -410,7 +391,7 @@ export const buildTeamAnalysisHealth = ({
       ? missingTip
       : {
           rows: withRoughNote(
-            firstTypes(pressureReadings, (reading) => {
+            pressureReadings.map((reading): TeamAnalysisTipRow => {
               const open = !isAnswered(reading);
 
               return {

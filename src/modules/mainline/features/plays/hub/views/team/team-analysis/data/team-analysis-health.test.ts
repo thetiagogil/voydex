@@ -213,7 +213,7 @@ describe("buildTeamAnalysisHealth", () => {
       "Type 4 | Harder to beat than the rest",
       "Type 5 | Harder to beat than the rest",
       "Type 6 | Harder to beat than the rest",
-      "and 1 more",
+      "Type 7 | Harder to beat than the rest",
     ]);
   });
 
@@ -234,7 +234,7 @@ describe("buildTeamAnalysisHealth", () => {
     ).toContain("at Lv. 34 (your levels aren't recorded)");
   });
 
-  it("lists three types that aren't answered, then counts the rest", () => {
+  it("lists every type that isn't answered, never a cut list", () => {
     const metric = build(
       field({
         types: typeReadings({
@@ -252,7 +252,8 @@ describe("buildTeamAnalysisHealth", () => {
       "Type 1 | Your best Pokémon against it faints beating one",
       "Type 2 | Your best Pokémon against it faints beating one",
       "Type 3 | Your best Pokémon against it faints beating one",
-      "and 2 more",
+      "Type 4 | Your best Pokémon against it faints beating one",
+      "Type 5 | Your best Pokémon against it faints beating one",
     ]);
   });
 
