@@ -29,9 +29,9 @@ to Statistics), and it owns no mutation of its own.
     one row with its count and its moments by kind ("Story 3 · Notes 15"),
     the first five Plays and then "and 3 more Plays", so the tip never
     scrolls; pressing a day (a tap on a phone) opens the whole day in a
-    sheet: each Play under its game's cover and name, then its moments
-    as a Play's Overview draws its latest (medallion, text cut short),
-    newest first, with the time, each opening the moment in History; the line under it sums
+    sheet: each Play under its game's cover and name, then its moments,
+    newest first, each a moment card with its medallion inside at every
+    size, its text cut short and its time, opening the moment in History; the line under it sums
     the weeks up; 13 weeks on phones), **your games** (one cover per game,
     the latest first) and **favourite Pokémon**, each short with a link to
     the Collection; and **latest moments**: the newest six across

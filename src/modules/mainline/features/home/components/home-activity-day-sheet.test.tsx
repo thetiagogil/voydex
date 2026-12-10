@@ -35,8 +35,9 @@ describe("HomeActivityDayMoments", () => {
 
     for (const index of order) expect(index).toBeGreaterThan(-1);
     expect(order).toEqual([...order].sort((left, right) => left - right));
-    expect(markup.match(/<li class="relative min-w-0/g)).toHaveLength(3);
-    /* With its medallion, from what its Play knows: the badge's picture. */
+    expect(markup.match(/<li class="min-w-0"/g)).toHaveLength(3);
+    /* Its medallion inside the card at every size, from what its Play knows. */
+    expect(markup).not.toContain("lg:hidden");
     expect(markup).toContain("https://assets.test/badges/boulder-badge.webp");
     /* Each card opens its moment in its Play's History. */
     expect(markup).toContain(

@@ -15,10 +15,6 @@ import {
 import type { HomeActivity } from "@/modules/mainline/features/home/types";
 import { PlayMomentRow } from "@/modules/mainline/features/plays/shared/components/play-moment-row";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
-import {
-  PlayTimeline,
-  PlayTimelineItem,
-} from "@/modules/mainline/features/plays/shared/components/play-timeline";
 import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
@@ -28,10 +24,9 @@ import { SheetSection } from "@/shared/components/sheet-section";
 /*
  * Every moment of a day, by Play: each Play with a moment that day (the Play
  * with the latest one first) under its game's cover and its name, then its
- * moments on a line, newest first, as a Play's Overview draws its latest
- * (each with its medallion and the text cut short), with the time it
- * happened, each opening the moment in the Play's History. Nothing is left
- * out.
+ * moments, newest first, each the moment card with its medallion inside and
+ * the text cut short, at every size, with the time it happened, opening the
+ * moment in the Play's History. Nothing is left out.
  */
 export const HomeActivityDayMoments = ({
   contextByPlayId,
@@ -74,12 +69,12 @@ export const HomeActivityDayMoments = ({
             </span>
           }
         >
-          <PlayTimeline labelledBy={titleId}>
+          <ul aria-labelledby={titleId} className="flex flex-col gap-3">
             {play.moments.map((moment, index) => {
               const happenedAt = getPlayMomentInstant(moment.event);
 
               return (
-                <PlayTimelineItem key={moment.event.event_id ?? index}>
+                <li key={moment.event.event_id ?? index} className="min-w-0">
                   <PlayMomentRow
                     context={context}
                     event={moment.event}
@@ -88,17 +83,17 @@ export const HomeActivityDayMoments = ({
                       moment.event.event_id ?? "",
                     )}
                     preview
-                    variant="timeline"
+                    variant="card"
                     when={
                       happenedAt ? (
                         <PlayMomentTime value={happenedAt} format="time" />
                       ) : null
                     }
                   />
-                </PlayTimelineItem>
+                </li>
               );
             })}
-          </PlayTimeline>
+          </ul>
         </SheetSection>
       );
     })}

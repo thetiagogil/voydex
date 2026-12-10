@@ -6,7 +6,7 @@ import { AddNoteDialog } from "@/modules/mainline/features/plays/hub/components/
 import {
   PlayTimeline,
   PlayTimelineStart,
-} from "@/modules/mainline/features/plays/shared/components/play-timeline";
+} from "@/modules/mainline/features/plays/hub/components/play-timeline";
 import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type { MainlinePlayHistoryData } from "@/modules/mainline/features/plays/hub/types";
 import { formatPlayDate } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
