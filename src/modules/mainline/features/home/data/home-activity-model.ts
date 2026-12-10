@@ -1,7 +1,22 @@
-import { getPlayCalendarDay } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
+import type { HomeMoment } from "@/modules/mainline/features/home/types";
+import { getPlayMomentRecord } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
+import {
+  comparePlayMoments,
+  getPlayCalendarDay,
+  getPlayMomentInstant,
+} from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
 
 /* How many weeks of days Home's activity history shows. */
 export const HOME_ACTIVITY_WEEKS = 26;
+
+/*
+ * The most moments a day's tip lists one by one. A busier day sums each
+ * Play up by kind instead, so the tip stays short and nothing is cut.
+ */
+export const HOME_ACTIVITY_LISTED_MOMENTS = 6;
+
+/* The most Plays a busy day's tip names: the rest are counted. */
+export const HOME_ACTIVITY_LISTED_PLAYS = 5;
 
 export type HomeActivityDay = {
   count: number;
@@ -11,6 +26,19 @@ export type HomeActivityDay = {
   future: boolean;
   /* 0 nothing, 1 one moment, 2 two or three, 3 four or more. */
   level: 0 | 1 | 2 | 3;
+  /* The day's moments, newest first. */
+  moments: HomeMoment[];
+};
+
+/* One Play's moments on a day, for the day's tip. */
+export type HomeActivityPlay = {
+  coverImageUrl: string | null;
+  gameName: string;
+  gameSlug: string | null;
+  /* Newest first. */
+  moments: HomeMoment[];
+  playId: string;
+  playName: string;
 };
 
 const dayMs = 86_400_000;
@@ -24,12 +52,22 @@ const toLevel = (count: number): HomeActivityDay["level"] =>
   count >= 4 ? 3 : count >= 2 ? 2 : count === 1 ? 1 : 0;
 
 /*
+ * Where Home's read of moments for the activity history starts: a day
+ * before the grid's first day can be in any time zone, so no day it draws
+ * is ever short.
+ */
+export const getHomeActivityStart = (
+  now = new Date(),
+  weeks = HOME_ACTIVITY_WEEKS,
+) => new Date(now.getTime() - (weeks * 7 + 1) * dayMs);
+
+/*
  * The last weeks as columns of seven days, Sunday at the top, the week with
- * today last: each day with how many moments happened on it, counted in the
- * viewer's time zone.
+ * today last: each day with the moments that happened on it, newest first,
+ * counted in the viewer's time zone.
  */
 export const buildHomeActivityWeeks = (
-  instants: string[],
+  moments: HomeMoment[],
   timeZone: string,
   now = new Date(),
   weeks = HOME_ACTIVITY_WEEKS,
@@ -38,28 +76,72 @@ export const buildHomeActivityWeeks = (
   const weekday = new Date(`${today}T00:00:00Z`).getUTCDay();
   const lastDay = shiftDay(today, 6 - weekday);
   const firstDay = shiftDay(lastDay, -(weeks * 7 - 1));
-  const counts = new Map<string, number>();
+  const byDay = new Map<string, HomeMoment[]>();
 
-  for (const instant of instants) {
-    const date = new Date(instant);
+  for (const moment of moments) {
+    const instant = getPlayMomentInstant(moment.event);
+    const date = instant ? new Date(instant) : null;
 
-    if (Number.isNaN(date.getTime())) continue;
+    if (!date || Number.isNaN(date.getTime())) continue;
 
     const day = getPlayCalendarDay(timeZone, date);
 
     if (day >= firstDay && day <= today) {
-      counts.set(day, (counts.get(day) ?? 0) + 1);
+      const dayMoments = byDay.get(day);
+
+      if (dayMoments) dayMoments.push(moment);
+      else byDay.set(day, [moment]);
     }
   }
 
   return Array.from({ length: weeks }, (_, week) =>
     Array.from({ length: 7 }, (_, offset) => {
       const day = shiftDay(firstDay, week * 7 + offset);
-      const count = counts.get(day) ?? 0;
+      const dayMoments = (byDay.get(day) ?? []).sort((left, right) =>
+        comparePlayMoments(right.event, left.event),
+      );
 
-      return { count, day, future: day > today, level: toLevel(count) };
+      return {
+        count: dayMoments.length,
+        day,
+        future: day > today,
+        level: toLevel(dayMoments.length),
+        moments: dayMoments,
+      };
     }),
   );
+};
+
+/*
+ * A day's moments by Play, for its tip: the Play with the day's latest
+ * moment first, each Play's moments newest first.
+ */
+export const groupHomeActivityDay = (
+  moments: HomeMoment[],
+): HomeActivityPlay[] => {
+  const plays = new Map<string, HomeActivityPlay>();
+
+  for (const moment of [...moments].sort((left, right) =>
+    comparePlayMoments(right.event, left.event),
+  )) {
+    const playId = moment.event.play_id ?? "";
+    const play = plays.get(playId);
+
+    if (play) {
+      play.moments.push(moment);
+    } else {
+      plays.set(playId, {
+        coverImageUrl: moment.coverImageUrl,
+        gameName: moment.gameName,
+        gameSlug: moment.gameSlug,
+        moments: [moment],
+        playId,
+        playName: moment.playName,
+      });
+    }
+  }
+
+  return [...plays.values()];
 };
 
 /*
@@ -130,3 +212,46 @@ export const getHomeActivityMonthLabels = (weeks: HomeActivityDay[][]) => {
 
   return labels;
 };
+
+/* The kinds as History's filters name and order them. */
+const kindOrder = ["Story", "Team", "Notes"];
+
+/*
+ * A Play's moments on a busy day, counted by kind as History's filters name
+ * them: "Story 3", "Team 12", "Notes 1", in that order, any other kind
+ * after.
+ */
+export const countHomeActivityKinds = (moments: HomeMoment[]) => {
+  const counts = new Map<string, number>();
+
+  for (const moment of moments) {
+    const { label } = getPlayMomentRecord(moment.event);
+    const kind = label === "Note" ? "Notes" : label;
+
+    counts.set(kind, (counts.get(kind) ?? 0) + 1);
+  }
+
+  const rank = (kind: string) => {
+    const index = kindOrder.indexOf(kind);
+
+    return index === -1 ? kindOrder.length : index;
+  };
+
+  return [...counts]
+    .map(([label, count]) => ({ count, label }))
+    .sort(
+      (left, right) =>
+        rank(left.label) - rank(right.label) ||
+        left.label.localeCompare(right.label),
+    );
+};
+
+/*
+ * The day a day's sheet shows: the day as it is now, so a moment recorded
+ * meanwhile shows. Gone from the weeks (a backup replaced them, or the
+ * weeks moved on at midnight), the day it opened on, never a blank sheet.
+ */
+export const findHomeActivitySheetDay = (
+  days: HomeActivityDay[],
+  opened: HomeActivityDay | null,
+) => days.find((day) => day.day === opened?.day) ?? opened;

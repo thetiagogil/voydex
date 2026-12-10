@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 
 import { getPokemonTypeColour } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
-import { TipNamed, TipText } from "@/shared/components/tip-parts";
+import { TipNamed, TipScroll, TipText } from "@/shared/components/tip-parts";
 
 import { Medallion, type MedallionContent } from "./medallion";
 
@@ -55,16 +55,7 @@ export const MomentTip = ({
     tint={getMomentTipTint(medallion)}
     width="lg"
   >
-    <div
-      /* Text that scrolls takes the focus, so a keyboard scrolls it too. */
-      ref={(node) => {
-        if (node && node.scrollHeight > node.clientHeight) {
-          node.tabIndex = 0;
-        }
-      }}
-      data-slot="moment-tip-text"
-      className="focus-ring-inset grid max-h-72 gap-2 overflow-y-auto"
-    >
+    <TipScroll>
       {description
         .split(/\n+/)
         .map((paragraph) => paragraph.trim())
@@ -72,6 +63,6 @@ export const MomentTip = ({
         .map((paragraph, index) => (
           <TipText key={index}>{paragraph}</TipText>
         ))}
-    </div>
+    </TipScroll>
   </TipNamed>
 );

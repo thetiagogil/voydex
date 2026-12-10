@@ -1,6 +1,7 @@
 import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
+import { waitForAction } from "../support/actions";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /*
@@ -51,6 +52,145 @@ test.describe("Home", () => {
         .getByRole("region", { name: "Your trainer card" })
         .getByText("Pokémon owned"),
     ).toHaveCount(0);
+  });
+
+  test("a day in the activity history opens what happened in each Play", async ({
+    page,
+  }) => {
+    const redName = uniquePlayName("Day red");
+    const blueName = uniquePlayName("Day blue");
+
+    await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: redName,
+      partner: "Squirtle",
+    });
+    await startPlay(page, {
+      game: "Pokémon Blue, 1996",
+      name: blueName,
+      partner: "Charmander",
+    });
+
+    await page.goto("/app", { waitUntil: "networkidle" });
+    const activity = page.getByRole("region", { name: "Activity history" });
+    /* Today: one moment in each Play, named in full for a screen reader. */
+    const today = activity.getByRole("button", {
+      name: /^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4} · 2 moments in 2 Plays$/,
+    });
+
+    await expect(today).toHaveCount(1);
+    await today.hover();
+
+    const tip = page.locator('[data-slot="popover-content"]');
+
+    await expect(tip).toBeVisible();
+    await expect(tip).toContainText("2 moments in 2 Plays");
+    /* The Play with the latest moment first, each with what happened. */
+    await expect(tip).toContainText(
+      new RegExp(
+        `${blueName}\\s*Charmander chose you\\s*${redName}\\s*Squirtle chose you`,
+      ),
+    );
+    await expectAccessible(page);
+
+    /* Escape closes it and leaves the day focused. */
+    await today.focus();
+    await page.keyboard.press("Escape");
+    await expect(tip).toBeHidden();
+    await expect(today).toBeFocused();
+
+    /* A click while its tip shows opens the whole day, and the tip goes. */
+    await page.mouse.move(0, 0);
+    await today.hover();
+    await expect(tip).toBeVisible();
+    await today.click();
+    const clicked = page.locator('[data-slot="sheet-content"]');
+
+    await expect(clicked).toBeVisible();
+    await expect(tip).toBeHidden();
+    await page.keyboard.press("Escape");
+    await expect(clicked).toBeHidden();
+    await page.mouse.move(0, 0);
+    await today.focus();
+    await page.keyboard.press("Escape");
+    await expect(tip).toBeHidden();
+
+    /* Enter opens the whole day in a sheet too, by Play. */
+    await page.keyboard.press("Enter");
+    const sheet = page.getByRole("dialog", {
+      name: /^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4}$/,
+    });
+
+    await expect(sheet).toContainText("2 moments in 2 Plays");
+    await expect(
+      sheet.getByRole("heading", { level: 3, name: blueName }),
+    ).toBeVisible();
+    await expect(
+      sheet.getByRole("list", { name: redName }).getByRole("listitem"),
+    ).toHaveCount(1);
+    await expect(sheet).toContainText("Squirtle chose you");
+    await expect(
+      sheet.getByRole("link", { name: /Squirtle chose you/ }),
+    ).toHaveAttribute("href", /\/app\/plays\/play\/history\?id=/);
+    await expect(tip).toBeHidden();
+    await expectAccessible(page);
+
+    /*
+     * Escape gives the focus back to the day, which shows its tip again as
+     * any day does on a keyboard's focus. A second Escape closes that.
+     */
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
+    await expect(tip).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(tip).toBeHidden();
+    await expect(today).toBeFocused();
+  });
+
+  test("a busy day sums each Play up by kind instead of listing every moment", async ({
+    page,
+  }) => {
+    const name = uniquePlayName("Busy day");
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name,
+      partner: "Bulbasaur",
+    });
+
+    /* The partner's moment and six notes: seven in all, one more than a list holds. */
+    await page.goto(`/app/plays/play/history?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    for (let note = 1; note <= 6; note += 1) {
+      await page
+        .getByRole("main")
+        .getByRole("button", { name: "Add a note" })
+        .click();
+      const dialog = page.getByRole("dialog", { name: "Add a note" });
+
+      await dialog.getByRole("textbox", { name: "Note" }).fill(`Note ${note}`);
+      const saved = waitForAction(page);
+
+      await dialog.getByRole("button", { name: "Save note" }).click();
+      await saved;
+      await expect(dialog).toBeHidden();
+    }
+
+    await page.goto("/app", { waitUntil: "networkidle" });
+    const today = page
+      .getByRole("region", { name: "Activity history" })
+      .getByRole("button", { name: / · 7 moments$/ });
+
+    await today.hover();
+    const tip = page.locator('[data-slot="popover-content"]');
+
+    await expect(tip).toContainText(name);
+    await expect(tip).toContainText("Story 1 · Notes 6");
+    await expect(tip.locator('[data-slot="tip-chip"]')).toHaveText("7");
+    /* One row for the Play, no moment listed. */
+    await expect(tip).not.toContainText("Note 3");
+    await expectAccessible(page);
   });
 
   test("Continue opens the Play you're on, under your trainer card", async ({

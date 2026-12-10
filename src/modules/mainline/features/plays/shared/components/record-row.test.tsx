@@ -90,6 +90,24 @@ describe("RecordRow's tip", () => {
     expect(markup).not.toContain(`>${description}<`);
   });
 
+  it("opens one tip from a link card, never a Pokémon's tip over it", () => {
+    const markup = row({
+      description,
+      href: "/app/plays/play/history?id=1#moment-2",
+      medallion: {
+        imageUrl: "https://assets.test/pikachu.webp",
+        kind: "pokemon",
+        name: "Pikachu",
+        typeSlugs: ["electric"],
+      },
+      variant: "card",
+    });
+
+    /* The link is the one tip trigger: the medallion on it is not another. */
+    expect(markup.match(/data-slot="tooltip-trigger"/g)).toHaveLength(1);
+    expect(markup).toMatch(/<a [^>]*data-slot="tooltip-trigger"/);
+  });
+
   it("lays its lines out as spans, which a button may hold", () => {
     expect(row({ description })).not.toMatch(/<p[ >]/);
   });

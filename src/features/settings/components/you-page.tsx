@@ -19,7 +19,6 @@ import {
 import { TrainerCard } from "@/features/settings/components/trainer-card";
 import {
   getStatisticsLine,
-  plural,
   type YouStatistics,
 } from "@/features/settings/utils/you-summary-lines";
 import { appIcons } from "@/shared/components/app-icon";
@@ -30,6 +29,7 @@ import {
   PageRows,
   pageRowClassName,
 } from "@/shared/components/page-rows";
+import { plural } from "@/shared/utils/plural";
 import { cn } from "@/shared/utils/cn";
 
 /* The figures Mainline gives the You page, through its route. */

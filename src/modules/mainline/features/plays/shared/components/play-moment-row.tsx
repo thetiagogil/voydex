@@ -12,8 +12,14 @@ import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/u
 type PlayMomentRowProps = {
   context?: PlayMomentContext;
   event: MainlinePlayTimelineEvent;
-  /* `timeline`: on a timeline's line, its words in a card of their own. */
-  variant?: "row" | "timeline";
+  /* The card opens this page (a day's moments: the moment in History). */
+  href?: string;
+  /*
+   * `timeline`: on a timeline's line, its words in a card of their own.
+   * `card`: the same card, its medallion inside at every size (a day's
+   * moments on Home).
+   */
+  variant?: "card" | "row" | "timeline";
   /* When it happened, after the kind in the kicker. */
   when?: ReactNode;
   /* A short list's card prints the text too, cut at two lines. */
@@ -26,17 +32,20 @@ type PlayMomentRowProps = {
 export const PlayMomentRow = ({
   context,
   event,
+  href,
   preview,
   variant,
   when,
   wrap,
 }: PlayMomentRowProps) => {
   const record = getPlayMomentRecord(event, context);
-  const onTimeline = variant === "timeline";
+  /* A card says when at the end of its top line, a row after the kind. */
+  const isCard = variant === "card" || variant === "timeline";
   const happenedAt = getPlayMomentInstant(event);
 
   return (
     <RecordRow
+      href={href}
       medallionFaded={record.faded}
       preview={preview}
       tipWhen={
@@ -45,10 +54,10 @@ export const PlayMomentRow = ({
         ) : undefined
       }
       variant={variant}
-      when={onTimeline ? when : undefined}
+      when={isCard ? when : undefined}
       wrap={wrap}
       kicker={
-        when && !onTimeline ? (
+        when && !isCard ? (
           <>
             {record.label} · {when}
           </>

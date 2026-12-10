@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
 import { Link } from "@/shared/components/link";
+import { TipScope } from "@/shared/components/tip-scope";
 import { Card } from "@/shared/components/ui/card";
 import {
   Tooltip,
@@ -216,21 +217,27 @@ export const RecordRow = ({
     const linkClassName =
       "group/card-link block h-full rounded-lg outline-none";
 
+    /*
+     * The whole link opens the moment's tip, so a Pokémon medallion on it
+     * opens none of its own: two tips would open at once.
+     */
     return tip ? (
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <Link
-              href={href}
-              aria-description={tipDescription}
-              className={linkClassName}
-            />
-          }
-        >
-          {card}
-        </TooltipTrigger>
-        <TooltipContent variant="card">{tip}</TooltipContent>
-      </Tooltip>
+      <TipScope>
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Link
+                href={href}
+                aria-description={tipDescription}
+                className={linkClassName}
+              />
+            }
+          >
+            {card}
+          </TooltipTrigger>
+          <TooltipContent variant="card">{tip}</TooltipContent>
+        </Tooltip>
+      </TipScope>
     ) : (
       <Link href={href} className={linkClassName}>
         {card}
