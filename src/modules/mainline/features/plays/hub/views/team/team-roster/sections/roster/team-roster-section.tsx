@@ -19,6 +19,11 @@ import { getRosterMove } from "@/modules/mainline/features/plays/shared/utils/ro
 
 import { getTeamRosterLayout, type TeamRosterGroup } from "./team-roster-model";
 
+/*
+ * The active team's name and count come from the page's
+ * `TeamRosterGroupHead group="active"`: draw it beside this section (as the
+ * `head` of `ListWithPanel`), or the team's region has no name.
+ */
 type TeamRosterSectionProps = {
   /* The names of the Play's rules each Pokémon breaks, by its id. */
   brokenRulesById: Record<string, string[]>;

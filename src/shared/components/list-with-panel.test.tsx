@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 
 import { ListWithPanel } from "./list-with-panel";
 
+/* The panel's opening tag: its classes, in any order of attributes. */
 const panelClass = (html: string) =>
-  html.match(/data-slot="list-with-panel-panel"[^>]*class="([^"]+)"/)?.[1] ??
-  "";
+  html.match(/<div[^>]*data-slot="list-with-panel-panel"[^>]*>/)?.[0] ?? "";
 
 describe("ListWithPanel", () => {
   it("starts the panel under the list's title, level with the list", () => {
@@ -19,9 +19,11 @@ describe("ListWithPanel", () => {
     );
 
     /* The title has a row of its own over the list's column only. */
-    expect(html).toMatch(
-      /data-slot="list-with-panel-head"[^>]*class="[^"]*lg:col-start-1[^"]*"><h3>Active team<\/h3>/,
+    const head = html.match(
+      /<div[^>]*data-slot="list-with-panel-head"[^>]*>([\s\S]*?)<\/div>/,
     );
+    expect(head?.[0]).toContain("lg:col-start-1");
+    expect(head?.[1]).toBe("<h3>Active team</h3>");
     expect(panelClass(html)).toContain("lg:row-start-2");
     expect(panelClass(html)).toContain("lg:col-start-2");
     expect(panelClass(html)).toContain("sticky-panel");
