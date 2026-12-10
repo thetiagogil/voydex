@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from "../support/test";
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import { savePlan } from "../support/plans";
+import { findSmallTaps } from "../support/taps";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /*
@@ -207,6 +208,8 @@ test.describe("A cut list opens the rest", () => {
     await row.click();
 
     const count = page.getByRole("button", { name: "10 other types" });
+    /* Short words still reach 44px under a finger. */
+    expect(await findSmallTaps(page)).toEqual([]);
     await count.tap();
     await expect(tipCard(page)).toContainText("Normal damage");
 

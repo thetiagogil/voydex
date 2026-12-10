@@ -35,7 +35,7 @@ export const MoreTip = ({
         type="button"
         aria-label={label}
         data-more-tip=""
-        className="text-ink focus-ring relative cursor-help rounded-xs font-bold underline decoration-dotted underline-offset-3 hover:decoration-solid max-md:after:absolute max-md:after:-inset-x-1 max-md:after:-inset-y-3 max-md:after:content-['']"
+        className="text-ink focus-ring relative cursor-help rounded-xs font-bold underline decoration-dotted underline-offset-3 hover:decoration-solid max-md:after:absolute max-md:after:-inset-x-1 max-md:after:-inset-y-3.25 max-md:after:content-['']"
       />
     }
   >
