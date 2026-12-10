@@ -17,7 +17,8 @@ export type PokemonDetailTypeMatchup = {
 
 export type PokemonDetailTypeMatchups = {
   immunities: PokemonDetailTypeMatchup[];
-  neutralCount: number;
+  /* The types that hit it normally (1×), in the generation's order. */
+  neutral: PokemonDetailTypeMatchup[];
   resistances: PokemonDetailTypeMatchup[];
   weaknesses: PokemonDetailTypeMatchup[];
 };
@@ -79,7 +80,7 @@ export const getPokemonDetailTypeMatchups = ({
 
   return {
     immunities: matchups.filter((matchup) => matchup.multiplier === 0),
-    neutralCount: matchups.filter((matchup) => matchup.multiplier === 1).length,
+    neutral: matchups.filter((matchup) => matchup.multiplier === 1),
     resistances: matchups
       .filter((matchup) => matchup.multiplier > 0 && matchup.multiplier < 1)
       .sort((first, second) => first.multiplier - second.multiplier),

@@ -146,7 +146,7 @@ export const TipText = ({ children }: { children: ReactNode }) => (
   <p className="copy-note text-ink">{children}</p>
 );
 
-/* The why, quieter: a caveat, "and 2 more". */
+/* The why, quieter: a caveat. */
 export const TipNote = ({ children }: { children: ReactNode }) => (
   <p className="text-ink-2 copy-number">{children}</p>
 );

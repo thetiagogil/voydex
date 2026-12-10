@@ -35,6 +35,18 @@ describe("Pokémon detail type matchups", () => {
       "bug ½",
       "steel ½",
     ]);
-    expect(matchups.neutralCount).toBe(10);
+    /* Every type left over hits normally, named, so the count can open them. */
+    expect(getTypes(matchups.neutral)).toEqual([
+      "normal 1×",
+      "grass 1×",
+      "ice 1×",
+      "poison 1×",
+      "flying 1×",
+      "psychic 1×",
+      "ghost 1×",
+      "dragon 1×",
+      "dark 1×",
+      "fairy 1×",
+    ]);
   });
 });

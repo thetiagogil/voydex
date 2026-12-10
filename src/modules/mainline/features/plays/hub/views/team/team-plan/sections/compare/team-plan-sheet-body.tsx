@@ -1,5 +1,6 @@
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { CutList } from "@/shared/components/cut-list";
 import { SheetSection } from "@/shared/components/sheet-section";
 import { cn } from "@/shared/utils/cn";
 
@@ -26,21 +27,21 @@ const SmallPokemon = ({ pokemon }: { pokemon: TeamPlanSheetPokemon }) => (
   />
 );
 
-/* "Viridian Forest, Route 25 and 4 more": the first few, then a count. */
-const placesLine = (places: readonly string[]) => {
-  const shown = places.slice(0, shownPlaces).join(", ");
-  const rest = places.length - shownPlaces;
-
-  return rest > 0 ? `${shown} and ${rest} more` : shown;
-};
-
-/* One Pokémon to catch: its picture, its name, then where, in plain words. */
+/*
+ * One Pokémon to catch: its picture, its name, then where, in plain words.
+ * Past three places the line says "and 4 more", which opens the rest in it.
+ */
 const Find = ({ find }: { find: TeamPlanFind }) => (
   <li className="flex items-center gap-3">
     <SmallPokemon pokemon={find.pokemon} />
     <p className="copy-body text-ink-2 min-w-0">
       <span className="copy-strong text-ink">{find.pokemon.name}</span>
-      {`: ${placesLine(find.places)}`}
+      {": "}
+      <CutList
+        items={find.places.map((place) => ({ key: place, node: place }))}
+        noun="places"
+        shown={shownPlaces}
+      />
     </p>
   </li>
 );

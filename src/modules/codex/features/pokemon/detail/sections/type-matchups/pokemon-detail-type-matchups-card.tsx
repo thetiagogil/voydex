@@ -8,9 +8,19 @@ import type {
   PokemonDetailTypeMatchup,
   PokemonDetailTypeMatchups,
 } from "@/modules/codex/features/pokemon/detail/sections/type-matchups/pokemon-detail-type-matchups-model";
-import { PokemonTypeMark } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
+import {
+  PokemonTypeBadge,
+  PokemonTypeMark,
+} from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { cn } from "@/shared/utils/cn";
 import { IconTip } from "@/shared/components/icon-tip";
+import { MoreTip } from "@/shared/components/more-tip";
+import {
+  TipBody,
+  TipCard,
+  TipHead,
+  TipMarks,
+} from "@/shared/components/tip-parts";
 
 type PokemonDetailTypeMatchupsCardProps = {
   /* `row` on a phone, where the entry lists its sections as rows that open. */
@@ -121,14 +131,14 @@ const MatchupRow = ({
 /*
  * v3's matchups, compact: what hurts and what doesn't as type marks with
  * their multiplier (the type's name on hover and read out), then how many
- * types hit normally as one quiet line.
+ * types hit normally, a count that opens them.
  */
 export const PokemonDetailTypeMatchupsCard = ({
   layout,
   matchups,
   pokemonName,
 }: PokemonDetailTypeMatchupsCardProps) => {
-  const { immunities, neutralCount, resistances, weaknesses } = matchups;
+  const { immunities, neutral, resistances, weaknesses } = matchups;
 
   return (
     <DetailSectionCard
@@ -151,12 +161,37 @@ export const PokemonDetailTypeMatchupsCard = ({
         <MatchupRow label="Immune to">
           <MatchupChips matchups={immunities} tone="resist" />
         </MatchupRow>
-        {neutralCount ? (
+        {neutral.length ? (
           <MatchupRow label="Normal">
-            <p className="copy-note text-ink-3 flex h-7 items-center">
-              {neutralCount === 1
-                ? "1 other type"
-                : `${neutralCount} other types`}
+            <p className="copy-note text-ink-2 flex h-7 items-center">
+              {/* The count opens the types it stands for. */}
+              <MoreTip
+                count={neutral.length}
+                content={
+                  <TipCard>
+                    <TipHead
+                      name="Normal damage"
+                      sub={`These hit ${pokemonName} for 1×`}
+                    />
+                    <TipBody>
+                      <TipMarks>
+                        {neutral.map((matchup) => (
+                          <PokemonTypeBadge
+                            key={matchup.attackingType}
+                            type={matchup.attackingType}
+                            label={matchup.typeLabel}
+                            size="sm"
+                          />
+                        ))}
+                      </TipMarks>
+                    </TipBody>
+                  </TipCard>
+                }
+              >
+                {neutral.length === 1
+                  ? "1 other type"
+                  : `${neutral.length} other types`}
+              </MoreTip>
             </p>
           </MatchupRow>
         ) : null}

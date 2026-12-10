@@ -182,12 +182,6 @@ const TeamHealthTip = ({
                       <TipChip key={type.id}>{type.name}</TipChip>
                     ),
                   )}
-                  {part.more ? (
-                    <TipChip>
-                      +{part.more}
-                      <span className="sr-only"> more</span>
-                    </TipChip>
-                  ) : null}
                 </TipMarks>
               </Fragment>
             ) : (

@@ -30,6 +30,7 @@ import { PendingData } from "@/shared/components/pending-data";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import { SheetSection } from "@/shared/components/sheet-section";
 import { StatTile } from "@/shared/components/stat-tile";
+import { CutList } from "@/shared/components/cut-list";
 import {
   TipBody,
   TipCard,
@@ -279,13 +280,20 @@ const WeakTo = ({
 };
 
 /* A list of types in a sentence: "Ice, Ground, Fire or Fighting". */
-const TypeNames = ({ types }: { types: { name: string; slug: string }[] }) =>
-  types.map((type, index) => (
-    <span key={type.slug}>
-      {index === 0 ? null : index === types.length - 1 ? " or " : ", "}
-      <TypeName size="sm" type={type} className="align-[-1px]" />
-    </span>
-  ));
+/* How many types a sentence names before "or 3 more", which opens the rest. */
+const shownTypeNames = 4;
+
+export const TypeNames = ({ types }: { types: Type[] }) => (
+  <CutList
+    items={types.map((type) => ({
+      key: type.slug,
+      node: <TypeName size="sm" type={type} className="align-[-1px]" />,
+    }))}
+    join="or"
+    noun="types"
+    shown={shownTypeNames}
+  />
+);
 
 /* Why a battle you don't fight with your team has no reading. */
 const playerSideNotes = {
@@ -851,9 +859,8 @@ export const StoryBattleReport = ({
         )}
         {reading?.uncoveredTypes.length ? (
           <p className="text-ink-2 copy-note max-md:hidden">
-            {wording.weakness}{" "}
-            <TypeNames types={reading.uncoveredTypes.slice(0, 4)} />, and none
-            of your moves is one of those types.
+            {wording.weakness} <TypeNames types={reading.uncoveredTypes} />, and
+            none of your moves is one of those types.
           </p>
         ) : null}
       </SheetSection>

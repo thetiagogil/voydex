@@ -3,6 +3,7 @@ import type {
   StatsRegion,
 } from "@/modules/mainline/shared/data/stats-model";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
+import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
 import { SectionHead } from "@/shared/components/section-head";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
@@ -10,24 +11,15 @@ import {
   TipBody,
   TipCard,
   TipHead,
-  TipNote,
   TipRow,
   TipRows,
 } from "@/shared/components/tip-parts";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/shared/components/ui/tooltip";
 
 type StatsRegionsSectionProps = {
   stats: StatsModel;
 };
 
-/* How many of a region's Plays its tip lists before "and N more". */
-const regionTipPlays = 4;
-
-/* A visited region's Plays, each with its game's cover. */
+/* A visited region's Plays, every one, each with its game's cover. */
 export const RegionTip = ({ region }: { region: StatsRegion }) => {
   const count = region.plays.length;
   const games = new Set(region.plays.map((play) => play.gameName)).size;
@@ -40,7 +32,7 @@ export const RegionTip = ({ region }: { region: StatsRegion }) => {
       />
       <TipBody>
         <TipRows>
-          {region.plays.slice(0, regionTipPlays).map((play, index) => (
+          {region.plays.map((play, index) => (
             <TipRow
               key={`${play.id}-${index}`}
               detail={play.gameName}
@@ -59,9 +51,6 @@ export const RegionTip = ({ region }: { region: StatsRegion }) => {
             />
           ))}
         </TipRows>
-        {count > regionTipPlays ? (
-          <TipNote>and {count - regionTipPlays} more</TipNote>
-        ) : null}
       </TipBody>
     </TipCard>
   );
@@ -86,47 +75,59 @@ export const StatsRegionsSection = ({ stats }: StatsRegionsSectionProps) => {
           {stats.regions.map((region) => {
             const count = region.playLabels.length;
 
-            return (
-              <Tooltip key={region.slug} disabled={!count}>
-                <TooltipTrigger
-                  render={
-                    <li
-                      className={cn(
-                        "flex min-w-0 flex-col items-center gap-1.5 rounded-lg px-2 pt-3 pb-2.5 text-center",
-                        count ? "bg-surface-2" : "empty-slot",
-                      )}
+            const tile = (
+              <>
+                <span className="grid h-16 place-items-center">
+                  {count && region.gameName ? (
+                    <GameCover
+                      alt=""
+                      coverImageUrl={region.coverImageUrl}
+                      gameName={region.gameName}
+                      gameSlug={region.gameSlug ?? undefined}
+                      className="text-15 h-16 w-auto max-w-14 rounded-xs"
                     />
-                  }
-                >
-                  <span className="grid h-16 place-items-center">
-                    {count && region.gameName ? (
-                      <GameCover
-                        alt=""
-                        coverImageUrl={region.coverImageUrl}
-                        gameName={region.gameName}
-                        gameSlug={region.gameSlug ?? undefined}
-                        className="text-15 h-16 w-auto max-w-14 rounded-xs"
-                      />
-                    ) : (
-                      <span className="empty-slot size-11 rounded-full" />
-                    )}
-                  </span>
-                  <b className="text-ink copy-strong w-full truncate">
-                    {region.name}
-                  </b>
-                  <span className="text-ink-2 copy-mark">
-                    {count
-                      ? `${count} ${count === 1 ? "Play" : "Plays"}`
-                      : "Not yet"}
-                  </span>
-                </TooltipTrigger>
-                {/* An open slot already says "Not yet": only a visited region has more to show. */}
+                  ) : (
+                    <span className="empty-slot size-11 rounded-full" />
+                  )}
+                </span>
+                <b className="text-ink copy-strong w-full truncate">
+                  {region.name}
+                </b>
+                <span className="text-ink-2 copy-mark">
+                  {count
+                    ? `${count} ${count === 1 ? "Play" : "Plays"}`
+                    : "Not yet"}
+                </span>
+              </>
+            );
+            const tileClassName =
+              "flex w-full min-w-0 flex-col items-center gap-1.5 rounded-lg px-2 pt-3 pb-2.5 text-center";
+
+            return (
+              <li key={region.slug} className="flex min-w-0">
+                {/*
+                 * An open slot already says "Not yet". A visited region
+                 * opens its Plays on hover, a tap or Enter, on a phone too.
+                 */}
                 {count ? (
-                  <TooltipContent variant="card">
-                    <RegionTip region={region} />
-                  </TooltipContent>
-                ) : null}
-              </Tooltip>
+                  <ExplanatoryTip
+                    content={<RegionTip region={region} />}
+                    trigger={
+                      <button
+                        type="button"
+                        className={cn(
+                          tileClassName,
+                          "bg-surface-2 focus-ring cursor-help",
+                        )}
+                      />
+                    }
+                  >
+                    {tile}
+                  </ExplanatoryTip>
+                ) : (
+                  <div className={cn(tileClassName, "empty-slot")}>{tile}</div>
+                )}
+              </li>
             );
           })}
         </ul>
