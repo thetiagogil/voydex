@@ -94,7 +94,7 @@ describe("TeamPlanTargetCard", () => {
     expect(markup).toContain("plain-card");
     expect(lineOf(markup)).toBe("In progress");
     /* The sheet says what is left: the card only says it is under way. */
-    expect(markOf(markup)).toMatch(/lucide-contrast.*text-calm/);
+    expect(markOf(markup)).toMatch(/lucide-circle-dot.*text-calm/);
     /* The species alone is no build difference: no amber mark. */
     expect(markup).not.toContain("collector-marks");
     expect(markup).toContain(

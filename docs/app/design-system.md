@@ -333,7 +333,7 @@ glass.
   picture. A Plan's target in a Play is always the planned Pokémon's
   card, so the cards read as the Plan, with one plain line under it
   (`copy-meta`) led by a mark: the blue tick and "Done" in its colour, the
-  blue half ring and "In progress" in white (`absent="pending"`) while you
+  blue ring with a dot and "In progress" in white (`absent="pending"`) while you
   have another of its family (its sheet says what is left), the empty ring
   and "Retired", "Replaced" or "Not caught" (the dashed silhouette). The
   sheet's checklist takes the same marks (`TeamPlanMark`, chosen

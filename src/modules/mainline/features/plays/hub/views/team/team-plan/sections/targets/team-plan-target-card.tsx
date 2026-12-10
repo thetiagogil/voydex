@@ -42,7 +42,7 @@ const sentences = (parts: (string | null)[]) =>
 
 /*
  * The plain line under a target's card, led by the Plan's mark: a tick
- * and "Done" (amber, "Build differs"), a half ring and "In progress" while
+ * and "Done" (amber, "Build differs"), a ring with a dot and "In progress" while
  * you have one of its family (the sheet says what is left), an empty ring
  * and "Not caught", "Retired" or "Replaced".
  */
