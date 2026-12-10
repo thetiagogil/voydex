@@ -16,6 +16,10 @@ updates:
     # older one left on a device (#393).
     ignore:
       - dependency-name: "@electric-sql/pglite"
+      # Node's types follow the oldest Node the app supports (engines), not
+      # the newest Node.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: chore
       include: scope
