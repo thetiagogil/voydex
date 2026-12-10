@@ -55,8 +55,10 @@ describe("TeamPlanSheetBody", () => {
     });
 
     expect(wordsOf(html)).toBe(
-      "Where to find it Caterpie : Viridian Forest, Route 25 Metapod : Viridian Forest, Route 25 Evolution Caterpie Level 7 Metapod Level 10 Butterfree",
+      "Where to find it Caterpie : Viridian Forest and Route 25 Metapod : Viridian Forest and Route 25 Evolution Caterpie Level 7 Metapod Level 10 Butterfree",
     );
+    /* Three places or fewer are all said: nothing to open. */
+    expect(html).not.toContain("more");
     /* A picture on every find and every stage of the line. */
     expect(html.match(/type-tint size-8/g)).toHaveLength(5);
     expect(html).toContain('aria-label="Evolution"');
@@ -69,7 +71,7 @@ describe("TeamPlanSheetBody", () => {
     );
   });
 
-  it("names three places, then how many more", () => {
+  it("names three places, then how many more, a count that opens the rest in the line", () => {
     const html = render({
       finds: [
         {
@@ -80,8 +82,12 @@ describe("TeamPlanSheetBody", () => {
     });
 
     expect(wordsOf(html)).toBe(
-      "Where to find it Rattata : Route 1, Route 2, Route 3 and 2 more",
+      "Where to find it Rattata : Route 1 , Route 2 , Route 3 and 2 more",
     );
+    /* The count is a link that opens the rest in the line, named for them. */
+    const more = html.match(/<button[^>]*>2 more<\/button>/)?.[0] ?? "";
+    expect(more).toContain('aria-label="2 more places"');
+    expect(more).toContain("text-link");
     /* Only the target itself is found: no line. */
     expect(html).not.toContain("Evolution");
   });
