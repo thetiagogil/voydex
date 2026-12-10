@@ -144,7 +144,11 @@ export type CollectorGridBox = {
 export const measureCollectorGrid = (grid: Locator) =>
   grid.locator("li").evaluateAll((items): CollectorGridBox[] =>
     items.map((item) => {
-      const card = item.firstElementChild ?? item;
+      /* The card itself, not a line under it (a Plan's target). */
+      const card =
+        item.querySelector("[data-collector-card]") ??
+        item.firstElementChild ??
+        item;
       const box = card.getBoundingClientRect();
       const name = card.querySelector('[data-slot="collector-name"]');
 

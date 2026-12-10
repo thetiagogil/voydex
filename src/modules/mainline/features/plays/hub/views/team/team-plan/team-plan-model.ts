@@ -1,4 +1,6 @@
 import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
+import { getTeamPlanStanding } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-standing";
+import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import {
   gameMechanics,
   supportsGameMechanic,
@@ -186,15 +188,20 @@ export const hasTeamPlanBuildDifference = (
   );
 
 /*
- * A target you have on its way: an earlier stage, another branch or another
- * form, so its card shows yours and points to the Plan's. One evolved past
- * the target is not: an arrow back to an earlier stage would read as
- * "evolve into it", so that card is the planned one, the verdict saying so.
+ * The one plain line under a target's card: "Done", "Build differs",
+ * "Yours: Charmander", "Retired", "Replaced" or "Not caught".
  */
-export const isTeamPlanTargetOnItsWay = (
+export const getTeamPlanStandingLine = (
   comparison: MainlinePlayTeamPlanMemberComparison,
-) =>
-  isTeamPlanTargetOwned(comparison) &&
-  comparison.status !== "later-evolution" &&
-  comparison.relation !== null &&
-  comparison.relation !== "exact";
+) => {
+  switch (getTeamPlanStanding(comparison)) {
+    case "done":
+      return comparison.status === "build-differs" ? "Build differs" : "Done";
+    case "yours":
+      return `Yours: ${getPlayTeamMemberName(comparison.playMember!)}`;
+    case "past":
+      return comparison.status === "retired" ? "Retired" : "Replaced";
+    case "missing":
+      return "Not caught";
+  }
+};

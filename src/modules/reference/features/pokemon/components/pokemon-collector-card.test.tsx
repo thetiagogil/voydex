@@ -434,7 +434,7 @@ describe("PokemonCollectorCard", () => {
     expect(missing).not.toContain('aria-label="Seen"');
   });
 
-  it("stands for a Pokémon that isn't yours now: a silhouette not caught yet, white once it left", () => {
+  it("stands for a Pokémon that isn't yours now: a silhouette not caught yet, white once it left or while you have it only in part", () => {
     const rootClass = (html: string) =>
       /<button [^>]*class="([^"]*)"/.exec(html)?.[1] ?? "";
     const onClick = () => {};
@@ -444,6 +444,7 @@ describe("PokemonCollectorCard", () => {
       onClick,
     });
     const past = render({ absent: "past", onClick });
+    const pending = render({ absent: "pending", onClick });
 
     /* Not caught yet: the Pokédex's dashed outline round the silhouette. */
     expect(rootClass(missing)).toContain("empty-slot");
@@ -453,6 +454,8 @@ describe("PokemonCollectorCard", () => {
     expect(rootClass(past)).toContain("plain-card");
     expect(past).not.toContain("card-face");
     expect(past).not.toContain('aria-label="Seen"');
+    /* Yours only in part (an earlier stage): the same white card. */
+    expect(rootClass(pending)).toBe(rootClass(past));
     /* Neither is a Pokédex entry: the name stays on one line. */
     expect(past).toContain("truncate");
     expect(past).not.toContain("line-clamp-2");
@@ -578,26 +581,5 @@ describe("PokemonCollectorCard", () => {
       expect(mark).not.toContain("bubble");
       expect(mark).not.toContain("bg-");
     }
-  });
-
-  it("points to a goal with an arrow and its small Pokémon, at the top line's end, unread", () => {
-    const html = render({
-      name: "Dratini",
-      goal: { imageUrl: null, name: "Dragonite", typeSlugs: ["dragon"] },
-    });
-    const start = html.indexOf('data-slot="collector-goal"');
-    const goal = html.slice(start, html.indexOf("order-4", start));
-
-    expect(start).toBeGreaterThan(-1);
-    /* Hidden from a screen reader: the card's detail says it in words. */
-    expect(html.slice(start - 40, start)).toContain('aria-hidden="true"');
-    expect(goal).toContain("ml-auto");
-    /* The arrow first, then the goal in its type's tint, at 20px. */
-    expect(goal.indexOf("lucide-arrow-right")).toBeLessThan(
-      goal.indexOf("type-tint"),
-    );
-    expect(goal).toContain("--t:var(--type-dragon)");
-    expect(goal).toContain("size-5");
-    expect(render()).not.toContain("collector-goal");
   });
 });

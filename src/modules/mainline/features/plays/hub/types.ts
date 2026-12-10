@@ -201,10 +201,11 @@ export type MainlinePlayTeamPlanMemberComparison = {
 
 export type MainlinePlayTeamPlanSummary = {
   comparisons: MainlinePlayTeamPlanMemberComparison[];
-  foundCount: number;
+  doneCount: number;
   mechanics: GameMechanicsProfile;
   notes: string | null;
   offPlanCount: number;
+  onItsWayCount: number;
   /* Recorded in the Play, but not matched to any of the Plan's targets. */
   offPlanMembers: MainlinePlayTeamMember[];
   planId: string;

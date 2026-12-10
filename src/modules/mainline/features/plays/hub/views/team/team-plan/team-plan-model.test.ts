@@ -7,13 +7,14 @@ import {
   buildTeamPlanSummary,
   plannedMove,
 } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-test-fixtures";
+import { getTeamPlanStanding } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-standing";
 
 import {
   getTeamPlanCompareRows,
   getTeamPlanDetailRows,
+  getTeamPlanStandingLine,
   getTeamPlanTradeNote,
   hasTeamPlanBuildDifference,
-  isTeamPlanTargetOnItsWay,
   isTeamPlanTargetOwned,
 } from "./team-plan-model";
 
@@ -196,7 +197,7 @@ describe("team plan model", () => {
     expect(hasTeamPlanBuildDifference(comparison, mechanics)).toBe(false);
   });
 
-  it("knows a target you have on its way from one you have exactly", () => {
+  it("says where each target stands, in one plain line: done only when you have the Pokémon the Plan asks for", () => {
     const exact = summarize([buildPlanRow(1)], [buildMember("member-1")]);
     /* Planned 3 in the same family as the species-1 member: another branch. */
     const branched = summarize([buildPlanRow(3)], [buildMember("member-1")]);
@@ -215,12 +216,31 @@ describe("team plan model", () => {
       ],
     );
 
-    expect(isTeamPlanTargetOnItsWay(exact.comparison)).toBe(false);
-    expect(isTeamPlanTargetOnItsWay(branched.comparison)).toBe(true);
-    expect(isTeamPlanTargetOnItsWay(missing.comparison)).toBe(false);
-    /* No arrow back to an earlier stage: that card is the planned one. */
+    const retired = summarize(
+      [buildPlanRow(1)],
+      [
+        buildMember("member-1", {
+          roster_state_name: "Retired",
+          roster_state_slug: "retired",
+        }),
+      ],
+    );
+    const standingOf = ({
+      comparison,
+    }: {
+      comparison: Parameters<typeof getTeamPlanStandingLine>[0];
+    }) => [
+      getTeamPlanStanding(comparison),
+      getTeamPlanStandingLine(comparison),
+    ];
+
+    expect(standingOf(exact)).toEqual(["done", "Done"]);
+    /* Another branch, or evolved past it, is yours but not the Plan's. */
+    expect(standingOf(branched)).toEqual(["yours", "Yours: Current"]);
     expect(evolvedPast.comparison.status).toBe("later-evolution");
-    expect(isTeamPlanTargetOnItsWay(evolvedPast.comparison)).toBe(false);
+    expect(standingOf(evolvedPast)[0]).toBe("yours");
+    expect(standingOf(missing)).toEqual(["missing", "Not caught"]);
+    expect(standingOf(retired)).toEqual(["past", "Retired"]);
     /* The species alone is no build difference. */
     expect(
       hasTeamPlanBuildDifference(branched.comparison, branched.mechanics),

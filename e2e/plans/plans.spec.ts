@@ -334,22 +334,26 @@ test.describe("Team Planner", () => {
       .click();
 
     /*
-     * Charmander counts toward Charizard through its evolution line: its
-     * card shows the Charmander you have, on its way to Charizard. A
-     * target not caught yet is the planned silhouette.
+     * The cards are the Plan: Charizard's, with the Charmander you have
+     * named under it, and a target not caught yet the planned silhouette.
+     * Each says where it stands in one plain line.
      */
     const planned = page.getByRole("region", { name: "Planned team" });
     await expect(
       planned.getByRole("button", {
-        name: /^Charmander\b.*target 1, Charizard\. Charmander still has to evolve into Charizard$/,
+        name: /^Charizard\b.*target 1\. Yours: Charmander\. Charmander still has to evolve into Charizard$/,
       }),
     ).toBeVisible();
     await expect(
       planned.getByRole("button", {
-        name: /^Rapidash\b.*target 2\. Catch Rapidash or one of its family to start this target$/,
+        name: /^Rapidash\b.*target 2\. Not caught\. Catch Rapidash or one of its family to start this target$/,
       }),
     ).toBeVisible();
-    /* Nothing under the cards: no pill, no place line. */
+    await expect(planned.locator("li p").first()).toHaveText(
+      "Yours: Charmander",
+    );
+    await expect(planned.locator("li p").nth(1)).toHaveText("Not caught");
+    /* No pill, no place line. */
     await expect(
       planned.getByText(/In progress|Not found|Team, slot/),
     ).toHaveCount(0);
@@ -478,10 +482,13 @@ test.describe("Team Planner", () => {
     expect(pickerBox.x).toBe(16);
     expect(editBox.x + editBox.width).toBe(390 - 16);
     await expect(edit).toHaveText("Edit");
-    /* Then one line: how the Play follows it and how much is found. */
-    await expect(page.getByText(/1 of 6\s+found/)).toBeVisible();
+    /*
+     * Then one line: how much is done. Charmander is Charizard's earlier
+     * stage, so nothing is done yet: it is on its way.
+     */
+    await expect(page.getByText(/^0 of 6\s+done, 1 on its way$/)).toBeVisible();
     await expect(
-      page.getByRole("progressbar", { name: "Targets found" }),
+      page.getByRole("progressbar", { name: "Targets done" }),
     ).toBeVisible();
     await expect(page.getByText("Following with changes")).toHaveCount(0);
 
@@ -537,19 +544,19 @@ test.describe("Team Planner", () => {
     }
 
     /*
-     * Charmander stands in for Charizard: its card shows the Charmander,
-     * on its way to Charizard, and no amber mark (a species on its way is
-     * no build difference). The words stay in what a tap opens.
+     * Charizard's card, with the Charmander you have named under it, and
+     * no amber mark (a species on its way is no build difference). The
+     * rest stays in what a tap opens.
      */
     await expect(
       planned.getByRole("button", {
-        name: /^Charmander\b.*target 1, Charizard\. Charmander still has to evolve into Charizard$/,
+        name: /^Charizard\b.*target 1\. Yours: Charmander\. Charmander still has to evolve into Charizard$/,
       }),
     ).toBeVisible();
     await expect(planned.getByText("Differs from the Plan")).toHaveCount(0);
-    /* Each place holds its card and nothing under it. */
-    await expect(planned.locator("li > :not(:first-child)")).toHaveCount(0);
-    await planned.getByRole("button", { name: /^Charmander\b/ }).click();
+    /* Each place holds its card and its one line. */
+    await expect(planned.locator("li p")).toHaveCount(6);
+    await planned.getByRole("button", { name: /^Charizard\b/ }).click();
     const compare = page.getByRole("dialog", {
       name: /Target 1, Charizard, compared with this Play/,
     });
@@ -707,10 +714,10 @@ test.describe("Team Planner", () => {
     const widths = isMobile ? [390, 360, 320] : [768, 1440];
     const planned = page.getByRole("region", { name: "Planned team" });
     /*
-     * In colour, as the Charmander and Ponyta on their way to Charizard and
-     * Rapidash, and Ninetales not caught yet.
+     * The Plan's Charizard and Rapidash, with Charmander and Ponyta on
+     * their way, and Ninetales not caught yet.
      */
-    const targets = ["Charmander", "Ponyta", "Ninetales"].map((name) =>
+    const targets = ["Charizard", "Rapidash", "Ninetales"].map((name) =>
       planned.getByRole("button", { name: new RegExp(`^${name}\\b`) }),
     );
     const outside = page

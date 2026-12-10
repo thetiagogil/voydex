@@ -25,8 +25,9 @@ describe("buildMainlinePlayTeamPlanSummary", () => {
     );
 
     expect(plan).toMatchObject({
-      foundCount: 1,
+      doneCount: 1,
       offPlanCount: 0,
+      onItsWayCount: 0,
     });
     expect(plan?.comparisons[0]?.status).toBe("exact-match");
   });
@@ -102,6 +103,25 @@ describe("buildMainlinePlayTeamPlanSummary", () => {
     });
   });
 
+  it("counts a target done only as the Pokémon the Plan asks for, one at an earlier stage on its way", () => {
+    const plan = buildTeamPlanSummary(
+      [buildPlanRow(2, { target_form_id: 2, target_species_id: 2 })],
+      [buildMember("member-1")],
+      [
+        {
+          from_form_id: 1,
+          from_species_id: 1,
+          to_form_id: 2,
+          to_species_id: 2,
+        } as NonNullable<Parameters<typeof buildTeamPlanSummary>[2]>[number],
+      ],
+    );
+
+    /* The species-1 member is planned 2's earlier stage: not done yet. */
+    expect(plan?.comparisons[0]?.status).toBe("earlier-evolution");
+    expect(plan).toMatchObject({ doneCount: 0, onItsWayCount: 1 });
+  });
+
   it("uses retired members as identity evidence without claiming build compliance", () => {
     const plan = buildTeamPlanSummary(
       [buildPlanRow(1)],
@@ -114,8 +134,8 @@ describe("buildMainlinePlayTeamPlanSummary", () => {
     );
 
     expect(plan?.comparisons[0]?.status).toBe("retired");
-    /* Found counts what is still yours: the page's bar stays empty. */
-    expect(plan?.foundCount).toBe(0);
+    /* Done counts what is still yours: the page's bar stays empty. */
+    expect(plan?.doneCount).toBe(0);
   });
 
   it("resolves planned types from the latest attributes in the Play generation", () => {
@@ -163,7 +183,7 @@ describe("buildMainlinePlayTeamPlanSummary", () => {
       ],
     );
 
-    expect(plan?.foundCount).toBe(1);
+    expect(plan?.doneCount).toBe(1);
     expect(plan?.offPlanCount).toBe(1);
     expect(plan?.offPlanMembers.map((member) => member.species_name)).toEqual([
       "Current",

@@ -1,4 +1,5 @@
 import { buildTeamPlanMemberComparison } from "./team-plan-comparison-builder";
+import { getTeamPlanStanding } from "./team-plan-standing";
 import {
   emptyTeamPlanGuideSource,
   getTeamPlanGuide,
@@ -91,10 +92,12 @@ export const buildMainlinePlayTeamPlanSummary = (
 
   return {
     comparisons,
-    /* Found while still yours: a retired or replaced match no longer counts. */
-    foundCount: comparisons.filter(
-      (row) =>
-        row.playMember && row.status !== "retired" && row.status !== "replaced",
+    /* The Pokémon the Plan asks for, still yours (whatever its build). */
+    doneCount: comparisons.filter((row) => getTeamPlanStanding(row) === "done")
+      .length,
+    /* Yours at an earlier stage: it only has to evolve. */
+    onItsWayCount: comparisons.filter(
+      (row) => row.status === "earlier-evolution",
     ).length,
     mechanics: plannedReferences.mechanics,
     notes: plan.team_plan_notes,

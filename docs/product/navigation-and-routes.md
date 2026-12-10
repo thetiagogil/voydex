@@ -395,7 +395,8 @@ recommendation and target concepts remain in the [Backlog](./backlog.md).
 - The contextual Team Plan comparison is a focused view inside the active Team
   section at `/app/plays/play/team/plan?id=`. The Play shell and primary
   navigation remain visible. It shows the Plan's name, how many targets are
-  found and the targets as cards. A target opens its sheet: what this Play
+  done and on their way, and the targets as cards, each the planned
+  Pokémon with a line on where you stand. A target opens its sheet: what this Play
   has beside it, then where to find it (one plain line per stage this
   game has, with its places), its evolution line (from the earliest of
   those, or from yours once caught) and what the Plan sets, ticked or still

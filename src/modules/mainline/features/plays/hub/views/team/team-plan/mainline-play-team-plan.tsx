@@ -28,7 +28,7 @@ type MainlinePlayTeamPlanProps = {
 
 /*
  * Team Plan: how this Play compares with the Plan it follows, kept to what
- * you need to follow it. The Plan's name, how much of it is found, then its
+ * you need to follow it. The Plan's name, how much of it is done, then its
  * targets as cards alone (yours in colour, the rest as silhouettes), each
  * one's detail in the compare dialog. On a phone the Plan tab names the
  * page, so there is no title: one pinned row holds which Plan (the picker,
@@ -113,9 +113,13 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
     );
   }
 
-  /* One line under the Plan's name: how much of it is found. */
+  /* One line under the Plan's name: how much of it is done. */
   const progress = (
-    <TeamPlanProgress found={plan.foundCount} total={plan.targetCount} />
+    <TeamPlanProgress
+      done={plan.doneCount}
+      onItsWay={plan.onItsWayCount}
+      total={plan.targetCount}
+    />
   );
   const notes = plan.notes ? (
     <p className="text-ink-2 text-15 max-w-prose leading-relaxed whitespace-pre-line">

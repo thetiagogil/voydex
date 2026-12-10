@@ -1,6 +1,5 @@
 import type { ReactElement } from "react";
 
-import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { PokemonShownName } from "@/modules/reference/features/pokemon/components/pokemon-shown-name";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import type { PokemonCardTip } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
@@ -17,7 +16,6 @@ import {
   ShinyMark,
   WarningMark,
 } from "@/shared/components/corner-bubble";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Link } from "@/shared/components/link";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { cardTiltClassName, cardTiltHandlers } from "@/shared/utils/card-tilt";
@@ -32,11 +30,13 @@ type PokemonCollectorCardProps = {
    * A card standing for a Pokémon that isn't yours right now, such as a
    * Plan's target in a Play: `missing` (not caught yet) is the Pokédex's
    * dashed outline round its silhouette, `past` (it was yours here, then
-   * retired or was replaced) the same card in white. `unowned` is one you
-   * never had on a team (a favourite at no Plays): the same white card, as
-   * the colour is for what is yours.
+   * retired or was replaced) the same card in white. `pending` is one you
+   * have only part of the way (another of its family: an earlier stage, a
+   * form or a branch), and `unowned` one you never had on a team (a
+   * favourite at no Plays): the same white card, as the colour is for what
+   * is yours.
    */
-  absent?: "missing" | "past" | "unowned";
+  absent?: "missing" | "past" | "pending" | "unowned";
   className?: string;
   /*
    * In a Play's Pokédex: caught is the card of yours with the Poké Ball,
@@ -56,19 +56,6 @@ type PokemonCollectorCardProps = {
    * "Your partner". No caller passes it with a `level`.
    */
   count?: string;
-  /*
-   * A Pokémon on its way to another, such as a Plan's target in a Play
-   * (the card shows Charmander, the Plan asks for Charizard): the one it is
-   * heading for, small after an arrow at the right end of the top line.
-   * It takes that end, so a card with a goal shows no count or level. Say
-   * it in `detail` too: the picture is not read and opens no tip of its own
-   * (the card is the one button).
-   */
-  goal?: {
-    imageUrl: string | null;
-    name: string;
-    typeSlugs: readonly string[];
-  };
   /* With `href`, the card is a link; with `onClick`, a button you can pick. */
   href?: string;
   /*
@@ -210,7 +197,6 @@ export const PokemonCollectorCard = ({
   count,
   detail,
   dexState,
-  goal,
   href,
   imageUrl,
   keepTopLine: keepTopLineProp,
@@ -240,7 +226,7 @@ export const PokemonCollectorCard = ({
    * The top line's words: a number at its left end, a count or level at its
    * right, or the Pokémon it is heading for.
    */
-  const hasWords = Boolean(number || topRight || goal);
+  const hasWords = Boolean(number || topRight);
   /* Its marks, which stand at its left end, after the number. */
   const hasMarks = shiny || Boolean(warning);
   const hasTopLine = hasWords || hasMarks;
@@ -262,9 +248,12 @@ export const PokemonCollectorCard = ({
     artBelowLine && !number && (hasWords || keepTopLine);
   /* Not caught, or not yours now: a dashed outline round the silhouette. */
   const missing = dexState === "missing" || absent === "missing";
-  /* Seen, yours before, or never yours: the card in white. */
+  /* Seen, yours before or only in part, or never yours: in white. */
   const white =
-    dexState === "seen" || absent === "past" || absent === "unowned";
+    dexState === "seen" ||
+    absent === "past" ||
+    absent === "pending" ||
+    absent === "unowned";
   /* Either keeps the shape without the colour. */
   const plain = missing || white;
 
@@ -384,23 +373,7 @@ export const PokemonCollectorCard = ({
                   {shiny ? <ShinyMark /> : null}
                 </span>
               ) : null}
-              {goal ? (
-                <span
-                  aria-hidden
-                  data-slot="collector-goal"
-                  className="text-ink-tint ml-auto flex shrink-0 items-center gap-0.5"
-                >
-                  <AppIcon icon={appIcons.actions.continue} size="sm" />
-                  <PokemonAvatar
-                    decorative
-                    noTip="covered"
-                    className="size-5"
-                    imageUrl={goal.imageUrl}
-                    name={goal.name}
-                    typeSlugs={goal.typeSlugs}
-                  />
-                </span>
-              ) : topRight ? (
+              {topRight ? (
                 <span className="ml-auto truncate">
                   {count || (
                     <>
@@ -518,6 +491,7 @@ export const PokemonCollectorCard = ({
       <Link
         href={href}
         style={style}
+        data-collector-card
         className={cardClassName}
         {...tiltHandlers}
       >
@@ -531,6 +505,7 @@ export const PokemonCollectorCard = ({
         aria-pressed={selected}
         onClick={onClick}
         style={style}
+        data-collector-card
         className={cardClassName}
         {...tiltHandlers}
       >
@@ -539,7 +514,12 @@ export const PokemonCollectorCard = ({
     );
   } else {
     card = (
-      <article style={style} className={cardClassName} {...tiltHandlers}>
+      <article
+        style={style}
+        data-collector-card
+        className={cardClassName}
+        {...tiltHandlers}
+      >
         {content}
       </article>
     );

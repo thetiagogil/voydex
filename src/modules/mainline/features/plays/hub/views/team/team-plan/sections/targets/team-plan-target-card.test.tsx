@@ -46,21 +46,26 @@ const charmander = [
 const nameOf = (markup: string) =>
   markup.match(/data-slot="collector-name"[^>]*>(?:<[^>]+>)*([^<]+)</)?.[1];
 
+/* The plain line under the card, as it is drawn. */
+const lineOf = (markup: string) =>
+  markup.match(
+    /<\/button><p aria-hidden="true" class="[^"]*">([^<]+)<\/p>/,
+  )?.[1];
+
 describe("TeamPlanTargetCard", () => {
-  it("is the card alone: nothing under it, no pill and no place line", () => {
+  it("is the planned Pokémon's card with one plain line under it: done in its colour", () => {
     const markup = render(exact);
 
-    /* Its button is the whole of it. */
-    expect(markup).toMatch(/^(<link[^>]*>)?<button/);
-    expect(markup).toMatch(/<\/button>$/);
+    expect(nameOf(markup)).toBe("Planned 1");
+    expect(lineOf(markup)).toBe("Done");
+    expect(markup).toContain("card-frame");
     expect(markup).not.toMatch(/Exact match|In progress|Team, slot|difference/);
     expect(markup).not.toContain("collector-marks");
-    expect(markup).not.toContain("collector-goal");
-    /* A screen reader hears how it stands, in the dialog's words. */
-    expect(markup).toContain("target 1. Current matches the Plan");
+    /* A screen reader hears it in the card's words, so the line is hidden. */
+    expect(markup).toContain("target 1. Done. Current matches the Plan");
   });
 
-  it("marks a build that differs from the Plan, on every screen", () => {
+  it("marks a build that differs from the Plan, and says so under it", () => {
     const markup = render(differing);
 
     /* The amber mark, its words read and not seen. */
@@ -70,17 +75,20 @@ describe("TeamPlanTargetCard", () => {
     expect(markup).toContain(
       '<span class="sr-only">, Differs from the Plan</span>',
     );
+    expect(lineOf(markup)).toBe("Build differs");
   });
 
-  it("shows the Pokémon you have on its way, with the planned one after an arrow", () => {
+  it("shows the Plan's Pokémon in white while you have another of its family, naming yours under it", () => {
     const markup = render(charmander, { slot: 3 });
 
-    expect(nameOf(markup)).toBe("Charmander");
-    expect(markup).toContain('data-slot="collector-goal"');
+    /* The Plan's Pokémon, never the one you have. */
+    expect(nameOf(markup)).toBe("Planned 3");
+    expect(markup).toContain("plain-card");
+    expect(lineOf(markup)).toBe("Yours: Charmander");
     /* The species alone is no build difference: no amber mark. */
     expect(markup).not.toContain("collector-marks");
     expect(markup).toContain(
-      "target 3, Planned 3. Charmander took another branch of Planned 3&#x27;s family",
+      "target 3. Yours: Charmander. Charmander took another branch of Planned 3&#x27;s family",
     );
   });
 
@@ -89,12 +97,24 @@ describe("TeamPlanTargetCard", () => {
 
     expect(nameOf(markup)).toBe("Planned 1");
     expect(markup).toContain("empty-slot");
-    expect(markup).not.toContain("collector-goal");
+    expect(lineOf(markup)).toBe("Not caught");
     expect(markup).toContain(
       "Catch Planned 1 or one of its family to start this target. Shield only: trade for it",
     );
     expect(render(exact, { otherVersionName: "Shield" })).not.toContain(
       "Shield only",
     );
+  });
+
+  it("draws a retired one in white, saying so", () => {
+    const markup = render([
+      buildMember("member-1", {
+        roster_state_name: "Retired",
+        roster_state_slug: "retired",
+      }),
+    ]);
+
+    expect(markup).toContain("plain-card");
+    expect(lineOf(markup)).toBe("Retired");
   });
 });
