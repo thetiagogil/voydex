@@ -12,6 +12,8 @@ import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/u
 type PlayMomentRowProps = {
   context?: PlayMomentContext;
   event: MainlinePlayTimelineEvent;
+  /* The card opens this page (a day's moments: the moment in History). */
+  href?: string;
   /* `timeline`: on a timeline's line, its words in a card of their own. */
   variant?: "row" | "timeline";
   /* When it happened, after the kind in the kicker. */
@@ -26,6 +28,7 @@ type PlayMomentRowProps = {
 export const PlayMomentRow = ({
   context,
   event,
+  href,
   preview,
   variant,
   when,
@@ -37,6 +40,7 @@ export const PlayMomentRow = ({
 
   return (
     <RecordRow
+      href={href}
       medallionFaded={record.faded}
       preview={preview}
       tipWhen={

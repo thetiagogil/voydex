@@ -29,7 +29,7 @@ import {
   TipRule,
 } from "@/shared/components/tip-parts";
 
-const plural = (count: number, one: string, many: string) =>
+export const plural = (count: number, one: string, many: string) =>
   `${count} ${count === 1 ? one : many}`;
 
 /* "3 moments", and in how many Plays when more than one. */

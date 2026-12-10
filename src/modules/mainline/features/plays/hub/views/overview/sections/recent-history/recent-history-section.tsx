@@ -5,7 +5,7 @@ import {
   PlayTimeline,
   PlayTimelineItem,
   PlayTimelineStart,
-} from "@/modules/mainline/features/plays/hub/components/play-timeline";
+} from "@/modules/mainline/features/plays/shared/components/play-timeline";
 import type { PlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";

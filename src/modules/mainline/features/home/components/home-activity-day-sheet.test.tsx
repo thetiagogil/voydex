@@ -2,11 +2,20 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { HomeActivityDayMoments } from "./home-activity-day-sheet";
-import { badge, caught, day, note } from "./home-activity-test-fixtures";
+import {
+  badge,
+  caught,
+  contextByPlayId,
+  day,
+  note,
+} from "./home-activity-test-fixtures";
 
 describe("HomeActivityDayMoments", () => {
   const markup = renderToStaticMarkup(
-    <HomeActivityDayMoments day={day([badge, note, caught])} />,
+    <HomeActivityDayMoments
+      contextByPlayId={contextByPlayId}
+      day={day([badge, note, caught])}
+    />,
   );
 
   it("titles each Play by its name with its count, latest Play first", () => {
@@ -19,14 +28,16 @@ describe("HomeActivityDayMoments", () => {
     expect(markup).toContain(">1 moment<");
   });
 
-  it("draws every moment as Home's latest moment card, newest first within its Play", () => {
+  it("draws every moment as a Play's latest moments do, newest first within its Play", () => {
     const order = ["Boulder Badge", "Pikachu", "Lost Rattata to a crit"].map(
       (text) => markup.indexOf(text),
     );
 
     for (const index of order) expect(index).toBeGreaterThan(-1);
     expect(order).toEqual([...order].sort((left, right) => left - right));
-    expect(markup.match(/<li class="min-w-0"/g)).toHaveLength(3);
+    expect(markup.match(/<li class="relative min-w-0/g)).toHaveLength(3);
+    /* With its medallion, from what its Play knows: the badge's picture. */
+    expect(markup).toContain("https://assets.test/badges/boulder-badge.webp");
     /* Each card opens its moment in its Play's History. */
     expect(markup).toContain(
       'href="/app/plays/play/history?id=red#moment-badge"',
@@ -36,8 +47,14 @@ describe("HomeActivityDayMoments", () => {
     );
   });
 
-  it("names no Play on a card, as its title already does, and says the time", () => {
-    expect(markup).not.toContain("text-select-ink");
+  it("puts each Play's game cover by its title and says each moment's time", () => {
+    /* The game's cover (its stand-in letter here) right before its name. */
+    expect(markup).toMatch(
+      /data-stand-in="R"[^>]*><\/span><\/span><span[^>]*><span id="activity-day-red"/,
+    );
+    expect(markup).toMatch(
+      /data-stand-in="B"[^>]*><\/span><\/span><span[^>]*><span id="activity-day-blue"/,
+    );
     expect(markup).toMatch(
       /<time dateTime="2026-11-18T11:00:00Z">[^<]*\d:\d\d/,
     );
