@@ -1,7 +1,12 @@
-import { expect, test, type Page } from "../support/test";
+import { expect, test, type Locator, type Page } from "../support/test";
 
 import { forTheAnswer, waitForAction } from "../support/actions";
-import { openAddPokemon, startPlay, uniquePlayName } from "../support/plays";
+import {
+  openAddPokemon,
+  openPlayHead,
+  startPlay,
+  uniquePlayName,
+} from "../support/plays";
 import {
   findPokemonWithoutTip,
   listPokemonPictureKinds,
@@ -33,6 +38,43 @@ const checkPages = async (page: Page, paths: readonly string[]) => {
         .toEqual([]);
     });
   }
+};
+
+/*
+ * Moves the pointer away, then onto a part as a hand does: in steps to its
+ * centre, then a pixel more, so it rests there.
+ */
+const pointAt = async (page: Page, part: Locator) => {
+  await page.mouse.move(0, 0);
+  await expect(page.locator('[data-slot="tooltip-content"]')).toHaveCount(0);
+  await part.scrollIntoViewIfNeeded();
+  const box = await part.boundingBox();
+
+  if (!box) {
+    throw new Error("The part to point at is not on screen");
+  }
+
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+
+  await page.mouse.move(x, y, { steps: 8 });
+  await page.mouse.move(x + 1, y + 1);
+};
+
+/*
+ * Pointing at a part of a row that isn't its picture or its name opens no
+ * tip: it waits past the tip's delay (`tooltipDelay`, 300 ms) twice over.
+ */
+const expectNoTipOver = async (page: Page, part: Locator) => {
+  await pointAt(page, part);
+  await page.waitForTimeout(700);
+  await expect(tip(page)).toHaveCount(0);
+};
+
+/* Pointing at its picture or its name opens its tip. */
+const expectTipOver = async (page: Page, part: Locator, name: string) => {
+  await pointAt(page, part);
+  await expect(tip(page)).toContainText(name);
 };
 
 /* A second Pokémon on the team, so its moment shows in History too. */
@@ -109,5 +151,51 @@ test.describe("Every Pokémon opens its tip", () => {
       .hover();
     await expect(tip(page)).toContainText("Alolan Raichu");
     await expect(tip(page).locator("[data-type-chip]")).toHaveCount(2);
+  });
+
+  /*
+   * A card that is only the Pokémon tips all over. One that says more (the
+   * rules it breaks) tips over its picture and name alone.
+   */
+  test("a rule break's row tips over its picture and name only", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Rule tip"),
+      partner: "Squirtle",
+      rules: [{ name: "Nickname everything" }],
+    });
+
+    await page.goto(`/app/plays/play/team?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await openPlayHead(page);
+    await page.getByRole("button", { name: "1 rule broken" }).click();
+    const breaks = page.getByRole("dialog", { name: "1 rule broken" });
+    /* The sheet has stopped moving, so a row stays under the pointer. */
+    await expect(breaks).toBeVisible();
+    await breaks.evaluate((sheet) =>
+      Promise.all(
+        sheet.getAnimations({ subtree: true }).map((motion) => motion.finished),
+      ),
+    );
+    const row = breaks.getByRole("listitem").filter({
+      has: page.getByRole("link", { name: "Squirtle" }),
+    });
+
+    await expectTipOver(page, row.locator("img").first(), "Squirtle");
+    /* Its name's words, not the whole width its link takes. */
+    await expectTipOver(
+      page,
+      row.getByText("Squirtle", { exact: true }),
+      "Squirtle",
+    );
+    await expectNoTipOver(page, row.getByText("Squirtle has no nickname."));
+
+    /* The picture opens the Pokémon, as the rest of the row does. */
+    await row.locator("img").first().click();
+    await expect(page).toHaveURL(/\/app\/plays\/play\/team\?.*pokemon=/);
+    await expect(breaks).toBeHidden();
   });
 });

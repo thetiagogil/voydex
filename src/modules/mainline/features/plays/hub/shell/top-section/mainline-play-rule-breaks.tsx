@@ -31,9 +31,9 @@ const listNames = (names: string[]) =>
 /*
  * One Pokémon that breaks the rules: its art on its type's tint, its name,
  * and each rule it breaks with why, its warning mark centred on the line's
- * first row. The whole card opens that Pokémon on the Team page, and under
- * the pointer its tip; a link in a reason (No Pokémon reuse's Plays) sits
- * above it.
+ * first row. The whole card opens that Pokémon on the Team page; its
+ * picture and its name open its tip under the pointer, the rest of the card
+ * none. A link in a reason (No Pokémon reuse's Plays) sits above it.
  */
 const RuleBreakerRow = ({
   breaker,
@@ -45,6 +45,7 @@ const RuleBreakerRow = ({
   playId: string;
 }) => {
   const [firstType] = breaker.pokemon.typeSlugs;
+  const href = appRoutes.mainlinePlayTeamPokemon(playId, breaker.playPokemonId);
 
   return (
     <li>
@@ -56,32 +57,44 @@ const RuleBreakerRow = ({
         )}
         className="relative flex-row items-center gap-4"
       >
-        {/* The card's link covers it and opens its tip. */}
-        <PokemonAvatar
-          className="size-16 shrink-0"
-          decorative
-          imageUrl={breaker.pokemon.imageUrl}
-          name={breaker.pokemon.name}
-          noTip="covered"
-          typeSlugs={breaker.pokemon.typeSlugs}
+        {/*
+         * Above the card's link, so it opens its tip; a click on it still
+         * opens the Pokémon, and the name's link is the one read and reached.
+         */}
+        <PokemonTip
+          pokemon={breaker.pokemon}
+          trigger={
+            <Link
+              href={href}
+              onClick={onNavigate}
+              aria-hidden
+              tabIndex={-1}
+              className="relative z-10 shrink-0 rounded-full"
+            >
+              <PokemonAvatar
+                className="size-16"
+                decorative
+                imageUrl={breaker.pokemon.imageUrl}
+                name={breaker.pokemon.name}
+                noTip="covered"
+                typeSlugs={breaker.pokemon.typeSlugs}
+              />
+            </Link>
+          }
         />
         <span className="grid min-w-0 flex-1 gap-1">
-          <PokemonTip
-            pokemon={breaker.pokemon}
-            trigger={
-              <Link
-                href={appRoutes.mainlinePlayTeamPokemon(
-                  playId,
-                  breaker.playPokemonId,
-                )}
-                onClick={onNavigate}
-                data-slot="card-open"
-                className="font-display text-18 truncate leading-tight font-semibold outline-none after:absolute after:inset-0 after:content-['']"
-              >
-                {breaker.name}
-              </Link>
-            }
-          />
+          <Link
+            href={href}
+            onClick={onNavigate}
+            data-slot="card-open"
+            className="font-display text-18 truncate leading-tight font-semibold outline-none after:absolute after:inset-0 after:content-['']"
+          >
+            {/* Its words alone open the tip, not the cover it draws. */}
+            <PokemonTip
+              pokemon={breaker.pokemon}
+              trigger={<span className="relative z-10">{breaker.name}</span>}
+            />
+          </Link>
           <ul className="text-warn-ink copy-note grid gap-1">
             {breaker.warnings.map((warning) => (
               <li key={warning.key} className="flex gap-1.5">
