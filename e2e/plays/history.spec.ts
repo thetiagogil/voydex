@@ -35,7 +35,10 @@ test.describe("History", () => {
     await expect(stops.first()).toContainText("Your Play starts here");
 
     /* A filter shows part of the story, so the start of it steps away. */
-    await page.getByRole("button", { name: /^Story/ }).click();
+    await page
+      .getByRole("form", { name: "Filter History" })
+      .getByRole("button", { name: /^Story/ })
+      .click();
     await expect(line).not.toContainText("Your Play starts here");
   });
 });
