@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { IconTip } from "@/shared/components/icon-tip";
+import { CutList } from "@/shared/components/cut-list";
 import { MoreTip } from "@/shared/components/more-tip";
 import {
   TipBody,
@@ -203,27 +204,46 @@ export const GalleryOverlays = () => {
           </TipCard>
         </Specimen>
         <Specimen
-          label="MoreTip"
-          note="The end of a cut list opens the rest: hover, tap or Enter. A tip never cuts its own list"
+          label="CutList"
+          note="A cut list opens the rest in its own line. Press the count"
         >
           <p className="copy-body text-ink-2">
             <span className="copy-strong text-ink">Rattata</span>
-            {": Route 1, Route 2, Route 22 and "}
+            {": "}
+            <CutList
+              items={[
+                "Route 1",
+                "Route 2",
+                "Route 22",
+                "Pokémon Mansion",
+                "Route 9",
+              ].map((place) => ({ key: place, node: place }))}
+              noun="places"
+              shown={3}
+            />
+          </p>
+        </Specimen>
+        <Specimen
+          label="MoreTip"
+          note="Where a longer line would move what sits beside it, the count opens a tip. A tip never cuts its own list"
+        >
+          <p className="copy-note text-ink-2">
             <MoreTip
               count={2}
-              label="2 more places"
               content={
                 <TipCard width="sm">
-                  <TipHead name="Rattata" sub="Also found in" />
+                  <TipHead name="Normal damage" sub="These hit it for 1×" />
                   <TipBody>
                     <TipRows>
-                      <TipRow name="Pokémon Mansion" />
-                      <TipRow name="Route 9" />
+                      <TipRow name="Normal" />
+                      <TipRow name="Ghost" />
                     </TipRows>
                   </TipBody>
                 </TipCard>
               }
-            />
+            >
+              2 other types
+            </MoreTip>
           </p>
         </Specimen>
         <Specimen

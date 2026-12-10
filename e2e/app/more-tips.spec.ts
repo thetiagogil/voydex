@@ -8,9 +8,10 @@ import { startPlay, uniquePlayName } from "../support/plays";
 
 /*
  * Nothing a list leaves out is out of reach (#429). On the page, "and 4
- * more" is a control that opens the rest in a tip on hover, focus or a tap
- * (`MoreTip`), and a tip never cuts its own list ("+2", "and 3 more"),
- * since a tip that opens another tip is no place to stop.
+ * more" is a link that opens the rest in the line (`CutList`), or a tip
+ * where a longer line would move what sits beside it (`MoreTip`), and a
+ * tip never cuts its own list ("+2", "and 3 more"), since a tip that opens
+ * another tip is no place to stop.
  */
 const tipCard = (page: Page) =>
   page.locator('[data-slot="popover-content"] [data-slot="tip-card"]');
@@ -140,7 +141,7 @@ test.describe("A cut list opens the rest", () => {
     }
   });
 
-  test("Plan compare: a Pokémon's places past three open from their count", async ({
+  test("Plan compare: a Pokémon's places past three open in the line", async ({
     isMobile,
     page,
   }) => {
@@ -177,22 +178,28 @@ test.describe("A cut list opens the rest", () => {
     ).toBeVisible();
     expect(await findDeadCounts(page)).toEqual([]);
 
-    /* Three places said, the rest a count that names what it holds. */
-    const more = compare.getByRole("button", { name: /^\d+ more places?$/ });
+    /*
+     * Three places said, the rest a count that opens them right in the
+     * line: the sheet grows a line and nothing floats over it.
+     */
+    const line = compare.locator("li p").filter({ hasText: "Rattata:" });
+    const more = line.getByRole("button", { name: /^\d+ more places$/ });
     await expect(more).toBeVisible();
     const left = Number((await more.textContent())!.split(" ")[0]);
-    expect(left).toBeGreaterThan(0);
+    const before = (await line.textContent())!.split(", ").length;
 
     await more.click();
-    const tip = tipCard(page);
-    await expect(tip).toContainText("Also found in");
-    await expect(tip.getByRole("listitem")).toHaveCount(left);
-    await expectAccessible(page);
-
-    /* Escape closes the tip and leaves the sheet open. */
-    await page.keyboard.press("Escape");
-    await expect(tip).toBeHidden();
+    await expect(more).toBeHidden();
+    await expect(tipCard(page)).toHaveCount(0);
+    /* Every place now, the last after "and", and none cut. */
+    await expect(line).not.toContainText(/\bmore\b/);
+    expect((await line.textContent())!.split(/, | and /).length).toBe(
+      before + left,
+    );
+    /* The focus goes on to the first place it added, not to the page. */
+    await expect(line.locator("[tabindex='-1']")).toBeFocused();
     await expect(compare).toBeVisible();
+    await expectAccessible(page);
   });
 
   test("on a phone, a tap opens the rest @phone", async ({

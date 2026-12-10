@@ -39,6 +39,5 @@ describe("TypeNames", () => {
     expect(wordsOf(html)).toBe("Fire, Ice, Rock, Ground or 2 more");
     const more = html.match(/<button[^>]*>2 more<\/button>/)?.[0] ?? "";
     expect(more).toContain('aria-label="2 more types"');
-    expect(more).toContain('aria-haspopup="dialog"');
   });
 });

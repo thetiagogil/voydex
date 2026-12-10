@@ -1,14 +1,7 @@
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { MoreTip } from "@/shared/components/more-tip";
+import { CutList } from "@/shared/components/cut-list";
 import { SheetSection } from "@/shared/components/sheet-section";
-import {
-  TipBody,
-  TipCard,
-  TipHead,
-  TipRow,
-  TipRows,
-} from "@/shared/components/tip-parts";
 import { cn } from "@/shared/utils/cn";
 
 import { TeamPlanMark } from "../../components/team-plan-mark";
@@ -36,42 +29,22 @@ const SmallPokemon = ({ pokemon }: { pokemon: TeamPlanSheetPokemon }) => (
 
 /*
  * One Pokémon to catch: its picture, its name, then where, in plain words.
- * Past three places the line says "and 4 more", which opens the rest.
+ * Past three places the line says "and 4 more", which opens the rest in it.
  */
-const Find = ({ find }: { find: TeamPlanFind }) => {
-  const rest = find.places.slice(shownPlaces);
-
-  return (
-    <li className="flex items-center gap-3">
-      <SmallPokemon pokemon={find.pokemon} />
-      <p className="copy-body text-ink-2 min-w-0">
-        <span className="copy-strong text-ink">{find.pokemon.name}</span>
-        {`: ${find.places.slice(0, shownPlaces).join(", ")}`}
-        {rest.length ? (
-          <>
-            {" and "}
-            <MoreTip
-              count={rest.length}
-              label={`${rest.length} more ${rest.length === 1 ? "place" : "places"}`}
-              content={
-                <TipCard width="sm">
-                  <TipHead name={find.pokemon.name} sub="Also found in" />
-                  <TipBody>
-                    <TipRows>
-                      {rest.map((place) => (
-                        <TipRow key={place} name={place} />
-                      ))}
-                    </TipRows>
-                  </TipBody>
-                </TipCard>
-              }
-            />
-          </>
-        ) : null}
-      </p>
-    </li>
-  );
-};
+const Find = ({ find }: { find: TeamPlanFind }) => (
+  <li className="flex items-center gap-3">
+    <SmallPokemon pokemon={find.pokemon} />
+    <p className="copy-body text-ink-2 min-w-0">
+      <span className="copy-strong text-ink">{find.pokemon.name}</span>
+      {": "}
+      <CutList
+        items={find.places.map((place) => ({ key: place, node: place }))}
+        noun="places"
+        shown={shownPlaces}
+      />
+    </p>
+  </li>
+);
 
 /*
  * The evolution line once, left to right: each stage's picture, with what

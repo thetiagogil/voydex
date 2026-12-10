@@ -3,12 +3,14 @@ import type { ReactNode } from "react";
 import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
 
 /*
- * The end of a cut list on the page: "and 4 more", its words a control that
- * opens the rest in a tip card on hover, a tap or Enter, so nothing a list
- * leaves out is out of reach, on a phone too. The words keep the sentence's
- * size, bold in ink with a dotted line under them, which says there is more
- * to see before any hover. A tip never cuts its own list: a tip that opens
- * another tip is no place to stop, so it shows the whole list.
+ * The end of a cut list where opening it in place would move what sits
+ * beside it (a card kept level with its neighbour): "10 other types", its
+ * words a control that opens the rest in a tip card on hover, a tap or
+ * Enter, on a phone too. Everywhere else a list opens in its own line
+ * (`CutList`). The words keep the sentence's size, bold in ink with a
+ * dotted line under them, which says there is more to see before any
+ * hover. A tip never cuts its own list: a tip that opens another tip is no
+ * place to stop, so it shows the whole list.
  */
 export const MoreTip = ({
   children,
