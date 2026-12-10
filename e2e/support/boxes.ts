@@ -325,3 +325,42 @@ export const measureCollectorArt = (card: Locator) =>
       width: round(art.width),
     };
   });
+
+export type ListWithPanelBox = {
+  /* The bottom of the list's own title row, or null for a list without one. */
+  headBottom: number | null;
+  /* The top of the list's first card. */
+  firstCardTop: number;
+  /* The top of the panel's card. */
+  panelCardTop: number;
+  /* The panel is drawn beside the list (from 1024px), not hidden. */
+  panelShown: boolean;
+};
+
+/*
+ * Measures a list with its detail panel beside it (`ListWithPanel`): where
+ * the list's title row ends, and where the list's first card and the
+ * panel's card start, in the viewport.
+ */
+export const measureListWithPanel = (page: Page) =>
+  page
+    .locator('[data-slot="list-with-panel"]')
+    .evaluate((layout): ListWithPanelBox => {
+      const part = (slot: string) =>
+        layout.querySelector(`:scope > [data-slot="${slot}"]`)!;
+      const head = layout.querySelector(
+        ':scope > [data-slot="list-with-panel-head"]',
+      );
+      const firstCard = part("list-with-panel-list").querySelector(
+        '[data-collector-card], [data-slot="card"]',
+      )!;
+      const panel = part("list-with-panel-panel");
+      const panelCard = panel.querySelector('[data-slot="card"]') ?? panel;
+
+      return {
+        firstCardTop: firstCard.getBoundingClientRect().top,
+        headBottom: head ? head.getBoundingClientRect().bottom : null,
+        panelCardTop: panelCard.getBoundingClientRect().top,
+        panelShown: getComputedStyle(panel).display !== "none",
+      };
+    });

@@ -37,6 +37,8 @@ export type SectionHeadProps = {
    * what the section is read at. Hidden on narrow screens.
    */
   aside?: ReactNode;
+  /* An id for the aside, so a section can say it as its description. */
+  asideId?: string;
   className?: string;
   /* One line under the title. */
   description?: ReactNode;
@@ -59,6 +61,7 @@ export type SectionHeadProps = {
 export const SectionHead = ({
   action,
   aside,
+  asideId,
   className,
   description,
   headingLevel = 2,
@@ -95,7 +98,10 @@ export const SectionHead = ({
               {title}
             </Heading>
             {aside ? (
-              <span className="text-ink-3 copy-note max-[559px]:hidden">
+              <span
+                id={asideId}
+                className="text-ink-3 copy-note max-[559px]:hidden"
+              >
                 {aside}
               </span>
             ) : null}

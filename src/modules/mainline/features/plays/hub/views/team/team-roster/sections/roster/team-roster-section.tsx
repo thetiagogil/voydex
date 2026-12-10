@@ -19,6 +19,11 @@ import { getRosterMove } from "@/modules/mainline/features/plays/shared/utils/ro
 
 import { getTeamRosterLayout, type TeamRosterGroup } from "./team-roster-model";
 
+/*
+ * The active team's name and count come from the page's
+ * `TeamRosterGroupHead group="active"`: draw it beside this section (as the
+ * `head` of `ListWithPanel`), or the team's region has no name.
+ */
 type TeamRosterSectionProps = {
   /* The names of the Play's rules each Pokémon breaks, by its id. */
   brokenRulesById: Record<string, string[]>;
@@ -119,26 +124,59 @@ const RosterPlace = ({
   </li>
 );
 
+const getGroupIds = (group: TeamRosterGroup) => ({
+  countId: `team-${group}-count`,
+  headingId: `team-${group}-heading`,
+});
+
+/*
+ * A group's title and how full it is, such as "Active team 2 / 6". The
+ * active team's stands above the roster beside the detail panel (see
+ * `ListWithPanel`), so the panel starts level with the first card; its
+ * group still takes its name and count from it.
+ */
+export const TeamRosterGroupHead = ({
+  className,
+  count,
+  group,
+}: {
+  className?: string;
+  count: number;
+  group: TeamRosterGroup;
+}) => {
+  const { countId, headingId } = getGroupIds(group);
+
+  return (
+    <SectionHead
+      headingLevel={3}
+      titleId={headingId}
+      title={groupTitles[group]}
+      aside={`${count} / ${playTeamSize}`}
+      asideId={countId}
+      className={className}
+    />
+  );
+};
+
 const RosterGroup = ({
   children,
   count,
   group,
+  showsHead,
 }: {
   children: React.ReactNode;
   count: number;
   group: TeamRosterGroup;
+  /* False when the page draws the head elsewhere (the active team's). */
+  showsHead: boolean;
 }) => {
-  const headingId = `team-${group}-heading`;
+  const { countId, headingId } = getGroupIds(group);
 
   return (
-    <section aria-labelledby={headingId}>
-      <SectionHead
-        headingLevel={3}
-        titleId={headingId}
-        title={groupTitles[group]}
-        aside={`${count} / ${playTeamSize}`}
-        className="mb-4"
-      />
+    <section aria-labelledby={headingId} aria-describedby={countId}>
+      {showsHead ? (
+        <TeamRosterGroupHead className="mb-4" count={count} group={group} />
+      ) : null}
       {/* Overview's team grid's gaps, so a card is the same size on both. */}
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         {children}
@@ -154,7 +192,8 @@ const RosterGroup = ({
  * nothing until the Play has a Pokémon. Drag a Pokémon onto another place,
  * in either group, to move it there or swap with the one there (the
  * reserve's add card is its first open slot); the editor's Where does the
- * same without dragging.
+ * same without dragging. The active team's head is the page's, drawn
+ * above the roster with `TeamRosterGroupHead`.
  */
 export const TeamRosterSection = ({
   brokenRulesById,
@@ -196,6 +235,7 @@ export const TeamRosterSection = ({
       <RosterGroup
         count={active.filter((slot) => slot.member).length}
         group="active"
+        showsHead={false}
       >
         {active.map(({ member, position }) => (
           <RosterPlace
@@ -226,7 +266,7 @@ export const TeamRosterSection = ({
       </RosterGroup>
 
       {reserve ? (
-        <RosterGroup count={reserve.filled.length} group="reserve">
+        <RosterGroup count={reserve.filled.length} group="reserve" showsHead>
           {reserve.filled.map(({ member, position }) => (
             <RosterPlace
               key={position}

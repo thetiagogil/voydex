@@ -10,7 +10,7 @@ import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/s
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
-import { useStickyPanel } from "@/shared/hooks/use-sticky-panel";
+import { ListWithPanel } from "@/shared/components/list-with-panel";
 import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 
 import {
@@ -32,7 +32,10 @@ import {
   getMemberRuleWarnings,
   getTeamRosterSummary,
 } from "./sections/roster/team-roster-model";
-import { TeamRosterSection } from "./sections/roster/team-roster-section";
+import {
+  TeamRosterGroupHead,
+  TeamRosterSection,
+} from "./sections/roster/team-roster-section";
 import {
   TeamMemberDetail,
   TeamRosterStart,
@@ -93,7 +96,6 @@ export const MainlinePlayTeamRoster = ({
   const [isMoving, startMoving] = useTransition();
   const versionGroupSlug = data.play.version_group_slug;
   const defaultMember = getDefaultTeamMember(roster, initialPokemonId);
-  const [detailPanelStyle, bindDetailPanel] = useStickyPanel<HTMLDivElement>();
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(
     defaultMember?.play_pokemon_id ?? null,
   );
@@ -353,27 +355,31 @@ export const MainlinePlayTeamRoster = ({
         summary={formatTeamRosterSummary(summary)}
       />
 
-      {/*
-       * The team takes half the column less half the gap, so its three
-       * cards across stand exactly as wide as Overview's six across (a gap
-       * of 1rem): the team looks the same on both pages.
-       */}
-      <div className="grid items-start gap-6 lg:grid-cols-[calc(50%-0.5rem)_minmax(0,1fr)]">
-        <TeamRosterSection
-          brokenRulesById={brokenRulesById}
-          isMoving={isMoving}
-          onAdd={() => openAdd()}
-          onAddToReserve={() => openAdd("reserve")}
-          onMove={moveMember}
-          roster={roster}
-          selectedMemberId={selectedMember?.play_pokemon_id ?? null}
-          onSelect={selectMember}
-        />
-        <div
-          ref={bindDetailPanel}
-          style={detailPanelStyle}
-          className="sticky-panel hidden min-w-0 lg:block"
-        >
+      <ListWithPanel
+        head={
+          <TeamRosterGroupHead count={summary.activeCount} group="active" />
+        }
+        list={
+          <>
+            <TeamRosterSection
+              brokenRulesById={brokenRulesById}
+              isMoving={isMoving}
+              onAdd={() => openAdd()}
+              onAddToReserve={() => openAdd("reserve")}
+              onMove={moveMember}
+              roster={roster}
+              selectedMemberId={selectedMember?.play_pokemon_id ?? null}
+              onSelect={selectMember}
+            />
+            {selectedMember ? null : (
+              <div className="lg:hidden">
+                <TeamRosterStart onAdd={() => openAdd()} playId={playId} />
+              </div>
+            )}
+          </>
+        }
+        listWidth="half"
+        panel={
           <TeamMemberDetail
             battle={selectedBattle}
             mechanics={mechanics}
@@ -385,13 +391,8 @@ export const MainlinePlayTeamRoster = ({
             versionGroupSlug={versionGroupSlug}
             warnings={selectedWarnings}
           />
-        </div>
-        {selectedMember ? null : (
-          <div className="lg:hidden">
-            <TeamRosterStart onAdd={() => openAdd()} playId={playId} />
-          </div>
-        )}
-      </div>
+        }
+      />
 
       {/* Only in the sheet layout: widen the window and the panel takes over. */}
       <TeamMemberDetailSheet

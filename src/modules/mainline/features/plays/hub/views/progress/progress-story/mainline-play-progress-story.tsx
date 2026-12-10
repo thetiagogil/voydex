@@ -12,7 +12,7 @@ import {
 import { EmptyState } from "@/shared/components/empty-state";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
-import { useStickyPanel } from "@/shared/hooks/use-sticky-panel";
+import { ListWithPanel } from "@/shared/components/list-with-panel";
 
 import {
   groupStoryBattlesByMilestone,
@@ -167,7 +167,6 @@ export const MainlinePlayProgressStory = ({
       document.getElementById(id)?.focus();
     }
   });
-  const [detailPanelStyle, bindDetailPanel] = useStickyPanel<HTMLDivElement>();
   const [isDetailSheetOpen, setIsDetailSheetOpen] = useState(
     Boolean(recordTarget && !recordMilestone),
   );
@@ -484,58 +483,57 @@ export const MainlinePlayProgressStory = ({
         />
       ) : null}
 
-      <div className="grid items-start gap-6 lg:grid-cols-[26rem_minmax(0,1fr)] xl:grid-cols-[30rem_minmax(0,1fr)]">
-        <StoryRoadmap
-          fadingMilestoneIds={fadingMilestoneIds}
-          getPlaceBattleCount={(entry) =>
-            getTargetBattles({
-              key: entry.key,
-              kind: "place",
-              note: entry.note,
-              place: entry.place,
-              toward: entry.firstPass ? entry.toward : null,
-            }).length
-          }
-          onMilestoneSelect={selectMilestone}
-          onMotionEnd={(milestoneId) => {
-            setRowStampOrder((order) => withoutMilestone(order, milestoneId));
-            setFadingMilestoneIds((ids) => {
-              const next = new Set(ids);
-              next.delete(milestoneId);
-              return next;
-            });
-          }}
-          onPlaceSelect={(entry) => {
-            setSelection({
-              firstPass: entry.firstPass,
-              key: entry.key,
-              kind: "place",
-              note: entry.note,
-              place: entry.place,
-              towardId: entry.toward.id,
-            });
-            setIsDetailSheetOpen(usesDetailSheet);
-          }}
-          opensSheet={usesDetailSheet}
-          scope={activeScope}
-          opensNextStop={isPhone}
-          showPlaces={!isPhone || showsPlaces}
-          selectedKey={
-            usesDetailSheet
-              ? isDetailSheetOpen
-                ? getTargetKey(sheetTarget)
-                : null
-              : getTargetKey(panelTarget)
-          }
-          stampOrder={rowStampOrder}
-          waitingMilestoneIds={waitingSet}
-        />
-        <div
-          ref={bindDetailPanel}
-          style={detailPanelStyle}
-          className="sticky-panel hidden min-w-0 lg:block"
-        >
-          {usesDetailSheet ? null : (
+      <ListWithPanel
+        list={
+          <StoryRoadmap
+            fadingMilestoneIds={fadingMilestoneIds}
+            getPlaceBattleCount={(entry) =>
+              getTargetBattles({
+                key: entry.key,
+                kind: "place",
+                note: entry.note,
+                place: entry.place,
+                toward: entry.firstPass ? entry.toward : null,
+              }).length
+            }
+            onMilestoneSelect={selectMilestone}
+            onMotionEnd={(milestoneId) => {
+              setRowStampOrder((order) => withoutMilestone(order, milestoneId));
+              setFadingMilestoneIds((ids) => {
+                const next = new Set(ids);
+                next.delete(milestoneId);
+                return next;
+              });
+            }}
+            onPlaceSelect={(entry) => {
+              setSelection({
+                firstPass: entry.firstPass,
+                key: entry.key,
+                kind: "place",
+                note: entry.note,
+                place: entry.place,
+                towardId: entry.toward.id,
+              });
+              setIsDetailSheetOpen(usesDetailSheet);
+            }}
+            opensSheet={usesDetailSheet}
+            scope={activeScope}
+            opensNextStop={isPhone}
+            showPlaces={!isPhone || showsPlaces}
+            selectedKey={
+              usesDetailSheet
+                ? isDetailSheetOpen
+                  ? getTargetKey(sheetTarget)
+                  : null
+                : getTargetKey(panelTarget)
+            }
+            stampOrder={rowStampOrder}
+            waitingMilestoneIds={waitingSet}
+          />
+        }
+        listWidth="route"
+        panel={
+          usesDetailSheet ? null : (
             <StoryDetail
               key={getTargetKey(panelTarget) ?? "none"}
               battles={getTargetBattles(panelTarget)}
@@ -551,9 +549,9 @@ export const MainlinePlayProgressStory = ({
               scope={activeScope}
               target={panelTarget}
             />
-          )}
-        </div>
-      </div>
+          )
+        }
+      />
 
       {/* Only in the sheet layout: widen the window and the panel takes over. */}
       <StoryDetail
