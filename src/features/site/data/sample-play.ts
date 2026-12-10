@@ -46,7 +46,6 @@ export const samplePlayBadges: readonly (PublicBadge & { name: string })[] = [
 ];
 
 type SampleRecord = {
-  description?: string;
   headline: readonly (string | { bold: string })[];
   kicker: string;
   moment: PublicMoment;
@@ -55,7 +54,6 @@ type SampleRecord = {
 /* Two moments from the Play's history, newest first: a badge and a note. */
 export const samplePlayHistory: readonly SampleRecord[] = [
   {
-    description: "Defeated Giovanni.",
     headline: [{ bold: "Earth Badge" }],
     kicker: "Milestone · Aug 12",
     moment: { kind: "badge", spriteSlug: "earth-badge", type: "ground" },

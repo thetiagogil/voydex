@@ -2,8 +2,6 @@
 
 import type { ReactNode } from "react";
 
-import { Link } from "@/shared/components/link";
-
 import { appRoutes } from "@/config/routes";
 import {
   TrainerFigures,
@@ -19,6 +17,7 @@ import { FirstPlayStart } from "@/modules/mainline/features/plays/shared/compone
 import { PlayCard } from "@/modules/mainline/features/plays/shared/components/play-card";
 import { getPlayMomentRecord } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
+import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
 import { formatHomeMomentAge } from "@/modules/mainline/features/home/data/home-activity-model";
 import { RecordRow } from "@/modules/mainline/features/plays/shared/components/record-row";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
@@ -46,40 +45,44 @@ type HomeDashboardProps = {
 const MomentCard = ({ moment }: { moment: HomeProfile["moments"][number] }) => {
   const { timeZone } = useViewerClock();
   const record = getPlayMomentRecord(moment.event);
-  const age = formatHomeMomentAge(getPlayMomentInstant(moment.event), timeZone);
+  const happenedAt = getPlayMomentInstant(moment.event);
+  const age = formatHomeMomentAge(happenedAt, timeZone);
 
   return (
-    <Link
+    <RecordRow
+      variant="card"
       href={appRoutes.mainlinePlayHistoryMoment(
         moment.event.play_id ?? "",
         moment.event.event_id ?? "",
       )}
-      className="group/card-link block h-full rounded-lg outline-none"
-    >
-      <RecordRow
-        variant="card"
-        opens
-        picture={
-          <GameCover
-            alt=""
-            coverImageUrl={moment.coverImageUrl}
-            gameName={moment.gameName}
-            gameSlug={moment.gameSlug ?? undefined}
-            size="slim"
-          />
-        }
-        kicker={
-          <>
-            {record.label ? `${record.label} · ` : null}
-            <span className="text-select-ink">{moment.playName}</span>
-          </>
-        }
-        /* "Today", "A year ago": capitalised like every moment's date. */
-        when={age ? age.charAt(0).toUpperCase() + age.slice(1) : null}
-        headline={record.headline.map((part) => part.text).join("")}
-        description={record.description}
-      />
-    </Link>
+      picture={
+        <GameCover
+          alt=""
+          coverImageUrl={moment.coverImageUrl}
+          gameName={moment.gameName}
+          gameSlug={moment.gameSlug ?? undefined}
+          size="slim"
+        />
+      }
+      /* Drawn in the tip only, where the cover would say less. */
+      medallion={record.medallion}
+      medallionFaded={record.faded}
+      kicker={
+        <>
+          {record.label ? `${record.label} · ` : null}
+          <span className="text-select-ink">{moment.playName}</span>
+        </>
+      }
+      /* "Today", "A year ago": capitalised like every moment's date. */
+      when={age ? age.charAt(0).toUpperCase() + age.slice(1) : null}
+      tipWhen={
+        happenedAt ? (
+          <PlayMomentTime value={happenedAt} format="dayTime" />
+        ) : undefined
+      }
+      headline={record.headline.map((part) => part.text).join("")}
+      description={record.description}
+    />
   );
 };
 

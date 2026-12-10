@@ -50,3 +50,47 @@ describe("RecordRow on a timeline", () => {
     expect(card).toContain('data-cover="gold"');
   });
 });
+
+describe("RecordRow's tip", () => {
+  const description = "Defeat Brock, the Pewter City Gym Leader.";
+
+  it("keeps the text that explains it off the card, for its tip", () => {
+    const markup = row({ description });
+
+    /* Only a screen reader's description holds it, no words on the card. */
+    expect(markup).not.toContain(`>${description}<`);
+    expect(markup).toContain('data-slot="moment-tip-trigger"');
+    /* The words' press covers the whole card, from a card that holds it. */
+    expect(markup).toContain("after:absolute after:inset-0");
+    /* As wide as the card, so the time keeps to its right edge. */
+    expect(markup).toContain("block w-full");
+    expect(markup).toContain(`aria-description="${description}"`);
+    expect(markup).toMatch(/data-slot="card"[^>]*class="[^"]*\brelative\b/);
+  });
+
+  it("is plain words with no control when there is nothing more to say", () => {
+    const markup = row();
+
+    expect(markup).not.toContain("<button");
+    expect(markup).not.toContain("moment-tip-trigger");
+  });
+
+  it("puts nothing inside the link of a card that opens a page", () => {
+    const markup = row({
+      description,
+      href: "/app/plays/play/history?id=1#moment-2",
+      variant: "card",
+    });
+
+    expect(markup).toMatch(/^<a /);
+    /* A control or an article inside a link hides the link's words. */
+    expect(markup).not.toContain("<button");
+    expect(markup).not.toContain("<article");
+    expect(markup).toContain(`aria-description="${description}"`);
+    expect(markup).not.toContain(`>${description}<`);
+  });
+
+  it("lays its lines out as spans, which a button may hold", () => {
+    expect(row({ description })).not.toMatch(/<p[ >]/);
+  });
+});
