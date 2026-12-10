@@ -236,7 +236,7 @@ describe("team plan model", () => {
 
     expect(standingOf(exact)).toEqual(["done", "Done"]);
     /* Another branch, or evolved past it, is yours but not the Plan's. */
-    expect(standingOf(branched)).toEqual(["yours", "Yours: Current"]);
+    expect(standingOf(branched)).toEqual(["yours", "In progress"]);
     expect(evolvedPast.comparison.status).toBe("later-evolution");
     expect(standingOf(evolvedPast)[0]).toBe("yours");
     expect(standingOf(missing)).toEqual(["missing", "Not caught"]);

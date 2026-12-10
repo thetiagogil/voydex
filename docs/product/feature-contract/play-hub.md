@@ -194,7 +194,7 @@ Planner. Under it one line says how many targets are done (you have the
 Pokémon the Plan asks for) and how many are on their way (an earlier
 stage), the bar filling with the done ones, then the six targets stand as
 the Roster's cards, in its grid: always the planned Pokémon, each with one
-plain line under it on where you stand ("Done", "Yours: Charmander", "Not
+plain line under it on where you stand ("Done", "In progress", "Not
 caught"). A target that differs from the Plan wears an amber mark. Its status, the trade note of
 a target only the other game has and the differences are said in the
 dialog a tap opens, which shows the status on the computer too. Outside

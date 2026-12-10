@@ -86,15 +86,15 @@ describe("TeamPlanTargetCard", () => {
     expect(markOf(markup)).toMatch(/lucide-triangle-alert.*text-warn-ink/);
   });
 
-  it("shows the Plan's Pokémon in white while you have another of its family, yours small under it", () => {
+  it("shows the Plan's Pokémon in white while you have another of its family, in progress", () => {
     const markup = render(charmander, { slot: 3 });
 
     /* The Plan's Pokémon, never the one you have. */
     expect(nameOf(markup)).toBe("Planned 3");
     expect(markup).toContain("plain-card");
-    expect(lineOf(markup)).toBe("Yours: Charmander");
-    /* Your Pokémon's own picture leads the line, with its tip. */
-    expect(markup).toMatch(/<\/button><p [^>]*><span[^>]*type-tint size-5/);
+    expect(lineOf(markup)).toBe("In progress");
+    /* The sheet says what is left: the card only says it is under way. */
+    expect(markOf(markup)).toMatch(/lucide-contrast.*text-calm/);
     /* The species alone is no build difference: no amber mark. */
     expect(markup).not.toContain("collector-marks");
     expect(markup).toContain(

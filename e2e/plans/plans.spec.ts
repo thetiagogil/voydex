@@ -334,9 +334,9 @@ test.describe("Team Planner", () => {
       .click();
 
     /*
-     * The cards are the Plan: Charizard's, with the Charmander you have
-     * small under it, and a target not caught yet the planned silhouette.
-     * Each says where it stands in one plain line.
+     * The cards are the Plan: Charizard's, in progress while you have
+     * Charmander (its sheet says the rest), and a target not caught yet the
+     * planned silhouette. Each says where it stands in one plain line.
      */
     const planned = page.getByRole("region", { name: "Planned team" });
     await expect(
@@ -349,14 +349,10 @@ test.describe("Team Planner", () => {
         name: /^Rapidash\b.*target 2\. Catch Rapidash or one of its family to start this target$/,
       }),
     ).toBeVisible();
-    await expect(planned.locator("li p").first()).toHaveText(
-      "Yours: Charmander",
-    );
+    await expect(planned.locator("li p").first()).toHaveText("In progress");
     await expect(planned.locator("li p").nth(1)).toHaveText("Not caught");
     /* No pill, no place line. */
-    await expect(
-      planned.getByText(/In progress|Not found|Team, slot/),
-    ).toHaveCount(0);
+    await expect(planned.getByText(/Not found|Team, slot/)).toHaveCount(0);
     await expectAccessible(page);
 
     /* Followed, the Plan opens locked: it reads, and Unlock comes first. */
@@ -544,7 +540,7 @@ test.describe("Team Planner", () => {
     }
 
     /*
-     * Charizard's card, with the Charmander you have named under it, and
+     * Charizard's card, in progress while you have Charmander, and
      * no amber mark (a species on its way is no build difference). The
      * rest stays in what a tap opens.
      */

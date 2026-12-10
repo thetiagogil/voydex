@@ -1,6 +1,5 @@
 import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import { getTeamPlanStanding } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-standing";
-import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import {
   gameMechanics,
   supportsGameMechanic,
@@ -189,7 +188,8 @@ export const hasTeamPlanBuildDifference = (
 
 /*
  * The one plain line under a target's card: "Done", "Build differs",
- * "Yours: Charmander", "Retired", "Replaced" or "Not caught".
+ * "In progress" (the sheet says what is left), "Retired", "Replaced" or
+ * "Not caught".
  */
 export const getTeamPlanStandingLine = (
   comparison: MainlinePlayTeamPlanMemberComparison,
@@ -198,7 +198,7 @@ export const getTeamPlanStandingLine = (
     case "done":
       return comparison.status === "build-differs" ? "Build differs" : "Done";
     case "yours":
-      return `Yours: ${getPlayTeamMemberName(comparison.playMember!)}`;
+      return "In progress";
     case "past":
       return comparison.status === "retired" ? "Retired" : "Replaced";
     case "missing":

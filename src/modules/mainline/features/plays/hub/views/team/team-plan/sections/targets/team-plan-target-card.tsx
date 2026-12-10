@@ -1,10 +1,5 @@
 import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
-import {
-  getPlayTeamMemberImageUrl,
-  getPlayTeamMemberName,
-} from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
-import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { toFormNameTip } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
 import { cn } from "@/shared/utils/cn";
@@ -46,54 +41,38 @@ const sentences = (parts: (string | null)[]) =>
     .join(". ");
 
 /*
- * The plain line under a target's card, led by a mark: your Pokémon's own
- * small picture while you have one of its family ("Charmander" under
- * Charizard), else the Plan's tick ("Done"), amber ("Build differs") or
- * empty ring ("Not caught", "Retired"). Read after the card.
+ * The plain line under a target's card, led by the Plan's mark: a tick
+ * and "Done" (amber, "Build differs"), a half ring and "In progress" while
+ * you have one of its family (the sheet says what is left), an empty ring
+ * and "Not caught", "Retired" or "Replaced".
  */
+const standingMarks = {
+  done: "done",
+  missing: "todo",
+  past: "todo",
+  yours: "progress",
+} as const;
+
 const StandingLine = ({
   comparison,
 }: {
   comparison: MainlinePlayTeamPlanMemberComparison;
 }) => {
   const standing = getTeamPlanStanding(comparison);
-  const member = comparison.playMember;
 
   return (
     <p className="copy-meta text-ink-2 flex min-w-0 items-center justify-center gap-1">
-      {standing === "yours" && member ? (
-        <>
-          <PokemonAvatar
-            className="size-5 shrink-0"
-            imageUrl={getPlayTeamMemberImageUrl(member)}
-            name={getPlayTeamMemberName(member)}
-            typeSlugs={[
-              member.primaryType?.slug,
-              member.secondaryType?.slug,
-            ].filter((slug) => slug != null)}
-          />
-          <span className="truncate">
-            <span className="sr-only">Yours: </span>
-            {getPlayTeamMemberName(member)}
-          </span>
-        </>
-      ) : (
-        <>
-          <TeamPlanMark
-            size="sm"
-            state={
-              standing === "done"
-                ? comparison.status === "build-differs"
-                  ? "differs"
-                  : "done"
-                : "todo"
-            }
-          />
-          <span className={cn("truncate", standing === "done" && "text-ink")}>
-            {getTeamPlanStandingLine(comparison)}
-          </span>
-        </>
-      )}
+      <TeamPlanMark
+        size="sm"
+        state={
+          comparison.status === "build-differs"
+            ? "differs"
+            : standingMarks[standing]
+        }
+      />
+      <span className={cn("truncate", standing === "done" && "text-ink")}>
+        {getTeamPlanStandingLine(comparison)}
+      </span>
     </p>
   );
 };

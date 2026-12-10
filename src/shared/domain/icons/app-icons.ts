@@ -30,6 +30,7 @@ import {
   ClipboardList,
   ClipboardPen,
   Clock3,
+  Contrast,
   Cloud,
   Compass,
   Crown,
@@ -253,6 +254,8 @@ export const appIcons = {
     trainer: UserRound,
     uncaught: Circle,
     uncollected: Circle,
+    /* Half way: you have one of a Plan target's family, not the target yet. */
+    inProgress: Contrast,
   },
   status: {
     active: Check,
