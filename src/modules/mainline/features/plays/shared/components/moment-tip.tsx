@@ -1,11 +1,14 @@
 "use client";
 
-import type { ReactNode } from "react";
-
 import { getPokemonTypeColour } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
-import { TipNamed, TipScroll, TipText } from "@/shared/components/tip-parts";
+import {
+  TipBody,
+  TipCard,
+  TipScroll,
+  TipText,
+} from "@/shared/components/tip-parts";
 
-import { Medallion, type MedallionContent } from "./medallion";
+import type { MedallionContent } from "./medallion";
 
 /*
  * The colour of what a moment is about: its Pokémon's first type, or its
@@ -23,46 +26,30 @@ export const getMomentTipTint = (medallion?: MedallionContent) => {
 };
 
 /*
- * What a moment card leaves out, in a tip card: the moment's medallion,
- * what happened (whole, where the card cuts it) and when to the minute on
- * the frame, then the full text inside (the player's note, or the game's
- * own words for a milestone), a paragraph for each line the player wrote.
- * A note can run long, so the text scrolls past a fair height instead of
- * running off the screen.
+ * What a moment card leaves out, and only that: the text that explains the
+ * moment (the player's note, or the game's own words for a milestone), a
+ * paragraph for each line the player wrote, in a tip card the colour of what
+ * the moment is about. What happened opens it, so the tip never says it
+ * again. A note can run long, so the text scrolls past a fair height.
  */
 export const MomentTip = ({
   description,
-  headline,
   medallion,
-  medallionFaded = false,
-  when,
 }: {
   description: string;
-  headline: ReactNode;
   medallion?: MedallionContent;
-  medallionFaded?: boolean;
-  /* When it happened, day and time, as the card's own may say less. */
-  when?: ReactNode;
 }) => (
-  <TipNamed
-    leading={
-      medallion ? (
-        <Medallion content={medallion} faded={medallionFaded} size="sm" />
-      ) : undefined
-    }
-    name={headline}
-    sub={when}
-    tint={getMomentTipTint(medallion)}
-    width="lg"
-  >
-    <TipScroll>
-      {description
-        .split(/\n+/)
-        .map((paragraph) => paragraph.trim())
-        .filter(Boolean)
-        .map((paragraph, index) => (
-          <TipText key={index}>{paragraph}</TipText>
-        ))}
-    </TipScroll>
-  </TipNamed>
+  <TipCard tint={getMomentTipTint(medallion)} width="lg">
+    <TipBody>
+      <TipScroll>
+        {description
+          .split(/\n+/)
+          .map((paragraph) => paragraph.trim())
+          .filter(Boolean)
+          .map((paragraph, index) => (
+            <TipText key={index}>{paragraph}</TipText>
+          ))}
+      </TipScroll>
+    </TipBody>
+  </TipCard>
 );

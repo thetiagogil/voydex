@@ -20,21 +20,20 @@ const render = (count: number) =>
       context={{}}
       events={Array.from({ length: count }, (_, index) => event(index + 1))}
       historyHref="/history"
-      startedOn="2025-02-12"
     />,
   );
 
 describe("RecentHistorySection", () => {
-  it("draws the newest moments on History's line, three at most", () => {
+  it("draws the newest moments as cards with no line, three at most", () => {
     const markup = render(5);
 
     expect(markup).toContain("Note 3");
     expect(markup).not.toContain("Note 4");
-    expect(markup).not.toContain("Your Play starts here");
+    expect(markup).not.toContain("timeline-line");
   });
 
-  it("closes the line where the Play began while there are fewer than three", () => {
-    expect(render(1)).toContain("Your Play starts here");
-    expect(render(0)).toContain("Your Play starts here");
+  it("says where moments will show while there are none", () => {
+    expect(render(0)).toContain("What happens in this Play shows up here.");
+    expect(render(1)).not.toContain("What happens in this Play");
   });
 });

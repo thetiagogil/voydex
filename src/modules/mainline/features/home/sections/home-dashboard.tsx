@@ -14,17 +14,14 @@ import type {
 } from "@/modules/mainline/features/home/types";
 import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
 import { FirstPlayStart } from "@/modules/mainline/features/plays/shared/components/first-play-start";
+import { MomentList } from "@/modules/mainline/features/plays/shared/components/moment-card";
+import { PlayMomentCard } from "@/modules/mainline/features/plays/shared/components/play-moment-card";
 import { PlayCard } from "@/modules/mainline/features/plays/shared/components/play-card";
-import { getPlayMomentRecord } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
-import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
 import { formatHomeMomentAge } from "@/modules/mainline/features/home/data/home-activity-model";
-import { RecordRow } from "@/modules/mainline/features/plays/shared/components/record-row";
-import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { PageBand } from "@/shared/components/page-band";
 import { SectionHead } from "@/shared/components/section-head";
 import { Card } from "@/shared/components/ui/card";
-import { FactRow } from "@/shared/components/fact-row";
 
 /* What the app hands Home for its trainer card: the shared card, with Home's parts inside. */
 export type HomeTrainerCardRender = (parts: {
@@ -38,57 +35,24 @@ type HomeDashboardProps = {
 };
 
 /*
- * One moment, as the moment card every page draws (`RecordRow`), with two
- * things only Home needs: the moments come from every Play, so the Play's
- * cover stands where the medallion would and its name follows the kind; and
- * the card opens the moment in its Play's History.
+ * One moment, as the moment card every page draws, with two things only
+ * Home needs: the moments come from every Play, so its quiet line says
+ * which, and the card opens the moment in its Play's History.
  */
-const MomentCard = ({ moment }: { moment: HomeProfile["moments"][number] }) => {
+const HomeMoment = ({ moment }: { moment: HomeProfile["moments"][number] }) => {
   const { timeZone } = useViewerClock();
-  const record = getPlayMomentRecord(moment.event);
-  const happenedAt = getPlayMomentInstant(moment.event);
-  const age = formatHomeMomentAge(happenedAt, timeZone);
+  const age = formatHomeMomentAge(getPlayMomentInstant(moment.event), timeZone);
 
   return (
-    <RecordRow
-      variant="card"
-      preview
+    <PlayMomentCard
+      event={moment.event}
       href={appRoutes.mainlinePlayHistoryMoment(
         moment.event.play_id ?? "",
         moment.event.event_id ?? "",
       )}
-      picture={
-        <GameCover
-          alt=""
-          coverImageUrl={moment.coverImageUrl}
-          gameName={moment.gameName}
-          gameSlug={moment.gameSlug ?? undefined}
-          size="slim"
-        />
-      }
-      /* Drawn in the tip only, where the cover would say less. */
-      medallion={record.medallion}
-      medallionFaded={record.faded}
-      kicker={
-        <FactRow
-          wrap={false}
-          facts={[
-            record.label,
-            <span key="play" className="text-select-ink">
-              {moment.playName}
-            </span>,
-          ]}
-        />
-      }
+      play={moment.playName}
       /* "Today", "A year ago": capitalised like every moment's date. */
       when={age ? age.charAt(0).toUpperCase() + age.slice(1) : null}
-      tipWhen={
-        happenedAt ? (
-          <PlayMomentTime value={happenedAt} format="dayTime" />
-        ) : undefined
-      }
-      headline={record.headline.map((part) => part.text).join("")}
-      description={record.description}
     />
   );
 };
@@ -98,13 +62,13 @@ const LatestMoments = ({ profile }: { profile: HomeProfile }) => {
     <section aria-labelledby="home-moments" className="flex flex-col gap-3">
       <SectionHead title="Latest moments" titleId="home-moments" />
       {profile.moments.length ? (
-        <ul className="flex flex-col gap-3">
+        <MomentList labelledBy="home-moments">
           {profile.moments.map((moment) => (
             <li key={moment.event.event_id} className="min-w-0">
-              <MomentCard moment={moment} />
+              <HomeMoment moment={moment} />
             </li>
           ))}
-        </ul>
+        </MomentList>
       ) : (
         <Card>
           <p className="text-ink-2 copy-body">

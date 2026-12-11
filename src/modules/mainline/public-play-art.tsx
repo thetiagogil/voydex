@@ -1,7 +1,7 @@
 import type { PublicMoment, PublicPlayArt } from "@/config/public-art";
 import { BadgeStamp } from "@/modules/mainline/features/plays/shared/components/badge-stamp";
 import type { MedallionContent } from "@/modules/mainline/features/plays/shared/components/medallion";
-import { RecordRow } from "@/modules/mainline/features/plays/shared/components/record-row";
+import { MomentCard } from "@/modules/mainline/features/plays/shared/components/moment-card";
 import { getBadgeImageUrl } from "@/modules/reference/features/badges/data/badge-images";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import { appIcons } from "@/shared/components/app-icon";
@@ -50,12 +50,11 @@ export const publicPlayArt = {
       tilt={tilt}
     />
   ),
-  recordRow: ({ headline, kicker, moment }) => (
-    <RecordRow
+  momentCard: ({ headline, moment, when }) => (
+    <MomentCard
       headline={headline}
-      kicker={kicker}
       medallion={toMedallionContent(moment)}
-      wrap
+      when={when}
     />
   ),
 } satisfies PublicPlayArt;

@@ -4,17 +4,27 @@ This is the History And Play Settings part of the [Feature Contract](../feature-
 
 ## Play Timeline And Journal
 
-As built, History (`/app/plays/play/history?id=`) draws every moment the
-Play kept on one continuous dashed line, newest or oldest first: each moment's
-medallion sits on the line with its words in a small card beside it, months
-mark the line where they begin, and "Your Play starts here" is the line's
-origin (shown with every kind and no search). From 1024px each month's moments leave the line for a grid of cards beside it, two across and three on wide screens, each card with its medallion inside, so the line runs from month to month. Each card's top line reads the kind on the left and, smaller and lighter, when on the right. Overview's Latest moments draws
-its three newest as the same moment cards (on the line below 1024px, as cards
-with their medallions inside from there), closed by the starting line while
-there are fewer than three. Every moment in the app is this one card
-(2026-11-20): History, Overview, a Pokémon's own moments and Home. Filters split it into Story (milestones and
+As built, History (`/app/plays/play/history?id=`) is the one place with a
+line: a dashed line down the left joins the months, newest or oldest first,
+each month a mark with its name and count, its moments as cards beside the
+line (two across from 1024px, three on wide screens), and a red mark
+"Started" with the day is the line's origin (shown with every kind and no
+search). Every moment in the app is one moment card, the same at every size
+(#477, 2026-12-11): History, Overview's Latest moments (its three newest, no
+line), a Pokémon's own moments, Home and a day's moments. The card holds the
+moment's medallion, what happened, and when on a quiet line: on History the
+day ("Nov 29", the month is above it), its time on hover. The medallion says
+the kind, so no word repeats it. Filters split it into Story (milestones and
 the Hall of Fame), Team (every roster change; what Team History used to be),
-Notes and Status (status changes and the rest). Each moment's kind reads the same one word: Story, Team, Note or Status. On History a card shows only the quick facts: the kind, when and what happened (#431, 2026-12-10). Latest moments (Overview, Home, a Pokémon's own) is short, so its cards also print the words, cut at two lines. The words that explain a moment open whole in a tip card from it, on hover, focus or a tap (on Home, where the card is a link to the moment, on hover and focus), and they are only real words, never filler: a milestone its own description from the game data, a note the rest of what was written (all of it when its first line was cut short), a team change a line only when the player wrote one. A card with nothing more to say opens no tip. A status change reads "Marked as Paused." A search in front of the
+Notes and Status (status changes and the rest), and a search still matches the
+kind's word. The words that explain a moment are never printed on a card:
+what happened opens them in a tip card, with the tip dots under it, on hover,
+focus or a tap, and they are only real words, never filler: a milestone its
+own description from the game data, a note the rest of what was written (all
+of it when its first line was cut short), a team change a line only when the
+player wrote one. A card with nothing more to say opens no tip. A card that is
+a link to its moment in History (Home, a day's moments) opens no tip either.
+A status change reads "Marked as Paused." A search in front of the
 filters matches each moment's kind, line and note, and the filter counts
 follow it. `Add a note` keeps a note at the end of the timeline.
 Highlights, editing, arranging and deleting entries below are accepted but

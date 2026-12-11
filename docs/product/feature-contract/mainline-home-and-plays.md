@@ -30,14 +30,12 @@ to Statistics), and it owns no mutation of its own.
     the first five Plays and then "and 3 more Plays", so the tip never
     scrolls; pressing a day (a tap on a phone) opens the whole day in a
     sheet: each Play under its game's cover and name, then its moments,
-    newest first, each a moment card with its medallion inside at every
-    size, its text cut short and its time, opening the moment in History; the line under it sums
+    newest first, each a moment card with its time, opening the moment in History; the line under it sums
     the weeks up; 13 weeks on phones), **your games** (one cover per game,
     the latest first) and **favourite Pokémon**, each short with a link to
     the Collection; and **latest moments**: the newest six across
-    every Play, in one column, each with its Play's cover, its kind and
-    Play, what happened and the milestone's own description, and how long
-    ago; each opens the moment in its Play's History. Status changes and
+    every Play, in one column, each a moment card with how long ago and
+    its Play's name under what happened; each opens the moment in its Play's History. Status changes and
     notes are left out. On a phone the moments come right after Continue.
     A row of other Plays, a Journal column and "Types you pick" (it
     repeated Statistics) were tried and dropped (2026-11-20); the Plays

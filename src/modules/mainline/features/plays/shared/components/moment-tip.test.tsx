@@ -26,21 +26,17 @@ describe("getMomentTipTint", () => {
 });
 
 describe("MomentTip", () => {
-  it("heads the text with what happened, a paragraph for each line", () => {
+  it("holds only the text, a paragraph for each line, never what happened", () => {
     const markup = renderToStaticMarkup(
       <MomentTip
         description={"Bring Potions.\n\n  Buy Poké Balls in Viridian.  "}
-        headline="“Grinding before Brock”"
         medallion={{ icon: appIcons.actions.edit, kind: "note" }}
       />,
     );
 
-    expect(markup).toContain("“Grinding before Brock”");
     expect(markup.match(/<p /g)).toHaveLength(2);
     expect(markup).toContain(">Bring Potions.<");
     expect(markup).toContain(">Buy Poké Balls in Viridian.<");
-    expect(markup.indexOf("Grinding")).toBeLessThan(
-      markup.indexOf("Bring Potions."),
-    );
+    expect(markup).not.toContain('data-slot="tip-head"');
   });
 });

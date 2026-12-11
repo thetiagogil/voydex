@@ -16,7 +16,6 @@ import {
 import { PickedMark } from "@/shared/components/picked-mark";
 import { StatusBadge } from "@/shared/components/status-badge";
 import { cn } from "@/shared/utils/cn";
-import { FactRow } from "@/shared/components/fact-row";
 
 /* The badges' resting tilts, as the stamp card draws them. */
 const stampTilts = [-6, 4, -3, 7, -5, 3, -7, 5];
@@ -109,19 +108,15 @@ export const RecordAsYouGoStage = ({
   </IntroStage>
 );
 
-/* Months later: two moments, as the Play's History lists them. */
+/* Months later: two moments, as the Play's History shows them. */
 export const LookBackStage = ({ playArt }: { playArt: PublicPlayArt }) => (
   <IntroStage
-    label={`Two moments from the Play's history: ${samplePlayHistory.map((record) => record.kicker.join(", ")).join(" and ")}.`}
+    label={`Two moments from the Play's history: ${samplePlayHistory.map((record) => `${record.headline.map((part) => (typeof part === "string" ? part : part.bold)).join("")}, ${record.when}`).join(" and ")}.`}
     className="gap-2"
   >
     {samplePlayHistory.map((record) => (
-      /* A picture of a History row: white with its line, on the stage's tile. */
-      <div
-        key={record.kicker.join()}
-        className="bg-surface shadow-card rounded-lg px-3.5"
-      >
-        {playArt.recordRow({
+      <Fragment key={record.when}>
+        {playArt.momentCard({
           headline: record.headline.map((part) =>
             typeof part === "string" ? (
               part
@@ -129,10 +124,10 @@ export const LookBackStage = ({ playArt }: { playArt: PublicPlayArt }) => (
               <b key={part.bold}>{part.bold}</b>
             ),
           ),
-          kicker: <FactRow facts={record.kicker} />,
           moment: record.moment,
+          when: record.when,
         })}
-      </div>
+      </Fragment>
     ))}
   </IntroStage>
 );
