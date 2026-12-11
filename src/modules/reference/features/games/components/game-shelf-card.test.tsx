@@ -41,7 +41,7 @@ describe("GameShelfCard", () => {
 
     /* The link reads its own words: the full name, then the year and region. */
     expect(markup).not.toContain("aria-label");
-    expect(getWords(markup)).toContain("Pokémon Sword2019 · Galar");
+    expect(getWords(markup)).toContain("Pokémon Sword2019, Galar");
     expect(markup).toContain('href="/app/codex/games/swsh?game=sword"');
     expect(markup).toContain("plain-card");
     expect(markup).not.toContain("sticker");
@@ -66,7 +66,7 @@ describe("GameShelfCard", () => {
      * where it is set where a Pokémon has its types.
      */
     expect(getWords(markup)).toContain(
-      "Pokémon SwordGen VIIIGeneration VIII2 Plays2019 · Galar",
+      "Pokémon SwordGen VIIIGeneration VIII2 Plays2019, Galar",
     );
     /* "Gen" is seen, not read, and steps aside on a card three across. */
     expect(markup).toMatch(

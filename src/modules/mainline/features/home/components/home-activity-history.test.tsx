@@ -76,10 +76,10 @@ describe("HomeActivityHistory", () => {
     expect(markup.match(/data-slot="popover-trigger"/g)).toHaveLength(2);
     expect(markup).not.toContain("tooltip-trigger");
     expect(markup).toMatch(
-      /aria-label="[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4} · 2 moments in 2 Plays"/,
+      /aria-label="[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4}, 2 moments in 2 Plays"/,
     );
     expect(markup).toMatch(
-      /aria-label="[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4} · 1 moment"/,
+      /aria-label="[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4}, 1 moment"/,
     );
     expect(markup).not.toContain("aria-live");
     expect(markup).toContain("Moments on 2 days in the last 26 weeks");

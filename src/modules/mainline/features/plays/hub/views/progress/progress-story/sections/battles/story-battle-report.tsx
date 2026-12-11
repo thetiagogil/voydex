@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 
+import { StatusBadge } from "@/shared/components/status-badge";
 import {
   ObjectiveEyebrow,
   ObjectiveWhere,
@@ -699,6 +700,7 @@ export const StoryBattleReport = ({
   const isWon = battle.state === "won";
   const { opponentKind, party, reading } = battle;
   const wording = reportWording[opponentKind];
+  const isOptionalLegendary = battle.isOptional && opponentKind === "legendary";
   /* What the reading reads them by, where that isn't simply their moves. */
   const footnote = party
     ? getMovesNote(wording.moves, party.pokemon)
@@ -760,11 +762,7 @@ export const StoryBattleReport = ({
               "Next objective"
             ) : (
               "Still ahead"
-            )}{" "}
-            · {battle.kind}
-            {battle.isOptional && opponentKind === "legendary"
-              ? " · Optional"
-              : null}
+            )}
           </ObjectiveEyebrow>
           <h2
             id={titleId}
@@ -773,6 +771,17 @@ export const StoryBattleReport = ({
           >
             {battle.name}
           </h2>
+          {/* What kind of battle, from a fixed list, as badges. */}
+          {battle.kind || isOptionalLegendary ? (
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              {battle.kind ? (
+                <StatusBadge dot={false}>{battle.kind}</StatusBadge>
+              ) : null}
+              {isOptionalLegendary ? (
+                <StatusBadge dot={false}>Optional</StatusBadge>
+              ) : null}
+            </div>
+          ) : null}
           {battle.where ? (
             <ObjectiveWhere>{battle.where}</ObjectiveWhere>
           ) : null}

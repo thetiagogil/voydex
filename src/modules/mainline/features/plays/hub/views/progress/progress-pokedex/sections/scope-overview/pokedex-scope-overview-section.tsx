@@ -9,6 +9,7 @@ import type {
   MainlinePlayPokedexScope,
   PokedexProgressState,
 } from "../../types";
+import { FactRow } from "@/shared/components/fact-row";
 
 const getScopeProgress = (
   scope: MainlinePlayPokedexScope,
@@ -19,7 +20,7 @@ const getScopeProgress = (
     isCompletionRelevant: scope.isCompletionRelevant,
   });
 
-/* "68% complete · 272 of 400": the page head's line, and a phone's above its list. */
+/* "68% complete" and "272 of 400": the page head's line, and a phone's above its list. */
 export const PokedexScopeProgressLine = ({
   scope,
   stateBySpeciesId,
@@ -30,15 +31,19 @@ export const PokedexScopeProgressLine = ({
   const progress = getScopeProgress(scope, stateBySpeciesId);
 
   return (
-    <>
-      <b className="text-ink font-extrabold tabular-nums">
-        {progress.percentage}%
-      </b>{" "}
-      {progress.kind === "completion" ? "complete" : "caught"} ·{" "}
-      <span className="tabular-nums">
-        {progress.caughtCount} of {progress.totalCount}
-      </span>
-    </>
+    <FactRow
+      facts={[
+        <>
+          <b className="text-ink font-extrabold tabular-nums">
+            {progress.percentage}%
+          </b>{" "}
+          {progress.kind === "completion" ? "complete" : "caught"}
+        </>,
+        <span key="count" className="tabular-nums">
+          {progress.caughtCount} of {progress.totalCount}
+        </span>,
+      ]}
+    />
   );
 };
 

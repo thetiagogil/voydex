@@ -80,7 +80,6 @@ export const MainlinePlayOverview = ({
     <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr] lg:gap-6">
       <PartnerHeroSection
         nextMilestone={data.nextMilestone}
-        nextChapter={data.nextMilestoneChapter}
         partner={partner}
         playId={playId}
       />
@@ -95,7 +94,6 @@ export const MainlinePlayOverview = ({
   const showsObjective = !partner && storyTracked;
   const team = (
     <TeamSection
-      activeCount={data.overview?.active_team_count ?? null}
       fresh={partner ? { partnerChosen: Boolean(chosenPartner) } : null}
       href={appRoutes.mainlinePlayTeam(playId)}
       layout={isPhone ? "row" : "cards"}

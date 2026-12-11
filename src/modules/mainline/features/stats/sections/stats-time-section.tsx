@@ -21,6 +21,7 @@ import {
   getHoverFocusClassName,
   isOutsideKeyFocus,
 } from "@/shared/utils/hover-focus";
+import { FactRow } from "@/shared/components/fact-row";
 
 type StatsTimeSectionProps = {
   stats: StatsModel;
@@ -92,15 +93,16 @@ const TimeCard = ({
       gameSlug: row.gameSlug,
       name: row.playName,
     }}
-    detail={
-      <>
+    detail={[
+      <span key="hours" className="inline-flex items-center gap-1.5">
         <span
           aria-hidden
           className="size-2.5 shrink-0 rounded-full bg-(--slice)"
         />
-        {formatWholeHours(row.minutes)} · {row.share}%
-      </>
-    }
+        {formatWholeHours(row.minutes)}
+      </span>,
+      `${row.share}%`,
+    ]}
   />
 );
 
@@ -276,13 +278,22 @@ export const StatsTimeSection = ({ stats }: StatsTimeSectionProps) => {
                       <span className="text-link copy-strong block truncate">
                         See all {stats.time.length} Plays
                       </span>
-                      <span className="text-ink-2 copy-meta flex items-center gap-1.5 tabular-nums">
-                        <span
-                          aria-hidden
-                          className="bg-mute size-2.5 shrink-0 rounded-full"
-                        />
-                        {hidden.length} more · {formatWholeHours(otherMinutes)}
-                      </span>
+                      <FactRow
+                        className="text-ink-2 copy-meta tabular-nums"
+                        facts={[
+                          <span
+                            key="more"
+                            className="inline-flex items-center gap-1.5"
+                          >
+                            <span
+                              aria-hidden
+                              className="bg-mute size-2.5 shrink-0 rounded-full"
+                            />
+                            {hidden.length} more
+                          </span>,
+                          formatWholeHours(otherMinutes),
+                        ]}
+                      />
                     </span>
                     <AppIcon
                       icon={appIcons.actions.next}

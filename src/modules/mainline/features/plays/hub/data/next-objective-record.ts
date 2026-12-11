@@ -11,7 +11,7 @@ export const hasMilestoneDecision = (
 /*
  * The next objective's one-tap record, the same from Overview's button and
  * from the phone's +: its name, whether it keeps team snapshots (for the
- * toast's "Add team") and the toast's line, "Boulder Badge recorded · 3 of
+ * toast's "Add team") and the toast's line, "Boulder Badge recorded, 3 of
  * 8". Null for a milestone with nothing to record.
  */
 export const getNextObjectiveRecord = (
@@ -34,7 +34,7 @@ export const getNextObjectiveRecord = (
       position?.sequence ? `${position.sequence} of ${position.total}` : null,
     ]
       .filter(Boolean)
-      .join(" · "),
+      .join(", "),
   };
 };
 

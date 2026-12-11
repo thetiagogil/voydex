@@ -127,7 +127,7 @@ describe("getTeamRosterLayout", () => {
 });
 
 describe("getTeamRosterSummary", () => {
-  it("counts open slots in the team and the reserve", () => {
+  it("counts the team and the reserve, not the open slots", () => {
     const teamOnly = getTeamRosterSummary([
       buildMember("first", "active", 1),
       buildMember("second", "active", 2),
@@ -142,19 +142,19 @@ describe("getTeamRosterSummary", () => {
 
     expect(teamOnly).toEqual({
       activeCount: 2,
-      openSlotCount: 10,
       reserveCount: 0,
     });
-    expect(formatTeamRosterSummary(teamOnly)).toBe("2 active · 10 open slots");
-    expect(formatTeamRosterSummary(withReserve)).toBe(
-      "6 active · 2 in reserve · 4 open slots",
-    );
+    expect(formatTeamRosterSummary(teamOnly)).toEqual(["2 active"]);
+    expect(formatTeamRosterSummary(withReserve)).toEqual([
+      "6 active",
+      "2 in reserve",
+    ]);
   });
 
   it("says so when the Play has no Pokémon yet", () => {
-    expect(formatTeamRosterSummary(getTeamRosterSummary([]))).toBe(
+    expect(formatTeamRosterSummary(getTeamRosterSummary([]))).toEqual([
       "No Pokémon yet",
-    );
+    ]);
   });
 });
 

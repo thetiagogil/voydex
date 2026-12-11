@@ -85,7 +85,7 @@ export const LibraryPresetDetails = ({
         if (!isSaving) onOpenChange(next);
       }}
       size="lg"
-      description={`Preset · Made by ${isBuiltIn ? "Voydex" : "you"}`}
+      description={`Made by ${isBuiltIn ? "Voydex" : "you"}`}
       title={preset?.name ?? "New preset"}
       footer={
         isBuiltIn ? null : (

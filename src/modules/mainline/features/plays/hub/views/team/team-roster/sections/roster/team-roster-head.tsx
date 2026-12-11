@@ -1,6 +1,7 @@
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { PageHeader } from "@/shared/components/page-header";
 import { Button } from "@/shared/components/ui/button";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* The page head: Team, one line of counts, and the page's main button. */
 export const TeamRosterHead = ({
@@ -11,13 +12,14 @@ export const TeamRosterHead = ({
   /* False once the team and the reserve are both full. */
   canAdd: boolean;
   onAdd: () => void;
-  summary: string;
+  /* Its counts, as facts set apart by space. */
+  summary: string[];
 }) => {
   return (
     <PageHeader
       headingLevel="h2"
       title="Team"
-      description={summary}
+      description={<FactRow facts={summary} />}
       className="pt-0 sm:pt-0"
       action={
         <Button

@@ -137,9 +137,16 @@ export const StoryMilestoneBattles = ({
                 />
                 <span className="grid min-w-0 flex-1">
                   <b className="text-ink copy-strong truncate">{battle.name}</b>
-                  <span className="text-ink-3 copy-meta truncate">
-                    {battle.kind}
-                    {battle.partyLevels ? ` · ${battle.partyLevels}` : null}
+                  {/* Its kind from a fixed list is a badge; its levels stay words. */}
+                  <span className="flex min-w-0 items-center gap-2">
+                    {battle.kind ? (
+                      <StatusBadge dot={false} className="shrink-0">
+                        {battle.kind}
+                      </StatusBadge>
+                    ) : null}
+                    <span className="text-ink-3 copy-meta truncate">
+                      {battle.partyLevels}
+                    </span>
                   </span>
                 </span>
                 <BattleState battle={battle} />

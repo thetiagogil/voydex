@@ -51,7 +51,7 @@ export const getCodexPokemonPageMetadata = (speciesSlug: string): Metadata => {
 
   return {
     description: `${pokemon.name}, ${formatPokedexNumber(pokemon.nationalNumber)}, ${types} type: where to find it, how it evolves, its moves and forms, in every Pokémon game.`,
-    title: `${pokemon.name} · Codex · Voydex`,
+    title: `${pokemon.name} | Codex | Voydex`,
   };
 };
 

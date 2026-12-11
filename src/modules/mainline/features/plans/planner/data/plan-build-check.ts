@@ -163,7 +163,7 @@ export const buildPlanIssues = ({
           (group) =>
             `${joinPlanList(names(group.team))} ${verb(group.team, "is", "are")} ${group.game.shortName} only`,
         )
-        .join(" · "),
+        .join(", "),
     });
   }
 

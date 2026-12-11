@@ -47,7 +47,7 @@ const ArchivedPlaysView = ({ plays }: { plays: PlaysPageData["plays"] }) => (
         quietOnPhones
         description={
           plays.length
-            ? `${formatPlayCount(plays.length)} · hidden from Home and your list until you restore them`
+            ? `${formatPlayCount(plays.length)}, hidden from Home and your list until you restore them`
             : "None archived"
         }
         action={
@@ -139,7 +139,8 @@ const PlaysPageContent = ({
       })}
     >
       <AppIcon icon={appIcons.product.archived} inline="start" />
-      Archived · {data.archivedCount}
+      Archived{" "}
+      <span className="text-ink-3 tabular-nums">{data.archivedCount}</span>
     </Link>
   ) : null;
 

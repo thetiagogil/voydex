@@ -210,7 +210,6 @@ export const StoryDetail = ({
         chapterName={chapterName}
         isNext={milestone.id === scope.nextMilestone?.id}
         milestone={milestone}
-        totalCount={scope.totalCount}
       />
       <StoryMilestoneBattles
         battles={battles}

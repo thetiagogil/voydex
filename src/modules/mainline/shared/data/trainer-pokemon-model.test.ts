@@ -65,7 +65,7 @@ const play = (id: string): TrainerPlay => ({
   gameName: "Sword",
   gameSlug: "sword",
   id,
-  label: `Sword · ${id}`,
+  label: `Sword, ${id}`,
   name: id,
   statusName: "Playing",
   statusSlug: "playing",
@@ -123,19 +123,19 @@ describe("splitTrainerSpeciesPlays", () => {
     expect(now.map((one) => one.id)).toEqual(["now"]);
     expect(before).toEqual([
       {
-        detail: "Charmander · Lv. 30",
+        detail: ["Charmander", "Lv. 30"],
         href: "/member/retired",
         member: charmander.members[1],
         play: play("B Play"),
       },
       {
-        detail: "Now Charizard · Lv. 30",
+        detail: ["Now Charizard", "Lv. 30"],
         href: "/member/zard",
         member: charizard.members[0],
         play: play("C Play"),
       },
       {
-        detail: "In a recorded moment",
+        detail: ["In a recorded moment"],
         href: "/history/D Play#moment-evolved-d",
         member: null,
         play: play("D Play"),
@@ -171,9 +171,10 @@ describe("splitTrainerSpeciesPlays", () => {
       species: [charmander],
     });
 
-    expect(before.find((one) => one.play.id === "C Play")?.detail).toBe(
-      "Evolved into Charizard · Lv. 30",
-    );
+    expect(before.find((one) => one.play.id === "C Play")?.detail).toEqual([
+      "Evolved into Charizard",
+      "Lv. 30",
+    ]);
   });
 
   it("counts a Play as now when any of the family is on it", () => {

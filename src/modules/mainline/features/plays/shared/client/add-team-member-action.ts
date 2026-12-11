@@ -138,7 +138,10 @@ export const addMainlinePlayPokemonAction = async (
     notifyLocalSave();
 
     return {
-      message: input.placement === "team" ? "Team" : "Reserve",
+      message:
+        input.placement === "team"
+          ? "added to the team"
+          : "added to the reserve",
       playPokemonId: result.playPokemonId,
       status: "success",
     };

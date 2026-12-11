@@ -20,6 +20,7 @@ import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { Textarea } from "@/shared/components/ui/textarea";
+import { FactRow } from "@/shared/components/fact-row";
 
 export type LibraryRuleDraft = {
   description: string;
@@ -80,7 +81,14 @@ export const LibraryRuleDetails = ({
       onOpenChange={(next) => {
         if (!isSaving) onOpenChange(next);
       }}
-      description={`${rule.kind.name} · ${rule.isBuiltIn ? "Made by Voydex" : "Made by you"}`}
+      description={
+        <FactRow
+          facts={[
+            rule.kind.name,
+            rule.isBuiltIn ? "Made by Voydex" : "Made by you",
+          ]}
+        />
+      }
       title={rule.name}
       footer={
         rule.isBuiltIn ? null : (

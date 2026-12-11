@@ -316,7 +316,7 @@ test.describe("The Codex and lists on a phone", () => {
       /Weak to.*Rock/,
     );
     await expect(entryRow(page, "abilities").trigger).toContainText(
-      "Blaze · Solar Power",
+      "Blaze, Solar Power",
     );
     await expect(entryRow(page, "learnset").trigger).toContainText(
       /\d+ moves in Sword and Shield/,
@@ -382,7 +382,7 @@ test.describe("The Codex and lists on a phone", () => {
       "false",
     );
     await expect(entryRow(page, "where-to-find").trigger).toContainText(
-      /Sword and Shield · /,
+      /Sword and Shield, /,
     );
 
     /* The next Pokémon opens the same way. */
@@ -709,10 +709,14 @@ test.describe("The Codex and lists on a phone", () => {
     /* The places say how it is met: no "Native Encounter" over them. */
     await expect(swordAndShield).not.toContainText("Encounter");
 
-    /* A place and how it is met share a line. */
-    await expect(swordAndShield.getByRole("listitem").first()).toContainText(
-      " — ",
-    );
+    /* A place and how it is met share a line, set apart by space. */
+    await expect(
+      swordAndShield
+        .getByRole("listitem")
+        .first()
+        .locator('[data-slot="fact-row"]')
+        .first(),
+    ).toContainText(", ");
     /* An expansion is part of its games: no line inside the block. */
     expect(
       await whereToFind

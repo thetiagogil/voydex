@@ -4,6 +4,7 @@ import type { PlayMilestoneState } from "@/modules/mainline/features/plays/share
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import type { AppIconComponent } from "@/shared/domain/icons/app-icons";
 import { cn } from "@/shared/utils/cn";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* The stop's button id, so focus can come back to it when its detail closes. */
 export const getStoryRouteStopId = (milestoneId: number) =>
@@ -110,20 +111,17 @@ export const StoryRouteStop = ({
         {name}
       </span>
       {place || status ? (
-        <span
+        <FactRow
           className={cn(
-            "text-13 flex flex-wrap items-center gap-x-1.5",
+            "text-13",
             /* A recorded row's three lines stay inside its marker's height. */
             tint && "leading-tight",
             state === "next"
               ? "text-select-ink font-extrabold"
               : "text-ink-3 font-semibold",
           )}
-        >
-          {place ? <span>{place}</span> : null}
-          {place && status ? <span aria-hidden>·</span> : null}
-          {status}
-        </span>
+          facts={[place, status]}
+        />
       ) : null}
       {recordedOn ? (
         <span className="text-ink-3 copy-meta leading-tight">{recordedOn}</span>

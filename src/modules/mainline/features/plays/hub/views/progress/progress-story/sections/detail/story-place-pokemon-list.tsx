@@ -7,6 +7,7 @@ import type {
   StoryPlacePokemon,
   StoryPlacePokemonGroup,
 } from "../../data/story-place-pokemon";
+import { FactRow } from "@/shared/components/fact-row";
 
 const imageOf = (pokemon: { name: string; slug: string }) =>
   getPokemonFormImageUrl({ name: pokemon.name, slug: pokemon.slug }, "sm");
@@ -49,9 +50,7 @@ const getStoryPokemonFacts = (pokemon: StoryPlacePokemon) =>
     pokemon.handover?.nickname ? `“${pokemon.handover.nickname}”` : null,
     pokemon.handover?.heldItem ? `Holds ${pokemon.handover.heldItem}` : null,
     pokemon.handover?.price,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ].filter((fact) => Boolean(fact));
 
 /*
  * Each way's Pokémon as one line apiece: name and levels, and for one
@@ -102,9 +101,7 @@ export const StoryPokemonRows = ({
                   <b className="text-ink copy-strong truncate">
                     {pokemon.name}
                   </b>
-                  {facts ? (
-                    <span className="text-ink-3 copy-meta">{facts}</span>
-                  ) : null}
+                  <FactRow className="text-ink-3 copy-meta" facts={facts} />
                   {source ? (
                     <span className="text-ink-2 copy-meta">{source}</span>
                   ) : null}

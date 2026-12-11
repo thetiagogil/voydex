@@ -45,7 +45,7 @@ describe("getStoryMilestoneChoiceStep", () => {
       includeTeam: false,
       keepsSnapshot: true,
       kind: "instant",
-      toastMessage: "Boulder Badge and the 2 before it recorded · 3 of 3",
+      toastMessage: "Boulder Badge and the 2 before it recorded, 3 of 3",
     });
   });
 
@@ -55,7 +55,7 @@ describe("getStoryMilestoneChoiceStep", () => {
       includeTeam: false,
       keepsSnapshot: true,
       kind: "instant",
-      toastMessage: "Boulder Badge recorded · 2 of 3",
+      toastMessage: "Boulder Badge recorded, 2 of 3",
     });
     expect(
       getStoryMilestoneChoiceStep(badge, "complete-with-team", scope),
@@ -65,7 +65,7 @@ describe("getStoryMilestoneChoiceStep", () => {
   it("leaves an optional milestone out of the journey's count", () => {
     expect(
       getStoryMilestoneChoiceStep(fossil, "complete", scope),
-    ).toMatchObject({ toastMessage: "Fossil recorded · 1 of 3" });
+    ).toMatchObject({ toastMessage: "Fossil recorded, 1 of 3" });
   });
 
   it("opens the form for a choice, which is never recorded without its pick", () => {

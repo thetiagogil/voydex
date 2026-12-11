@@ -53,7 +53,7 @@ const setup = ({
     includeTeam: false,
     keepsSnapshot: false,
     onChange: (ids, recorded) => changes.push([ids, recorded]),
-    toastMessage: "Soul Badge and the 2 before it recorded · 7 of 17",
+    toastMessage: "Soul Badge and the 2 before it recorded, 7 of 17",
   };
   const clickUndo = () =>
     (

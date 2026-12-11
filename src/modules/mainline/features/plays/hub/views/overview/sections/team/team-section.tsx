@@ -15,7 +15,6 @@ import {
 import { SectionHead } from "@/shared/components/section-head";
 
 type TeamSectionProps = {
-  activeCount: number | null;
   /*
    * A brand-new Play (v3 `fresh`): open slots invite you to add Pokémon, and
    * the first waits for your partner until you choose one.
@@ -33,16 +32,12 @@ type TeamSectionProps = {
   team: MainlinePlayTeamPreviewMember[];
 };
 
-const countLabel = (count: number | null, label: string) =>
-  count === null ? null : `${count} ${label}`;
-
 /*
  * A grid of cards keeps its heading on the page: your team, as its cards,
  * each under its nickname (or its species when it has none). Each opens the
  * Roster with that Pokémon selected.
  */
 export const TeamSection = ({
-  activeCount,
   fresh = null,
   href,
   layout = "cards",
@@ -54,12 +49,9 @@ export const TeamSection = ({
     ? team.length
       ? `${team.length} of 6`
       : "Empty for now"
-    : [
-        countLabel(activeCount, "active"),
-        countLabel(reserveCount, "in reserve"),
-      ]
-        .filter(Boolean)
-        .join(" · ");
+    : reserveCount
+      ? `${reserveCount} in reserve`
+      : undefined;
 
   return (
     <section
@@ -69,7 +61,7 @@ export const TeamSection = ({
       <SectionHead
         title="Your team"
         titleId="overview-team-title"
-        aside={aside || undefined}
+        aside={aside}
         more={
           /* Phones reach the team from the Play's bottom bar. */
           layout === "row" || (fresh && !team.length)

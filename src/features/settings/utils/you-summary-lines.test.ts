@@ -11,7 +11,7 @@ describe("getStatisticsLine", () => {
 
   it("says playtime isn't recorded rather than claiming zero hours", () => {
     expect(getStatisticsLine({ playCount: 2, playtimeMinutes: null })).toBe(
-      "2 Plays · playtime not recorded",
+      "2 Plays, no playtime recorded",
     );
     expect(getStatisticsLine({ playCount: 1, playtimeMinutes: 20 })).toBe(
       "Under an hour across 1 Play",

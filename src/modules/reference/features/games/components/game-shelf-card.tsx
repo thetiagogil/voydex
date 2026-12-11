@@ -19,6 +19,7 @@ import {
 } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { cardTiltClassName, cardTiltHandlers } from "@/shared/utils/card-tilt";
 import { cn } from "@/shared/utils/cn";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* A game you've played also says its generation, as a Pokémon its number. */
 type GameShelfPlayedGame = GameShelfCardGame &
@@ -90,7 +91,7 @@ const GameShelfName = ({
   </b>
 );
 
-/* When and where it is set: "2019 · Galar". */
+/* When and where it is set: "2019" and "Galar", apart by space. */
 const GameShelfFacts = ({
   className,
   game,
@@ -98,10 +99,16 @@ const GameShelfFacts = ({
   className: string;
   game: GameShelfCardGame;
 }) => (
-  <span className={cn("max-w-full truncate", className)}>
-    <span className="tabular-nums">{game.releaseYear}</span>
-    {game.regionName ? ` · ${game.regionName}` : null}
-  </span>
+  <FactRow
+    wrap={false}
+    className={cn("max-w-full justify-center", className)}
+    facts={[
+      <span key="year" className="tabular-nums">
+        {game.releaseYear}
+      </span>,
+      game.regionName,
+    ]}
+  />
 );
 
 /*

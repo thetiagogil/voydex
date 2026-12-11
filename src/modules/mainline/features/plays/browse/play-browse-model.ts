@@ -43,7 +43,7 @@ export type PlayBrowseParams = Partial<{
 }>;
 
 export type PlayBrowseOption = {
-  /* The quieter line under it in the list, such as "Generation III · Hoenn". */
+  /* The quieter line under it in the list, such as "Generation III, Hoenn". */
   description?: string;
   label: string;
   value: string;
@@ -167,7 +167,7 @@ export const getPlayBrowseOptions = (plays: PlayBrowseOptionSource[]) => {
       (play) => play.game_name,
       undefined,
       (play) =>
-        [play.generation_name, play.regionName].filter(Boolean).join(" · ") ||
+        [play.generation_name, play.regionName].filter(Boolean).join(", ") ||
         null,
     ),
     /* In generation order, not by name: II before IV; its region under it. */

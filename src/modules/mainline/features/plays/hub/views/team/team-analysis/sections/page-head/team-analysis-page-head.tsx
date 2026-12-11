@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
+
 import { PageHeader } from "@/shared/components/page-header";
 
 export const TeamAnalysisPageHead = ({
   description,
 }: {
-  description: string;
+  description: ReactNode;
 }) => {
   return (
     <PageHeader

@@ -89,11 +89,13 @@ const getSpeciesRow = (
   return {
     kind: "species",
     label: "Species",
-    planned: [comparison.plannedName, plannedForm].filter(Boolean).join(" · "),
+    planned: plannedForm
+      ? `${comparison.plannedName} (${plannedForm})`
+      : comparison.plannedName,
     recorded: member
-      ? [member.species_name ?? "Unknown Pokémon", recordedForm]
-          .filter(Boolean)
-          .join(" · ")
+      ? recordedForm
+        ? `${member.species_name ?? "Unknown Pokémon"} (${recordedForm})`
+        : (member.species_name ?? "Unknown Pokémon")
       : "Not caught yet",
     state: !member
       ? "empty"

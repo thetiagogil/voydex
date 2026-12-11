@@ -83,8 +83,8 @@ describe("groupGamesIntoSections", () => {
       "Generation II",
       "Generation III",
     ]);
-    expect(sections[0].summary).toBe("1996–1998 · 2 games · Kanto");
-    expect(sections[1].summary).toBe("1999 · 1 game · Johto");
+    expect(sections[0].summary).toEqual(["1996–1998", "2 games", "Kanto"]);
+    expect(sections[1].summary).toEqual(["1999", "1 game", "Johto"]);
   });
 
   it("groups by region in the regions' own order", () => {
@@ -104,7 +104,7 @@ describe("groupGamesIntoSections", () => {
       "yellow",
       "firered",
     ]);
-    expect(sections[0].summary).toBe("1996–2004 · 3 games");
+    expect(sections[0].summary).toEqual(["1996–2004", "3 games"]);
   });
 
   it("turns sections and games around for newest first", () => {

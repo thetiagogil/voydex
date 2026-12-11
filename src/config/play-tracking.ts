@@ -77,20 +77,19 @@ export const arePlayTrackingsEqual = (
   left.collectibles === right.collectibles;
 
 /*
- * "Story · Pokédex · Collectibles": what a Play keeps, for a one-line summary.
+ * ["Story", "Pokédex", "Collectibles"]: what a Play keeps, for a one-line
+ * summary.
  * Collectibles only for a game that has them.
  */
 export const describePlayTracking = (
   tracking: PlayTracking,
   { hasCollectibles = true }: { hasCollectibles?: boolean } = {},
 ) => {
-  const kept = [
+  return [
     tracking.story ? trackingRowCopy.story.title : null,
     trackingRowCopy.pokedex.title,
     hasCollectibles && tracking.collectibles
       ? trackingRowCopy.collectibles.title
       : null,
-  ].filter(Boolean);
-
-  return kept.join(" · ");
+  ].filter((title) => title !== null);
 };

@@ -106,3 +106,20 @@ describe("PlayCard on a computer", () => {
     expect(markup).not.toContain('role="progressbar"');
   });
 });
+
+describe("PlayCard's line under the name", () => {
+  it("sets the status, the time and the date apart by one gap, as the Play's header does", () => {
+    const markup = renderToStaticMarkup(<PlayCard play={play} />);
+    const line =
+      markup.match(/<span data-slot="fact-row"[^>]*>.*?<\/span><\/p>/)?.[0] ??
+      "";
+
+    /* One row holds all three, so no part keeps a margin of its own. */
+    expect(line).toContain("gap-x-4");
+    expect(line).toContain("Playing");
+    expect(line).toContain("2h 5m played");
+    expect(line).toContain("Updated");
+    expect(line).not.toMatch(/\bmr-\d/);
+    expect(line).not.toContain("·");
+  });
+});

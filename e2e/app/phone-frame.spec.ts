@@ -101,7 +101,9 @@ test.describe("The phone's frame", () => {
       await expect(nameButton).toHaveAttribute("aria-expanded", "false");
       await nameButton.click();
       await expect(nameButton).toHaveAttribute("aria-expanded", "true");
-      await expect(page.getByText("Pokémon Red · Kanto")).toBeVisible();
+      await expect(
+        page.getByText("Pokémon Red", { exact: true }),
+      ).toBeVisible();
 
       /* Team switches its views at the top; the + works on every page. */
       await sections.getByRole("link", { name: "Team" }).click();

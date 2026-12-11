@@ -125,7 +125,8 @@ export const TeamRosterPhoneSection = ({
             aria-controls="team-past-members"
             onClick={() => setPastOpen((open) => !open)}
           >
-            Past members · {past.length}
+            Past members{" "}
+            <span className="text-ink-3 tabular-nums">{past.length}</span>
             <AppIcon
               icon={appIcons.actions.expand}
               inline="end"

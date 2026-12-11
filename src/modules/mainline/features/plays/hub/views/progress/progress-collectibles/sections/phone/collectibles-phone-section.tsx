@@ -32,6 +32,7 @@ import {
   type CollectibleAreaLevel,
   type CollectibleAreaSummary,
 } from "../../utils/collectibles-progress-model";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* A set this small shows every area on one page: no area to open first. */
 const SMALL_SET_SIZE = 20;
@@ -148,10 +149,14 @@ const AreaHead = ({
         >
           {area.label}
         </Heading>
-        <p className="text-ink-2 copy-note tabular-nums">
-          {area.foundCount} of {area.entries.length} found
-          {hidesCollected ? " · collected hidden" : null}
-        </p>
+        <FactRow
+          as="p"
+          className="text-ink-2 copy-note tabular-nums"
+          facts={[
+            `${area.foundCount} of ${area.entries.length} found`,
+            hidesCollected ? "collected hidden" : null,
+          ]}
+        />
       </div>
       {onAreaStateChange ? (
         <AreaMenu

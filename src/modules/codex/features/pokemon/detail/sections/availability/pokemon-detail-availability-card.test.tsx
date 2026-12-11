@@ -16,9 +16,9 @@ const wild = {
 
 const places = (count: number) =>
   Array.from({ length: count }, (_, index) => ({
-    detail: `Tall grass, Lv ${index + 2}`,
     key: `place-${index + 1}`,
     label: `Route ${index + 1}`,
+    ways: [`Tall grass, Lv ${index + 2}`],
   }));
 
 const row = (
@@ -117,9 +117,10 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
   it("lists each place on one line with how it is met, an expansion inside its games' block", () => {
     const shown = beforeFold(render({ compact: true }));
 
-    expect(shown).toMatch(
-      /<span class="font-bold">Route 1<\/span><span class="text-ink-2"> — Tall grass, Lv 2<\/span>/,
+    expect(shown.replace(/<[^>]+>/g, "")).toContain(
+      "Route 1, Tall grass, Lv 2",
     );
+    expect(shown).toContain('<span class="font-bold">Route 1</span>');
     expect(shown).toContain('<div class="divide-line divide-y"><dl');
     /* No line between Sword and Shield and The Isle of Armor: one block. */
     expect(shown).toMatch(
@@ -141,7 +142,9 @@ describe("PokemonDetailAvailabilityCard on a phone", () => {
 
     expect(markup).toContain('data-slot="accordion-item"');
     expect(markup).toContain('id="where-to-find"');
-    expect(markup).toContain("Sword and Shield · 7 places");
+    expect(markup.replace(/<[^>]+>/g, "")).toContain(
+      "Sword and Shield, 7 places",
+    );
     expect(markup.match(/data-slot="card"/g)).toHaveLength(1);
     /* Closed, its content isn't drawn. */
     expect(markup).not.toContain("Route 1<");

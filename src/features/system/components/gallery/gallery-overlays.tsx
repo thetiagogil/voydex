@@ -43,6 +43,7 @@ import { Input } from "@/shared/components/ui/input";
 import { Toaster, twoActionToast } from "@/shared/components/ui/sonner";
 
 import { GalleryGroup, GallerySection, Specimen } from "./gallery-parts";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* Everything that opens over the page: press each one to see it. */
 export const GalleryOverlays = () => {
@@ -75,7 +76,7 @@ export const GalleryOverlays = () => {
         >
           <OverlaySheet
             title="Corviknight"
-            meta="Level 48 · Flying / Steel"
+            meta={<FactRow facts={["Level 48", "Flying / Steel"]} />}
             description="This Pokémon's details."
             trigger={<Button variant="secondary">Open a sheet</Button>}
             footer={<Button>Save</Button>}
@@ -163,7 +164,7 @@ export const GalleryOverlays = () => {
           <TipCard tint="var(--type-fire)" width="sm">
             <TipHead
               name="Flamethrower"
-              sub="Fire · Special"
+              sub={<FactRow facts={["Fire", "Special"]} />}
               trailing={<TipChip>TM 35</TipChip>}
             />
             <TipBody>

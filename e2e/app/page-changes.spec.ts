@@ -76,7 +76,7 @@ test.describe("Page changes", () => {
     expect(await emptyFrames(page)).toEqual([]);
 
     /* Out of Mainline to Settings, and back Home. */
-    await page.getByRole("button", { name: "You" }).click();
+    await page.getByRole("button", { name: "You", exact: true }).click();
     await watchFrames(page);
     await page.getByRole("menuitem", { name: /^Settings/ }).click();
     await expect(page).toHaveURL("/app/settings");

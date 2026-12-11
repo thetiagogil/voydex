@@ -57,7 +57,7 @@ const species = {
 } as PokemonSpecies;
 
 describe("Pokémon detail hero model", () => {
-  it("reads the number, the Pokédex category and the generation it arrived in", () => {
+  it("reads the number and the Pokédex category, not the generation the pills show", () => {
     const eyebrow = getPokemonDetailHeroEyebrow({
       form: createForm(),
       species,
@@ -66,7 +66,6 @@ describe("Pokémon detail hero model", () => {
     expect(eyebrow.map((part) => part.text)).toEqual([
       "#059",
       "Legendary Pokémon",
-      "since Generation I",
     ]);
   });
 
@@ -76,11 +75,7 @@ describe("Pokémon detail hero model", () => {
       species: { ...species, category: "Puppy", national_number: 58 },
     });
 
-    expect(eyebrow.map((part) => part.text)).toEqual([
-      "#058",
-      "Scout Pokémon",
-      "since Generation I",
-    ]);
+    expect(eyebrow.map((part) => part.text)).toEqual(["#058", "Scout Pokémon"]);
   });
 
   it("leads with the size when it is recorded, as v3 does", () => {

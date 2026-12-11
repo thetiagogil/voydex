@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/status-badge";
 import { useMemo, useState } from "react";
 
 import { MilestoneMarker } from "@/modules/mainline/features/plays/shared/components/milestone-marker";
@@ -265,12 +266,12 @@ export const StoryRoadmap = ({
         status={
           state === "done" ? null : state ===
             "next" /* The ring says it; the stop says it to a screen reader. */ ? null : !milestone.isAvailable ? (
-            <span className="inline-flex items-center gap-1">
+            <StatusBadge dot={false}>
               <AppIcon icon={appIcons.status.locked} size="sm" />
               Locked
-            </span>
+            </StatusBadge>
           ) : milestone.sequence === null ? (
-            "Optional"
+            <StatusBadge dot={false}>Optional</StatusBadge>
           ) : null
         }
       />

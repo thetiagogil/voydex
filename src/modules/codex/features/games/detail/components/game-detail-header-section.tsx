@@ -12,6 +12,7 @@ import { GameCover } from "@/modules/reference/features/games/components/game-co
 import { getGameColourStyle } from "@/modules/reference/features/games/utils/game-color-styles";
 import { formatPokedexName } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 import { SegmentedControl } from "@/shared/components/segmented-control";
+import { FactRow } from "@/shared/components/fact-row";
 
 type GameDetailHeaderSectionProps = {
   /* The route's Your Plays icon, beside the version switch, signed in. */
@@ -19,17 +20,15 @@ type GameDetailHeaderSectionProps = {
   data: CodexGameDetailData;
 };
 
+/* Its generation, year and platforms: the region has its own section below. */
 const getGameEyebrow = ({ version }: CodexGameDetailData) => {
   return [
     version.generation?.name,
     version.game.release_year,
-    version.region?.name,
     version.platforms.length
       ? formatNameList(version.platforms.map((platform) => platform.name))
       : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ];
 };
 
 /*
@@ -65,7 +64,11 @@ export const GameDetailHeaderSection = ({
       </div>
 
       <div className="flex min-w-0 flex-col justify-center">
-        <p className="copy-label text-ink-2">{getGameEyebrow(data)}</p>
+        <FactRow
+          as="p"
+          className="copy-label text-ink-2"
+          facts={getGameEyebrow(data)}
+        />
         <h1 id="game-detail-title" className="title-hero mt-1.5 mb-4">
           {getVersionGroupTitle(versionGroup.name)}
         </h1>

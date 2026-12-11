@@ -39,6 +39,7 @@ import { TeamMemberEditorNotesStep } from "./team-member-editor-notes-step";
 import { TeamMemberEditorReview } from "./team-member-editor-review";
 import { TeamMemberEditorWhereStep } from "./team-member-editor-where-step";
 import { TeamMemberEditorWhoStep } from "./team-member-editor-who-step";
+import { FactRow } from "@/shared/components/fact-row";
 
 /*
  * Edit Pokémon (v3 `editor`): a side sheet over the Roster (a bottom sheet
@@ -235,9 +236,11 @@ export const TeamMemberEditorSheet = ({
       title={name}
       meta={
         <div className="grid gap-2">
-          <p className="text-ink-2 copy-note">
-            {getTeamMemberEditorHeadLine(member)}
-          </p>
+          <FactRow
+            as="p"
+            className="text-ink-2 copy-note"
+            facts={getTeamMemberEditorHeadLine(member)}
+          />
           <PokemonTypeList
             primaryType={member.primaryType}
             secondaryType={member.secondaryType}
@@ -272,7 +275,7 @@ export const TeamMemberEditorSheet = ({
             onClick={() => setIsReviewing((current) => !current)}
           >
             {changes.length
-              ? `${changes.length} ${changes.length === 1 ? "change" : "changes"} · ${isReviewing ? "hide" : "review"}`
+              ? `${isReviewing ? "Hide" : "Review"} ${changes.length} ${changes.length === 1 ? "change" : "changes"}`
               : "No changes yet"}
           </Button>
           <Button

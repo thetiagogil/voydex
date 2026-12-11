@@ -6,6 +6,7 @@ import {
 import { appRoutes } from "@/config/routes";
 import { getGameShelfCardGame } from "@/modules/reference/reference-data";
 import { RangeHeading } from "@/shared/components/range-heading";
+import { FactRow } from "@/shared/components/fact-row";
 
 const EAGER_COVER_COUNT = 6;
 
@@ -34,7 +35,7 @@ export const GamesShelf = ({ sections }: GamesShelfProps) => {
               <RangeHeading
                 title={section.label}
                 titleId={titleId}
-                count={section.summary}
+                count={<FactRow facts={section.summary} />}
               />
             ) : null}
             <GameShelfGrid className={section.label ? "mt-4.5" : undefined}>

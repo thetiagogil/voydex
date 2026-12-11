@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
   robots: { follow: false, index: false },
-  title: "Component gallery · Voydex",
+  title: "Component gallery | Voydex",
 };
 
 /*

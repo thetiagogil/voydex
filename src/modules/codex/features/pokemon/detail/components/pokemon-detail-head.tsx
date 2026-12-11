@@ -12,6 +12,7 @@ import {
 import type { SegmentedControlOption } from "@/shared/components/segmented-control";
 import { SelectControl } from "@/shared/components/select-control";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
+import { FactRow } from "@/shared/components/fact-row";
 
 type PokemonDetailHeadProps = {
   activePokemon: {
@@ -122,27 +123,14 @@ export const PokemonDetailHead = ({
           value={generationSlug}
         />
         {gameNames.length ? (
-          <p className="copy-meta text-ink-3 flex items-start gap-2 leading-5 md:justify-end">
+          <p className="copy-meta text-ink-3 flex items-start leading-5 md:justify-end">
             {/* The games speak for themselves; "In" stays for screen readers. */}
-            <span className="sr-only">In</span>
-            {/*
-             * Each game leads with its hairline, and the list sits a
-             * hairline's space left of its clip, so no line, first or
-             * wrapped, ever starts with one.
-             */}
-            <span className="min-w-0 overflow-hidden">
-              <span className="-ml-2.25 flex flex-wrap gap-x-2 gap-y-0.5 md:justify-end">
-                {gameNames.map((gameName) => (
-                  <span
-                    key={gameName}
-                    className="inline-flex items-center gap-2"
-                  >
-                    <span aria-hidden className="bg-ink-3/45 h-3.5 w-px" />
-                    {gameName}
-                  </span>
-                ))}
-              </span>
-            </span>
+            <span className="sr-only">In </span>
+            <FactRow
+              divide="line"
+              className="md:justify-end"
+              facts={gameNames}
+            />
           </p>
         ) : null}
       </div>

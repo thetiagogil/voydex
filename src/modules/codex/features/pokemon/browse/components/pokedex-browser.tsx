@@ -44,6 +44,7 @@ import {
   FilterSheetRow,
   FilterToolbar,
 } from "@/shared/components/filter-toolbar";
+import { FactRow } from "@/shared/components/fact-row";
 
 type PokedexBrowserProps = {
   data: PokedexPageData;
@@ -336,12 +337,14 @@ export const PokedexBrowser = ({ data }: PokedexBrowserProps) => {
                   <RangeHeading
                     title={group.label}
                     titleId={titleId}
-                    count={[
-                      regionName,
-                      `${countFormat.format(matchCount)} Pokémon`,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
+                    count={
+                      <FactRow
+                        facts={[
+                          regionName,
+                          `${countFormat.format(matchCount)} Pokémon`,
+                        ]}
+                      />
+                    }
                   />
                 ) : null}
                 <PokemonCardGrid className={group.label ? "mt-4.5" : undefined}>

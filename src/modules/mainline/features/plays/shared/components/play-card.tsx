@@ -18,6 +18,7 @@ import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
+import { FactRow } from "@/shared/components/fact-row";
 
 type PlayCardProps = {
   /*
@@ -53,34 +54,25 @@ const PlayCardMeta = ({
   const updatedLabel = brief
     ? null
     : formatPlayUpdatedDate(play.updated_at, timeZone);
-  const parts: ReactNode[] = [
-    typeof play.playtime_minutes === "number" ? (
-      <span className="tabular-nums">
-        {formatPlayMinutes(play.playtime_minutes)} played
-      </span>
-    ) : null,
-    updatedLabel ? (
-      <span className="whitespace-nowrap">Updated {updatedLabel}</span>
-    ) : null,
-  ].filter(Boolean);
 
-  /* The list is one list now, so the status rides on the card. */
-  const status = <PlayCardStatus play={play} className="mr-2 align-middle" />;
-
-  if (!parts.length && !play.status_name) {
-    return null;
-  }
-
+  /*
+   * The list is one list now, so the status rides on the card. Spaced
+   * apart as the Play's own header is, never strung on dots.
+   */
   return (
-    <>
-      {status}
-      {/* Spaced apart, never strung on dots. */}
-      {parts.map((part, index) => (
-        <span key={index} className="mr-3 inline-block last:mr-0">
-          {part}
-        </span>
-      ))}
-    </>
+    <FactRow
+      facts={[
+        play.status_name ? <PlayCardStatus play={play} /> : null,
+        typeof play.playtime_minutes === "number" ? (
+          <span className="tabular-nums">
+            {formatPlayMinutes(play.playtime_minutes)} played
+          </span>
+        ) : null,
+        updatedLabel ? (
+          <span className="whitespace-nowrap">Updated {updatedLabel}</span>
+        ) : null,
+      ]}
+    />
   );
 };
 

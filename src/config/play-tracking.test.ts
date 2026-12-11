@@ -34,18 +34,20 @@ describe("play tracking", () => {
   });
 
   it("names what a Play keeps, always the Pokédex", () => {
-    expect(describePlayTracking(defaultPlayTracking)).toBe(
-      "Story · Pokédex · Collectibles",
-    );
-    expect(describePlayTracking({ ...defaultPlayTracking, story: false })).toBe(
-      "Pokédex · Collectibles",
-    );
+    expect(describePlayTracking(defaultPlayTracking)).toEqual([
+      "Story",
+      "Pokédex",
+      "Collectibles",
+    ]);
+    expect(
+      describePlayTracking({ ...defaultPlayTracking, story: false }),
+    ).toEqual(["Pokédex", "Collectibles"]);
   });
 
   it("leaves Collectibles out for a game that has none", () => {
     expect(
       describePlayTracking(defaultPlayTracking, { hasCollectibles: false }),
-    ).toBe("Story · Pokédex");
+    ).toEqual(["Story", "Pokédex"]);
   });
 
   it("only accepts the three choices in their own shapes", () => {

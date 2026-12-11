@@ -76,7 +76,7 @@ test.describe("Progress", () => {
     const saved = waitForAction(page, 2);
     await page.getByRole("button", { name: "Record Boulder Badge" }).click();
     await expect(
-      page.getByText("Boulder Badge and the one before it recorded · 3 of 19"),
+      page.getByText("Boulder Badge and the one before it recorded, 3 of 19"),
     ).toBeVisible();
     await expect(page.getByText("3 of 19 milestones")).toBeVisible();
 
@@ -279,17 +279,17 @@ test.describe("Progress", () => {
     await page.goto(`/app/plays/play/progress/pokedex?id=${playId}`, {
       waitUntil: "networkidle",
     });
-    await expect(page.getByText("0% complete · 0 of 151")).toBeVisible();
+    await expect(page.getByText("0% complete, 0 of 151")).toBeVisible();
     await expectAccessible(page);
 
     /* The mark shows at once; wait for its save before reloading. */
     const saved = waitForAction(page);
     await page.getByRole("button", { name: "Mark Pidgey as Caught" }).click();
-    await expect(page.getByText("1% complete · 1 of 151")).toBeVisible();
+    await expect(page.getByText("1% complete, 1 of 151")).toBeVisible();
     await saved;
 
     await page.reload();
-    await expect(page.getByText("1% complete · 1 of 151")).toBeVisible();
+    await expect(page.getByText("1% complete, 1 of 151")).toBeVisible();
 
     const { close, filters } = await openFilters(page);
     await filters.getByRole("button", { name: "Caught 1" }).click();

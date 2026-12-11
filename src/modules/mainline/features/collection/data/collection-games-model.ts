@@ -9,8 +9,8 @@ import type { GameShelfGame } from "@/modules/reference/types";
 /* One of your Plays of a game, as the game's sheet lists it. */
 export type CollectionGamePlay = {
   archived: boolean;
-  /* "Ash · 12h 30m": the trainer, and the playtime when there is one. */
-  detail: string;
+  /* "12h 30m": the playtime when there is one (the trainer is rarely news). */
+  detail: string[];
   play: TrainerPlay;
 };
 
@@ -40,12 +40,9 @@ const toCollectionGamePlay = (
 
   return {
     archived: Boolean(row.archived_at),
-    detail: [
-      row.trainer_name,
-      row.playtime_minutes ? formatPlayMinutes(row.playtime_minutes) : null,
-    ]
-      .filter(Boolean)
-      .join(" · "),
+    detail: row.playtime_minutes
+      ? [formatPlayMinutes(row.playtime_minutes)]
+      : [],
     play,
   };
 };

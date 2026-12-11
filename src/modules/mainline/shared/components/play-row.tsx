@@ -15,6 +15,7 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { StatusBadge } from "@/shared/components/status-badge";
 import { rowInteractionVariants } from "@/shared/components/ui/row-interaction";
 import { cn } from "@/shared/utils/cn";
+import { FactRow } from "@/shared/components/fact-row";
 
 const toTypeSlug = (slug: string | null | undefined): PokemonTypeSlug | null =>
   slug && isPokemonTypeSlug(slug) ? slug : null;
@@ -81,7 +82,8 @@ export const PlayRow = ({
   style,
 }: {
   className?: string;
-  detail: ReactNode;
+  /* What the row is about: one fact, or several set apart by space. */
+  detail: ReactNode | readonly ReactNode[];
   /* Where the row opens the Play; without it the row only shows it. */
   href?: string;
   label?: string;
@@ -111,39 +113,32 @@ export const PlayRow = ({
       />
       <span className="min-w-0">
         <span className="text-ink copy-strong block truncate">{play.name}</span>
-        <span className="text-ink-2 copy-meta flex min-w-0 items-center gap-1.5 tabular-nums">
-          {play.statusName ? (
-            <StatusBadge
-              tone={getPlayStatusTone(play.statusSlug ?? null)}
-              className="shrink-0"
-            >
-              {play.statusName}
-            </StatusBadge>
-          ) : null}
-          {shiny ? (
-            <span className="type-ink inline-flex shrink-0 items-center gap-1 font-extrabold">
-              <AppIcon icon={appIcons.product.shiny} size="sm" />
-              Shiny
-            </span>
-          ) : null}
-          <span className="flex min-w-0 items-center gap-1.5 truncate">
-            {pokemon ? (
-              <span className="truncate">
-                <span
-                  style={getPokemonTypeCssVariables(
-                    toTypeSlug(pokemon.typeSlug),
-                  )}
-                  className="type-ink"
-                >
-                  {pokemon.name}
-                </span>
-                {detail ? <> · {detail}</> : null}
+        <FactRow
+          wrap={false}
+          className="text-ink-2 copy-meta tabular-nums"
+          facts={[
+            play.statusName ? (
+              <StatusBadge tone={getPlayStatusTone(play.statusSlug ?? null)}>
+                {play.statusName}
+              </StatusBadge>
+            ) : null,
+            shiny ? (
+              <span className="type-ink inline-flex items-center gap-1 font-extrabold">
+                <AppIcon icon={appIcons.product.shiny} size="sm" />
+                Shiny
               </span>
-            ) : (
-              detail
-            )}
-          </span>
-        </span>
+            ) : null,
+            pokemon ? (
+              <span
+                style={getPokemonTypeCssVariables(toTypeSlug(pokemon.typeSlug))}
+                className="type-ink"
+              >
+                {pokemon.name}
+              </span>
+            ) : null,
+            ...(Array.isArray(detail) ? detail : [detail]),
+          ]}
+        />
       </span>
       {href ? (
         <AppIcon

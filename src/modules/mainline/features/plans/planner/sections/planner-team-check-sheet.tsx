@@ -16,10 +16,7 @@ import {
   type PlanCoverage,
   type PlanMatchupRow,
 } from "@/modules/mainline/features/plans/planner/data/plan-team-analysis";
-import type {
-  PlannerGame,
-  PlannerPokemon,
-} from "@/modules/mainline/features/plans/types";
+import type { PlannerPokemon } from "@/modules/mainline/features/plans/types";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { OverlaySheet } from "@/shared/components/overlay-sheet";
@@ -44,8 +41,6 @@ type PlannerTeamCheckSheetProps = PlannerTeamCheckProps & {
   onOpenChange: (open: boolean) => void;
   open: boolean;
   planName: string;
-  /* The version the Plan is for. */
-  versionGame: PlannerGame;
 };
 
 const groups: { severity: PlanIssueSeverity; title: string }[] = [
@@ -255,7 +250,6 @@ export const PlannerTeamCheckSheet = ({
   open,
   planName,
   team,
-  versionGame,
 }: PlannerTeamCheckSheetProps) => {
   if (!open) return null;
 
@@ -265,7 +259,7 @@ export const PlannerTeamCheckSheet = ({
       size="xl"
       onOpenChange={onOpenChange}
       title="Team check"
-      meta={`${planName} · ${versionGame.shortName}`}
+      meta={planName}
       description="Whether it can be built, and how it holds up. Moves aren't planned yet, so coverage uses each Pokémon's own types."
       bodyClassName="grid content-start gap-6"
     >

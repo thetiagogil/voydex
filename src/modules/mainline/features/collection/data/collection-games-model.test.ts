@@ -88,15 +88,15 @@ describe("buildCollectionGames", () => {
     expect(result.playedGameCount).toBe(2);
   });
 
-  it("names each Play by its trainer and playtime, and marks the archived", () => {
+  it("gives each Play its playtime alone, and marks the archived", () => {
     const [red] = buildCollectionGames(games, [
       play("a", "red", { playtime_minutes: 90 }),
       play("b", "red", { archived_at: "2026-01-01", trainer_name: null }),
     ]).games;
 
     expect(red.plays.map((gamePlay) => gamePlay.detail)).toEqual([
-      "Ash · 1h 30m",
-      "",
+      ["1h 30m"],
+      [],
     ]);
     expect(red.plays.map((gamePlay) => gamePlay.archived)).toEqual([
       false,

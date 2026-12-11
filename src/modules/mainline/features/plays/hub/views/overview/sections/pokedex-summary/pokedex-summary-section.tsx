@@ -9,6 +9,7 @@ import { cn } from "@/shared/utils/cn";
 import { ProgressDonut } from "@/shared/components/progress-donut";
 
 import { getProgressSummaryItems } from "./progress-summary-model";
+import { FactRow } from "@/shared/components/fact-row";
 
 type PokedexSummarySectionProps = {
   className?: string;
@@ -49,9 +50,7 @@ export const PokedexSummarySection = ({
   const note = [
     countedPokedexCount > 1 ? "All Pokédexes" : null,
     seenCount !== null ? `${seenCount} seen` : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ].filter((fact) => fact !== null);
 
   const headingId = useId();
 
@@ -80,8 +79,12 @@ export const PokedexSummarySection = ({
             <p className="text-ink copy-strong tabular-nums">
               {pokedex.detail}
             </p>
-            {note ? (
-              <p className="text-ink-2 copy-note tabular-nums">{note}</p>
+            {note.length ? (
+              <FactRow
+                as="p"
+                className="text-ink-2 copy-note tabular-nums"
+                facts={note}
+              />
             ) : null}
           </div>
         </div>

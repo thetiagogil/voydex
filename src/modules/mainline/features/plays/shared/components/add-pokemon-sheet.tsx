@@ -61,6 +61,7 @@ import {
   type AddPokemonBuild,
   type AddPokemonBuildState,
 } from "@/modules/mainline/features/plays/shared/components/add-pokemon-more-step";
+import { FactRow } from "@/shared/components/fact-row";
 
 /*
  * A Pokémon to pick as the Play's rule checks read it; its shininess isn't
@@ -380,7 +381,7 @@ export const AddPokemonSheet = ({
           onClick: () => undoAdd(playPokemonId),
         };
 
-        toast.success(`${name} added · ${result.message}`, {
+        toast.success(`${name} ${result.message}`, {
           ...(rosterHref
             ? {
                 action: {
@@ -516,11 +517,11 @@ export const AddPokemonSheet = ({
       meta={
         picked ? (
           <div className="grid gap-2">
-            <p className="text-ink-2 copy-note tabular-nums">
-              {[formatPokedexNumber(picked.number), picked.formName]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
+            <FactRow
+              as="p"
+              className="text-ink-2 copy-note tabular-nums"
+              facts={[formatPokedexNumber(picked.number), picked.formName]}
+            />
             <PokemonTypeList
               types={getPokemonChoiceTypes(picked)}
               badgeDisplay="icon-label"

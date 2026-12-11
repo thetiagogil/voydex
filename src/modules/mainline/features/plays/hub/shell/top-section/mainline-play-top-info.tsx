@@ -21,12 +21,6 @@ type MainlinePlayTopInfoProps = {
   titleId: string;
 };
 
-const getEyebrow = (data: MainlinePlayShellData) => {
-  return [data.play.game_name, data.region?.name, data.play.generation_name]
-    .filter(Boolean)
-    .join(" · ");
-};
-
 const MainlinePlayStatus = ({ data }: { data: MainlinePlayShellData }) => {
   if (!data.play.status_name) {
     return null;
@@ -57,7 +51,8 @@ export const MainlinePlayTopInfo = ({
 
   return (
     <div className="min-w-0 flex-1">
-      <p className="text-ink-2 copy-label">{getEyebrow(data)}</p>
+      {/* The game alone: its region and generation say nothing about the Play. */}
+      <p className="text-ink-2 copy-label">{data.play.game_name}</p>
       {/* On phones the Play's name is the title bar's heading. */}
       <h1 id={titleId} className="title-hero mt-1 mb-2.5 max-md:hidden">
         {getPlayTitle(data)}

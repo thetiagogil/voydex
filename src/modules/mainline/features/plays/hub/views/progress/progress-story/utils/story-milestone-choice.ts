@@ -30,7 +30,7 @@ export type StoryMilestoneChoiceStep =
       earlierMilestoneIds: number[];
       includeTeam: boolean;
       keepsSnapshot: boolean;
-      /* "Rock Badge and the 2 before it recorded · 6 of 13", the journey's count. */
+      /* "Rock Badge and the 2 before it recorded, 6 of 13", the journey's count. */
       toastMessage: string;
     };
 
@@ -69,6 +69,6 @@ export const getStoryMilestoneChoiceStep = (
     includeTeam: recordsTeam,
     keepsSnapshot: milestone.snapshotPolicySlug !== "none",
     kind: "instant",
-    toastMessage: `${recordedName} recorded · ${scope.completedCount + requiredAdded} of ${scope.totalCount}`,
+    toastMessage: `${recordedName} recorded, ${scope.completedCount + requiredAdded} of ${scope.totalCount}`,
   };
 };

@@ -8,6 +8,7 @@ import {
 } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
 import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
+import { FactRow } from "@/shared/components/fact-row";
 
 type PlayMomentRowProps = {
   context?: PlayMomentContext;
@@ -58,9 +59,7 @@ export const PlayMomentRow = ({
       wrap={wrap}
       kicker={
         when && !isCard ? (
-          <>
-            {record.label} · {when}
-          </>
+          <FactRow facts={[record.label, when]} />
         ) : (
           record.label
         )

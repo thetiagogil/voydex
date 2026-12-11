@@ -95,11 +95,7 @@ const NewPlanCard = ({
           aria-live="polite"
           className="text-ink-2 copy-note mr-auto min-w-0 basis-full sm:basis-auto"
         >
-          {game
-            ? [game.name, game.regionName, game.platformNames.join(", ")]
-                .filter(Boolean)
-                .join(" · ")
-            : "Pick a game to continue"}
+          {game ? game.name : "Pick a game to continue"}
         </p>
         <Button
           type="button"

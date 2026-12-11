@@ -400,9 +400,8 @@ export const NextObjectiveSection = ({
           nextMilestone ? appIcons.milestones.story : appIcons.status.active
         }
       >
-        {nextMilestone
-          ? ["Next objective", chapter].filter(Boolean).join(" · ")
-          : "Main story complete"}
+        {/* The card says it is next: the line names only the chapter. */}
+        {nextMilestone ? (chapter ?? "Next objective") : "Main story complete"}
       </ObjectiveEyebrow>
       <h2 id={titleId} className={objectiveTitleClassNames.lg}>
         {nextMilestone?.milestone_name ?? "Every milestone recorded"}

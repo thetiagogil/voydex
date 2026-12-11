@@ -140,7 +140,7 @@ describe("describeRuleConfig", () => {
 
 describe("formatRuleLabel", () => {
   it("joins a rule's name and its options", () => {
-    expect(formatRuleLabel("Monotype", "Water")).toBe("Monotype · Water");
+    expect(formatRuleLabel("Monotype", "Water")).toBe("Monotype: Water");
     expect(formatRuleLabel("Level caps", null)).toBe("Level caps");
   });
 });

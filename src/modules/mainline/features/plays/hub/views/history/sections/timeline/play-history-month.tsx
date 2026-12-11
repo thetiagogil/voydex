@@ -44,7 +44,7 @@ export const PlayHistoryMonthItems = ({
           when={
             date.moment ? (
               <time dateTime={date.moment.dateTime}>
-                {date.moment.day} · {date.moment.time}
+                {date.moment.day} at {date.moment.time}
               </time>
             ) : undefined
           }

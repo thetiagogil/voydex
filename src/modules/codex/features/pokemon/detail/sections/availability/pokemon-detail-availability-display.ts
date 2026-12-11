@@ -33,11 +33,11 @@ export type PokemonDetailWhereToFindWay = {
 /* One place the Pokémon is met in a game, in story order, with how and at what level. */
 export type PokemonDetailWhereToFindPlace = {
   /*
-   * "Tall grass, Lv 3–5", a condition in brackets ("Tall grass, Lv 3–5
-   * (night)"), two ways joined with " · "; an expansion's version exclusive
-   * adds "Sword only".
+   * Each way met there: "Tall grass, Lv 3–5", a condition in brackets
+   * ("Tall grass, Lv 3–5 (night)"); an expansion's version exclusive adds
+   * "Sword only".
    */
-  detail: string;
+  ways: string[];
   key: string;
   label: string;
 };
@@ -142,7 +142,7 @@ const getPlaces = (
   return [...places.entries()]
     .sort(([, first], [, second]) => first.storyOrder - second.storyOrder)
     .map(([id, place]) => ({
-      detail: [...place.ways.values()].join(" · "),
+      ways: [...place.ways.values()],
       key: `place-${id}`,
       label: place.label,
     }));
@@ -293,7 +293,9 @@ const isSameWhereToFind = (
   isSameList(
     first.places,
     second.places,
-    (place, other) => place.key === other.key && place.detail === other.detail,
+    (place, other) =>
+      place.key === other.key &&
+      place.ways.join("\n") === other.ways.join("\n"),
   );
 
 /*
@@ -326,15 +328,15 @@ export const getPokemonDetailCompactWhereToFindRows = (
 
 /*
  * A closed row's answer on a phone, for the game the entry is read in:
- * who it speaks for and how much there is to read ("Sword and Shield · 10
+ * who it speaks for and how much there is to read ("Sword and Shield", "10
  * places"), the one place by name, the ways when no place is recorded
- * ("Brilliant Diamond · Gift"), or that the game doesn't have it. It names
+ * ("Brilliant Diamond", "Gift"), or that the game doesn't have it. It names
  * only the games that have it (a Shield exclusive reads "Shield"), and an
  * expansion only when no game of the base does ("The Crown Tundra").
  */
 export const getPokemonDetailWhereToFindSummary = (
   rows: PokemonDetailWhereToFindCompactRow[],
-): string | null => {
+): [string, string] | null => {
   const [first] = rows;
 
   if (!first) {
@@ -350,7 +352,10 @@ export const getPokemonDetailWhereToFindSummary = (
   const named = games.length ? games : found.slice(0, 1);
 
   if (!named.length) {
-    return `${first.names.map((name) => name.label).join(" and ")} · ${first.missingLabel}`;
+    return [
+      first.names.map((name) => name.label).join(" and "),
+      first.missingLabel,
+    ];
   }
 
   const names = named
@@ -369,5 +374,5 @@ export const getPokemonDetailWhereToFindSummary = (
         ? [...places.values()][0]
         : ways.join(", ");
 
-  return `${names} · ${answer}`;
+  return [names, answer];
 };

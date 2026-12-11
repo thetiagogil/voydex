@@ -10,6 +10,7 @@ import {
 import { StatusBadge } from "@/shared/components/status-badge";
 import { Card } from "@/shared/components/ui/card";
 import { Progress } from "@/shared/components/ui/progress";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* The badges' resting tilts, as the stamp card draws them. */
 const stampTilts = [-6, 4, -3, 7, -5, 3, -7, 5];
@@ -43,9 +44,11 @@ export const ExamplePlay = ({
         <StatusBadge tone="calm" className="mt-1.5">
           {samplePlay.status}
         </StatusBadge>
-        <p className="copy-note text-ink-2 mt-2">
-          Trainer {samplePlay.trainer} · {playtime}
-        </p>
+        <FactRow
+          as="p"
+          className="copy-note text-ink-2 mt-2"
+          facts={[`Trainer ${samplePlay.trainer}`, playtime]}
+        />
         <div className="mt-2 flex w-full flex-col gap-1.5">
           {samplePlayProgress.map((bar) => (
             <div

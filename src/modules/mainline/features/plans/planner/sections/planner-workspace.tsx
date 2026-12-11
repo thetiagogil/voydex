@@ -384,7 +384,7 @@ export const PlannerWorkspace = ({
   const toSwitchPokemon = (
     formId: number,
     slot: number,
-    lost?: string,
+    lost?: readonly string[],
   ): PlannerSwitchPokemon => {
     const pokemon = byId.get(formId);
 
@@ -430,7 +430,7 @@ export const PlannerWorkspace = ({
 
       setPendingSwitch({
         changed: check.changed.map((change) =>
-          toSwitchPokemon(change.formId, change.slot, change.lost.join(" · ")),
+          toSwitchPokemon(change.formId, change.slot, change.lost),
         ),
         kept: check.kept,
         removed: members
@@ -631,7 +631,6 @@ export const PlannerWorkspace = ({
         open={isCheckOpen}
         planName={name.trim() || untitledPlanName}
         team={teamPokemon}
-        versionGame={versionGame}
       />
 
       {isDetailsOpen ? (

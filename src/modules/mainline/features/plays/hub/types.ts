@@ -81,7 +81,7 @@ export type MainlinePlayGameContextRows = {
   region: Region | null;
 };
 
-/* A rule this Play keeps, labelled with its options ("Monotype · Water"). */
+/* A rule this Play keeps, labelled with its options ("Monotype: Water"). */
 export type MainlinePlayRule = {
   description: string | null;
   id: string;

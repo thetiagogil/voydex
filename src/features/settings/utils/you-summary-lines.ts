@@ -24,7 +24,7 @@ export const getStatisticsLine = (
   const plays = plural(statistics.playCount, "Play", "Plays");
 
   if (statistics.playtimeMinutes === null) {
-    return `${plays} · playtime not recorded`;
+    return `${plays}, no playtime recorded`;
   }
 
   const hours = Math.round(statistics.playtimeMinutes / 60);

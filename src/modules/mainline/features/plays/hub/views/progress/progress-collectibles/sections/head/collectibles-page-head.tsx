@@ -3,6 +3,7 @@ import { SegmentedControl } from "@/shared/components/segmented-control";
 
 import type { MainlinePlayCollectibleGroup } from "../../types";
 import { getCollectibleGroupCounts } from "../../utils/collectibles-progress-model";
+import { FactRow } from "@/shared/components/fact-row";
 
 /*
  * The page head, as Pokédex's: the collectible's name, one line of progress
@@ -32,31 +33,38 @@ export const CollectiblesPageHead = ({
       headingLevel="h2"
       title={group.name}
       description={
-        <>
-          <b className="text-ink font-extrabold tabular-nums">
-            {counts.percentage}%
-          </b>{" "}
-          found ·{" "}
-          <span className="tabular-nums">
-            {counts.collectedCount} of {counts.totalCount}
-          </span>
-          {areaCount > 1 ? (
+        <FactRow
+          facts={[
             <>
-              {" "}
-              ·{" "}
-              <span className="tabular-nums">
-                {completeAreaCount} of {areaCount}
-              </span>{" "}
-              areas complete
-            </>
-          ) : null}
-        </>
+              <b className="text-ink font-extrabold tabular-nums">
+                {counts.percentage}%
+              </b>{" "}
+              found
+            </>,
+            <span key="count" className="tabular-nums">
+              {counts.collectedCount} of {counts.totalCount}
+            </span>,
+            areaCount > 1 ? (
+              <>
+                <span className="tabular-nums">
+                  {completeAreaCount} of {areaCount}
+                </span>{" "}
+                areas complete
+              </>
+            ) : null,
+          ]}
+        />
       }
       note={
         group.reward ? (
-          <>
-            <b className="text-ink font-extrabold">Reward</b> · {group.reward}
-          </>
+          <FactRow
+            facts={[
+              <b key="reward" className="text-ink font-extrabold">
+                Reward
+              </b>,
+              group.reward,
+            ]}
+          />
         ) : null
       }
       className="pt-0 sm:pt-0"

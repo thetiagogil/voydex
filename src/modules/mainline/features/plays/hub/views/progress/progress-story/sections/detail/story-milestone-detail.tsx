@@ -1,9 +1,6 @@
 import type { ReactNode } from "react";
 
-import {
-  formatJourneyPosition,
-  formatMilestoneRange,
-} from "@/modules/mainline/features/plays/shared/data/play-milestones";
+import { formatMilestoneRange } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import {
   formatPlayMoment,
   type ViewerClock,
@@ -70,13 +67,10 @@ export const StoryMilestoneDetail = ({
   chapterName,
   isNext,
   milestone,
-  totalCount,
 }: {
   chapterName: string | null;
   isNext: boolean;
   milestone: StoryMilestone;
-  /* The journey's required milestones, the count its sequence runs to. */
-  totalCount: number;
 }) => {
   const status = getStatus(milestone, isNext, useViewerClock());
   const selectedDecision =
@@ -89,27 +83,30 @@ export const StoryMilestoneDetail = ({
   const prerequisiteNames = milestone.prerequisites
     .filter((prerequisite) => prerequisite.kindSlug !== "opens-after")
     .map((prerequisite) => prerequisite.name);
-  const meta = [chapterName, milestone.typeName].filter(Boolean);
 
   return (
     <div className="min-w-0">
-      {/* One line of where it sits, and one badge for where it stands. */}
-      <p className="text-ink-2 font-semibold">
-        {[
-          ...meta,
-          formatJourneyPosition({
-            sequence: milestone.sequence,
-            total: totalCount,
-          }),
-        ].join(" · ")}
-      </p>
-      {status ? (
-        <StatusBadge tone={status.tone} dot={!status.locked} className="mt-2">
-          {status.locked ? (
-            <AppIcon icon={appIcons.status.locked} size="sm" />
+      {/*
+       * Its chapter as words, then what it is and where it stands as
+       * badges: both come from a short fixed list, as a Play's status does.
+       */}
+      {chapterName ? (
+        <p className="text-ink-2 font-semibold">{chapterName}</p>
+      ) : null}
+      {milestone.typeName || status ? (
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          {milestone.typeName ? (
+            <StatusBadge dot={false}>{milestone.typeName}</StatusBadge>
           ) : null}
-          {status.label}
-        </StatusBadge>
+          {status ? (
+            <StatusBadge tone={status.tone} dot={!status.locked}>
+              {status.locked ? (
+                <AppIcon icon={appIcons.status.locked} size="sm" />
+              ) : null}
+              {status.label}
+            </StatusBadge>
+          ) : null}
+        </div>
       ) : null}
       {milestone.description ? (
         <p className="text-ink-2 mt-3 leading-relaxed">

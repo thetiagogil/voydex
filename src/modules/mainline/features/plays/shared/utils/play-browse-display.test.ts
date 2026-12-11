@@ -39,17 +39,17 @@ describe("play browse display", () => {
   });
 
   it("sums the recorded playtime of the library", () => {
-    expect(getPlayLibraryDescription([])).toBe("None yet");
+    expect(getPlayLibraryDescription([])).toEqual(["None yet"]);
     expect(
       getPlayLibraryDescription([
         { playtime_minutes: 702 },
         { playtime_minutes: null },
         { playtime_minutes: 1100 },
       ]),
-    ).toBe("3 Plays · 30h 2m recorded");
-    expect(getPlayLibraryDescription([{ playtime_minutes: null }])).toBe(
+    ).toEqual(["3 Plays", "30h 2m recorded"]);
+    expect(getPlayLibraryDescription([{ playtime_minutes: null }])).toEqual([
       "1 Play",
-    );
+    ]);
   });
 
   it("names the game short, without its region", () => {

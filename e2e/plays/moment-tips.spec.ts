@@ -85,7 +85,7 @@ test.describe("Moment tips", () => {
     await expect(momentTip(page)).toContainText(noteRest);
     await expect(momentTip(page)).toContainText(noteTitle);
     /* When to the minute: the card's press covers its own time's tag. */
-    await expect(momentTip(page)).toContainText(/Today · \d{1,2}:\d{2}/);
+    await expect(momentTip(page)).toContainText(/Today at \d{1,2}:\d{2}/);
     await expectAccessible(page);
 
     await page.mouse.move(0, 0);
@@ -121,7 +121,7 @@ test.describe("Moment tips", () => {
     await expect(words).not.toHaveText("");
     /* The card says only the day, the tip the time too. */
     await expect(latest).not.toContainText(/\d:\d{2}/);
-    await expect(momentTip(page)).toContainText(/Today · \d{1,2}:\d{2}/);
+    await expect(momentTip(page)).toContainText(/Today at \d{1,2}:\d{2}/);
     /* A short list prints the words too, cut at two lines. */
     const text = await words.innerText();
     const preview = latest.locator(".line-clamp-2");

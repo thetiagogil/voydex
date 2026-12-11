@@ -38,7 +38,7 @@ export const GameDetailGamePicker = ({
       options={games.map((game) => ({
         description: [game.releaseYear, game.regionName]
           .filter(Boolean)
-          .join(" · "),
+          .join(", "),
         icon: <GameOptionCover gameName={game.name} gameSlug={game.slug} />,
         label: game.shortName,
         value: game.slug,

@@ -27,6 +27,7 @@ import {
 import { NavigationMenuOption } from "@/shared/components/navigation-menu/navigation-menu-option";
 import { NavigationMenuOptionsPanel } from "@/shared/components/navigation-menu/navigation-menu-options-panel";
 import { NavigationMenuItem } from "@/shared/components/ui/navigation-menu";
+import { FactRow } from "@/shared/components/fact-row";
 
 type MainlinePlayNavigationProps = {
   collectiblesAvailable: boolean;
@@ -74,9 +75,21 @@ const labelOf = <TView extends string>(
   value: TView | null,
 ) => views.find((view) => view.value === value)?.label ?? null;
 
-/* "Team · Analysis" while on one of its views, else the section's name. */
-const getCompoundLabel = (sectionLabel: string, viewLabel: string | null) =>
-  viewLabel ? `${sectionLabel} · ${viewLabel}` : sectionLabel;
+/* "Team | Analysis" while on one of its views, else the section's name. */
+const CompoundLabel = ({
+  sectionLabel,
+  viewLabel,
+}: {
+  sectionLabel: string;
+  viewLabel: string | null;
+}) => (
+  <FactRow
+    divide="line"
+    wrap={false}
+    className="max-w-48"
+    facts={[sectionLabel, viewLabel]}
+  />
+);
 
 /*
  * A Play's tabs: quiet pills, the active one solid. Team and Progress open
@@ -125,13 +138,17 @@ export const MainlinePlayNavigation = ({
     collectiblesAvailable,
     storyTracked,
   }).map((view) => ({ ...view, ...progressViewDetails[view.value] }));
-  const teamLabel = getCompoundLabel(
-    "Team",
-    labelOf(teamViews, state.activeTeamView),
+  const teamLabel = (
+    <CompoundLabel
+      sectionLabel="Team"
+      viewLabel={labelOf(teamViews, state.activeTeamView)}
+    />
   );
-  const progressLabel = getCompoundLabel(
-    "Progress",
-    labelOf(progressViews, state.activeProgressView),
+  const progressLabel = (
+    <CompoundLabel
+      sectionLabel="Progress"
+      viewLabel={labelOf(progressViews, state.activeProgressView)}
+    />
   );
 
   return (
@@ -162,7 +179,7 @@ export const MainlinePlayNavigation = ({
           active={state.activeSection === "team"}
           className="px-4"
         >
-          <span className="max-w-48 truncate">{teamLabel}</span>
+          {teamLabel}
         </NavigationMenuControlTrigger>
         <NavigationMenuOptionsPanel>
           {teamViews.map((view) => (
@@ -183,7 +200,7 @@ export const MainlinePlayNavigation = ({
           active={state.activeSection === "progress"}
           className="px-4"
         >
-          <span className="max-w-48 truncate">{progressLabel}</span>
+          {progressLabel}
         </NavigationMenuControlTrigger>
         <NavigationMenuOptionsPanel>
           {progressViews.map((view) => (

@@ -23,7 +23,6 @@ export type TeamRosterSlot = {
 
 export type TeamRosterSummary = {
   activeCount: number;
-  openSlotCount: number;
   reserveCount: number;
 };
 
@@ -111,30 +110,23 @@ export const getTeamRosterSummary = (
 
   return {
     activeCount,
-    openSlotCount: playTeamSize * 2 - activeCount - reserveCount,
     reserveCount,
   };
 };
 
-/* The page head's one line: what's on the team, in reserve and still open. */
+/* The page head's one line: what's on the team and in reserve. */
 export const formatTeamRosterSummary = ({
   activeCount,
-  openSlotCount,
   reserveCount,
-}: TeamRosterSummary): string => {
+}: TeamRosterSummary): string[] => {
   if (!activeCount && !reserveCount) {
-    return "No Pokémon yet";
+    return ["No Pokémon yet"];
   }
 
   return [
     `${activeCount} active`,
     reserveCount ? `${reserveCount} in reserve` : null,
-    openSlotCount
-      ? `${openSlotCount} open ${openSlotCount === 1 ? "slot" : "slots"}`
-      : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ].filter((fact) => fact !== null);
 };
 
 /*

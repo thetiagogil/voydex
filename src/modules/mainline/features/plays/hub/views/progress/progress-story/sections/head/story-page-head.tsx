@@ -13,6 +13,7 @@ import { Button } from "@/shared/components/ui/button";
 import { Switch } from "@/shared/components/ui/switch";
 
 import type { StoryScope } from "../../types";
+import { FactRow } from "@/shared/components/fact-row";
 
 const getPercent = (scope: StoryScope) =>
   scope.totalCount
@@ -125,16 +126,19 @@ export const StoryPageHead = (props: StoryPageHeadProps) => {
       title="Story"
       className="pt-0 sm:pt-0"
       description={
-        <>
-          <b className="text-ink font-extrabold tabular-nums">
-            {getPercent(scope)}%
-          </b>{" "}
-          ·{" "}
-          <span className="tabular-nums">
-            {scope.completedCount} of {scope.totalCount}
-          </span>{" "}
-          milestones
-        </>
+        <FactRow
+          facts={[
+            <b key="percent" className="text-ink font-extrabold tabular-nums">
+              {getPercent(scope)}%
+            </b>,
+            <>
+              <span className="tabular-nums">
+                {scope.completedCount} of {scope.totalCount}
+              </span>{" "}
+              milestones
+            </>,
+          ]}
+        />
       }
       action={
         scopes.length > 1 ? (
