@@ -81,7 +81,7 @@ still pick them) and the details step lists what the pick breaks.
   read as Story reads that battle. Where that story point holds
   several such battles in a row, as Jacinthe's tournament does, the cap is
   the strongest of them. Add Pokémon checks the level once it's typed. In Play
-  details an "i" tip beside the rule gives the cap and its battle, or why
+  details the rule's name opens a tip with the cap and its battle, or why
   there's none: Voydex doesn't have that battle's team (no warning then), or
   no such battle is left.
 

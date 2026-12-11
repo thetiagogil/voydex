@@ -204,29 +204,33 @@ export const TeamMemberProfile = ({
                       src={getItemImageUrl(fact.item.slug)}
                     />
                   ) : null}
-                  <span className="min-w-0">{fact.value}</span>
                   {fact.detail || fact.info ? (
-                    <ExplanatoryTip
-                      content={
-                        <TipNamed
-                          leading={
-                            fact.item ? (
-                              <ItemIcon
-                                kind={fact.item.kind}
-                                name={fact.value}
-                                src={getItemImageUrl(fact.item.slug)}
-                              />
-                            ) : undefined
-                          }
-                          name={fact.value}
-                          sub={fact.label}
-                        >
-                          {fact.detail ?? fact.info}
-                        </TipNamed>
-                      }
-                      triggerLabel={`About ${fact.value}`}
-                    />
-                  ) : null}
+                    <span className="min-w-0">
+                      <ExplanatoryTip
+                        content={
+                          <TipNamed
+                            leading={
+                              fact.item ? (
+                                <ItemIcon
+                                  kind={fact.item.kind}
+                                  name={fact.value}
+                                  src={getItemImageUrl(fact.item.slug)}
+                                />
+                              ) : undefined
+                            }
+                            name={fact.value}
+                            sub={fact.label}
+                          >
+                            {fact.detail ?? fact.info}
+                          </TipNamed>
+                        }
+                      >
+                        {fact.value}
+                      </ExplanatoryTip>
+                    </span>
+                  ) : (
+                    <span className="min-w-0">{fact.value}</span>
+                  )}
                 </dd>
                 {fact.nature ? (
                   <dd className="mt-0.5">
@@ -237,7 +241,7 @@ export const TeamMemberProfile = ({
                     />
                   </dd>
                 ) : null}
-                {/* One line, so a long effect never moves the rows below; the "i" has it all. */}
+                {/* One line, so a long effect never moves the rows below; the name opens it all. */}
                 {fact.detail ? (
                   <dd className="text-ink-2 copy-meta h-5 truncate leading-5">
                     {fact.detail}

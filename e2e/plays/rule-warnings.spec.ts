@@ -202,7 +202,7 @@ test.describe("Rule warnings", () => {
     /* Brock's Onix is Lv. 14, and Brock is the first battle ahead. */
     await openPlayHead(page);
     await page.getByRole("button", { name: "Play details" }).click();
-    await page.getByRole("button", { name: "About Level caps" }).click();
+    await page.getByRole("button", { name: "Level caps", exact: true }).click();
     await expect(
       page.getByText(
         "Lv. 14, the highest level on Gym Leader Brock's team, the next leader you face.",
@@ -255,7 +255,7 @@ test.describe("Rule warnings", () => {
     /* Zach's Pidgey and Pikachu are Lv. 9, and Zach is the first match ahead. */
     await openPlayHead(page);
     await page.getByRole("button", { name: "Play details" }).click();
-    await page.getByRole("button", { name: "About Level caps" }).click();
+    await page.getByRole("button", { name: "Level caps", exact: true }).click();
     await expect(
       page.getByText(
         "Lv. 9, the highest level on Zach's team, your next promotion match.",

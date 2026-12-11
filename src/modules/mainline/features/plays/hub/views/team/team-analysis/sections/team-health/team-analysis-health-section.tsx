@@ -250,28 +250,24 @@ const TeamAnalysisHealthCard = ({
         className,
       )}
     >
-      {/* The "i" stays on the title's first line where the title takes two. */}
-      <div className="copy-strong flex items-start justify-between gap-1 leading-snug max-md:justify-start">
-        <h3 className="copy-strong font-sans leading-snug tracking-normal">
+      {/* The title opens why the card reads the way it does. */}
+      <h3 className="copy-strong font-sans leading-snug tracking-normal">
+        <ExplanatoryTip
+          align="start"
+          side="bottom"
+          content={
+            <TeamHealthTip
+              members={members}
+              tip={metric.tip}
+              status={metric.status}
+              statusLabel={statusLabel}
+              title={metric.title}
+            />
+          }
+        >
           {metric.title}
-        </h3>
-        <span className="flex h-lh shrink-0 items-center">
-          <ExplanatoryTip
-            align="end"
-            side="bottom"
-            triggerLabel={`Why ${metric.title} reads ${statusLabel}`}
-            content={
-              <TeamHealthTip
-                members={members}
-                tip={metric.tip}
-                status={metric.status}
-                statusLabel={statusLabel}
-                title={metric.title}
-              />
-            }
-          />
-        </span>
-      </div>
+        </ExplanatoryTip>
+      </h3>
 
       {/*
        * The verdict as a word, then where it stands on the three grades:

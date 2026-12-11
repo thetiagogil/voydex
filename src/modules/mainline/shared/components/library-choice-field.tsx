@@ -26,7 +26,7 @@ import {
 } from "@/shared/components/ui/combobox";
 import { menuOptionShapeClassName } from "@/shared/components/ui/menu-surface";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { IconTip } from "@/shared/components/icon-tip";
+import { HoverInfo } from "@/shared/components/hover-info";
 import { cn } from "@/shared/utils/cn";
 
 export type LibraryCreateResult =
@@ -61,8 +61,8 @@ const newItemId = "new";
 
 /*
  * A picker option's name and, for a choice that explains itself (Voydex's
- * rules), an "i" whose tip says what it asks; on a touch screen, which has
- * no hover, the explanation shows under the name instead.
+ * rules), what it asks: on hover over the name, as every picker's option;
+ * on a touch screen, which has no hover, under the name instead.
  */
 const ChoiceOptionLabel = ({
   description,
@@ -74,36 +74,20 @@ const ChoiceOptionLabel = ({
   meta?: string;
   name: string;
 }) => (
-  <span className="flex min-w-0 flex-1 items-center gap-2">
-    <span className="grid min-w-0 flex-1">
-      <span className="truncate">
+  <span className="grid min-w-0 flex-1">
+    <span className="truncate">
+      <HoverInfo inline info={description} name={name} side="right">
         {name}
-        {meta ? (
-          <span className="text-ink-3 copy-meta ml-2">{meta}</span>
-        ) : null}
-      </span>
-      {description ? (
-        <span
-          aria-hidden
-          className="text-ink-2 copy-meta hidden whitespace-normal pointer-coarse:block"
-        >
-          {description}
-        </span>
-      ) : null}
+      </HoverInfo>
+      {meta ? <span className="text-ink-3 copy-meta ml-2">{meta}</span> : null}
     </span>
     {description ? (
-      <IconTip
-        label={description}
-        side="right"
-        trigger={
-          <span
-            aria-hidden
-            className="text-ink-3 hover:text-ink inline-grid size-6 shrink-0 cursor-help place-items-center pointer-coarse:hidden"
-          >
-            <AppIcon icon={appIcons.status.info} size="sm" />
-          </span>
-        }
-      />
+      <span
+        aria-hidden
+        className="text-ink-2 copy-meta hidden whitespace-normal pointer-coarse:block"
+      >
+        {description}
+      </span>
     ) : null}
   </span>
 );

@@ -130,7 +130,9 @@ test.describe("A cut list opens the rest", () => {
       waitUntil: "networkidle",
     });
     expect(await findDeadCounts(page)).toEqual([]);
-    const reasons = page.getByRole("button", { name: /^Why .+ reads / });
+    const reasons = page.getByRole("button", {
+      name: /^(Team health|Threat response|Knockout power|Weakness control)$/,
+    });
     await expect(reasons.first()).toBeVisible(forTheAnswer);
 
     for (const reason of await reasons.all()) {

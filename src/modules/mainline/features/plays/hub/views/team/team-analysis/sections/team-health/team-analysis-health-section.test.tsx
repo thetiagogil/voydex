@@ -111,10 +111,13 @@ describe("TeamAnalysisHealthSection", () => {
     );
   });
 
-  it("keeps the tip on the title's first line", () => {
-    expect(render([metric("strong")])).toMatch(
-      /<\/h3><span class="flex h-lh shrink-0 items-center">/,
+  it("opens the tip from the title itself, with no info icon", () => {
+    const markup = render([metric("strong")]);
+
+    expect(markup).toMatch(
+      /<h3 [^>]*><span [^>]*tip-words[^>]*role="button"[^>]*>Knockout power<\/span><\/h3>/,
     );
+    expect(markup).not.toContain("More information");
   });
 
   it("only draws the scale: the word and the line already say it", () => {
