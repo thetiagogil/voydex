@@ -20,10 +20,11 @@ import {
   ComboboxTrigger,
 } from "@/shared/components/ui/combobox";
 import { Spinner } from "@/shared/components/ui/spinner";
+import { FactRow } from "@/shared/components/fact-row";
 
 export type PlayPickerMenuItem = {
   id: string;
-  /* "Sword · Late Journey": what the search reads. */
+  /* "Sword, Late Journey": what the search reads. */
   label: string;
   /* A quiet second line, such as the Play's status. */
   detail?: string | null;
@@ -179,9 +180,11 @@ export const PlayPickerMenu = ({
                 }
                 title={item.name ?? item.label}
                 description={
-                  [item.name ? item.gameName : null, item.detail]
-                    .filter(Boolean)
-                    .join(" · ") || undefined
+                  item.detail || (item.name && item.gameName) ? (
+                    <FactRow
+                      facts={[item.name ? item.gameName : null, item.detail]}
+                    />
+                  ) : undefined
                 }
               />
             </ComboboxItem>

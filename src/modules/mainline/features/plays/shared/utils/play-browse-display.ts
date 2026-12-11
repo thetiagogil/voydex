@@ -42,12 +42,12 @@ export const formatPlayUpdatedDate = (
   }).format(date);
 };
 
-/* "5 Plays · 130h 16m recorded", or "None yet" for an empty library. */
+/* "5 Plays" and "130h 16m recorded", or "None yet" for an empty library. */
 export const getPlayLibraryDescription = (
   plays: Pick<PlayBrowseItem, "playtime_minutes">[],
 ) => {
   if (!plays.length) {
-    return "None yet";
+    return ["None yet"];
   }
 
   const recordedMinutes = plays.flatMap((play) =>
@@ -59,8 +59,11 @@ export const getPlayLibraryDescription = (
   );
 
   return totalMinutes > 0
-    ? `${formatPlayCount(plays.length)} · ${formatPlayMinutes(totalMinutes)} recorded`
-    : formatPlayCount(plays.length);
+    ? [
+        formatPlayCount(plays.length),
+        `${formatPlayMinutes(totalMinutes)} recorded`,
+      ]
+    : [formatPlayCount(plays.length)];
 };
 
 /* The game over a Play's name, as short as Plans name theirs: "Violet". */

@@ -4,6 +4,7 @@ import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/ty
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { PageHeader } from "@/shared/components/page-header";
 import { buttonVariants } from "@/shared/components/ui/button";
+import { FactRow } from "@/shared/components/fact-row";
 
 type PlaysPageHeaderProps = {
   plays: PlayBrowseItem[];
@@ -17,7 +18,7 @@ export const PlaysPageHeader = ({ plays }: PlaysPageHeaderProps) => {
   return (
     <PageHeader
       title="Plays"
-      description={getPlayLibraryDescription(plays)}
+      description={<FactRow facts={getPlayLibraryDescription(plays)} />}
       action={
         plays.length ? (
           <NewPlayTrigger className={buttonVariants()}>

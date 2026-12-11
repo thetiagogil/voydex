@@ -71,7 +71,7 @@ export const canEditTeamMember = (member: MainlinePlayTeamMember) =>
  * has left. Its gender follows as a symbol (`getTeamMemberGender`); its slot
  * shows on the roster itself.
  */
-export const getTeamMemberMeta = (member: MainlinePlayTeamMember): string => {
+export const getTeamMemberMeta = (member: MainlinePlayTeamMember): string[] => {
   const position =
     member.roster_state_slug === "reserve"
       ? "Reserve"
@@ -85,9 +85,7 @@ export const getTeamMemberMeta = (member: MainlinePlayTeamMember): string => {
     getTeamMemberIdentity(member),
     member.level ? `Lv. ${member.level}` : null,
     position,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ].filter((fact) => fact !== null);
 };
 
 /* Its recorded gender where the game has genders; null otherwise. */
@@ -111,7 +109,7 @@ const battleStatLabels: Record<BattleStatKey, string> = {
   speed: "Speed",
 };
 
-/* "Atk +46 · Def +33 · Sp. Atk +21": what a battle form changes. */
+/* "Atk +46, Def +33, Sp. Atk +21": what a battle form changes. */
 export const formatBattleStatChanges = (
   changes: MemberBattleForm["statChanges"],
 ): string | null =>
@@ -121,7 +119,7 @@ export const formatBattleStatChanges = (
           ({ change, key }) =>
             `${battleStatLabels[key]} ${change > 0 ? "+" : "−"}${Math.abs(change)}`,
         )
-        .join(" · ")
+        .join(", ")
     : null;
 
 /* Moves a battle mechanic turns into others, each saying where it came from. */

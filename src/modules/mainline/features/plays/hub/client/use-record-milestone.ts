@@ -20,7 +20,7 @@ type RecordOptions = {
   includeTeam?: boolean;
   /* Runs once it is saved, such as starting the stamp's slap. */
   onRecorded?: (milestoneId: number) => void;
-  /* The toast's line, when the default "X recorded · n of total" won't do. */
+  /* The toast's line, when the default "X recorded, n of total" won't do. */
   toastMessage?: string;
 };
 
@@ -115,7 +115,7 @@ export const useRecordMilestone = (playId: string) => {
       toast.success(
         options.toastMessage ??
           (result.totalCount
-            ? `${recordedName} recorded · ${result.completedCount} of ${result.totalCount}`
+            ? `${recordedName} recorded, ${result.completedCount} of ${result.totalCount}`
             : `${recordedName} recorded`),
         result.keepsSnapshot && !options.includeTeam
           ? {

@@ -235,7 +235,7 @@ test.describe("Team on a phone", () => {
       sheet.getByRole("heading", { name: "Squirtle" }),
     ).toBeVisible();
     await expect(sheet.getByText("Squirtle", { exact: true })).toHaveCount(1);
-    await expect(sheet.getByText("On the team · Slot 1")).toBeVisible();
+    await expect(sheet.getByText("Team slot 1")).toBeVisible();
 
     /* Level with the close, over the card and in line with its edge. */
     const title = await measureSheetTitle(sheet);
@@ -432,13 +432,13 @@ test.describe("Team on a phone", () => {
     await expect(page.getByText("Squirtle moved to Team slot 3")).toBeVisible(
       forTheAnswer,
     );
-    await expect(sheet).toContainText("On the team · Slot 3");
+    await expect(sheet).toContainText("Team slot 3");
 
     /* Undo moves it back. */
     const back = waitForAction(page);
     await lastChange(page).getByRole("button", { name: "Undo" }).click();
     await back;
-    await expect(sheet).toContainText("On the team · Slot 1", forTheAnswer);
+    await expect(sheet).toContainText("Team slot 1", forTheAnswer);
     await page.keyboard.press("Escape");
     await expect(sheet).toBeHidden();
 
@@ -517,7 +517,7 @@ test.describe("Team on a phone", () => {
     await expect(page.getByText("Wartortle retired")).toBeVisible(forTheAnswer);
     await expect(wartortle).toBeHidden(forTheAnswer);
 
-    await page.getByRole("button", { name: /^Past members · 1/ }).click();
+    await page.getByRole("button", { name: /^Past members 1/ }).click();
     await page
       .getByRole("region", { name: "Past members" })
       .getByRole("button", { name: /^Wartortle\b.*, Retired$/ })

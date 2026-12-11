@@ -33,6 +33,7 @@ import {
 } from "./team-member-model";
 import { TeamMemberMoves } from "./team-member-moves";
 import { TipNamed } from "@/shared/components/tip-parts";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* The name is the panel's heading: an h3 on the page, drawn but hidden from readers in a sheet, which names itself. */
 export const teamMemberNameClassName = "title-page wrap-break-word";
@@ -75,7 +76,7 @@ export const TeamMemberProfile = ({
   notice?: ReactNode;
   title: ReactNode;
 }) => {
-  // In a battle form it reads as that form, say "Mega Venusaur · Lv. 50".
+  // In a battle form it reads as that form, say "Mega Venusaur" at "Lv. 50".
   const shown: MainlinePlayTeamMember = battleForm
     ? {
         ...member,
@@ -141,15 +142,14 @@ export const TeamMemberProfile = ({
       ) : null}
 
       {title}
-      <p className="text-ink-2 mt-1 mb-3 flex flex-wrap items-center gap-x-1.5 font-semibold">
-        <span>{getTeamMemberMeta(shown)}</span>
-        {gender ? (
-          <>
-            <span aria-hidden>·</span>
-            <GenderIcon gender={gender} labelled />
-          </>
-        ) : null}
-      </p>
+      <FactRow
+        as="p"
+        className="text-ink-2 mt-1 mb-3 font-semibold"
+        facts={[
+          ...getTeamMemberMeta(shown),
+          gender ? <GenderIcon gender={gender} labelled /> : null,
+        ]}
+      />
       <PokemonTypeList
         primaryType={types.primaryType}
         secondaryType={types.secondaryType}
@@ -253,7 +253,7 @@ export const TeamMemberProfile = ({
         <TeamMemberMoves
           empty={`None of its moves can use ${battle.zCrystal.name}.`}
           moves={getBattleMoves(zMoves)}
-          title={`Z-Moves · ${battle.zCrystal.name}`}
+          title={`Z-Moves with ${battle.zCrystal.name}`}
         />
       ) : null}
 

@@ -6,6 +6,7 @@ import {
   DetailSectionCard,
   type DetailSectionLayout,
 } from "@/shared/components/detail-section-card";
+import { FactRow } from "@/shared/components/fact-row";
 
 type PokemonDetailPokedexNumbersCardProps = {
   /* `row` on a phone, where the entry lists its sections as rows that open. */
@@ -45,12 +46,16 @@ export const PokemonDetailPokedexNumbersCard = ({
       id="pokedex-numbers"
       title="Pokédex numbers"
       layout={layout}
-      summary={groups
-        .map(
-          ([pokedexName, group]) =>
-            `${pokedexName.replace(/ Pokédex$/, "")} ${group[0]?.numberLabel ?? ""}`,
-        )
-        .join(" · ")}
+      summary={
+        <FactRow
+          divide="line"
+          wrap={false}
+          facts={groups.map(
+            ([pokedexName, group]) =>
+              `${pokedexName.replace(/ Pokédex$/, "")} ${group[0]?.numberLabel ?? ""}`,
+          )}
+        />
+      }
     >
       <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
         {groups.map(([pokedexName, group]) => (

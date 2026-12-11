@@ -176,9 +176,9 @@ export const describeRuleConfig = (
   return parts.length ? parts.join(", ") : null;
 };
 
-/* A rule's name with its options, such as "Monotype · Water". */
+/* A rule's name with its options, such as "Monotype: Water". */
 export const formatRuleLabel = (name: string, detail: string | null) =>
-  detail ? `${name} · ${detail}` : name;
+  detail ? `${name}: ${detail}` : name;
 
 /* A rule row as a picker offers it. */
 export const toChallengeRuleChoice = (rule: {

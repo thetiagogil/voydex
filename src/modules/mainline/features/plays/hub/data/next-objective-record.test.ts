@@ -19,7 +19,7 @@ describe("getNextObjectiveRecord", () => {
       id: 12,
       keepsSnapshot: true,
       name: "Boulder Badge",
-      toastMessage: "Boulder Badge recorded · 3 of 8",
+      toastMessage: "Boulder Badge recorded, 3 of 8",
     });
   });
 

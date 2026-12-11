@@ -1,9 +1,6 @@
 import type { ReactNode } from "react";
 
-import {
-  formatJourneyPosition,
-  formatMilestoneRange,
-} from "@/modules/mainline/features/plays/shared/data/play-milestones";
+import { formatMilestoneRange } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import {
   formatPlayMoment,
   type ViewerClock,
@@ -20,6 +17,7 @@ import {
 } from "../../utils/story-milestone-recording";
 import { StoryPokemonEvidence } from "./story-pokemon-evidence";
 import { StoryTeamSnapshot } from "./story-team-snapshot";
+import { FactRow } from "@/shared/components/fact-row";
 
 const joinNames = (names: string[]) =>
   names.length > 1
@@ -70,13 +68,10 @@ export const StoryMilestoneDetail = ({
   chapterName,
   isNext,
   milestone,
-  totalCount,
 }: {
   chapterName: string | null;
   isNext: boolean;
   milestone: StoryMilestone;
-  /* The journey's required milestones, the count its sequence runs to. */
-  totalCount: number;
 }) => {
   const status = getStatus(milestone, isNext, useViewerClock());
   const selectedDecision =
@@ -89,20 +84,15 @@ export const StoryMilestoneDetail = ({
   const prerequisiteNames = milestone.prerequisites
     .filter((prerequisite) => prerequisite.kindSlug !== "opens-after")
     .map((prerequisite) => prerequisite.name);
-  const meta = [chapterName, milestone.typeName].filter(Boolean);
 
   return (
     <div className="min-w-0">
-      {/* One line of where it sits, and one badge for where it stands. */}
-      <p className="text-ink-2 font-semibold">
-        {[
-          ...meta,
-          formatJourneyPosition({
-            sequence: milestone.sequence,
-            total: totalCount,
-          }),
-        ].join(" · ")}
-      </p>
+      {/* Its chapter and kind, and one badge for where it stands. */}
+      <FactRow
+        as="p"
+        className="text-ink-2 font-semibold"
+        facts={[chapterName, milestone.typeName]}
+      />
       {status ? (
         <StatusBadge tone={status.tone} dot={!status.locked} className="mt-2">
           {status.locked ? (

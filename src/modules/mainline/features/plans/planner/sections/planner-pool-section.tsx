@@ -37,6 +37,7 @@ import { ListFilters } from "@/shared/components/list-filters";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { cn } from "@/shared/utils/cn";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* About the rows a phone or a wide window shows at once, then a page more. */
 const INITIAL_VISIBLE_POKEMON = 48;
@@ -289,7 +290,14 @@ export const PlannerPoolSection = ({
               headingLevel={3}
               titleId={`dex-${section.key}-title`}
               title={section.name}
-              count={`${listedSections[index].pokemon.length} Pokémon${section.note ? ` · ${section.note}` : ""}`}
+              count={
+                <FactRow
+                  facts={[
+                    `${listedSections[index].pokemon.length} Pokémon`,
+                    section.note,
+                  ]}
+                />
+              }
             />
             {/*
              * The Codex's card without its number (art, name, types): four

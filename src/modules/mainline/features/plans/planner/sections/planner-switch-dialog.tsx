@@ -11,13 +11,14 @@ import {
   AlertDialogTitle,
 } from "@/shared/components/ui/alert-dialog";
 import { Button } from "@/shared/components/ui/button";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* A planned Pokémon as the switch dialog lists it. */
 export type PlannerSwitchPokemon = {
   imageUrl: string | null;
   key: string;
-  /* What it loses, such as "Ability: Illuminate · Move: Psychic"; none when it leaves. */
-  lost?: string;
+  /* What it loses, such as "Ability: Illuminate" and "Move: Psychic"; none when it leaves. */
+  lost?: readonly string[];
   name: string;
   typeSlugs: readonly string[];
 };
@@ -48,8 +49,12 @@ const SwitchList = ({
             <span className="text-ink copy-strong block truncate">
               {entry.name}
             </span>
-            {entry.lost ? (
-              <span className="text-ink-2 copy-meta block">{entry.lost}</span>
+            {entry.lost?.length ? (
+              <FactRow
+                divide="line"
+                className="text-ink-2 copy-meta"
+                facts={entry.lost}
+              />
             ) : null}
           </span>
         </li>

@@ -61,7 +61,7 @@ const buddy = {
 
 describe("getTeamMemberMeta", () => {
   it("reads species and level, with no slot number", () => {
-    expect(getTeamMemberMeta(buddy)).toBe("Rillaboom · Lv. 48");
+    expect(getTeamMemberMeta(buddy)).toEqual(["Rillaboom", "Lv. 48"]);
     expect(
       getTeamMemberMeta({
         ...buddy,
@@ -69,20 +69,20 @@ describe("getTeamMemberMeta", () => {
         roster_state_slug: "reserve",
         slot: 8,
       }),
-    ).toBe("Lv. 48 · Reserve");
+    ).toEqual(["Lv. 48", "Reserve"]);
   });
 
   it("says when a Pokémon has left the roster", () => {
     expect(
       getTeamMemberMeta({ ...buddy, roster_state_slug: "retired", slot: null }),
-    ).toBe("Rillaboom · Lv. 48 · Retired");
+    ).toEqual(["Rillaboom", "Lv. 48", "Retired"]);
     expect(
       getTeamMemberMeta({
         ...buddy,
         roster_state_slug: "replaced",
         slot: null,
       }),
-    ).toBe("Rillaboom · Lv. 48 · Replaced");
+    ).toEqual(["Rillaboom", "Lv. 48", "Replaced"]);
   });
 });
 
@@ -214,7 +214,7 @@ describe("getTeamMemberFacts", () => {
         ["Ability", "Tough Claws"],
         ["Held item", "Miracle Seed"],
         ["Poké Ball", "Poké Ball"],
-        ["Stat changes", "Atk +46 · Sp. Atk +21"],
+        ["Stat changes", "Atk +46, Sp. Atk +21"],
         ["Met location", "Slumbering Weald at Lv. 5"],
       ]);
     });

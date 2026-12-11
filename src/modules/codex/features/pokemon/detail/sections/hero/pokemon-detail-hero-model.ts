@@ -38,8 +38,8 @@ const listStatNames = (stats: PokemonDetailStat[]) => {
 };
 
 /*
- * v3's line over the name: "#059 · Legendary Pokémon · since Generation I",
- * with the Pokédex's own category for the form shown (Arcanine is the
+ * The line over the name: "#059" and "Legendary Pokémon" (the generation
+ * pills already say since when), with the Pokédex's own category for the form shown (Arcanine is the
  * Legendary Pokémon, Hisuian Growlithe the Scout Pokémon).
  */
 export const getPokemonDetailHeroEyebrow = ({
@@ -49,13 +49,11 @@ export const getPokemonDetailHeroEyebrow = ({
   form: PokemonGenerationFormSummary | null;
   species: PokemonSpecies;
 }): PokemonDetailHeroSentencePart[] => {
-  const introducedGeneration = form?.introducedGeneration?.name;
   const pokedexCategory = form?.form.category ?? species.category;
 
   return [
     plain(formatPokedexNumber(species.national_number)),
     plain(`${pokedexCategory} Pokémon`),
-    ...(introducedGeneration ? [plain(`since ${introducedGeneration}`)] : []),
   ];
 };
 

@@ -45,7 +45,7 @@ const ArchivedPlansView = ({ plans }: { plans: MyPlan[] }) => (
         quietOnPhones
         description={
           plans.length
-            ? `${formatPlanCount(plans.length)} · hidden from Plans until you restore them`
+            ? `${formatPlanCount(plans.length)}, hidden from Plans until you restore them`
             : "None archived"
         }
         action={
@@ -81,7 +81,7 @@ const emptyArt = {
 /*
  * Plans (v3 `myplans`): every Plan you're keeping as a card with its
  * game, its six Pokémon and who follows it; New Plan asks for the game,
- * then opens the Team Planner on it. Archived Plans wait behind "Archived · N" at the end.
+ * then opens the Team Planner on it. Archived Plans wait behind "Archived N" at the end.
  */
 export const MainlineMyPlansPage = ({
   plans: allPlans,
@@ -158,7 +158,8 @@ export const MainlineMyPlansPage = ({
           })}
         >
           <AppIcon icon={appIcons.product.archived} inline="start" />
-          Archived · {archived.length}
+          Archived{" "}
+          <span className="text-ink-3 tabular-nums">{archived.length}</span>
         </Link>
       ) : null}
       <NewPlanDialog open={isNewPlanOpen} onOpenChange={setIsNewPlanOpen} />

@@ -53,6 +53,18 @@ const cases = [
     null,
   ],
 
+  /* Facts sit apart by space or a thin line, never on middle dots. */
+  [
+    "src/modules/mainline/dotted-facts.tsx",
+    "<p>{`${name} \u00b7 Lv. ${level}`}</p>",
+    "a middle dot between facts",
+  ],
+  [
+    "src/modules/mainline/spaced-facts.tsx",
+    "<FactRow facts={[name, `Lv. ${level}`]} />",
+    null,
+  ],
+
   /* Gaps, corners and icons keep to their steps. */
   [
     "src/modules/mainline/retired-gap.tsx",

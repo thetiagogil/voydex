@@ -13,6 +13,7 @@ import { SettingsRow } from "@/shared/components/settings-row";
 import { SettingsSwitchRow } from "@/shared/components/settings-switch-row";
 import { TextLink } from "@/shared/components/text-link";
 import { FieldLabel } from "@/shared/components/ui/field";
+import { FactRow } from "@/shared/components/fact-row";
 
 /*
  * Step 3's tracking (v3 `.npx-track`): what the new Play keeps, starting from
@@ -45,9 +46,12 @@ export const NewPlayTracking = ({
         className="bg-surface-2 rounded-3xl px-5 py-3.5"
       >
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <b className="text-ink copy-strong">
-            {describePlayTracking(tracking, { hasCollectibles })}
-          </b>
+          <FactRow
+            as="div"
+            divide="line"
+            className="text-ink copy-strong"
+            facts={describePlayTracking(tracking, { hasCollectibles })}
+          />
           <TextLink
             standalone
             aria-expanded={isOpen}

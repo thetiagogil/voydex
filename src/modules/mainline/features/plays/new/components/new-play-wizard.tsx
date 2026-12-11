@@ -48,6 +48,7 @@ import { Progress } from "@/shared/components/ui/progress";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 import { getScrollBehavior } from "@/shared/utils/motion";
+import { FactRow } from "@/shared/components/fact-row";
 
 type NewPlayWizardProps = {
   data: NewPlayWizardData;
@@ -264,11 +265,9 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
     step === 1
       ? game
         ? [game.name, game.regionName, game.platformNames.join(", ")]
-            .filter(Boolean)
-            .join(" · ")
-        : "Pick a game to continue"
+        : ["Pick a game to continue"]
       : step === 2
-        ? [game?.name, partner?.name].filter(Boolean).join(" · ")
+        ? [game?.name, partner?.name]
         : null;
 
   return (
@@ -447,7 +446,7 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
             aria-live="polite"
             className="text-ink-2 copy-note mr-auto min-w-0 basis-full max-sm:empty:hidden sm:basis-auto"
           >
-            {summary}
+            {summary ? <FactRow facts={summary} /> : null}
           </p>
         )}
         {step === 1 ? (

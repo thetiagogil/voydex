@@ -22,8 +22,8 @@ describe("NewPlayTracking", () => {
         collectibles: true,
         pokedexMode: "caught_and_seen",
         story: true,
-      }),
-    ).toContain("Story · Pokédex · Collectibles");
+      }).replace(/<[^>]+>/g, ""),
+    ).toContain("Story, Pokédex, Collectibles");
     expect(
       render({ collectibles: false, pokedexMode: "caught_only", story: false }),
     ).toContain(">Pokédex<");
@@ -49,7 +49,7 @@ describe("NewPlayTracking", () => {
       false,
     );
 
-    expect(html).toContain(">Story · Pokédex<");
+    expect(html.replace(/<[^>]+>/g, "")).toMatch(/Story, Pokédex(?!,)/);
     expect(html).not.toContain("Collectibles");
     expect(html.match(/role="switch"/g)).toHaveLength(1);
   });

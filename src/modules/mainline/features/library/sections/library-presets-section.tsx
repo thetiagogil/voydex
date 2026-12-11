@@ -18,6 +18,7 @@ import type {
 import type { RulePreset } from "@/modules/mainline/shared/data/rule-presets";
 import { Badge } from "@/shared/components/ui/badge";
 import { Card } from "@/shared/components/ui/card";
+import { FactRow } from "@/shared/components/fact-row";
 
 type PresetDialog =
   { mode: "delete"; preset: RulePreset } | { mode: "view"; preset: RulePreset };
@@ -56,9 +57,12 @@ const PresetCard = ({
           {preset.name}
         </button>
       </h3>
-      <p className="text-ink-2 copy-note line-clamp-2">
-        {ruleNames.join(" · ")}
-      </p>
+      <FactRow
+        as="p"
+        divide="line"
+        className="text-ink-2 copy-note"
+        facts={ruleNames}
+      />
     </Card>
   </li>
 );

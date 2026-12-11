@@ -15,6 +15,7 @@ import {
   type PokedexProgressEntrySection as PokedexProgressEntrySectionModel,
 } from "../../data/pokedex-progress-model";
 import type { PokedexProgressState, PokedexUpdateMode } from "../../types";
+import { FactRow } from "@/shared/components/fact-row";
 
 /*
  * One range of 60: its count, Mark all and Unmark all for what the filters
@@ -87,9 +88,12 @@ export const PokedexProgressEntrySection = ({
         title={<span className="tabular-nums">{section.label}</span>}
         titleId={headingId}
         count={
-          tracksSeen
-            ? `${caughtCount} caught · ${seenCount} seen`
-            : `${caughtCount} caught`
+          <FactRow
+            facts={[
+              `${caughtCount} caught`,
+              tracksSeen ? `${seenCount} seen` : null,
+            ]}
+          />
         }
         actions={
           <>

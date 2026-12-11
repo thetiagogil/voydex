@@ -232,7 +232,7 @@ test.describe("Outside a Play on a phone", () => {
     await expectAccessible(page);
 
     /* A tap on today opens every moment of the day in a bottom sheet. */
-    await activity.getByRole("button", { name: / · 1 moment$/ }).tap();
+    await activity.getByRole("button", { name: /, 1 moment$/ }).tap();
     const sheet = page.getByRole("dialog", {
       name: /^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4}$/,
     });
@@ -353,7 +353,7 @@ test.describe("Outside a Play on a phone", () => {
     await more.click();
     await expect(more).toHaveAttribute("aria-expanded", "true");
     await expect(tracking).toBeVisible();
-    await expect(tracking).toContainText("Story · Pokédex");
+    await expect(tracking).toContainText("Story, Pokédex");
     await expect(rules).toBeVisible();
     /* The buttons and the close stay put while the fields scroll. */
     await expect(start).toBeInViewport({ ratio: 1 });

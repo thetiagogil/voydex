@@ -10,6 +10,7 @@ import {
   TipHead,
   TipText,
 } from "@/shared/components/tip-parts";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* What a move's tip shows, as the game it is in plays it. */
 export type MoveTipMove = {
@@ -54,10 +55,7 @@ export const MoveTip = ({ move }: { move: MoveTipMove }) => {
           ) : undefined
         }
         name={move.name}
-        sub={
-          [move.typeName, category?.label].filter(Boolean).join(" · ") ||
-          undefined
-        }
+        sub={<FactRow facts={[move.typeName, category?.label]} />}
         trailing={<MoveCategoryIcon damageClass={move.category} tip={false} />}
       />
       {hasFigures || move.effect ? (

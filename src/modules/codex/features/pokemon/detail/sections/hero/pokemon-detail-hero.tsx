@@ -20,6 +20,7 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { IconTip } from "@/shared/components/icon-tip";
 import { Button } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
+import { FactRow } from "@/shared/components/fact-row";
 
 type PokemonDetailHeroProps = {
   /*
@@ -99,18 +100,11 @@ export const PokemonDetailHero = ({
        */}
       <div className="min-w-0 max-md:contents">
         <div className="min-w-0">
-          <p className="copy-strong text-ink-3 max-md:copy-note tabular-nums">
-            {eyebrow.map((part, index) => (
-              /* A phone keeps the number and the category: the generation pills say since when. */
-              <span
-                key={index}
-                className={index > 1 ? "max-md:hidden" : undefined}
-              >
-                {index ? " · " : null}
-                {part.text}
-              </span>
-            ))}
-          </p>
+          <FactRow
+            as="p"
+            className="copy-strong text-ink-3 max-md:copy-note tabular-nums"
+            facts={eyebrow.map((part) => part.text)}
+          />
           {/* Under 360px the longest one-word names (Crabominable) need a size down to stay whole. */}
           <h1 className="max-[360px]:title-section min-[360px]:max-md:title-page md:title-hero mt-1.5 wrap-break-word max-md:mt-1">
             {name}

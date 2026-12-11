@@ -3,6 +3,7 @@ import { untitledPlanName } from "@/modules/mainline/features/plans/planner/util
 import { TeamStrip } from "@/modules/mainline/shared/components/team-strip";
 import { OfferCard } from "@/shared/components/offer-card";
 import { Button } from "@/shared/components/ui/button";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* "Continue your unsaved Plan?": the draft kept in this browser, offered once. */
 export const PlannerDraftOfferSection = ({
@@ -39,10 +40,10 @@ export const PlannerDraftOfferSection = ({
     <p className="text-ink copy-strong">
       {draft.name.trim() || untitledPlanName}
     </p>
-    <p className="text-ink-2 copy-meta">
-      {[draft.versionGroupName, `${draft.members.length} Pokémon`]
-        .filter(Boolean)
-        .join(" · ")}
-    </p>
+    <FactRow
+      as="p"
+      className="text-ink-2 copy-meta"
+      facts={[draft.versionGroupName, `${draft.members.length} Pokémon`]}
+    />
   </OfferCard>
 );

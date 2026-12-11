@@ -83,8 +83,8 @@ describe("buildMainlinePlayRules", () => {
     });
 
     expect(rules.map((rule) => rule.label)).toEqual([
-      "Monotype · Water",
-      "First catch per area · except shinies",
+      "Monotype: Water",
+      "First catch per area: except shinies",
       "Level caps",
     ]);
   });

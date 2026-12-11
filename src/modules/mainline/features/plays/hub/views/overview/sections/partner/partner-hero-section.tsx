@@ -34,6 +34,7 @@ import { appIcons } from "@/shared/components/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
+import { FactRow } from "@/shared/components/fact-row";
 
 const titleId = "partner-hero-title";
 
@@ -123,12 +124,13 @@ export const PartnerHeroSection = ({
           nextMilestone?.milestone_id != null ? (
             <>
               <span className="grid min-w-0 gap-0.5">
-                <span className="text-ink-3 copy-label">
-                  Next
-                  {nextChapter
-                    ? ` · ${formatChapterProgress(nextChapter)}`
-                    : null}
-                </span>
+                <FactRow
+                  className="text-ink-3 copy-label"
+                  facts={[
+                    "Next",
+                    nextChapter ? formatChapterProgress(nextChapter) : null,
+                  ]}
+                />
                 <b className="text-ink truncate font-extrabold">
                   {nextMilestone.milestone_name}
                 </b>
@@ -173,7 +175,7 @@ export const PartnerHeroSection = ({
       <ObjectiveEyebrow
         icon={chosen ? appIcons.status.active : appIcons.milestones.story}
       >
-        {chosen ? `${position} · Recorded` : `${position} · Decision`}
+        <FactRow facts={[position, chosen ? "Recorded" : "Decision"]} />
       </ObjectiveEyebrow>
       <h2 id={titleId} className={objectiveTitleClassNames.lg}>
         {chosen

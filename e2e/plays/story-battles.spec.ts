@@ -63,7 +63,7 @@ test.describe("Story battles", () => {
       /^Raikou/,
       "Raikou",
     );
-    await expect(report).toContainText("Legendary · Optional");
+    await expect(report).toContainText("Legendary, Optional");
     await expect(report).not.toContainText("Boss");
     await expect(
       report.getByRole("heading", { name: "The Pokémon" }),

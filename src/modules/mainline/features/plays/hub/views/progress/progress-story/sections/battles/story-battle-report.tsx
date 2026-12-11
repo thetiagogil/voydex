@@ -70,6 +70,7 @@ import type {
   StoryMatchupParty,
 } from "../../data/story-matchups-model";
 import { MatchupStateLabel, matchupStates } from "./story-matchup-state";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* A small owned Pokémon (v3 `.dh-mon`): its art on the type-tinted sticker. */
 const SmallSticker = ({
@@ -746,25 +747,32 @@ export const StoryBattleReport = ({
           <ObjectiveEyebrow
             icon={isWon ? appIcons.status.active : appIcons.milestones.story}
           >
-            {isWon ? (
-              <>
-                {wording.doneLabel}
-                {battle.completedAt ? (
+            <FactRow
+              facts={[
+                isWon ? (
                   <>
-                    {" "}
-                    <PlayMomentTime value={battle.completedAt} format="date" />
+                    {wording.doneLabel}
+                    {battle.completedAt ? (
+                      <>
+                        {" "}
+                        <PlayMomentTime
+                          value={battle.completedAt}
+                          format="date"
+                        />
+                      </>
+                    ) : null}
                   </>
-                ) : null}
-              </>
-            ) : battle.state === "next" ? (
-              "Next objective"
-            ) : (
-              "Still ahead"
-            )}{" "}
-            · {battle.kind}
-            {battle.isOptional && opponentKind === "legendary"
-              ? " · Optional"
-              : null}
+                ) : battle.state === "next" ? (
+                  "Next objective"
+                ) : (
+                  "Still ahead"
+                ),
+                battle.kind,
+                battle.isOptional && opponentKind === "legendary"
+                  ? "Optional"
+                  : null,
+              ]}
+            />
           </ObjectiveEyebrow>
           <h2
             id={titleId}

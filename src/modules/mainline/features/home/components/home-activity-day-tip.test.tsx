@@ -102,7 +102,7 @@ describe("HomeActivityDayTip on a busy day", () => {
   it("gives each Play one row, its moments counted by kind, instead of listing them", () => {
     expect(busy).toContain("9 moments in 2 Plays");
     expect(busy).toContain("Red run");
-    expect(busy).toContain("Story 1 · Team 7");
+    expect(busy.replace(/<[^>]+>/g, "")).toContain("Story 1, Team 7");
     expect(busy).toContain("Blue Nuzlocke");
     expect(busy).toContain("Notes 1");
     /* Each Play's own count, on a quiet chip. */

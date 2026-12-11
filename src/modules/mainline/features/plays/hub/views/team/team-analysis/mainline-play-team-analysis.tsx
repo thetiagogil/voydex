@@ -11,6 +11,7 @@ import { TeamAnalysisDefensiveSection } from "./sections/defensive-matchups/team
 import { TeamAnalysisMoveCoverageSection } from "./sections/move-coverage/team-analysis-move-coverage-section";
 import { TeamAnalysisPageHead } from "./sections/page-head/team-analysis-page-head";
 import { TeamAnalysisHealthSection } from "./sections/team-health/team-analysis-health-section";
+import { FactRow } from "@/shared/components/fact-row";
 
 type MainlinePlayTeamAnalysisProps = {
   data: MainlinePlayTeamAnalysisData;
@@ -76,7 +77,15 @@ export const MainlinePlayTeamAnalysis = ({
     <div className="grid min-w-0 gap-8 sm:gap-10">
       <div className="grid min-w-0 gap-6">
         <TeamAnalysisPageHead
-          description={`${analysis.lineupLabel} · ${evidence.activeCount} Pokémon · ${evidence.recordedMoveCount} of ${evidence.possibleMoveCount} moves recorded`}
+          description={
+            <FactRow
+              facts={[
+                analysis.lineupLabel,
+                `${evidence.activeCount} Pokémon`,
+                `${evidence.recordedMoveCount} of ${evidence.possibleMoveCount} moves recorded`,
+              ]}
+            />
+          }
         />
         <TeamAnalysisHealthSection
           members={analysis.members}

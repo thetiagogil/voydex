@@ -847,7 +847,7 @@ test.describe("Team Planner", () => {
     /* Out of Plans, into Archived. */
     const card = page.getByRole("link", { name: new RegExp(name) });
     await expect(card).toBeHidden();
-    await page.getByRole("link", { name: /^Archived · \d+/ }).click();
+    await page.getByRole("link", { name: /^Archived \d+/ }).click();
     await page.waitForURL("**/app/plans?view=archived");
     await expectAccessible(page);
 

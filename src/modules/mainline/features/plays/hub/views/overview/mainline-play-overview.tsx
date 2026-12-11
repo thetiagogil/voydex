@@ -95,7 +95,6 @@ export const MainlinePlayOverview = ({
   const showsObjective = !partner && storyTracked;
   const team = (
     <TeamSection
-      activeCount={data.overview?.active_team_count ?? null}
       fresh={partner ? { partnerChosen: Boolean(chosenPartner) } : null}
       href={appRoutes.mainlinePlayTeam(playId)}
       layout={isPhone ? "row" : "cards"}

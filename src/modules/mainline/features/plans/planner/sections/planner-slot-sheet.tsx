@@ -190,7 +190,7 @@ export const PlannerSlotSheet = ({
       onOpenChange={(open) => {
         if (!open) requestClose();
       }}
-      description={`Plan slot ${slotIndex + 1} · ${versionGroup.name}`}
+      description={`Plan slot ${slotIndex + 1}`}
       title={pokemon.name}
       meta={
         <PokemonTypeList

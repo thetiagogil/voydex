@@ -329,9 +329,7 @@ export const CodexInYourPlays = onDevice(
                         : member.roster_state_slug === "reserve"
                           ? "In reserve"
                           : member.roster_state_name,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
+                    ]}
                     href={appRoutes.mainlinePlayTeamPokemon(
                       play.id,
                       member.play_pokemon_id,

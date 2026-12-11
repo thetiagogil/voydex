@@ -32,7 +32,10 @@ const getMatchupKind = (cell: TypeMatchupCellValue): MatchupKind => {
     : cell.effectiveness;
 };
 
-/* The matrix's compact mark: a dot for neutral, fractions without the ×. */
+/*
+ * The matrix's compact mark: a dot for neutral (a mark in its own cell, not
+ * a separator), fractions without the ×.
+ */
 const getShortLabel = (cell: TypeMatchupCellValue) => {
   if (cell.effectiveness === "unknown") return "?";
   if (cell.effectiveness === "neutral") return "·";

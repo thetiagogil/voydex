@@ -30,7 +30,7 @@ describe("PokemonDetailBreedingCard", () => {
       />,
     );
 
-    expect(html).toContain("Monster · Dragon");
+    expect(html.replace(/<[^>]+>/g, "")).toContain("Monster, Dragon");
     expect(html).not.toContain('data-slot="pending-data"');
   });
 
@@ -46,7 +46,7 @@ describe("PokemonDetailBreedingCard", () => {
     );
 
     expect(html).toContain("Undiscovered");
-    expect(html).not.toContain("·");
+    expect(html).not.toContain('class="sr-only">, ');
   });
 
   it("shows the note in place of eggs when the game has none", () => {

@@ -16,6 +16,7 @@ import { OverlaySheet } from "@/shared/components/overlay-sheet";
 import { SheetSection } from "@/shared/components/sheet-section";
 import { buttonVariants } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/cn";
+import { FactRow } from "@/shared/components/fact-row";
 
 type CollectionGameSheetProps = {
   /* The game to show; null closes the sheet. */
@@ -38,7 +39,7 @@ const PlayRows = ({ plays }: { plays: CollectionGamePlay[] }) => (
 
 /*
  * One game in your Collection, as a species has its sheet: its cover beside
- * the name, Open in Codex, then your Plays of it, each opening on the Play,
+ * the name with its year and region (as its card has them), Open in Codex, then your Plays of it, each opening on the Play,
  * the archived ones in their own section. It stays mounted so it slides in
  * and out, showing the last game while it closes.
  */
@@ -71,16 +72,11 @@ export const CollectionGameSheet = ({
       bodyClassName="grid content-start gap-6"
       headBleed
       meta={
-        <p className="text-ink-2 copy-label">
-          {[
-            game.generation.name,
-            game.regionName,
-            String(game.releaseYear),
-            formatPlayCount(entry.plays.length),
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
+        <FactRow
+          as="p"
+          className="text-ink-2 copy-label"
+          facts={[String(game.releaseYear), game.regionName]}
+        />
       }
       head={(title, layout) => (
         <div
