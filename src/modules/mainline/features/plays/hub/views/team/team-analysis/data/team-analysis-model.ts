@@ -21,16 +21,19 @@ const getLineup = (statusSlug: string | null) => {
   if (statusSlug === "completed") {
     return {
       label: "Final team",
-      note: "The team you finished the Play with.",
+      note: "This Play is completed, so the analysis reads the team you finished with.",
     };
   }
   if (statusSlug === "abandoned") {
     return {
       label: "Last known team",
-      note: "The team the Play had when you stopped.",
+      note: "This Play is abandoned, so the analysis reads the team you had when you stopped.",
     };
   }
-  return { label: "Active team", note: "Your team as it is now." };
+  return {
+    label: "Active team",
+    note: "This Play is still going, so the analysis reads your team as it is now.",
+  };
 };
 
 export const buildTeamAnalysisModel = ({

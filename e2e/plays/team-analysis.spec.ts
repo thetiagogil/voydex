@@ -78,7 +78,7 @@ test.describe("Team analysis", () => {
     await expect(lineup).toBeVisible();
     await lineup.hover();
     await expect(page.locator('[data-slot="popover-content"]')).toContainText(
-      "Your team as it is now.",
+      "This Play is still going, so the analysis reads your team as it is now.",
     );
     await expect(page.getByText(/^1 Pokémon$/)).toBeVisible();
 
