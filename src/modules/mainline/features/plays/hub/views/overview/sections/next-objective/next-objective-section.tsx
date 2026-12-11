@@ -52,7 +52,6 @@ import { buttonVariants } from "@/shared/components/ui/button";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
-import { FactRow } from "@/shared/components/fact-row";
 
 type ShownObjective = {
   chapter: ChapterProgress | null;
@@ -401,11 +400,8 @@ export const NextObjectiveSection = ({
           nextMilestone ? appIcons.milestones.story : appIcons.status.active
         }
       >
-        {nextMilestone ? (
-          <FactRow facts={["Next objective", chapter]} />
-        ) : (
-          "Main story complete"
-        )}
+        {/* The card says it is next: the line names only the chapter. */}
+        {nextMilestone ? (chapter ?? "Next objective") : "Main story complete"}
       </ObjectiveEyebrow>
       <h2 id={titleId} className={objectiveTitleClassNames.lg}>
         {nextMilestone?.milestone_name ?? "Every milestone recorded"}

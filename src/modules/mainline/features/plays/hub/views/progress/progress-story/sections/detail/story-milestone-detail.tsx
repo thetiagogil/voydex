@@ -17,7 +17,6 @@ import {
 } from "../../utils/story-milestone-recording";
 import { StoryPokemonEvidence } from "./story-pokemon-evidence";
 import { StoryTeamSnapshot } from "./story-team-snapshot";
-import { FactRow } from "@/shared/components/fact-row";
 
 const joinNames = (names: string[]) =>
   names.length > 1
@@ -87,19 +86,27 @@ export const StoryMilestoneDetail = ({
 
   return (
     <div className="min-w-0">
-      {/* Its chapter and kind, and one badge for where it stands. */}
-      <FactRow
-        as="p"
-        className="text-ink-2 font-semibold"
-        facts={[chapterName, milestone.typeName]}
-      />
-      {status ? (
-        <StatusBadge tone={status.tone} dot={!status.locked} className="mt-2">
-          {status.locked ? (
-            <AppIcon icon={appIcons.status.locked} size="sm" />
+      {/*
+       * Its chapter as words, then what it is and where it stands as
+       * badges: both come from a short fixed list, as a Play's status does.
+       */}
+      {chapterName ? (
+        <p className="text-ink-2 font-semibold">{chapterName}</p>
+      ) : null}
+      {milestone.typeName || status ? (
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          {milestone.typeName ? (
+            <StatusBadge dot={false}>{milestone.typeName}</StatusBadge>
           ) : null}
-          {status.label}
-        </StatusBadge>
+          {status ? (
+            <StatusBadge tone={status.tone} dot={!status.locked}>
+              {status.locked ? (
+                <AppIcon icon={appIcons.status.locked} size="sm" />
+              ) : null}
+              {status.label}
+            </StatusBadge>
+          ) : null}
+        </div>
       ) : null}
       {milestone.description ? (
         <p className="text-ink-2 mt-3 leading-relaxed">

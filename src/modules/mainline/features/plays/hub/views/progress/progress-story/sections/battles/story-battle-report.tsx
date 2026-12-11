@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 
+import { StatusBadge } from "@/shared/components/status-badge";
 import {
   ObjectiveEyebrow,
   ObjectiveWhere,
@@ -70,7 +71,6 @@ import type {
   StoryMatchupParty,
 } from "../../data/story-matchups-model";
 import { MatchupStateLabel, matchupStates } from "./story-matchup-state";
-import { FactRow } from "@/shared/components/fact-row";
 
 /* A small owned Pokémon (v3 `.dh-mon`): its art on the type-tinted sticker. */
 const SmallSticker = ({
@@ -700,6 +700,7 @@ export const StoryBattleReport = ({
   const isWon = battle.state === "won";
   const { opponentKind, party, reading } = battle;
   const wording = reportWording[opponentKind];
+  const isOptionalLegendary = battle.isOptional && opponentKind === "legendary";
   /* What the reading reads them by, where that isn't simply their moves. */
   const footnote = party
     ? getMovesNote(wording.moves, party.pokemon)
@@ -747,32 +748,21 @@ export const StoryBattleReport = ({
           <ObjectiveEyebrow
             icon={isWon ? appIcons.status.active : appIcons.milestones.story}
           >
-            <FactRow
-              facts={[
-                isWon ? (
+            {isWon ? (
+              <>
+                {wording.doneLabel}
+                {battle.completedAt ? (
                   <>
-                    {wording.doneLabel}
-                    {battle.completedAt ? (
-                      <>
-                        {" "}
-                        <PlayMomentTime
-                          value={battle.completedAt}
-                          format="date"
-                        />
-                      </>
-                    ) : null}
+                    {" "}
+                    <PlayMomentTime value={battle.completedAt} format="date" />
                   </>
-                ) : battle.state === "next" ? (
-                  "Next objective"
-                ) : (
-                  "Still ahead"
-                ),
-                battle.kind,
-                battle.isOptional && opponentKind === "legendary"
-                  ? "Optional"
-                  : null,
-              ]}
-            />
+                ) : null}
+              </>
+            ) : battle.state === "next" ? (
+              "Next objective"
+            ) : (
+              "Still ahead"
+            )}
           </ObjectiveEyebrow>
           <h2
             id={titleId}
@@ -781,6 +771,17 @@ export const StoryBattleReport = ({
           >
             {battle.name}
           </h2>
+          {/* What kind of battle, from a fixed list, as badges. */}
+          {battle.kind || isOptionalLegendary ? (
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              {battle.kind ? (
+                <StatusBadge dot={false}>{battle.kind}</StatusBadge>
+              ) : null}
+              {isOptionalLegendary ? (
+                <StatusBadge dot={false}>Optional</StatusBadge>
+              ) : null}
+            </div>
+          ) : null}
           {battle.where ? (
             <ObjectiveWhere>{battle.where}</ObjectiveWhere>
           ) : null}

@@ -873,6 +873,10 @@ Dates read month first.
   "Monotype: Water", a species with its form as "Raichu (Alolan Form)").
 - A count beside its label (a button's "Archived 3") sits apart by the
   control's own gap, its figure in `text-ink-3`, as a section title's aside.
+- **A kind from a short fixed list is a badge** (`StatusBadge`, no dot
+  unless it is a state): a Play's status, a milestone's kind (Decision,
+  Gym), a battle's kind, Optional, Locked, Reserve. Free values (hours,
+  levels, counts, dates) stay words.
 - **Fewer facts first.** Before a fact goes in a row, ask whether the screen
   already shows it (a cover, a breadcrumb, a section's count, the cards
   below) or whether anyone would miss it. If not, leave it out: a Play's

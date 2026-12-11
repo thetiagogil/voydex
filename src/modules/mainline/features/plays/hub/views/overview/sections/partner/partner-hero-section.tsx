@@ -3,11 +3,7 @@
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
-import {
-  formatChapterProgress,
-  formatJourneyPosition,
-  type ChapterProgress,
-} from "@/modules/mainline/features/plays/shared/data/play-milestones";
+import { formatJourneyPosition } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { PlayRecordButton } from "@/modules/mainline/features/plays/hub/client/play-recording";
 import {
   getOverviewMilestoneWhere,
@@ -34,7 +30,6 @@ import { appIcons } from "@/shared/components/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
-import { FactRow } from "@/shared/components/fact-row";
 
 const titleId = "partner-hero-title";
 
@@ -55,13 +50,10 @@ const getOptionTypeSlug = (option: OverviewPartnerOption) =>
  * Once chosen, the next milestone waits under the rule with Record.
  */
 export const PartnerHeroSection = ({
-  nextChapter,
   nextMilestone,
   partner,
   playId,
 }: {
-  /* The next milestone's chapter and how far through it, as Story heads it. */
-  nextChapter: ChapterProgress | null;
   nextMilestone: OverviewMilestone | null;
   partner: OverviewPartnerChoice;
   playId: string;
@@ -124,13 +116,7 @@ export const PartnerHeroSection = ({
           nextMilestone?.milestone_id != null ? (
             <>
               <span className="grid min-w-0 gap-0.5">
-                <FactRow
-                  className="text-ink-3 copy-label"
-                  facts={[
-                    "Next",
-                    nextChapter ? formatChapterProgress(nextChapter) : null,
-                  ]}
-                />
+                <span className="text-ink-3 copy-label">Up next</span>
                 <b className="text-ink truncate font-extrabold">
                   {nextMilestone.milestone_name}
                 </b>
@@ -175,7 +161,7 @@ export const PartnerHeroSection = ({
       <ObjectiveEyebrow
         icon={chosen ? appIcons.status.active : appIcons.milestones.story}
       >
-        <FactRow facts={[position, chosen ? "Recorded" : "Decision"]} />
+        {position}
       </ObjectiveEyebrow>
       <h2 id={titleId} className={objectiveTitleClassNames.lg}>
         {chosen

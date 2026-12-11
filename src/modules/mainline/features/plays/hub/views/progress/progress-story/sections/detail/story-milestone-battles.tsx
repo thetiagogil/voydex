@@ -7,7 +7,6 @@ import { StatusBadge } from "@/shared/components/status-badge";
 import type { MatchupState } from "../../data/story-battle-reading";
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";
 import { matchupStates } from "../battles/story-matchup-state";
-import { FactRow } from "@/shared/components/fact-row";
 
 /* The row's button id, so focus can come back to it from the battle's report. */
 export const getStoryBattleRowId = (battleId: string) =>
@@ -138,11 +137,17 @@ export const StoryMilestoneBattles = ({
                 />
                 <span className="grid min-w-0 flex-1">
                   <b className="text-ink copy-strong truncate">{battle.name}</b>
-                  <FactRow
-                    wrap={false}
-                    className="text-ink-3 copy-meta"
-                    facts={[battle.kind, battle.partyLevels]}
-                  />
+                  {/* Its kind from a fixed list is a badge; its levels stay words. */}
+                  <span className="flex min-w-0 items-center gap-2">
+                    {battle.kind ? (
+                      <StatusBadge dot={false} className="shrink-0">
+                        {battle.kind}
+                      </StatusBadge>
+                    ) : null}
+                    <span className="text-ink-3 copy-meta truncate">
+                      {battle.partyLevels}
+                    </span>
+                  </span>
                 </span>
                 <BattleState battle={battle} />
                 <AppIcon

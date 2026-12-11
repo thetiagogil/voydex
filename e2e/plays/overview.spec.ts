@@ -27,10 +27,10 @@ test.describe("Overview", () => {
     /* The journey card: the objective once, its stamp card under it. */
     const stamps = page.getByRole("region", { name: /^Stamp card/ });
 
-    /* Where it stands: its chapter and how far through it, as Story heads it. */
-    await expect(
-      journey.getByText(/^Next objective, \D+ \d+ of \d+$/),
-    ).toBeVisible(forTheAnswer);
+    /* Its chapter and how far through it, as Story heads it: the card says it is next. */
+    await expect(journey.getByText(/^Main Story \d+ of \d+$/)).toBeVisible(
+      forTheAnswer,
+    );
     await expect(stamps).toContainText(/0 of \d+/);
     await expect(page.getByText(/of \d+ milestones/)).toHaveCount(0);
     await expectAccessible(page);
@@ -83,12 +83,12 @@ test.describe("Overview", () => {
 
     await recordShownObjective(page);
 
-    const eyebrow = page.getByText(/^Next objective, \D+ \d+ of \d+$/);
+    const eyebrow = page.getByText(/^Main Story \d+ of \d+$/);
 
     await expect(eyebrow).toBeVisible(forTheAnswer);
 
     const [, chapter, count] = (await eyebrow.textContent())!.match(
-      /^Next objective, (.+) (\d+ of \d+)$/,
+      /^(.+) (\d+ of \d+)$/,
     )!;
 
     /* Story heads that chapter with the same name and the same count. */
@@ -299,7 +299,7 @@ test.describe("Overview on a phone", () => {
     /* Read with the sheet open: the tap may have moved the page under the toast. */
     const scrolled = await page.evaluate(() => window.scrollY);
 
-    await expect(sheet).toContainText("Main Story, Gym");
+    await expect(sheet).toContainText("Main Story");
     expect(page.url()).toBe(overview);
     await expectAccessible(page);
 

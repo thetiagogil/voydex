@@ -30,7 +30,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
-import { FactRow } from "@/shared/components/fact-row";
 
 type PlayAddMenuProps = {
   playId: string;
@@ -83,11 +82,7 @@ const RecordNextObjectiveItem = ({
   const content = (
     <MenuOptionContent
       description={
-        chapter ? (
-          <FactRow facts={["Next objective", formatChapterProgress(chapter)]} />
-        ) : (
-          "Your next objective"
-        )
+        chapter ? formatChapterProgress(chapter) : "Your next objective"
       }
       leading={recordIcon}
       title={`Record ${objective.name}`}

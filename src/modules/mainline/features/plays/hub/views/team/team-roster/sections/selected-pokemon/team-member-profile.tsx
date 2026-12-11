@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { StatusBadge } from "@/shared/components/status-badge";
 import { Badge } from "@/shared/components/ui/badge";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import {
@@ -29,6 +30,7 @@ import {
   getTeamMemberFacts,
   getTeamMemberGender,
   getTeamMemberMeta,
+  getTeamMemberPosition,
   getTeamMoves,
 } from "./team-member-model";
 import { TeamMemberMoves } from "./team-member-moves";
@@ -148,6 +150,11 @@ export const TeamMemberProfile = ({
         facts={[
           ...getTeamMemberMeta(shown),
           gender ? <GenderIcon gender={gender} labelled /> : null,
+          getTeamMemberPosition(shown) ? (
+            <StatusBadge dot={false}>
+              {getTeamMemberPosition(shown)}
+            </StatusBadge>
+          ) : null,
         ]}
       />
       <PokemonTypeList

@@ -80,7 +80,6 @@ export const MainlinePlayOverview = ({
     <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr] lg:gap-6">
       <PartnerHeroSection
         nextMilestone={data.nextMilestone}
-        nextChapter={data.nextMilestoneChapter}
         partner={partner}
         playId={playId}
       />

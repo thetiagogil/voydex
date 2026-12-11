@@ -12,6 +12,7 @@ import {
   getTeamMemberFacts,
   getTeamMemberGender,
   getTeamMemberMeta,
+  getTeamMemberPosition,
   getTeamMoves,
 } from "./team-member-model";
 
@@ -69,20 +70,34 @@ describe("getTeamMemberMeta", () => {
         roster_state_slug: "reserve",
         slot: 8,
       }),
-    ).toEqual(["Lv. 48", "Reserve"]);
+    ).toEqual(["Lv. 48"]);
   });
+});
 
-  it("says when a Pokémon has left the roster", () => {
+describe("getTeamMemberPosition", () => {
+  it("names the reserve, or that a Pokémon has left the roster, for its badge", () => {
+    expect(getTeamMemberPosition(buddy)).toBeNull();
     expect(
-      getTeamMemberMeta({ ...buddy, roster_state_slug: "retired", slot: null }),
-    ).toEqual(["Rillaboom", "Lv. 48", "Retired"]);
+      getTeamMemberPosition({
+        ...buddy,
+        roster_state_slug: "reserve",
+        slot: 8,
+      }),
+    ).toBe("Reserve");
     expect(
-      getTeamMemberMeta({
+      getTeamMemberPosition({
+        ...buddy,
+        roster_state_slug: "retired",
+        slot: null,
+      }),
+    ).toBe("Retired");
+    expect(
+      getTeamMemberPosition({
         ...buddy,
         roster_state_slug: "replaced",
         slot: null,
       }),
-    ).toEqual(["Rillaboom", "Lv. 48", "Replaced"]);
+    ).toBe("Replaced");
   });
 });
 
