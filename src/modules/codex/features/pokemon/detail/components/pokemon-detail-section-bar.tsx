@@ -12,7 +12,9 @@ import { PokemonPortrait } from "@/modules/reference/features/pokemon/components
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { getBarLinkClassName } from "@/shared/components/bar-link";
 import { DockedBar } from "@/shared/components/docked-bar";
+import { ScrollRow } from "@/shared/components/scroll-row";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
+import { scrollIntoRowView } from "@/shared/hooks/use-scroll-fade";
 
 type PokemonDetailSectionBarProps = {
   /* The entry's band: once it scrolls away, the bar docks. */
@@ -153,12 +155,7 @@ export const PokemonDetailSectionBar = ({
       return;
     }
 
-    const rowBox = row.getBoundingClientRect();
-    const linkBox = link.getBoundingClientRect();
-
-    if (linkBox.left < rowBox.left || linkBox.right > rowBox.right) {
-      row.scrollLeft += linkBox.left - rowBox.left - 16;
-    }
+    scrollIntoRowView(row, link);
   }, [current]);
 
   const sectionLinks = links.map((link) => {
@@ -197,12 +194,12 @@ export const PokemonDetailSectionBar = ({
       trailing={
         <nav aria-label={`${name}: sections`} className="min-w-0 flex-1">
           {/* Room inside the scroller for focus rings. */}
-          <div
+          <ScrollRow
             ref={linksRef}
-            className="no-scrollbar -mx-1.5 -my-2 flex min-w-0 items-center gap-2 overflow-x-auto px-1.5 py-2 sm:justify-end"
+            className="-mx-1.5 -my-2 flex min-w-0 items-center gap-2 px-1.5 py-2 sm:justify-end-safe"
           >
             {sectionLinks}
-          </div>
+          </ScrollRow>
         </nav>
       }
     >

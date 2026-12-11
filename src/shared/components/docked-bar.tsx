@@ -125,7 +125,8 @@ export const DockedBar = ({
             <p className="font-display text-17 descender-room hidden min-w-0 shrink truncate font-semibold sm:block sm:max-w-64">
               {title}
             </p>
-            <div className="ml-auto flex max-w-full min-w-0 items-center sm:flex-1 sm:justify-end">
+            {/* Room after the name, so a row that scrolls fades well clear of it. */}
+            <div className="ml-auto flex max-w-full min-w-0 items-center sm:flex-1 sm:justify-end sm:pl-4">
               {trailing}
             </div>
           </div>
