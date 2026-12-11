@@ -228,8 +228,8 @@ battle's sheet keeps its name, or the way back, pinned beside the close.
 A battle report on a phone keeps the verdict with its one sentence, their
 team as one row you swipe and your six rows. The levels, the types none
 of your moves reach and the footnote stay on the computer. Collectibles
-opens on one line (which collectible, how much is found, the reward
-behind an "i") and lists a big set's areas with what is found in each, then opens one area
+opens on one line (which collectible, and how much is found, which opens
+the reward) and lists a big set's areas with what is found in each, then opens one area
 with Areas (back) pinned on top beside one More button that holds Hide
 collected, Mark all found and Unmark all. A set of twenty or fewer shows every area on one
 page, with no Hide collected. An area is tiles five across where a number or a letter tells the

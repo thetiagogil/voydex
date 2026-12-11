@@ -194,7 +194,9 @@ const OptionContent = ({ option }: { option: SelectControlOption }) => (
     leading={option.icon}
     title={
       <>
-        {option.label}
+        <HoverInfo inline info={option.info} name={option.label} side="right">
+          {option.label}
+        </HoverInfo>
         {option.info ? <span className="sr-only">, {option.info}</span> : null}
       </>
     }
