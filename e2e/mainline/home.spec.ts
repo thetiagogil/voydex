@@ -236,6 +236,34 @@ test.describe("Home", () => {
     );
   });
 
+  test("a game you've played opens its sheet in place, as in the Collection", async ({
+    page,
+  }) => {
+    const playName = uniquePlayName("Home game");
+
+    await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: playName,
+      partner: "Bulbasaur",
+    });
+    await page.goto("/app", { waitUntil: "networkidle" });
+
+    await page
+      .getByRole("region", { name: "Your games" })
+      .getByRole("button", { name: "Pokémon Red" })
+      .click();
+
+    /* The same sheet as the Collection's Games: the game and its Plays. */
+    const sheet = page.getByRole("dialog", { name: "Red" });
+
+    await expect(sheet).toContainText(playName);
+    await expect(
+      sheet.getByRole("link", { name: "Open in Codex" }),
+    ).toBeVisible();
+    await expect(page).toHaveURL(/\/app$/);
+    await expectAccessible(page);
+  });
+
   test("opening a Play puts it on the Continue row, recording nothing", async ({
     page,
   }) => {

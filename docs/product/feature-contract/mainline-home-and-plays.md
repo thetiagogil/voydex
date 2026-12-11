@@ -32,10 +32,12 @@ to Statistics), and it owns no mutation of its own.
     sheet: each Play under its game's cover and name, then its moments,
     newest first, each a moment card with its time, opening the moment in History; the line under it sums
     the weeks up; 13 weeks on phones), **your games** (one cover per game,
-    the latest first) and **favourite Pokémon**, each short with a link to
+    the latest first, each opening its sheet in place as in the
+    Collection's Games) and **favourite Pokémon**, each short with a link to
     the Collection; and **latest moments**: the newest six across
     every Play, in one column, each a moment card with how long ago and
-    its Play's name under what happened; each opens the moment in its Play's History. Status changes and
+    its Play's name under what happened; each opens the moment in its Play's History, which brings it into view
+    and marks it with the blue ring until the next tap or key. Status changes and
     notes are left out. On a phone the moments come right after Continue.
     A row of other Plays, a Journal column and "Types you pick" (it
     repeated Statistics) were tried and dropped (2026-11-20); the Plays

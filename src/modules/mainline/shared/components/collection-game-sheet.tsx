@@ -8,7 +8,7 @@ import { appRoutes } from "@/config/routes";
 import type {
   CollectionGame,
   CollectionGamePlay,
-} from "@/modules/mainline/features/collection/data/collection-games-model";
+} from "@/modules/mainline/shared/data/collection-games-model";
 import { PlayRow } from "@/modules/mainline/shared/components/play-row";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";

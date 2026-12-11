@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { CollectionGame } from "@/modules/mainline/features/collection/data/collection-games-model";
+import type { CollectionGame } from "@/modules/mainline/shared/data/collection-games-model";
 
 import {
   countActiveCollectionGameFilters,

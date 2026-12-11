@@ -1,4 +1,4 @@
-import type { CollectionGame } from "@/modules/mainline/features/collection/data/collection-games-model";
+import type { CollectionGame } from "@/modules/mainline/shared/data/collection-games-model";
 
 export type CollectionGameKind = "all" | "completed" | "playing";
 export type CollectionGameSort = "name" | "played" | "release";

@@ -4,11 +4,10 @@ import { appRoutes } from "@/config/routes";
 import { HomeActivityHistory } from "@/modules/mainline/features/home/components/home-activity-history";
 import type { HomeProfile } from "@/modules/mainline/features/home/types";
 import { HomeFavourites } from "@/modules/mainline/features/home/components/home-favourites";
-import { GameCover } from "@/modules/reference/features/games/components/game-cover";
+import { HomeGames } from "@/modules/mainline/features/home/components/home-games";
 import { SectionHead } from "@/shared/components/section-head";
 import { StatTile } from "@/shared/components/stat-tile";
 import { Card } from "@/shared/components/ui/card";
-import { cn } from "@/shared/utils/cn";
 
 const formatHours = (minutes: number) =>
   `${Math.round(minutes / 60).toLocaleString("en")}h`;
@@ -80,26 +79,7 @@ export const TrainerProfileSections = ({
           label: "Game collection",
         }}
       >
-        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
-          {profile.covers.map((cover, index) => (
-            <li
-              key={cover.gameSlug ?? cover.gameName}
-              /* One row: three on a phone, five from 640px. */
-              className={cn(
-                "grid place-items-center",
-                index >= 3 && "max-sm:hidden",
-              )}
-            >
-              <GameCover
-                alt={cover.gameName}
-                coverImageUrl={cover.coverImageUrl}
-                gameName={cover.gameName}
-                gameSlug={cover.gameSlug ?? undefined}
-                size="token"
-              />
-            </li>
-          ))}
-        </ul>
+        <HomeGames covers={profile.covers} />
       </ProfileSection>
     ) : null}
 
