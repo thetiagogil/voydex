@@ -6,6 +6,7 @@ import type {
 } from "@/modules/mainline/features/plays/hub/types";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { PageBand } from "@/shared/components/page-band";
+import { ScrollRow } from "@/shared/components/scroll-row";
 import { cn } from "@/shared/utils/cn";
 
 import { MainlinePlayTopInfo } from "./mainline-play-top-info";
@@ -58,9 +59,9 @@ export const MainlinePlayTopSection = ({
         ) : null}
       </div>
       {/* On phones the Play's sections are its bottom bar. */}
-      <div className="no-scrollbar relative z-1 -mx-1.5 mt-3.5 overflow-x-auto p-1.5 max-md:hidden sm:mt-4">
+      <ScrollRow className="relative z-1 -mx-1.5 mt-3.5 p-1.5 max-md:hidden sm:mt-4">
         {navigation}
-      </div>
+      </ScrollRow>
     </section>
   );
 

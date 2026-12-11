@@ -217,7 +217,6 @@ export const PokemonDetailLearnsetsCard = ({
             size="sm"
             variant="segment"
             selectedTone="strong"
-            className="no-scrollbar max-w-full max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:*:shrink-0"
             options={groups.map((candidate) => ({
               disabled: candidate.disabled,
               label: candidate.label,
@@ -269,7 +268,6 @@ export const PokemonDetailLearnsetsCard = ({
                   value={method}
                   onValueChange={setPickedMethod}
                   options={methodOptions}
-                  className="no-scrollbar max-w-full max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:*:shrink-0"
                 />
               )}
             </div>

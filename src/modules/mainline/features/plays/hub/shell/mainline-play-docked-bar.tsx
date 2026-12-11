@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { DockedBar } from "@/shared/components/docked-bar";
+import { ScrollRow } from "@/shared/components/scroll-row";
 
 type MainlinePlayDockedBarProps = {
   children: ReactNode;
@@ -40,9 +41,9 @@ export const MainlinePlayDockedBar = ({
     scrollPadding="92px"
     title={title}
     trailing={
-      <div className="no-scrollbar -m-1.5 max-w-full min-w-0 overflow-x-auto p-1.5">
+      <ScrollRow className="-m-1.5 max-w-full min-w-0 p-1.5">
         {navigation}
-      </div>
+      </ScrollRow>
     }
   >
     {children}

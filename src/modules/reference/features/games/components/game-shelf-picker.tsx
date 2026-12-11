@@ -14,9 +14,11 @@ import {
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import type { GameShelfGame } from "@/modules/reference/features/games/types";
 import { Carousel } from "@/shared/components/carousel";
+import { ScrollRow } from "@/shared/components/scroll-row";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import { cn } from "@/shared/utils/cn";
 import { IconTip } from "@/shared/components/icon-tip";
+import { scrollIntoRowView } from "@/shared/hooks/use-scroll-fade";
 import { getScrollBehavior } from "@/shared/utils/motion";
 
 type GameShelfPickerProps = {
@@ -45,9 +47,6 @@ type GameShelfPickerProps = {
 
 /* Where the shelf reads a cover as "in view": past its faded left edge. */
 const READING_EDGE = 0.1;
-
-/* The marks row's side padding (`px-4.5`), kept around a mark scrolled into view. */
-const MARKS_GUTTER = 18;
 
 /*
  * Covers this close to where the shelf opens load at once; the rest wait
@@ -330,19 +329,7 @@ export const GameShelfPicker = ({
       return;
     }
 
-    const rowBox = row.getBoundingClientRect();
-    const markBox = mark.getBoundingClientRect();
-    const gutter = MARKS_GUTTER;
-    const left =
-      markBox.left < rowBox.left + gutter
-        ? markBox.left - rowBox.left - gutter
-        : markBox.right > rowBox.right - gutter
-          ? markBox.right - rowBox.right + gutter
-          : 0;
-
-    if (left) {
-      row.scrollBy({ behavior: getScrollBehavior(), left });
-    }
+    scrollIntoRowView(row, mark);
   }, [markedGeneration]);
 
   const generationOptions = Array.from(firstGameOfGeneration.values()).map(
@@ -415,9 +402,9 @@ export const GameShelfPicker = ({
       </Carousel>
 
       {/* Room above and below, so the scrolling row never cuts the lit mark's band. */}
-      <div
+      <ScrollRow
         ref={marksRef}
-        className="no-scrollbar flex items-center justify-center-safe gap-2 overflow-x-auto px-4.5 py-2"
+        className="flex items-center justify-center-safe gap-2 px-4.5 py-2"
       >
         <span
           aria-hidden
@@ -435,7 +422,7 @@ export const GameShelfPicker = ({
           size="sm"
           value={null}
         />
-      </div>
+      </ScrollRow>
     </div>
   );
 };

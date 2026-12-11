@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
 import {
   BadgeStamp,
@@ -13,6 +13,7 @@ import {
 import { getMilestoneIcon } from "@/modules/mainline/features/plays/shared/utils/milestone-icon";
 import { formatPlayMoment } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
 import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
+import { useScrollFade } from "@/shared/hooks/use-scroll-fade";
 import { cn } from "@/shared/utils/cn";
 
 /*
@@ -130,7 +131,8 @@ export const StampGrid = ({
   onStampSelect: (milestoneId: number, stamp: HTMLElement) => void;
   /*
    * Names a row that scrolls sideways (phones), which can then take focus
-   * so the keyboard can scroll it.
+   * so the keyboard can scroll it. Its ends fade while there is more that
+   * way.
    */
   scrollLabel?: string;
   /* The stamp that slaps down now. */
@@ -144,13 +146,21 @@ export const StampGrid = ({
   stamps: PlayStamp[];
 }) => {
   const clock = useViewerClock();
+  const listRef = useRef<HTMLUListElement>(null);
+
+  useScrollFade(listRef, { enabled: scrollLabel !== undefined });
 
   return (
     <ul
+      ref={listRef}
       aria-label={scrollLabel ?? listLabel}
       data-small-marks={smallMarks || undefined}
       tabIndex={scrollLabel ? 0 : undefined}
-      className={cn("grid", scrollLabel && "focus-ring-inset", className)}
+      className={cn(
+        "grid",
+        scrollLabel && "focus-ring-inset scroll-fade",
+        className,
+      )}
     >
       {stamps.map((saved, index) => {
         const stamp =

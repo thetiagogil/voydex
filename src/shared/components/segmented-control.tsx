@@ -1,11 +1,12 @@
 "use client";
 
 import { Link } from "@/shared/components/link";
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useRef } from "react";
 
 import { IconTip } from "@/shared/components/icon-tip";
 import { getTabPillClassName } from "@/shared/components/tab-pill";
 import { useInFilterBar } from "@/shared/components/filter-bar-controls";
+import { useScrollFade } from "@/shared/hooks/use-scroll-fade";
 import { cn } from "@/shared/utils/cn";
 
 export type SegmentedControlOption<TValue extends string> = {
@@ -150,9 +151,16 @@ export const SegmentedControl = <TValue extends string>({
       : (selectedToneProp ?? (variant === "segment" ? "strong" : "soft"));
   const isNavigation = options.some((option) => option.href !== undefined);
   const Container = isNavigation ? "nav" : "div";
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  /* A row that scrolls fades its ends while there is more that way. */
+  useScrollFade(containerRef, {
+    enabled: variant === "segment" || phoneScroll,
+  });
 
   return (
     <Container
+      ref={containerRef}
       role={isNavigation ? undefined : "group"}
       aria-label={ariaLabel}
       className={cn(
@@ -168,9 +176,9 @@ export const SegmentedControl = <TValue extends string>({
                  * The track is a light ink wash, not a surface colour, so it shows
                  * the same on the page ground, a band and a white card.
                  */
-                "bg-ink/6 no-scrollbar gap-0.5 overflow-x-auto rounded-full p-1",
+                "bg-ink/6 no-scrollbar scroll-fade gap-0.5 overflow-x-auto rounded-full p-1",
         phoneScroll &&
-          "no-scrollbar -mx-(--page-gutter) w-[calc(100%+2*var(--page-gutter))] max-w-none flex-nowrap overflow-x-auto px-(--page-gutter) py-1.5 sm:mx-0 sm:w-auto sm:max-w-full sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0",
+          "no-scrollbar max-sm:scroll-fade -mx-(--page-gutter) w-[calc(100%+2*var(--page-gutter))] max-w-none flex-nowrap overflow-x-auto px-(--page-gutter) py-1.5 sm:mx-0 sm:w-auto sm:max-w-full sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0",
         phoneFit &&
           "max-md:flex max-md:w-full max-md:flex-nowrap max-md:gap-1.5",
         className,

@@ -18,7 +18,10 @@ type CarouselProps = useRender.ComponentProps<"div"> & {
   density?: "compact" | "roomy";
   /* Names the arrows, such as "Earlier games" and "Later games". */
   earlierLabel: string;
-  /* Fades both ends of the row, as the game picker does. */
+  /*
+   * Fades an end of the row while there is more that way (`scroll-fade`),
+   * as the game picker does.
+   */
   fadeEdges?: boolean;
   /*
    * The arrows at first paint, before the row is measured: where it opens. A
@@ -132,7 +135,16 @@ export const Carousel = ({
     onPage?.(direction);
   };
 
-  const scrollerProps: ComponentProps<"div"> & { "data-slot": string } = {
+  const scrollerProps: ComponentProps<"div"> & {
+    "data-fade-end"?: "";
+    "data-fade-ready"?: "";
+    "data-fade-start"?: "";
+    "data-slot": string;
+  } = {
+    /* The ends that fade follow the arrows, from the first paint. */
+    "data-fade-end": fadeEdges && edges.canScrollEnd ? "" : undefined,
+    "data-fade-ready": fadeEdges ? "" : undefined,
+    "data-fade-start": fadeEdges && edges.canScrollStart ? "" : undefined,
     "data-slot": "carousel",
     className: cn(
       /*
@@ -142,8 +154,7 @@ export const Carousel = ({
        */
       "no-scrollbar relative -mb-3 flex items-end justify-center-safe overflow-x-auto pt-9 pb-7 sm:pt-10",
       densityClassNames[density],
-      fadeEdges &&
-        "mask-[linear-gradient(90deg,transparent,black_7%,black_93%,transparent)]",
+      fadeEdges && "scroll-fade [--scroll-fade-size:max(48px,7%)]",
       snap && "snap-x *:snap-center",
       className,
     ),

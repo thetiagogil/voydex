@@ -80,7 +80,7 @@ export const GamePokedexHeadSection = ({
             <SegmentedControl
               ariaLabel={`Pokédexes in ${versionGroupTitle}`}
               selectedTone="strong"
-              className="no-scrollbar -mx-4 w-[calc(100%+2rem)] max-w-none flex-nowrap overflow-x-auto px-4 py-1.5 max-md:hidden sm:mx-0 sm:w-auto sm:max-w-full sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0"
+              className="max-md:hidden"
               value={data.pokedex.slug}
               options={data.pokedexes.map((pokedex) => ({
                 count: data.pokemonCountByPokedexId[pokedex.id],
