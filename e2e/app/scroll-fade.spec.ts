@@ -12,6 +12,9 @@ import { findUnfadedScrollers } from "../support/sideways";
  * animation when motion is off (`useScrollFade`, `scroll-fade`).
  */
 
+/* The width of a faded end (`--scroll-fade-size`). */
+const fadeSize = 48;
+
 /* The Codex entry's docked index of sections, once the band scrolls away. */
 const openSectionBar = async (page: Page, width: number) => {
   await page.setViewportSize({ width, height: 900 });
@@ -74,7 +77,7 @@ test.describe("Rows that scroll sideways", () => {
     await expect(row).not.toHaveAttribute("data-fade-start", "");
     /* Drawn as a mask, never a colour laid over the row. */
     expect(await readFade(row)).toMatchObject({
-      endSize: "24px",
+      endSize: `${fadeSize}px`,
       mask: expect.stringContaining("linear-gradient"),
       startSize: "0px",
     });
@@ -142,8 +145,8 @@ test.describe("Rows that scroll sideways", () => {
             const fade = await readFade(row);
 
             return (
-              (!fade.start || inset.start >= 24) &&
-              (!fade.end || inset.end >= 24)
+              (!fade.start || inset.start >= fadeSize) &&
+              (!fade.end || inset.end >= fadeSize)
             );
           },
           `${await link.textContent()} clear of the fades`,
@@ -157,13 +160,13 @@ test.describe("Rows that scroll sideways", () => {
   test("let a click land on an item half under the fade", async ({ page }) => {
     const row = await openSectionBar(page, 900);
     /* The first link the end fade covers part of. */
-    const index = await row.evaluate((element) => {
-      const edge = element.getBoundingClientRect().right - 24;
+    const index = await row.evaluate((element, size) => {
+      const edge = element.getBoundingClientRect().right - size;
 
       return [...element.querySelectorAll("a")].findIndex(
         (link) => link.getBoundingClientRect().right > edge,
       );
-    });
+    }, fadeSize);
     const link = row.getByRole("link").nth(index);
     const href = await link.getAttribute("href");
     const box = (await link.boundingBox())!;
@@ -222,7 +225,7 @@ test.describe("Rows that scroll sideways", () => {
     );
 
     expect(firstFades.length).toBeGreaterThan(0);
-    expect(new Set(firstFades)).toEqual(new Set(["24px"]));
+    expect(new Set(firstFades)).toEqual(new Set([`${fadeSize}px`]));
   });
 
   test("come and go at once when motion is off", async ({ page }) => {

@@ -425,11 +425,11 @@
  * at once when motion is off. A row that takes keyboard focus itself drops the
  * fade, so its focus ring shows whole round the row.
  */
-/* 24px: an initial value can't be in rem, which depends on the page. */
+/* 48px: an initial value can't be in rem, which depends on the page. */
 @property --scroll-fade-size {
   syntax: "<length-percentage>";
   inherits: false;
-  initial-value: 24px;
+  initial-value: 48px;
 }
 
 @property --scroll-fade-start {

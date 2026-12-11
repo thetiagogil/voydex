@@ -154,7 +154,7 @@ export const Carousel = ({
        */
       "no-scrollbar relative -mb-3 flex items-end justify-center-safe overflow-x-auto pt-9 pb-7 sm:pt-10",
       densityClassNames[density],
-      fadeEdges && "scroll-fade [--scroll-fade-size:7%]",
+      fadeEdges && "scroll-fade [--scroll-fade-size:max(48px,7%)]",
       snap && "snap-x *:snap-center",
       className,
     ),
