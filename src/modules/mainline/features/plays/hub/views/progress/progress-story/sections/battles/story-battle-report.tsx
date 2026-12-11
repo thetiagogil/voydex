@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import {
   ObjectiveEyebrow,
@@ -45,6 +45,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/shared/components/ui/tooltip";
+import { useScrollFade } from "@/shared/hooks/use-scroll-fade";
 import { cn } from "@/shared/utils/cn";
 import {
   Alert,
@@ -466,11 +467,14 @@ const BattleTeam = ({
   party: StoryMatchupParty;
   showMoves: boolean;
 }) => {
+  const rowRef = useRef<HTMLUListElement>(null);
   const powerUps = party.pokemon.flatMap(
     (pokemon) => getPowerUpSentence(pokemon) ?? [],
   );
   /* Without any of their moves there is no back to turn to. */
   const hasBacks = countOpponentsWithMoves(party.pokemon) > 0;
+
+  useScrollFade(rowRef);
 
   return (
     <>
@@ -478,9 +482,12 @@ const BattleTeam = ({
       {/*
        * Three across; on a phone one row you swipe, edge to edge in the
        * sheet, a little of the next
-       * card showing so the row says it goes on.
+       * card showing and the cut end fading so the row says it goes on.
        */}
-      <ul className="max-md:no-scrollbar grid grid-cols-3 gap-2 max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-5 max-md:overflow-x-auto max-md:px-5 max-md:pb-1">
+      <ul
+        ref={rowRef}
+        className="max-md:no-scrollbar max-md:scroll-fade grid grid-cols-3 gap-2 max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-5 max-md:overflow-x-auto max-md:px-5 max-md:pb-1"
+      >
         {party.pokemon.map((pokemon) => (
           <li
             key={pokemon.key}
