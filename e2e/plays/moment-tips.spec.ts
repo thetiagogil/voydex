@@ -9,10 +9,10 @@ import {
 } from "../support/plays";
 
 /*
- * A moment card shows only its quick facts (the kind, when and what
- * happened), and the text that explains it opens in a tip card (#431):
- * on hover, focus or a tap on History, Overview and a Pokémon's own
- * moments, and on hover or focus on Home, where the card is a link.
+ * A moment card shows only its medallion, what happened and when (#477).
+ * What happened opens the text that explains it, with the tip's dots under
+ * it, on hover, focus or a tap: on History, Overview and a Pokémon's own
+ * moments. A card that opens its moment in History (Home) has no tip.
  */
 const noteTitle = "Grinding before Brock";
 const noteRest = "Bring Potions and a Water type for the Rock Gym.";
@@ -63,7 +63,7 @@ const noteCard = (page: Page) =>
     .filter({ visible: true });
 
 test.describe("Moment tips", () => {
-  test("a History card keeps its quick facts and opens the note in a tip", async ({
+  test("what happened opens the note's text, and only that, in a tip", async ({
     page,
     isMobile,
   }) => {
@@ -73,34 +73,32 @@ test.describe("Moment tips", () => {
 
     await addNote(page, playId, false);
     const card = noteCard(page);
-    const trigger = card.getByRole("button", { name: new RegExp(noteTitle) });
+    const words = card.locator(".tip-words");
 
     await expect(card).toContainText(noteTitle);
     await expect(card).not.toContainText(noteRest);
+    /* The medallion says the kind, so no word repeats it. */
+    await expect(card).not.toContainText(/^Note/);
 
-    /* Anywhere on the card opens it, not only its words. */
-    const box = (await card.locator('[data-slot="card"]').boundingBox())!;
-
-    await page.mouse.move(box.x + box.width - 20, box.y + box.height - 14);
+    await words.hover();
     await expect(momentTip(page)).toContainText(noteRest);
-    await expect(momentTip(page)).toContainText(noteTitle);
-    /* When to the minute: the card's press covers its own time's tag. */
-    await expect(momentTip(page)).toContainText(/Today at \d{1,2}:\d{2}/);
+    /* The tip never says again what the card shows. */
+    await expect(momentTip(page)).not.toContainText(noteTitle);
     await expectAccessible(page);
 
     await page.mouse.move(0, 0);
     await expect(momentTip(page)).toBeHidden();
 
-    /* By keyboard: Enter opens it, Escape closes it back on the card. */
-    await trigger.focus();
+    /* By keyboard: Enter opens it, Escape closes it back on the words. */
+    await words.focus();
     await page.keyboard.press("Enter");
     await expect(momentTip(page)).toContainText(noteRest);
     await page.keyboard.press("Escape");
     await expect(momentTip(page)).toBeHidden();
-    await expect(trigger).toBeFocused();
+    await expect(words).toBeFocused();
   });
 
-  test("Latest moments prints the words, and its tip holds them whole", async ({
+  test("Latest moments keeps the words in the tip, off the card", async ({
     page,
     isMobile,
   }) => {
@@ -114,50 +112,32 @@ test.describe("Moment tips", () => {
       .getByRole("article")
       .first();
 
-    await expect(latest).toContainText("Story", forTheAnswer);
-    await latest.getByRole("button").hover();
+    await expect(latest).toBeVisible(forTheAnswer);
+    /* The card says only the day, the date's own tag the time. */
+    await expect(latest).not.toContainText(/\d:\d{2}/);
+    await latest.locator(".tip-words").hover();
     const words = momentTip(page).locator('[data-slot="tip-scroll"]');
 
     await expect(words).not.toHaveText("");
-    /* The card says only the day, the tip the time too. */
-    await expect(latest).not.toContainText(/\d:\d{2}/);
-    await expect(momentTip(page)).toContainText(/Today at \d{1,2}:\d{2}/);
-    /* A short list prints the words too, cut at two lines. */
-    const text = await words.innerText();
-    const preview = latest.locator(".line-clamp-2");
-
-    await expect(preview).toHaveText(text);
-    /* Printed, so a screen reader reads them once, not again as a description. */
-    await expect(latest.getByRole("button")).not.toHaveAttribute(
-      "aria-description",
-      /.+/,
-    );
+    await expect(latest).not.toContainText(await words.innerText());
   });
 
-  test("Home's card opens its moment, its words printed and in a tip", async ({
+  test("Home's card opens its moment, with no tip of its own", async ({
     page,
     isMobile,
   }) => {
     test.skip(isMobile, "A phone has no Home.");
 
-    /* Starting with a partner records its milestone, in the game's words. */
+    /* Starting with a partner records its milestone. */
     await startHistoryPlay(page);
     await page.goto("/app", { waitUntil: "networkidle" });
     const link = page
       .getByRole("region", { name: "Latest moments" })
       .getByRole("link", { name: /Bulbasaur chose you/ });
 
-    await link.hover();
-    const words = momentTip(page).locator('[data-slot="tip-scroll"]');
+    await expect(link.locator(".tip-words")).toHaveCount(0);
 
-    await expect(words).not.toHaveText("");
-    const text = await words.innerText();
-
-    /* Printed on the card, so the link's own words carry them. */
-    await expect(link).toContainText(text);
-    await expect(link).not.toHaveAttribute("aria-description", /.+/);
-
-    /* A click still opens the moment in its Play's History. */
+    /* A click opens the moment in its Play's History. */
     await link.click();
     await page.waitForURL(/\/app\/plays\/play\/history\?id=/);
     await expect(
@@ -165,7 +145,7 @@ test.describe("Moment tips", () => {
     ).not.toHaveCount(0);
   });
 
-  test("a tap on a History card opens its tip on a phone @phone", async ({
+  test("a tap on what happened opens its tip on a phone @phone", async ({
     page,
     isMobile,
   }) => {
@@ -174,13 +154,10 @@ test.describe("Moment tips", () => {
     const playId = await startHistoryPlay(page);
 
     await addNote(page, playId, true);
-    const card = noteCard(page).locator('[data-slot="card"]');
+    const card = noteCard(page);
 
     await expect(card).not.toContainText(noteRest);
-    /* The card's far corner, away from its words, still opens it. */
-    const box = (await card.boundingBox())!;
-
-    await page.touchscreen.tap(box.x + box.width - 20, box.y + box.height - 14);
+    await card.locator(".tip-words").tap();
     await expect(momentTip(page)).toContainText(noteRest);
     await expectAccessible(page);
   });

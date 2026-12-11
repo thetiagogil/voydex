@@ -1,47 +1,32 @@
 import type { ReactNode } from "react";
 
-import { Medallion } from "@/modules/mainline/features/plays/shared/components/medallion";
 import { formatPlayDate } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
-import { appIcons } from "@/shared/components/app-icon";
 import { RangeHeading } from "@/shared/components/range-heading";
 import { cn } from "@/shared/utils/cn";
 
 /*
- * A Play's moments on one line, as History and Overview's recent moments draw
- * them: each moment's medallion sits on the line with its words in a small
- * card beside it, months mark the line where they begin, and where the Play
- * began is the line's origin. Words line up on one edge: a month's name and
- * the starting line start where a card's words do. The line is dashed and
- * runs 28px in, from the first stop's centre to the last one's (28px into
- * the list at each end; a medallion covers the line where it stops). It is
- * drawn once for the whole list, so its dashes keep their rhythm.
+ * History's line: a Play's months on one dashed line, each month's moment
+ * cards beside it, and where the Play began as the line's origin. Only
+ * History draws it, where it joins the months: a short list of moments has
+ * no line (`MomentList`). The line runs down a 24px column, from the first
+ * stop's mark to the last one's, and every card, month name and the start
+ * line up on one edge beside it. It is drawn once for the whole list, so
+ * its dashes keep their rhythm.
  */
 export const PlayTimeline = ({
   children,
   className,
   label,
-  labelledBy,
-  months = false,
 }: {
   children: ReactNode;
   className?: string;
-  /*
-   * The line carries months (History), so it stays from 1024px, where the
-   * moments leave it for a grid. A short list without months (a Play's
-   * latest moments) drops the line there: its cards carry their medallions.
-   */
-  months?: boolean;
-  /* Names the list when no heading does. */
-  label?: string;
-  /* Or the id of the visible label that names it. */
-  labelledBy?: string;
+  /* Names the list. */
+  label: string;
 }) => (
   <ol
     aria-label={label}
-    aria-labelledby={labelledBy}
     className={cn(
-      "before:timeline-line relative grid min-w-0 before:absolute before:inset-y-7 before:left-6.5 before:w-1",
-      !months && "lg:before:hidden",
+      "before:timeline-line relative grid min-w-0 before:absolute before:inset-y-3.5 before:left-2.5 before:w-1",
       className,
     )}
   >
@@ -49,27 +34,39 @@ export const PlayTimeline = ({
   </ol>
 );
 
-/* One stop on the line: a moment, a month, or where the Play began. */
-export const PlayTimelineItem = ({
+/* One stop on the line: a month, or where the Play began. */
+const PlayTimelineStop = ({
   children,
   className,
-  id,
 }: {
   children: ReactNode;
   className?: string;
-  /* A moment's anchor, so a link to it (a Collection "Before" row) lands here. */
-  id?: string;
+}) => <li className={cn("min-w-0 pb-6 last:pb-0", className)}>{children}</li>;
+
+/* A stop's head: its mark on the line, its words beside it. */
+const PlayTimelineHead = ({
+  children,
+  mark,
+}: {
+  children: ReactNode;
+  mark: string;
 }) => (
-  <li id={id} className={cn("relative min-w-0 pb-4 last:pb-0", className)}>
+  <div className="grid min-h-7 grid-cols-[24px_minmax(0,1fr)] items-center gap-3 sm:gap-4">
+    <span
+      aria-hidden
+      className={cn("relative mx-auto size-4.5 rounded-full", mark)}
+    />
     {children}
-  </li>
+  </div>
 );
 
+/* Beside the line: where a stop's cards and words start. */
+const besideLine = "pl-9 sm:pl-10";
+
 /*
- * A month on the line: a small mark, then its name and how many moments, and
- * under it the month's moments (History). Narrower than 1024px they keep to
- * the line; from 1024px they leave it for a grid of cards, two across and
- * three on wide screens, so the line runs from month to month.
+ * A month on the line: its mark, its name and how many moments, and under it
+ * the month's moment cards, one column on phones, two from 1024px and three
+ * on wide screens.
  */
 export const PlayTimelineMonth = ({
   children,
@@ -77,41 +74,54 @@ export const PlayTimelineMonth = ({
   label,
   titleId,
 }: {
-  /* The month's moments, each a `PlayTimelineItem`. */
+  /* The month's moments, each a `PlayTimelineMoment`. */
   children?: ReactNode;
   count: number;
   label: string;
   titleId: string;
 }) => (
-  <PlayTimelineItem className="pt-5 first:pt-0">
-    <div className="grid min-h-14 grid-cols-[56px_minmax(0,1fr)] items-center gap-3 sm:gap-4">
-      <span
-        aria-hidden
-        className="bg-surface inset-ring-mute relative mx-auto size-4.5 rounded-full inset-ring-[3px]"
-      />
+  <PlayTimelineStop>
+    <PlayTimelineHead mark="bg-surface inset-ring-mute inset-ring-[3px]">
       <RangeHeading
-        className="pl-4 sm:pl-5"
         headingLevel={3}
         title={label}
         titleId={titleId}
         count={`${count} ${count === 1 ? "moment" : "moments"}`}
       />
-    </div>
+    </PlayTimelineHead>
     {children ? (
       <ol
         aria-labelledby={titleId}
-        className="grid pt-4 lg:grid-cols-2 lg:gap-4 lg:pl-18 xl:grid-cols-3"
+        className={cn(
+          "grid gap-3 pt-3 lg:grid-cols-2 lg:gap-4 xl:grid-cols-3",
+          besideLine,
+        )}
       >
         {children}
       </ol>
     ) : null}
-  </PlayTimelineItem>
+  </PlayTimelineStop>
+);
+
+/* One moment card in a month. */
+export const PlayTimelineMoment = ({
+  children,
+  className,
+  id,
+}: {
+  children: ReactNode;
+  className?: string;
+  /* A moment's anchor, so a link to it (Home, a Collection "Before" row) lands here. */
+  id?: string;
+}) => (
+  <li id={id} className={cn("min-w-0", className)}>
+    {children}
+  </li>
 );
 
 /*
- * Where the Play began: the line's origin, below the moments when the newest
- * come first, above them when the oldest do. Only its medallion and kicker
- * wear the accent.
+ * Where the Play began: the line's origin, below the months when the newest
+ * come first, above them when the oldest do. Its mark wears the accent.
  */
 export const PlayTimelineStart = ({
   startedOn,
@@ -121,18 +131,14 @@ export const PlayTimelineStart = ({
   const startedOnLabel = formatPlayDate(startedOn, "");
 
   return (
-    <PlayTimelineItem className="pt-2">
-      <div className="grid min-h-14 grid-cols-[56px_minmax(0,1fr)] items-center gap-3 sm:gap-4">
-        <Medallion
-          content={{ icon: appIcons.milestones.story, kind: "start" }}
+    <PlayTimelineStop>
+      <PlayTimelineHead mark="bg-action">
+        <RangeHeading
+          headingLevel={3}
+          title="Started"
+          count={startedOnLabel || undefined}
         />
-        <div className="grid min-w-0 gap-0.5 pl-4 sm:pl-5">
-          <p className="text-ink-2 copy-label">
-            {startedOnLabel ? `Started ${startedOnLabel}` : "Started"}
-          </p>
-          <p className="title-card">Your Play starts here</p>
-        </div>
-      </div>
-    </PlayTimelineItem>
+      </PlayTimelineHead>
+    </PlayTimelineStop>
   );
 };

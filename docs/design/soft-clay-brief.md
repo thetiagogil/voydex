@@ -123,7 +123,7 @@ Restyled shadcn primitives (Button, Dialog, Sheet, Menu, Select, Tooltip, Input,
 2. **PokemonCard** with caught, seen and missing states
 3. **Sticker / TeamTile** (owned, with lip)
 4. **TypeChip / TypeDot**
-5. **Medallion** and **RecordRow** (moments)
+5. **Medallion** and **MomentCard** (moments)
 6. **Stamp** (badge, tilted) and the stamp card
 7. **ProgressBar** (game accent)
 8. **PlayToken** (a Play's cover on its game tile)

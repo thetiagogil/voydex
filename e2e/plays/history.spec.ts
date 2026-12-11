@@ -19,8 +19,8 @@ test.describe("History", () => {
     const line = page.getByRole("list", { name: "Moments" });
     const stops = line.locator(":scope > li");
 
-    /* Newest first: the starting line closes the list. */
-    await expect(stops.last()).toContainText("Your Play starts here");
+    /* Newest first: where the Play started closes the line. */
+    await expect(stops.last()).toContainText(/^Started/);
     await expectAccessible(page);
 
     /* Each month lists its own moments, named after it. */
@@ -32,13 +32,15 @@ test.describe("History", () => {
     await page.getByRole("button", { name: "Show search and filters" }).click();
     await page.getByRole("combobox", { name: "Sort History" }).click();
     await page.getByRole("option", { name: "Oldest first" }).click();
-    await expect(stops.first()).toContainText("Your Play starts here");
+    await expect(stops.first()).toContainText(/^Started/);
 
     /* A filter shows part of the story, so the start of it steps away. */
     await page
       .getByRole("form", { name: "Filter History" })
       .getByRole("button", { name: /^Story/ })
       .click();
-    await expect(line).not.toContainText("Your Play starts here");
+    await expect(
+      line.getByRole("heading", { name: "Started", exact: true }),
+    ).toHaveCount(0);
   });
 });
