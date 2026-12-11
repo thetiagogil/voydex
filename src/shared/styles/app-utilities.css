@@ -68,24 +68,48 @@
 }
 
 /*
- * An item a link can land on (`landOnHash`): while it is the one you were
- * sent to (`data-landed`), its card wears the blue ring of every pick, as
- * the card you have open does, drawn as an outline so the card keeps its
- * own line, then the ring fades away (`fading`, timed in `landing.ts`;
- * Motion None drops it at once). It takes focus without the keyboard ring:
- * the blue ring is the mark.
+ * An item a link can land on (`landOnHash`): the moment you arrive
+ * (`data-landed`), its card flashes the blue ring of every pick, as the card
+ * you have open wears it, drawn as an outline so the card keeps its own
+ * line: in at once, a short hold, then out, under a second in all (timed with
+ * `landedMs` in `landing.ts`). On Motion None the ring shows still for that
+ * moment, then goes. It takes focus without the keyboard ring: the flash is
+ * the mark.
  */
+@keyframes landed-flash {
+  0% {
+    outline-color: transparent;
+  }
+
+  12%,
+  45% {
+    outline-color: var(--calm);
+  }
+
+  100% {
+    outline-color: transparent;
+  }
+}
+
 @utility landed-ring {
   outline: none;
 
   &[data-landed] [data-slot="card"] {
-    outline: 2.5px solid var(--calm);
+    outline: 2.5px solid transparent;
     outline-offset: 2px;
+    animation: landed-flash 900ms ease-out;
   }
 
-  &[data-landed="fading"] [data-slot="card"] {
-    outline-color: transparent;
-    transition: outline-color 700ms ease-out;
+  :root[data-motion="none"] &[data-landed] [data-slot="card"] {
+    outline-color: var(--calm);
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-landed] [data-slot="card"] {
+      outline-color: var(--calm);
+      animation: none;
+    }
   }
 }
 

@@ -1,11 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import {
-  landedFadeMs,
-  landedHoldMs,
-  landOnHash,
-  landingProps,
-} from "./landing";
+import { landedMs, landOnHash, landingProps } from "./landing";
 
 /* A page with a few elements by id, enough for `landOnHash` to walk. */
 const fakePage = (hash: string, ids: Record<string, boolean>) => {
@@ -59,18 +54,15 @@ describe("landOnHash", () => {
     });
   });
 
-  it("holds the mark a moment, fades it, then takes it away", () => {
+  it("marks it only for the moment of its flash", () => {
     vi.useFakeTimers();
     const { elements, page } = fakePage("#moment-a", { "moment-a": true });
-    const mark = () => elements["moment-a"].getAttribute("data-landed");
 
     landOnHash(page);
-    vi.advanceTimersByTime(landedHoldMs - 1);
-    expect(mark()).toBe("");
+    vi.advanceTimersByTime(landedMs - 1);
+    expect(elements["moment-a"].hasAttribute("data-landed")).toBe(true);
     vi.advanceTimersByTime(1);
-    expect(mark()).toBe("fading");
-    vi.advanceTimersByTime(landedFadeMs);
-    expect(mark()).toBeNull();
+    expect(elements["moment-a"].hasAttribute("data-landed")).toBe(false);
   });
 
   it("moves the mark when the link names another item", () => {

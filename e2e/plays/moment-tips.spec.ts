@@ -145,11 +145,10 @@ test.describe("Moment tips", () => {
       .locator("[data-landing]")
       .filter({ hasText: "Bulbasaur chose you" });
 
-    await expect(landed).toHaveAttribute("data-landed");
     await expect(landed).toBeFocused();
     await expect(landed).toBeInViewport();
 
-    /* The mark holds a moment, then fades away by itself. */
+    /* Its mark is a quick flash, gone by itself. */
     await expect(landed).not.toHaveAttribute("data-landed", /.*/, {
       timeout: 5_000,
     });

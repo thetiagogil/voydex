@@ -11,14 +11,13 @@ export const landingProps = (id: string | undefined) =>
   id ? ({ id, [landingAttribute]: "", tabIndex: -1 } as const) : ({} as const);
 
 /*
- * How long the ring holds, then how long until it is gone: a little longer
- * than its fade (700ms in `landed-ring`), so it is never cut short.
+ * How long the item is marked: a little longer than its flash (900ms in
+ * `landed-ring`), so the flash is never cut short.
  */
-export const landedHoldMs = 1600;
-export const landedFadeMs = 900;
+export const landedMs = 1000;
 
-/* The timers of the latest landing, so a new one starts clean. */
-let landedTimers: ReturnType<typeof setTimeout>[] = [];
+/* The timer of the latest landing, so a new one starts clean. */
+let landedTimer: ReturnType<typeof setTimeout> | undefined;
 
 /*
  * Lands on the item a link points at (`#moment-…`), the one way for every
@@ -26,9 +25,8 @@ let landedTimers: ReturnType<typeof setTimeout>[] = [];
  * from the device after the browser has looked for the anchor, so the page
  * calls this once they are drawn: it brings the item into the middle of the
  * view, at once, gives it focus (a screen reader reads it) and marks it
- * with the blue ring of every pick, which holds a moment and fades away,
- * as a phone does when it takes you to one message. On Motion None it holds
- * as long, then goes at once. Only an element marked with `landingProps` is
+ * with a quick flash of the blue ring of every pick, as a phone does when it
+ * takes you to one message. Only an element marked with `landingProps` is
  * landed on, so a section's anchor (`#learnset`) keeps its own behaviour.
  * Returns the element it landed on.
  */
@@ -40,24 +38,17 @@ export const landOnHash = (root: Document = document): HTMLElement | null => {
     return null;
   }
 
-  landedTimers.forEach(clearTimeout);
+  clearTimeout(landedTimer);
   root
     .querySelectorAll(`[${landedAttribute}]`)
     .forEach((element) => element.removeAttribute(landedAttribute));
   target.setAttribute(landedAttribute, "");
   target.scrollIntoView({ block: "center" });
   target.focus({ preventScroll: true });
-  landedTimers = [
-    /* `landed-ring` fades the ring out while it says "fading". */
-    setTimeout(
-      () => target.setAttribute(landedAttribute, "fading"),
-      landedHoldMs,
-    ),
-    setTimeout(
-      () => target.removeAttribute(landedAttribute),
-      landedHoldMs + landedFadeMs,
-    ),
-  ];
+  landedTimer = setTimeout(
+    () => target.removeAttribute(landedAttribute),
+    landedMs,
+  );
 
   return target;
 };
