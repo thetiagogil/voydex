@@ -25,9 +25,9 @@ test.describe("Team analysis", () => {
       "Knockout power",
       "Weakness control",
     ]) {
-      /* Each card says why it reads the way it does. */
+      /* Each card's title opens why it reads the way it does. */
       await expect(
-        page.getByRole("button", { name: new RegExp(`^Why ${title} reads`) }),
+        page.getByRole("button", { name: title, exact: true }),
       ).toBeVisible(forTheAnswer);
     }
 
@@ -38,7 +38,9 @@ test.describe("Team analysis", () => {
       ),
     ).toBeVisible();
 
-    await page.getByRole("button", { name: /^Why Team health reads/ }).click();
+    await page
+      .getByRole("button", { name: "Team health", exact: true })
+      .click();
     const why = page.getByRole("dialog");
     await expect(why).toContainText(
       "six typical Pokémon of mixed types, as strong as yours, at Lv. 50 (your levels aren't recorded). The types are shared across your whole team, so every Pokémon counts.",
@@ -67,7 +69,7 @@ test.describe("Team analysis", () => {
       waitUntil: "networkidle",
     });
     await expect(
-      page.getByRole("button", { name: /^Why Team health reads/ }),
+      page.getByRole("button", { name: "Team health", exact: true }),
     ).toBeVisible(forTheAnswer);
 
     /* The tab names the page: no title, and its one summary line stays. */

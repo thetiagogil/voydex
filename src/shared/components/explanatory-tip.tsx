@@ -32,27 +32,33 @@ type ExplanatoryTipProps = Pick<
   inert?: boolean;
   nativeButton?: ComponentProps<typeof PopoverTrigger>["nativeButton"];
   pinOnPress?: boolean;
-  /* Without a trigger, the tip opens from v3's small "i" dot. */
+  /* A trigger of the caller's own: a tile, a chip, a card's words. */
   trigger?: NonNullable<ComponentProps<typeof PopoverTrigger>["render"]>;
-  /* The accessible name of the default "i" dot. */
+  /*
+   * The trigger's accessible name where its words alone don't say what
+   * opens ("Why Team health reads Weak"). It starts with or holds the
+   * words, so a spoken command that names them still finds it.
+   */
   triggerLabel?: string;
   /*
-   * `info` is the "i" dot; `warn` and `danger` turn it into a soft "!" that
+   * `info` is the "i"; `warn` and `danger` turn it into a soft "!" that
    * flags something to look at (a Plan slot that needs something).
    */
   triggerTone?: InfoDotTone;
   /*
-   * One look per place. `dot` is the tip button wherever it stands on its
-   * own: beside a title, a figure, a value or a button. `icon` is the
-   * outlined info icon at the end of a chip. `subtle` is that icon smaller
-   * and faded, only inside a picker (an option's row, and the field that
-   * shows the pick). `raised` is the 24px white bubble, only on a card's
-   * corner (inside a `CornerBubble`).
+   * One look per place. `words` (the default) is the rule everywhere: the
+   * name itself opens its tip (an ability, a move, a rule, a card's title),
+   * with a dotted line under it that says so before any hover, on a phone
+   * too. `subtle` is a faint "i" at the end of a picker's row, on a touch
+   * screen only, as a tap there picks the row; a mouse opens the tip from
+   * the option's name (`HoverInfo`). `raised` is the 24px white bubble, a
+   * mark on a card's corner that says the card has something to know (a
+   * collectible that needs something, a warning).
    */
   triggerVariant?: InfoDotVariant;
 };
 
-type InfoDotVariant = "dot" | "icon" | "raised" | "subtle";
+type InfoDotVariant = "raised" | "subtle" | "words";
 type InfoDotTone = "danger" | "info" | "warn";
 
 const infoDotToneClassNames: Record<InfoDotTone, string> = {
@@ -61,32 +67,31 @@ const infoDotToneClassNames: Record<InfoDotTone, string> = {
   warn: "bg-warn-soft text-warn-ink hover:text-warn-ink",
 };
 
-/* v3 `.infotip`: a round "i" dot with at least a 38px hit area, 44px on phones. */
+/* A round mark with at least a 38px hit area, 44px on phones. */
 const infoDotClassName =
   "text-ink-2 hover:text-ink relative inline-grid shrink-0 cursor-help place-items-center rounded-full align-middle transition-colors focus-ring";
 
 const infoDotVariantClassNames: Record<
-  InfoDotVariant,
+  Exclude<InfoDotVariant, "words">,
   { dot: string; glyph: string }
 > = {
-  dot: {
-    /* A light ink wash, so the disc shows on white, a band and a tint alike. */
-    dot: "bg-ink/8 size-4.5 after:absolute after:-inset-2.5 max-md:after:-inset-3.25",
-    glyph: "text-12",
-  },
-  icon: {
-    dot: "text-ink-3 size-4.5 after:absolute after:-inset-2.5 max-md:after:-inset-3.25",
-    glyph: "",
-  },
   raised: {
     dot: "bg-surface bubble size-6 after:absolute after:-inset-2 max-md:after:-inset-2.5",
     glyph: "text-13",
   },
   subtle: {
-    dot: "text-ink-3 size-3.5 opacity-60 hover:opacity-100 after:absolute after:-inset-2.5 max-md:after:-inset-3.75",
+    dot: "text-ink-3 size-3.5 opacity-60 hover:opacity-100 pointer-fine:hidden after:absolute after:-inset-2.5 max-md:after:-inset-3.75",
     glyph: "",
   },
 };
+
+/*
+ * Words that open a tip: they keep the line's size, weight and colour, with
+ * a dotted line under them (solid under the pointer), and reach 44px tall on
+ * a phone. Inline, so a long name wraps or cuts with its line.
+ */
+export const tipWordsClassName =
+  "focus-ring relative cursor-help rounded-xs underline decoration-dotted underline-offset-3 hover:decoration-solid max-md:after:absolute max-md:after:-inset-x-1 max-md:after:-inset-y-3.25 max-md:after:content-['']";
 
 export const ExplanatoryTip = ({
   align,
@@ -99,9 +104,9 @@ export const ExplanatoryTip = ({
   side = "top",
   sideOffset,
   trigger,
-  triggerLabel = "More information",
+  triggerLabel,
   triggerTone = "info",
-  triggerVariant = "dot",
+  triggerVariant = "words",
 }: ExplanatoryTipProps) => {
   const [open, setOpen] = useState(false);
   const openedByKeyboardFocus = useRef(false);
@@ -150,12 +155,19 @@ export const ExplanatoryTip = ({
         openOnHover
         delay={tooltipDelay}
         closeDelay={hoverCloseDelay}
-        nativeButton={inert ? false : nativeButton}
+        nativeButton={
+          inert || (!trigger && triggerVariant === "words")
+            ? false
+            : nativeButton
+        }
         /* In a list's row it is no control of its own: never a tab stop. */
         {...(inert ? { role: "presentation", tabIndex: -1 } : {})}
         render={
           trigger ??
-          (inert ? (
+          (triggerVariant === "words" ? (
+            /* A span, so the words wrap or cut with their line. */
+            <span aria-label={triggerLabel} className={tipWordsClassName} />
+          ) : inert ? (
             <span
               aria-hidden
               className={cn(
@@ -173,7 +185,7 @@ export const ExplanatoryTip = ({
           ) : (
             <button
               type="button"
-              aria-label={triggerLabel}
+              aria-label={triggerLabel ?? "More information"}
               className={cn(
                 infoDotClassName,
                 infoDotVariantClassNames[triggerVariant].dot,
@@ -235,8 +247,8 @@ export const ExplanatoryTip = ({
         }}
       >
         {children ??
-          (trigger ? null : triggerVariant === "icon" ||
-            triggerVariant === "subtle" ? (
+          (trigger || triggerVariant === "words" ? null : triggerVariant ===
+            "subtle" ? (
             <AppIcon icon={appIcons.status.info} size="sm" />
           ) : (
             <span

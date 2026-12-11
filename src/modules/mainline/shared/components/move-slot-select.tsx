@@ -247,7 +247,17 @@ export const MoveSlotSelect = ({
                         ) : null}
                         <MoveType option={option} />
                         <span className="min-w-0 flex-1 truncate">
-                          {option.label}
+                          <HoverInfo
+                            inline
+                            side="right"
+                            card={
+                              hasMoveTip(option) ? (
+                                <MoveTip move={toMoveTipMove(option)} />
+                              ) : undefined
+                            }
+                          >
+                            {option.label}
+                          </HoverInfo>
                         </span>
                         <MoveCategoryIcon damageClass={option.category} />
                         {hasMoveTip(option) ? (

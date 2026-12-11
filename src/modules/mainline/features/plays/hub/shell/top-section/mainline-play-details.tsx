@@ -22,7 +22,6 @@ import {
   PopoverTrigger,
 } from "@/shared/components/ui/popover";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
-import { IconTip } from "@/shared/components/icon-tip";
 import { TipNamed } from "@/shared/components/tip-parts";
 
 type PlayDetailRow = {
@@ -35,33 +34,30 @@ type PlayDetailRow = {
 
 /*
  * Rules and tags as small chips, so a long list wraps instead of piling up.
- * A chip with more to say (Level caps' cap) ends with an info icon and its tip.
+ * A chip with more to say opens it from its name: what the rule asks, or
+ * what it reads for this Play now (Level caps' cap).
  */
 const PlayDetailChips = ({
   items,
   label,
 }: {
-  items: { id: string; name: string; tip?: ReactNode; title?: string }[];
+  items: { id: string; name: string; tip?: ReactNode }[];
   label: string;
 }) => (
   <ul aria-label={label} className="flex flex-wrap gap-2">
     {items.map((item) => (
       <li key={item.id}>
-        <IconTip
-          label={item.title}
-          trigger={
-            <TagLabel>
+        <TagLabel>
+          {item.tip ? (
+            <ExplanatoryTip
+              content={<TipNamed name={item.name}>{item.tip}</TipNamed>}
+            >
               {item.name}
-              {item.tip ? (
-                <ExplanatoryTip
-                  content={<TipNamed name={item.name}>{item.tip}</TipNamed>}
-                  triggerLabel={`About ${item.name}`}
-                  triggerVariant="icon"
-                />
-              ) : null}
-            </TagLabel>
-          }
-        />
+            </ExplanatoryTip>
+          ) : (
+            item.name
+          )}
+        </TagLabel>
       </li>
     ))}
   </ul>
@@ -112,8 +108,7 @@ const getPlayDetailRows = (data: MainlinePlayShellData): PlayDetailRow[] => {
               items={data.rules.map((rule) => ({
                 id: rule.id,
                 name: rule.label,
-                tip: data.ruleNotes[rule.id],
-                title: rule.description ?? undefined,
+                tip: data.ruleNotes[rule.id] ?? rule.description,
               }))}
             />
           ),

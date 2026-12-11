@@ -382,7 +382,7 @@ export const CollectiblesPhoneSection = ({
       </h2>
       {/*
        * One line on the band: which collectible (a picker where the game
-       * has several), how much of it is found, and its reward behind an "i".
+       * has several), and how much of it is found, which opens its reward.
        */}
       <PhonePinnedBar joined label={`${group.name} found`}>
         <div className="flex min-h-11 min-w-0 items-center gap-2">
@@ -413,24 +413,35 @@ export const CollectiblesPhoneSection = ({
             </p>
           )}
           <p className="text-ink-2 copy-note ml-auto shrink-0 tabular-nums">
-            <b className="text-ink font-extrabold">{counts.collectedCount}</b>{" "}
-            of {counts.totalCount} found
+            {group.reward ? (
+              <ExplanatoryTip
+                align="end"
+                triggerLabel={`${counts.collectedCount} of ${counts.totalCount} found, and what all ${group.name} earn`}
+                content={
+                  <TipNamed name="Reward" width="sm">
+                    {group.reward}
+                  </TipNamed>
+                }
+              >
+                <b className="text-ink font-extrabold">
+                  {counts.collectedCount}
+                </b>{" "}
+                of {counts.totalCount} found
+              </ExplanatoryTip>
+            ) : (
+              <>
+                <b className="text-ink font-extrabold">
+                  {counts.collectedCount}
+                </b>{" "}
+                of {counts.totalCount} found
+              </>
+            )}
             {areaSummaries.length > 1 ? (
               <span className="sr-only">
                 , {completeAreaCount} of {areaSummaries.length} areas complete
               </span>
             ) : null}
           </p>
-          {group.reward ? (
-            <ExplanatoryTip
-              triggerLabel={`What all ${group.name} earn`}
-              content={
-                <TipNamed name="Reward" width="sm">
-                  {group.reward}
-                </TipNamed>
-              }
-            />
-          ) : null}
         </div>
       </PhonePinnedBar>
       {isSmallSet ? (

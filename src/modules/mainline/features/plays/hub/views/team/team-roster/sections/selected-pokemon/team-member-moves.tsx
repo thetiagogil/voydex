@@ -32,40 +32,44 @@ const TeamMoveRow = ({ move }: { move: TeamMove }) => {
           className="empty-slot size-5.5 shrink-0 rounded-full"
         />
       )}
-      <span className="copy-strong min-w-0 flex-1 truncate">{move.name}</span>
+      <span className="copy-strong min-w-0 flex-1 truncate">
+        {move.effect || move.power || move.accuracy || move.pp ? (
+          <ExplanatoryTip
+            content={
+              <MoveTip
+                move={{
+                  accuracy: move.accuracy,
+                  /* A Z-Move or Max Move reads its own way: no category of its own. */
+                  category: move.detail ? null : move.category,
+                  effect: move.effect,
+                  name: move.name,
+                  power: move.power,
+                  pp: move.pp,
+                  typeName: move.type?.name,
+                  typeSlug,
+                }}
+              />
+            }
+          >
+            {move.name}
+          </ExplanatoryTip>
+        ) : (
+          move.name
+        )}
+      </span>
       {move.detail ? (
         <span className="text-ink-tint copy-mark shrink-0">{move.detail}</span>
       ) : (
         <MoveCategoryIcon damageClass={move.category} />
       )}
-      {move.effect || move.power || move.accuracy || move.pp ? (
-        <ExplanatoryTip
-          content={
-            <MoveTip
-              move={{
-                accuracy: move.accuracy,
-                /* A Z-Move or Max Move reads its own way: no category of its own. */
-                category: move.detail ? null : move.category,
-                effect: move.effect,
-                name: move.name,
-                power: move.power,
-                pp: move.pp,
-                typeName: move.type?.name,
-                typeSlug,
-              }}
-            />
-          }
-          triggerLabel={`About ${move.name}`}
-        />
-      ) : null}
     </li>
   );
 };
 
 /*
  * The recorded moves, each on its type's tint in one line like the editor's:
- * type icon, name, and its category's icon (or what it came from) at the
- * end; or
+ * type icon, name (which opens what the move does), and its category's icon
+ * (or what it came from) at the end; or
  * what a battle mechanic turns them into (Z-Moves, Max Moves), under its own
  * title.
  */
