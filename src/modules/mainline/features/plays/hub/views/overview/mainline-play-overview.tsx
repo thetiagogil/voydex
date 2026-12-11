@@ -72,7 +72,6 @@ export const MainlinePlayOverview = ({
       }}
       events={data.timelinePreview}
       historyHref={appRoutes.mainlinePlayHistory(playId)}
-      startedOn={data.play.started_on}
     />
   );
 

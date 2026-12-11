@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   PlayTimeline,
-  PlayTimelineItem,
+  PlayTimelineMoment,
   PlayTimelineMonth,
   PlayTimelineStart,
 } from "./play-timeline";
@@ -17,14 +17,14 @@ describe("PlayTimeline", () => {
     );
 
     expect(markup).toContain('aria-label="Moments"');
-    expect(markup).toContain("Your Play starts here");
-    expect(markup).toContain("Started Feb 12, 2025");
+    expect(markup).toContain(">Started<");
+    expect(markup).toContain("Feb 12, 2025");
   });
 
   it("says just Started when the day is unknown", () => {
     expect(
       renderToStaticMarkup(<PlayTimelineStart startedOn={null} />),
-    ).toContain(">Started<");
+    ).not.toMatch(/\d{4}/);
   });
 
   it("marks a month with its name and how many moments it holds", () => {
@@ -36,23 +36,27 @@ describe("PlayTimeline", () => {
     expect(markup).toContain("1 moment");
   });
 
-  it("draws one dashed line, from the first stop's centre to the last's", () => {
+  it("draws one dashed line, from the first stop's mark to the last's", () => {
     const markup = renderToStaticMarkup(
-      <PlayTimeline>
-        <PlayTimelineItem id="moment-1">x</PlayTimelineItem>
+      <PlayTimeline label="Moments">
+        <PlayTimelineMonth count={1} label="July 2026" titleId="m-2026-07">
+          <PlayTimelineMoment id="moment-1">x</PlayTimelineMoment>
+        </PlayTimelineMonth>
       </PlayTimeline>,
     );
 
     expect(markup).toContain('id="moment-1"');
     expect(markup).toContain("before:timeline-line");
-    expect(markup).toContain("before:inset-y-7");
+    /* Half a stop's 28px head: the line starts and ends at a mark's centre. */
+    expect(markup).toContain("before:inset-y-3.5");
+    expect(markup).toContain("min-h-7");
   });
 
   it("lists a month's moments under it, in a grid from 1024px", () => {
     const markup = renderToStaticMarkup(
       <PlayTimelineMonth count={2} label="July 2026" titleId="m-2026-07">
-        <PlayTimelineItem>a</PlayTimelineItem>
-        <PlayTimelineItem>b</PlayTimelineItem>
+        <PlayTimelineMoment>a</PlayTimelineMoment>
+        <PlayTimelineMoment>b</PlayTimelineMoment>
       </PlayTimelineMonth>,
     );
 

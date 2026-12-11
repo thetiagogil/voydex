@@ -93,9 +93,9 @@ export type PublicPlayArt = {
   /* An earned gym badge stamp at its resting tilt, decorative. */
   badgeStamp: (props: PublicBadge & { tilt: number }) => ReactNode;
   /* One moment as the Play's history lists it. */
-  recordRow: (props: {
+  momentCard: (props: {
     headline: ReactNode;
-    kicker: ReactNode;
     moment: PublicMoment;
+    when: string;
   }) => ReactNode;
 };

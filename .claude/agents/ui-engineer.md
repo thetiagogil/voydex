@@ -76,7 +76,7 @@ they win.
   where they disagree; never overwrite a restyled primitive with the CLI, and
   point a new primitive's `cn` import at `@/shared/utils/cn`.
 - Voydex components (PokemonCard, PokemonCollectorCard, PokemonTypeBadge, Medallion,
-  RecordRow, BadgeStamp, SegmentedControl, StatusBadge, EmptyState,
+  MomentCard, BadgeStamp, SegmentedControl, StatusBadge, EmptyState,
   PageHeader, DetailSectionCard) are listed with their paths in the design
   system. Reuse before you add.
 - Icons only through `appIcons` and `AppIcon`

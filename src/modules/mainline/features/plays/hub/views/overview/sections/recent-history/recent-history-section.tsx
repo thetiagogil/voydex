@@ -1,22 +1,18 @@
 import { useId } from "react";
 
-import { PlayMomentRow } from "@/modules/mainline/features/plays/shared/components/play-moment-row";
-import {
-  PlayTimeline,
-  PlayTimelineItem,
-  PlayTimelineStart,
-} from "@/modules/mainline/features/plays/hub/components/play-timeline";
+import { MomentList } from "@/modules/mainline/features/plays/shared/components/moment-card";
+import { PlayMomentCard } from "@/modules/mainline/features/plays/shared/components/play-moment-card";
+import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
 import type { PlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
-import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
 import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
 import { SectionHead } from "@/shared/components/section-head";
+import { Card } from "@/shared/components/ui/card";
 
 type RecentHistorySectionProps = {
   context: PlayMomentContext;
   events: MainlinePlayTimelineEvent[];
   historyHref: string;
-  startedOn: string | null;
 };
 
 const recentMomentLimit = 3;
@@ -24,14 +20,13 @@ const recentMomentLimit = 3;
 /*
  * Latest moments: the Play's newest records as moment cards, the same ones
  * History draws, under a heading on the wall (as Home's are), with the way
- * on to History once there are any. While there are fewer than three, where
- * the Play began closes the list.
+ * on to History once there are any. A short list has no line: History alone
+ * draws it.
  */
 export const RecentHistorySection = ({
   context,
   events,
   historyHref,
-  startedOn,
 }: RecentHistorySectionProps) => {
   const headingId = useId();
   const moments = events.slice(0, recentMomentLimit);
@@ -48,26 +43,34 @@ export const RecentHistorySection = ({
           moments.length ? { href: historyHref, label: "History" } : undefined
         }
       />
-      <PlayTimeline labelledBy={headingId}>
-        {moments.map((event, index) => {
-          const happenedAt = getPlayMomentInstant(event);
+      {moments.length ? (
+        <MomentList labelledBy={headingId}>
+          {moments.map((event, index) => {
+            const happenedAt = getPlayMomentInstant(event);
 
-          return (
-            <PlayTimelineItem key={event.event_id ?? `${event.title}-${index}`}>
-              <PlayMomentRow
-                context={context}
-                event={event}
-                preview
-                variant="timeline"
-                when={happenedAt ? <PlayMomentTime value={happenedAt} /> : null}
-              />
-            </PlayTimelineItem>
-          );
-        })}
-        {moments.length < recentMomentLimit ? (
-          <PlayTimelineStart startedOn={startedOn} />
-        ) : null}
-      </PlayTimeline>
+            return (
+              <li
+                key={event.event_id ?? `${event.title}-${index}`}
+                className="min-w-0"
+              >
+                <PlayMomentCard
+                  context={context}
+                  event={event}
+                  when={
+                    happenedAt ? <PlayMomentTime value={happenedAt} /> : null
+                  }
+                />
+              </li>
+            );
+          })}
+        </MomentList>
+      ) : (
+        <Card>
+          <p className="text-ink-2 copy-body">
+            What happens in this Play shows up here.
+          </p>
+        </Card>
+      )}
     </section>
   );
 };

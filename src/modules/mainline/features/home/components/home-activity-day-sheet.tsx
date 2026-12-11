@@ -10,7 +10,8 @@ import {
   type HomeActivityDay,
 } from "@/modules/mainline/features/home/data/home-activity-model";
 import type { HomeActivity } from "@/modules/mainline/features/home/types";
-import { PlayMomentRow } from "@/modules/mainline/features/plays/shared/components/play-moment-row";
+import { MomentList } from "@/modules/mainline/features/plays/shared/components/moment-card";
+import { PlayMomentCard } from "@/modules/mainline/features/plays/shared/components/play-moment-card";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
 import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
@@ -67,21 +68,19 @@ export const HomeActivityDayMoments = ({
             </span>
           }
         >
-          <ul aria-labelledby={titleId} className="flex flex-col gap-3">
+          <MomentList labelledBy={titleId}>
             {play.moments.map((moment, index) => {
               const happenedAt = getPlayMomentInstant(moment.event);
 
               return (
                 <li key={moment.event.event_id ?? index} className="min-w-0">
-                  <PlayMomentRow
+                  <PlayMomentCard
                     context={context}
                     event={moment.event}
                     href={appRoutes.mainlinePlayHistoryMoment(
                       play.playId,
                       moment.event.event_id ?? "",
                     )}
-                    preview
-                    variant="card"
                     when={
                       happenedAt ? (
                         <PlayMomentTime value={happenedAt} format="time" />
@@ -91,7 +90,7 @@ export const HomeActivityDayMoments = ({
                 </li>
               );
             })}
-          </ul>
+          </MomentList>
         </SheetSection>
       );
     })}
