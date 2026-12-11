@@ -21,7 +21,7 @@ describe("MoreTip", () => {
     expect(markup).toContain(">4 more</button>");
   });
 
-  it("shows it can be opened before any hover: bold, with spaced dots", () => {
+  it("shows it can be opened before any hover: bold, with soft dots", () => {
     const markup = render();
 
     expect(markup).toContain("font-bold");

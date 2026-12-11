@@ -183,22 +183,20 @@
 }
 
 /*
- * Words that open a tip (#474): small round dots under them, spaced apart
- * at about half the words' own colour, so they hint without reading as a
- * link. Under the pointer they join into a solid line. A texture drawn on
- * each line the words wrap onto, so it follows a name over two lines.
+ * Words that open a tip (#474): the browser's own square dots under them,
+ * at half the words' colour, so they hint without reading as a link and
+ * stay whole and sharp on every screen and on every line a name wraps
+ * onto. Under the pointer the dots take the words' full colour.
  */
 @utility tip-words {
-  --tip-dot: color-mix(in oklab, currentColor 55%, transparent);
-  padding-bottom: 2px;
-  background: radial-gradient(circle, var(--tip-dot) 0.8px, transparent 1.1px) 0
-    100% / 4px 3px repeat-x;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
 
   &:hover {
-    background: linear-gradient(currentColor, currentColor) 0
-      calc(100% - 0.5px) / 100% 1px no-repeat;
+    text-decoration-color: currentColor;
   }
 }
 

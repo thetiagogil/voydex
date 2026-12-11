@@ -87,7 +87,7 @@ const infoDotVariantClassNames: Record<
 
 /*
  * Words that open a tip: they keep the line's size, weight and colour, with
- * spaced dots under them (`tip-words`, solid under the pointer), and reach
+ * soft dots under them (`tip-words`, full colour under the pointer), and reach
  * 44px tall on a phone. Inline, so a long name wraps or cuts with its line.
  */
 export const tipWordsClassName =
