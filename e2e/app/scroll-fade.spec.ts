@@ -91,6 +91,29 @@ test.describe("Rows that scroll sideways", () => {
       .toEqual(["0px", "0px"]);
   });
 
+  test("open on the first section with every one in reach", async ({
+    page,
+  }) => {
+    /*
+     * A row pushed to the right used to overflow at its start, where it
+     * can't scroll, so the first sections sat out of reach at 768 to 1024.
+     */
+    for (const width of [768, 900, 1024]) {
+      const row = await openSectionBar(page, width);
+      const first = row.getByRole("link").first();
+
+      expect(
+        (await insetInRow(row, first)).start,
+        `first section at ${width}`,
+      ).toBeGreaterThanOrEqual(0);
+      expect(
+        await row.evaluate(
+          (element) => element.scrollWidth > element.clientWidth,
+        ),
+      ).toBe(true);
+    }
+  });
+
   test("scroll a focused item clear of the fade", async ({ page }) => {
     const row = await openSectionBar(page, 900);
     const links = row.getByRole("link");

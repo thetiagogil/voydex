@@ -196,7 +196,7 @@ export const PokemonDetailSectionBar = ({
           {/* Room inside the scroller for focus rings. */}
           <ScrollRow
             ref={linksRef}
-            className="-mx-1.5 -my-2 flex min-w-0 items-center gap-2 px-1.5 py-2 sm:justify-end"
+            className="-mx-1.5 -my-2 flex min-w-0 items-center gap-2 px-1.5 py-2 sm:justify-end-safe"
           >
             {sectionLinks}
           </ScrollRow>
