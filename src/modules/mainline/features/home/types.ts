@@ -5,6 +5,7 @@ import type {
 import type { PlayMomentContextEntries } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type { FavouritePokemon } from "@/modules/mainline/shared/data/favourite-pokemon-model";
 import type { StatsCover } from "@/modules/mainline/shared/data/stats-model";
+import type { TrainerPokemonEntry } from "@/modules/mainline/shared/data/trainer-pokemon-model";
 
 /* One of the latest moments, with the Play it was recorded in. */
 export type HomeMoment = {
@@ -31,6 +32,11 @@ export type HomeProfile = {
   activity: HomeActivity;
   /* One cover per game you've played, the latest first. */
   covers: StatsCover[];
+  /*
+   * The Pokémon that have joined your teams, for a favourite's sheet (its
+   * family).
+   */
+  entries: TrainerPokemonEntry[];
   /* Newest heart first. */
   favourites: FavouritePokemon[];
   figures: {

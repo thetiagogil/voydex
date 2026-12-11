@@ -148,6 +148,7 @@ export const MainlinePlayTeamPlan = ({ data }: MainlinePlayTeamPlanProps) => {
         <TeamPlanOffPlanSection
           compact={isPhone}
           members={plan.offPlanMembers}
+          playId={playId}
         />
       ) : null}
 

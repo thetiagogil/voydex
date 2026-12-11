@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { appRoutes } from "@/config/routes";
 import { HomeActivityHistory } from "@/modules/mainline/features/home/components/home-activity-history";
 import type { HomeProfile } from "@/modules/mainline/features/home/types";
-import { FavouritePokemonCard } from "@/modules/mainline/shared/components/favourite-pokemon-card";
+import { HomeFavourites } from "@/modules/mainline/features/home/components/home-favourites";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { SectionHead } from "@/shared/components/section-head";
 import { StatTile } from "@/shared/components/stat-tile";
@@ -112,17 +112,10 @@ export const TrainerProfileSections = ({
           label: "Favourite collection",
         }}
       >
-        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-          {profile.favourites.map((favourite, index) => (
-            <li
-              key={favourite.formId}
-              /* One row: three on a phone, four from 640px. */
-              className={cn("min-w-0", index >= 3 && "max-sm:hidden")}
-            >
-              <FavouritePokemonCard favourite={favourite} size="sm" />
-            </li>
-          ))}
-        </ul>
+        <HomeFavourites
+          entries={profile.entries}
+          favourites={profile.favourites}
+        />
       </ProfileSection>
     ) : null}
   </>

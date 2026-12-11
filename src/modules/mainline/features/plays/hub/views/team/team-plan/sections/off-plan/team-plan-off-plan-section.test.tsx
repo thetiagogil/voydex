@@ -15,6 +15,7 @@ const render = (...members: Parameters<typeof buildMember>[]) =>
           ...overrides,
         }),
       )}
+      playId="play-1"
     />,
   );
 
@@ -36,6 +37,14 @@ describe("TeamPlanOffPlanSection", () => {
     expect(markup).toMatch(/In reserve<span[^>]*>1<\/span>/);
     expect(markup).toContain("Rattata");
     expect(markup).toContain("Zubat");
+  });
+
+  it("opens each one in the Roster, as a team card on the Overview does", () => {
+    const markup = render(["a", { species_name: "Rattata" }]);
+
+    expect(markup).toContain(
+      'href="/app/plays/play/team?id=play-1&amp;pokemon=a"',
+    );
   });
 
   it("draws no column, and no empty box, for a place with nothing outside the Plan", () => {

@@ -104,6 +104,7 @@ const readHomeProfile = async (
   return {
     activity,
     covers: stats.playCovers.slice(0, HOME_COVER_COUNT),
+    entries,
     favourites: buildFavouritePokemon(
       favouriteRows,
       trainerRows.types,
