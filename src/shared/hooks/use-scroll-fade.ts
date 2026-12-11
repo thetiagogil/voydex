@@ -50,8 +50,8 @@ export const scrollIntoRowView = (
  * Marks which ends of a sideways row have more to show
  * (`data-fade-start`, `data-fade-end`), which the `scroll-fade` utility
  * fades. It reads again as the row scrolls, resizes, or its items change or
- * load. The fade shows at once on the first paint and only animates after
- * it (`data-fade-ready`), so nothing moves on load. A keyboard focus inside
+ * load. Only a scroll animates it (`data-fade-ready`): on load, as items
+ * arrive and as the window resizes it shows at once. A keyboard focus inside
  * the row scrolls the focused item clear of the fades, unless the row moves
  * its own focus (`keepFocusClear: false`). A click doesn't: the item would
  * slide from under the pointer between press and release. Returns the
@@ -62,17 +62,17 @@ export const watchScrollFade = (
   { keepFocusClear = true }: { keepFocusClear?: boolean } = {},
 ) => {
   let focusFrame = 0;
-  let readyFrame = 0;
 
-  const read = () => {
+  const read = (animate = false) => {
     const edges = readScrollEdges(row);
 
+    row.toggleAttribute("data-fade-ready", animate);
     row.toggleAttribute("data-fade-start", edges.canScrollStart);
     row.toggleAttribute("data-fade-end", edges.canScrollEnd);
   };
 
   /* The row's own width and each item's, as fonts and images arrive. */
-  const resizeObserver = new ResizeObserver(read);
+  const resizeObserver = new ResizeObserver(() => read());
   const observeItems = () => {
     resizeObserver.disconnect();
     resizeObserver.observe(row);
@@ -85,6 +85,8 @@ export const watchScrollFade = (
     observeItems();
     read();
   });
+  const onScroll = () => read(true);
+  const onLoad = () => read();
 
   const onFocusIn = (event: FocusEvent) => {
     const item = event.target;
@@ -104,28 +106,21 @@ export const watchScrollFade = (
 
   observeItems();
   mutationObserver.observe(row, { childList: true });
-  row.addEventListener("scroll", read, { passive: true });
-  row.addEventListener("load", read, true);
+  row.addEventListener("scroll", onScroll, { passive: true });
+  row.addEventListener("load", onLoad, true);
 
   if (keepFocusClear) {
     row.addEventListener("focusin", onFocusIn);
   }
 
   read();
-  /* After the first reading is painted. */
-  readyFrame = requestAnimationFrame(() => {
-    readyFrame = requestAnimationFrame(() =>
-      row.setAttribute("data-fade-ready", ""),
-    );
-  });
 
   return () => {
     cancelAnimationFrame(focusFrame);
-    cancelAnimationFrame(readyFrame);
     resizeObserver.disconnect();
     mutationObserver.disconnect();
-    row.removeEventListener("scroll", read);
-    row.removeEventListener("load", read, true);
+    row.removeEventListener("scroll", onScroll);
+    row.removeEventListener("load", onLoad, true);
     row.removeEventListener("focusin", onFocusIn);
     row.removeAttribute("data-fade-start");
     row.removeAttribute("data-fade-end");

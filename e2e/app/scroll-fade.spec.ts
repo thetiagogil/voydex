@@ -186,7 +186,9 @@ test.describe("Rows that scroll sideways", () => {
     await expect(page).toHaveURL(new RegExp(`${href}$`));
   });
 
-  test("show at once on load, never fading in", async ({ page }) => {
+  test("show at once on load and as the row fills, never fading in", async ({
+    page,
+  }) => {
     /*
      * The fade's width when a row is first marked: the whole fade at once,
      * not the start of a fade-in.
@@ -213,12 +215,14 @@ test.describe("Rows that scroll sideways", () => {
     });
     const row = await openSectionBar(page, 900);
 
-    await expect(row).toHaveAttribute("data-fade-ready", "");
-    expect(
-      await page.evaluate(
-        () => (window as unknown as { firstFades: string[] }).firstFades,
-      ),
-    ).toEqual(["24px"]);
+    await expect(row).toHaveAttribute("data-fade-end", "");
+    await expect(row).not.toHaveAttribute("data-fade-ready", "");
+    const firstFades = await page.evaluate(
+      () => (window as unknown as { firstFades: string[] }).firstFades,
+    );
+
+    expect(firstFades.length).toBeGreaterThan(0);
+    expect(new Set(firstFades)).toEqual(new Set(["24px"]));
   });
 
   test("come and go at once when motion is off", async ({ page }) => {
@@ -229,6 +233,10 @@ test.describe("Rows that scroll sideways", () => {
 
     const row = await openSectionBar(page, 900);
 
+    /* A scroll animates the fade. */
+    await row.evaluate((element) => {
+      element.scrollLeft = 40;
+    });
     await expect(row).toHaveAttribute("data-fade-ready", "");
     expect(await duration(row)).toBe(0.15);
 
