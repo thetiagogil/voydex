@@ -56,15 +56,25 @@ describe("FavouritePokemonCard", () => {
     expect(markup).not.toContain("card-tilt");
   });
 
-  it("leads to the Codex where nothing opens it in place (Home)", () => {
-    const markup = renderToStaticMarkup(
-      <FavouritePokemonCard favourite={favourite({ owned })} size="sm" />,
-    );
+  it("opens its sheet on every page, the small card on Home too", () => {
+    let opened: TrainerPokemonEntry | null = null;
+    const element = FavouritePokemonCard({
+      favourite: favourite({ owned }),
+      onOpen: (entry) => {
+        opened = entry;
+      },
+      size: "sm",
+    });
+    const markup = renderToStaticMarkup(element);
 
-    expect(markup).toContain('href="/app/codex/pokemon/garchomp"');
+    expect(markup).toMatch(/^<button/);
+    expect(markup).not.toContain('href="/app/codex/pokemon/garchomp"');
     expect(markup).toContain("card-frame");
     /* A small card's top line holds its Plays alone. */
     expect(markup).toContain("3 Plays");
     expect(markup).not.toContain("#445");
+
+    element.props.onClick();
+    expect(opened).toBe(owned);
   });
 });
