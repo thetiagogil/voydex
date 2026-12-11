@@ -676,7 +676,7 @@ between slots), `card-frame`, `card-frame-picked`, `card-face` and
 with the blue ring round it, its paler face, and the light panel a Pokémon
 card's art, name and types stand on, all from `--t`), `landed-ring` (the
 item a link sent you to, such as a moment in History, takes that same blue
-ring until your next tap or key: `useLanding` brings it into view and
+ring for a moment, then it fades away: `useLanding` brings it into view and
 focuses it, the one way every jump to one item marks it), `card-tilt` (a card of yours turned toward the pointer, by the
 variables `cardTiltHandlers` writes), `bubble` (a small mark's white band and soft shadow: corner marks and
 your initial), `focus-ring` and `focus-ring-inset` (the one

@@ -37,7 +37,7 @@ to Statistics), and it owns no mutation of its own.
     the Collection; and **latest moments**: the newest six across
     every Play, in one column, each a moment card with how long ago and
     its Play's name under what happened; each opens the moment in its Play's History, which brings it into view
-    and marks it with the blue ring until the next tap or key. Status changes and
+    and marks it with the blue ring, which fades away after a moment. Status changes and
     notes are left out. On a phone the moments come right after Continue.
     A row of other Plays, a Journal column and "Types you pick" (it
     repeated Statistics) were tried and dropped (2026-11-20); the Plays

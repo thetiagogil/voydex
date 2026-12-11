@@ -70,16 +70,22 @@
 /*
  * An item a link can land on (`landOnHash`): while it is the one you were
  * sent to (`data-landed`), its card wears the blue ring of every pick, as
- * the card you have open does. It takes focus without the keyboard ring:
+ * the card you have open does, drawn as an outline so the card keeps its
+ * own line, then the ring fades away (`fading`, timed in `landing.ts`;
+ * Motion None drops it at once). It takes focus without the keyboard ring:
  * the blue ring is the mark.
  */
 @utility landed-ring {
   outline: none;
 
   &[data-landed] [data-slot="card"] {
-    box-shadow:
-      0 0 0 2px var(--surface),
-      0 0 0 4.5px var(--calm);
+    outline: 2.5px solid var(--calm);
+    outline-offset: 2px;
+  }
+
+  &[data-landed="fading"] [data-slot="card"] {
+    outline-color: transparent;
+    transition: outline-color 700ms ease-out;
   }
 }
 

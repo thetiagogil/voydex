@@ -141,16 +141,18 @@ test.describe("Moment tips", () => {
     /* A click opens the moment in its Play's History, marked and focused. */
     await link.click();
     await page.waitForURL(/\/app\/plays\/play\/history\?id=.*#moment-/);
-    const landed = page.locator("[data-landed]");
+    const landed = page
+      .locator("[data-landing]")
+      .filter({ hasText: "Bulbasaur chose you" });
 
-    await expect(landed).toHaveCount(1);
-    await expect(landed).toContainText("Bulbasaur chose you");
+    await expect(landed).toHaveAttribute("data-landed");
     await expect(landed).toBeFocused();
     await expect(landed).toBeInViewport();
 
-    /* The mark stays until the next tap. */
-    await page.mouse.click(1, 300);
-    await expect(landed).toHaveCount(0);
+    /* The mark holds a moment, then fades away by itself. */
+    await expect(landed).not.toHaveAttribute("data-landed", /.*/, {
+      timeout: 5_000,
+    });
   });
 
   test("a tap on what happened opens its tip on a phone @phone", async ({

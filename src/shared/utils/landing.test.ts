@@ -1,34 +1,35 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { landOnHash, landingProps } from "./landing";
-
-type Listener = () => void;
+import {
+  landedFadeMs,
+  landedHoldMs,
+  landOnHash,
+  landingProps,
+} from "./landing";
 
 /* A page with a few elements by id, enough for `landOnHash` to walk. */
 const fakePage = (hash: string, ids: Record<string, boolean>) => {
-  const listeners = new Map<string, Listener>();
   const elements = Object.fromEntries(
     Object.entries(ids).map(([id, landing]) => {
-      const attributes = new Set(landing ? ["data-landing"] : []);
+      const attributes = new Map<string, string>(
+        landing ? [["data-landing", ""]] : [],
+      );
 
       return [
         id,
         {
           focus: vi.fn(),
+          getAttribute: (name: string) => attributes.get(name) ?? null,
           hasAttribute: (name: string) => attributes.has(name),
           removeAttribute: (name: string) => attributes.delete(name),
           scrollIntoView: vi.fn(),
-          setAttribute: (name: string) => attributes.add(name),
+          setAttribute: (name: string, value: string) =>
+            attributes.set(name, value),
         },
       ];
     }),
   );
   const page = {
-    defaultView: {
-      addEventListener: (type: string, listener: Listener) =>
-        listeners.set(type, listener),
-      removeEventListener: (type: string) => listeners.delete(type),
-    },
     getElementById: (id: string) => elements[id] ?? null,
     location: { hash },
     querySelectorAll: () =>
@@ -37,10 +38,14 @@ const fakePage = (hash: string, ids: Record<string, boolean>) => {
       ),
   };
 
-  return { elements, listeners, page: page as unknown as Document };
+  return { elements, page: page as unknown as Document };
 };
 
 describe("landOnHash", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("brings the item the link names into view, focused and marked", () => {
     const { elements, page } = fakePage("#moment-a", { "moment-a": true });
 
@@ -54,16 +59,18 @@ describe("landOnHash", () => {
     });
   });
 
-  it("keeps the mark until the next tap or key", () => {
-    const { elements, listeners, page } = fakePage("#moment-a", {
-      "moment-a": true,
-    });
+  it("holds the mark a moment, fades it, then takes it away", () => {
+    vi.useFakeTimers();
+    const { elements, page } = fakePage("#moment-a", { "moment-a": true });
+    const mark = () => elements["moment-a"].getAttribute("data-landed");
 
     landOnHash(page);
-    listeners.get("pointerdown")?.();
-
-    expect(elements["moment-a"].hasAttribute("data-landed")).toBe(false);
-    expect(listeners.size).toBe(0);
+    vi.advanceTimersByTime(landedHoldMs - 1);
+    expect(mark()).toBe("");
+    vi.advanceTimersByTime(1);
+    expect(mark()).toBe("fading");
+    vi.advanceTimersByTime(landedFadeMs);
+    expect(mark()).toBeNull();
   });
 
   it("moves the mark when the link names another item", () => {
