@@ -344,6 +344,10 @@ test.describe("Rows that scroll sideways", () => {
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
       waitUntil: "networkidle",
     });
+    /* The route has drawn its first chapter before the rest are opened. */
+    await expect(
+      page.getByRole("button", { name: /^Boulder Badge/ }).first(),
+    ).toBeVisible(forTheAnswer);
     await openAllChapters(page);
     const stop = page.getByRole("button", { name: /^Earth Badge/ }).first();
 
