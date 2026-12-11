@@ -1,6 +1,5 @@
 import { Link } from "@/shared/components/link";
 
-import { StatusBadge } from "@/shared/components/status-badge";
 import { appRoutes } from "@/config/routes";
 import type { MainlinePlayTeamAnalysisData } from "@/modules/mainline/features/plays/hub/views/team/team-analysis/types";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
@@ -81,10 +80,6 @@ export const MainlinePlayTeamAnalysis = ({
           description={
             <FactRow
               facts={[
-                /* Which team it reads, one of three: a badge. */
-                <StatusBadge key="lineup" dot={false}>
-                  {analysis.lineupLabel}
-                </StatusBadge>,
                 `${evidence.activeCount} Pokémon`,
                 `${evidence.recordedMoveCount} of ${evidence.possibleMoveCount} moves recorded`,
               ]}
