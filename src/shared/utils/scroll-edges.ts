@@ -30,3 +30,31 @@ export const readScrollEdges = ({
     canScrollStart: scrollLeft > EDGE_SLACK,
   };
 };
+
+type Span = { left: number; right: number };
+
+/*
+ * How far a sideways row has to scroll so an item inside it sits `clearance`
+ * clear of both ends (the room a faded edge takes): negative goes back, 0
+ * when it is already clear. An item wider than the room lines up its start.
+ * The browser stops the scroll at the row's ends, so the first and last
+ * items may still sit nearer the edge, where no fade is drawn.
+ */
+export const getClearScrollDelta = (
+  row: Span,
+  item: Span,
+  clearance: number,
+): number => {
+  const start = row.left + clearance;
+  const end = row.right - clearance;
+
+  if (item.left < start || item.right - item.left > end - start) {
+    return item.left - start;
+  }
+
+  if (item.right > end) {
+    return item.right - end;
+  }
+
+  return 0;
+};

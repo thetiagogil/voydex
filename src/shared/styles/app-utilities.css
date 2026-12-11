@@ -415,6 +415,54 @@
   }
 }
 
+/*
+ * A row that scrolls sideways fades out at an end while there is more that
+ * way, so it reads as going on instead of cut. `useScrollFade` (or
+ * `ScrollRow`) marks the ends; a mask, not a colour, so the row melts into
+ * whatever is behind it (the wall, a band, a white card). Set
+ * `--scroll-fade-size` for a wider fade. The fade comes and goes in 150ms,
+ * at once when motion is off.
+ */
+/* 24px: an initial value can't be in rem, which depends on the page. */
+@property --scroll-fade-size {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 24px;
+}
+
+@property --scroll-fade-start {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-fade-end {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@utility scroll-fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--scroll-fade-start),
+    #000 calc(100% - var(--scroll-fade-end)),
+    transparent
+  );
+  transition-duration: 150ms;
+  transition-property: --scroll-fade-start, --scroll-fade-end;
+  transition-timing-function: ease-out;
+
+  &[data-fade-start] {
+    --scroll-fade-start: var(--scroll-fade-size);
+  }
+
+  &[data-fade-end] {
+    --scroll-fade-end: var(--scroll-fade-size);
+  }
+}
+
 /* Outside the theme so the stamp slap below always has it. */
 @keyframes slap {
   0% {

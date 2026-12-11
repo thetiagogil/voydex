@@ -29,3 +29,41 @@ export const findSidewaysScrollers = (page: Page) =>
           `${element.tagName.toLowerCase()}[${element.getAttribute("aria-label") ?? element.className.slice(0, 60)}] ${element.scrollWidth}>${element.clientWidth}`,
       ),
   );
+
+/*
+ * Every part of the page that scrolls sideways and ends in a hard cut: one
+ * not drawn with the `scroll-fade` mask, or whose marked ends
+ * (`data-fade-start`, `data-fade-end`) don't match where there is more to
+ * scroll. A table is left out, as above.
+ */
+export const findUnfadedScrollers = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>("body *")]
+      .filter((element) => {
+        const { maskImage, overflowX } = getComputedStyle(element);
+
+        if (
+          (overflowX !== "auto" && overflowX !== "scroll") ||
+          element.scrollWidth <= element.clientWidth + 1 ||
+          element.getClientRects().length === 0 ||
+          element.querySelector("table") ||
+          element.closest("table")
+        ) {
+          return false;
+        }
+
+        const maxScroll = element.scrollWidth - element.clientWidth;
+        const moreBefore = element.scrollLeft > 1;
+        const moreAfter = element.scrollLeft < maxScroll - 1;
+
+        return (
+          !maskImage.includes("linear-gradient") ||
+          element.hasAttribute("data-fade-start") !== moreBefore ||
+          element.hasAttribute("data-fade-end") !== moreAfter
+        );
+      })
+      .map(
+        (element) =>
+          `${element.tagName.toLowerCase()}[${element.getAttribute("aria-label") ?? element.className.slice(0, 60)}] ${element.scrollWidth}>${element.clientWidth}`,
+      ),
+  );
