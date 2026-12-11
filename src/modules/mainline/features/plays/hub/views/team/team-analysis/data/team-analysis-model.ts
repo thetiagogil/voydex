@@ -16,10 +16,21 @@ import {
 import { buildTeamAnalysisRows } from "./team-analysis-rows";
 import { readTeamField } from "./team-field-reading";
 
-const getLineupLabel = (statusSlug: string | null) => {
-  if (statusSlug === "completed") return "Final team";
-  if (statusSlug === "abandoned") return "Last known team";
-  return "Active team";
+/* Which team it reads, named by the Play's status, and why, for its tip. */
+const getLineup = (statusSlug: string | null) => {
+  if (statusSlug === "completed") {
+    return {
+      label: "Final team",
+      note: "The Play is completed, so this is the team you finished with.",
+    };
+  }
+  if (statusSlug === "abandoned") {
+    return {
+      label: "Last known team",
+      note: "The Play was abandoned, so this is the team it had when you stopped.",
+    };
+  }
+  return { label: "Active team", note: "The six on your team right now." };
 };
 
 export const buildTeamAnalysisModel = ({
@@ -75,7 +86,8 @@ export const buildTeamAnalysisModel = ({
     generation,
     healthMetrics,
     heldItemsApply: supportsGameMechanic(mechanics, gameMechanics.heldItems),
-    lineupLabel: getLineupLabel(play.status_slug),
+    lineupLabel: getLineup(play.status_slug).label,
+    lineupNote: getLineup(play.status_slug).note,
     members: activeMembers,
     /* Only beside cards it grades. */
     roughNote: healthMetrics.some((metric) => metric.status !== "limited-data")

@@ -289,6 +289,10 @@ describe("buildTeamAnalysisModel", () => {
       heldItemsApply: true,
     });
     expect(modernModel.lineupLabel).toBe("Final team");
+    /* Its tip says why: the Play is completed. */
+    expect(modernModel.lineupNote).toBe(
+      "The Play is completed, so this is the team you finished with.",
+    );
   });
 
   it("does not claim type coverage for fixed-damage or reactive moves", () => {
