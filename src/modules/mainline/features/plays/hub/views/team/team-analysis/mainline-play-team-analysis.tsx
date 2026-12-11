@@ -85,6 +85,9 @@ export const MainlinePlayTeamAnalysis = ({
                 /* Which team it reads, one of three: a badge that says why. */
                 <ExplanatoryTip
                   key="lineup"
+                  /* Under the badge, so it never covers the page's title. */
+                  side="bottom"
+                  align="start"
                   content={analysis.lineupNote}
                   trigger={
                     <button
