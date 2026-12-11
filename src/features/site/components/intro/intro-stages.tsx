@@ -16,6 +16,7 @@ import {
 import { PickedMark } from "@/shared/components/picked-mark";
 import { StatusBadge } from "@/shared/components/status-badge";
 import { cn } from "@/shared/utils/cn";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* The badges' resting tilts, as the stamp card draws them. */
 const stampTilts = [-6, 4, -3, 7, -5, 3, -7, 5];
@@ -111,13 +112,13 @@ export const RecordAsYouGoStage = ({
 /* Months later: two moments, as the Play's History lists them. */
 export const LookBackStage = ({ playArt }: { playArt: PublicPlayArt }) => (
   <IntroStage
-    label={`Two moments from the Play's history: ${samplePlayHistory.map((record) => record.kicker).join("; ")}.`}
+    label={`Two moments from the Play's history: ${samplePlayHistory.map((record) => record.kicker.join(", ")).join(" and ")}.`}
     className="gap-2"
   >
     {samplePlayHistory.map((record) => (
       /* A picture of a History row: white with its line, on the stage's tile. */
       <div
-        key={record.kicker}
+        key={record.kicker.join()}
         className="bg-surface shadow-card rounded-lg px-3.5"
       >
         {playArt.recordRow({
@@ -128,7 +129,7 @@ export const LookBackStage = ({ playArt }: { playArt: PublicPlayArt }) => (
               <b key={part.bold}>{part.bold}</b>
             ),
           ),
-          kicker: record.kicker,
+          kicker: <FactRow facts={record.kicker} />,
           moment: record.moment,
         })}
       </div>

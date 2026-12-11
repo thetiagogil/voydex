@@ -5,6 +5,7 @@ import {
   DetailSectionCard,
   type DetailSectionLayout,
 } from "@/shared/components/detail-section-card";
+import { FactRow } from "@/shared/components/fact-row";
 
 type PokemonDetailAbilitiesCardProps = {
   abilitySlots: PokemonDetailAbilitySlot[];
@@ -34,11 +35,17 @@ export const PokemonDetailAbilitiesCard = ({
       className="h-full"
       layout={layout}
       summary={
-        note
-          ? "None in this game"
-          : abilitySlots.length
-            ? abilitySlots.map((slot) => slot.ability.name).join(" · ")
-            : "Not recorded yet"
+        note ? (
+          "None in this game"
+        ) : abilitySlots.length ? (
+          <FactRow
+            divide="line"
+            wrap={false}
+            facts={abilitySlots.map((slot) => slot.ability.name)}
+          />
+        ) : (
+          "Not recorded yet"
+        )
       }
     >
       {note ? (

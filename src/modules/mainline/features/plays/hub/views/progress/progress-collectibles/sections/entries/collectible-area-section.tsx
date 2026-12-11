@@ -19,6 +19,7 @@ import {
   TipNamed,
   TipText,
 } from "@/shared/components/tip-parts";
+import { FactRow } from "@/shared/components/fact-row";
 
 export const getCollectibleAreaHeadingId = (areaId: string) =>
   `${areaId}-heading`;
@@ -96,10 +97,12 @@ export const CollectibleAreaSection = ({
         titleFocusable
         titleId={headingId}
         count={
-          <>
-            {summary.foundCount} of {summary.entries.length}
-            {numberRange && !summary.isComplete ? ` · ${numberRange}` : null}
-          </>
+          <FactRow
+            facts={[
+              `${summary.foundCount} of ${summary.entries.length}`,
+              numberRange && !summary.isComplete ? numberRange : null,
+            ]}
+          />
         }
         actions={
           <>

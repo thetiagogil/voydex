@@ -75,7 +75,7 @@ test.describe("Home", () => {
     const activity = page.getByRole("region", { name: "Activity history" });
     /* Today: one moment in each Play, named in full for a screen reader. */
     const today = activity.getByRole("button", {
-      name: /^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4} · 2 moments in 2 Plays$/,
+      name: /^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+, \d{4}, 2 moments in 2 Plays$/,
     });
 
     await expect(today).toHaveCount(1);
@@ -180,13 +180,13 @@ test.describe("Home", () => {
     await page.goto("/app", { waitUntil: "networkidle" });
     const today = page
       .getByRole("region", { name: "Activity history" })
-      .getByRole("button", { name: / · 7 moments$/ });
+      .getByRole("button", { name: /, 7 moments$/ });
 
     await today.hover();
     const tip = page.locator('[data-slot="popover-content"]');
 
     await expect(tip).toContainText(name);
-    await expect(tip).toContainText("Story 1 · Notes 6");
+    await expect(tip).toContainText("Story 1, Notes 6");
     await expect(tip.locator('[data-slot="tip-chip"]')).toHaveText("7");
     /* One row for the Play, no moment listed. */
     await expect(tip).not.toContainText("Note 3");

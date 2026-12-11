@@ -82,9 +82,7 @@ const RecordNextObjectiveItem = ({
   const content = (
     <MenuOptionContent
       description={
-        chapter
-          ? `Next objective · ${formatChapterProgress(chapter)}`
-          : "Your next objective"
+        chapter ? formatChapterProgress(chapter) : "Your next objective"
       }
       leading={recordIcon}
       title={`Record ${objective.name}`}

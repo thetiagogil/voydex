@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { StatusBadge } from "@/shared/components/status-badge";
 import { PokemonDetailMechanicNoteCard } from "@/modules/codex/features/pokemon/detail/components/pokemon-detail-mechanic-note";
 import type { PokemonDetailMechanicNote } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-mechanic-notes";
 import {
@@ -19,6 +20,7 @@ import {
 } from "@/shared/components/detail-section-card";
 import { cn } from "@/shared/utils/cn";
 import { Meter } from "@/shared/components/ui/meter";
+import { FactRow } from "@/shared/components/fact-row";
 
 type PokemonDetailBreedingCardProps = {
   /* `row` on a phone, where the entry lists its sections as rows that open. */
@@ -96,11 +98,17 @@ export const PokemonDetailTrainingCard = ({
       title="Training"
       layout={layout}
       summary={
-        training
-          ? [`Catch rate ${training.catchRate}`, training.growthRate?.name]
-              .filter(Boolean)
-              .join(" · ")
-          : "Not recorded yet"
+        training ? (
+          <FactRow
+            wrap={false}
+            facts={[
+              `Catch rate ${training.catchRate}`,
+              training.growthRate?.name,
+            ]}
+          />
+        ) : (
+          "Not recorded yet"
+        )
       }
     >
       <dl className="grid grid-cols-2 gap-2">
@@ -216,14 +224,17 @@ export const PokemonDetailBreedingCard = ({
       contentClassName="flex flex-col gap-2"
       layout={layout}
       summary={
-        note
-          ? "No eggs in this game"
-          : [
+        note ? (
+          "No eggs in this game"
+        ) : (
+          <FactRow
+            wrap={false}
+            facts={[
               eggGroups.map((eggGroup) => eggGroup.name).join(" and "),
               `${eggCycles} egg cycles`,
-            ]
-              .filter(Boolean)
-              .join(" · ")
+            ]}
+          />
+        )
       }
     >
       {note ? (
@@ -234,7 +245,14 @@ export const PokemonDetailBreedingCard = ({
           {note ? null : (
             <>
               <Fact label="Egg groups">
-                {eggGroups.map((eggGroup) => eggGroup.name).join(" · ")}
+                {/* Groups from a fixed list, one badge each. */}
+                <span className="flex flex-wrap gap-1.5">
+                  {eggGroups.map((eggGroup) => (
+                    <StatusBadge key={eggGroup.name} dot={false}>
+                      {eggGroup.name}
+                    </StatusBadge>
+                  ))}
+                </span>
               </Fact>
               <Fact label="Egg cycles">{eggCycles}</Fact>
             </>

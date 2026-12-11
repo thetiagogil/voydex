@@ -111,11 +111,11 @@ describe("getPokemonDetailWhereToFindRows places", () => {
     });
 
     expect(rows[0]?.places).toEqual([
-      { detail: "Walking, Lv 2–5 (night)", key: "place-1", label: "Route 1" },
+      { key: "place-1", label: "Route 1", ways: ["Walking, Lv 2–5 (night)"] },
       {
-        detail: "Walking, Lv 10–14 · Fishing Rod, Lv 20",
         key: "place-4",
         label: "Route 4",
+        ways: ["Walking, Lv 10–14", "Fishing Rod, Lv 20"],
       },
     ]);
     /* Shield's own row shows only in Shield. */
@@ -124,7 +124,7 @@ describe("getPokemonDetailWhereToFindRows places", () => {
       "Slumbering Weald",
       "Route 4",
     ]);
-    expect(rows[1]?.places[1]?.detail).toBe("Raid dens, Lv 15–65");
+    expect(rows[1]?.places[1]?.ways).toEqual(["Raid dens, Lv 15–65"]);
   });
 
   it("names the rod each line takes, with a rod's own condition", () => {
@@ -143,9 +143,11 @@ describe("getPokemonDetailWhereToFindRows places", () => {
       versionGroup: scope,
     });
 
-    expect(rows[0]?.places[0]?.detail).toBe(
-      "Old Rod, Lv 10 (during a swarm) · Good Rod, Lv 20 (night) · Super Rod, Lv 40",
-    );
+    expect(rows[0]?.places[0]?.ways).toEqual([
+      "Old Rod, Lv 10 (during a swarm)",
+      "Good Rod, Lv 20 (night)",
+      "Super Rod, Lv 40",
+    ]);
   });
 
   it("adds an expansion's row for its places alone, marks its version exclusives, and reads a trade without levels", () => {
@@ -170,9 +172,9 @@ describe("getPokemonDetailWhereToFindRows places", () => {
     ]);
     expect(rows[2]?.places).toEqual([
       {
-        detail: "In-game trade · Raid dens, Lv 15–20, Sword only",
         key: "place-40",
         label: "Fields of Honor",
+        ways: ["In-game trade", "Raid dens, Lv 15–20, Sword only"],
       },
     ]);
     expect(rows[2]?.ways).toEqual([]);
@@ -276,9 +278,9 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
     saidByPlaces: true,
   };
   const route1 = {
-    detail: "Tall grass, Lv 2–5",
     key: "place-1",
     label: "Route 1",
+    ways: ["Tall grass, Lv 2–5"],
   };
   const names = (rows: PokemonDetailWhereToFindRow[]) =>
     getPokemonDetailCompactWhereToFindRows(rows).map((compact) =>
@@ -326,7 +328,7 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
       names([
         sword,
         row("Shield", {
-          places: [{ ...route1, detail: "Tall grass, Lv 3–6" }],
+          places: [{ ...route1, ways: ["Tall grass, Lv 3–6"] }],
           ways: [wild],
         }),
       ]),
@@ -403,19 +405,21 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
           ways: [wild],
         }),
       ]),
-    ).toBe("Sword and Shield · 2 places");
+    ).toEqual(["Sword and Shield", "2 places"]);
     /* One place is named. */
-    expect(summary([row("Sword", { places: [route1], ways: [wild] })])).toBe(
-      "Sword · Route 1",
+    expect(summary([row("Sword", { places: [route1], ways: [wild] })])).toEqual(
+      ["Sword", "Route 1"],
     );
     /* No place recorded: the ways. */
-    expect(summary([row("Brilliant Diamond", { ways: [gift] })])).toBe(
-      "Brilliant Diamond · Gift",
-    );
+    expect(summary([row("Brilliant Diamond", { ways: [gift] })])).toEqual([
+      "Brilliant Diamond",
+      "Gift",
+    ]);
     /* Not there at all. */
-    expect(summary([row("Sword"), row("Shield")])).toBe(
-      "Sword and Shield · Not in this version",
-    );
+    expect(summary([row("Sword"), row("Shield")])).toEqual([
+      "Sword and Shield",
+      "Not in this version",
+    ]);
     expect(summary([])).toBeNull();
     /* A version exclusive names the game that has it, not the first one. */
     expect(
@@ -423,7 +427,7 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
         row("Sword"),
         row("Shield", { places: [route1, route2], ways: [wild] }),
       ]),
-    ).toBe("Shield · 2 places");
+    ).toEqual(["Shield", "2 places"]);
     /* Only in an expansion: the expansion, not the base games. */
     expect(
       summary([
@@ -436,7 +440,7 @@ describe("getPokemonDetailCompactWhereToFindRows", () => {
           ways: [wild],
         }),
       ]),
-    ).toBe("The Crown Tundra · Route 1");
+    ).toEqual(["The Crown Tundra", "Route 1"]);
   });
 
   it("joins three versions that read the same, and leaves the rows it was given alone", () => {

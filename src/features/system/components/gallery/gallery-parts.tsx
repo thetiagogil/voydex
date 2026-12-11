@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { SectionHead } from "@/shared/components/section-head";
 import { cn } from "@/shared/utils/cn";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* What a specimen sits on, so each look is judged on the surface it meets. */
 type GalleryGround = "action" | "band" | "card" | "ground";
@@ -90,8 +91,14 @@ export const Specimen = ({
       {children}
     </div>
     <figcaption className="text-ink-2 copy-meta">
-      <span className="text-ink font-extrabold">{label}</span>
-      {note ? ` · ${note}` : null}
+      <FactRow
+        facts={[
+          <span key="label" className="text-ink font-extrabold">
+            {label}
+          </span>,
+          note,
+        ]}
+      />
     </figcaption>
   </figure>
 );

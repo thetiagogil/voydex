@@ -67,28 +67,27 @@ export const canEditTeamMember = (member: MainlinePlayTeamMember) =>
   member.roster_state_slug === "reserve";
 
 /*
- * Under the name: who it is and its level, and that it sits in reserve or
- * has left. Its gender follows as a symbol (`getTeamMemberGender`); its slot
- * shows on the roster itself.
+ * Under the name: who it is and its level. Its gender follows as a symbol
+ * (`getTeamMemberGender`), and where it sits as a badge
+ * (`getTeamMemberPosition`); its slot shows on the roster itself.
  */
-export const getTeamMemberMeta = (member: MainlinePlayTeamMember): string => {
-  const position =
-    member.roster_state_slug === "reserve"
-      ? "Reserve"
-      : member.roster_state_slug === "retired"
-        ? "Retired"
-        : member.roster_state_slug === "replaced"
-          ? "Replaced"
-          : null;
-
-  return [
+export const getTeamMemberMeta = (member: MainlinePlayTeamMember): string[] =>
+  [
     getTeamMemberIdentity(member),
     member.level ? `Lv. ${member.level}` : null,
-    position,
-  ]
-    .filter(Boolean)
-    .join(" · ");
-};
+  ].filter((fact) => fact !== null);
+
+/* That it sits in reserve or has left, one of a short list: a badge. */
+export const getTeamMemberPosition = (
+  member: MainlinePlayTeamMember,
+): string | null =>
+  member.roster_state_slug === "reserve"
+    ? "Reserve"
+    : member.roster_state_slug === "retired"
+      ? "Retired"
+      : member.roster_state_slug === "replaced"
+        ? "Replaced"
+        : null;
 
 /* Its recorded gender where the game has genders; null otherwise. */
 export const getTeamMemberGender = (
@@ -111,7 +110,7 @@ const battleStatLabels: Record<BattleStatKey, string> = {
   speed: "Speed",
 };
 
-/* "Atk +46 · Def +33 · Sp. Atk +21": what a battle form changes. */
+/* "Atk +46, Def +33, Sp. Atk +21": what a battle form changes. */
 export const formatBattleStatChanges = (
   changes: MemberBattleForm["statChanges"],
 ): string | null =>
@@ -121,7 +120,7 @@ export const formatBattleStatChanges = (
           ({ change, key }) =>
             `${battleStatLabels[key]} ${change > 0 ? "+" : "−"}${Math.abs(change)}`,
         )
-        .join(" · ")
+        .join(", ")
     : null;
 
 /* Moves a battle mechanic turns into others, each saying where it came from. */

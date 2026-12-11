@@ -35,7 +35,7 @@ const levelClassNames = [
 ] as const;
 
 const describeDay = (day: HomeActivityDay) =>
-  `${formatHomeActivityDay(day.day)} · ${describeHomeActivityCount(day)}`;
+  `${formatHomeActivityDay(day.day)}, ${describeHomeActivityCount(day)}`;
 
 /*
  * A square for each of the last 26 weeks' days, Sunday at the top, with the

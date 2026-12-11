@@ -50,7 +50,7 @@ test.describe("Challenge rules", () => {
     await page.keyboard.press("Escape");
     await expectAccessible(page);
     await pickType(page, "Monotype", "Water");
-    await expect(rules.getByText("Monotype · Water")).toBeVisible();
+    await expect(rules.getByText("Monotype: Water")).toBeVisible();
 
     /* First catch per area offers its shiny exception. */
     await rules.getByRole("combobox", { name: "Add rule" }).click();
@@ -64,7 +64,7 @@ test.describe("Challenge rules", () => {
       .check();
     await firstCatch.getByRole("button", { name: "Done" }).click();
     await expect(
-      rules.getByText("First catch per area · except shinies"),
+      rules.getByText("First catch per area: except shinies"),
     ).toBeVisible();
 
     await dialog.getByRole("button", { name: /^Start/ }).click();
@@ -75,9 +75,9 @@ test.describe("Challenge rules", () => {
     await page.getByRole("button", { name: "Play details" }).click();
     const kept = page.getByRole("list", { name: "Rules" });
 
-    await expect(kept.getByText("Monotype · Water")).toBeVisible();
+    await expect(kept.getByText("Monotype: Water")).toBeVisible();
     await expect(
-      kept.getByText("First catch per area · except shinies"),
+      kept.getByText("First catch per area: except shinies"),
     ).toBeVisible();
   });
 
@@ -102,13 +102,13 @@ test.describe("Challenge rules", () => {
       .getByRole("dialog", { name: "Monotype" })
       .getByRole("button", { name: "Done" })
       .click();
-    await expect(rules.getByText("Monotype · Pick a type")).toBeVisible();
+    await expect(rules.getByText("Monotype: Pick a type")).toBeVisible();
     await rules.getByRole("button", { name: "Save" }).click();
     await expect(rules.getByText("Pick a type for Monotype.")).toBeVisible();
 
     /* Fairy is there in a Generation VI game. */
     await rules
-      .getByRole("button", { name: "Monotype · Pick a type: change options" })
+      .getByRole("button", { name: "Monotype: Pick a type: change options" })
       .click();
     await pickType(page, "Monotype", "Fairy");
     await expectAccessible(page);
@@ -121,7 +121,7 @@ test.describe("Challenge rules", () => {
     await expect(
       page
         .getByRole("region", { name: "Challenge rules" })
-        .getByText("Monotype · Fairy"),
+        .getByText("Monotype: Fairy"),
     ).toBeVisible();
 
     /* No Pokémon reuse counts species until a Play says otherwise. */
@@ -139,7 +139,7 @@ test.describe("Challenge rules", () => {
       .click();
     await reuse.getByRole("button", { name: "Done" }).click();
     await expect(
-      kept.getByText("No Pokémon reuse · by evolution family"),
+      kept.getByText("No Pokémon reuse: by evolution family"),
     ).toBeVisible();
     const reuseSaved = waitForAction(page);
     await kept.getByRole("button", { name: "Save" }).click();
@@ -148,7 +148,7 @@ test.describe("Challenge rules", () => {
     await expect(
       page
         .getByRole("region", { name: "Challenge rules" })
-        .getByText("No Pokémon reuse · by evolution family"),
+        .getByText("No Pokémon reuse: by evolution family"),
     ).toBeVisible();
   });
 

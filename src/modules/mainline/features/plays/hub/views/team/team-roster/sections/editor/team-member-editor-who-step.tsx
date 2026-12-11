@@ -54,14 +54,11 @@ export const TeamMemberEditorWhoStep = ({
           <Input
             id={`${id}-species`}
             readOnly
-            value={[
-              member.species_name,
+            value={
               member.form_name && member.form_name !== member.species_name
-                ? member.form_name
-                : null,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
+                ? `${member.species_name ?? ""} (${member.form_name})`
+                : (member.species_name ?? "")
+            }
             className="text-ink-2 cursor-default"
           />
         </Field>

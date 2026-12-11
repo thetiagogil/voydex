@@ -6,7 +6,7 @@ export type CodexPlay = {
   gameName: string;
   gameSlug: string | null;
   id: string;
-  /* "Sword · Late Journey". */
+  /* "Sword, Late Journey". */
   label: string;
   /* "Late Journey". */
   name: string;
@@ -38,7 +38,7 @@ export const toCodexPlays = (rows: CodexPlayRow[]): CodexPlay[] =>
         gameName,
         gameSlug: play.game_slug,
         id: play.play_id,
-        label: `${getGameShortName(gameName)} · ${name}`,
+        label: `${getGameShortName(gameName)}, ${name}`,
         name,
         statusName: play.status_name,
         statusSlug: play.status_slug,

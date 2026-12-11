@@ -93,6 +93,8 @@ export type TeamAnalysisModel = {
   /* Whether this game has held items, which the type reading leaves out. */
   heldItemsApply: boolean;
   lineupLabel: string;
+  /* Why it reads that team, from the Play's status: the badge's tip. */
+  lineupNote: string;
   members: MainlinePlayTeamMember[];
   /* What the team leaves out of the health cards' battle math; null when nothing. */
   roughNote: string | null;

@@ -29,6 +29,7 @@ import {
   TipRule,
 } from "@/shared/components/tip-parts";
 import { plural } from "@/shared/utils/plural";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* "3 moments", and in how many Plays when more than one. */
 export const describeHomeActivityCount = (day: HomeActivityDay) => {
@@ -68,9 +69,13 @@ const PlaySummaries = ({ plays }: { plays: HomeActivityPlay[] }) => {
           <TipRow
             key={play.playId}
             chip={play.moments.length}
-            detail={countHomeActivityKinds(play.moments)
-              .map(({ count, label }) => `${label} ${count}`)
-              .join(" · ")}
+            detail={
+              <FactRow
+                facts={countHomeActivityKinds(play.moments).map(
+                  ({ count, label }) => `${label} ${count}`,
+                )}
+              />
+            }
             leading={<PlayCover play={play} />}
             name={play.playName}
             tone="plain"
@@ -91,7 +96,7 @@ const PlaySummaries = ({ plays }: { plays: HomeActivityPlay[] }) => {
  * name) lists its own, newest first, each with its medallion (a badge's
  * picture, a Pokémon on its type, as History draws it) and what happened,
  * as its card says it. A busier day gives each Play one row instead, its
- * moments counted by kind ("Story 3 · Team 12"), the first five Plays and
+ * moments counted by kind ("Story 3", "Team 12"), the first five Plays and
  * then how many more, so the tip stays short and never scrolls. Pressing
  * the day opens all of it (`HomeActivityDaySheet`).
  */

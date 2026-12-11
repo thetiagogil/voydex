@@ -73,7 +73,14 @@ test.describe("Team analysis", () => {
     /* The tab names the page: no title, and its one summary line stays. */
     const title = page.getByRole("heading", { name: "Team analysis" });
     expect((await title.boundingBox())!.height).toBeLessThanOrEqual(1);
-    await expect(page.getByText(/^Active team · 1 Pokémon · /)).toBeVisible();
+    /* Which team it reads, with a tip that says why. */
+    const lineup = page.getByRole("button", { name: /^Active team: / });
+    await expect(lineup).toBeVisible();
+    await lineup.hover();
+    await expect(page.locator('[data-slot="popover-content"]')).toContainText(
+      "This Play is still going, so the analysis reads your team as it is now.",
+    );
+    await expect(page.getByText(/^1 Pokémon$/)).toBeVisible();
 
     const measure = () =>
       page.locator('main [data-slot="card"]').evaluateAll((cards) =>

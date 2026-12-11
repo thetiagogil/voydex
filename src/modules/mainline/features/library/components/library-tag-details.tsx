@@ -42,7 +42,6 @@ export const LibraryTagDetails = ({
       onOpenChange={(next) => {
         if (!isSaving) onOpenChange(next);
       }}
-      description="Tag · Made by you"
       title={tag.name}
       footer={
         <>

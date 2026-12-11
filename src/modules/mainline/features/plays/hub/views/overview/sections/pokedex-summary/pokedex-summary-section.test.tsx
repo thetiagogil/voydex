@@ -30,7 +30,7 @@ describe("PokedexSummarySection", () => {
     const markup = render(3);
 
     expect(markup).toContain("12 of 584 caught");
-    expect(markup).toContain("All Pokédexes · 219 seen");
+    expect(markup.replace(/<[^>]+>/g, "")).toContain("All Pokédexes, 219 seen");
   });
 
   it("says nothing more where the game has one Pokédex", () => {

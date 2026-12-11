@@ -26,6 +26,7 @@ import { StatTile } from "@/shared/components/stat-tile";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { OverlaySheet } from "@/shared/components/overlay-sheet";
 import { buttonVariants } from "@/shared/components/ui/button";
+import { FactRow } from "@/shared/components/fact-row";
 
 type TrainerSpeciesSheetProps = {
   /* Outside the Collection: where "See in Collection" leads. */
@@ -45,13 +46,13 @@ type TrainerSpeciesSheetProps = {
   onOpenSpecies?: (entry: TrainerPokemonEntry) => void;
 };
 
-/* "2 now · 1 before", or "3 Plays" when it's in every one of them now. */
+/* "2 now, 1 before", or "3 Plays" when it's in every one of them now. */
 const getNowBeforeLine = (entry: TrainerPokemonEntry) => {
   const { before, now } = countTrainerSpeciesPlays(entry);
 
   if (!before) return `${now} ${now === 1 ? "Play" : "Plays"}`;
   if (!now) return `${before} before`;
-  return `${now} now · ${before} before`;
+  return `${now} now, ${before} before`;
 };
 
 const toTypeSlug = (slug: string | null | undefined): PokemonTypeSlug | null =>
@@ -123,20 +124,25 @@ export const TrainerSpeciesSheet = ({
       headBleed
       meta={
         <div className="grid gap-2">
-          <p className="text-ink-2 copy-label">
-            {showsFamily
-              ? `Old friend · ${species.length} species`
-              : [
-                  formatNationalNumber(entry.nationalNumber),
-                  "In your Collection",
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-          </p>
+          <FactRow
+            as="p"
+            className="text-ink-2 copy-label"
+            facts={
+              showsFamily
+                ? ["Old friend", `${species.length} species`]
+                : [
+                    formatNationalNumber(entry.nationalNumber),
+                    "In your Collection",
+                  ]
+            }
+          />
           {showsFamily ? (
-            <p className="text-ink-2 copy-note">
-              {species.map((each) => each.name).join(" · ")}
-            </p>
+            <FactRow
+              as="p"
+              divide="line"
+              className="text-ink-2 copy-note"
+              facts={species.map((each) => each.name)}
+            />
           ) : (
             <PokemonTypeList
               types={entry.types}
@@ -221,9 +227,7 @@ export const TrainerSpeciesSheet = ({
                           : `was ${name}`,
                       )
                     : []),
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
+                ]}
                 pokemon={
                   showsFamily
                     ? { name: member.speciesName, typeSlug: member.typeSlug }
@@ -267,8 +271,6 @@ export const TrainerSpeciesSheet = ({
                           : null,
                         past.member.level ? `Lv. ${past.member.level}` : null,
                       ]
-                        .filter(Boolean)
-                        .join(" · ")
                     : past.detail
                 }
                 pokemon={
@@ -280,7 +282,7 @@ export const TrainerSpeciesSheet = ({
                     : undefined
                 }
                 href={past.href}
-                label={`${past.play.name}: ${past.detail}`}
+                label={`${past.play.name}: ${past.detail.join(", ")}`}
                 play={past.play}
                 shiny={past.member?.isShiny ?? false}
               />

@@ -22,7 +22,7 @@ export type TrainerPlay = {
   gameName: string;
   gameSlug: string | null;
   id: string;
-  /* "Sword · Late Journey": the Play where no cover says which game. */
+  /* "Sword, Late Journey": the Play where no cover says which game. */
   label: string;
   name: string;
   statusName: string | null;
@@ -72,7 +72,7 @@ export const getTrainerPlayLabel = (
 ) => {
   const gameName = getGameShortName(play.game_name ?? "Unknown game");
 
-  return `${gameName} · ${play.play_name ?? "Untitled Play"}`;
+  return `${gameName}, ${play.play_name ?? "Untitled Play"}`;
 };
 
 /* A Play as the trainer's Pokémon pages name it; null for a row without one. */
@@ -358,8 +358,8 @@ export type TrainerPastPlay = {
   /* Where the row leads: the Pokémon on that Play's roster, else its moment in History. */
   href: string;
   play: TrainerPlay;
-  /* "Charmander · Lv. 30", "Now Charizard · Lv. 36", "In a recorded moment". */
-  detail: string;
+  /* ["Charmander", "Lv. 30"], ["Now Charizard", "Lv. 36"], ["In a recorded moment"]. */
+  detail: string[];
   /* The roster Pokémon the row is about, when there is one. */
   member: TrainerPokemonMember | null;
 };
@@ -400,9 +400,9 @@ export const splitTrainerSpeciesPlays = ({
 
     beforePlayIds.add(member.play.id);
     before.push({
-      detail: [member.name, member.level ? `Lv. ${member.level}` : null]
-        .filter(Boolean)
-        .join(" · "),
+      detail: [member.name, member.level ? `Lv. ${member.level}` : null].filter(
+        (fact) => fact !== null,
+      ),
       href: getMemberHref(member),
       member,
       play: member.play,
@@ -430,15 +430,13 @@ export const splitTrainerSpeciesPlays = ({
                 ? `Evolved into ${relative.speciesName}`
                 : `Now ${relative.speciesName}`,
               relative.level ? `Lv. ${relative.level}` : null,
-            ]
-              .filter(Boolean)
-              .join(" · "),
+            ].filter((fact) => fact !== null),
             href: getMemberHref(relative),
             member: relative,
             play,
           }
         : {
-            detail: "In a recorded moment",
+            detail: ["In a recorded moment"],
             href: momentId ? getMomentHref(play, momentId) : getPlayHref(play),
             member: null,
             play,

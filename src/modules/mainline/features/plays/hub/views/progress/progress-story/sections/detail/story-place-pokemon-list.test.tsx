@@ -91,7 +91,8 @@ describe("StoryPokemonRows", () => {
 
     for (const text of [
       "Magneton",
-      "“MAGGIE” · Holds Metal Coat",
+      "“MAGGIE”",
+      "Holds Metal Coat",
       "Trade your Dugtrio with Forest",
       "After you beat Team Rocket",
     ]) {

@@ -12,6 +12,7 @@ import {
   getTeamMemberFacts,
   getTeamMemberGender,
   getTeamMemberMeta,
+  getTeamMemberPosition,
   getTeamMoves,
 } from "./team-member-model";
 
@@ -61,7 +62,7 @@ const buddy = {
 
 describe("getTeamMemberMeta", () => {
   it("reads species and level, with no slot number", () => {
-    expect(getTeamMemberMeta(buddy)).toBe("Rillaboom · Lv. 48");
+    expect(getTeamMemberMeta(buddy)).toEqual(["Rillaboom", "Lv. 48"]);
     expect(
       getTeamMemberMeta({
         ...buddy,
@@ -69,20 +70,34 @@ describe("getTeamMemberMeta", () => {
         roster_state_slug: "reserve",
         slot: 8,
       }),
-    ).toBe("Lv. 48 · Reserve");
+    ).toEqual(["Lv. 48"]);
   });
+});
 
-  it("says when a Pokémon has left the roster", () => {
+describe("getTeamMemberPosition", () => {
+  it("names the reserve, or that a Pokémon has left the roster, for its badge", () => {
+    expect(getTeamMemberPosition(buddy)).toBeNull();
     expect(
-      getTeamMemberMeta({ ...buddy, roster_state_slug: "retired", slot: null }),
-    ).toBe("Rillaboom · Lv. 48 · Retired");
+      getTeamMemberPosition({
+        ...buddy,
+        roster_state_slug: "reserve",
+        slot: 8,
+      }),
+    ).toBe("Reserve");
     expect(
-      getTeamMemberMeta({
+      getTeamMemberPosition({
+        ...buddy,
+        roster_state_slug: "retired",
+        slot: null,
+      }),
+    ).toBe("Retired");
+    expect(
+      getTeamMemberPosition({
         ...buddy,
         roster_state_slug: "replaced",
         slot: null,
       }),
-    ).toBe("Rillaboom · Lv. 48 · Replaced");
+    ).toBe("Replaced");
   });
 });
 
@@ -214,7 +229,7 @@ describe("getTeamMemberFacts", () => {
         ["Ability", "Tough Claws"],
         ["Held item", "Miracle Seed"],
         ["Poké Ball", "Poké Ball"],
-        ["Stat changes", "Atk +46 · Sp. Atk +21"],
+        ["Stat changes", "Atk +46, Sp. Atk +21"],
         ["Met location", "Slumbering Weald at Lv. 5"],
       ]);
     });

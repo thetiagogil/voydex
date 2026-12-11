@@ -21,8 +21,8 @@ export type GamesShelfSection = {
   key: string;
   /* No label: the one section of an ungrouped shelf, shown without a heading. */
   label: string | null;
-  /* "1996–1998 · 3 games · Kanto": the years, the count and, by generation, the regions. */
-  summary: string;
+  /* "1996–1998", "3 games", "Kanto": the years, the count and, by generation, the regions. */
+  summary: string[];
 };
 
 export const emptyGamesPageFilters: GamesBrowseFilters = {
@@ -103,9 +103,7 @@ const summarizeSection = (games: GameCard[], groupBy: GamesGroupBy) => {
     groupBy === "generation" && regionNames.length
       ? regionNames.join(", ")
       : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ].filter((fact) => fact !== null);
 };
 
 const getSectionIdentity = (card: GameCard, groupBy: GamesGroupBy) => {

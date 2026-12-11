@@ -29,6 +29,7 @@ import { FoldPanel } from "@/shared/components/fold";
 import { TextLink } from "@/shared/components/text-link";
 import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/cn";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* A phone lists a row's first places until Show all, unless one more is all. */
 const COMPACT_PLACE_COUNT = 2;
@@ -114,8 +115,19 @@ const WhereToFindWays = ({
               index === placeToFocus?.index && "focus-ring rounded-xs",
             )}
           >
-            <span className="font-bold">{place.label}</span>
-            <span className="text-ink-2"> — {place.detail}</span>
+            <FactRow
+              facts={[
+                <span key="place" className="font-bold">
+                  {place.label}
+                </span>,
+                <FactRow
+                  key="ways"
+                  divide="line"
+                  className="text-ink-2"
+                  facts={place.ways}
+                />,
+              ]}
+            />
           </li>
         ))}
       </ul>
@@ -318,7 +330,14 @@ export const PokemonDetailAvailabilityCard = ({
       title="Where to find"
       aside={scopeName}
       layout={layout}
-      summary={getPokemonDetailWhereToFindSummary(rows) ?? "Not recorded yet"}
+      summary={
+        <FactRow
+          wrap={false}
+          facts={
+            getPokemonDetailWhereToFindSummary(rows) ?? ["Not recorded yet"]
+          }
+        />
+      }
     >
       {rows.length ? (
         <GameGroups groups={toGameGroups(shownGroups)} />

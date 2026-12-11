@@ -21,7 +21,7 @@ describe("MoveTip", () => {
     );
 
     expect(markup).toContain("--t:var(--type-normal)");
-    expect(markup).toContain("Normal · Physical");
+    expect(markup.replace(/<[^>]+>/g, "")).toContain("Normal, Physical");
     expect(markup.indexOf("Power")).toBeLessThan(markup.indexOf("Accuracy"));
     expect(markup.indexOf("PP")).toBeLessThan(
       markup.indexOf("May make the target flinch."),

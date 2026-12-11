@@ -30,7 +30,8 @@ describe("PokemonDetailBreedingCard", () => {
       />,
     );
 
-    expect(html).toContain("Monster · Dragon");
+    /* A badge each, in slot order. */
+    expect(html).toMatch(/>Monster<\/span>.*>Dragon<\/span>/);
     expect(html).not.toContain('data-slot="pending-data"');
   });
 
@@ -46,7 +47,7 @@ describe("PokemonDetailBreedingCard", () => {
     );
 
     expect(html).toContain("Undiscovered");
-    expect(html).not.toContain("·");
+    expect(html).not.toContain('class="sr-only">, ');
   });
 
   it("shows the note in place of eggs when the game has none", () => {

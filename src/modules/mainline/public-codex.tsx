@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/status-badge";
 import type { ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
@@ -324,14 +325,15 @@ export const CodexInYourPlays = onDevice(
                     detail={[
                       name,
                       member.level ? `Lv. ${member.level}` : null,
-                      member.roster_state_slug === "active"
-                        ? "On the team"
-                        : member.roster_state_slug === "reserve"
-                          ? "In reserve"
-                          : member.roster_state_name,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
+                      /* On the team goes without saying; anywhere else is a badge. */
+                      member.roster_state_slug === "active" ? null : (
+                        <StatusBadge key="place" dot={false}>
+                          {member.roster_state_slug === "reserve"
+                            ? "In reserve"
+                            : member.roster_state_name}
+                        </StatusBadge>
+                      ),
+                    ]}
                     href={appRoutes.mainlinePlayTeamPokemon(
                       play.id,
                       member.play_pokemon_id,

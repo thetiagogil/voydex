@@ -348,6 +348,28 @@ const sourceRules = [
       /(?<![-\w])bubble\b[^"'`]*(?<![-\w])absolute\b|(?<![-\w])absolute\b[^"'`]*(?<![-\w])bubble\b/,
     fileContains: /\bPokemon(?:Card|CollectorCard)\b/,
   },
+  /*
+   * Small facts are never strung on middle dots (#473): `FactRow` sets
+   * facts apart by space and names of one kind by a thin line, and text
+   * that can't draw either says it in words. The type matrix's neutral
+   * mark is a mark in its own cell, not a separator.
+   */
+  {
+    label:
+      "a middle dot between facts (use FactRow: space for facts, a thin line for names, words in plain text)",
+    pattern: /\u00b7/,
+    skipTests: true,
+    allow: [
+      path.join(
+        "src",
+        "modules",
+        "mainline",
+        "shared",
+        "components",
+        "type-matchup-cell.tsx",
+      ),
+    ],
+  },
 ];
 
 /* Vendored third-party skills describe their own examples, not Voydex. */

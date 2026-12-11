@@ -94,7 +94,7 @@ describe("play browse model", () => {
     ).toEqual({
       games: [
         {
-          description: "Generation IV · Johto",
+          description: "Generation IV, Johto",
           label: "Pokémon HeartGold",
           value: "heartgold",
         },

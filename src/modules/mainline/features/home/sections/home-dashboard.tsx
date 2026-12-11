@@ -24,6 +24,7 @@ import { GameCover } from "@/modules/reference/features/games/components/game-co
 import { PageBand } from "@/shared/components/page-band";
 import { SectionHead } from "@/shared/components/section-head";
 import { Card } from "@/shared/components/ui/card";
+import { FactRow } from "@/shared/components/fact-row";
 
 /* What the app hands Home for its trainer card: the shared card, with Home's parts inside. */
 export type HomeTrainerCardRender = (parts: {
@@ -69,10 +70,15 @@ const MomentCard = ({ moment }: { moment: HomeProfile["moments"][number] }) => {
       medallion={record.medallion}
       medallionFaded={record.faded}
       kicker={
-        <>
-          {record.label ? `${record.label} · ` : null}
-          <span className="text-select-ink">{moment.playName}</span>
-        </>
+        <FactRow
+          wrap={false}
+          facts={[
+            record.label,
+            <span key="play" className="text-select-ink">
+              {moment.playName}
+            </span>,
+          ]}
+        />
       }
       /* "Today", "A year ago": capitalised like every moment's date. */
       when={age ? age.charAt(0).toUpperCase() + age.slice(1) : null}

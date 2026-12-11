@@ -14,7 +14,7 @@ test.describe("Presets", () => {
     await presets.getByRole("button", { name: "Nuzlocke, 4 rules" }).click();
     const details = page.getByRole("dialog", { name: "Nuzlocke" });
 
-    await expect(details.getByText("Preset · Made by Voydex")).toBeVisible();
+    await expect(details.getByText("Made by Voydex")).toBeVisible();
     await expect(
       details.getByText("First catch per area", { exact: true }),
     ).toBeVisible();
@@ -78,7 +78,7 @@ test.describe("Presets", () => {
     await card.click();
     const details = page.getByRole("dialog", { name });
 
-    await expect(details.getByText("Preset · Made by you")).toBeVisible();
+    await expect(details.getByText("Made by you")).toBeVisible();
     await details.getByRole("button", { name: "Delete" }).click();
     const deleted = waitForAction(page);
     await page

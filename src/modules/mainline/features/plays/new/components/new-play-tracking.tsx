@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/status-badge";
 import { useId, useState } from "react";
 
 import {
@@ -45,9 +46,17 @@ export const NewPlayTracking = ({
         className="bg-surface-2 rounded-3xl px-5 py-3.5"
       >
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <b className="text-ink copy-strong">
-            {describePlayTracking(tracking, { hasCollectibles })}
-          </b>
+          {/* What it tracks, from a fixed few: one badge each. */}
+          <ul
+            aria-label="Tracked"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {describePlayTracking(tracking, { hasCollectibles }).map((part) => (
+              <li key={part}>
+                <StatusBadge dot={false}>{part}</StatusBadge>
+              </li>
+            ))}
+          </ul>
           <TextLink
             standalone
             aria-expanded={isOpen}
