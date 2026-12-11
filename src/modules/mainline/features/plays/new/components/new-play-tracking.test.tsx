@@ -16,14 +16,18 @@ const render = (
   );
 
 describe("NewPlayTracking", () => {
-  it("summarises what the new Play starts tracking, from your defaults", () => {
+  it("summarises what the new Play starts tracking as badges, from your defaults", () => {
+    const tracked = render({
+      collectibles: true,
+      pokedexMode: "caught_and_seen",
+      story: true,
+    }).match(/aria-label="Tracked"[^>]*>(.*?)<\/ul>/)?.[1];
+
     expect(
-      render({
-        collectibles: true,
-        pokedexMode: "caught_and_seen",
-        story: true,
-      }).replace(/<[^>]+>/g, ""),
-    ).toContain("Story, Pokédex, Collectibles");
+      tracked
+        ?.match(/<li[^>]*>.*?<\/li>/g)
+        ?.map((item) => item.replace(/<[^>]+>/g, "")),
+    ).toEqual(["Story", "Pokédex", "Collectibles"]);
     expect(
       render({ collectibles: false, pokedexMode: "caught_only", story: false }),
     ).toContain(">Pokédex<");
@@ -49,7 +53,7 @@ describe("NewPlayTracking", () => {
       false,
     );
 
-    expect(html.replace(/<[^>]+>/g, "")).toMatch(/Story, Pokédex(?!,)/);
+    expect(html).toMatch(/>Story<.*>Pokédex</);
     expect(html).not.toContain("Collectibles");
     expect(html.match(/role="switch"/g)).toHaveLength(1);
   });

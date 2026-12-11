@@ -875,7 +875,8 @@ Dates read month first.
   control's own gap, its figure in `text-ink-3`, as a section title's aside.
 - **A kind from a short fixed list is a badge** (`StatusBadge`, no dot
   unless it is a state): a Play's status, a milestone's kind (Decision,
-  Gym), a battle's kind, Optional, Locked, Reserve. Free values (hours,
+  Gym), a battle's kind, Optional, Locked, Reserve, the team an analysis reads, what a
+  Play tracks, egg groups. Free values (hours,
   levels, counts, dates) stay words.
 - **Fewer facts first.** Before a fact goes in a row, ask whether the screen
   already shows it (a cover, a breadcrumb, a section's count, the cards

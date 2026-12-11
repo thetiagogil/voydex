@@ -127,7 +127,9 @@ test.describe("Saved settings: look and feel, New Play defaults and tracking", (
       dialog.getByRole("switch", { name: "Story" }),
     ).not.toBeChecked();
     await dialog.getByRole("switch", { name: "Story" }).click();
-    await expect(dialog.getByText(/^Story, Pokédex/)).toBeVisible();
+    await expect(
+      dialog.getByRole("list", { name: "Tracked" }).getByRole("listitem"),
+    ).toHaveText(["Story", "Pokédex"]);
     await dialog.getByRole("switch", { name: "Story" }).click();
     await dialog.getByRole("button", { name: "Done" }).click();
     await dialog
@@ -191,15 +193,19 @@ test.describe("Saved settings: look and feel, New Play defaults and tracking", (
     await dialog.getByRole("option", { name: "Pokémon Sword, 2019" }).click();
     await dialog.getByRole("button", { name: "Next" }).click();
     await dialog.getByRole("button", { name: "Decide later" }).click();
-    await expect(dialog.getByText(/^Story, Pokédex$/)).toBeVisible();
+    await expect(
+      dialog.getByRole("list", { name: "Tracked" }).getByRole("listitem"),
+    ).toHaveText(["Story", "Pokédex"]);
 
     /* Sword's Alolan Diglett come with The Isle of Armor. */
     await dialog.getByRole("button", { name: "The Isle of Armor" }).click();
     await expect(
-      dialog.getByText(/^Story, Pokédex, Collectibles$/),
-    ).toBeVisible();
+      dialog.getByRole("list", { name: "Tracked" }).getByRole("listitem"),
+    ).toHaveText(["Story", "Pokédex", "Collectibles"]);
     await dialog.getByRole("button", { name: "The Isle of Armor" }).click();
-    await expect(dialog.getByText(/^Story, Pokédex$/)).toBeVisible();
+    await expect(
+      dialog.getByRole("list", { name: "Tracked" }).getByRole("listitem"),
+    ).toHaveText(["Story", "Pokédex"]);
   });
 
   test("un-catching in caught only leaves no Seen behind for caught and seen", async ({

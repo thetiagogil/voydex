@@ -264,7 +264,7 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
   const summary =
     step === 1
       ? game
-        ? [game.name, game.regionName, game.platformNames.join(", ")]
+        ? [game.name]
         : ["Pick a game to continue"]
       : step === 2
         ? [game?.name, partner?.name]

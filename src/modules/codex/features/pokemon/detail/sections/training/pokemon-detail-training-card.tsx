@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { StatusBadge } from "@/shared/components/status-badge";
 import { PokemonDetailMechanicNoteCard } from "@/modules/codex/features/pokemon/detail/components/pokemon-detail-mechanic-note";
 import type { PokemonDetailMechanicNote } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-mechanic-notes";
 import {
@@ -244,10 +245,14 @@ export const PokemonDetailBreedingCard = ({
           {note ? null : (
             <>
               <Fact label="Egg groups">
-                <FactRow
-                  divide="line"
-                  facts={eggGroups.map((eggGroup) => eggGroup.name)}
-                />
+                {/* Groups from a fixed list, one badge each. */}
+                <span className="flex flex-wrap gap-1.5">
+                  {eggGroups.map((eggGroup) => (
+                    <StatusBadge key={eggGroup.name} dot={false}>
+                      {eggGroup.name}
+                    </StatusBadge>
+                  ))}
+                </span>
               </Fact>
               <Fact label="Egg cycles">{eggCycles}</Fact>
             </>

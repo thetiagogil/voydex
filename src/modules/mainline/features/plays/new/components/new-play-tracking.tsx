@@ -1,5 +1,6 @@
 "use client";
 
+import { StatusBadge } from "@/shared/components/status-badge";
 import { useId, useState } from "react";
 
 import {
@@ -13,7 +14,6 @@ import { SettingsRow } from "@/shared/components/settings-row";
 import { SettingsSwitchRow } from "@/shared/components/settings-switch-row";
 import { TextLink } from "@/shared/components/text-link";
 import { FieldLabel } from "@/shared/components/ui/field";
-import { FactRow } from "@/shared/components/fact-row";
 
 /*
  * Step 3's tracking (v3 `.npx-track`): what the new Play keeps, starting from
@@ -46,12 +46,17 @@ export const NewPlayTracking = ({
         className="bg-surface-2 rounded-3xl px-5 py-3.5"
       >
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <FactRow
-            as="div"
-            divide="line"
-            className="text-ink copy-strong"
-            facts={describePlayTracking(tracking, { hasCollectibles })}
-          />
+          {/* What it tracks, from a fixed few: one badge each. */}
+          <ul
+            aria-label="Tracked"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {describePlayTracking(tracking, { hasCollectibles }).map((part) => (
+              <li key={part}>
+                <StatusBadge dot={false}>{part}</StatusBadge>
+              </li>
+            ))}
+          </ul>
           <TextLink
             standalone
             aria-expanded={isOpen}

@@ -73,7 +73,8 @@ test.describe("Team analysis", () => {
     /* The tab names the page: no title, and its one summary line stays. */
     const title = page.getByRole("heading", { name: "Team analysis" });
     expect((await title.boundingBox())!.height).toBeLessThanOrEqual(1);
-    await expect(page.getByText(/^Active team, 1 Pokémon, /)).toBeVisible();
+    await expect(page.getByText("Active team", { exact: true })).toBeVisible();
+    await expect(page.getByText(/^1 Pokémon$/)).toBeVisible();
 
     const measure = () =>
       page.locator('main [data-slot="card"]').evaluateAll((cards) =>

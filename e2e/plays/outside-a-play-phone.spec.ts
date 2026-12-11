@@ -353,7 +353,9 @@ test.describe("Outside a Play on a phone", () => {
     await more.click();
     await expect(more).toHaveAttribute("aria-expanded", "true");
     await expect(tracking).toBeVisible();
-    await expect(tracking).toContainText("Story, Pokédex");
+    await expect(
+      tracking.getByRole("list", { name: "Tracked" }).getByRole("listitem"),
+    ).toHaveText(["Story", "Pokédex"]);
     await expect(rules).toBeVisible();
     /* The buttons and the close stay put while the fields scroll. */
     await expect(start).toBeInViewport({ ratio: 1 });

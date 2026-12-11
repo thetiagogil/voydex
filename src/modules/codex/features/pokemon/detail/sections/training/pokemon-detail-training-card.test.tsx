@@ -30,7 +30,8 @@ describe("PokemonDetailBreedingCard", () => {
       />,
     );
 
-    expect(html.replace(/<[^>]+>/g, "")).toContain("Monster, Dragon");
+    /* A badge each, in slot order. */
+    expect(html).toMatch(/>Monster<\/span>.*>Dragon<\/span>/);
     expect(html).not.toContain('data-slot="pending-data"');
   });
 
