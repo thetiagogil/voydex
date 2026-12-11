@@ -89,21 +89,20 @@ test.describe("Team analysis", () => {
         cards.slice(0, 4).map((card) => {
           const box = card.getBoundingClientRect();
           const heading = card.querySelector("h3")!;
-          const range = document.createRange();
 
-          range.selectNodeContents(heading);
-          const line = range.getClientRects()[0];
-          const tip = card.querySelector("button")!.getBoundingClientRect();
           const top = (selector: string) =>
             card.querySelector(selector)!.getBoundingClientRect().top;
 
           return {
             bottom: box.bottom,
             /* The title on one line: no wrap on a phone. */
-            headingLines: range.getClientRects().length,
+            headingLines: Math.round(
+              heading.getBoundingClientRect().height /
+                parseFloat(getComputedStyle(heading).lineHeight),
+            ),
             left: box.left,
-            /* The "i" against the middle of the title's first line. */
-            tipOffLine: tip.top + tip.height / 2 - (line.top + line.height / 2),
+            /* The title itself opens why the card reads as it does. */
+            titleOpensTip: Boolean(heading.querySelector('[role="button"]')),
             top: box.top,
             verdictTop: top("p.font-display"),
             scaleTop: top('[data-slot="grade-part"]'),
@@ -136,7 +135,7 @@ test.describe("Team analysis", () => {
           expect(card.top, size).toBeGreaterThan(cards[index - 1].bottom);
       }
       for (const card of cards) {
-        expect(Math.abs(card.tipOffLine), size).toBeLessThan(1);
+        expect(card.titleOpensTip, size).toBe(true);
       }
       expect(await findSmallTaps(page), size).toEqual([]);
     }
