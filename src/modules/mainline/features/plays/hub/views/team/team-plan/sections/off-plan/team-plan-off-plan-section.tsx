@@ -1,3 +1,4 @@
+import { appRoutes } from "@/config/routes";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import {
   getPlayTeamMemberImageUrl,
@@ -18,16 +19,18 @@ const groups = [
  * v3 "Outside the Plan": what this Play recorded that isn't one of the
  * Plan's targets, on the team and in reserve. Each is the Roster's card in
  * the targets' grid, so a Pokémon here is the size of the targets above
- * and draws its picture where they do. A group with nothing in it is not
- * drawn.
+ * and draws its picture where they do, and opens it in the Roster as a
+ * team card on the Overview does. A group with nothing in it is not drawn.
  */
 export const TeamPlanOffPlanSection = ({
   compact = false,
   members,
+  playId,
 }: {
   /* On a phone: the Roster's grid, as the targets'. */
   compact?: boolean;
   members: MainlinePlayTeamMember[];
+  playId: string;
 }) => (
   <section aria-labelledby="team-plan-off-plan-title" className="grid gap-4">
     <SectionHead
@@ -64,6 +67,10 @@ export const TeamPlanOffPlanSection = ({
               <li key={member.play_pokemon_id} className="min-w-0">
                 <PokemonCollectorCard
                   size="lg"
+                  href={appRoutes.mainlinePlayTeamPokemon(
+                    playId,
+                    member.play_pokemon_id,
+                  )}
                   imageUrl={getPlayTeamMemberImageUrl(member)}
                   name={getPlayTeamMemberName(member)}
                   level={member.level}

@@ -112,27 +112,20 @@ export const CollectionFavourites = ({
       <section aria-label="Your favourites" className="flex flex-col gap-4">
         {shown.length ? (
           <ul className={collectorCardGridClassName}>
-            {shown.map((favourite) => {
-              const { owned } = favourite;
-
-              return (
-                <li key={favourite.formId} className="min-w-0">
-                  <FavouritePokemonCard
-                    favourite={favourite}
-                    selected={open?.formId === favourite.formId}
-                    onOpen={
-                      owned
-                        ? () =>
-                            setOpen({
-                              formId: favourite.formId,
-                              speciesId: owned.speciesId,
-                            })
-                        : undefined
-                    }
-                  />
-                </li>
-              );
-            })}
+            {shown.map((favourite) => (
+              <li key={favourite.formId} className="min-w-0">
+                <FavouritePokemonCard
+                  favourite={favourite}
+                  selected={open?.formId === favourite.formId}
+                  onOpen={(owned) =>
+                    setOpen({
+                      formId: favourite.formId,
+                      speciesId: owned.speciesId,
+                    })
+                  }
+                />
+              </li>
+            ))}
           </ul>
         ) : (
           <EmptyState

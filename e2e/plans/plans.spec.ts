@@ -648,6 +648,10 @@ test.describe("Team Planner", () => {
     await expect(outside.getByText("In reserve")).toHaveCount(0);
     await expect(outside.getByText("All part of the Plan")).toHaveCount(0);
     await expectAccessible(page);
+
+    /* Each one opens in the Roster, as a team card on the Overview does. */
+    await outside.getByRole("link").first().click();
+    await expect(page).toHaveURL(/\/team\?id=[^&]+&pokemon=/);
   });
 
   test("draws a Pokémon at one place on every card of a Play's team and its Plan, with a level or without, at every width @phone", async ({
@@ -718,8 +722,7 @@ test.describe("Team Planner", () => {
     );
     const outside = page
       .getByRole("region", { name: "Outside the Plan" })
-      .locator("article")
-      .filter({ hasText: "Pidgey" });
+      .getByRole("link", { name: /^Pidgey\b/ });
     const onPlan = new Map<number, CollectorArtBox[]>();
     const onOutside = new Map<number, CollectorArtBox[]>();
 

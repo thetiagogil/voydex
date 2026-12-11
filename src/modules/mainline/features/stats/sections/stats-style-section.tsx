@@ -191,7 +191,7 @@ const MostPickedCard = ({
       <PokemonCollectorCard
         size="sm"
         className="mx-auto h-auto max-w-32"
-        detail="Open"
+        detail="See its Plays"
         onClick={() => onOpenPokemon(mostPicked)}
         imageUrl={entry.imageUrl}
         name={entry.name}
@@ -345,7 +345,7 @@ export const StatsStyleSection = ({
                 <PokemonCollectorCard
                   size="sm"
                   tilt={false}
-                  detail="Open"
+                  detail="See its Plays"
                   onClick={() => onOpenFriend(friend)}
                   imageUrl={friend.imageUrl}
                   name={friend.entry.name}
