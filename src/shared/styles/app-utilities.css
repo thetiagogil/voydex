@@ -68,6 +68,22 @@
 }
 
 /*
+ * An item a link can land on (`landOnHash`): while it is the one you were
+ * sent to (`data-landed`), its card wears the blue ring of every pick, as
+ * the card you have open does. It takes focus without the keyboard ring:
+ * the blue ring is the mark.
+ */
+@utility landed-ring {
+  outline: none;
+
+  &[data-landed] [data-slot="card"] {
+    box-shadow:
+      0 0 0 2px var(--surface),
+      0 0 0 4.5px var(--calm);
+  }
+}
+
+/*
  * A card that is yours turning toward the pointer (src/shared/utils/
  * card-tilt.ts writes --tilt-x and --tilt-y). Only while it is turned
  * (`data-tilt`), so a card at rest has no transform and its text stays

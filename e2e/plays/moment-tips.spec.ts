@@ -12,7 +12,8 @@ import {
  * A moment card shows only its medallion, what happened and when (#477).
  * What happened opens the text that explains it, with the tip's dots under
  * it, on hover, focus or a tap: on History, Overview and a Pokémon's own
- * moments. A card that opens its moment in History (Home) has no tip.
+ * moments. A card that opens its moment in History (Home) has no tip, and
+ * History marks the moment it lands on (#462).
  */
 const noteTitle = "Grinding before Brock";
 const noteRest = "Bring Potions and a Water type for the Rock Gym.";
@@ -137,12 +138,19 @@ test.describe("Moment tips", () => {
 
     await expect(link.locator(".tip-words")).toHaveCount(0);
 
-    /* A click opens the moment in its Play's History. */
+    /* A click opens the moment in its Play's History, marked and focused. */
     await link.click();
-    await page.waitForURL(/\/app\/plays\/play\/history\?id=/);
-    await expect(
-      page.getByRole("article").filter({ hasText: "Bulbasaur chose you" }),
-    ).not.toHaveCount(0);
+    await page.waitForURL(/\/app\/plays\/play\/history\?id=.*#moment-/);
+    const landed = page.locator("[data-landed]");
+
+    await expect(landed).toHaveCount(1);
+    await expect(landed).toContainText("Bulbasaur chose you");
+    await expect(landed).toBeFocused();
+    await expect(landed).toBeInViewport();
+
+    /* The mark stays until the next tap. */
+    await page.mouse.click(1, 300);
+    await expect(landed).toHaveCount(0);
   });
 
   test("a tap on what happened opens its tip on a phone @phone", async ({

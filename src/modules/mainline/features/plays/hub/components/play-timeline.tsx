@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { formatPlayDate } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
 import { RangeHeading } from "@/shared/components/range-heading";
+import { landingProps } from "@/shared/utils/landing";
 import { cn } from "@/shared/utils/cn";
 
 /*
@@ -111,10 +112,13 @@ export const PlayTimelineMoment = ({
 }: {
   children: ReactNode;
   className?: string;
-  /* A moment's anchor, so a link to it (Home, a Collection "Before" row) lands here. */
+  /*
+   * A moment's anchor, so a link to it (Home's moments, a day's moments, a
+   * Collection "Before" row) lands here and marks it (`useLanding`).
+   */
   id?: string;
 }) => (
-  <li id={id} className={cn("min-w-0", className)}>
+  <li {...landingProps(id)} className={cn("landed-ring min-w-0", className)}>
     {children}
   </li>
 );

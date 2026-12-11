@@ -95,7 +95,8 @@ explicit historical appearance rather than an invented companion.
 
 Collection Detail is read-only. Companion rows route to the owning Play Team;
 a "Before" row known only from recorded moments opens its latest moment in
-History (`#moment-<event id>`), scrolled to and highlighted, and falls back
+History (`#moment-<event id>`), brought into view and marked with the blue
+ring until the next tap or key (`useLanding`), and falls back
 to the Play's History when no moment is known; generic reference facts route
 to Codex. Exact,
 approximate, and unrecorded dates remain honest, and events from different

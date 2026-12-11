@@ -674,7 +674,10 @@ through their `target` option, and `useSlotDrag` is the one drag and drop
 between slots), `card-frame`, `card-frame-picked`, `card-face` and
 `card-panel` (a collector card's frame, the frame of the one you have open
 with the blue ring round it, its paler face, and the light panel a Pokémon
-card's art, name and types stand on, all from `--t`), `card-tilt` (a card of yours turned toward the pointer, by the
+card's art, name and types stand on, all from `--t`), `landed-ring` (the
+item a link sent you to, such as a moment in History, takes that same blue
+ring until your next tap or key: `useLanding` brings it into view and
+focuses it, the one way every jump to one item marks it), `card-tilt` (a card of yours turned toward the pointer, by the
 variables `cardTiltHandlers` writes), `bubble` (a small mark's white band and soft shadow: corner marks and
 your initial), `focus-ring` and `focus-ring-inset` (the one
 keyboard ring, 3px of `focus`, lifting the focused element above its
