@@ -183,6 +183,26 @@
 }
 
 /*
+ * Words that open a tip (#474): small round dots under them, spaced apart
+ * at about half the words' own colour, so they hint without reading as a
+ * link. Under the pointer they join into a solid line. A texture drawn on
+ * each line the words wrap onto, so it follows a name over two lines.
+ */
+@utility tip-words {
+  --tip-dot: color-mix(in oklab, currentColor 55%, transparent);
+  padding-bottom: 2px;
+  background: radial-gradient(circle, var(--tip-dot) 0.8px, transparent 1.1px) 0
+    100% / 4px 3px repeat-x;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+
+  &:hover {
+    background: linear-gradient(currentColor, currentColor) 0
+      calc(100% - 0.5px) / 100% 1px no-repeat;
+  }
+}
+
+/*
  * A tile: a block inside a card (a fact, a note, an ability), on the inset
  * fill with the tiles' corner and padding. `tile-link` is a row you can
  * open (a row of a list inside a card): white with the thin outline of

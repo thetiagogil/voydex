@@ -15,7 +15,7 @@ describe("ExplanatoryTip", () => {
     expect(markup).toContain('role="button"');
     expect(markup).toContain('tabindex="0"');
     expect(markup).toContain('aria-haspopup="dialog"');
-    expect(markup).toContain("underline decoration-dotted");
+    expect(markup).toContain("tip-words");
     expect(markup).toContain(">Blaze</span>");
     expect(markup).not.toContain("aria-label");
     expect(markup).not.toContain("Powers up");
