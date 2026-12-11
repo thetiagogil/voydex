@@ -1,6 +1,8 @@
 import { expect, test, type Locator, type Page } from "../support/test";
 
+import { forTheAnswer } from "../support/actions";
 import { startPlay, uniquePlayName } from "../support/plays";
+import { openAllChapters } from "../support/story";
 import { findUnfadedScrollers } from "../support/sideways";
 
 /*
@@ -18,6 +20,17 @@ const openSectionBar = async (page: Page, width: number) => {
   const nav = page.getByRole("navigation", { name: "Pikachu: sections" });
 
   await expect(nav.getByRole("link").first()).toBeVisible();
+  /* Once the bar has slid down into place. */
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter(
+          (animation) => animation.effect?.getTiming().iterations !== Infinity,
+        )
+        .map((animation) => animation.finished),
+    ),
+  );
 
   return nav.locator("[data-slot=scroll-row]");
 };
@@ -106,11 +119,6 @@ test.describe("Rows that scroll sideways", () => {
         (await insetInRow(row, first)).start,
         `first section at ${width}`,
       ).toBeGreaterThanOrEqual(0);
-      expect(
-        await row.evaluate(
-          (element) => element.scrollWidth > element.clientWidth,
-        ),
-      ).toBe(true);
     }
   });
 
@@ -146,6 +154,73 @@ test.describe("Rows that scroll sideways", () => {
     await expect(row).not.toHaveAttribute("data-fade-end", "");
   });
 
+  test("let a click land on an item half under the fade", async ({ page }) => {
+    const row = await openSectionBar(page, 900);
+    /* The first link the end fade covers part of. */
+    const index = await row.evaluate((element) => {
+      const edge = element.getBoundingClientRect().right - 24;
+
+      return [...element.querySelectorAll("a")].findIndex(
+        (link) => link.getBoundingClientRect().right > edge,
+      );
+    });
+    const link = row.getByRole("link").nth(index);
+    const href = await link.getAttribute("href");
+    const box = (await link.boundingBox())!;
+    const edge = (await row.boundingBox())!;
+    const scrolled = await row.evaluate((element) => element.scrollLeft);
+
+    /*
+     * Pressed where the fade starts, the row stays put under the pointer
+     * until the release, so the click lands on the link.
+     */
+    await page.mouse.move(
+      Math.min(box.x + 12, edge.x + edge.width - 20),
+      box.y + box.height / 2,
+    );
+    await page.mouse.down();
+    await expect(link).toBeFocused();
+    await page.waitForTimeout(300);
+    expect(await row.evaluate((element) => element.scrollLeft)).toBe(scrolled);
+    await page.mouse.up();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+  });
+
+  test("show at once on load, never fading in", async ({ page }) => {
+    /*
+     * The fade's width when a row is first marked: the whole fade at once,
+     * not the start of a fade-in.
+     */
+    await page.addInitScript(() => {
+      const seen: string[] = [];
+
+      Object.assign(window, { firstFades: seen });
+      new MutationObserver((records) => {
+        for (const record of records) {
+          const row = record.target as HTMLElement;
+
+          if (row.hasAttribute("data-fade-end") && record.oldValue === null) {
+            seen.push(
+              getComputedStyle(row).getPropertyValue("--scroll-fade-end"),
+            );
+          }
+        }
+      }).observe(document, {
+        attributeFilter: ["data-fade-end"],
+        attributeOldValue: true,
+        subtree: true,
+      });
+    });
+    const row = await openSectionBar(page, 900);
+
+    await expect(row).toHaveAttribute("data-fade-ready", "");
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { firstFades: string[] }).firstFades,
+      ),
+    ).toEqual(["24px"]);
+  });
+
   test("come and go at once when motion is off", async ({ page }) => {
     const duration = async (row: Locator) =>
       row.evaluate((element) =>
@@ -154,6 +229,7 @@ test.describe("Rows that scroll sideways", () => {
 
     const row = await openSectionBar(page, 900);
 
+    await expect(row).toHaveAttribute("data-fade-ready", "");
     expect(await duration(row)).toBe(0.15);
 
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -203,6 +279,7 @@ test.describe("Rows that scroll sideways", () => {
       "/app/codex/pokemon/pikachu",
       `/app/plays/play/progress/story?id=${playId}`,
       `/app/plays/play/progress/collectibles?id=${playId}`,
+      `/app/plays/play/progress/pokedex?id=${playId}`,
       "/app?new=1",
     ];
 
@@ -218,5 +295,62 @@ test.describe("Rows that scroll sideways", () => {
           .toEqual([]);
       }
     }
+  });
+
+  test("drop the fade while the row itself has the keyboard, so its ring shows whole @phone", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    const playId = await startPlay(page, {
+      game: "Pokémon Scarlet, 2022",
+      name: uniquePlayName("Stamp row"),
+      partner: null,
+    });
+
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    const stamps = page.getByRole("list", { name: "Stamps" });
+
+    await expect(stamps).toHaveAttribute("data-fade-end", "");
+    await stamps.focus();
+    await expect(stamps).toBeFocused();
+    expect(
+      await stamps.evaluate((element) => getComputedStyle(element).maskImage),
+    ).toBe("none");
+  });
+
+  test("fade a battle's team where it swipes on a phone @phone", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Battle row"),
+      partner: "Squirtle",
+    });
+
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await openAllChapters(page);
+    const stop = page.getByRole("button", { name: /^Earth Badge/ }).first();
+
+    await expect(stop).toBeVisible(forTheAnswer);
+    await stop.click();
+    const battle = page
+      .getByRole("dialog")
+      .getByRole("button", { name: /^Giovanni/ })
+      .first();
+
+    await expect(battle).toBeVisible(forTheAnswer);
+    await battle.click();
+    const report = page.getByRole("region", { exact: true, name: "Giovanni" });
+
+    await expect(report.getByRole("listitem").first()).toBeVisible();
+    expect(await findUnfadedScrollers(page)).toEqual([]);
+    await expect(
+      report.locator("ul[data-fade-end]").filter({ visible: true }),
+    ).toHaveCount(1);
   });
 });

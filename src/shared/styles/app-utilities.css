@@ -420,8 +420,10 @@
  * way, so it reads as going on instead of cut. `useScrollFade` (or
  * `ScrollRow`) marks the ends; a mask, not a colour, so the row melts into
  * whatever is behind it (the wall, a band, a white card). Set
- * `--scroll-fade-size` for a wider fade. The fade comes and goes in 150ms,
- * at once when motion is off.
+ * `--scroll-fade-size` for a wider fade. The fade comes and goes in 150ms
+ * once the row has painted (`data-fade-ready`), never on load, and at once
+ * when motion is off. A row that takes keyboard focus itself drops the
+ * fade, so its focus ring shows whole round the row.
  */
 /* 24px: an initial value can't be in rem, which depends on the page. */
 @property --scroll-fade-size {
@@ -450,9 +452,15 @@
     #000 calc(100% - var(--scroll-fade-end)),
     transparent
   );
-  transition-duration: 150ms;
-  transition-property: --scroll-fade-start, --scroll-fade-end;
-  transition-timing-function: ease-out;
+  &[data-fade-ready] {
+    transition-duration: 150ms;
+    transition-property: --scroll-fade-start, --scroll-fade-end;
+    transition-timing-function: ease-out;
+  }
+
+  &:focus-visible {
+    mask-image: none;
+  }
 
   &[data-fade-start] {
     --scroll-fade-start: var(--scroll-fade-size);

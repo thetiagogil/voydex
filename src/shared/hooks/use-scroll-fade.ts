@@ -1,6 +1,6 @@
 "use client";
 
-import { type RefObject, useEffect } from "react";
+import { type RefObject, useLayoutEffect } from "react";
 
 import { getScrollBehavior } from "@/shared/utils/motion";
 import {
@@ -50,15 +50,19 @@ export const scrollIntoRowView = (
  * Marks which ends of a sideways row have more to show
  * (`data-fade-start`, `data-fade-end`), which the `scroll-fade` utility
  * fades. It reads again as the row scrolls, resizes, or its items change or
- * load. A focus inside the row scrolls the focused item clear of the
- * fades, unless the row moves its own focus (`keepFocusClear: false`).
- * Returns the stop.
+ * load. The fade shows at once on the first paint and only animates after
+ * it (`data-fade-ready`), so nothing moves on load. A keyboard focus inside
+ * the row scrolls the focused item clear of the fades, unless the row moves
+ * its own focus (`keepFocusClear: false`). A click doesn't: the item would
+ * slide from under the pointer between press and release. Returns the
+ * stop.
  */
 export const watchScrollFade = (
   row: HTMLElement,
   { keepFocusClear = true }: { keepFocusClear?: boolean } = {},
 ) => {
   let focusFrame = 0;
+  let readyFrame = 0;
 
   const read = () => {
     const edges = readScrollEdges(row);
@@ -85,7 +89,11 @@ export const watchScrollFade = (
   const onFocusIn = (event: FocusEvent) => {
     const item = event.target;
 
-    if (!(item instanceof HTMLElement) || item === row) {
+    if (
+      !(item instanceof HTMLElement) ||
+      item === row ||
+      !item.matches(":focus-visible")
+    ) {
       return;
     }
 
@@ -104,9 +112,16 @@ export const watchScrollFade = (
   }
 
   read();
+  /* After the first reading is painted. */
+  readyFrame = requestAnimationFrame(() => {
+    readyFrame = requestAnimationFrame(() =>
+      row.setAttribute("data-fade-ready", ""),
+    );
+  });
 
   return () => {
     cancelAnimationFrame(focusFrame);
+    cancelAnimationFrame(readyFrame);
     resizeObserver.disconnect();
     mutationObserver.disconnect();
     row.removeEventListener("scroll", read);
@@ -114,6 +129,7 @@ export const watchScrollFade = (
     row.removeEventListener("focusin", onFocusIn);
     row.removeAttribute("data-fade-start");
     row.removeAttribute("data-fade-end");
+    row.removeAttribute("data-fade-ready");
   };
 };
 
@@ -128,7 +144,8 @@ export const useScrollFade = (
     keepFocusClear = true,
   }: { enabled?: boolean; keepFocusClear?: boolean } = {},
 ) => {
-  useEffect(() => {
+  /* Before the paint, so a row that opens (a sheet's) shows its fade at once. */
+  useLayoutEffect(() => {
     const row = ref.current;
 
     if (!enabled || !row) {

@@ -137,11 +137,13 @@ export const Carousel = ({
 
   const scrollerProps: ComponentProps<"div"> & {
     "data-fade-end"?: "";
+    "data-fade-ready"?: "";
     "data-fade-start"?: "";
     "data-slot": string;
   } = {
     /* The ends that fade follow the arrows, from the first paint. */
     "data-fade-end": fadeEdges && edges.canScrollEnd ? "" : undefined,
+    "data-fade-ready": fadeEdges ? "" : undefined,
     "data-fade-start": fadeEdges && edges.canScrollStart ? "" : undefined,
     "data-slot": "carousel",
     className: cn(
