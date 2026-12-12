@@ -28,7 +28,6 @@ VALUES
   (1, 'manual', 'Manual', 1),
   (2, 'recorded_action', 'Recorded Action', 2),
   (3, 'milestone_completion', 'Milestone Completion', 3),
-  (4, 'hall_of_fame', 'Hall of Fame', 4),
   (5, 'import', 'Import', 5);
 
 INSERT INTO gameplay.mainline_play_event_types (id, slug, name, sort_order)
@@ -39,7 +38,6 @@ VALUES
   (4, 'pokemon_retired', 'Pokémon Retired', 4),
   (5, 'pokemon_replaced', 'Pokémon Replaced', 5),
   (6, 'pokemon_form_changed', 'Pokémon Form Changed', 6),
-  (7, 'hall_of_fame', 'Hall of Fame', 7),
   (8, 'journal_note', 'Journal Note', 8),
   (9, 'status_change', 'Status Change', 9);
 
