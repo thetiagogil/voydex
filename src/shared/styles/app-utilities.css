@@ -68,6 +68,52 @@
 }
 
 /*
+ * An item a link can land on (`landOnHash`): the moment you arrive
+ * (`data-landed`), its card flashes the blue ring of every pick, as the card
+ * you have open wears it, drawn as an outline so the card keeps its own
+ * line: in at once, a short hold, then out, under a second in all (timed with
+ * `landedMs` in `landing.ts`). On Motion None the ring shows still for that
+ * moment, then goes. It takes focus without the keyboard ring: the flash is
+ * the mark.
+ */
+@keyframes landed-flash {
+  0% {
+    outline-color: transparent;
+  }
+
+  12%,
+  45% {
+    outline-color: var(--calm);
+  }
+
+  100% {
+    outline-color: transparent;
+  }
+}
+
+@utility landed-ring {
+  outline: none;
+
+  &[data-landed] [data-slot="card"] {
+    outline: 2.5px solid transparent;
+    outline-offset: 2px;
+    animation: landed-flash 900ms ease-out;
+  }
+
+  :root[data-motion="none"] &[data-landed] [data-slot="card"] {
+    outline-color: var(--calm);
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[data-landed] [data-slot="card"] {
+      outline-color: var(--calm);
+      animation: none;
+    }
+  }
+}
+
+/*
  * A card that is yours turning toward the pointer (src/shared/utils/
  * card-tilt.ts writes --tilt-x and --tilt-y). Only while it is turned
  * (`data-tilt`), so a card at rest has no transform and its text stays
@@ -184,14 +230,14 @@
 
 /*
  * Words that open a tip (#474): the browser's own square dots under them,
- * at half the words' colour, so they hint without reading as a link and
+ * at about a third of the words' colour, so they hint without reading as a link and
  * stay whole and sharp on every screen and on every line a name wraps
  * onto. Under the pointer the dots take the words' full colour.
  */
 @utility tip-words {
   text-decoration-line: underline;
   text-decoration-style: dotted;
-  text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
 

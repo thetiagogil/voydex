@@ -1,3 +1,4 @@
+import { buildCollectionGames } from "@/modules/mainline/shared/data/collection-games-model";
 import { getHomeActivityStart } from "@/modules/mainline/features/home/data/home-activity-model";
 import type {
   HomeActivity,
@@ -24,6 +25,7 @@ import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/ty
 import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
 import { type ServerSupabaseClient } from "@/platform/supabase/server-client";
 import type { MainlinePageRead } from "@/modules/mainline/shared/client/use-local-page-data";
+import { fetchGameCatalogue } from "@/modules/reference/features/games/client/game-catalogue";
 
 /* How many of the latest moments Home lists. */
 const HOME_MOMENT_COUNT = 6;
@@ -93,17 +95,28 @@ const readHomeProfile = async (
       playName: play?.play_name ?? "Untitled Play",
     };
   };
-  const [trainerRows, favouriteRows, events, activity] = await Promise.all([
-    readTrainerPokemonRows(supabase, userId),
-    readFavouritePokemonRows(supabase, userId),
-    readMainlineTimelineAcrossPlays(supabase, playIds, HOME_MOMENT_COUNT),
-    readHomeActivity(supabase, plays, toHomeMoment),
-  ]);
+  const [trainerRows, favouriteRows, events, activity, catalogue] =
+    await Promise.all([
+      readTrainerPokemonRows(supabase, userId),
+      readFavouritePokemonRows(supabase, userId),
+      readMainlineTimelineAcrossPlays(supabase, playIds, HOME_MOMENT_COUNT),
+      readHomeActivity(supabase, plays, toHomeMoment),
+      fetchGameCatalogue(),
+    ]);
   const entries = buildTrainerPokemonEntries(trainerRows);
   const stats = buildStatsModel(trainerRows, entries);
+  /* A cover opens its game's sheet, as the Collection's Games do. */
+  const gameBySlug = new Map(
+    buildCollectionGames(catalogue.games, trainerRows.plays).games.map(
+      (entry) => [entry.game.slug, entry],
+    ),
+  );
   return {
     activity,
-    covers: stats.playCovers.slice(0, HOME_COVER_COUNT),
+    covers: stats.playCovers.slice(0, HOME_COVER_COUNT).map((cover) => ({
+      ...cover,
+      entry: (cover.gameSlug && gameBySlug.get(cover.gameSlug)) || null,
+    })),
     entries,
     favourites: buildFavouritePokemon(
       favouriteRows,

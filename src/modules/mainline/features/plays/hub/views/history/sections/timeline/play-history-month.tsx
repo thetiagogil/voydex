@@ -31,9 +31,7 @@ export const PlayHistoryMonthItems = ({
     {month.entries.map(({ date, event }, index) => (
       <PlayTimelineMoment
         key={getPlayHistoryEventKey(event, index)}
-        // A link to one moment (a Collection "Before" row) lands here.
         id={event.event_id ? `moment-${event.event_id}` : undefined}
-        className="target:**:data-[slot=card]:bg-select-soft scroll-mt-[calc(var(--play-dock-offset,0px)+5rem)]"
       >
         <PlayMomentCard
           context={context}

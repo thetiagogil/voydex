@@ -1,3 +1,4 @@
+import type { CollectionGame } from "@/modules/mainline/shared/data/collection-games-model";
 import type {
   MainlinePlayTimelineEvent,
   PlayBrowseItem,
@@ -6,6 +7,12 @@ import type { PlayMomentContextEntries } from "@/modules/mainline/features/plays
 import type { FavouritePokemon } from "@/modules/mainline/shared/data/favourite-pokemon-model";
 import type { StatsCover } from "@/modules/mainline/shared/data/stats-model";
 import type { TrainerPokemonEntry } from "@/modules/mainline/shared/data/trainer-pokemon-model";
+
+/*
+ * A game you've played, as its cover, with what its sheet shows (as the
+ * Collection's Games have it). No entry when the game list lacks the game.
+ */
+export type HomeCover = StatsCover & { entry: CollectionGame | null };
 
 /* One of the latest moments, with the Play it was recorded in. */
 export type HomeMoment = {
@@ -31,7 +38,7 @@ export type HomeActivity = {
 export type HomeProfile = {
   activity: HomeActivity;
   /* One cover per game you've played, the latest first. */
-  covers: StatsCover[];
+  covers: HomeCover[];
   /*
    * The Pokémon that have joined your teams, for a favourite's sheet (its
    * family).
