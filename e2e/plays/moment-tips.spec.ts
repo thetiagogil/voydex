@@ -9,12 +9,12 @@ import {
 } from "../support/plays";
 
 /*
- * A moment card shows only its medallion, what happened and when (#477).
- * What happened opens the text that explains it, with the tip's dots under
- * it, on hover, focus or a tap: on History, Overview and a Pokémon's own
- * moments. A card that opens its moment in History (Home) has no tip: it
- * prints that text, two lines at most, and History marks the moment it
- * lands on (#462).
+ * A moment card shows its medallion, what happened with when beside it, and
+ * the start of the text that explains it, on one line (#462, after #477).
+ * What happened opens the whole text, with the tip's dots under it, on
+ * hover, focus or a tap: on History, Overview and a Pokémon's own moments.
+ * A card that opens its moment in History (Home) has no tip: it prints that
+ * text, two lines at most, and History marks the moment it lands on.
  */
 const noteTitle = "Grinding before Brock";
 const noteRest = "Bring Potions and a Water type for the Rock Gym.";
@@ -65,7 +65,7 @@ const noteCard = (page: Page) =>
     .filter({ visible: true });
 
 test.describe("Moment tips", () => {
-  test("what happened opens the note's text, and only that, in a tip", async ({
+  test("a card says the start of the note's text, and a tip all of it", async ({
     page,
     isMobile,
   }) => {
@@ -78,13 +78,23 @@ test.describe("Moment tips", () => {
     const words = card.locator(".tip-words");
 
     await expect(card).toContainText(noteTitle);
-    await expect(card).not.toContainText(noteRest);
+    /* The text starts on the card, on one line cut at the card's width. */
+    const line = card.locator("p.truncate");
+
+    await expect(line).toHaveText(noteRest);
+    expect(
+      await line.evaluate(
+        (element) =>
+          element.getBoundingClientRect().height <
+          2 * Number.parseFloat(getComputedStyle(element).lineHeight),
+      ),
+    ).toBe(true);
     /* The medallion says the kind, so no word repeats it. */
     await expect(card).not.toContainText(/^Note/);
 
     await words.hover();
     await expect(momentTip(page)).toContainText(noteRest);
-    /* The tip never says again what the card shows. */
+    /* The tip never says the title again. */
     await expect(momentTip(page)).not.toContainText(noteTitle);
     await expectAccessible(page);
 
@@ -100,7 +110,7 @@ test.describe("Moment tips", () => {
     await expect(words).toBeFocused();
   });
 
-  test("Latest moments keeps the words in the tip, off the card", async ({
+  test("Latest moments says the text's start, and the tip all of it", async ({
     page,
     isMobile,
   }) => {
@@ -117,11 +127,14 @@ test.describe("Moment tips", () => {
     await expect(latest).toBeVisible(forTheAnswer);
     /* The card says only the day, the date's own tag the time. */
     await expect(latest).not.toContainText(/\d:\d{2}/);
+    const line = latest.locator("p.truncate");
+
+    await expect(line).not.toHaveText("");
     await latest.locator(".tip-words").hover();
     const words = momentTip(page).locator('[data-slot="tip-scroll"]');
 
-    await expect(words).not.toHaveText("");
-    await expect(latest).not.toContainText(await words.innerText());
+    /* The tip holds the whole text the card's one line starts. */
+    await expect(words).toHaveText(await line.innerText());
   });
 
   test("Home's card says its text and opens its moment, with no tip", async ({
@@ -168,7 +181,8 @@ test.describe("Moment tips", () => {
     await addNote(page, playId, true);
     const card = noteCard(page);
 
-    await expect(card).not.toContainText(noteRest);
+    /* One cut line on the card, the whole text in the tip. */
+    await expect(card.locator("p.truncate")).toHaveText(noteRest);
     await card.locator(".tip-words").tap();
     await expect(momentTip(page)).toContainText(noteRest);
     await expectAccessible(page);

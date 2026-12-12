@@ -14,10 +14,10 @@ type MomentCardProps = {
   className?: string;
   /*
    * The text that explains the moment (the player's note, or the game's own
-   * words for a milestone). What happened opens it in a tip card
-   * (`MomentTip`), with the tip's dots under it. A card that opens a page
-   * (Home, a day's moments) has no tip, as its press opens the page: it
-   * says the text itself, in two lines at most, and History has the rest.
+   * words for a milestone). The card says its start, on one line, and what
+   * happened opens all of it in a tip card (`MomentTip`), with the tip's
+   * dots under it. A card that opens a page (Home, a day's moments) has no
+   * tip, as its press opens the page, so it says two lines.
    */
   description?: string | null;
   headline: ReactNode;
@@ -30,21 +30,22 @@ type MomentCardProps = {
   /* A Pokémon that left the team wears a washed-out medallion. */
   medallionFaded?: boolean;
   /*
-   * Which Play, where the moments shown come from several (Home): as quiet
-   * as the date beside it, so what happened stays the card's one loud line.
+   * Which Play, where the moments shown come from several (Home): last and
+   * as quiet as the date, so what happened stays the card's one loud line.
    */
   play?: ReactNode;
-  /* When it happened, on the quiet line under what happened. */
+  /* When it happened, quiet, on the right in line with what happened. */
   when?: ReactNode;
 };
 
 /*
  * One moment, drawn one way at every size and everywhere (History, a Play's
  * Overview, a Pokémon's own moments, Home, a day's moments, the front page):
- * its medallion inside a small card, what happened in bold, then when (and
- * on Home which Play) on one quiet line. The medallion says the kind, so no
- * word repeats it. On the wall the card is white, inside another card it
- * takes the inset fill, as every card does.
+ * its medallion inside a small card, what happened in bold with when on the
+ * right in line with it, as a line in a list, then the start of the text
+ * that explains it and, on Home, which Play. The medallion says the kind,
+ * so no word repeats it. On the wall the card is white, inside another card
+ * it takes the inset fill, as every card does.
  */
 export const MomentCard = ({
   className,
@@ -75,14 +76,28 @@ export const MomentCard = ({
       <Frame className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
         <Medallion content={medallion} faded={medallionFaded} />
         <div className="grid min-w-0 gap-0.5">
-          <p className="text-ink copy-strong">{tip ?? headline}</p>
-          {description && href ? (
-            <p className="text-ink-2 copy-note line-clamp-2">{description}</p>
+          <div className="flex min-w-0 items-baseline justify-between gap-3">
+            <p className="text-ink copy-strong min-w-0">{tip ?? headline}</p>
+            {when ? (
+              <p className="text-ink-3 copy-label shrink-0 whitespace-nowrap">
+                {when}
+              </p>
+            ) : null}
+          </div>
+          {description ? (
+            <p
+              className={cn(
+                "text-ink-2 copy-note",
+                href ? "line-clamp-2" : "truncate",
+              )}
+            >
+              {description}
+            </p>
           ) : null}
           <FactRow
             as="p"
             className="text-ink-3 copy-label"
-            facts={[when, play]}
+            facts={[play]}
             wrap={false}
           />
         </div>

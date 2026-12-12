@@ -18,7 +18,7 @@ const card = (props: Partial<Parameters<typeof MomentCard>[0]> = {}) =>
   );
 
 describe("MomentCard", () => {
-  it("keeps its medallion inside the card, what happened, then when", () => {
+  it("keeps its medallion inside the card, what happened, then when beside it", () => {
     const markup = card();
 
     expect(markup).toMatch(
@@ -31,11 +31,11 @@ describe("MomentCard", () => {
     expect(markup).not.toMatch(/\blg:(hidden|grid|block)\b/);
   });
 
-  it("lets what happened open the text in a tip, with the tip's dots", () => {
+  it("says the start of the text on one line, and all of it in a tip", () => {
     const markup = card({ description });
 
     expect(markup).toContain("tip-words");
-    expect(markup).not.toContain(`>${description}<`);
+    expect(markup).toContain(`truncate">${description}</p>`);
     /* No press stretched over the card: only the words open it. */
     expect(markup).not.toContain("after:inset-0");
   });
@@ -58,10 +58,11 @@ describe("MomentCard", () => {
     expect(markup).toContain(`line-clamp-2">${description}</p>`);
   });
 
-  it("says which Play after when, where moments come from several", () => {
-    const markup = card({ play: "Red run" });
+  it("says which Play last, where moments come from several", () => {
+    const markup = card({ description, play: "Red run" });
 
     expect(markup.indexOf("Feb 14")).toBeLessThan(markup.indexOf("Red run"));
+    expect(markup.indexOf(description)).toBeLessThan(markup.indexOf("Red run"));
   });
 });
 
