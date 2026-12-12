@@ -66,8 +66,8 @@ const besideLine = "pl-9 sm:pl-10";
 
 /*
  * A month on the line: its mark, its name and how many moments, and under it
- * the month's moment cards, one column on phones, two from 1024px and three
- * on wide screens.
+ * the month's moment cards, one column on phones and two from 1024px, never
+ * more: a card says a line of its moment's text, which needs the width.
  */
 export const PlayTimelineMonth = ({
   children,
@@ -93,10 +93,7 @@ export const PlayTimelineMonth = ({
     {children ? (
       <ol
         aria-labelledby={titleId}
-        className={cn(
-          "grid gap-3 pt-3 lg:grid-cols-2 lg:gap-4 xl:grid-cols-3",
-          besideLine,
-        )}
+        className={cn("grid gap-3 pt-3 lg:grid-cols-2 lg:gap-4", besideLine)}
       >
         {children}
       </ol>

@@ -52,7 +52,7 @@ describe("PlayTimeline", () => {
     expect(markup).toContain("min-h-7");
   });
 
-  it("lists a month's moments under it, in a grid from 1024px", () => {
+  it("lists a month's moments under it, two across from 1024px", () => {
     const markup = renderToStaticMarkup(
       <PlayTimelineMonth count={2} label="July 2026" titleId="m-2026-07">
         <PlayTimelineMoment>a</PlayTimelineMoment>
@@ -62,7 +62,8 @@ describe("PlayTimeline", () => {
 
     expect(markup).toContain('aria-labelledby="m-2026-07"');
     expect(markup).toContain("lg:grid-cols-2");
-    expect(markup).toContain("xl:grid-cols-3");
+    /* Never three: each card needs the width for a line of its text. */
+    expect(markup).not.toContain("grid-cols-3");
     expect(
       renderToStaticMarkup(
         <PlayTimelineMonth count={0} label="July 2026" titleId="m-2026-07" />,

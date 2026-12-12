@@ -7,7 +7,7 @@ This is the History And Play Settings part of the [Feature Contract](../feature-
 As built, History (`/app/plays/play/history?id=`) is the one place with a
 line: a dashed line down the left joins the months, newest or oldest first,
 each month a mark with its name and count, its moments as cards beside the
-line (two across from 1024px, three on wide screens), and a red mark
+line (two across from 1024px, never more, so each has room for a line of text), and a red mark
 "Started" with the day is the line's origin (shown with every kind and no
 search). Every moment in the app is one moment card, the same at every size
 (#477, 2026-12-11): History, Overview's Latest moments (its three newest, no
