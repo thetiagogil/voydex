@@ -64,6 +64,10 @@ describe("PlayTimeline", () => {
     expect(markup).toContain("lg:grid-cols-2");
     /* Never three: each card needs the width for a line of its text. */
     expect(markup).not.toContain("grid-cols-3");
+    /* The cards step down the line: left, then right half a card lower. */
+    expect(markup).toContain("lg:odd:col-start-1");
+    expect(markup).toContain("lg:even:col-start-2");
+    expect(markup).toContain("lg:nth-2:row-start-2");
     expect(
       renderToStaticMarkup(
         <PlayTimelineMonth count={0} label="July 2026" titleId="m-2026-07" />,
