@@ -36,7 +36,7 @@ to Statistics), and it owns no mutation of its own.
     Collection's Games) and **favourite Pokémon**, each short with a link to
     the Collection; and **latest moments**: the newest six across
     every Play, in one column, each a moment card with how long ago and
-    its Play's name under what happened; each opens the moment in its Play's History, which brings it into view
+    its Play's name beside it, as quiet as the date and left out while they all come from one Play; a card says the text that explains its moment, two lines at most; each opens the moment in its Play's History, which brings it into view
     and marks it with a quick flash of the blue ring. Status changes and
     notes are left out. On a phone the moments come right after Continue.
     A row of other Plays, a Journal column and "Types you pick" (it

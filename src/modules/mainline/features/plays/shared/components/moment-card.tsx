@@ -29,7 +29,10 @@ type MomentCardProps = {
   medallion: MedallionContent;
   /* A Pokémon that left the team wears a washed-out medallion. */
   medallionFaded?: boolean;
-  /* Which Play, where the moments shown come from several (Home). */
+  /*
+   * Which Play, where the moments shown come from several (Home): as quiet
+   * as the date beside it, so what happened stays the card's one loud line.
+   */
   play?: ReactNode;
   /* When it happened, on the quiet line under what happened. */
   when?: ReactNode;
@@ -79,10 +82,7 @@ export const MomentCard = ({
           <FactRow
             as="p"
             className="text-ink-3 copy-label"
-            facts={[
-              when,
-              play ? <span className="text-select-ink">{play}</span> : null,
-            ]}
+            facts={[when, play]}
             wrap={false}
           />
         </div>

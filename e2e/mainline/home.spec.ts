@@ -31,9 +31,12 @@ test.describe("Home", () => {
       "href",
       `/app/plays/play?id=${playId}`,
     );
-    await expect(
-      page.getByRole("region", { name: "Latest moments" }),
-    ).toBeVisible();
+    const moments = page.getByRole("region", { name: "Latest moments" });
+
+    await expect(moments).toBeVisible();
+    /* With one Play its name on every moment would say nothing. */
+    await expect(moments.getByRole("link").first()).toBeVisible();
+    await expect(moments).not.toContainText(name);
     await expect(
       page.getByRole("region", { name: "Activity history" }),
     ).toBeVisible();
