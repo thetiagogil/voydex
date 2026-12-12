@@ -12,8 +12,9 @@ import {
  * A moment card shows only its medallion, what happened and when (#477).
  * What happened opens the text that explains it, with the tip's dots under
  * it, on hover, focus or a tap: on History, Overview and a Pokémon's own
- * moments. A card that opens its moment in History (Home) has no tip, and
- * History marks the moment it lands on (#462).
+ * moments. A card that opens its moment in History (Home) has no tip: it
+ * prints that text, two lines at most, and History marks the moment it
+ * lands on (#462).
  */
 const noteTitle = "Grinding before Brock";
 const noteRest = "Bring Potions and a Water type for the Rock Gym.";
@@ -123,7 +124,7 @@ test.describe("Moment tips", () => {
     await expect(latest).not.toContainText(await words.innerText());
   });
 
-  test("Home's card opens its moment, with no tip of its own", async ({
+  test("Home's card says its text and opens its moment, with no tip", async ({
     page,
     isMobile,
   }) => {
@@ -137,6 +138,8 @@ test.describe("Moment tips", () => {
       .getByRole("link", { name: /Bulbasaur chose you/ });
 
     await expect(link.locator(".tip-words")).toHaveCount(0);
+    /* It says the text that explains the moment itself. */
+    await expect(link.locator("p.line-clamp-2")).not.toHaveText("");
 
     /* A click opens the moment in its Play's History, marked and focused. */
     await link.click();

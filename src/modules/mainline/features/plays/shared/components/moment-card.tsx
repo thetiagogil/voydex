@@ -16,7 +16,8 @@ type MomentCardProps = {
    * The text that explains the moment (the player's note, or the game's own
    * words for a milestone). What happened opens it in a tip card
    * (`MomentTip`), with the tip's dots under it. A card that opens a page
-   * has no tip: the moment in History has it.
+   * (Home, a day's moments) has no tip, as its press opens the page: it
+   * says the text itself, in two lines at most, and History has the rest.
    */
   description?: string | null;
   headline: ReactNode;
@@ -72,6 +73,9 @@ export const MomentCard = ({
         <Medallion content={medallion} faded={medallionFaded} />
         <div className="grid min-w-0 gap-0.5">
           <p className="text-ink copy-strong">{tip ?? headline}</p>
+          {description && href ? (
+            <p className="text-ink-2 copy-note line-clamp-2">{description}</p>
+          ) : null}
           <FactRow
             as="p"
             className="text-ink-3 copy-label"

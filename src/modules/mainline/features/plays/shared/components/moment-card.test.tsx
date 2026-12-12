@@ -44,7 +44,7 @@ describe("MomentCard", () => {
     expect(card()).not.toContain("tip-words");
   });
 
-  it("is the link alone when it opens a page, with no tip inside", () => {
+  it("is the link alone when it opens a page, its text printed, with no tip inside", () => {
     const markup = card({
       description,
       href: "/app/plays/play/history?id=1#moment-2",
@@ -54,6 +54,8 @@ describe("MomentCard", () => {
     expect(markup).not.toContain("<article");
     expect(markup).not.toContain("<button");
     expect(markup).not.toContain("tip-words");
+    /* The text that explains it, two lines at most. */
+    expect(markup).toContain(`line-clamp-2">${description}</p>`);
   });
 
   it("says which Play after when, where moments come from several", () => {
