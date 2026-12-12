@@ -37,9 +37,17 @@ type HomeDashboardProps = {
 /*
  * One moment, as the moment card every page draws, with two things only
  * Home needs: the moments come from every Play, so its quiet line says
- * which, and the card opens the moment in its Play's History.
+ * which once they come from more than one, and the card opens the moment
+ * in its Play's History.
  */
-const HomeMoment = ({ moment }: { moment: HomeProfile["moments"][number] }) => {
+const HomeMoment = ({
+  moment,
+  showPlay,
+}: {
+  moment: HomeProfile["moments"][number];
+  /* Off when every moment shown is from one Play: its name says nothing. */
+  showPlay: boolean;
+}) => {
   const { timeZone } = useViewerClock();
   const age = formatHomeMomentAge(getPlayMomentInstant(moment.event), timeZone);
 
@@ -50,7 +58,7 @@ const HomeMoment = ({ moment }: { moment: HomeProfile["moments"][number] }) => {
         moment.event.play_id ?? "",
         moment.event.event_id ?? "",
       )}
-      play={moment.playName}
+      play={showPlay ? moment.playName : undefined}
       /* "Today", "A year ago": capitalised like every moment's date. */
       when={age ? age.charAt(0).toUpperCase() + age.slice(1) : null}
     />
@@ -58,6 +66,9 @@ const HomeMoment = ({ moment }: { moment: HomeProfile["moments"][number] }) => {
 };
 
 const LatestMoments = ({ profile }: { profile: HomeProfile }) => {
+  const showPlay =
+    new Set(profile.moments.map((moment) => moment.event.play_id)).size > 1;
+
   return (
     <section aria-labelledby="home-moments" className="flex flex-col gap-3">
       <SectionHead title="Latest moments" titleId="home-moments" />
@@ -65,7 +76,7 @@ const LatestMoments = ({ profile }: { profile: HomeProfile }) => {
         <MomentList labelledBy="home-moments">
           {profile.moments.map((moment) => (
             <li key={moment.event.event_id} className="min-w-0">
-              <HomeMoment moment={moment} />
+              <HomeMoment moment={moment} showPlay={showPlay} />
             </li>
           ))}
         </MomentList>

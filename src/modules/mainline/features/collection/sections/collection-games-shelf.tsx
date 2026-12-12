@@ -4,7 +4,7 @@ import { formatPlayCount } from "@/modules/mainline/features/plays/shared/utils/
 import { useMemo, useState, type ReactNode } from "react";
 
 import { CollectionFilterBand } from "@/modules/mainline/features/collection/components/collection-filter-band";
-import { CollectionGameSheet } from "@/modules/mainline/features/collection/components/collection-game-sheet";
+import { CollectionGameSheet } from "@/modules/mainline/shared/components/collection-game-sheet";
 import {
   collectionGameKindLabels,
   collectionGameSortLabels,
@@ -17,7 +17,7 @@ import {
   type CollectionGameKind,
   type CollectionGameSort,
 } from "@/modules/mainline/features/collection/data/collection-games-browse-model";
-import type { CollectionGames } from "@/modules/mainline/features/collection/data/collection-games-model";
+import type { CollectionGames } from "@/modules/mainline/shared/data/collection-games-model";
 import {
   GameShelfCard,
   GameShelfGrid,

@@ -17,6 +17,7 @@ import { FoldHead, FoldToggle, useFold } from "@/shared/components/fold";
 import { ListFilters } from "@/shared/components/list-filters";
 import { PageHeader } from "@/shared/components/page-header";
 import { Button } from "@/shared/components/ui/button";
+import { useLanding } from "@/shared/hooks/use-landing";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 import {
@@ -61,6 +62,8 @@ export const MainlinePlayHistory = ({
   /* The search and filter bar folds under the title, opened from its row. */
   const fold = useFold({});
   const isPhone = useIsMobile();
+  /* A moment card elsewhere opens History on its moment, marked. */
+  useLanding();
   const clock = useViewerClock();
   const context = useMemo(
     () => toPlayMomentContext(data.context),
