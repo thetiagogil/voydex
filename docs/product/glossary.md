@@ -176,8 +176,8 @@ Collectibles are tracked manually and do not automatically create timeline event
 User-facing play history for a play.
 
 Timeline entries represent deliberately preserved moments such as important
-story milestones, Team lifecycle changes, evolutions, Hall of Fame/final Team,
-major achievements, and manual memories. Routine progress and technical audit
+story milestones (the League's is the Hall of Fame), Team lifecycle changes,
+evolutions, major achievements, and manual memories. Routine progress and technical audit
 records do not belong in this timeline.
 
 One explicit journey sequence orders exact, approximate, and undated entries.
@@ -201,7 +201,9 @@ recorded.
 
 ### Hall Of Fame / Final Team
 
-A special timeline event and team snapshot representing a completed run or final clear.
+The League milestone's moment: completing it records the team that entered the
+Hall of Fame as its team snapshot. There is no separate Hall of Fame moment or
+milestone.
 
 ### Rules / Challenges
 

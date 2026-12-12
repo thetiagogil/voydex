@@ -81,7 +81,7 @@ describe("countHomeActivityKinds", () => {
           "pokemon_evolved",
           "something_new",
           "story_milestone",
-          "hall_of_fame",
+          "story_milestone",
           "pokemon_retired",
         ].map(kind),
       ),
