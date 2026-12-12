@@ -99,6 +99,22 @@ test.describe("History", () => {
 
     expect(first.left).toBeLessThan(line);
     expect(second.left).toBeGreaterThan(line);
+
+    /* A month's name is centred on a row of its own, above its cards. */
+    const month = await page
+      .getByRole("list", { name: "Moments" })
+      .getByRole("heading", { name: /^\w+ \d{4}$/ })
+      .first()
+      .evaluate((element) => {
+        const { bottom, left, right } = (
+          element.parentElement ?? element
+        ).getBoundingClientRect();
+
+        return { bottom, middle: (left + right) / 2 };
+      });
+
+    expect(Math.abs(month.middle - line)).toBeLessThan(2);
+    expect(month.bottom).toBeLessThanOrEqual(first.top);
     await expectAccessible(page);
 
     /* A tablet keeps one column beside the line on the left. */

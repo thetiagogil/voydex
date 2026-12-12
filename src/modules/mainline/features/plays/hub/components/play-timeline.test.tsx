@@ -50,6 +50,9 @@ describe("PlayTimeline", () => {
     /* Half a stop's 28px head: the line starts and ends at a mark's centre. */
     expect(markup).toContain("before:inset-y-3.5");
     expect(markup).toContain("min-h-7");
+    /* From 1024px each stop draws its own piece, broken at its name. */
+    expect(markup).toContain("lg:before:hidden");
+    expect(markup).toContain("lg:after:timeline-line");
   });
 
   it("lists a month's moments under it, two across from 1024px", () => {
@@ -68,6 +71,8 @@ describe("PlayTimeline", () => {
     expect(markup).toContain("lg:odd:col-start-1");
     expect(markup).toContain("lg:even:col-start-2");
     expect(markup).toContain("lg:nth-2:row-start-2");
+    /* There a month's name is centred on a row of its own. */
+    expect(markup).toContain("lg:flex-col");
     expect(
       renderToStaticMarkup(
         <PlayTimelineMonth count={0} label="July 2026" titleId="m-2026-07" />,

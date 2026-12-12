@@ -9,10 +9,12 @@ line: a dashed line joins the months, newest or oldest first, each month a
 mark with its name and count, its moments as cards beside the line, and a red
 mark "Started" with the day is the line's origin (shown with every kind and no
 search). On phones and tablets the line runs down the left with one
-column of cards. From 1024px it runs down the middle and the cards step down
-it, left then right, each half a card below the last with a dot on the line,
-so the two columns read top to bottom in order (never three across, so each
-card has room for a line of text). Every moment in the app is one moment card, the same at every size
+column of cards. From 1024px it runs down the middle. Each month's
+name is centred under its mark on a row of its own, where the line breaks, so
+it is clear which moments belong to which month. Under it the cards step down
+the line, left then right, each half a card below the last with a dot on the
+line, so the two columns read top to bottom in order (never three across, so
+each card has room for a line of text). Every moment in the app is one moment card, the same at every size
 (#477, 2026-12-11): History, Overview's Latest moments (its three newest, no
 line), a Pokémon's own moments, Home and a day's moments. The card holds the
 moment's medallion, what happened, and when on the right in line with it,
