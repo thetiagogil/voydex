@@ -92,11 +92,12 @@ const LatestMoments = ({ profile }: { profile: HomeProfile }) => {
 };
 
 /*
- * Home: your trainer profile. The trainer card on the band, one row back
- * into the Play you're on (with no Play yet, the card that starts your
- * first one), then, in two columns from 1024px, your
- * activity history, your games and favourites on the left and the latest
- * moments across every Play on the right. Each part is short and links to
+ * Home: your trainer profile. The trainer card on the band (with no Play
+ * yet, the card that starts your first one under it), then, in two columns
+ * from 1024px, your activity history, your games and favourites on the
+ * left and, on the right, Continue (the Play you're on, as the Plays
+ * list's card) over the latest moments across every Play. On one column
+ * the right comes first. Each part is short and links to
  * its full page. A phone has no Home: its first tab is Plays, and its You
  * carries the trainer card and these sections (`trainer-profile.tsx`).
  */
@@ -117,18 +118,23 @@ export const HomeDashboard = ({
         </div>
       </PageBand>
 
-      {journey ? (
-        <PlayCard eyebrow="Continue" form="row" play={journey} />
-      ) : (
-        <FirstPlayStart />
-      )}
+      {journey ? null : <FirstPlayStart />}
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-8">
         <div className="order-2 flex min-w-0 flex-col gap-6 lg:order-1">
           <TrainerProfileSections profile={profile} />
         </div>
 
-        <div className="order-1 min-w-0 lg:order-2">
+        <div className="order-1 flex min-w-0 flex-col gap-6 lg:order-2">
+          {journey ? (
+            <section
+              aria-labelledby="home-continue"
+              className="flex flex-col gap-3"
+            >
+              <SectionHead title="Continue" titleId="home-continue" />
+              <PlayCard play={journey} />
+            </section>
+          ) : null}
           <LatestMoments profile={profile} />
         </div>
       </div>

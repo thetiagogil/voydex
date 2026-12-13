@@ -939,7 +939,14 @@ layout. The look is the same Center look.
   on first, with "Continue" over its name, then every other Play, each as
   the Plays list's one card (`PlayCard`: the cover beside the name, the
   status and the time, the team six across, the bar), about three to a
-  390 by 664px screen. Continue's Play isn't listed a second time. A
+  390 by 664px screen. Continue's Play isn't listed a second time. The
+  card measures itself, so no page picks a form for it: one whose inside
+  is 576px or wider (Home's Continue, wider than any card of the list) is
+  one row as short as its cover, the cover, the name over the status,
+  then the six Pokémon in a line at 40px with the bar right under them,
+  as wide as they are (chosen 2026-12-13 for being compact. Turned down
+  on the way: the bar beside the six, the bar under the cover or under
+  the status, the team three over three, and a figure tile). A
   Play's name is 17px (`title-bar`) on one line, a long one ending in "…",
   as a Plan's is on its card (chosen 2026-12-13 over two lines). A
   Play's progress is a thin bar with its figure beside it, so the bar

@@ -39,7 +39,7 @@ describe("PlayCard", () => {
     expect(markup).toContain("2h 5m played");
     /* The team six across the card, open slots included. */
     expect(markup).toContain('aria-label="Active team"');
-    expect(markup).toContain("grid-cols-6");
+    expect(markup).toContain("grid-cols-[repeat(6,minmax(0,3.5rem))]");
     expect(markup.match(/Open slot \d/g)).toHaveLength(6);
     expect(markup).toContain('role="progressbar"');
     expect(markup).toContain("40%");
@@ -106,18 +106,42 @@ describe("PlayCard", () => {
   });
 });
 
-describe("PlayCard as Home's row", () => {
-  it("runs across the page with the same parts and the same bar", () => {
+describe("PlayCard on a wide card", () => {
+  it("is the same card in one row: the cover, the name and status, then the team over its bar", () => {
+    const markup = renderToStaticMarkup(<PlayCard play={play} />);
+    const team = markup.match(/<ul aria-label="Active team" class="([^"]*)"/);
+
+    /* The card is the measure: nothing on the page picks a form. */
+    expect(markup).toContain("@container/play");
+    expect(markup).toContain(
+      "@[36rem]/play:grid-cols-[auto_minmax(0,1fr)_auto]",
+    );
+    /* Six across a narrow card, six of one size at a wide one's end. */
+    expect(team?.[1]).toContain("grid-cols-[repeat(6,minmax(0,3.5rem))]");
+    expect(team?.[1]).toContain("justify-between");
+    expect(team?.[1]).toContain("@[36rem]/play:grid-cols-[repeat(6,40px)]");
+    /* The bar shares the team's box, so it is as wide as the team. */
+    expect(markup).toMatch(
+      /<div class="col-span-2 flex flex-col[^"]*"><ul aria-label="Active team"[\s\S]*?<\/ul><div[^>]*><div[^>]*role="progressbar"/,
+    );
+  });
+
+  it("keeps the team clear of the menu in the corner", () => {
     const markup = renderToStaticMarkup(
-      <PlayCard eyebrow="Continue" form="row" play={play} />,
+      <PlayCard actions={<button type="button">More</button>} play={play} />,
     );
 
-    expect(markup).toMatch(/^<a /);
+    expect(markup).toContain("@[36rem]/play:pr-10");
+  });
+
+  it("takes a word over its name, as the Plays tab's first card does", () => {
+    const markup = renderToStaticMarkup(
+      <PlayCard eyebrow="Continue" play={play} />,
+    );
+
     expect(markup).toContain("Continue");
     expect(markup).toContain('aria-label="Active team"');
     expect(markup).toContain('role="progressbar"');
-    expect(markup).not.toContain("<circle");
-    expect(markup).not.toContain("Updated");
   });
 });
 

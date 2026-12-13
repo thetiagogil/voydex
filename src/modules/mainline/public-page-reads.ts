@@ -32,7 +32,7 @@ const otherTabReads: readonly PageReadPlan<unknown>[] = [
 ];
 
 /*
- * The other tabs, then the Play the Continue row opens (its head and
+ * The other tabs, then the Play the Continue card opens (its head and
  * Overview), so opening any of them rarely waits.
  */
 const prepareBehindFirstPage = async (

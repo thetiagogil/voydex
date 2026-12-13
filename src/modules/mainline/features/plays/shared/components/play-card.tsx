@@ -12,7 +12,6 @@ import { PlayToken } from "@/modules/mainline/features/plays/shared/components/p
 import { PlayCardHeading } from "@/modules/mainline/features/plays/shared/components/play-card-heading";
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
 import { formatPlayMinutes } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 import { FactRow } from "@/shared/components/fact-row";
@@ -25,11 +24,6 @@ type PlayCardProps = {
   actions?: ReactNode;
   /* Over the Play's name, such as "Continue". */
   eyebrow?: string;
-  /*
-   * `card` on the Plays list, one of many. `row` is Home's Continue card:
-   * the one Play across the page, its team and bar beside its name.
-   */
-  form?: "card" | "row";
   play: PlayBrowseItem;
 };
 
@@ -51,74 +45,51 @@ const PlayCardFacts = ({ play }: Pick<PlayCardProps, "play">) => (
 );
 
 /*
- * One Play to pick: its game's cover beside its name (one line, cut when
- * long, so every card is the same height), its status and time, then its
- * team across the card and one thin bar for how far along it is.
- * The team is what makes it a Play you're in; the cover says which game.
- * The whole card opens the Play. On Home (`form="row"`) the one Play you'd
- * continue runs across the page instead, its team and bar beside its name.
+ * One Play to pick, the same on the Plays list and under Home's Continue:
+ * its game's cover beside its name (one line, cut when long, so every card
+ * is the same height), its status and time, then its team across the card
+ * and one thin bar for how far along it is. The team is what makes it a
+ * Play you're in; the cover says which game.
+ *
+ * A card 576px wide inside or more (Home's Continue, wider than any card
+ * of the Plays list) is one row, as short as its cover: the cover, the
+ * name over the status, then the six Pokémon in a line with the bar right
+ * under them, as wide as they are. The whole card opens the Play.
  */
-export const PlayCard = ({
-  actions,
-  eyebrow,
-  form = "card",
-  play,
-}: PlayCardProps) => {
+export const PlayCard = ({ actions, eyebrow, play }: PlayCardProps) => {
   const gameName = play.game_name ?? "Unknown game";
-  const cover = (
-    <PlayToken
-      coverImageUrl={play.coverImageUrl}
-      gameName={gameName}
-      size="sm"
-    />
-  );
-  const heading = (
-    <PlayCardHeading
-      eyebrow={eyebrow}
-      title={play.play_name ?? "Untitled Play"}
-    >
-      <PlayCardFacts play={play} />
-    </PlayCardHeading>
-  );
   const withActions = Boolean(actions && play.play_id);
-  const isRow = form === "row";
-  const layoutClassName = isRow
-    ? "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 sm:gap-6 xl:grid-cols-[auto_minmax(0,1fr)_auto_auto_auto]"
-    : "flex h-full flex-col gap-3";
-  const content = isRow ? (
-    <>
-      {cover}
-      {heading}
-      <PlayCardTeam
-        team={play.activeTeam}
+  /*
+   * The box that holds the padding is the measure, so a card with a "⋯"
+   * and one without change form at the same width.
+   */
+  const layoutClassName = "@container/play flex h-full flex-col";
+  const content = (
+    <div
+      className={cn(
+        "grid flex-1 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 @[36rem]/play:grid-cols-[auto_minmax(0,1fr)_auto]",
+        /* On a wide card the team stands clear of the "⋯" in the corner. */
+        withActions && "@[36rem]/play:pr-10",
+      )}
+    >
+      <PlayToken
+        coverImageUrl={play.coverImageUrl}
+        gameName={gameName}
         size="sm"
-        className="hidden xl:grid"
       />
-      <PlayCardProgress progress={play.progress} className="w-28 sm:w-44" />
-      {/* The whole row opens the Play, and says so with an arrow. */}
-      {play.play_id ? (
-        <AppIcon
-          icon={appIcons.actions.continue}
-          size="lg"
-          className="text-ink-3 group-hover/card-link:text-ink hidden transition-colors xl:block"
-        />
-      ) : null}
-    </>
-  ) : (
-    <>
-      <div
-        className={cn(
-          "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4",
-          /* The words make room for the "⋯" in the corner. */
-          withActions && "pr-10",
-        )}
+      <PlayCardHeading
+        /* The words make room for the "⋯" in the corner. */
+        className={withActions ? "pr-10 @[36rem]/play:pr-0" : undefined}
+        eyebrow={eyebrow}
+        title={play.play_name ?? "Untitled Play"}
       >
-        {cover}
-        {heading}
+        <PlayCardFacts play={play} />
+      </PlayCardHeading>
+      <div className="col-span-2 flex flex-col gap-3 @[36rem]/play:col-span-1 @[36rem]/play:ml-2 @[36rem]/play:gap-2">
+        <PlayCardTeam team={play.activeTeam} />
+        <PlayCardProgress progress={play.progress} />
       </div>
-      <PlayCardTeam team={play.activeTeam} />
-      <PlayCardProgress progress={play.progress} />
-    </>
+    </div>
   );
 
   if (!play.play_id) {
