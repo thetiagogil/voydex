@@ -2,7 +2,16 @@ import {
   getPlayMomentTeamLine,
   type PlayMomentTextPart,
 } from "@/modules/mainline/features/plays/shared/data/play-moment-team-line";
+import {
+  getMomentMilestoneSubject,
+  getMomentMilestoneTitle,
+  type MomentMilestone,
+} from "@/modules/mainline/features/plays/shared/data/play-moment-milestones";
 import type { MilestoneBadge } from "@/modules/mainline/features/plays/shared/data/play-stamps";
+import {
+  parsePlayTeamSnapshot,
+  type PlayTeamSnapshotMember,
+} from "@/modules/mainline/features/plays/shared/data/play-team-snapshot";
 import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
 import { getMilestoneMedallion } from "@/modules/mainline/features/plays/shared/utils/milestone-icon";
 import type { MedallionContent } from "@/modules/mainline/features/plays/shared/components/medallion";
@@ -28,6 +37,21 @@ export type PlayMomentRecord = {
   headline: PlayMomentTextPart[];
   label: string;
   medallion: MedallionContent;
+  /*
+   * What a milestone's tip shows beyond its title: who you battled, what
+   * you earned and chose, your team then, your note and the game's own
+   * text. Null for any other moment.
+   */
+  milestone: MilestoneMomentFacts | null;
+};
+
+export type MilestoneMomentFacts = MomentMilestone & {
+  /* The game's own words for it, shown last. */
+  gameText: string | null;
+  /* What the player wrote with it. */
+  note: string | null;
+  /* The team saved with it, when one was. */
+  team: PlayTeamSnapshotMember[];
 };
 
 /*
@@ -37,6 +61,8 @@ export type PlayMomentRecord = {
  */
 export type PlayMomentContext = {
   badgeByMilestoneId?: ReadonlyMap<number, MilestoneBadge>;
+  /* Who you battled, the choice you made, its kind and place. */
+  milestoneById?: ReadonlyMap<number, MomentMilestone>;
   /* Milestones that are trophies (the League, trials), in gold. */
   trophyMilestoneIds?: ReadonlySet<number>;
   typeSlugsByFormId?: ReadonlyMap<number, readonly PokemonTypeSlug[]>;
@@ -48,6 +74,7 @@ export type PlayMomentContext = {
  */
 export type PlayMomentContextEntries = {
   badgeByMilestoneId: [number, MilestoneBadge][];
+  milestoneById: [number, MomentMilestone][];
   trophyMilestoneIds: number[];
   typeSlugsByFormId: [number, PokemonTypeSlug[]][];
 };
@@ -56,6 +83,7 @@ export const toPlayMomentContext = (
   entries: PlayMomentContextEntries,
 ): PlayMomentContext => ({
   badgeByMilestoneId: new Map(entries.badgeByMilestoneId),
+  milestoneById: new Map(entries.milestoneById),
   trophyMilestoneIds: new Set(entries.trophyMilestoneIds),
   typeSlugsByFormId: new Map(entries.typeSlugsByFormId),
 });
@@ -126,6 +154,17 @@ const unknownMomentKind: OtherMomentKind = {
   icon: appIcons.product.event,
   label: null,
   medallion: "status",
+};
+
+/* A milestone the game data can't tell more about: its tip says its text. */
+const emptyMomentMilestone: MomentMilestone = {
+  badgeName: null,
+  choice: null,
+  kind: null,
+  name: null,
+  opponents: [],
+  place: null,
+  typeSlug: null,
 };
 
 /* What the player wrote with a moment, unless it only repeats the title. */
@@ -207,6 +246,7 @@ export const getPlayMomentRecord = (
       headline: line.text,
       /* The kind, as History's filters name it; the line says what happened. */
       label: "Team",
+      milestone: null,
       medallion: imageUrl
         ? {
             imageUrl,
@@ -223,6 +263,10 @@ export const getPlayMomentRecord = (
     event.milestone_id === null
       ? undefined
       : context.badgeByMilestoneId?.get(event.milestone_id);
+  const milestone =
+    kind.medallion === "milestone" && event.milestone_id !== null
+      ? (context.milestoneById?.get(event.milestone_id) ?? null)
+      : null;
   const medallion: MedallionContent =
     kind.medallion === "milestone"
       ? getMilestoneMedallion({
@@ -231,11 +275,21 @@ export const getPlayMomentRecord = (
           isTrophy:
             event.milestone_id !== null &&
             Boolean(context.trophyMilestoneIds?.has(event.milestone_id)),
+          subject: getMomentMilestoneSubject(milestone ?? undefined),
         })
       : { icon: kind.icon, kind: kind.medallion };
 
   const label = kind.label ?? event.event_type_name ?? "Timeline event";
-  const line = event.title ?? event.milestone_name ?? label;
+  /*
+   * A milestone says what you did ("Beat Champion Leon"), unless the player
+   * gave the moment words of their own.
+   */
+  const ownTitle = event.title?.trim();
+  const actionTitle =
+    !ownTitle || ownTitle === event.milestone_name?.trim()
+      ? getMomentMilestoneTitle(milestone)
+      : null;
+  const line = actionTitle ?? event.title ?? event.milestone_name ?? label;
 
   const description = getOtherDescription(event);
 
@@ -245,5 +299,17 @@ export const getPlayMomentRecord = (
     headline: [{ text: getOtherHeadline(eventTypeSlug, line) }],
     label,
     medallion,
+    milestone:
+      kind.medallion === "milestone"
+        ? {
+            ...(milestone ?? emptyMomentMilestone),
+            gameText: event.milestone_description?.trim() || null,
+            note: getDescription(event),
+            team: parsePlayTeamSnapshot(
+              event.team_snapshots,
+              Object.fromEntries(context.typeSlugsByFormId ?? []),
+            ),
+          }
+        : null,
   };
 };

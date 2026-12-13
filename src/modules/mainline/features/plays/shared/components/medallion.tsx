@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import type { MilestoneBadge } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
+import { getTrainerInitials } from "@/modules/reference/features/trainers/data/trainer-initials";
 import {
   isPokemonTypeSlug,
   type PokemonTypeSlug,
@@ -31,6 +32,14 @@ export type MedallionContent =
       name: string;
       /* Every type it has, in order: the first tints the medallion. */
       typeSlugs: readonly (string | null | undefined)[];
+    }
+  | {
+      /* A trainer's head-and-shoulders portrait, filling the ring. */
+      imageUrl: string;
+      kind: "trainer";
+      name: string;
+      /* Their type tints the ring's ground; the calm blue without one. */
+      typeSlug: PokemonTypeSlug | null;
     }
   | { icon: AppIconComponent; kind: "note" | "start" | "status" };
 
@@ -81,6 +90,16 @@ const getMedallionStyle = (content: MedallionContent): CSSProperties => {
         ...getPokemonTypeCssVariables(getFirstType(content.typeSlugs)),
         "--mf": "color-mix(in oklab, var(--t) 16%, var(--surface))",
       } as CSSProperties;
+    case "trainer":
+      return content.typeSlug
+        ? ({
+            ...getPokemonTypeCssVariables(content.typeSlug),
+            "--mf": "color-mix(in oklab, var(--t) 16%, var(--surface))",
+          } as CSSProperties)
+        : ({
+            "--mf": "var(--select-soft)",
+            "--mr": "color-mix(in oklab, var(--calm) 35%, white)",
+          } as CSSProperties);
     case "note":
       return {
         "--mf": "var(--warn-soft)",
@@ -107,6 +126,7 @@ const contentColourClassNames: Record<MedallionContent["kind"], string> = {
   pokemon: "",
   start: "text-white",
   status: "text-ink-2",
+  trainer: "",
 };
 
 type MedallionProps = {
@@ -156,6 +176,15 @@ export const Medallion = ({
             faded && "opacity-75 saturate-30",
           )}
           /* The letter fills the ring; the art stands a little proud of it. */
+          fallbackClassName="size-full"
+        />
+      ) : content.kind === "trainer" ? (
+        <FallbackImage
+          src={content.imageUrl}
+          name={content.name}
+          letters={getTrainerInitials(content.name)}
+          /* Head and shoulders fill the ring, cut at the bottom. */
+          className="size-full object-cover object-top"
           fallbackClassName="size-full"
         />
       ) : (

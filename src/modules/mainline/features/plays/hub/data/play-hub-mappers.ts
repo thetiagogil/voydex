@@ -271,6 +271,7 @@ export const buildMainlinePlayTeamRosterData = (
       byPokemonId: {},
       context: {
         badgeByMilestoneId: [],
+        milestoneById: [],
         trophyMilestoneIds: [],
         typeSlugsByFormId: [],
       },

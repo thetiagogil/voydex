@@ -27,6 +27,11 @@ type MomentCardProps = {
    */
   href?: string;
   medallion: MedallionContent;
+  /*
+   * The tip what happened opens, where the moment has more to show than its
+   * text (a milestone's whole story). Without it, the text alone.
+   */
+  tip?: ReactNode;
   /* A Pokémon that left the team wears a washed-out medallion. */
   medallionFaded?: boolean;
   /*
@@ -55,15 +60,17 @@ export const MomentCard = ({
   medallion,
   medallionFaded = false,
   play,
+  tip: tipContent,
   when,
 }: MomentCardProps) => {
+  const content =
+    tipContent ??
+    (description ? (
+      <MomentTip description={description} medallion={medallion} />
+    ) : null);
   const tip =
-    description && !href ? (
-      <ExplanatoryTip
-        content={<MomentTip description={description} medallion={medallion} />}
-      >
-        {headline}
-      </ExplanatoryTip>
+    content && !href ? (
+      <ExplanatoryTip content={content}>{headline}</ExplanatoryTip>
     ) : null;
   /* A link card is the link alone: an article inside it hides its words. */
   const Frame = href ? "div" : "article";

@@ -32,9 +32,20 @@ of it when its first line was cut short), a team change a line only when the
 player wrote one. A card with nothing more to say has no such line and opens no tip. A card that is
 a link to its moment in History (Home, a day's moments) opens no tip either:
 it prints those words under what happened, two lines at most.
-A status change reads "Marked as Paused." A search in front of the
-filters matches each moment's kind, line and note, and the filter counts
-follow it. `Add a note` keeps a note at the end of the timeline.
+A status change reads "Marked as Paused."
+A milestone moment (#484) says what you did, in the past tense: a rule for
+each kind that has one ("Earned the Boulder Badge", "Cleared the Lana Trial",
+"Beat Kahuna Hala", "Beat Champion Lance", "Beat the Stony Cliff Titan",
+"Beat Giacomo of the Dark Crew", "Quelled Noble Arcanine", "Chose Treecko",
+"Reached Rank X", and "Faced Mewtwo" for a legend met alone), else the
+milestone's own name. A title the player wrote stays theirs, and Story keeps
+its names. Its medallion is its badge, else who or what it was about (the
+Pokémon you chose, the trainer's portrait, the legend's art), and every
+milestone opens a full tip: kind and place on its head, then who you
+battled, what you earned, the choice you made, your team then and your note,
+each only where the title doesn't already say it, and the game's own words
+last. A search in front of the filters matches each moment's kind, line and
+note, and a milestone's own name and place, and the filter counts follow it. `Add a note` keeps a note at the end of the timeline.
 Highlights, editing, arranging and deleting entries below are accepted but
 not built.
 

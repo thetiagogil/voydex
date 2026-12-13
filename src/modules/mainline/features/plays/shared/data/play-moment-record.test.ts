@@ -188,6 +188,67 @@ describe("getPlayMomentRecord for other moments", () => {
     ).toBe("Took three tries.");
   });
 
+  it("says what a milestone was about: who you beat, in your words or its rule", () => {
+    const lance = {
+      name: "Lance",
+      pokemon: null,
+      portraitUrl: "https://assets.test/trainers/lance.webp",
+      role: "champion",
+      typeSlug: "dragon" as const,
+    };
+    const context = {
+      milestoneById: new Map([
+        [
+          9,
+          {
+            badgeName: null,
+            choice: null,
+            kind: "Champion",
+            name: "Pokémon League",
+            opponents: [lance],
+            place: "Indigo Plateau",
+            typeSlug: "champion",
+          },
+        ],
+      ]),
+      trophyMilestoneIds: new Set([9]),
+    };
+    const league = event({
+      event_type_slug: "story_milestone",
+      milestone_description: "Beat the Elite Four and Champion Lance.",
+      milestone_id: 9,
+      milestone_name: "Pokémon League",
+      title: "Pokémon League",
+    });
+    const record = getPlayMomentRecord(league, context);
+
+    expect(record.headline).toEqual([{ text: "Beat Champion Lance" }]);
+    expect(record.medallion).toEqual({
+      imageUrl: lance.portraitUrl,
+      kind: "trainer",
+      name: "Lance",
+      typeSlug: "dragon",
+    });
+    expect(record.milestone).toMatchObject({
+      gameText: "Beat the Elite Four and Champion Lance.",
+      note: null,
+      place: "Indigo Plateau",
+      team: [],
+    });
+    /* A title the player wrote stays theirs. */
+    expect(
+      getPlayMomentRecord({ ...league, title: "Finally!" }, context).headline,
+    ).toEqual([{ text: "Finally!" }]);
+  });
+
+  it("gives every milestone its facts, and no other moment", () => {
+    expect(
+      getPlayMomentRecord(event({ event_type_slug: "story_milestone" }))
+        .milestone,
+    ).toMatchObject({ opponents: [], team: [] });
+    expect(getPlayMomentRecord(evolution).milestone).toBeNull();
+  });
+
   it("writes a status change as a sentence, with nothing under it", () => {
     const record = getPlayMomentRecord(
       event({ event_type_slug: "status_change", title: "Paused" }),

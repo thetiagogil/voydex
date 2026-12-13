@@ -137,6 +137,47 @@ test.describe("Moment tips", () => {
     await expect(words).toHaveText(await line.innerText());
   });
 
+  test("a milestone says what you did, and its tip who you battled and where", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "The phone test taps instead.");
+
+    const playId = await startHistoryPlay(page);
+
+    /* Receive Pokédex, then Boulder Badge. */
+    await recordShownObjective(page);
+    await recordShownObjective(page);
+    await page.goto(`/app/plays/play/history?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    const gym = page
+      .getByRole("article")
+      .filter({ hasText: "Earned the Boulder Badge" });
+
+    await gym.locator(".tip-words").hover();
+    const tip = momentTip(page);
+
+    /* Its kind and place on the head, Brock inside, the game's words last. */
+    await expect(tip).toContainText("Earned the Boulder Badge");
+    await expect(tip).toContainText("Gym");
+    await expect(tip).toContainText("Pewter");
+    await expect(tip).toContainText("Battled");
+    await expect(tip).toContainText("Brock");
+
+    /* A story beat with nothing more to say still opens its tip. */
+    await page.mouse.move(0, 0);
+    await expect(tip).toBeHidden();
+    const pokedex = page
+      .getByRole("article")
+      .filter({ hasNotText: "Boulder" })
+      .filter({ hasText: /Pokédex/ });
+
+    await pokedex.locator(".tip-words").hover();
+    await expect(momentTip(page)).toContainText("Professor Oak");
+    await expectAccessible(page);
+  });
+
   test("Home's card says its text and opens its moment, with no tip", async ({
     page,
     isMobile,
