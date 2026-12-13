@@ -66,13 +66,12 @@ describe("Play History model", () => {
     expect(
       [
         "story_milestone",
-        "hall_of_fame",
         "pokemon_evolved",
         "journal_note",
         "status_change",
         "future_event",
       ].map((slug) => getPlayHistoryCategory({ event_type_slug: slug })),
-    ).toEqual(["story", "story", "team", "note", "play", "play"]);
+    ).toEqual(["story", "team", "note", "play", "play"]);
   });
 
   it("offers v3's five filters with their counts, zero included", () => {

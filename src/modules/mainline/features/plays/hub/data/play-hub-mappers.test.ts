@@ -293,7 +293,7 @@ describe("buildMainlinePlayOverviewData trophies", () => {
           row(2, "gym"),
           row(3, "elite-four"),
           row(4, "trial"),
-          row(5, "hall-of-fame"),
+          row(5, "promotion-match"),
         ],
         types: [],
       },

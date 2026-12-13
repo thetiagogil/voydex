@@ -6,8 +6,9 @@
 -- File Scope
 -- ============================================================================
 -- Dense, user-facing history with milestone events, roster events, imported
--- status changes, journal notes, Hall of Fame entries, event-time Pokemon refs,
--- and team snapshots with historical moves.
+-- status changes, journal notes, event-time Pokemon refs, and team snapshots
+-- with historical moves. The League milestone is the Hall of Fame, so there
+-- is no moment of its own.
 -- ============================================================================
 
 -- Every moment of a fixture Play in one insert, so each takes its place in
@@ -85,20 +86,6 @@ added_events AS (
     mainline_play_pokemon.roster_state_id = 1
     AND mainline_play_pokemon.id = md5('voydex-fixture:pokemon:' || play_rows.version_group_id || ':' || mainline_play_pokemon.slot)::uuid
 ),
-hall_of_fame_events AS (
-  SELECT
-    md5('voydex-fixture:event:hall-of-fame:' || play_rows.version_group_id)::uuid AS id,
-    play_rows.id AS play_id,
-    7 AS event_type_id,
-    4 AS event_origin_id,
-    'Hall of Fame' AS title,
-    NULL::text AS body,
-    COALESCE(play_rows.completed_on + TIME '20:00', play_rows.updated_at - INTERVAL '7 days') AS happened_at,
-    NULL::integer AS milestone_id,
-    TRUE AS is_pinned
-  FROM play_rows
-  WHERE play_rows.version_group_id IN (4, 5, 9, 10, 14, 15, 21, 22, 23)
-),
 custom_definition (version_group_id, event_key, event_type_id, title, body, minute_offset) AS (
   VALUES
     (23, 'evolved', 3, 'Fuecoco evolved into Crocalor', NULL, 1),
@@ -129,8 +116,6 @@ UNION ALL
 SELECT * FROM status_events
 UNION ALL
 SELECT * FROM added_events
-UNION ALL
-SELECT * FROM hall_of_fame_events
 UNION ALL
 SELECT * FROM custom_events
 )
@@ -206,18 +191,6 @@ WITH last_milestone_event AS (
 snapshot_events AS (
   SELECT event_id, play_id, 'Latest completed milestone team.'::text AS snapshot_note
   FROM last_milestone_event
-UNION ALL
-SELECT
-  mainline_play_events.id,
-  mainline_play_events.play_id,
-  'Hall of Fame team snapshot.'
-FROM gameplay.mainline_play_events
-WHERE mainline_play_events.event_type_id = 7
-  AND mainline_play_events.id = md5('voydex-fixture:event:hall-of-fame:' || (
-    SELECT mainline_plays.version_group_id
-    FROM gameplay.mainline_plays
-    WHERE mainline_plays.id = mainline_play_events.play_id
-  ))::uuid
 )
 INSERT INTO gameplay.mainline_play_event_team_snapshots (
   id,

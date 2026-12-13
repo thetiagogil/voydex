@@ -20,8 +20,8 @@ line), a Pokémon's own moments, Home and a day's moments. The card holds the
 moment's medallion, what happened, and when on the right in line with it,
 quiet: on History the day ("Nov 29", the month is above it), its time on
 hover. The medallion says
-the kind, so no word repeats it. Filters split it into Story (milestones and
-the Hall of Fame), Team (every roster change; what Team History used to be),
+the kind, so no word repeats it. Filters split it into Story (milestones,
+the League's among them), Team (every roster change; what Team History used to be),
 Notes and Status (status changes and the rest), and a search still matches the
 kind's word. A card in a Play says the start of the words that explain a
 moment, on one line cut at the card's width, and what happened opens all of
@@ -52,7 +52,8 @@ writes the same moment.
   change, retiring or replacing; completing a Story milestone, from Overview
   or Story alike (the team snapshot is the optional extra); choosing the
   partner; journal notes and memories; the Play's status (started, paused,
-  finished, abandoned); and Hall of Fame snapshots.
+  finished, abandoned). The Hall of Fame is the League milestone's moment,
+  with the team that entered it as its snapshot, never a moment of its own.
 - **Not moments**: corrections and small edits (nickname, level, moves, held
   item and other Pokémon details), roster movement and reorder, ticking
   Pokédex or Collectible entries (they show as progress), Settings changes,

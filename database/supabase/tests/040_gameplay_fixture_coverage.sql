@@ -301,7 +301,7 @@ SELECT
                 COUNT(DISTINCT event_type_id)
             FROM
                 gameplay.mainline_play_events),
-            9::bigint,
+            8::bigint,
             'all timeline event types are represented');
 SELECT
     IS ((
@@ -309,7 +309,7 @@ SELECT
                 COUNT(DISTINCT event_origin_id)
             FROM
                 gameplay.mainline_play_events),
-            5::bigint,
+            4::bigint,
             'all timeline event origins are represented');
 SELECT
     ok ((
@@ -331,8 +331,8 @@ SELECT
                 COUNT(*)
             FROM
                 gameplay.mainline_play_event_team_snapshots),
-            186::bigint,
-            'thirty-one six-member team snapshots exist');
+            132::bigint,
+            'twenty-two six-member team snapshots exist');
 SELECT
     IS ((
             SELECT
@@ -346,7 +346,7 @@ SELECT
                     event_id
                 HAVING
                     COUNT(*) = 6) AS complete_snapshots),
-            31::bigint,
+            22::bigint,
             'every snapshot captures six team members');
 SELECT
     IS ((
@@ -354,7 +354,7 @@ SELECT
                 COUNT(*)
             FROM
                 gameplay.mainline_play_event_team_snapshot_moves),
-            744::bigint,
+            528::bigint,
             'every snapshot member preserves four move slots');
 SELECT
     ok ((

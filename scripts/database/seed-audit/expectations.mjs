@@ -278,7 +278,6 @@ export const expectedSlugs = {
     "team-star",
     "noble",
     "decision",
-    "hall-of-fame",
     "promotion-match",
   ],
   "tracking.mainline_milestone_prerequisite_kinds": [
@@ -312,7 +311,6 @@ export const expectedSlugs = {
     "manual",
     "recorded_action",
     "milestone_completion",
-    "hall_of_fame",
     "import",
   ],
   "gameplay.mainline_play_event_types": [
@@ -322,7 +320,6 @@ export const expectedSlugs = {
     "pokemon_retired",
     "pokemon_replaced",
     "pokemon_form_changed",
-    "hall_of_fame",
     "journal_note",
     "status_change",
   ],

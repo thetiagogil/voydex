@@ -105,11 +105,6 @@ type OtherMomentKind = {
 };
 
 const otherMomentKinds: Record<string, OtherMomentKind> = {
-  hall_of_fame: {
-    icon: appIcons.milestones.hallOfFame,
-    label: "Story",
-    medallion: "milestone",
-  },
   journal_note: {
     icon: appIcons.actions.edit,
     label: "Note",
@@ -234,9 +229,8 @@ export const getPlayMomentRecord = (
           badge,
           icon: kind.icon,
           isTrophy:
-            eventTypeSlug === "hall_of_fame" ||
-            (event.milestone_id !== null &&
-              Boolean(context.trophyMilestoneIds?.has(event.milestone_id))),
+            event.milestone_id !== null &&
+            Boolean(context.trophyMilestoneIds?.has(event.milestone_id)),
         })
       : { icon: kind.icon, kind: kind.medallion };
 

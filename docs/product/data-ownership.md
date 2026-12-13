@@ -279,7 +279,6 @@ Important team actions can create timeline events:
 - Retired.
 - Replaced.
 - Returned to Team.
-- Final team/Hall of Fame.
 
 Routine Pokémon updates and correction-only edits do not create timeline
 history in V1. Meaningful Team history is created through dedicated recorded

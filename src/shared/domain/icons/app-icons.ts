@@ -87,7 +87,6 @@ import {
   Smartphone,
   SlidersHorizontal,
   Sparkles,
-  Star,
   Sun,
   Sunset,
   Tag,
@@ -163,7 +162,6 @@ export const appIcons = {
   /* What sits inside a gold milestone medallion, by milestone type. */
   milestones: {
     champion: Crown,
-    hallOfFame: Star,
     story: Flag,
   },
   modules: {

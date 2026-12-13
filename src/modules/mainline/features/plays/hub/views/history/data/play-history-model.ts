@@ -34,8 +34,6 @@ export type PlayHistoryMonth = {
   label: string;
 };
 
-const storyEventTypes = new Set(["hall_of_fame", "story_milestone"]);
-
 const filterLabels: Record<PlayHistoryFilter, string> = {
   all: "Everything",
   note: "Notes",
@@ -53,7 +51,7 @@ const filterOrder: PlayHistoryFilter[] = [
 ];
 
 /*
- * Story holds milestones and the Hall of Fame, Team every change to the
+ * Story holds milestones, Team every change to the
  * roster, Notes what you wrote, and Play the rest (status changes and
  * anything the app can't name yet).
  */
@@ -62,7 +60,7 @@ export const getPlayHistoryCategory = (
 ): PlayHistoryCategory => {
   const slug = event.event_type_slug ?? "";
 
-  if (storyEventTypes.has(slug)) {
+  if (slug === "story_milestone") {
     return "story";
   }
 
