@@ -10,7 +10,7 @@ import {
 
 describe("isTrophyMilestone", () => {
   it("counts the League and the gym stand-ins as trophies", () => {
-    for (const slug of ["champion", "elite-four", "hall-of-fame", "trial"]) {
+    for (const slug of ["champion", "elite-four", "trial"]) {
       expect(isTrophyMilestone(slug)).toBe(true);
     }
   });

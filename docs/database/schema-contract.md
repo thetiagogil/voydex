@@ -174,8 +174,8 @@ Use reviewed security-invoker functions for atomic workflows:
   holds only Voydex's rules and your own.
 - `gameplay.add_mainline_play_event` adds a free-form moment (journal note or
   status change, manual or recorded-action origin) at the next timeline place
-  under the Play's advisory lock. Milestone, Pokémon and Hall of Fame moments
-  stay with their own functions.
+  under the Play's advisory lock. Milestone and Pokémon moments stay with
+  their own functions.
 - `gameplay.update_mainline_play_general_settings` saves a Play's name,
   trainer, start day, playtime and status (every field is written) and, only
   when the status changes, adds one recorded-action status-change moment

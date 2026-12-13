@@ -622,8 +622,8 @@ describe("buildStoryProgressModel", () => {
         milestone({
           category_id: 2,
           milestone_id: 5,
-          milestone_name: "Hall of Fame",
-          milestone_type_slug: "hall-of-fame",
+          milestone_name: "Elite Four",
+          milestone_type_slug: "elite-four",
           sort_order: 2,
         }),
       ],
@@ -649,7 +649,7 @@ describe("buildStoryProgressModel", () => {
       ],
       ["Water", "gym", "next", { imageUrl: null, type: "water" }],
       ["Champion Leon", "league", "todo", null],
-      ["Hall of Fame", "league", "todo", null],
+      ["Elite Four", "league", "todo", null],
     ]);
   });
 
