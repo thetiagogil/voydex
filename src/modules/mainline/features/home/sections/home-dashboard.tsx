@@ -118,7 +118,7 @@ export const HomeDashboard = ({
       </PageBand>
 
       {journey ? (
-        <PlayCard eyebrow="Continue" play={journey} size="sm" />
+        <PlayCard eyebrow="Continue" form="row" play={journey} />
       ) : (
         <FirstPlayStart />
       )}

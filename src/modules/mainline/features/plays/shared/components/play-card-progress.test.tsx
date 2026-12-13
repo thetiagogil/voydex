@@ -14,19 +14,9 @@ const progress: PlayBrowseProgress = {
 };
 
 describe("PlayCardProgress", () => {
-  it("is a ring unless told otherwise", () => {
+  it("is the thick bar with the average inside, never a ring", () => {
     const markup = renderToStaticMarkup(
-      <PlayCardProgress progress={progress} />,
-    );
-
-    expect(markup).toContain("<circle");
-    expect(markup).toContain("Overall progress");
-    expect(markup).not.toContain('role="progressbar"');
-  });
-
-  it("is the thick bar with the average inside as `bar`", () => {
-    const markup = renderToStaticMarkup(
-      <PlayCardProgress form="bar" progress={progress} className="w-28" />,
+      <PlayCardProgress progress={progress} className="w-28" />,
     );
 
     expect(markup).toContain('role="progressbar"');
@@ -37,15 +27,12 @@ describe("PlayCardProgress", () => {
     expect(markup).not.toContain("<circle");
   });
 
-  it("says why there is no figure, in either form", () => {
-    for (const form of ["bar", "ring"] as const) {
-      const markup = renderToStaticMarkup(
-        <PlayCardProgress form={form} progress={{ state: "unavailable" }} />,
-      );
+  it("says why there is no figure", () => {
+    const markup = renderToStaticMarkup(
+      <PlayCardProgress progress={{ state: "unavailable" }} />,
+    );
 
-      expect(markup).toMatch(/^<p /);
-      expect(markup).not.toContain('role="progressbar"');
-      expect(markup).not.toContain("<circle");
-    }
+    expect(markup).toMatch(/^<p /);
+    expect(markup).not.toContain('role="progressbar"');
   });
 });

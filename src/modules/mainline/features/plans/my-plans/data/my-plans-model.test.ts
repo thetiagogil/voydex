@@ -4,7 +4,7 @@ import {
   defaultMyPlansFilters,
   hasActiveMyPlansFilters,
   filterAndSortMyPlans,
-  getMyPlanFollowers,
+  getMyPlanUses,
   getMyPlansGames,
   splitMyPlans,
   type MyPlan,
@@ -111,13 +111,9 @@ describe("Plans model", () => {
   });
 
   it("says how many Plays follow a Plan, and nothing when none do", () => {
-    expect(getMyPlanFollowers(plan({ linkedPlayCount: 2 }))).toBe(
-      "Followed by 2 Plays",
-    );
-    expect(getMyPlanFollowers(plan({ linkedPlayCount: 1 }))).toBe(
-      "Followed by 1 Play",
-    );
-    expect(getMyPlanFollowers(plan({}))).toBeNull();
+    expect(getMyPlanUses(plan({ linkedPlayCount: 2 }))).toBe("Used by 2 Plays");
+    expect(getMyPlanUses(plan({ linkedPlayCount: 1 }))).toBe("Used by 1 Play");
+    expect(getMyPlanUses(plan({}))).toBeNull();
   });
 });
 

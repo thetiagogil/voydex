@@ -108,8 +108,6 @@ describe("PlaysBrowser on a phone", () => {
     expect(long).toContain('role="search"');
     expect(long).toContain('aria-label="Search and filter Plays"');
     expect(long).toContain("Search Plays");
-    /* One look on a phone: Filters never offers the grid. */
-    expect(long).not.toContain("Plays display");
   });
 
   it("makes a search the answer: Continue steps aside and every match is listed", () => {
@@ -132,12 +130,12 @@ describe("PlaysBrowser on a phone", () => {
     expect(markup).not.toContain('aria-label="Continue"');
   });
 
-  it("draws every Play as a short row with a bar, not a ring", () => {
+  it("draws every Play as the one card: its team and a bar, not a ring", () => {
     const library = section(render(buildPlays(3)), "Play library");
 
     expect(library.match(/role="progressbar"/g)).toHaveLength(2);
+    expect(library.match(/aria-label="Active team"/g)).toHaveLength(2);
     expect(library).not.toContain('role="meter"');
-    expect(library).not.toContain("Active team");
   });
 });
 
@@ -154,5 +152,15 @@ describe("PlaysBrowser on a computer", () => {
       "Run 1",
     ]);
     expect(markup).not.toContain('role="search"');
+  });
+
+  it("shows the Plays one way, with no List and Grid switch", () => {
+    const markup = renderToStaticMarkup(
+      <PlaysBrowser head={<h1>Plays</h1>} plays={buildPlays(3)} />,
+    );
+
+    expect(markup).not.toContain("Plays display");
+    expect(markup.match(/aria-label="Active team"/g)).toHaveLength(3);
+    expect(markup.match(/role="progressbar"/g)).toHaveLength(3);
   });
 });

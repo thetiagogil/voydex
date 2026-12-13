@@ -14,10 +14,10 @@ import { cn } from "@/shared/utils/cn";
 type PlayCardTeamProps = {
   className?: string;
   /*
-   * `md` on the Plays list, as tall as the ring beside it; `sm` on Home's
-   * Continue card; `fit` on a phone's Continue card, six across its width.
+   * `fit` on a Play's card, six across its width; `sm` on Home's Continue
+   * card, six of one size beside its name.
    */
-  size?: "fit" | "md" | "sm";
+  size?: "fit" | "sm";
   team: PlayBrowseTeam;
 };
 
@@ -27,7 +27,7 @@ type PlayCardTeamProps = {
  */
 export const PlayCardTeam = ({
   className,
-  size = "md",
+  size = "fit",
   team,
 }: PlayCardTeamProps) => {
   if (team.state === "unavailable") {
@@ -41,10 +41,8 @@ export const PlayCardTeam = ({
       aria-label="Active team"
       className={cn(
         size === "fit"
-          ? "grid grid-cols-6 gap-1.5"
-          : size === "sm"
-            ? "grid grid-cols-[repeat(6,48px)] gap-1.5"
-            : "grid grid-cols-[repeat(6,64px)] gap-2",
+          ? "grid grid-cols-6 gap-1.5 sm:gap-2"
+          : "grid grid-cols-[repeat(6,48px)] gap-1.5",
         className,
       )}
     >

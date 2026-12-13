@@ -47,11 +47,14 @@ As built (v3):
   the new game can have it: a Pokémon it doesn't have leaves the team, and
   one that stays loses what the game doesn't offer it (an ability, held
   item, nature, gender or a move it can't learn there). A Plan with a team always asks first ("Switch game?"), listing each Pokémon with its picture under "Leaves the team" or "Loses part of its build"; the switch waits on a save. A followed Plan opens locked ("Locked: followed by 2 Plays."): its first edit asks "Unlock this Plan?", saying that a save changes how each Play compares with it, and its game stays the same while Plays follow it. See Plays in its "⋯" menu lists each Play with its current team; a card opens the Play. While a switch is checked and opens, the page stays as it was, with no spinner, until the new game's Planner replaces it.
-- **Plans** (`/app/plans`): every Plan as a row like a Play's on the Plays
-  list: its version's cover, the version's short name over its name,
-  when it was updated, its six Pokémon, and where a Play has its ring how
-  many Plays follow it (a plain figure, 0 in grey). On a phone the six sit
-  under the name. They are filtered by version and sorted by
+- **The Planner** (`/app/plans`, titled "Planner" as its tab is, #479):
+  every Plan as a card to pick from, team first so it never reads as a
+  Play: its six Pokémon three by two in square slots on the pale blue
+  (open slots dashed), then its name, the version it is for as a small
+  tag (a small cover and the short name) and, under that, how many Plays
+  use it ("Used by 2 Plays", nothing when none does). Two across on a
+  phone, three from 768px, four from 1280px. Its "⋯" sits at the card's foot.
+  They are filtered by version and sorted by
   update, name or game; New Plan asks for the game first, on New Play's card
   and cover shelf ("Which game is this Plan for?"); Plan a team opens the
   Planner on it (on that version, for a game with two: you play Scarlet,

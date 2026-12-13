@@ -15,9 +15,9 @@ to Statistics), and it owns no mutation of its own.
     counts) and regions travelled.
   - **Continue**: the Play you're on (the one `?play=` names, else the one
     opened or changed last among those still underway) as the Plays list's
-    own card, a size smaller, with "Continue" over its name: cover, name,
-    status and hours, team beside its overall ring. The card opens the
-    Play.
+    own card laid across the page, with "Continue" over its name: cover,
+    name, status and hours, then its team and its overall bar at the end.
+    The card opens the Play.
   - Then, in two columns from 1024px: **activity history** (a square for
     each of the last 26 weeks' days, by when the moments happened: an empty
     square with a thin line for a day with none, filled in blue for any,
@@ -68,15 +68,18 @@ Plays are user-owned playthroughs.
 
 The Plays area should support:
 
-- Listing all plays as one list, newest activity first, with Search, Game,
-  Generation, Status, Tag and Sort kept in the URL; rules and completion-state
-  filters are later additions. The Tag filter lists the tags your Plays carry
-  and is left out when none has one.
-- A List / Grid switch (`?display=grid`, list by default, kept when the
-  filters are cleared). The grid is a compact overview: each Play shows its
-  cover, game and Play name, status and one bar, the average of the parts it
+- Listing all plays as cards to pick from (#479), newest activity first:
+  one across on a phone, two from 640px, three from 1280px. A card is the
+  game's cover beside the Play's name, its status and hours under the
+  name, its team six across, and one bar: the average of the parts it
   tracks (Story, Pokédex, Collectibles), never their raw counts added
-  together; no team.
+  together and never a ring. The cover says which game, so no line repeats
+  it, and the date it last changed is left to the Play. The page shows the
+  Plays one way: there is no List and Grid switch, and an old link's
+  `?display=` is dropped.
+- Search, Game, Generation, Status, Tag and Sort are kept in the URL; rules
+  and completion-state filters are later additions. The Tag filter lists the
+  tags your Plays carry and is left out when none has one.
 - Creating a play through New Play, from Plays, Home or a Codex game page.
 - Entering a play hub.
 

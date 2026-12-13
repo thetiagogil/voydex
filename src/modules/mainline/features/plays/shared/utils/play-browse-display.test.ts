@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import {
   formatPlayCount,
   formatPlayUpdatedDate,
-  getPlayCardEyebrow,
   getPlayLibraryDescription,
   getPlayStoryPositionLabel,
 } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
@@ -50,10 +49,6 @@ describe("play browse display", () => {
     expect(getPlayLibraryDescription([{ playtime_minutes: null }])).toEqual([
       "1 Play",
     ]);
-  });
-
-  it("names the game short, without its region", () => {
-    expect(getPlayCardEyebrow({ game_name: "Pokémon Violet" })).toBe("Violet");
   });
 
   it("reads the story position as the card shows it", () => {

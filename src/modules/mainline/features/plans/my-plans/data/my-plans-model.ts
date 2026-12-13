@@ -112,8 +112,8 @@ export const getMyPlansGames = (plans: MyPlan[]) => {
     .toSorted((left, right) => left.label.localeCompare(right.label));
 };
 
-/* "Followed by 2 Plays", or null when no Play follows the Plan. */
-export const getMyPlanFollowers = (plan: Pick<MyPlan, "linkedPlayCount">) =>
+/* "Used by 2 Plays", or null when no Play follows the Plan. */
+export const getMyPlanUses = (plan: Pick<MyPlan, "linkedPlayCount">) =>
   plan.linkedPlayCount
-    ? `Followed by ${plan.linkedPlayCount} ${plan.linkedPlayCount === 1 ? "Play" : "Plays"}`
+    ? `Used by ${plan.linkedPlayCount} ${plan.linkedPlayCount === 1 ? "Play" : "Plays"}`
     : null;

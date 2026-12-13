@@ -12,7 +12,6 @@ export default function Page() {
     <MainlinePlaysPage
       view={get("view") === "archived" ? "archived" : "active"}
       params={{
-        display: get("display"),
         game: get("game"),
         generation: get("generation"),
         q: get("q"),

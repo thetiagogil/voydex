@@ -44,12 +44,59 @@ describe("MyPlansGrid", () => {
     expect(menu).toBeLessThan(markup.lastIndexOf("</div></li>"));
   });
 
-  it("names the version the Plan is for, on its one cover", () => {
+  it("shows the team first: six square slots on a board, open ones dashed", () => {
+    const markup = renderToStaticMarkup(
+      <MyPlansGrid
+        plans={[
+          {
+            ...plan,
+            members: [
+              {
+                formSlug: "grookey",
+                imageUrl: null,
+                name: "Grookey",
+                slot: 1,
+                typeSlugs: ["grass"],
+              },
+            ],
+          } as MyPlan,
+        ]}
+      />,
+    );
+    const board = markup.match(
+      /<ul aria-label="Team"[^>]*>[\s\S]*?<\/ul>/,
+    )?.[0];
+
+    expect(board).toContain("grid-cols-3");
+    expect(board).toContain("bg-band");
+    expect(board!.match(/Open slot \d/g)).toHaveLength(5);
+    expect(board).not.toContain("rounded-full");
+    /* The picture comes before the Plan's name. */
+    expect(markup.indexOf('aria-label="Team"')).toBeLessThan(
+      markup.indexOf("Galar team"),
+    );
+  });
+
+  it("names the version as a small tag under the name, never a big cover", () => {
     const markup = renderToStaticMarkup(<MyPlansGrid plans={[plan]} />);
 
-    expect(markup).toContain(">Sword</p>");
-    expect(markup).toContain('alt="Pokémon Sword cover art"');
+    expect(markup).toContain(">Sword</span>");
     expect(markup).not.toContain("Shield");
+    expect(markup).not.toContain('alt="Pokémon Sword cover art"');
+    expect(markup.indexOf("Galar team")).toBeLessThan(
+      markup.indexOf(">Sword</span>"),
+    );
+  });
+
+  it("says how many Plays use it, and nothing when none does", () => {
+    expect(renderToStaticMarkup(<MyPlansGrid plans={[plan]} />)).not.toContain(
+      "Used by",
+    );
+    expect(
+      renderToStaticMarkup(
+        <MyPlansGrid plans={[{ ...plan, linkedPlayCount: 2 }]} />,
+      ),
+    ).toContain("Used by 2 Plays");
   });
 
   it("keeps an archived Plan flat and shut", () => {

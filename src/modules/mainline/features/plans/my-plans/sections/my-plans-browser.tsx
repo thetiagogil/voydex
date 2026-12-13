@@ -7,7 +7,7 @@ import { appRoutes } from "@/config/routes";
 import {
   defaultMyPlansFilters,
   filterAndSortMyPlans,
-  getMyPlanFollowers,
+  getMyPlanUses,
   getMyPlansGames,
   hasActiveMyPlansFilters,
   myPlansSortLabels,
@@ -27,13 +27,10 @@ import {
 } from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { TeamStrip } from "@/modules/mainline/shared/components/team-strip";
-import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
-import { formatPlayUpdatedDate } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { ResetListButton } from "@/shared/components/reset-list-button";
 import { EmptyState } from "@/shared/components/empty-state";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
-import { getGameCoverImageUrlBySlug } from "@/modules/reference/features/games/data/game-images";
 import { ListBand } from "@/shared/components/list-filters";
 import { SearchControl } from "@/shared/components/search-control";
 import { SelectControl } from "@/shared/components/select-control";
@@ -42,7 +39,6 @@ import {
   FilterToolbar,
 } from "@/shared/components/filter-toolbar";
 import { Card } from "@/shared/components/ui/card";
-import { PlayToken } from "@/modules/mainline/features/plays/shared/components/play-token";
 import { cn } from "@/shared/utils/cn";
 
 type MyPlansBrowserProps = {
@@ -51,105 +47,51 @@ type MyPlansBrowserProps = {
   plans: MyPlan[];
 };
 
-/* A Plan's cover: the version it is for, as a Play's row shows its game. */
-const MyPlanCover = ({ plan, size }: { plan: MyPlan; size: "md" | "row" }) => (
-  <PlayToken
-    coverImageUrl={
-      plan.gameSlug ? getGameCoverImageUrlBySlug(plan.gameSlug) : null
-    }
-    gameName={plan.gameName}
-    size={size}
-  />
-);
-
 /*
- * Where a Play's row has its progress ring: how many Plays follow the Plan,
- * a plain figure, since it counts and has no "out of". None is a quiet 0.
+ * One Plan to pick, team first: its six Pokémon are the card's picture,
+ * three by two in square slots on the Planner's pale blue, so a Plan never
+ * reads as a Play. Under them its name, then the version it is for as a
+ * small tag and, under that, how many Plays use it. The card opens the Plan in the Team
+ * Planner (an archived one stays shut and flat); its "⋯" at the foot holds
+ * See Plays, Share, Rename, Archive or Restore, and Delete.
  */
-const MyPlanFollowerCount = ({ count }: { count: number }) => (
-  <p className="grid w-14 place-items-center text-center sm:w-18">
-    <span
-      aria-hidden
-      className={cn(
-        "title-card tabular-nums",
-        count ? "text-ink" : "text-ink-3",
-      )}
-    >
-      {count}
-    </span>
-    <span aria-hidden className="text-ink-2 copy-meta">
-      {count === 1 ? "Play" : "Plays"}
-    </span>
-    <span className="sr-only">
-      {getMyPlanFollowers({ linkedPlayCount: count }) ?? "No Play follows it"}
-    </span>
-  </p>
-);
-
-/*
- * One Plan, as a Play is on the Plays list: its version's cover, the
- * version over its name, who follows it, and its six Pokémon. On a phone the
- * six sit under the name. The row opens the Plan in the Team Planner (an archived
- * one stays shut and flat); its "⋯" at the end holds See Plays, Share,
- * Rename, Archive or Restore, and Delete.
- */
-const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
+const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
   const isPhone = useIsMobile();
-  /* When it last changed, as a Play's row says it: "Dec 7". */
-  const { timeZone } = useViewerClock();
-  const updatedLabel = formatPlayUpdatedDate(plan.updatedAt, timeZone);
-  const followers = getMyPlanFollowers(plan);
-  const heading = (
-    <div className="min-w-0">
-      {/* The version it is for, as a Play's row names its game. */}
-      <p className="text-ink-2 copy-label truncate">{plan.gameShortName}</p>
+  const uses = getMyPlanUses(plan);
+  const content = (
+    <>
+      <TeamStrip
+        form="board"
+        members={plan.members}
+        className={plan.isArchived ? "opacity-55" : undefined}
+      />
       <h2
         className={cn(
-          "title-card descender-room mt-0.5 line-clamp-2 wrap-break-word",
+          "title-card descender-room line-clamp-2 wrap-break-word",
           plan.isArchived && "text-ink-3",
         )}
       >
         {plan.name}
       </h2>
-      <p className="text-ink-2 copy-meta mt-1">
-        {/* A phone has no room for the figure, so it says it here. */}
-        {followers ? (
-          <span className="text-ink mr-3 inline-block md:hidden">
-            {followers}
-          </span>
-        ) : null}
-        {updatedLabel ? (
-          <span className="inline-block">Updated {updatedLabel}</span>
-        ) : null}
-      </p>
-    </div>
-  );
-  const team = (className: string) => (
-    <TeamStrip
-      members={plan.members}
-      className={cn(className, plan.isArchived && "opacity-55")}
-    />
-  );
-  const content = (
-    <>
-      {/* From 768px one row, as a Play's; the "⋯" keeps the end. */}
-      <div className="grid grid-cols-[100px_minmax(0,1fr)_auto] items-center gap-6 pr-10 max-md:hidden xl:grid-cols-[100px_minmax(0,1fr)_auto_auto]">
-        <MyPlanCover plan={plan} size="md" />
-        {heading}
-        {team("hidden grid-cols-[repeat(6,64px)] gap-2 xl:grid")}
-        <MyPlanFollowerCount count={plan.linkedPlayCount} />
-      </div>
-      {/* A phone: the cover and the words, then the six across. */}
-      <div className="flex flex-col gap-3 md:hidden">
-        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 pr-10">
-          <MyPlanCover plan={plan} size="row" />
-          {heading}
-        </div>
-        {team("")}
+      {/*
+        One fact a line, so a narrow card never breaks them unevenly. The
+        block is at least as tall as the "⋯", which keeps its end.
+      */}
+      <div className="text-ink-2 copy-meta mt-auto flex min-h-9 min-w-0 flex-col justify-center gap-1 pr-10">
+        <p className="flex min-w-0 items-center gap-1.5">
+          {plan.gameSlug ? (
+            <GameOptionCover
+              gameName={plan.gameName}
+              gameSlug={plan.gameSlug}
+            />
+          ) : null}
+          <span className="truncate">{plan.gameShortName}</span>
+        </p>
+        {uses ? <p>{uses}</p> : null}
       </div>
     </>
   );
-  const bodyClassName = "block p-(--card-spacing)";
+  const bodyClassName = "flex h-full flex-col gap-3 p-(--card-spacing)";
 
   return (
     <li className="min-w-0">
@@ -157,7 +99,7 @@ const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
       <Card
         size="sm"
         variant={plan.isArchived ? "default" : "interactive"}
-        className="relative p-0"
+        className="relative h-full p-0"
       >
         {/* An archived Plan doesn't open; restore it from its menu first. */}
         {plan.isArchived ? (
@@ -166,12 +108,12 @@ const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
           <Link
             href={appRoutes.mainlinePlan(plan.id)}
             data-slot="card-open"
-            className={cn(bodyClassName, "outline-none")}
+            className={cn(bodyClassName, "rounded-[inherit] outline-none")}
           >
             {content}
           </Link>
         )}
-        <CardMenuSlot at="top-on-phones">
+        <CardMenuSlot at="foot">
           <PlanActionsMenu
             placement="card"
             plan={plan}
@@ -184,7 +126,7 @@ const MyPlanRow = ({ plan }: { plan: MyPlan }) => {
 };
 
 /*
- * Shares a Plan's link straight from its row: the phone's share sheet, or
+ * Shares a Plan's link straight from its card: the phone's share sheet, or
  * the clipboard on a computer. The link carries its version and six Pokémon.
  */
 const sharePlan = (plan: MyPlan, isPhone: boolean) => {
@@ -201,11 +143,14 @@ const sharePlan = (plan: MyPlan, isPhone: boolean) => {
   return isPhone ? sendPlanLink(link) : copyPlanLink(link);
 };
 
-/* The Plans' rows, as Plans and its archived list show them. */
+/*
+ * The Plans as cards to pick from, as the Planner and its archived list
+ * show them: two across on a phone, three from 768px, four from 1280px.
+ */
 export const MyPlansGrid = ({ plans }: { plans: MyPlan[] }) => (
-  <ul className="grid gap-3">
+  <ul className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 xl:grid-cols-4">
     {plans.map((plan) => (
-      <MyPlanRow key={plan.id} plan={plan} />
+      <MyPlanCard key={plan.id} plan={plan} />
     ))}
   </ul>
 );
