@@ -14,7 +14,7 @@ const progress: PlayBrowseProgress = {
 };
 
 describe("PlayCardProgress", () => {
-  it("is the thick bar with the average inside, never a ring", () => {
+  it("is a thin bar with the average beside it, never a ring", () => {
     const markup = renderToStaticMarkup(
       <PlayCardProgress progress={progress} className="w-28" />,
     );
@@ -22,7 +22,9 @@ describe("PlayCardProgress", () => {
     expect(markup).toContain('role="progressbar"');
     expect(markup).toContain('aria-label="Overall progress"');
     expect(markup).toContain('aria-valuenow="40"');
-    expect(markup).toContain("40%");
+    /* The figure stands after the bar, not on its fill. */
+    expect(markup).toMatch(/<\/div><span[^>]*>40%<\/span><\/div>$/);
+    expect(markup).not.toContain("h-5");
     expect(markup).toContain("w-28");
     expect(markup).not.toContain("<circle");
   });

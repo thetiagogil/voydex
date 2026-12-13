@@ -70,7 +70,7 @@ test.describe("Outside a Play on a phone", () => {
     await expect(page.getByRole("dialog", { name: "New Play" })).toBeVisible();
   });
 
-  test("the first tab is the Play you're on, then the rest as short rows @phone", async ({
+  test("the first tab is the Play you're on, then the rest as the same card @phone", async ({
     page,
   }) => {
     test.setTimeout(180_000);

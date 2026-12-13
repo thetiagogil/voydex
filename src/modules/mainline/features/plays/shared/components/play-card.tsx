@@ -51,8 +51,9 @@ const PlayCardFacts = ({ play }: Pick<PlayCardProps, "play">) => (
 );
 
 /*
- * One Play to pick: its game's cover beside its name, its status and time,
- * then its team across the card and one flat bar for how far along it is.
+ * One Play to pick: its game's cover beside its name (one line, cut when
+ * long, so every card is the same height), its status and time, then its
+ * team across the card and one thin bar for how far along it is.
  * The team is what makes it a Play you're in; the cover says which game.
  * The whole card opens the Play. On Home (`form="row"`) the one Play you'd
  * continue runs across the page instead, its team and bar beside its name.
@@ -115,11 +116,8 @@ export const PlayCard = ({
         {cover}
         {heading}
       </div>
-      {/* At the card's foot, so a row of cards lines up whatever the names. */}
-      <div className="mt-auto flex flex-col gap-3">
-        <PlayCardTeam team={play.activeTeam} />
-        <PlayCardProgress progress={play.progress} />
-      </div>
+      <PlayCardTeam team={play.activeTeam} />
+      <PlayCardProgress progress={play.progress} />
     </>
   );
 

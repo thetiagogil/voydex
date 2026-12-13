@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 /*
  * A Play card's words, the same on the Plays list, on Home and on the
- * Archived list: the Play's name in Baloo 2 (`title`, which may be a link)
- * and one line under it. The cover beside it says which game, so no line
+ * Archived list: the Play's name in Baloo 2 (`title`, which may be a link),
+ * on one line and cut when it runs long, and one line under it. The cover beside it says which game, so no line
  * repeats it. `eyebrow` is a word over the name, such as Home's "Continue".
  */
 export const PlayCardHeading = ({
@@ -18,9 +18,7 @@ export const PlayCardHeading = ({
 }) => (
   <div className="min-w-0">
     {eyebrow ? <p className="text-select-ink copy-label">{eyebrow}</p> : null}
-    <h3 className="title-card descender-room mt-0.5 line-clamp-2 wrap-break-word">
-      {title}
-    </h3>
+    <h3 className="title-bar descender-room mt-0.5 truncate">{title}</h3>
     {children ? <p className="text-ink-2 copy-meta mt-1">{children}</p> : null}
   </div>
 );

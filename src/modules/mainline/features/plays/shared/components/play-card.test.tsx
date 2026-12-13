@@ -45,6 +45,22 @@ describe("PlayCard", () => {
     expect(markup).toContain("40%");
   });
 
+  it("keeps a long name on one line, cut with …, so no card grows taller", () => {
+    const markup = renderToStaticMarkup(
+      <PlayCard
+        play={{
+          ...play,
+          play_name:
+            "Let's Go, Pikachu! - Midgame Journey with a very long name",
+        }}
+      />,
+    );
+    const name = markup.match(/<h3[^>]*>/)?.[0] ?? "";
+
+    expect(name).toContain("truncate");
+    expect(name).not.toContain("line-clamp");
+  });
+
   it("has no ring, which read as a seventh Pokémon beside the team", () => {
     const markup = renderToStaticMarkup(<PlayCard play={play} />);
 

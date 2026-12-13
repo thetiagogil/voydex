@@ -18,8 +18,8 @@ export type TeamStripMember = {
  * (`PokemonAvatar`), open slots dashed. `strip` is six in a row beside
  * other things (the unsaved Plan offer, a Play that follows a Plan or
  * keeps a rule). `board` is the team as the picture of a Plan's card: three
- * by two in square slots on the Planner's pale blue, so a Plan never reads
- * as a Play, whose team is a row of discs.
+ * by two in square slots, straight on the card so each type's colour reads
+ * clean, and a Plan never reads as a Play, whose team is a row of discs.
  */
 export const TeamStrip = ({
   className,
@@ -41,7 +41,7 @@ export const TeamStrip = ({
       className={cn(
         "grid",
         form === "board"
-          ? "bg-band grid-cols-3 gap-1.5 rounded-sm p-1.5 sm:gap-2 sm:p-3"
+          ? "grid-cols-3 gap-1.5 sm:gap-2"
           : "grid-cols-6 gap-1.5",
         className,
       )}

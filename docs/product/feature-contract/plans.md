@@ -49,8 +49,9 @@ As built (v3):
   item, nature, gender or a move it can't learn there). A Plan with a team always asks first ("Switch game?"), listing each Pokémon with its picture under "Leaves the team" or "Loses part of its build"; the switch waits on a save. A followed Plan opens locked ("Locked: followed by 2 Plays."): its first edit asks "Unlock this Plan?", saying that a save changes how each Play compares with it, and its game stays the same while Plays follow it. See Plays in its "⋯" menu lists each Play with its current team; a card opens the Play. While a switch is checked and opens, the page stays as it was, with no spinner, until the new game's Planner replaces it.
 - **The Planner** (`/app/plans`, titled "Planner" as its tab is, #479):
   every Plan as a card to pick from, team first so it never reads as a
-  Play: its six Pokémon three by two in square slots on the pale blue
-  (open slots dashed), then its name, the version it is for as a small
+  Play: its six Pokémon three by two in square slots, straight on the card
+  (open slots dashed), then its name on one line (a long one ends in
+  "…"), the version it is for as a small
   tag (a small cover and the short name) and, under that, how many Plays
   use it ("Used by 2 Plays", nothing when none does). Two across on a
   phone, three from 768px, four from 1280px. Its "⋯" sits at the card's foot.

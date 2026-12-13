@@ -49,8 +49,8 @@ type MyPlansBrowserProps = {
 
 /*
  * One Plan to pick, team first: its six Pokémon are the card's picture,
- * three by two in square slots on the Planner's pale blue, so a Plan never
- * reads as a Play. Under them its name, then the version it is for as a
+ * three by two in square slots straight on the card, so a Plan never
+ * reads as a Play. Under them its name on one line, then the version it is for as a
  * small tag and, under that, how many Plays use it. The card opens the Plan in the Team
  * Planner (an archived one stays shut and flat); its "⋯" at the foot holds
  * See Plays, Share, Rename, Archive or Restore, and Delete.
@@ -67,7 +67,7 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
       />
       <h2
         className={cn(
-          "title-card descender-room line-clamp-2 wrap-break-word",
+          "title-bar descender-room truncate",
           plan.isArchived && "text-ink-3",
         )}
       >

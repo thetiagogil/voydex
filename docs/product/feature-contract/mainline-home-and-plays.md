@@ -70,8 +70,9 @@ The Plays area should support:
 
 - Listing all plays as cards to pick from (#479), newest activity first:
   one across on a phone, two from 640px, three from 1280px. A card is the
-  game's cover beside the Play's name, its status and hours under the
-  name, its team six across, and one bar: the average of the parts it
+  game's cover beside the Play's name (one line, a long one ends in "…"),
+  its status and hours under the name, its team six across, and one thin
+  bar with its figure beside it: the average of the parts it
   tracks (Story, Pokédex, Collectibles), never their raw counts added
   together and never a ring. The cover says which game, so no line repeats
   it, and the date it last changed is left to the Play. The page shows the

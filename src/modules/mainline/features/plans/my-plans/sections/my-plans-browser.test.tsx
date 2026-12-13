@@ -68,9 +68,12 @@ describe("MyPlansGrid", () => {
     )?.[0];
 
     expect(board).toContain("grid-cols-3");
-    expect(board).toContain("bg-band");
+    /* No panel behind them: each type's tint sits on the white card. */
+    expect(board).not.toContain("bg-band");
     expect(board!.match(/Open slot \d/g)).toHaveLength(5);
     expect(board).not.toContain("rounded-full");
+    /* The name stays on one line, cut with … when long. */
+    expect(markup.match(/<h2[^>]*>/)?.[0]).toContain("truncate");
     /* The picture comes before the Plan's name. */
     expect(markup.indexOf('aria-label="Team"')).toBeLessThan(
       markup.indexOf("Galar team"),
