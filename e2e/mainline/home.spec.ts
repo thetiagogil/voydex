@@ -1,4 +1,4 @@
-import { expect, test } from "../support/test";
+import { expect, test, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { waitForAction } from "../support/actions";
@@ -8,6 +8,10 @@ import { startPlay, uniquePlayName } from "../support/plays";
  * Home is the computer's page (from 768px). A phone opens on its Plays tab
  * and keeps your trainer profile on You: `plays/outside-a-play-phone.spec.ts`.
  */
+/* Home's Continue: the one Play card under that title. */
+const getContinueCard = (page: Page) =>
+  page.getByRole("region", { name: "Continue" }).getByRole("link");
+
 test.describe("Home", () => {
   test("one brand-new Play is the same Home as any other, with Continue", async ({
     page,
@@ -24,7 +28,7 @@ test.describe("Home", () => {
       page.getByRole("region", { name: "Your trainer card" }),
     ).toContainText("Pokémon owned");
 
-    const continueRow = page.getByRole("link", { name: /Continue/ });
+    const continueRow = getContinueCard(page);
 
     await expect(continueRow).toContainText(name);
     await expect(continueRow).toHaveAttribute(
@@ -196,7 +200,7 @@ test.describe("Home", () => {
     await expectAccessible(page);
   });
 
-  test("Continue opens the Play you're on, under your trainer card", async ({
+  test("Continue opens the Play you're on, over the latest moments", async ({
     page,
   }) => {
     /* Each test has its own device. */
@@ -219,7 +223,7 @@ test.describe("Home", () => {
     ).toContainText("Pokémon owned");
 
     /* The latest Play is the one Continue opens. */
-    const continueRow = page.getByRole("link", { name: /Continue/ });
+    const continueRow = getContinueCard(page);
     await expect(continueRow).toContainText(journeyName);
     await expect(continueRow).toHaveAttribute(
       "href",
@@ -232,11 +236,9 @@ test.describe("Home", () => {
     await expect(moments).toContainText(otherName);
     await expectAccessible(page);
 
-    /* `?play=` puts another Play on the Continue row. */
+    /* `?play=` puts another Play on the Continue card. */
     await page.goto(`/app?play=${otherId}`, { waitUntil: "networkidle" });
-    await expect(page.getByRole("link", { name: /Continue/ })).toContainText(
-      otherName,
-    );
+    await expect(getContinueCard(page)).toContainText(otherName);
   });
 
   test("a game you've played opens its sheet in place, as in the Collection", async ({
@@ -267,7 +269,7 @@ test.describe("Home", () => {
     await expectAccessible(page);
   });
 
-  test("opening a Play puts it on the Continue row, recording nothing", async ({
+  test("opening a Play puts it on the Continue card, recording nothing", async ({
     page,
   }) => {
     const olderName = uniquePlayName("Opened again");
@@ -286,7 +288,7 @@ test.describe("Home", () => {
     const continueText = async () => {
       await page.goto("/app", { waitUntil: "networkidle" });
       /* Home draws once the device database has opened. */
-      const continueRow = page.getByRole("link", { name: /Continue/ });
+      const continueRow = getContinueCard(page);
       await expect(continueRow).toBeVisible();
 
       return continueRow.innerText();

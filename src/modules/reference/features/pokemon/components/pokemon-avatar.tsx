@@ -1,4 +1,8 @@
-import { PokemonPicture } from "@/modules/reference/features/pokemon/components/pokemon-picture";
+import {
+  PokemonPicture,
+  pokemonPictureShapeClassNames,
+  type PokemonPictureShape,
+} from "@/modules/reference/features/pokemon/components/pokemon-picture";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Link } from "@/shared/components/link";
@@ -14,7 +18,9 @@ import { cn } from "@/shared/utils/cn";
  * name beside it or not: its picture larger, its name, `detail` and every
  * type it has. `art="portrait"` holds a trainer's head-and-shoulders
  * portrait instead: it fills the disc, cut at the bottom, where a Pokémon
- * floats inside it, and a person has no Pokémon tip.
+ * floats inside it, and a person has no Pokémon tip. `shape="square"` is a
+ * slot on a board (a Plan's six on its card): a soft square, as its open
+ * slot is.
  */
 export const PokemonAvatar = ({
   art = "pokemon",
@@ -25,6 +31,7 @@ export const PokemonAvatar = ({
   letters,
   name,
   noTip,
+  shape,
   tint,
   typeSlugs,
 }: {
@@ -43,6 +50,7 @@ export const PokemonAvatar = ({
    * its name and every type.
    */
   noTip?: "covered" | "shown";
+  shape?: PokemonPictureShape;
   /*
    * The disc's colour where it isn't the Pokémon's own (a trainer's ace on
    * the trainer's type). Left out, the first of `typeSlugs` tints it.
@@ -63,6 +71,7 @@ export const PokemonAvatar = ({
       imageUrl={imageUrl}
       letters={letters}
       name={name}
+      shape={shape}
       tintSlug={tint === undefined ? typeSlugs[0] : tint}
     />
   );
@@ -142,13 +151,16 @@ export const PokemonAvatarSlot = ({
   className,
   href,
   label,
+  shape = "round",
 }: {
   className?: string;
   href?: string;
   label: string;
+  shape?: PokemonPictureShape;
 }) => {
   const ringClassName = cn(
-    "empty-slot block aspect-square rounded-full",
+    "empty-slot block aspect-square",
+    pokemonPictureShapeClassNames[shape],
     className,
   );
 

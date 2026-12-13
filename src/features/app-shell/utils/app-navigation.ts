@@ -113,11 +113,11 @@ export const getPhoneBarPage = (
     case appRoutes.mainlinePlanNew():
     case PLAN_PATH:
       return {
-        back: backTo(appRoutes.mainlinePlans, "Plans"),
+        back: backTo(appRoutes.mainlinePlans, "Planner"),
         title: "Team Planner",
       };
     case appRoutes.mainlinePlans:
-      return { title: "Plans" };
+      return { title: "Planner" };
     case appRoutes.codexPokemon:
       return { title: "Pokémon" };
     case appRoutes.codexGames:

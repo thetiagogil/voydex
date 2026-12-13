@@ -118,7 +118,7 @@ test.describe("Plays list", () => {
     await expect(titles).toHaveText([older, newer], forTheAnswer);
   });
 
-  test("filters by tag, and from 768px shows the Plays as a grid @phone", async ({
+  test("filters by tag, and shows the Plays one way, as cards @phone", async ({
     page,
   }) => {
     const label = uniquePlayName("Tag grid");
@@ -177,16 +177,14 @@ test.describe("Plays list", () => {
       const tagBox = await page
         .getByRole("combobox", { name: "Filter Plays by tag" })
         .boundingBox();
-      const displayBox = await page
-        .getByRole("group", { name: "Plays display" })
+      const sortBox = await page
+        .getByRole("combobox", { name: "Sort Plays" })
         .boundingBox();
 
-      expect(Math.abs((tagBox?.y ?? 0) - (displayBox?.y ?? 99))).toBeLessThan(
-        20,
-      );
+      expect(Math.abs((tagBox?.y ?? 0) - (sortBox?.y ?? 99))).toBeLessThan(20);
     }
 
-    /* A phone has one look, its short rows: Filters offers no display. */
+    /* The page shows the Plays one way: Filters offers no display. */
     if ((page.viewportSize()?.width ?? 0) < 768) {
       const phone = await openFilters(page);
 
@@ -204,22 +202,17 @@ test.describe("Plays list", () => {
       return;
     }
 
-    /* The grid keeps the filter and shows one bar per Play. */
-    const display = await openFilters(page);
-    await display.filters
-      .getByRole("group", { name: "Plays display" })
-      .getByRole("button", { name: "Grid" })
-      .click();
-    await display.close();
-
-    await expect(page).toHaveURL(/display=grid/);
-    await expect(library.getByRole("link")).toHaveCount(1, forTheAnswer);
+    /* One card, one way: its team and one bar, and no List and Grid switch. */
+    await expect(
+      page.getByRole("group", { name: "Plays display" }),
+    ).toHaveCount(0);
     await expect(library.getByRole("progressbar")).toHaveCount(1);
+    await expect(
+      library.getByRole("list", { name: "Active team" }),
+    ).toHaveCount(1);
     await expectAccessible(page);
 
-    /* Clear filters resets the tag and keeps the grid. */
     await page.getByRole("button", { name: "Reset" }).click();
     await expect(page).not.toHaveURL(/tag=/);
-    await expect(page).toHaveURL(/display=grid/);
   });
 });

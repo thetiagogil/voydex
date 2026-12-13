@@ -13,23 +13,17 @@ import { cn } from "@/shared/utils/cn";
 
 type PlayCardTeamProps = {
   className?: string;
-  /*
-   * `md` on the Plays list, as tall as the ring beside it; `sm` on Home's
-   * Continue card; `fit` on a phone's Continue card, six across its width.
-   */
-  size?: "fit" | "md" | "sm";
   team: PlayBrowseTeam;
 };
 
 /*
  * The active team as small Pokémon (`PokemonAvatar`, the same as a Plan's
- * strip), each on its type's tint; open slots are dashed rings.
+ * strip), each on its type's tint; open slots are dashed rings. Six across
+ * the card's width, never larger than 56px (a roomy card spreads them out,
+ * so the first and last still meet the bar's ends), and on a card 576px
+ * wide or more six of one size (40px) in a line at the card's end.
  */
-export const PlayCardTeam = ({
-  className,
-  size = "md",
-  team,
-}: PlayCardTeamProps) => {
+export const PlayCardTeam = ({ className, team }: PlayCardTeamProps) => {
   if (team.state === "unavailable") {
     return (
       <p className={cn("text-ink-3 copy-meta", className)}>Team unavailable</p>
@@ -40,11 +34,7 @@ export const PlayCardTeam = ({
     <ul
       aria-label="Active team"
       className={cn(
-        size === "fit"
-          ? "grid grid-cols-6 gap-1.5"
-          : size === "sm"
-            ? "grid grid-cols-[repeat(6,48px)] gap-1.5"
-            : "grid grid-cols-[repeat(6,64px)] gap-2",
+        "grid grid-cols-[repeat(6,minmax(0,3.5rem))] justify-between gap-1.5 sm:gap-2 @[36rem]/play:grid-cols-[repeat(6,40px)] @[36rem]/play:gap-1.5",
         className,
       )}
     >

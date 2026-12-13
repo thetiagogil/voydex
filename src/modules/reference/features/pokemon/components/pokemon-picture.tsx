@@ -10,8 +10,16 @@ import { cn } from "@/shared/utils/cn";
  * of `tintSlug` (neutral when it isn't a type), or on white inside a tip's
  * card, where the card carries the colour. `PokemonAvatar` and the Pokémon
  * tip both draw it, so the two are one picture. It passes a tip trigger's
- * props on to its disc.
+ * props on to its disc. `shape="square"` is a slot on a board (a Plan's
+ * six): the same picture on a soft square.
  */
+export type PokemonPictureShape = "round" | "square";
+
+export const pokemonPictureShapeClassNames = {
+  round: "rounded-full",
+  square: "rounded-sm",
+} as const satisfies Record<PokemonPictureShape, string>;
+
 export const PokemonPicture = ({
   alt,
   art = "pokemon",
@@ -20,6 +28,7 @@ export const PokemonPicture = ({
   imageUrl,
   letters,
   name,
+  shape = "round",
   tintSlug,
   ...props
 }: Omit<ComponentProps<"span">, "children" | "style"> & {
@@ -30,6 +39,7 @@ export const PokemonPicture = ({
   imageUrl: string | null;
   letters?: string;
   name: string;
+  shape?: PokemonPictureShape;
   tintSlug?: string | null;
 }) => (
   <span
@@ -38,7 +48,8 @@ export const PokemonPicture = ({
       tintSlug && isPokemonTypeSlug(tintSlug) ? tintSlug : null,
     )}
     className={cn(
-      "grid aspect-square place-items-center overflow-hidden rounded-full",
+      "grid aspect-square place-items-center overflow-hidden",
+      pokemonPictureShapeClassNames[shape],
       ground === "tint" ? "type-tint" : "bg-surface",
       className,
     )}

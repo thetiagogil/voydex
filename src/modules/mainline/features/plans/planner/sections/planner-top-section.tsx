@@ -158,7 +158,7 @@ export const PlannerTopSection = ({
     <div className="flex flex-col gap-3 sm:gap-4">
       <PageTrail
         trail={
-          embedded ? [] : [{ href: appRoutes.mainlinePlans, label: "Plans" }]
+          embedded ? [] : [{ href: appRoutes.mainlinePlans, label: "Planner" }]
         }
         trailEnd={gameStep}
       />

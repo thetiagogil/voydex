@@ -46,12 +46,22 @@ As built (v3):
   as a code after "#plan=") still import. Switching game carries the team over, unsaved edits included, as
   the new game can have it: a Pokémon it doesn't have leaves the team, and
   one that stays loses what the game doesn't offer it (an ability, held
-  item, nature, gender or a move it can't learn there). A Plan with a team always asks first ("Switch game?"), listing each Pokémon with its picture under "Leaves the team" or "Loses part of its build"; the switch waits on a save. A followed Plan opens locked ("Locked: followed by 2 Plays."): its first edit asks "Unlock this Plan?", saying that a save changes how each Play compares with it, and its game stays the same while Plays follow it. See Plays in its "⋯" menu lists each Play with its current team; a card opens the Play. While a switch is checked and opens, the page stays as it was, with no spinner, until the new game's Planner replaces it.
-- **Plans** (`/app/plans`): every Plan as a row like a Play's on the Plays
-  list: its version's cover, the version's short name over its name,
-  when it was updated, its six Pokémon, and where a Play has its ring how
-  many Plays follow it (a plain figure, 0 in grey). On a phone the six sit
-  under the name. They are filtered by version and sorted by
+  item, nature, gender or a move it can't learn there). A Plan with a team always asks first ("Switch game?"), listing each Pokémon with its picture under "Leaves the team" or "Loses part of its build"; the switch waits on a save. A followed Plan opens locked ("Locked: used by 2 Plays."): its first edit asks "Unlock this Plan?", saying that a save changes how each Play compares with it, and its game stays the same while Plays follow it. See Plays in its "⋯" menu lists each Play with its current team; a card opens the Play. While a switch is checked and opens, the page stays as it was, with no spinner, until the new game's Planner replaces it.
+- **The Planner** (`/app/plans`, titled "Planner" as its tab is, #479):
+  every Plan as a card to pick from, team first so it never reads as a
+  Play: its six Pokémon three by two in square slots, straight on the card
+  (open slots dashed), then its name on one line (a long one ends in
+  "…"), then one last line: the version it is for as a small
+  tag (a small cover and the short name), how many Plays use it at the
+  end ("Used by 2 Plays", nothing when none does) and the card's "⋯"
+  after it. A card under 280px wide (three across on a tablet) shortens
+  the count to "2 Plays". A card under 224px wide (two across on a phone)
+  sets "Used by 2 Plays" on a line of its own over the game's, which
+  keeps the "⋯" beside it, and lets the name take a second line. The
+  Team Planner counts them in the same words ("Used by 2 Plays. Saving
+  updates their comparison."). Two across on a
+  phone, three from 768px, four from 1280px.
+  They are filtered by version and sorted by
   update, name or game; New Plan asks for the game first, on New Play's card
   and cover shelf ("Which game is this Plan for?"); Plan a team opens the
   Planner on it (on that version, for a game with two: you play Scarlet,

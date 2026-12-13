@@ -70,7 +70,7 @@ test.describe("Outside a Play on a phone", () => {
     await expect(page.getByRole("dialog", { name: "New Play" })).toBeVisible();
   });
 
-  test("the first tab is the Play you're on, then the rest as short rows @phone", async ({
+  test("the first tab is the Play you're on, then the rest as the same card @phone", async ({
     page,
   }) => {
     test.setTimeout(180_000);
@@ -118,11 +118,14 @@ test.describe("Outside a Play on a phone", () => {
         names[1]!,
         names[0]!,
       ]);
-      /* A row is its cover, its name, its status and a bar, not a ring. */
+      /* A card is its cover, name, status, team and a bar, not a ring. */
       await expect(
         library.getByRole("progressbar", { name: "Overall progress" }),
       ).toHaveCount(2);
       await expect(library.getByRole("meter")).toHaveCount(0);
+      await expect(
+        library.getByRole("list", { name: "Active team" }),
+      ).toHaveCount(2);
       /* A handful of Plays needs no search. */
       await expect(page.getByRole("search")).toHaveCount(0);
       await expect(
@@ -131,8 +134,8 @@ test.describe("Outside a Play on a phone", () => {
     }
 
     /*
-     * About eight rows fit a 390 x 664 screen, between the two bars: read
-     * from the rows' own boxes.
+     * A card is whole on a 390 x 664 screen, between the two bars, with
+     * the next one showing under it: read from the cards' own boxes.
      */
     const fit = await page.evaluate(() => {
       const rows = Array.from(
@@ -146,14 +149,12 @@ test.describe("Outside a Play on a phone", () => {
         .getBoundingClientRect();
 
       return {
-        height: rows[0]!.height,
         pitch: rows[1]!.top - rows[0]!.top,
         room: tabs.top - bar.bottom,
       };
     });
 
-    expect(fit.height).toBeGreaterThanOrEqual(44);
-    expect(fit.room / fit.pitch).toBeGreaterThanOrEqual(7.5);
+    expect(fit.room / fit.pitch).toBeGreaterThanOrEqual(2);
     await expectAccessible(page);
 
     /* `?play=` puts another Play on Continue, and the last one in the list. */

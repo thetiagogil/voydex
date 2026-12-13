@@ -34,8 +34,8 @@ const formatPlanCount = (count: number) =>
   `${count} ${count === 1 ? "Plan" : "Plans"}`;
 
 /*
- * The Plans you archived, each with Restore in its menu; hidden from My
- * Plans until restored, as archived Plays are from your Plays.
+ * The Plans you archived, each with Restore in its menu; hidden from the
+ * Planner until restored, as archived Plays are from your Plays.
  */
 const ArchivedPlansView = ({ plans }: { plans: MyPlan[] }) => (
   <div className="flex flex-col gap-4 sm:gap-6">
@@ -45,7 +45,7 @@ const ArchivedPlansView = ({ plans }: { plans: MyPlan[] }) => (
         quietOnPhones
         description={
           plans.length
-            ? `${formatPlanCount(plans.length)}, hidden from Plans until you restore them`
+            ? `${formatPlanCount(plans.length)}, hidden from the Planner until you restore them`
             : "None archived"
         }
         action={
@@ -54,7 +54,7 @@ const ArchivedPlansView = ({ plans }: { plans: MyPlan[] }) => (
             className={buttonVariants({ variant: "secondary" })}
           >
             <AppIcon icon={appIcons.actions.back} inline="start" />
-            Plans
+            Planner
           </Link>
         }
       />
@@ -79,9 +79,10 @@ const emptyArt = {
 };
 
 /*
- * Plans (v3 `myplans`): every Plan you're keeping as a card with its
- * game, its six Pokémon and who follows it; New Plan asks for the game,
- * then opens the Team Planner on it. Archived Plans wait behind "Archived N" at the end.
+ * The Planner (v3 `myplans`): every Plan you're keeping as a card, its six
+ * Pokémon first, then its game and how many Plays use it. New Plan asks for
+ * the game, then opens the Team Planner on it. Archived Plans wait behind
+ * "Archived N" at the end.
  */
 export const MainlineMyPlansPage = ({
   plans: allPlans,
@@ -120,7 +121,7 @@ export const MainlineMyPlansPage = ({
         </button>
       </PhoneBarTools>
       <PageHeader
-        title="Plans"
+        title="Planner"
         quietOnPhones
         description={
           plans.length

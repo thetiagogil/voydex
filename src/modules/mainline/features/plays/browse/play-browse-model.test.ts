@@ -218,7 +218,6 @@ describe("play browse model", () => {
         options,
       ),
     ).toEqual({
-      display: "list",
       game: "",
       generation: "generation-iv",
       query: "johto",
@@ -236,7 +235,7 @@ describe("play browse model", () => {
     ).toBe("q=johto&generation=generation-iv");
   });
 
-  describe("tags and display", () => {
+  describe("tags", () => {
     const tagged = [
       buildPlay({
         play_id: "play-1",
@@ -268,37 +267,21 @@ describe("play browse model", () => {
       expect(hasActivePlayBrowseFilters(filters)).toBe(true);
     });
 
-    it("keeps the tag and the display in the URL, and drops a tag no Play has", () => {
+    it("keeps the tag in the URL, and drops a tag no Play has", () => {
       const options = getPlayBrowseOptions(tagged);
 
       expect(
         getPlayBrowseUrlSearchParams({
           ...defaultPlayBrowseFilters,
-          display: "grid",
           tag: "nuzlocke",
         }).toString(),
-      ).toBe("tag=nuzlocke&display=grid");
+      ).toBe("tag=nuzlocke");
       expect(
-        getInitialPlayBrowseFilters(
-          { display: "grid", tag: "nuzlocke" },
-          options,
-        ),
-      ).toMatchObject({ display: "grid", tag: "nuzlocke" });
+        getInitialPlayBrowseFilters({ tag: "nuzlocke" }, options),
+      ).toMatchObject({ tag: "nuzlocke" });
       expect(
-        getInitialPlayBrowseFilters(
-          { display: "wall", tag: "shelved" },
-          options,
-        ),
-      ).toMatchObject({ display: "list", tag: "" });
-    });
-
-    it("does not count the display as a filter", () => {
-      expect(
-        hasActivePlayBrowseFilters({
-          ...defaultPlayBrowseFilters,
-          display: "grid",
-        }),
-      ).toBe(false);
+        getInitialPlayBrowseFilters({ tag: "shelved" }, options),
+      ).toMatchObject({ tag: "" });
     });
   });
 
@@ -335,9 +318,16 @@ describe("play browse model", () => {
         getPlayBrowseSearch("?q=kanto&tag=nuzlocke&play=abc", filters({})),
       ).toBe("play=abc");
       expect(getPlayBrowseSearch("?q=kanto", filters({}))).toBe("");
+    });
+
+    it("drops the display an old link carries, since the page has one form", () => {
+      expect(getPlayBrowseSearch("?display=grid", filters({}))).toBe("");
       expect(
-        getPlayBrowseSearch("?display=grid", filters({ display: "grid" })),
-      ).toBeNull();
+        getPlayBrowseSearch(
+          "?display=grid&tag=nuzlocke",
+          filters({ tag: "nuzlocke" }),
+        ),
+      ).toBe("tag=nuzlocke");
     });
   });
 });
