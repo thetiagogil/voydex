@@ -50,10 +50,10 @@ type MyPlansBrowserProps = {
 /*
  * One Plan to pick, team first: its six Pokémon are the card's picture,
  * three by two in square slots straight on the card, so a Plan never
- * reads as a Play. Under them its name on one line, then the version it is for as a
- * small tag and, under that, how many Plays use it. The card opens the Plan in the Team
- * Planner (an archived one stays shut and flat); its "⋯" at the foot holds
- * See Plays, Share, Rename, Archive or Restore, and Delete.
+ * reads as a Play. Under them its name on one line, then one last line: the
+ * version it is for as a small tag, how many Plays use it and the "⋯" (See
+ * Plays, Share, Rename, Archive or Restore, and Delete). The card opens
+ * the Plan in the Team Planner (an archived one stays shut and flat).
  */
 const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
   const isPhone = useIsMobile();
@@ -74,10 +74,13 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
         {plan.name}
       </h2>
       {/*
-        One fact a line, so a narrow card never breaks them unevenly. The
-        block is at least as tall as the "⋯", which keeps its end.
+        The card's last line: the game, how many Plays use it at the end
+        and the "⋯" after it. A card too narrow for the three (two across
+        on a phone, three on a tablet) sets the count under the game. On
+        one line the words drop 2px to the centre of the "⋯", which keeps
+        its corner.
       */}
-      <div className="text-ink-2 copy-meta mt-auto flex min-h-9 min-w-0 flex-col justify-center gap-1 pr-10">
+      <div className="text-ink-2 copy-meta mt-auto flex min-h-9 min-w-0 flex-col justify-center gap-1 pr-10 @[17.5rem]/plan:-mb-0.5 @[17.5rem]/plan:flex-row @[17.5rem]/plan:items-center @[17.5rem]/plan:justify-between @[17.5rem]/plan:gap-3">
         <p className="flex min-w-0 items-center gap-1.5">
           {plan.gameSlug ? (
             <GameOptionCover
@@ -87,14 +90,14 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
           ) : null}
           <span className="truncate">{plan.gameShortName}</span>
         </p>
-        {uses ? <p>{uses}</p> : null}
+        {uses ? <p className="shrink-0">{uses}</p> : null}
       </div>
     </>
   );
   const bodyClassName = "flex h-full flex-col gap-3 p-(--card-spacing)";
 
   return (
-    <li className="min-w-0">
+    <li className="@container/plan min-w-0">
       {/* The menu sits inside the card, beside the link, so it lifts with it. */}
       <Card
         size="sm"

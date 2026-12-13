@@ -51,10 +51,12 @@ As built (v3):
   every Plan as a card to pick from, team first so it never reads as a
   Play: its six Pokémon three by two in square slots, straight on the card
   (open slots dashed), then its name on one line (a long one ends in
-  "…"), the version it is for as a small
-  tag (a small cover and the short name) and, under that, how many Plays
-  use it ("Used by 2 Plays", nothing when none does). Two across on a
-  phone, three from 768px, four from 1280px. Its "⋯" sits at the card's foot.
+  "…"), then one last line: the version it is for as a small
+  tag (a small cover and the short name), how many Plays use it at the
+  end ("Used by 2 Plays", nothing when none does) and the card's "⋯"
+  after it. A card narrower than 280px (two across on a phone, three on
+  a tablet) sets the count under the game. Two across on a
+  phone, three from 768px, four from 1280px.
   They are filtered by version and sorted by
   update, name or game; New Plan asks for the game first, on New Play's card
   and cover shelf ("Which game is this Plan for?"); Plan a team opens the

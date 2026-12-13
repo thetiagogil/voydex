@@ -102,6 +102,25 @@ describe("MyPlansGrid", () => {
     ).toContain("Used by 2 Plays");
   });
 
+  it("sets the game, the count and the menu's room on one line where the card is wide enough", () => {
+    const markup = renderToStaticMarkup(
+      <MyPlansGrid plans={[{ ...plan, linkedPlayCount: 2 }]} />,
+    );
+    const line = markup.match(
+      /<div class="[^"]*">(?=<p[^>]*>(?:(?!<\/div>)[\s\S])*Used by 2 Plays)/,
+    )?.[0];
+
+    /* The card is the measure: a narrow one stacks the two. */
+    expect(markup).toContain("@container/plan");
+    expect(line).toContain("flex-col");
+    expect(line).toContain("@[17.5rem]/plan:flex-row");
+    /* Room for the "⋯" at its end. */
+    expect(line).toContain("pr-10");
+    /* A long game name gives way, the count never does. */
+    expect(markup).toContain('<span class="truncate">Sword</span>');
+    expect(markup).toContain('<p class="shrink-0">Used by 2 Plays</p>');
+  });
+
   it("keeps an archived Plan flat and shut", () => {
     const markup = renderToStaticMarkup(
       <MyPlansGrid plans={[{ ...plan, isArchived: true }]} />,
