@@ -356,7 +356,7 @@ test.describe("Team Planner", () => {
 
     /* Followed, the Plan opens locked: it reads, and Unlock comes first. */
     await page.goto(`/app/plans/plan?id=${planId}`);
-    await expect(page.getByText("Locked: followed by 1 Play.")).toBeVisible();
+    await expect(page.getByText("Locked: used by 1 Play.")).toBeVisible();
     const team = page.getByRole("region", { name: "Your team" });
     await expect(
       team.getByRole("button", { name: /^Random team$/ }),
@@ -387,7 +387,7 @@ test.describe("Team Planner", () => {
     await page.getByRole("menuitem", { name: /^Random team/ }).click();
     await expect(team.getByText("6 of 6")).toBeVisible();
     await expect(
-      page.getByText("Followed by 1 Play. Saving updates its comparison."),
+      page.getByText("Used by 1 Play. Saving updates its comparison."),
     ).toBeVisible();
 
     /* See Plays lists the Play that follows the Plan; its card opens it. */

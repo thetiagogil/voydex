@@ -7,7 +7,7 @@ import { appRoutes } from "@/config/routes";
 import {
   defaultMyPlansFilters,
   filterAndSortMyPlans,
-  getMyPlanUses,
+  getMyPlanPlays,
   getMyPlansGames,
   hasActiveMyPlansFilters,
   myPlansSortLabels,
@@ -57,7 +57,7 @@ type MyPlansBrowserProps = {
  */
 const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
   const isPhone = useIsMobile();
-  const uses = getMyPlanUses(plan);
+  const plays = getMyPlanPlays(plan);
   const content = (
     <>
       <TeamStrip
@@ -65,9 +65,13 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
         members={plan.members}
         className={plan.isArchived ? "opacity-55" : undefined}
       />
+      {/*
+        One line, cut when long. Two across on a phone that is about 14
+        letters, so a card that narrow lets the name take a second line.
+      */}
       <h2
         className={cn(
-          "title-bar descender-room truncate",
+          "title-bar descender-room truncate @max-[14rem]/plan:mb-0 @max-[14rem]/plan:line-clamp-2 @max-[14rem]/plan:pb-0 @max-[14rem]/plan:wrap-break-word @max-[14rem]/plan:whitespace-normal",
           plan.isArchived && "text-ink-3",
         )}
       >
@@ -75,13 +79,14 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
       </h2>
       {/*
         The card's last line: the game, how many Plays use it at the end
-        and the "⋯" after it. A card too narrow for the three (two across
-        on a phone, three on a tablet) sets the count under the game. On
-        one line the words drop 2px to the centre of the "⋯", which keeps
-        its corner.
+        and the "⋯" after it, the words 2px down on the centre of the "⋯",
+        which keeps its corner. Three across on a tablet the count drops
+        "Used by" to leave the game its name. Two across on a phone the
+        three don't fit, so the count goes on a line of its own over the
+        game's, which keeps the "⋯" beside it at every width.
       */}
-      <div className="text-ink-2 copy-meta mt-auto flex min-h-9 min-w-0 flex-col justify-center gap-1 pr-10 @[17.5rem]/plan:-mb-0.5 @[17.5rem]/plan:flex-row @[17.5rem]/plan:items-center @[17.5rem]/plan:justify-between @[17.5rem]/plan:gap-3">
-        <p className="flex min-w-0 items-center gap-1.5">
+      <div className="text-ink-2 copy-meta mt-auto flex min-h-9 min-w-0 flex-col-reverse justify-center gap-1 @[14rem]/plan:-mb-0.5 @[14rem]/plan:flex-row @[14rem]/plan:items-center @[14rem]/plan:justify-between @[14rem]/plan:gap-3 @[14rem]/plan:pr-10">
+        <p className="flex min-w-0 items-center gap-1.5 pr-10 @[14rem]/plan:pr-0">
           {plan.gameSlug ? (
             <GameOptionCover
               gameName={plan.gameName}
@@ -90,7 +95,15 @@ const MyPlanCard = ({ plan }: { plan: MyPlan }) => {
           ) : null}
           <span className="truncate">{plan.gameShortName}</span>
         </p>
-        {uses ? <p className="shrink-0">{uses}</p> : null}
+        {plays ? (
+          <p className="shrink-0 whitespace-nowrap">
+            {/* Still read out where a mid-width card only shows the count. */}
+            <span className="@[14rem]/plan:sr-only @[17.5rem]/plan:not-sr-only">
+              Used by{" "}
+            </span>
+            {plays}
+          </p>
+        ) : null}
       </div>
     </>
   );

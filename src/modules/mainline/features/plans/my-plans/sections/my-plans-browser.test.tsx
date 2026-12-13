@@ -91,13 +91,19 @@ describe("MyPlansGrid", () => {
     );
   });
 
+  /* What a reader gets from the markup, tags aside. */
+  const getWords = (markup: string) =>
+    markup.replace(/<!-- -->/g, "").replace(/<[^>]+>/g, "");
+
   it("says how many Plays use it, and nothing when none does", () => {
     expect(renderToStaticMarkup(<MyPlansGrid plans={[plan]} />)).not.toContain(
       "Used by",
     );
     expect(
-      renderToStaticMarkup(
-        <MyPlansGrid plans={[{ ...plan, linkedPlayCount: 2 }]} />,
+      getWords(
+        renderToStaticMarkup(
+          <MyPlansGrid plans={[{ ...plan, linkedPlayCount: 2 }]} />,
+        ),
       ),
     ).toContain("Used by 2 Plays");
   });
@@ -106,19 +112,52 @@ describe("MyPlansGrid", () => {
     const markup = renderToStaticMarkup(
       <MyPlansGrid plans={[{ ...plan, linkedPlayCount: 2 }]} />,
     );
-    const line = markup.match(
-      /<div class="[^"]*">(?=<p[^>]*>(?:(?!<\/div>)[\s\S])*Used by 2 Plays)/,
-    )?.[0];
+    const line =
+      markup.match(
+        /<div class="([^"]*)"><p[^>]*>(?:(?!<\/div>)[\s\S])*2 Plays/,
+      )?.[1] ?? "";
 
-    /* The card is the measure: a narrow one stacks the two. */
+    /* The card is the measure. */
     expect(markup).toContain("@container/plan");
-    expect(line).toContain("flex-col");
-    expect(line).toContain("@[17.5rem]/plan:flex-row");
-    /* Room for the "⋯" at its end. */
-    expect(line).toContain("pr-10");
-    /* A long game name gives way, the count never does. */
+    expect(line).toContain("@[14rem]/plan:flex-row");
+    /* Room for the "⋯" at the line's end. */
+    expect(line).toContain("@[14rem]/plan:pr-10");
+    /* A long game name gives way, the count never does or breaks. */
     expect(markup).toContain('<span class="truncate">Sword</span>');
-    expect(markup).toContain('<p class="shrink-0">Used by 2 Plays</p>');
+    expect(markup).toContain('<p class="shrink-0 whitespace-nowrap">');
+  });
+
+  it("drops Used by on a mid-width card, for the eye only", () => {
+    const markup = renderToStaticMarkup(
+      <MyPlansGrid plans={[{ ...plan, linkedPlayCount: 2 }]} />,
+    );
+    const prefix = markup.match(/<span class="([^"]*)">Used by/)?.[1] ?? "";
+
+    expect(prefix).toContain("@[14rem]/plan:sr-only");
+    expect(prefix).toContain("@[17.5rem]/plan:not-sr-only");
+    expect(prefix).not.toContain("hidden");
+  });
+
+  it("on a narrow card sets the count over the game's line and lets the name take two", () => {
+    const markup = renderToStaticMarkup(
+      <MyPlansGrid plans={[{ ...plan, linkedPlayCount: 2 }]} />,
+    );
+    const line =
+      markup.match(
+        /<div class="([^"]*)"><p[^>]*>(?:(?!<\/div>)[\s\S])*2 Plays/,
+      )?.[1] ?? "";
+
+    /* The game stays first to a reader, and keeps the "⋯" beside it. */
+    expect(line).toContain("flex-col-reverse");
+    expect(markup.indexOf(">Sword</span>")).toBeLessThan(
+      markup.indexOf("Used by"),
+    );
+    expect(markup).toMatch(
+      /<p class="[^"]*\bpr-10\b[^"]*">(?:(?!<\/p>)[\s\S])*Sword/,
+    );
+    expect(markup.match(/<h2[^>]*>/)?.[0]).toContain(
+      "@max-[14rem]/plan:line-clamp-2",
+    );
   });
 
   it("keeps an archived Plan flat and shut", () => {
