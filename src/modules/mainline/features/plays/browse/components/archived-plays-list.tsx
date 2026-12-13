@@ -35,7 +35,6 @@ const ArchivedPlayCard = ({ play }: { play: PlayBrowseItem }) => {
         <PlayToken coverImageUrl={play.coverImageUrl} gameName={gameName} />
 
         <PlayCardHeading
-          play={play}
           title={
             play.play_id ? (
               <Link

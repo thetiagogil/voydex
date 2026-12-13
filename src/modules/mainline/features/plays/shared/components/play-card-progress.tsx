@@ -3,32 +3,24 @@ import {
   getPlayProgressNote,
 } from "@/modules/mainline/features/plays/shared/utils/play-overall-progress";
 import type { PlayBrowseProgress } from "@/modules/mainline/features/plays/shared/types";
-import { ProgressDonut } from "@/shared/components/progress-donut";
 import { Progress } from "@/shared/components/ui/progress";
 import { cn } from "@/shared/utils/cn";
 
 type PlayCardProgressProps = {
   className?: string;
-  /*
-   * `ring` on a wide card, beside the team. `bar` where a ring has no room
-   * to read (the grid, a phone's cards and rows): the thick bar with its
-   * figure inside, so a list of them lines up.
-   */
-  form?: "bar" | "ring";
   progress: PlayBrowseProgress;
-  size?: "md" | "sm";
 };
 
 /*
  * One figure for how far along the Play is: the average of the parts it
- * tracks (Story, Pokédex, Collectibles), so a long list stays light. No
- * word beside it: every card has one, and the Play's own pages break it down.
+ * tracks (Story, Pokédex, Collectibles), as a thin bar with its figure
+ * beside it, so a page of cards lines up, nothing round stands beside the
+ * team and the bar never outweighs it. No word beside it: every card has
+ * one, and the Play's own pages break it down.
  */
 export const PlayCardProgress = ({
   className,
-  form = "ring",
   progress,
-  size = "md",
 }: PlayCardProgressProps) => {
   const percent = getPlayCombinedPercent(progress);
 
@@ -40,24 +32,21 @@ export const PlayCardProgress = ({
     );
   }
 
-  if (form === "bar") {
-    return (
+  return (
+    <div className={cn("flex items-center gap-2", className)}>
       <Progress
-        showValue
         value={percent}
         max={100}
         aria-label="Overall progress"
-        className={className}
+        className="min-w-0 flex-1"
       />
-    );
-  }
-
-  return (
-    <ProgressDonut
-      label="Overall progress"
-      size={size}
-      value={percent}
-      className={cn("w-14 sm:w-18", className)}
-    />
+      {/* One width for every figure, so the bars of a page end together. */}
+      <span
+        aria-hidden
+        className="text-ink-2 copy-meta w-9 shrink-0 text-right tabular-nums"
+      >
+        {percent}%
+      </span>
+    </div>
   );
 };

@@ -13,12 +13,14 @@ to Statistics), and it owns no mutation of its own.
     your icon and name, your trainer title and when you started, and four
     figures: Plays, hours played, Pokémon owned (the species the Collection
     counts) and regions travelled.
-  - **Continue**: the Play you're on (the one `?play=` names, else the one
-    opened or changed last among those still underway) as the Plays list's
-    own card, a size smaller, with "Continue" over its name: cover, name,
-    status and hours, team beside its overall ring. The card opens the
-    Play.
-  - Then, in two columns from 1024px: **activity history** (a square for
+  - Then, in two columns from 1024px. On the right, **Continue** over the
+    latest moments, under its own plain title: the Play you're on (the one
+    `?play=` names, else the one opened or changed last among those still
+    underway) as the Plays list's own card in one compact row: the cover,
+    the name over its status and hours, then its team in a line with the
+    overall bar right under it. The card opens the Play. It ran the
+    page's full width under the trainer card until 2026-12-13, half of it
+    empty. On the left, **activity history** (a square for
     each of the last 26 weeks' days, by when the moments happened: an empty
     square with a thin line for a day with none, filled in blue for any,
     deeper for more; pointing at or tabbing to a day opens its tip card:
@@ -34,23 +36,24 @@ to Statistics), and it owns no mutation of its own.
     the weeks up; 13 weeks on phones), **your games** (one cover per game,
     the latest first, each opening its sheet in place as in the
     Collection's Games) and **favourite Pokémon**, each short with a link to
-    the Collection; and **latest moments**: the newest six across
+    the Collection; and **latest moments**: the newest five across
     every Play, in one column, each a moment card with how long ago and
     its Play's name beside it, as quiet as the date and left out while they all come from one Play; a card says the text that explains its moment, two lines at most; each opens the moment in its Play's History, which brings it into view
     and marks it with a quick flash of the blue ring. Status changes and
-    notes are left out. On a phone the moments come right after Continue.
+    notes are left out. On one column (under 1024px) Continue and the
+    moments come first, then the left column.
     A row of other Plays, a Journal column and "Types you pick" (it
     repeated Statistics) were tried and dropped (2026-11-20); the Plays
     page lists every Play.
 - **One Home for everyone.** A brand-new first Play gets the same Home as
-  any other, with its Continue row. The page it once had (Welcome, the
+  any other, with its Continue card. The page it once had (Welcome, the
   Play's partner standing on the band, tap it for "Continue with {name}",
   or tap your partner to record the choice) was removed with the old
   Welcome (2026-11-22). The partner is still chosen in New Play, or in the
   Play's Story as its first milestone.
 - **With no Plays:** the same Home, empty: your trainer card with its
-  figures at zero, then, in the Continue row's place, the card that starts
-  your first Play (`FirstPlayStart`, the same card the empty Plays list
+  figures at zero, then, right under it and across the page, the card that
+  starts your first Play (`FirstPlayStart`, the same card the empty Plays list
   shows: Start a Play opens New Play over the page; Browse the Codex beside
   it), then an empty Activity history and Latest moments. The old Welcome
   page, a game shelf with the partners appearing under it once a game was
@@ -68,15 +71,19 @@ Plays are user-owned playthroughs.
 
 The Plays area should support:
 
-- Listing all plays as one list, newest activity first, with Search, Game,
-  Generation, Status, Tag and Sort kept in the URL; rules and completion-state
-  filters are later additions. The Tag filter lists the tags your Plays carry
-  and is left out when none has one.
-- A List / Grid switch (`?display=grid`, list by default, kept when the
-  filters are cleared). The grid is a compact overview: each Play shows its
-  cover, game and Play name, status and one bar, the average of the parts it
+- Listing all plays as cards to pick from (#479), newest activity first:
+  one across on a phone, two from 640px, three from 1280px. A card is the
+  game's cover beside the Play's name (one line, a long one ends in "…"),
+  its status and hours under the name, its team six across, and one thin
+  bar with its figure beside it: the average of the parts it
   tracks (Story, Pokédex, Collectibles), never their raw counts added
-  together; no team.
+  together and never a ring. The cover says which game, so no line repeats
+  it, and the date it last changed is left to the Play. The page shows the
+  Plays one way: there is no List and Grid switch, and an old link's
+  `?display=` is dropped.
+- Search, Game, Generation, Status, Tag and Sort are kept in the URL; rules
+  and completion-state filters are later additions. The Tag filter lists the
+  tags your Plays carry and is left out when none has one.
 - Creating a play through New Play, from Plays, Home or a Codex game page.
 - Entering a play hub.
 

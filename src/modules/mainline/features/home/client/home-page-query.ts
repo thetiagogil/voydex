@@ -28,7 +28,7 @@ import type { MainlinePageRead } from "@/modules/mainline/shared/client/use-loca
 import { fetchGameCatalogue } from "@/modules/reference/features/games/client/game-catalogue";
 
 /* How many of the latest moments Home lists. */
-const HOME_MOMENT_COUNT = 6;
+const HOME_MOMENT_COUNT = 5;
 /* Home's profile shows one row of covers and one of favourites. */
 const HOME_COVER_COUNT = 5;
 const HOME_FAVOURITE_COUNT = 4;

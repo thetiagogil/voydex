@@ -44,8 +44,7 @@ test.describe("Team Planner", () => {
     await expectAccessible(page);
   });
 
-  test("puts a Plan's ⋯ where a Play's is, on a computer and a phone @phone", async ({
-    isMobile,
+  test("puts a card's ⋯ in a corner: a Play's at the top, a Plan's at the foot @phone", async ({
     page,
   }) => {
     const playName = uniquePlayName("Menu place run");
@@ -59,7 +58,7 @@ test.describe("Team Planner", () => {
     await page.goto("/app/planner?vg=rb");
     await savePlan(page, planName, ["Venusaur", "Charizard", "Blastoise"]);
 
-    /* The ⋯ against its card's top right corner. */
+    /* The ⋯ against its card's edges. */
     const measure = async (path: string, name: string) => {
       await page.goto(path, { waitUntil: "networkidle" });
       const menu = page.getByRole("button", { name: `${name}: more actions` });
@@ -70,12 +69,13 @@ test.describe("Team Planner", () => {
         const card = button.closest('[data-slot="card"]')!;
         const box = button.getBoundingClientRect();
         const edge = card.getBoundingClientRect();
+        const team = card.querySelector("ul")!.getBoundingClientRect();
 
         return {
+          clearOfTeam: box.bottom <= team.top || box.top >= team.bottom,
+          fromBottom: edge.bottom - box.bottom,
           fromRight: edge.right - box.right,
-          middleFromTop: box.top + box.height / 2 - edge.top,
-          middleFromCentre:
-            box.top + box.height / 2 - (edge.top + edge.height / 2),
+          fromTop: box.top - edge.top,
         };
       });
     };
@@ -83,16 +83,15 @@ test.describe("Team Planner", () => {
     const play = await measure("/app/plays", playName);
     const plan = await measure("/app/plans", planName);
 
-    expect(plan.fromRight).toBe(play.fromRight);
-    /* With room round it: 14px in from the card's edge. */
+    /* With room round it: 14px in from the card's edges. */
     expect(play.fromRight).toBe(14);
-    /* A phone's tall card keeps it in the top corner, a row halfway down. */
-    if (isMobile) {
-      expect(plan.middleFromTop).toBe(play.middleFromTop);
-    } else {
-      expect(Math.abs(plan.middleFromCentre)).toBeLessThan(1);
-      expect(Math.abs(play.middleFromCentre)).toBeLessThan(1);
-    }
+    expect(plan.fromRight).toBe(14);
+    /* A Play's card opens with its words: the top corner. */
+    expect(play.fromTop).toBe(14);
+    /* A Plan's opens with its six Pokémon: the foot, never over one. */
+    expect(plan.fromBottom).toBe(14);
+    expect(play.clearOfTeam).toBe(true);
+    expect(plan.clearOfTeam).toBe(true);
   });
 
   test("opens from its game's file, before the game downloads, and draws its Pokémon as you scroll", async ({
@@ -357,7 +356,7 @@ test.describe("Team Planner", () => {
 
     /* Followed, the Plan opens locked: it reads, and Unlock comes first. */
     await page.goto(`/app/plans/plan?id=${planId}`);
-    await expect(page.getByText("Locked: followed by 1 Play.")).toBeVisible();
+    await expect(page.getByText("Locked: used by 1 Play.")).toBeVisible();
     const team = page.getByRole("region", { name: "Your team" });
     await expect(
       team.getByRole("button", { name: /^Random team$/ }),
@@ -388,7 +387,7 @@ test.describe("Team Planner", () => {
     await page.getByRole("menuitem", { name: /^Random team/ }).click();
     await expect(team.getByText("6 of 6")).toBeVisible();
     await expect(
-      page.getByText("Followed by 1 Play. Saving updates its comparison."),
+      page.getByText("Used by 1 Play. Saving updates its comparison."),
     ).toBeVisible();
 
     /* See Plays lists the Play that follows the Plan; its card opens it. */

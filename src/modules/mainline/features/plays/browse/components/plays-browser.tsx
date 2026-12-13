@@ -5,7 +5,6 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { PlayCard } from "@/modules/mainline/features/plays/shared/components/play-card";
 import { getContinuePlay } from "@/modules/mainline/features/plays/shared/utils/continue-play";
-import { PlayGridCard } from "@/modules/mainline/features/plays/browse/components/play-grid-card";
 import { PlayRowActions } from "@/modules/mainline/features/plays/browse/components/play-actions-menu";
 import { PlaysToolbar } from "@/modules/mainline/features/plays/browse/components/plays-toolbar";
 import {
@@ -29,7 +28,7 @@ type PlaysBrowserProps = {
   /* The page's head, which opens the band above the toolbar. */
   head: ReactNode;
   params?: PlayBrowseParams;
-  /* A phone's Plays tab (below 768px): Continue, then short rows. */
+  /* A phone's Plays tab (below 768px): Continue, then the rest. */
   phone?: boolean;
   plays: PlayBrowseItem[];
   /* The Play `?play=` asks Continue to show (a phone's Plays tab). */
@@ -39,19 +38,21 @@ type PlaysBrowserProps = {
 const URL_UPDATE_DELAY_MS = 250;
 
 /*
- * On a phone a screen holds about eight Plays, so the search and Filters
- * show once there are more than that to look through.
+ * On a phone a screen holds about three Plays, so the search and Filters
+ * show once there is more than a screen or so to look through.
  */
-export const PHONE_TOOLS_FROM_PLAYS = 9;
+export const PHONE_TOOLS_FROM_PLAYS = 5;
+
+/* The Plays as cards to pick from: one across on a phone, up to three. */
+const playGridClassName = "grid gap-3 sm:grid-cols-2 xl:grid-cols-3";
 
 /*
  * The library: the band with the page's head and the toolbar, then the
- * results line and the Plays as one list. On a phone (`phone`) it is the
+ * results line and the Plays as cards. On a phone (`phone`) it is the
  * Plays tab: the search and one Filters button pinned under the title bar
- * (once the list is longer than a screen), the Play you're on as the
- * Continue card with its team, then every other Play as a short row. While
- * you search or filter, the list is the answer: Continue steps aside and its
- * Play shows among the rest.
+ * (once the list is longer than a screen), the Play you're on first, as
+ * "Continue", then every other Play. While you search or filter, the list
+ * is the answer: Continue steps aside and its Play shows among the rest.
  */
 export const PlaysBrowser = ({
   head,
@@ -109,12 +110,8 @@ export const PlaysBrowser = ({
 
   const isReordered = filters.sort !== defaultPlayBrowseFilters.sort;
 
-  /* The display is how you look at the list, not a filter: it stays. */
   const resetList = () => {
-    setFilters((currentFilters) => ({
-      ...defaultPlayBrowseFilters,
-      display: currentFilters.display,
-    }));
+    setFilters(defaultPlayBrowseFilters);
   };
 
   const toolbar = (
@@ -126,9 +123,6 @@ export const PlaysBrowser = ({
       statuses={options.statuses}
       tags={options.tags}
       matchingCount={shownPlays.length}
-      onDisplayChange={(display) => {
-        updateFilter("display", display);
-      }}
       onGameChange={(game) => {
         updateFilter("game", game);
       }}
@@ -190,10 +184,8 @@ export const PlaysBrowser = ({
           <section aria-label="Continue">
             <PlayCard
               actions={<PlayRowActions play={continuePlay} />}
-              phone
               eyebrow="Continue"
               play={continuePlay}
-              size="sm"
             />
           </section>
         ) : null}
@@ -203,14 +195,16 @@ export const PlaysBrowser = ({
           <section aria-label="Play library" className="flex flex-col">
             <h2 className="sr-only">Your Plays</h2>
             {listedPlays.length ? (
-              <ul className="grid gap-2">
+              <ul className={playGridClassName}>
                 {listedPlays.map((play) => (
-                  <PlayCard
+                  <li
                     key={play.play_id ?? `${play.game_id}-${play.created_at}`}
-                    actions={<PlayRowActions play={play} />}
-                    phone
-                    play={play}
-                  />
+                  >
+                    <PlayCard
+                      actions={<PlayRowActions play={play} />}
+                      play={play}
+                    />
+                  </li>
                 ))}
               </ul>
             ) : (
@@ -247,26 +241,15 @@ export const PlaysBrowser = ({
       <section aria-label="Play library" className="flex flex-col">
         <h2 className="sr-only">Your Plays</h2>
         {shownPlays.length ? (
-          <ul
-            className={
-              filters.display === "grid"
-                ? "grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(210px,1fr))]"
-                : "grid gap-3"
-            }
-          >
-            {shownPlays.map((play) => {
-              const key = play.play_id ?? `${play.game_id}-${play.created_at}`;
-
-              return filters.display === "grid" ? (
-                <PlayGridCard key={key} play={play} />
-              ) : (
+          <ul className={playGridClassName}>
+            {shownPlays.map((play) => (
+              <li key={play.play_id ?? `${play.game_id}-${play.created_at}`}>
                 <PlayCard
-                  key={key}
                   actions={<PlayRowActions play={play} />}
                   play={play}
                 />
-              );
-            })}
+              </li>
+            ))}
           </ul>
         ) : (
           <EmptyState

@@ -3,17 +3,17 @@ import type { ReactNode } from "react";
 import { cn } from "@/shared/utils/cn";
 
 const placements = {
-  /* A row: halfway down the card's end. */
-  middle: "top-1/2 -translate-y-1/2",
-  /* A tall card: the top corner, its words making room. */
+  /* A card with a picture across its top: the end of its last line. */
+  foot: "bottom-3.5",
+  /* A card that opens with its words: the top corner, the words making room. */
   top: "top-3.5",
-  /* One card that is tall on a phone and a row from 768px. */
-  "top-on-phones": "top-3.5 md:top-1/2 md:-translate-y-1/2",
 } as const;
 
 /*
  * Where the "⋯" sits on a card you open (a Play's, a Plan's): inside the
- * card beside its link, so it lifts with it, at one place on every card.
+ * card beside its link, so it lifts with it, 14px in from a right corner.
+ * A Play's card opens with its words, so its "⋯" takes the top corner. A
+ * Plan's opens with its six Pokémon, so its "⋯" takes the foot.
  */
 export const CardMenuSlot = ({
   at,

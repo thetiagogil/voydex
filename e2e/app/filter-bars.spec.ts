@@ -100,7 +100,7 @@ const expectEveryListAt36 = async (page: Page, phone = false) => {
   });
 
   for (const [label, path] of [
-    /* A phone's Plays tab shows its search from nine Plays on. */
+    /* A phone's Plays tab shows its search from five Plays on. */
     ...(phone ? [] : ([["Plays", "/app/plays"]] as const)),
     ["Collection", "/app/collection"],
     ["A Play's Pokédex", `/app/plays/play/progress/pokedex?id=${playId}`],

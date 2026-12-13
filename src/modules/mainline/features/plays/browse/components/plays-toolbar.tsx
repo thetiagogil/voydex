@@ -3,7 +3,6 @@
 import { formatPlayCount } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
 import {
   defaultPlayBrowseFilters,
-  type PlayBrowseDisplay,
   type PlayBrowseFilters,
   type PlayBrowseOption,
   type PlayBrowseSort,
@@ -15,9 +14,7 @@ import {
   FilterToolbar,
 } from "@/shared/components/filter-toolbar";
 import { SearchControl } from "@/shared/components/search-control";
-import { SegmentedControl } from "@/shared/components/segmented-control";
 import { SelectControl } from "@/shared/components/select-control";
-import { ToolbarGroup } from "@/shared/components/toolbar";
 
 type PlaysToolbarProps = {
   filters: PlayBrowseFilters;
@@ -25,7 +22,6 @@ type PlaysToolbarProps = {
   generations: PlayBrowseOption[];
   /* How many Plays the current choices show, for the phone sheet's button. */
   matchingCount: number;
-  onDisplayChange: (display: PlayBrowseDisplay) => void;
   onGameChange: (game: string) => void;
   onGenerationChange: (generation: string) => void;
   onQueryChange: (query: string) => void;
@@ -34,8 +30,7 @@ type PlaysToolbarProps = {
   onTagChange: (tag: string) => void;
   /*
    * A phone (below 768px): the search and the Filters button alone, on the
-   * page's pinned bar. Its sheet opens on the status and has no display
-   * switch, as a phone shows one list.
+   * page's pinned bar. Its sheet opens on the status.
    */
   phone?: boolean;
   statuses: PlayBrowseOption[];
@@ -45,21 +40,8 @@ type PlaysToolbarProps = {
 
 type FilterSelectsProps = Omit<
   PlaysToolbarProps,
-  "matchingCount" | "onDisplayChange" | "onQueryChange" | "phone"
+  "matchingCount" | "onQueryChange" | "phone"
 >;
-
-const displayOptions = [
-  {
-    icon: <AppIcon icon={appIcons.views.display.list} aria-hidden />,
-    label: "List",
-    value: "list",
-  },
-  {
-    icon: <AppIcon icon={appIcons.views.display.grid} aria-hidden />,
-    label: "Grid",
-    value: "grid",
-  },
-] as const;
 
 const sortOptions = [
   { label: "Recent activity", value: "recent" },
@@ -197,7 +179,6 @@ const getFilterSelects = (
  */
 export const PlaysToolbar = ({
   matchingCount,
-  onDisplayChange,
   onQueryChange,
   phone = false,
   ...selectProps
@@ -207,16 +188,6 @@ export const PlaysToolbar = ({
     (selectProps.filters.generation ? 1 : 0) +
     (selectProps.filters.status ? 1 : 0) +
     (selectProps.filters.tag ? 1 : 0);
-  const display = (
-    <SegmentedControl
-      ariaLabel="Plays display"
-      iconOnly
-      onValueChange={onDisplayChange}
-      options={displayOptions}
-      value={selectProps.filters.display}
-      variant="segment"
-    />
-  );
 
   return (
     <FilterToolbar
@@ -244,28 +215,15 @@ export const PlaysToolbar = ({
       }
       controls={(placement) =>
         placement === "line" ? (
-          <>
-            {
-              getFilterSelects(selectProps, {
-                idPrefix: "plays",
-                isInForm: true,
-                sortPrefix: "Sort",
-              }).sort
-            }
-            {/* The switch never shrinks; the fields give way. */}
-            {phone ? null : (
-              <ToolbarGroup className="shrink-0">{display}</ToolbarGroup>
-            )}
-          </>
+          getFilterSelects(selectProps, {
+            idPrefix: "plays",
+            isInForm: true,
+            sortPrefix: "Sort",
+          }).sort
         ) : (
-          <>
-            <FilterSheetRow htmlFor="plays-sheet-sort" label="Sort">
-              {getFilterSelects(selectProps, { idPrefix: "plays-sheet" }).sort}
-            </FilterSheetRow>
-            {phone ? null : (
-              <FilterSheetRow label="Display">{display}</FilterSheetRow>
-            )}
-          </>
+          <FilterSheetRow htmlFor="plays-sheet-sort" label="Sort">
+            {getFilterSelects(selectProps, { idPrefix: "plays-sheet" }).sort}
+          </FilterSheetRow>
         )
       }
       filters={(placement) => {

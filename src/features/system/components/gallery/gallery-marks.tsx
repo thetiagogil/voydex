@@ -197,7 +197,7 @@ export const GalleryMarks = () => (
         >
           <Alert variant="warning">
             <AppIcon icon={appIcons.status.warning} />
-            <AlertTitle>This Plan is followed by 2 Plays</AlertTitle>
+            <AlertTitle>This Plan is used by 2 Plays</AlertTitle>
             <AlertDescription>
               A save changes how each Play compares with it.
             </AlertDescription>

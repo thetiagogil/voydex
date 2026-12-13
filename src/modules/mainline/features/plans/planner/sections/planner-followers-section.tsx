@@ -1,7 +1,8 @@
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 
 /*
- * How many Plays follow this Plan, in one quiet line: locked while it reads
+ * How many Plays follow this Plan, in one quiet line, in the words its card
+ * in the Planner uses ("Used by 2 Plays"): locked while it reads
  * (Unlock to edit sits where Save does), and once unlocked, that saving
  * updates their comparison. The ⋯ menu's See Plays lists them.
  */
@@ -21,8 +22,8 @@ export const PlannerFollowersSection = ({
         size="sm"
       />
       {locked
-        ? `Locked: followed by ${plays}.`
-        : `Followed by ${plays}. Saving updates ${count === 1 ? "its" : "their"} comparison.`}
+        ? `Locked: used by ${plays}.`
+        : `Used by ${plays}. Saving updates ${count === 1 ? "its" : "their"} comparison.`}
     </p>
   );
 };

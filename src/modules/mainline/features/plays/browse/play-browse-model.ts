@@ -13,16 +13,7 @@ export const playBrowseSortValues = [
 
 export type PlayBrowseSort = (typeof playBrowseSortValues)[number];
 
-/*
- * How the Plays are drawn: one card per row with the team, or a compact grid.
- * `?view=` already picks the library or the archive, so this one is `display`.
- */
-export const playBrowseDisplayValues = ["list", "grid"] as const;
-
-export type PlayBrowseDisplay = (typeof playBrowseDisplayValues)[number];
-
 export type PlayBrowseFilters = {
-  display: PlayBrowseDisplay;
   game: string;
   generation: string;
   query: string;
@@ -33,7 +24,6 @@ export type PlayBrowseFilters = {
 };
 
 export type PlayBrowseParams = Partial<{
-  display: string | null;
   game: string | null;
   generation: string | null;
   q: string | null;
@@ -56,19 +46,12 @@ type PlayBrowseOptionSource = MainlinePlaySummary & {
 };
 
 export const defaultPlayBrowseFilters: PlayBrowseFilters = {
-  display: "list",
   game: "",
   generation: "",
   query: "",
   sort: "recent",
   status: "",
   tag: "",
-};
-
-const isPlayBrowseDisplay = (
-  value?: string | null,
-): value is PlayBrowseDisplay => {
-  return playBrowseDisplayValues.some((displayValue) => displayValue === value);
 };
 
 const isPlayBrowseSort = (value?: string | null): value is PlayBrowseSort => {
@@ -217,7 +200,6 @@ export const getInitialPlayBrowseFilters = (
     : "";
 
   return {
-    display: isPlayBrowseDisplay(params?.display) ? params.display : "list",
     game,
     generation,
     query: params?.q?.trim() ?? "",
@@ -380,14 +362,14 @@ export const getPlayBrowseUrlSearchParams = (filters: PlayBrowseFilters) => {
     searchParams.set("sort", filters.sort);
   }
 
-  if (filters.display !== defaultPlayBrowseFilters.display) {
-    searchParams.set("display", filters.display);
-  }
-
   return searchParams;
 };
 
-/* The parts of the address the list's own choices are written in. */
+/*
+ * The parts of the address the list's own choices are written in.
+ * `display` is the List and Grid switch the page once had: an old link's
+ * is dropped.
+ */
 const playBrowseParamKeys = [
   "q",
   "game",

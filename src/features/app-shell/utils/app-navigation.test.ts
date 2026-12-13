@@ -176,11 +176,11 @@ describe("app navigation", () => {
     expect(getPhoneBarPage("/app/plays")).toEqual({ title: "Plays" });
     expect(getPhoneBarPage("/app/plays/")).toEqual({ title: "Plays" });
     expect(getPhoneBarPage("/app/planner")).toEqual({
-      back: { href: "/app/plans", label: "Back to Plans" },
+      back: { href: "/app/plans", label: "Back to Planner" },
       title: "Team Planner",
     });
     expect(getPhoneBarPage("/app/plans/plan")).toEqual({
-      back: { href: "/app/plans", label: "Back to Plans" },
+      back: { href: "/app/plans", label: "Back to Planner" },
       title: "Team Planner",
     });
     expect(getPhoneBarPage("/app/settings")).toEqual({

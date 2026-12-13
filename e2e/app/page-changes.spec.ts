@@ -53,11 +53,13 @@ test.describe("Page changes", () => {
     });
 
     await page.goto(`/app?play=${firstId}`, { waitUntil: "networkidle" });
-    const continueRow = page.getByRole("link", { name: /Continue/ });
+    const continueRow = page
+      .getByRole("region", { name: "Continue" })
+      .getByRole("link");
 
     await expect(continueRow).toBeVisible();
 
-    /* Into the Play, from Home's Continue row. */
+    /* Into the Play, from Home's Continue card. */
     await watchFrames(page);
     await continueRow.click();
     await expect(page).toHaveURL(`/app/plays/play?id=${firstId}`);

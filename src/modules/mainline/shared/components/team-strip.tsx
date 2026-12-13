@@ -14,34 +14,49 @@ export type TeamStripMember = {
 };
 
 /*
- * A team's six slots at a glance (Plans' cards, the unsaved Plan offer,
- * a Play that follows a Plan or keeps a rule):
- * each Pokémon as the one small Pokémon (`PokemonAvatar`), open slots
- * dashed.
+ * A team's six slots at a glance: each Pokémon as the one small Pokémon
+ * (`PokemonAvatar`), open slots dashed. `strip` is six in a row beside
+ * other things (the unsaved Plan offer, a Play that follows a Plan or
+ * keeps a rule). `board` is the team as the picture of a Plan's card: three
+ * by two in square slots, straight on the card so each type's colour reads
+ * clean, and a Plan never reads as a Play, whose team is a row of discs.
  */
 export const TeamStrip = ({
   className,
+  form = "strip",
   members,
 }: {
   className?: string;
+  form?: "board" | "strip";
   members: TeamStripMember[];
 }) => {
+  const shape = form === "board" ? "square" : "round";
   const slots = Array.from({ length: 6 }, (_, index) =>
     members.find((member) => member.slot === index + 1),
   );
 
   return (
-    <ul aria-label="Team" className={cn("grid grid-cols-6 gap-1.5", className)}>
+    <ul
+      aria-label="Team"
+      className={cn(
+        "grid",
+        form === "board"
+          ? "grid-cols-3 gap-1.5 sm:gap-2"
+          : "grid-cols-6 gap-1.5",
+        className,
+      )}
+    >
       {slots.map((member, index) => (
         <li key={index}>
           {member ? (
             <PokemonAvatar
               imageUrl={member.imageUrl}
               name={member.name}
+              shape={shape}
               typeSlugs={member.typeSlugs}
             />
           ) : (
-            <PokemonAvatarSlot label={`Open slot ${index + 1}`} />
+            <PokemonAvatarSlot label={`Open slot ${index + 1}`} shape={shape} />
           )}
         </li>
       ))}
