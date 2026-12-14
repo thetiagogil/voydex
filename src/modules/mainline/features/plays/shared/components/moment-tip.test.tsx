@@ -102,4 +102,26 @@ describe("MilestoneMomentTip", () => {
 
     expect(markup).not.toContain(">Battled<");
   });
+
+  it("names each one you battled once, and N only where the title says N", () => {
+    const [brock] = facts.opponents;
+    const hop = { ...brock, name: "Hop", portraitUrl: "/hop.webp" };
+    const twice = renderToStaticMarkup(
+      <MilestoneMomentTip
+        facts={{ ...facts, opponents: [hop, hop, brock] }}
+        medallion={badge}
+        title="Earned the Boulder Badge"
+      />,
+    );
+    const n = renderToStaticMarkup(
+      <MilestoneMomentTip
+        facts={{ ...facts, opponents: [{ ...brock, name: "N" }] }}
+        medallion={badge}
+        title="Dragonspiral Tower"
+      />,
+    );
+
+    expect(twice.match(/>Hop</g)).toHaveLength(1);
+    expect(n).toContain(">Battled<");
+  });
 });

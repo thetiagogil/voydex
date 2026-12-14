@@ -38,13 +38,21 @@ each kind that has one ("Earned the Boulder Badge", "Cleared the Lana Trial",
 "Beat Kahuna Hala", "Beat Champion Lance", "Beat the Stony Cliff Titan",
 "Beat Giacomo of the Dark Crew", "Quelled Noble Arcanine", "Chose Treecko",
 "Reached Rank X", and "Faced Mewtwo" for a legend met alone), else the
-milestone's own name. A title the player wrote stays theirs, and Story keeps
-its names. Its medallion is its badge, else who or what it was about (the
-Pokémon you chose, the trainer's portrait, the legend's art), and every
+milestone's own name. A moment saved with words of its own keeps them (the
+partner you started with reads "Bulbasaur chose you"), and Story keeps its
+names. A
+Pokémon is one you met alone when it has no portrait and every Pokémon it
+brings is the one it is named after (its forms, never an ally's team), or
+when it is a totem, a titan or a noble. Where it or who you met depends on a
+choice (the steed, the clan, your starter), the Play's own choice decides,
+and without it the milestone keeps its name and its mark. Its medallion is
+its badge, else who or what it was about: the Pokémon you chose, else whoever
+the title names, else whoever the milestone is named after, else the last
+one you battled there (a trainer's portrait, a legend's art). Every
 milestone opens a full tip: kind and place on its head, then who you
-battled, what you earned, the choice you made, your team then and your note,
-each only where the title doesn't already say it, and the game's own words
-last. A search in front of the filters matches each moment's kind, line and
+battled (each once, and only this version's and this choice's), what you
+earned, the choice you made, your team then and your note, each only where
+the title doesn't already say it, and the game's own words last. A search in front of the filters matches each moment's kind, line and
 note, and a milestone's own name and place, and the filter counts follow it. `Add a note` keeps a note at the end of the timeline.
 Highlights, editing, arranging and deleting entries below are accepted but
 not built.

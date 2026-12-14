@@ -281,8 +281,9 @@ export const getPlayMomentRecord = (
 
   const label = kind.label ?? event.event_type_name ?? "Timeline event";
   /*
-   * A milestone says what you did ("Beat Champion Leon"), unless the player
-   * gave the moment words of their own.
+   * A milestone says what you did ("Beat Champion Leon"). A moment saved
+   * with words of its own keeps them: the partner you started with reads
+   * "Bulbasaur chose you", as the app wrote it that day.
    */
   const ownTitle = event.title?.trim();
   const actionTitle =

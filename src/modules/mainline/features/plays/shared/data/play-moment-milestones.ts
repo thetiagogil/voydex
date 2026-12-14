@@ -58,6 +58,11 @@ export type MomentMilestoneRow = {
 };
 
 export type MomentOpponentTeamRow = {
+  /* Set when the row is an ally's Pokémon, not the opponent's own. */
+  ally_opponent_id: number | null;
+  /* The choice this team follows (the steed you picked, your starter). */
+  decision_milestone_id: number | null;
+  decision_option_slug: string | null;
   form_id: number;
   game_id: number | null;
   milestone_id: number;
@@ -66,6 +71,8 @@ export type MomentOpponentTeamRow = {
 };
 
 export type MomentMilestoneSource = {
+  /* What the Play chose at each choice it recorded, by that milestone. */
+  chosenOptionSlugByMilestoneId: ReadonlyMap<number, string>;
   /* The Play's game: a version's own opponents only (Maxie in Ruby). */
   gameId: number | null;
   /* Each opponent's game, where it is one version's only. */
@@ -117,56 +124,123 @@ const toMomentPokemon = (
   };
 };
 
-/*
- * A Pokémon you meet alone: no portrait, one Pokémon on its team in this
- * game, and either a Pokémon by its role or named after the one it brings
- * (Mewtwo, Rogue Mega Starmie, Hisuian Arcanine). Eusine, with a team of
- * three and no portrait, stays a trainer.
- */
-const getLonePokemon = ({
-  milestoneId,
-  name,
-  opponentId,
-  role,
-  source,
-  spriteSlug,
-}: {
-  milestoneId: number;
-  name: string;
-  opponentId: number;
-  role: string;
-  source: MomentMilestoneSource;
-  spriteSlug: string | null;
-}): MomentPokemon | null => {
-  if (spriteSlug) {
-    return null;
-  }
+/* "Giratina (Origin)", "Mega Starmie", "Primal Groudon": who it is. */
+const getFormBaseName = (formName: string) =>
+  formName.replace(/\s*\([^)]*\)\s*$/, "").trim() || formName;
 
-  const team = source.teamRows.filter(
+const isNamedAfter = (name: string, formName: string) => {
+  const base = getFormBaseName(formName);
+
+  return (
+    name.includes(base) || name.includes(base.replace(/^(Mega|Primal) /, ""))
+  );
+};
+
+/* "Origin Dialga / Origin Palkia" is Origin Dialga when it brings Dialga. */
+const getLonePokemonName = (name: string, formName: string) =>
+  name.split(" / ").find((part) => isNamedAfter(part, formName)) ?? name;
+
+/*
+ * An opponent's own Pokémon in one battle of this Play: this game's, not an
+ * ally's, and where the team follows a choice the Play recorded, that
+ * choice's only. `other` says every team it has there is another choice's.
+ */
+const getOwnTeamRows = (
+  milestoneId: number,
+  opponentId: number,
+  source: MomentMilestoneSource,
+) => {
+  const rows = source.teamRows.filter(
     (row) =>
       row.milestone_id === milestoneId &&
       row.opponent_id === opponentId &&
-      (row.game_id === null || row.game_id === source.gameId),
+      row.ally_opponent_id === null &&
+      (row.game_id === null ||
+        source.gameId === null ||
+        row.game_id === source.gameId),
   );
-  const slots = new Set(team.map((row) => row.slot));
-  const lone = slots.size === 1 ? team[0] : null;
-  const form = lone ? source.formById.get(lone.form_id) : undefined;
+  const own = rows.filter((row) => {
+    const chosen =
+      row.decision_milestone_id === null
+        ? undefined
+        : source.chosenOptionSlugByMilestoneId.get(row.decision_milestone_id);
 
-  if (!lone || !form) {
+    return chosen === undefined || chosen === row.decision_option_slug;
+  });
+
+  return { other: rows.length > 0 && !own.length, own };
+};
+
+/*
+ * A Pokémon you meet alone: no portrait, and either a Pokémon by its role
+ * (a totem with its helpers, a titan) or every Pokémon it brings is the one
+ * it is named after (Mewtwo, Rogue Mega Starmie, Giratina in both its
+ * forms). Eusine, with a team of three and no portrait, stays a trainer.
+ * Its picture is its plain form, else the first it shows. Where the Play
+ * can't say which it met (Calyrex before a steed is recorded), it has a
+ * name and no picture.
+ */
+const getLonePokemon = ({
+  name,
+  role,
+  rows,
+  source,
+  spriteSlug,
+}: {
+  name: string;
+  role: string;
+  rows: readonly MomentOpponentTeamRow[];
+  source: MomentMilestoneSource;
+  spriteSlug: string | null;
+}): MomentPokemon | null => {
+  if (spriteSlug || !rows.length) {
     return null;
   }
 
-  const lastWord = form.name.split(" ").at(-1) ?? form.name;
+  const byRole = pokemonOpponentRoles.has(role);
+  const named = rows.every((row) => {
+    const form = source.formById.get(row.form_id);
 
-  return pokemonOpponentRoles.has(role) || name.includes(lastWord)
-    ? toMomentPokemon(lone.form_id, source, name)
-    : null;
+    return form ? isNamedAfter(name, form.name) : false;
+  });
+
+  if (!byRole && !named) {
+    return null;
+  }
+
+  /* One lead for each team it can have: a choice's, a version's. */
+  const leadByTeam = new Map<string, MomentOpponentTeamRow>();
+
+  for (const row of [...rows].sort((left, right) => left.slot - right.slot)) {
+    const team = `${row.decision_option_slug ?? ""}:${row.game_id ?? ""}`;
+    const lead = leadByTeam.get(team);
+    const isPlain = source.formById.get(row.form_id)?.name === name;
+
+    if (!lead || (named && isPlain)) {
+      leadByTeam.set(team, row);
+    }
+  }
+
+  const formIds = [...new Set([...leadByTeam.values()].map((r) => r.form_id))];
+  const form = source.formById.get(formIds[0]);
+
+  if (formIds.length !== 1 || !form) {
+    return { imageUrl: null, name, typeSlugs: [] };
+  }
+
+  return toMomentPokemon(
+    formIds[0],
+    source,
+    getLonePokemonName(name, form.name),
+  );
 };
 
 const getOpponents = (
   milestoneId: number,
   refs: Json | null,
   source: MomentMilestoneSource,
+  /* The options you didn't pick, by name: the Latios of "Chose Latias". */
+  notChosen: ReadonlySet<string>,
 ): MomentOpponent[] =>
   [...toRecords(refs)]
     .sort(
@@ -178,7 +252,12 @@ const getOpponents = (
       const name = asString(ref.name);
       const role = asString(ref.opponent_role) ?? "";
 
-      if (opponentId === null || !name || role === ALLY_ROLE) {
+      if (
+        opponentId === null ||
+        !name ||
+        role === ALLY_ROLE ||
+        notChosen.has(name)
+      ) {
         return [];
       }
 
@@ -192,6 +271,13 @@ const getOpponents = (
         return [];
       }
 
+      const team = getOwnTeamRows(milestoneId, opponentId, source);
+
+      /* You only meet it on another choice (Palkia, having sided with Irida). */
+      if (team.other) {
+        return [];
+      }
+
       const spriteSlug = asString(ref.sprite_slug);
       const typeId = asNumber(ref.primary_type_id);
       const typeSlug = typeId === null ? null : source.typeSlugById.get(typeId);
@@ -200,10 +286,9 @@ const getOpponents = (
         {
           name,
           pokemon: getLonePokemon({
-            milestoneId,
             name,
-            opponentId,
             role,
+            rows: team.own,
             source,
             spriteSlug,
           }),
@@ -235,6 +320,22 @@ const getChoice = (
       }
     : null;
 };
+
+/* What the options you passed over are called, once you recorded a choice. */
+const getNotChosenNames = (row: MomentMilestoneRow): Set<string> =>
+  new Set(
+    row.selected_decision_option_id === null
+      ? []
+      : toRecords(row.decision_options).flatMap((option) => {
+          const label = asString(option.label);
+
+          return label &&
+            asNumber(option.decision_option_id) !==
+              row.selected_decision_option_id
+            ? [label]
+            : [];
+        }),
+  );
 
 /* Every form a set of milestones can picture, for one read of their art. */
 export const getMomentMilestoneFormIds = (
@@ -287,6 +388,7 @@ export const buildMomentMilestones = (
                 row.milestone_id,
                 row.opponent_refs,
                 source,
+                getNotChosenNames(row),
               ),
               place: row.location_name,
               typeSlug: row.milestone_type_slug,
@@ -295,11 +397,44 @@ export const buildMomentMilestones = (
         ],
   );
 
+const findRole = (milestone: MomentMilestone, role: string) =>
+  milestone.opponents.find((opponent) => opponent.role === role);
+
+/* Whose name a kind's title says: the Champion, the kahuna, the crew's boss. */
+const titleRoleByTypeSlug: Record<string, string> = {
+  champion: "champion",
+  "grand-trial": "kahuna",
+  "team-star": "team-star-boss",
+};
+
+const DECISION_TYPE = "decision";
+
+/* A line says these words whole: "N" is not in "Dragonspiral Tower". */
+export const saysWords = (line: string, words: string | null | undefined) => {
+  if (!words) {
+    return false;
+  }
+
+  const padded = ` ${line.toLowerCase()} `;
+  const index = padded.indexOf(words.toLowerCase());
+
+  return (
+    index > 0 &&
+    !/[\p{L}\p{N}]/u.test(padded[index - 1]) &&
+    !/[\p{L}\p{N}]/u.test(padded[index + words.length])
+  );
+};
+
+const hasPicture = (opponent: MomentOpponent) =>
+  Boolean(opponent.pokemon?.imageUrl ?? opponent.portraitUrl);
+
 /*
  * Who or what a milestone's picture shows, where it has no badge: the
- * Pokémon you chose, else the last one you battled there (Giovanni at the
- * end of Silph Co., Steven at the League, Mewtwo in Cerulean Cave). A
- * trainer with no portrait leaves the milestone's own mark.
+ * Pokémon you chose; else whoever its title names (Diantha, though AZ comes
+ * after her); else whoever the milestone is named after (Ogerpon, though
+ * Carmine comes after it); else the last one you battled there (Giovanni at
+ * the end of Silph Co., Mewtwo in Cerulean Cave). A choice shows only what
+ * you chose, and a trainer with no portrait leaves the milestone's own mark.
  */
 export type MomentMilestoneSubject =
   | { kind: "pokemon"; pokemon: MomentPokemon }
@@ -316,21 +451,37 @@ export const getMomentMilestoneSubject = (
     return { kind: "pokemon", pokemon: milestone.choice.pokemon };
   }
 
-  const last = milestone.opponents.at(-1);
-
-  if (last?.pokemon) {
-    return { kind: "pokemon", pokemon: last.pokemon };
+  if (milestone.typeSlug === DECISION_TYPE) {
+    return null;
   }
 
-  return last?.portraitUrl ? { kind: "trainer", opponent: last } : null;
+  const titleRole = titleRoleByTypeSlug[milestone.typeSlug ?? ""];
+  const subject =
+    (titleRole ? findRole(milestone, titleRole) : undefined) ??
+    milestone.opponents.findLast(
+      (opponent) =>
+        hasPicture(opponent) && saysWords(milestone.name ?? "", opponent.name),
+    ) ??
+    milestone.opponents.at(-1);
+
+  if (subject?.pokemon) {
+    return subject.pokemon.imageUrl
+      ? { kind: "pokemon", pokemon: subject.pokemon }
+      : null;
+  }
+
+  return subject?.portraitUrl ? { kind: "trainer", opponent: subject } : null;
 };
 
-const findRole = (milestone: MomentMilestone, role: string) =>
-  milestone.opponents.find((opponent) => opponent.role === role)?.name;
+/*
+ * "Helix Fossil (Omanyte)" is the Helix Fossil you chose: a thing, named
+ * with what it gives, takes "the". A Pokémon or a person doesn't.
+ */
+const getChoiceName = (label: string) => {
+  const thing = label.replace(/\s*\([^)]*\)\s*$/, "").trim();
 
-/* "Helix Fossil (Omanyte)" is the Helix Fossil you chose. */
-const getChoiceName = (label: string) =>
-  label.replace(/\s*\([^)]*\)\s*$/, "").trim() || label;
+  return thing && thing !== label ? `the ${thing}` : label;
+};
 
 /*
  * What you did, in the past tense, as History says a milestone: "Earned the
@@ -354,25 +505,25 @@ export const getMomentMilestoneTitle = (
     case "trial":
       return `Cleared the ${name}`;
     case "grand-trial": {
-      const kahuna = findRole(milestone, "kahuna");
+      const kahuna = findRole(milestone, "kahuna")?.name;
 
       return kahuna ? `Beat Kahuna ${kahuna}` : null;
     }
     case "champion": {
-      const champion = findRole(milestone, "champion");
+      const champion = findRole(milestone, "champion")?.name;
 
       return champion ? `Beat Champion ${champion}` : null;
     }
     case "titan":
       return `Beat the ${name}`;
     case "team-star": {
-      const boss = findRole(milestone, "team-star-boss");
+      const boss = findRole(milestone, "team-star-boss")?.name;
 
       return boss ? `Beat ${boss} of the ${name}` : null;
     }
     case "noble":
       return `Quelled ${name}`;
-    case "decision":
+    case DECISION_TYPE:
       return milestone.choice
         ? `Chose ${getChoiceName(milestone.choice.label)}`
         : null;
@@ -382,8 +533,9 @@ export const getMomentMilestoneTitle = (
       /* A legend you met alone: "Faced Mewtwo". */
       const [only, ...rest] = milestone.opponents;
 
-      return only?.pokemon && !rest.length
-        ? `Faced ${only.name.includes("/") ? only.pokemon.name : only.name}`
+      /* Only one the Play can name: not "Origin Dialga / Origin Palkia". */
+      return only?.pokemon?.imageUrl && !rest.length
+        ? `Faced ${only.pokemon.name}`
         : null;
     }
   }

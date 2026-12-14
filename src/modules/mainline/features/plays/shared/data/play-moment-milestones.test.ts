@@ -7,6 +7,8 @@ import {
   type MomentMilestone,
   type MomentMilestoneRow,
   type MomentMilestoneSource,
+  type MomentOpponentTeamRow,
+  saysWords,
 } from "./play-moment-milestones";
 
 const RUBY = 7;
@@ -28,10 +30,21 @@ const row = (overrides: Partial<MomentMilestoneRow>): MomentMilestoneRow => ({
 const source = (
   overrides: Partial<MomentMilestoneSource>,
 ): MomentMilestoneSource => ({
+  chosenOptionSlugByMilestoneId: new Map(),
   formById: new Map([
     [150, { name: "Mewtwo", slug: "mewtwo" }],
     [255, { name: "Torchic", slug: "torchic" }],
     [400, { name: "Slugma", slug: "slugma" }],
+    [487, { name: "Giratina", slug: "giratina" }],
+    [488, { name: "Giratina (Origin)", slug: "giratina-origin" }],
+    [778, { name: "Mimikyu", slug: "mimikyu" }],
+    [93, { name: "Haunter", slug: "haunter" }],
+    [898, { name: "Calyrex (Ice Rider)", slug: "calyrex-ice-rider" }],
+    [899, { name: "Calyrex (Shadow Rider)", slug: "calyrex-shadow-rider" }],
+    [121, { name: "Mega Starmie", slug: "mega-starmie" }],
+    [120, { name: "Starmie", slug: "starmie" }],
+    [483, { name: "Dialga (Origin Forme)", slug: "dialga-origin" }],
+    [484, { name: "Palkia (Origin Forme)", slug: "palkia-origin" }],
   ]),
   gameId: RUBY,
   milestones: [],
@@ -43,6 +56,27 @@ const source = (
   ]),
   typeSlugsByFormId: new Map([[150, ["psychic"]]]),
   ...overrides,
+});
+
+const teamRow = (
+  overrides: Partial<MomentOpponentTeamRow>,
+): MomentOpponentTeamRow => ({
+  ally_opponent_id: null,
+  decision_milestone_id: null,
+  decision_option_slug: null,
+  form_id: 150,
+  game_id: null,
+  milestone_id: 1,
+  opponent_id: 9,
+  slot: 1,
+  ...overrides,
+});
+
+const lone = (name: string, role = "boss", opponentId = 9) => ({
+  name,
+  opponent_id: opponentId,
+  opponent_role: role,
+  sort_order: opponentId,
 });
 
 const milestone = (overrides: Partial<MomentMilestone>): MomentMilestone => ({
@@ -130,27 +164,9 @@ describe("buildMomentMilestones", () => {
           }),
         ],
         teamRows: [
-          {
-            form_id: 150,
-            game_id: null,
-            milestone_id: 1,
-            opponent_id: 9,
-            slot: 1,
-          },
-          {
-            form_id: 400,
-            game_id: null,
-            milestone_id: 1,
-            opponent_id: 10,
-            slot: 1,
-          },
-          {
-            form_id: 255,
-            game_id: null,
-            milestone_id: 1,
-            opponent_id: 10,
-            slot: 2,
-          },
+          teamRow({ form_id: 150 }),
+          teamRow({ form_id: 400, opponent_id: 10 }),
+          teamRow({ form_id: 255, opponent_id: 10, slot: 2 }),
         ],
       }),
     );
@@ -162,6 +178,149 @@ describe("buildMomentMilestones", () => {
     });
     /* A trainer with no portrait and a team of two stays a trainer. */
     expect(built.opponents[1].pokemon).toBeNull();
+  });
+
+  it("knows a legend in two forms, a totem with helpers and a rogue Mega with your ally", () => {
+    const [[, built]] = buildMomentMilestones(
+      source({
+        milestones: [
+          row({
+            opponent_refs: [
+              lone("Giratina", "boss", 9),
+              lone("Totem Mimikyu", "totem", 10),
+              lone("Rogue Mega Starmie", "boss", 11),
+            ],
+          }),
+        ],
+        teamRows: [
+          teamRow({ form_id: 488, slot: 1 }),
+          teamRow({ form_id: 487, slot: 2 }),
+          teamRow({ form_id: 778, opponent_id: 10, slot: 1 }),
+          teamRow({ form_id: 93, opponent_id: 10, slot: 2 }),
+          teamRow({ form_id: 121, opponent_id: 11 }),
+          /* Your ally's Starmie is not the rogue Mega's own team. */
+          teamRow({ ally_opponent_id: 40, form_id: 120, opponent_id: 11 }),
+          teamRow({
+            ally_opponent_id: 40,
+            form_id: 400,
+            opponent_id: 11,
+            slot: 2,
+          }),
+        ],
+      }),
+    );
+
+    expect(built.opponents.map((opponent) => opponent.pokemon)).toEqual([
+      /* Its plain form, though it opens in the other. */
+      expect.objectContaining({
+        imageUrl: expect.stringContaining("/giratina.webp"),
+      }),
+      expect.objectContaining({
+        imageUrl: expect.stringContaining("/mimikyu.webp"),
+        name: "Totem Mimikyu",
+      }),
+      expect.objectContaining({
+        imageUrl: expect.stringContaining("/mega-starmie.webp"),
+      }),
+    ]);
+  });
+
+  it("follows the choice a team depends on, and shows no picture without it", () => {
+    const calyrex = {
+      milestones: [row({ opponent_refs: [lone("Calyrex")] })],
+      teamRows: [
+        teamRow({
+          decision_milestone_id: 3,
+          decision_option_slug: "glastrier",
+          form_id: 898,
+        }),
+        teamRow({
+          decision_milestone_id: 3,
+          decision_option_slug: "spectrier",
+          form_id: 899,
+        }),
+      ],
+    };
+    const [[, unsure]] = buildMomentMilestones(source(calyrex));
+    const [[, sure]] = buildMomentMilestones(
+      source({
+        ...calyrex,
+        chosenOptionSlugByMilestoneId: new Map([[3, "spectrier"]]),
+      }),
+    );
+
+    expect(unsure.opponents[0].pokemon).toEqual({
+      imageUrl: null,
+      name: "Calyrex",
+      typeSlugs: [],
+    });
+    expect(getMomentMilestoneTitle(unsure)).toBeNull();
+    expect(sure.opponents[0].pokemon?.imageUrl).toContain(
+      "calyrex-shadow-rider.webp",
+    );
+  });
+
+  it("names the one of a pair you met, and drops who another choice meets", () => {
+    const [[, built]] = buildMomentMilestones(
+      source({
+        chosenOptionSlugByMilestoneId: new Map([[3, "adaman"]]),
+        milestones: [
+          row({
+            opponent_refs: [
+              lone("Origin Dialga / Origin Palkia", "boss", 9),
+              lone("Irida's partner", "boss", 10),
+            ],
+          }),
+        ],
+        teamRows: [
+          teamRow({
+            decision_milestone_id: 3,
+            decision_option_slug: "adaman",
+            form_id: 484,
+          }),
+          teamRow({
+            decision_milestone_id: 3,
+            decision_option_slug: "irida",
+            form_id: 483,
+          }),
+          teamRow({
+            decision_milestone_id: 3,
+            decision_option_slug: "irida",
+            form_id: 400,
+            opponent_id: 10,
+          }),
+        ],
+      }),
+    );
+
+    expect(built.opponents.map((opponent) => opponent.name)).toEqual([
+      "Origin Dialga / Origin Palkia",
+    ]);
+    expect(getMomentMilestoneTitle(built)).toBe("Faced Origin Palkia");
+  });
+
+  it("leaves out the options you passed over, once you chose", () => {
+    const latis = {
+      decision_options: [
+        { decision_option_id: 31, label: "Latias" },
+        { decision_option_id: 32, label: "Latios" },
+      ],
+      milestone_type_slug: "decision",
+      opponent_refs: [lone("Latias", "boss", 9), lone("Latios", "boss", 10)],
+    };
+    const [[, chosen]] = buildMomentMilestones(
+      source({
+        milestones: [row({ ...latis, selected_decision_option_id: 31 })],
+      }),
+    );
+    const [[, open]] = buildMomentMilestones(
+      source({ milestones: [row(latis)] }),
+    );
+
+    expect(chosen.opponents.map((opponent) => opponent.name)).toEqual([
+      "Latias",
+    ]);
+    expect(open.opponents).toHaveLength(2);
   });
 
   it("names the option the Play picked, with its Pokémon", () => {
@@ -222,6 +381,56 @@ describe("getMomentMilestoneSubject", () => {
         }),
       ),
     ).toEqual({ kind: "trainer", opponent: trainer });
+  });
+
+  it("shows whoever the title names, though someone comes after", () => {
+    const diantha = { ...trainer, name: "Diantha", role: "champion" };
+
+    expect(
+      getMomentMilestoneSubject(
+        milestone({
+          name: "Pokémon League",
+          opponents: [diantha, { ...trainer, name: "AZ" }],
+          typeSlug: "champion",
+        }),
+      ),
+    ).toEqual({ kind: "trainer", opponent: diantha });
+  });
+
+  it("shows whoever the milestone is named after, if it has a picture", () => {
+    const ogerpon = {
+      ...trainer,
+      name: "Ogerpon",
+      pokemon: { imageUrl: "/ogerpon.webp", name: "Ogerpon", typeSlugs: [] },
+      portraitUrl: null,
+    };
+    const carmine = { ...trainer, name: "Carmine" };
+
+    expect(
+      getMomentMilestoneSubject(
+        milestone({ name: "Ogerpon", opponents: [ogerpon, carmine] }),
+      ),
+    ).toEqual({ kind: "pokemon", pokemon: ogerpon.pokemon });
+    /* The Kimono Girls have no portrait, so whoever comes last shows. */
+    expect(
+      getMomentMilestoneSubject(
+        milestone({
+          name: "Kimono Girls' Ritual",
+          opponents: [
+            { ...trainer, name: "Kimono Girls", portraitUrl: null },
+            carmine,
+          ],
+        }),
+      ),
+    ).toEqual({ kind: "trainer", opponent: carmine });
+  });
+
+  it("shows only what you chose at a choice, never who you met there", () => {
+    expect(
+      getMomentMilestoneSubject(
+        milestone({ opponents: [trainer], typeSlug: "decision" }),
+      ),
+    ).toBeNull();
   });
 
   it("leaves a trainer with no portrait to the milestone's own mark", () => {
@@ -289,7 +498,15 @@ describe("getMomentMilestoneTitle", () => {
         name: "Fossil Choice",
         typeSlug: "decision",
       }),
-      "Chose Helix Fossil",
+      "Chose the Helix Fossil",
+    ],
+    [
+      milestone({
+        choice: { label: "Adaman", pokemon: null },
+        name: "Choose Clan Leader",
+        typeSlug: "decision",
+      }),
+      "Chose Adaman",
     ],
     [
       milestone({ name: "Reach Rank X", typeSlug: "promotion-match" }),
@@ -301,7 +518,11 @@ describe("getMomentMilestoneTitle", () => {
         opponents: [
           {
             ...opponent("Mewtwo", "boss"),
-            pokemon: { imageUrl: null, name: "Mewtwo", typeSlugs: [] },
+            pokemon: {
+              imageUrl: "/mewtwo.webp",
+              name: "Mewtwo",
+              typeSlugs: [],
+            },
           },
         ],
         typeSlug: "boss",
@@ -333,5 +554,15 @@ describe("getMomentMilestoneTitle", () => {
       ),
     ).toBeNull();
     expect(getMomentMilestoneTitle(null)).toBeNull();
+  });
+});
+
+describe("saysWords", () => {
+  it("matches whole words only, whatever the case", () => {
+    expect(saysWords("Earned the Boulder Badge", "boulder badge")).toBe(true);
+    expect(saysWords("N's Castle", "N")).toBe(true);
+    expect(saysWords("Dragonspiral Tower", "N")).toBe(false);
+    expect(saysWords("Beat Champion Blue", "Blue")).toBe(true);
+    expect(saysWords("Anything", null)).toBe(false);
   });
 });

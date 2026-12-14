@@ -188,7 +188,7 @@ describe("getPlayMomentRecord for other moments", () => {
     ).toBe("Took three tries.");
   });
 
-  it("says what a milestone was about: who you beat, in your words or its rule", () => {
+  it("says what a milestone was about: who you beat, by its rule or in the words saved with it", () => {
     const lance = {
       name: "Lance",
       pokemon: null,
@@ -235,10 +235,11 @@ describe("getPlayMomentRecord for other moments", () => {
       place: "Indigo Plateau",
       team: [],
     });
-    /* A title the player wrote stays theirs. */
+    /* Words the app saved with the moment stay: the partner's own line. */
     expect(
-      getPlayMomentRecord({ ...league, title: "Finally!" }, context).headline,
-    ).toEqual([{ text: "Finally!" }]);
+      getPlayMomentRecord({ ...league, title: "Bulbasaur chose you" }, context)
+        .headline,
+    ).toEqual([{ text: "Bulbasaur chose you" }]);
   });
 
   it("gives every milestone its facts, and no other moment", () => {

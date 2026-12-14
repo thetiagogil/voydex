@@ -34,33 +34,64 @@ const readMomentMilestoneSources = async (
     playId,
   }: { milestoneIds: number[]; opponentIds: number[]; playId: string },
 ) => {
-  const [playResult, opponentsResult, teamResult] = await Promise.all([
-    supabase
-      .schema("gameplay")
-      .from("mainline_plays")
-      .select("game_id")
-      .eq("id", playId)
-      .maybeSingle(),
-    supabase
-      .schema("tracking")
-      .from("mainline_opponents")
-      .select("id, game_id")
-      .in("id", opponentIds.length ? opponentIds : [-1]),
-    supabase
-      .schema("tracking")
-      .from("mainline_opponent_team_members")
-      .select("milestone_id, opponent_id, game_id, slot, form_id")
-      .in("milestone_id", milestoneIds.length ? milestoneIds : [-1]),
-  ]);
+  const [playResult, opponentsResult, teamResult, decisionsResult] =
+    await Promise.all([
+      supabase
+        .schema("gameplay")
+        .from("mainline_plays")
+        .select("game_id")
+        .eq("id", playId)
+        .maybeSingle(),
+      supabase
+        .schema("tracking")
+        .from("mainline_opponents")
+        .select("id, game_id")
+        .in("id", opponentIds.length ? opponentIds : [-1]),
+      supabase
+        .schema("tracking")
+        .from("mainline_opponent_team_members")
+        .select(
+          "milestone_id, opponent_id, ally_opponent_id, game_id, decision_milestone_id, decision_option_slug, slot, form_id",
+        )
+        .in("milestone_id", milestoneIds.length ? milestoneIds : [-1]),
+      supabase
+        .schema("gameplay")
+        .from("mainline_play_milestone_decisions")
+        .select("milestone_id, decision_option_id")
+        .eq("play_id", playId),
+    ]);
+  const teamRows = (teamResult.data ?? []) as MomentOpponentTeamRow[];
+  const decisions = decisionsResult.data ?? [];
+  /* Only the choices a team here follows need their option's slug. */
+  const teamDecisionIds = new Set(
+    teamRows.map((row) => row.decision_milestone_id),
+  );
+  const optionIds = decisions.flatMap((decision) =>
+    teamDecisionIds.has(decision.milestone_id)
+      ? [decision.decision_option_id]
+      : [],
+  );
+  const optionsResult = optionIds.length
+    ? await supabase
+        .schema("tracking")
+        .from("mainline_milestone_decision_options")
+        .select("id, milestone_id, slug")
+        .in("id", optionIds)
+    : null;
 
   return {
+    chosenOptionSlugByMilestoneId: new Map(
+      (optionsResult?.data ?? []).map(
+        (option) => [option.milestone_id, option.slug] as const,
+      ),
+    ),
     gameId: playResult.data?.game_id ?? null,
     opponentGameIdById: new Map(
       (opponentsResult.data ?? []).map(
         (opponent) => [opponent.id, opponent.game_id] as const,
       ),
     ),
-    teamRows: (teamResult.data ?? []) as MomentOpponentTeamRow[],
+    teamRows,
   };
 };
 
@@ -166,6 +197,8 @@ export const readMainlinePlayMomentContext = async (
   return {
     badgeByMilestoneId,
     milestoneById: buildMomentMilestones({
+      chosenOptionSlugByMilestoneId:
+        sources?.chosenOptionSlugByMilestoneId ?? new Map(),
       formById: new Map(forms.map((form) => [form.id, form])),
       gameId: sources?.gameId ?? null,
       milestones,

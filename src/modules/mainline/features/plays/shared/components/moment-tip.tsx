@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 
+import { saysWords } from "@/modules/mainline/features/plays/shared/data/play-moment-milestones";
 import type { MilestoneMomentFacts } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import { getPlayTeamSnapshotMemberName } from "@/modules/mainline/features/plays/shared/data/play-team-snapshot";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
@@ -96,9 +97,6 @@ const MilestoneTipNamed = ({
   </li>
 );
 
-const includesWords = (title: string, words: string | null | undefined) =>
-  words ? title.toLowerCase().includes(words.toLowerCase()) : false;
-
 /*
  * A milestone's whole story, as the Pokémon tip shows a Pokémon: things,
  * not sentences. The head has its picture, what you did, and its kind and
@@ -116,17 +114,19 @@ export const MilestoneMomentTip = ({
   medallion: MedallionContent;
   title: string;
 }) => {
+  /* Each one once: Hop, though you battle him twice on the way to Milo. */
+  const battled = facts.opponents.filter(
+    (opponent, index, all) =>
+      all.findIndex((other) => other.name === opponent.name) === index,
+  );
   const opponents =
-    facts.opponents.length === 1 &&
-    includesWords(title, facts.opponents[0].name)
-      ? []
-      : facts.opponents;
+    battled.length === 1 && saysWords(title, battled[0].name) ? [] : battled;
   const earned =
-    facts.badgeName && !includesWords(title, facts.badgeName)
+    facts.badgeName && !saysWords(title, facts.badgeName)
       ? facts.badgeName
       : null;
   const choice =
-    facts.choice && !includesWords(title, facts.choice.label.split(" (")[0])
+    facts.choice && !saysWords(title, facts.choice.label.split(" (")[0])
       ? facts.choice
       : null;
   const note = facts.note ? toParagraphs(facts.note) : [];
@@ -156,9 +156,9 @@ export const MilestoneMomentTip = ({
             {opponents.length ? (
               <MilestoneTipPart title="Battled">
                 <ul className="flex flex-wrap gap-x-3 gap-y-1.5">
-                  {opponents.map((opponent, index) => (
+                  {opponents.map((opponent) => (
                     <MilestoneTipNamed
-                      key={`${opponent.name}-${index}`}
+                      key={opponent.name}
                       name={opponent.name}
                       picture={
                         <OpponentAvatar
