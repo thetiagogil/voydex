@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "../support/test";
 
-import { signedOut } from "../support/accounts";
+import { newDevice } from "../support/accounts";
 
 /*
  * A device that can't take a new game data release keeps the one it has,
@@ -52,7 +52,7 @@ const openBehind = async (page: Page) => {
 };
 
 test.describe("Older game data", () => {
-  test.use({ storageState: signedOut });
+  test.use({ storageState: newDevice });
 
   test("says so, logs why, and brings the device up to date on Try again", async ({
     page,

@@ -71,7 +71,7 @@ export const AppShell = ({
       {isApp ? (
         <AppNavbar
           className="max-md:hidden"
-          leavesApp
+          withSections
           center={
             /* Every place you go together: the sections, then the Codex. */
             <AppBarSections className="hidden md:flex" />

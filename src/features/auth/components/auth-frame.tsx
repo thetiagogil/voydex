@@ -2,9 +2,8 @@ import type { ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { Link } from "@/shared/components/link";
+import { BackLink } from "@/shared/components/back-link";
 import { PageBand } from "@/shared/components/page-band";
-import { buttonVariants } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 
 type AuthFrameProps = {
@@ -50,16 +49,7 @@ export const AuthFrame = ({
           </p>
         ) : null}
       </div>
-      <Link
-        href={back.href}
-        className={buttonVariants({
-          className: "w-fit shrink-0",
-          variant: "secondary",
-        })}
-      >
-        <AppIcon icon={appIcons.actions.back} inline="start" />
-        {back.label}
-      </Link>
+      <BackLink href={back.href} label={back.label} />
     </PageBand>
     <div className="flex w-full justify-center pt-8 pb-4 sm:pt-10 sm:pb-8">
       <div className="w-full max-w-110 min-w-0">

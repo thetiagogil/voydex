@@ -1,21 +1,23 @@
 "use client";
 
 import { appRoutes } from "@/config/routes";
-import { leaveApp } from "@/config/front-door";
 import { Logo } from "@/shared/components/brand/logo";
 import { Link } from "@/shared/components/link";
 
 /*
  * The V tile and the name in the bar: on every page they lead to the front
- * page. From inside the app they leave it (`leavesApp`), as Leave the app
- * does, but go straight to the front page (with Continue) rather than Log
- * in, and keep you logged in. Nothing on the device changes.
+ * page, from inside the app too, and keep you logged in. Nothing on the
+ * device changes. In the app's bar (`withSections`) the name gives its room
+ * to the sections on a tablet.
  */
-export const BrandLink = ({ leavesApp = false }: { leavesApp?: boolean }) => (
+export const BrandLink = ({
+  withSections = false,
+}: {
+  withSections?: boolean;
+}) => (
   <Link
     href={appRoutes.home}
     aria-label="Voydex home"
-    onClick={leavesApp ? leaveApp : undefined}
     className="inline-flex h-11 min-w-11 shrink-0 items-center rounded-sm"
   >
     {/*
@@ -25,7 +27,9 @@ export const BrandLink = ({ leavesApp = false }: { leavesApp?: boolean }) => (
     <Logo
       showText
       markClassName="size-9 bg-(--bar-brand) text-action"
-      textClassName={leavesApp ? "text-white md:max-lg:sr-only" : "text-white"}
+      textClassName={
+        withSections ? "text-white md:max-lg:sr-only" : "text-white"
+      }
     />
   </Link>
 );

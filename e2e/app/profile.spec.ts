@@ -2,10 +2,10 @@ import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { waitForAction } from "../support/actions";
-import { newTestEmail, signedOut } from "../support/accounts";
+import { newTestEmail, newDevice } from "../support/accounts";
 import { logInToNewAccount } from "../support/auth";
 
-test.use({ storageState: signedOut });
+test.use({ storageState: newDevice });
 
 test.describe("Profile: icon and default trainer name", () => {
   test("a default trainer name from Settings starts New Play", async ({

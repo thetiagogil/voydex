@@ -14,7 +14,9 @@ import {
   getTrainerDraft,
   type TrainerDraft,
 } from "@/features/settings/utils/trainer-profile";
+import { appRoutes } from "@/config/routes";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { BackLink } from "@/shared/components/back-link";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 
@@ -36,7 +38,8 @@ const initialState: ProfileFormState = { message: null, status: "idle" };
  * trainer name or icon picks them. It opens filled in (Ash for both names
  * and a starter picked at random, or what you already have), so Continue
  * alone is enough. The trainer name follows the display name as you type
- * until you change it yourself.
+ * until you change it yourself. Back home leaves for the front page
+ * without saving: the step is there again the next time the app opens.
  */
 export const TrainerSetup = ({
   choices,
@@ -109,12 +112,18 @@ export const TrainerSetup = ({
             draft={draft}
             onChange={change}
           />
-          <div className="flex flex-col items-stretch gap-3 pt-6 sm:flex-row sm:items-center sm:justify-end">
-            {state.status === "error" && state.message ? (
-              <p role="alert" className="copy-body text-danger sm:mr-auto">
-                {state.message}
-              </p>
-            ) : null}
+          {state.status === "error" && state.message ? (
+            <p role="alert" className="copy-body text-danger pt-6">
+              {state.message}
+            </p>
+          ) : null}
+          {/* Continue comes first on a phone, where the two stack. */}
+          <div className="flex flex-col-reverse items-stretch gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <BackLink
+              href={appRoutes.home}
+              label="Back home"
+              className="max-sm:w-full"
+            />
             <Button
               type="submit"
               size="lg"
