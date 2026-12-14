@@ -34,6 +34,7 @@ import {
   TipNamed,
   TipRow,
   TipRows,
+  TipScroll,
 } from "@/shared/components/tip-parts";
 import { cn } from "@/shared/utils/cn";
 import { plural } from "@/shared/utils/plural";
@@ -68,38 +69,59 @@ const toSearchText = (text: string) =>
 
 const newItemId = "new";
 
+/* The most rows a preset's tip draws, so the card fits a short window. */
+const bundleTipRows = 8;
+
 /*
  * A preset's tip: each of its rules with what it does, and which of them
- * the Play already keeps.
+ * the Play already keeps. How many they are is on the preset's row, so the
+ * card doesn't count them again. A preset longer than the card names the
+ * rest on its last row, and the rows scroll where the screen leaves less
+ * room.
  */
 export const BundleTip = ({
   choices,
   keptIds,
   name,
-  noun,
 }: {
   choices: readonly LibraryChoice[];
   keptIds: readonly string[];
   name: string;
-  noun: "rule" | "tag";
-}) => (
-  <TipCard width="lg">
-    <TipHead name={name} sub={plural(choices.length, noun, `${noun}s`)} />
-    <TipBody>
-      <TipRows>
-        {choices.map((choice) => (
-          <TipRow
-            key={choice.id}
-            name={choice.name}
-            detail={choice.description}
-            chip={keptIds.includes(choice.id) ? "Added" : undefined}
-            tone="plain"
-          />
-        ))}
-      </TipRows>
-    </TipBody>
-  </TipCard>
-);
+}) => {
+  const shown =
+    choices.length > bundleTipRows
+      ? choices.slice(0, bundleTipRows - 1)
+      : choices;
+  const rest = choices.slice(shown.length);
+
+  return (
+    <TipCard width="lg">
+      <TipHead name={name} />
+      <TipBody>
+        {/* On a phone the card opens over the list: its rows scroll to fit. */}
+        <TipScroll className="max-h-[calc(var(--available-height)-(--spacing(24)))]">
+          <TipRows>
+            {shown.map((choice) => (
+              <TipRow
+                key={choice.id}
+                name={choice.name}
+                detail={choice.description}
+                chip={keptIds.includes(choice.id) ? "Added" : undefined}
+                tone="plain"
+              />
+            ))}
+            {rest.length ? (
+              <TipRow
+                name={`And ${rest.length} more`}
+                detail={rest.map((choice) => choice.name).join(", ")}
+              />
+            ) : null}
+          </TipRows>
+        </TipScroll>
+      </TipBody>
+    </TipCard>
+  );
+};
 
 /*
  * The rules or tags a Play keeps, as chips (the corner × takes one off this
@@ -242,7 +264,6 @@ export const LibraryChoiceField = ({
           choices={known.filter((choice) => item.bundle?.includes(choice.id))}
           keptIds={selectedIds}
           name={item.name}
-          noun={noun}
         />
       );
     }

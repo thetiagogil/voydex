@@ -31,7 +31,7 @@ describe("OptionTip", () => {
     );
 
     expect(markup).toMatch(
-      /<span>Blaze<\/span><span [^>]*pointer-fine:hidden[^>]*>.*<\/li>$/,
+      /<span>Blaze<\/span><span [^>]* md:pointer-fine:hidden[^>]*>.*<\/li>$/,
     );
   });
 

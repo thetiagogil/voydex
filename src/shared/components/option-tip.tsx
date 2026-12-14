@@ -11,6 +11,7 @@ import {
 } from "react";
 
 import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
+import { isMobileWidth } from "@/shared/hooks/use-mobile";
 import {
   Tooltip,
   TooltipContent,
@@ -113,7 +114,7 @@ const OptionTipRow = ({
     pointer.x = event.clientX;
     pointer.y = event.clientY;
 
-    if (!scrolledSincePointerMoved) {
+    if (!scrolledSincePointerMoved || isMobileWidth()) {
       return;
     }
 
@@ -133,11 +134,14 @@ const OptionTipRow = ({
         /*
          * Only the pointer opens it. A searchable list never gives its rows
          * the focus, so the keyboard would open these in some lists and not
-         * in others.
+         * in others. At a phone's width the list is as wide as the window,
+         * so the card would land on the rows: there the "i" opens it.
          */
         if (
           nextOpen &&
-          (details.reason !== "trigger-hover" || scrolledSincePointerMoved)
+          (details.reason !== "trigger-hover" ||
+            scrolledSincePointerMoved ||
+            isMobileWidth())
         ) {
           return;
         }
@@ -177,7 +181,8 @@ const OptionTipRow = ({
  * ability's effect, a move's figures, the rules in a preset. The whole row
  * opens the tip on hover, beside the list, since a press picks the row. The
  * tip closes as soon as anything scrolls, and comes back when the pointer
- * next moves. A touch screen, which has no hover, opens it from a faint "i"
+ * next moves. A touch screen, which has no hover, and a window as narrow as
+ * a phone, where the list leaves the card no room, open it from a faint "i"
  * at the row's end (`ExplanatoryTip` `subtle`). Give the row the same words
  * for a screen reader. Every list's option tips go through here: a select
  * (`SelectControl`), the move slots, the rule and tag picker.

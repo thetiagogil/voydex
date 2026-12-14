@@ -50,8 +50,8 @@ type ExplanatoryTipProps = Pick<
    * name itself opens its tip (an ability, a move, a rule, a card's title),
    * with a dotted line under it that says so before any hover, on a phone
    * too. `subtle` is a faint "i" at the end of a picker's row, on a touch
-   * screen only, as a tap there picks the row; a mouse opens the tip from
-   * the whole row (`OptionTip`). `raised` is the 24px white bubble, a
+   * screen and at a phone's width, as a press there picks the row; a mouse
+   * in a wider window opens the tip from the whole row (`OptionTip`). `raised` is the 24px white bubble, a
    * mark on a card's corner that says the card has something to know (a
    * collectible that needs something, a warning).
    */
@@ -80,7 +80,7 @@ const infoDotVariantClassNames: Record<
     glyph: "text-13",
   },
   subtle: {
-    dot: "text-ink-3 size-3.5 opacity-60 hover:opacity-100 pointer-fine:hidden after:absolute after:-inset-2.5 max-md:after:-inset-3.75",
+    dot: "text-ink-3 size-3.5 opacity-60 hover:opacity-100 md:pointer-fine:hidden after:absolute after:-inset-2.5 max-md:after:-inset-3.75",
     glyph: "",
   },
 };

@@ -3,7 +3,8 @@ import * as React from "react";
 const MOBILE_BREAKPOINT = 768;
 const MOBILE_MEDIA_QUERY = `(max-width: ${MOBILE_BREAKPOINT - 1}px)`;
 
-const getIsMobileSnapshot = () => {
+/* Whether the window is a phone's width right now, for an event's handler. */
+export const isMobileWidth = () => {
   return window.matchMedia(MOBILE_MEDIA_QUERY).matches;
 };
 
@@ -22,7 +23,7 @@ const subscribeToMobileChanges = (onStoreChange: () => void) => {
 export const useIsMobile = () => {
   return React.useSyncExternalStore(
     subscribeToMobileChanges,
-    getIsMobileSnapshot,
+    isMobileWidth,
     getIsMobileServerSnapshot,
   );
 };

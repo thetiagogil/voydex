@@ -6,8 +6,8 @@ import { openNewPlayOptions } from "../support/plays";
 /*
  * An option in a picker's list opens its tip from its whole row
  * (`OptionTip`): the tip closes as soon as the list scrolls and a preset's
- * lists its rules, each with what it does. A phone opens the same card
- * from the faint "i" at the row's end.
+ * lists its rules, each with what it does. A phone, and a window as narrow
+ * as one, opens the same card from the faint "i" at the row's end.
  */
 const hoverTip = (page: Page) => page.locator('[data-slot="tooltip-content"]');
 
@@ -108,7 +108,9 @@ test.describe("Option tips", () => {
     );
     const tip = hoverTip(page);
 
-    await expect(tip).toContainText("4 rules");
+    /* The row has the count: the card names the preset and lists them. */
+    await expect(tip.locator('[data-slot="tip-head"]')).toHaveText("Nuzlocke");
+    await expect(tip.getByRole("listitem")).toHaveCount(4);
     for (const [rule, what] of [
       [
         "First catch per area",
@@ -123,6 +125,60 @@ test.describe("Option tips", () => {
       ).toContainText(what);
     }
     await expectAccessible(page);
+  });
+
+  test("a narrow window opens the card from the row's end, never over the list", async ({
+    isMobile,
+    page,
+  }) => {
+    test.skip(isMobile, "A phone has no mouse (below).");
+    await page.setViewportSize({ width: 600, height: 800 });
+    await openRulePicker(page);
+    const row = page.getByRole("option", {
+      name: "Nuzlocke, 4 rules",
+      exact: true,
+    });
+
+    /* The list is as wide as the window, so a hover opens nothing. */
+    await row.hover({ position: { x: 200, y: 24 } });
+    await page.waitForTimeout(1_000);
+    await expect(hoverTip(page)).toHaveCount(0);
+
+    await row.locator('[data-slot="popover-trigger"]').click();
+    await expect(
+      page.locator('[data-slot="popover-content"] [data-slot="tip-card"]'),
+    ).toContainText("First catch per area");
+    await expect(row).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Remove / })).toHaveCount(0);
+  });
+
+  test("a long preset's card stays on a small phone's screen @phone", async ({
+    isMobile,
+    page,
+  }) => {
+    test.skip(!isMobile, "A mouse has the room beside the list.");
+    await page.setViewportSize({ width: 360, height: 640 });
+    await openRulePicker(page);
+    await page
+      .getByRole("option", { name: "Hardcore Nuzlocke, 7 rules", exact: true })
+      .locator('[data-slot="popover-trigger"]')
+      .tap();
+    const card = page.locator(
+      '[data-slot="popover-content"] [data-slot="tip-card"]',
+    );
+
+    await expect(card).toContainText("Level caps");
+    const box = (await card.boundingBox())!;
+
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(640);
+    /* Its rows scroll to the last rule. */
+    const last = card
+      .getByRole("listitem")
+      .filter({ hasText: "Whiteout ends the run" });
+
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toBeInViewport({ ratio: 1 });
   });
 
   test("a phone opens the same card from the row's end, and the row stays unpicked @phone", async ({
@@ -141,7 +197,7 @@ test.describe("Option tips", () => {
       '[data-slot="popover-content"] [data-slot="tip-card"]',
     );
 
-    await expect(card).toContainText("4 rules");
+    await expect(card.getByRole("listitem")).toHaveCount(4);
     await expect(
       card.getByRole("listitem").filter({ hasText: "Release on faint" }),
     ).toContainText("A Pokémon that faints is gone");

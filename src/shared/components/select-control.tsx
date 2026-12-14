@@ -202,10 +202,12 @@ const OptionContent = ({ option }: { option: SelectControlOption }) => (
   />
 );
 
-/* What an option is, as its row's tip. */
-const getOptionCard = (option: SelectControlOption) =>
-  option.info ? (
-    <TipNamed name={option.label}>{option.info}</TipNamed>
+/* What an option is, as its tip: its picture, its name and what it does. */
+const getOptionCard = (option?: SelectControlOption) =>
+  option?.info ? (
+    <TipNamed leading={option.icon} name={option.label}>
+      {option.info}
+    </TipNamed>
   ) : undefined;
 
 /*
@@ -468,7 +470,7 @@ export const SelectControl = (props: SelectControlProps) => {
   const picked = props.options.find((option) => option.value === props.value);
 
   return (
-    <HoverInfo info={picked?.info} name={picked?.label}>
+    <HoverInfo card={getOptionCard(picked)}>
       <SelectControlField
         {...props}
         className={cn("w-full", props.className)}
