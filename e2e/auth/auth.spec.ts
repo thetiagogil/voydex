@@ -1,11 +1,11 @@
 import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
-import { newTestEmail, seededAccounts, signedOut } from "../support/accounts";
+import { newTestEmail, seededAccounts, newDevice } from "../support/accounts";
 import { watchForStartScreen } from "../support/actions";
 import { logIn, logInToNewAccount } from "../support/auth";
 
-test.use({ storageState: signedOut });
+test.use({ storageState: newDevice });
 
 test.describe("Log in", () => {
   test("a new account logs in and lands on Home, with no step in between @phone", async ({

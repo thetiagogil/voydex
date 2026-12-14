@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "../support/test";
 
-import { signedOut } from "../support/accounts";
+import { newDevice } from "../support/accounts";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /*
@@ -11,7 +11,7 @@ import { startPlay, uniquePlayName } from "../support/plays";
  * (GitHub does); `next dev` skips them.
  */
 
-test.use({ serviceWorkers: "allow", storageState: signedOut });
+test.use({ serviceWorkers: "allow", storageState: newDevice });
 
 test.beforeEach(async ({ request }) => {
   const worker = await request.get("/sw.js");

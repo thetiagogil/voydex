@@ -1,5 +1,6 @@
 "use client";
 
+import { BackLink } from "@/shared/components/back-link";
 import { Link } from "@/shared/components/link";
 
 import { appRoutes } from "@/config/routes";
@@ -50,15 +51,7 @@ const ArchivedPlaysView = ({ plays }: { plays: PlaysPageData["plays"] }) => (
             ? `${formatPlayCount(plays.length)}, hidden from Home and your list until you restore them`
             : "None archived"
         }
-        action={
-          <Link
-            href={appRoutes.mainlinePlays}
-            className={buttonVariants({ variant: "secondary" })}
-          >
-            <AppIcon icon={appIcons.actions.back} inline="start" />
-            All Plays
-          </Link>
-        }
+        action={<BackLink href={appRoutes.mainlinePlays} label="All Plays" />}
       />
     </PageBand>
 

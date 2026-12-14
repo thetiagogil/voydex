@@ -1,14 +1,14 @@
 import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
-import { newTestEmail, signedOut } from "../support/accounts";
+import { newTestEmail, newDevice } from "../support/accounts";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import { openFilters } from "../support/filters";
 import { logInToNewAccount } from "../support/auth";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /* Settings change the trainer's own preferences, so each test makes its own account. */
-test.use({ storageState: signedOut });
+test.use({ storageState: newDevice });
 
 test.describe("Saved settings: look and feel, New Play defaults and tracking", () => {
   test("Motion is saved and applied across the app @phone", async ({

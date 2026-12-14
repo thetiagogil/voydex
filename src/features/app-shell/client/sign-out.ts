@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 
-import { leaveApp, rememberSignedIn } from "@/config/front-door";
+import { rememberSignedIn } from "@/config/front-door";
 import { appRoutes } from "@/config/routes";
 import { useAuthSession } from "@/platform/local-db/account-session";
 import {
@@ -67,9 +67,9 @@ export const useLogOutAsked = () =>
 export const useAskLogOut = () => async () => askLogOut();
 
 /*
- * Where every way out of the app ends: this browser noted as logged out,
- * the device out of the app (Back home shows the front page) and the Log in
- * page open, to log in or continue without an account.
+ * Where every way out of the app ends: this browser noted as logged out
+ * and the Log in page open, to log in, continue without an account or go
+ * Back home to the front page.
  *
  * Log in's page is fetched ahead as soon as a way out is on hand, as a link
  * on screen is (the V in the bar, the tabs): a way out is a button, which
@@ -87,7 +87,6 @@ export const useEndOnLogIn = () => {
 
   return useCallback(() => {
     rememberSignedIn(false);
-    leaveApp();
     router.push(appRoutes.login);
   }, [router]);
 };
