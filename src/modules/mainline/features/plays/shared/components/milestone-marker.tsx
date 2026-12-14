@@ -6,6 +6,7 @@ import {
   getMilestoneMedallion,
   isTrophyMilestone,
 } from "@/modules/mainline/features/plays/shared/utils/milestone-icon";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import { getTrainerInitials } from "@/modules/reference/features/trainers/data/trainer-initials";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
@@ -92,7 +93,15 @@ export const MilestoneMarker = ({
     );
   }
 
-  return (
+  /* A Pokémon that waits ahead is shown, so it opens its tip like any other. */
+  const pokemonAhead =
+    state !== "next" &&
+    ahead === "art" &&
+    !badge?.imageUrl &&
+    subject?.kind === "pokemon"
+      ? subject.pokemon
+      : null;
+  const marker = (
     <span
       aria-hidden
       className={cn(
@@ -146,5 +155,11 @@ export const MilestoneMarker = ({
         sequence
       )}
     </span>
+  );
+
+  return pokemonAhead ? (
+    <PokemonTip pokemon={pokemonAhead} trigger={marker} />
+  ) : (
+    marker
   );
 };
