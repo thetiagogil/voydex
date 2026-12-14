@@ -17,9 +17,10 @@ line, so the two columns read top to bottom in order (never three across, so
 each card has room for a line of text). Every moment in the app is one moment card, the same at every size
 (#477, 2026-12-11): History, Overview's Latest moments (its three newest, no
 line), a Pokémon's own moments, Home and a day's moments. The card holds the
-moment's medallion, what happened, and when on the right in line with it,
-quiet: on History the day ("Nov 29", the month is above it), its time on
-hover. The medallion says
+moment's medallion, what happened (two lines at most, then cut), and when on
+the right in line with it, quiet: on History the day ("Nov 29", the month is
+above it), its time on hover. A phone gives what happened the whole width and
+puts when to the right of the words under it. The medallion says
 the kind, so no word repeats it. Filters split it into Story (milestones,
 the League's among them), Team (every roster change; what Team History used to be),
 Notes and Status (status changes and the rest), and a search still matches the
