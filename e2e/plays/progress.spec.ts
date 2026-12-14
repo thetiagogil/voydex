@@ -52,7 +52,10 @@ test.describe("Progress", () => {
     await expect(page.getByText("2 of 19 milestones")).toBeVisible();
 
     await page.goto(`/app/plays/play/history?id=${playId}`);
-    await expect(page.getByText("Receive Pokédex").first()).toBeVisible();
+    /* History says what you did. */
+    await expect(
+      page.getByText("Got the Pokédex from Professor Oak").first(),
+    ).toBeVisible();
   });
 
   test("records the ones before it together, then undoes them", async ({
