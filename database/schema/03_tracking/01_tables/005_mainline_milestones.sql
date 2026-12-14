@@ -13,6 +13,7 @@ CREATE TABLE tracking.mainline_milestones (
     slug text NOT NULL,
     name text NOT NULL,
     description text,
+    history_title text,
     sort_order integer NOT NULL,
     is_required_for_completion boolean NOT NULL DEFAULT TRUE,
     location_id integer,
@@ -26,6 +27,7 @@ CREATE TABLE tracking.mainline_milestones (
     CONSTRAINT mainline_milestones_slug_format_check CHECK (slug = LOWER(slug) AND slug ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$' AND CHAR_LENGTH(slug) <= 160),
     CONSTRAINT mainline_milestones_name_length_check CHECK (CHAR_LENGTH(BTRIM(name)) BETWEEN 1 AND 200),
     CONSTRAINT mainline_milestones_description_length_check CHECK (description IS NULL OR CHAR_LENGTH(BTRIM(description)) BETWEEN 1 AND 2000),
+    CONSTRAINT mainline_milestones_history_title_length_check CHECK (history_title IS NULL OR CHAR_LENGTH(BTRIM(history_title)) BETWEEN 1 AND 60),
     CONSTRAINT mainline_milestones_sort_order_positive_check CHECK (sort_order > 0),
     CONSTRAINT mainline_milestones_id_version_group_unique UNIQUE (id, version_group_id)
 );
@@ -65,6 +67,8 @@ WHERE
 COMMENT ON TABLE tracking.mainline_milestones IS 'Curated story/progression milestone definitions. User completion state lives in gameplay.';
 
 COMMENT ON COLUMN tracking.mainline_milestones.game_id IS 'Nullable for version-group-wide mainline_milestones. When set, the game must be mapped to the same content scope.';
+
+COMMENT ON COLUMN tracking.mainline_milestones.history_title IS 'What History says once the milestone is recorded, in the past tense (Beat Giovanni in the Rocket Hideout). NULL where a rule writes it from the milestone''s kind (a badge, a trial, a legendary Pokémon, a person you beat) or the name says enough.';
 
 COMMENT ON COLUMN tracking.mainline_milestones.sort_order IS 'Display order within its category in the final play scope. Game-specific rows can fill slots between version-group-wide rows. Previous-step prompts and unlock logic are modeled in mainline_milestone_prerequisites.';
 

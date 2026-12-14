@@ -17,9 +17,10 @@ line, so the two columns read top to bottom in order (never three across, so
 each card has room for a line of text). Every moment in the app is one moment card, the same at every size
 (#477, 2026-12-11): History, Overview's Latest moments (its three newest, no
 line), a Pokémon's own moments, Home and a day's moments. The card holds the
-moment's medallion, what happened, and when on the right in line with it,
-quiet: on History the day ("Nov 29", the month is above it), its time on
-hover. The medallion says
+moment's medallion, what happened (two lines at most, then cut), and when on
+the right in line with it, quiet: on History the day ("Nov 29", the month is
+above it), its time on hover. A phone gives what happened the whole width and
+puts when to the right of the words under it. The medallion says
 the kind, so no word repeats it. Filters split it into Story (milestones,
 the League's among them), Team (every roster change; what Team History used to be),
 Notes and Status (status changes and the rest), and a search still matches the
@@ -32,9 +33,37 @@ of it when its first line was cut short), a team change a line only when the
 player wrote one. A card with nothing more to say has no such line and opens no tip. A card that is
 a link to its moment in History (Home, a day's moments) opens no tip either:
 it prints those words under what happened, two lines at most.
-A status change reads "Marked as Paused." A search in front of the
-filters matches each moment's kind, line and note, and the filter counts
-follow it. `Add a note` keeps a note at the end of the timeline.
+A status change reads "Marked as Paused."
+A milestone moment (#484) says what you did, in the past tense. What you
+chose comes first ("Chose Treecko", "Chose the Helix Fossil"). Then the
+line the game data writes by hand (`history_title`), for a story beat no
+rule can word ("Beat Giovanni at Silph Co.", "Got the Pokédex from Professor
+Oak"). Then the rule of its kind: "Earned the Boulder Badge", "Cleared
+Lana's Trial", "Beat Kahuna Hala", "Beat Champion Lance" (or "Beat Champion
+Alder" where the milestone is named so), "Beat the Stony Cliff Titan",
+"Beat Giacomo of the Dark Crew", "Quelled Lord Arcanine", "Reached Rank X".
+A milestone that is one fight says who it was against: "Faced Mewtwo" for a
+Pokémon (the one the milestone names, or the only one a Legendary Pokémon
+milestone holds in this Play, since you may catch it or beat it), "Calmed
+Rogue Mega Mawile" for a rogue one, "Beat Red" for a trainer the milestone
+is named for. Else the milestone's own name. A moment saved with words of
+its own keeps them (the partner you started with reads "Bulbasaur chose
+you"), and Story keeps its names. A
+Pokémon is one you met alone when it has no portrait and every Pokémon it
+brings is the one it is named after (its forms, never an ally's team), or
+when it is a totem, a titan or a noble. Where it or who you met depends on a
+choice (the steed, the clan, your starter), the Play's own choice decides,
+and without it the milestone keeps its name and its mark. Its medallion is
+its badge's picture (an Alola trial's Z-Crystal), else who or what it was about: the Pokémon you chose,
+else whoever the title names, else whoever the milestone is named after,
+else the last one you battled there (a trainer's portrait, a legend's or a
+totem's art). With no picture at all it is its icon on the quiet blue wash,
+never a solid colour, and Story's route wears the same medallions. Every
+milestone opens a full tip: kind and place on its head, then who you
+battled (each once, and only this version's and this choice's), what you
+earned, the choice you made, your team then and your note, each only where
+the title doesn't already say it, and the game's own words last. A search in front of the filters matches each moment's kind, line and
+note, and a milestone's own name and place, and the filter counts follow it. `Add a note` keeps a note at the end of the timeline.
 Highlights, editing, arranging and deleting entries below are accepted but
 not built.
 

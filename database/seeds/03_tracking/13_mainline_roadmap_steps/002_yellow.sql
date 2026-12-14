@@ -63,7 +63,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (2, 15, 56, NULL, 'A long line of trainers on the way to Mt. Moon. A Pokémon Center stands at the cave''s mouth, so heal up before you go in.'),
   -- 16: Mt. Moon
   (2, 16, 27, NULL, 'A cave of three floors where Team Rocket digs for fossils. There''s a Moon Stone to find on the way through. Jessie & James wait near the end.'),
-  -- 17: Fossil Choice (milestone)
+  -- 17: Choose Fossil (milestone)
   (2, 17, NULL, 20004, NULL),
   -- 18: Route 4
   (2, 18, 57, NULL, 'Out of Mt. Moon, ledges lead down to Cerulean City. You can''t climb back up this way.'),
@@ -141,7 +141,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (2, 54, 133, NULL, 'Give any guard a drink to get in. Team Rocket has taken over the city and Silph Co. The Fighting Dojo sits beside Sabrina''s Gym. Beat its master and he gives you a Hitmonlee or a Hitmonchan. A Silph Co. worker on 7F gives you a Lapras once you have beaten Blue there.'),
   -- 55: Silph Co. (milestone)
   (2, 55, NULL, 20022, NULL),
-  -- 56: Fighting Dojo Choice (milestone)
+  -- 56: Choose Dojo Pokémon (milestone)
   (2, 56, NULL, 20010, NULL),
   -- 57: Marsh Badge (milestone)
   (2, 57, NULL, 20009, NULL),
@@ -161,7 +161,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (2, 64, NULL, 20008, NULL),
   -- 65: Safari Zone (milestone)
   (2, 65, NULL, 20028, NULL),
-  -- 66: Power Plant (milestone)
+  -- 66: Zapdos (milestone)
   (2, 66, NULL, 20023, NULL),
   -- 67: Lavender Town
   (2, 67, 23, NULL, 'Fly back here and go south onto the pier, for the long way down the coast to Fuchsia City.'),
@@ -179,7 +179,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (2, 73, 48, NULL, 'Surf south from Fuchsia City''s beach. Swimmers fill the water. The beach house here has a surfing minigame, Pikachu''s Beach, for a Pikachu that knows Surf.'),
   -- 74: Route 20
   (2, 74, 50, NULL, 'Surf west toward Cinnabar Island. The Seafoam Islands sit halfway.'),
-  -- 75: Seafoam Islands (milestone)
+  -- 75: Articuno (milestone)
   (2, 75, NULL, 20024, NULL),
   -- 76: Route 20
   (2, 76, 50, NULL, 'Surf on west from the Seafoam Islands to Cinnabar Island.'),
@@ -205,11 +205,11 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (2, 86, 52, NULL, 'Blue waits here one last time before the League, and you can''t avoid this battle. Past him, the gate opens to Route 23.'),
   -- 87: Route 23
   (2, 87, 53, NULL, 'A long road north where guards check your badges, one gate at a time. Victory Road waits at the end.'),
-  -- 88: Victory Road (milestone)
+  -- 88: Moltres (milestone)
   (2, 88, NULL, 20025, NULL),
   -- 89: Indigo Plateau
   (2, 89, 21, NULL, 'The last Pokémon Center and Poké Mart before the League. Stock up on healing items. Once you face the Elite Four, there''s no way out until you win or lose.'),
   -- 90: Pokémon League (milestone)
   (2, 90, NULL, 20017, NULL),
-  -- 91: Cerulean Cave (milestone)
+  -- 91: Mewtwo (milestone)
   (2, 91, NULL, 20026, NULL);

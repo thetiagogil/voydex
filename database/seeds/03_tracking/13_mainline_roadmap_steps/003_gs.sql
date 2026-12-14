@@ -163,9 +163,9 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (3, 62, 830, NULL, 'Enter from the north and unlock the door with the Basement Key. Silver waits in the basement. Past the shutter switches, the real Director is held in the warehouse and gives you the Card Key.'),
   -- 63: Radio Tower (milestone)
   (3, 63, NULL, 30027, NULL),
-  -- 64: Tin Tower (milestone)
+  -- 64: Ho-Oh (milestone)
   (3, 64, NULL, 30031, NULL),
-  -- 65: Whirl Islands (milestone)
+  -- 65: Lugia (milestone)
   (3, 65, NULL, 30032, NULL),
   -- 66: Mahogany Town
   (3, 66, 824, NULL, 'Fly back to Mahogany Town. With Team Rocket gone, the man blocking the road east has left.'),
@@ -317,5 +317,5 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (3, 139, 109, NULL, 'The road to Mt. Silver. A retired celebrity, in a house behind a tree that needs Cut, gives you TM47 Steel Wing.'),
   -- 140: Mt. Silver
   (3, 140, 98, NULL, 'A Pokémon Center stands at the foot of the mountain, the last stop before the climb.'),
-  -- 141: Defeat Red (milestone)
+  -- 141: Red (milestone)
   (3, 141, NULL, 30025, NULL);

@@ -366,9 +366,9 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (100023, 10023, 10, NULL, 100001, 'totodile', NULL, NULL, 5, 65, 6500, 48, NULL),
   -- Silver (chose Totodile), Boulder Badge 6: Meganium Lv. 50
   (100023, 10023, 10, NULL, 100001, 'totodile', NULL, NULL, 6, 154, 15400, 50, NULL),
-  -- Ho-Oh, Kimono Girls' Ritual 1: Ho-Oh Lv. 45, holds Sacred Ash
+  -- Ho-Oh, Kimono Girls 1: Ho-Oh Lv. 45, holds Sacred Ash
   (100030, 10024, 10, NULL, NULL, NULL, NULL, NULL, 1, 250, 25000, 45, 503),
-  -- Lugia, Kimono Girls' Ritual 1: Lugia Lv. 45
+  -- Lugia, Kimono Girls 1: Lugia Lv. 45
   (100030, 10025, 10, NULL, NULL, NULL, NULL, NULL, 1, 249, 24900, 45, NULL),
   -- Raikou, Roaming Raikou 1: Raikou Lv. 40
   (100031, 10026, 10, NULL, NULL, NULL, NULL, NULL, 1, 243, 24300, 40, NULL),
@@ -378,26 +378,26 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (100033, 10028, 10, NULL, NULL, NULL, NULL, NULL, 1, 380, 38000, 35, NULL),
   -- Latios, Roaming Latias or Latios 1: Latios Lv. 35
   (100033, 10029, 10, NULL, NULL, NULL, NULL, NULL, 1, 381, 38100, 35, NULL),
-  -- Suicune, Route 25 1: Suicune Lv. 40
+  -- Suicune, Suicune 1: Suicune Lv. 40
   (100034, 10030, 10, NULL, NULL, NULL, NULL, NULL, 1, 245, 24500, 40, NULL),
-  -- Zapdos, Power Plant 1: Zapdos Lv. 50
+  -- Zapdos, Zapdos 1: Zapdos Lv. 50
   (100035, 10031, 10, NULL, NULL, NULL, NULL, NULL, 1, 145, 14500, 50, NULL),
-  -- Articuno, Seafoam Islands 1: Articuno Lv. 50
+  -- Articuno, Articuno 1: Articuno Lv. 50
   (100036, 10032, 10, NULL, NULL, NULL, NULL, NULL, 1, 144, 14400, 50, NULL),
-  -- Moltres, Mt. Silver Cave 1: Moltres Lv. 50
+  -- Moltres, Moltres 1: Moltres Lv. 50
   (100037, 10033, 10, NULL, NULL, NULL, NULL, NULL, 1, 146, 14600, 50, NULL),
-  -- Mewtwo, Cerulean Cave 1: Mewtwo Lv. 70
+  -- Mewtwo, Mewtwo 1: Mewtwo Lv. 70
   (100038, 10034, 10, NULL, NULL, NULL, NULL, NULL, 1, 150, 15000, 70, NULL),
-  -- Lugia, Pewter City Wing 1: Lugia Lv. 70
-  (100039, 10035, 10, NULL, NULL, NULL, NULL, NULL, 1, 249, 24900, 70, NULL),
-  -- Ho-Oh, Pewter City Wing 1: Ho-Oh Lv. 70, holds Sacred Ash
-  (100039, 10036, 10, NULL, NULL, NULL, NULL, NULL, 1, 250, 25000, 70, 503),
-  -- Kyogre, Embedded Tower 1: Kyogre Lv. 50
-  (100040, 10037, 10, NULL, NULL, NULL, NULL, NULL, 1, 382, 38200, 50, NULL),
-  -- Groudon, Embedded Tower 1: Groudon Lv. 50
-  (100040, 10038, 10, NULL, NULL, NULL, NULL, NULL, 1, 383, 38300, 50, NULL),
-  -- Rayquaza, Embedded Tower 1: Rayquaza Lv. 50
-  (100040, 10039, 10, NULL, NULL, NULL, NULL, NULL, 1, 384, 38400, 50, NULL),
+  -- Lugia, Lugia 1: Lugia Lv. 70
+  (100048, 10035, 10, NULL, NULL, NULL, NULL, NULL, 1, 249, 24900, 70, NULL),
+  -- Ho-Oh, Ho-Oh 1: Ho-Oh Lv. 70, holds Sacred Ash
+  (100049, 10036, 10, NULL, NULL, NULL, NULL, NULL, 1, 250, 25000, 70, 503),
+  -- Kyogre, Kyogre or Groudon 1: Kyogre Lv. 50
+  (100050, 10037, 10, NULL, NULL, NULL, NULL, NULL, 1, 382, 38200, 50, NULL),
+  -- Groudon, Kyogre or Groudon 1: Groudon Lv. 50
+  (100050, 10038, 10, NULL, NULL, NULL, NULL, NULL, 1, 383, 38300, 50, NULL),
+  -- Rayquaza, Rayquaza 1: Rayquaza Lv. 50
+  (100051, 10039, 10, NULL, NULL, NULL, NULL, NULL, 1, 384, 38400, 50, NULL),
   -- Proton, Slowpoke Well 1: Zubat Lv. 8
   (100042, 10040, 10, NULL, NULL, NULL, NULL, NULL, 1, 41, 4100, 8, NULL),
   -- Proton, Slowpoke Well 2: Koffing Lv. 12

@@ -55,11 +55,7 @@ describe("buildStoryStamps", () => {
         gym(1, "Earth Badge", 8),
         milestone(2, "Pokémon League", "champion"),
       ]),
-      section(
-        "post-game",
-        [milestone(3, "Defeat Red", "champion")],
-        "post-game",
-      ),
+      section("post-game", [milestone(3, "Red", "champion")], "post-game"),
     ]);
 
     expect(stamps?.map((stamp) => [stamp.name, stamp.kind])).toEqual([

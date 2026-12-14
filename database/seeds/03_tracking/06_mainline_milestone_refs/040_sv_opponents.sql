@@ -76,9 +76,9 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (230020, 23018, 23, 'battle-opponent', 1, NULL, NULL),
   -- Fighting Crew -> Eri
   (230021, 23019, 23, 'battle-opponent', 1, NULL, NULL),
-  -- Defeat Penny -> Clavell
+  -- Penny -> Clavell
   (230023, 23020, 23, 'battle-opponent', 1, 'In Cassiopeia''s place, to test you', NULL),
-  -- Defeat Penny -> Penny
+  -- Penny -> Penny
   (230023, 23021, 23, 'battle-opponent', 2, NULL, NULL),
   -- Stony Cliff Titan -> Stony Cliff Titan
   (230024, 23022, 23, 'battle-opponent', 1, NULL, NULL),
@@ -90,23 +90,23 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (230027, 23025, 23, 'battle-opponent', 1, NULL, NULL),
   -- False Dragon Titan -> False Dragon Titan
   (230028, 23026, 23, 'battle-opponent', 1, NULL, NULL),
-  -- Defeat Arven -> Arven
+  -- Arven -> Arven
   (230029, 23027, 23, 'battle-opponent', 1, NULL, NULL),
-  -- Defeat AI Professor -> AI Professor
+  -- AI Professor -> AI Professor
   (230031, 23028, 23, 'battle-opponent', 1, NULL, NULL),
   -- Academy Ace Tournament -> Arven
   (230032, 23027, 23, 'battle-opponent', 1, 'First round of your first tournament. You can skip this battle.', NULL),
-  -- Grasswither Shrine -> Wo-Chien
+  -- Wo-Chien -> Wo-Chien
   (230033, 23032, 23, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Icerend Shrine -> Chien-Pao
+  -- Chien-Pao -> Chien-Pao
   (230034, 23033, 23, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Groundblight Shrine -> Ting-Lu
+  -- Ting-Lu -> Ting-Lu
   (230035, 23034, 23, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Firescourge Shrine -> Chi-Yu
+  -- Chi-Yu -> Chi-Yu
   (230036, 23035, 23, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Area Zero Depths -> Koraidon (Scarlet)
+  -- Koraidon or Miraidon -> Koraidon (Scarlet)
   (230037, 23030, 23, 'battle-opponent', 1, '(Scarlet) You can skip this battle.', NULL),
-  -- Area Zero Depths -> Miraidon (Violet)
+  -- Koraidon or Miraidon -> Miraidon (Violet)
   (230037, 23031, 23, 'battle-opponent', 2, '(Violet) You can skip this battle.', NULL);
 
 -- Battles with their own rules for the player's side: player_side.
@@ -120,7 +120,7 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   location_id,
   player_side
 ) VALUES
-  -- Defeat AI Professor -> Koraidon (Scarlet)
+  -- AI Professor -> Koraidon (Scarlet)
   (230031, 23030, 23, 'battle-opponent', 2, 'The Paradise Protection Protocol, with only your own Koraidon (Scarlet)', NULL, 'one-own-pokemon'),
-  -- Defeat AI Professor -> Miraidon (Violet)
+  -- AI Professor -> Miraidon (Violet)
   (230031, 23031, 23, 'battle-opponent', 3, 'The Paradise Protection Protocol, with only your own Miraidon (Violet)', NULL, 'one-own-pokemon');

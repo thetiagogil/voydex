@@ -258,13 +258,13 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (50023, 5018, 5, NULL, NULL, NULL, NULL, NULL, 1, 383, 38300, 45, NULL),
   -- Kyogre, Rain Badge 1: Kyogre Lv. 45
   (50023, 5019, 5, NULL, NULL, NULL, NULL, NULL, 1, 382, 38200, 45, NULL),
-  -- Regirock, Sealed Chamber 1: Regirock Lv. 40
-  (50020, 5020, 5, NULL, NULL, NULL, NULL, NULL, 1, 377, 37700, 40, NULL),
-  -- Regice, Sealed Chamber 1: Regice Lv. 40
-  (50020, 5021, 5, NULL, NULL, NULL, NULL, NULL, 1, 378, 37800, 40, NULL),
-  -- Registeel, Sealed Chamber 1: Registeel Lv. 40
-  (50020, 5022, 5, NULL, NULL, NULL, NULL, NULL, 1, 379, 37900, 40, NULL),
-  -- Rayquaza, Sky Pillar 1: Rayquaza Lv. 70
+  -- Regirock, Regirock 1: Regirock Lv. 40
+  (50030, 5020, 5, NULL, NULL, NULL, NULL, NULL, 1, 377, 37700, 40, NULL),
+  -- Regice, Regice 1: Regice Lv. 40
+  (50031, 5021, 5, NULL, NULL, NULL, NULL, NULL, 1, 378, 37800, 40, NULL),
+  -- Registeel, Registeel 1: Registeel Lv. 40
+  (50032, 5022, 5, NULL, NULL, NULL, NULL, NULL, 1, 379, 37900, 40, NULL),
+  -- Rayquaza, Rayquaza 1: Rayquaza Lv. 70
   (50021, 5023, 5, NULL, NULL, NULL, NULL, NULL, 1, 384, 38400, 70, NULL),
   -- Latios, Roaming Latios or Latias 1: Latios Lv. 40
   (50022, 5024, 5, NULL, NULL, NULL, NULL, NULL, 1, 381, 38100, 40, NULL),

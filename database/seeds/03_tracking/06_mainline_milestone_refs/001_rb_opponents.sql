@@ -72,11 +72,11 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (10022, 1014, 1, 'battle-opponent', 1, 'Silph Co. 7F, Saffron City', NULL),
   -- Silph Co. -> Giovanni
   (10022, 1015, 1, 'battle-opponent', 2, 'Silph Co. 11F, Saffron City', NULL),
-  -- Power Plant -> Zapdos
+  -- Zapdos -> Zapdos
   (10023, 1016, 1, 'battle-opponent', 1, 'Power Plant. You can skip this battle.', NULL),
-  -- Seafoam Islands -> Articuno
+  -- Articuno -> Articuno
   (10024, 1017, 1, 'battle-opponent', 1, 'Seafoam Islands B4F. You can skip this battle.', NULL),
-  -- Victory Road -> Moltres
+  -- Moltres -> Moltres
   (10025, 1018, 1, 'battle-opponent', 1, 'Victory Road 2F. You can skip this battle.', NULL),
-  -- Cerulean Cave -> Mewtwo
+  -- Mewtwo -> Mewtwo
   (10026, 1019, 1, 'battle-opponent', 1, 'Cerulean Cave B1F. You can skip this battle.', NULL);

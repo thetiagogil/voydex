@@ -117,7 +117,7 @@ SELECT
                 mainline_milestone_prerequisites.version_group_id = 1
                 AND 'pokemon-league' IN (mainline_milestones.slug, prerequisite_milestones.slug)
             ORDER BY mainline_milestones.slug $$, $$
-            VALUES ('cerulean-cave'::text, 'pokemon-league'::text, 'suggested'::text), ('pokemon-league', 'earth-badge', 'suggested') $$, 'the League follows the Earth Badge and opens onto Cerulean Cave');
+            VALUES ('mewtwo'::text, 'pokemon-league'::text, 'suggested'::text), ('pokemon-league', 'earth-badge', 'suggested') $$, 'the League follows the Earth Badge and opens onto Cerulean Cave');
 -- The League is one step on the roadmap.
 SELECT
     IS ((

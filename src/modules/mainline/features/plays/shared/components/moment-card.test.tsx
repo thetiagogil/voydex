@@ -27,8 +27,30 @@ describe("MomentCard", () => {
     expect(markup.indexOf("Boulder Badge")).toBeLessThan(
       markup.indexOf("Feb 14"),
     );
-    /* One look at every size: nothing moves at a breakpoint. */
-    expect(markup).not.toMatch(/\blg:(hidden|grid|block)\b/);
+    /* One look at every size: nothing comes or goes at a breakpoint. */
+    expect(markup).not.toMatch(/\b(md|lg):(hidden|grid|block)\b/);
+  });
+
+  it("gives what happened the whole width on a phone, with when beside the text under it", () => {
+    const markup = card({ description });
+
+    /* What happened spans both columns, then one from a tablet up. */
+    expect(markup).toMatch(/copy-strong col-span-2 min-w-0 md:col-span-1/);
+    /* When sits on the second row, and on the first from a tablet up. */
+    expect(markup).toMatch(
+      /col-start-2 row-start-2 whitespace-nowrap md:row-start-1">Feb 14/,
+    );
+  });
+
+  it("cuts what happened after two lines, and leaves the tip's reach whole", () => {
+    const plain = card();
+    const tipped = card({ description });
+
+    expect(plain).toContain('<span class="line-clamp-2">Boulder Badge</span>');
+    /* The words that open the tip wrap the cut ones: they are not cut. */
+    expect(tipped).toMatch(
+      /class="tip-words[^"]*block w-fit max-w-full"[^>]*><span class="line-clamp-2">Boulder Badge<\/span>/,
+    );
   });
 
   it("says the start of the text on one line, and all of it in a tip", () => {

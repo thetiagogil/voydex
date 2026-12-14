@@ -126,7 +126,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (23, 50, 740, NULL, 'Back in the desert west of Cascarrafa. The Quaking Earth Titan rolls around its middle.', NULL),
   -- 51: Quaking Earth Titan (milestone)
   (23, 51, NULL, 230027, NULL, NULL),
-  -- 52: Icerend Shrine (milestone)
+  -- 52: Chien-Pao (milestone)
   (23, 52, NULL, 230034, NULL, NULL),
   -- 53: South Province (Area Six)
   (23, 53, 784, NULL, 'High ground south of Cortondo, on the way to Alfornada.', NULL),
@@ -136,7 +136,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (23, 55, NULL, 230009, NULL, NULL),
   -- 56: Alfornada Cavern
   (23, 56, 737, NULL, 'A side trip into the cave between South Province (Area Six) and Alfornada, a way into town on foot.', NULL),
-  -- 57: Grasswither Shrine (milestone)
+  -- 57: Wo-Chien (milestone)
   (23, 57, NULL, 230033, NULL, NULL),
   -- 58: Glaseado Mountain
   (23, 58, 757, NULL, 'Back up the mountain from Montenevera. Grusha''s Gym, near the top, uses Ice types, and its test is a race down the slope.', NULL),
@@ -152,7 +152,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (23, 63, NULL, 230028, NULL, NULL),
   -- 64: Socarrat Trail
   (23, 64, 779, NULL, 'A high trail above the lake''s north shore. The Groundblight Shrine stands on it.', NULL),
-  -- 65: Groundblight Shrine (milestone)
+  -- 65: Ting-Lu (milestone)
   (23, 65, NULL, 230035, NULL, NULL),
   -- 66: North Province (Area One)
   (23, 66, 768, NULL, 'The slopes north of Glaseado Mountain, on the way to the far north.', NULL),
@@ -160,7 +160,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (23, 67, 770, NULL, 'Paldea''s far north. Team Star''s Fighting crew has its base here, and the Firescourge Shrine is here too.', NULL),
   -- 68: Fighting Crew (milestone)
   (23, 68, NULL, 230021, NULL, NULL),
-  -- 69: Firescourge Shrine (milestone)
+  -- 69: Chi-Yu (milestone)
   (23, 69, NULL, 230036, NULL, NULL),
   -- 70: Pokémon League
   (23, 70, 775, NULL, 'On the hill northwest of Mesagoza. With eight badges, you can take the Champion Assessment: an interview, then the Elite Four and the Top Champion in a row.', NULL),
@@ -170,11 +170,11 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (23, 72, 951, NULL, 'Nemona is waiting in the city for a battle between two Champions.', NULL),
   -- 73: Poco Path Lighthouse
   (23, 73, 969, NULL, 'Arven is waiting at the lighthouse where you first met him, with his Mabosstiff well again.', NULL),
-  -- 74: Defeat Arven (milestone)
+  -- 74: Arven (milestone)
   (23, 74, NULL, 230029, NULL, NULL),
   -- 75: Mesagoza
   (23, 75, 951, NULL, 'Back in Mesagoza, go to the academy''s schoolyard at night to meet Cassiopeia.', NULL),
-  -- 76: Defeat Penny (milestone)
+  -- 76: Penny (milestone)
   (23, 76, NULL, 230023, NULL, NULL),
   -- 77: Area Zero
   (23, 77, 739, NULL, 'The Great Crater of Paldea. Nemona, Arven and Penny go down with you from the Zero Gate, through four research stations.', NULL),
@@ -182,13 +182,13 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (23, 78, NULL, 230030, NULL, NULL),
   -- 79: Zero Lab
   (23, 79, 795, NULL, 'The professor''s lab at the bottom of the crater.', NULL),
-  -- 80: Defeat AI Professor (milestone)
+  -- 80: AI Professor (milestone)
   (23, 80, NULL, 230031, NULL, NULL),
   -- 81: Mesagoza
   (23, 81, 951, NULL, 'After the credits you are back at the academy. Geeta asks you to check on the eight Gym Leaders. Beat them all again and she opens the Academy Ace Tournament.', NULL),
   -- 82: Academy Ace Tournament (milestone)
   (23, 82, NULL, 230032, NULL, NULL),
-  -- 83: Area Zero Depths (milestone)
+  -- 83: Koraidon or Miraidon (milestone)
   (23, 83, NULL, 230037, NULL, NULL),
   -- 84: East Paldean Sea
   (23, 84, 752, NULL, 'Once your ride can swim, the sea off Paldea''s east coast.', NULL),

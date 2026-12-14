@@ -24,7 +24,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (27, 1, 798, NULL, 'After the Ange crisis, with the city rebuilt, a girl called Ansha asks Team MZ to make a donut for her friend Hoopa.'),
   -- 2: Coulant Waterway
   (27, 2, 1001, NULL, 'Ansha leads you to a distortion here and goes in through Hoopa''s ring. Team MZ follows her.'),
-  -- 3: Investigate Hyperspace Lumiose (milestone)
+  -- 3: Arrive in Hyperspace Lumiose (milestone)
   (27, 3, NULL, 270002, NULL),
   -- 4: Rust Syndicate Office
   (27, 4, 981, NULL, 'A black distortion has opened over what is left of Prism Tower. Corbeau, working with Vinnie, gives you survey work in Hyperspace Lumiose. Only three can go in at once, so he calls in Korrina, who battles you before she joins.'),
@@ -64,9 +64,9 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (27, 21, NULL, 270003, NULL),
   -- 22: Hyperspace Lumiose
   (27, 22, 806, NULL, 'Hyperspace Lumiose has stopped growing. Ansha still wants a Rayquaza as a gift for her mother, Diantha.'),
-  -- 23: Capture Groudon (milestone)
+  -- 23: Rogue Primal Groudon (milestone)
   (27, 23, NULL, 270004, NULL),
-  -- 24: Capture Kyogre (milestone)
+  -- 24: Rogue Primal Kyogre (milestone)
   (27, 24, NULL, 270005, NULL),
   -- 25: Pokémon Research Lab
   (27, 25, 445, NULL, 'Mable studies the Red and Blue Orbs and works out what Ansha has to do for Rayquaza''s realm to appear.'),
@@ -74,19 +74,19 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (27, 26, NULL, 270006, NULL),
   -- 27: Wild Zone 13
   (27, 27, 488, NULL, 'A distortion opens at the wall of this Wild Zone once you own all four Drives.'),
-  -- 28: Collecting Four Drives (milestone)
+  -- 28: Genesect (milestone)
   (27, 28, NULL, 270007, NULL),
   -- 29: Rouge Sector 1
   (27, 29, 804, NULL, 'At dusk, the shadow of Prism Tower reaches the battle court here. A bank in this sector has a small visitor it cannot get rid of. Thelo gives you a Gimmighoul at the start of his side mission here.'),
-  -- 30: The Stealthy Shadow (milestone)
+  -- 30: Marshadow (milestone)
   (27, 30, NULL, 270008, NULL),
-  -- 31: Dreams of Meltan (milestone)
+  -- 31: Meltan (milestone)
   (27, 31, NULL, 270009, NULL),
   -- 32: Pokémon Research Lab
   (27, 32, 445, NULL, 'Mable has a hacked Poké Ball in the basement that she cannot open alone.'),
-  -- 33: Volcanion Unleashed (milestone)
+  -- 33: Volcanion (milestone)
   (27, 33, NULL, 270010, NULL),
-  -- 34: The Djinn Unbound (milestone)
+  -- 34: Hoopa (milestone)
   (27, 34, NULL, 270011, NULL),
   -- 35: Rust Syndicate Office
   (27, 35, 981, NULL, 'The Rust Syndicate runs Special Scans of Hyperspace Lumiose for 25,000 Hyperspace Survey Points each.'),
@@ -94,9 +94,9 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (27, 36, NULL, 270016, NULL),
   -- 37: Quasartico Inc. (building)
   (27, 37, 448, NULL, 'Jett has something that will not wake without a great many Mega Shards.'),
-  -- 38: Restarting Magearna (milestone)
+  -- 38: Magearna (milestone)
   (27, 38, NULL, 270023, NULL),
-  -- 39: Raging Lightning (milestone)
+  -- 39: Rogue Mega Zeraora (milestone)
   (27, 39, NULL, 270024, NULL),
   -- 40: Hyperspace Wild Zones (milestone)
   (27, 40, NULL, 270025, NULL),

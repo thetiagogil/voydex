@@ -377,15 +377,15 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     -- Mewtwo: Mewtwo Lv. 70: Psycho Cut, Amnesia, Power Swap, Guard Swap
     (100038, 10034, NULL, NULL, NULL, NULL, 1, ARRAY[427, 133, 384, 385]),
     -- Lugia: Lugia Lv. 70: Aeroblast, Punishment, Ancient Power, Safeguard
-    (100039, 10035, NULL, NULL, NULL, NULL, 1, ARRAY[177, 386, 246, 219]),
+    (100048, 10035, NULL, NULL, NULL, NULL, 1, ARRAY[177, 386, 246, 219]),
     -- Ho-Oh: Ho-Oh Lv. 70: Sacred Fire, Punishment, Ancient Power, Safeguard
-    (100039, 10036, NULL, NULL, NULL, NULL, 1, ARRAY[221, 386, 246, 219]),
+    (100049, 10036, NULL, NULL, NULL, NULL, 1, ARRAY[221, 386, 246, 219]),
     -- Kyogre: Kyogre Lv. 50: Aqua Ring, Ice Beam, Ancient Power, Water Spout
-    (100040, 10037, NULL, NULL, NULL, NULL, 1, ARRAY[392, 58, 246, 323]),
+    (100050, 10037, NULL, NULL, NULL, NULL, 1, ARRAY[392, 58, 246, 323]),
     -- Groudon: Groudon Lv. 50: Rest, Earthquake, Ancient Power, Eruption
-    (100040, 10038, NULL, NULL, NULL, NULL, 1, ARRAY[156, 89, 246, 284]),
+    (100050, 10038, NULL, NULL, NULL, NULL, 1, ARRAY[156, 89, 246, 284]),
     -- Rayquaza: Rayquaza Lv. 50: Rest, Air Slash, Ancient Power, Outrage
-    (100040, 10039, NULL, NULL, NULL, NULL, 1, ARRAY[156, 403, 246, 200]),
+    (100051, 10039, NULL, NULL, NULL, NULL, 1, ARRAY[156, 403, 246, 200]),
     -- Proton: Zubat Lv. 8: Leech Life, Supersonic
     (100042, 10040, NULL, NULL, NULL, NULL, 1, ARRAY[141, 48]),
     -- Proton: Koffing Lv. 12: Tackle, Poison Gas, Smog, Smokescreen

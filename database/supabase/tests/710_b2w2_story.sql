@@ -17,7 +17,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 12
                 AND mainline_categories.slug = 'main-story' ORDER BY mainline_milestones.sort_order $$, $$
-            VALUES ('choose-starter'::text, 'Aspertia City'::text), ('receive-pokedex', 'Aspertia City'), ('basic-badge', 'Aspertia Gym'), ('toxic-badge', 'Virbank Gym'), ('castelia-sewers', 'Castelia Sewers'), ('insect-badge', 'Castelia Gym'), ('bolt-badge', 'Nimbasa Gym'), ('quake-badge', 'Driftveil Gym'), ('pokemon-world-tournament', 'Pokémon World Tournament'), ('jet-badge', 'Mistralton Gym'), ('legend-badge', 'Opelucid Gym'), ('opelucid-city', 'Opelucid City'), ('wave-badge', 'Humilau Gym'), ('plasma-frigate', 'Plasma Frigate'), ('defeat-ghetsis', 'Giant Chasm'), ('pokemon-league', 'Pokémon League') $$, 'Black 2 / White 2''s Main Story follows its walkthrough, each beat at its place, and ends at the Pokémon League');
+            VALUES ('choose-starter'::text, 'Aspertia City'::text), ('receive-pokedex', 'Aspertia City'), ('basic-badge', 'Aspertia Gym'), ('toxic-badge', 'Virbank Gym'), ('castelia-sewers', 'Castelia Sewers'), ('insect-badge', 'Castelia Gym'), ('bolt-badge', 'Nimbasa Gym'), ('quake-badge', 'Driftveil Gym'), ('pokemon-world-tournament', 'Pokémon World Tournament'), ('jet-badge', 'Mistralton Gym'), ('legend-badge', 'Opelucid Gym'), ('opelucid-city', 'Opelucid City'), ('wave-badge', 'Humilau Gym'), ('plasma-frigate', 'Plasma Frigate'), ('giant-chasm', 'Giant Chasm'), ('pokemon-league', 'Pokémon League') $$, 'Black 2 / White 2''s Main Story follows its walkthrough, each beat at its place, and ends at the Pokémon League');
 SELECT
     results_eq ($$
         SELECT
@@ -27,7 +27,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 12
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'undella-town'::text, 'Undella Town'::text), ('side-content', 'swords-of-justice', 'Route 13'), ('side-content', 'dreamyard', 'Dreamyard'), ('side-content', 'cave-of-being', 'Cave of Being'), ('side-content', 'dragonspiral-tower', 'Dragonspiral Tower'), ('side-content', 'giant-chasm', 'Giant Chasm'), ('side-content', 'underground-ruins', 'Underground Ruins'), ('side-content', 'twist-mountain', 'Twist Mountain'), ('side-content', 'reversal-mountain', 'Reversal Mountain'), ('side-content', 'marvelous-bridge', 'Marvelous Bridge') $$, 'Black 2 / White 2''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'undella-town'::text, 'Undella Town'::text), ('side-content', 'cobalion', 'Route 13'), ('side-content', 'virizion', 'Route 11'), ('side-content', 'terrakion', 'Route 22'), ('side-content', 'latios-or-latias', 'Dreamyard'), ('side-content', 'cave-of-being', 'Cave of Being'), ('side-content', 'uxie', 'Nacrene City'), ('side-content', 'mesprit', 'Celestial Tower'), ('side-content', 'azelf', 'Route 23'), ('side-content', 'zekrom-or-reshiram', 'Dragonspiral Tower'), ('side-content', 'kyurem', 'Giant Chasm'), ('side-content', 'regirock', 'Underground Ruins'), ('side-content', 'registeel', 'Underground Ruins'), ('side-content', 'regice', 'Underground Ruins'), ('side-content', 'regigigas', 'Twist Mountain'), ('side-content', 'heatran', 'Reversal Mountain'), ('side-content', 'cresselia', 'Marvelous Bridge') $$, 'Black 2 / White 2''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT
@@ -61,7 +61,7 @@ SELECT
             COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 12 $$, $$
-            VALUES (97, 71, 26) $$, 'Black 2 / White 2''s roadmap has 97 steps: 71 places and its 26 milestones');
+            VALUES (104, 71, 33) $$, 'Black 2 / White 2''s roadmap has 104 steps: 71 places and its 33 milestones');
 SELECT
     *
 FROM

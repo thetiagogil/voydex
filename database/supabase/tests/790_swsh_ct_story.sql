@@ -15,7 +15,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 20
                 AND mainline_categories.slug = 'dlc-story' ORDER BY mainline_milestones.sort_order, mainline_milestones.id $$, $$
-            VALUES ('peony-battle'::text, 'Slippery Slope'::text), ('arrive-crown-tundra', 'Freezington'), ('steed-choice', 'Freezington'), ('calyrex-quest', 'Crown Shrine'), ('regi-temples', 'Iron Ruins'), ('regi-choice', 'Split-Decision Ruins'), ('galarian-birds', 'Dyna Tree Hill'), ('finish-expeditions', 'Freezington') $$, 'The Crown Tundra''s Main Story follows its walkthrough, each beat at its place, and in order');
+            VALUES ('peony'::text, 'Slippery Slope'::text), ('arrive-crown-tundra', 'Freezington'), ('choose-steed', 'Freezington'), ('calyrex', 'Crown Shrine'), ('regirock', 'Rock Peak Ruins'), ('regice', 'Iceberg Ruins'), ('registeel', 'Iron Ruins'), ('choose-regieleki-or-regidrago', 'Split-Decision Ruins'), ('roaming-galarian-articuno', 'Dyna Tree Hill'), ('roaming-galarian-zapdos', 'Dyna Tree Hill'), ('roaming-galarian-moltres', 'Dyna Tree Hill'), ('finish-expeditions', 'Freezington') $$, 'The Crown Tundra''s Main Story follows its walkthrough, each beat at its place, and in order');
 SELECT
     results_eq ($$
         SELECT
@@ -25,7 +25,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 20
                 AND mainline_categories.slug <> 'dlc-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id $$, $$
-            VALUES ('side-content'::text, 'swords-of-justice'::text, 'Giant''s Bed'::text), ('side-content', 'ballimere-lake', 'Ballimere Lake') $$, 'The Crown Tundra''s optional beats sit in their chapters, each at its place');
+            VALUES ('side-content'::text, 'cobalion'::text, 'Frigid Sea'::text), ('side-content', 'terrakion', 'Lakeside Cave'), ('side-content', 'virizion', 'Giant''s Bed'), ('side-content', 'keldeo', 'Ballimere Lake') $$, 'The Crown Tundra''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT
@@ -36,14 +36,14 @@ SELECT
             JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
             WHERE
                 mainline_milestones.version_group_id = 20 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id, mainline_milestone_opponent_refs.sort_order $$, $$
-            VALUES ('calyrex-quest'::text, 'glastrier'::text, 'Freezington'::text), ('calyrex-quest', 'spectrier', 'Freezington'), ('regi-temples', 'regirock', 'Rock Peak Ruins'), ('regi-temples', 'regice', 'Iceberg Ruins') $$, 'The Crown Tundra''s battles fought away from their beat name their places');
+            VALUES ('calyrex'::text, 'glastrier'::text, 'Freezington'::text), ('calyrex', 'spectrier', 'Freezington') $$, 'The Crown Tundra''s battles fought away from their beat name their places');
 SELECT
     results_eq ($$
         SELECT
             COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 20 $$, $$
-            VALUES (33, 23, 10) $$, 'The Crown Tundra''s roadmap has 33 steps: 23 places and its 10 milestones');
+            VALUES (39, 23, 16) $$, 'The Crown Tundra''s roadmap has 39 steps: 23 places and its 16 milestones');
 SELECT
     *
 FROM

@@ -70,8 +70,8 @@ export const MainlinePlayHistory = ({
     [data.context],
   );
   const searchedEvents = useMemo(
-    () => searchPlayHistoryEvents(data.events, query),
-    [data.events, query],
+    () => searchPlayHistoryEvents(data.events, query, context),
+    [data.events, query, context],
   );
   const filterOptions = useMemo(
     () => getPlayHistoryFilterOptions(searchedEvents),

@@ -22,37 +22,47 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
 ) VALUES
   -- Receive Pokédex <- Choose Starter
   (220002, 220001, 22, 1, 1, NULL),
-  -- Noble Kleavor <- Receive Pokédex
+  -- Lord Kleavor <- Receive Pokédex
   (220003, 220002, 22, 1, 1, NULL),
-  -- Noble Lilligant <- Noble Kleavor
+  -- Lady Lilligant <- Lord Kleavor
   (220004, 220003, 22, 1, 1, NULL),
-  -- Noble Arcanine <- Noble Lilligant
+  -- Lord Arcanine <- Lady Lilligant
   (220005, 220004, 22, 1, 1, NULL),
-  -- Noble Electrode <- Noble Arcanine
+  -- Lord Electrode <- Lord Arcanine
   (220006, 220005, 22, 1, 1, NULL),
-  -- Noble Avalugg <- Noble Electrode
+  -- Lord Avalugg <- Lord Electrode
   (220007, 220006, 22, 1, 1, NULL),
-  -- Choose Clan Leader <- Noble Avalugg
+  -- Choose Clan Leader <- Lord Avalugg
   (220008, 220007, 22, 1, 1, NULL),
   -- Commander Kamado <- Choose Clan Leader
   (220009, 220008, 22, 1, 1, NULL),
-  -- Origin Pokémon <- Commander Kamado
+  -- Origin Dialga or Origin Palkia <- Commander Kamado
   (220010, 220009, 22, 1, 1, NULL),
-  -- The Plate of the Lakes <- Origin Pokémon
-  (220013, 220010, 22, 1, 1, NULL),
-  -- The Plate of Firespit Island <- The Plate of the Lakes
-  (220014, 220013, 22, 1, 1, NULL),
-  -- The Plate of Moonview Arena <- The Plate of Firespit Island
+  -- Uxie <- Origin Dialga or Origin Palkia
+  (220020, 220010, 22, 1, 1, NULL),
+  -- Mesprit <- Origin Dialga or Origin Palkia
+  (220021, 220010, 22, 1, 1, NULL),
+  -- Azelf <- Origin Dialga or Origin Palkia
+  (220022, 220010, 22, 1, 1, NULL),
+  -- Heatran <- Azelf
+  (220014, 220022, 22, 1, 1, NULL),
+  -- Cresselia <- Heatran
   (220015, 220014, 22, 1, 1, NULL),
-  -- The Plate of Snowpoint Temple <- The Plate of Moonview Arena
+  -- Regigigas <- Cresselia
   (220016, 220015, 22, 1, 1, NULL),
-  -- Defeat Volo <- The Plate of Snowpoint Temple
+  -- Volo <- Regigigas
   (220011, 220016, 22, 1, 1, NULL),
-  -- Meet Arceus <- Defeat Volo
+  -- Arceus <- Volo
   (220012, 220011, 22, 1, 1, NULL),
-  -- The Sea's Legend opens after Noble Arcanine
+  -- Manaphy opens after Lord Arcanine
   (220017, 220005, 22, 4, 1, 'Needs Basculegion to reach Sand''s Reach.'),
-  -- On the Trail of Giratina opens after Defeat Volo
+  -- Giratina opens after Volo
   (220018, 220011, 22, 4, 1, NULL),
-  -- Incarnate Forces opens after Defeat Volo
-  (220019, 220011, 22, 4, 1, NULL);
+  -- Tornadus opens after Volo
+  (220023, 220011, 22, 4, 1, NULL),
+  -- Thundurus opens after Volo
+  (220024, 220011, 22, 4, 1, NULL),
+  -- Landorus opens after Volo
+  (220025, 220011, 22, 4, 1, NULL),
+  -- Enamorus opens after Landorus
+  (220026, 220025, 22, 4, 1, 'Needs Tornadus, Thundurus and Landorus caught.');

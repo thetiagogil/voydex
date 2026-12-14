@@ -244,6 +244,7 @@ export const StoryRoadmap = ({
             /* An optional stop is a detour off the route: a step smaller. */
             size={item.optional ? "md" : "lg"}
             state={state}
+            subject={milestone.subject}
             /* Still ahead: it sinks back, so the way you've come stands out. */
             className={
               state === "todo" ? "bg-surface-2 inset-ring-dash" : undefined

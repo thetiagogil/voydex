@@ -80,7 +80,7 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (60017, 6013, 6, 'battle-opponent', 6, NULL, NULL),
   -- Rocket Warehouse -> Gideon
   (60037, 6028, 6, 'battle-opponent', 1, 'Rocket Warehouse, northeast room, after the two Admins', NULL),
-  -- Cerulean Cave -> Mewtwo
+  -- Mewtwo -> Mewtwo
   (60029, 6026, 6, 'battle-opponent', 1, 'Cerulean Cave B1F. You can skip this battle.', NULL),
   -- Roaming Legendary Beast -> Raikou
   (60028, 6023, 6, 'battle-opponent', 1, 'Roams Kanto routes. You can skip this battle.', NULL),
@@ -88,17 +88,17 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (60028, 6024, 6, 'battle-opponent', 2, 'Roams Kanto routes. You can skip this battle.', NULL),
   -- Roaming Legendary Beast -> Suicune
   (60028, 6025, 6, 'battle-opponent', 3, 'Roams Kanto routes. You can skip this battle.', NULL),
-  -- Power Plant -> Zapdos
+  -- Zapdos -> Zapdos
   (60023, 6016, 6, 'battle-opponent', 1, 'Power Plant. You can skip this battle.', NULL),
-  -- Seafoam Islands -> Articuno
+  -- Articuno -> Articuno
   (60024, 6017, 6, 'battle-opponent', 1, 'Seafoam Islands B4F. You can skip this battle.', NULL),
-  -- Mt. Ember -> Moltres
+  -- Moltres -> Moltres
   (60025, 6018, 6, 'battle-opponent', 1, 'Mt. Ember summit (One Island). You can skip this battle.', NULL),
-  -- Navel Rock -> Ho-Oh
-  (60026, 6019, 6, 'battle-opponent', 1, 'Navel Rock summit. You can skip this battle.', NULL),
-  -- Navel Rock -> Lugia
-  (60026, 6020, 6, 'battle-opponent', 2, 'Navel Rock base. You can skip this battle.', NULL),
-  -- Birth Island -> Deoxys (FireRed)
+  -- Ho-Oh -> Ho-Oh
+  (60041, 6019, 6, 'battle-opponent', 1, 'Navel Rock summit. You can skip this battle.', NULL),
+  -- Lugia -> Lugia
+  (60042, 6020, 6, 'battle-opponent', 1, 'Navel Rock base. You can skip this battle.', NULL),
+  -- Deoxys -> Deoxys (FireRed)
   (60027, 6021, 6, 'battle-opponent', 1, 'Birth Island. You can skip this battle.', NULL),
-  -- Birth Island -> Deoxys (LeafGreen)
+  -- Deoxys -> Deoxys (LeafGreen)
   (60027, 6022, 6, 'battle-opponent', 2, 'Birth Island. You can skip this battle.', NULL);

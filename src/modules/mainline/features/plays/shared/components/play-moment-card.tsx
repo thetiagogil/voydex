@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 
 import { MomentCard } from "@/modules/mainline/features/plays/shared/components/moment-card";
+import { MilestoneMomentTip } from "@/modules/mainline/features/plays/shared/components/moment-tip";
 import {
   getPlayMomentRecord,
   type PlayMomentContext,
@@ -27,6 +28,7 @@ export const PlayMomentCard = ({
   when,
 }: PlayMomentCardProps) => {
   const record = getPlayMomentRecord(event, context);
+  const title = record.headline.map((part) => part.text).join("");
 
   return (
     <MomentCard
@@ -35,6 +37,15 @@ export const PlayMomentCard = ({
       medallion={record.medallion}
       medallionFaded={record.faded}
       play={play}
+      tip={
+        record.milestone ? (
+          <MilestoneMomentTip
+            facts={record.milestone}
+            medallion={record.medallion}
+            title={title}
+          />
+        ) : undefined
+      }
       when={when}
       headline={record.headline.map((part, index) =>
         part.emphasized ? (

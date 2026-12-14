@@ -200,11 +200,11 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (240004, 24009, 24, NULL, NULL, NULL, 'before-the-way-home', 'You had not finished The Way Home yet', 1, 1016, 101600, 35, NULL, NULL, FALSE),
   -- Fezandipiti (You had already finished The Way Home), Loyal Three Quest 1: Fezandipiti Lv. 85
   (240004, 24009, 24, NULL, NULL, NULL, 'after-the-way-home', 'You had already finished The Way Home', 1, 1016, 101600, 85, NULL, NULL, FALSE),
-  -- Okidogi, Paradise Barrens 1: Okidogi Lv. 70
+  -- Okidogi, Okidogi 1: Okidogi Lv. 70
   (240008, 24010, 24, NULL, NULL, NULL, NULL, NULL, 1, 1014, 101400, 70, NULL, NULL, FALSE),
-  -- Munkidori, Wistful Fields 1: Munkidori Lv. 70
+  -- Munkidori, Munkidori 1: Munkidori Lv. 70
   (240009, 24006, 24, NULL, NULL, NULL, NULL, NULL, 1, 1015, 101500, 70, NULL, NULL, FALSE),
-  -- Fezandipiti, Oni Mountain 1: Fezandipiti Lv. 70
+  -- Fezandipiti, Fezandipiti 1: Fezandipiti Lv. 70
   (240010, 24011, 24, NULL, NULL, NULL, NULL, NULL, 1, 1016, 101600, 70, NULL, NULL, FALSE),
   -- Perrin, Mossui Town 1: Noctowl Lv. 68
   (240007, 24012, 24, NULL, NULL, NULL, NULL, NULL, 1, 164, 16400, 68, NULL, NULL, FALSE),

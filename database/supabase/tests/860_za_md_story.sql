@@ -15,7 +15,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 27
                 AND mainline_categories.slug = 'dlc-story' ORDER BY mainline_milestones.sort_order, mainline_milestones.id $$, $$
-            VALUES ('investigate-hyperspace-lumiose'::text, 'Hyperspace Lumiose'::text), ('rogue-mega-absol-z', 'Hyperspace Disaster Arena'), ('rogue-mega-staraptor', 'Hyperspace Hunting Grounds'), ('rogue-mega-tatsugiri', 'Hyperspace Sushi Paradise'), ('rogue-mega-meowstic', 'Hyperspace Second-Sight Arena'), ('rogue-mega-darkrai', 'Hyperspace Newmoon Nightmare'), ('capture-groudon', 'Hyperspace Lumiose'), ('capture-kyogre', 'Hyperspace Lumiose'), ('rogue-mega-rayquaza', 'Hyperspace Sky Pillar') $$, 'Mega Dimension''s Main Story follows its walkthrough, each beat at its place, and in order');
+            VALUES ('arrive-in-hyperspace-lumiose'::text, 'Hyperspace Lumiose'::text), ('rogue-mega-absol-z', 'Hyperspace Disaster Arena'), ('rogue-mega-staraptor', 'Hyperspace Hunting Grounds'), ('rogue-mega-tatsugiri', 'Hyperspace Sushi Paradise'), ('rogue-mega-meowstic', 'Hyperspace Second-Sight Arena'), ('rogue-mega-darkrai', 'Hyperspace Newmoon Nightmare'), ('rogue-primal-groudon', 'Hyperspace Lumiose'), ('rogue-primal-kyogre', 'Hyperspace Lumiose'), ('rogue-mega-rayquaza', 'Hyperspace Sky Pillar') $$, 'Mega Dimension''s Main Story follows its walkthrough, each beat at its place, and in order');
 SELECT
     results_eq ($$
         SELECT
@@ -25,7 +25,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 27
                 AND mainline_categories.slug <> 'dlc-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id $$, $$
-            VALUES ('side-content'::text, 'collecting-four-drives'::text, 'Wild Zone 13'::text), ('side-content', 'the-stealthy-shadow', 'Rouge Sector 1'), ('side-content', 'dreams-of-meltan', 'Rouge Sector 1'), ('side-content', 'volcanion-unleashed', 'Pokémon Research Lab'), ('side-content', 'the-djinn-unbound', 'Hyperspace Lumiose'), ('side-content', 'special-scans', 'Rust Syndicate Office'), ('side-content', 'restarting-magearna', 'Quasartico Inc. (building)'), ('side-content', 'raging-lightning', 'Gare de Lumiose'), ('side-content', 'hyperspace-wild-zones', 'Hyperspace Lumiose') $$, 'Mega Dimension''s optional beats sit in their chapters, each at its place');
+            VALUES ('side-content'::text, 'genesect'::text, 'Wild Zone 13'::text), ('side-content', 'marshadow', 'Rouge Sector 1'), ('side-content', 'meltan', 'Rouge Sector 1'), ('side-content', 'volcanion', 'Pokémon Research Lab'), ('side-content', 'hoopa', 'Hyperspace Lumiose'), ('side-content', 'special-scans', 'Rust Syndicate Office'), ('side-content', 'magearna', 'Quasartico Inc. (building)'), ('side-content', 'rogue-mega-zeraora', 'Gare de Lumiose'), ('side-content', 'hyperspace-wild-zones', 'Hyperspace Lumiose') $$, 'Mega Dimension''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT

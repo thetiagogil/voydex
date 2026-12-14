@@ -63,31 +63,53 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (140016, 140011, 14, 1, 1, NULL),
   -- Delta Episode <- Pokémon League
   (140018, 140016, 14, 1, 1, NULL),
-  -- Fossil Choice opens after Heat Badge
+  -- Choose Fossil opens after Heat Badge
   (140006, 140007, 14, 4, 1, 'The Go-Goggles you get after the Heat Badge let you into the desert.'),
   -- Sealed Chamber opens after Mind Badge
   (140021, 140010, 14, 4, 1, 'Needs Dive, and a Relicanth and a Wailord.'),
-  -- Scorched Slab opens after Cave of Origin
+  -- Regirock opens after Sealed Chamber
+  (140042, 140021, 14, 4, 1, NULL),
+  -- Regice opens after Sealed Chamber
+  (140043, 140021, 14, 4, 1, NULL),
+  -- Registeel opens after Sealed Chamber
+  (140044, 140021, 14, 4, 1, NULL),
+  -- Heatran opens after Cave of Origin
   (140022, 140033, 14, 4, 1, NULL),
-  -- Sea Mauville opens after Pokémon League
+  -- Ho-Oh or Lugia opens after Pokémon League
   (140023, 140016, 14, 4, 1, NULL),
-  -- Crescent Isle opens after Pokémon League
+  -- Cresselia opens after Pokémon League
   (140024, 140016, 14, 4, 1, NULL),
-  -- Storm Clouds opens after Pokémon League
-  (140025, 140016, 14, 4, 1, NULL),
-  -- Regigigas in Island Cave opens after Pokémon League
+  -- Tornadus or Thundurus opens after Pokémon League
+  (140045, 140016, 14, 4, 1, NULL),
+  -- Landorus opens after Tornadus or Thundurus
+  (140046, 140045, 14, 4, 1, 'Needs both Tornadus and Thundurus.'),
+  -- Regigigas opens after Pokémon League
   (140026, 140016, 14, 4, 1, NULL),
-  -- Trackless Forest opens after Pokémon League
-  (140027, 140016, 14, 4, 1, NULL),
-  -- Nameless Cavern opens after Pokémon League
-  (140028, 140016, 14, 4, 1, NULL),
-  -- Dimensional Rift opens after Pokémon League
-  (140029, 140016, 14, 4, 1, NULL),
-  -- Pathless Plain opens after Pokémon League
-  (140030, 140016, 14, 4, 1, NULL),
-  -- Fabled Cave opens after Pokémon League
+  -- Raikou opens after Pokémon League
+  (140047, 140016, 14, 4, 1, NULL),
+  -- Entei opens after Pokémon League
+  (140048, 140016, 14, 4, 1, NULL),
+  -- Suicune opens after Pokémon League
+  (140049, 140016, 14, 4, 1, NULL),
+  -- Uxie opens after Pokémon League
+  (140050, 140016, 14, 4, 1, NULL),
+  -- Mesprit opens after Pokémon League
+  (140051, 140016, 14, 4, 1, NULL),
+  -- Azelf opens after Pokémon League
+  (140052, 140016, 14, 4, 1, NULL),
+  -- Palkia or Dialga opens after Pokémon League
+  (140053, 140016, 14, 4, 1, NULL),
+  -- Giratina opens after Palkia or Dialga
+  (140054, 140053, 14, 4, 1, 'Needs both Dialga and Palkia.'),
+  -- Cobalion opens after Pokémon League
+  (140055, 140016, 14, 4, 1, NULL),
+  -- Terrakion opens after Pokémon League
+  (140056, 140016, 14, 4, 1, NULL),
+  -- Virizion opens after Pokémon League
+  (140057, 140016, 14, 4, 1, NULL),
+  -- Reshiram or Zekrom opens after Pokémon League
   (140031, 140016, 14, 4, 1, NULL),
-  -- Gnarled Den opens after Pokémon League
+  -- Kyurem opens after Pokémon League
   (140032, 140016, 14, 4, 1, NULL),
   -- Mirage Spots opens after Cave of Origin
   (140041, 140033, 14, 4, 1, 'Needs the Eon Flute.');

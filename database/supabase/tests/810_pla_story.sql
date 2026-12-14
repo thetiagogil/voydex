@@ -16,7 +16,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 22
                 AND mainline_categories.slug = 'main-story' ORDER BY mainline_milestones.sort_order, mainline_milestones.id $$, $$
-            VALUES ('choose-starter'::text, 'Jubilife Village'::text), ('receive-pokedex', 'Jubilife Village'), ('noble-kleavor', 'Grandtree Arena'), ('noble-lilligant', 'Brava Arena'), ('noble-arcanine', 'Molten Arena'), ('noble-electrode', 'Moonview Arena'), ('noble-avalugg', 'Icepeak Arena'), ('choose-clan-leader', 'Ancient Retreat'), ('commander-kamado', 'Temple of Sinnoh'), ('origin-pokemon', 'Temple of Sinnoh') $$, 'Legends: Arceus''s Main Story follows its walkthrough, each beat at its place, and in order');
+            VALUES ('choose-starter'::text, 'Jubilife Village'::text), ('receive-pokedex', 'Jubilife Village'), ('lord-kleavor', 'Grandtree Arena'), ('lady-lilligant', 'Brava Arena'), ('lord-arcanine', 'Molten Arena'), ('lord-electrode', 'Moonview Arena'), ('lord-avalugg', 'Icepeak Arena'), ('choose-clan-leader', 'Ancient Retreat'), ('commander-kamado', 'Temple of Sinnoh'), ('origin-dialga-or-origin-palkia', 'Temple of Sinnoh') $$, 'Legends: Arceus''s Main Story follows its walkthrough, each beat at its place, and in order');
 SELECT
     results_eq ($$
         SELECT
@@ -26,7 +26,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 22
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id $$, $$
-            VALUES ('post-game'::text, 'plate-of-the-lakes'::text, 'Lake Verity'::text), ('post-game', 'plate-of-firespit-island', 'Firespit Island'), ('post-game', 'plate-of-moonview-arena', 'Moonview Arena'), ('post-game', 'plate-of-snowpoint-temple', 'Snowpoint Temple'), ('post-game', 'defeat-volo', 'Temple of Sinnoh'), ('post-game', 'meet-arceus', 'Temple of Sinnoh'), ('side-content', 'the-seas-legend', 'Seaside Hollow'), ('side-content', 'on-the-trail-of-giratina', 'Turnback Cave'), ('side-content', 'incarnate-forces', 'Ancient Retreat') $$, 'Legends: Arceus''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'uxie'::text, 'Lake Acuity'::text), ('post-game', 'mesprit', 'Lake Verity'), ('post-game', 'azelf', 'Lake Valor'), ('post-game', 'heatran', 'Firespit Island'), ('post-game', 'cresselia', 'Moonview Arena'), ('post-game', 'regigigas', 'Snowpoint Temple'), ('post-game', 'volo', 'Temple of Sinnoh'), ('post-game', 'arceus', 'Temple of Sinnoh'), ('side-content', 'manaphy', 'Seaside Hollow'), ('side-content', 'giratina', 'Turnback Cave'), ('side-content', 'tornadus', 'Bonechill Wastes'), ('side-content', 'thundurus', 'Sand''s Reach'), ('side-content', 'landorus', 'Ramanas Island'), ('side-content', 'enamorus', 'Scarlet Bog') $$, 'Legends: Arceus''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT
@@ -37,14 +37,14 @@ SELECT
             JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
             WHERE
                 mainline_milestones.version_group_id = 22 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id, mainline_milestone_opponent_refs.sort_order $$, $$
-            VALUES ('noble-kleavor'::text, 'akari-rei'::text, 'Jubilife Village'::text), ('noble-kleavor', 'mai', 'Deertrack Path'), ('noble-lilligant', 'akari-rei', 'Jubilife Village'), ('noble-lilligant', 'coin', 'Golden Lowlands'), ('noble-lilligant', 'volo', 'Solaceon Ruins'), ('noble-electrode', 'adaman', 'Jubilife Village'), ('noble-electrode', 'ingo', 'Clamberclaw Cliffs'), ('noble-avalugg', 'akari-rei', 'Jubilife Village'), ('noble-avalugg', 'gaeric', 'Avalugg''s Legacy'), ('noble-avalugg', 'sabi', 'Snowpoint Temple'), ('commander-kamado', 'beni', 'Stone Portal') $$, 'Legends: Arceus''s battles fought away from their beat name their places');
+            VALUES ('lord-kleavor'::text, 'akari-rei'::text, 'Jubilife Village'::text), ('lord-kleavor', 'mai', 'Deertrack Path'), ('lady-lilligant', 'akari-rei', 'Jubilife Village'), ('lady-lilligant', 'coin', 'Golden Lowlands'), ('lady-lilligant', 'volo', 'Solaceon Ruins'), ('lord-electrode', 'adaman', 'Jubilife Village'), ('lord-electrode', 'ingo', 'Clamberclaw Cliffs'), ('lord-avalugg', 'akari-rei', 'Jubilife Village'), ('lord-avalugg', 'gaeric', 'Avalugg''s Legacy'), ('lord-avalugg', 'sabi', 'Snowpoint Temple'), ('commander-kamado', 'beni', 'Stone Portal') $$, 'Legends: Arceus''s battles fought away from their beat name their places');
 SELECT
     results_eq ($$
         SELECT
             COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 22 $$, $$
-            VALUES (112, 93, 19) $$, 'Legends: Arceus''s roadmap has 112 steps: 93 places and its 19 milestones');
+            VALUES (117, 93, 24) $$, 'Legends: Arceus''s roadmap has 117 steps: 93 places and its 24 milestones');
 SELECT
     *
 FROM

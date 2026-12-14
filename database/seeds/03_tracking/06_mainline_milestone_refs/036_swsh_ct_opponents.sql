@@ -7,10 +7,10 @@
 -- ============================================================================
 -- File Scope
 -- ============================================================================
--- Links the Crown Tundra's battle milestones to their opponents. Regirock,
--- Regice and Registeel are on the Regi Temples and Regieleki or Regidrago on
--- the Regi Choice. location_id is set only where the battle is fought away
--- from its milestone's place.
+-- Links the Crown Tundra's battle milestones to their opponents. Every
+-- legendary Pokémon has its own milestone at its own place, and Regieleki or
+-- Regidrago is on the choice between them. location_id is set only where the
+-- battle is fought away from its milestone's place.
 -- ============================================================================
 
 INSERT INTO tracking.mainline_milestone_opponent_refs (
@@ -22,35 +22,35 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   notes,
   location_id
 ) VALUES
-  -- Battle Peony -> Peony
+  -- Peony -> Peony
   (200002, 20001, 20, 'battle-opponent', 1, NULL, NULL),
-  -- Calyrex Quest -> Glastrier (Freezington)
+  -- Calyrex -> Glastrier (Freezington)
   (200004, 20003, 20, 'battle-opponent', 1, 'When it comes for the Iceroot Carrot.', 590),
-  -- Calyrex Quest -> Spectrier (Freezington)
+  -- Calyrex -> Spectrier (Freezington)
   (200004, 20004, 20, 'battle-opponent', 2, 'When it comes for the Shaderoot Carrot.', 590),
-  -- Calyrex Quest -> Calyrex
+  -- Calyrex -> Calyrex
   (200004, 20002, 20, 'battle-opponent', 3, 'At the shrine, riding its steed. You catch it.', NULL),
-  -- Regi Temples -> Regirock (Rock Peak Ruins)
-  (200006, 20006, 20, 'battle-opponent', 1, 'Let the first Pokémon in your party hold an Everstone to open the door', 625),
-  -- Regi Temples -> Regice (Iceberg Ruins)
-  (200006, 20007, 20, 'battle-opponent', 2, 'Walk with a living crystal of snow at the front of your party to open the door', 606),
-  -- Regi Temples -> Registeel
-  (200006, 20005, 20, 'battle-opponent', 3, 'Whistle at the door to open it', NULL),
-  -- Regi Choice -> Regieleki
+  -- Regirock -> Regirock (Rock Peak Ruins)
+  (200011, 20006, 20, 'battle-opponent', 1, 'Let the first Pokémon in your party hold an Everstone to open the door', NULL),
+  -- Regice -> Regice (Iceberg Ruins)
+  (200012, 20007, 20, 'battle-opponent', 1, 'Walk with a living crystal of snow at the front of your party to open the door', NULL),
+  -- Registeel -> Registeel
+  (200013, 20005, 20, 'battle-opponent', 1, 'Whistle at the door to open it', NULL),
+  -- Choose Regieleki or Regidrago -> Regieleki
   (200005, 20008, 20, 'battle-opponent', 1, 'The Electric pattern', NULL),
-  -- Regi Choice -> Regidrago
+  -- Choose Regieleki or Regidrago -> Regidrago
   (200005, 20009, 20, 'battle-opponent', 2, 'The Dragon pattern', NULL),
-  -- Galarian Birds -> Galarian Articuno
-  (200007, 20010, 20, 'battle-opponent', 1, 'Roams the Crown Tundra', NULL),
-  -- Galarian Birds -> Galarian Zapdos
-  (200007, 20011, 20, 'battle-opponent', 2, 'Runs around the Wild Area', NULL),
-  -- Galarian Birds -> Galarian Moltres
-  (200007, 20012, 20, 'battle-opponent', 3, 'Flies around the Isle of Armor', NULL),
-  -- Swords of Justice -> Cobalion
-  (200009, 20013, 20, 'battle-opponent', 1, 'On the big island in the Frigid Sea. You can skip this battle.', NULL),
-  -- Swords of Justice -> Terrakion
-  (200009, 20014, 20, 'battle-opponent', 2, 'Deep in Lakeside Cave. You can skip this battle.', NULL),
-  -- Swords of Justice -> Virizion
-  (200009, 20015, 20, 'battle-opponent', 3, 'Between the Iron Ruins and the Old Cemetery. You can skip this battle.', NULL),
-  -- Ballimere Lake -> Keldeo
+  -- Roaming Galarian Articuno -> Galarian Articuno
+  (200014, 20010, 20, 'battle-opponent', 1, 'Roams the Crown Tundra', NULL),
+  -- Roaming Galarian Zapdos -> Galarian Zapdos
+  (200015, 20011, 20, 'battle-opponent', 1, 'Runs around the Wild Area', NULL),
+  -- Roaming Galarian Moltres -> Galarian Moltres
+  (200016, 20012, 20, 'battle-opponent', 1, 'Flies around the Isle of Armor', NULL),
+  -- Cobalion -> Cobalion
+  (200017, 20013, 20, 'battle-opponent', 1, 'On the big island in the Frigid Sea. You can skip this battle.', NULL),
+  -- Terrakion -> Terrakion
+  (200018, 20014, 20, 'battle-opponent', 1, 'Deep in Lakeside Cave. You can skip this battle.', NULL),
+  -- Virizion -> Virizion
+  (200019, 20015, 20, 'battle-opponent', 1, 'Between the Iron Ruins and the Old Cemetery. You can skip this battle.', NULL),
+  -- Keldeo -> Keldeo
   (200010, 20016, 20, 'battle-opponent', 1, 'You can skip this battle.', NULL);

@@ -63,7 +63,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (6, 15, 56, NULL, 'A long line of trainers on the way to Mt. Moon. A Pokémon Center stands at the cave''s mouth, so heal up before you go in.'),
   -- 16: Mt. Moon
   (6, 16, 27, NULL, 'A cave of three floors where Team Rocket digs for fossils. There''s a Moon Stone to find on the way through.'),
-  -- 17: Fossil Choice (milestone)
+  -- 17: Choose Fossil (milestone)
   (6, 17, NULL, 60004, NULL),
   -- 18: Route 4
   (6, 18, 57, NULL, 'Out of Mt. Moon, ledges lead down to Cerulean City. You can''t climb back up this way.'),
@@ -155,7 +155,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (6, 61, NULL, 60008, NULL),
   -- 62: Safari Zone (milestone)
   (6, 62, NULL, 60031, NULL),
-  -- 63: Power Plant (milestone)
+  -- 63: Zapdos (milestone)
   (6, 63, NULL, 60023, NULL),
   -- 64: Route 15
   (6, 64, 44, NULL, 'East out of Fuchsia City. In the gate, Oak''s aide gives you an Exp. Share once you''ve caught 50 kinds.'),
@@ -173,7 +173,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (6, 70, 133, NULL, 'The guards let you in for the Tea. Team Rocket has taken over the city and Silph Co. Beat the master of the Fighting Dojo, beside Sabrina''s Gym, for a Hitmonlee or a Hitmonchan. Mr. Psychic gives you TM29 Psychic. A Silph Co. worker on 7F gives you a Lapras once you have beaten Blue there.'),
   -- 71: Silph Co. (milestone)
   (6, 71, NULL, 60022, NULL),
-  -- 72: Fighting Dojo Choice (milestone)
+  -- 72: Choose Dojo Pokémon (milestone)
   (6, 72, NULL, 60010, NULL),
   -- 73: Marsh Badge (milestone)
   (6, 73, NULL, 60009, NULL),
@@ -183,7 +183,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (6, 75, 48, NULL, 'Surf south from Fuchsia City''s beach. Swimmers fill the water.'),
   -- 76: Route 20
   (6, 76, 50, NULL, 'Surf west toward Cinnabar Island. The Seafoam Islands sit halfway.'),
-  -- 77: Seafoam Islands (milestone)
+  -- 77: Articuno (milestone)
   (6, 77, NULL, 60024, NULL),
   -- 78: Route 20
   (6, 78, 50, NULL, 'Surf on west from the Seafoam Islands to Cinnabar Island.'),
@@ -203,7 +203,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (6, 85, 72, NULL, 'A side trip south of the port. Pearls, Stardust and Ultra Balls wash up on its shore, and the tide brings new ones each day.'),
   -- 86: Kindle Road
   (6, 86, 22, NULL, 'North of town, up the coast to Mt. Ember. The old man in the Ember Spa gives you HM06 Rock Smash.'),
-  -- 87: Mt. Ember (milestone)
+  -- 87: Moltres (milestone)
   (6, 87, NULL, 60025, NULL),
   -- 88: Two Island (town)
   (6, 88, 847, NULL, 'A tiny island with the Joyful Game Corner. Its owner is worried about his daughter Lostelle, who went to Three Island and has not come back. The Move Maniac teaches forgotten moves for mushrooms.'),
@@ -291,11 +291,13 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (6, 129, 69, NULL, 'Seven islets off the south coast, each with one of the Tanoby Chambers. Surf from one to the next.'),
   -- 130: Tanoby Chambers (milestone)
   (6, 130, NULL, 60040, NULL),
-  -- 131: Cerulean Cave (milestone)
+  -- 131: Mewtwo (milestone)
   (6, 131, NULL, 60029, NULL),
   -- 132: Roaming Legendary Beast (milestone)
   (6, 132, NULL, 60028, NULL),
-  -- 133: Navel Rock (milestone)
-  (6, 133, NULL, 60026, NULL),
-  -- 134: Birth Island (milestone)
-  (6, 134, NULL, 60027, NULL);
+  -- 133: Ho-Oh (milestone)
+  (6, 133, NULL, 60041, NULL),
+  -- 134: Lugia (milestone)
+  (6, 134, NULL, 60042, NULL),
+  -- 135: Deoxys (milestone)
+  (6, 135, NULL, 60027, NULL);

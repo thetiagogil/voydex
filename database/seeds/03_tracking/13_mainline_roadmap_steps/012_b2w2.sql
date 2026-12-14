@@ -124,99 +124,113 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (12, 48, 402, NULL, 'A side trip into the bay where people sunbathe. The Abyssal Ruins lie on the seabed far below, out of reach without Dive.'),
   -- 49: Route 13
   (12, 49, 379, NULL, 'A beach under cliffs. Cobalion stands in a clearing past the trees that need Cut.'),
-  -- 50: Swords of Justice (milestone)
-  (12, 50, NULL, 120019, NULL),
-  -- 51: Lacunosa Town
-  (12, 51, 895, NULL, 'A town that shuts its doors at night for fear of a monster. Professor Juniper tells you its old legend. Zinzolin and a Team Plasma Grunt appear on the west side, and Hugh asks you to fight beside him.'),
-  -- 52: Route 12
-  (12, 52, 378, NULL, 'Rolling hills west of Lacunosa Town.'),
-  -- 53: Village Bridge
-  (12, 53, 407, NULL, 'An old bridge with houses built on it.'),
-  -- 54: Route 11
-  (12, 54, 377, NULL, 'A short road past a waterfall, where Virizion waits.'),
-  -- 55: Opelucid City
-  (12, 55, 888, NULL, 'Iris greets you at the gate. Drayden, the mayor, leads the Gym alone now, and it uses Dragon types. After you win, he tells you the story of Kyurem and the DNA Splicers at his house.'),
-  -- 56: Route 9
-  (12, 56, 397, NULL, 'A side trip east of Opelucid City to Shopping Mall Nine, the biggest shop in Unova.'),
-  -- 57: Legend Badge (milestone)
-  (12, 57, NULL, 120009, NULL),
-  -- 58: Team Plasma's Attack (milestone)
-  (12, 58, NULL, 120031, NULL),
-  -- 59: Humilau City
-  (12, 59, 361, NULL, 'A resort on stilts over the sea, reached through the Marine Tube from Undella Town. Hugh waits by the exit. Marlon jumps out of the sea to meet you and goes back to his Gym, which uses Water types.'),
-  -- 60: Wave Badge (milestone)
-  (12, 60, NULL, 120010, NULL),
-  -- 61: Route 22
-  (12, 61, 389, NULL, 'West of Humilau City. Colress gives you the Colress Machine. Terrakion waits in the middle of the route.'),
-  -- 62: Route 21
-  (12, 62, 388, NULL, 'A sea route south of Humilau City, to Seaside Cave.'),
-  -- 63: Seaside Cave
-  (12, 63, 398, NULL, 'Use the Colress Machine on the odd boulder at the exit. It is a Crustle, and it attacks. Beyond it, the Plasma Frigate lies at anchor, and Hugh is looking for a way aboard.'),
-  -- 64: Giant Chasm
-  (12, 64, 359, NULL, 'The frigate lands in the crater after its crew throws you off at sea. Team Plasma Grunts hold the cave and the forest, and Hugh and Rood''s people help you through.'),
-  -- 65: Plasma Frigate (milestone)
-  (12, 65, NULL, 120011, NULL),
-  -- 66: Defeat Ghetsis (milestone)
-  (12, 66, NULL, 120012, NULL),
-  -- 67: Route 23
-  (12, 67, 390, NULL, 'The way from the Giant Chasm to Victory Road.'),
-  -- 68: Victory Road (Black 2 and White 2)
-  (12, 68, 405, NULL, 'N waits at the entrance and gives you HM05 Waterfall. Hugh battles you inside, before the League.'),
-  -- 69: Pokémon League
-  (12, 69, 890, NULL, 'The last Pokémon Center and shop. The Elite Four''s rooms can be taken in any order. Once you go in, there''s no way out until you win or lose.'),
-  -- 70: Pokémon League (milestone)
-  (12, 70, NULL, 120017, NULL),
-  -- 71: Hugh in Undella Town (milestone)
-  (12, 71, NULL, 120028, NULL),
-  -- 72: Pinwheel Forest
-  (12, 72, 371, NULL, 'Fly to Castelia City and cross Skyarrow Bridge into the forest.'),
-  -- 73: Nacrene City
-  (12, 73, 367, NULL, 'A town of old warehouses, home of the Nacrene Museum and Loblolly''s studio. Someone in the Nacrene Gate gives you a Happiny Egg.'),
-  -- 74: Route 3
-  (12, 74, 391, NULL, 'East toward Striaton City, past the Pokémon Day Care and the preschool.'),
-  -- 75: Wellspring Cave
-  (12, 75, 410, NULL, 'A short cave off Route 3.'),
-  -- 76: Striaton City
-  (12, 76, 400, NULL, 'Cilan, Chili and Cress now run the restaurant and battle you together. The Dreamyard is east of town.'),
-  -- 77: Dreamyard (milestone)
-  (12, 77, NULL, 120020, NULL),
-  -- 78: Route 2
-  (12, 78, 386, NULL, 'South to Accumula Town.'),
-  -- 79: Accumula Town
-  (12, 79, 343, NULL, 'A quiet hillside town.'),
-  -- 80: Route 1
-  (12, 80, 375, NULL, 'South toward Nuvema Town. Surf west from its shore to Route 17.'),
-  -- 81: Route 17
-  (12, 81, 383, NULL, 'Fast sea currents west of Route 1.'),
-  -- 82: Route 18
-  (12, 82, 384, NULL, 'A large island at the end of the currents. The Magma Stone lies here.'),
-  -- 83: P2 Laboratory
-  (12, 83, 370, NULL, 'An old lab on a small island in the currents, where the Plasma Frigate is docked.'),
-  -- 84: Cave of Being (milestone)
-  (12, 84, NULL, 120021, NULL),
-  -- 85: Route 8
-  (12, 85, 396, NULL, 'Fly to Icirrus City. The marshy road east of town leads north to the Moor of Icirrus.'),
-  -- 86: Moor of Icirrus
-  (12, 86, 366, NULL, 'A marsh once burned by a wildfire, now watched over by Rangers. Strength moves the boulder on its west side.'),
-  -- 87: Icirrus City
-  (12, 87, 362, NULL, 'Back in town. The Pokémon Fan Club and Aha''s quizzes are here. Brycen, the old Gym Leader, now acts at Pokéstar Studios.'),
-  -- 88: Dragonspiral Tower (milestone)
-  (12, 88, NULL, 120022, NULL),
-  -- 89: Giant Chasm (milestone)
-  (12, 89, NULL, 120023, NULL),
-  -- 90: Clay Tunnel
-  (12, 90, 350, NULL, 'Fly to Driftveil City. Clay''s mining dug this tunnel under the western peninsula, linking Driftveil City, Mistralton Cave and Twist Mountain. The Underground Ruins lie at its deepest point.'),
-  -- 91: Underground Ruins (milestone)
-  (12, 91, NULL, 120024, NULL),
-  -- 92: Twist Mountain (milestone)
-  (12, 92, NULL, 120025, NULL),
-  -- 93: Reversal Mountain (milestone)
-  (12, 93, NULL, 120026, NULL),
-  -- 94: Route 14
-  (12, 94, 380, NULL, 'Fly to Undella Town and head south. Mist from the waterfalls hangs over its rivers.'),
-  -- 95: Abundant Shrine
-  (12, 95, 342, NULL, 'Far to the west, the only sign left of a village that once stood here. The shrine stands on a hill to the north.'),
-  -- 96: Route 15
-  (12, 96, 381, NULL, 'Cliffs east of Route 14. The Poké Transfer Lab in the middle moves Pokémon over from older games.'),
-  -- 97: Marvelous Bridge (milestone)
-  (12, 97, NULL, 120027, NULL);
+  -- 50: Cobalion (milestone)
+  (12, 50, NULL, 120032, NULL),
+  -- 51: Virizion (milestone)
+  (12, 51, NULL, 120033, NULL),
+  -- 52: Terrakion (milestone)
+  (12, 52, NULL, 120034, NULL),
+  -- 53: Lacunosa Town
+  (12, 53, 895, NULL, 'A town that shuts its doors at night for fear of a monster. Professor Juniper tells you its old legend. Zinzolin and a Team Plasma Grunt appear on the west side, and Hugh asks you to fight beside him.'),
+  -- 54: Route 12
+  (12, 54, 378, NULL, 'Rolling hills west of Lacunosa Town.'),
+  -- 55: Village Bridge
+  (12, 55, 407, NULL, 'An old bridge with houses built on it.'),
+  -- 56: Route 11
+  (12, 56, 377, NULL, 'A short road past a waterfall, where Virizion waits.'),
+  -- 57: Opelucid City
+  (12, 57, 888, NULL, 'Iris greets you at the gate. Drayden, the mayor, leads the Gym alone now, and it uses Dragon types. After you win, he tells you the story of Kyurem and the DNA Splicers at his house.'),
+  -- 58: Route 9
+  (12, 58, 397, NULL, 'A side trip east of Opelucid City to Shopping Mall Nine, the biggest shop in Unova.'),
+  -- 59: Legend Badge (milestone)
+  (12, 59, NULL, 120009, NULL),
+  -- 60: Opelucid City (milestone)
+  (12, 60, NULL, 120031, NULL),
+  -- 61: Humilau City
+  (12, 61, 361, NULL, 'A resort on stilts over the sea, reached through the Marine Tube from Undella Town. Hugh waits by the exit. Marlon jumps out of the sea to meet you and goes back to his Gym, which uses Water types.'),
+  -- 62: Wave Badge (milestone)
+  (12, 62, NULL, 120010, NULL),
+  -- 63: Route 22
+  (12, 63, 389, NULL, 'West of Humilau City. Colress gives you the Colress Machine. Terrakion waits in the middle of the route.'),
+  -- 64: Route 21
+  (12, 64, 388, NULL, 'A sea route south of Humilau City, to Seaside Cave.'),
+  -- 65: Seaside Cave
+  (12, 65, 398, NULL, 'Use the Colress Machine on the odd boulder at the exit. It is a Crustle, and it attacks. Beyond it, the Plasma Frigate lies at anchor, and Hugh is looking for a way aboard.'),
+  -- 66: Giant Chasm
+  (12, 66, 359, NULL, 'The frigate lands in the crater after its crew throws you off at sea. Team Plasma Grunts hold the cave and the forest, and Hugh and Rood''s people help you through.'),
+  -- 67: Plasma Frigate (milestone)
+  (12, 67, NULL, 120011, NULL),
+  -- 68: Giant Chasm (milestone)
+  (12, 68, NULL, 120012, NULL),
+  -- 69: Route 23
+  (12, 69, 390, NULL, 'The way from the Giant Chasm to Victory Road.'),
+  -- 70: Victory Road (Black 2 and White 2)
+  (12, 70, 405, NULL, 'N waits at the entrance and gives you HM05 Waterfall. Hugh battles you inside, before the League.'),
+  -- 71: Pokémon League
+  (12, 71, 890, NULL, 'The last Pokémon Center and shop. The Elite Four''s rooms can be taken in any order. Once you go in, there''s no way out until you win or lose.'),
+  -- 72: Pokémon League (milestone)
+  (12, 72, NULL, 120017, NULL),
+  -- 73: Undella Town (milestone)
+  (12, 73, NULL, 120028, NULL),
+  -- 74: Pinwheel Forest
+  (12, 74, 371, NULL, 'Fly to Castelia City and cross Skyarrow Bridge into the forest.'),
+  -- 75: Nacrene City
+  (12, 75, 367, NULL, 'A town of old warehouses, home of the Nacrene Museum and Loblolly''s studio. Someone in the Nacrene Gate gives you a Happiny Egg.'),
+  -- 76: Route 3
+  (12, 76, 391, NULL, 'East toward Striaton City, past the Pokémon Day Care and the preschool.'),
+  -- 77: Wellspring Cave
+  (12, 77, 410, NULL, 'A short cave off Route 3.'),
+  -- 78: Striaton City
+  (12, 78, 400, NULL, 'Cilan, Chili and Cress now run the restaurant and battle you together. The Dreamyard is east of town.'),
+  -- 79: Latios or Latias (milestone)
+  (12, 79, NULL, 120020, NULL),
+  -- 80: Route 2
+  (12, 80, 386, NULL, 'South to Accumula Town.'),
+  -- 81: Accumula Town
+  (12, 81, 343, NULL, 'A quiet hillside town.'),
+  -- 82: Route 1
+  (12, 82, 375, NULL, 'South toward Nuvema Town. Surf west from its shore to Route 17.'),
+  -- 83: Route 17
+  (12, 83, 383, NULL, 'Fast sea currents west of Route 1.'),
+  -- 84: Route 18
+  (12, 84, 384, NULL, 'A large island at the end of the currents. The Magma Stone lies here.'),
+  -- 85: P2 Laboratory
+  (12, 85, 370, NULL, 'An old lab on a small island in the currents, where the Plasma Frigate is docked.'),
+  -- 86: Cave of Being (milestone)
+  (12, 86, NULL, 120021, NULL),
+  -- 87: Uxie (milestone)
+  (12, 87, NULL, 120035, NULL),
+  -- 88: Mesprit (milestone)
+  (12, 88, NULL, 120036, NULL),
+  -- 89: Azelf (milestone)
+  (12, 89, NULL, 120037, NULL),
+  -- 90: Route 8
+  (12, 90, 396, NULL, 'Fly to Icirrus City. The marshy road east of town leads north to the Moor of Icirrus.'),
+  -- 91: Moor of Icirrus
+  (12, 91, 366, NULL, 'A marsh once burned by a wildfire, now watched over by Rangers. Strength moves the boulder on its west side.'),
+  -- 92: Icirrus City
+  (12, 92, 362, NULL, 'Back in town. The Pokémon Fan Club and Aha''s quizzes are here. Brycen, the old Gym Leader, now acts at Pokéstar Studios.'),
+  -- 93: Zekrom or Reshiram (milestone)
+  (12, 93, NULL, 120022, NULL),
+  -- 94: Kyurem (milestone)
+  (12, 94, NULL, 120023, NULL),
+  -- 95: Clay Tunnel
+  (12, 95, 350, NULL, 'Fly to Driftveil City. Clay''s mining dug this tunnel under the western peninsula, linking Driftveil City, Mistralton Cave and Twist Mountain. The Underground Ruins lie at its deepest point.'),
+  -- 96: Regirock (milestone)
+  (12, 96, NULL, 120038, NULL),
+  -- 97: Registeel (milestone)
+  (12, 97, NULL, 120039, NULL),
+  -- 98: Regice (milestone)
+  (12, 98, NULL, 120040, NULL),
+  -- 99: Regigigas (milestone)
+  (12, 99, NULL, 120025, NULL),
+  -- 100: Heatran (milestone)
+  (12, 100, NULL, 120026, NULL),
+  -- 101: Route 14
+  (12, 101, 380, NULL, 'Fly to Undella Town and head south. Mist from the waterfalls hangs over its rivers.'),
+  -- 102: Abundant Shrine
+  (12, 102, 342, NULL, 'Far to the west, the only sign left of a village that once stood here. The shrine stands on a hill to the north.'),
+  -- 103: Route 15
+  (12, 103, 381, NULL, 'Cliffs east of Route 14. The Poké Transfer Lab in the middle moves Pokémon over from older games.'),
+  -- 104: Cresselia (milestone)
+  (12, 104, NULL, 120027, NULL);

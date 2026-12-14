@@ -640,5 +640,125 @@
     "id": "270022",
     "becomes": "270016",
     "reason": "Mega Dimension: Special Scan: Meloetta merged into one Special Scans beat"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "60026",
+    "becomes": "60041",
+    "reason": "FireRed / LeafGreen: Navel Rock split into Ho-Oh and Lugia, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "80020",
+    "becomes": "80032",
+    "reason": "Diamond / Pearl: Lake Guardians split into Uxie and Azelf, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "90021",
+    "becomes": "90034",
+    "reason": "Platinum: Lake Guardians split into Uxie and Azelf, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "210021",
+    "becomes": "210033",
+    "reason": "Brilliant Diamond / Shining Pearl: Lake Guardians split into Uxie and Azelf, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "90024",
+    "becomes": "90036",
+    "reason": "Platinum: Spear Pillar split into Dialga and Palkia, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "100039",
+    "becomes": null,
+    "reason": "HeartGold / SoulSilver: Pewter City Wing split into Lugia and Ho-Oh, one milestone each for its own game"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "100040",
+    "becomes": "100050",
+    "reason": "HeartGold / SoulSilver: Embedded Tower split into Kyogre or Groudon and Rayquaza, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "110019",
+    "becomes": "110028",
+    "reason": "Black / White: Swords of Justice split into Cobalion, Terrakion and Virizion, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "120019",
+    "becomes": "120032",
+    "reason": "Black 2 / White 2: Swords of Justice split into Cobalion, Virizion and Terrakion, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "120024",
+    "becomes": "120038",
+    "reason": "Black 2 / White 2: Underground Ruins split into Regirock, Registeel and Regice, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "140025",
+    "becomes": "140045",
+    "reason": "Omega Ruby / Alpha Sapphire: Storm Clouds split into Tornadus or Thundurus and Landorus, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "140027",
+    "becomes": "140047",
+    "reason": "Omega Ruby / Alpha Sapphire: Trackless Forest split into Raikou, Entei and Suicune, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "140028",
+    "becomes": "140050",
+    "reason": "Omega Ruby / Alpha Sapphire: Nameless Cavern split into Uxie, Mesprit and Azelf, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "140029",
+    "becomes": "140053",
+    "reason": "Omega Ruby / Alpha Sapphire: Dimensional Rift split into Palkia or Dialga and Giratina, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "140030",
+    "becomes": "140055",
+    "reason": "Omega Ruby / Alpha Sapphire: Pathless Plain split into Cobalion, Terrakion and Virizion, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "200006",
+    "becomes": "200011",
+    "reason": "The Crown Tundra: Regi Temples split into Regirock, Regice and Registeel, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "200007",
+    "becomes": "200014",
+    "reason": "The Crown Tundra: Galarian Birds split into Roaming Galarian Articuno, Roaming Galarian Zapdos and Roaming Galarian Moltres, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "200009",
+    "becomes": "200017",
+    "reason": "The Crown Tundra: Swords of Justice split into Cobalion, Terrakion and Virizion, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "220013",
+    "becomes": "220020",
+    "reason": "Legends: Arceus: The Plate of the Lakes split into Uxie, Mesprit and Azelf, one milestone each"
+  },
+  {
+    "table": "tracking.mainline_milestones",
+    "id": "220019",
+    "becomes": "220023",
+    "reason": "Legends: Arceus: Incarnate Forces split into Tornadus, Thundurus, Landorus and Enamorus, one milestone each"
   }
 ]

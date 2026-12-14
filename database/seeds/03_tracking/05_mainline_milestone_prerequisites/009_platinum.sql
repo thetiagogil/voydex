@@ -57,16 +57,22 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (90015, 90010, 9, 1, 1, NULL),
   -- Stark Mountain <- Pokémon League
   (90020, 90015, 9, 1, 1, NULL),
-  -- Lake Guardians opens after Distortion World
-  (90021, 90019, 9, 4, 1, NULL),
+  -- Heatran opens after Stark Mountain
+  (90033, 90020, 9, 4, 1, NULL),
+  -- Uxie opens after Distortion World
+  (90034, 90019, 9, 4, 1, NULL),
+  -- Azelf opens after Distortion World
+  (90035, 90019, 9, 4, 1, NULL),
   -- Roaming Mesprit opens after Distortion World
   (90032, 90019, 9, 4, 1, NULL),
   -- Roaming Cresselia opens after Pokémon League
   (90022, 90015, 9, 4, 1, 'Needs the National Pokédex.'),
-  -- Snowpoint Temple opens after Pokémon League
+  -- Regigigas opens after Pokémon League
   (90023, 90015, 9, 4, 1, 'Needs the National Pokédex, and Regirock, Regice and Registeel brought over from a Game Boy Advance game.'),
-  -- Spear Pillar opens after Pokémon League
-  (90024, 90015, 9, 4, 1, 'Needs the National Pokédex.'),
+  -- Dialga opens after Pokémon League
+  (90036, 90015, 9, 4, 1, 'Needs the National Pokédex.'),
+  -- Palkia opens after Pokémon League
+  (90037, 90015, 9, 4, 1, 'Needs the National Pokédex.'),
   -- Roaming Articuno opens after Pokémon League
   (90025, 90015, 9, 4, 1, 'Needs the National Pokédex.'),
   -- Roaming Zapdos opens after Pokémon League

@@ -29,9 +29,9 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (240005, 240004, 24, 1, 1, NULL),
   -- Bloodmoon Ursaluna opens after Ogerpon
   (240007, 240005, 24, 4, 1, NULL),
-  -- Paradise Barrens opens after Ogerpon
+  -- Okidogi opens after Ogerpon
   (240008, 240005, 24, 4, 1, NULL),
-  -- Wistful Fields opens after Ogerpon
+  -- Munkidori opens after Ogerpon
   (240009, 240005, 24, 4, 1, NULL),
-  -- Oni Mountain opens after Ogerpon
+  -- Fezandipiti opens after Ogerpon
   (240010, 240005, 24, 4, 1, NULL);

@@ -62,13 +62,13 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (70009, 7015, 7, 'battle-opponent', 1, 'Past the Weather Institute. Your rival gives you HM02 Fly afterward.', 219),
   -- Feather Badge -> Winona
   (70009, 7006, 7, 'battle-opponent', 2, NULL, NULL),
-  -- Magma Hideout -> Tabitha
+  -- Team Magma Hideout -> Tabitha
   (70021, 7028, 7, 'battle-opponent', 1, 'Magma Hideout, before Maxie', NULL),
-  -- Magma Hideout -> Maxie
+  -- Team Magma Hideout -> Maxie
   (70021, 7017, 7, 'battle-opponent', 2, 'Magma Hideout, deepest chamber', NULL),
-  -- Aqua Hideout -> May / Brendan (Lilycove City)
+  -- Team Aqua Hideout -> May / Brendan (Lilycove City)
   (70034, 7015, 7, 'battle-opponent', 1, 'In front of the Lilycove Department Store. You can skip this battle.', 157),
-  -- Aqua Hideout -> Matt
+  -- Team Aqua Hideout -> Matt
   (70034, 7030, 7, 'battle-opponent', 2, 'Aqua Hideout, by the submarine', NULL),
   -- Mind Badge -> Tate & Liza
   (70010, 7007, 7, 'battle-opponent', 1, NULL, NULL),
@@ -94,19 +94,19 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (70018, 7026, 7, 'battle-opponent', 1, 'Roams Hoenn routes. You can skip this battle.', NULL),
   -- Roaming Latias or Latios -> Latios
   (70018, 7027, 7, 'battle-opponent', 2, 'Roams Hoenn routes. You can skip this battle.', NULL),
-  -- Defeat Steven -> Steven
+  -- Steven -> Steven
   (70019, 7014, 7, 'battle-opponent', 1, NULL, NULL),
-  -- Sky Pillar -> Rayquaza
+  -- Rayquaza -> Rayquaza
   (70024, 7023, 7, 'battle-opponent', 1, 'Sky Pillar summit. You can skip this battle.', NULL),
-  -- Sealed Chamber -> Regirock
-  (70023, 7020, 7, 'battle-opponent', 1, 'Desert Ruins (Route 111). You can skip this battle.', NULL),
-  -- Sealed Chamber -> Regice
-  (70023, 7021, 7, 'battle-opponent', 2, 'Island Cave (Route 105). You can skip this battle.', NULL),
-  -- Sealed Chamber -> Registeel
-  (70023, 7022, 7, 'battle-opponent', 3, 'Ancient Tomb (Route 120). You can skip this battle.', NULL),
-  -- Terra Cave -> Groudon
+  -- Regirock -> Regirock
+  (70035, 7020, 7, 'battle-opponent', 1, 'Desert Ruins (Route 111). You can skip this battle.', NULL),
+  -- Regice -> Regice
+  (70036, 7021, 7, 'battle-opponent', 1, 'Island Cave (Route 105). You can skip this battle.', NULL),
+  -- Registeel -> Registeel
+  (70037, 7022, 7, 'battle-opponent', 1, 'Ancient Tomb (Route 120). You can skip this battle.', NULL),
+  -- Groudon -> Groudon
   (70025, 7024, 7, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Marine Cave -> Kyogre
+  -- Kyogre -> Kyogre
   (70026, 7025, 7, 'battle-opponent', 1, 'You can skip this battle.', NULL);
 
 -- Battles with their own rules for the player's side: team_size_limit.

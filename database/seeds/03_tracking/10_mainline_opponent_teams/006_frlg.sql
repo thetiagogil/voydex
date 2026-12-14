@@ -341,19 +341,19 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (60017, 6014, 6, NULL, 60001, 'squirtle', NULL, NULL, 5, 65, 6500, 47, NULL),
   -- Blue (chose Squirtle), Pokémon League (Route 22) 6: Venusaur Lv. 53
   (60017, 6014, 6, NULL, 60001, 'squirtle', NULL, NULL, 6, 3, 300, 53, NULL),
-  -- Zapdos, Power Plant 1: Zapdos Lv. 50
+  -- Zapdos, Zapdos 1: Zapdos Lv. 50
   (60023, 6016, 6, NULL, NULL, NULL, NULL, NULL, 1, 145, 14500, 50, NULL),
-  -- Articuno, Seafoam Islands 1: Articuno Lv. 50
+  -- Articuno, Articuno 1: Articuno Lv. 50
   (60024, 6017, 6, NULL, NULL, NULL, NULL, NULL, 1, 144, 14400, 50, NULL),
-  -- Moltres, Mt. Ember 1: Moltres Lv. 50
+  -- Moltres, Moltres 1: Moltres Lv. 50
   (60025, 6018, 6, NULL, NULL, NULL, NULL, NULL, 1, 146, 14600, 50, NULL),
-  -- Ho-Oh, Navel Rock 1: Ho-Oh Lv. 70
-  (60026, 6019, 6, NULL, NULL, NULL, NULL, NULL, 1, 250, 25000, 70, NULL),
-  -- Lugia, Navel Rock 1: Lugia Lv. 70
-  (60026, 6020, 6, NULL, NULL, NULL, NULL, NULL, 1, 249, 24900, 70, NULL),
-  -- Deoxys, Birth Island 1: Deoxys (Attack) Lv. 30
+  -- Ho-Oh, Ho-Oh 1: Ho-Oh Lv. 70
+  (60041, 6019, 6, NULL, NULL, NULL, NULL, NULL, 1, 250, 25000, 70, NULL),
+  -- Lugia, Lugia 1: Lugia Lv. 70
+  (60042, 6020, 6, NULL, NULL, NULL, NULL, NULL, 1, 249, 24900, 70, NULL),
+  -- Deoxys, Deoxys 1: Deoxys (Attack) Lv. 30
   (60027, 6021, 6, NULL, NULL, NULL, NULL, NULL, 1, 386, 38601, 30, NULL),
-  -- Deoxys, Birth Island 1: Deoxys (Defense) Lv. 30
+  -- Deoxys, Deoxys 1: Deoxys (Defense) Lv. 30
   (60027, 6022, 6, NULL, NULL, NULL, NULL, NULL, 1, 386, 38602, 30, NULL),
   -- Raikou (chose Squirtle), Roaming Legendary Beast 1: Raikou Lv. 50
   (60028, 6023, 6, NULL, 60001, 'squirtle', NULL, NULL, 1, 243, 24300, 50, NULL),
@@ -361,7 +361,7 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (60028, 6024, 6, NULL, 60001, 'bulbasaur', NULL, NULL, 1, 244, 24400, 50, NULL),
   -- Suicune (chose Charmander), Roaming Legendary Beast 1: Suicune Lv. 50
   (60028, 6025, 6, NULL, 60001, 'charmander', NULL, NULL, 1, 245, 24500, 50, NULL),
-  -- Mewtwo, Cerulean Cave 1: Mewtwo Lv. 70
+  -- Mewtwo, Mewtwo 1: Mewtwo Lv. 70
   (60029, 6026, 6, NULL, NULL, NULL, NULL, NULL, 1, 150, 15000, 70, NULL),
   -- Marowak, Pokémon Tower 1: Marowak Lv. 30
   (60021, 6027, 6, NULL, NULL, NULL, NULL, NULL, 1, 105, 10500, 30, NULL),

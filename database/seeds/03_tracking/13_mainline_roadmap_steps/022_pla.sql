@@ -50,7 +50,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (22, 13, 727, NULL, 'Past Nature''s Pantry, on the way east into The Heartwood.'),
   -- 14: The Heartwood
   (22, 14, 726, NULL, 'Deep woods around Grandtree Arena. Lian, Kleavor''s warden, turns you away until you beat him. Gather Kleavor''s favourite food for balms, and Mai calls Wyrdeer for you to ride.'),
-  -- 15: Noble Kleavor (milestone)
+  -- 15: Lord Kleavor (milestone)
   (22, 15, NULL, 220003, NULL),
   -- 16: Windswept Run
   (22, 16, 735, NULL, 'A side trip to the east shore of the Fieldlands'' middle, between Deertrack Path, Deertrack Heights and Nature''s Pantry.'),
@@ -78,7 +78,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (22, 27, 721, NULL, 'Calaba calls Ursaluna here. Beat it and she cures it, then lets you ride it to sniff out buried things.'),
   -- 28: Jubilife Village
   (22, 28, 704, NULL, 'Lilligant has gone into a frenzy, and Arezu has gone off alone to help her. Follow her scent across the Mirelands on Ursaluna.'),
-  -- 29: Noble Lilligant (milestone)
+  -- 29: Lady Lilligant (milestone)
   (22, 29, NULL, 220004, NULL),
   -- 30: Gapejaw Bog
   (22, 30, 689, NULL, 'A side trip into the bog between the Golden Lowlands and Sludge Mound.'),
@@ -108,7 +108,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (22, 42, 679, NULL, 'A shore of wrecked ships. Catch the Pokémon Iscan needs here.'),
   -- 43: Firespit Island
   (22, 43, 686, NULL, 'A volcano island across the sea. The Miss Fortune sisters have carried off one of Palina''s Growlithe to the arena at the top.'),
-  -- 44: Noble Arcanine (milestone)
+  -- 44: Lord Arcanine (milestone)
   (22, 44, NULL, 220005, NULL),
   -- 45: Crossing Slope
   (22, 45, 678, NULL, 'A side trip to the hills by the Beachside Camp, at the west edge of the Coastlands.'),
@@ -140,7 +140,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (22, 58, 661, NULL, 'The stones of the Temple of Sinnoh were cut here. Volo catches up with you and Ingo.'),
   -- 59: Clamberclaw Cliffs
   (22, 59, 673, NULL, 'Cliffs too steep to walk. Ingo battles you before he lends you Sneasler to climb them.'),
-  -- 60: Noble Electrode (milestone)
+  -- 60: Lord Electrode (milestone)
   (22, 60, NULL, 220006, NULL),
   -- 61: Sonorous Path
   (22, 61, 723, NULL, 'A side trip east from the Ancient Quarry toward Lonely Spring.'),
@@ -170,7 +170,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (22, 73, 665, NULL, 'Gaeric, Avalugg''s warden and Irida''s teacher, is not sure the lord needs quelling. He battles you to see what you are made of.'),
   -- 74: Snowpoint Temple
   (22, 74, 322, NULL, 'A temple of statues, with a door that opens when you press its three symbols in the right order. Sabi, Braviary''s warden, waits on the roof.'),
-  -- 75: Noble Avalugg (milestone)
+  -- 75: Lord Avalugg (milestone)
   (22, 75, NULL, 220007, NULL),
   -- 76: Crevasse Passage
   (22, 76, 677, NULL, 'A side trip into a short cave from Whiteout Valley north to Bonechill Wastes.'),
@@ -218,31 +218,41 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (22, 97, NULL, 220009, NULL),
   -- 98: Primeval Grotto
   (22, 98, 711, NULL, 'The second Pokémon breaks the Red Chain. Lian, Kleavor''s warden, helps you dig Origin Ore out of the wall here for a ball that can hold it. The Miss Fortune sisters turn up to take the ore and are driven off.'),
-  -- 99: Origin Pokémon (milestone)
+  -- 99: Origin Dialga or Origin Palkia (milestone)
   (22, 99, NULL, 220010, NULL),
   -- 100: Ancient Retreat
   (22, 100, 950, NULL, 'After the credits, Volo and Cogita set you looking for the plates that are still missing.'),
-  -- 101: The Plate of the Lakes (milestone)
-  (22, 101, NULL, 220013, NULL),
-  -- 102: The Plate of Firespit Island (milestone)
-  (22, 102, NULL, 220014, NULL),
-  -- 103: The Plate of Moonview Arena (milestone)
-  (22, 103, NULL, 220015, NULL),
-  -- 104: The Plate of Snowpoint Temple (milestone)
-  (22, 104, NULL, 220016, NULL),
-  -- 105: Stone Portal
-  (22, 105, 949, NULL, 'With every plate but one, Volo asks you to meet him at the Temple of Sinnoh.'),
-  -- 106: Defeat Volo (milestone)
-  (22, 106, NULL, 220011, NULL),
-  -- 107: Meet Arceus (milestone)
-  (22, 107, NULL, 220012, NULL),
-  -- 108: Sand's Reach
-  (22, 108, 714, NULL, 'Two stone pillars stand in the sea off this beach.'),
-  -- 109: The Sea's Legend (milestone)
-  (22, 109, NULL, 220017, NULL),
-  -- 110: Spring Path
-  (22, 110, 724, NULL, 'A path in the Cobalt Coastlands. Turnback Cave opens off it.'),
-  -- 111: On the Trail of Giratina (milestone)
-  (22, 111, NULL, 220018, NULL),
-  -- 112: Incarnate Forces (milestone)
-  (22, 112, NULL, 220019, NULL);
+  -- 101: Uxie (milestone)
+  (22, 101, NULL, 220020, NULL),
+  -- 102: Mesprit (milestone)
+  (22, 102, NULL, 220021, NULL),
+  -- 103: Azelf (milestone)
+  (22, 103, NULL, 220022, NULL),
+  -- 104: Heatran (milestone)
+  (22, 104, NULL, 220014, NULL),
+  -- 105: Cresselia (milestone)
+  (22, 105, NULL, 220015, NULL),
+  -- 106: Regigigas (milestone)
+  (22, 106, NULL, 220016, NULL),
+  -- 107: Stone Portal
+  (22, 107, 949, NULL, 'With every plate but one, Volo asks you to meet him at the Temple of Sinnoh.'),
+  -- 108: Volo (milestone)
+  (22, 108, NULL, 220011, NULL),
+  -- 109: Arceus (milestone)
+  (22, 109, NULL, 220012, NULL),
+  -- 110: Sand's Reach
+  (22, 110, 714, NULL, 'Two stone pillars stand in the sea off this beach.'),
+  -- 111: Manaphy (milestone)
+  (22, 111, NULL, 220017, NULL),
+  -- 112: Spring Path
+  (22, 112, 724, NULL, 'A path in the Cobalt Coastlands. Turnback Cave opens off it.'),
+  -- 113: Giratina (milestone)
+  (22, 113, NULL, 220018, NULL),
+  -- 114: Tornadus (milestone)
+  (22, 114, NULL, 220023, NULL),
+  -- 115: Thundurus (milestone)
+  (22, 115, NULL, 220024, NULL),
+  -- 116: Landorus (milestone)
+  (22, 116, NULL, 220025, NULL),
+  -- 117: Enamorus (milestone)
+  (22, 117, NULL, 220026, NULL);

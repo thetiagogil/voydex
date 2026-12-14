@@ -5156,6 +5156,7 @@ export type Database = {
           created_at: string;
           description: string | null;
           game_id: number | null;
+          history_title: string | null;
           id: number;
           is_required_for_completion: boolean;
           location_id: number | null;
@@ -5173,6 +5174,7 @@ export type Database = {
           created_at?: string;
           description?: string | null;
           game_id?: number | null;
+          history_title?: string | null;
           id: number;
           is_required_for_completion?: boolean;
           location_id?: number | null;
@@ -5189,6 +5191,7 @@ export type Database = {
           created_at?: string;
           description?: string | null;
           game_id?: number | null;
+          history_title?: string | null;
           id?: number;
           is_required_for_completion?: boolean;
           location_id?: number | null;

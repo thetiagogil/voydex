@@ -3,7 +3,7 @@
 /*
  * Checks that the voydex-assets checkout has a picture for everything the
  * seeds name: every Pokémon form (HOME sprites and official art, normal and
- * shiny), game cover, trainer portrait and gym badge. A missing file is not
+ * shiny), game cover, trainer portrait, gym badge and Z-Crystal. A missing file is not
  * an error in the app (it shows a letter or the type's icon instead), so
  * nothing else notices it. Items are left out: only held items and Poké
  * Balls have sprites, and the rest keep their stand-in icon on purpose.
@@ -124,11 +124,8 @@ export const listExpectedImages = (rows) => {
       add("games/covers", row.slug);
     } else if (table === "tracking.mainline_opponents") {
       add("trainers", row.sprite_slug);
-    } else if (
-      table === "tracking.mainline_badges" &&
-      /* Alola's Z-Crystals wear their type's icon. */
-      row.kind !== "z-crystal"
-    ) {
+    } else if (table === "tracking.mainline_badges") {
+      /* A gym's badge, or the Z-Crystal an Alola trial hands out. */
       add("badges", row.sprite_slug);
     }
   }

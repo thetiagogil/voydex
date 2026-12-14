@@ -327,22 +327,22 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (90020, 9014, 9, NULL, 90001, 'piplup', NULL, NULL, 6, 389, 38900, 65, 187),
   -- Giratina, Distortion World 1: Giratina (Origin) Lv. 47
   (90019, 9016, 9, NULL, NULL, NULL, NULL, NULL, 1, 487, 48701, 47, NULL),
-  -- Uxie, Lake Guardians 1: Uxie Lv. 50
-  (90021, 9017, 9, NULL, NULL, NULL, NULL, NULL, 1, 480, 48000, 50, NULL),
-  -- Azelf, Lake Guardians 1: Azelf Lv. 50
-  (90021, 9018, 9, NULL, NULL, NULL, NULL, NULL, 1, 482, 48200, 50, NULL),
+  -- Uxie, Uxie 1: Uxie Lv. 50
+  (90034, 9017, 9, NULL, NULL, NULL, NULL, NULL, 1, 480, 48000, 50, NULL),
+  -- Azelf, Azelf 1: Azelf Lv. 50
+  (90035, 9018, 9, NULL, NULL, NULL, NULL, NULL, 1, 482, 48200, 50, NULL),
   -- Mesprit, Roaming Mesprit 1: Mesprit Lv. 50
   (90032, 9019, 9, NULL, NULL, NULL, NULL, NULL, 1, 481, 48100, 50, NULL),
-  -- Heatran, Stark Mountain 1: Heatran Lv. 50
-  (90020, 9020, 9, NULL, NULL, NULL, NULL, NULL, 1, 485, 48500, 50, NULL),
+  -- Heatran, Heatran 1: Heatran Lv. 50
+  (90033, 9020, 9, NULL, NULL, NULL, NULL, NULL, 1, 485, 48500, 50, NULL),
   -- Cresselia, Roaming Cresselia 1: Cresselia Lv. 50
   (90022, 9021, 9, NULL, NULL, NULL, NULL, NULL, 1, 488, 48800, 50, NULL),
-  -- Regigigas, Snowpoint Temple 1: Regigigas Lv. 1
+  -- Regigigas, Regigigas 1: Regigigas Lv. 1
   (90023, 9022, 9, NULL, NULL, NULL, NULL, NULL, 1, 486, 48600, 1, NULL),
-  -- Dialga, Spear Pillar 1: Dialga Lv. 70
-  (90024, 9023, 9, NULL, NULL, NULL, NULL, NULL, 1, 483, 48300, 70, NULL),
-  -- Palkia, Spear Pillar 1: Palkia Lv. 70
-  (90024, 9024, 9, NULL, NULL, NULL, NULL, NULL, 1, 484, 48400, 70, NULL),
+  -- Dialga, Dialga 1: Dialga Lv. 70
+  (90036, 9023, 9, NULL, NULL, NULL, NULL, NULL, 1, 483, 48300, 70, NULL),
+  -- Palkia, Palkia 1: Palkia Lv. 70
+  (90037, 9024, 9, NULL, NULL, NULL, NULL, NULL, 1, 484, 48400, 70, NULL),
   -- Articuno, Roaming Articuno 1: Articuno Lv. 60
   (90025, 9025, 9, NULL, NULL, NULL, NULL, NULL, 1, 144, 14400, 60, NULL),
   -- Zapdos, Roaming Zapdos 1: Zapdos Lv. 60

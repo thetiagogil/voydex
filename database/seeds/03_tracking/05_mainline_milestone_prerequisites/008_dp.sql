@@ -57,15 +57,17 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (80015, 80010, 8, 1, 1, NULL),
   -- Fight Area <- Pokémon League
   (80019, 80015, 8, 1, 1, NULL),
-  -- Stark Mountain <- Fight Area
+  -- Heatran <- Fight Area
   (80024, 80019, 8, 1, 1, NULL),
-  -- Lake Guardians opens after Spear Pillar
-  (80020, 80018, 8, 4, 1, NULL),
+  -- Uxie opens after Spear Pillar
+  (80032, 80018, 8, 4, 1, NULL),
+  -- Azelf opens after Spear Pillar
+  (80033, 80018, 8, 4, 1, NULL),
   -- Roaming Mesprit opens after Spear Pillar
   (80031, 80018, 8, 4, 1, NULL),
-  -- Turnback Cave opens after Pokémon League
+  -- Giratina opens after Pokémon League
   (80021, 80015, 8, 4, 1, NULL),
   -- Roaming Cresselia opens after Pokémon League
   (80022, 80015, 8, 4, 1, 'Needs the National Pokédex.'),
-  -- Snowpoint Temple opens after Pokémon League
+  -- Regigigas opens after Pokémon League
   (80023, 80015, 8, 4, 1, 'Needs the National Pokédex, and Regirock, Regice and Registeel brought over from a Game Boy Advance game.');

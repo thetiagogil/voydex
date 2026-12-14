@@ -319,11 +319,11 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     -- Wally: Gardevoir Lv. 45: Double Team, Calm Mind, Psychic, Future Sight
     (70016, 7016, NULL, NULL, NULL, NULL, 5, ARRAY[104, 347, 94, 248]),
     -- Regirock: Regirock Lv. 40: Rock Throw, Curse, Superpower, Ancient Power
-    (70023, 7020, NULL, NULL, NULL, NULL, 1, ARRAY[88, 174, 276, 246]),
+    (70035, 7020, NULL, NULL, NULL, NULL, 1, ARRAY[88, 174, 276, 246]),
     -- Regice: Regice Lv. 40: Icy Wind, Curse, Superpower, Ancient Power
-    (70023, 7021, NULL, NULL, NULL, NULL, 1, ARRAY[196, 174, 276, 246]),
+    (70036, 7021, NULL, NULL, NULL, NULL, 1, ARRAY[196, 174, 276, 246]),
     -- Registeel: Registeel Lv. 40: Metal Claw, Curse, Superpower, Ancient Power
-    (70023, 7022, NULL, NULL, NULL, NULL, 1, ARRAY[232, 174, 276, 246]),
+    (70037, 7022, NULL, NULL, NULL, NULL, 1, ARRAY[232, 174, 276, 246]),
     -- Rayquaza: Rayquaza Lv. 70: Fly, Rest, Extreme Speed, Outrage
     (70024, 7023, NULL, NULL, NULL, NULL, 1, ARRAY[19, 156, 245, 200]),
     -- Groudon: Groudon Lv. 70: Fire Blast, Rest, Fissure, Solar Beam

@@ -43,9 +43,9 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (170022, 170028, 17, 1, 1, NULL),
   -- Marsh Badge <- Silph Co.
   (170009, 170022, 17, 1, 1, NULL),
-  -- Snorlax Encounter <- Marsh Badge
+  -- Snorlax <- Marsh Badge
   (170007, 170009, 17, 1, 1, NULL),
-  -- Soul Badge <- Snorlax Encounter
+  -- Soul Badge <- Snorlax
   (170008, 170007, 17, 1, 1, NULL),
   -- Pokémon Mansion <- Soul Badge
   (170030, 170008, 17, 1, 1, NULL),
@@ -55,17 +55,17 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (170011, 170010, 17, 1, 1, NULL),
   -- Pokémon League <- Earth Badge
   (170016, 170011, 17, 1, 1, NULL),
-  -- Battle Blue <- Pokémon League
+  -- Blue <- Pokémon League
   (170018, 170016, 17, 1, 1, NULL),
-  -- Battle Green <- Battle Blue
+  -- Green <- Blue
   (170019, 170018, 17, 1, 1, NULL),
-  -- Battle Red <- Battle Green
+  -- Red <- Green
   (170027, 170019, 17, 1, 1, NULL),
-  -- Power Plant opens after Soul Badge
+  -- Zapdos opens after Soul Badge
   (170023, 170008, 17, 4, 1, 'Needs Sea Skim, which you learn in Fuchsia City.'),
-  -- Seafoam Islands opens after Soul Badge
+  -- Articuno opens after Soul Badge
   (170024, 170008, 17, 4, 1, 'Needs Sea Skim, which you learn in Fuchsia City.'),
-  -- Victory Road opens after Earth Badge
+  -- Moltres opens after Earth Badge
   (170025, 170011, 17, 4, 1, NULL),
-  -- Cerulean Cave opens after Pokémon League
+  -- Mewtwo opens after Pokémon League
   (170026, 170016, 17, 4, 1, NULL);

@@ -285,13 +285,13 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (20017, 2014, 2, NULL, NULL, NULL, 'rival-vaporeon', 'Rival''s Eevee evolved into Vaporeon', 5, 64, 6400, 50),
   -- Blue (Rival's Eevee evolved into Vaporeon), Pokémon League (Route 22) 6: Vaporeon Lv. 53
   (20017, 2014, 2, NULL, NULL, NULL, 'rival-vaporeon', 'Rival''s Eevee evolved into Vaporeon', 6, 134, 13400, 53),
-  -- Zapdos, Power Plant 1: Zapdos Lv. 50
+  -- Zapdos, Zapdos 1: Zapdos Lv. 50
   (20023, 2016, 2, NULL, NULL, NULL, NULL, NULL, 1, 145, 14500, 50),
-  -- Articuno, Seafoam Islands 1: Articuno Lv. 50
+  -- Articuno, Articuno 1: Articuno Lv. 50
   (20024, 2017, 2, NULL, NULL, NULL, NULL, NULL, 1, 144, 14400, 50),
-  -- Moltres, Victory Road 1: Moltres Lv. 50
+  -- Moltres, Moltres 1: Moltres Lv. 50
   (20025, 2018, 2, NULL, NULL, NULL, NULL, NULL, 1, 146, 14600, 50),
-  -- Mewtwo, Cerulean Cave 1: Mewtwo Lv. 70
+  -- Mewtwo, Mewtwo 1: Mewtwo Lv. 70
   (20026, 2019, 2, NULL, NULL, NULL, NULL, NULL, 1, 150, 15000, 70),
   -- Jessie & James, Mt. Moon 1: Ekans Lv. 14
   (20004, 2020, 2, NULL, NULL, NULL, NULL, NULL, 1, 23, 2300, 14),
