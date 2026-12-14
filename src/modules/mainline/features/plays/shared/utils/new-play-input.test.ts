@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  defaultPlayName,
+  getDefaultPlayName,
   NewPlayInputError,
   parseNewPlayInput,
 } from "./new-play-input";
@@ -14,6 +14,18 @@ const valid = {
   startedOn: "2026-10-13",
   trainerName: " Tiago ",
 };
+
+describe("getDefaultPlayName", () => {
+  it.each([
+    ["Blue", "Blue Journey"],
+    ["Ruby", "Ruby Journey"],
+    ["Black 2", "Black 2 Journey"],
+    ["Legends: Z-A", "Legends: Z-A Journey"],
+    ["Let's Go, Pikachu!", "Let's Go, Pikachu! Journey"],
+  ])("names a %s Play %s", (gameShortName, name) => {
+    expect(getDefaultPlayName(gameShortName)).toBe(name);
+  });
+});
 
 describe("parseNewPlayInput", () => {
   it("trims names, dedupes expansions and keeps the partner", () => {
@@ -38,7 +50,7 @@ describe("parseNewPlayInput", () => {
     ).toThrow("The trainer name can be at most 12 characters.");
   });
 
-  it("falls back to the default name and allows deciding the partner later", () => {
+  it("reads an empty name as none and allows deciding the partner later", () => {
     const input = parseNewPlayInput({
       ...valid,
       partner: null,
@@ -46,7 +58,7 @@ describe("parseNewPlayInput", () => {
       trainerName: "",
     });
 
-    expect(input.playName).toBe(defaultPlayName);
+    expect(input.playName).toBeNull();
     expect(input.partner).toBeNull();
     expect(input.trainerName).toBeNull();
   });

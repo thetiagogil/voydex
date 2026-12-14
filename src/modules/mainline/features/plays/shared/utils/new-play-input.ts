@@ -20,7 +20,8 @@ export type NewPlayInput = {
   gameSlug: string;
   /* The first partner, or null to decide later. */
   partner: { formId: number; speciesId: number } | null;
-  playName: string;
+  /* Null when left empty: the Play then takes its game's default name. */
+  playName: string | null;
   /* The viewer's calendar day ("YYYY-MM-DD"), so "Started today" is their today. */
   startedOn: string;
   /*
@@ -33,7 +34,9 @@ export type NewPlayInput = {
 
 export class NewPlayInputError extends Error {}
 
-export const defaultPlayName = "New Journey";
+/* The name a Play starts with, its game's and "Journey": "Blue Journey". */
+export const getDefaultPlayName = (gameShortName: string) =>
+  `${gameShortName} Journey`;
 
 const isRealDay = (value: string) => {
   const date = new Date(`${value}T00:00:00Z`);
@@ -57,9 +60,8 @@ const optionalTextSchema = (label: string, maxLength: number) =>
 /*
  * Checks what the New Play form sent before anything is written: a known
  * game's slug, a partner as a species and form, the expansions as ids, a
- * real calendar day, a name within the Play's limits (the default when
- * empty), an optional trainer name, what it tracks and the rules it starts
- * with.
+ * real calendar day, a name within the Play's limits (none when empty), an
+ * optional trainer name, what it tracks and the rules it starts with.
  */
 const newPlayInputSchema = z.object(
   {
@@ -93,9 +95,7 @@ const newPlayInputSchema = z.object(
         error: "The start day isn't a real date.",
       })
       .refine(isRealDay, { error: "The start day isn't a real date." }),
-    playName: optionalTextSchema("The Play name", 200).transform(
-      (name) => name ?? defaultPlayName,
-    ),
+    playName: optionalTextSchema("The Play name", 200),
     trainerName: optionalTextSchema(
       "The trainer name",
       TRAINER_NAME_MAX_LENGTH,
