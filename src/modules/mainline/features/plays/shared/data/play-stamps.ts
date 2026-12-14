@@ -155,7 +155,8 @@ export const getMilestoneBadge = ({
 
 /*
  * What the stamp card prints under a stamp: a badge without its "Badge", a
- * trial by its captain (or place) and a Grand Trial by its kahuna.
+ * trial by its captain (or place) and a Grand Trial by its kahuna: "Lana"
+ * for Lana's Trial, "Hala" for Hala's Grand Trial.
  */
 export const getPlayStampLabel = (kind: PlayStamp["kind"], name: string) => {
   if (kind === "gym") {
@@ -163,10 +164,12 @@ export const getPlayStampLabel = (kind: PlayStamp["kind"], name: string) => {
   }
 
   if (kind === "trial") {
-    return name.replace(/ Trial$/, "");
+    return name.replace(/(['’]s)? Trial$/, "");
   }
 
-  return kind === "grand-trial" ? name.replace(/^Grand Trial /, "") : name;
+  return kind === "grand-trial"
+    ? name.replace(/(['’]s)? Grand Trial$/, "")
+    : name;
 };
 
 /* The first stamp not yet earned is the next one. */

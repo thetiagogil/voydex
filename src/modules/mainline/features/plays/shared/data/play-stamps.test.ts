@@ -94,11 +94,11 @@ describe("play stamps", () => {
   });
 
   it("prints a trial by its captain and a Grand Trial by its kahuna", () => {
-    expect(getPlayStampLabel("trial", "Lana Trial")).toBe("Lana");
+    expect(getPlayStampLabel("trial", "Lana's Trial")).toBe("Lana");
     expect(getPlayStampLabel("trial", "Vast Poni Canyon Trial")).toBe(
       "Vast Poni Canyon",
     );
-    expect(getPlayStampLabel("grand-trial", "Grand Trial Hala")).toBe("Hala");
+    expect(getPlayStampLabel("grand-trial", "Hala's Grand Trial")).toBe("Hala");
   });
 
   it("stamps gyms, and the trials that hand out a Z-Crystal", () => {

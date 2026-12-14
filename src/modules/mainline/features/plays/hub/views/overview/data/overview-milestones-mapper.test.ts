@@ -52,7 +52,7 @@ describe("orderPlayMilestones on Overview's rows", () => {
 
 describe("getOverviewMilestoneSummary", () => {
   it("counts required milestones only, as Story's ring does", () => {
-    // FireRed: the optional Fossil Choice sits between Boulder and Cascade.
+    // FireRed: the optional Choose Fossil sits between Boulder and Cascade.
     const summary = getOverviewMilestoneSummary([
       milestone({
         is_completed: true,
@@ -62,7 +62,7 @@ describe("getOverviewMilestoneSummary", () => {
       milestone({
         is_required_for_completion: false,
         milestone_id: 2,
-        milestone_name: "Fossil Choice",
+        milestone_name: "Choose Fossil",
         sort_order: 2,
       }),
       milestone({
@@ -174,7 +174,7 @@ describe("getOverviewMilestoneSummary chapter", () => {
             category_id: 102,
             category_name: "DLC Story",
             milestone_id: 52,
-            milestone_name: "Steed Choice",
+            milestone_name: "Choose Steed",
             sort_order: 3,
             version_group_id: 2,
           }),
@@ -189,7 +189,7 @@ describe("getOverviewMilestoneSummary chapter", () => {
       }),
     );
 
-    expect(summary.nextMilestone?.milestone_name).toBe("Steed Choice");
+    expect(summary.nextMilestone?.milestone_name).toBe("Choose Steed");
     expect(summary.nextMilestoneChapter).toEqual({
       completed: 1,
       name: "DLC Story",

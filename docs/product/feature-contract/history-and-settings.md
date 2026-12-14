@@ -33,14 +33,21 @@ player wrote one. A card with nothing more to say has no such line and opens no 
 a link to its moment in History (Home, a day's moments) opens no tip either:
 it prints those words under what happened, two lines at most.
 A status change reads "Marked as Paused."
-A milestone moment (#484) says what you did, in the past tense: a rule for
-each kind that has one ("Earned the Boulder Badge", "Cleared the Lana Trial",
-"Beat Kahuna Hala", "Beat Champion Lance", "Beat the Stony Cliff Titan",
-"Beat Giacomo of the Dark Crew", "Quelled Noble Arcanine", "Chose Treecko",
-"Reached Rank X", and "Faced Mewtwo" for a legend met alone), else the
-milestone's own name. A moment saved with words of its own keeps them (the
-partner you started with reads "Bulbasaur chose you"), and Story keeps its
-names. A
+A milestone moment (#484) says what you did, in the past tense. What you
+chose comes first ("Chose Treecko", "Chose the Helix Fossil"). Then the
+line the game data writes by hand (`history_title`), for a story beat no
+rule can word ("Beat Giovanni at Silph Co.", "Got the Pokédex from Professor
+Oak"). Then the rule of its kind: "Earned the Boulder Badge", "Cleared
+Lana's Trial", "Beat Kahuna Hala", "Beat Champion Lance" (or "Beat Champion
+Alder" where the milestone is named so), "Beat the Stony Cliff Titan",
+"Beat Giacomo of the Dark Crew", "Quelled Lord Arcanine", "Reached Rank X".
+A milestone that is one fight says who it was against: "Faced Mewtwo" for a
+Pokémon (the one the milestone names, or the only one a Legendary Pokémon
+milestone holds in this Play, since you may catch it or beat it), "Calmed
+Rogue Mega Mawile" for a rogue one, "Beat Red" for a trainer the milestone
+is named for. Else the milestone's own name. A moment saved with words of
+its own keeps them (the partner you started with reads "Bulbasaur chose
+you"), and Story keeps its names. A
 Pokémon is one you met alone when it has no portrait and every Pokémon it
 brings is the one it is named after (its forms, never an ally's team), or
 when it is a totem, a titan or a noble. Where it or who you met depends on a

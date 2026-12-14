@@ -45,6 +45,7 @@ describe("MilestoneMomentTip", () => {
   const facts = {
     badgeName: "Boulder Badge",
     choice: null,
+    historyTitle: null,
     gameText: "Beat Brock and his Rock types at Pewter Gym.",
     kind: "Gym",
     name: "Boulder Badge",

@@ -86,18 +86,18 @@ describe("buildMainlinePlayBadgeCase", () => {
           badge_refs: [{ sprite_slug: "normalium-z", type_id: 1 }],
           is_completed: true,
           milestone_id: 1,
-          milestone_name: "Ilima Trial",
+          milestone_name: "Ilima's Trial",
           milestone_type_slug: "trial",
         }),
         milestone({
           badge_refs: [{ type_id: 7 }],
           milestone_id: 2,
-          milestone_name: "Grand Trial Hala",
+          milestone_name: "Hala's Grand Trial",
           milestone_type_slug: "grand-trial",
         }),
         milestone({
           milestone_id: 3,
-          milestone_name: "Ilima Bonus Trial",
+          milestone_name: "Ilima's Bonus Trial",
           milestone_type_slug: "trial",
         }),
         milestone({

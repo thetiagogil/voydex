@@ -160,6 +160,7 @@ const unknownMomentKind: OtherMomentKind = {
 const emptyMomentMilestone: MomentMilestone = {
   badgeName: null,
   choice: null,
+  historyTitle: null,
   kind: null,
   name: null,
   opponents: [],

@@ -7,6 +7,7 @@ import {
   type MomentMilestone,
   type MomentMilestoneRow,
   type MomentMilestoneSource,
+  type MomentOpponent,
   type MomentOpponentTeamRow,
   saysWords,
 } from "./play-moment-milestones";
@@ -47,6 +48,7 @@ const source = (
     [484, { name: "Palkia (Origin Forme)", slug: "palkia-origin" }],
   ]),
   gameId: RUBY,
+  historyTitleByMilestoneId: new Map(),
   milestones: [],
   opponentGameIdById: new Map(),
   teamRows: [],
@@ -82,6 +84,7 @@ const lone = (name: string, role = "boss", opponentId = 9) => ({
 const milestone = (overrides: Partial<MomentMilestone>): MomentMilestone => ({
   badgeName: null,
   choice: null,
+  historyTitle: null,
   kind: "Story",
   name: "Mt. Chimney",
   opponents: [],
@@ -415,7 +418,7 @@ describe("getMomentMilestoneSubject", () => {
     expect(
       getMomentMilestoneSubject(
         milestone({
-          name: "Kimono Girls' Ritual",
+          name: "Kimono Girls",
           opponents: [
             { ...trainer, name: "Kimono Girls", portraitUrl: null },
             carmine,
@@ -443,12 +446,17 @@ describe("getMomentMilestoneSubject", () => {
 });
 
 describe("getMomentMilestoneTitle", () => {
-  const opponent = (name: string, role: string) => ({
+  const opponent = (name: string, role: string): MomentOpponent => ({
     name,
     pokemon: null,
     portraitUrl: null,
     role,
     typeSlug: null,
+  });
+  /* A Pokémon you meet alone, with its picture. */
+  const met = (name: string): MomentOpponent => ({
+    ...opponent(name, "boss"),
+    pokemon: { imageUrl: `/${name}.webp`, name, typeSlugs: [] },
   });
 
   it.each([
@@ -457,12 +465,16 @@ describe("getMomentMilestoneTitle", () => {
       "Earned the Boulder Badge",
     ],
     [
-      milestone({ name: "Lana Trial", typeSlug: "trial" }),
-      "Cleared the Lana Trial",
+      milestone({ name: "Lana's Trial", typeSlug: "trial" }),
+      "Cleared Lana's Trial",
+    ],
+    [
+      milestone({ name: "Vast Poni Canyon Trial", typeSlug: "trial" }),
+      "Cleared the Vast Poni Canyon Trial",
     ],
     [
       milestone({
-        name: "Grand Trial Hala",
+        name: "Hala's Grand Trial",
         opponents: [opponent("Hau", "rival"), opponent("Hala", "kahuna")],
         typeSlug: "grand-trial",
       }),
@@ -489,13 +501,13 @@ describe("getMomentMilestoneTitle", () => {
       "Beat Giacomo of the Dark Crew",
     ],
     [
-      milestone({ name: "Noble Arcanine", typeSlug: "noble" }),
-      "Quelled Noble Arcanine",
+      milestone({ name: "Lord Arcanine", typeSlug: "noble" }),
+      "Quelled Lord Arcanine",
     ],
     [
       milestone({
         choice: { label: "Helix Fossil (Omanyte)", pokemon: null },
-        name: "Fossil Choice",
+        name: "Choose Fossil",
         typeSlug: "decision",
       }),
       "Chose the Helix Fossil",
@@ -514,20 +526,102 @@ describe("getMomentMilestoneTitle", () => {
     ],
     [
       milestone({
-        name: "Cerulean Cave",
+        name: "Mewtwo",
+        opponents: [met("Mewtwo")],
+        typeSlug: "legendary",
+      }),
+      "Faced Mewtwo",
+    ],
+    /* The one a legendary's milestone holds in this Play, whoever is by it. */
+    [
+      milestone({
+        name: "Zekrom or Reshiram",
+        opponents: [opponent("N", "boss"), met("Zekrom")],
+        typeSlug: "legendary",
+      }),
+      "Faced Zekrom",
+    ],
+    /* The one a showdown is named for, with a trainer before it. */
+    [
+      milestone({
+        name: "Ogerpon",
+        opponents: [opponent("Kieran", "rival"), met("Ogerpon")],
+        typeSlug: "boss",
+      }),
+      "Faced Ogerpon",
+    ],
+    /* A place that holds one fight says who it was. */
+    [
+      milestone({
+        name: "Cave of Origin",
+        opponents: [met("Groudon")],
+        typeSlug: "boss",
+      }),
+      "Faced Groudon",
+    ],
+    [
+      milestone({
+        name: "Rogue Mega Mawile",
+        opponents: [opponent("Philippe", "boss"), met("Rogue Mega Mawile")],
+        typeSlug: "boss",
+      }),
+      "Calmed Rogue Mega Mawile",
+    ],
+    [
+      milestone({
+        name: "Red",
+        opponents: [opponent("Red", "boss")],
+        typeSlug: "boss",
+      }),
+      "Beat Red",
+    ],
+    [
+      milestone({
+        name: "Commander Kamado",
         opponents: [
-          {
-            ...opponent("Mewtwo", "boss"),
-            pokemon: {
-              imageUrl: "/mewtwo.webp",
-              name: "Mewtwo",
-              typeSlugs: [],
-            },
-          },
+          opponent("Beni", "boss"),
+          opponent("Commander Kamado", "boss"),
+          met("Dialga"),
         ],
         typeSlug: "boss",
       }),
-      "Faced Mewtwo",
+      "Beat Commander Kamado",
+    ],
+    [
+      milestone({
+        name: "Champion Alder",
+        opponents: [opponent("Alder", "champion")],
+        typeSlug: "champion",
+      }),
+      "Beat Champion Alder",
+    ],
+    /* The line the game data writes by hand comes before a rule. */
+    [
+      milestone({
+        historyTitle: "Became Alola's first Champion",
+        name: "Pokémon League",
+        opponents: [opponent("Professor Kukui", "champion")],
+        typeSlug: "champion",
+      }),
+      "Became Alola's first Champion",
+    ],
+    [
+      milestone({
+        historyTitle: "Beat Giovanni at Silph Co.",
+        name: "Silph Co.",
+        opponents: [opponent("Giovanni", "boss")],
+      }),
+      "Beat Giovanni at Silph Co.",
+    ],
+    /* What you chose comes before both. */
+    [
+      milestone({
+        choice: { label: "Latias", pokemon: null },
+        historyTitle: "Met the roaming Pokémon",
+        name: "Roaming Latias or Latios",
+        typeSlug: "decision",
+      }),
+      "Chose Latias",
     ],
   ])("says what you did: %#", (facts, title) => {
     expect(getMomentMilestoneTitle(facts)).toBe(title);
@@ -551,6 +645,40 @@ describe("getMomentMilestoneTitle", () => {
     expect(
       getMomentMilestoneTitle(
         milestone({ opponents: [opponent("Maxie", "boss")] }),
+      ),
+    ).toBeNull();
+    /* Two it could be (the steed and Calyrex), or one with no picture. */
+    expect(
+      getMomentMilestoneTitle(
+        milestone({
+          name: "Ultra Necrozma",
+          opponents: [met("Necrozma"), met("Ultra Necrozma")],
+          typeSlug: "boss",
+        }),
+      ),
+    ).toBeNull();
+    expect(
+      getMomentMilestoneTitle(
+        milestone({
+          name: "Calyrex",
+          opponents: [
+            {
+              ...met("Calyrex"),
+              pokemon: { imageUrl: null, name: "Calyrex", typeSlugs: [] },
+            },
+          ],
+          typeSlug: "boss",
+        }),
+      ),
+    ).toBeNull();
+    /* A set of legends is no one fight. */
+    expect(
+      getMomentMilestoneTitle(
+        milestone({
+          name: "Ramanas Park",
+          opponents: [met("Regirock"), met("Regice")],
+          typeSlug: "legendary",
+        }),
       ),
     ).toBeNull();
     expect(getMomentMilestoneTitle(null)).toBeNull();

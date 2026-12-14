@@ -34,6 +34,8 @@ export type MomentMilestone = {
   badgeName: string | null;
   /* The option you picked, when it is a choice you recorded. */
   choice: { label: string; pokemon: MomentPokemon | null } | null;
+  /* What History says you did there, where the game data writes it itself. */
+  historyTitle: string | null;
   /* Its kind, as the game data names it: "Gym", "Boss", "Champion". */
   kind: string | null;
   /* The milestone's own name, as Story says it: "Boulder Badge". */
@@ -78,6 +80,8 @@ export type MomentMilestoneSource = {
   /* Each opponent's game, where it is one version's only. */
   opponentGameIdById: ReadonlyMap<number, number | null>;
   formById: ReadonlyMap<number, { name: string; slug: string | null }>;
+  /* The titles the game data writes by hand, by milestone. */
+  historyTitleByMilestoneId: ReadonlyMap<number, string>;
   milestones: readonly MomentMilestoneRow[];
   teamRows: readonly MomentOpponentTeamRow[];
   typeSlugById: ReadonlyMap<number, string>;
@@ -382,6 +386,8 @@ export const buildMomentMilestones = (
             {
               badgeName: asString(toRecords(row.badge_refs)[0]?.name),
               choice: getChoice(row, source),
+              historyTitle:
+                source.historyTitleByMilestoneId.get(row.milestone_id) ?? null,
               kind: row.milestone_type_name,
               name: row.milestone_name,
               opponents: getOpponents(
@@ -408,6 +414,7 @@ const titleRoleByTypeSlug: Record<string, string> = {
 };
 
 const DECISION_TYPE = "decision";
+const LEGENDARY_TYPE = "legendary";
 
 /* A line says these words whole: "N" is not in "Dragonspiral Tower". */
 export const saysWords = (line: string, words: string | null | undefined) => {
@@ -433,7 +440,7 @@ const hasPicture = (opponent: MomentOpponent) =>
  * Pokémon you chose; else whoever its title names (Diantha, though AZ comes
  * after her); else whoever the milestone is named after (Ogerpon, though
  * Carmine comes after it); else the last one you battled there (Giovanni at
- * the end of Silph Co., Mewtwo in Cerulean Cave). A choice shows only what
+ * the end of Silph Co., Kyogre in the Cave of Origin). A choice shows only what
  * you chose, and a trainer with no portrait leaves the milestone's own mark.
  */
 export type MomentMilestoneSubject =
@@ -483,27 +490,52 @@ const getChoiceName = (label: string) => {
   return thing && thing !== label ? `the ${thing}` : label;
 };
 
-/*
- * What you did, in the past tense, as History says a milestone: "Earned the
- * Boulder Badge", "Beat Champion Leon", "Chose Scorbunny". A rule for each
- * kind that has one (gyms, trials, the League, titans, crews, nobles,
- * choices, ranks, and a legend you met alone), else null: the caller keeps
- * the milestone's own name. Story keeps its names.
- */
-export const getMomentMilestoneTitle = (
-  milestone: MomentMilestone | null | undefined,
-): string | null => {
-  const name = milestone?.name?.trim();
+/* "Ilima's Trial" is his already: no "the" before it. */
+const isSomeones = (name: string) => /['’]s /.test(name);
 
-  if (!milestone || !name) {
-    return null;
+/* The milestone is named for this trainer: "Red", "Commander Kamado". */
+const isNamedFor = (name: string, trainer: string) =>
+  name === trainer || name.endsWith(` ${trainer}`);
+
+/*
+ * A milestone that is one fight says who it was against. A rogue Pokémon is
+ * calmed. A Pokémon is faced, since you may catch it or beat it: the one
+ * the milestone names (Ogerpon, with Kieran before it), or the only one a
+ * legendary's milestone holds in this Play (the Latios of "Roaming Latios
+ * or Latias"). A trainer the milestone is named for is beaten.
+ */
+const getFightTitle = (milestone: MomentMilestone, name: string) => {
+  if (/^Rogue /.test(name)) {
+    return `Calmed ${name}`;
   }
 
+  const pokemon = milestone.opponents.flatMap((opponent) =>
+    opponent.pokemon ? [opponent.pokemon] : [],
+  );
+  const named = pokemon.filter((one) => saysWords(name, one.name));
+  const isOneFight =
+    milestone.typeSlug === LEGENDARY_TYPE || milestone.opponents.length === 1;
+  const met = named.length ? named : isOneFight ? pokemon : [];
+
+  /* Only one the Play can name and picture: not Calyrex before its steed. */
+  if (met.length === 1 && met[0].imageUrl) {
+    return `Faced ${met[0].name}`;
+  }
+
+  return milestone.opponents.some(
+    (opponent) => !opponent.pokemon && isNamedFor(name, opponent.name),
+  )
+    ? `Beat ${name}`
+    : null;
+};
+
+/* What a kind's rule says you did, where it has one. */
+const getRuleTitle = (milestone: MomentMilestone, name: string) => {
   switch (milestone.typeSlug) {
     case "gym":
       return `Earned the ${name}`;
     case "trial":
-      return `Cleared the ${name}`;
+      return `Cleared ${isSomeones(name) ? name : `the ${name}`}`;
     case "grand-trial": {
       const kahuna = findRole(milestone, "kahuna")?.name;
 
@@ -512,7 +544,14 @@ export const getMomentMilestoneTitle = (
     case "champion": {
       const champion = findRole(milestone, "champion")?.name;
 
-      return champion ? `Beat Champion ${champion}` : null;
+      if (!champion) {
+        return null;
+      }
+
+      /* "Champion Alder" says it already. The League names its Champion. */
+      return isNamedFor(name, champion)
+        ? `Beat ${name}`
+        : `Beat Champion ${champion}`;
     }
     case "titan":
       return `Beat the ${name}`;
@@ -524,19 +563,35 @@ export const getMomentMilestoneTitle = (
     case "noble":
       return `Quelled ${name}`;
     case DECISION_TYPE:
-      return milestone.choice
-        ? `Chose ${getChoiceName(milestone.choice.label)}`
-        : null;
+      return null;
     case "promotion-match":
       return /^Reach /.test(name) ? name.replace(/^Reach /, "Reached ") : null;
-    default: {
-      /* A legend you met alone: "Faced Mewtwo". */
-      const [only, ...rest] = milestone.opponents;
-
-      /* Only one the Play can name: not "Origin Dialga / Origin Palkia". */
-      return only?.pokemon?.imageUrl && !rest.length
-        ? `Faced ${only.pokemon.name}`
-        : null;
-    }
+    default:
+      return getFightTitle(milestone, name);
   }
+};
+
+/*
+ * What you did, in the past tense, as History says a milestone: "Earned the
+ * Boulder Badge", "Beat Champion Leon", "Faced Mewtwo", "Chose Scorbunny".
+ * What you chose comes first. Then the line the game data writes by hand,
+ * for a story beat no rule can word ("Beat Giovanni at Silph Co."). Then
+ * the rule of its kind (a badge, a trial, the League, a legendary Pokémon,
+ * a person the milestone is named for). Else null: the caller keeps the
+ * milestone's own name. Story keeps its names.
+ */
+export const getMomentMilestoneTitle = (
+  milestone: MomentMilestone | null | undefined,
+): string | null => {
+  const name = milestone?.name?.trim();
+
+  if (!milestone || !name) {
+    return null;
+  }
+
+  if (milestone.typeSlug === DECISION_TYPE && milestone.choice) {
+    return `Chose ${getChoiceName(milestone.choice.label)}`;
+  }
+
+  return milestone.historyTitle?.trim() || getRuleTitle(milestone, name);
 };

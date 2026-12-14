@@ -93,9 +93,9 @@ Violet's shrines).
 
 A legendary the story makes you face is a Boss battle on its story beat.
 Optional and roaming legendaries are optional Side Content beats (never
-counted): one per place or quest (the Regis behind the Sealed Chamber share
-one), else one per legendary, each battle with its level and where it happens
-or roams. Where Story already has the place (Ramanas Park, Stark Mountain) or
+counted), one per legendary and named after it (Regirock, Regice and
+Registeel each open after the Sealed Chamber), with its level and the place
+it waits at or roams from, so a map can put each one where it is. Where Story already has the place (Ramanas Park, Stark Mountain) or
 the choice (Emerald's roaming Lati), the battle sits there. Event-only
 legendaries stay out, unless a re-release hands them out in normal play
 (FireRed / LeafGreen's island tickets on Switch, Crystal's GS Ball on 3DS); the
@@ -159,7 +159,7 @@ on narrow Play layouts. `Mark incomplete` uses a desktop confirmation Alert
 Dialog before the correction is submitted.
 
 **Catching up in a linear game.** Recording a milestone also records the
-required milestones and choices (Fossil Choice) before it that are still open,
+required milestones and choices (Choose Fossil) before it that are still open,
 by default: its detail
 says so ("Recording it also records the 3 before it"), and the Record arrow
 offers `Record only this one` for the rare out-of-order case (a choice

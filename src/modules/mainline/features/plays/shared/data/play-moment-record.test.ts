@@ -203,6 +203,7 @@ describe("getPlayMomentRecord for other moments", () => {
           {
             badgeName: null,
             choice: null,
+            historyTitle: null,
             kind: "Champion",
             name: "Pokémon League",
             opponents: [lance],

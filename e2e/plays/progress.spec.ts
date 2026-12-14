@@ -182,9 +182,7 @@ test.describe("Progress", () => {
     await expect(postGame).toHaveAttribute("aria-expanded", "false");
     await postGame.click();
     await expect(postGame).toHaveAttribute("aria-expanded", "true");
-    await expect(
-      route.getByRole("button", { name: /^Cerulean Cave/ }),
-    ).toBeVisible();
+    await expect(route.getByRole("button", { name: /^Mewtwo/ })).toBeVisible();
     /* The chapter you're in folds too. */
     const mainStory = route.getByRole("button", {
       name: /^(Expand|Collapse) Main Story$/,

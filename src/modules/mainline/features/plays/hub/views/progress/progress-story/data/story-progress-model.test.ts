@@ -188,7 +188,7 @@ describe("buildStoryProgressModel", () => {
           milestone({
             is_required_for_completion: false,
             milestone_id: 2,
-            milestone_name: "Fossil Choice",
+            milestone_name: "Choose Fossil",
             sort_order: 2,
           }),
           milestone({
@@ -222,9 +222,9 @@ describe("buildStoryProgressModel", () => {
       }).scopes[0]?.sections[0]?.milestones ?? [];
     const [boulder, , , , thunder] = journey(false);
 
-    // The optional Fossil Choice too, but not an optional side story.
+    // The optional Choose Fossil too, but not an optional side story.
     expect(thunder?.earlierToRecord).toEqual([
-      { id: 2, name: "Fossil Choice" },
+      { id: 2, name: "Choose Fossil" },
       { id: 3, name: "Cascade Badge" },
     ]);
     expect(boulder?.laterRecorded).toEqual([{ id: 5, name: "Rainbow Badge" }]);
@@ -679,19 +679,19 @@ describe("buildStoryProgressModel", () => {
           completed_at: "2026-02-01T12:00:00Z",
           is_completed: true,
           milestone_id: 1,
-          milestone_name: "Ilima Trial",
+          milestone_name: "Ilima's Trial",
           milestone_type_slug: "trial",
         }),
         milestone({
           badge_refs: [{ type_id: 7 }],
           milestone_id: 2,
-          milestone_name: "Grand Trial Hala",
+          milestone_name: "Hala's Grand Trial",
           milestone_type_slug: "grand-trial",
           sort_order: 2,
         }),
         milestone({
           milestone_id: 3,
-          milestone_name: "Ilima Bonus Trial",
+          milestone_name: "Ilima's Bonus Trial",
           milestone_type_slug: "trial",
           sort_order: 3,
         }),

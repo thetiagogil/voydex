@@ -102,7 +102,7 @@ export const orderPlayMilestones = <TMilestone extends MilestoneRow>({
 };
 
 /*
- * A choice (Fossil Choice, the starter): part of the story's path even when
+ * A choice (Choose Fossil, the starter): part of the story's path even when
  * optional, so it comes up next in its place and is recorded with the
  * milestones after it, its decision left unrecorded.
  */

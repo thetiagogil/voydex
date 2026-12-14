@@ -9,6 +9,7 @@ const milestoneIconByTypeSlug: Record<string, AppIconComponent> = {
   decision: appIcons.product.activity,
   "elite-four": appIcons.product.battle,
   "grand-trial": appIcons.product.battle,
+  legendary: appIcons.product.battle,
   noble: appIcons.product.battle,
   "promotion-match": appIcons.product.battle,
   rival: appIcons.product.battle,

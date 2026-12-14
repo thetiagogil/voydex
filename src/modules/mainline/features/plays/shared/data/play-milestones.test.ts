@@ -102,7 +102,7 @@ describe("pickNextMilestone", () => {
   });
 
   it("comes to an optional choice in its place, as Story order has it", () => {
-    // FireRed's Fossil Choice, between Boulder and Cascade.
+    // FireRed's Choose Fossil, between Boulder and Cascade.
     const fossilChoice = state(false, false, true, true);
 
     expect(
@@ -139,10 +139,10 @@ describe("pickNextMilestone", () => {
 
 describe("numberJourneyMilestones", () => {
   it("numbers only the milestones a journey needs", () => {
-    // FireRed's Fossil Choice sits between Boulder and Cascade.
+    // FireRed's Choose Fossil sits between Boulder and Cascade.
     const journey = [
       { name: "Boulder Badge", required: true },
-      { name: "Fossil Choice", required: false },
+      { name: "Choose Fossil", required: false },
       { name: "Cascade Badge", required: true },
     ];
 
