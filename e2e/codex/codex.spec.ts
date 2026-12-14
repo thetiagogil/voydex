@@ -2,9 +2,9 @@ import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { openFilters, openSearchBar } from "../support/filters";
-import { signedOut } from "../support/accounts";
+import { newDevice } from "../support/accounts";
 
-test.use({ storageState: signedOut });
+test.use({ storageState: newDevice });
 
 test.describe("Codex", () => {
   test("finds a Pokémon and opens its entry @phone", async ({

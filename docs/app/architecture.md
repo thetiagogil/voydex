@@ -751,9 +751,9 @@ problem or a small set of tightly related problems.
 Current route groups remain:
 
 - site: `/` (the front page, which is the whole website), `/privacy` and
-  `/terms`. `src/config/front-door.ts` holds the rule that sends a device
-  that has opened the app from `/` back into it, and the inline script that
-  applies it before the page paints;
+  `/terms`. `src/config/front-door.ts` holds the notes the front page reads
+  (whether the device holds a Play, whether the browser is logged in): `/`
+  always shows the front page;
 - auth: `/login`, `/forgot-password`, `/reset-password` and
   `/auth/callback`;
 - the Codex, under the app's address and frame but with no device gate

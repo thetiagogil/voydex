@@ -1,5 +1,4 @@
 import { ServiceWorkerRegistration } from "@/platform/offline/service-worker-registration";
-import { frontDoorScript } from "@/config/front-door";
 import { FirstVisitGuard } from "@/shared/components/first-visit-guard";
 import { pageOverscrollScript } from "@/shared/utils/page-overscroll";
 import { TooltipProvider } from "@/shared/components/ui/tooltip";
@@ -30,8 +29,6 @@ export default function RootLayout({
     >
       <head>
         <FirstVisitGuard />
-        {/* Sends a device that is in the app from the front page back in. */}
-        <script dangerouslySetInnerHTML={{ __html: frontDoorScript }} />
         {/* Red past the top when pulled, the wall past the bottom. */}
         <script dangerouslySetInnerHTML={{ __html: pageOverscrollScript }} />
       </head>

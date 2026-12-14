@@ -1,13 +1,13 @@
 import { expect, test, type Page, passTrainerStep } from "../support/test";
 
-import { newTestEmail, signedOut } from "../support/accounts";
+import { newTestEmail, newDevice } from "../support/accounts";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import { expectAccessible } from "../support/accessibility";
 import { createAccount, logIn, logInToNewAccount } from "../support/auth";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /* Each test makes its own account, so no other test's backups mix in. */
-test.use({ storageState: signedOut });
+test.use({ storageState: newDevice });
 
 /*
  * Each part of Settings at its own address, which a phone opens as a page
@@ -83,7 +83,7 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
     await waitForBackup(page);
 
     /* The second device: a new browser, the same account. */
-    const other = await browser.newContext({ storageState: signedOut });
+    const other = await browser.newContext({ storageState: newDevice });
     const second = await other.newPage();
 
     await passTrainerStep(second);
@@ -272,7 +272,7 @@ test.describe("Account backups: your Plays on every device, never merged", () =>
     await rename(page, "Red");
     await waitForBackup(page);
 
-    const other = await browser.newContext({ storageState: signedOut });
+    const other = await browser.newContext({ storageState: newDevice });
     const laptop = await other.newPage();
 
     await passTrainerStep(laptop);

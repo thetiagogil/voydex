@@ -2,11 +2,7 @@
 
 import { useEffect } from "react";
 
-import {
-  rememberAppEntered,
-  rememberHasPlays,
-  rememberSignedIn,
-} from "@/config/front-door";
+import { rememberHasPlays, rememberSignedIn } from "@/config/front-door";
 import { readHasPlays } from "@/features/app-shell/client/has-plays-reader";
 import { useAuthSession } from "@/platform/local-db/account-session";
 import { localUserId } from "@/platform/local-db/device-schema";
@@ -15,14 +11,11 @@ import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
 
 /*
  * What the front page needs to know about this device, noted while the app
- * is open: that it has opened the app (the front page stops showing),
- * whether it holds a Play, read again after every save, and whether this
- * browser is logged in.
+ * is open: whether it holds a Play, read again after every save, and
+ * whether this browser is logged in.
  */
 export const FrontDoorMark = () => {
   const session = useAuthSession();
-
-  useEffect(rememberAppEntered, []);
 
   useEffect(() => {
     /* Undefined while the browser's session is still being read. */

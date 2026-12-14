@@ -121,10 +121,10 @@ log-in pages beside it. Everything else is the app.
 - The site frame ends on the quiet site footer: a rule across the full
   width, then the "V" mark and the name, the tagline, How it works,
   Install, Codex, Log in, Privacy, Terms and the fan-project notice.
-- **Coming back:** a device that has opened the app (Mainline, Settings or
-  You) skips the front page: `/` sends it to Home (`/app`). A
-  Codex visit alone doesn't count. A link to one of the front page's parts
-  still shows it; Settings' About Voydex links there.
+- **Coming back:** `/` always shows the front page, to a device that
+  uses the app too (#488): nothing sends it on to the app. The front page's
+  button and its bar lead back in, and the installed app opens on Home
+  (`/app`). Settings' About Voydex links to the front page's parts.
 - **The front page's button** goes by what is on the device: Start a Play
   until it holds a Play (archived ones count), Continue from then on. A
   device that opened the app but never started a Play still reads Start a
@@ -133,10 +133,13 @@ log-in pages beside it. Everything else is the app.
   account: the app notes both for it (`src/config/front-door.ts`), after
   every save and on Log in and Log out.
 - **Leave the app** (the account menu and You on phones, before you log
-  in) opens Log in and stops the skip, so `/` shows the front page again
-  until you go back in. The V in the app's bar leaves the same way but
-  goes straight to the front page, and leaves you logged in. Nothing on
-  the device changes: your Plays stay.
+  in) opens Log in, whose Back home leads to the front page. The V in the
+  app's bar goes straight to the front page and leaves you logged in.
+  Nothing on the device changes: your Plays stay.
+- **The trainer step** (a new device, or one whose data was cleared) is
+  the only screen before the app opens that asks something, so it has
+  its own way out: Back home, beside Continue, to the front page. Opening
+  `/app` again shows the step again until it is saved.
 - **The start screen:** the app's pages (`/app`, `/app/settings`, `/app/you`
   and everything under them) open on this device's data behind one short
   start screen, alone on the page with no bars, while its database opens
@@ -171,8 +174,8 @@ Codex included. `/app` is Home.
 
 1. A validated destination wins when you return from logging in
    (`/login?next=`): the app page that sent you there.
-2. Otherwise logging in, signing up and the front page's skip all land on
-   Home (`/app`).
+2. Otherwise logging in and the front page's button land on Home
+   (`/app`).
 3. Only addresses under `/app` (and the reset page) are accepted as a
    destination; anything external, malformed or outside the app falls back
    to Home.

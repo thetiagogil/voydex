@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
-import { signedOut } from "../support/accounts";
+import { newDevice } from "../support/accounts";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import { openFilters } from "../support/filters";
 
@@ -129,7 +129,7 @@ test.describe("Codex: favourites", () => {
 });
 
 test.describe("Codex: favourites without signing in", () => {
-  test.use({ storageState: signedOut });
+  test.use({ storageState: newDevice });
 
   test("the heart works for a visitor too: favourites live on the device", async ({
     page,

@@ -9,6 +9,30 @@ import { startPlay, uniquePlayName } from "../support/plays";
 
 test.use({ storageState: newDevice });
 
+/*
+ * The front page, at `/`, after a full load of it (opened at `address`, or
+ * reloaded): the page and its scripts have run and settled, so a redirect
+ * in the page or after it hydrates would have happened. It never does.
+ */
+const expectFrontPage = async (page: Page, address?: string) => {
+  if (address) await page.goto(address);
+
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "A Pokédex for your playthroughs.",
+    }),
+  ).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  expect(new URL(page.url()).pathname).toBe("/");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "A Pokédex for your playthroughs.",
+    }),
+  ).toBeVisible();
+};
+
 /* Leave the app: in the account menu on a wide screen, at the foot of You on a phone. */
 const leaveTheApp = async (page: Page) => {
   if ((page.viewportSize()?.width ?? 0) >= 1024) {
@@ -23,7 +47,7 @@ const leaveTheApp = async (page: Page) => {
 
 /*
  * The way in: the website is one page, and one button leads into the app.
- * A device that has opened the app skips the front page afterwards, and
+ * `/` shows the front page to every device, one that uses the app too, and
  * logging in is offered inside the app, never demanded.
  */
 test.describe("Entry flow", () => {
@@ -62,28 +86,24 @@ test.describe("Entry flow", () => {
     ).toBeVisible();
   });
 
-  test("a device that has opened the app skips the front page", async ({
+  test("a device that uses the app still sees the front page at its address", async ({
     page,
   }) => {
     await page.goto("/app");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-    await page.goto("/");
-    await page.waitForURL("**/app");
-
-    /* A link to one of the front page's parts still shows it. */
-    await page.goto("/#how-it-works");
-    await expect(
-      page.getByRole("heading", { level: 2, name: "How it works" }),
-    ).toBeVisible();
+    /* Typed, on a reload and from a link to one of its parts alike. */
+    await expectFrontPage(page, "/");
+    await page.reload();
+    await expectFrontPage(page);
+    await expectFrontPage(page, "/#how-it-works");
     /* No Play on this device yet, so there is still one to start. */
     await expect(
       page.getByRole("link", { name: "Start a Play" }),
     ).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe("/");
   });
 
-  test("Leave the app ends on Log in, then the front page shows until you go in again @phone", async ({
+  test("Leave the app ends on Log in, whose Back home shows the front page @phone", async ({
     page,
   }) => {
     await page.goto("/app");
@@ -103,7 +123,7 @@ test.describe("Entry flow", () => {
     await expect(start).toBeVisible();
     expect(new URL(page.url()).pathname).toBe("/");
 
-    /* It stays the front page, on a reload too, until you go in again. */
+    /* It stays the front page, on a reload too. */
     await page.reload();
     await expect(start).toBeVisible();
     expect(new URL(page.url()).pathname).toBe("/");
@@ -111,8 +131,8 @@ test.describe("Entry flow", () => {
     await start.click();
     await page.waitForURL("**/app");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await page.goto("/");
-    await page.waitForURL("**/app");
+    /* Back in, and `/` is still the front page. */
+    await expectFrontPage(page, "/");
   });
 
   test("Leave the app's Log in page goes straight back in without an account @phone", async ({
@@ -129,9 +149,8 @@ test.describe("Entry flow", () => {
     await page.waitForURL("**/app");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-    /* Back in: `/` skips the front page again. */
-    await page.goto("/");
-    await page.waitForURL("**/app");
+    /* Back in, and `/` is still the front page. */
+    await expectFrontPage(page, "/");
   });
 
   test("without an account the menu has no Log in, only Leave the app", async ({
@@ -222,7 +241,7 @@ test.describe("Entry flow", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect(await sawStartScreen()).toBe(false);
 
-    /* It stays the front page, on a reload too, until you go in again. */
+    /* It stays the front page, on a reload too. */
     await leave();
     await expect(start).toBeVisible();
     await page.reload();
@@ -435,5 +454,96 @@ test.describe("Entry flow", () => {
     ).toBeVisible();
     await page.getByRole("link", { name: "Back to the app" }).click();
     await page.waitForURL("**/app/settings");
+  });
+});
+
+/*
+ * A device with no data, a new one or one whose site data was cleared,
+ * opens on the trainer step at `/app`: it has a way back to the front page,
+ * and `/` stays the front page whatever the device did before (#488).
+ */
+test.describe("A device with no data", () => {
+  test.use({ trainerStep: "stop" });
+
+  const trainerStep = (page: Page) =>
+    page.getByRole("form", { name: "Your trainer" });
+
+  test("the trainer step leads back home, and the front page stays @phone", async ({
+    page,
+  }) => {
+    await page.goto("/app");
+    await expect(trainerStep(page)).toBeVisible();
+    /* The app waits behind it: no bars, so Back home is the only way out. */
+    await expect(page.getByRole("navigation")).toHaveCount(0);
+
+    const back = trainerStep(page).getByRole("link", { name: "Back home" });
+
+    await expect(back).toHaveAttribute("href", "/");
+    await expectAccessible(page);
+    await back.click();
+    await page.waitForURL((url) => url.pathname === "/");
+    /* A move inside the page: the reload below waits it out in full. */
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "A Pokédex for your playthroughs.",
+      }),
+    ).toBeVisible();
+
+    /* On a reload and typed again: still the front page. */
+    await page.reload();
+    await expectFrontPage(page);
+
+    /* Nothing was saved: the app asks again, and `/` still waits. */
+    await page.goto("/app");
+    await expect(trainerStep(page)).toBeVisible();
+    await expectFrontPage(page, "/");
+  });
+
+  test("clearing the site's data never locks the front page @phone", async ({
+    page,
+  }) => {
+    /* A device in the app: its trainer saved, Home open. */
+    await page.goto("/app");
+    await trainerStep(page).getByRole("button", { name: "Continue" }).click();
+    await expect(trainerStep(page)).toBeHidden();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expectFrontPage(page, "/");
+
+    /* Clear the site's data, from the front page, which holds none open. */
+    await page.evaluate(async () => {
+      localStorage.clear();
+      sessionStorage.clear();
+
+      const databases = await indexedDB.databases();
+
+      await Promise.all(
+        databases.map(
+          ({ name }) =>
+            new Promise<void>((resolve, reject) => {
+              if (!name) return resolve();
+
+              const request = indexedDB.deleteDatabase(name);
+
+              /*
+               * Only success counts: a closing connection can block it for
+               * a moment, and a real hang fails the test on its timeout.
+               */
+              request.onsuccess = () => resolve();
+              request.onerror = () => reject(request.error);
+            }),
+        ),
+      );
+    });
+
+    /* The front page first, as the address says. */
+    await expectFrontPage(page, "/");
+
+    /* Opened at `/app`, the cleared device starts again on the trainer step. */
+    await page.goto("/app");
+    await expect(trainerStep(page)).toBeVisible();
+
+    /* Removing `/app` from the address shows the front page, not the app. */
+    await expectFrontPage(page, "/");
   });
 });

@@ -1,6 +1,6 @@
 import { expect, test, type Page, type Route } from "../support/test";
 
-import { signedOut } from "../support/accounts";
+import { newDevice } from "../support/accounts";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /*
@@ -56,7 +56,7 @@ const watchLearnsets = (page: Page) => {
 };
 
 test.describe("Background game downloads", () => {
-  test.use({ storageState: signedOut });
+  test.use({ storageState: newDevice });
 
   test("bring every game and its learnsets, so New Play starts one never opened without downloading anything", async ({
     page,

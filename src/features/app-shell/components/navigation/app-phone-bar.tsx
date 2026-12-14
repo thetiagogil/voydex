@@ -49,13 +49,7 @@ const PhoneBar = ({
     <PhoneTitleBar
       back={page?.back}
       trailing={<PhoneBarToolSlot />}
-      title={
-        page ? (
-          <PhoneBarTitle>{page.title}</PhoneBarTitle>
-        ) : (
-          <BrandLink leavesApp />
-        )
-      }
+      title={page ? <PhoneBarTitle>{page.title}</PhoneBarTitle> : <BrandLink />}
     />
   );
 };

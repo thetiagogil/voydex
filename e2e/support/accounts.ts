@@ -21,19 +21,8 @@ export const testPassword = "123456";
 export const newTestEmail = (label: string) =>
   `e2e-${label}-${randomUUID().slice(0, 8)}@voydex.test`;
 
-/* A device that has never opened Voydex: the front page shows first. */
-export const newDevice = { cookies: [], origins: [] };
-
 /*
- * For tests that start signed out, on a device already in the app, where
- * `/` opens the app instead of the front page.
+ * A device that has never opened Voydex, signed out and with no data: where
+ * every test starts unless it says otherwise.
  */
-export const signedOut = {
-  cookies: [],
-  origins: [
-    {
-      localStorage: [{ name: "voydex-app-entered", value: "1" }],
-      origin: `http://localhost:${process.env.E2E_PORT ?? 3000}`,
-    },
-  ],
-};
+export const newDevice = { cookies: [], origins: [] };

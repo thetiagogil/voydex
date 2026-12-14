@@ -3,15 +3,10 @@
 import { useSearchParams } from "next/navigation";
 
 import { appRoutes } from "@/config/routes";
-import {
-  AppIcon,
-  appIcons,
-  type AppIconComponent,
-} from "@/shared/components/app-icon";
-import { Link } from "@/shared/components/link";
+import { appIcons, type AppIconComponent } from "@/shared/components/app-icon";
+import { BackLink } from "@/shared/components/back-link";
 import { PageRow, PageRows } from "@/shared/components/page-rows";
 import { PhonePinnedBar } from "@/shared/components/phone-pinned-bar";
-import { buttonVariants } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { cn } from "@/shared/utils/cn";
 import { PageHeader } from "@/shared/components/page-header";
@@ -131,13 +126,10 @@ export const MainlinePlaySettings = ({
       {section && isPhone ? (
         <PhonePinnedBar joined label="Play settings">
           <div className="flex min-h-11 min-w-0 items-center">
-            <Link
+            <BackLink
               href={appRoutes.mainlinePlaySettings(playId)}
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              <AppIcon icon={appIcons.actions.back} inline="start" />
-              Play settings
-            </Link>
+              label="Play settings"
+            />
           </div>
         </PhonePinnedBar>
       ) : null}
