@@ -315,19 +315,19 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (80018, 8016, 8, NULL, NULL, NULL, NULL, NULL, 1, 483, 48300, 47, NULL),
   -- Palkia, Spear Pillar 1: Palkia Lv. 47
   (80018, 8017, 8, NULL, NULL, NULL, NULL, NULL, 1, 484, 48400, 47, NULL),
-  -- Uxie, Lake Guardians 1: Uxie Lv. 50
-  (80020, 8018, 8, NULL, NULL, NULL, NULL, NULL, 1, 480, 48000, 50, NULL),
-  -- Azelf, Lake Guardians 1: Azelf Lv. 50
-  (80020, 8019, 8, NULL, NULL, NULL, NULL, NULL, 1, 482, 48200, 50, NULL),
+  -- Uxie, Uxie 1: Uxie Lv. 50
+  (80032, 8018, 8, NULL, NULL, NULL, NULL, NULL, 1, 480, 48000, 50, NULL),
+  -- Azelf, Azelf 1: Azelf Lv. 50
+  (80033, 8019, 8, NULL, NULL, NULL, NULL, NULL, 1, 482, 48200, 50, NULL),
   -- Mesprit, Roaming Mesprit 1: Mesprit Lv. 50
   (80031, 8020, 8, NULL, NULL, NULL, NULL, NULL, 1, 481, 48100, 50, NULL),
-  -- Giratina, Turnback Cave 1: Giratina Lv. 70
+  -- Giratina, Giratina 1: Giratina Lv. 70
   (80021, 8021, 8, NULL, NULL, NULL, NULL, NULL, 1, 487, 48700, 70, NULL),
   -- Cresselia, Roaming Cresselia 1: Cresselia Lv. 50
   (80022, 8022, 8, NULL, NULL, NULL, NULL, NULL, 1, 488, 48800, 50, NULL),
-  -- Regigigas, Snowpoint Temple 1: Regigigas Lv. 70
+  -- Regigigas, Regigigas 1: Regigigas Lv. 70
   (80023, 8023, 8, NULL, NULL, NULL, NULL, NULL, 1, 486, 48600, 70, NULL),
-  -- Heatran, Stark Mountain 1: Heatran Lv. 70
+  -- Heatran, Heatran 1: Heatran Lv. 70
   (80024, 8024, 8, NULL, NULL, NULL, NULL, NULL, 1, 485, 48500, 70, NULL),
   -- Mars, Valley Windworks 1: Zubat Lv. 14
   (80025, 8025, 8, NULL, NULL, NULL, NULL, NULL, 1, 41, 4100, 14, NULL),

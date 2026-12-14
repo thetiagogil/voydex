@@ -33,7 +33,7 @@ SELECT
             WHERE
                 mainline_categories.chapter_kind = 'side-content'
                 AND mainline_milestones.is_required_for_completion $$, 'Side Content story points are optional');
--- Red / Blue: Cerulean Cave holds the Lv. 70 Mewtwo battle.
+-- Red / Blue: the Mewtwo milestone holds the Lv. 70 Mewtwo battle.
 SELECT
     results_eq ($$
         SELECT
@@ -41,7 +41,7 @@ SELECT
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_opponent_team_members.milestone_id
             WHERE
-                mainline_milestones.slug = 'cerulean-cave'
+                mainline_milestones.slug = 'mewtwo'
                 AND mainline_milestones.version_group_id = 1 $$, $$
             VALUES ('Mewtwo', 'boss', 70) $$, 'an optional legendary is a Boss battle with its level');
 -- Black / White: Reshiram (Black) or Zekrom (White) before N, on the Pokémon League milestone that runs on into N's Castle.

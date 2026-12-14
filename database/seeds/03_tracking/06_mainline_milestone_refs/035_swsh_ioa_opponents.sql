@@ -29,5 +29,5 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (190002, 19001, 19, 'battle-opponent', 2, 'The third trial, on the dojo''s battle court', NULL),
   -- Tower of Two Fists -> Mustard
   (190006, 19002, 19, 'battle-opponent', 1, 'At the top of the tower, Kubfu against Kubfu', NULL),
-  -- Final Mustard Battle -> Mustard
+  -- Mustard -> Mustard
   (190007, 19002, 19, 'battle-opponent', 1, NULL, NULL);

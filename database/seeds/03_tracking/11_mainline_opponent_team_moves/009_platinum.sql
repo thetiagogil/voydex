@@ -316,21 +316,21 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     -- Giratina: Giratina (Origin) Lv. 47: Ominous Wind, Ancient Power, Dragon Claw, Shadow Force
     (90019, 9016, NULL, NULL, NULL, NULL, 1, ARRAY[466, 246, 337, 467]),
     -- Uxie: Uxie Lv. 50: Swift, Yawn, Future Sight, Amnesia
-    (90021, 9017, NULL, NULL, NULL, NULL, 1, ARRAY[129, 281, 248, 133]),
+    (90034, 9017, NULL, NULL, NULL, NULL, 1, ARRAY[129, 281, 248, 133]),
     -- Azelf: Azelf Lv. 50: Swift, Uproar, Future Sight, Nasty Plot
-    (90021, 9018, NULL, NULL, NULL, NULL, 1, ARRAY[129, 253, 248, 417]),
+    (90035, 9018, NULL, NULL, NULL, NULL, 1, ARRAY[129, 253, 248, 417]),
     -- Mesprit: Mesprit Lv. 50: Swift, Lucky Chant, Future Sight, Charm
     (90032, 9019, NULL, NULL, NULL, NULL, 1, ARRAY[129, 381, 248, 204]),
     -- Heatran: Heatran Lv. 50: Metal Sound, Crunch, Scary Face, Lava Plume
-    (90020, 9020, NULL, NULL, NULL, NULL, 1, ARRAY[319, 242, 184, 436]),
+    (90033, 9020, NULL, NULL, NULL, NULL, 1, ARRAY[319, 242, 184, 436]),
     -- Cresselia: Cresselia Lv. 50: Mist, Aurora Beam, Future Sight, Slash
     (90022, 9021, NULL, NULL, NULL, NULL, 1, ARRAY[54, 62, 248, 163]),
     -- Regigigas: Regigigas Lv. 1: Dizzy Punch, Knock Off, Confuse Ray, Foresight
     (90023, 9022, NULL, NULL, NULL, NULL, 1, ARRAY[146, 282, 109, 193]),
     -- Dialga: Dialga Lv. 70: Roar of Time, Heal Block, Earth Power, Slash
-    (90024, 9023, NULL, NULL, NULL, NULL, 1, ARRAY[459, 377, 414, 163]),
+    (90036, 9023, NULL, NULL, NULL, NULL, 1, ARRAY[459, 377, 414, 163]),
     -- Palkia: Palkia Lv. 70: Spacial Rend, Heal Block, Earth Power, Slash
-    (90024, 9024, NULL, NULL, NULL, NULL, 1, ARRAY[460, 377, 414, 163]),
+    (90037, 9024, NULL, NULL, NULL, NULL, 1, ARRAY[460, 377, 414, 163]),
     -- Articuno: Articuno Lv. 60: Agility, Ice Beam, Reflect, Roost
     (90025, 9025, NULL, NULL, NULL, NULL, 1, ARRAY[97, 58, 115, 355]),
     -- Zapdos: Zapdos Lv. 60: Charge, Agility, Discharge, Roost

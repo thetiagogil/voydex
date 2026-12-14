@@ -27,9 +27,9 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (130003, 130002, 13, 1, 1, NULL),
   -- Choose Kanto Starter <- Bug Badge
   (130004, 130003, 13, 1, 1, NULL),
-  -- Fossil Choice <- Choose Kanto Starter
+  -- Choose Fossil <- Choose Kanto Starter
   (130005, 130004, 13, 1, 1, NULL),
-  -- Cliff Badge <- Fossil Choice
+  -- Cliff Badge <- Choose Fossil
   (130006, 130005, 13, 1, 1, NULL),
   -- Rumble Badge <- Cliff Badge
   (130007, 130006, 13, 1, 1, NULL),
@@ -59,9 +59,9 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (130026, 130017, 13, 1, 1, NULL),
   -- Looker Bureau <- Kiloude City
   (130020, 130026, 13, 1, 1, NULL),
-  -- Terminus Cave opens after Pokémon League
+  -- Zygarde opens after Pokémon League
   (130023, 130017, 13, 4, 1, NULL),
-  -- Unknown Dungeon opens after Pokémon League
+  -- Mewtwo opens after Pokémon League
   (130024, 130017, 13, 4, 1, NULL),
   -- Roaming Legendary Bird opens after Pokémon League
   (130025, 130017, 13, 4, 1, NULL);

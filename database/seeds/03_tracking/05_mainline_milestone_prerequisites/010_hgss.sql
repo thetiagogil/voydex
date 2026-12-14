@@ -53,17 +53,17 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (100029, 100009, 10, 1, 1, NULL),
   -- Rising Badge <- Radio Tower
   (100010, 100029, 10, 1, 1, NULL),
-  -- Kimono Girls' Ritual <- Rising Badge
+  -- Kimono Girls <- Rising Badge
   (100030, 100010, 10, 1, 1, NULL),
-  -- Pokémon League <- Kimono Girls' Ritual
+  -- Pokémon League <- Kimono Girls
   (100015, 100030, 10, 1, 1, NULL),
   -- Thunder Badge <- Pokémon League
   (100019, 100015, 10, 1, 1, NULL),
   -- Marsh Badge <- Thunder Badge
   (100022, 100019, 10, 1, 1, NULL),
-  -- Machine Part <- Marsh Badge
+  -- Power Plant <- Marsh Badge
   (100047, 100022, 10, 1, 1, NULL),
-  -- Cascade Badge <- Machine Part
+  -- Cascade Badge <- Power Plant
   (100018, 100047, 10, 1, 1, NULL),
   -- Rainbow Badge <- Cascade Badge
   (100020, 100018, 10, 1, 1, NULL),
@@ -75,9 +75,9 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (100023, 100017, 10, 1, 1, NULL),
   -- Earth Badge <- Volcano Badge
   (100024, 100023, 10, 1, 1, NULL),
-  -- Defeat Red <- Earth Badge
+  -- Red <- Earth Badge
   (100025, 100024, 10, 1, 1, NULL),
-  -- Choose Kanto Starter <- Defeat Red
+  -- Choose Kanto Starter <- Red
   (100026, 100025, 10, 1, 1, NULL),
   -- Choose Hoenn Starter <- Choose Kanto Starter
   (100027, 100026, 10, 1, 1, NULL),
@@ -87,19 +87,23 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (100032, 100028, 10, 4, 1, NULL),
   -- Roaming Latias or Latios opens after Pokémon League
   (100033, 100015, 10, 4, 1, NULL),
-  -- Route 25 opens after Pokémon League
+  -- Suicune opens after Pokémon League
   (100034, 100015, 10, 4, 1, NULL),
-  -- Power Plant opens after Pokémon League
+  -- Zapdos opens after Pokémon League
   (100035, 100015, 10, 4, 1, NULL),
-  -- Seafoam Islands opens after Pokémon League
+  -- Articuno opens after Pokémon League
   (100036, 100015, 10, 4, 1, NULL),
-  -- Mt. Silver Cave opens after Earth Badge
+  -- Moltres opens after Earth Badge
   (100037, 100024, 10, 4, 1, NULL),
-  -- Cerulean Cave opens after Earth Badge
+  -- Mewtwo opens after Earth Badge
   (100038, 100024, 10, 4, 1, NULL),
-  -- Pewter City Wing opens after Pokémon League
-  (100039, 100015, 10, 4, 1, NULL),
-  -- Embedded Tower opens after Defeat Red
-  (100040, 100025, 10, 4, 1, NULL),
+  -- Lugia opens after Pokémon League
+  (100048, 100015, 10, 4, 1, NULL),
+  -- Ho-Oh opens after Pokémon League
+  (100049, 100015, 10, 4, 1, NULL),
+  -- Kyogre or Groudon opens after Red
+  (100050, 100025, 10, 4, 1, NULL),
+  -- Rayquaza opens after Kyogre or Groudon
+  (100051, 100050, 10, 4, 1, 'Needs both Kyogre and Groudon.'),
   -- Dragon's Den opens after Volcano Badge
   (100041, 100023, 10, 4, 1, NULL);

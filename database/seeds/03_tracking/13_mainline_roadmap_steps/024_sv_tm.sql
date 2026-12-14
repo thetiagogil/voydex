@@ -72,7 +72,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (24, 25, NULL, 240007, NULL),
   -- 26: Paradise Barrens
   (24, 26, 773, NULL, 'After you catch Ogerpon, the Loyal Three are back at their normal size where you fought them.'),
-  -- 27: Paradise Barrens (milestone)
+  -- 27: Okidogi (milestone)
   (24, 27, NULL, 240008, NULL),
   -- 28: Chilling Waterhead
   (24, 28, 746, NULL, 'A side trip into the cave on the east side of Oni Mountain.'),
@@ -80,7 +80,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (24, 29, 756, NULL, 'A side trip to a gorge in the mountains of Kitakami. Hasebe, a member of the Kitakami Ogre Clan, waits here to battle you.'),
   -- 30: Mossfell Confluence
   (24, 30, 764, NULL, 'A riverbed where streams meet, one of the Six Wonders of Kitakami. A stall sells Syrupy Apples, and Masamune of the Kitakami Ogre Clan waits here to battle you.'),
-  -- 31: Wistful Fields (milestone)
+  -- 31: Munkidori (milestone)
   (24, 31, NULL, 240009, NULL),
-  -- 32: Oni Mountain (milestone)
+  -- 32: Fezandipiti (milestone)
   (24, 32, NULL, 240010, NULL);

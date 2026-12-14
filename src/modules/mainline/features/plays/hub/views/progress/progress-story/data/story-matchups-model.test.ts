@@ -234,7 +234,7 @@ describe("buildStoryMatchupsModel in Alola", () => {
             { id: 9, name: "Hau", role: "rival", typeId: 11 },
             { id: 3, name: "Hala", role: "kahuna", typeId: 13 },
           ],
-          { is_completed: true, milestone_name: "Grand Trial Hala" },
+          { is_completed: true, milestone_name: "Hala's Grand Trial" },
         ),
       ],
       partyRows: [],

@@ -93,9 +93,9 @@ Violet's shrines).
 
 A legendary the story makes you face is a Boss battle on its story beat.
 Optional and roaming legendaries are optional Side Content beats (never
-counted): one per place or quest (the Regis behind the Sealed Chamber share
-one), else one per legendary, each battle with its level and where it happens
-or roams. Where Story already has the place (Ramanas Park, Stark Mountain) or
+counted), one per legendary and named after it (Regirock, Regice and
+Registeel each open after the Sealed Chamber), with its level and the place
+it waits at or roams from, so a map can put each one where it is. Where Story already has the place (Ramanas Park, Stark Mountain) or
 the choice (Emerald's roaming Lati), the battle sits there. Event-only
 legendaries stay out, unless a re-release hands them out in normal play
 (FireRed / LeafGreen's island tickets on Switch, Crystal's GS Ball on 3DS); the
@@ -104,8 +104,9 @@ seed header says so.
 Story's stamp card, like Overview's badge case, stamps every Gym badge in its
 type and then the League in gold. Alola has no Gyms, so Sun / Moon (7 trials,
 4 Grand Trials) and Ultra Sun / Ultra Moon (8 and 4) stamp each island trial
-and Grand Trial in its Z-Crystal's type, a Grand Trial with a gold ring, and
-label it by its captain or kahuna. A trial that hands out no Z-Crystal (Ilima's
+and Grand Trial with its Z-Crystal's picture on its type's wash, as a gym's
+stamp wears its badge, a Grand Trial with a gold ring, and label it by its
+captain or kahuna. A trial that hands out no Z-Crystal (Ilima's
 bonus trial) gets no stamp. Recording one stamps it as it does a badge.
 
 A stop shows completion state, identity and one quiet line (the date it was
@@ -119,7 +120,7 @@ counts its required milestones only, and the same count reads everywhere: the
 head's ring, the panel's "Milestone 3 of 16", the sheet, Overview's next
 objective and the record toast. Required milestones are numbered 1 to N in
 Story order; an optional one has no number and reads "Optional" (its marker
-shows its type's icon).
+shows who waits there, greyed, or its type's icon).
 
 Explicit prerequisite relationships determine what blocks recording. Story
 order is the order you play, except in an open-world game
@@ -159,7 +160,7 @@ on narrow Play layouts. `Mark incomplete` uses a desktop confirmation Alert
 Dialog before the correction is submitted.
 
 **Catching up in a linear game.** Recording a milestone also records the
-required milestones and choices (Fossil Choice) before it that are still open,
+required milestones and choices (Choose Fossil) before it that are still open,
 by default: its detail
 says so ("Recording it also records the 3 before it"), and the Record arrow
 offers `Record only this one` for the rare out-of-order case (a choice

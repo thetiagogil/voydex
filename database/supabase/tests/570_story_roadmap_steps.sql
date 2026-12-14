@@ -119,7 +119,7 @@ SELECT
             WHERE
                 mainline_roadmap_steps.version_group_id = 1
                 AND mainline_roadmap_steps.sort_order < 999 ORDER BY mainline_roadmap_steps.sort_order DESC LIMIT 1 $$, $$
-        VALUES ('cerulean-cave'::text) $$, 'Red / Blue''s roadmap ends at Cerulean Cave');
+        VALUES ('mewtwo'::text) $$, 'Red / Blue''s roadmap ends at Cerulean Cave');
 -- The League is one step: Route 22, Route 23, Victory Road and the Indigo Plateau lead to it, then Cerulean Cave.
 SELECT
     results_eq ($$
@@ -131,7 +131,7 @@ SELECT
         WHERE
             mainline_roadmap_steps.version_group_id = 1
             AND mainline_roadmap_steps.sort_order BETWEEN 86 AND 998 ORDER BY mainline_roadmap_steps.sort_order $$, $$
-        VALUES (86, 'Route 22'::text), (87, 'Route 23'::text), (88, 'victory-road'::text), (89, 'Indigo Plateau'::text), (90, 'pokemon-league'::text), (91, 'cerulean-cave'::text) $$, 'Red / Blue''s League is one step after the Indigo Plateau, before Cerulean Cave');
+        VALUES (86, 'Route 22'::text), (87, 'Route 23'), (88, 'moltres'), (89, 'Indigo Plateau'), (90, 'pokemon-league'), (91, 'mewtwo') $$, 'Red / Blue''s League is one step after the Indigo Plateau, before Cerulean Cave');
 SELECT
     IS ((
             SELECT

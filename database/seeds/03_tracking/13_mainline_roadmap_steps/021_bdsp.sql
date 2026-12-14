@@ -239,7 +239,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (21, 107, 314, NULL, 'Cliffs east of the Survival Area. The Meister, in the house on the island in the bay, adds foreign languages to your Pokédex.'),
   -- 108: Route 227
   (21, 108, 315, NULL, 'An ash-covered path north to Stark Mountain. Crasher Wake and Barry are here, and a woman in the house heals your team.'),
-  -- 109: Stark Mountain (milestone)
+  -- 109: Heatran (milestone)
   (21, 109, NULL, 210024, NULL),
   -- 110: Route 228
   (21, 110, 316, NULL, 'Back down Route 227 to Route 226, then into the sandstorm of Route 228. An old man in the northern house teaches fully evolved first partners their strongest move.'),
@@ -257,19 +257,21 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (21, 116, 309, NULL, 'A straight path east from Route 220. Ramanas Park waits at its end.'),
   -- 117: Ramanas Park (milestone)
   (21, 117, NULL, 210017, NULL),
-  -- 118: Lake Guardians (milestone)
-  (21, 118, NULL, 210021, NULL),
-  -- 119: Roaming Mesprit (milestone)
-  (21, 119, NULL, 210031, NULL),
-  -- 120: Sendoff Spring
-  (21, 120, 320, NULL, 'After the Hall of Fame, the Spring Path opens on the east side of Route 214. It ends at this rain-filled crater, the fourth lake of Sinnoh. Turnback Cave opens at the water''s edge.'),
-  -- 121: Turnback Cave (milestone)
-  (21, 121, NULL, 210022, NULL),
-  -- 122: Roaming Cresselia (milestone)
-  (21, 122, NULL, 210023, NULL),
-  -- 123: Snowpoint Temple (milestone)
-  (21, 123, NULL, 210025, NULL),
-  -- 124: Victory Road
-  (21, 124, 338, NULL, 'The east side of Victory Road, beyond the Pokémon League''s entrance, leads out to Route 224.'),
-  -- 125: Route 224
-  (21, 125, 312, NULL, 'Grassy fields, sandbars and sea east of the Pokémon League. A polished white rock stands at the north end.');
+  -- 118: Uxie (milestone)
+  (21, 118, NULL, 210033, NULL),
+  -- 119: Azelf (milestone)
+  (21, 119, NULL, 210034, NULL),
+  -- 120: Roaming Mesprit (milestone)
+  (21, 120, NULL, 210031, NULL),
+  -- 121: Sendoff Spring
+  (21, 121, 320, NULL, 'After the Hall of Fame, the Spring Path opens on the east side of Route 214. It ends at this rain-filled crater, the fourth lake of Sinnoh. Turnback Cave opens at the water''s edge.'),
+  -- 122: Giratina (milestone)
+  (21, 122, NULL, 210022, NULL),
+  -- 123: Roaming Cresselia (milestone)
+  (21, 123, NULL, 210023, NULL),
+  -- 124: Regigigas (milestone)
+  (21, 124, NULL, 210025, NULL),
+  -- 125: Victory Road
+  (21, 125, 338, NULL, 'The east side of Victory Road, beyond the Pokémon League''s entrance, leads out to Route 224.'),
+  -- 126: Route 224
+  (21, 126, 312, NULL, 'Grassy fields, sandbars and sea east of the Pokémon League. A polished white rock stands at the north end.');

@@ -145,17 +145,17 @@ WITH team_moves (milestone_id, opponent_id, ally_opponent_id, game_id, decision_
     (120011, 12035, 12016, NULL, 120001, 'oshawott', NULL, 2, ARRAY[13, 297, 403, 269]),
     -- Hugh beside you vs Zinzolin & Grunt [oshawott]: Simisear Lv. 48: Leer, Lick, Fury Swipes, Flame Burst
     (120011, 12035, 12016, NULL, 120001, 'oshawott', NULL, 3, ARRAY[43, 122, 154, 481]),
-    -- Serena / Calem beside you vs Tierno & Trevor (chose Chespin), Fossil Choice 1: Fletchling Lv. 15: Quick Attack, Growl, Peck
+    -- Serena / Calem beside you vs Tierno & Trevor (chose Chespin), Choose Fossil 1: Fletchling Lv. 15: Quick Attack, Growl, Peck
     (130005, 13017, 13018, NULL, 130001, 'chespin', NULL, 1, ARRAY[98, 45, 64]),
-    -- Serena / Calem beside you vs Tierno & Trevor (chose Chespin), Fossil Choice 2: Braixen Lv. 16: Ember, Scratch
+    -- Serena / Calem beside you vs Tierno & Trevor (chose Chespin), Choose Fossil 2: Braixen Lv. 16: Ember, Scratch
     (130005, 13017, 13018, NULL, 130001, 'chespin', NULL, 2, ARRAY[52, 10]),
-    -- Serena / Calem beside you vs Tierno & Trevor (chose Fennekin), Fossil Choice 1: Fletchling Lv. 15: Quick Attack, Growl, Peck
+    -- Serena / Calem beside you vs Tierno & Trevor (chose Fennekin), Choose Fossil 1: Fletchling Lv. 15: Quick Attack, Growl, Peck
     (130005, 13017, 13018, NULL, 130001, 'fennekin', NULL, 1, ARRAY[98, 45, 64]),
-    -- Serena / Calem beside you vs Tierno & Trevor (chose Fennekin), Fossil Choice 2: Frogadier Lv. 16: Bubble, Quick Attack
+    -- Serena / Calem beside you vs Tierno & Trevor (chose Fennekin), Choose Fossil 2: Frogadier Lv. 16: Bubble, Quick Attack
     (130005, 13017, 13018, NULL, 130001, 'fennekin', NULL, 2, ARRAY[145, 98]),
-    -- Serena / Calem beside you vs Tierno & Trevor (chose Froakie), Fossil Choice 1: Fletchling Lv. 15: Quick Attack, Growl, Peck
+    -- Serena / Calem beside you vs Tierno & Trevor (chose Froakie), Choose Fossil 1: Fletchling Lv. 15: Quick Attack, Growl, Peck
     (130005, 13017, 13018, NULL, 130001, 'froakie', NULL, 1, ARRAY[98, 45, 64]),
-    -- Serena / Calem beside you vs Tierno & Trevor (chose Froakie), Fossil Choice 2: Quilladin Lv. 16: Vine Whip, Bite
+    -- Serena / Calem beside you vs Tierno & Trevor (chose Froakie), Choose Fossil 2: Quilladin Lv. 16: Vine Whip, Bite
     (130005, 13017, 13018, NULL, 130001, 'froakie', NULL, 2, ARRAY[22, 44]),
     -- Calem beside you vs Celosia & Bryony [chespin]: Meowstic Lv. 37: Psychic, Fake Out, Disarming Voice, Light Screen
     (130028, 13031, 13018, NULL, 130001, 'chespin', 'calem', 1, ARRAY[94, 252, 574, 113]),

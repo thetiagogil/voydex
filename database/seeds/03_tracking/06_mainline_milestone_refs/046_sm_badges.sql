@@ -18,25 +18,25 @@ INSERT INTO tracking.mainline_milestone_badge_refs (
   sort_order,
   notes
 ) VALUES
-  -- Ilima Trial milestone -> Normalium Z
+  -- Ilima's Trial milestone -> Normalium Z
   (150003, 15001, 15, 'reward', 1, NULL),
-  -- Grand Trial Hala milestone -> Fightinium Z
+  -- Hala's Grand Trial milestone -> Fightinium Z
   (150004, 15002, 15, 'reward', 1, NULL),
-  -- Lana Trial milestone -> Waterium Z
+  -- Lana's Trial milestone -> Waterium Z
   (150005, 15003, 15, 'reward', 1, NULL),
-  -- Kiawe Trial milestone -> Firium Z
+  -- Kiawe's Trial milestone -> Firium Z
   (150006, 15004, 15, 'reward', 1, NULL),
-  -- Mallow Trial milestone -> Grassium Z
+  -- Mallow's Trial milestone -> Grassium Z
   (150007, 15005, 15, 'reward', 1, NULL),
-  -- Grand Trial Olivia milestone -> Rockium Z
+  -- Olivia's Grand Trial milestone -> Rockium Z
   (150008, 15006, 15, 'reward', 1, NULL),
-  -- Sophocles Trial milestone -> Electrium Z
+  -- Sophocles's Trial milestone -> Electrium Z
   (150009, 15007, 15, 'reward', 1, NULL),
-  -- Acerola Trial milestone -> Ghostium Z
+  -- Acerola's Trial milestone -> Ghostium Z
   (150010, 15008, 15, 'reward', 1, NULL),
-  -- Grand Trial Nanu milestone -> Darkinium Z
+  -- Nanu's Grand Trial milestone -> Darkinium Z
   (150011, 15009, 15, 'reward', 1, NULL),
   -- Vast Poni Canyon Trial milestone -> Dragonium Z
   (150012, 15010, 15, 'reward', 1, NULL),
-  -- Grand Trial Hapu milestone -> Groundium Z
+  -- Hapu's Grand Trial milestone -> Groundium Z
   (150013, 15011, 15, 'reward', 1, NULL);

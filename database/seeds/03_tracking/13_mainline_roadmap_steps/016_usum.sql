@@ -48,7 +48,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (16, 10, 552, NULL, 'North of the city to the Pokémon Center by Verdant Cavern. The Berry fields are on this road.', NULL),
   -- 11: Hau'oli Cemetery
   (16, 11, 515, NULL, 'A side trip to the graveyard on Route 2, where people and Pokémon rest.', NULL),
-  -- 12: Ilima Trial (milestone)
+  -- 12: Ilima's Trial (milestone)
   (16, 12, NULL, 160003, NULL, NULL),
   -- 13: Route 3
   (16, 13, 553, NULL, 'A cliff road. Lillie has lost Nebby in Melemele Meadow. Hau battles you here once you have brought it back.', NULL),
@@ -58,7 +58,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (16, 15, 563, NULL, 'A cave under Melemele Meadow, reached through a hole in the flowers. A member of the Ultra Recon Squad tests you in battle.', NULL),
   -- 16: Kala'e Bay
   (16, 16, 520, NULL, 'One of Melemele''s prettiest spots. Its small islands and southwest beach open once you can ride Lapras or Sharpedo. Then back to Iki Town.', NULL),
-  -- 17: Grand Trial Hala (milestone)
+  -- 17: Hala's Grand Trial (milestone)
   (16, 17, NULL, 160004, NULL, NULL),
   -- 18: Ten Carat Hill
   (16, 18, 565, NULL, 'A side trip west of Route 1 into a cave hollowed out by an underwater volcano. Tauros breaks the boulders at its entrance.', NULL),
@@ -78,7 +78,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (16, 25, 532, NULL, 'Mallow adds Stoutland to your Ride Pager, which sniffs out hidden items. A member of the Ultra Recon Squad stops you for a battle. A breeder in the Pokémon Nursery here gives you an Eevee Egg.', NULL),
   -- 26: Route 5
   (16, 26, 555, NULL, 'Gladion, an enforcer for Team Skull, stops you for a battle. Brooklet Hill is at the north end.', NULL),
-  -- 27: Lana Trial (milestone)
+  -- 27: Lana's Trial (milestone)
   (16, 27, NULL, 160005, NULL, NULL),
   -- 28: Route 6
   (16, 28, 556, NULL, 'A road east to Royal Avenue.', NULL),
@@ -86,13 +86,13 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (16, 29, 560, NULL, 'Home of the Battle Royal Dome. The Masked Royal talks you, Hau and Gladion into a Battle Royal.', NULL),
   -- 30: Route 7
   (16, 30, 557, NULL, 'A beach under Wela Volcano Park.', NULL),
-  -- 31: Kiawe Trial (milestone)
+  -- 31: Kiawe's Trial (milestone)
   (16, 31, NULL, 160006, NULL, NULL),
   -- 32: Dividing Peak Tunnel
   (16, 32, 511, NULL, 'A tunnel from Route 7 to Route 8. The Ultra Recon Squad is studying it, and no wild Pokémon turn up until you talk to them.', NULL),
   -- 33: Route 8
   (16, 33, 558, NULL, 'A coast road north to Lush Jungle.', NULL),
-  -- 34: Mallow Trial (milestone)
+  -- 34: Mallow's Trial (milestone)
   (16, 34, NULL, 160007, NULL, NULL),
   -- 35: Diglett's Tunnel
   (16, 35, 510, NULL, 'Ride Charizard back to Heahea City. Olivia has asked you to Konikoni City. Team Skull Grunts are making trouble in the tunnel on the way.', NULL),
@@ -104,13 +104,13 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (16, 38, 529, NULL, 'A graveyard on the way to the ruins. Team Skull Grunts are bullying a Pokémon here.', NULL),
   -- 39: Akala Outskirts
   (16, 39, 506, NULL, 'Plumeria, Team Skull''s big sister, battles you for beating up her Grunts.', NULL),
-  -- 40: Grand Trial Olivia (milestone)
+  -- 40: Olivia's Grand Trial (milestone)
   (16, 40, NULL, 160008, NULL, NULL),
   -- 41: Heahea City
   (16, 41, 923, NULL, 'Ride Charizard back to Heahea City. Professor Kukui wants you at the Hano Grand Resort, where Faba of the Aether Foundation offers you a visit to Aether Paradise.', NULL),
   -- 42: Hano Beach
   (16, 42, 514, NULL, 'A beach east of the Hano Grand Resort, where tossing washed-up Pokémon back into the sea is a part-time job.', NULL),
-  -- 43: Aether Paradise Visit (milestone)
+  -- 43: Nihilego (milestone)
   (16, 43, NULL, 160034, NULL, NULL),
   -- 44: Malie City
   (16, 44, 525, NULL, 'Ula''ula''s port, built like a town from Johto. The boat from Aether Paradise lands here, and Hau battles you. The library and Malie Garden are here.', NULL),
@@ -120,7 +120,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (16, 46, 544, NULL, 'The bus up Mount Hokulani stops here, once you have cleared the Team Skull Grunts off the stop.', NULL),
   -- 47: Mount Hokulani
   (16, 47, 530, NULL, 'The bus takes you to the top, where Molayne brings you in to his cousin Sophocles at the observatory.', NULL),
-  -- 48: Sophocles Trial (milestone)
+  -- 48: Sophocles's Trial (milestone)
   (16, 48, NULL, 160009, NULL, NULL),
   -- 49: Route 11
   (16, 49, 545, NULL, 'South of Malie City, a quiet path of trees and bamboo. Its east gate opens once you have the Electrium Z.', NULL),
@@ -138,7 +138,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (16, 55, 504, NULL, 'A home for children and their Pokémon. Acerola, the captain, lives here, and takes you to her trial.', NULL),
   -- 56: Route 14
   (16, 56, 548, NULL, 'A black sand beach sacred to Tapu Bulu, who wrecked the lighthouse and the Thrifty Megamart here in a rage.', NULL),
-  -- 57: Acerola Trial (milestone)
+  -- 57: Acerola's Trial (milestone)
   (16, 57, NULL, 160010, NULL, NULL),
   -- 58: Route 15
   (16, 58, 549, NULL, 'Team Skull has come to the Aether House while you were away. Plumeria battles you, and they leave with a child''s Yungoos. Grimsley, on the beach, adds Sharpedo to your Ride Pager to break the rocks in the water.', NULL),
@@ -156,7 +156,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (16, 64, NULL, 160035, NULL, NULL),
   -- 65: Aether House
   (16, 65, 504, NULL, 'Back at the house, Team Skull has taken Lillie and Nebby. Gladion blames you and battles you. After Episode RR, an Aether worker here gives you a Porygon.', NULL),
-  -- 66: Grand Trial Nanu (milestone)
+  -- 66: Nanu's Grand Trial (milestone)
   (16, 66, NULL, 160011, NULL, NULL),
   -- 67: Malie City
   (16, 67, 525, NULL, 'Gladion waits at the ferry terminal to take you and Hau to Aether Paradise.', NULL),
@@ -178,9 +178,9 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (16, 75, NULL, 160015, NULL, NULL),
   -- 76: Seafolk Village
   (16, 76, 562, NULL, 'With the light back, Mina is ready for you at her houseboat.', NULL),
-  -- 77: Mina Trial (milestone)
+  -- 77: Mina's Trial (milestone)
   (16, 77, NULL, 160012, NULL, NULL),
-  -- 78: Grand Trial Hapu (milestone)
+  -- 78: Hapu's Grand Trial (milestone)
   (16, 78, NULL, 160014, NULL, NULL),
   -- 79: Mount Lanakila
   (16, 79, 531, NULL, 'A lift from Tapu Village takes you up the frozen mountain. Gladion battles you on the way.', NULL),
@@ -190,33 +190,33 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (16, 81, NULL, 160020, NULL, NULL),
   -- 82: Team Rainbow Rocket (milestone)
   (16, 82, NULL, 160022, NULL, NULL),
-  -- 83: Mahalo Trail (milestone)
+  -- 83: Solgaleo or Lunala (milestone)
   (16, 83, NULL, 160024, NULL, NULL),
-  -- 84: Mount Lanakila Crater (milestone)
+  -- 84: Necrozma (milestone)
   (16, 84, NULL, 160025, NULL, NULL),
-  -- 85: Ruins of Conflict (milestone)
+  -- 85: Tapu Koko (milestone)
   (16, 85, NULL, 160026, NULL, NULL),
-  -- 86: Ruins of Life (milestone)
+  -- 86: Tapu Lele (milestone)
   (16, 86, NULL, 160027, NULL, NULL),
   -- 87: Haina Desert
   (16, 87, 513, NULL, 'North of Route 13. Harsh sun by day and a sandstorm by night turn the shifting sands into a maze. The Ruins of Abundance are inside.', NULL),
-  -- 88: Ruins of Abundance (milestone)
+  -- 88: Tapu Bulu (milestone)
   (16, 88, NULL, 160028, NULL, NULL),
-  -- 89: Ruins of Hope (milestone)
+  -- 89: Tapu Fini (milestone)
   (16, 89, NULL, 160029, NULL, NULL),
   -- 90: Poni Plains
   (16, 90, 540, NULL, 'Fly to Poni Island. Through Poni Grove to these open plains, which link Poni Meadow and Poni Coast.', NULL),
   -- 91: Poni Meadow
   (16, 91, 539, NULL, 'A quiet meadow between Poni Plains and Resolution Cave.', NULL),
-  -- 92: Resolution Cave (milestone)
+  -- 92: Zygarde (milestone)
   (16, 92, NULL, 160030, NULL, NULL),
-  -- 93: Poni Grove (milestone)
+  -- 93: Blacephalon or Stakataka (milestone)
   (16, 93, NULL, 160031, NULL, NULL),
   -- 94: Poni Coast
   (16, 94, 536, NULL, 'A rocky shore north from Poni Plains, strewn with boulders.', NULL),
   -- 95: Poni Gauntlet
   (16, 95, 537, NULL, 'A lush field on the north side of Poni Island, crossed by bridges over small waterfalls. Some of the strongest trainers in Alola gather here.', NULL),
-  -- 96: Ilima Bonus Trial (milestone)
+  -- 96: Ilima's Bonus Trial (milestone)
   (16, 96, NULL, 160032, NULL, NULL),
   -- 97: Melemele Sea
   (16, 97, 528, NULL, 'Fly to Melemele Island and ride Lapras or Sharpedo along its southeast coast. Sharpedo reaches a cave on the southwest side of Ten Carat Hill.', NULL),

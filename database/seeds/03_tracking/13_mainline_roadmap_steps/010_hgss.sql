@@ -175,7 +175,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (10, 73, 101, NULL, 'Professor Elm phones to ask you home, and gives you a Master Ball. He says the Kimono Girls are waiting for you at the Ecruteak Dance Theater.'),
   -- 74: Ecruteak City
   (10, 74, 90, NULL, 'Fly to Ecruteak City. Silver is leaving the Dance Theater, beaten by the Kimono Girls. All five are on stage, waiting for you.'),
-  -- 75: Kimono Girls' Ritual (milestone)
+  -- 75: Kimono Girls (milestone)
   (10, 75, NULL, 100030, NULL),
   -- 76: Bell Tower
   (10, 76, 81, NULL, 'HeartGold: with the Rainbow Wing and the Clear Bell, climb to the roof. The Kimono Girls dance, and Ho-Oh comes down.'),
@@ -229,7 +229,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (10, 100, 54, NULL, 'The man in black is a Team Rocket Grunt, waiting on Nugget Bridge. Beat him and he admits he hid the Machine Part in Cerulean Gym''s pool.'),
   -- 101: Cerulean City
   (10, 101, 9, NULL, 'Search the inflatable tubes at the back of the Gym for the Machine Part, then take it back to the Power Plant.'),
-  -- 102: Machine Part (milestone)
+  -- 102: Power Plant (milestone)
   (10, 102, NULL, 100047, NULL),
   -- 103: Lavender Town
   (10, 103, 23, NULL, 'The Radio Tower''s manager thanks you for the power with an EXPN Card. It tunes your Pokégear to the Poké Flute channel, which wakes sleeping Pokémon.'),
@@ -319,39 +319,43 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (10, 145, 109, NULL, 'The road to Mt. Silver. A retired celebrity, in a house behind a tree that needs Cut, gives you TM47 Steel Wing.'),
   -- 146: Mt. Silver
   (10, 146, 98, NULL, 'A Pokémon Center stands at the foot of the mountain, the last stop before the climb.'),
-  -- 147: Defeat Red (milestone)
+  -- 147: Red (milestone)
   (10, 147, NULL, 100025, NULL),
   -- 148: Choose Kanto Starter (milestone)
   (10, 148, NULL, 100026, NULL),
   -- 149: Choose Hoenn Starter (milestone)
   (10, 149, NULL, 100027, NULL),
-  -- 150: Route 25 (milestone)
+  -- 150: Suicune (milestone)
   (10, 150, NULL, 100034, NULL),
   -- 151: Roaming Latias or Latios (milestone)
   (10, 151, NULL, 100033, NULL),
-  -- 152: Power Plant (milestone)
+  -- 152: Zapdos (milestone)
   (10, 152, NULL, 100035, NULL),
-  -- 153: Seafoam Islands (milestone)
+  -- 153: Articuno (milestone)
   (10, 153, NULL, 100036, NULL),
-  -- 154: Mt. Silver Cave (milestone)
+  -- 154: Moltres (milestone)
   (10, 154, NULL, 100037, NULL),
-  -- 155: Cerulean Cave (milestone)
+  -- 155: Mewtwo (milestone)
   (10, 155, NULL, 100038, NULL),
-  -- 156: Pewter City Wing (milestone)
-  (10, 156, NULL, 100039, NULL),
-  -- 157: Cliff Edge Gate
-  (10, 157, 87, NULL, 'Fly to Cianwood City and go through the cave on its west side. Chuck is inside, and warns you the road ahead needs Strength and Rock Climb.'),
-  -- 158: Route 47
-  (10, 158, 128, NULL, 'A trail cut into the cliffs west of Cianwood City. Its lower level hides the Embedded Tower, and its upper level leads on to Route 48.'),
-  -- 159: Cliff Cave
-  (10, 159, 86, NULL, 'A small cave that links the three levels of Route 47.'),
-  -- 160: Route 48
-  (10, 160, 129, NULL, 'A short path from Route 47 to the Safari Zone Gate.'),
-  -- 161: Safari Zone Gate
-  (10, 161, 132, NULL, 'A small market at the gate, with stalls selling Poké Balls and vitamins.'),
-  -- 162: Safari Zone
-  (10, 162, 131, NULL, 'For 500 Pokédollars you get 30 Safari Balls, and bait or mud in place of your own Pokémon. Baoba runs the place and sets you tests that unlock more of it.'),
-  -- 163: Embedded Tower (milestone)
-  (10, 163, NULL, 100040, NULL),
-  -- 164: Dragon's Den (milestone)
-  (10, 164, NULL, 100041, NULL);
+  -- 156: Lugia (milestone)
+  (10, 156, NULL, 100048, NULL),
+  -- 157: Ho-Oh (milestone)
+  (10, 157, NULL, 100049, NULL),
+  -- 158: Cliff Edge Gate
+  (10, 158, 87, NULL, 'Fly to Cianwood City and go through the cave on its west side. Chuck is inside, and warns you the road ahead needs Strength and Rock Climb.'),
+  -- 159: Route 47
+  (10, 159, 128, NULL, 'A trail cut into the cliffs west of Cianwood City. Its lower level hides the Embedded Tower, and its upper level leads on to Route 48.'),
+  -- 160: Cliff Cave
+  (10, 160, 86, NULL, 'A small cave that links the three levels of Route 47.'),
+  -- 161: Route 48
+  (10, 161, 129, NULL, 'A short path from Route 47 to the Safari Zone Gate.'),
+  -- 162: Safari Zone Gate
+  (10, 162, 132, NULL, 'A small market at the gate, with stalls selling Poké Balls and vitamins.'),
+  -- 163: Safari Zone
+  (10, 163, 131, NULL, 'For 500 Pokédollars you get 30 Safari Balls, and bait or mud in place of your own Pokémon. Baoba runs the place and sets you tests that unlock more of it.'),
+  -- 164: Kyogre or Groudon (milestone)
+  (10, 164, NULL, 100050, NULL),
+  -- 165: Rayquaza (milestone)
+  (10, 165, NULL, 100051, NULL),
+  -- 166: Dragon's Den (milestone)
+  (10, 166, NULL, 100041, NULL);

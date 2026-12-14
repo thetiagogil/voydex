@@ -92,17 +92,17 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (220012, 22009, 22, NULL, NULL, NULL, NULL, NULL, 1, 493, 49300, 75),
   -- Volo, Choose Starter 1: Togepi Lv. 5
   (220002, 22008, 22, NULL, NULL, NULL, NULL, NULL, 1, 175, 17500, 5),
-  -- Volo, Noble Lilligant 1: Togepi Lv. 22
+  -- Volo, Lady Lilligant 1: Togepi Lv. 22
   (220004, 22008, 22, NULL, NULL, NULL, NULL, NULL, 1, 175, 17500, 22),
-  -- Volo, Noble Lilligant 2: Gible Lv. 22
+  -- Volo, Lady Lilligant 2: Gible Lv. 22
   (220004, 22008, 22, NULL, NULL, NULL, NULL, NULL, 2, 443, 44300, 22),
   -- Dialga / Palkia (chose Adaman), Commander Kamado 3: Dialga Lv. 65
   (220009, 22010, 22, NULL, 220008, 'adaman', NULL, NULL, 1, 483, 48300, 65),
   -- Dialga / Palkia (chose Irida), Commander Kamado 3: Palkia Lv. 65
   (220009, 22010, 22, NULL, 220008, 'irida', NULL, NULL, 1, 484, 48400, 65),
-  -- Giratina, Defeat Volo 1: Giratina Lv. 70
+  -- Giratina, Volo 1: Giratina Lv. 70
   (220011, 22011, 22, NULL, NULL, NULL, NULL, NULL, 1, 487, 48700, 70),
-  -- Giratina, Defeat Volo 2: Giratina (Origin) Lv. 70
+  -- Giratina, Volo 2: Giratina (Origin) Lv. 70
   (220011, 22011, 22, NULL, NULL, NULL, NULL, NULL, 2, 487, 48701, 70),
   -- Sabi, Snowpoint Temple 1: Rhyperior Lv. 50
   (220007, 22031, 22, NULL, NULL, NULL, NULL, NULL, 1, 464, 46400, 50),
@@ -111,41 +111,41 @@ INSERT INTO tracking.mainline_opponent_team_members (
   -- Sabi, Snowpoint Temple 3: Electivire Lv. 30
   (220007, 22031, 22, NULL, NULL, NULL, NULL, NULL, 3, 466, 46600, 30),
   -- Adaman, Lake Valor 1: Leafeon Lv. 64
-  (220013, 22028, 22, NULL, NULL, NULL, NULL, NULL, 1, 470, 47000, 64),
+  (220022, 22028, 22, NULL, NULL, NULL, NULL, NULL, 1, 470, 47000, 64),
   -- Adaman, Lake Valor 2: Umbreon Lv. 32
-  (220013, 22028, 22, NULL, NULL, NULL, NULL, NULL, 2, 197, 19700, 32),
+  (220022, 22028, 22, NULL, NULL, NULL, NULL, NULL, 2, 197, 19700, 32),
   -- Adaman, Lake Valor 3: Vaporeon Lv. 32
-  (220013, 22028, 22, NULL, NULL, NULL, NULL, NULL, 3, 134, 13400, 32),
+  (220022, 22028, 22, NULL, NULL, NULL, NULL, NULL, 3, 134, 13400, 32),
   -- Irida, Pearl Settlement 1: Glaceon Lv. 64
-  (220013, 22024, 22, NULL, NULL, NULL, NULL, NULL, 1, 471, 47100, 64),
+  (220020, 22024, 22, NULL, NULL, NULL, NULL, NULL, 1, 471, 47100, 64),
   -- Irida, Pearl Settlement 2: Espeon Lv. 32
-  (220013, 22024, 22, NULL, NULL, NULL, NULL, NULL, 2, 196, 19600, 32),
+  (220020, 22024, 22, NULL, NULL, NULL, NULL, NULL, 2, 196, 19600, 32),
   -- Irida, Pearl Settlement 3: Flareon Lv. 32
-  (220013, 22024, 22, NULL, NULL, NULL, NULL, NULL, 3, 136, 13600, 32),
-  -- Uxie, The Plate of the Lakes 1: Uxie Lv. 70
-  (220013, 22012, 22, NULL, NULL, NULL, NULL, NULL, 1, 480, 48000, 70),
-  -- Mesprit, The Plate of the Lakes 1: Mesprit Lv. 70
-  (220013, 22013, 22, NULL, NULL, NULL, NULL, NULL, 1, 481, 48100, 70),
-  -- Azelf, The Plate of the Lakes 1: Azelf Lv. 70
-  (220013, 22014, 22, NULL, NULL, NULL, NULL, NULL, 1, 482, 48200, 70),
-  -- Heatran, The Plate of Firespit Island 1: Heatran Lv. 70
+  (220020, 22024, 22, NULL, NULL, NULL, NULL, NULL, 3, 136, 13600, 32),
+  -- Uxie, Uxie 1: Uxie Lv. 70
+  (220020, 22012, 22, NULL, NULL, NULL, NULL, NULL, 1, 480, 48000, 70),
+  -- Mesprit, Mesprit 1: Mesprit Lv. 70
+  (220021, 22013, 22, NULL, NULL, NULL, NULL, NULL, 1, 481, 48100, 70),
+  -- Azelf, Azelf 1: Azelf Lv. 70
+  (220022, 22014, 22, NULL, NULL, NULL, NULL, NULL, 1, 482, 48200, 70),
+  -- Heatran, Heatran 1: Heatran Lv. 70
   (220014, 22015, 22, NULL, NULL, NULL, NULL, NULL, 1, 485, 48500, 70),
-  -- Cresselia, The Plate of Moonview Arena 1: Cresselia Lv. 70
+  -- Cresselia, Cresselia 1: Cresselia Lv. 70
   (220015, 22016, 22, NULL, NULL, NULL, NULL, NULL, 1, 488, 48800, 70),
-  -- Regigigas, The Plate of Snowpoint Temple 1: Regigigas Lv. 70
+  -- Regigigas, Regigigas 1: Regigigas Lv. 70
   (220016, 22017, 22, NULL, NULL, NULL, NULL, NULL, 1, 486, 48600, 70),
-  -- Manaphy, The Sea's Legend 1: Manaphy Lv. 50
+  -- Manaphy, Manaphy 1: Manaphy Lv. 50
   (220017, 22018, 22, NULL, NULL, NULL, NULL, NULL, 1, 490, 49000, 50),
-  -- Giratina, On the Trail of Giratina 1: Giratina (Origin) Lv. 70
+  -- Giratina, Giratina 1: Giratina (Origin) Lv. 70
   (220018, 22011, 22, NULL, NULL, NULL, NULL, NULL, 1, 487, 48701, 70),
-  -- Tornadus, Incarnate Forces of Hisui 1: Tornadus Lv. 70
-  (220019, 22019, 22, NULL, NULL, NULL, NULL, NULL, 1, 641, 64100, 70),
-  -- Thundurus, Incarnate Forces of Hisui 1: Thundurus Lv. 70
-  (220019, 22020, 22, NULL, NULL, NULL, NULL, NULL, 1, 642, 64200, 70),
-  -- Landorus, Incarnate Forces of Hisui 1: Landorus Lv. 70
-  (220019, 22021, 22, NULL, NULL, NULL, NULL, NULL, 1, 645, 64500, 70),
-  -- Enamorus, Incarnate Forces of Hisui 1: Enamorus Lv. 70
-  (220019, 22022, 22, NULL, NULL, NULL, NULL, NULL, 1, 905, 90500, 70),
+  -- Tornadus, Tornadus of Hisui 1: Tornadus Lv. 70
+  (220023, 22019, 22, NULL, NULL, NULL, NULL, NULL, 1, 641, 64100, 70),
+  -- Thundurus, Thundurus of Hisui 1: Thundurus Lv. 70
+  (220024, 22020, 22, NULL, NULL, NULL, NULL, NULL, 1, 642, 64200, 70),
+  -- Landorus, Landorus of Hisui 1: Landorus Lv. 70
+  (220025, 22021, 22, NULL, NULL, NULL, NULL, NULL, 1, 645, 64500, 70),
+  -- Enamorus, Enamorus of Hisui 1: Enamorus Lv. 70
+  (220026, 22022, 22, NULL, NULL, NULL, NULL, NULL, 1, 905, 90500, 70),
   -- Beni, Stone Portal 1: Mismagius Lv. 59
   (220009, 22032, 22, NULL, NULL, NULL, NULL, NULL, 1, 429, 42900, 59),
   -- Beni, Stone Portal 2: Sneasler Lv. 59

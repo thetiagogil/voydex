@@ -52,9 +52,9 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (240007, 24012, 24, 'battle-opponent', 1, 'In Mossui Town, once your Kitakami Pokédex has 150 entries', NULL),
   -- Bloodmoon Ursaluna -> Bloodmoon Ursaluna
   (240007, 24004, 24, 'battle-opponent', 2, 'Timeless Woods, on a foggy night', NULL),
-  -- Paradise Barrens -> Okidogi
+  -- Okidogi -> Okidogi
   (240008, 24010, 24, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Wistful Fields -> Munkidori
+  -- Munkidori -> Munkidori
   (240009, 24006, 24, 'battle-opponent', 1, 'At the pond. You can skip this battle.', NULL),
-  -- Oni Mountain -> Fezandipiti
+  -- Fezandipiti -> Fezandipiti
   (240010, 24011, 24, 'battle-opponent', 1, 'On the east side of the mountain. You can skip this battle.', NULL);

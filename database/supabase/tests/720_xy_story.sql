@@ -17,7 +17,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 13
                 AND mainline_categories.slug = 'main-story' ORDER BY mainline_milestones.sort_order $$, $$
-            VALUES ('choose-kalos-starter'::text, 'Aquacorde Town'::text), ('receive-pokedex', 'Aquacorde Town'), ('bug-badge', 'Santalune Gym'), ('choose-kanto-starter', 'Pokémon Research Lab'), ('fossil-choice', 'Glittering Cave'), ('cliff-badge', 'Cyllage Gym'), ('rumble-badge', 'Shalour Gym'), ('plant-badge', 'Coumarine Gym'), ('kalos-power-plant', 'Kalos Power Plant'), ('voltage-badge', 'Lumiose Gym'), ('fairy-badge', 'Laverre Gym'), ('poke-ball-factory', 'Poké Ball Factory'), ('frost-cavern', 'Frost Cavern'), ('psychic-badge', 'Anistar Gym'), ('lysandre-labs', 'Lysandre Labs'), ('team-flare-secret-hq', 'Team Flare Secret HQ'), ('iceberg-badge', 'Snowbelle Gym'), ('pokemon-league', 'Pokémon League') $$, 'X / Y''s Main Story follows its walkthrough, each beat at its place, and ends at the Pokémon League');
+            VALUES ('choose-kalos-starter'::text, 'Aquacorde Town'::text), ('receive-pokedex', 'Aquacorde Town'), ('bug-badge', 'Santalune Gym'), ('choose-kanto-starter', 'Pokémon Research Lab'), ('choose-fossil', 'Glittering Cave'), ('cliff-badge', 'Cyllage Gym'), ('rumble-badge', 'Shalour Gym'), ('plant-badge', 'Coumarine Gym'), ('kalos-power-plant', 'Kalos Power Plant'), ('voltage-badge', 'Lumiose Gym'), ('fairy-badge', 'Laverre Gym'), ('poke-ball-factory', 'Poké Ball Factory'), ('frost-cavern', 'Frost Cavern'), ('psychic-badge', 'Anistar Gym'), ('lysandre-labs', 'Lysandre Labs'), ('team-flare-secret-hq', 'Team Flare Secret HQ'), ('iceberg-badge', 'Snowbelle Gym'), ('pokemon-league', 'Pokémon League') $$, 'X / Y''s Main Story follows its walkthrough, each beat at its place, and ends at the Pokémon League');
 SELECT
     results_eq ($$
         SELECT
@@ -27,7 +27,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 13
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'kiloude-city'::text, 'Kiloude City'::text), ('post-game', 'looker-bureau', 'Lumiose City'), ('side-content', 'terminus-cave', 'Terminus Cave'), ('side-content', 'unknown-dungeon', 'Unknown Dungeon'), ('side-content', 'roaming-legendary-bird', 'Azure Bay') $$, 'X / Y''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'kiloude-city'::text, 'Kiloude City'::text), ('post-game', 'looker-bureau', 'Lumiose City'), ('side-content', 'zygarde', 'Terminus Cave'), ('side-content', 'mewtwo', 'Unknown Dungeon'), ('side-content', 'roaming-legendary-bird', 'Azure Bay') $$, 'X / Y''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT
@@ -54,7 +54,7 @@ SELECT
             JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
             WHERE
                 mainline_milestones.version_group_id = 13 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestone_opponent_refs.sort_order $$, $$
-            VALUES ('fossil-choice'::text, 'tierno'::text, 'Route 5'::text), ('fossil-choice', 'tierno-trevor', 'Route 7'), ('rumble-badge', 'korrina-geosenge', 'Geosenge Town'), ('rumble-badge', 'serena-calem', 'Tower of Mastery'), ('plant-badge', 'serena-calem', 'Coumarine City'), ('fairy-badge', 'serena-calem', 'Route 14'), ('psychic-badge', 'serena-calem', 'Anistar City'), ('iceberg-badge', 'shauna', 'Route 19'), ('iceberg-badge', 'tierno', 'Route 19'), ('iceberg-badge', 'trevor', 'Route 19'), ('pokemon-league', 'serena-calem', 'Victory Road') $$, 'X / Y''s battles fought away from their beat name their places');
+            VALUES ('choose-fossil'::text, 'tierno'::text, 'Route 5'::text), ('choose-fossil', 'tierno-trevor', 'Route 7'), ('rumble-badge', 'korrina-geosenge', 'Geosenge Town'), ('rumble-badge', 'serena-calem', 'Tower of Mastery'), ('plant-badge', 'serena-calem', 'Coumarine City'), ('fairy-badge', 'serena-calem', 'Route 14'), ('psychic-badge', 'serena-calem', 'Anistar City'), ('iceberg-badge', 'shauna', 'Route 19'), ('iceberg-badge', 'tierno', 'Route 19'), ('iceberg-badge', 'trevor', 'Route 19'), ('pokemon-league', 'serena-calem', 'Victory Road') $$, 'X / Y''s battles fought away from their beat name their places');
 SELECT
     results_eq ($$
         SELECT

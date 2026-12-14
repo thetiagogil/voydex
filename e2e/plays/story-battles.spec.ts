@@ -94,12 +94,12 @@ test.describe("Story battles", () => {
     const { report } = await openBattle(
       page,
       playId,
-      /^Giant Chasm/,
+      /^Kyurem/,
       /^Kyurem/,
       "Kyurem",
     );
 
-    /* The Giant Chasm Kyurem knows Glaciate at Lv. 75. */
+    /* The Kyurem of the Giant Chasm knows Glaciate at Lv. 75. */
     await expect(report).not.toContainText("aren't in Voydex");
     await report.getByRole("button", { name: "Show moves" }).click();
     await expect(

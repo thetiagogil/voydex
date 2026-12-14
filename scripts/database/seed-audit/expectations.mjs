@@ -279,6 +279,7 @@ export const expectedSlugs = {
     "noble",
     "decision",
     "promotion-match",
+    "legendary",
   ],
   "tracking.mainline_milestone_prerequisite_kinds": [
     "suggested",

@@ -90,9 +90,9 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (180015, 18005, 18, 'battle-opponent', 7, 'Final (Shield)', NULL),
   -- Champion Cup -> Raihan
   (180015, 18010, 18, 'battle-opponent', 8, 'Final', NULL),
-  -- Defeat Eternatus -> Rose
+  -- Eternatus -> Rose
   (180011, 18016, 18, 'battle-opponent', 1, 'In the Energy Plant', NULL),
-  -- Defeat Eternatus -> Eternatus
+  -- Eternatus -> Eternatus
   (180011, 18011, 18, 'battle-opponent', 2, 'On the tower''s roof. You catch it after the Eternamax battle.', NULL),
   -- Champion Leon -> Leon
   (180012, 18012, 18, 'battle-opponent', 1, NULL, NULL),

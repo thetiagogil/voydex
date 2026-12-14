@@ -45,7 +45,7 @@ SELECT
                 milestones.version_group_id = 16
                 AND milestone_types.slug IN ('trial', 'grand-trial')
             ORDER BY categories.sort_order, milestones.sort_order, milestones.id $$, $$
-            VALUES ('ilima-trial', 'normalium-z', 'normal'), ('grand-trial-hala', 'fightinium-z', 'fighting'), ('lana-trial', 'waterium-z', 'water'), ('kiawe-trial', 'firium-z', 'fire'), ('mallow-trial', 'grassium-z', 'grass'), ('grand-trial-olivia', 'rockium-z', 'rock'), ('sophocles-trial', 'electrium-z', 'electric'), ('acerola-trial', 'ghostium-z', 'ghost'), ('grand-trial-nanu', 'darkinium-z', 'dark'), ('vast-poni-canyon-trial', 'dragonium-z', 'dragon'), ('mina-trial', 'fairium-z', 'fairy'), ('grand-trial-hapu', 'groundium-z', 'ground'), ('ilima-bonus-trial', NULL, NULL) $$, 'Ultra Sun / Ultra Moon: each trial''s Z-Crystal, none for Ilima''s bonus trial');
+            VALUES ('ilima-trial', 'normalium-z', 'normal'), ('hala-grand-trial', 'fightinium-z', 'fighting'), ('lana-trial', 'waterium-z', 'water'), ('kiawe-trial', 'firium-z', 'fire'), ('mallow-trial', 'grassium-z', 'grass'), ('olivia-grand-trial', 'rockium-z', 'rock'), ('sophocles-trial', 'electrium-z', 'electric'), ('acerola-trial', 'ghostium-z', 'ghost'), ('nanu-grand-trial', 'darkinium-z', 'dark'), ('vast-poni-canyon-trial', 'dragonium-z', 'dragon'), ('mina-trial', 'fairium-z', 'fairy'), ('hapu-grand-trial', 'groundium-z', 'ground'), ('ilima-bonus-trial', NULL, NULL) $$, 'Ultra Sun / Ultra Moon: each trial''s Z-Crystal, none for Ilima''s bonus trial');
 SELECT
     is_empty ($$
         SELECT

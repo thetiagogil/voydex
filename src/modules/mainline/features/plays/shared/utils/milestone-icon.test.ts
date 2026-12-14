@@ -42,6 +42,46 @@ describe("getMilestoneMedallion", () => {
     });
   });
 
+  const hala = {
+    kind: "trainer" as const,
+    opponent: {
+      name: "Hala",
+      pokemon: null,
+      portraitUrl: "https://assets.test/trainers/hala.webp",
+      role: "kahuna",
+      typeSlug: "fighting" as const,
+    },
+  };
+
+  it("keeps a badge's picture over who the milestone was about", () => {
+    const badge = {
+      imageUrl: "https://assets.test/badges/cascade-badge.webp",
+      type: "water" as const,
+    };
+
+    expect(
+      getMilestoneMedallion({ badge, icon, isTrophy: false, subject: hala })
+        .kind,
+    ).toBe("badge");
+  });
+
+  it("shows who it was about before a badge that is only its type's icon", () => {
+    const badge = { imageUrl: null, type: "fighting" as const };
+
+    expect(
+      getMilestoneMedallion({ badge, icon, isTrophy: true, subject: hala }),
+    ).toEqual({
+      imageUrl: "https://assets.test/trainers/hala.webp",
+      kind: "trainer",
+      name: "Hala",
+      typeSlug: "fighting",
+    });
+    expect(getMilestoneMedallion({ badge, icon, isTrophy: true })).toEqual({
+      ...badge,
+      kind: "badge",
+    });
+  });
+
   it("is gold for a trophy and calm blue for anything else", () => {
     expect(
       getMilestoneMedallion({ badge: null, icon, isTrophy: true }).kind,

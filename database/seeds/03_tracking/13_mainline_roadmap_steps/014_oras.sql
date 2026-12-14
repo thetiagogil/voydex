@@ -148,7 +148,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (14, 59, NULL, 140007, NULL, NULL),
   -- 60: Route 111
   (14, 60, 211, NULL, 'With the Go-Goggles the desert is open. Its sandstorm has uncovered two fossils, and the Desert Ruins stand sealed at its south end.', NULL),
-  -- 61: Fossil Choice (milestone)
+  -- 61: Choose Fossil (milestone)
   (14, 61, NULL, 140006, NULL, NULL),
   -- 62: Petalburg City
   (14, 62, 199, NULL, 'Back west through Verdanturf Town and Rustboro City. With four badges, your father accepts your challenge. After you win, Wally''s father next door gives you HM03 Surf.', NULL),
@@ -244,45 +244,67 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (14, 107, 234, NULL, 'The last of the currents, ending by Slateport City. A dive spot on the way leads to the Sealed Chamber.', NULL),
   -- 108: Sealed Chamber (milestone)
   (14, 108, NULL, 140021, NULL, NULL),
-  -- 109: Route 105
-  (14, 109, 205, NULL, 'A side trip by sea between Petalburg City and Dewford Town. Island Cave stands on a small island here.', NULL),
-  -- 110: Route 107
-  (14, 110, 207, NULL, 'A short stretch of sea east of Dewford Town.', NULL),
-  -- 111: Route 108
-  (14, 111, 208, NULL, 'Sea on toward Slateport City. The old sea base of Sea Mauville stands in these waters.', NULL),
-  -- 112: Ever Grande City
-  (14, 112, 150, NULL, 'Fly to Mossdeep City and Surf south to Route 128, then east. Climb the waterfall with HM05 Waterfall to reach the island''s Pokémon Center, the last stop before Victory Road.', NULL),
-  -- 113: Victory Road
-  (14, 113, 252, NULL, 'A long cave with dark lower floors and boulders to push. Wally stops you near the exit for one more battle.', NULL),
-  -- 114: Ever Grande City
-  (14, 114, 150, NULL, 'Past Victory Road, a stone walkway leads to the Pokémon League. Stock up at its Poké Mart. Once you face the Elite Four, there''s no way out until you win or lose.', NULL),
-  -- 115: Pokémon League (milestone)
-  (14, 115, NULL, 140016, NULL, NULL),
-  -- 116: Delta Episode (milestone)
-  (14, 116, NULL, 140018, NULL, NULL),
-  -- 117: Scorched Slab (milestone)
-  (14, 117, NULL, 140022, NULL, NULL),
-  -- 118: Sea Mauville (milestone)
-  (14, 118, NULL, 140023, NULL, NULL),
-  -- 119: Crescent Isle (milestone)
-  (14, 119, NULL, 140024, NULL, NULL),
-  -- 120: Storm Clouds (milestone)
-  (14, 120, NULL, 140025, NULL, NULL),
-  -- 121: Regigigas in Island Cave (milestone)
-  (14, 121, NULL, 140026, NULL, NULL),
-  -- 122: Trackless Forest (milestone)
-  (14, 122, NULL, 140027, NULL, NULL),
-  -- 123: Nameless Cavern (milestone)
-  (14, 123, NULL, 140028, NULL, NULL),
-  -- 124: Dimensional Rift (milestone)
-  (14, 124, NULL, 140029, NULL, NULL),
-  -- 125: Pathless Plain (milestone)
-  (14, 125, NULL, 140030, NULL, NULL),
-  -- 126: Fabled Cave (milestone)
-  (14, 126, NULL, 140031, NULL, NULL),
-  -- 127: Gnarled Den (milestone)
-  (14, 127, NULL, 140032, NULL, NULL),
-  -- 128: Mirage Spots (milestone)
-  (14, 128, NULL, 140041, NULL, NULL),
-  -- 129: Battle Resort
-  (14, 129, 144, NULL, 'Take the ferry from Slateport City or Lilycove City to this island of battle facilities. Wally waits here, and the Battle Maison holds its toughest challenges.', NULL);
+  -- 109: Regirock (milestone)
+  (14, 109, NULL, 140042, NULL, NULL),
+  -- 110: Regice (milestone)
+  (14, 110, NULL, 140043, NULL, NULL),
+  -- 111: Registeel (milestone)
+  (14, 111, NULL, 140044, NULL, NULL),
+  -- 112: Route 105
+  (14, 112, 205, NULL, 'A side trip by sea between Petalburg City and Dewford Town. Island Cave stands on a small island here.', NULL),
+  -- 113: Route 107
+  (14, 113, 207, NULL, 'A short stretch of sea east of Dewford Town.', NULL),
+  -- 114: Route 108
+  (14, 114, 208, NULL, 'Sea on toward Slateport City. The old sea base of Sea Mauville stands in these waters.', NULL),
+  -- 115: Ever Grande City
+  (14, 115, 150, NULL, 'Fly to Mossdeep City and Surf south to Route 128, then east. Climb the waterfall with HM05 Waterfall to reach the island''s Pokémon Center, the last stop before Victory Road.', NULL),
+  -- 116: Victory Road
+  (14, 116, 252, NULL, 'A long cave with dark lower floors and boulders to push. Wally stops you near the exit for one more battle.', NULL),
+  -- 117: Ever Grande City
+  (14, 117, 150, NULL, 'Past Victory Road, a stone walkway leads to the Pokémon League. Stock up at its Poké Mart. Once you face the Elite Four, there''s no way out until you win or lose.', NULL),
+  -- 118: Pokémon League (milestone)
+  (14, 118, NULL, 140016, NULL, NULL),
+  -- 119: Delta Episode (milestone)
+  (14, 119, NULL, 140018, NULL, NULL),
+  -- 120: Heatran (milestone)
+  (14, 120, NULL, 140022, NULL, NULL),
+  -- 121: Ho-Oh or Lugia (milestone)
+  (14, 121, NULL, 140023, NULL, NULL),
+  -- 122: Cresselia (milestone)
+  (14, 122, NULL, 140024, NULL, NULL),
+  -- 123: Tornadus or Thundurus (milestone)
+  (14, 123, NULL, 140045, NULL, NULL),
+  -- 124: Landorus (milestone)
+  (14, 124, NULL, 140046, NULL, NULL),
+  -- 125: Regigigas (milestone)
+  (14, 125, NULL, 140026, NULL, NULL),
+  -- 126: Raikou (milestone)
+  (14, 126, NULL, 140047, NULL, NULL),
+  -- 127: Entei (milestone)
+  (14, 127, NULL, 140048, NULL, NULL),
+  -- 128: Suicune (milestone)
+  (14, 128, NULL, 140049, NULL, NULL),
+  -- 129: Uxie (milestone)
+  (14, 129, NULL, 140050, NULL, NULL),
+  -- 130: Mesprit (milestone)
+  (14, 130, NULL, 140051, NULL, NULL),
+  -- 131: Azelf (milestone)
+  (14, 131, NULL, 140052, NULL, NULL),
+  -- 132: Palkia or Dialga (milestone)
+  (14, 132, NULL, 140053, NULL, NULL),
+  -- 133: Giratina (milestone)
+  (14, 133, NULL, 140054, NULL, NULL),
+  -- 134: Cobalion (milestone)
+  (14, 134, NULL, 140055, NULL, NULL),
+  -- 135: Terrakion (milestone)
+  (14, 135, NULL, 140056, NULL, NULL),
+  -- 136: Virizion (milestone)
+  (14, 136, NULL, 140057, NULL, NULL),
+  -- 137: Reshiram or Zekrom (milestone)
+  (14, 137, NULL, 140031, NULL, NULL),
+  -- 138: Kyurem (milestone)
+  (14, 138, NULL, 140032, NULL, NULL),
+  -- 139: Mirage Spots (milestone)
+  (14, 139, NULL, 140041, NULL, NULL),
+  -- 140: Battle Resort
+  (14, 140, 144, NULL, 'Take the ferry from Slateport City or Lilycove City to this island of battle facilities. Wally waits here, and the Battle Maison holds its toughest challenges.', NULL);

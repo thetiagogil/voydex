@@ -334,9 +334,9 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     -- Moltres: Moltres Lv. 50: Fire Spin, Agility, Endure, Flamethrower
     (60025, 6018, NULL, NULL, NULL, NULL, 1, ARRAY[83, 97, 203, 53]),
     -- Ho-Oh: Ho-Oh Lv. 70: Recover, Fire Blast, Sunny Day, Swift
-    (60026, 6019, NULL, NULL, NULL, NULL, 1, ARRAY[105, 126, 241, 129]),
+    (60041, 6019, NULL, NULL, NULL, NULL, 1, ARRAY[105, 126, 241, 129]),
     -- Lugia: Lugia Lv. 70: Recover, Hydro Pump, Rain Dance, Swift
-    (60026, 6020, NULL, NULL, NULL, NULL, 1, ARRAY[105, 56, 240, 129]),
+    (60042, 6020, NULL, NULL, NULL, NULL, 1, ARRAY[105, 56, 240, 129]),
     -- Deoxys: Deoxys (Attack) Lv. 30: Knock Off, Spikes, Psychic, Snatch
     (60027, 6021, NULL, NULL, NULL, NULL, 1, ARRAY[282, 191, 94, 289]),
     -- Deoxys: Deoxys (Defense) Lv. 30: Knock Off, Spikes, Psychic, Snatch

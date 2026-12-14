@@ -6,7 +6,7 @@ BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (6);
--- Every rogue Mega after Mega Absol, in mission order, at its batch's level.
+-- Every rogue Mega from Mega Absol on, in mission order, at its batch's level.
 SELECT
     results_eq ($$
         SELECT
@@ -26,7 +26,7 @@ SELECT
                 AND mainline_milestones.slug LIKE 'rogue-mega-%'
                 AND mainline_milestones.slug NOT IN ('rogue-mega-darkrai', 'rogue-mega-rayquaza')
             ORDER BY mainline_milestones.version_group_id, mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('rogue-mega-slowbro'::text, 'mega-slowbro'::text, 34), ('rogue-mega-camerupt', 'mega-camerupt', 34), ('rogue-mega-victreebel', 'mega-victreebel', 34), ('rogue-mega-beedrill', 'mega-beedrill', 41), ('rogue-mega-hawlucha', 'mega-hawlucha', 41), ('rogue-mega-banette', 'mega-banette', 41), ('rogue-mega-mawile', 'mega-mawile', 48), ('rogue-mega-barbaracle', 'mega-barbaracle', 48), ('rogue-mega-ampharos', 'mega-ampharos', 48), ('rogue-mega-froslass', 'mega-froslass', 53), ('rogue-mega-altaria', 'mega-altaria', 53), ('rogue-mega-venusaur', 'mega-venusaur', 53), ('rogue-mega-dragonite', 'mega-dragonite', 59), ('rogue-mega-tyranitar', 'mega-tyranitar', 59), ('rogue-mega-starmie', 'mega-starmie', 59), ('rogue-mega-absol-z', 'mega-absol-z', 75), ('rogue-mega-staraptor', 'mega-staraptor', 75), ('rogue-mega-tatsugiri', 'mega-tatsugiri', 75), ('rogue-mega-meowstic', 'mega-meowstic', 75) $$, 'the nineteen rogue Mega battles follow the missions at their levels');
+            VALUES ('rogue-mega-absol'::text, 'mega-absol'::text, 25), ('rogue-mega-slowbro', 'mega-slowbro', 34), ('rogue-mega-camerupt', 'mega-camerupt', 34), ('rogue-mega-victreebel', 'mega-victreebel', 34), ('rogue-mega-beedrill', 'mega-beedrill', 41), ('rogue-mega-hawlucha', 'mega-hawlucha', 41), ('rogue-mega-banette', 'mega-banette', 41), ('rogue-mega-mawile', 'mega-mawile', 48), ('rogue-mega-barbaracle', 'mega-barbaracle', 48), ('rogue-mega-ampharos', 'mega-ampharos', 48), ('rogue-mega-froslass', 'mega-froslass', 53), ('rogue-mega-altaria', 'mega-altaria', 53), ('rogue-mega-venusaur', 'mega-venusaur', 53), ('rogue-mega-dragonite', 'mega-dragonite', 59), ('rogue-mega-tyranitar', 'mega-tyranitar', 59), ('rogue-mega-starmie', 'mega-starmie', 59), ('rogue-mega-absol-z', 'mega-absol-z', 75), ('rogue-mega-staraptor', 'mega-staraptor', 75), ('rogue-mega-tatsugiri', 'mega-tatsugiri', 75), ('rogue-mega-meowstic', 'mega-meowstic', 75), ('rogue-mega-zeraora', 'mega-zeraora', 85) $$, 'the twenty rogue Mega battles follow the missions at their levels');
 -- Each one is a required Boss battle against a single rogue Mega, fought with your own team.
 SELECT
     is_empty ($$

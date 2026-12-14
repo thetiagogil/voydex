@@ -26,7 +26,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 5
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'roaming-lati'::text), ('side-content', 'fossil-choice'), ('side-content', 'sealed-chamber'), ('side-content', 'sky-pillar') $$, 'the roaming Latios or Latias is Post Game and the Fossil Choice, Sealed Chamber and Sky Pillar are Side Content');
+            VALUES ('post-game'::text, 'roaming-lati'::text), ('side-content', 'choose-fossil'), ('side-content', 'sealed-chamber'), ('side-content', 'regirock'), ('side-content', 'regice'), ('side-content', 'registeel'), ('side-content', 'rayquaza') $$, 'the roaming Latios or Latias is Post Game and the Fossil Choice, Sealed Chamber and Sky Pillar are Side Content');
 -- The League fights Wally in Victory Road, the Elite Four, then Champion Steven, each with its team.
 SELECT
     results_eq ($$
@@ -62,7 +62,7 @@ SELECT
             COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 5 $$, $$
-            VALUES (120, 96, 24) $$, 'Ruby / Sapphire''s roadmap has 120 steps: 96 places and its 24 milestones');
+            VALUES (123, 96, 27) $$, 'Ruby / Sapphire''s roadmap has 123 steps: 96 places and its 27 milestones');
 -- A hideout found in only one game is a step of that game alone.
 SELECT
     results_eq ($$

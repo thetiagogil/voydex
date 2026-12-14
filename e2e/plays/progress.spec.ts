@@ -52,7 +52,10 @@ test.describe("Progress", () => {
     await expect(page.getByText("2 of 19 milestones")).toBeVisible();
 
     await page.goto(`/app/plays/play/history?id=${playId}`);
-    await expect(page.getByText("Receive Pokédex").first()).toBeVisible();
+    /* History says what you did. */
+    await expect(
+      page.getByText("Got the Pokédex from Professor Oak").first(),
+    ).toBeVisible();
   });
 
   test("records the ones before it together, then undoes them", async ({
@@ -182,9 +185,7 @@ test.describe("Progress", () => {
     await expect(postGame).toHaveAttribute("aria-expanded", "false");
     await postGame.click();
     await expect(postGame).toHaveAttribute("aria-expanded", "true");
-    await expect(
-      route.getByRole("button", { name: /^Cerulean Cave/ }),
-    ).toBeVisible();
+    await expect(route.getByRole("button", { name: /^Mewtwo/ })).toBeVisible();
     /* The chapter you're in folds too. */
     const mainStory = route.getByRole("button", {
       name: /^(Expand|Collapse) Main Story$/,

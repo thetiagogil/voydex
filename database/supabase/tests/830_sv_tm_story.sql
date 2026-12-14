@@ -25,7 +25,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 24
                 AND mainline_categories.slug <> 'dlc-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id $$, $$
-            VALUES ('side-content'::text, 'bloodmoon-ursaluna'::text, 'Mossui Town'::text), ('side-content', 'paradise-barrens', 'Paradise Barrens'), ('side-content', 'wistful-fields', 'Wistful Fields'), ('side-content', 'oni-mountain', 'Oni Mountain') $$, 'The Teal Mask''s optional beats sit in their chapters, each at its place');
+            VALUES ('side-content'::text, 'bloodmoon-ursaluna'::text, 'Mossui Town'::text), ('side-content', 'okidogi', 'Paradise Barrens'), ('side-content', 'munkidori', 'Wistful Fields'), ('side-content', 'fezandipiti', 'Oni Mountain') $$, 'The Teal Mask''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT

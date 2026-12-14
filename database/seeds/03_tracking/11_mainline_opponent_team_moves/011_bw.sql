@@ -401,11 +401,11 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     -- Zekrom: Zekrom Lv. 50: Dragon Breath, Slash, Zen Headbutt, Fusion Bolt
     (110016, 11019, NULL, NULL, NULL, NULL, 1, ARRAY[225, 163, 428, 559]),
     -- Cobalion: Cobalion Lv. 42: Helping Hand, Retaliate, Iron Head, Sacred Sword
-    (110019, 11020, NULL, NULL, NULL, NULL, 1, ARRAY[270, 514, 442, 533]),
+    (110028, 11020, NULL, NULL, NULL, NULL, 1, ARRAY[270, 514, 442, 533]),
     -- Terrakion: Terrakion Lv. 42: Helping Hand, Retaliate, Rock Slide, Sacred Sword
-    (110019, 11021, NULL, NULL, NULL, NULL, 1, ARRAY[270, 514, 157, 533]),
+    (110029, 11021, NULL, NULL, NULL, NULL, 1, ARRAY[270, 514, 157, 533]),
     -- Virizion: Virizion Lv. 42: Helping Hand, Retaliate, Giga Drain, Sacred Sword
-    (110019, 11022, NULL, NULL, NULL, NULL, 1, ARRAY[270, 514, 202, 533]),
+    (110030, 11022, NULL, NULL, NULL, NULL, 1, ARRAY[270, 514, 202, 533]),
     -- Tornadus: Tornadus Lv. 40: Revenge, Air Cutter, Extrasensory, Agility
     (110020, 11023, NULL, NULL, NULL, NULL, 1, ARRAY[279, 314, 326, 97]),
     -- Thundurus: Thundurus Lv. 40: Revenge, Shock Wave, Heal Block, Agility

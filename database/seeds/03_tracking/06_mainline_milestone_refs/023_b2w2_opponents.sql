@@ -56,9 +56,9 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (120009, 12035, 12, 'battle-opponent', 2, 'A Multi Battle with Hugh at your side.', 895),
   -- Legend Badge -> Drayden
   (120009, 12007, 12, 'battle-opponent', 3, NULL, NULL),
-  -- Team Plasma's Attack -> Zinzolin
+  -- Opelucid City -> Zinzolin
   (120031, 12034, 12, 'battle-opponent', 1, 'In front of the Gym, after the three Grunts', NULL),
-  -- Team Plasma's Attack -> Shadow (Absol)
+  -- Opelucid City -> Shadow (Absol)
   (120031, 12036, 12, 'battle-opponent', 2, 'After Zinzolin, when the Shadow Triad takes the DNA Splicers', NULL),
   -- Wave Badge -> Marlon
   (120010, 12008, 12, 'battle-opponent', 1, NULL, NULL),
@@ -68,15 +68,15 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (120011, 12034, 12, 'battle-opponent', 2, 'In the Giant Chasm, on the way to Colress', NULL),
   -- Plasma Frigate -> Colress
   (120011, 12009, 12, 'battle-opponent', 3, 'In the Giant Chasm, in his cabin', NULL),
-  -- Defeat Ghetsis -> Shadow (Absol)
+  -- Giant Chasm -> Shadow (Absol)
   (120012, 12036, 12, 'battle-opponent', 1, 'On the frigate, the first of the three', NULL),
-  -- Defeat Ghetsis -> Shadow (Banette)
+  -- Giant Chasm -> Shadow (Banette)
   (120012, 12037, 12, 'battle-opponent', 2, 'On the frigate, the second', NULL),
-  -- Defeat Ghetsis -> Shadow (Accelgor)
+  -- Giant Chasm -> Shadow (Accelgor)
   (120012, 12038, 12, 'battle-opponent', 3, 'On the frigate, the third', NULL),
-  -- Defeat Ghetsis -> Kyurem
+  -- Giant Chasm -> Kyurem
   (120012, 12017, 12, 'battle-opponent', 4, 'Deepest cave. Black Kyurem or White Kyurem, which you can''t catch.', NULL),
-  -- Defeat Ghetsis -> Ghetsis
+  -- Giant Chasm -> Ghetsis
   (120012, 12010, 12, 'battle-opponent', 5, 'Right after Kyurem', NULL),
   -- Pokémon League -> Hugh (Victory Road (Black 2 and White 2))
   (120017, 12016, 12, 'battle-opponent', 1, NULL, 405),
@@ -90,43 +90,43 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (120017, 12014, 12, 'battle-opponent', 5, NULL, NULL),
   -- Pokémon League -> Iris
   (120017, 12015, 12, 'battle-opponent', 6, NULL, NULL),
-  -- Hugh in Undella Town -> Hugh
+  -- Undella Town -> Hugh
   (120028, 12016, 12, 'battle-opponent', 1, NULL, NULL),
-  -- Swords of Justice -> Cobalion
-  (120019, 12018, 12, 'battle-opponent', 1, 'Route 13, past the trees that need Cut. You can skip this battle.', NULL),
-  -- Swords of Justice -> Virizion
-  (120019, 12019, 12, 'battle-opponent', 2, 'Route 11, by the waterfall. You can skip this battle.', NULL),
-  -- Swords of Justice -> Terrakion
-  (120019, 12020, 12, 'battle-opponent', 3, 'Route 22, in the middle of the route. You can skip this battle.', NULL),
-  -- Dreamyard -> Latios (Black 2)
+  -- Cobalion -> Cobalion
+  (120032, 12018, 12, 'battle-opponent', 1, 'Route 13, past the trees that need Cut. You can skip this battle.', NULL),
+  -- Virizion -> Virizion
+  (120033, 12019, 12, 'battle-opponent', 1, 'Route 11, by the waterfall. You can skip this battle.', NULL),
+  -- Terrakion -> Terrakion
+  (120034, 12020, 12, 'battle-opponent', 1, 'Route 22, in the middle of the route. You can skip this battle.', NULL),
+  -- Latios or Latias -> Latios (Black 2)
   (120020, 12021, 12, 'battle-opponent', 1, 'After the chase (Black 2). You can skip this battle.', NULL),
-  -- Dreamyard -> Latias (White 2)
+  -- Latios or Latias -> Latias (White 2)
   (120020, 12022, 12, 'battle-opponent', 2, 'After the chase (White 2). You can skip this battle.', NULL),
-  -- Cave of Being -> Uxie
-  (120021, 12023, 12, 'battle-opponent', 1, 'Outside Nacrene Museum. You can skip this battle.', NULL),
-  -- Cave of Being -> Mesprit
-  (120021, 12024, 12, 'battle-opponent', 2, 'On top of Celestial Tower. You can skip this battle.', NULL),
-  -- Cave of Being -> Azelf
-  (120021, 12025, 12, 'battle-opponent', 3, 'Route 23, past a tree that needs Cut. You can skip this battle.', NULL),
-  -- Dragonspiral Tower -> N
+  -- Uxie -> Uxie
+  (120035, 12023, 12, 'battle-opponent', 1, 'Outside Nacrene Museum. You can skip this battle.', NULL),
+  -- Mesprit -> Mesprit
+  (120036, 12024, 12, 'battle-opponent', 1, 'On top of Celestial Tower. You can skip this battle.', NULL),
+  -- Azelf -> Azelf
+  (120037, 12025, 12, 'battle-opponent', 1, 'Route 23, past a tree that needs Cut. You can skip this battle.', NULL),
+  -- Zekrom or Reshiram -> N
   (120022, 12039, 12, 'battle-opponent', 1, 'N''s Castle, past Victory Road', NULL),
-  -- Dragonspiral Tower -> Zekrom (Black 2)
+  -- Zekrom or Reshiram -> Zekrom (Black 2)
   (120022, 12026, 12, 'battle-opponent', 2, 'At the top, with the Dark Stone (Black 2). You can skip this battle.', NULL),
-  -- Dragonspiral Tower -> Reshiram (White 2)
+  -- Zekrom or Reshiram -> Reshiram (White 2)
   (120022, 12027, 12, 'battle-opponent', 3, 'At the top, with the Light Stone (White 2). You can skip this battle.', NULL),
-  -- Giant Chasm -> Kyurem
+  -- Kyurem -> Kyurem
   (120023, 12017, 12, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Underground Ruins -> Regirock
-  (120024, 12028, 12, 'battle-opponent', 1, 'Rock Peak Chamber. You can skip this battle.', NULL),
-  -- Underground Ruins -> Registeel
-  (120024, 12029, 12, 'battle-opponent', 2, 'Iron Chamber. You can skip this battle.', NULL),
-  -- Underground Ruins -> Regice
-  (120024, 12030, 12, 'battle-opponent', 3, 'Iceberg Chamber. You can skip this battle.', NULL),
-  -- Twist Mountain -> Regigigas
+  -- Regirock -> Regirock
+  (120038, 12028, 12, 'battle-opponent', 1, 'Rock Peak Chamber. You can skip this battle.', NULL),
+  -- Registeel -> Registeel
+  (120039, 12029, 12, 'battle-opponent', 1, 'Iron Chamber. You can skip this battle.', NULL),
+  -- Regice -> Regice
+  (120040, 12030, 12, 'battle-opponent', 1, 'Iceberg Chamber. You can skip this battle.', NULL),
+  -- Regigigas -> Regigigas
   (120025, 12031, 12, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Reversal Mountain -> Heatran
+  -- Heatran -> Heatran
   (120026, 12032, 12, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Marvelous Bridge -> Cresselia
+  -- Cresselia -> Cresselia
   (120027, 12033, 12, 'battle-opponent', 1, 'You can skip this battle.', NULL);
 
 -- Battles with their own rules for the player's side: team_size_limit.

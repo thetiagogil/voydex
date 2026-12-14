@@ -77,7 +77,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (13, 25, 412, NULL, 'A seaside town with an aquarium and the Fossil Lab, whose researchers send you to their assistant in Glittering Cave. A Fisherman in the aquarium gives you an Old Rod.'),
   -- 26: Route 9
   (13, 26, 471, NULL, 'Too rocky to walk. Ride a Rhyhorn across to Glittering Cave.'),
-  -- 27: Fossil Choice (milestone)
+  -- 27: Choose Fossil (milestone)
   (13, 27, NULL, 130005, NULL),
   -- 28: Route 8
   (13, 28, 470, NULL, 'Back through Ambrette Town, where the Fossil Lab brings your fossil back to life. Then along the beach to Cyllage City. You are given a Dowsing Machine on the way.'),
@@ -175,9 +175,9 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (13, 74, 430, NULL, 'Take the train from Lumiose City to Kiloude City. The Friend Safari is in its northeast. Register a friend''s 3DS Friend Code to enter their safari, with up to three Pokémon of one type.'),
   -- 75: Looker Bureau (milestone)
   (13, 75, NULL, 130020, NULL),
-  -- 76: Terminus Cave (milestone)
+  -- 76: Zygarde (milestone)
   (13, 76, NULL, 130023, NULL),
-  -- 77: Unknown Dungeon (milestone)
+  -- 77: Mewtwo (milestone)
   (13, 77, NULL, 130024, NULL),
   -- 78: Roaming Legendary Bird (milestone)
   (13, 78, NULL, 130025, NULL),

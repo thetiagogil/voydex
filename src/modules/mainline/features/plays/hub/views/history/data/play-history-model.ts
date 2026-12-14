@@ -1,4 +1,7 @@
-import { getPlayMomentRecord } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
+import {
+  getPlayMomentRecord,
+  type PlayMomentContext,
+} from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
 import {
   comparePlayMoments,
@@ -80,11 +83,13 @@ export const getPlayHistoryEventKey = (
 
 /*
  * A search matches what the moment shows: its kind, its line (Pokémon,
- * milestone or note) and the note that came with it.
+ * milestone or note), the note that came with it, and a milestone's own
+ * name and place, so "Silph Co." still finds "Beat Giovanni at Silph Co.".
  */
 export const searchPlayHistoryEvents = (
   events: MainlinePlayTimelineEvent[],
   query: string,
+  context?: PlayMomentContext,
 ) => {
   const normalizedQuery = query.trim().toLocaleLowerCase("en");
 
@@ -93,12 +98,14 @@ export const searchPlayHistoryEvents = (
   }
 
   return events.filter((event) => {
-    const record = getPlayMomentRecord(event);
+    const record = getPlayMomentRecord(event, context);
 
     return [
       record.label,
       record.headline.map((part) => part.text).join(""),
       record.description,
+      event.milestone_name,
+      record.milestone?.place,
     ].some((value) => value?.toLocaleLowerCase("en").includes(normalizedQuery));
   });
 };

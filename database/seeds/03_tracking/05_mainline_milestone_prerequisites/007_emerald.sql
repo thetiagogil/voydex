@@ -47,33 +47,39 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (70009, 70032, 7, 1, 1, NULL),
   -- Mt. Pyre <- Feather Badge
   (70033, 70009, 7, 1, 1, NULL),
-  -- Magma Hideout <- Mt. Pyre
+  -- Team Magma Hideout <- Mt. Pyre
   (70021, 70033, 7, 1, 1, NULL),
-  -- Aqua Hideout <- Magma Hideout
+  -- Team Aqua Hideout <- Team Magma Hideout
   (70034, 70021, 7, 1, 1, NULL),
-  -- Mind Badge <- Aqua Hideout
+  -- Mind Badge <- Team Aqua Hideout
   (70010, 70034, 7, 1, 1, NULL),
   -- Mossdeep Space Center <- Mind Badge
   (70027, 70010, 7, 1, 1, NULL),
   -- Seafloor Cavern <- Mossdeep Space Center
   (70022, 70027, 7, 1, 1, NULL),
-  -- Awaken Rayquaza <- Seafloor Cavern
+  -- Sky Pillar <- Seafloor Cavern
   (70028, 70022, 7, 1, 1, NULL),
-  -- Rain Badge <- Awaken Rayquaza
+  -- Rain Badge <- Sky Pillar
   (70011, 70028, 7, 1, 1, NULL),
   -- Pokémon League <- Rain Badge
   (70016, 70011, 7, 1, 1, NULL),
   -- Roaming Latias or Latios <- Pokémon League
   (70018, 70016, 7, 1, 1, NULL),
-  -- Defeat Steven <- Roaming Latias or Latios
+  -- Steven <- Roaming Latias or Latios
   (70019, 70018, 7, 1, 1, NULL),
-  -- Fossil Choice opens after Heat Badge
+  -- Choose Fossil opens after Heat Badge
   (70006, 70007, 7, 4, 1, 'The Go-Goggles you get after the Heat Badge let you into the desert.'),
-  -- Sky Pillar opens after Awaken Rayquaza
+  -- Rayquaza opens after Sky Pillar
   (70024, 70028, 7, 4, 1, NULL),
   -- Sealed Chamber opens after Mossdeep Space Center
   (70023, 70027, 7, 4, 1, 'Needs Dive, and a Wailord and a Relicanth.'),
-  -- Terra Cave opens after Pokémon League
+  -- Regirock opens after Sealed Chamber
+  (70035, 70023, 7, 4, 1, NULL),
+  -- Regice opens after Sealed Chamber
+  (70036, 70023, 7, 4, 1, NULL),
+  -- Registeel opens after Sealed Chamber
+  (70037, 70023, 7, 4, 1, NULL),
+  -- Groudon opens after Pokémon League
   (70025, 70016, 7, 4, 1, NULL),
-  -- Marine Cave opens after Pokémon League
+  -- Kyogre opens after Pokémon League
   (70026, 70016, 7, 4, 1, NULL);

@@ -4,12 +4,12 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- (badges/<sprite_slug>.webp). Every gym badge has one; a badge that comes
 -- back in a later game keeps its name, and Galar's and Paldea's badges carry
 -- their region so a Grass Badge from one never shows the other's picture.
--- The app shows a picture only for a gym, so Alola's Z-Crystals never ask
--- for one.
+-- Alola has no badges: a trial hands out a Z-Crystal, which has its picture
+-- in the same folder (12 of them, normalium-z to groundium-z).
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (5);
+    plan (6);
 SELECT
     is_empty ($$
         SELECT
@@ -25,6 +25,12 @@ SELECT
                 tracking.mainline_badges
             WHERE
                 kind = 'badge'), 68, '68 gym badge pictures, one per design');
+SELECT
+    results_eq ($$ SELECT
+            COUNT(DISTINCT sprite_slug)::integer, COUNT(*) FILTER (WHERE sprite_slug IS DISTINCT FROM slug)::integer FROM tracking.mainline_badges
+            WHERE
+                kind = 'z-crystal' $$, $$
+            VALUES (12, 0) $$, '12 Z-Crystal pictures, each named after its crystal');
 SELECT
     results_eq ($$ SELECT DISTINCT
             version_group_id, name, sprite_slug FROM tracking.mainline_badges
@@ -49,7 +55,7 @@ SELECT
             JOIN tracking.mainline_milestone_types ON mainline_milestone_types.id = mainline_milestones.milestone_type_id
             JOIN tracking.mainline_badges ON mainline_badges.id = mainline_milestone_badge_refs.badge_id
                 AND mainline_badges.version_group_id = mainline_milestone_badge_refs.version_group_id
-            WHERE (mainline_milestone_types.slug = 'gym') <> (mainline_badges.kind = 'badge') $$, 'only a gym hands out a badge, so only a gym shows a picture');
+            WHERE (mainline_milestone_types.slug = 'gym') <> (mainline_badges.kind = 'badge') $$, 'only a gym hands out a badge; a trial hands out a Z-Crystal');
 SELECT
     *
 FROM

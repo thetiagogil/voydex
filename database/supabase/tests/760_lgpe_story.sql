@@ -17,7 +17,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 17
                 AND mainline_categories.slug = 'main-story' ORDER BY mainline_milestones.sort_order $$, $$
-            VALUES ('receive-partner-pokemon'::text, 'Professor Oak''s Laboratory'::text), ('receive-pokedex', 'Professor Oak''s Laboratory'), ('boulder-badge', 'Pewter Gym'), ('cascade-badge', 'Cerulean Gym'), ('bills-sea-cottage', 'Route 25'), ('ss-anne', 'S.S. Anne'), ('thunder-badge', 'Vermilion Gym'), ('rainbow-badge', 'Celadon Gym'), ('rocket-hideout', 'Rocket Hideout'), ('pokemon-tower', 'Pokémon Tower'), ('silph-co', 'Silph Co.'), ('marsh-badge', 'Saffron Gym'), ('snorlax-encounter', 'Route 16'), ('soul-badge', 'Fuchsia Gym'), ('pokemon-mansion', 'Pokémon Mansion'), ('volcano-badge', 'Cinnabar Gym'), ('earth-badge', 'Viridian Gym'), ('pokemon-league', 'Indigo Plateau') $$, 'Let''s Go''s Main Story follows its walkthrough, each beat at its place, and ends at the Pokémon League');
+            VALUES ('receive-partner-pokemon'::text, 'Professor Oak''s Laboratory'::text), ('receive-pokedex', 'Professor Oak''s Laboratory'), ('boulder-badge', 'Pewter Gym'), ('cascade-badge', 'Cerulean Gym'), ('bills-sea-cottage', 'Route 25'), ('ss-anne', 'S.S. Anne'), ('thunder-badge', 'Vermilion Gym'), ('rainbow-badge', 'Celadon Gym'), ('rocket-hideout', 'Rocket Hideout'), ('pokemon-tower', 'Pokémon Tower'), ('silph-co', 'Silph Co.'), ('marsh-badge', 'Saffron Gym'), ('snorlax', 'Route 16'), ('soul-badge', 'Fuchsia Gym'), ('pokemon-mansion', 'Pokémon Mansion'), ('volcano-badge', 'Cinnabar Gym'), ('earth-badge', 'Viridian Gym'), ('pokemon-league', 'Indigo Plateau') $$, 'Let''s Go''s Main Story follows its walkthrough, each beat at its place, and ends at the Pokémon League');
 SELECT
     results_eq ($$
         SELECT
@@ -27,7 +27,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 17
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'blue-battle'::text, 'Viridian Gym'::text), ('post-game', 'green-battle', 'Cerulean Cave'), ('post-game', 'red-battle', 'Indigo Plateau'), ('side-content', 'power-plant', 'Power Plant'), ('side-content', 'seafoam-islands', 'Seafoam Islands'), ('side-content', 'victory-road', 'Victory Road'), ('side-content', 'cerulean-cave', 'Cerulean Cave') $$, 'Let''s Go''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'blue'::text, 'Viridian Gym'::text), ('post-game', 'green', 'Cerulean Cave'), ('post-game', 'red', 'Indigo Plateau'), ('side-content', 'zapdos', 'Power Plant'), ('side-content', 'articuno', 'Seafoam Islands'), ('side-content', 'moltres', 'Victory Road'), ('side-content', 'mewtwo', 'Cerulean Cave') $$, 'Let''s Go''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT
@@ -43,7 +43,7 @@ SELECT
                 WHERE
                     mainline_milestones.version_group_id = 17
                     AND mainline_milestones.slug = 'pokemon-league' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
-                VALUES (1, 'trace'::text, 52, 8), (2, 'lorelei', NULL, 5), (3, 'bruno', NULL, 5), (4, 'agatha', NULL, 5), (5, 'lance', NULL, 5), (6, 'rival', NULL, 12) $$, 'Let''s Go''s closing milestone holds its battles in order, each with its team');
+                VALUES (1, 'trace'::text, 52, 8), (2, 'lorelei', NULL, 5), (3, 'bruno', NULL, 5), (4, 'agatha', NULL, 5), (5, 'lance', NULL, 5), (6, 'trace-champion', NULL, 12) $$, 'Let''s Go''s closing milestone holds its battles in order, each with its team');
 SELECT
     results_eq ($$
         SELECT

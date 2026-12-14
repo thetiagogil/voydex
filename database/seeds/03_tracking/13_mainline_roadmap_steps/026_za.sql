@@ -52,7 +52,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (26, 15, NULL, 260016, NULL),
   -- 16: Jaune Sector 6
   (26, 16, 988, NULL, 'Zygarde is waiting outside the restaurant. Chase it through the streets and it lifts you to the rooftops, where an Absol glows pink. Calm it and it joins you.'),
-  -- 17: Unlock Mega Evolution (milestone)
+  -- 17: Rogue Mega Absol (milestone)
   (26, 17, NULL, 260005, NULL),
   -- 18: Wild Zone 8
   (26, 18, 502, NULL, 'Wild Zones 8, 9 and 10 open.'),
@@ -162,15 +162,15 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (26, 70, 437, NULL, 'L is waiting at the hotel. He remembers two beings, one that gives and one that takes. The Lucario that AZ lent you is in your room, yours to keep.'),
   -- 71: Pokémon Research Lab
   (26, 71, 445, NULL, 'Mable ties the anomalous Alphas turning up in the Wild Zones to the one that gives. Her side mission, A Call from Mable, ends with a Bulbasaur, Charmander or Squirtle.'),
-  -- 72: The One That Gives (milestone)
+  -- 72: Xerneas (milestone)
   (26, 72, NULL, 260010, NULL),
   -- 73: Quasartico Inc. (building)
   (26, 73, 448, NULL, 'Vinnie has built a simulator of the Rogue Mega Evolutions. Clear it to learn where the one that takes is.'),
-  -- 74: The One That Takes (milestone)
+  -- 74: Yveltal (milestone)
   (26, 74, NULL, 260011, NULL),
   -- 75: Hotel Z
   (26, 75, 437, NULL, 'With both caught, L asks for a battle to see if you are fit to meet Zygarde.'),
-  -- 76: To Keep the World in Balance (milestone)
+  -- 76: Zygarde (milestone)
   (26, 76, NULL, 260012, NULL),
   -- 77: Wild Zone 3
   (26, 77, 497, NULL, 'A side trip through the Wild Zones you have not walked yet. This one is at Rouge Plaza in the Rouge District.'),

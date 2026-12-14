@@ -72,7 +72,7 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (30023, 30017, 3, 1, 1, NULL),
   -- Earth Badge <- Volcano Badge
   (30024, 30023, 3, 1, 1, NULL),
-  -- Defeat Red <- Earth Badge
+  -- Red <- Earth Badge
   (30025, 30024, 3, 1, 1, NULL),
   -- Burned Tower opens after Plain Badge
   (30026, 30005, 3, 4, 1, NULL),
@@ -82,7 +82,7 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (30029, 30026, 3, 4, 1, NULL),
   -- Roaming Suicune opens after Burned Tower
   (30030, 30026, 3, 4, 1, NULL),
-  -- Tin Tower opens after Radio Tower
+  -- Ho-Oh opens after Radio Tower
   (30031, 30027, 3, 4, 1, 'Gold: the Rainbow Wing comes from the Radio Tower director. Silver: after the Hall of Fame, from the elder in Pewter City.'),
-  -- Whirl Islands opens after Radio Tower
+  -- Lugia opens after Radio Tower
   (30032, 30027, 3, 4, 1, 'Silver: the Silver Wing comes from the Radio Tower director. Gold: after the Hall of Fame, from the elder in Pewter City.');

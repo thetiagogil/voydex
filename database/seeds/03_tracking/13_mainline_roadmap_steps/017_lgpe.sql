@@ -134,7 +134,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (17, 54, 6, NULL, 'Through town to its west exit, where Route 16 begins.'),
   -- 55: Route 16
   (17, 55, 45, NULL, 'West of Celadon City. A Snorlax sleeps across the way to Pokémon Road.'),
-  -- 56: Snorlax Encounter (milestone)
+  -- 56: Snorlax (milestone)
   (17, 56, NULL, 170007, NULL),
   -- 57: Route 17
   (17, 57, 46, NULL, 'Pokémon Road, a long run downhill over the sea. Jessie and James battle you on the way.'),
@@ -152,13 +152,13 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (17, 63, 42, NULL, 'A maze of fences by the sea.'),
   -- 64: Route 12
   (17, 64, 41, NULL, 'North along the coast to Lavender Town.'),
-  -- 65: Power Plant (milestone)
+  -- 65: Zapdos (milestone)
   (17, 65, NULL, 170023, NULL),
   -- 66: Route 19
   (17, 66, 48, NULL, 'Sea Skim south from Fuchsia City''s beach. Jessie and James dig up the Warden''s Gold Teeth here and throw them at you.'),
   -- 67: Route 20
   (17, 67, 50, NULL, 'West across the sea, through the Seafoam Islands.'),
-  -- 68: Seafoam Islands (milestone)
+  -- 68: Articuno (milestone)
   (17, 68, NULL, 170024, NULL),
   -- 69: Cinnabar Island
   (17, 69, 11, NULL, 'A volcano island. Blaine''s Gym is locked, and its key is in the Pokémon Mansion.'),
@@ -186,17 +186,17 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (17, 80, 52, NULL, 'Trace battles you once more on the way to the League gate.'),
   -- 81: Route 23
   (17, 81, 53, NULL, 'The badge gates, one for each badge.'),
-  -- 82: Victory Road (milestone)
+  -- 82: Moltres (milestone)
   (17, 82, NULL, 170025, NULL),
   -- 83: Indigo Plateau
   (17, 83, 21, NULL, 'The last Pokémon Center and shop. Once you face the Elite Four, there''s no way out until you win or lose.'),
   -- 84: Pokémon League (milestone)
   (17, 84, NULL, 170016, NULL),
-  -- 85: Battle Blue (milestone)
+  -- 85: Blue (milestone)
   (17, 85, NULL, 170018, NULL),
-  -- 86: Cerulean Cave (milestone)
+  -- 86: Mewtwo (milestone)
   (17, 86, NULL, 170026, NULL),
-  -- 87: Battle Green (milestone)
+  -- 87: Green (milestone)
   (17, 87, NULL, 170019, NULL),
-  -- 88: Battle Red (milestone)
+  -- 88: Red (milestone)
   (17, 88, NULL, 170027, NULL);

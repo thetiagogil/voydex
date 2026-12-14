@@ -87,17 +87,17 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (80015, 8013, 8, 'battle-opponent', 6, NULL, NULL),
   -- Fight Area -> Barry
   (80019, 8014, 8, 'battle-opponent', 1, 'At the Battle Park gate on Saturdays and Sundays, once the Magma Stone is back. You can skip this battle.', NULL),
-  -- Stark Mountain -> Heatran
+  -- Heatran -> Heatran
   (80024, 8024, 8, 'battle-opponent', 1, 'Stark Mountain, deepest room. You can skip this battle.', NULL),
-  -- Lake Guardians -> Uxie
-  (80020, 8018, 8, 'battle-opponent', 1, 'Acuity Cavern, Lake Acuity. You can skip this battle.', NULL),
-  -- Lake Guardians -> Azelf
-  (80020, 8019, 8, 'battle-opponent', 2, 'Valor Cavern, Lake Valor. You can skip this battle.', NULL),
+  -- Uxie -> Uxie
+  (80032, 8018, 8, 'battle-opponent', 1, 'Acuity Cavern, Lake Acuity. You can skip this battle.', NULL),
+  -- Azelf -> Azelf
+  (80033, 8019, 8, 'battle-opponent', 1, 'Valor Cavern, Lake Valor. You can skip this battle.', NULL),
   -- Roaming Mesprit -> Mesprit
   (80031, 8020, 8, 'battle-opponent', 1, 'Roams Sinnoh after you meet it in Verity Cavern. You can skip this battle.', NULL),
-  -- Turnback Cave -> Giratina
+  -- Giratina -> Giratina
   (80021, 8021, 8, 'battle-opponent', 1, 'Altered Forme. You can skip this battle.', NULL),
   -- Roaming Cresselia -> Cresselia
   (80022, 8022, 8, 'battle-opponent', 1, 'Roams Sinnoh after you meet it on Fullmoon Island. You can skip this battle.', NULL),
-  -- Snowpoint Temple -> Regigigas
+  -- Regigigas -> Regigigas
   (80023, 8023, 8, 'battle-opponent', 1, 'Snowpoint Temple B5F. You can skip this battle.', NULL);

@@ -105,7 +105,7 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (40023, 4020, 4, 'battle-opponent', 2, NULL, NULL),
   -- Earth Badge -> Blue
   (40024, 4021, 4, 'battle-opponent', 1, NULL, NULL),
-  -- Defeat Red -> Red
+  -- Red -> Red
   (40025, 4022, 4, 'battle-opponent', 1, NULL, NULL),
   -- Roaming Raikou -> Raikou
   (40028, 4024, 4, 'battle-opponent', 1, 'Roams Johto routes (29-46) after the Burned Tower. You can skip this battle.', NULL),
@@ -113,9 +113,9 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (40029, 4025, 4, 'battle-opponent', 1, 'Roams Johto routes (29-46) after the Burned Tower. You can skip this battle.', NULL),
   -- Suicune -> Suicune
   (40039, 4026, 4, 'battle-opponent', 1, 'Tin Tower 1F. You can skip this battle.', NULL),
-  -- Tin Tower -> Ho-Oh
+  -- Ho-Oh -> Ho-Oh
   (40030, 4027, 4, 'battle-opponent', 1, 'Tin Tower roof. You can skip this battle.', NULL),
-  -- Whirl Islands -> Lugia
+  -- Lugia -> Lugia
   (40031, 4028, 4, 'battle-opponent', 1, 'Whirl Islands, Lugia''s chamber (B2F). You can skip this battle.', NULL),
-  -- Ilex Forest Shrine -> Celebi
+  -- Celebi -> Celebi
   (40032, 4029, 4, 'battle-opponent', 1, 'Ilex Forest shrine. You can skip this battle.', NULL);

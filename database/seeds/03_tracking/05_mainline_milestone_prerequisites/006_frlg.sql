@@ -25,9 +25,9 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (60002, 60001, 6, 1, 1, NULL),
   -- Boulder Badge <- Receive Pokédex
   (60003, 60002, 6, 1, 1, NULL),
-  -- Fossil Choice <- Boulder Badge
+  -- Choose Fossil <- Boulder Badge
   (60004, 60003, 6, 1, 1, NULL),
-  -- Cascade Badge <- Fossil Choice
+  -- Cascade Badge <- Choose Fossil
   (60005, 60004, 6, 1, 1, NULL),
   -- Bill's Sea Cottage <- Cascade Badge
   (60030, 60005, 6, 1, 1, NULL),
@@ -73,19 +73,21 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (60039, 60038, 6, 1, 1, NULL),
   -- Tanoby Chambers <- Trainer Tower
   (60040, 60039, 6, 1, 1, NULL),
-  -- Cerulean Cave <- Rocket Warehouse
+  -- Mewtwo <- Rocket Warehouse
   (60029, 60037, 6, 1, 1, NULL),
-  -- Roaming Legendary Beast <- Cerulean Cave
+  -- Roaming Legendary Beast <- Mewtwo
   (60028, 60029, 6, 1, 1, NULL),
-  -- Fighting Dojo Choice opens after Rainbow Badge
+  -- Choose Dojo Pokémon opens after Rainbow Badge
   (60010, 60007, 6, 4, 1, NULL),
-  -- Power Plant opens after Safari Zone
+  -- Zapdos opens after Safari Zone
   (60023, 60031, 6, 4, 1, NULL),
-  -- Seafoam Islands opens after Safari Zone
+  -- Articuno opens after Safari Zone
   (60024, 60031, 6, 4, 1, NULL),
-  -- Mt. Ember opens after Volcano Badge
+  -- Moltres opens after Volcano Badge
   (60025, 60011, 6, 4, 1, 'Bill takes you to One Island after the Volcano Badge.'),
-  -- Navel Rock opens after Pokémon League
-  (60026, 60017, 6, 4, 1, 'Needs the MysticTicket.'),
-  -- Birth Island opens after Pokémon League
+  -- Ho-Oh opens after Pokémon League
+  (60041, 60017, 6, 4, 1, 'Needs the MysticTicket.'),
+  -- Lugia opens after Pokémon League
+  (60042, 60017, 6, 4, 1, 'Needs the MysticTicket.'),
+  -- Deoxys opens after Pokémon League
   (60027, 60017, 6, 4, 1, 'Needs the AuroraTicket.');

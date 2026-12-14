@@ -25,9 +25,10 @@ const rows = [
 ];
 
 describe("asset image check", () => {
-  it("asks for every picture of a form, each cover, portrait and gym badge", () => {
+  it("asks for every picture of a form, each cover, portrait, gym badge and Z-Crystal", () => {
     expect(listExpectedImages(rows)).toEqual([
       "badges/boulder-badge.webp",
+      "badges/normalium-z.webp",
       "games/covers/legends-za.webp",
       "pokemon/art/normal/floette-eternal-flower.webp",
       "pokemon/art/shiny/floette-eternal-flower.webp",

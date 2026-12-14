@@ -53,7 +53,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (19, 16, 580, NULL, 'A climb through the hills. The Tower of Darkness stands at its end.'),
   -- 17: Potbottom Desert
   (19, 17, 623, NULL, 'A desert in the middle of the island, on the way round.'),
-  -- 18: Tower Choice (milestone)
+  -- 18: Choose Tower (milestone)
   (19, 18, NULL, 190005, NULL),
   -- 19: Tower of Two Fists (milestone)
   (19, 19, NULL, 190006, NULL),
@@ -67,7 +67,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (19, 23, 603, NULL, 'An island out at sea. A Dynamax Vespiquen guards the Max Honey at its tree. Beat it with Hop.'),
   -- 24: Master Dojo
   (19, 24, 612, NULL, 'Back at the dojo, make the Max Soup for Urshifu. Mustard is waiting on the battle court, this time at full strength. After you beat him, his son Hyde gives you a Porygon.'),
-  -- 25: Final Mustard Battle (milestone)
+  -- 25: Mustard (milestone)
   (19, 25, NULL, 190007, NULL),
   -- 26: Workout Sea
   (19, 26, 658, NULL, 'A side trip by sea south of the Fields of Honor. A woman on the island with stone arches makes a Galarica Cuff from eight Galarica Twigs.'),

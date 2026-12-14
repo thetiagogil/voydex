@@ -26,9 +26,9 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (10002, 10001, 1, 1, 1, NULL),
   -- Boulder Badge <- Receive Pokédex
   (10003, 10002, 1, 1, 1, NULL),
-  -- Fossil Choice <- Boulder Badge
+  -- Choose Fossil <- Boulder Badge
   (10004, 10003, 1, 1, 1, NULL),
-  -- Cascade Badge <- Fossil Choice
+  -- Cascade Badge <- Choose Fossil
   (10005, 10004, 1, 1, 1, NULL),
   -- Bill's Sea Cottage <- Cascade Badge
   (10027, 10005, 1, 1, 1, NULL),
@@ -58,13 +58,13 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (10012, 10011, 1, 1, 1, NULL),
   -- Pokémon League <- Earth Badge
   (10017, 10012, 1, 1, 1, NULL),
-  -- Cerulean Cave <- Pokémon League
+  -- Mewtwo <- Pokémon League
   (10026, 10017, 1, 1, 1, NULL),
-  -- Fighting Dojo Choice opens after Rainbow Badge
+  -- Choose Dojo Pokémon opens after Rainbow Badge
   (10010, 10007, 1, 4, 1, NULL),
-  -- Power Plant opens after Safari Zone (Surf)
+  -- Zapdos opens after Safari Zone (Surf)
   (10023, 10028, 1, 4, 1, NULL),
-  -- Seafoam Islands opens after Safari Zone (Surf and Strength)
+  -- Articuno opens after Safari Zone (Surf and Strength)
   (10024, 10028, 1, 4, 1, NULL),
-  -- Victory Road opens after Earth Badge
+  -- Moltres opens after Earth Badge
   (10025, 10012, 1, 4, 1, NULL);

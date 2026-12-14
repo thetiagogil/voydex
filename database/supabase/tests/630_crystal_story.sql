@@ -29,7 +29,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 4
                 AND mainline_categories.slug = 'side-content' ORDER BY mainline_milestones.sort_order $$, $$
-            VALUES ('roaming-raikou'::text, 'burned-tower'::text), ('roaming-entei', 'burned-tower'), ('suicune', 'radio-tower'), ('tin-tower', 'pokemon-league'), ('whirl-islands', 'boulder-badge'), ('ilex-forest-shrine', 'pokemon-league') $$, 'Crystal''s optional beats and the beat that opens each');
+            VALUES ('roaming-raikou'::text, 'burned-tower'::text), ('roaming-entei', 'burned-tower'), ('suicune', 'radio-tower'), ('ho-oh', 'pokemon-league'), ('lugia', 'boulder-badge'), ('celebi', 'pokemon-league') $$, 'Crystal''s optional beats and the beat that opens each');
 -- Eusine's battle sits on Cianwood City, with the team the game gives him.
 SELECT
     results_eq ($$
@@ -74,9 +74,9 @@ SELECT
                 JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
                 WHERE
                     mainline_milestones.version_group_id = 4
-                    AND mainline_milestones.slug IN ('suicune', 'tin-tower')
+                    AND mainline_milestones.slug IN ('suicune', 'ho-oh')
                 ORDER BY mainline_milestones.sort_order $$, $$
-                VALUES ('suicune'::text, 'suicune'::text, 1), ('tin-tower', 'ho-oh', 1) $$, 'Suicune is its own beat and the Tin Tower beat is Ho-Oh''s');
+                VALUES ('suicune'::text, 'suicune'::text, 1), ('ho-oh', 'ho-oh', 1) $$, 'Suicune is its own beat and the Tin Tower beat is Ho-Oh''s');
 SELECT
     results_eq ($$
         SELECT

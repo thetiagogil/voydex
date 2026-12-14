@@ -184,7 +184,7 @@ sources remain authoritative for game-specific mechanics and availability.
   moved beats.
 - The forced battles that review left out are seeded too (#196), each on its
   beat by the same rule: Yellow's four Jessie & James fights (Mt. Moon on the
-  Fossil Choice, the Rocket Hideout, the Pokémon Tower and Silph Co.), the
+  fossil choice, the Rocket Hideout, the Pokémon Tower and Silph Co.), the
   Gold / Silver / Crystal Rocket Executives at the Team Rocket HQ and the
   Radio Tower (the games call them Executive; the HeartGold / SoulSilver
   names Bulbapedia applies back are used, and the Slowpoke Well is led by a
@@ -423,8 +423,38 @@ sources remain authoritative for game-specific mechanics and availability.
     wild Pokémon found there. A Pokémon someone hands you is the exception:
     the note of its place names it, who gives it and what it asks for (an
     Egg by what hatches from it). Prizes and Pokémon you pay for stay out.
-  - A roaming Pokémon is its own optional milestone, also when the rest of
-    its group waits in one place (Mesprit beside Lake Guardians).
+  - A milestone's name says what it is, the same way in every game
+    (`875_milestone_names.sql`): its prize for a badge ("Boulder Badge");
+    who you face when it is one fight, a Pokémon ("Mewtwo", "Roaming
+    Raikou", "Kyogre or Groudon" where the version decides) or a person
+    ("Red", "Champion Alder", "Commander Kamado"); whose it is for a trial
+    ("Ilima's Trial", "Hala's Grand Trial", "Lord Kleavor"); its place when
+    it is a story beat with more to do than one fight ("Silph Co.", "Spear
+    Pillar"); and "Choose", "Receive" or "Arrive" with what, for a choice, a
+    gift or the way into an expansion. Never an action ("Defeat Red") or a
+    quest's name: a mission's own name goes in the description ("In the
+    mission The Plate of Firespit Island, ..."). The slug follows the name.
+  - A legendary Pokémon you go and find is its own milestone (kind
+    Legendary Pokémon), at its own place, roaming or not: Uxie at Lake
+    Acuity and Azelf at Lake Valor, never one "Lake Guardians". What opens
+    a set is its own story beat when there is one (the Sealed Chamber before
+    Regirock, Regice and Registeel), and the three open after it. A
+    Pokémon only one version has is one milestone named for both, or one
+    for each game where they wait in different places (HeartGold's Lugia,
+    SoulSilver's Ho-Oh). A legendary the story makes you face at its climax
+    stays a Boss on that beat (Cave of Origin, Eternatus). Only a feature
+    that hands out many is one milestone (Ramanas Park, the Ultra Beast
+    missions, Snacksworth's treats, the Special Scans, Perrin's photos), and
+    a roamer that follows your starter is one (FireRed / LeafGreen's beast).
+    A split milestone gets an entry in `database/game-data/id-changes.json`.
+  - What History says of a milestone, in the past tense, is a rule of its
+    kind wherever one fits (see the
+    [History contract](../product/feature-contract/history-and-settings.md)).
+    `history_title` holds the line by hand only for what no rule can word:
+    a story beat at a place ("Beat Giovanni at Silph Co.", "Got HM01 Cut on
+    the S.S. Anne"), a gift ("Got the Pokédex from Professor Oak"), a set
+    ("Called the legends in Ramanas Park"). Sister games use the same line
+    for the same beat.
   - A battle against a named character on the way to a Story point belongs
     to that Story point and names the place it is fought at.
   - A collectible set is something scattered that the game counts and
@@ -481,8 +511,8 @@ sources remain authoritative for game-specific mechanics and availability.
   and Team Aqua's hideouts are different place rows. The Admins moved off
   the Feather and Mind Badges onto the Weather Institute and the hideout.
   The roaming Latios or Latias is Post Game (placed at Littleroot Town, where
-  the news report starts it). The Fossil Choice, the Sealed Chamber and the
-  Sky Pillar are Side Content. The Sky Pillar sits after the League, where
+  the news report starts it). The fossil choice, the Sealed Chamber with
+  its three golems and the Sky Pillar's Rayquaza are Side Content. The Sky Pillar sits after the League, where
   the walkthrough reaches it, without claiming the game locks it until then.
   The invisible Pokémon on Route 120 is a blocker and stays a note. Ruby /
   Sapphire has no collectible set.
@@ -529,8 +559,8 @@ sources remain authoritative for game-specific mechanics and availability.
   League's lobby. Plain Grunt battles (Jubilife City, the Veilstone
   warehouse, Iron Island) are notes. Post Game is the Battle Zone: the Fight
   Area, then Stark Mountain with Buck, both optional. Side Content is the
-  lake Pokémon (Uxie and Azelf as Lake Guardians at Lake Valor, roaming
-  Mesprit on its own at Lake Verity), Turnback Cave, Cresselia and
+  lake Pokémon (Uxie at Lake Acuity, Azelf at Lake Valor, roaming Mesprit
+  from Lake Verity), Giratina in Turnback Cave, Cresselia and Regigigas in
   Snowpoint Temple. Diamond / Pearl has no collectible set.
 - Platinum in the pattern (`680_platinum_story.sql`; from all 26 parts of
   Bulbapedia's walkthrough): Diamond / Pearl's route and notes with
@@ -794,6 +824,9 @@ sources remain authoritative for game-specific mechanics and availability.
   Rockium, Darkinium and Groundium Z for the kahunas Hala, Olivia, Nanu and
   Hapu. Each was checked on two references (the seed header names them).
   Ilima's bonus trial hands out none. `380_alola_trial_stamps.sql` pins them.
+  Each crystal's `sprite_slug` is its own slug and names its picture on the
+  assets site (`badges/normalium-z.webp`), the larger drawing Bulbapedia
+  keeps, not the small bag sprite in `items/`.
 
 - `reference.pokemon_availability_groups` and its members list the Pokémon a
   save hands out only one of (#25), by form: `one-per-save` (Kubfu and both

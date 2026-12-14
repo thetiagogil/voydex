@@ -188,6 +188,7 @@ export const StoryDetail = ({
       badge={milestone.badge}
       sequence={milestone.sequence}
       size="lg"
+      subject={milestone.subject}
       state={
         milestone.isCompleted
           ? "done"

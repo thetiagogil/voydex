@@ -51,15 +51,15 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (270006, 27004, 27, NULL, NULL, NULL, NULL, NULL, 1, 384, 38401, 85, NULL),
   -- Heatran, Rogue Mega Darkrai 1: Mega Heatran Lv. 80
   (270003, 27005, 27, NULL, NULL, NULL, NULL, NULL, 1, 485, 48501, 80, NULL),
-  -- Genesect, Collecting Four Drives 1: Genesect Lv. 60
+  -- Genesect, Genesect 1: Genesect Lv. 60
   (270007, 27006, 27, NULL, NULL, NULL, NULL, NULL, 1, 649, 64900, 60, NULL),
-  -- Marshadow, The Stealthy Shadow 1: Marshadow Lv. 80
+  -- Marshadow, Marshadow 1: Marshadow Lv. 80
   (270008, 27007, 27, NULL, NULL, NULL, NULL, NULL, 1, 802, 80200, 80, NULL),
-  -- Meltan, Dreams of Meltan 1: Meltan Lv. 70
+  -- Meltan, Meltan 1: Meltan Lv. 70
   (270009, 27008, 27, NULL, NULL, NULL, NULL, NULL, 1, 808, 80800, 70, NULL),
-  -- Volcanion, Volcanion Unleashed 1: Volcanion Lv. 80
+  -- Volcanion, Volcanion 1: Volcanion Lv. 80
   (270010, 27009, 27, NULL, NULL, NULL, NULL, NULL, 1, 721, 72100, 80, NULL),
-  -- Hoopa, The Djinn Unbound 1: Hoopa (Unbound) Lv. 80
+  -- Hoopa, Hoopa 1: Hoopa (Unbound) Lv. 80
   (270011, 27010, 27, NULL, NULL, NULL, NULL, NULL, 1, 720, 72001, 80, NULL),
   -- Rogue Mega Absol Z, Rogue Mega Absol Z 1: Mega Absol Z Lv. 75
   (270012, 27011, 27, NULL, NULL, NULL, NULL, NULL, 1, 359, 35902, 75, NULL),
@@ -83,7 +83,7 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (270016, 27022, 27, NULL, NULL, NULL, NULL, NULL, 1, 647, 64700, 60, NULL),
   -- Meloetta, Special Scan 1: Meloetta Lv. 60
   (270016, 27023, 27, NULL, NULL, NULL, NULL, NULL, 1, 648, 64800, 60, NULL),
-  -- Rogue Mega Zeraora, Raging Lightning 1: Mega Zeraora Lv. 85
+  -- Rogue Mega Zeraora, Rogue Mega Zeraora 1: Mega Zeraora Lv. 85
   (270024, 27024, 27, NULL, NULL, NULL, NULL, NULL, 1, 807, 80701, 85, NULL),
   -- Korrina, Rogue Mega Absol Z 1: Machamp Lv. 85
   (270012, 27016, 27, NULL, NULL, NULL, NULL, NULL, 1, 68, 6800, 85, NULL),

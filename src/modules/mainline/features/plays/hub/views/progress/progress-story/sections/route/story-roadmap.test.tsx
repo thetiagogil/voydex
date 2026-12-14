@@ -76,6 +76,7 @@ const scope = buildStoryProgressModel({
     }),
   ],
   snapshotEvents: [],
+  subjects: [],
 }).scopes[0]!;
 
 const render = (waiting: number[], selected: number | null = null) =>

@@ -48,8 +48,8 @@ INSERT INTO tracking.mainline_opponents (
   (17011, 17, NULL, 'agatha', 'Agatha', 'elite-four', 14, NULL, 'agatha', NULL, 11),
   -- Lance
   (17012, 17, NULL, 'lance', 'Lance', 'elite-four', 15, NULL, 'lance', NULL, 12),
-  -- Rival
-  (17013, 17, NULL, 'rival', 'Rival', 'champion', NULL, NULL, 'trace', 'Indigo Plateau', 13),
+  -- Trace
+  (17013, 17, NULL, 'trace-champion', 'Trace', 'champion', NULL, NULL, 'trace', 'Indigo Plateau', 13),
   -- Blue
   (17014, 17, NULL, 'blue', 'Blue', 'boss', NULL, NULL, 'blue', NULL, 14),
   -- Green

@@ -84,17 +84,17 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (170016, 17012, 17, 'battle-opponent', 5, NULL, NULL),
   -- Pokémon League -> Champion Trace
   (170016, 17013, 17, 'battle-opponent', 6, NULL, NULL),
-  -- Battle Blue -> Blue
+  -- Blue -> Blue
   (170018, 17014, 17, 'battle-opponent', 1, NULL, NULL),
-  -- Battle Green -> Green
+  -- Green -> Green
   (170019, 17015, 17, 'battle-opponent', 1, NULL, NULL),
-  -- Battle Red -> Red
+  -- Red -> Red
   (170027, 17024, 17, 'battle-opponent', 1, 'With six Pokémon and no Bag items. You can skip this battle.', NULL),
-  -- Power Plant -> Zapdos
+  -- Zapdos -> Zapdos
   (170023, 17018, 17, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Seafoam Islands -> Articuno
+  -- Articuno -> Articuno
   (170024, 17019, 17, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Victory Road -> Moltres
+  -- Moltres -> Moltres
   (170025, 17020, 17, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Cerulean Cave -> Mewtwo
+  -- Mewtwo -> Mewtwo
   (170026, 17021, 17, 'battle-opponent', 1, 'You can skip this battle.', NULL);

@@ -373,11 +373,11 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (40029, 4025, 4, NULL, NULL, NULL, NULL, NULL, 1, 244, 24400, 40, NULL),
   -- Suicune, Tin Tower 1: Suicune Lv. 40
   (40039, 4026, 4, NULL, NULL, NULL, NULL, NULL, 1, 245, 24500, 40, NULL),
-  -- Ho-Oh, Tin Tower 1: Ho-Oh Lv. 60, holds Sacred Ash
+  -- Ho-Oh, Ho-Oh 1: Ho-Oh Lv. 60, holds Sacred Ash
   (40030, 4027, 4, NULL, NULL, NULL, NULL, NULL, 1, 250, 25000, 60, 503),
-  -- Lugia, Whirl Islands 1: Lugia Lv. 60
+  -- Lugia, Lugia 1: Lugia Lv. 60
   (40031, 4028, 4, NULL, NULL, NULL, NULL, NULL, 1, 249, 24900, 60, NULL),
-  -- Celebi, Ilex Forest Shrine 1: Celebi Lv. 30
+  -- Celebi, Celebi 1: Celebi Lv. 30
   (40032, 4029, 4, NULL, NULL, NULL, NULL, NULL, 1, 251, 25100, 30, NULL),
   -- Petrel, Team Rocket HQ 1: Zubat Lv. 22
   (40037, 4030, 4, NULL, NULL, NULL, NULL, NULL, 1, 41, 4100, 22, NULL),

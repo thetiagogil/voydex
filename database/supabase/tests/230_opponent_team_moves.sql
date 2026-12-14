@@ -205,7 +205,7 @@ SELECT
             WHERE
                 mainline_opponent_team_members.version_group_id = 23
                 AND mainline_opponents.slug = 'koraidon' GROUP BY mainline_milestones.slug, mainline_milestones.sort_order, mainline_opponent_team_members.id ORDER BY mainline_milestones.slug $$, $$
-            VALUES ('area-zero-depths'::text, 'giga-impact, bulk-up, collision-course, flamethrower'::text), ('defeat-ai-professor', 'giga-impact, bulk-up, taunt, flamethrower') $$, 'Scarlet''s AI Koraidon knows Taunt, the Koraidon you catch knows Collision Course');
+            VALUES ('ai-professor'::text, 'giga-impact, bulk-up, taunt, flamethrower'::text), ('koraidon-or-miraidon', 'giga-impact, bulk-up, collision-course, flamethrower') $$, 'Scarlet''s AI Koraidon knows Taunt, the Koraidon you catch knows Collision Course');
 SELECT
     *
 FROM

@@ -36,7 +36,7 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (260015, 26009, 26, 'battle-opponent', 2, NULL, NULL),
   -- Reach Rank V -> Rintaro
   (260016, 26010, 26, 'battle-opponent', 2, NULL, NULL),
-  -- Unlock Mega Evolution -> Taunie / Urbain
+  -- Rogue Mega Absol -> Taunie / Urbain
   (260005, 26001, 26, 'battle-opponent', 2, 'In front of the hotel, the next morning', NULL),
   -- Reach Rank F -> Vinnie
   (260017, 26011, 26, 'battle-opponent', 1, 'On the battle court by the building. His Drampa Mega Evolves', NULL),
@@ -52,13 +52,13 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (260021, 26016, 26, 'battle-opponent', 3, 'After the labs. His Charizard Mega Evolves into Mega Charizard X', NULL),
   -- Stop the Ange Crisis -> Taunie / Urbain
   (260008, 26001, 26, 'battle-opponent', 1, 'In front of Prism Tower', NULL),
-  -- To Keep the World in Balance -> Lysandre
+  -- Zygarde -> Lysandre
   (260012, 26003, 26, 'battle-opponent', 1, 'At Hotel Z, where he battles you as L', NULL),
-  -- To Keep the World in Balance -> Zygarde
+  -- Zygarde -> Zygarde
   (260012, 26004, 26, 'battle-opponent', 2, 'Beneath Prism Tower. You can skip this battle.', NULL),
-  -- The One That Gives -> Xerneas
+  -- Xerneas -> Xerneas
   (260010, 26005, 26, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- The One That Takes -> Yveltal
+  -- Yveltal -> Yveltal
   (260011, 26006, 26, 'battle-opponent', 1, 'On the roof of the Galerie de la Lune. You can skip this battle.', NULL),
   -- Rogue Mega Slowbro -> Rogue Mega Slowbro
   (260022, 26017, 26, 'battle-opponent', 1, 'Taunie or Urbain fights beside you', NULL),
@@ -112,7 +112,7 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   location_id,
   player_side
 ) VALUES
-  -- Unlock Mega Evolution -> Rogue Mega Absol (Jaune Sector 6)
+  -- Rogue Mega Absol -> Rogue Mega Absol (Jaune Sector 6)
   (260005, 26002, 26, 'battle-opponent', 1, 'On the rooftops. You battle with AZ''s Lucario.', 988, 'lent-pokemon');
 
 -- Battles against named characters on the way to a Story point.

@@ -130,6 +130,7 @@ export const readMainlinePlayPokemonMoments = async (
       byPokemonId: Object.fromEntries(playPokemonIds.map((id) => [id, []])),
       context: {
         badgeByMilestoneId: [],
+        milestoneById: [],
         trophyMilestoneIds: [],
         typeSlugsByFormId: [],
       },

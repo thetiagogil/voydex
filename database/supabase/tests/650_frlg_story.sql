@@ -17,7 +17,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 6
                 AND mainline_categories.slug = 'main-story' ORDER BY mainline_milestones.sort_order $$, $$
-            VALUES ('choose-starter', 'Professor Oak''s Laboratory'), ('receive-pokedex', 'Professor Oak''s Laboratory'), ('boulder-badge', 'Pewter Gym'), ('fossil-choice', 'Mt. Moon'), ('cascade-badge', 'Cerulean Gym'), ('bills-sea-cottage', 'Route 25'), ('ss-anne', 'S.S. Anne'), ('thunder-badge', 'Vermilion Gym'), ('rainbow-badge', 'Celadon Gym'), ('rocket-hideout', 'Rocket Hideout'), ('pokemon-tower', 'Pokémon Tower'), ('soul-badge', 'Fuchsia Gym'), ('safari-zone', 'Safari Zone'), ('silph-co', 'Silph Co.'), ('marsh-badge', 'Saffron Gym'), ('pokemon-mansion', 'Pokémon Mansion'), ('volcano-badge', 'Cinnabar Gym'), ('berry-forest', 'Berry Forest'), ('earth-badge', 'Viridian Gym'), ('pokemon-league', 'Indigo Plateau') $$, 'FireRed / LeafGreen''s Main Story follows its walkthrough, each beat at its place, and ends at the Pokémon League');
+            VALUES ('choose-starter', 'Professor Oak''s Laboratory'), ('receive-pokedex', 'Professor Oak''s Laboratory'), ('boulder-badge', 'Pewter Gym'), ('choose-fossil', 'Mt. Moon'), ('cascade-badge', 'Cerulean Gym'), ('bills-sea-cottage', 'Route 25'), ('ss-anne', 'S.S. Anne'), ('thunder-badge', 'Vermilion Gym'), ('rainbow-badge', 'Celadon Gym'), ('rocket-hideout', 'Rocket Hideout'), ('pokemon-tower', 'Pokémon Tower'), ('soul-badge', 'Fuchsia Gym'), ('safari-zone', 'Safari Zone'), ('silph-co', 'Silph Co.'), ('marsh-badge', 'Saffron Gym'), ('pokemon-mansion', 'Pokémon Mansion'), ('volcano-badge', 'Cinnabar Gym'), ('berry-forest', 'Berry Forest'), ('earth-badge', 'Viridian Gym'), ('pokemon-league', 'Indigo Plateau') $$, 'FireRed / LeafGreen''s Main Story follows its walkthrough, each beat at its place, and ends at the Pokémon League');
 SELECT
     results_eq ($$
         SELECT
@@ -26,7 +26,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 6
                 AND mainline_categories.slug = 'post-game' ORDER BY mainline_milestones.sort_order $$, $$
-            VALUES ('ruby-path'::text, TRUE), ('icefall-cave', TRUE), ('dotted-hole', TRUE), ('rocket-warehouse', TRUE), ('lost-cave', FALSE), ('trainer-tower', FALSE), ('tanoby-chambers', FALSE), ('cerulean-cave', FALSE), ('roaming-legendary-beast', FALSE) $$, 'the Sevii Islands quest counts, and what it opens is optional');
+            VALUES ('ruby-path'::text, TRUE), ('icefall-cave', TRUE), ('dotted-hole', TRUE), ('rocket-warehouse', TRUE), ('lost-cave', FALSE), ('trainer-tower', FALSE), ('tanoby-chambers', FALSE), ('mewtwo', FALSE), ('roaming-legendary-beast', FALSE) $$, 'the Sevii Islands quest counts, and what it opens is optional');
 SELECT
     results_eq ($$
         SELECT
@@ -67,7 +67,7 @@ SELECT
             COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 6 $$, $$
-            VALUES (134, 99, 35) $$, 'FireRed / LeafGreen''s roadmap has 134 steps: 99 places and its 35 milestones');
+            VALUES (135, 99, 36) $$, 'FireRed / LeafGreen''s roadmap has 135 steps: 99 places and its 36 milestones');
 SELECT
     *
 FROM

@@ -413,17 +413,17 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (110016, 11018, 11, NULL, NULL, NULL, NULL, NULL, 1, 643, 64300, 50, NULL),
   -- Zekrom, Pokémon League 1: Zekrom Lv. 50
   (110016, 11019, 11, NULL, NULL, NULL, NULL, NULL, 1, 644, 64400, 50, NULL),
-  -- Cobalion, Swords of Justice 1: Cobalion Lv. 42
-  (110019, 11020, 11, NULL, NULL, NULL, NULL, NULL, 1, 638, 63800, 42, NULL),
-  -- Terrakion, Swords of Justice 1: Terrakion Lv. 42
-  (110019, 11021, 11, NULL, NULL, NULL, NULL, NULL, 1, 639, 63900, 42, NULL),
-  -- Virizion, Swords of Justice 1: Virizion Lv. 42
-  (110019, 11022, 11, NULL, NULL, NULL, NULL, NULL, 1, 640, 64000, 42, NULL),
+  -- Cobalion, Cobalion 1: Cobalion Lv. 42
+  (110028, 11020, 11, NULL, NULL, NULL, NULL, NULL, 1, 638, 63800, 42, NULL),
+  -- Terrakion, Terrakion 1: Terrakion Lv. 42
+  (110029, 11021, 11, NULL, NULL, NULL, NULL, NULL, 1, 639, 63900, 42, NULL),
+  -- Virizion, Virizion 1: Virizion Lv. 42
+  (110030, 11022, 11, NULL, NULL, NULL, NULL, NULL, 1, 640, 64000, 42, NULL),
   -- Tornadus, Roaming Tornadus or Thundurus 1: Tornadus Lv. 40
   (110020, 11023, 11, NULL, NULL, NULL, NULL, NULL, 1, 641, 64100, 40, NULL),
   -- Thundurus, Roaming Tornadus or Thundurus 1: Thundurus Lv. 40
   (110020, 11024, 11, NULL, NULL, NULL, NULL, NULL, 1, 642, 64200, 40, NULL),
-  -- Kyurem, Giant Chasm 1: Kyurem Lv. 75
+  -- Kyurem, Kyurem 1: Kyurem Lv. 75
   (110021, 11025, 11, NULL, NULL, NULL, NULL, NULL, 1, 646, 64600, 75, NULL),
-  -- Landorus, Abundant Shrine 1: Landorus Lv. 70
+  -- Landorus, Landorus 1: Landorus Lv. 70
   (110022, 11026, 11, NULL, NULL, NULL, NULL, NULL, 1, 645, 64500, 70, NULL);

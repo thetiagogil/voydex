@@ -41,33 +41,47 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (120008, 120030, 12, 1, 1, NULL),
   -- Legend Badge <- Jet Badge
   (120009, 120008, 12, 1, 1, NULL),
-  -- Team Plasma's Attack <- Legend Badge
+  -- Opelucid City <- Legend Badge
   (120031, 120009, 12, 1, 1, NULL),
-  -- Wave Badge <- Team Plasma's Attack
+  -- Wave Badge <- Opelucid City
   (120010, 120031, 12, 1, 1, NULL),
   -- Plasma Frigate <- Wave Badge
   (120011, 120010, 12, 1, 1, NULL),
-  -- Defeat Ghetsis <- Plasma Frigate
+  -- Giant Chasm <- Plasma Frigate
   (120012, 120011, 12, 1, 1, NULL),
-  -- Pokémon League <- Defeat Ghetsis
+  -- Pokémon League <- Giant Chasm
   (120017, 120012, 12, 1, 1, NULL),
-  -- Hugh in Undella Town <- Pokémon League
+  -- Undella Town <- Pokémon League
   (120028, 120017, 12, 1, 1, NULL),
-  -- Swords of Justice opens after Jet Badge
-  (120019, 120008, 12, 4, 1, NULL),
-  -- Dreamyard opens after Pokémon League
+  -- Cobalion opens after Jet Badge
+  (120032, 120008, 12, 4, 1, NULL),
+  -- Virizion opens after Jet Badge
+  (120033, 120008, 12, 4, 1, NULL),
+  -- Terrakion opens after Jet Badge
+  (120034, 120008, 12, 4, 1, NULL),
+  -- Latios or Latias opens after Pokémon League
   (120020, 120017, 12, 4, 1, NULL),
   -- Cave of Being opens after Pokémon League
   (120021, 120017, 12, 4, 1, NULL),
-  -- Dragonspiral Tower opens after Pokémon League
+  -- Uxie opens after Cave of Being
+  (120035, 120021, 12, 4, 1, NULL),
+  -- Mesprit opens after Cave of Being
+  (120036, 120021, 12, 4, 1, NULL),
+  -- Azelf opens after Cave of Being
+  (120037, 120021, 12, 4, 1, NULL),
+  -- Zekrom or Reshiram opens after Pokémon League
   (120022, 120017, 12, 4, 1, NULL),
-  -- Giant Chasm opens after Pokémon League
+  -- Kyurem opens after Pokémon League
   (120023, 120017, 12, 4, 1, NULL),
-  -- Underground Ruins opens after Pokémon League
-  (120024, 120017, 12, 4, 1, NULL),
-  -- Twist Mountain opens after Pokémon League
+  -- Regirock opens after Pokémon League
+  (120038, 120017, 12, 4, 1, NULL),
+  -- Registeel opens after Regirock
+  (120039, 120038, 12, 4, 1, 'Needs the Iron Key.'),
+  -- Regice opens after Regirock
+  (120040, 120038, 12, 4, 1, 'Needs the Iceberg Key.'),
+  -- Regigigas opens after Pokémon League
   (120025, 120017, 12, 4, 1, NULL),
-  -- Reversal Mountain opens after Pokémon League
+  -- Heatran opens after Pokémon League
   (120026, 120017, 12, 4, 1, NULL),
-  -- Marvelous Bridge opens after Pokémon League
+  -- Cresselia opens after Pokémon League
   (120027, 120017, 12, 4, 1, NULL);

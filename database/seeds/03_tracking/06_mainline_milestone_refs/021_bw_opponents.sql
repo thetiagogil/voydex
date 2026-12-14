@@ -94,17 +94,17 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (110016, 11014, 11, 'battle-opponent', 9, 'Right after N', NULL),
   -- Champion Alder -> Alder
   (110017, 11015, 11, 'battle-opponent', 1, NULL, NULL),
-  -- Swords of Justice -> Cobalion
-  (110019, 11020, 11, 'battle-opponent', 1, 'Mistralton Cave, Guidance Chamber. You can skip this battle.', NULL),
-  -- Swords of Justice -> Terrakion
-  (110019, 11021, 11, 'battle-opponent', 2, 'Victory Road, Trial Chamber. You can skip this battle.', NULL),
-  -- Swords of Justice -> Virizion
-  (110019, 11022, 11, 'battle-opponent', 3, 'Pinwheel Forest, Rumination Field. You can skip this battle.', NULL),
+  -- Cobalion -> Cobalion
+  (110028, 11020, 11, 'battle-opponent', 1, 'Mistralton Cave, Guidance Chamber. You can skip this battle.', NULL),
+  -- Terrakion -> Terrakion
+  (110029, 11021, 11, 'battle-opponent', 1, 'Victory Road, Trial Chamber. You can skip this battle.', NULL),
+  -- Virizion -> Virizion
+  (110030, 11022, 11, 'battle-opponent', 1, 'Pinwheel Forest, Rumination Field. You can skip this battle.', NULL),
   -- Roaming Tornadus or Thundurus -> Tornadus (Black)
   (110020, 11023, 11, 'battle-opponent', 1, 'Roams Unova''s routes (Black). You can skip this battle.', NULL),
   -- Roaming Tornadus or Thundurus -> Thundurus (White)
   (110020, 11024, 11, 'battle-opponent', 2, 'Roams Unova''s routes (White). You can skip this battle.', NULL),
-  -- Giant Chasm -> Kyurem
+  -- Kyurem -> Kyurem
   (110021, 11025, 11, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Abundant Shrine -> Landorus
+  -- Landorus -> Landorus
   (110022, 11026, 11, 'battle-opponent', 1, 'You can skip this battle.', NULL);

@@ -73,6 +73,7 @@ const data: MainlinePlayProgressStoryData = {
     milestone({ milestone_id: 3 }),
   ],
   snapshotEvents: [],
+  subjects: [],
 };
 
 describe("applyStoryRecordingOverrides", () => {

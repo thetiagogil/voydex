@@ -411,19 +411,19 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (230032, 23027, 23, NULL, NULL, NULL, NULL, NULL, 5, 934, 93400, 67, NULL, NULL, FALSE),
   -- Arven, Academy Ace Tournament 6: Mabosstiff Lv. 68, Tera Dark
   (230032, 23027, 23, NULL, NULL, NULL, NULL, NULL, 6, 943, 94300, 68, NULL, 16, FALSE),
-  -- Koraidon, Defeat AI Professor 1: Koraidon Lv. 72, holds Heat Rock
+  -- Koraidon, AI Professor 1: Koraidon Lv. 72, holds Heat Rock
   (230031, 23030, 23, NULL, NULL, NULL, NULL, NULL, 1, 1007, 100700, 72, 398, NULL, FALSE),
-  -- Miraidon, Defeat AI Professor 1: Miraidon Lv. 72, holds Terrain Extender
+  -- Miraidon, AI Professor 1: Miraidon Lv. 72, holds Terrain Extender
   (230031, 23031, 23, NULL, NULL, NULL, NULL, NULL, 1, 1008, 100800, 72, 429, NULL, FALSE),
-  -- Wo-Chien, Grasswither Shrine 1: Wo-Chien Lv. 60
+  -- Wo-Chien, Wo-Chien 1: Wo-Chien Lv. 60
   (230033, 23032, 23, NULL, NULL, NULL, NULL, NULL, 1, 1001, 100100, 60, NULL, NULL, FALSE),
-  -- Chien-Pao, Icerend Shrine 1: Chien-Pao Lv. 60
+  -- Chien-Pao, Chien-Pao 1: Chien-Pao Lv. 60
   (230034, 23033, 23, NULL, NULL, NULL, NULL, NULL, 1, 1002, 100200, 60, NULL, NULL, FALSE),
-  -- Ting-Lu, Groundblight Shrine 1: Ting-Lu Lv. 60
+  -- Ting-Lu, Ting-Lu 1: Ting-Lu Lv. 60
   (230035, 23034, 23, NULL, NULL, NULL, NULL, NULL, 1, 1003, 100300, 60, NULL, NULL, FALSE),
-  -- Chi-Yu, Firescourge Shrine 1: Chi-Yu Lv. 60
+  -- Chi-Yu, Chi-Yu 1: Chi-Yu Lv. 60
   (230036, 23035, 23, NULL, NULL, NULL, NULL, NULL, 1, 1004, 100400, 60, NULL, NULL, FALSE),
-  -- Koraidon, Area Zero Depths 1: Koraidon Lv. 72, holds Heat Rock
+  -- Koraidon, Koraidon or Miraidon 1: Koraidon Lv. 72, holds Heat Rock
   (230037, 23030, 23, NULL, NULL, NULL, NULL, NULL, 1, 1007, 100700, 72, 398, NULL, FALSE),
-  -- Miraidon, Area Zero Depths 1: Miraidon Lv. 72, holds Terrain Extender
+  -- Miraidon, Koraidon or Miraidon 1: Miraidon Lv. 72, holds Terrain Extender
   (230037, 23031, 23, NULL, NULL, NULL, NULL, NULL, 1, 1008, 100800, 72, 429, NULL, FALSE);

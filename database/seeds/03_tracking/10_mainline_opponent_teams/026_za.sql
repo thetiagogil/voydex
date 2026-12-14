@@ -71,23 +71,23 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (260003, 26001, 26, NULL, 260001, 'totodile', NULL, NULL, 1, 498, 49800, 5, NULL, NULL, FALSE),
   -- Taunie / Urbain (chose Totodile), Join Team MZ 2: Chikorita Lv. 5
   (260003, 26001, 26, NULL, 260001, 'totodile', NULL, NULL, 2, 152, 15200, 5, NULL, NULL, FALSE),
-  -- Taunie / Urbain (chose Chikorita), Unlock Mega Evolution 1: Croconaw Lv. 25
+  -- Taunie / Urbain (chose Chikorita), Rogue Mega Absol 1: Croconaw Lv. 25
   (260005, 26001, 26, NULL, 260001, 'chikorita', NULL, NULL, 1, 159, 15900, 25, NULL, NULL, FALSE),
-  -- Taunie / Urbain (chose Chikorita), Unlock Mega Evolution 2: Pignite Lv. 25
+  -- Taunie / Urbain (chose Chikorita), Rogue Mega Absol 2: Pignite Lv. 25
   (260005, 26001, 26, NULL, 260001, 'chikorita', NULL, NULL, 2, 499, 49900, 25, NULL, NULL, FALSE),
-  -- Taunie / Urbain (chose Chikorita), Unlock Mega Evolution 3: Mega Manectric Lv. 26, holds Manectite
+  -- Taunie / Urbain (chose Chikorita), Rogue Mega Absol 3: Mega Manectric Lv. 26, holds Manectite
   (260005, 26001, 26, NULL, 260001, 'chikorita', NULL, NULL, 3, 310, 31001, 26, 292, NULL, FALSE),
-  -- Taunie / Urbain (chose Tepig), Unlock Mega Evolution 1: Bayleef Lv. 25
+  -- Taunie / Urbain (chose Tepig), Rogue Mega Absol 1: Bayleef Lv. 25
   (260005, 26001, 26, NULL, 260001, 'tepig', NULL, NULL, 1, 153, 15300, 25, NULL, NULL, FALSE),
-  -- Taunie / Urbain (chose Tepig), Unlock Mega Evolution 2: Croconaw Lv. 25
+  -- Taunie / Urbain (chose Tepig), Rogue Mega Absol 2: Croconaw Lv. 25
   (260005, 26001, 26, NULL, 260001, 'tepig', NULL, NULL, 2, 159, 15900, 25, NULL, NULL, FALSE),
-  -- Taunie / Urbain (chose Tepig), Unlock Mega Evolution 3: Mega Manectric Lv. 26, holds Manectite
+  -- Taunie / Urbain (chose Tepig), Rogue Mega Absol 3: Mega Manectric Lv. 26, holds Manectite
   (260005, 26001, 26, NULL, 260001, 'tepig', NULL, NULL, 3, 310, 31001, 26, 292, NULL, FALSE),
-  -- Taunie / Urbain (chose Totodile), Unlock Mega Evolution 1: Pignite Lv. 25
+  -- Taunie / Urbain (chose Totodile), Rogue Mega Absol 1: Pignite Lv. 25
   (260005, 26001, 26, NULL, 260001, 'totodile', NULL, NULL, 1, 499, 49900, 25, NULL, NULL, FALSE),
-  -- Taunie / Urbain (chose Totodile), Unlock Mega Evolution 2: Bayleef Lv. 25
+  -- Taunie / Urbain (chose Totodile), Rogue Mega Absol 2: Bayleef Lv. 25
   (260005, 26001, 26, NULL, 260001, 'totodile', NULL, NULL, 2, 153, 15300, 25, NULL, NULL, FALSE),
-  -- Taunie / Urbain (chose Totodile), Unlock Mega Evolution 3: Mega Manectric Lv. 26, holds Manectite
+  -- Taunie / Urbain (chose Totodile), Rogue Mega Absol 3: Mega Manectric Lv. 26, holds Manectite
   (260005, 26001, 26, NULL, 260001, 'totodile', NULL, NULL, 3, 310, 31001, 26, 292, NULL, FALSE),
   -- Taunie / Urbain (Rival is Taunie (you play as Paxton), you chose Chikorita), Stop the Ange Crisis 1: Meowstic (Female) Lv. 62
   (260008, 26001, 26, NULL, 260001, 'chikorita', 'taunie', 'Rival is Taunie (you play as Paxton)', 1, 678, 67801, 62, NULL, NULL, FALSE),
@@ -165,25 +165,25 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (260018, 26004, 26, NULL, NULL, NULL, NULL, NULL, 1, 718, 71801, 33, NULL, NULL, FALSE),
   -- Zygarde, Reach Rank B 1: Zygarde Lv. 57
   (260006, 26004, 26, NULL, NULL, NULL, NULL, NULL, 1, 718, 71800, 57, NULL, NULL, FALSE),
-  -- Xerneas, The One That Gives 1: Xerneas Lv. 75
+  -- Xerneas, Xerneas 1: Xerneas Lv. 75
   (260010, 26005, 26, NULL, NULL, NULL, NULL, NULL, 1, 716, 71600, 75, NULL, NULL, FALSE),
-  -- Yveltal, The One That Takes 1: Yveltal Lv. 75
+  -- Yveltal, Yveltal 1: Yveltal Lv. 75
   (260011, 26006, 26, NULL, NULL, NULL, NULL, NULL, 1, 717, 71700, 75, NULL, NULL, FALSE),
-  -- Zygarde, To Keep the World in Balance 1: Mega Zygarde Lv. 84
+  -- Zygarde, Zygarde 1: Mega Zygarde Lv. 84
   (260012, 26004, 26, NULL, NULL, NULL, NULL, NULL, 1, 718, 71802, 84, NULL, NULL, FALSE),
-  -- Rogue Mega Absol, Unlock Mega Evolution 1: Mega Absol Lv. 25
+  -- Rogue Mega Absol, Rogue Mega Absol 1: Mega Absol Lv. 25
   (260005, 26002, 26, NULL, NULL, NULL, NULL, NULL, 1, 359, 35901, 25, NULL, NULL, FALSE),
-  -- Lysandre, To Keep the World in Balance 1: Pyroar Lv. 78
+  -- Lysandre, Zygarde 1: Pyroar Lv. 78
   (260012, 26003, 26, NULL, NULL, NULL, NULL, NULL, 1, 668, 66800, 78, NULL, NULL, FALSE),
-  -- Lysandre, To Keep the World in Balance 2: Florges Lv. 78
+  -- Lysandre, Zygarde 2: Florges Lv. 78
   (260012, 26003, 26, NULL, NULL, NULL, NULL, NULL, 2, 671, 67100, 78, NULL, NULL, FALSE),
-  -- Lysandre, To Keep the World in Balance 3: Sableye Lv. 78
+  -- Lysandre, Zygarde 3: Sableye Lv. 78
   (260012, 26003, 26, NULL, NULL, NULL, NULL, NULL, 3, 302, 30200, 78, NULL, NULL, FALSE),
-  -- Lysandre, To Keep the World in Balance 4: Noivern Lv. 79
+  -- Lysandre, Zygarde 4: Noivern Lv. 79
   (260012, 26003, 26, NULL, NULL, NULL, NULL, NULL, 4, 715, 71500, 79, NULL, NULL, FALSE),
-  -- Lysandre, To Keep the World in Balance 5: Garbodor Lv. 79
+  -- Lysandre, Zygarde 5: Garbodor Lv. 79
   (260012, 26003, 26, NULL, NULL, NULL, NULL, NULL, 5, 569, 56900, 79, NULL, NULL, FALSE),
-  -- Lysandre, To Keep the World in Balance 6: Mega Gyarados Lv. 80, holds Gyaradosite
+  -- Lysandre, Zygarde 6: Mega Gyarados Lv. 80, holds Gyaradosite
   (260012, 26003, 26, NULL, NULL, NULL, NULL, NULL, 6, 130, 13001, 80, 274, NULL, FALSE),
   -- Zach, Reach Rank Y 1: Slowpoke Lv. 8
   (260013, 26007, 26, NULL, NULL, NULL, NULL, NULL, 1, 79, 7900, 8, NULL, NULL, FALSE),

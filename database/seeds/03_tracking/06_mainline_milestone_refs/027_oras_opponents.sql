@@ -125,55 +125,55 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (140018, 14022, 14, 'battle-opponent', 9, 'In space, once Mega Rayquaza has broken the meteoroid', NULL),
   -- Delta Episode -> May / Brendan
   (140018, 14015, 14, 'battle-opponent', 10, 'Route 103, after the Delta Episode', NULL),
-  -- Sealed Chamber -> Regirock
-  (140021, 14023, 14, 'battle-opponent', 1, 'Desert Ruins (Route 111). You can skip this battle.', NULL),
-  -- Sealed Chamber -> Regice
-  (140021, 14024, 14, 'battle-opponent', 2, 'Island Cave (Route 105). You can skip this battle.', NULL),
-  -- Sealed Chamber -> Registeel
-  (140021, 14025, 14, 'battle-opponent', 3, 'Ancient Tomb (Route 120). You can skip this battle.', NULL),
-  -- Scorched Slab -> Heatran
+  -- Regirock -> Regirock
+  (140042, 14023, 14, 'battle-opponent', 1, 'Desert Ruins (Route 111). You can skip this battle.', NULL),
+  -- Regice -> Regice
+  (140043, 14024, 14, 'battle-opponent', 1, 'Island Cave (Route 105). You can skip this battle.', NULL),
+  -- Registeel -> Registeel
+  (140044, 14025, 14, 'battle-opponent', 1, 'Ancient Tomb (Route 120). You can skip this battle.', NULL),
+  -- Heatran -> Heatran
   (140022, 14026, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Sea Mauville -> Ho-Oh
+  -- Ho-Oh or Lugia -> Ho-Oh
   (140023, 14027, 14, 'battle-opponent', 1, 'At the end of the upper beam (Omega Ruby). You can skip this battle.', NULL),
-  -- Sea Mauville -> Lugia
+  -- Ho-Oh or Lugia -> Lugia
   (140023, 14028, 14, 'battle-opponent', 2, 'In the underwater control room (Alpha Sapphire). You can skip this battle.', NULL),
-  -- Crescent Isle -> Cresselia
+  -- Cresselia -> Cresselia
   (140024, 14029, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Storm Clouds -> Tornadus
-  (140025, 14030, 14, 'battle-opponent', 1, 'With a Castform (Omega Ruby). You can skip this battle.', NULL),
-  -- Storm Clouds -> Thundurus
-  (140025, 14031, 14, 'battle-opponent', 2, 'With a Castform (Alpha Sapphire). You can skip this battle.', NULL),
-  -- Storm Clouds -> Landorus
-  (140025, 14032, 14, 'battle-opponent', 3, 'With Tornadus and Thundurus. You can skip this battle.', NULL),
-  -- Regigigas in Island Cave -> Regigigas
+  -- Tornadus or Thundurus -> Tornadus
+  (140045, 14030, 14, 'battle-opponent', 1, 'With a Castform (Omega Ruby). You can skip this battle.', NULL),
+  -- Tornadus or Thundurus -> Thundurus
+  (140045, 14031, 14, 'battle-opponent', 2, 'With a Castform (Alpha Sapphire). You can skip this battle.', NULL),
+  -- Landorus -> Landorus
+  (140046, 14032, 14, 'battle-opponent', 1, 'With Tornadus and Thundurus. You can skip this battle.', NULL),
+  -- Regigigas -> Regigigas
   (140026, 14033, 14, 'battle-opponent', 1, 'Regice''s chamber. You can skip this battle.', NULL),
-  -- Trackless Forest -> Raikou
-  (140027, 14034, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Trackless Forest -> Entei
-  (140027, 14035, 14, 'battle-opponent', 2, 'You can skip this battle.', NULL),
-  -- Trackless Forest -> Suicune
-  (140027, 14036, 14, 'battle-opponent', 3, 'You can skip this battle.', NULL),
-  -- Nameless Cavern -> Uxie
-  (140028, 14037, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Nameless Cavern -> Mesprit
-  (140028, 14038, 14, 'battle-opponent', 2, 'You can skip this battle.', NULL),
-  -- Nameless Cavern -> Azelf
-  (140028, 14039, 14, 'battle-opponent', 3, 'You can skip this battle.', NULL),
-  -- Dimensional Rift -> Palkia
-  (140029, 14040, 14, 'battle-opponent', 1, 'With the lake trio (Omega Ruby). You can skip this battle.', NULL),
-  -- Dimensional Rift -> Dialga
-  (140029, 14041, 14, 'battle-opponent', 2, 'With the lake trio (Alpha Sapphire). You can skip this battle.', NULL),
-  -- Dimensional Rift -> Giratina
-  (140029, 14042, 14, 'battle-opponent', 3, 'With Dialga and Palkia. You can skip this battle.', NULL),
-  -- Pathless Plain -> Cobalion
-  (140030, 14043, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Pathless Plain -> Terrakion
-  (140030, 14044, 14, 'battle-opponent', 2, 'You can skip this battle.', NULL),
-  -- Pathless Plain -> Virizion
-  (140030, 14045, 14, 'battle-opponent', 3, 'You can skip this battle.', NULL),
-  -- Fabled Cave -> Reshiram
+  -- Raikou -> Raikou
+  (140047, 14034, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
+  -- Entei -> Entei
+  (140048, 14035, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
+  -- Suicune -> Suicune
+  (140049, 14036, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
+  -- Uxie -> Uxie
+  (140050, 14037, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
+  -- Mesprit -> Mesprit
+  (140051, 14038, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
+  -- Azelf -> Azelf
+  (140052, 14039, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
+  -- Palkia or Dialga -> Palkia
+  (140053, 14040, 14, 'battle-opponent', 1, 'With the lake trio (Omega Ruby). You can skip this battle.', NULL),
+  -- Palkia or Dialga -> Dialga
+  (140053, 14041, 14, 'battle-opponent', 2, 'With the lake trio (Alpha Sapphire). You can skip this battle.', NULL),
+  -- Giratina -> Giratina
+  (140054, 14042, 14, 'battle-opponent', 1, 'With Dialga and Palkia. You can skip this battle.', NULL),
+  -- Cobalion -> Cobalion
+  (140055, 14043, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
+  -- Terrakion -> Terrakion
+  (140056, 14044, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
+  -- Virizion -> Virizion
+  (140057, 14045, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL),
+  -- Reshiram or Zekrom -> Reshiram
   (140031, 14046, 14, 'battle-opponent', 1, '(Omega Ruby) You can skip this battle.', NULL),
-  -- Fabled Cave -> Zekrom
+  -- Reshiram or Zekrom -> Zekrom
   (140031, 14047, 14, 'battle-opponent', 2, '(Alpha Sapphire) You can skip this battle.', NULL),
-  -- Gnarled Den -> Kyurem
+  -- Kyurem -> Kyurem
   (140032, 14048, 14, 'battle-opponent', 1, 'You can skip this battle.', NULL);

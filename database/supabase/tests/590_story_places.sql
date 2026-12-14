@@ -72,7 +72,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 1
                 AND mainline_categories.slug = 'main-story' ORDER BY mainline_milestones.sort_order $$, $$
-            VALUES ('choose-starter', 'Professor Oak''s Laboratory'), ('receive-pokedex', 'Professor Oak''s Laboratory'), ('boulder-badge', 'Pewter Gym'), ('fossil-choice', 'Mt. Moon'), ('cascade-badge', 'Cerulean Gym'), ('bills-sea-cottage', 'Route 25'), ('ss-anne', 'S.S. Anne'), ('thunder-badge', 'Vermilion Gym'), ('rainbow-badge', 'Celadon Gym'), ('rocket-hideout', 'Rocket Hideout'), ('pokemon-tower', 'Pokémon Tower'), ('silph-co', 'Silph Co.'), ('marsh-badge', 'Saffron Gym'), ('soul-badge', 'Fuchsia Gym'), ('safari-zone', 'Safari Zone'), ('pokemon-mansion', 'Pokémon Mansion'), ('volcano-badge', 'Cinnabar Gym'), ('earth-badge', 'Viridian Gym'), ('pokemon-league', 'Indigo Plateau') $$, 'Red / Blue''s Main Story follows the walkthrough, each beat at its place, and ends at the Pokémon League');
+            VALUES ('choose-starter', 'Professor Oak''s Laboratory'), ('receive-pokedex', 'Professor Oak''s Laboratory'), ('boulder-badge', 'Pewter Gym'), ('choose-fossil', 'Mt. Moon'), ('cascade-badge', 'Cerulean Gym'), ('bills-sea-cottage', 'Route 25'), ('ss-anne', 'S.S. Anne'), ('thunder-badge', 'Vermilion Gym'), ('rainbow-badge', 'Celadon Gym'), ('rocket-hideout', 'Rocket Hideout'), ('pokemon-tower', 'Pokémon Tower'), ('silph-co', 'Silph Co.'), ('marsh-badge', 'Saffron Gym'), ('soul-badge', 'Fuchsia Gym'), ('safari-zone', 'Safari Zone'), ('pokemon-mansion', 'Pokémon Mansion'), ('volcano-badge', 'Cinnabar Gym'), ('earth-badge', 'Viridian Gym'), ('pokemon-league', 'Indigo Plateau') $$, 'Red / Blue''s Main Story follows the walkthrough, each beat at its place, and ends at the Pokémon League');
 -- Each Main Story beat after the first suggests the one before it.
 SELECT
     is_empty ($$ WITH ordered AS (
@@ -105,7 +105,7 @@ SELECT
                 location_version_groups.version_group_id = 1
                 AND location_version_groups.sort_order BETWEEN 19 AND 39 ORDER BY location_version_groups.sort_order $$, $$
             VALUES ('Route 6'), ('Vermilion City'), ('S.S. Anne'), ('Vermilion Gym'), ('Route 11'), ('Diglett''s Cave'), ('Pewter Museum of Science'), ('Route 9'), ('Route 10'), ('Rock Tunnel'), ('Lavender Town'), ('Route 8'), ('Underground Path (Kanto Routes 7-8)'), ('Route 7'), ('Celadon City'), ('Celadon Condominiums'), ('Celadon Gym'), ('Rocket Hideout'), ('Pokémon Tower'), ('Route 12'), ('Route 13') $$, 'Red / Blue''s places from Route 6 to Route 13 follow the story');
--- Cerulean Cave is post-game, optional, after the Pokémon League (where the team enters the Hall of Fame).
+-- Mewtwo is post-game, optional, after the Pokémon League (where the team enters the Hall of Fame).
 SELECT
     results_eq ($$
         SELECT
@@ -115,8 +115,8 @@ SELECT
             JOIN tracking.mainline_milestones AS prerequisite_milestones ON prerequisite_milestones.id = mainline_milestone_prerequisites.prerequisite_milestone_id
             WHERE
                 mainline_milestones.version_group_id = 1
-                AND mainline_milestones.slug = 'cerulean-cave' ORDER BY prerequisite_milestones.slug $$, $$
-            VALUES ('post-game'::text, FALSE, 'pokemon-league'::text) $$, 'Red / Blue''s Cerulean Cave is optional post-game after the Pokémon League');
+                AND mainline_milestones.slug = 'mewtwo' ORDER BY prerequisite_milestones.slug $$, $$
+            VALUES ('post-game'::text, FALSE, 'pokemon-league'::text) $$, 'Red / Blue''s Mewtwo is optional post-game after the Pokémon League');
 -- Any of the version group's own places is accepted.
 SELECT
     lives_ok ($$ UPDATE

@@ -34,55 +34,55 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (160001, 16019, 16, 'battle-opponent', 1, 'Right after you pick.', NULL),
   -- Iki Town Festival -> Hau
   (160033, 16019, 16, 'battle-opponent', 1, 'On the festival stage.', NULL),
-  -- Ilima Trial -> Ilima (Hau'oli City)
+  -- Ilima's Trial -> Ilima (Hau'oli City)
   (160003, 16001, 16, 'battle-opponent', 1, 'At the marina, to see if you are ready for his trial.', 516),
-  -- Ilima Trial -> Totem Gumshoos
+  -- Ilima's Trial -> Totem Gumshoos
   (160003, 16038, 16, 'battle-opponent', 2, 'Totem''s Den (Ultra Sun)', NULL),
-  -- Ilima Trial -> Totem Raticate
+  -- Ilima's Trial -> Totem Raticate
   (160003, 16039, 16, 'battle-opponent', 3, 'Totem''s Den (Ultra Moon)', NULL),
-  -- Grand Trial Hala -> Hau (Route 3)
+  -- Hala's Grand Trial -> Hau (Route 3)
   (160004, 16019, 16, 'battle-opponent', 1, 'Once you have found Nebby.', 553),
-  -- Grand Trial Hala -> Dulse (Seaward Cave)
+  -- Hala's Grand Trial -> Dulse (Seaward Cave)
   (160004, 16050, 16, 'battle-opponent', 2, 'The Ultra Recon Squad tests you (Ultra Sun).', 563),
-  -- Grand Trial Hala -> Soliera (Seaward Cave)
+  -- Hala's Grand Trial -> Soliera (Seaward Cave)
   (160004, 16051, 16, 'battle-opponent', 3, 'The Ultra Recon Squad tests you (Ultra Moon).', 563),
-  -- Grand Trial Hala -> Hala
+  -- Hala's Grand Trial -> Hala
   (160004, 16002, 16, 'battle-opponent', 4, NULL, NULL),
-  -- Lana Trial -> Hau (Paniola Town)
+  -- Lana's Trial -> Hau (Paniola Town)
   (160005, 16019, 16, 'battle-opponent', 1, 'On your way through town.', 533),
-  -- Lana Trial -> Dulse (Paniola Ranch)
+  -- Lana's Trial -> Dulse (Paniola Ranch)
   (160005, 16050, 16, 'battle-opponent', 2, 'The Ultra Recon Squad again (Ultra Sun).', 532),
-  -- Lana Trial -> Soliera (Paniola Ranch)
+  -- Lana's Trial -> Soliera (Paniola Ranch)
   (160005, 16051, 16, 'battle-opponent', 3, 'The Ultra Recon Squad again (Ultra Moon).', 532),
-  -- Lana Trial -> Gladion (Route 5)
+  -- Lana's Trial -> Gladion (Route 5)
   (160005, 16020, 16, 'battle-opponent', 4, 'Gladion, Team Skull''s enforcer, stops you.', 555),
-  -- Lana Trial -> Totem Araquanid
+  -- Lana's Trial -> Totem Araquanid
   (160005, 16040, 16, 'battle-opponent', 5, 'At the bottom of the hill', NULL),
-  -- Kiawe Trial -> Totem Marowak
+  -- Kiawe's Trial -> Totem Marowak
   (160006, 16041, 16, 'battle-opponent', 2, 'At the top of the park', NULL),
-  -- Mallow Trial -> Totem Lurantis
+  -- Mallow's Trial -> Totem Lurantis
   (160007, 16042, 16, 'battle-opponent', 1, NULL, NULL),
-  -- Grand Trial Olivia -> Plumeria (Akala Outskirts)
+  -- Olivia's Grand Trial -> Plumeria (Akala Outskirts)
   (160008, 16049, 16, 'battle-opponent', 1, 'Plumeria, Team Skull''s big sister, steps in.', 506),
-  -- Grand Trial Olivia -> Olivia
+  -- Olivia's Grand Trial -> Olivia
   (160008, 16006, 16, 'battle-opponent', 2, NULL, NULL),
-  -- Aether Paradise Visit -> Nihilego
+  -- Nihilego -> Nihilego
   (160034, 16024, 16, 'battle-opponent', 1, 'You can''t catch it.', NULL),
-  -- Sophocles Trial -> Hau (Malie City)
+  -- Sophocles's Trial -> Hau (Malie City)
   (160009, 16019, 16, 'battle-opponent', 1, 'When you land on Ula''ula Island.', 525),
-  -- Sophocles Trial -> Guzma (Malie Garden)
+  -- Sophocles's Trial -> Guzma (Malie Garden)
   (160009, 16022, 16, 'battle-opponent', 2, 'Guzma, the boss of Team Skull, turns on you.', 526),
-  -- Sophocles Trial -> Totem Togedemaru
+  -- Sophocles's Trial -> Totem Togedemaru
   (160009, 16043, 16, 'battle-opponent', 3, NULL, NULL),
-  -- Acerola Trial -> Totem Mimikyu
+  -- Acerola's Trial -> Totem Mimikyu
   (160010, 16044, 16, 'battle-opponent', 1, NULL, NULL),
   -- Po Town -> Plumeria (Route 15)
   (160035, 16049, 16, 'battle-opponent', 1, 'When Team Skull takes the Yungoos.', 549),
   -- Po Town -> Guzma
   (160035, 16022, 16, 'battle-opponent', 2, 'In the Shady House', NULL),
-  -- Grand Trial Nanu -> Gladion (Aether House)
+  -- Nanu's Grand Trial -> Gladion (Aether House)
   (160011, 16020, 16, 'battle-opponent', 1, 'He blames you for losing Lillie.', 504),
-  -- Grand Trial Nanu -> Nanu
+  -- Nanu's Grand Trial -> Nanu
   (160011, 16009, 16, 'battle-opponent', 2, NULL, NULL),
   -- Aether Paradise -> Faba
   (160023, 16046, 16, 'battle-opponent', 1, 'At the entrance', NULL),
@@ -108,23 +108,23 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (160015, 16026, 16, 'battle-opponent', 2, 'At the Altar of the Moone (Ultra Moon)', NULL),
   -- Ultra Necrozma -> Ultra Necrozma
   (160015, 16012, 16, 'battle-opponent', 3, 'At the top of Megalo Tower', NULL),
-  -- Mina Trial -> Mina
+  -- Mina's Trial -> Mina
   (160012, 16010, 16, 'battle-opponent', 1, 'At her houseboat, to start the trial', NULL),
-  -- Mina Trial -> Ilima
+  -- Mina's Trial -> Ilima
   (160012, 16001, 16, 'battle-opponent', 2, 'Hau''oli Cemetery', NULL),
-  -- Mina Trial -> Mallow
+  -- Mina's Trial -> Mallow
   (160012, 16005, 16, 'battle-opponent', 3, 'Lush Jungle (Ultra Sun)', NULL),
-  -- Mina Trial -> Lana
+  -- Mina's Trial -> Lana
   (160012, 16003, 16, 'battle-opponent', 4, 'Lush Jungle (Ultra Moon)', NULL),
-  -- Mina Trial -> Kiawe
+  -- Mina's Trial -> Kiawe
   (160012, 16004, 16, 'battle-opponent', 5, 'Wela Volcano Park', NULL),
-  -- Mina Trial -> Sophocles
+  -- Mina's Trial -> Sophocles
   (160012, 16007, 16, 'battle-opponent', 6, 'Hokulani Observatory (Ultra Sun)', NULL),
-  -- Mina Trial -> Nanu (Mina's trial)
+  -- Mina's Trial -> Nanu (Mina's trial)
   (160012, 16052, 16, 'battle-opponent', 7, 'Aether House (Ultra Moon)', NULL),
-  -- Mina Trial -> Totem Ribombee
+  -- Mina's Trial -> Totem Ribombee
   (160012, 16045, 16, 'battle-opponent', 8, 'Back at Mina''s houseboat', NULL),
-  -- Grand Trial Hapu -> Hapu
+  -- Hapu's Grand Trial -> Hapu
   (160014, 16011, 16, 'battle-opponent', 1, NULL, NULL),
   -- Pokémon League -> Gladion (Mount Lanakila)
   (160020, 16020, 16, 'battle-opponent', 1, 'On the way up the mountain.', 531),
@@ -152,29 +152,29 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (160022, 16057, 16, 'battle-opponent', 6, 'In the castle, before Giovanni', NULL),
   -- Team Rainbow Rocket -> Giovanni
   (160022, 16018, 16, 'battle-opponent', 7, 'In the last room', NULL),
-  -- Mahalo Trail -> Solgaleo
+  -- Solgaleo or Lunala -> Solgaleo
   (160024, 16027, 16, 'battle-opponent', 1, '(Ultra Sun) You can skip this battle.', NULL),
-  -- Mahalo Trail -> Lunala
+  -- Solgaleo or Lunala -> Lunala
   (160024, 16028, 16, 'battle-opponent', 2, '(Ultra Moon) You can skip this battle.', NULL),
-  -- Mount Lanakila Crater -> Necrozma
+  -- Necrozma -> Necrozma
   (160025, 16029, 16, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Ruins of Conflict -> Tapu Koko
+  -- Tapu Koko -> Tapu Koko
   (160026, 16030, 16, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Ruins of Life -> Tapu Lele
+  -- Tapu Lele -> Tapu Lele
   (160027, 16031, 16, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Ruins of Abundance -> Tapu Bulu
+  -- Tapu Bulu -> Tapu Bulu
   (160028, 16032, 16, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Ruins of Hope -> Tapu Fini
+  -- Tapu Fini -> Tapu Fini
   (160029, 16033, 16, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Resolution Cave -> Zygarde
+  -- Zygarde -> Zygarde
   (160030, 16034, 16, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Poni Grove -> Blacephalon
+  -- Blacephalon or Stakataka -> Blacephalon
   (160031, 16035, 16, 'battle-opponent', 1, '(Ultra Sun) You can skip this battle.', NULL),
-  -- Poni Grove -> Stakataka
+  -- Blacephalon or Stakataka -> Stakataka
   (160031, 16036, 16, 'battle-opponent', 2, '(Ultra Moon) You can skip this battle.', NULL),
-  -- Ilima Bonus Trial -> Totem Gumshoos
+  -- Ilima's Bonus Trial -> Totem Gumshoos
   (160032, 16038, 16, 'battle-opponent', 1, '(Ultra Sun) You can skip this battle.', NULL),
-  -- Ilima Bonus Trial -> Totem Raticate
+  -- Ilima's Bonus Trial -> Totem Raticate
   (160032, 16039, 16, 'battle-opponent', 2, '(Ultra Moon) You can skip this battle.', NULL);
 
 -- Battles with their own rules for the player's side: team_size_limit.
@@ -188,5 +188,5 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   location_id,
   team_size_limit
 ) VALUES
-  -- Kiawe Trial -> Hau, Gladion & the Masked Royal (Royal Avenue)
+  -- Kiawe's Trial -> Hau, Gladion & the Masked Royal (Royal Avenue)
   (160006, 16021, 16, 'battle-opponent', 1, 'A Battle Royal, with one Pokémon each.', 560, 1);

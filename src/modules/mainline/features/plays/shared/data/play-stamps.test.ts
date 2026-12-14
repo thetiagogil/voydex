@@ -37,14 +37,18 @@ describe("play stamps", () => {
       });
     });
 
-    it("keeps an Alola trial's Z-Crystal on its type's icon", () => {
+    it("gives an Alola trial its Z-Crystal's type and wide picture", () => {
       expect(
         getMilestoneBadge({
           badgeRefs: [{ sprite_slug: "waterium-z", type_id: 3 }],
           milestoneTypeSlug: "trial",
           typeSlugById,
         }),
-      ).toEqual({ imageUrl: null, type: "water" });
+      ).toEqual({
+        imageUrl: "https://assets.test/badges/waterium-z.webp",
+        isWide: true,
+        type: "water",
+      });
     });
 
     it("has no picture for a badge without a sprite slug", () => {
@@ -94,11 +98,11 @@ describe("play stamps", () => {
   });
 
   it("prints a trial by its captain and a Grand Trial by its kahuna", () => {
-    expect(getPlayStampLabel("trial", "Lana Trial")).toBe("Lana");
+    expect(getPlayStampLabel("trial", "Lana's Trial")).toBe("Lana");
     expect(getPlayStampLabel("trial", "Vast Poni Canyon Trial")).toBe(
       "Vast Poni Canyon",
     );
-    expect(getPlayStampLabel("grand-trial", "Grand Trial Hala")).toBe("Hala");
+    expect(getPlayStampLabel("grand-trial", "Hala's Grand Trial")).toBe("Hala");
   });
 
   it("stamps gyms, and the trials that hand out a Z-Crystal", () => {

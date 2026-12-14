@@ -81,6 +81,7 @@ export const contextByPlayId = {
         },
       ],
     ],
+    milestoneById: [],
     trophyMilestoneIds: [],
     typeSlugsByFormId: [[25, ["electric"]]],
   },

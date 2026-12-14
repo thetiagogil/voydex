@@ -354,19 +354,19 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (210019, 21016, 21, NULL, NULL, NULL, NULL, NULL, 1, 483, 48300, 47, NULL),
   -- Palkia, Spear Pillar 1: Palkia Lv. 47
   (210019, 21017, 21, NULL, NULL, NULL, NULL, NULL, 1, 484, 48400, 47, NULL),
-  -- Uxie, Lake Guardians 1: Uxie Lv. 50
-  (210021, 21018, 21, NULL, NULL, NULL, NULL, NULL, 1, 480, 48000, 50, NULL),
-  -- Azelf, Lake Guardians 1: Azelf Lv. 50
-  (210021, 21019, 21, NULL, NULL, NULL, NULL, NULL, 1, 482, 48200, 50, NULL),
+  -- Uxie, Uxie 1: Uxie Lv. 50
+  (210033, 21018, 21, NULL, NULL, NULL, NULL, NULL, 1, 480, 48000, 50, NULL),
+  -- Azelf, Azelf 1: Azelf Lv. 50
+  (210034, 21019, 21, NULL, NULL, NULL, NULL, NULL, 1, 482, 48200, 50, NULL),
   -- Mesprit, Roaming Mesprit 1: Mesprit Lv. 50
   (210031, 21020, 21, NULL, NULL, NULL, NULL, NULL, 1, 481, 48100, 50, NULL),
-  -- Giratina, Turnback Cave 1: Giratina Lv. 70
+  -- Giratina, Giratina 1: Giratina Lv. 70
   (210022, 21021, 21, NULL, NULL, NULL, NULL, NULL, 1, 487, 48700, 70, NULL),
   -- Cresselia, Roaming Cresselia 1: Cresselia Lv. 50
   (210023, 21022, 21, NULL, NULL, NULL, NULL, NULL, 1, 488, 48800, 50, NULL),
-  -- Heatran, Stark Mountain 1: Heatran Lv. 70
+  -- Heatran, Heatran 1: Heatran Lv. 70
   (210024, 21023, 21, NULL, NULL, NULL, NULL, NULL, 1, 485, 48500, 70, NULL),
-  -- Regigigas, Snowpoint Temple 1: Regigigas Lv. 70
+  -- Regigigas, Regigigas 1: Regigigas Lv. 70
   (210025, 21024, 21, NULL, NULL, NULL, NULL, NULL, 1, 486, 48600, 70, NULL),
   -- Regirock, Ramanas Park 1: Regirock Lv. 70
   (210017, 21025, 21, NULL, NULL, NULL, NULL, NULL, 1, 377, 37700, 70, NULL),

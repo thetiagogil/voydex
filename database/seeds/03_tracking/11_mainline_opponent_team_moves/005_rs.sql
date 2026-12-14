@@ -247,11 +247,11 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     -- Kyogre: Kyogre Lv. 45: Body Slam, Calm Mind, Ice Beam, Hydro Pump
     (50023, 5019, NULL, NULL, NULL, NULL, 1, ARRAY[34, 347, 58, 56]),
     -- Regirock: Regirock Lv. 40: Rock Throw, Curse, Superpower, Ancient Power
-    (50020, 5020, NULL, NULL, NULL, NULL, 1, ARRAY[88, 174, 276, 246]),
+    (50030, 5020, NULL, NULL, NULL, NULL, 1, ARRAY[88, 174, 276, 246]),
     -- Regice: Regice Lv. 40: Icy Wind, Curse, Superpower, Ancient Power
-    (50020, 5021, NULL, NULL, NULL, NULL, 1, ARRAY[196, 174, 276, 246]),
+    (50031, 5021, NULL, NULL, NULL, NULL, 1, ARRAY[196, 174, 276, 246]),
     -- Registeel: Registeel Lv. 40: Metal Claw, Curse, Superpower, Ancient Power
-    (50020, 5022, NULL, NULL, NULL, NULL, 1, ARRAY[232, 174, 276, 246]),
+    (50032, 5022, NULL, NULL, NULL, NULL, 1, ARRAY[232, 174, 276, 246]),
     -- Rayquaza: Rayquaza Lv. 70: Fly, Rest, Extreme Speed, Outrage
     (50021, 5023, NULL, NULL, NULL, NULL, 1, ARRAY[19, 156, 245, 200]),
     -- Latios: Latios Lv. 40: Protect, Refresh, Luster Purge, Psychic

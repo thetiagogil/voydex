@@ -1,4 +1,5 @@
 import type { MedallionContent } from "@/modules/mainline/features/plays/shared/components/medallion";
+import type { MomentMilestoneSubject } from "@/modules/mainline/features/plays/shared/data/play-moment-milestones";
 import type { MilestoneBadge } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import { appIcons, type AppIconComponent } from "@/shared/components/app-icon";
 
@@ -8,6 +9,7 @@ const milestoneIconByTypeSlug: Record<string, AppIconComponent> = {
   decision: appIcons.product.activity,
   "elite-four": appIcons.product.battle,
   "grand-trial": appIcons.product.battle,
+  legendary: appIcons.product.battle,
   noble: appIcons.product.battle,
   "promotion-match": appIcons.product.battle,
   rival: appIcons.product.battle,
@@ -39,16 +41,49 @@ const trophyTypeSlugs = new Set([
 export const isTrophyMilestone = (typeSlug: string | null | undefined) =>
   trophyTypeSlugs.has(typeSlug ?? "");
 
-/* A recorded milestone's medallion: its badge, a gold trophy, or calm blue. */
+/*
+ * A recorded milestone's medallion, a picture before an icon: its badge's
+ * picture (a gym), else who or what it was about (the trainer you beat, the
+ * legendary or totem you met, the Pokémon you chose), else its badge's type
+ * (an Alola trial with no one to show), else a gold trophy or its icon on
+ * the quiet blue.
+ */
 export const getMilestoneMedallion = ({
   badge,
   icon,
   isTrophy,
+  subject = null,
 }: {
   badge: MilestoneBadge | null | undefined;
   icon: AppIconComponent;
   isTrophy: boolean;
-}): MedallionContent =>
-  badge
-    ? { ...badge, kind: "badge" }
-    : { icon, kind: isTrophy ? "gold" : "calm" };
+  subject?: MomentMilestoneSubject | null;
+}): MedallionContent => {
+  if (badge?.imageUrl) {
+    return { ...badge, kind: "badge" };
+  }
+
+  if (subject?.kind === "pokemon" && subject.pokemon.imageUrl) {
+    return {
+      imageUrl: subject.pokemon.imageUrl,
+      kind: "pokemon",
+      name: subject.pokemon.name,
+      typeSlugs: subject.pokemon.typeSlugs,
+    };
+  }
+
+  if (subject?.kind === "trainer" && subject.opponent.portraitUrl) {
+    return {
+      imageUrl: subject.opponent.portraitUrl,
+      kind: "trainer",
+      name: subject.opponent.name,
+      typeSlug: subject.opponent.typeSlug,
+    };
+  }
+
+  if (badge) {
+    return { ...badge, kind: "badge" };
+  }
+
+  return { icon, kind: isTrophy ? "gold" : "calm" };
+};

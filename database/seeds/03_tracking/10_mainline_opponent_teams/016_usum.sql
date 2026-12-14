@@ -390,105 +390,105 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (160033, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 1, 172, 17200, 6, NULL, NULL, FALSE),
   -- Hau (chose Popplio), Receive Pokedex 2: Litten Lv. 7
   (160033, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 2, 725, 72500, 7, NULL, NULL, FALSE),
-  -- Hau (chose Rowlet), Grand Trial Hala 1: Popplio Lv. 13, holds Sitrus Berry
+  -- Hau (chose Rowlet), Hala's Grand Trial 1: Popplio Lv. 13, holds Sitrus Berry
   (160004, 16019, 16, NULL, 160001, 'rowlet', NULL, NULL, 1, 728, 72800, 13, 187, NULL, FALSE),
-  -- Hau (chose Rowlet), Grand Trial Hala 2: Noibat Lv. 11
+  -- Hau (chose Rowlet), Hala's Grand Trial 2: Noibat Lv. 11
   (160004, 16019, 16, NULL, 160001, 'rowlet', NULL, NULL, 2, 714, 71400, 11, NULL, NULL, FALSE),
-  -- Hau (chose Rowlet), Grand Trial Hala 3: Pikachu Lv. 12
+  -- Hau (chose Rowlet), Hala's Grand Trial 3: Pikachu Lv. 12
   (160004, 16019, 16, NULL, 160001, 'rowlet', NULL, NULL, 3, 25, 2500, 12, NULL, NULL, FALSE),
-  -- Hau (chose Litten), Grand Trial Hala 1: Rowlet Lv. 13, holds Sitrus Berry
+  -- Hau (chose Litten), Hala's Grand Trial 1: Rowlet Lv. 13, holds Sitrus Berry
   (160004, 16019, 16, NULL, 160001, 'litten', NULL, NULL, 1, 722, 72200, 13, 187, NULL, FALSE),
-  -- Hau (chose Litten), Grand Trial Hala 2: Noibat Lv. 11
+  -- Hau (chose Litten), Hala's Grand Trial 2: Noibat Lv. 11
   (160004, 16019, 16, NULL, 160001, 'litten', NULL, NULL, 2, 714, 71400, 11, NULL, NULL, FALSE),
-  -- Hau (chose Litten), Grand Trial Hala 3: Pikachu Lv. 12
+  -- Hau (chose Litten), Hala's Grand Trial 3: Pikachu Lv. 12
   (160004, 16019, 16, NULL, 160001, 'litten', NULL, NULL, 3, 25, 2500, 12, NULL, NULL, FALSE),
-  -- Hau (chose Popplio), Grand Trial Hala 1: Litten Lv. 13, holds Sitrus Berry
+  -- Hau (chose Popplio), Hala's Grand Trial 1: Litten Lv. 13, holds Sitrus Berry
   (160004, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 1, 725, 72500, 13, 187, NULL, FALSE),
-  -- Hau (chose Popplio), Grand Trial Hala 2: Noibat Lv. 11
+  -- Hau (chose Popplio), Hala's Grand Trial 2: Noibat Lv. 11
   (160004, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 2, 714, 71400, 11, NULL, NULL, FALSE),
-  -- Hau (chose Popplio), Grand Trial Hala 3: Pikachu Lv. 12
+  -- Hau (chose Popplio), Hala's Grand Trial 3: Pikachu Lv. 12
   (160004, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 3, 25, 2500, 12, NULL, NULL, FALSE),
-  -- Hau (chose Rowlet), Lana Trial 1: Brionne Lv. 16, holds Normalium Z
+  -- Hau (chose Rowlet), Lana's Trial 1: Brionne Lv. 16, holds Normalium Z
   (160005, 16019, 16, NULL, 160001, 'rowlet', NULL, NULL, 1, 729, 72900, 16, 245, NULL, FALSE),
-  -- Hau (chose Rowlet), Lana Trial 2: Pikachu Lv. 15
+  -- Hau (chose Rowlet), Lana's Trial 2: Pikachu Lv. 15
   (160005, 16019, 16, NULL, 160001, 'rowlet', NULL, NULL, 2, 25, 2500, 15, NULL, NULL, FALSE),
-  -- Hau (chose Rowlet), Lana Trial 3: Noibat Lv. 14
+  -- Hau (chose Rowlet), Lana's Trial 3: Noibat Lv. 14
   (160005, 16019, 16, NULL, 160001, 'rowlet', NULL, NULL, 3, 714, 71400, 14, NULL, NULL, FALSE),
-  -- Hau (chose Rowlet), Lana Trial 4: Eevee Lv. 14
+  -- Hau (chose Rowlet), Lana's Trial 4: Eevee Lv. 14
   (160005, 16019, 16, NULL, 160001, 'rowlet', NULL, NULL, 4, 133, 13300, 14, NULL, NULL, FALSE),
-  -- Hau (chose Litten), Lana Trial 1: Dartrix Lv. 16, holds Normalium Z
+  -- Hau (chose Litten), Lana's Trial 1: Dartrix Lv. 16, holds Normalium Z
   (160005, 16019, 16, NULL, 160001, 'litten', NULL, NULL, 1, 723, 72300, 16, 245, NULL, FALSE),
-  -- Hau (chose Litten), Lana Trial 2: Pikachu Lv. 15
+  -- Hau (chose Litten), Lana's Trial 2: Pikachu Lv. 15
   (160005, 16019, 16, NULL, 160001, 'litten', NULL, NULL, 2, 25, 2500, 15, NULL, NULL, FALSE),
-  -- Hau (chose Litten), Lana Trial 3: Noibat Lv. 14
+  -- Hau (chose Litten), Lana's Trial 3: Noibat Lv. 14
   (160005, 16019, 16, NULL, 160001, 'litten', NULL, NULL, 3, 714, 71400, 14, NULL, NULL, FALSE),
-  -- Hau (chose Litten), Lana Trial 4: Eevee Lv. 14
+  -- Hau (chose Litten), Lana's Trial 4: Eevee Lv. 14
   (160005, 16019, 16, NULL, 160001, 'litten', NULL, NULL, 4, 133, 13300, 14, NULL, NULL, FALSE),
-  -- Hau (chose Popplio), Lana Trial 1: Torracat Lv. 16, holds Normalium Z
+  -- Hau (chose Popplio), Lana's Trial 1: Torracat Lv. 16, holds Normalium Z
   (160005, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 1, 726, 72600, 16, 245, NULL, FALSE),
-  -- Hau (chose Popplio), Lana Trial 2: Pikachu Lv. 15
+  -- Hau (chose Popplio), Lana's Trial 2: Pikachu Lv. 15
   (160005, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 2, 25, 2500, 15, NULL, NULL, FALSE),
-  -- Hau (chose Popplio), Lana Trial 3: Noibat Lv. 14
+  -- Hau (chose Popplio), Lana's Trial 3: Noibat Lv. 14
   (160005, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 3, 714, 71400, 14, NULL, NULL, FALSE),
-  -- Hau (chose Popplio), Lana Trial 4: Eevee Lv. 14
+  -- Hau (chose Popplio), Lana's Trial 4: Eevee Lv. 14
   (160005, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 4, 133, 13300, 14, NULL, NULL, FALSE),
-  -- Gladion, Lana Trial 1: Zorua Lv. 17
+  -- Gladion, Lana's Trial 1: Zorua Lv. 17
   (160005, 16020, 16, NULL, NULL, NULL, NULL, NULL, 1, 570, 57000, 17, NULL, NULL, FALSE),
-  -- Gladion, Lana Trial 2: Type: Null Lv. 18
+  -- Gladion, Lana's Trial 2: Type: Null Lv. 18
   (160005, 16020, 16, NULL, NULL, NULL, NULL, NULL, 2, 772, 77200, 18, NULL, NULL, FALSE),
-  -- Gladion, Lana Trial 3: Zubat Lv. 17
+  -- Gladion, Lana's Trial 3: Zubat Lv. 17
   (160005, 16020, 16, NULL, NULL, NULL, NULL, NULL, 3, 41, 4100, 17, NULL, NULL, FALSE),
-  -- Hau, Gladion & the Masked Royal (chose Rowlet), Kiawe Trial 1: Brionne Lv. 20, holds Normalium Z
+  -- Hau, Gladion & the Masked Royal (chose Rowlet), Kiawe's Trial 1: Brionne Lv. 20, holds Normalium Z
   (160006, 16021, 16, NULL, 160001, 'rowlet', NULL, NULL, 1, 729, 72900, 20, 245, NULL, FALSE),
-  -- Hau, Gladion & the Masked Royal (chose Rowlet), Kiawe Trial 2: Type: Null Lv. 20
+  -- Hau, Gladion & the Masked Royal (chose Rowlet), Kiawe's Trial 2: Type: Null Lv. 20
   (160006, 16021, 16, NULL, 160001, 'rowlet', NULL, NULL, 2, 772, 77200, 20, NULL, NULL, FALSE),
   -- Hau, Gladion & the Masked Royal [rowlet] 3: Rockruff Lv. 20
   (160006, 16021, 16, NULL, 160001, 'rowlet', NULL, NULL, 3, 744, 74400, 20, NULL, NULL, FALSE),
-  -- Hau, Gladion & the Masked Royal (chose Litten), Kiawe Trial 1: Dartrix Lv. 20, holds Normalium Z
+  -- Hau, Gladion & the Masked Royal (chose Litten), Kiawe's Trial 1: Dartrix Lv. 20, holds Normalium Z
   (160006, 16021, 16, NULL, 160001, 'litten', NULL, NULL, 1, 723, 72300, 20, 245, NULL, FALSE),
-  -- Hau, Gladion & the Masked Royal (chose Litten), Kiawe Trial 2: Type: Null Lv. 20
+  -- Hau, Gladion & the Masked Royal (chose Litten), Kiawe's Trial 2: Type: Null Lv. 20
   (160006, 16021, 16, NULL, 160001, 'litten', NULL, NULL, 2, 772, 77200, 20, NULL, NULL, FALSE),
   -- Hau, Gladion & the Masked Royal [litten] 3: Rockruff Lv. 20
   (160006, 16021, 16, NULL, 160001, 'litten', NULL, NULL, 3, 744, 74400, 20, NULL, NULL, FALSE),
-  -- Hau, Gladion & the Masked Royal (chose Popplio), Kiawe Trial 1: Torracat Lv. 20, holds Normalium Z
+  -- Hau, Gladion & the Masked Royal (chose Popplio), Kiawe's Trial 1: Torracat Lv. 20, holds Normalium Z
   (160006, 16021, 16, NULL, 160001, 'popplio', NULL, NULL, 1, 726, 72600, 20, 245, NULL, FALSE),
-  -- Hau, Gladion & the Masked Royal (chose Popplio), Kiawe Trial 2: Type: Null Lv. 20
+  -- Hau, Gladion & the Masked Royal (chose Popplio), Kiawe's Trial 2: Type: Null Lv. 20
   (160006, 16021, 16, NULL, 160001, 'popplio', NULL, NULL, 2, 772, 77200, 20, NULL, NULL, FALSE),
   -- Hau, Gladion & the Masked Royal [popplio] 3: Rockruff Lv. 20
   (160006, 16021, 16, NULL, 160001, 'popplio', NULL, NULL, 3, 744, 74400, 20, NULL, NULL, FALSE),
-  -- Hau (chose Rowlet), Sophocles Trial 1: Brionne Lv. 30, holds Waterium Z
+  -- Hau (chose Rowlet), Sophocles's Trial 1: Brionne Lv. 30, holds Waterium Z
   (160009, 16019, 16, NULL, 160001, 'rowlet', NULL, NULL, 1, 729, 72900, 30, 24, NULL, FALSE),
-  -- Hau (chose Rowlet), Sophocles Trial 2: Flareon Lv. 28
+  -- Hau (chose Rowlet), Sophocles's Trial 2: Flareon Lv. 28
   (160009, 16019, 16, NULL, 160001, 'rowlet', NULL, NULL, 2, 136, 13600, 28, NULL, NULL, FALSE),
-  -- Hau (chose Rowlet), Sophocles Trial 3: Noibat Lv. 28
+  -- Hau (chose Rowlet), Sophocles's Trial 3: Noibat Lv. 28
   (160009, 16019, 16, NULL, 160001, 'rowlet', NULL, NULL, 3, 714, 71400, 28, NULL, NULL, FALSE),
-  -- Hau (chose Rowlet), Sophocles Trial 4: Tauros Lv. 28
+  -- Hau (chose Rowlet), Sophocles's Trial 4: Tauros Lv. 28
   (160009, 16019, 16, NULL, 160001, 'rowlet', NULL, NULL, 4, 128, 12800, 28, NULL, NULL, FALSE),
-  -- Hau (chose Rowlet), Sophocles Trial 5: Alolan Raichu Lv. 29
+  -- Hau (chose Rowlet), Sophocles's Trial 5: Alolan Raichu Lv. 29
   (160009, 16019, 16, NULL, 160001, 'rowlet', NULL, NULL, 5, 26, 2601, 29, NULL, NULL, FALSE),
-  -- Hau (chose Litten), Sophocles Trial 1: Dartrix Lv. 30, holds Grassium Z
+  -- Hau (chose Litten), Sophocles's Trial 1: Dartrix Lv. 30, holds Grassium Z
   (160009, 16019, 16, NULL, 160001, 'litten', NULL, NULL, 1, 723, 72300, 30, 26, NULL, FALSE),
-  -- Hau (chose Litten), Sophocles Trial 2: Vaporeon Lv. 28
+  -- Hau (chose Litten), Sophocles's Trial 2: Vaporeon Lv. 28
   (160009, 16019, 16, NULL, 160001, 'litten', NULL, NULL, 2, 134, 13400, 28, NULL, NULL, FALSE),
-  -- Hau (chose Litten), Sophocles Trial 3: Noibat Lv. 28
+  -- Hau (chose Litten), Sophocles's Trial 3: Noibat Lv. 28
   (160009, 16019, 16, NULL, 160001, 'litten', NULL, NULL, 3, 714, 71400, 28, NULL, NULL, FALSE),
-  -- Hau (chose Litten), Sophocles Trial 4: Tauros Lv. 28
+  -- Hau (chose Litten), Sophocles's Trial 4: Tauros Lv. 28
   (160009, 16019, 16, NULL, 160001, 'litten', NULL, NULL, 4, 128, 12800, 28, NULL, NULL, FALSE),
-  -- Hau (chose Litten), Sophocles Trial 5: Alolan Raichu Lv. 29
+  -- Hau (chose Litten), Sophocles's Trial 5: Alolan Raichu Lv. 29
   (160009, 16019, 16, NULL, 160001, 'litten', NULL, NULL, 5, 26, 2601, 29, NULL, NULL, FALSE),
-  -- Hau (chose Popplio), Sophocles Trial 1: Torracat Lv. 30, holds Firium Z
+  -- Hau (chose Popplio), Sophocles's Trial 1: Torracat Lv. 30, holds Firium Z
   (160009, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 1, 726, 72600, 30, 23, NULL, FALSE),
-  -- Hau (chose Popplio), Sophocles Trial 2: Leafeon Lv. 28
+  -- Hau (chose Popplio), Sophocles's Trial 2: Leafeon Lv. 28
   (160009, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 2, 470, 47000, 28, NULL, NULL, FALSE),
-  -- Hau (chose Popplio), Sophocles Trial 3: Noibat Lv. 28
+  -- Hau (chose Popplio), Sophocles's Trial 3: Noibat Lv. 28
   (160009, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 3, 714, 71400, 28, NULL, NULL, FALSE),
-  -- Hau (chose Popplio), Sophocles Trial 4: Tauros Lv. 28
+  -- Hau (chose Popplio), Sophocles's Trial 4: Tauros Lv. 28
   (160009, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 4, 128, 12800, 28, NULL, NULL, FALSE),
-  -- Hau (chose Popplio), Sophocles Trial 5: Alolan Raichu Lv. 29
+  -- Hau (chose Popplio), Sophocles's Trial 5: Alolan Raichu Lv. 29
   (160009, 16019, 16, NULL, 160001, 'popplio', NULL, NULL, 5, 26, 2601, 29, NULL, NULL, FALSE),
-  -- Guzma, Sophocles Trial 1: Golisopod Lv. 34
+  -- Guzma, Sophocles's Trial 1: Golisopod Lv. 34
   (160009, 16022, 16, NULL, NULL, NULL, NULL, NULL, 1, 768, 76800, 34, NULL, NULL, FALSE),
-  -- Guzma, Sophocles Trial 2: Masquerain Lv. 34
+  -- Guzma, Sophocles's Trial 2: Masquerain Lv. 34
   (160009, 16022, 16, NULL, NULL, NULL, NULL, NULL, 2, 284, 28400, 34, NULL, NULL, FALSE),
   -- Guzma, Grand Trial Nanu 1: Golisopod Lv. 41
   (160035, 16022, 16, NULL, NULL, NULL, NULL, NULL, 1, 768, 76800, 41, NULL, NULL, FALSE),
@@ -496,11 +496,11 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (160035, 16022, 16, NULL, NULL, NULL, NULL, NULL, 2, 284, 28400, 41, NULL, NULL, FALSE),
   -- Guzma, Grand Trial Nanu 3: Pinsir Lv. 41
   (160035, 16022, 16, NULL, NULL, NULL, NULL, NULL, 3, 127, 12700, 41, NULL, NULL, FALSE),
-  -- Gladion, Grand Trial Nanu 1: Golbat Lv. 42
+  -- Gladion, Nanu's Grand Trial 1: Golbat Lv. 42
   (160011, 16020, 16, NULL, NULL, NULL, NULL, NULL, 1, 42, 4200, 42, NULL, NULL, FALSE),
-  -- Gladion, Grand Trial Nanu 2: Zoroark Lv. 42
+  -- Gladion, Nanu's Grand Trial 2: Zoroark Lv. 42
   (160011, 16020, 16, NULL, NULL, NULL, NULL, NULL, 2, 571, 57100, 42, NULL, NULL, FALSE),
-  -- Gladion, Grand Trial Nanu 3: Type: Null Lv. 43
+  -- Gladion, Nanu's Grand Trial 3: Type: Null Lv. 43
   (160011, 16020, 16, NULL, NULL, NULL, NULL, NULL, 3, 772, 77200, 43, NULL, NULL, FALSE),
   -- Faba (entrance) 1: Hypno Lv. 43
   (160023, 16046, 16, NULL, NULL, NULL, NULL, NULL, 1, 97, 9700, 43, NULL, NULL, FALSE),
@@ -566,33 +566,33 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (160015, 16025, 16, NULL, NULL, NULL, NULL, NULL, 1, 800, 80001, 50, NULL, NULL, FALSE),
   -- Necrozma, Ultra Necrozma 1: Necrozma (Dawn Wings) Lv. 50
   (160015, 16026, 16, NULL, NULL, NULL, NULL, NULL, 1, 800, 80002, 50, NULL, NULL, FALSE),
-  -- Solgaleo, Mahalo Trail 1: Solgaleo Lv. 60
+  -- Solgaleo, Solgaleo or Lunala 1: Solgaleo Lv. 60
   (160024, 16027, 16, NULL, NULL, NULL, NULL, NULL, 1, 791, 79100, 60, NULL, NULL, FALSE),
-  -- Lunala, Mahalo Trail 1: Lunala Lv. 60
+  -- Lunala, Solgaleo or Lunala 1: Lunala Lv. 60
   (160024, 16028, 16, NULL, NULL, NULL, NULL, NULL, 1, 792, 79200, 60, NULL, NULL, FALSE),
-  -- Necrozma, Mount Lanakila Crater 1: Necrozma Lv. 65, holds Ultranecrozium Z
+  -- Necrozma, Necrozma 1: Necrozma Lv. 65, holds Ultranecrozium Z
   (160025, 16029, 16, NULL, NULL, NULL, NULL, NULL, 1, 800, 80000, 65, 262, NULL, FALSE),
-  -- Tapu Koko, Ruins of Conflict 1: Tapu Koko Lv. 60
+  -- Tapu Koko, Tapu Koko 1: Tapu Koko Lv. 60
   (160026, 16030, 16, NULL, NULL, NULL, NULL, NULL, 1, 785, 78500, 60, NULL, NULL, FALSE),
-  -- Tapu Lele, Ruins of Life 1: Tapu Lele Lv. 60
+  -- Tapu Lele, Tapu Lele 1: Tapu Lele Lv. 60
   (160027, 16031, 16, NULL, NULL, NULL, NULL, NULL, 1, 786, 78600, 60, NULL, NULL, FALSE),
-  -- Tapu Bulu, Ruins of Abundance 1: Tapu Bulu Lv. 60
+  -- Tapu Bulu, Tapu Bulu 1: Tapu Bulu Lv. 60
   (160028, 16032, 16, NULL, NULL, NULL, NULL, NULL, 1, 787, 78700, 60, NULL, NULL, FALSE),
-  -- Tapu Fini, Ruins of Hope 1: Tapu Fini Lv. 60
+  -- Tapu Fini, Tapu Fini 1: Tapu Fini Lv. 60
   (160029, 16033, 16, NULL, NULL, NULL, NULL, NULL, 1, 788, 78800, 60, NULL, NULL, FALSE),
-  -- Zygarde, Resolution Cave 1: Zygarde Lv. 60
+  -- Zygarde, Zygarde 1: Zygarde Lv. 60
   (160030, 16034, 16, NULL, NULL, NULL, NULL, NULL, 1, 718, 71800, 60, NULL, NULL, FALSE),
-  -- Blacephalon, Poni Grove 1: Blacephalon Lv. 60
+  -- Blacephalon, Blacephalon or Stakataka 1: Blacephalon Lv. 60
   (160031, 16035, 16, NULL, NULL, NULL, NULL, NULL, 1, 806, 80600, 60, NULL, NULL, FALSE),
-  -- Stakataka, Poni Grove 1: Stakataka Lv. 60
+  -- Stakataka, Blacephalon or Stakataka 1: Stakataka Lv. 60
   (160031, 16036, 16, NULL, NULL, NULL, NULL, NULL, 1, 805, 80500, 60, NULL, NULL, FALSE),
-  -- Totem Gumshoos, Ilima Bonus Trial (Ultra Sun) 1: Gumshoos Lv. 60, holds Chople Berry
+  -- Totem Gumshoos, Ilima's Bonus Trial (Ultra Sun) 1: Gumshoos Lv. 60, holds Chople Berry
   (160032, 16038, 16, NULL, NULL, NULL, NULL, NULL, 1, 735, 73500, 60, 218, NULL, FALSE),
-  -- Totem Gumshoos, Ilima Bonus Trial (Ultra Sun) 2: Yungoos Lv. 58
+  -- Totem Gumshoos, Ilima's Bonus Trial (Ultra Sun) 2: Yungoos Lv. 58
   (160032, 16038, 16, NULL, NULL, NULL, NULL, NULL, 2, 734, 73400, 58, NULL, NULL, FALSE),
-  -- Totem Raticate, Ilima Bonus Trial (Ultra Moon) 1: Alolan Raticate Lv. 60, holds Chople Berry
+  -- Totem Raticate, Ilima's Bonus Trial (Ultra Moon) 1: Alolan Raticate Lv. 60, holds Chople Berry
   (160032, 16039, 16, NULL, NULL, NULL, NULL, NULL, 1, 20, 2001, 60, 218, NULL, FALSE),
-  -- Totem Raticate, Ilima Bonus Trial (Ultra Moon) 2: Alolan Rattata Lv. 58
+  -- Totem Raticate, Ilima's Bonus Trial (Ultra Moon) 2: Alolan Rattata Lv. 58
   (160032, 16039, 16, NULL, NULL, NULL, NULL, NULL, 2, 19, 1901, 58, NULL, NULL, FALSE),
   -- Dulse, Seaward Cave 1: Furfrou Lv. 13
   (160004, 16050, 16, NULL, NULL, NULL, NULL, NULL, 1, 676, 67600, 13, NULL, NULL, FALSE),

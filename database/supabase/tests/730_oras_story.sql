@@ -27,7 +27,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 14
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'delta-episode'::text, 'Sky Pillar'::text), ('side-content', 'fossil-choice', 'Route 111'), ('side-content', 'sealed-chamber', 'Sealed Chamber'), ('side-content', 'scorched-slab', 'Scorched Slab'), ('side-content', 'sea-mauville', 'Sea Mauville'), ('side-content', 'crescent-isle', 'Crescent Isle'), ('side-content', 'storm-clouds', 'Soaring in the sky'), ('side-content', 'island-cave-regigigas', 'Island Cave'), ('side-content', 'trackless-forest', 'Trackless Forest'), ('side-content', 'nameless-cavern', 'Nameless Cavern'), ('side-content', 'dimensional-rift', 'Soaring in the sky'), ('side-content', 'pathless-plain', 'Pathless Plain'), ('side-content', 'fabled-cave', 'Fabled Cave'), ('side-content', 'gnarled-den', 'Gnarled Den'), ('side-content', 'mirage-spots', 'Soaring in the sky') $$, 'Omega Ruby / Alpha Sapphire''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'delta-episode'::text, 'Sky Pillar'::text), ('side-content', 'choose-fossil', 'Route 111'), ('side-content', 'sealed-chamber', 'Sealed Chamber'), ('side-content', 'regirock', 'Route 111'), ('side-content', 'regice', 'Island Cave'), ('side-content', 'registeel', 'Route 120'), ('side-content', 'heatran', 'Scorched Slab'), ('side-content', 'ho-oh-or-lugia', 'Sea Mauville'), ('side-content', 'cresselia', 'Crescent Isle'), ('side-content', 'tornadus-or-thundurus', 'Soaring in the sky'), ('side-content', 'landorus', 'Soaring in the sky'), ('side-content', 'regigigas', 'Island Cave'), ('side-content', 'raikou', 'Trackless Forest'), ('side-content', 'entei', 'Trackless Forest'), ('side-content', 'suicune', 'Trackless Forest'), ('side-content', 'uxie', 'Nameless Cavern'), ('side-content', 'mesprit', 'Nameless Cavern'), ('side-content', 'azelf', 'Nameless Cavern'), ('side-content', 'palkia-or-dialga', 'Soaring in the sky'), ('side-content', 'giratina', 'Soaring in the sky'), ('side-content', 'cobalion', 'Pathless Plain'), ('side-content', 'terrakion', 'Pathless Plain'), ('side-content', 'virizion', 'Pathless Plain'), ('side-content', 'reshiram-or-zekrom', 'Fabled Cave'), ('side-content', 'kyurem', 'Gnarled Den'), ('side-content', 'mirage-spots', 'Soaring in the sky') $$, 'Omega Ruby / Alpha Sapphire''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT
@@ -61,7 +61,7 @@ SELECT
             COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 14 $$, $$
-            VALUES (129, 93, 36) $$, 'Omega Ruby / Alpha Sapphire''s roadmap has 129 steps: 93 places and its 36 milestones');
+            VALUES (140, 93, 47) $$, 'Omega Ruby / Alpha Sapphire''s roadmap has 140 steps: 93 places and its 47 milestones');
 SELECT
     *
 FROM

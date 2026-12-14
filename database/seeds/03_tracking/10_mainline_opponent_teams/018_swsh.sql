@@ -491,15 +491,15 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (180015, 18010, 18, NULL, NULL, NULL, NULL, NULL, 4, 330, 33000, 54, NULL, NULL, FALSE),
   -- Raihan, Champion Cup finals 5: Gigantamax Duraludon Lv. 55
   (180015, 18010, 18, NULL, NULL, NULL, NULL, NULL, 5, 884, 88401, 55, NULL, NULL, TRUE),
-  -- Rose, Defeat Eternatus 1: Escavalier Lv. 55
+  -- Rose, Eternatus 1: Escavalier Lv. 55
   (180011, 18016, 18, NULL, NULL, NULL, NULL, NULL, 1, 589, 58900, 55, NULL, NULL, FALSE),
-  -- Rose, Defeat Eternatus 2: Ferrothorn Lv. 55
+  -- Rose, Eternatus 2: Ferrothorn Lv. 55
   (180011, 18016, 18, NULL, NULL, NULL, NULL, NULL, 2, 598, 59800, 55, NULL, NULL, FALSE),
-  -- Rose, Defeat Eternatus 3: Perrserker Lv. 55
+  -- Rose, Eternatus 3: Perrserker Lv. 55
   (180011, 18016, 18, NULL, NULL, NULL, NULL, NULL, 3, 863, 86300, 55, NULL, NULL, FALSE),
-  -- Rose, Defeat Eternatus 4: Klinklang Lv. 56
+  -- Rose, Eternatus 4: Klinklang Lv. 56
   (180011, 18016, 18, NULL, NULL, NULL, NULL, NULL, 4, 601, 60100, 56, NULL, NULL, FALSE),
-  -- Rose, Defeat Eternatus 5: Gigantamax Copperajah Lv. 57
+  -- Rose, Eternatus 5: Gigantamax Copperajah Lv. 57
   (180011, 18016, 18, NULL, NULL, NULL, NULL, NULL, 5, 879, 87901, 57, NULL, NULL, TRUE),
   -- Bede, Post-Game Episode 1: Mawile Lv. 61
   (180014, 18014, 18, NULL, NULL, NULL, NULL, NULL, 1, 303, 30300, 61, NULL, NULL, FALSE),

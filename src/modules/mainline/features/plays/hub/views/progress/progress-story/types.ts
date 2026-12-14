@@ -7,6 +7,7 @@ import type {
   MilestoneBadge,
   PlayStamp,
 } from "@/modules/mainline/features/plays/shared/data/play-stamps";
+import type { MomentMilestoneSubject } from "@/modules/mainline/features/plays/shared/data/play-moment-milestones";
 import type { PlayTeamSnapshotMember } from "@/modules/mainline/features/plays/shared/data/play-team-snapshot";
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { PokemonForm } from "@/modules/reference/types";
@@ -172,6 +173,8 @@ export type StoryMilestone = {
   snapshotCount: number;
   snapshotMembers: PlayTeamSnapshotMember[];
   snapshotPolicySlug: string;
+  /* Who or what it is about, for its medallion; null where it has only its mark. */
+  subject: MomentMilestoneSubject | null;
   typeName: string;
   typeSlug: string;
 };
@@ -228,6 +231,11 @@ export type MainlinePlayProgressStoryData = {
   placePokemon: StoryPlacePokemonSource[];
   steps: StoryRoadmapStepSource[];
   snapshotEvents: StorySnapshotEventSource[];
+  /*
+   * Who or what each milestone is about, as History shows it (a trainer's
+   * portrait, a legendary's art); none for a milestone with no one to show.
+   */
+  subjects: [number, MomentMilestoneSubject][];
 };
 
 export type StoryProgressModel = {

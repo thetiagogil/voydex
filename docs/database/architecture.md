@@ -427,8 +427,9 @@ so add the file before seeding its slug, and deploy the assets before the app.
 A gym badge's picture is `badges/<sprite_slug>.webp` from
 `tracking.mainline_badges.sprite_slug`: one file per badge design, so a badge
 that returns in a later game keeps its slug, and Galar's and Paldea's
-type-named badges carry their region (`galar-grass-badge`). The app asks for a
-picture only for a gym milestone; Alola's Z-Crystals keep their type icon.
+type-named badges carry their region (`galar-grass-badge`). The Z-Crystal an
+Alola trial hands out in place of a badge has its picture there too
+(`normalium-z`), a wide drawing the app lets sit closer to the round's edge.
 A missing picture never breaks a page (it shows a letter or the type icon), so
 run `npm run assets:check` after adding a form, game, portrait or badge: it
 compares the seeds with a `voydex-assets` checkout (`../voydex-assets`, or the

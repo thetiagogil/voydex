@@ -145,11 +145,11 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (130001, 13015, 13, NULL, 130001, 'froakie', NULL, NULL, 1, 653, 65300, 5, NULL, NULL, FALSE),
   -- Tierno, Choose Kanto Starter 1: Corphish Lv. 12
   (130005, 13016, 13, NULL, NULL, NULL, NULL, NULL, 1, 341, 34100, 12, NULL, NULL, FALSE),
-  -- Tierno & Trevor, Fossil Choice 1: Pikachu Lv. 14
+  -- Tierno & Trevor, Choose Fossil 1: Pikachu Lv. 14
   (130005, 13017, 13, NULL, NULL, NULL, NULL, NULL, 1, 25, 2500, 14, NULL, NULL, FALSE),
-  -- Tierno & Trevor, Fossil Choice 2: Flabebe (Orange Flower) Lv. 14
+  -- Tierno & Trevor, Choose Fossil 2: Flabebe (Orange Flower) Lv. 14
   (130005, 13017, 13, NULL, NULL, NULL, NULL, NULL, 2, 669, 66902, 14, NULL, NULL, FALSE),
-  -- Tierno & Trevor, Fossil Choice 3: Corphish Lv. 16
+  -- Tierno & Trevor, Choose Fossil 3: Corphish Lv. 16
   (130005, 13017, 13, NULL, NULL, NULL, NULL, NULL, 3, 341, 34100, 16, NULL, NULL, FALSE),
   -- Serena / Calem (Rival is Serena (you play as Calem), you chose Chespin), Rumble Badge 1: Meowstic (Female) Lv. 28
   (130007, 13018, 13, NULL, 130001, 'chespin', 'serena', 'Rival is Serena (you play as Calem)', 1, 678, 67801, 28, NULL, NULL, FALSE),
@@ -497,9 +497,9 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (130022, 13021, 13, NULL, NULL, NULL, NULL, NULL, 1, 716, 71600, 50, NULL, NULL, FALSE),
   -- Yveltal, Team Flare Secret HQ 1: Yveltal Lv. 50
   (130022, 13022, 13, NULL, NULL, NULL, NULL, NULL, 1, 717, 71700, 50, NULL, NULL, FALSE),
-  -- Zygarde, Terminus Cave 1: Zygarde Lv. 70
+  -- Zygarde, Zygarde 1: Zygarde Lv. 70
   (130023, 13023, 13, NULL, NULL, NULL, NULL, NULL, 1, 718, 71800, 70, NULL, NULL, FALSE),
-  -- Mewtwo, Unknown Dungeon 1: Mewtwo Lv. 70
+  -- Mewtwo, Mewtwo 1: Mewtwo Lv. 70
   (130024, 13024, 13, NULL, NULL, NULL, NULL, NULL, 1, 150, 15000, 70, NULL, NULL, FALSE),
   -- Articuno (chose Chespin), Roaming Legendary Bird 1: Articuno Lv. 70
   (130025, 13025, 13, NULL, 130001, 'chespin', NULL, NULL, 1, 144, 14400, 70, NULL, NULL, FALSE),

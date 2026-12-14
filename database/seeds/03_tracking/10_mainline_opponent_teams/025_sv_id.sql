@@ -167,7 +167,7 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (250009, 25011, 25, NULL, NULL, NULL, 'chose-quaxly', 'You chose Quaxly in Scarlet / Violet', 5, 923, 92300, 86, NULL, NULL, FALSE),
   -- Nemona (You chose Quaxly in Scarlet / Violet), Mochi Mayhem 6: Skeledirge Lv. 87, Tera Ghost
   (250009, 25011, 25, NULL, NULL, NULL, 'chose-quaxly', 'You chose Quaxly in Scarlet / Violet', 6, 911, 91100, 87, NULL, 14, FALSE),
-  -- Meloetta, Coastal Biome 1: Meloetta Lv. 70
+  -- Meloetta, Meloetta 1: Meloetta Lv. 70
   (250010, 25012, 25, NULL, NULL, NULL, NULL, NULL, 1, 648, 64800, 70, NULL, NULL, FALSE),
   -- Gouging Fire, Perrin's Paradox Photos 1: Gouging Fire Lv. 75
   (250011, 25013, 25, NULL, NULL, NULL, NULL, NULL, 1, 1020, 102000, 75, NULL, NULL, FALSE),

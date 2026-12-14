@@ -17,7 +17,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 15
                 AND mainline_categories.slug = 'main-story' ORDER BY mainline_milestones.sort_order $$, $$
-            VALUES ('choose-starter'::text, 'Iki Town'::text), ('receive-pokedex', 'Iki Town'), ('iki-town-festival', 'Iki Town'), ('ilima-trial', 'Verdant Cavern'), ('grand-trial-hala', 'Iki Town'), ('lana-trial', 'Brooklet Hill'), ('kiawe-trial', 'Wela Volcano Park'), ('mallow-trial', 'Lush Jungle'), ('grand-trial-olivia', 'Ruins of Life'), ('aether-paradise-visit', 'Aether Paradise'), ('sophocles-trial', 'Hokulani Observatory'), ('acerola-trial', 'Thrifty Megamart (Abandoned Site)'), ('po-town', 'Po Town'), ('grand-trial-nanu', 'Malie City'), ('aether-paradise', 'Aether Paradise'), ('grand-trial-hapu', 'Vast Poni Canyon'), ('vast-poni-canyon-trial', 'Vast Poni Canyon'), ('ultra-space', 'Ultra Space'), ('pokemon-league', 'Pokémon League') $$, 'Sun / Moon''s Main Story follows its walkthrough, each beat at its place, and ends at the Pokémon League');
+            VALUES ('choose-starter'::text, 'Iki Town'::text), ('receive-pokedex', 'Iki Town'), ('iki-town-festival', 'Iki Town'), ('ilima-trial', 'Verdant Cavern'), ('hala-grand-trial', 'Iki Town'), ('lana-trial', 'Brooklet Hill'), ('kiawe-trial', 'Wela Volcano Park'), ('mallow-trial', 'Lush Jungle'), ('olivia-grand-trial', 'Ruins of Life'), ('nihilego', 'Aether Paradise'), ('sophocles-trial', 'Hokulani Observatory'), ('acerola-trial', 'Thrifty Megamart (Abandoned Site)'), ('po-town', 'Po Town'), ('nanu-grand-trial', 'Malie City'), ('aether-paradise', 'Aether Paradise'), ('hapu-grand-trial', 'Vast Poni Canyon'), ('vast-poni-canyon-trial', 'Vast Poni Canyon'), ('ultra-space', 'Ultra Space'), ('pokemon-league', 'Pokémon League') $$, 'Sun / Moon''s Main Story follows its walkthrough, each beat at its place, and ends at the Pokémon League');
 SELECT
     results_eq ($$
         SELECT
@@ -27,7 +27,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 15
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'ultra-beast-missions'::text, 'Route 8'::text), ('side-content', 'ruins-of-life', 'Ruins of Life'), ('side-content', 'ruins-of-abundance', 'Ruins of Abundance'), ('side-content', 'ruins-of-hope', 'Ruins of Hope'), ('side-content', 'ten-carat-hill', 'Ten Carat Hill') $$, 'Sun / Moon''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'ultra-beast-missions'::text, 'Route 8'::text), ('side-content', 'tapu-lele', 'Ruins of Life'), ('side-content', 'tapu-bulu', 'Ruins of Abundance'), ('side-content', 'tapu-fini', 'Ruins of Hope'), ('side-content', 'necrozma', 'Ten Carat Hill') $$, 'Sun / Moon''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT
@@ -54,7 +54,7 @@ SELECT
             JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
             WHERE
                 mainline_milestones.version_group_id = 15 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestone_opponent_refs.sort_order $$, $$
-            VALUES ('ilima-trial'::text, 'ilima'::text, 'Hau''oli City'::text), ('grand-trial-hala', 'hau', 'Route 3'), ('lana-trial', 'hau', 'Paniola Town'), ('lana-trial', 'gladion', 'Route 5'), ('kiawe-trial', 'battle-royal', 'Royal Avenue'), ('grand-trial-olivia', 'plumeria', 'Akala Outskirts'), ('sophocles-trial', 'hau', 'Malie City'), ('sophocles-trial', 'guzma', 'Malie Garden'), ('sophocles-trial', 'molayne', 'Mount Hokulani'), ('po-town', 'plumeria', 'Route 15'), ('grand-trial-nanu', 'gladion', 'Aether House'), ('pokemon-league', 'gladion', 'Mount Lanakila'), ('pokemon-league', 'hau', 'Mount Lanakila') $$, 'Sun / Moon''s battles fought away from their beat name their places');
+            VALUES ('ilima-trial'::text, 'ilima'::text, 'Hau''oli City'::text), ('hala-grand-trial', 'hau', 'Route 3'), ('lana-trial', 'hau', 'Paniola Town'), ('lana-trial', 'gladion', 'Route 5'), ('kiawe-trial', 'battle-royal', 'Royal Avenue'), ('olivia-grand-trial', 'plumeria', 'Akala Outskirts'), ('sophocles-trial', 'hau', 'Malie City'), ('sophocles-trial', 'guzma', 'Malie Garden'), ('sophocles-trial', 'molayne', 'Mount Hokulani'), ('po-town', 'plumeria', 'Route 15'), ('nanu-grand-trial', 'gladion', 'Aether House'), ('pokemon-league', 'gladion', 'Mount Lanakila'), ('pokemon-league', 'hau', 'Mount Lanakila') $$, 'Sun / Moon''s battles fought away from their beat name their places');
 SELECT
     results_eq ($$
         SELECT

@@ -197,6 +197,7 @@ describe("readMainlinePlayPokemonMoments", () => {
       byPokemonId: { "pokemon-1": [] },
       context: {
         badgeByMilestoneId: [],
+        milestoneById: [],
         trophyMilestoneIds: [],
         typeSlugsByFormId: [],
       },

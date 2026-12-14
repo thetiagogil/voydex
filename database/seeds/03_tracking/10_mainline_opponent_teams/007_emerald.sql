@@ -272,35 +272,35 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (70009, 7015, 7, NULL, 70001, 'mudkip', 'brendan', 'Rival is Brendan (you play as May)', 2, 279, 27900, 29, NULL),
   -- May / Brendan (Rival is Brendan (you play as May), you chose Mudkip), Feather Badge 3: Grovyle Lv. 31
   (70009, 7015, 7, NULL, 70001, 'mudkip', 'brendan', 'Rival is Brendan (you play as May)', 3, 253, 25300, 31, NULL),
-  -- May / Brendan (chose Treecko), Aqua Hideout (Lilycove City) 1: Tropius Lv. 31
+  -- May / Brendan (chose Treecko), Team Aqua Hideout (Lilycove City) 1: Tropius Lv. 31
   (70034, 7015, 7, NULL, 70001, 'treecko', NULL, NULL, 1, 357, 35700, 31, NULL),
-  -- May / Brendan (chose Treecko), Aqua Hideout (Lilycove City) 2: Pelipper Lv. 32
+  -- May / Brendan (chose Treecko), Team Aqua Hideout (Lilycove City) 2: Pelipper Lv. 32
   (70034, 7015, 7, NULL, 70001, 'treecko', NULL, NULL, 2, 279, 27900, 32, NULL),
-  -- May / Brendan (chose Treecko), Aqua Hideout (Lilycove City) 3: Ludicolo Lv. 32
+  -- May / Brendan (chose Treecko), Team Aqua Hideout (Lilycove City) 3: Ludicolo Lv. 32
   (70034, 7015, 7, NULL, 70001, 'treecko', NULL, NULL, 3, 272, 27200, 32, NULL),
-  -- May / Brendan (chose Treecko), Aqua Hideout (Lilycove City) 4: Combusken Lv. 34
+  -- May / Brendan (chose Treecko), Team Aqua Hideout (Lilycove City) 4: Combusken Lv. 34
   (70034, 7015, 7, NULL, 70001, 'treecko', NULL, NULL, 4, 256, 25600, 34, NULL),
-  -- May / Brendan (chose Torchic), Aqua Hideout (Lilycove City) 1: Tropius Lv. 31
+  -- May / Brendan (chose Torchic), Team Aqua Hideout (Lilycove City) 1: Tropius Lv. 31
   (70034, 7015, 7, NULL, 70001, 'torchic', NULL, NULL, 1, 357, 35700, 31, NULL),
-  -- May / Brendan (chose Torchic), Aqua Hideout (Lilycove City) 2: Ludicolo Lv. 32
+  -- May / Brendan (chose Torchic), Team Aqua Hideout (Lilycove City) 2: Ludicolo Lv. 32
   (70034, 7015, 7, NULL, 70001, 'torchic', NULL, NULL, 2, 272, 27200, 32, NULL),
-  -- May / Brendan (chose Torchic), Aqua Hideout (Lilycove City) 3: Slugma Lv. 32
+  -- May / Brendan (chose Torchic), Team Aqua Hideout (Lilycove City) 3: Slugma Lv. 32
   (70034, 7015, 7, NULL, 70001, 'torchic', NULL, NULL, 3, 218, 21800, 32, NULL),
-  -- May / Brendan (chose Torchic), Aqua Hideout (Lilycove City) 4: Marshtomp Lv. 34
+  -- May / Brendan (chose Torchic), Team Aqua Hideout (Lilycove City) 4: Marshtomp Lv. 34
   (70034, 7015, 7, NULL, 70001, 'torchic', NULL, NULL, 4, 259, 25900, 34, NULL),
-  -- May / Brendan (chose Mudkip), Aqua Hideout (Lilycove City) 1: Tropius Lv. 31
+  -- May / Brendan (chose Mudkip), Team Aqua Hideout (Lilycove City) 1: Tropius Lv. 31
   (70034, 7015, 7, NULL, 70001, 'mudkip', NULL, NULL, 1, 357, 35700, 31, NULL),
-  -- May / Brendan (chose Mudkip), Aqua Hideout (Lilycove City) 2: Slugma Lv. 32
+  -- May / Brendan (chose Mudkip), Team Aqua Hideout (Lilycove City) 2: Slugma Lv. 32
   (70034, 7015, 7, NULL, 70001, 'mudkip', NULL, NULL, 2, 218, 21800, 32, NULL),
-  -- May / Brendan (chose Mudkip), Aqua Hideout (Lilycove City) 3: Pelipper Lv. 32
+  -- May / Brendan (chose Mudkip), Team Aqua Hideout (Lilycove City) 3: Pelipper Lv. 32
   (70034, 7015, 7, NULL, 70001, 'mudkip', NULL, NULL, 3, 279, 27900, 32, NULL),
-  -- May / Brendan (chose Mudkip), Aqua Hideout (Lilycove City) 4: Grovyle Lv. 34
+  -- May / Brendan (chose Mudkip), Team Aqua Hideout (Lilycove City) 4: Grovyle Lv. 34
   (70034, 7015, 7, NULL, 70001, 'mudkip', NULL, NULL, 4, 253, 25300, 34, NULL),
-  -- Maxie, Magma Hideout 1: Mightyena Lv. 37
+  -- Maxie, Team Magma Hideout 1: Mightyena Lv. 37
   (70021, 7017, 7, NULL, NULL, NULL, NULL, NULL, 1, 262, 26200, 37, NULL),
-  -- Maxie, Magma Hideout 2: Crobat Lv. 38
+  -- Maxie, Team Magma Hideout 2: Crobat Lv. 38
   (70021, 7017, 7, NULL, NULL, NULL, NULL, NULL, 2, 169, 16900, 38, NULL),
-  -- Maxie, Magma Hideout 3: Camerupt Lv. 39
+  -- Maxie, Team Magma Hideout 3: Camerupt Lv. 39
   (70021, 7017, 7, NULL, NULL, NULL, NULL, NULL, 3, 323, 32300, 39, NULL),
   -- Maxie & Tabitha, Mossdeep Space Center 1: Mightyena Lv. 42
   (70027, 7018, 7, NULL, NULL, NULL, NULL, NULL, 1, 262, 26200, 42, NULL),
@@ -330,17 +330,17 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (70016, 7016, 7, NULL, NULL, NULL, NULL, NULL, 4, 82, 8200, 41, NULL),
   -- Wally, Pokémon League (Victory Road) 5: Gardevoir Lv. 45
   (70016, 7016, 7, NULL, NULL, NULL, NULL, NULL, 5, 282, 28200, 45, NULL),
-  -- Regirock, Sealed Chamber 1: Regirock Lv. 40
-  (70023, 7020, 7, NULL, NULL, NULL, NULL, NULL, 1, 377, 37700, 40, NULL),
-  -- Regice, Sealed Chamber 1: Regice Lv. 40
-  (70023, 7021, 7, NULL, NULL, NULL, NULL, NULL, 1, 378, 37800, 40, NULL),
-  -- Registeel, Sealed Chamber 1: Registeel Lv. 40
-  (70023, 7022, 7, NULL, NULL, NULL, NULL, NULL, 1, 379, 37900, 40, NULL),
-  -- Rayquaza, Sky Pillar 1: Rayquaza Lv. 70
+  -- Regirock, Regirock 1: Regirock Lv. 40
+  (70035, 7020, 7, NULL, NULL, NULL, NULL, NULL, 1, 377, 37700, 40, NULL),
+  -- Regice, Regice 1: Regice Lv. 40
+  (70036, 7021, 7, NULL, NULL, NULL, NULL, NULL, 1, 378, 37800, 40, NULL),
+  -- Registeel, Registeel 1: Registeel Lv. 40
+  (70037, 7022, 7, NULL, NULL, NULL, NULL, NULL, 1, 379, 37900, 40, NULL),
+  -- Rayquaza, Rayquaza 1: Rayquaza Lv. 70
   (70024, 7023, 7, NULL, NULL, NULL, NULL, NULL, 1, 384, 38400, 70, NULL),
-  -- Groudon, Terra Cave 1: Groudon Lv. 70
+  -- Groudon, Groudon 1: Groudon Lv. 70
   (70025, 7024, 7, NULL, NULL, NULL, NULL, NULL, 1, 383, 38300, 70, NULL),
-  -- Kyogre, Marine Cave 1: Kyogre Lv. 70
+  -- Kyogre, Kyogre 1: Kyogre Lv. 70
   (70026, 7025, 7, NULL, NULL, NULL, NULL, NULL, 1, 382, 38200, 70, NULL),
   -- Latias (chose Latias), Lati Choice 1: Latias Lv. 40
   (70018, 7026, 7, NULL, 70018, 'latias', NULL, NULL, 1, 380, 38000, 40, NULL),
@@ -358,17 +358,17 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (70032, 7029, 7, NULL, NULL, NULL, NULL, NULL, 1, 318, 31800, 28, NULL),
   -- Shelly, Weather Institute 2: Mightyena Lv. 28
   (70032, 7029, 7, NULL, NULL, NULL, NULL, NULL, 2, 262, 26200, 28, NULL),
-  -- Tabitha, Magma Hideout 1: Numel Lv. 26
+  -- Tabitha, Team Magma Hideout 1: Numel Lv. 26
   (70021, 7028, 7, NULL, NULL, NULL, NULL, NULL, 1, 322, 32200, 26, NULL),
-  -- Tabitha, Magma Hideout 2: Mightyena Lv. 28
+  -- Tabitha, Team Magma Hideout 2: Mightyena Lv. 28
   (70021, 7028, 7, NULL, NULL, NULL, NULL, NULL, 2, 262, 26200, 28, NULL),
-  -- Tabitha, Magma Hideout 3: Zubat Lv. 30
+  -- Tabitha, Team Magma Hideout 3: Zubat Lv. 30
   (70021, 7028, 7, NULL, NULL, NULL, NULL, NULL, 3, 41, 4100, 30, NULL),
-  -- Tabitha, Magma Hideout 4: Camerupt Lv. 33
+  -- Tabitha, Team Magma Hideout 4: Camerupt Lv. 33
   (70021, 7028, 7, NULL, NULL, NULL, NULL, NULL, 4, 323, 32300, 33, NULL),
-  -- Matt, Aqua Hideout 1: Mightyena Lv. 34
+  -- Matt, Team Aqua Hideout 1: Mightyena Lv. 34
   (70034, 7030, 7, NULL, NULL, NULL, NULL, NULL, 1, 262, 26200, 34, NULL),
-  -- Matt, Aqua Hideout 2: Golbat Lv. 34
+  -- Matt, Team Aqua Hideout 2: Golbat Lv. 34
   (70034, 7030, 7, NULL, NULL, NULL, NULL, NULL, 2, 42, 4200, 34, NULL),
   -- Shelly, Seafloor Cavern 1: Sharpedo Lv. 37
   (70022, 7029, 7, NULL, NULL, NULL, NULL, NULL, 1, 319, 31900, 37, NULL),

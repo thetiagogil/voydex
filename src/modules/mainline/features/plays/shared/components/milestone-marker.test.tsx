@@ -86,6 +86,76 @@ describe("MilestoneMarker", () => {
     expect(markup).toContain("--mf:var(--t)");
   });
 
+  const lance = {
+    kind: "trainer" as const,
+    opponent: {
+      name: "Lance",
+      pokemon: null,
+      portraitUrl: "https://assets.test/trainers/lance.webp",
+      role: "champion",
+      typeSlug: "dragon" as const,
+    },
+  };
+
+  it("wears who a recorded milestone was about, as History does", () => {
+    const markup = render({
+      state: "done",
+      subject: lance,
+      typeSlug: "champion",
+    });
+
+    expect(markup).toContain('src="https://assets.test/trainers/lance.webp"');
+    expect(markup).not.toContain("grayscale");
+  });
+
+  it("shows who waits ahead, greyed, with ahead=art", () => {
+    const markup = render({
+      ahead: "art",
+      subject: lance,
+      typeSlug: "champion",
+    });
+
+    expect(markup).toContain('src="https://assets.test/trainers/lance.webp"');
+    expect(markup).toContain("grayscale");
+  });
+
+  it("shows a Pokémon that waits ahead, greyed, as the trigger of its tip", () => {
+    const markup = render({
+      ahead: "art",
+      subject: {
+        kind: "pokemon",
+        pokemon: {
+          imageUrl: "https://assets.test/pokemon/home/sm/mewtwo.webp",
+          name: "Mewtwo",
+          typeSlugs: ["psychic"],
+        },
+      },
+      typeSlug: "legendary",
+    });
+
+    expect(markup).toContain(
+      'src="https://assets.test/pokemon/home/sm/mewtwo.webp"',
+    );
+    expect(markup).toContain("grayscale");
+    /* The tip's trigger, so pointing at it opens the Pokémon tip (#428). */
+    expect(markup).toContain('data-slot="tooltip-trigger"');
+  });
+
+  it("keeps a milestone ahead to its number without ahead=art", () => {
+    const markup = render({ subject: lance, typeSlug: "champion" });
+
+    expect(markup).not.toContain("<img");
+    expect(markup).toContain(">4<");
+  });
+
+  it("puts a recorded milestone with no picture on the quiet blue, never the solid one", () => {
+    const markup = render({ state: "done", typeSlug: "story" });
+
+    expect(markup).toContain("--mf:var(--select-soft)");
+    expect(markup).not.toContain("--mf:var(--calm)");
+    expect(markup).toContain("text-select-ink");
+  });
+
   it("never moves on load", () => {
     expect(render({ state: "done" })).not.toContain("animate-");
   });

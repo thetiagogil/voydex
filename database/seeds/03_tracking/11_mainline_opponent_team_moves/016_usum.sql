@@ -569,13 +569,13 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     (160031, 16035, NULL, NULL, NULL, NULL, 1, ARRAY[126, 247, 271, 720]),
     -- Stakataka: Stakataka Lv. 60: Iron Defense, Iron Head, Rock Blast, Wide Guard
     (160031, 16036, NULL, NULL, NULL, NULL, 1, ARRAY[334, 442, 350, 469]),
-    -- Totem Gumshoos, Ilima Bonus Trial: Gumshoos Lv. 60: Hyper Fang, Ice Fang, Protect, Crunch
+    -- Totem Gumshoos, Ilima's Bonus Trial: Gumshoos Lv. 60: Hyper Fang, Ice Fang, Protect, Crunch
     (160032, 16038, NULL, NULL, NULL, NULL, 1, ARRAY[158, 423, 182, 242]),
-    -- Totem Gumshoos, Ilima Bonus Trial: Yungoos Lv. 58: Yawn, Mud-Slap, Torment, Super Fang
+    -- Totem Gumshoos, Ilima's Bonus Trial: Yungoos Lv. 58: Yawn, Mud-Slap, Torment, Super Fang
     (160032, 16038, NULL, NULL, NULL, NULL, 2, ARRAY[281, 189, 259, 162]),
-    -- Totem Raticate, Ilima Bonus Trial: Alolan Raticate Lv. 60: Hyper Fang, Throat Chop, Protect, Double Team
+    -- Totem Raticate, Ilima's Bonus Trial: Alolan Raticate Lv. 60: Hyper Fang, Throat Chop, Protect, Double Team
     (160032, 16039, NULL, NULL, NULL, NULL, 1, ARRAY[158, 675, 182, 104]),
-    -- Totem Raticate, Ilima Bonus Trial: Alolan Rattata Lv. 58: Super Fang, Tail Whip, Torment, Crunch
+    -- Totem Raticate, Ilima's Bonus Trial: Alolan Rattata Lv. 58: Super Fang, Tail Whip, Torment, Crunch
     (160032, 16039, NULL, NULL, NULL, NULL, 2, ARRAY[162, 39, 259, 242]),
     -- Dulse: Furfrou Lv. 13: Baby-Doll Eyes, Headbutt, Sand Attack, Growl
     (160004, 16050, NULL, NULL, NULL, NULL, 1, ARRAY[608, 29, 28, 45]),

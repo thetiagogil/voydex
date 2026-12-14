@@ -16,7 +16,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 18
                 AND mainline_categories.slug = 'main-story' ORDER BY mainline_milestones.sort_order, mainline_milestones.id $$, $$
-            VALUES ('choose-starter'::text, 'Postwick'::text), ('receive-pokedex', 'Wedgehurst'), ('grass-badge', 'Turffield Stadium'), ('water-badge', 'Hulbury Stadium'), ('fire-badge', 'Motostoke Stadium'), ('fighting-badge', 'Stow-on-Side Stadium'), ('ghost-badge', 'Stow-on-Side Stadium'), ('fairy-badge', 'Ballonlea Stadium'), ('rock-badge', 'Circhester Stadium'), ('ice-badge', 'Circhester Stadium'), ('dark-badge', 'Spikemuth Gym'), ('dragon-badge', 'Hammerlocke Stadium'), ('champion-cup', 'Wyndon Stadium'), ('defeat-eternatus', 'Energy Plant'), ('champion-leon', 'Wyndon Stadium') $$, 'Sword / Shield''s Main Story follows its walkthrough, each beat at its place, and in order');
+            VALUES ('choose-starter'::text, 'Postwick'::text), ('receive-pokedex', 'Wedgehurst'), ('grass-badge', 'Turffield Stadium'), ('water-badge', 'Hulbury Stadium'), ('fire-badge', 'Motostoke Stadium'), ('fighting-badge', 'Stow-on-Side Stadium'), ('ghost-badge', 'Stow-on-Side Stadium'), ('fairy-badge', 'Ballonlea Stadium'), ('rock-badge', 'Circhester Stadium'), ('ice-badge', 'Circhester Stadium'), ('dark-badge', 'Spikemuth Gym'), ('dragon-badge', 'Hammerlocke Stadium'), ('champion-cup', 'Wyndon Stadium'), ('eternatus', 'Energy Plant'), ('champion-leon', 'Wyndon Stadium') $$, 'Sword / Shield''s Main Story follows its walkthrough, each beat at its place, and in order');
 SELECT
     results_eq ($$
         SELECT

@@ -154,7 +154,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (18, 64, 601, NULL, 'Take the lift in Hammerlocke Stadium down to the Energy Plant.'),
   -- 65: Tower summit
   (18, 65, 648, NULL, 'Beat Chairman Rose in the Energy Plant, then ride up to the tower summit, where Eternatus has woken.'),
-  -- 66: Defeat Eternatus (milestone)
+  -- 66: Eternatus (milestone)
   (18, 66, NULL, 180011, NULL),
   -- 67: Champion Leon (milestone)
   (18, 67, NULL, 180012, NULL),

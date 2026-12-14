@@ -49,9 +49,9 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (180010, 180009, 18, 1, 1, NULL),
   -- Champion Cup <- Dragon Badge
   (180015, 180010, 18, 1, 1, NULL),
-  -- Defeat Eternatus <- Champion Cup
+  -- Eternatus <- Champion Cup
   (180011, 180015, 18, 1, 1, NULL),
-  -- Champion Leon <- Defeat Eternatus
+  -- Champion Leon <- Eternatus
   (180012, 180011, 18, 1, 1, NULL),
   -- Post-Game Episode <- Champion Leon
   (180014, 180012, 18, 1, 1, NULL);

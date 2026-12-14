@@ -31,7 +31,7 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (250006, 250005, 25, 1, 1, NULL),
   -- Terapagos <- BB Champion Kieran
   (250008, 250006, 25, 1, 1, NULL),
-  -- Coastal Biome opens after Arrive at Blueberry Academy
+  -- Meloetta opens after Arrive at Blueberry Academy
   (250010, 250001, 25, 4, 1, NULL),
   -- Mochi Mayhem opens after Terapagos
   (250009, 250008, 25, 4, 1, NULL),

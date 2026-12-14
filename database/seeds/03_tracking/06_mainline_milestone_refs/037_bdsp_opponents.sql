@@ -83,19 +83,19 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (210015, 21013, 21, 'battle-opponent', 6, NULL, NULL),
   -- Fight Area -> Barry
   (210020, 21014, 21, 'battle-opponent', 1, 'At the Fight Area. You can skip this battle.', NULL),
-  -- Stark Mountain -> Heatran
+  -- Heatran -> Heatran
   (210024, 21023, 21, 'battle-opponent', 1, 'Stark Mountain, deepest room. You can skip this battle.', NULL),
-  -- Lake Guardians -> Uxie
-  (210021, 21018, 21, 'battle-opponent', 1, 'Acuity Cavern, Lake Acuity. You can skip this battle.', NULL),
-  -- Lake Guardians -> Azelf
-  (210021, 21019, 21, 'battle-opponent', 2, 'Valor Cavern, Lake Valor. You can skip this battle.', NULL),
+  -- Uxie -> Uxie
+  (210033, 21018, 21, 'battle-opponent', 1, 'Acuity Cavern, Lake Acuity. You can skip this battle.', NULL),
+  -- Azelf -> Azelf
+  (210034, 21019, 21, 'battle-opponent', 1, 'Valor Cavern, Lake Valor. You can skip this battle.', NULL),
   -- Roaming Mesprit -> Mesprit
   (210031, 21020, 21, 'battle-opponent', 1, 'Roams Sinnoh after you meet it in Verity Cavern. You can skip this battle.', NULL),
-  -- Turnback Cave -> Giratina
+  -- Giratina -> Giratina
   (210022, 21021, 21, 'battle-opponent', 1, 'Altered Forme. You can skip this battle.', NULL),
   -- Roaming Cresselia -> Cresselia
   (210023, 21022, 21, 'battle-opponent', 1, 'Roams Sinnoh after you meet it on Fullmoon Island. You can skip this battle.', NULL),
-  -- Snowpoint Temple -> Regigigas
+  -- Regigigas -> Regigigas
   (210025, 21024, 21, 'battle-opponent', 1, 'Snowpoint Temple B5F. You can skip this battle.', NULL),
   -- Ramanas Park -> Regirock
   (210017, 21025, 21, 'battle-opponent', 1, 'Discovery Room. You can skip this battle.', NULL),

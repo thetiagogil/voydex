@@ -56,19 +56,21 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (210015, 210010, 21, 1, 1, NULL),
   -- Fight Area <- Pokémon League
   (210020, 210015, 21, 1, 1, NULL),
-  -- Stark Mountain <- Fight Area
+  -- Heatran <- Fight Area
   (210024, 210020, 21, 1, 1, NULL),
-  -- Ramanas Park <- Stark Mountain
+  -- Ramanas Park <- Heatran
   (210017, 210024, 21, 1, 1, NULL),
-  -- Lake Guardians opens after Spear Pillar
-  (210021, 210019, 21, 4, 1, NULL),
+  -- Uxie opens after Spear Pillar
+  (210033, 210019, 21, 4, 1, NULL),
+  -- Azelf opens after Spear Pillar
+  (210034, 210019, 21, 4, 1, NULL),
   -- Roaming Mesprit opens after Spear Pillar
   (210031, 210019, 21, 4, 1, NULL),
-  -- Turnback Cave opens after Pokémon League
+  -- Giratina opens after Pokémon League
   (210022, 210015, 21, 4, 1, NULL),
   -- Roaming Cresselia opens after Pokémon League
   (210023, 210015, 21, 4, 1, 'Needs the National Pokédex.'),
-  -- Snowpoint Temple opens after Pokémon League
+  -- Regigigas opens after Pokémon League
   (210025, 210015, 21, 4, 1, 'Needs the National Pokédex, and Regirock, Regice and Registeel from Ramanas Park.'),
   -- Grand Underground opens after Forest Badge
   (210032, 210004, 21, 4, 1, NULL);

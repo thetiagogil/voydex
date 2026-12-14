@@ -256,33 +256,39 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (9, 114, 315, NULL, 'An ash-covered path north to Stark Mountain. Barry and Crasher Wake are here.'),
   -- 115: Stark Mountain (milestone)
   (9, 115, NULL, 90020, NULL),
-  -- 116: Route 228
-  (9, 116, 316, NULL, 'Back down Route 227 to Route 226, then into the sandstorm of Route 228. An old man in the northern house teaches fully evolved first partners their strongest move.'),
-  -- 117: Route 229
-  (9, 117, 317, NULL, 'An overgrown seaside path south to the Resort Area. A man hiding in the trees gives you two Nuggets.'),
-  -- 118: Resort Area
-  (9, 118, 286, NULL, 'A quiet town with the Ribbon Syndicate. A villa in the southeast is handed over to you, and Gym Leaders and friends come to visit.'),
-  -- 119: Route 230
-  (9, 119, 318, NULL, 'Back up Route 229, then west by sea to the Fight Area.'),
-  -- 120: Lake Guardians (milestone)
-  (9, 120, NULL, 90021, NULL),
-  -- 121: Roaming Mesprit (milestone)
-  (9, 121, NULL, 90032, NULL),
-  -- 122: Roaming Cresselia (milestone)
-  (9, 122, NULL, 90022, NULL),
-  -- 123: Snowpoint Temple (milestone)
-  (9, 123, NULL, 90023, NULL),
-  -- 124: Spear Pillar (milestone)
-  (9, 124, NULL, 90024, NULL),
-  -- 125: Roaming Articuno (milestone)
-  (9, 125, NULL, 90025, NULL),
-  -- 126: Roaming Zapdos (milestone)
-  (9, 126, NULL, 90026, NULL),
-  -- 127: Roaming Moltres (milestone)
-  (9, 127, NULL, 90027, NULL),
-  -- 128: Turnback Cave
-  (9, 128, 332, NULL, 'Take the Spring Path from Route 214 back to Sendoff Spring. Pass the pillars inside to reach the Distortion World again, where the Griseous Orb waits, and Giratina if you did not catch it.'),
-  -- 129: Victory Road
-  (9, 129, 338, NULL, 'The east side of Victory Road, beyond the Pokémon League''s entrance, leads out to Route 224.'),
-  -- 130: Route 224
-  (9, 130, 312, NULL, 'Grassy fields, sandbars and sea east of the Pokémon League. A polished white rock stands at the north end.');
+  -- 116: Heatran (milestone)
+  (9, 116, NULL, 90033, NULL),
+  -- 117: Route 228
+  (9, 117, 316, NULL, 'Back down Route 227 to Route 226, then into the sandstorm of Route 228. An old man in the northern house teaches fully evolved first partners their strongest move.'),
+  -- 118: Route 229
+  (9, 118, 317, NULL, 'An overgrown seaside path south to the Resort Area. A man hiding in the trees gives you two Nuggets.'),
+  -- 119: Resort Area
+  (9, 119, 286, NULL, 'A quiet town with the Ribbon Syndicate. A villa in the southeast is handed over to you, and Gym Leaders and friends come to visit.'),
+  -- 120: Route 230
+  (9, 120, 318, NULL, 'Back up Route 229, then west by sea to the Fight Area.'),
+  -- 121: Uxie (milestone)
+  (9, 121, NULL, 90034, NULL),
+  -- 122: Azelf (milestone)
+  (9, 122, NULL, 90035, NULL),
+  -- 123: Roaming Mesprit (milestone)
+  (9, 123, NULL, 90032, NULL),
+  -- 124: Roaming Cresselia (milestone)
+  (9, 124, NULL, 90022, NULL),
+  -- 125: Regigigas (milestone)
+  (9, 125, NULL, 90023, NULL),
+  -- 126: Dialga (milestone)
+  (9, 126, NULL, 90036, NULL),
+  -- 127: Palkia (milestone)
+  (9, 127, NULL, 90037, NULL),
+  -- 128: Roaming Articuno (milestone)
+  (9, 128, NULL, 90025, NULL),
+  -- 129: Roaming Zapdos (milestone)
+  (9, 129, NULL, 90026, NULL),
+  -- 130: Roaming Moltres (milestone)
+  (9, 130, NULL, 90027, NULL),
+  -- 131: Turnback Cave
+  (9, 131, 332, NULL, 'Take the Spring Path from Route 214 back to Sendoff Spring. Pass the pillars inside to reach the Distortion World again, where the Griseous Orb waits, and Giratina if you did not catch it.'),
+  -- 132: Victory Road
+  (9, 132, 338, NULL, 'The east side of Victory Road, beyond the Pokémon League''s entrance, leads out to Route 224.'),
+  -- 133: Route 224
+  (9, 133, 312, NULL, 'Grassy fields, sandbars and sea east of the Pokémon League. A polished white rock stands at the north end.');
