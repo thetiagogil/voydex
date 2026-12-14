@@ -12,7 +12,6 @@ const shelfGame = (
   numeral: string,
 ): GameShelfGame => ({
   coverImageUrl: null,
-  coverShape: "portrait",
   generation: {
     id: generationNumber,
     name: `Generation ${numeral}`,
