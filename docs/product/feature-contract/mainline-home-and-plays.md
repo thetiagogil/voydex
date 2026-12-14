@@ -125,7 +125,10 @@ Plays should support:
 - Playtime.
 - Notes and save notes.
 
-Play names should be required in stored data. If the user does not provide one, the app should generate a clear default name during create flow.
+Play names are required in stored data. New Play fills the name in from the
+picked game, as the game's name and "Journey" ("Blue Journey", "Ruby Journey"),
+and it follows the game until the user types a name of their own. A Play that
+still reaches the create flow without a name takes the same default.
 
 New Play has three short steps on one card. Inside Mainline every New Play
 button opens it as a dialog over the current page (the address and the bar's

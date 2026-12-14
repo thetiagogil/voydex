@@ -122,6 +122,90 @@ test.describe("New Play", () => {
     await expectAccessible(page);
   });
 
+  test("names the Play after its game until you type a name @phone", async ({
+    page,
+  }) => {
+    await page.goto("/app?new=1");
+    const dialog = page.getByRole("dialog", { name: "New Play" });
+    const name = dialog.getByRole("textbox", { name: "Play name" });
+    const pickGame = async (game: string) => {
+      await dialog.getByRole("option", { name: game }).click();
+      await dialog.getByRole("button", { name: "Next" }).click();
+      await dialog.getByRole("button", { name: "Decide later" }).click();
+    };
+    const backToGames = async () => {
+      await dialog.getByRole("button", { name: "Back" }).click();
+      await dialog.getByRole("button", { name: "Back" }).click();
+    };
+
+    await pickGame("Pokémon Blue, 1996");
+    await expect(name).toHaveValue("Blue Journey");
+
+    /* Another game, its name. */
+    await backToGames();
+    await pickGame("Pokémon Ruby, 2002");
+    await expect(name).toHaveValue("Ruby Journey");
+
+    /* A name of your own stays through a change of game. */
+    await name.fill("Hoenn Nuzlocke");
+    await backToGames();
+    await pickGame("Pokémon Blue, 1996");
+    await expect(name).toHaveValue("Hoenn Nuzlocke");
+
+    /* An emptied field is no name of yours: it follows the game again. */
+    await name.fill("");
+    await expect(name).toHaveAttribute("placeholder", "Blue Journey");
+    await backToGames();
+    await pickGame("Pokémon Ruby, 2002");
+    await expect(name).toHaveValue("Ruby Journey");
+
+    await dialog.getByRole("button", { name: /^Start/ }).click();
+    await page.waitForURL(/\/app\/plays\/play\?id=[0-9a-f-]{36}$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Ruby Journey" }),
+    ).toBeVisible();
+  });
+
+  test("fits the widest default names on one line at 320px", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+
+    for (const [game, defaultName] of [
+      ["Pokémon Let's Go, Pikachu!, 2018", "Let's Go, Pikachu! Journey"],
+      ["Pokémon Brilliant Diamond, 2021", "Brilliant Diamond Journey"],
+    ] as const) {
+      await page.goto("/app?new=1");
+      const dialog = page.getByRole("dialog", { name: "New Play" });
+      const name = dialog.getByRole("textbox", { name: "Play name" });
+
+      await dialog.getByRole("option", { name: game }).click();
+      await dialog.getByRole("button", { name: "Next" }).click();
+      /* A game that picks your partner says Next, the others Decide later. */
+      await dialog
+        .getByRole("button", { name: /^(Next|Decide later)$/ })
+        .click();
+      await expect(name).toHaveValue(defaultName);
+      await page.evaluate(() => document.fonts.ready);
+      /* The room inside the field, less the name as the field draws it. */
+      const spare = await name.evaluate((field: HTMLInputElement) => {
+        const style = getComputedStyle(field);
+        const pen = document.createElement("canvas").getContext("2d")!;
+
+        pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+
+        return (
+          field.clientWidth -
+          parseFloat(style.paddingLeft) -
+          parseFloat(style.paddingRight) -
+          pen.measureText(field.value).width
+        );
+      });
+
+      expect(spare, defaultName).toBeGreaterThanOrEqual(0);
+    }
+  });
+
   test("keeps Next off until a game is picked", async ({ page }) => {
     await page.goto("/app?new=1");
     const dialog = page.getByRole("dialog", { name: "New Play" });

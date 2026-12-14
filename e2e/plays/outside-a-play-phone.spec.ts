@@ -340,7 +340,7 @@ test.describe("Outside a Play on a phone", () => {
 
     await expect(
       dialog.getByRole("textbox", { name: "Play name" }),
-    ).toHaveValue("New Journey");
+    ).toHaveValue("Sword Journey");
     await expect(
       dialog.getByRole("group", { name: "Expansions (optional)" }),
     ).toBeVisible();
@@ -367,6 +367,6 @@ test.describe("Outside a Play on a phone", () => {
 
     await start.click();
     await page.waitForURL(/\/app\/plays\/play\?id=[0-9a-f-]{36}$/);
-    await expect(titleBar(page)).toContainText("New Journey");
+    await expect(titleBar(page)).toContainText("Sword Journey");
   });
 });

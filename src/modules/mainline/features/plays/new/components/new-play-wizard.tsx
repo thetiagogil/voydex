@@ -29,7 +29,11 @@ import {
   pickCardFootClassName,
 } from "@/modules/mainline/shared/components/pick-card";
 import type { NewPlayWizardData } from "@/modules/mainline/features/plays/new/types";
-import { defaultPlayName } from "@/modules/mainline/features/plays/shared/utils/new-play-input";
+import {
+  getNewPlayName,
+  keepTypedPlayName,
+} from "@/modules/mainline/features/plays/new/utils/new-play-name";
+import { getDefaultPlayName } from "@/modules/mainline/features/plays/shared/utils/new-play-input";
 import {
   clearMissingRuleTypes,
   getRuleSelectionError,
@@ -140,7 +144,8 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
   const [partnerId, setPartnerId] = useState<number | null>(
     initialPartner?.speciesId ?? null,
   );
-  const [playName, setPlayName] = useState(defaultPlayName);
+  /* Null until you type one: the name then follows the game ("Blue Journey"). */
+  const [typedPlayName, setTypedPlayName] = useState<string | null>(null);
   const [trainerName, setTrainerName] = useState(data.trainerName ?? "");
   const [owned, setOwned] = useState<number[]>([]);
   const [rules, setRules] = useState<PlayRuleSelection[]>([]);
@@ -161,6 +166,7 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
   const isFirstRender = useRef(true);
 
   const game = data.games.find((candidate) => candidate.slug === gameSlug);
+  const playName = getNewPlayName(typedPlayName, game?.shortName);
   const starters = gameSlug
     ? (data.startersByGameSlug[gameSlug]?.starters ?? [])
     : [];
@@ -210,6 +216,8 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
       : [];
 
     setGameSlug(slug);
+    /* A name of your own stays. The default moves to the new game. */
+    setTypedPlayName((current) => keepTypedPlayName(current, game?.shortName));
     setPartnerId(null);
     setOwned([]);
     /* A type the new game doesn't have waits to be picked again. */
@@ -226,20 +234,17 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
       return;
     }
 
-    startPlay(
-      {
-        challengeRules: rules,
-        expansionVersionGroupIds: owned,
-        gameSlug: game.slug,
-        partner: partner
-          ? { formId: partner.formId, speciesId: partner.speciesId }
-          : null,
-        playName,
-        tracking: editedTracking,
-        trainerName,
-      },
-      game.shortName,
-    );
+    startPlay({
+      challengeRules: rules,
+      expansionVersionGroupIds: owned,
+      gameSlug: game.slug,
+      partner: partner
+        ? { formId: partner.formId, speciesId: partner.speciesId }
+        : null,
+      playName,
+      tracking: editedTracking,
+      trainerName,
+    });
   };
 
   const title =
@@ -360,8 +365,10 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
                   aria-required
                   value={playName}
                   maxLength={200}
-                  onChange={(event) => setPlayName(event.currentTarget.value)}
-                  placeholder={defaultPlayName}
+                  onChange={(event) =>
+                    setTypedPlayName(event.currentTarget.value)
+                  }
+                  placeholder={getDefaultPlayName(game.shortName)}
                 />
               </div>
               <div className="flex flex-col gap-1.5">

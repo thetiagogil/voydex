@@ -36,7 +36,7 @@ const createFakeClient = (
           builderFor(
             table === "mainline_challenge_rules"
               ? rules
-              : { id: 7, slug: "sun" },
+              : { id: 7, name: "Pokémon Sun", slug: "sun" },
           ),
         rpc: (name: string, args: unknown) => {
           rpcCalls.push({ args, name });
@@ -79,6 +79,21 @@ describe("createMainlinePlay", () => {
       args: { p_game_id: 7, p_name: "Alola run", p_started_on: "2026-10-17" },
       name: "create_mainline_play",
     });
+  });
+
+  it("names a Play left without a name after its game", async () => {
+    const { client, rpcCalls } = createFakeClient(() => ({
+      data: [{ result_play_id: "play-1" }],
+      error: null,
+    }));
+
+    await expect(
+      createMainlinePlay({
+        input: { ...input, playName: null },
+        supabase: client,
+      }),
+    ).resolves.toEqual({ playId: "play-1", playName: "Sun Journey" });
+    expect(rpcCalls[0]).toMatchObject({ args: { p_name: "Sun Journey" } });
   });
 
   it("sends what the Play tracks, or nothing so your saved defaults apply", async () => {
