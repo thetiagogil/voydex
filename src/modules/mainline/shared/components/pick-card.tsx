@@ -7,14 +7,14 @@ import { cn } from "@/shared/utils/cn";
 /*
  * The card that starts something from a pick (New Play, New Plan): a band
  * with the question and what you pick from, then a foot with its buttons.
- * The whole screen on a phone, where the buttons stay at the foot and what
- * is above them scrolls.
+ * The whole screen on a phone. At every size the buttons stay at the foot
+ * and what is above them scrolls, so a short window never hides them.
  */
 export const pickCardClassName =
-  "bg-surface relative mx-auto flex w-full max-w-220 flex-col overflow-hidden rounded-2xl max-sm:h-dvh max-sm:rounded-none";
-/* What scrolls on a phone: the band and the fields, over the buttons. */
+  "bg-surface relative mx-auto flex w-full max-w-220 flex-col overflow-hidden rounded-2xl max-sm:h-dvh max-sm:rounded-none sm:max-h-[calc(100dvh-2rem)]";
+/* What scrolls: the band and the fields, over the buttons. */
 export const pickCardBodyClassName =
-  "flex min-h-0 flex-1 flex-col max-sm:overflow-y-auto";
+  "flex min-h-0 flex-1 flex-col overflow-y-auto";
 /* The buttons, on a phone over the Home indicator, sharing the row. */
 export const pickCardFootButtonClassName = "max-sm:flex-1";
 export const pickCardFootClassName =

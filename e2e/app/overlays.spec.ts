@@ -185,18 +185,49 @@ test.describe("Sheets and dialogs", () => {
     }
   });
 
-  test("New Play scrolls inside a short window @phone", async ({ page }) => {
+  test("New Play keeps its buttons in view in a short window @phone", async ({
+    page,
+  }) => {
     for (const viewport of [{ height: 560, width: 1280 }, phone]) {
       await page.setViewportSize(viewport);
       await page.goto("/app?new=1", { waitUntil: "networkidle" });
       const dialog = page.getByRole("dialog", { name: "New Play" });
-      const frame = await box(dialog);
+      const inView = async (name: RegExp) => {
+        const button = await box(dialog.getByRole("button", { name }));
+        const frame = await box(dialog);
 
-      /* Never taller than the window, and the dialog itself scrolls. */
-      expect(frame.height).toBeLessThanOrEqual(viewport.height);
-      expect(
-        await dialog.evaluate((el) => getComputedStyle(el).overflowY),
-      ).toBe("auto");
+        /* Never taller than the window, its buttons whole on screen. */
+        expect(frame.height).toBeLessThanOrEqual(viewport.height);
+        expect(button.y).toBeGreaterThanOrEqual(frame.y);
+        expect(button.y + button.height).toBeLessThanOrEqual(
+          Math.min(frame.y + frame.height, viewport.height),
+        );
+      };
+
+      await inView(/^Next/);
+      await dialog.getByRole("option", { name: "Pokémon Red, 1996" }).click();
+      await dialog.getByRole("button", { name: "Next" }).click();
+      await inView(/^Decide later/);
+      await dialog.getByRole("button", { name: "Decide later" }).click();
+      await dialog.getByRole("textbox", { name: "Play name" }).waitFor();
+      await inView(/^Start/);
+
+      /*
+       * On a desktop the step is taller than the window: what is above the
+       * buttons scrolls inside the card, not the dialog as a whole.
+       */
+      if (viewport !== phone) {
+        expect(
+          await dialog.evaluate((frame) => ({
+            card: [...frame.querySelectorAll("div")].some(
+              (part) =>
+                getComputedStyle(part).overflowY === "auto" &&
+                part.scrollHeight > part.clientHeight + 1,
+            ),
+            dialog: frame.scrollHeight > frame.clientHeight + 1,
+          })),
+        ).toEqual({ card: true, dialog: false });
+      }
       await page.keyboard.press("Escape");
       await expect(dialog).toBeHidden(forTheAnswer);
     }
