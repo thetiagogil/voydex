@@ -84,11 +84,42 @@ describe("buildStoryProgressModel", () => {
         { groups, location_id: 39, version_group_id: 99 },
       ],
       snapshotEvents: [],
+      subjects: [],
       steps: [],
     });
 
     expect([...(model.scopes[0]?.placePokemon.keys() ?? [])]).toEqual([38]);
     expect(model.scopes[0]?.placePokemon.get(38)).toBe(groups);
+  });
+
+  it("gives a milestone who it is about, and none where no one is", () => {
+    const lance = {
+      kind: "trainer" as const,
+      opponent: {
+        name: "Lance",
+        pokemon: null,
+        portraitUrl: "https://assets.test/trainers/lance.webp",
+        role: "champion",
+        typeSlug: "dragon" as const,
+      },
+    };
+    const model = buildStoryProgressModel({
+      badgeTypes: [],
+      categories: [category()],
+      decisionForms: [],
+      formTypeSlugs: {},
+      milestones: [
+        milestone({ milestone_id: 7, milestone_name: "Pokémon League" }),
+        milestone({ milestone_id: 8, milestone_name: "Receive Pokédex" }),
+      ],
+      placePokemon: [],
+      snapshotEvents: [],
+      subjects: [[7, lance]],
+      steps: [],
+    });
+
+    expect(findStoryMilestone(model, 7)?.subject).toBe(lance);
+    expect(findStoryMilestone(model, 8)?.subject).toBeNull();
   });
 
   it("groups ordered sections into a base-game scope and calculates completion", () => {
@@ -121,6 +152,7 @@ describe("buildStoryProgressModel", () => {
         }),
       ],
       snapshotEvents: [],
+      subjects: [],
     });
 
     expect(model.scopes).toHaveLength(1);
@@ -159,6 +191,7 @@ describe("buildStoryProgressModel", () => {
         }),
       ],
       snapshotEvents: [],
+      subjects: [],
     });
 
     expect(model.scopes[0]?.completedCount).toBe(1);
@@ -219,6 +252,7 @@ describe("buildStoryProgressModel", () => {
           }),
         ],
         snapshotEvents: [],
+        subjects: [],
       }).scopes[0]?.sections[0]?.milestones ?? [];
     const [boulder, , , , thunder] = journey(false);
 
@@ -281,6 +315,7 @@ describe("buildStoryProgressModel", () => {
         }),
       ],
       snapshotEvents: [],
+      subjects: [],
     });
 
     expect(model.nextMilestone?.name).toBe("Missing unlock");
@@ -319,6 +354,7 @@ describe("buildStoryProgressModel", () => {
           snapshot_policy_slug: "recommended",
         }),
       ],
+      subjects: [],
       snapshotEvents: [
         {
           milestone_id: 1,
@@ -428,6 +464,7 @@ describe("buildStoryProgressModel", () => {
         }),
       ],
       snapshotEvents: [],
+      subjects: [],
     });
 
     expect(model.scopes.map((scope) => scope.label)).toEqual([
@@ -481,6 +518,7 @@ describe("buildStoryProgressModel", () => {
         }),
       ],
       snapshotEvents: [],
+      subjects: [],
     });
 
     const scopeMilestones = model.scopes[0]?.sections[0]?.milestones;
@@ -560,6 +598,7 @@ describe("buildStoryProgressModel", () => {
         }),
       ],
       snapshotEvents: [],
+      subjects: [],
     });
     const target = model.scopes[0]?.sections[0]?.milestones[0];
 
@@ -628,6 +667,7 @@ describe("buildStoryProgressModel", () => {
         }),
       ],
       snapshotEvents: [],
+      subjects: [],
     });
 
     expect(
@@ -703,6 +743,7 @@ describe("buildStoryProgressModel", () => {
         }),
       ],
       snapshotEvents: [],
+      subjects: [],
     });
 
     expect(
@@ -729,6 +770,7 @@ describe("buildStoryProgressModel", () => {
       formTypeSlugs: {},
       milestones: [milestone()],
       snapshotEvents: [],
+      subjects: [],
     });
 
     expect(model.scopes[0]?.stamps).toBeNull();
@@ -756,6 +798,7 @@ describe("findStoryMilestone", () => {
         }),
       ],
       snapshotEvents: [],
+      subjects: [],
     });
 
     expect(findStoryMilestone(model, 7)?.name).toBe("Rematch");

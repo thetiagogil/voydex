@@ -1,4 +1,5 @@
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
+import { readMainlinePlayMilestoneSubjects } from "@/modules/mainline/features/plays/shared/client/play-moment-context-reader";
 import { readMainlinePlayMilestoneTimelineSnapshots } from "@/modules/mainline/features/plays/shared/client/play-timeline-reader";
 import { loadChunkedReferenceRows } from "@/modules/reference/reference-rows";
 import { uniqueNumberIds } from "@/shared/utils/collections";
@@ -274,7 +275,7 @@ export const readMainlinePlayStoryProgress = async (
     ...locationIds,
     ...milestones.map((milestone) => milestone.location_id),
   ]);
-  const [locationsResult, placePokemon] = await Promise.all([
+  const [locationsResult, placePokemon, subjects] = await Promise.all([
     locationIds.length
       ? supabase
           .schema("reference")
@@ -290,6 +291,13 @@ export const readMainlinePlayStoryProgress = async (
       pokemonLocationIds,
       getRuledOutDecisionFormIds(milestones),
     ),
+    readMainlinePlayMilestoneSubjects(supabase, {
+      generationId,
+      milestoneIds: uniqueNumberIds(
+        milestones.map((milestone) => milestone.milestone_id),
+      ),
+      playId,
+    }),
   ]);
 
   if (locationsResult.error) {
@@ -318,5 +326,6 @@ export const readMainlinePlayStoryProgress = async (
           ? null
           : (locationNameById.get(step.location_id) ?? null),
     })),
+    subjects,
   };
 };

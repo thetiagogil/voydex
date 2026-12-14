@@ -1,3 +1,4 @@
+import type { MomentMilestoneSubject } from "@/modules/mainline/features/plays/shared/data/play-moment-milestones";
 import type { PlayMilestoneState } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import type { MilestoneBadge } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import {
@@ -5,6 +6,7 @@ import {
   getMilestoneMedallion,
   isTrophyMilestone,
 } from "@/modules/mainline/features/plays/shared/utils/milestone-icon";
+import { getTrainerInitials } from "@/modules/reference/features/trainers/data/trainer-initials";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { cn } from "@/shared/utils/cn";
@@ -33,7 +35,12 @@ type MilestoneMarkerProps = {
   /* `lg` on Story's route (58px); `md` 30px (34px from `sm`); `sm` in short lists (28px). */
   size?: "lg" | "md" | "sm";
   state: PlayMilestoneState;
-  /* The milestone type, which picks a gold medallion's icon. */
+  /*
+   * Who or what it is about (the trainer you beat, the legendary you met),
+   * worn once it's recorded as History wears it.
+   */
+  subject?: MomentMilestoneSubject | null;
+  /* The milestone type, which picks its icon where it has no picture. */
   typeSlug: string | null;
 };
 
@@ -45,12 +52,13 @@ const ringSizeClassNames = {
 
 /*
  * Where a milestone stands, the same in Story and on Overview. A recorded one
- * wears its medallion: the badge in its type, a trophy in gold, anything
- * else in the calm blue. The next
+ * wears its medallion: its badge, else who or what it was about (a trainer's
+ * portrait, a legendary's art), else a trophy in gold or its icon on the
+ * quiet blue. The next
  * one is a ring in the blue of where you are around the objective flag, an
  * accent and not a fill; the rest show their number in a quiet ring (an optional one, which
  * has no number, its type's icon), or with `ahead="art"` what they will
- * wear, greyed.
+ * wear, greyed (the badge's picture, the portrait, the art).
  */
 export const MilestoneMarker = ({
   ahead = "number",
@@ -60,8 +68,11 @@ export const MilestoneMarker = ({
   sequence,
   size = "md",
   state,
+  subject = null,
   typeSlug,
 }: MilestoneMarkerProps) => {
+  const icon = getMilestoneIcon(typeSlug ?? "");
+
   if (state === "done") {
     return (
       <Medallion
@@ -73,8 +84,9 @@ export const MilestoneMarker = ({
         size={size === "lg" ? "md" : size === "md" ? "sm" : "xs"}
         content={getMilestoneMedallion({
           badge,
-          icon: getMilestoneIcon(typeSlug ?? ""),
+          icon,
           isTrophy: isTrophyMilestone(typeSlug),
+          subject,
         })}
       />
     );
@@ -104,12 +116,32 @@ export const MilestoneMarker = ({
           loading="lazy"
           className="size-full rounded-full object-contain p-[20%] opacity-60 grayscale"
           fallbackClassName="p-0 text-inherit"
-          standIn={
-            <AppIcon icon={getMilestoneIcon(typeSlug ?? "")} size="sm" />
-          }
+          standIn={<AppIcon icon={icon} size="sm" />}
+        />
+      ) : ahead === "art" && subject?.kind === "trainer" ? (
+        /* Who waits there, greyed until they're beaten. */
+        <FallbackImage
+          src={subject.opponent.portraitUrl}
+          name={subject.opponent.name}
+          letters={getTrainerInitials(subject.opponent.name)}
+          alt=""
+          loading="lazy"
+          className="size-full rounded-full object-cover object-top opacity-60 grayscale"
+          fallbackClassName="p-0 text-inherit"
+          standIn={<AppIcon icon={icon} size="sm" />}
+        />
+      ) : ahead === "art" && subject?.kind === "pokemon" ? (
+        <FallbackImage
+          src={subject.pokemon.imageUrl}
+          name={subject.pokemon.name}
+          alt=""
+          loading="lazy"
+          className="size-full rounded-full object-contain p-[8%] opacity-60 grayscale"
+          fallbackClassName="p-0 text-inherit"
+          standIn={<AppIcon icon={icon} size="sm" />}
         />
       ) : ahead === "art" || sequence === null ? (
-        <AppIcon icon={getMilestoneIcon(typeSlug ?? "")} size="sm" />
+        <AppIcon icon={icon} size="sm" />
       ) : (
         sequence
       )}

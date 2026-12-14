@@ -111,6 +111,7 @@ export const StoryChapterCard = ({
                     badge={milestone.badge}
                     sequence={milestone.sequence}
                     size="sm"
+                    subject={milestone.subject}
                     state={
                       milestone.isCompleted
                         ? "done"

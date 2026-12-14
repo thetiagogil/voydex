@@ -288,7 +288,9 @@ export const buildStoryProgressModel = ({
   placePokemon,
   snapshotEvents,
   steps,
+  subjects,
 }: MainlinePlayProgressStoryData): StoryProgressModel => {
+  const subjectByMilestoneId = new Map(subjects);
   const completedMilestoneIds = new Set(
     milestones
       .filter((milestone) => milestone.is_completed)
@@ -394,6 +396,10 @@ export const buildStoryProgressModel = ({
                 toFiniteNumber(milestone.milestone_id),
               ) ?? [],
             snapshotPolicySlug: milestone.snapshot_policy_slug ?? "none",
+            subject:
+              subjectByMilestoneId.get(
+                toFiniteNumber(milestone.milestone_id),
+              ) ?? null,
             typeName: milestone.milestone_type_name ?? "Story",
             typeSlug: milestone.milestone_type_slug ?? "story",
           };

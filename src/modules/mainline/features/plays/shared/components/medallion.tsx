@@ -18,8 +18,9 @@ import { BadgeArt } from "./badge-art";
  * Every moment wears one medallion: a round token with a white ring on a
  * soft drop (`--moment-drop`). Only what's inside changes: a gym badge in its
  * type (its picture, or its type's icon), a League or trial trophy in gold,
- * any other milestone in the calm blue, a Pokémon on its type tint, a note
- * warm, a status neutral, and where the Play began in the accent. A
+ * any other milestone with no picture its icon on the quiet blue (a wash, as
+ * a picture's ground is, so it never outshouts one), a Pokémon on its type
+ * tint, a note warm, a status neutral, and where the Play began in the accent. A
  * Pokémon's opens its tip under the pointer.
  */
 export type MedallionContent =
@@ -77,7 +78,7 @@ const getMedallionStyle = (content: MedallionContent): CSSProperties => {
       } as CSSProperties;
     case "calm":
       return {
-        "--mf": "var(--calm)",
+        "--mf": "var(--select-soft)",
         "--mr": "color-mix(in oklab, var(--calm) 35%, white)",
       } as CSSProperties;
     case "gold":
@@ -120,7 +121,7 @@ const getMedallionStyle = (content: MedallionContent): CSSProperties => {
 
 const contentColourClassNames: Record<MedallionContent["kind"], string> = {
   badge: "text-white",
-  calm: "text-white [&_svg]:stroke-[2.4]",
+  calm: "text-select-ink [&_svg]:stroke-[2.2]",
   gold: "text-white [&_svg]:stroke-[2.4]",
   note: "text-warn-ink",
   pokemon: "",

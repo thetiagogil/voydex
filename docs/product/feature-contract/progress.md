@@ -119,7 +119,7 @@ counts its required milestones only, and the same count reads everywhere: the
 head's ring, the panel's "Milestone 3 of 16", the sheet, Overview's next
 objective and the record toast. Required milestones are numbered 1 to N in
 Story order; an optional one has no number and reads "Optional" (its marker
-shows its type's icon).
+shows who waits there, greyed, or its type's icon).
 
 Explicit prerequisite relationships determine what blocks recording. Story
 order is the order you play, except in an open-world game

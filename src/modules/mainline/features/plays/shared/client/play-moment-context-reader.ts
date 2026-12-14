@@ -3,6 +3,8 @@ import {
   buildMomentMilestones,
   getMomentMilestoneFormIds,
   getMomentMilestoneOpponentIds,
+  getMomentMilestoneSubject,
+  type MomentMilestoneSubject,
   type MomentOpponentTeamRow,
 } from "@/modules/mainline/features/plays/shared/data/play-moment-milestones";
 import { getMainlineTimelinePokemonFormIds } from "@/modules/mainline/features/plays/shared/data/play-timeline-mappers";
@@ -123,16 +125,20 @@ export const readMainlinePlayMomentContext = async (
   {
     events,
     generationId,
+    milestoneIds: otherMilestoneIds = [],
     playId,
   }: {
     events: MainlinePlayTimelineEvent[];
     generationId: number | null;
+    /* Milestones to read besides the events' own: Story's, recorded or not. */
+    milestoneIds?: readonly number[];
     playId: string;
   },
 ): Promise<PlayMomentContextEntries> => {
-  const milestoneIds = uniqueNumberIds(
-    events.map((event) => event.milestone_id),
-  );
+  const milestoneIds = uniqueNumberIds([
+    ...events.map((event) => event.milestone_id),
+    ...otherMilestoneIds,
+  ]);
   const eventFormIds = getMainlineTimelinePokemonFormIds(events);
 
   const [milestonesResult, typesResult] = await Promise.all([
@@ -239,4 +245,41 @@ export const readMainlinePlayMomentContext = async (
       ],
     ),
   };
+};
+
+/*
+ * Who or what each of these milestones is about, recorded or not, picked as
+ * History picks it, so Story's medallions wear the same pictures. A picture
+ * only shows: a failed read leaves the milestones' own marks.
+ */
+export const readMainlinePlayMilestoneSubjects = async (
+  supabase: ServerSupabaseClient,
+  {
+    generationId,
+    milestoneIds,
+    playId,
+  }: {
+    generationId: number | null;
+    milestoneIds: readonly number[];
+    playId: string;
+  },
+): Promise<[number, MomentMilestoneSubject][]> => {
+  if (!milestoneIds.length) {
+    return [];
+  }
+
+  const context = await readMainlinePlayMomentContext(supabase, {
+    events: [],
+    generationId,
+    milestoneIds,
+    playId,
+  }).catch(() => null);
+
+  return (context?.milestoneById ?? []).flatMap(([milestoneId, milestone]) => {
+    const subject = getMomentMilestoneSubject(milestone);
+
+    return subject
+      ? [[milestoneId, subject] as [number, MomentMilestoneSubject]]
+      : [];
+  });
 };
