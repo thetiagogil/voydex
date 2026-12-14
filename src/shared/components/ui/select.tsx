@@ -151,7 +151,10 @@ const SelectContent = ({
   return (
     <SelectPrimitive.Portal container={stepHost ?? undefined}>
       {stepHost ? null : (
-        <SelectPrimitive.Backdrop className={menuSheetBackdropClassName} />
+        <SelectPrimitive.Backdrop
+          data-slot="menu-sheet-overlay"
+          className={menuSheetBackdropClassName}
+        />
       )}
       <SelectPrimitive.Positioner
         side={side}

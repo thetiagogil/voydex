@@ -2,9 +2,48 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   isNearPageEnd,
+  markScrollbarRoom,
   pageEndAttribute,
   pageOverscrollScript,
+  scrollbarRoomAttribute,
 } from "./page-overscroll";
+
+/*
+ * A page with a box that always scrolls: its scrollbar is `scrollbar`px
+ * wide, 0 where scrollbars float over the page.
+ */
+const stubPage = ({ scrollbar = 0 } = {}) => {
+  const listeners = new Map<string, () => void>();
+  const probe = {
+    get clientWidth() {
+      return 64 - probe.scrollbar;
+    },
+    offsetWidth: 64,
+    remove: vi.fn(),
+    scrollbar,
+    style: { cssText: "" },
+  };
+  const root = {
+    append: vi.fn(),
+    hasAttribute: () => false,
+    scrollHeight: 3000,
+    toggleAttribute: vi.fn(),
+  };
+  const page = {
+    addEventListener: (type: string, listener: () => void) =>
+      listeners.set(type, listener),
+    innerHeight: 800,
+    scrollY: 0,
+  };
+
+  vi.stubGlobal("document", {
+    createElement: () => probe,
+    documentElement: root,
+  });
+  vi.stubGlobal("window", page);
+
+  return { listeners, page, probe, root };
+};
 
 describe("isNearPageEnd", () => {
   it("keeps the top colour through the top half of a long page", () => {
@@ -61,34 +100,59 @@ describe("pageOverscrollScript", () => {
   });
 
   it("marks the root from the scroll, before paint and on every scroll", () => {
-    const listeners = new Map<string, () => void>();
-    const root = {
-      hasAttribute: () => false,
-      scrollHeight: 3000,
-      toggleAttribute: vi.fn(),
-    };
-    const page = {
-      addEventListener: (type: string, listener: () => void) =>
-        listeners.set(type, listener),
-      innerHeight: 800,
-      scrollY: 0,
-    };
-
-    vi.stubGlobal("document", { documentElement: root });
-    vi.stubGlobal("window", page);
+    const { listeners, page, root } = stubPage();
 
     new Function(pageOverscrollScript)();
 
-    expect(root.toggleAttribute).toHaveBeenLastCalledWith(
-      pageEndAttribute,
-      false,
-    );
+    expect(root.toggleAttribute).toHaveBeenCalledWith(pageEndAttribute, false);
 
     page.scrollY = 2200;
     listeners.get("scroll")?.();
 
     expect(root.toggleAttribute).toHaveBeenLastCalledWith(
       pageEndAttribute,
+      true,
+    );
+  });
+
+  it("marks where a scrollbar takes room, before paint", () => {
+    const { root } = stubPage({ scrollbar: 11 });
+
+    new Function(pageOverscrollScript)();
+
+    expect(root.toggleAttribute).toHaveBeenCalledWith(
+      scrollbarRoomAttribute,
+      true,
+    );
+  });
+});
+
+describe("markScrollbarRoom", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("leaves the root alone where scrollbars float over the page", () => {
+    const { probe, root } = stubPage();
+
+    markScrollbarRoom(scrollbarRoomAttribute);
+
+    expect(root.toggleAttribute).toHaveBeenLastCalledWith(
+      scrollbarRoomAttribute,
+      false,
+    );
+    expect(probe.remove).toHaveBeenCalled();
+  });
+
+  it("measures again on resize, as a mouse plugged in changes it", () => {
+    const { listeners, probe, root } = stubPage();
+
+    markScrollbarRoom(scrollbarRoomAttribute);
+    probe.scrollbar = 15;
+    listeners.get("resize")?.();
+
+    expect(root.toggleAttribute).toHaveBeenLastCalledWith(
+      scrollbarRoomAttribute,
       true,
     );
   });

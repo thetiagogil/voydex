@@ -360,14 +360,22 @@
 }
 
 /*
- * A page's top band: it leaves the page column
- * for the full width of the window and tucks under the bar, which sits on
+ * Out of the page column to the page's two edges (a top band, a Play's
+ * phone bar). It spans `--window-width`, never `100vw`, so where a scrollbar
+ * takes room it stops at the scrollbar instead of running under it.
+ */
+@utility full-bleed {
+  width: var(--window-width);
+  margin-inline: calc(50% - var(--window-width) / 2);
+}
+
+/*
+ * A page's top band: it leaves the page column (`full-bleed`, beside it)
+ * for the full width of the page and tucks under the bar, which sits on
  * its colour, so the band and the bar read as one. Only the first thing on a
  * page wears it; what it holds goes back in the column (`max-w-(--page-width)`).
  */
 @utility page-band {
-  width: 100vw;
-  margin-inline: calc(50% - 50vw);
   margin-top: calc(-1 * (var(--bar-h) + var(--page-top)));
   padding-top: calc(var(--bar-h) + var(--band-step) + 0.25rem);
 }
@@ -385,7 +393,7 @@
   --band-tab: calc(
     max(
         var(--page-gutter),
-        (100vw - var(--page-width)) / 2 + var(--page-gutter)
+        (var(--window-width) - var(--page-width)) / 2 + var(--page-gutter)
       ) +
       3.25rem
   );
@@ -402,7 +410,7 @@
     --band-tab: calc(
       max(
           var(--page-gutter),
-          (100vw - var(--page-width)) / 2 + var(--page-gutter)
+          (var(--window-width) - var(--page-width)) / 2 + var(--page-gutter)
         ) +
         8.5rem
     );
