@@ -53,7 +53,7 @@ brings is the one it is named after (its forms, never an ally's team), or
 when it is a totem, a titan or a noble. Where it or who you met depends on a
 choice (the steed, the clan, your starter), the Play's own choice decides,
 and without it the milestone keeps its name and its mark. Its medallion is
-its badge's picture, else who or what it was about: the Pokémon you chose,
+its badge's picture (an Alola trial's Z-Crystal), else who or what it was about: the Pokémon you chose,
 else whoever the title names, else whoever the milestone is named after,
 else the last one you battled there (a trainer's portrait, a legend's or a
 totem's art). With no picture at all it is its icon on the quiet blue wash,

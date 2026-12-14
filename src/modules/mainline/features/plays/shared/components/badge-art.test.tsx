@@ -22,6 +22,25 @@ describe("BadgeArt", () => {
     expect(markup).not.toContain("/icons/types/rock.svg");
   });
 
+  it("lets a wide Z-Crystal sit closer to the edge than a badge", () => {
+    const crystal = renderToStaticMarkup(
+      <BadgeArt
+        badge={{
+          imageUrl: "https://assets.test/badges/waterium-z.webp",
+          isWide: true,
+          type: "water",
+        }}
+        iconClassName="size-[48%]"
+      />,
+    );
+
+    expect(crystal).toContain(
+      'src="https://assets.test/badges/waterium-z.webp"',
+    );
+    expect(crystal).toContain("p-[9%]");
+    expect(crystal).not.toContain("p-[17%]");
+  });
+
   /* The same stand-in shows when a picture fails to load. */
   it("shows the type's icon on the full type colour without a picture", () => {
     const markup = renderToStaticMarkup(

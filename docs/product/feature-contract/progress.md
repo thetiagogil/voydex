@@ -104,8 +104,9 @@ seed header says so.
 Story's stamp card, like Overview's badge case, stamps every Gym badge in its
 type and then the League in gold. Alola has no Gyms, so Sun / Moon (7 trials,
 4 Grand Trials) and Ultra Sun / Ultra Moon (8 and 4) stamp each island trial
-and Grand Trial in its Z-Crystal's type, a Grand Trial with a gold ring, and
-label it by its captain or kahuna. A trial that hands out no Z-Crystal (Ilima's
+and Grand Trial with its Z-Crystal's picture on its type's wash, as a gym's
+stamp wears its badge, a Grand Trial with a gold ring, and label it by its
+captain or kahuna. A trial that hands out no Z-Crystal (Ilima's
 bonus trial) gets no stamp. Recording one stamps it as it does a badge.
 
 A stop shows completion state, identity and one quiet line (the date it was

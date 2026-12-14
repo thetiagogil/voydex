@@ -754,8 +754,22 @@ describe("buildStoryProgressModel", () => {
         stamp.badge,
       ]),
     ).toEqual([
-      ["Ilima", "trial", "earned", { imageUrl: null, type: "normal" }],
-      ["Hala", "grand-trial", "next", { imageUrl: null, type: "fighting" }],
+      [
+        "Ilima",
+        "trial",
+        "earned",
+        {
+          imageUrl: "https://assets.test/badges/normalium-z.webp",
+          isWide: true,
+          type: "normal",
+        },
+      ],
+      [
+        "Hala",
+        "grand-trial",
+        "next",
+        { imageUrl: null, isWide: true, type: "fighting" },
+      ],
       ["Elite Four Hala", "league", "todo", null],
     ]);
   });

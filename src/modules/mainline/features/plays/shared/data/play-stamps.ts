@@ -7,11 +7,13 @@ import type { Json } from "@/shared/types/database.types";
 
 /*
  * What a gym (or an Alola trial) hands out, as its medallion and stamp wear
- * it: the badge's type, and the badge's own picture. Only a gym badge has a
- * picture; a trial's Z-Crystal keeps its type's icon.
+ * it: the badge's type, and its own picture (a gym's badge, a trial's
+ * Z-Crystal).
  */
 export type MilestoneBadge = {
   imageUrl: string | null;
+  /* A Z-Crystal is drawn wide and thin, so it takes more of its round. */
+  isWide?: true;
   /* Its place in the game's badge case (Boulder 1, Cascade 2…), when known. */
   order?: number;
   type: PokemonTypeSlug;
@@ -126,8 +128,8 @@ export const getMilestoneBadgeTypeId = (badgeRefs: Json | null) =>
 
 /*
  * A milestone's badge from its badge refs: the first badge's type (looked up
- * among the reference types) and, for a gym, the badge's picture. Null when
- * it refers to no badge with a Pokémon type.
+ * among the reference types) and its picture, a gym's badge or an Alola
+ * trial's Z-Crystal. Null when it refers to no badge with a Pokémon type.
  */
 export const getMilestoneBadge = ({
   badgeRefs,
@@ -146,8 +148,10 @@ export const getMilestoneBadge = ({
   }
 
   return {
-    imageUrl:
-      milestoneTypeSlug === "gym" ? getBadgeImageUrl(ref.spriteSlug) : null,
+    imageUrl: getBadgeImageUrl(ref.spriteSlug),
+    ...(milestoneTypeSlug === "trial" || milestoneTypeSlug === "grand-trial"
+      ? { isWide: true as const }
+      : {}),
     ...(ref.order === null ? {} : { order: ref.order }),
     type,
   };

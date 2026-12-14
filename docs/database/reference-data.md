@@ -824,6 +824,9 @@ sources remain authoritative for game-specific mechanics and availability.
   Rockium, Darkinium and Groundium Z for the kahunas Hala, Olivia, Nanu and
   Hapu. Each was checked on two references (the seed header names them).
   Ilima's bonus trial hands out none. `380_alola_trial_stamps.sql` pins them.
+  Each crystal's `sprite_slug` is its own slug and names its picture on the
+  assets site (`badges/normalium-z.webp`), the larger drawing Bulbapedia
+  keeps, not the small bag sprite in `items/`.
 
 - `reference.pokemon_availability_groups` and its members list the Pokémon a
   save hands out only one of (#25), by form: `one-per-save` (Kubfu and both
