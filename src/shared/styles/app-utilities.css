@@ -431,17 +431,16 @@
 /*
  * A navigation list that follows the scroll beside a longer page (Play
  * settings' menu). It never grows past the screen:
- * when its own content is taller, it scrolls on its own.
+ * when its own content is taller, it scrolls on its own, its bottom edge
+ * fading until you reach the end.
  */
 @utility sticky-column {
+  @apply fade-more-below;
   position: sticky;
   top: calc(var(--play-dock-offset, 0px) + 0.75rem);
   max-height: calc(100dvh - var(--play-dock-offset, 0px) - 1.5rem);
   overflow-y: auto;
   overscroll-behavior: contain;
-  /* More below: the bottom edge fades until you reach the end. */
-  animation: sticky-column-more linear both;
-  animation-timeline: scroll(self);
 
   /* The scrollbar keeps clear of the rounded corners. */
   &::-webkit-scrollbar-track {
@@ -450,10 +449,20 @@
 }
 
 /*
- * Runs only while the column overflows (its scroll timeline is inactive
- * otherwise), so a column that fits never fades.
+ * More below: a box that scrolls on its own fades its bottom edge until you
+ * reach the end, so the cut says there is more without a scrollbar (a pick
+ * card, whose band a scrollbar would cut into at its round corner).
  */
-@keyframes sticky-column-more {
+@utility fade-more-below {
+  animation: fade-more-below linear both;
+  animation-timeline: scroll(self);
+}
+
+/*
+ * Runs only while the box overflows (its scroll timeline is inactive
+ * otherwise), so a box that fits never fades.
+ */
+@keyframes fade-more-below {
   0%,
   96% {
     mask-image: linear-gradient(

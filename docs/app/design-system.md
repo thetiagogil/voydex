@@ -701,7 +701,10 @@ sticks under the docked bar when it fits, and when it is taller than the
 screen it scrolls with the page and sticks at its bottom, never scrolling on
 its own. A navigation list that follows the scroll (Play settings' menu)
 takes `sticky-column`: it stops at the screen's height,
-scrolls on its own, and fades at the bottom while there is more.
+scrolls on its own, and fades at the bottom while there is more
+(`fade-more-below`). A pick card (New Play, New Plan) scrolls above its
+buttons the same way, with no scrollbar, which would cut into its band and
+round corner where scrollbars take room.
 
 **Public art.** The public pages (the front page, Log in and the
 other auth pages, not found) are global features and can't import a module,

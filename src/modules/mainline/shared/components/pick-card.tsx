@@ -12,9 +12,13 @@ import { cn } from "@/shared/utils/cn";
  */
 export const pickCardClassName =
   "bg-surface relative mx-auto flex w-full max-w-220 flex-col overflow-hidden rounded-2xl max-sm:h-dvh max-sm:rounded-none sm:max-h-[calc(100dvh-2rem)]";
-/* What scrolls: the band and the fields, over the buttons. */
+/*
+ * What scrolls: the band and the fields, over the buttons. No scrollbar,
+ * which would cut a strip off the band and run into the card's round corner
+ * where scrollbars take room: the bottom edge fades while there is more.
+ */
 export const pickCardBodyClassName =
-  "flex min-h-0 flex-1 flex-col overflow-y-auto";
+  "no-scrollbar fade-more-below flex min-h-0 flex-1 flex-col overflow-y-auto";
 /* The buttons, on a phone over the Home indicator, sharing the row. */
 export const pickCardFootButtonClassName = "max-sm:flex-1";
 export const pickCardFootClassName =
