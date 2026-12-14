@@ -22,6 +22,8 @@ describe("MoveTip", () => {
 
     expect(markup).toContain("--t:var(--type-normal)");
     expect(markup.replace(/<[^>]+>/g, "")).toContain("Normal, Physical");
+    /* The category is said once, in words: no icon repeats it. */
+    expect(markup.match(/Physical/g)).toHaveLength(1);
     expect(markup.indexOf("Power")).toBeLessThan(markup.indexOf("Accuracy"));
     expect(markup.indexOf("PP")).toBeLessThan(
       markup.indexOf("May make the target flinch."),
