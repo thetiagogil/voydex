@@ -176,14 +176,24 @@ test.describe("Battle forms", () => {
     await page.getByRole("button", { name: "Edit Fuecoco" }).click();
     const editor = page.getByRole("dialog", { name: "Fuecoco" });
 
-    /* Each ability has an "i" with what it does, read aloud with it. */
+    /* Each ability says what it does from its row, read aloud with it. */
     await editor.getByRole("combobox", { name: "Ability" }).click();
     const blaze = page.getByRole("option", {
       name: /Blaze.*Powers up Fire-type moves/,
     });
     await expect(blaze).toBeVisible();
     await expectAccessible(page);
+    /* Anywhere on the row, not only on the name. */
+    const row = (await blaze.boundingBox())!;
+
+    await page.mouse.move(row.x + row.width - 10, row.y + row.height / 2, {
+      steps: 3,
+    });
+    await expect(page.locator('[data-slot="tooltip-content"]')).toContainText(
+      "Powers up Fire-type moves",
+    );
     await blaze.click();
+    await expect(page.locator('[data-slot="tooltip-content"]')).toHaveCount(0);
     /* The field reads what the picked one does, and shows it on hover. */
     const abilityField = editor.getByRole("combobox", { name: "Ability" });
     await expect(abilityField).toHaveAccessibleDescription(

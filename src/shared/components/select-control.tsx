@@ -2,10 +2,10 @@
 
 import { useState, type ComponentProps, type ReactNode } from "react";
 
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
 import { useInFilterBar } from "@/shared/components/filter-bar-controls";
 import { HoverInfo } from "@/shared/components/hover-info";
 import { MenuOptionContent } from "@/shared/components/menu-option-content";
+import { OptionTip } from "@/shared/components/option-tip";
 import {
   Combobox,
   ComboboxCollection,
@@ -50,8 +50,8 @@ export type SelectControlOption = {
   /* A picture on the option's tile: an icon, a game or type mark. */
   icon?: ReactNode;
   /*
-   * What the option is, behind an "i" beside its name in the list and beside
-   * the picked value in the field (an ability's effect). Read aloud with the
+   * What the option is (an ability's effect): its row's tip in the list
+   * (`OptionTip`) and the field's own once it is picked. Read aloud with the
    * option.
    */
   info?: string;
@@ -194,28 +194,19 @@ const OptionContent = ({ option }: { option: SelectControlOption }) => (
     leading={option.icon}
     title={
       <>
-        <HoverInfo inline info={option.info} name={option.label} side="right">
-          {option.label}
-        </HoverInfo>
+        {option.label}
         {option.info ? <span className="sr-only">, {option.info}</span> : null}
       </>
     }
-    trailing={
-      option.trailing || option.info ? (
-        <span className="flex items-center gap-2">
-          {option.trailing}
-          {option.info ? (
-            <ExplanatoryTip
-              inert
-              content={<TipNamed name={option.label}>{option.info}</TipNamed>}
-              triggerVariant="subtle"
-            />
-          ) : null}
-        </span>
-      ) : undefined
-    }
+    trailing={option.trailing}
   />
 );
+
+/* What an option is, as its row's tip. */
+const getOptionCard = (option: SelectControlOption) =>
+  option.info ? (
+    <TipNamed name={option.label}>{option.info}</TipNamed>
+  ) : undefined;
 
 /*
  * Every select in Voydex: a field (`default`) or a toolbar's quiet select
@@ -356,25 +347,32 @@ const SelectControlField = ({
                     ) : null}
                     <ComboboxCollection>
                       {(option: SelectControlOption) => (
-                        <ComboboxItem
+                        <OptionTip
                           key={option.value}
-                          value={option}
-                          disabled={option.disabled}
+                          card={getOptionCard(option)}
+                          row={
+                            <ComboboxItem
+                              value={option}
+                              disabled={option.disabled}
+                            />
+                          }
                         >
                           <OptionContent option={option} />
-                        </ComboboxItem>
+                        </OptionTip>
                       )}
                     </ComboboxCollection>
                   </ComboboxGroup>
                 )
               : (option: SelectControlOption) => (
-                  <ComboboxItem
+                  <OptionTip
                     key={option.value}
-                    value={option}
-                    disabled={option.disabled}
+                    card={getOptionCard(option)}
+                    row={
+                      <ComboboxItem value={option} disabled={option.disabled} />
+                    }
                   >
                     <OptionContent option={option} />
-                  </ComboboxItem>
+                  </OptionTip>
                 )}
           </ComboboxList>
         </ComboboxContent>
@@ -441,13 +439,15 @@ const SelectControlField = ({
           <SelectGroup key={group.value}>
             {group.value ? <SelectLabel>{group.value}</SelectLabel> : null}
             {group.items.map((option) => (
-              <SelectItem
+              <OptionTip
                 key={option.value}
-                value={option.value}
-                disabled={option.disabled}
+                card={getOptionCard(option)}
+                row={
+                  <SelectItem value={option.value} disabled={option.disabled} />
+                }
               >
                 <OptionContent option={option} />
-              </SelectItem>
+              </OptionTip>
             ))}
           </SelectGroup>
         ))}
@@ -458,7 +458,7 @@ const SelectControlField = ({
 
 /*
  * With options that carry `info`, the field shows the picked one's on hover
- * and reads it with the field; the list marks each row with a faint "i".
+ * and reads it with the field, and each row in the list opens its own.
  */
 export const SelectControl = (props: SelectControlProps) => {
   if (!props.options.some((option) => option.info)) {

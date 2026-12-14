@@ -13,9 +13,9 @@ import {
   isPokemonTypeSlug,
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
 import { HoverInfo } from "@/shared/components/hover-info";
 import { InternetNote } from "@/shared/components/needs-internet";
+import { OptionTip } from "@/shared/components/option-tip";
 import {
   Combobox,
   ComboboxCollection,
@@ -37,7 +37,7 @@ export type MoveSlotOption = {
   pp?: number | null;
   /* Physical, Special or Status. */
   category?: string | null;
-  /* What the move does: a faint "i" in the list, and the field's hover. */
+  /* What the move does: its row's tip in the list, and the field's hover. */
   info?: string | null;
   /*
    * How the Pokémon learns it here: the list's group ("Level up", "TM"),
@@ -232,7 +232,15 @@ export const MoveSlotSelect = ({
               ) : null}
               <ComboboxCollection>
                 {(option: MoveSlotOption) => (
-                  <ComboboxItem key={option.value} value={option}>
+                  <OptionTip
+                    key={option.value}
+                    card={
+                      hasMoveTip(option) ? (
+                        <MoveTip move={toMoveTipMove(option)} />
+                      ) : undefined
+                    }
+                    row={<ComboboxItem value={option} />}
+                  >
                     {option.value === emptyValue ? (
                       <span className="text-ink-3 font-semibold">
                         {option.label}
@@ -247,34 +255,19 @@ export const MoveSlotSelect = ({
                         ) : null}
                         <MoveType option={option} />
                         <span className="min-w-0 flex-1 truncate">
-                          <HoverInfo
-                            inline
-                            side="right"
-                            card={
-                              hasMoveTip(option) ? (
-                                <MoveTip move={toMoveTipMove(option)} />
-                              ) : undefined
-                            }
-                          >
-                            {option.label}
-                          </HoverInfo>
+                          {option.label}
                         </span>
-                        <MoveCategoryIcon damageClass={option.category} />
-                        {hasMoveTip(option) ? (
-                          <>
-                            {option.info ? (
-                              <span className="sr-only">, {option.info}</span>
-                            ) : null}
-                            <ExplanatoryTip
-                              inert
-                              content={<MoveTip move={toMoveTipMove(option)} />}
-                              triggerVariant="subtle"
-                            />
-                          </>
+                        {/* The row's tip names the category. */}
+                        <MoveCategoryIcon
+                          damageClass={option.category}
+                          tip={!hasMoveTip(option)}
+                        />
+                        {option.info ? (
+                          <span className="sr-only">, {option.info}</span>
                         ) : null}
                       </>
                     )}
-                  </ComboboxItem>
+                  </OptionTip>
                 )}
               </ComboboxCollection>
             </ComboboxGroup>

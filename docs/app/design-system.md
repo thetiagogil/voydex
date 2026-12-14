@@ -208,9 +208,13 @@ and calm meanings (settled 2026-10-19).
   `SelectControl`
   takes `icon`, `description`, `trailing` (a short mark at the row's end
   and beside the picked value, such as a nature's stats) and `info` (what
-  the option is: its name opens it on hover (`HoverInfo` `inline`), as a
-  press picks the row, and a touch screen, which has no hover, opens it from
-  a faint "i" at the row's end, `ExplanatoryTip` `subtle`; the field shows
+  the option is: its whole row opens it on hover, beside the list, as a
+  press picks the row (`OptionTip`, the one piece every list's option tips
+  go through: selects, the move slots, the rule and tag picker); the tip
+  closes as soon as anything scrolls and comes back when the pointer next
+  moves; the name wears no mark; a touch screen, which has no hover, opens
+  it from a faint "i" at the row's end, `ExplanatoryTip` `subtle`; a
+  preset's tip lists its rules, each with what it does; the field shows
   the picked one's on hover and reads it with the field, as an ability's or
   a move's effect) per option and
   opens with a search field for lists longer than ten (`searchable`); a

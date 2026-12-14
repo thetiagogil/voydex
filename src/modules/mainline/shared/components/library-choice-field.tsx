@@ -26,8 +26,17 @@ import {
 } from "@/shared/components/ui/combobox";
 import { menuOptionShapeClassName } from "@/shared/components/ui/menu-surface";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { HoverInfo } from "@/shared/components/hover-info";
+import { OptionTip } from "@/shared/components/option-tip";
+import {
+  TipBody,
+  TipCard,
+  TipHead,
+  TipNamed,
+  TipRow,
+  TipRows,
+} from "@/shared/components/tip-parts";
 import { cn } from "@/shared/utils/cn";
+import { plural } from "@/shared/utils/plural";
 
 export type LibraryCreateResult =
   | { choice: LibraryChoice; status: "success" }
@@ -60,36 +69,36 @@ const toSearchText = (text: string) =>
 const newItemId = "new";
 
 /*
- * A picker option's name and, for a choice that explains itself (Voydex's
- * rules), what it asks: on hover over the name, as every picker's option;
- * on a touch screen, which has no hover, under the name instead.
+ * A preset's tip: each of its rules with what it does, and which of them
+ * the Play already keeps.
  */
-const ChoiceOptionLabel = ({
-  description,
-  meta,
+export const BundleTip = ({
+  choices,
+  keptIds,
   name,
+  noun,
 }: {
-  description?: string | null;
-  /* A quiet word after the name, such as a preset's "4 rules". */
-  meta?: string;
+  choices: readonly LibraryChoice[];
+  keptIds: readonly string[];
   name: string;
+  noun: "rule" | "tag";
 }) => (
-  <span className="grid min-w-0 flex-1">
-    <span className="truncate">
-      <HoverInfo inline info={description} name={name} side="right">
-        {name}
-      </HoverInfo>
-      {meta ? <span className="text-ink-3 copy-meta ml-2">{meta}</span> : null}
-    </span>
-    {description ? (
-      <span
-        aria-hidden
-        className="text-ink-2 copy-meta hidden whitespace-normal pointer-coarse:block"
-      >
-        {description}
-      </span>
-    ) : null}
-  </span>
+  <TipCard width="lg">
+    <TipHead name={name} sub={plural(choices.length, noun, `${noun}s`)} />
+    <TipBody>
+      <TipRows>
+        {choices.map((choice) => (
+          <TipRow
+            key={choice.id}
+            name={choice.name}
+            detail={choice.description}
+            chip={keptIds.includes(choice.id) ? "Added" : undefined}
+            tone="plain"
+          />
+        ))}
+      </TipRows>
+    </TipBody>
+  </TipCard>
 );
 
 /*
@@ -98,8 +107,9 @@ const ChoiceOptionLabel = ({
  * Library with a search. A name nothing has yet offers Create, which makes
  * it in your Library and adds it here; the foot links to the Library, where
  * names are fixed and deleted for good. A choice with options (Monotype's
- * type) opens them from its chip, and right after it's added; one that
- * explains itself shows an "i" with its explanation in the list.
+ * type) opens them from its chip, and right after it's added. In the list
+ * a choice that explains itself opens what it asks from its row, and a
+ * preset its rules, each with what it does (`OptionTip`).
  */
 export const LibraryChoiceField = ({
   addLabel,
@@ -224,13 +234,43 @@ export const LibraryChoiceField = ({
     if (waiting) openOptions(waiting);
   };
 
+  const getItemCard = (item: PickerItem) => {
+    if (item.bundle) {
+      return (
+        <BundleTip
+          /* In the order the list below shows them. */
+          choices={known.filter((choice) => item.bundle?.includes(choice.id))}
+          keptIds={selectedIds}
+          name={item.name}
+          noun={noun}
+        />
+      );
+    }
+
+    return item.description ? (
+      <TipNamed name={item.name}>{item.description}</TipNamed>
+    ) : undefined;
+  };
+
   const renderItem = (item: PickerItem) => (
-    <ComboboxItem
+    <OptionTip
       key={item.id}
-      value={item}
-      check={false}
-      aria-label={item.isNew ? undefined : item.name}
-      aria-description={item.description ?? undefined}
+      card={item.isNew ? undefined : getItemCard(item)}
+      row={
+        <ComboboxItem
+          value={item}
+          check={false}
+          /* A preset's count is in its row, so it is in its name too. */
+          aria-label={
+            item.isNew
+              ? undefined
+              : item.bundle
+                ? `${item.name}, ${plural(item.bundle.length, noun, `${noun}s`)}`
+                : item.name
+          }
+          aria-description={item.description ?? undefined}
+        />
+      }
     >
       {item.isNew ? (
         <span className="flex min-w-0 items-center gap-2">
@@ -238,13 +278,17 @@ export const LibraryChoiceField = ({
           <span className="truncate">Create “{item.name}”</span>
         </span>
       ) : (
-        <ChoiceOptionLabel
-          description={item.description}
-          meta={item.bundle ? `${item.bundle.length} rules` : undefined}
-          name={item.name}
-        />
+        <span className="min-w-0 flex-1 truncate">
+          {/* A real space, so the row reads as its name says it. */}
+          {item.name}{" "}
+          {item.bundle ? (
+            <span className="text-ink-3 copy-meta ml-1">
+              {plural(item.bundle.length, noun, `${noun}s`)}
+            </span>
+          ) : null}
+        </span>
       )}
-    </ComboboxItem>
+    </OptionTip>
   );
 
   const create = (newName: string) =>

@@ -51,7 +51,7 @@ type ExplanatoryTipProps = Pick<
    * with a dotted line under it that says so before any hover, on a phone
    * too. `subtle` is a faint "i" at the end of a picker's row, on a touch
    * screen only, as a tap there picks the row; a mouse opens the tip from
-   * the option's name (`HoverInfo`). `raised` is the 24px white bubble, a
+   * the whole row (`OptionTip`). `raised` is the 24px white bubble, a
    * mark on a card's corner that says the card has something to know (a
    * collectible that needs something, a warning).
    */
