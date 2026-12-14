@@ -30,7 +30,8 @@ VALUES
   (10, 'team-star', 'Team Star', 10),
   (11, 'noble', 'Noble Pokémon', 11),
   (12, 'decision', 'Decision', 12),
-  (14, 'promotion-match', 'Promotion Match', 13);
+  (14, 'promotion-match', 'Promotion Match', 13),
+  (15, 'legendary', 'Legendary Pokémon', 14);
 
 INSERT INTO tracking.mainline_milestone_prerequisite_kinds (id, slug, name, description, sort_order)
 VALUES

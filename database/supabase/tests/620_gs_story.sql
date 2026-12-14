@@ -38,7 +38,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 3
                 AND mainline_categories.slug = 'post-game' ORDER BY mainline_milestones.sort_order $$, $$
-            VALUES ('thunder-badge', 'Vermilion Gym'), ('marsh-badge', 'Saffron Gym'), ('power-plant', 'Power Plant'), ('cascade-badge', 'Cerulean Gym'), ('rainbow-badge', 'Celadon Gym'), ('soul-badge', 'Fuchsia Gym'), ('boulder-badge', 'Pewter Gym'), ('volcano-badge', 'Cinnabar Gym'), ('earth-badge', 'Viridian Gym'), ('defeat-red', 'Mt. Silver Cave') $$, 'Gold / Silver''s Post Game walks Kanto in the walkthrough''s order and ends with Red');
+            VALUES ('thunder-badge', 'Vermilion Gym'), ('marsh-badge', 'Saffron Gym'), ('power-plant', 'Power Plant'), ('cascade-badge', 'Cerulean Gym'), ('rainbow-badge', 'Celadon Gym'), ('soul-badge', 'Fuchsia Gym'), ('boulder-badge', 'Pewter Gym'), ('volcano-badge', 'Cinnabar Gym'), ('earth-badge', 'Viridian Gym'), ('red', 'Mt. Silver Cave') $$, 'Gold / Silver''s Post Game walks Kanto in the walkthrough''s order and ends with Red');
 -- The optional beats are Side Content.
 SELECT
     results_eq ($$
@@ -48,7 +48,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 3
                 AND mainline_categories.slug = 'side-content' ORDER BY mainline_milestones.sort_order $$, $$
-            VALUES ('burned-tower'::text, FALSE), ('roaming-raikou', FALSE), ('roaming-entei', FALSE), ('roaming-suicune', FALSE), ('tin-tower', FALSE), ('whirl-islands', FALSE) $$, 'the Burned Tower, the three roaming Pokémon, the Tin Tower and the Whirl Islands are optional Side Content');
+            VALUES ('burned-tower'::text, FALSE), ('roaming-raikou', FALSE), ('roaming-entei', FALSE), ('roaming-suicune', FALSE), ('ho-oh', FALSE), ('lugia', FALSE) $$, 'the Burned Tower, the three roaming Pokémon, the Tin Tower and the Whirl Islands are optional Side Content');
 -- The League fights Silver in Victory Road, the Elite Four, then Champion Lance, each with its team.
 SELECT
     results_eq ($$

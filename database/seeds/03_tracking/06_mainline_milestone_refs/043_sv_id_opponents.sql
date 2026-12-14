@@ -44,7 +44,7 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (250005, 25004, 25, 'battle-opponent', 1, NULL, NULL),
   -- BB Champion Kieran -> Kieran
   (250006, 25005, 25, 'battle-opponent', 1, NULL, NULL),
-  -- Coastal Biome -> Meloetta
+  -- Meloetta -> Meloetta
   (250010, 25012, 25, 'battle-opponent', 1, 'Coastal Biome, Terarium (leaf cyclone east of the Coastal Outdoor Classroom). You can skip this battle.', NULL),
   -- Perrin's Paradox Photos -> Gouging Fire
   (250011, 25013, 25, 'battle-opponent', 1, 'Area Zero, the highest areas near a communication satellite. You can skip this battle.', NULL),

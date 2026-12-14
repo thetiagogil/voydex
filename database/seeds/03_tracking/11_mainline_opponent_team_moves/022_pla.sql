@@ -103,23 +103,23 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     -- Sabi, Snowpoint Temple: Electivire Lv. 30: Thunder Wave, Thunder Punch
     (220007, 22031, NULL, NULL, NULL, NULL, 3, ARRAY[86, 9]),
     -- Adaman, Lake Valor: Leafeon Lv. 64: Quick Attack, Baby-Doll Eyes, Leaf Blade
-    (220013, 22028, NULL, NULL, NULL, NULL, 1, ARRAY[98, 608, 348]),
+    (220022, 22028, NULL, NULL, NULL, NULL, 1, ARRAY[98, 608, 348]),
     -- Adaman, Lake Valor: Umbreon Lv. 32: Quick Attack, Baby-Doll Eyes, Dark Pulse
-    (220013, 22028, NULL, NULL, NULL, NULL, 2, ARRAY[98, 608, 399]),
+    (220022, 22028, NULL, NULL, NULL, NULL, 2, ARRAY[98, 608, 399]),
     -- Adaman, Lake Valor: Vaporeon Lv. 32: Quick Attack, Baby-Doll Eyes, Aqua Tail
-    (220013, 22028, NULL, NULL, NULL, NULL, 3, ARRAY[98, 608, 401]),
+    (220022, 22028, NULL, NULL, NULL, NULL, 3, ARRAY[98, 608, 401]),
     -- Irida, Pearl Settlement: Glaceon Lv. 64: Quick Attack, Baby-Doll Eyes, Ice Beam
-    (220013, 22024, NULL, NULL, NULL, NULL, 1, ARRAY[98, 608, 58]),
+    (220020, 22024, NULL, NULL, NULL, NULL, 1, ARRAY[98, 608, 58]),
     -- Irida, Pearl Settlement: Espeon Lv. 32: Quick Attack, Baby-Doll Eyes, Psychic
-    (220013, 22024, NULL, NULL, NULL, NULL, 2, ARRAY[98, 608, 94]),
+    (220020, 22024, NULL, NULL, NULL, NULL, 2, ARRAY[98, 608, 94]),
     -- Irida, Pearl Settlement: Flareon Lv. 32: Quick Attack, Baby-Doll Eyes, Flamethrower
-    (220013, 22024, NULL, NULL, NULL, NULL, 3, ARRAY[98, 608, 53]),
+    (220020, 22024, NULL, NULL, NULL, NULL, 3, ARRAY[98, 608, 53]),
     -- Uxie: Uxie Lv. 70: Swift, Extrasensory, Mystical Power, Hypnosis
-    (220013, 22012, NULL, NULL, NULL, NULL, 1, ARRAY[129, 326, 832, 95]),
+    (220020, 22012, NULL, NULL, NULL, NULL, 1, ARRAY[129, 326, 832, 95]),
     -- Mesprit: Mesprit Lv. 70: Swift, Extrasensory, Mystical Power, Recover
-    (220013, 22013, NULL, NULL, NULL, NULL, 1, ARRAY[129, 326, 832, 105]),
+    (220021, 22013, NULL, NULL, NULL, NULL, 1, ARRAY[129, 326, 832, 105]),
     -- Azelf: Azelf Lv. 70: Swift, Double Hit, Extrasensory, Mystical Power
-    (220013, 22014, NULL, NULL, NULL, NULL, 1, ARRAY[129, 458, 326, 832]),
+    (220022, 22014, NULL, NULL, NULL, NULL, 1, ARRAY[129, 458, 326, 832]),
     -- Heatran: Heatran Lv. 70: Iron Head, Crunch, Earth Power, Magma Storm
     (220014, 22015, NULL, NULL, NULL, NULL, 1, ARRAY[442, 242, 414, 463]),
     -- Cresselia: Cresselia Lv. 70: Psycho Cut, Psychic, Moonblast, Lunar Blessing
@@ -131,13 +131,13 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     -- Giratina: Giratina (Origin) Lv. 70: Dragon Claw, Dragon Pulse, Earth Power, Shadow Force
     (220018, 22011, NULL, NULL, NULL, NULL, 1, ARRAY[337, 406, 414, 467]),
     -- Tornadus: Tornadus Lv. 70: Extrasensory, Crunch, Hurricane, Bleakwind Storm
-    (220019, 22019, NULL, NULL, NULL, NULL, 1, ARRAY[326, 242, 542, 846]),
+    (220023, 22019, NULL, NULL, NULL, NULL, 1, ARRAY[326, 242, 542, 846]),
     -- Thundurus: Thundurus Lv. 70: Extrasensory, Crunch, Thunder, Wildbolt Storm
-    (220019, 22020, NULL, NULL, NULL, NULL, 1, ARRAY[326, 242, 87, 847]),
+    (220024, 22020, NULL, NULL, NULL, NULL, 1, ARRAY[326, 242, 87, 847]),
     -- Landorus: Landorus Lv. 70: Extrasensory, Crunch, Earth Power, Sandsear Storm
-    (220019, 22021, NULL, NULL, NULL, NULL, 1, ARRAY[326, 242, 414, 848]),
+    (220025, 22021, NULL, NULL, NULL, NULL, 1, ARRAY[326, 242, 414, 848]),
     -- Enamorus: Enamorus Lv. 70: Extrasensory, Crunch, Moonblast, Springtide Storm
-    (220019, 22022, NULL, NULL, NULL, NULL, 1, ARRAY[326, 242, 585, 831]),
+    (220026, 22022, NULL, NULL, NULL, NULL, 1, ARRAY[326, 242, 585, 831]),
     -- Beni, Stone Portal: Mismagius Lv. 59: Shadow Ball, Power Gem, Extrasensory, Hypnosis
     (220009, 22032, NULL, NULL, NULL, NULL, 1, ARRAY[247, 408, 326, 95]),
     -- Beni, Stone Portal: Sneasler Lv. 59: Dire Claw, Close Combat, Quick Attack

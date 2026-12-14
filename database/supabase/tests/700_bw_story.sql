@@ -27,7 +27,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 11
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'champion-alder'::text, 'Pokémon League'::text), ('side-content', 'swords-of-justice', 'Mistralton Cave'), ('side-content', 'roaming-tornadus-thundurus', 'Route 7'), ('side-content', 'giant-chasm', 'Giant Chasm'), ('side-content', 'abundant-shrine', 'Abundant Shrine') $$, 'Black / White''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'champion-alder'::text, 'Pokémon League'::text), ('side-content', 'cobalion', 'Mistralton Cave'), ('side-content', 'terrakion', 'Victory Road (Black and White)'), ('side-content', 'virizion', 'Pinwheel Forest'), ('side-content', 'roaming-tornadus-thundurus', 'Route 7'), ('side-content', 'kyurem', 'Giant Chasm'), ('side-content', 'landorus', 'Abundant Shrine') $$, 'Black / White''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT
@@ -61,7 +61,7 @@ SELECT
             COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 11 $$, $$
-            VALUES (77, 56, 21) $$, 'Black / White''s roadmap has 77 steps: 56 places and its 21 milestones');
+            VALUES (79, 56, 23) $$, 'Black / White''s roadmap has 79 steps: 56 places and its 23 milestones');
 SELECT
     *
 FROM

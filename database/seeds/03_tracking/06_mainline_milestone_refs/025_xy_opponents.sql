@@ -36,9 +36,9 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (130001, 13015, 13, 'battle-opponent', 1, 'At the café table, right after you pick.', NULL),
   -- Bug Badge -> Viola
   (130003, 13001, 13, 'battle-opponent', 1, NULL, NULL),
-  -- Fossil Choice -> Tierno (Route 5)
+  -- Choose Fossil -> Tierno (Route 5)
   (130005, 13016, 13, 'battle-opponent', 1, 'By the skate park.', 467),
-  -- Fossil Choice -> Tierno & Trevor (Route 7)
+  -- Choose Fossil -> Tierno & Trevor (Route 7)
   (130005, 13017, 13, 'battle-opponent', 2, 'A Multi Battle with Serena or Calem at your side.', 469),
   -- Cliff Badge -> Grant
   (130006, 13002, 13, 'battle-opponent', 1, NULL, NULL),
@@ -112,9 +112,9 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (130017, 13014, 13, 'battle-opponent', 7, 'At the parade in Lumiose City, after the Hall of Fame', NULL),
   -- Kiloude City -> Serena / Calem
   (130026, 13018, 13, 'battle-opponent', 1, NULL, NULL),
-  -- Terminus Cave -> Zygarde
+  -- Zygarde -> Zygarde
   (130023, 13023, 13, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Unknown Dungeon -> Mewtwo
+  -- Mewtwo -> Mewtwo
   (130024, 13024, 13, 'battle-opponent', 1, 'You can skip this battle.', NULL),
   -- Roaming Legendary Bird -> Articuno
   (130025, 13025, 13, 'battle-opponent', 1, 'In the Sea Spirit''s Den, after the chase. You can skip this battle.', NULL),

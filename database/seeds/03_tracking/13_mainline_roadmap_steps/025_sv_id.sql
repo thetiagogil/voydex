@@ -64,7 +64,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (25, 21, NULL, 250009, NULL),
   -- 22: Coastal Biome
   (25, 22, 747, NULL, 'Back in the Terarium, a leaf cyclone turns east of the Coastal Outdoor Classroom.'),
-  -- 23: Coastal Biome (milestone)
+  -- 23: Meloetta (milestone)
   (25, 23, NULL, 250010, NULL),
   -- 24: Area Zero
   (25, 24, 739, NULL, 'Perrin has photos of Pokémon nobody has recorded. She shares them once your Blueberry Pokédex has 200 entries.'),

@@ -29,9 +29,9 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (260015, 260014, 26, 1, 1, NULL),
   -- Reach Rank V <- Reach Rank W
   (260016, 260015, 26, 1, 1, NULL),
-  -- Unlock Mega Evolution <- Reach Rank V
+  -- Rogue Mega Absol <- Reach Rank V
   (260005, 260016, 26, 1, 1, NULL),
-  -- Reach Rank F <- Unlock Mega Evolution
+  -- Reach Rank F <- Rogue Mega Absol
   (260017, 260005, 26, 1, 1, NULL),
   -- Rogue Mega Slowbro <- Reach Rank F
   (260022, 260017, 26, 1, 1, NULL),
@@ -75,9 +75,9 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (260021, 260036, 26, 1, 1, NULL),
   -- Stop the Ange Crisis <- Reach Rank A
   (260008, 260021, 26, 1, 1, NULL),
-  -- The One That Gives opens after Stop the Ange Crisis
+  -- Xerneas opens after Stop the Ange Crisis
   (260010, 260008, 26, 4, 1, NULL),
-  -- The One That Takes opens after Stop the Ange Crisis
+  -- Yveltal opens after Stop the Ange Crisis
   (260011, 260008, 26, 4, 1, NULL),
-  -- To Keep the World in Balance opens after Stop the Ange Crisis
+  -- Zygarde opens after Stop the Ange Crisis
   (260012, 260008, 26, 4, 1, NULL);

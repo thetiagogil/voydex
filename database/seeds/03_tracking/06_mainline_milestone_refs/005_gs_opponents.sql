@@ -100,7 +100,7 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (30023, 3020, 3, 'battle-opponent', 2, NULL, NULL),
   -- Earth Badge -> Blue
   (30024, 3021, 3, 'battle-opponent', 1, NULL, NULL),
-  -- Defeat Red -> Red
+  -- Red -> Red
   (30025, 3022, 3, 'battle-opponent', 1, NULL, NULL),
   -- Burned Tower -> Silver
   (30026, 3023, 3, 'battle-opponent', 1, 'Burned Tower 1F. You can skip this battle.', NULL),
@@ -110,11 +110,11 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (30029, 3025, 3, 'battle-opponent', 1, 'Roams Johto routes (29-46) after the Burned Tower. You can skip this battle.', NULL),
   -- Roaming Suicune -> Suicune
   (30030, 3026, 3, 'battle-opponent', 1, 'Roams Johto routes (29-46) after the Burned Tower. You can skip this battle.', NULL),
-  -- Tin Tower -> Ho-Oh
+  -- Ho-Oh -> Ho-Oh
   (30031, 3027, 3, 'battle-opponent', 1, 'Tin Tower roof. You can skip this battle.', NULL),
-  -- Tin Tower -> Ho-Oh
+  -- Ho-Oh -> Ho-Oh
   (30031, 3028, 3, 'battle-opponent', 2, 'Tin Tower roof. You can skip this battle.', NULL),
-  -- Whirl Islands -> Lugia
+  -- Lugia -> Lugia
   (30032, 3029, 3, 'battle-opponent', 1, 'Whirl Islands, Lugia''s chamber (B2F). You can skip this battle.', NULL),
-  -- Whirl Islands -> Lugia
+  -- Lugia -> Lugia
   (30032, 3030, 3, 'battle-opponent', 2, 'Whirl Islands, Lugia''s chamber (B2F). You can skip this battle.', NULL);

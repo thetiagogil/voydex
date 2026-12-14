@@ -27,7 +27,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 9
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'stark-mountain'::text, 'Stark Mountain'::text), ('side-content', 'lake-guardians', 'Lake Valor'), ('side-content', 'roaming-mesprit', 'Lake Verity'), ('side-content', 'roaming-cresselia', 'Fullmoon Island'), ('side-content', 'snowpoint-temple', 'Snowpoint Temple'), ('side-content', 'spear-pillar', 'Spear Pillar'), ('side-content', 'roaming-articuno', 'Eterna City'), ('side-content', 'roaming-zapdos', 'Eterna City'), ('side-content', 'roaming-moltres', 'Eterna City') $$, 'Platinum''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'stark-mountain'::text, 'Stark Mountain'::text), ('post-game', 'heatran', 'Stark Mountain'), ('side-content', 'uxie', 'Lake Acuity'), ('side-content', 'azelf', 'Lake Valor'), ('side-content', 'roaming-mesprit', 'Lake Verity'), ('side-content', 'roaming-cresselia', 'Fullmoon Island'), ('side-content', 'regigigas', 'Snowpoint Temple'), ('side-content', 'dialga', 'Spear Pillar'), ('side-content', 'palkia', 'Spear Pillar'), ('side-content', 'roaming-articuno', 'Eterna City'), ('side-content', 'roaming-zapdos', 'Eterna City'), ('side-content', 'roaming-moltres', 'Eterna City') $$, 'Platinum''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT
@@ -61,7 +61,7 @@ SELECT
             COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 9 $$, $$
-            VALUES (130, 103, 27) $$, 'Platinum''s roadmap has 130 steps: 103 places and its 27 milestones');
+            VALUES (133, 103, 30) $$, 'Platinum''s roadmap has 133 steps: 103 places and its 30 milestones');
 SELECT
     *
 FROM

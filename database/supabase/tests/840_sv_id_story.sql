@@ -25,7 +25,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 25
                 AND mainline_categories.slug <> 'dlc-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id $$, $$
-            VALUES ('side-content'::text, 'mochi-mayhem'::text, 'Mossui Town'::text), ('side-content', 'coastal-biome', 'Coastal Biome'), ('side-content', 'perrins-paradox-photos', 'Area Zero'), ('side-content', 'snacksworth-legendary-treats', 'Blueberry Academy') $$, 'The Indigo Disk''s optional beats sit in their chapters, each at its place');
+            VALUES ('side-content'::text, 'mochi-mayhem'::text, 'Mossui Town'::text), ('side-content', 'meloetta', 'Coastal Biome'), ('side-content', 'perrins-paradox-photos', 'Area Zero'), ('side-content', 'snacksworth-legendary-treats', 'Blueberry Academy') $$, 'The Indigo Disk''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT

@@ -18,7 +18,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 7
                 AND mainline_categories.slug = 'main-story' ORDER BY mainline_milestones.sort_order $$, $$
-            VALUES ('choose-starter', 'Route 101'), ('receive-pokedex', 'Professor Birch''s Laboratory'), ('stone-badge', 'Rustboro Gym'), ('rusturf-tunnel', 'Rusturf Tunnel'), ('knuckle-badge', 'Dewford Gym'), ('oceanic-museum', 'Oceanic Museum'), ('dynamo-badge', 'Mauville Gym'), ('meteor-falls', 'Meteor Falls'), ('mt-chimney', 'Mt. Chimney'), ('heat-badge', 'Lavaridge Gym'), ('balance-badge', 'Petalburg Gym'), ('weather-institute', 'Weather Institute'), ('feather-badge', 'Fortree Gym'), ('mt-pyre', 'Mt. Pyre'), ('magma-hideout', 'Magma Hideout (Jagged Pass)'), ('aqua-hideout', 'Team Aqua Hideout'), ('mind-badge', 'Mossdeep Gym'), ('space-center', 'Mossdeep Space Center'), ('seafloor-cavern', 'Seafloor Cavern'), ('awaken-rayquaza', 'Sky Pillar'), ('rain-badge', 'Sootopolis Gym'), ('pokemon-league', 'Ever Grande City') $$, 'Emerald''s Main Story follows its walkthrough, each beat at its place, and ends at the Pokémon League');
+            VALUES ('choose-starter', 'Route 101'), ('receive-pokedex', 'Professor Birch''s Laboratory'), ('stone-badge', 'Rustboro Gym'), ('rusturf-tunnel', 'Rusturf Tunnel'), ('knuckle-badge', 'Dewford Gym'), ('oceanic-museum', 'Oceanic Museum'), ('dynamo-badge', 'Mauville Gym'), ('meteor-falls', 'Meteor Falls'), ('mt-chimney', 'Mt. Chimney'), ('heat-badge', 'Lavaridge Gym'), ('balance-badge', 'Petalburg Gym'), ('weather-institute', 'Weather Institute'), ('feather-badge', 'Fortree Gym'), ('mt-pyre', 'Mt. Pyre'), ('team-magma-hideout', 'Magma Hideout (Jagged Pass)'), ('team-aqua-hideout', 'Team Aqua Hideout'), ('mind-badge', 'Mossdeep Gym'), ('space-center', 'Mossdeep Space Center'), ('seafloor-cavern', 'Seafloor Cavern'), ('sky-pillar', 'Sky Pillar'), ('rain-badge', 'Sootopolis Gym'), ('pokemon-league', 'Ever Grande City') $$, 'Emerald''s Main Story follows its walkthrough, each beat at its place, and ends at the Pokémon League');
 SELECT
     results_eq ($$
         SELECT
@@ -28,7 +28,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 7
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'lati-choice'::text, 'Littleroot Town'), ('post-game', 'defeat-steven', 'Meteor Falls'), ('side-content', 'fossil-choice', 'Mirage Tower'), ('side-content', 'sky-pillar', 'Sky Pillar'), ('side-content', 'sealed-chamber', 'Sealed Chamber'), ('side-content', 'terra-cave', 'Terra Cave'), ('side-content', 'marine-cave', 'Marine Cave') $$, 'Emerald''s optional beats sit in Post Game and Side Content, each at its place');
+            VALUES ('post-game'::text, 'lati-choice'::text, 'Littleroot Town'), ('post-game', 'steven', 'Meteor Falls'), ('side-content', 'choose-fossil', 'Mirage Tower'), ('side-content', 'rayquaza', 'Sky Pillar'), ('side-content', 'sealed-chamber', 'Sealed Chamber'), ('side-content', 'regirock', 'Route 111'), ('side-content', 'regice', 'Route 105'), ('side-content', 'registeel', 'Route 120'), ('side-content', 'groudon', 'Terra Cave'), ('side-content', 'kyogre', 'Marine Cave') $$, 'Emerald''s optional beats sit in Post Game and Side Content, each at its place');
 -- The League fights Wally in Victory Road, the Elite Four, then Champion Wallace, each with its team.
 SELECT
     results_eq ($$
@@ -59,14 +59,14 @@ SELECT
                 AND (mainline_milestone_opponent_refs.location_id IS NOT NULL
                     OR mainline_milestone_opponent_refs.team_size_limit IS NOT NULL)
             ORDER BY mainline_milestones.sort_order, mainline_milestone_opponent_refs.sort_order $$, $$
-            VALUES ('receive-pokedex'::text, 'may-brendan'::text, 'Route 103'::text, NULL::integer), ('knuckle-badge', 'may-brendan', 'Rustboro City', NULL), ('dynamo-badge', 'may-brendan', 'Route 110', NULL), ('dynamo-badge', 'wally', 'Mauville City', NULL), ('feather-badge', 'may-brendan', 'Route 119', NULL), ('aqua-hideout', 'may-brendan', 'Lilycove City', NULL), ('space-center', 'maxie-tabitha', NULL, 3), ('pokemon-league', 'wally', 'Victory Road', NULL) $$, 'the rival''s five battles and Wally''s two name their places, and the Space Center battle keeps its team limit');
+            VALUES ('receive-pokedex'::text, 'may-brendan'::text, 'Route 103'::text, NULL::integer), ('knuckle-badge', 'may-brendan', 'Rustboro City', NULL), ('dynamo-badge', 'may-brendan', 'Route 110', NULL), ('dynamo-badge', 'wally', 'Mauville City', NULL), ('feather-badge', 'may-brendan', 'Route 119', NULL), ('team-aqua-hideout', 'may-brendan', 'Lilycove City', NULL), ('space-center', 'maxie-tabitha', NULL, 3), ('pokemon-league', 'wally', 'Victory Road', NULL) $$, 'the rival''s five battles and Wally''s two name their places, and the Space Center battle keeps its team limit');
 SELECT
     results_eq ($$
         SELECT
             COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 7 $$, $$
-            VALUES (131, 102, 29) $$, 'Emerald''s roadmap has 131 steps: 102 places and its 29 milestones');
+            VALUES (134, 102, 32) $$, 'Emerald''s roadmap has 134 steps: 102 places and its 32 milestones');
 SELECT
     *
 FROM

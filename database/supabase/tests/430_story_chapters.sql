@@ -67,7 +67,7 @@ SELECT
                         mainline_milestone_prerequisites.milestone_id = mainline_milestones.id
                         AND mainline_milestone_prerequisite_kinds.slug = 'opens-after')
             ORDER BY mainline_milestones.id $$, $$
-            VALUES ('sv', 'grasswither-shrine'), ('sv', 'icerend-shrine'), ('sv', 'groundblight-shrine'), ('sv', 'firescourge-shrine') $$, 'only Scarlet / Violet''s shrines are side content open from the start');
+            VALUES ('sv', 'wo-chien'), ('sv', 'chien-pao'), ('sv', 'ting-lu'), ('sv', 'chi-yu') $$, 'only Scarlet / Violet''s shrines are side content open from the start');
 -- A side-content beat never has more than one opens-after link.
 SELECT
     is_empty ($$
@@ -115,7 +115,7 @@ SELECT
                 mainline_milestones.version_group_id = 7
                 AND mainline_categories.slug = 'main-story'
                 AND mainline_milestones.sort_order BETWEEN 17 AND 21 ORDER BY mainline_milestones.sort_order $$, $$
-            VALUES ('mind-badge'), ('space-center'), ('seafloor-cavern'), ('awaken-rayquaza'), ('rain-badge') $$, 'Emerald''s Space Center and Sky Pillar sit between Mind Badge and Rain Badge');
+            VALUES ('mind-badge'), ('space-center'), ('seafloor-cavern'), ('sky-pillar'), ('rain-badge') $$, 'Emerald''s Space Center and Sky Pillar sit between Mind Badge and Rain Badge');
 -- Gold / Silver, Crystal, HeartGold / SoulSilver: Silver's Cherrygrove battle leads to Zephyr Badge (Gold / Silver names the place, the others note it).
 SELECT
     results_eq ($$

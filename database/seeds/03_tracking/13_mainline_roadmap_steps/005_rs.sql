@@ -14,9 +14,9 @@
 -- place the walkthrough passes (location_id) or a milestone (milestone_id),
 -- which sits at its own place. Places repeat where the walkthrough comes
 -- back. Every Ruby / Sapphire milestone is one step where the walkthrough
--- reaches it: the optional Fossil Choice in the desert after the Heat Badge,
--- the Sealed Chamber on the way to Ever Grande City, the roaming Latios or
--- Latias and the Sky Pillar after the League.
+-- reaches it: the optional fossil choice in the desert after the Heat Badge,
+-- the Sealed Chamber and its three golems on the way to Ever Grande City, the
+-- roaming Latios or Latias and Rayquaza on the Sky Pillar after the League.
 -- A place step carries a note on what happens there. It shows in the place's
 -- detail only, and never lists the Pokémon found there, which the detail
 -- already shows. Where the two versions differ, the note names both teams.
@@ -149,7 +149,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (5, 59, NULL, 50007, NULL, NULL),
   -- 60: Route 111
   (5, 60, 211, NULL, 'With the Go-Goggles the desert is open. Its sandstorm has uncovered two fossils, and the Desert Ruins stand sealed at its south end.', NULL),
-  -- 61: Fossil Choice (milestone)
+  -- 61: Choose Fossil (milestone)
   (5, 61, NULL, 50006, NULL, NULL),
   -- 62: Petalburg City
   (5, 62, 199, NULL, 'Back west through Verdanturf Town and Rustboro City. With four badges, your father accepts your challenge. After you win, Wally''s father next door gives you HM03 Surf.', NULL),
@@ -247,25 +247,31 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (5, 108, 234, NULL, 'The last of the currents, ending by Slateport City. A dive spot on the way leads to the Sealed Chamber.', NULL),
   -- 109: Sealed Chamber (milestone)
   (5, 109, NULL, 50020, NULL, NULL),
-  -- 110: Route 105
-  (5, 110, 205, NULL, 'A side trip by sea between Petalburg City and Dewford Town. Island Cave stands on a small island here.', NULL),
-  -- 111: Route 107
-  (5, 111, 207, NULL, 'A short stretch of sea east of Dewford Town.', NULL),
-  -- 112: Route 108
-  (5, 112, 208, NULL, 'Sea on toward Slateport City. The Abandoned Ship lies aground in the north shallows.', NULL),
-  -- 113: Abandoned Ship
-  (5, 113, 140, NULL, 'A half-sunken ship on Route 108. Find the Scanner in its flooded cabins with Dive, and Captain Stern trades you a DeepSeaTooth or a DeepSeaScale for it.', NULL),
-  -- 114: Ever Grande City
-  (5, 114, 150, NULL, 'Fly to Mossdeep City and Surf south to Route 128, then east. Climb the waterfall with HM07 Waterfall to reach the island''s Pokémon Center, the last stop before Victory Road.', NULL),
-  -- 115: Victory Road
-  (5, 115, 252, NULL, 'A long cave with dark lower floors and boulders to push. Wally stops you near the exit for one more battle.', NULL),
-  -- 116: Ever Grande City
-  (5, 116, 150, NULL, 'Past Victory Road, a stone walkway leads to the Pokémon League. Stock up at its Poké Mart. Once you face the Elite Four, there''s no way out until you win or lose.', NULL),
-  -- 117: Pokémon League (milestone)
-  (5, 117, NULL, 50016, NULL, NULL),
-  -- 118: Roaming Latios or Latias (milestone)
-  (5, 118, NULL, 50022, NULL, NULL),
-  -- 119: Sky Pillar (milestone)
-  (5, 119, NULL, 50021, NULL, NULL),
-  -- 120: Southern Island
-  (5, 120, 247, NULL, 'Sail from Lilycove City with the Eon Ticket, an event item, to this island far to the south. A Pokémon of legend waits there.', NULL);
+  -- 110: Regirock (milestone)
+  (5, 110, NULL, 50030, NULL, NULL),
+  -- 111: Regice (milestone)
+  (5, 111, NULL, 50031, NULL, NULL),
+  -- 112: Registeel (milestone)
+  (5, 112, NULL, 50032, NULL, NULL),
+  -- 113: Route 105
+  (5, 113, 205, NULL, 'A side trip by sea between Petalburg City and Dewford Town. Island Cave stands on a small island here.', NULL),
+  -- 114: Route 107
+  (5, 114, 207, NULL, 'A short stretch of sea east of Dewford Town.', NULL),
+  -- 115: Route 108
+  (5, 115, 208, NULL, 'Sea on toward Slateport City. The Abandoned Ship lies aground in the north shallows.', NULL),
+  -- 116: Abandoned Ship
+  (5, 116, 140, NULL, 'A half-sunken ship on Route 108. Find the Scanner in its flooded cabins with Dive, and Captain Stern trades you a DeepSeaTooth or a DeepSeaScale for it.', NULL),
+  -- 117: Ever Grande City
+  (5, 117, 150, NULL, 'Fly to Mossdeep City and Surf south to Route 128, then east. Climb the waterfall with HM07 Waterfall to reach the island''s Pokémon Center, the last stop before Victory Road.', NULL),
+  -- 118: Victory Road
+  (5, 118, 252, NULL, 'A long cave with dark lower floors and boulders to push. Wally stops you near the exit for one more battle.', NULL),
+  -- 119: Ever Grande City
+  (5, 119, 150, NULL, 'Past Victory Road, a stone walkway leads to the Pokémon League. Stock up at its Poké Mart. Once you face the Elite Four, there''s no way out until you win or lose.', NULL),
+  -- 120: Pokémon League (milestone)
+  (5, 120, NULL, 50016, NULL, NULL),
+  -- 121: Roaming Latios or Latias (milestone)
+  (5, 121, NULL, 50022, NULL, NULL),
+  -- 122: Rayquaza (milestone)
+  (5, 122, NULL, 50021, NULL, NULL),
+  -- 123: Southern Island
+  (5, 123, 247, NULL, 'Sail from Lilycove City with the Eon Ticket, an event item, to this island far to the south. A Pokémon of legend waits there.', NULL);

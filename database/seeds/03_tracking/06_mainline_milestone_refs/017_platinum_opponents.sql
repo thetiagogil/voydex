@@ -94,22 +94,22 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (90020, 9028, 9, 'battle-opponent', 2, 'Stark Mountain, entrance chamber', NULL),
   -- Stark Mountain -> Jupiter
   (90020, 9029, 9, 'battle-opponent', 3, 'Stark Mountain, entrance chamber, right after Mars', NULL),
-  -- Stark Mountain -> Heatran
-  (90020, 9020, 9, 'battle-opponent', 4, 'Stark Mountain, the room where Charon was arrested. You can skip this battle.', NULL),
-  -- Lake Guardians -> Uxie
-  (90021, 9017, 9, 'battle-opponent', 1, 'Acuity Cavern, Lake Acuity. You can skip this battle.', NULL),
-  -- Lake Guardians -> Azelf
-  (90021, 9018, 9, 'battle-opponent', 2, 'Valor Cavern, Lake Valor. You can skip this battle.', NULL),
+  -- Heatran -> Heatran
+  (90033, 9020, 9, 'battle-opponent', 1, 'Stark Mountain, the room where Charon was arrested. You can skip this battle.', NULL),
+  -- Uxie -> Uxie
+  (90034, 9017, 9, 'battle-opponent', 1, 'Acuity Cavern, Lake Acuity. You can skip this battle.', NULL),
+  -- Azelf -> Azelf
+  (90035, 9018, 9, 'battle-opponent', 1, 'Valor Cavern, Lake Valor. You can skip this battle.', NULL),
   -- Roaming Mesprit -> Mesprit
   (90032, 9019, 9, 'battle-opponent', 1, 'Roams Sinnoh after you meet it in Verity Cavern. You can skip this battle.', NULL),
   -- Roaming Cresselia -> Cresselia
   (90022, 9021, 9, 'battle-opponent', 1, 'Roams Sinnoh after you meet it on Fullmoon Island. You can skip this battle.', NULL),
-  -- Snowpoint Temple -> Regigigas
+  -- Regigigas -> Regigigas
   (90023, 9022, 9, 'battle-opponent', 1, 'Snowpoint Temple B5F. You can skip this battle.', NULL),
-  -- Spear Pillar -> Dialga
-  (90024, 9023, 9, 'battle-opponent', 1, 'The blue rift, with the Adamant Orb. You can skip this battle.', NULL),
-  -- Spear Pillar -> Palkia
-  (90024, 9024, 9, 'battle-opponent', 2, 'The pink rift, with the Lustrous Orb. You can skip this battle.', NULL),
+  -- Dialga -> Dialga
+  (90036, 9023, 9, 'battle-opponent', 1, 'The blue rift, with the Adamant Orb. You can skip this battle.', NULL),
+  -- Palkia -> Palkia
+  (90037, 9024, 9, 'battle-opponent', 1, 'The pink rift, with the Lustrous Orb. You can skip this battle.', NULL),
   -- Roaming Articuno -> Articuno
   (90025, 9025, 9, 'battle-opponent', 1, 'Roams Sinnoh. You can skip this battle.', NULL),
   -- Roaming Zapdos -> Zapdos

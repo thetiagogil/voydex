@@ -73,7 +73,7 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (40023, 40017, 4, 1, 1, NULL),
   -- Earth Badge <- Volcano Badge
   (40024, 40023, 4, 1, 1, NULL),
-  -- Defeat Red <- Earth Badge
+  -- Red <- Earth Badge
   (40025, 40024, 4, 1, 1, NULL),
   -- Roaming Raikou opens after Burned Tower
   (40028, 40026, 4, 4, 1, NULL),
@@ -81,9 +81,9 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (40029, 40026, 4, 4, 1, NULL),
   -- Suicune opens after Radio Tower
   (40039, 40027, 4, 4, 1, 'The Radio Tower''s Director gives you the Clear Bell that lets you in.'),
-  -- Tin Tower opens after Pokémon League
+  -- Ho-Oh opens after Pokémon League
   (40030, 40015, 4, 4, 1, 'Needs Raikou, Entei and Suicune caught as well.'),
-  -- Whirl Islands opens after Boulder Badge
+  -- Lugia opens after Boulder Badge
   (40031, 40017, 4, 4, 1, 'The Silver Wing comes from the elder in Pewter City.'),
-  -- Ilex Forest Shrine opens after Pokémon League
+  -- Celebi opens after Pokémon League
   (40032, 40015, 4, 4, 1, 'Virtual Console release only.');

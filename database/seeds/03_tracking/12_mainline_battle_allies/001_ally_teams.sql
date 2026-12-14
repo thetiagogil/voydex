@@ -162,17 +162,17 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (120011, 12035, 12016, 12, NULL, 120001, 'oshawott', NULL, NULL, 2, 521, 52100, 48, 423),
   -- Hugh beside you vs Zinzolin & Grunt [oshawott] 3: Simisear Lv. 48, holds Charcoal
   (120011, 12035, 12016, 12, NULL, 120001, 'oshawott', NULL, NULL, 3, 514, 51400, 48, 312),
-  -- Serena / Calem beside you vs Tierno & Trevor (chose Chespin), Fossil Choice 1: Fletchling Lv. 15
+  -- Serena / Calem beside you vs Tierno & Trevor (chose Chespin), Choose Fossil 1: Fletchling Lv. 15
   (130005, 13017, 13018, 13, NULL, 130001, 'chespin', NULL, NULL, 1, 661, 66100, 15, NULL),
-  -- Serena / Calem beside you vs Tierno & Trevor (chose Chespin), Fossil Choice 2: Braixen Lv. 16
+  -- Serena / Calem beside you vs Tierno & Trevor (chose Chespin), Choose Fossil 2: Braixen Lv. 16
   (130005, 13017, 13018, 13, NULL, 130001, 'chespin', NULL, NULL, 2, 654, 65400, 16, NULL),
-  -- Serena / Calem beside you vs Tierno & Trevor (chose Fennekin), Fossil Choice 1: Fletchling Lv. 15
+  -- Serena / Calem beside you vs Tierno & Trevor (chose Fennekin), Choose Fossil 1: Fletchling Lv. 15
   (130005, 13017, 13018, 13, NULL, 130001, 'fennekin', NULL, NULL, 1, 661, 66100, 15, NULL),
-  -- Serena / Calem beside you vs Tierno & Trevor (chose Fennekin), Fossil Choice 2: Frogadier Lv. 16
+  -- Serena / Calem beside you vs Tierno & Trevor (chose Fennekin), Choose Fossil 2: Frogadier Lv. 16
   (130005, 13017, 13018, 13, NULL, 130001, 'fennekin', NULL, NULL, 2, 657, 65700, 16, NULL),
-  -- Serena / Calem beside you vs Tierno & Trevor (chose Froakie), Fossil Choice 1: Fletchling Lv. 15
+  -- Serena / Calem beside you vs Tierno & Trevor (chose Froakie), Choose Fossil 1: Fletchling Lv. 15
   (130005, 13017, 13018, 13, NULL, 130001, 'froakie', NULL, NULL, 1, 661, 66100, 15, NULL),
-  -- Serena / Calem beside you vs Tierno & Trevor (chose Froakie), Fossil Choice 2: Quilladin Lv. 16
+  -- Serena / Calem beside you vs Tierno & Trevor (chose Froakie), Choose Fossil 2: Quilladin Lv. 16
   (130005, 13017, 13018, 13, NULL, 130001, 'froakie', NULL, NULL, 2, 651, 65100, 16, NULL),
   -- Calem beside you vs Celosia & Bryony [chespin] 1: Meowstic Lv. 37
   (130028, 13031, 13018, 13, NULL, 130001, 'chespin', 'calem', 'Rival is Calem (you play as Serena)', 1, 678, 67800, 37, NULL),

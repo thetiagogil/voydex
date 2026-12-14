@@ -304,9 +304,9 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     -- Palkia: Palkia Lv. 47: Water Pulse, Ancient Power, Dragon Claw, Spacial Rend
     (80018, 8017, NULL, NULL, NULL, NULL, 1, ARRAY[352, 246, 337, 460]),
     -- Uxie: Uxie Lv. 50: Confusion, Yawn, Future Sight, Amnesia
-    (80020, 8018, NULL, NULL, NULL, NULL, 1, ARRAY[93, 281, 248, 133]),
+    (80032, 8018, NULL, NULL, NULL, NULL, 1, ARRAY[93, 281, 248, 133]),
     -- Azelf: Azelf Lv. 50: Confusion, Uproar, Future Sight, Nasty Plot
-    (80020, 8019, NULL, NULL, NULL, NULL, 1, ARRAY[93, 253, 248, 417]),
+    (80033, 8019, NULL, NULL, NULL, NULL, 1, ARRAY[93, 253, 248, 417]),
     -- Mesprit: Mesprit Lv. 50: Confusion, Lucky Chant, Future Sight, Charm
     (80031, 8020, NULL, NULL, NULL, NULL, 1, ARRAY[93, 381, 248, 204]),
     -- Giratina: Giratina Lv. 70: Shadow Force, Heal Block, Earth Power, Slash

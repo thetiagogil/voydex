@@ -297,57 +297,57 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (140018, 14021, 14, NULL, NULL, NULL, NULL, NULL, 1, 384, 38400, 70, NULL, NULL, FALSE),
   -- Deoxys, Delta Episode 1: Deoxys Lv. 80
   (140018, 14022, 14, NULL, NULL, NULL, NULL, NULL, 1, 386, 38600, 80, NULL, NULL, FALSE),
-  -- Regirock, Sealed Chamber 1: Regirock Lv. 40
-  (140021, 14023, 14, NULL, NULL, NULL, NULL, NULL, 1, 377, 37700, 40, NULL, NULL, FALSE),
-  -- Regice, Sealed Chamber 1: Regice Lv. 40
-  (140021, 14024, 14, NULL, NULL, NULL, NULL, NULL, 1, 378, 37800, 40, NULL, NULL, FALSE),
-  -- Registeel, Sealed Chamber 1: Registeel Lv. 40
-  (140021, 14025, 14, NULL, NULL, NULL, NULL, NULL, 1, 379, 37900, 40, NULL, NULL, FALSE),
-  -- Heatran, Scorched Slab 1: Heatran Lv. 50
+  -- Regirock, Regirock 1: Regirock Lv. 40
+  (140042, 14023, 14, NULL, NULL, NULL, NULL, NULL, 1, 377, 37700, 40, NULL, NULL, FALSE),
+  -- Regice, Regice 1: Regice Lv. 40
+  (140043, 14024, 14, NULL, NULL, NULL, NULL, NULL, 1, 378, 37800, 40, NULL, NULL, FALSE),
+  -- Registeel, Registeel 1: Registeel Lv. 40
+  (140044, 14025, 14, NULL, NULL, NULL, NULL, NULL, 1, 379, 37900, 40, NULL, NULL, FALSE),
+  -- Heatran, Heatran 1: Heatran Lv. 50
   (140022, 14026, 14, NULL, NULL, NULL, NULL, NULL, 1, 485, 48500, 50, NULL, NULL, FALSE),
-  -- Ho-Oh, Sea Mauville 1: Ho-Oh Lv. 50, holds Sacred Ash
+  -- Ho-Oh, Ho-Oh or Lugia 1: Ho-Oh Lv. 50, holds Sacred Ash
   (140023, 14027, 14, NULL, NULL, NULL, NULL, NULL, 1, 250, 25000, 50, 503, NULL, FALSE),
-  -- Lugia, Sea Mauville 1: Lugia Lv. 50
+  -- Lugia, Ho-Oh or Lugia 1: Lugia Lv. 50
   (140023, 14028, 14, NULL, NULL, NULL, NULL, NULL, 1, 249, 24900, 50, NULL, NULL, FALSE),
-  -- Cresselia, Crescent Isle 1: Cresselia Lv. 50
+  -- Cresselia, Cresselia 1: Cresselia Lv. 50
   (140024, 14029, 14, NULL, NULL, NULL, NULL, NULL, 1, 488, 48800, 50, NULL, NULL, FALSE),
-  -- Tornadus, Storm Clouds 1: Tornadus Lv. 50
-  (140025, 14030, 14, NULL, NULL, NULL, NULL, NULL, 1, 641, 64100, 50, NULL, NULL, FALSE),
-  -- Thundurus, Storm Clouds 1: Thundurus Lv. 50
-  (140025, 14031, 14, NULL, NULL, NULL, NULL, NULL, 1, 642, 64200, 50, NULL, NULL, FALSE),
-  -- Landorus, Storm Clouds 1: Landorus Lv. 50
-  (140025, 14032, 14, NULL, NULL, NULL, NULL, NULL, 1, 645, 64500, 50, NULL, NULL, FALSE),
-  -- Regigigas, Regigigas in Island Cave 1: Regigigas Lv. 50
+  -- Tornadus, Tornadus or Thundurus 1: Tornadus Lv. 50
+  (140045, 14030, 14, NULL, NULL, NULL, NULL, NULL, 1, 641, 64100, 50, NULL, NULL, FALSE),
+  -- Thundurus, Tornadus or Thundurus 1: Thundurus Lv. 50
+  (140045, 14031, 14, NULL, NULL, NULL, NULL, NULL, 1, 642, 64200, 50, NULL, NULL, FALSE),
+  -- Landorus, Landorus 1: Landorus Lv. 50
+  (140046, 14032, 14, NULL, NULL, NULL, NULL, NULL, 1, 645, 64500, 50, NULL, NULL, FALSE),
+  -- Regigigas, Regigigas 1: Regigigas Lv. 50
   (140026, 14033, 14, NULL, NULL, NULL, NULL, NULL, 1, 486, 48600, 50, NULL, NULL, FALSE),
-  -- Raikou, Trackless Forest 1: Raikou Lv. 50
-  (140027, 14034, 14, NULL, NULL, NULL, NULL, NULL, 1, 243, 24300, 50, NULL, NULL, FALSE),
-  -- Entei, Trackless Forest 1: Entei Lv. 50
-  (140027, 14035, 14, NULL, NULL, NULL, NULL, NULL, 1, 244, 24400, 50, NULL, NULL, FALSE),
-  -- Suicune, Trackless Forest 1: Suicune Lv. 50
-  (140027, 14036, 14, NULL, NULL, NULL, NULL, NULL, 1, 245, 24500, 50, NULL, NULL, FALSE),
-  -- Uxie, Nameless Cavern 1: Uxie Lv. 50
-  (140028, 14037, 14, NULL, NULL, NULL, NULL, NULL, 1, 480, 48000, 50, NULL, NULL, FALSE),
-  -- Mesprit, Nameless Cavern 1: Mesprit Lv. 50
-  (140028, 14038, 14, NULL, NULL, NULL, NULL, NULL, 1, 481, 48100, 50, NULL, NULL, FALSE),
-  -- Azelf, Nameless Cavern 1: Azelf Lv. 50
-  (140028, 14039, 14, NULL, NULL, NULL, NULL, NULL, 1, 482, 48200, 50, NULL, NULL, FALSE),
-  -- Palkia, Dimensional Rift 1: Palkia Lv. 50
-  (140029, 14040, 14, NULL, NULL, NULL, NULL, NULL, 1, 484, 48400, 50, NULL, NULL, FALSE),
-  -- Dialga, Dimensional Rift 1: Dialga Lv. 50
-  (140029, 14041, 14, NULL, NULL, NULL, NULL, NULL, 1, 483, 48300, 50, NULL, NULL, FALSE),
-  -- Giratina, Dimensional Rift 1: Giratina Lv. 50
-  (140029, 14042, 14, NULL, NULL, NULL, NULL, NULL, 1, 487, 48700, 50, NULL, NULL, FALSE),
-  -- Cobalion, Pathless Plain 1: Cobalion Lv. 50
-  (140030, 14043, 14, NULL, NULL, NULL, NULL, NULL, 1, 638, 63800, 50, NULL, NULL, FALSE),
-  -- Terrakion, Pathless Plain 1: Terrakion Lv. 50
-  (140030, 14044, 14, NULL, NULL, NULL, NULL, NULL, 1, 639, 63900, 50, NULL, NULL, FALSE),
-  -- Virizion, Pathless Plain 1: Virizion Lv. 50
-  (140030, 14045, 14, NULL, NULL, NULL, NULL, NULL, 1, 640, 64000, 50, NULL, NULL, FALSE),
-  -- Reshiram, Fabled Cave 1: Reshiram Lv. 50
+  -- Raikou, Raikou 1: Raikou Lv. 50
+  (140047, 14034, 14, NULL, NULL, NULL, NULL, NULL, 1, 243, 24300, 50, NULL, NULL, FALSE),
+  -- Entei, Entei 1: Entei Lv. 50
+  (140048, 14035, 14, NULL, NULL, NULL, NULL, NULL, 1, 244, 24400, 50, NULL, NULL, FALSE),
+  -- Suicune, Suicune 1: Suicune Lv. 50
+  (140049, 14036, 14, NULL, NULL, NULL, NULL, NULL, 1, 245, 24500, 50, NULL, NULL, FALSE),
+  -- Uxie, Uxie 1: Uxie Lv. 50
+  (140050, 14037, 14, NULL, NULL, NULL, NULL, NULL, 1, 480, 48000, 50, NULL, NULL, FALSE),
+  -- Mesprit, Mesprit 1: Mesprit Lv. 50
+  (140051, 14038, 14, NULL, NULL, NULL, NULL, NULL, 1, 481, 48100, 50, NULL, NULL, FALSE),
+  -- Azelf, Azelf 1: Azelf Lv. 50
+  (140052, 14039, 14, NULL, NULL, NULL, NULL, NULL, 1, 482, 48200, 50, NULL, NULL, FALSE),
+  -- Palkia, Palkia or Dialga 1: Palkia Lv. 50
+  (140053, 14040, 14, NULL, NULL, NULL, NULL, NULL, 1, 484, 48400, 50, NULL, NULL, FALSE),
+  -- Dialga, Palkia or Dialga 1: Dialga Lv. 50
+  (140053, 14041, 14, NULL, NULL, NULL, NULL, NULL, 1, 483, 48300, 50, NULL, NULL, FALSE),
+  -- Giratina, Giratina 1: Giratina Lv. 50
+  (140054, 14042, 14, NULL, NULL, NULL, NULL, NULL, 1, 487, 48700, 50, NULL, NULL, FALSE),
+  -- Cobalion, Cobalion 1: Cobalion Lv. 50
+  (140055, 14043, 14, NULL, NULL, NULL, NULL, NULL, 1, 638, 63800, 50, NULL, NULL, FALSE),
+  -- Terrakion, Terrakion 1: Terrakion Lv. 50
+  (140056, 14044, 14, NULL, NULL, NULL, NULL, NULL, 1, 639, 63900, 50, NULL, NULL, FALSE),
+  -- Virizion, Virizion 1: Virizion Lv. 50
+  (140057, 14045, 14, NULL, NULL, NULL, NULL, NULL, 1, 640, 64000, 50, NULL, NULL, FALSE),
+  -- Reshiram, Reshiram or Zekrom 1: Reshiram Lv. 50
   (140031, 14046, 14, NULL, NULL, NULL, NULL, NULL, 1, 643, 64300, 50, NULL, NULL, FALSE),
-  -- Zekrom, Fabled Cave 1: Zekrom Lv. 50
+  -- Zekrom, Reshiram or Zekrom 1: Zekrom Lv. 50
   (140031, 14047, 14, NULL, NULL, NULL, NULL, NULL, 1, 644, 64400, 50, NULL, NULL, FALSE),
-  -- Kyurem, Gnarled Den 1: Kyurem Lv. 50
+  -- Kyurem, Kyurem 1: Kyurem Lv. 50
   (140032, 14048, 14, NULL, NULL, NULL, NULL, NULL, 1, 646, 64600, 50, NULL, NULL, FALSE),
   -- Zinnia, Granite Cave 1: Tyrantrum Lv. 55
   (140018, 14049, 14, NULL, NULL, NULL, NULL, NULL, 1, 697, 69700, 55, NULL, NULL, FALSE),

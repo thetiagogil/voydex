@@ -259,21 +259,21 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     -- Hugh: Serperior Lv. 64: Leaf Storm, Leaf Blade, Dragon Tail, Coil
     (120028, 12016, NULL, 120001, 'oshawott', NULL, 6, ARRAY[437, 348, 525, 489]),
     -- Cobalion: Cobalion Lv. 45: Helping Hand, Retaliate, Iron Head, Sacred Sword
-    (120019, 12018, NULL, NULL, NULL, NULL, 1, ARRAY[270, 514, 442, 533]),
+    (120032, 12018, NULL, NULL, NULL, NULL, 1, ARRAY[270, 514, 442, 533]),
     -- Virizion: Virizion Lv. 45: Helping Hand, Retaliate, Giga Drain, Sacred Sword
-    (120019, 12019, NULL, NULL, NULL, NULL, 1, ARRAY[270, 514, 202, 533]),
+    (120033, 12019, NULL, NULL, NULL, NULL, 1, ARRAY[270, 514, 202, 533]),
     -- Terrakion: Terrakion Lv. 45: Helping Hand, Retaliate, Rock Slide, Sacred Sword
-    (120019, 12020, NULL, NULL, NULL, NULL, 1, ARRAY[270, 514, 157, 533]),
+    (120034, 12020, NULL, NULL, NULL, NULL, 1, ARRAY[270, 514, 157, 533]),
     -- Latios: Latios Lv. 68: Psycho Shift, Dragon Dance, Psychic, Heal Pulse
     (120020, 12021, NULL, NULL, NULL, NULL, 1, ARRAY[375, 349, 94, 505]),
     -- Latias: Latias Lv. 68: Psycho Shift, Charm, Psychic, Heal Pulse
     (120020, 12022, NULL, NULL, NULL, NULL, 1, ARRAY[375, 204, 94, 505]),
     -- Uxie: Uxie Lv. 65: Future Sight, Amnesia, Extrasensory, Flail
-    (120021, 12023, NULL, NULL, NULL, NULL, 1, ARRAY[248, 133, 326, 175]),
+    (120035, 12023, NULL, NULL, NULL, NULL, 1, ARRAY[248, 133, 326, 175]),
     -- Mesprit: Mesprit Lv. 65: Future Sight, Charm, Extrasensory, Copycat
-    (120021, 12024, NULL, NULL, NULL, NULL, 1, ARRAY[248, 204, 326, 383]),
+    (120036, 12024, NULL, NULL, NULL, NULL, 1, ARRAY[248, 204, 326, 383]),
     -- Azelf: Azelf Lv. 65: Future Sight, Nasty Plot, Extrasensory, Last Resort
-    (120021, 12025, NULL, NULL, NULL, NULL, 1, ARRAY[248, 417, 326, 387]),
+    (120037, 12025, NULL, NULL, NULL, NULL, 1, ARRAY[248, 417, 326, 387]),
     -- Zekrom: Zekrom Lv. 70: Zen Headbutt, Fusion Bolt, Dragon Claw, Imprison
     (120022, 12026, NULL, NULL, NULL, NULL, 1, ARRAY[428, 559, 337, 286]),
     -- Reshiram: Reshiram Lv. 70: Extrasensory, Fusion Flare, Dragon Pulse, Imprison
@@ -281,11 +281,11 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     -- Kyurem: Kyurem Lv. 70: Scary Face, Glaciate, Dragon Pulse, Imprison
     (120023, 12017, NULL, NULL, NULL, NULL, 1, ARRAY[184, 549, 406, 286]),
     -- Regirock: Regirock Lv. 65: Iron Defense, Charge Beam, Lock-On, Zap Cannon
-    (120024, 12028, NULL, NULL, NULL, NULL, 1, ARRAY[334, 451, 199, 192]),
+    (120038, 12028, NULL, NULL, NULL, NULL, 1, ARRAY[334, 451, 199, 192]),
     -- Registeel: Registeel Lv. 65: Amnesia, Charge Beam, Lock-On, Zap Cannon
-    (120024, 12029, NULL, NULL, NULL, NULL, 1, ARRAY[133, 451, 199, 192]),
+    (120039, 12029, NULL, NULL, NULL, NULL, 1, ARRAY[133, 451, 199, 192]),
     -- Regice: Regice Lv. 65: Amnesia, Charge Beam, Lock-On, Zap Cannon
-    (120024, 12030, NULL, NULL, NULL, NULL, 1, ARRAY[133, 451, 199, 192]),
+    (120040, 12030, NULL, NULL, NULL, NULL, 1, ARRAY[133, 451, 199, 192]),
     -- Regigigas: Regigigas Lv. 68: Revenge, Wide Guard, Zen Headbutt, Payback
     (120025, 12031, NULL, NULL, NULL, NULL, 1, ARRAY[279, 469, 428, 371]),
     -- Heatran: Heatran Lv. 68: Scary Face, Lava Plume, Fire Spin, Iron Head

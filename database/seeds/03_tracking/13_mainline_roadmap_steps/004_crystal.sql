@@ -192,9 +192,9 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (4, 80, 21, NULL, 'The last Pokémon Center and Poké Mart before the League. Once you face the Elite Four, there''s no way out until you win or lose.'),
   -- 81: Pokémon League (milestone)
   (4, 81, NULL, 40015, NULL),
-  -- 82: Tin Tower (milestone)
+  -- 82: Ho-Oh (milestone)
   (4, 82, NULL, 40030, NULL),
-  -- 83: Ilex Forest Shrine (milestone)
+  -- 83: Celebi (milestone)
   (4, 83, NULL, 40032, NULL),
   -- 84: New Bark Town
   (4, 84, 101, NULL, 'After the credits you wake up at home. Professor Elm gives you the S.S. Ticket for the ship to Kanto.'),
@@ -278,7 +278,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (4, 123, 104, NULL, 'Brock''s Gym uses Rock types. The Museum is closed for renovations. An old man on the east side gives you the Silver Wing.'),
   -- 124: Boulder Badge (milestone)
   (4, 124, NULL, 40017, NULL),
-  -- 125: Whirl Islands (milestone)
+  -- 125: Lugia (milestone)
   (4, 125, NULL, 40031, NULL),
   -- 126: Route 3
   (4, 126, 56, NULL, 'East of Pewter City to Mt. Moon.'),
@@ -316,5 +316,5 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (4, 142, 109, NULL, 'The road to Mt. Silver. A retired celebrity, in a house behind a tree that needs Cut, gives you TM47 Steel Wing.'),
   -- 143: Mt. Silver
   (4, 143, 98, NULL, 'A Pokémon Center stands at the foot of the mountain, the last stop before the climb.'),
-  -- 144: Defeat Red (milestone)
+  -- 144: Red (milestone)
   (4, 144, NULL, 40025, NULL);

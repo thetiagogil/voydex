@@ -333,13 +333,13 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (10017, 1014, 1, NULL, 10001, 'squirtle', NULL, NULL, 5, 65, 6500, 50),
   -- Blue (chose Squirtle), Pokémon League (Route 22) 6: Venusaur Lv. 53
   (10017, 1014, 1, NULL, 10001, 'squirtle', NULL, NULL, 6, 3, 300, 53),
-  -- Zapdos, Power Plant 1: Zapdos Lv. 50
+  -- Zapdos, Zapdos 1: Zapdos Lv. 50
   (10023, 1016, 1, NULL, NULL, NULL, NULL, NULL, 1, 145, 14500, 50),
-  -- Articuno, Seafoam Islands 1: Articuno Lv. 50
+  -- Articuno, Articuno 1: Articuno Lv. 50
   (10024, 1017, 1, NULL, NULL, NULL, NULL, NULL, 1, 144, 14400, 50),
-  -- Moltres, Victory Road 1: Moltres Lv. 50
+  -- Moltres, Moltres 1: Moltres Lv. 50
   (10025, 1018, 1, NULL, NULL, NULL, NULL, NULL, 1, 146, 14600, 50),
-  -- Mewtwo, Cerulean Cave 1: Mewtwo Lv. 70
+  -- Mewtwo, Mewtwo 1: Mewtwo Lv. 70
   (10026, 1019, 1, NULL, NULL, NULL, NULL, NULL, 1, 150, 15000, 70),
   -- Marowak, Pokémon Tower 1: Marowak Lv. 30
   (10021, 1020, 1, NULL, NULL, NULL, NULL, NULL, 1, 105, 10500, 30);

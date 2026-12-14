@@ -50,21 +50,21 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (270016, 27022, 27, 'battle-opponent', 6, 'In an unknown zone a Special Scan opens. You can skip this battle.', NULL),
   -- Special Scans -> Meloetta
   (270016, 27023, 27, 'battle-opponent', 7, 'In an unknown zone a Special Scan opens. You can skip this battle.', NULL),
-  -- Collecting Four Drives -> Genesect
+  -- Genesect -> Genesect
   (270007, 27006, 27, 'battle-opponent', 1, 'In Hyperspace Lumiose, through the distortion at the wall. You can skip this battle.', NULL),
-  -- The Stealthy Shadow -> Marshadow
+  -- Marshadow -> Marshadow
   (270008, 27007, 27, 'battle-opponent', 1, 'On the battle court. You can skip this battle.', NULL),
-  -- Dreams of Meltan -> Meltan
+  -- Meltan -> Meltan
   (270009, 27008, 27, 'battle-opponent', 1, 'By the bank. You can skip this battle.', NULL),
-  -- Volcanion Unleashed -> Volcanion
+  -- Volcanion -> Volcanion
   (270010, 27009, 27, 'battle-opponent', 1, 'In the basement room. You can skip this battle.', NULL),
-  -- The Djinn Unbound -> Hoopa
+  -- Hoopa -> Hoopa
   (270011, 27010, 27, 'battle-opponent', 1, 'You can skip this battle.', NULL),
-  -- Raging Lightning -> Rogue Mega Zeraora
+  -- Rogue Mega Zeraora -> Rogue Mega Zeraora
   (270024, 27024, 27, 'battle-opponent', 1, 'In Hyperspace Lumiose, through the distortion. You can skip this battle.', NULL),
-  -- Capture Groudon -> Groudon
+  -- Rogue Primal Groudon -> Groudon
   (270004, 27002, 27, 'battle-opponent', 1, NULL, NULL),
-  -- Capture Kyogre -> Kyogre
+  -- Rogue Primal Kyogre -> Kyogre
   (270005, 27003, 27, 'battle-opponent', 1, NULL, NULL),
   -- Rogue Mega Rayquaza -> Rayquaza
   (270006, 27004, 27, 'battle-opponent', 1, NULL, NULL);

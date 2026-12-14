@@ -61,9 +61,15 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (50016, 50011, 5, 1, 1, NULL),
   -- Roaming Latios or Latias <- Pokémon League
   (50022, 50016, 5, 1, 1, NULL),
-  -- Fossil Choice opens after Heat Badge
+  -- Choose Fossil opens after Heat Badge
   (50006, 50007, 5, 4, 1, 'The Go-Goggles you get after the Heat Badge let you into the desert.'),
   -- Sealed Chamber opens after Mind Badge
   (50020, 50010, 5, 4, 1, 'Needs Dive, and a Relicanth and a Wailord.'),
-  -- Sky Pillar opens after Pokémon League
+  -- Regirock opens after Sealed Chamber
+  (50030, 50020, 5, 4, 1, NULL),
+  -- Regice opens after Sealed Chamber
+  (50031, 50020, 5, 4, 1, NULL),
+  -- Registeel opens after Sealed Chamber
+  (50032, 50020, 5, 4, 1, NULL),
+  -- Rayquaza opens after Pokémon League
   (50021, 50016, 5, 4, 1, NULL);

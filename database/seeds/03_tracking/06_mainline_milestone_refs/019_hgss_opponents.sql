@@ -80,11 +80,11 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (100029, 10044, 10, 'battle-opponent', 5, 'Goldenrod Radio Tower, observation deck', NULL),
   -- Rising Badge -> Clair
   (100010, 10008, 10, 'battle-opponent', 1, NULL, NULL),
-  -- Kimono Girls' Ritual -> Kimono Girls
+  -- Kimono Girls -> Kimono Girls
   (100030, 10047, 10, 'battle-opponent', 1, 'Five battles in a row: Zuki, Naoko, Miki, Sayo and Kuni, one Pokémon each', NULL),
-  -- Kimono Girls' Ritual -> Ho-Oh (HeartGold)
+  -- Kimono Girls -> Ho-Oh (HeartGold)
   (100030, 10024, 10, 'battle-opponent', 2, 'On the roof of the Bell Tower, once the Kimono Girls have danced (HeartGold)', NULL),
-  -- Kimono Girls' Ritual -> Lugia (SoulSilver)
+  -- Kimono Girls -> Lugia (SoulSilver)
   (100030, 10025, 10, 'battle-opponent', 3, 'In the deepest chamber of the Whirl Islands, once the Kimono Girls have danced (SoulSilver)', NULL),
   -- Pokémon League -> Silver (Victory Road)
   (100015, 10023, 10, 'battle-opponent', 1, NULL, 75),
@@ -116,7 +116,7 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (100023, 10020, 10, 'battle-opponent', 2, NULL, NULL),
   -- Earth Badge -> Blue
   (100024, 10021, 10, 'battle-opponent', 1, NULL, NULL),
-  -- Defeat Red -> Red
+  -- Red -> Red
   (100025, 10022, 10, 'battle-opponent', 1, NULL, NULL),
   -- Roaming Raikou -> Raikou
   (100031, 10026, 10, 'battle-opponent', 1, 'Roams Johto''s routes after the Burned Tower. You can skip this battle.', NULL),
@@ -126,25 +126,25 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (100033, 10028, 10, 'battle-opponent', 1, 'Roams Kanto''s routes. You can skip this battle.', NULL),
   -- Roaming Latias or Latios -> Latios (SoulSilver)
   (100033, 10029, 10, 'battle-opponent', 2, 'Roams Kanto''s routes. You can skip this battle.', NULL),
-  -- Route 25 -> Suicune
+  -- Suicune -> Suicune
   (100034, 10030, 10, 'battle-opponent', 1, 'Outside Bill''s house. You can skip this battle.', NULL),
-  -- Power Plant -> Zapdos
+  -- Zapdos -> Zapdos
   (100035, 10031, 10, 'battle-opponent', 1, 'Route 10, outside the Power Plant. You can skip this battle.', NULL),
-  -- Seafoam Islands -> Articuno
+  -- Articuno -> Articuno
   (100036, 10032, 10, 'battle-opponent', 1, 'Seafoam Islands B4F. You can skip this battle.', NULL),
-  -- Mt. Silver Cave -> Moltres
+  -- Moltres -> Moltres
   (100037, 10033, 10, 'battle-opponent', 1, 'Moltres''s chamber. You can skip this battle.', NULL),
-  -- Cerulean Cave -> Mewtwo
+  -- Mewtwo -> Mewtwo
   (100038, 10034, 10, 'battle-opponent', 1, 'Cerulean Cave B1F. You can skip this battle.', NULL),
-  -- Pewter City Wing -> Lugia (HeartGold)
-  (100039, 10035, 10, 'battle-opponent', 1, 'Whirl Islands, Lugia''s chamber. You can skip this battle.', NULL),
-  -- Pewter City Wing -> Ho-Oh (SoulSilver)
-  (100039, 10036, 10, 'battle-opponent', 2, 'Bell Tower roof. You can skip this battle.', NULL),
-  -- Embedded Tower -> Kyogre (HeartGold)
-  (100040, 10037, 10, 'battle-opponent', 1, 'With the Blue Orb. You can skip this battle.', NULL),
-  -- Embedded Tower -> Groudon (SoulSilver)
-  (100040, 10038, 10, 'battle-opponent', 2, 'With the Red Orb. You can skip this battle.', NULL),
-  -- Embedded Tower -> Rayquaza
-  (100040, 10039, 10, 'battle-opponent', 3, 'With the Jade Orb. You can skip this battle.', NULL),
+  -- Lugia -> Lugia (HeartGold)
+  (100048, 10035, 10, 'battle-opponent', 1, 'Whirl Islands, Lugia''s chamber. You can skip this battle.', NULL),
+  -- Ho-Oh -> Ho-Oh (SoulSilver)
+  (100049, 10036, 10, 'battle-opponent', 1, 'Bell Tower roof. You can skip this battle.', NULL),
+  -- Kyogre or Groudon -> Kyogre (HeartGold)
+  (100050, 10037, 10, 'battle-opponent', 1, 'With the Blue Orb. You can skip this battle.', NULL),
+  -- Kyogre or Groudon -> Groudon (SoulSilver)
+  (100050, 10038, 10, 'battle-opponent', 2, 'With the Red Orb. You can skip this battle.', NULL),
+  -- Rayquaza -> Rayquaza
+  (100051, 10039, 10, 'battle-opponent', 1, 'With the Jade Orb. You can skip this battle.', NULL),
   -- Dragon's Den -> Clair & Lance
   (100041, 10045, 10, 'battle-opponent', 1, 'A Multi Battle with Silver at your side. You can skip this battle.', NULL);

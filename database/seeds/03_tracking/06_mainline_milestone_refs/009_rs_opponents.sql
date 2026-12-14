@@ -104,11 +104,11 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (50022, 5024, 5, 'battle-opponent', 1, 'Roams Hoenn routes. You can skip this battle.', NULL),
   -- Roaming Latios or Latias -> Latias (Sapphire)
   (50022, 5025, 5, 'battle-opponent', 2, 'Roams Hoenn routes. You can skip this battle.', NULL),
-  -- Sealed Chamber -> Regirock
-  (50020, 5020, 5, 'battle-opponent', 1, 'Desert Ruins (Route 111). You can skip this battle.', NULL),
-  -- Sealed Chamber -> Regice
-  (50020, 5021, 5, 'battle-opponent', 2, 'Island Cave (Route 105). You can skip this battle.', NULL),
-  -- Sealed Chamber -> Registeel
-  (50020, 5022, 5, 'battle-opponent', 3, 'Ancient Tomb (Route 120). You can skip this battle.', NULL),
-  -- Sky Pillar -> Rayquaza
+  -- Regirock -> Regirock
+  (50030, 5020, 5, 'battle-opponent', 1, 'Desert Ruins (Route 111). You can skip this battle.', NULL),
+  -- Regice -> Regice
+  (50031, 5021, 5, 'battle-opponent', 1, 'Island Cave (Route 105). You can skip this battle.', NULL),
+  -- Registeel -> Registeel
+  (50032, 5022, 5, 'battle-opponent', 1, 'Ancient Tomb (Route 120). You can skip this battle.', NULL),
+  -- Rayquaza -> Rayquaza
   (50021, 5023, 5, 'battle-opponent', 1, 'Sky Pillar summit. You can skip this battle.', NULL);

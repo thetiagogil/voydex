@@ -53,11 +53,15 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (110016, 110010, 11, 1, 1, NULL),
   -- Champion Alder <- Pokémon League
   (110017, 110016, 11, 1, 1, NULL),
-  -- Swords of Justice opens after Jet Badge
-  (110019, 110008, 11, 4, 1, 'Needs Surf, which Alder gives you after the Jet Badge.'),
+  -- Cobalion opens after Jet Badge
+  (110028, 110008, 11, 4, 1, 'Needs Surf, which Alder gives you after the Jet Badge.'),
+  -- Terrakion opens after Cobalion
+  (110029, 110028, 11, 4, 1, NULL),
+  -- Virizion opens after Cobalion
+  (110030, 110028, 11, 4, 1, NULL),
   -- Roaming Tornadus or Thundurus opens after Legend Badge
   (110020, 110010, 11, 4, 1, NULL),
-  -- Giant Chasm opens after Pokémon League
+  -- Kyurem opens after Pokémon League
   (110021, 110016, 11, 4, 1, NULL),
-  -- Abundant Shrine opens after Pokémon League
+  -- Landorus opens after Pokémon League
   (110022, 110016, 11, 4, 1, NULL);

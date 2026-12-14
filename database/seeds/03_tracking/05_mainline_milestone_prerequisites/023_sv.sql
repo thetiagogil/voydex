@@ -50,7 +50,7 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (230020, 230019, 23, 1, 1, NULL),
   -- Fighting Crew <- Fairy Crew
   (230021, 230020, 23, 1, 1, NULL),
-  -- Defeat Penny <- Fighting Crew
+  -- Penny <- Fighting Crew
   (230023, 230021, 23, 1, 1, NULL),
   -- Stony Cliff Titan <- Treasure Hunt
   (230024, 230002, 23, 1, 1, NULL),
@@ -62,17 +62,17 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (230027, 230026, 23, 1, 1, NULL),
   -- False Dragon Titan <- Quaking Earth Titan
   (230028, 230027, 23, 1, 1, NULL),
-  -- Defeat Arven <- False Dragon Titan
+  -- Arven <- False Dragon Titan
   (230029, 230028, 23, 1, 1, NULL),
   -- Area Zero <- Pokémon League
   (230030, 230015, 23, 3, 1, NULL),
-  -- Area Zero <- Defeat Penny
+  -- Area Zero <- Penny
   (230030, 230023, 23, 3, 2, NULL),
-  -- Area Zero <- Defeat Arven
+  -- Area Zero <- Arven
   (230030, 230029, 23, 3, 3, NULL),
-  -- Defeat AI Professor <- Area Zero
+  -- AI Professor <- Area Zero
   (230031, 230030, 23, 1, 1, NULL),
-  -- Academy Ace Tournament <- Defeat AI Professor
+  -- Academy Ace Tournament <- AI Professor
   (230032, 230031, 23, 3, 1, NULL),
-  -- Area Zero Depths opens after Defeat AI Professor
+  -- Koraidon or Miraidon opens after AI Professor
   (230037, 230031, 23, 4, 1, NULL);

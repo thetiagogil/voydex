@@ -204,9 +204,9 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (120009, 12016, 12, NULL, 120001, 'oshawott', NULL, NULL, 2, 514, 51400, 39, 312),
   -- Hugh (chose Oshawott), Legend Badge 3: Serperior Lv. 41, holds Miracle Seed
   (120009, 12016, 12, NULL, 120001, 'oshawott', NULL, NULL, 3, 497, 49700, 41, 317),
-  -- Kyurem (Black 2), Defeat Ghetsis 1: Kyurem (Black) Lv. 55
+  -- Kyurem (Black 2), Giant Chasm 1: Kyurem (Black) Lv. 55
   (120012, 12017, 12, 19, NULL, NULL, NULL, NULL, 1, 646, 64602, 55, NULL),
-  -- Kyurem (White 2), Defeat Ghetsis 1: Kyurem (White) Lv. 55
+  -- Kyurem (White 2), Giant Chasm 1: Kyurem (White) Lv. 55
   (120012, 12017, 12, 20, NULL, NULL, NULL, NULL, 1, 646, 64601, 55, NULL),
   -- Hugh (chose Snivy), Defeat Ghetsis 1: Unfezant Lv. 55, holds Scope Lens
   (120017, 12016, 12, NULL, 120001, 'snivy', NULL, NULL, 1, 521, 52100, 55, 423),
@@ -268,39 +268,39 @@ INSERT INTO tracking.mainline_opponent_team_members (
   (120028, 12016, 12, NULL, 120001, 'oshawott', NULL, NULL, 5, 604, 60400, 62, 403),
   -- Hugh (chose Oshawott), Hall of Fame 6: Serperior Lv. 64, holds Miracle Seed
   (120028, 12016, 12, NULL, 120001, 'oshawott', NULL, NULL, 6, 497, 49700, 64, 317),
-  -- Cobalion, Swords of Justice 1: Cobalion Lv. 45
-  (120019, 12018, 12, NULL, NULL, NULL, NULL, NULL, 1, 638, 63800, 45, NULL),
-  -- Virizion, Swords of Justice 1: Virizion Lv. 45
-  (120019, 12019, 12, NULL, NULL, NULL, NULL, NULL, 1, 640, 64000, 45, NULL),
-  -- Terrakion, Swords of Justice 1: Terrakion Lv. 45
-  (120019, 12020, 12, NULL, NULL, NULL, NULL, NULL, 1, 639, 63900, 45, NULL),
-  -- Latios, Dreamyard 1: Latios Lv. 68
+  -- Cobalion, Cobalion 1: Cobalion Lv. 45
+  (120032, 12018, 12, NULL, NULL, NULL, NULL, NULL, 1, 638, 63800, 45, NULL),
+  -- Virizion, Virizion 1: Virizion Lv. 45
+  (120033, 12019, 12, NULL, NULL, NULL, NULL, NULL, 1, 640, 64000, 45, NULL),
+  -- Terrakion, Terrakion 1: Terrakion Lv. 45
+  (120034, 12020, 12, NULL, NULL, NULL, NULL, NULL, 1, 639, 63900, 45, NULL),
+  -- Latios, Latios or Latias 1: Latios Lv. 68
   (120020, 12021, 12, NULL, NULL, NULL, NULL, NULL, 1, 381, 38100, 68, NULL),
-  -- Latias, Dreamyard 1: Latias Lv. 68
+  -- Latias, Latios or Latias 1: Latias Lv. 68
   (120020, 12022, 12, NULL, NULL, NULL, NULL, NULL, 1, 380, 38000, 68, NULL),
-  -- Uxie, Cave of Being 1: Uxie Lv. 65
-  (120021, 12023, 12, NULL, NULL, NULL, NULL, NULL, 1, 480, 48000, 65, NULL),
-  -- Mesprit, Cave of Being 1: Mesprit Lv. 65
-  (120021, 12024, 12, NULL, NULL, NULL, NULL, NULL, 1, 481, 48100, 65, NULL),
-  -- Azelf, Cave of Being 1: Azelf Lv. 65
-  (120021, 12025, 12, NULL, NULL, NULL, NULL, NULL, 1, 482, 48200, 65, NULL),
-  -- Zekrom, Dragonspiral Tower 1: Zekrom Lv. 70
+  -- Uxie, Uxie 1: Uxie Lv. 65
+  (120035, 12023, 12, NULL, NULL, NULL, NULL, NULL, 1, 480, 48000, 65, NULL),
+  -- Mesprit, Mesprit 1: Mesprit Lv. 65
+  (120036, 12024, 12, NULL, NULL, NULL, NULL, NULL, 1, 481, 48100, 65, NULL),
+  -- Azelf, Azelf 1: Azelf Lv. 65
+  (120037, 12025, 12, NULL, NULL, NULL, NULL, NULL, 1, 482, 48200, 65, NULL),
+  -- Zekrom, Zekrom or Reshiram 1: Zekrom Lv. 70
   (120022, 12026, 12, NULL, NULL, NULL, NULL, NULL, 1, 644, 64400, 70, NULL),
-  -- Reshiram, Dragonspiral Tower 1: Reshiram Lv. 70
+  -- Reshiram, Zekrom or Reshiram 1: Reshiram Lv. 70
   (120022, 12027, 12, NULL, NULL, NULL, NULL, NULL, 1, 643, 64300, 70, NULL),
-  -- Kyurem, Giant Chasm 1: Kyurem Lv. 70
+  -- Kyurem, Kyurem 1: Kyurem Lv. 70
   (120023, 12017, 12, NULL, NULL, NULL, NULL, NULL, 1, 646, 64600, 70, NULL),
-  -- Regirock, Underground Ruins 1: Regirock Lv. 65
-  (120024, 12028, 12, NULL, NULL, NULL, NULL, NULL, 1, 377, 37700, 65, NULL),
-  -- Registeel, Underground Ruins 1: Registeel Lv. 65
-  (120024, 12029, 12, NULL, NULL, NULL, NULL, NULL, 1, 379, 37900, 65, NULL),
-  -- Regice, Underground Ruins 1: Regice Lv. 65
-  (120024, 12030, 12, NULL, NULL, NULL, NULL, NULL, 1, 378, 37800, 65, NULL),
-  -- Regigigas, Twist Mountain 1: Regigigas Lv. 68
+  -- Regirock, Regirock 1: Regirock Lv. 65
+  (120038, 12028, 12, NULL, NULL, NULL, NULL, NULL, 1, 377, 37700, 65, NULL),
+  -- Registeel, Registeel 1: Registeel Lv. 65
+  (120039, 12029, 12, NULL, NULL, NULL, NULL, NULL, 1, 379, 37900, 65, NULL),
+  -- Regice, Regice 1: Regice Lv. 65
+  (120040, 12030, 12, NULL, NULL, NULL, NULL, NULL, 1, 378, 37800, 65, NULL),
+  -- Regigigas, Regigigas 1: Regigigas Lv. 68
   (120025, 12031, 12, NULL, NULL, NULL, NULL, NULL, 1, 486, 48600, 68, NULL),
-  -- Heatran, Reversal Mountain 1: Heatran Lv. 68
+  -- Heatran, Heatran 1: Heatran Lv. 68
   (120026, 12032, 12, NULL, NULL, NULL, NULL, NULL, 1, 485, 48500, 68, NULL),
-  -- Cresselia, Marvelous Bridge 1: Cresselia Lv. 68
+  -- Cresselia, Cresselia 1: Cresselia Lv. 68
   (120027, 12033, 12, NULL, NULL, NULL, NULL, NULL, 1, 488, 48800, 68, NULL),
   -- Zinzolin & Grunt, Lacunosa Town 1: Cryogonal Lv. 42
   (120009, 12035, 12, NULL, NULL, NULL, NULL, NULL, 1, 615, 61500, 42, NULL),

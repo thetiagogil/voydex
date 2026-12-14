@@ -345,9 +345,9 @@ WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, deci
     -- Palkia: Palkia Lv. 47: Ancient Power, Slash, Aqua Ring, Spacial Rend
     (210019, 21017, NULL, NULL, NULL, NULL, 1, ARRAY[246, 163, 392, 460]),
     -- Uxie: Uxie Lv. 50: Imprison, Extrasensory, Amnesia, Psychic
-    (210021, 21018, NULL, NULL, NULL, NULL, 1, ARRAY[286, 326, 133, 94]),
+    (210033, 21018, NULL, NULL, NULL, NULL, 1, ARRAY[286, 326, 133, 94]),
     -- Azelf: Azelf Lv. 50: Imprison, Extrasensory, Nasty Plot, Psychic
-    (210021, 21019, NULL, NULL, NULL, NULL, 1, ARRAY[286, 326, 417, 94]),
+    (210034, 21019, NULL, NULL, NULL, NULL, 1, ARRAY[286, 326, 417, 94]),
     -- Mesprit: Mesprit Lv. 50: Imprison, Extrasensory, Charm, Psychic
     (210031, 21020, NULL, NULL, NULL, NULL, 1, ARRAY[286, 326, 204, 94]),
     -- Giratina: Giratina Lv. 70: Shadow Force, Pain Split, Aura Sphere, Dragon Claw

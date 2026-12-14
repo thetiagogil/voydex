@@ -25,57 +25,57 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (160002, 160001, 16, 1, 1, NULL),
   -- Iki Town Festival <- Receive Pokédex
   (160033, 160002, 16, 1, 1, NULL),
-  -- Ilima Trial <- Iki Town Festival
+  -- Ilima's Trial <- Iki Town Festival
   (160003, 160033, 16, 1, 1, NULL),
-  -- Grand Trial Hala <- Ilima Trial
+  -- Hala's Grand Trial <- Ilima's Trial
   (160004, 160003, 16, 1, 1, NULL),
-  -- Lana Trial <- Grand Trial Hala
+  -- Lana's Trial <- Hala's Grand Trial
   (160005, 160004, 16, 1, 1, NULL),
-  -- Kiawe Trial <- Lana Trial
+  -- Kiawe's Trial <- Lana's Trial
   (160006, 160005, 16, 1, 1, NULL),
-  -- Mallow Trial <- Kiawe Trial
+  -- Mallow's Trial <- Kiawe's Trial
   (160007, 160006, 16, 1, 1, NULL),
-  -- Grand Trial Olivia <- Mallow Trial
+  -- Olivia's Grand Trial <- Mallow's Trial
   (160008, 160007, 16, 1, 1, NULL),
-  -- Aether Paradise Visit <- Grand Trial Olivia
+  -- Nihilego <- Olivia's Grand Trial
   (160034, 160008, 16, 1, 1, NULL),
-  -- Sophocles Trial <- Aether Paradise Visit
+  -- Sophocles's Trial <- Nihilego
   (160009, 160034, 16, 1, 1, NULL),
-  -- Acerola Trial <- Sophocles Trial
+  -- Acerola's Trial <- Sophocles's Trial
   (160010, 160009, 16, 1, 1, NULL),
-  -- Po Town <- Acerola Trial
+  -- Po Town <- Acerola's Trial
   (160035, 160010, 16, 1, 1, NULL),
-  -- Grand Trial Nanu <- Po Town
+  -- Nanu's Grand Trial <- Po Town
   (160011, 160035, 16, 1, 1, NULL),
-  -- Aether Paradise <- Grand Trial Nanu
+  -- Aether Paradise <- Nanu's Grand Trial
   (160023, 160011, 16, 1, 1, NULL),
   -- Vast Poni Canyon Trial <- Aether Paradise
   (160013, 160023, 16, 1, 1, NULL),
   -- Ultra Necrozma <- Vast Poni Canyon Trial
   (160015, 160013, 16, 1, 1, NULL),
-  -- Mina Trial <- Ultra Necrozma
+  -- Mina's Trial <- Ultra Necrozma
   (160012, 160015, 16, 1, 1, NULL),
-  -- Grand Trial Hapu <- Mina Trial
+  -- Hapu's Grand Trial <- Mina's Trial
   (160014, 160012, 16, 1, 1, NULL),
-  -- Pokémon League <- Grand Trial Hapu
+  -- Pokémon League <- Hapu's Grand Trial
   (160020, 160014, 16, 1, 1, NULL),
   -- Team Rainbow Rocket <- Pokémon League
   (160022, 160020, 16, 1, 1, NULL),
-  -- Mahalo Trail opens after Pokémon League
+  -- Solgaleo or Lunala opens after Pokémon League
   (160024, 160020, 16, 4, 1, NULL),
-  -- Mount Lanakila Crater opens after Pokémon League
+  -- Necrozma opens after Pokémon League
   (160025, 160020, 16, 4, 1, NULL),
-  -- Ruins of Conflict opens after Pokémon League
+  -- Tapu Koko opens after Pokémon League
   (160026, 160020, 16, 4, 1, NULL),
-  -- Ruins of Life opens after Pokémon League
+  -- Tapu Lele opens after Pokémon League
   (160027, 160020, 16, 4, 1, NULL),
-  -- Ruins of Abundance opens after Pokémon League
+  -- Tapu Bulu opens after Pokémon League
   (160028, 160020, 16, 4, 1, NULL),
-  -- Ruins of Hope opens after Pokémon League
+  -- Tapu Fini opens after Pokémon League
   (160029, 160020, 16, 4, 1, NULL),
-  -- Resolution Cave opens after Pokémon League
+  -- Zygarde opens after Pokémon League
   (160030, 160020, 16, 4, 1, NULL),
-  -- Poni Grove opens after Pokémon League
+  -- Blacephalon or Stakataka opens after Pokémon League
   (160031, 160020, 16, 4, 1, NULL),
-  -- Ilima Bonus Trial opens after Pokémon League
+  -- Ilima's Bonus Trial opens after Pokémon League
   (160032, 160020, 16, 4, 1, NULL);

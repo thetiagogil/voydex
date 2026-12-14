@@ -58,7 +58,7 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (20017, 2012, 2, 'battle-opponent', 5, NULL, NULL),
   -- Pokémon League -> Champion Blue
   (20017, 2013, 2, 'battle-opponent', 6, NULL, NULL),
-  -- Fossil Choice -> Jessie & James
+  -- Choose Fossil -> Jessie & James
   (20004, 2020, 2, 'battle-opponent', 1, 'Mt. Moon B2F, once you take a Fossil', NULL),
   -- Receive Pikachu -> Blue
   (20001, 2014, 2, 'battle-opponent', 1, 'Oak''s Lab, Pallet Town', NULL),
@@ -84,11 +84,11 @@ INSERT INTO tracking.mainline_milestone_opponent_refs (
   (20022, 2020, 2, 'battle-opponent', 2, 'Silph Co. 11F, Saffron City, before Giovanni', NULL),
   -- Silph Co. -> Giovanni
   (20022, 2015, 2, 'battle-opponent', 3, 'Silph Co. 11F, Saffron City', NULL),
-  -- Power Plant -> Zapdos
+  -- Zapdos -> Zapdos
   (20023, 2016, 2, 'battle-opponent', 1, 'Power Plant. You can skip this battle.', NULL),
-  -- Seafoam Islands -> Articuno
+  -- Articuno -> Articuno
   (20024, 2017, 2, 'battle-opponent', 1, 'Seafoam Islands B4F. You can skip this battle.', NULL),
-  -- Victory Road -> Moltres
+  -- Moltres -> Moltres
   (20025, 2018, 2, 'battle-opponent', 1, 'Victory Road 2F. You can skip this battle.', NULL),
-  -- Cerulean Cave -> Mewtwo
+  -- Mewtwo -> Mewtwo
   (20026, 2019, 2, 'battle-opponent', 1, 'Cerulean Cave B1F. You can skip this battle.', NULL);

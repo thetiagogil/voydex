@@ -14,8 +14,9 @@
 -- walkthrough passes (location_id) or a milestone (milestone_id), which sits
 -- at its own place. Places repeat where the walkthrough comes back. Every
 -- Emerald milestone is one step where the walkthrough reaches it: the
--- optional Fossil Choice in Mirage Tower after the Heat Badge, Rayquaza back
--- on the Sky Pillar after the Rain Badge, the Sealed Chamber on the way to
+-- optional fossil choice in Mirage Tower after the Heat Badge, Rayquaza back
+-- on the Sky Pillar after the Rain Badge, the Sealed Chamber and its three
+-- golems on the way to
 -- Ever Grande City, and the roaming Latias or Latios, Steven, Terra Cave and
 -- Marine Cave after the League.
 -- A place step carries a note on what happens there. It shows in the place's
@@ -149,7 +150,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (7, 59, NULL, 70007, NULL),
   -- 60: Route 111
   (7, 60, 211, NULL, 'With the Go-Goggles the desert is open. Mirage Tower comes and goes near its south entrance, and the Desert Ruins stand sealed at its south end.'),
-  -- 61: Fossil Choice (milestone)
+  -- 61: Choose Fossil (milestone)
   (7, 61, NULL, 70006, NULL),
   -- 62: Petalburg City
   (7, 62, 199, NULL, 'Back west through Verdanturf Town and Rustboro City. With four badges, your father accepts your challenge. After you win, Wally''s father next door gives you HM03 Surf.'),
@@ -191,13 +192,13 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (7, 80, 223, NULL, 'West of Mt. Pyre, back toward Mauville City. The Berry Master''s house hands out rare Berries every day.'),
   -- 81: Jagged Pass
   (7, 81, 155, NULL, 'Fly to Lavaridge Town. Ride the cable car up Mt. Chimney and walk down, or climb from Lavaridge Town with the Acro Bike. Partway, a rock face shakes as the Magma Emblem comes near. The hideout''s first room needs Strength.'),
-  -- 82: Magma Hideout (milestone)
+  -- 82: Team Magma Hideout (milestone)
   (7, 82, NULL, 70021, NULL),
   -- 83: Slateport City
   (7, 83, 244, NULL, 'Fly to Slateport City. Captain Stern is being interviewed outside the harbour about an undersea cavern. Archie takes his submarine and leaves for Lilycove City.'),
   -- 84: Lilycove City
   (7, 84, 157, NULL, 'Your rival waits in front of the Department Store for one last battle. Surf across the cove to Team Aqua''s hideout.'),
-  -- 85: Aqua Hideout (milestone)
+  -- 85: Team Aqua Hideout (milestone)
   (7, 85, NULL, 70034, NULL),
   -- 86: Route 124
   (7, 86, 224, NULL, 'The Wailmer are gone, so the sea east of Lilycove City is open. The Treasure Hunter''s house trades Shards for evolution stones.'),
@@ -235,7 +236,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (7, 102, 177, NULL, 'On rare days this island rises out of Route 130. The old man in the southeast house of Pacifidlog Town tells you when. A single Liechi Berry grows in its soft soil.'),
   -- 103: Route 131
   (7, 103, 231, NULL, 'The Sky Pillar rises from an island on the north side. Wallace has just unlocked its door.'),
-  -- 104: Awaken Rayquaza (milestone)
+  -- 104: Sky Pillar (milestone)
   (7, 104, NULL, 70028, NULL),
   -- 105: Sootopolis City
   (7, 105, 246, NULL, 'Fly back to Sootopolis City. Rayquaza comes down and the two flee. Wallace gives you HM07 Waterfall. The Gym on the island is open again, now led by Juan, Wallace''s teacher, who uses Water types. A woman east of the Pokémon Center gives you a Wailmer Doll.'),
@@ -243,7 +244,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (7, 106, NULL, 70011, NULL),
   -- 107: Route 131
   (7, 107, 231, NULL, 'Surf back out west along Routes 129 and 130. Rayquaza is back on top of the Sky Pillar. Pacifidlog Town floats at the west end of the route.'),
-  -- 108: Sky Pillar (milestone)
+  -- 108: Rayquaza (milestone)
   (7, 108, NULL, 70024, NULL),
   -- 109: Pacifidlog Town
   (7, 109, 198, NULL, 'A town on rafts. Its people tell of three Pokémon of rock, ice and steel. The Fan Club chairman''s brother gives you TM27 Return or TM21 Frustration.'),
@@ -255,39 +256,45 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (7, 112, 234, NULL, 'The last of the currents, ending by Slateport City. A dive spot on the way leads to the Sealed Chamber.'),
   -- 113: Sealed Chamber (milestone)
   (7, 113, NULL, 70023, NULL),
-  -- 114: Route 105
-  (7, 114, 205, NULL, 'A side trip by sea between Petalburg City and Dewford Town. Island Cave stands on a small island here.'),
-  -- 115: Route 107
-  (7, 115, 207, NULL, 'A short stretch of sea east of Dewford Town.'),
-  -- 116: Route 108
-  (7, 116, 208, NULL, 'Sea on toward Slateport City. The Abandoned Ship lies aground in the north shallows.'),
-  -- 117: Abandoned Ship
-  (7, 117, 140, NULL, 'A half-sunken ship on Route 108. Find the Scanner in its flooded cabins with Dive, and Captain Stern trades you a DeepSeaTooth or a DeepSeaScale for it.'),
-  -- 118: Ever Grande City
-  (7, 118, 150, NULL, 'Fly to Mossdeep City and Surf south to Route 128, then east. Climb the waterfall with HM07 Waterfall to reach the island''s Pokémon Center, the last stop before Victory Road.'),
-  -- 119: Victory Road
-  (7, 119, 252, NULL, 'A long cave with dark lower floors and boulders to push. Wally stops you near the exit for one more battle.'),
-  -- 120: Ever Grande City
-  (7, 120, 150, NULL, 'Past Victory Road, a stone walkway leads to the Pokémon League. Stock up at its Poké Mart. Once you face the Elite Four, there''s no way out until you win or lose.'),
-  -- 121: Pokémon League (milestone)
-  (7, 121, NULL, 70016, NULL),
-  -- 122: Roaming Latias or Latios (milestone)
-  (7, 122, NULL, 70018, NULL),
-  -- 123: Defeat Steven (milestone)
-  (7, 123, NULL, 70019, NULL),
-  -- 124: Terra Cave (milestone)
-  (7, 124, NULL, 70025, NULL),
-  -- 125: Marine Cave (milestone)
-  (7, 125, NULL, 70026, NULL),
-  -- 126: Altering Cave
-  (7, 126, 1, NULL, 'Back on Route 103, a cave has opened on the east bank of the river that divides the route. Only one kind of wild Pokémon lives inside.'),
-  -- 127: Desert Underpass
-  (7, 127, 147, NULL, 'Fly to Fallarbor Town and visit the Fossil Maniac''s house on Route 114. His digging has opened a sandy tunnel east under the mountains. At its end lies the fossil you left in the desert.'),
-  -- 128: Battle Frontier (Generation III)
-  (7, 128, 142, NULL, 'Take the S.S. Tidal from Slateport City or Lilycove City. The island holds seven battle facilities for trainers who have beaten the League.'),
-  -- 129: Battle Pike
-  (7, 129, 143, NULL, 'One of the seven facilities. Its 21 rooms come in sets of three, and each room holds a battle or a surprise.'),
-  -- 130: Artisan Cave
-  (7, 130, 141, NULL, 'Tunnels across the Battle Frontier''s island, reached by water from its south side. The exit comes out just east of the Battle Tower.'),
-  -- 131: Southern Island
-  (7, 131, 247, NULL, 'Sail from Lilycove City with the Eon Ticket, an event item, to this island far to the south. A Pokémon of legend waits there.');
+  -- 114: Regirock (milestone)
+  (7, 114, NULL, 70035, NULL),
+  -- 115: Regice (milestone)
+  (7, 115, NULL, 70036, NULL),
+  -- 116: Registeel (milestone)
+  (7, 116, NULL, 70037, NULL),
+  -- 117: Route 105
+  (7, 117, 205, NULL, 'A side trip by sea between Petalburg City and Dewford Town. Island Cave stands on a small island here.'),
+  -- 118: Route 107
+  (7, 118, 207, NULL, 'A short stretch of sea east of Dewford Town.'),
+  -- 119: Route 108
+  (7, 119, 208, NULL, 'Sea on toward Slateport City. The Abandoned Ship lies aground in the north shallows.'),
+  -- 120: Abandoned Ship
+  (7, 120, 140, NULL, 'A half-sunken ship on Route 108. Find the Scanner in its flooded cabins with Dive, and Captain Stern trades you a DeepSeaTooth or a DeepSeaScale for it.'),
+  -- 121: Ever Grande City
+  (7, 121, 150, NULL, 'Fly to Mossdeep City and Surf south to Route 128, then east. Climb the waterfall with HM07 Waterfall to reach the island''s Pokémon Center, the last stop before Victory Road.'),
+  -- 122: Victory Road
+  (7, 122, 252, NULL, 'A long cave with dark lower floors and boulders to push. Wally stops you near the exit for one more battle.'),
+  -- 123: Ever Grande City
+  (7, 123, 150, NULL, 'Past Victory Road, a stone walkway leads to the Pokémon League. Stock up at its Poké Mart. Once you face the Elite Four, there''s no way out until you win or lose.'),
+  -- 124: Pokémon League (milestone)
+  (7, 124, NULL, 70016, NULL),
+  -- 125: Roaming Latias or Latios (milestone)
+  (7, 125, NULL, 70018, NULL),
+  -- 126: Steven (milestone)
+  (7, 126, NULL, 70019, NULL),
+  -- 127: Groudon (milestone)
+  (7, 127, NULL, 70025, NULL),
+  -- 128: Kyogre (milestone)
+  (7, 128, NULL, 70026, NULL),
+  -- 129: Altering Cave
+  (7, 129, 1, NULL, 'Back on Route 103, a cave has opened on the east bank of the river that divides the route. Only one kind of wild Pokémon lives inside.'),
+  -- 130: Desert Underpass
+  (7, 130, 147, NULL, 'Fly to Fallarbor Town and visit the Fossil Maniac''s house on Route 114. His digging has opened a sandy tunnel east under the mountains. At its end lies the fossil you left in the desert.'),
+  -- 131: Battle Frontier (Generation III)
+  (7, 131, 142, NULL, 'Take the S.S. Tidal from Slateport City or Lilycove City. The island holds seven battle facilities for trainers who have beaten the League.'),
+  -- 132: Battle Pike
+  (7, 132, 143, NULL, 'One of the seven facilities. Its 21 rooms come in sets of three, and each room holds a battle or a surprise.'),
+  -- 133: Artisan Cave
+  (7, 133, 141, NULL, 'Tunnels across the Battle Frontier''s island, reached by water from its south side. The exit comes out just east of the Battle Tower.'),
+  -- 134: Southern Island
+  (7, 134, 247, NULL, 'Sail from Lilycove City with the Eon Ticket, an event item, to this island far to the south. A Pokémon of legend waits there.');
