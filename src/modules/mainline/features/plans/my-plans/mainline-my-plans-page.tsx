@@ -1,5 +1,6 @@
 "use client";
 
+import { BackLink } from "@/shared/components/back-link";
 import { Link } from "@/shared/components/link";
 import { useState } from "react";
 
@@ -48,15 +49,7 @@ const ArchivedPlansView = ({ plans }: { plans: MyPlan[] }) => (
             ? `${formatPlanCount(plans.length)}, hidden from the Planner until you restore them`
             : "None archived"
         }
-        action={
-          <Link
-            href={appRoutes.mainlinePlans}
-            className={buttonVariants({ variant: "secondary" })}
-          >
-            <AppIcon icon={appIcons.actions.back} inline="start" />
-            Planner
-          </Link>
-        }
+        action={<BackLink href={appRoutes.mainlinePlans} label="Planner" />}
       />
     </PageBand>
     <section aria-label="Archived Plans">

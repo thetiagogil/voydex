@@ -10,8 +10,9 @@ import { startPlay, uniquePlayName } from "../support/plays";
 test.use({ storageState: newDevice });
 
 /*
- * The front page, at `/`, given a moment to send you on if it were going
- * to: it never does. Opens `address` first when given one.
+ * The front page, at `/`, after a full load of it (opened at `address`, or
+ * reloaded): the page and its scripts have run and settled, so a redirect
+ * in the page or after it hydrates would have happened. It never does.
  */
 const expectFrontPage = async (page: Page, address?: string) => {
   if (address) await page.goto(address);
@@ -22,7 +23,6 @@ const expectFrontPage = async (page: Page, address?: string) => {
       name: "A Pokédex for your playthroughs.",
     }),
   ).toBeVisible();
-  /* Long enough for any redirect, in the page or after it settles. */
   await page.waitForLoadState("networkidle");
   expect(new URL(page.url()).pathname).toBe("/");
   await expect(
@@ -103,7 +103,7 @@ test.describe("Entry flow", () => {
     ).toBeVisible();
   });
 
-  test("Leave the app ends on Log in, then the front page shows until you go in again @phone", async ({
+  test("Leave the app ends on Log in, whose Back home shows the front page @phone", async ({
     page,
   }) => {
     await page.goto("/app");
@@ -123,7 +123,7 @@ test.describe("Entry flow", () => {
     await expect(start).toBeVisible();
     expect(new URL(page.url()).pathname).toBe("/");
 
-    /* It stays the front page, on a reload too, until you go in again. */
+    /* It stays the front page, on a reload too. */
     await page.reload();
     await expect(start).toBeVisible();
     expect(new URL(page.url()).pathname).toBe("/");
@@ -241,7 +241,7 @@ test.describe("Entry flow", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect(await sawStartScreen()).toBe(false);
 
-    /* It stays the front page, on a reload too, until you go in again. */
+    /* It stays the front page, on a reload too. */
     await leave();
     await expect(start).toBeVisible();
     await page.reload();
@@ -482,7 +482,13 @@ test.describe("A device with no data", () => {
     await expectAccessible(page);
     await back.click();
     await page.waitForURL((url) => url.pathname === "/");
-    await expectFrontPage(page);
+    /* A move inside the page: the reload below waits it out in full. */
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "A Pokédex for your playthroughs.",
+      }),
+    ).toBeVisible();
 
     /* On a reload and typed again: still the front page. */
     await page.reload();
@@ -519,9 +525,12 @@ test.describe("A device with no data", () => {
 
               const request = indexedDB.deleteDatabase(name);
 
+              /*
+               * Only success counts: a closing connection can block it for
+               * a moment, and a real hang fails the test on its timeout.
+               */
               request.onsuccess = () => resolve();
               request.onerror = () => reject(request.error);
-              request.onblocked = () => reject(new Error(`${name} is open`));
             }),
         ),
       );

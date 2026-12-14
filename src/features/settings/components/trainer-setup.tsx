@@ -122,6 +122,7 @@ export const TrainerSetup = ({
             <BackLink
               href={appRoutes.home}
               label="Back home"
+              size="lg"
               className="max-sm:w-full"
             />
             <Button
