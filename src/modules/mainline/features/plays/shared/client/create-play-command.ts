@@ -1,9 +1,11 @@
 import {
+  getDefaultPlayName,
   NewPlayInputError,
   type NewPlayInput,
 } from "@/modules/mainline/features/plays/shared/utils/new-play-input";
 import { buildPlayRuleOverrides } from "@/modules/mainline/shared/data/challenge-rule-options";
 import { readGameStarters } from "@/modules/reference/features/games/server/game-shelf-reader";
+import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 
 /* The function's refusal of an expansion the game doesn't have. */
@@ -53,7 +55,7 @@ const readGame = async (supabase: ServerSupabaseClient, gameSlug: string) => {
   const { data, error } = await supabase
     .schema("reference")
     .from("games")
-    .select("id, slug")
+    .select("id, name, slug")
     .eq("slug", gameSlug)
     .maybeSingle();
 
@@ -88,7 +90,8 @@ const assertGamePartner = async (
 
 /*
  * Starts a Play through `gameplay.create_mainline_play`, in one transaction:
- * the Play itself (playing, started on the viewer's day), its settings (what
+ * the Play itself (playing, started on the viewer's day, under its own name
+ * or its game's default), its settings (what
  * it tracks: the choices sent, else your saved New Play defaults), the
  * expansions it owns, its challenge rules with their options, and its
  * partner, through its partner milestone when the game asks you to choose,
@@ -111,6 +114,8 @@ export const createMainlinePlay = async ({
     supabase,
     input.challengeRules,
   );
+  const playName =
+    input.playName ?? getDefaultPlayName(getGameShortName(game.name));
 
   const { data, error } = await supabase
     .schema("gameplay")
@@ -118,7 +123,7 @@ export const createMainlinePlay = async ({
       p_challenge_rules: challengeRules,
       p_expansion_version_group_ids: input.expansionVersionGroupIds,
       p_game_id: game.id,
-      p_name: input.playName,
+      p_name: playName,
       p_partner_form_id: input.partner?.formId,
       p_partner_species_id: input.partner?.speciesId,
       p_pokedex_mode: input.tracking?.pokedexMode,
@@ -141,5 +146,5 @@ export const createMainlinePlay = async ({
     throw new Error("Unable to start a Play right now.");
   }
 
-  return { playId, playName: input.playName };
+  return { playId, playName };
 };
