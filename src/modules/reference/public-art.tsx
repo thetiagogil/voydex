@@ -15,20 +15,22 @@ import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/dat
  * `PublicArt` in `@/config/public-art`.
  */
 export const publicArt = {
-  gameCover: ({ className, game }) => (
+  gameCover: ({ className, eager, game }) => (
     <GameCover
       alt=""
       className={className}
       coverImageUrl={getGameCoverImageUrlBySlug(game.slug)}
+      eager={eager}
       gameName={game.name}
       gameSlug={game.slug}
     />
   ),
   pokemon: (form) => getPokemonFormImageUrl(form),
-  pokemonAvatar: ({ className, pokemon }) => (
+  pokemonAvatar: ({ className, eager, pokemon }) => (
     <PokemonAvatar
       decorative
       className={className}
+      eager={eager}
       imageUrl={getPokemonFormImageUrl(pokemon)}
       name={pokemon.name}
       typeSlugs={pokemon.types}
