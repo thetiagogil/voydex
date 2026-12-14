@@ -79,13 +79,20 @@ const FrontBand = ({ art, playArt }: FrontPageProps) => (
         ))}
       </ul>
     </div>
-    <div className="relative">
+    {/*
+     * The partner grows with the window, from 7rem on a small phone to
+     * 13rem, and is smaller on a short window. It rises out of the card by
+     * most of its height. Beside the words the column keeps that room above
+     * the card, so a short window never pushes it into the bar. Stacked, the
+     * gap above the card holds it.
+     */}
+    <div className="relative [--partner-rise:calc(var(--partner-size)*0.85)] [--partner-size:clamp(7rem,min(28vw,25svh),13rem)] sm:[--partner-rise:calc(var(--partner-size)*0.7)] lg:pt-(--partner-rise)">
       {/* The Play's partner stands on its card, as on a step below. */}
       <PokemonRender
         art={art}
         pokemon={heroPartner}
         loading="eager"
-        className="absolute -top-24 right-2 z-1 size-28 object-contain sm:-top-36 sm:right-3 sm:size-52"
+        className="absolute -top-(--partner-rise) right-2 z-1 size-(--partner-size) object-contain sm:right-3 lg:top-0"
       />
       <ExamplePlay art={art} playArt={playArt} />
     </div>

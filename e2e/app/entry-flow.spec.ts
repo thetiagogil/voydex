@@ -425,6 +425,40 @@ test.describe("Entry flow", () => {
     expect(Math.abs((await baselineOf("Terms")) - name)).toBeLessThan(0.5);
   });
 
+  test("the example Play's partner keeps clear of the bar on any window", async ({
+    page,
+  }) => {
+    /* A phone, a tablet, short laptop windows and a large screen. */
+    const windows = [
+      { width: 390, height: 844, size: 112 },
+      { width: 768, height: 1024, size: 208 },
+      { width: 1024, height: 600, size: 150 },
+      { width: 1280, height: 600, size: 150 },
+      { width: 1366, height: 768, size: 192 },
+      { width: 1920, height: 1080, size: 208 },
+    ];
+
+    await page.goto("/");
+    const partner = page
+      .getByRole("main")
+      .locator('[data-no-pokemon-tip="art"]')
+      .first();
+
+    for (const { width, height, size } of windows) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => window.scrollTo(0, 0));
+
+      const bar = await page.getByRole("banner").boundingBox();
+      const box = await partner.boundingBox();
+
+      expect(Math.round(box?.width ?? 0), `${width}×${height}`).toBe(size);
+      expect(
+        (box?.y ?? 0) - ((bar?.y ?? 0) + (bar?.height ?? 0)),
+        `${width}×${height}`,
+      ).toBeGreaterThanOrEqual(40);
+    }
+  });
+
   test("Settings offers Log in when signed out, and comes back @phone", async ({
     page,
   }) => {
