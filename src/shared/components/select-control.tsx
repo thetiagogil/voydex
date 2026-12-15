@@ -317,7 +317,11 @@ const SelectControlField = ({
                 {selectedOption ? (
                   <SelectedOption
                     option={selectedOption}
-                    showIcon={variant !== "ghost" && variant !== "paper"}
+                    showIcon={
+                      variant !== "ghost" &&
+                      variant !== "paper" &&
+                      variant !== "trail"
+                    }
                   />
                 ) : (
                   placeholder
@@ -423,7 +427,11 @@ const SelectControlField = ({
                 return selectedOption ? (
                   <SelectedOption
                     option={selectedOption}
-                    showIcon={variant !== "ghost" && variant !== "paper"}
+                    showIcon={
+                      variant !== "ghost" &&
+                      variant !== "paper" &&
+                      variant !== "trail"
+                    }
                   />
                 ) : (
                   placeholder

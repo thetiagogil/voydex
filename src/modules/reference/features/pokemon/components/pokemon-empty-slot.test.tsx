@@ -1,8 +1,30 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { collectorCardSizeClassNames } from "./pokemon-collector-card";
+import { PokemonCollectorCard } from "./pokemon-collector-card";
 import { PokemonEmptySlot } from "./pokemon-empty-slot";
+
+/* A card's own picture box and types line, as its size draws them. */
+const cardParts = (size: "lg" | "md" | "sm") => {
+  const html = renderToStaticMarkup(
+    <PokemonCollectorCard
+      imageUrl={null}
+      name="Pikachu"
+      size={size}
+      types={[{ name: "Electric", slug: "electric" }]}
+    />,
+  );
+
+  return {
+    art: /data-slot="collector-art"[^>]*class="relative order-2 ([^"]*)"/.exec(
+      html,
+    )?.[1],
+    typesLine:
+      /class="relative order-4 mt-auto box-content flex items-end justify-center pt-1\.5 ([^"]*)"/.exec(
+        html,
+      )?.[1],
+  };
+};
 
 const render = (props: Partial<Parameters<typeof PokemonEmptySlot>[0]> = {}) =>
   renderToStaticMarkup(<PokemonEmptySlot label="Empty slot 3" {...props} />);
@@ -32,12 +54,11 @@ describe("PokemonEmptySlot", () => {
     "carries the %s card's own window, name and types line, so it stands as tall",
     (size) => {
       const html = render({ size });
+      const { art, typesLine } = cardParts(size);
 
-      for (const className of Object.values(
-        collectorCardSizeClassNames[size],
-      )) {
-        expect(html).toContain(className);
-      }
+      expect(art).toBeTruthy();
+      expect(html).toContain(`block ${art}`);
+      expect(html).toContain(`mt-1.5 block ${typesLine}`);
     },
   );
 
@@ -51,7 +72,7 @@ describe("PokemonEmptySlot", () => {
 
   it("leaves out the types line beside cards that show none", () => {
     const html = render({ showTypes: false, size: "sm" });
-    const { art, typesLine } = collectorCardSizeClassNames.sm;
+    const { art, typesLine } = cardParts("sm");
 
     expect(html).toContain(art);
     expect(html).not.toContain(`mt-1.5 block ${typesLine}`);

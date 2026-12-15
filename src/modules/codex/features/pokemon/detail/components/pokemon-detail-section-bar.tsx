@@ -10,7 +10,7 @@ import {
 } from "@/modules/codex/features/pokemon/detail/components/pokemon-detail-sections";
 import { PokemonPortrait } from "@/modules/reference/features/pokemon/components/pokemon-portrait";
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { getBarLinkClassName } from "@/shared/components/bar-link";
+import { BarLink } from "@/shared/components/bar-link";
 import { DockedBar } from "@/shared/components/docked-bar";
 import { ScrollRow } from "@/shared/components/scroll-row";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
@@ -162,14 +162,9 @@ export const PokemonDetailSectionBar = ({
     const isCurrent = current !== null && link.ids.includes(current);
 
     return (
-      <a
-        key={link.ids[0]}
-        href={`#${link.ids[0]}`}
-        aria-current={isCurrent ? "true" : undefined}
-        className={getBarLinkClassName(isCurrent)}
-      >
+      <BarLink key={link.ids[0]} href={`#${link.ids[0]}`} current={isCurrent}>
         {link.label}
-      </a>
+      </BarLink>
     );
   });
 

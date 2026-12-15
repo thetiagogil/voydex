@@ -11,6 +11,7 @@ import {
 } from "@/features/app-shell/utils/app-navigation";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import {
+  BottomTabButton,
   BottomTabIcon,
   BottomTabLabel,
 } from "@/shared/components/bottom-tab-bar";
@@ -39,25 +40,13 @@ const CodexViewIcon = ({ slug }: { slug: CodexViewLink["slug"] }) => (
  * Phones: the Codex tab opens the same pages upward, as a menu
  * of the bar rather than a page of its own.
  */
-export const CodexTabMenu = ({
-  triggerClassName,
-}: {
-  triggerClassName: (isCurrent: boolean) => string;
-}) => {
+export const CodexTabMenu = () => {
   const pathname = usePathname();
   const isCurrent = isCurrentLink(pathname, codexLink);
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <button
-            type="button"
-            aria-current={isCurrent ? "page" : undefined}
-            className={triggerClassName(isCurrent)}
-          />
-        }
-      >
+      <DropdownMenuTrigger render={<BottomTabButton current={isCurrent} />}>
         <BottomTabIcon>
           <AppIcon icon={appIcons.modules.codex} size="xl" />
         </BottomTabIcon>

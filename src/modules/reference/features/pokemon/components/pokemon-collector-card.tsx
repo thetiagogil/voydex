@@ -1,14 +1,13 @@
-import type { ReactElement } from "react";
-
 import {
   CollectorCardFace,
   CollectorCardGlint,
-  collectorCardClassName,
+  CollectorCardName,
+  CollectorCardRoot,
+  type CollectorCardSize,
 } from "@/modules/reference/features/pokemon/components/collector-card-face";
 import { PokemonShownName } from "@/modules/reference/features/pokemon/components/pokemon-shown-name";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import type { PokemonCardTip } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
-import { dropTargetRingClassName } from "@/modules/reference/features/pokemon/components/drop-target-ring";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import {
@@ -21,14 +20,12 @@ import {
   ShinyMark,
   WarningMark,
 } from "@/shared/components/corner-bubble";
-import { Link } from "@/shared/components/link";
 import { FallbackImage } from "@/shared/components/fallback-image";
-import { cardTiltClassName, cardTiltHandlers } from "@/shared/utils/card-tilt";
 import { cn } from "@/shared/utils/cn";
 
 type CollectorCardType = { name: string; slug: string };
 
-export type PokemonCollectorCardSize = "lg" | "md" | "sm";
+export type PokemonCollectorCardSize = CollectorCardSize;
 
 type PokemonCollectorCardProps = {
   /*
@@ -121,39 +118,6 @@ type PokemonCollectorCardProps = {
 };
 
 /*
- * A card's parts by size, shared with the open slot that stands beside it
- * (`PokemonEmptySlot`), so both keep one height. The art's box follows the
- * card's width up to a height of its own, so a card in a wide column never
- * grows past its size. From 9.5rem up a card has room for its full form:
- * the name in the display face and the types in words. A card in a set
- * (`md`, the Collection) and one on a team (`lg`) share one build, so the
- * two read as the same card.
- */
-const fullCardClassNames = {
-  /*
-   * A card three across on a phone (under 7.5rem) says its name at 13px, so
-   * a long one ("Barraskewda") stays whole.
-   */
-  name: "copy-strong @max-[7.5rem]/collector:copy-label @min-[9.5rem]/collector:font-display @min-[9.5rem]/collector:text-17 @min-[9.5rem]/collector:font-semibold",
-  typesLine: "h-4.5 @min-[9.5rem]/collector:h-6",
-  art: "aspect-square max-h-44",
-};
-
-export const collectorCardSizeClassNames: Record<
-  PokemonCollectorCardSize,
-  { art: string; name: string; typesLine: string }
-> = {
-  lg: fullCardClassNames,
-  md: fullCardClassNames,
-  sm: {
-    /* Three across on a phone, its name at 13px as a full card's. */
-    name: "copy-strong @max-[7.5rem]/collector:copy-label",
-    typesLine: "h-4.5",
-    art: "aspect-square max-h-24",
-  },
-};
-
-/*
  * Collector cards on a phone, three across as the Team Planner's from a
  * 360px phone up (two on a smaller one, where a third card would leave its
  * Pokémon too small and cut a long name): the Roster, a Plan's targets and
@@ -214,7 +178,6 @@ export const PokemonCollectorCard = ({
   const style = getPokemonTypeCssVariables(
     (primaryType?.slug as PokemonTypeSlug | undefined) ?? null,
   );
-  const sizeClassName = collectorCardSizeClassNames[size];
   /* The top line's right end: the count, else the level (a team card). */
   const topRight = count || (level ? `Lv. ${level}` : null);
   /*
@@ -252,36 +215,30 @@ export const PokemonCollectorCard = ({
   /* Either keeps the shape without the colour. */
   const plain = missing || white;
 
-  const cardClassName = cn(
-    collectorCardClassName,
-    tilt && cardTiltClassName,
-    white
-      ? "plain-card p-1.25"
-      : missing
-        ? "empty-slot p-1"
-        : selected
-          ? "card-frame-picked"
-          : "card-frame",
-    target && dropTargetRingClassName,
-    className,
-  );
+  const frame = white
+    ? "plain"
+    : missing
+      ? "missing"
+      : selected
+        ? "picked"
+        : "frame";
   /*
    * Read in this order: the name, the top line (the level on a team), the
    * types, then the art's marks. The art is placed over the name with the
    * top line along its top and the marks in the panel's top corners, the types
    * under the name.
    */
-  const tiltHandlers = tilt ? cardTiltHandlers : undefined;
   const content = (
     <>
       <CollectorCardFace
+        size={size}
         plain={plain}
         tight={Boolean(dexState)}
         name={
-          <span
+          <CollectorCardName
+            size={size}
             data-slot="collector-name"
             className={cn(
-              "descender-room leading-tight",
               /*
                * A Pokédex entry's name wraps to a second line rather than
                * cut, as a missing one is only a silhouette; the grid's
@@ -291,12 +248,11 @@ export const PokemonCollectorCard = ({
               dexState
                 ? "line-clamp-2 text-center text-balance wrap-break-word"
                 : "truncate",
-              sizeClassName.name,
               missing && "text-ink-3",
             )}
           >
             <PokemonShownName name={name} readAs={nameReadAs} />
-          </span>
+          </CollectorCardName>
         }
         topLine={
           hasTopLine ? (
@@ -372,8 +328,6 @@ export const PokemonCollectorCard = ({
             </>
           ) : null
         }
-        footClassName={sizeClassName.typesLine}
-        artClassName={sizeClassName.art}
         /* The card says its name, number and types: its tip is `tip`. */
         artTip="shown"
         art={
@@ -433,46 +387,21 @@ export const PokemonCollectorCard = ({
     </>
   );
 
-  let card: ReactElement;
-
-  if (href) {
-    card = (
-      <Link
-        href={href}
-        style={style}
-        data-collector-card
-        className={cardClassName}
-        {...tiltHandlers}
-      >
-        {content}
-      </Link>
-    );
-  } else if (onClick) {
-    card = (
-      <button
-        type="button"
-        aria-pressed={selected}
-        onClick={onClick}
-        style={style}
-        data-collector-card
-        className={cardClassName}
-        {...tiltHandlers}
-      >
-        {content}
-      </button>
-    );
-  } else {
-    card = (
-      <article
-        style={style}
-        data-collector-card
-        className={cardClassName}
-        {...tiltHandlers}
-      >
-        {content}
-      </article>
-    );
-  }
+  const card = (
+    <CollectorCardRoot
+      aria-pressed={!href && onClick ? selected : undefined}
+      className={className}
+      data-collector-card
+      frame={frame}
+      href={href}
+      onClick={href ? undefined : onClick}
+      style={style}
+      target={target}
+      tilt={tilt}
+    >
+      {content}
+    </CollectorCardRoot>
+  );
 
   return (
     <PokemonTip

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Button } from "@/shared/components/ui/button";
@@ -10,19 +10,31 @@ import { cn } from "@/shared/utils/cn";
  * The whole screen on a phone. At every size the buttons stay at the foot
  * and what is above them scrolls, so a short window never hides them.
  */
-export const pickCardClassName =
+const pickCardClassName =
   "bg-surface relative mx-auto flex w-full max-w-220 flex-col overflow-hidden rounded-2xl max-sm:h-dvh max-sm:rounded-none sm:max-h-[calc(100dvh-2rem)]";
 /*
  * What scrolls: the band and the fields, over the buttons. No scrollbar,
  * which would cut a strip off the band and run into the card's round corner
  * where scrollbars take room: the bottom edge fades while there is more.
  */
-export const pickCardBodyClassName =
+const pickCardBodyClassName =
   "no-scrollbar fade-more-below flex min-h-0 flex-1 flex-col overflow-y-auto";
 /* The buttons, on a phone over the Home indicator, sharing the row. */
 export const pickCardFootButtonClassName = "max-sm:flex-1";
-export const pickCardFootClassName =
+const pickCardFootClassName =
   "border-line flex shrink-0 flex-wrap items-center gap-3 border-t px-5 py-4 max-sm:pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:px-8";
+
+export const PickCard = (
+  props: Omit<ComponentProps<"section">, "className">,
+) => <section data-slot="card" className={pickCardClassName} {...props} />;
+
+export const PickCardBody = ({ children }: { children: ReactNode }) => (
+  <div className={pickCardBodyClassName}>{children}</div>
+);
+
+export const PickCardFoot = ({ children }: { children: ReactNode }) => (
+  <div className={pickCardFootClassName}>{children}</div>
+);
 
 /*
  * The card's one close button, in the same corner, over the band. It

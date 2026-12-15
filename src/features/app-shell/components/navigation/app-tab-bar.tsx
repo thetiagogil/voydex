@@ -19,11 +19,7 @@ import {
 } from "@/features/app-shell/utils/app-navigation";
 import { getMainlineViewIcon } from "@/features/app-shell/utils/mainline-view-icons";
 import { AppIcon } from "@/shared/components/app-icon";
-import {
-  BottomTab,
-  BottomTabBar,
-  getBottomTabClassName,
-} from "@/shared/components/bottom-tab-bar";
+import { BottomTab, BottomTabBar } from "@/shared/components/bottom-tab-bar";
 
 /*
  * Phones (below 768px): the app's four tabs on the bottom edge. Plays (with
@@ -49,7 +45,7 @@ export const AppTabBar = () => {
           label={link.shortLabel}
         />
       ))}
-      <CodexTabMenu triggerClassName={getBottomTabClassName} />
+      <CodexTabMenu />
       <BottomTab
         href={appRoutes.you}
         icon={

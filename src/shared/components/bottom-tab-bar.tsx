@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
@@ -8,14 +8,29 @@ import { cn } from "@/shared/utils/cn";
 /*
  * One tab of the phone's bottom bar: its icon alone, the current one in a
  * soft pill. Its name is still there for a screen reader (`BottomTabLabel`).
- * It moves at once, never fades. A tab that opens a menu (the Codex) takes
- * the same classes on its button.
+ * It moves at once, never fades. A tab that opens a menu (the Codex) is a
+ * `BottomTabButton`.
  */
-export const getBottomTabClassName = (isCurrent: boolean) =>
+const bottomTabClassName = (isCurrent: boolean) =>
   cn(
     "text-ink-2 grid min-h-12 w-16 place-items-center justify-self-center rounded-full",
     isCurrent && "bg-select-soft text-select-ink",
   );
+
+/* A tab that opens a menu instead of a page (the Codex). */
+export const BottomTabButton = ({
+  current,
+  ...props
+}: Omit<ComponentProps<"button">, "aria-current" | "className" | "type"> & {
+  current: boolean;
+}) => (
+  <button
+    type="button"
+    aria-current={current ? "page" : undefined}
+    className={bottomTabClassName(current)}
+    {...props}
+  />
+);
 
 /* Where a tab's icon sits. */
 export const BottomTabIcon = ({ children }: { children: ReactNode }) => (
@@ -47,7 +62,7 @@ export const BottomTab = ({
     href={href}
     onClick={onClick}
     aria-current={isCurrent ? "page" : undefined}
-    className={getBottomTabClassName(isCurrent)}
+    className={bottomTabClassName(isCurrent)}
   >
     <BottomTabIcon>{icon}</BottomTabIcon>
     <BottomTabLabel>

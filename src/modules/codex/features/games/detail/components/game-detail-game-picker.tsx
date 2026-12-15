@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 
 import { appRoutes } from "@/config/routes";
-import { pageTrailPickerTriggerClassName } from "@/shared/components/page-trail";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
 import type { GameShelfGame } from "@/modules/reference/features/games/types";
 import { SelectControl } from "@/shared/components/select-control";
@@ -34,7 +33,7 @@ export const GameDetailGamePicker = ({
   return (
     <SelectControl
       ariaLabel={`Choose another game. Now showing ${label}`}
-      className={pageTrailPickerTriggerClassName}
+      variant="trail"
       options={games.map((game) => ({
         description: [game.releaseYear, game.regionName]
           .filter(Boolean)
@@ -47,7 +46,6 @@ export const GameDetailGamePicker = ({
       searchPlaceholder="Search games"
       triggerContent={<span className="truncate">{label}</span>}
       value={activeGameSlug}
-      variant="ghost"
       onValueChange={(slug) => {
         const game = gameBySlug.get(slug);
 

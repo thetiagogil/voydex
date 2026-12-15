@@ -12,16 +12,12 @@ import {
   type BarMenuView,
 } from "@/features/app-shell/utils/app-navigation";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { getBarLinkClassName } from "@/shared/components/bar-link";
+import { BarLink, BarMenuTrigger } from "@/shared/components/bar-link";
 import { Link } from "@/shared/components/link";
 import { NavigationMenuBar } from "@/shared/components/navigation-menu/navigation-menu-bar";
 import { NavigationMenuOption } from "@/shared/components/navigation-menu/navigation-menu-option";
 import { NavigationMenuOptionsPanel } from "@/shared/components/navigation-menu/navigation-menu-options-panel";
-import {
-  NavigationMenuItem,
-  NavigationMenuTrigger,
-} from "@/shared/components/ui/navigation-menu";
-import { cn } from "@/shared/utils/cn";
+import { NavigationMenuItem } from "@/shared/components/ui/navigation-menu";
 
 const viewIcons = {
   favourites: appIcons.product.favourite,
@@ -67,15 +63,7 @@ const BarMenu = ({
   views: readonly BarMenuView[];
 }) => (
   <NavigationMenuItem>
-    <NavigationMenuTrigger
-      className={cn(
-        getBarLinkClassName(isCurrent),
-        !isCurrent &&
-          "data-open:bg-(--bar-hover) data-popup-open:bg-(--bar-hover)",
-      )}
-    >
-      {item.label}
-    </NavigationMenuTrigger>
+    <BarMenuTrigger current={isCurrent}>{item.label}</BarMenuTrigger>
     <NavigationMenuOptionsPanel>
       {/* The address's query isn't known when the page is built. */}
       <Suspense
@@ -112,13 +100,9 @@ export const AppBarSections = ({ className }: { className?: string }) => {
           />
         ) : (
           <NavigationMenuItem key={item.href}>
-            <Link
-              href={item.href}
-              aria-current={isCurrent ? "page" : undefined}
-              className={getBarLinkClassName(isCurrent)}
-            >
+            <BarLink href={item.href} current={isCurrent}>
               {item.label}
-            </Link>
+            </BarLink>
           </NavigationMenuItem>
         );
       })}

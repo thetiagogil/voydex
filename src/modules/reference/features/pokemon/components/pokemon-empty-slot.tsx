@@ -1,8 +1,8 @@
 import { dropTargetRingClassName } from "@/modules/reference/features/pokemon/components/drop-target-ring";
 import {
-  collectorCardSizeClassNames,
-  type PokemonCollectorCardSize,
-} from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
+  CollectorCardGhost,
+  type CollectorCardSize,
+} from "@/modules/reference/features/pokemon/components/collector-card-face";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { IconDisc } from "@/shared/components/icon-disc";
 import { Link } from "@/shared/components/link";
@@ -36,13 +36,12 @@ export const PokemonEmptySlot = ({
   /* Off beside cards that show no types (`showTypes={false}`). */
   showTypes?: boolean;
   /* The size of the cards it sits among. */
-  size?: PokemonCollectorCardSize;
+  size?: CollectorCardSize;
   /* Marked as where a dragged Pokémon would land: the accent ring. */
   target?: boolean;
   /* What it says inside; "Open slot" unless the slot means something else. */
   text?: string;
 }) => {
-  const sizeClassName = collectorCardSizeClassNames[size];
   /*
    * The dashed line (2px) and the padding add up to the card's frame, so
    * both step up to their full form at the same width.
@@ -54,25 +53,7 @@ export const PokemonEmptySlot = ({
   );
   const body = (
     <>
-      {/*
-       * The card's own parts, unseen: its face and panel (their padding
-       * adds up to this one's), art, name and types. A top line adds no
-       * height: it sits over the art.
-       */}
-      <span aria-hidden className="invisible block p-2">
-        <span className={cn("block", sizeClassName.art)} />
-        <span
-          className={cn(
-            "descender-room mt-2 block leading-tight",
-            sizeClassName.name,
-          )}
-        >
-          {"\u00a0"}
-        </span>
-        {showTypes ? (
-          <span className={cn("mt-1.5 block", sizeClassName.typesLine)} />
-        ) : null}
-      </span>
+      <CollectorCardGhost showTypes={showTypes} size={size} />
       <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-2 text-center">
         {ring ? (
           <IconDisc size="xl">

@@ -1,11 +1,12 @@
+import type { ComponentProps } from "react";
+
 import {
   PokemonPicture,
-  pokemonPictureShapeClassNames,
+  PokemonPictureSlot,
   type PokemonPictureShape,
 } from "@/modules/reference/features/pokemon/components/pokemon-picture";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import type { PokemonTipFacts } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
 
@@ -158,35 +159,13 @@ export const PokemonAvatarTile = ({
 export const PokemonAvatarSlot = ({
   className,
   href,
-  label,
-  shape = "round",
-}: {
+  ...props
+}: Omit<ComponentProps<typeof PokemonPictureSlot>, "className"> & {
   className?: string;
-  href?: string;
-  label: string;
-  shape?: PokemonPictureShape;
-}) => {
-  const ringClassName = cn(
-    "empty-slot block aspect-square",
-    pokemonPictureShapeClassNames[shape],
-    className,
-  );
-
-  return href ? (
-    <Link
-      href={href}
-      className={cn(
-        ringClassName,
-        "focus-ring text-ink-3 hover:text-ink-2 grid place-items-center transition-colors",
-        avatarReachClassName,
-      )}
-    >
-      <AppIcon icon={appIcons.actions.create} size="md" />
-      <span className="sr-only">{label}</span>
-    </Link>
-  ) : (
-    <span className={ringClassName}>
-      <span className="sr-only">{label}</span>
-    </span>
-  );
-};
+}) => (
+  <PokemonPictureSlot
+    href={href}
+    className={cn(href && avatarReachClassName, className)}
+    {...props}
+  />
+);

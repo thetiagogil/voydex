@@ -9,7 +9,6 @@ import {
   type PokemonMenuLoadState,
 } from "@/modules/codex/features/pokemon/detail/client/pokemon-detail-species-menu-model";
 import { PokemonDetailSpeciesSelectorOption } from "@/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector-option";
-import { pageTrailPickerTriggerClassName } from "@/shared/components/page-trail";
 import type { PokemonDetailMenuPokemon } from "@/modules/reference/types";
 import { Button } from "@/shared/components/ui/button";
 import {
@@ -85,13 +84,7 @@ export const PokemonDetailSpeciesSelectorDesktop = ({
           onClick={loadInitialPokemonItems}
           onFocus={loadInitialPokemonItems}
           onPointerEnter={loadInitialPokemonItems}
-          render={
-            <Button
-              variant="ghost"
-              disabled={!activeVersionGroupSlug}
-              className={pageTrailPickerTriggerClassName}
-            />
-          }
+          render={<Button variant="trail" disabled={!activeVersionGroupSlug} />}
         >
           <ComboboxValue>
             {(selectedPokemon: PokemonDetailMenuPokemon | null) => {

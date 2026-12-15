@@ -5,7 +5,6 @@ import { OverlaySheet } from "@/shared/components/overlay-sheet";
 import { SearchControl } from "@/shared/components/search-control";
 import type { UIEventHandler } from "react";
 
-import { cn } from "@/shared/utils/cn";
 import {
   PokemonDetailSpeciesSelectorGroupHeader,
   PokemonDetailSpeciesSelectorOptionContent,
@@ -14,7 +13,6 @@ import {
   getPokemonMenuEmptyLabel,
   type PokemonMenuLoadState,
 } from "@/modules/codex/features/pokemon/detail/client/pokemon-detail-species-menu-model";
-import { pageTrailPickerTriggerClassName } from "@/shared/components/page-trail";
 import type { PokemonDetailMenuPokemon } from "@/modules/reference/types";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Button } from "@/shared/components/ui/button";
@@ -62,13 +60,9 @@ export const PokemonDetailSpeciesSelectorMobile = ({
       onBodyScroll={handleListScroll}
       trigger={
         <Button
-          variant="ghost"
+          variant="trail"
           disabled={!activeVersionGroupSlug}
-          className={cn(
-            pageTrailPickerTriggerClassName,
-            /* The button's own room for its chevron would push the next slash away. */
-            "has-data-[icon=inline-end]:pr-1 md:hidden",
-          )}
+          className="md:hidden"
         >
           <span className="sr-only">Choose another Pokémon. Now showing </span>
           {activePokemon.name}

@@ -18,10 +18,7 @@ import { GameOptionCover } from "@/modules/reference/features/games/components/g
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { IconTip } from "@/shared/components/icon-tip";
-import {
-  PageTrail,
-  pageTrailPickerTriggerClassName,
-} from "@/shared/components/page-trail";
+import { PageTrail } from "@/shared/components/page-trail";
 import {
   PhoneBarTools,
   PhoneBarButton,
@@ -129,17 +126,13 @@ export const PlannerTopSection = ({
     ) : (
       <SelectControl
         ariaLabel={`Game: ${gameLabel}`}
-        className={cn(
-          pageTrailPickerTriggerClassName,
-          "text-ink",
-          isSwitching && "pointer-events-none",
-        )}
+        className={cn(isSwitching && "pointer-events-none")}
         options={options}
         placeholder={gameLabel}
         searchPlaceholder="Search games"
         triggerContent={<span className="truncate">{gameLabel}</span>}
         value={versionGame.slug}
-        variant="ghost"
+        variant="trail"
         onValueChange={(slug) => {
           const group = shownGroups.find((candidate) =>
             candidate.games.some((game) => game.slug === slug),
