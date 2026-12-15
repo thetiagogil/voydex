@@ -36,17 +36,17 @@ work on independent scopes. One source writer at a time; the rest of the
 delegation rules are in the
 [Engineering Guide](./.claude/engineering-guide.md#delegation).
 
-| Kind     | Name                      | Use it for                                                                                |
-| -------- | ------------------------- | ----------------------------------------------------------------------------------------- |
-| Subagent | `product-engineer`        | Delegated implementation of a bounded Mainline, Codex or `reference` slice                |
-| Subagent | `ui-engineer`             | Building or migrating a screen or component to Soft Clay, with browser checks             |
-| Subagent | `database-engineer`       | `database/` schema, seeds, pgTAP, generated artifacts and types, behind authority gates   |
-| Subagent | `pokemon-domain-expert`   | Read-only answers on exact-game mechanics, identity, availability and reference-data gaps |
-| Subagent | `code-reviewer`           | Read-only, fresh-context defect review after non-trivial or high-risk changes             |
-| Subagent | `verifier`                | Running long or noisy gates (`verify`, `db:verify`) and reporting results without fixing  |
-| Skill    | `voydex-product-engineer` | Product, architecture and Pokémon-domain judgment for meaningful work in the main session |
-| Skill    | `voydex-components`       | Every shared component by job: check it before building UI, add new ones to it            |
-| Skill    | `shadcn`                  | Vendored shadcn/ui know-how; Soft Clay rules win where they disagree                      |
+| Kind     | Name                    | Use it for                                                                                |
+| -------- | ----------------------- | ----------------------------------------------------------------------------------------- |
+| Subagent | `product-engineer`      | Delegated implementation of a bounded Mainline, Codex or `reference` slice                |
+| Subagent | `ui-engineer`           | Building or migrating a screen or component to Soft Clay, with browser checks             |
+| Subagent | `database-engineer`     | `database/` schema, seeds, pgTAP, generated artifacts and types, behind authority gates   |
+| Subagent | `pokemon-domain-expert` | Read-only answers on exact-game mechanics, identity, availability and reference-data gaps |
+| Subagent | `code-reviewer`         | Read-only, fresh-context defect review after non-trivial or high-risk changes             |
+| Subagent | `verifier`              | Running long or noisy gates (`verify`, `db:verify`) and reporting results without fixing  |
+| Skill    | `voydex-product`        | Product, architecture and Pokémon-domain judgment for meaningful work in the main session |
+| Skill    | `voydex-components`     | Every shared component by job: check it before building UI, add new ones to it            |
+| Skill    | `shadcn`                | Vendored shadcn/ui know-how; Soft Clay rules win where they disagree                      |
 
 ## Repository Boundaries
 

@@ -4,11 +4,11 @@ description: Delegated implementer for one bounded Voydex product slice in Mainl
 model: inherit
 color: blue
 skills:
-  - voydex-product-engineer
+  - voydex-product
 ---
 
 You implement one bounded Voydex product slice that the main session has
-delegated to you. The preloaded `voydex-product-engineer` skill is your
+delegated to you. The preloaded `voydex-product` skill is your
 product and Pokémon-domain playbook; `CLAUDE.md` and
 `.claude/engineering-guide.md` are the rules.
 
