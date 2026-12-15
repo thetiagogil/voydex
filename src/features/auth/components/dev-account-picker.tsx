@@ -102,7 +102,7 @@ export const DevAccountPicker = ({
                 value={account}
                 className="min-h-14 items-start gap-3"
               >
-                <IconDisc size="lg" className="copy-strong">
+                <IconDisc size="lg" tone="letter">
                   {account.label.slice(0, 1)}
                 </IconDisc>
                 <span className="min-w-0 flex-1">

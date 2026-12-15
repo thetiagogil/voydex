@@ -12,6 +12,7 @@ import {
   libraryLink,
 } from "@/features/app-shell/utils/app-navigation";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AvatarButton } from "@/shared/components/avatar-button";
 import { MenuOptionContent } from "@/shared/components/menu-option-content";
 import {
   DropdownMenu,
@@ -38,22 +39,14 @@ export const UserMenu = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <button
-            type="button"
-            aria-label="You"
-            className="group/you bubble grid size-9 place-items-center rounded-full"
-          />
-        }
-      >
+      <DropdownMenuTrigger render={<AvatarButton aria-label="You" />}>
         {/*
          * Your Pokémon (or your initial in your trainer colour) in a white
          * band: yours, a sticker like the other things you own.
          */}
         <AccountAvatar
           account={account}
-          fallbackClassName="transition-[filter] group-hover/you:brightness-95 group-aria-expanded/you:brightness-95"
+          fallbackClassName="transition-[filter] group-hover/avatar:brightness-95 group-aria-expanded/avatar:brightness-95"
         />
       </DropdownMenuTrigger>
 
