@@ -216,10 +216,15 @@ export const SegmentedControl = <TValue extends string>({
               : "border-lip bg-surface border-[1.5px]"),
           /*
            * With its 4px track a segment is one of the two control heights:
-           * 48px like a field, or 36px (\`sm\`) like a pill.
+           * 48px like a field, or 36px (\`sm\`) like a pill, the same on
+           * phones, where its tap reaches 44px.
            */
-          variant === "segment" && size === "md" && "h-10 max-md:h-11 px-3.5",
-          variant === "segment" && size === "sm" && "h-7 max-md:h-11",
+          variant === "segment" &&
+            size === "md" &&
+            "relative h-10 px-3.5 max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1 max-md:after:content-['']",
+          variant === "segment" &&
+            size === "sm" &&
+            "relative h-7 max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-2 max-md:after:content-['']",
           iconOnly && "px-3.5 sm:px-3",
           evenWidth && "w-12 justify-center px-0",
           fullWidth && "flex-1 justify-center",

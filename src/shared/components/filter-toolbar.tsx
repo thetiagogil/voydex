@@ -14,6 +14,7 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { OverlaySheet } from "@/shared/components/overlay-sheet";
 import { Toolbar, ToolbarGroup } from "@/shared/components/toolbar";
 import { Button } from "@/shared/components/ui/button";
+import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { cn } from "@/shared/utils/cn";
 
 /* Where a control renders: on the toolbar's line, or in the sheet below 1280px. */
@@ -78,6 +79,7 @@ export const FilterToolbar = ({
   search,
 }: FilterToolbarProps) => {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const isMobile = useIsMobile();
   const hasSheet = Boolean(filters || controls || row);
 
   return (
@@ -108,13 +110,16 @@ export const FilterToolbar = ({
                     variant="secondary"
                     /*
                      * 36px like the search beside it. Phones: the icon
-                     * alone, drawn round, its tap reaching 44px round it as
-                     * an `icon` button's does (6px past its outline every
-                     * way); its word is still read.
+                     * alone, a round `icon` button (a pill with the count
+                     * once filters are set); its word is still read.
                      */
-                    className="max-md:min-w-9 max-md:px-2 max-md:after:-inset-1.5 max-md:has-data-[icon=inline-start]:pl-2 xl:hidden"
+                    size={isMobile && !activeCount ? "icon" : "default"}
+                    className="xl:hidden"
                   >
-                    <AppIcon icon={appIcons.actions.filter} inline="start" />
+                    <AppIcon
+                      icon={appIcons.actions.filter}
+                      inline={isMobile && !activeCount ? undefined : "start"}
+                    />
                     <span className="max-md:sr-only">Filters</span>
                     {/* Its disc sits on the centre of the pill's round end, past the outline. */}
                     {activeCount ? (

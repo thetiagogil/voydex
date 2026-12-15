@@ -27,6 +27,14 @@ const badgeVariants = cva(
         // A label on a tinted picture or band (a level, the Shiny mark).
         paper: "bg-white text-ink-2",
       },
+      /*
+       * `white` keeps a meaning's ink on a white pill with a thin line (a
+       * status, `StatusBadge`) instead of its soft fill.
+       */
+      fill: {
+        soft: "",
+        white: "border-line bg-surface",
+      },
       size: {
         sm: "h-6 px-2.5 text-12 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3.5",
         // 13px with a 14px mark, 28px tall; wraps when it must.
@@ -35,6 +43,7 @@ const badgeVariants = cva(
     },
     defaultVariants: {
       variant: "neutral",
+      fill: "soft",
       size: "sm",
     },
   },
@@ -42,6 +51,7 @@ const badgeVariants = cva(
 
 const Badge = ({
   className,
+  fill = "soft",
   variant = "neutral",
   size = "sm",
   render,
@@ -51,7 +61,7 @@ const Badge = ({
     defaultTagName: "span",
     props: mergeProps<"span">(
       {
-        className: cn(badgeVariants({ variant, size }), className),
+        className: cn(badgeVariants({ variant, fill, size }), className),
       },
       props,
     ),

@@ -47,9 +47,10 @@ export const StatusBadge = ({
   return (
     <Badge
       variant={tone}
+      fill="white"
       size={size}
       data-ground={ground}
-      className={cn("border-line bg-surface", className)}
+      className={className}
       {...props}
     >
       {dot ? (

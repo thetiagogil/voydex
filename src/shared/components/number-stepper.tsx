@@ -83,7 +83,7 @@ export const NumberStepper = ({
       >
         <AppIcon icon={appIcons.actions.decrease} />
       </Button>
-      <InputGroup className="h-9 w-16 px-0">
+      <InputGroup size="sm" className="w-16 px-0">
         <InputGroupInput
           id={id}
           aria-label={label}

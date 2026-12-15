@@ -29,7 +29,7 @@ type NavigationMenuControlLinkProps = Omit<
  * blue. The active tab keeps its fill under the pointer and while its menu
  * is open, where the menu trigger would otherwise take its hover tint.
  */
-export const getNavigationMenuControlClassName = ({
+const getNavigationMenuControlClassName = ({
   active = false,
   className,
 }: {

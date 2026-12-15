@@ -53,7 +53,7 @@ const getAriaCurrent = ({
  * growing to two lines where the option has a description. The current one
  * takes the selected tint and a check.
  */
-export const getNavigationMenuOptionClassName = ({
+const getNavigationMenuOptionClassName = ({
   active,
   className,
   hasDescription = true,

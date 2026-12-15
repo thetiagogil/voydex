@@ -1,6 +1,42 @@
 "use client";
 
-import { Input } from "@/shared/components/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/shared/components/ui/input-group";
+
+/* One part of the playtime: a number with its unit after it. */
+const PlaytimeField = ({
+  label,
+  max,
+  onChange,
+  unit,
+  value,
+}: {
+  label: string;
+  max: number;
+  onChange: (value: string) => void;
+  unit: string;
+  value: string;
+}) => (
+  <InputGroup>
+    <InputGroupInput
+      type="number"
+      inputMode="numeric"
+      aria-label={label}
+      min={0}
+      max={max}
+      value={value}
+      placeholder="0"
+      className="pl-2.5"
+      onChange={(event) => onChange(event.target.value)}
+    />
+    <InputGroupAddon align="inline-end" aria-hidden>
+      {unit}
+    </InputGroupAddon>
+  </InputGroup>
+);
 
 /* A Play's playtime as hours and minutes, both empty for not recorded. */
 export const PlayPlaytimeFields = ({
@@ -15,43 +51,19 @@ export const PlayPlaytimeFields = ({
   onMinutesChange: (value: string) => void;
 }) => (
   <div className="grid grid-cols-2 gap-2">
-    <label className="relative">
-      <span className="sr-only">Hours</span>
-      <Input
-        type="number"
-        inputMode="numeric"
-        min={0}
-        max={9999}
-        value={hours}
-        placeholder="0"
-        className="pr-9"
-        onChange={(event) => onHoursChange(event.target.value)}
-      />
-      <span
-        aria-hidden
-        className="text-ink-3 absolute top-1/2 right-4 -translate-y-1/2 font-bold"
-      >
-        h
-      </span>
-    </label>
-    <label className="relative">
-      <span className="sr-only">Minutes</span>
-      <Input
-        type="number"
-        inputMode="numeric"
-        min={0}
-        max={59}
-        value={minutes}
-        placeholder="0"
-        className="pr-9"
-        onChange={(event) => onMinutesChange(event.target.value)}
-      />
-      <span
-        aria-hidden
-        className="text-ink-3 absolute top-1/2 right-4 -translate-y-1/2 font-bold"
-      >
-        m
-      </span>
-    </label>
+    <PlaytimeField
+      label="Hours"
+      max={9999}
+      onChange={onHoursChange}
+      unit="h"
+      value={hours}
+    />
+    <PlaytimeField
+      label="Minutes"
+      max={59}
+      onChange={onMinutesChange}
+      unit="m"
+      value={minutes}
+    />
   </div>
 );

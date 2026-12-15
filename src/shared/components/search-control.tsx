@@ -40,7 +40,7 @@ export const SearchControl = ({
      * it is a 48px field from 768px. On phones its field still takes a 44px
      * tap, reaching past the pill.
      */
-    <InputGroup className={cn(inFilterBar ? "h-9" : "max-md:h-9", className)}>
+    <InputGroup size={inFilterBar ? "sm" : "sm-phone"} className={className}>
       <InputGroupAddon>
         <AppIcon icon={appIcons.actions.search} aria-hidden />
       </InputGroupAddon>

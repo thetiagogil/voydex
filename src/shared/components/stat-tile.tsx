@@ -63,7 +63,7 @@ export const StatTile = ({
     </div>
     {icon ? (
       /* A narrow tile (two across on a small phone) keeps its words whole instead. */
-      <IconDisc size="xl" className="text-calm @max-[9rem]/stat:hidden">
+      <IconDisc size="xl" tone="count" className="@max-[9rem]/stat:hidden">
         <AppIcon icon={icon} size="xl" />
       </IconDisc>
     ) : null}

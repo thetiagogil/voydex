@@ -7,7 +7,8 @@ import { cn } from "@/shared/utils/cn";
  * The one round tile an icon (or a letter) sits on beside words: a section's
  * icon, a row in You, a fact in Statistics, the add mark on an open slot.
  * `quiet` is the inset grey, for cards and rows; `band` is white with the
- * calm blue, for a tile on the page's band. Sizes follow the row it sits in.
+ * calm blue, for a tile on the page's band; `count` is the inset grey with
+ * the blue of every count, beside a figure (`StatTile`). Sizes follow the row it sits in.
  */
 export const iconDiscVariants = cva(
   "grid shrink-0 place-items-center rounded-full",
@@ -22,6 +23,7 @@ export const iconDiscVariants = cva(
       },
       tone: {
         band: "bg-white text-calm",
+        count: "bg-surface-2 text-calm",
         quiet: "bg-surface-2 text-ink-2",
       },
     },
