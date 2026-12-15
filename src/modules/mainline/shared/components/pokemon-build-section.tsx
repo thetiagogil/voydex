@@ -8,7 +8,7 @@ import {
 } from "@/modules/mainline/shared/components/move-slot-select";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { EmptyState } from "@/shared/components/empty-state";
-import { FieldRow } from "@/shared/components/field-row";
+import { FieldGrid } from "@/shared/components/field-grid";
 import { ItemIcon } from "@/shared/components/item-icon";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import {
@@ -17,7 +17,12 @@ import {
 } from "@/shared/components/select-control";
 import { SheetSection } from "@/shared/components/sheet-section";
 import { TextLink } from "@/shared/components/text-link";
-import { Field, FieldLabel } from "@/shared/components/ui/field";
+import {
+  Field,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "@/shared/components/ui/field";
 import { Spinner } from "@/shared/components/ui/spinner";
 
 /* A build as the fields hold it: ids as text, "" when none is picked. */
@@ -192,41 +197,101 @@ export const PokemonBuildSection = ({
   const showsAbility = offers.ability && Boolean(abilities?.length);
   const showsNature = offers.nature && Boolean(natures?.length);
 
-  const loadedFields =
-    choices.status === "loading" ? (
-      <div className="grid place-items-center py-4">
-        <Spinner
-          aria-label="Loading what it can have"
-          className="text-progress"
+  const abilityField =
+    showsAbility && abilities ? (
+      <Field>
+        <FieldLabel htmlFor={`${id}-ability`}>Ability</FieldLabel>
+        <SelectControl
+          id={`${id}-ability`}
+          ariaLabel="Ability"
+          placeholder={emptyLabel}
+          value={toSelect(values.abilityId)}
+          onValueChange={(value) => onChange({ abilityId: fromSelect(value) })}
+          options={[emptyOption, ...abilities]}
         />
-      </div>
-    ) : choices.status === "error" ? (
-      <EmptyState variant="bare" title={choices.message} />
-    ) : (
-      <>
-        {offers.heldItem ? (
-          <Field>
-            <FieldLabel htmlFor={`${id}-held-item`}>Held item</FieldLabel>
-            <SelectControl
-              id={`${id}-held-item`}
-              ariaLabel="Held item"
-              placeholder={emptyLabel}
-              value={toSelect(values.heldItemId)}
-              onValueChange={(value) =>
-                onChange({ heldItemId: fromSelect(value) })
-              }
-              options={[
-                {
-                  ...emptyOption,
-                  icon: <ItemIcon kind="held" name={emptyLabel} />,
-                },
-                ...choices.choices.heldItems,
-              ]}
-            />
-          </Field>
-        ) : null}
-        <fieldset className="grid gap-2">
-          <legend className="copy-strong mb-2">Moves</legend>
+      </Field>
+    ) : null;
+  const natureField =
+    showsNature && natures ? (
+      <Field>
+        <FieldLabel htmlFor={`${id}-nature`}>Nature</FieldLabel>
+        <SelectControl
+          id={`${id}-nature`}
+          ariaLabel="Nature"
+          placeholder={emptyLabel}
+          value={toSelect(values.natureId)}
+          onValueChange={(value) => onChange({ natureId: fromSelect(value) })}
+          options={[emptyOption, ...natures]}
+        />
+      </Field>
+    ) : null;
+  /* A switch among fields is a field: it fills its column, 48px tall. */
+  const genderField = offers.gender ? (
+    <Field>
+      <FieldLabel>Gender</FieldLabel>
+      <SegmentedControl
+        ariaLabel="Gender"
+        variant="segment"
+        fullWidth
+        value={values.gender}
+        onValueChange={(value) =>
+          onChange({ gender: value as PokemonBuildGender })
+        }
+        options={[
+          { label: "Any", value: "any" },
+          { label: "Male", value: "male" },
+          { label: "Female", value: "female" },
+        ]}
+      />
+    </Field>
+  ) : null;
+  const heldItemField =
+    loaded && offers.heldItem ? (
+      <Field>
+        <FieldLabel htmlFor={`${id}-held-item`}>Held item</FieldLabel>
+        <SelectControl
+          id={`${id}-held-item`}
+          ariaLabel="Held item"
+          placeholder={emptyLabel}
+          value={toSelect(values.heldItemId)}
+          onValueChange={(value) => onChange({ heldItemId: fromSelect(value) })}
+          options={[
+            {
+              ...emptyOption,
+              icon: <ItemIcon kind="held" name={emptyLabel} />,
+            },
+            ...loaded.heldItems,
+          ]}
+        />
+      </Field>
+    ) : null;
+
+  /*
+   * Ability and Nature, then Gender and Held item, two to a row: what the
+   * sheet already knows shows at once, what loads waits under it.
+   */
+  const fields = (
+    <>
+      {abilityField || natureField || genderField || heldItemField ? (
+        <FieldGrid>
+          {abilityField}
+          {natureField}
+          {genderField}
+          {heldItemField}
+        </FieldGrid>
+      ) : null}
+      {choices.status === "loading" ? (
+        <div className="grid place-items-center py-4">
+          <Spinner
+            aria-label="Loading what it can have"
+            className="text-progress"
+          />
+        </div>
+      ) : choices.status === "error" ? (
+        <EmptyState variant="bare" title={choices.message} />
+      ) : (
+        <FieldSet>
+          <FieldLegend variant="label">Moves</FieldLegend>
           <MoveSlotGrid
             emptyLabel={emptyMoveLabel}
             movesOnDevice={choices.choices.movesOnDevice}
@@ -238,65 +303,8 @@ export const PokemonBuildSection = ({
             }}
             options={choices.choices.moves}
           />
-        </fieldset>
-      </>
-    );
-
-  const fields = (
-    <>
-      {showsAbility || showsNature ? (
-        <FieldRow>
-          {showsAbility && abilities ? (
-            <Field>
-              <FieldLabel htmlFor={`${id}-ability`}>Ability</FieldLabel>
-              <SelectControl
-                id={`${id}-ability`}
-                ariaLabel="Ability"
-                placeholder={emptyLabel}
-                value={toSelect(values.abilityId)}
-                onValueChange={(value) =>
-                  onChange({ abilityId: fromSelect(value) })
-                }
-                options={[emptyOption, ...abilities]}
-              />
-            </Field>
-          ) : null}
-          {showsNature && natures ? (
-            <Field>
-              <FieldLabel htmlFor={`${id}-nature`}>Nature</FieldLabel>
-              <SelectControl
-                id={`${id}-nature`}
-                ariaLabel="Nature"
-                placeholder={emptyLabel}
-                value={toSelect(values.natureId)}
-                onValueChange={(value) =>
-                  onChange({ natureId: fromSelect(value) })
-                }
-                options={[emptyOption, ...natures]}
-              />
-            </Field>
-          ) : null}
-        </FieldRow>
-      ) : null}
-      {offers.gender ? (
-        <Field className="w-auto max-w-full min-w-0 justify-self-start">
-          <FieldLabel>Gender</FieldLabel>
-          <SegmentedControl
-            ariaLabel="Gender"
-            variant="segment"
-            value={values.gender}
-            onValueChange={(value) =>
-              onChange({ gender: value as PokemonBuildGender })
-            }
-            options={[
-              { label: "Any", value: "any" },
-              { label: "Male", value: "male" },
-              { label: "Female", value: "female" },
-            ]}
-          />
-        </Field>
-      ) : null}
-      {loadedFields}
+        </FieldSet>
+      )}
     </>
   );
 

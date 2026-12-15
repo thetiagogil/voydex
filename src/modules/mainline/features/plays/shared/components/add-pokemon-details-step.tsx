@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { toPokemonFormOption } from "@/modules/reference/features/pokemon/components/pokemon-form-menu";
 import { formatShortFormName } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
-import { FieldRow } from "@/shared/components/field-row";
+import { FieldGrid } from "@/shared/components/field-grid";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import { SelectControl } from "@/shared/components/select-control";
 import { SheetSection } from "@/shared/components/sheet-section";
@@ -82,39 +82,42 @@ export const AddPokemonDetailsStep = ({
     >
       <RuleWarningsNote warnings={warnings} />
       <SheetSection title="Nickname and level" aside="Optional">
-        {picked.patterns.length ? (
-          <Field>
-            <FieldLabel htmlFor={`${id}-pattern`}>Pattern</FieldLabel>
-            <SelectControl
-              id={`${id}-pattern`}
-              ariaLabel="Pattern"
-              placeholder="Pattern"
-              value={String(picked.formId)}
-              onValueChange={(value) => {
-                const pattern = picked.patterns.find(
-                  (item) => String(item.formId) === value,
-                );
+        <FieldGrid>
+          {picked.patterns.length ? (
+            <Field>
+              <FieldLabel htmlFor={`${id}-pattern`}>Pattern</FieldLabel>
+              <SelectControl
+                id={`${id}-pattern`}
+                ariaLabel="Pattern"
+                placeholder="Pattern"
+                value={String(picked.formId)}
+                onValueChange={(value) => {
+                  const pattern = picked.patterns.find(
+                    (item) => String(item.formId) === value,
+                  );
 
-                if (pattern) onPatternChange(pattern);
-              }}
-              options={picked.patterns.map((pattern) =>
-                toPokemonFormOption({
-                  imageUrl: pattern.imageUrl,
-                  label: pattern.formName
-                    ? formatShortFormName(pattern.formName, pattern.speciesName)
-                    : pattern.speciesName,
-                  name: pattern.formName ?? pattern.speciesName,
-                  typeSlugs: [
-                    pattern.primaryType?.slug,
-                    pattern.secondaryType?.slug,
-                  ],
-                  value: String(pattern.formId),
-                }),
-              )}
-            />
-          </Field>
-        ) : null}
-        <FieldRow>
+                  if (pattern) onPatternChange(pattern);
+                }}
+                options={picked.patterns.map((pattern) =>
+                  toPokemonFormOption({
+                    imageUrl: pattern.imageUrl,
+                    label: pattern.formName
+                      ? formatShortFormName(
+                          pattern.formName,
+                          pattern.speciesName,
+                        )
+                      : pattern.speciesName,
+                    name: pattern.formName ?? pattern.speciesName,
+                    typeSlugs: [
+                      pattern.primaryType?.slug,
+                      pattern.secondaryType?.slug,
+                    ],
+                    value: String(pattern.formId),
+                  }),
+                )}
+              />
+            </Field>
+          ) : null}
           <Field>
             <FieldLabel htmlFor={`${id}-nickname`}>Nickname</FieldLabel>
             <Input
@@ -140,7 +143,7 @@ export const AddPokemonDetailsStep = ({
               onChange={(event) => onLevelChange(event.target.value)}
             />
           </Field>
-        </FieldRow>
+        </FieldGrid>
       </SheetSection>
       {replacesName !== null ? (
         <SheetSection title="Replaces" aside={replacesName}>
@@ -160,30 +163,32 @@ export const AddPokemonDetailsStep = ({
                 : `The team has ${6 - teamCount} open ${6 - teamCount === 1 ? "slot" : "slots"}`
           }
         >
-          <SegmentedControl
-            ariaLabel="Where it goes"
-            variant="segment"
-            fullWidth
-            className="sm:inline-flex sm:w-auto sm:justify-self-start"
-            value={placement}
-            onValueChange={onPlacementChange}
-            options={[
-              {
-                disabled: teamIsFull,
-                disabledReason: teamIsFull ? "Your team is full" : undefined,
-                label: "Team",
-                value: "team",
-              },
-              {
-                disabled: reserveIsFull,
-                disabledReason: reserveIsFull
-                  ? "The reserve is full"
-                  : undefined,
-                label: "Reserve",
-                value: "reserve",
-              },
-            ]}
-          />
+          {/* A switch among fields is a field: it fills its column. */}
+          <FieldGrid>
+            <SegmentedControl
+              ariaLabel="Where it goes"
+              variant="segment"
+              fullWidth
+              value={placement}
+              onValueChange={onPlacementChange}
+              options={[
+                {
+                  disabled: teamIsFull,
+                  disabledReason: teamIsFull ? "Your team is full" : undefined,
+                  label: "Team",
+                  value: "team",
+                },
+                {
+                  disabled: reserveIsFull,
+                  disabledReason: reserveIsFull
+                    ? "The reserve is full"
+                    : undefined,
+                  label: "Reserve",
+                  value: "reserve",
+                },
+              ]}
+            />
+          </FieldGrid>
         </SheetSection>
       )}
       {build}

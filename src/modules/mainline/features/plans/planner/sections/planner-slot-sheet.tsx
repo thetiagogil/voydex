@@ -191,7 +191,6 @@ export const PlannerSlotSheet = ({
       head={pokemonSheetHead({
         imageUrl: pokemon.imageUrl,
         name: pokemon.name,
-        planned: true,
         type:
           primaryType && isPokemonTypeSlug(primaryType) ? primaryType : null,
         actions: (

@@ -331,7 +331,11 @@ export const MoveSlotGrid = ({
       </p>
     ) : null}
     {options.length ? (
-      <div className="grid gap-2 sm:grid-cols-2">
+      /*
+       * Two across from sm, on the same 16px columns as the fields above;
+       * the four rows sit closer, as one field's slots.
+       */
+      <div className="grid gap-x-4 gap-y-2 sm:grid-cols-2">
         {values.map((value, index) => (
           <MoveSlotSelect
             key={index}
