@@ -175,12 +175,19 @@ export const PhoneTitleBar = ({
           href={back.href}
           icon={appIcons.actions.back}
           label={back.label}
-          className="-ml-2.5"
+          /* The icon stays on the column's edge; its reach goes past it. */
+          className="-ml-1.5"
         />
       ) : null}
       <div className="flex min-w-0 flex-1 items-center">{title}</div>
       {trailing ? (
-        <div className="-mr-2.5 flex shrink-0 items-center">{trailing}</div>
+        /*
+         * 12px apart, so each one's 44px reach stays its own and never
+         * covers the next one's.
+         */
+        <div className="-mr-1.5 flex shrink-0 items-center gap-3">
+          {trailing}
+        </div>
       ) : null}
     </div>
   </header>

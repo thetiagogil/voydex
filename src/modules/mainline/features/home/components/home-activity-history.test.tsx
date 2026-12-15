@@ -47,7 +47,7 @@ const render = (given: HomeMoment[]) =>
 const daysOf = (markup: string) =>
   [
     ...markup.matchAll(
-      /<(?:span aria-hidden="true"|button)[^>]*class="(aspect-square[^"]*)"/g,
+      /<(?:span aria-hidden="true"|button)[^>]*class="([^"]*aspect-square[^"]*)"/g,
     ),
   ].map(([, className]) => className);
 

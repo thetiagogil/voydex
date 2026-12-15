@@ -224,16 +224,23 @@ const ComboboxItem = ({
   check = false,
   className,
   children,
+  current = false,
   ...props
-}: ComboboxPrimitive.Item.Props & { check?: boolean }) => {
+}: ComboboxPrimitive.Item.Props & {
+  check?: boolean;
+  /* The page you're on (a Codex entry's picker): the selected tint. */
+  current?: boolean;
+}) => {
   return (
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
+      aria-current={current ? "page" : undefined}
       className={cn(
         menuOptionClassName,
         menuOptionSelectedClassName,
         "[&_svg:not([class*='size-'])]:size-4",
         !check && "pr-3",
+        current && "bg-select-soft text-select-ink",
         className,
       )}
       {...props}

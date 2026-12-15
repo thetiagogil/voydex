@@ -28,44 +28,8 @@
     {
       "file": "src/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector-mobile.tsx",
       "rule": "layout only",
-      "count": 2,
-      "removedBy": "slice 7: Plays, Plans and Codex"
-    },
-    {
-      "file": "src/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector-option.tsx",
-      "rule": "exported look",
       "count": 1,
-      "removedBy": "slice 7: Plays, Plans and Codex"
-    },
-    {
-      "file": "src/modules/codex/features/pokemon/detail/sections/evolution/pokemon-detail-evolution-condition.tsx",
-      "rule": "hand-drawn control",
-      "count": 1,
-      "removedBy": "slice 7: Plays, Plans and Codex"
-    },
-    {
-      "file": "src/modules/mainline/features/home/components/home-activity-history.tsx",
-      "rule": "hand-drawn control",
-      "count": 1,
-      "removedBy": "slice 7: Plays, Plans and Codex"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/hub/shell/top-section/play-header-edit.tsx",
-      "rule": "hand-drawn control",
-      "count": 1,
-      "removedBy": "slice 7: Plays, Plans and Codex"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/new/components/new-play-wizard.tsx",
-      "rule": "hand-drawn control",
-      "count": 1,
-      "removedBy": "slice 7: Plays, Plans and Codex"
-    },
-    {
-      "file": "src/modules/mainline/features/stats/sections/stats-regions-section.tsx",
-      "rule": "hand-drawn control",
-      "count": 1,
-      "removedBy": "slice 7: Plays, Plans and Codex"
+      "removedBy": "slice 8: exported looks become components"
     },
     {
       "file": "src/modules/mainline/shared/components/pick-card.tsx",
