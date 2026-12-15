@@ -1,0 +1,196 @@
+{
+  "about": "Today's control looks set outside their components (#516). `entries` are what check-control-looks.mjs finds in the source, `measured` what e2e/app/same-job.spec.ts measures on screen. Each says what removes it, and both checks fail on a new miss and on one that is gone, so the list only shrinks.",
+  "entries": [
+    {
+      "file": "src/modules/mainline/features/plays/hub/components/move-rows.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "#515 new Pokémon sheet thread"
+    },
+    {
+      "file": "src/modules/mainline/shared/components/move-slot-select.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "#515 new Pokémon sheet thread"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/views/progress/progress-story/sections/detail/story-milestone-editor-form.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "Story redesign thread"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/views/progress/progress-story/sections/route/story-route-stop.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "Story redesign thread"
+    },
+    {
+      "file": "src/modules/mainline/features/plans/planner/sections/planner-top-section.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/features/app-shell/components/navigation/brand-link.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 6: app shell and Settings"
+    },
+    {
+      "file": "src/features/app-shell/components/navigation/user-menu.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 6: app shell and Settings"
+    },
+    {
+      "file": "src/features/auth/components/dev-account-picker.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 6: app shell and Settings"
+    },
+    {
+      "file": "src/features/settings/components/profile-icon-picker.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 6: app shell and Settings"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/views/settings/components/settings-section-nav.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 6: app shell and Settings"
+    },
+    {
+      "file": "src/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector-mobile.tsx",
+      "rule": "layout only",
+      "count": 2,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector-option.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/codex/features/pokemon/detail/sections/evolution/pokemon-detail-evolution-condition.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/mainline/features/home/components/home-activity-history.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/mainline/features/plans/planner/sections/planner-slot-sheet.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/shell/top-section/play-header-edit.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/new/components/new-play-wizard.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/mainline/features/stats/sections/stats-regions-section.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/mainline/shared/components/pick-card.tsx",
+      "rule": "exported look",
+      "count": 2,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/modules/reference/features/pokemon/components/collector-card-face.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/modules/reference/features/pokemon/components/pokemon-collector-card.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/modules/reference/features/pokemon/components/pokemon-picture.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/shared/components/bar-link.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/shared/components/bottom-tab-bar.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/shared/components/explanatory-tip.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/shared/components/page-rows.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/shared/components/page-trail.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    }
+  ],
+  "measured": [
+    {
+      "slot": "button",
+      "size": "default",
+      "height": 25,
+      "notPill": true,
+      "viewport": "desktop",
+      "what": "Codex page trail's Pokémon picker",
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "slot": "button",
+      "size": "default",
+      "height": 25,
+      "notPill": true,
+      "viewport": "phone",
+      "what": "Codex page trail's Pokémon picker",
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "slot": "select-trigger",
+      "size": "default",
+      "height": 25,
+      "notPill": true,
+      "viewport": "phone",
+      "what": "Codex page trail's generation picker",
+      "removedBy": "slice 8: exported looks become components"
+    }
+  ]
+}

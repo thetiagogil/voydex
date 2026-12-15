@@ -43,6 +43,9 @@ jobs:
       - name: Check for retired design leftovers
         run: npm run design:check
 
+      - name: Check the component list
+        run: npm run components:check
+
       - name: Check formatting
         run: npm run format:check
 

@@ -343,7 +343,7 @@ export const PlannerDockSection = ({
                       >
                         <TipHead name={pokemon.name} sub={worst.title} />
                         <TipBody>
-                          <TextLink onClick={onOpenCheck} className="text-13">
+                          <TextLink onClick={onOpenCheck} size="sm">
                             Open Team check
                           </TextLink>
                         </TipBody>

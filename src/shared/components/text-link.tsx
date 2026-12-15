@@ -13,17 +13,24 @@ type TextLinkBaseProps = {
   children: ReactNode;
   className?: string;
   /*
-   * A link on its own line, at least 36px tall with room for an icon (44px
-   * on a phone, its tap reaching 4px past its words each side, so a short
-   * one such as "Go" is a 44px tap). On by default with an arrow; without
-   * it the link sits inside a sentence.
+   * `sm` is 13px words for a short link alone in a tight place (beside a
+   * field's label, in a tip), its tap reaching past them. Otherwise the
+   * link takes the size of the words around it.
+   */
+  size?: "sm";
+  /*
+   * A link on its own line, 36px tall with room for an icon, the same on a
+   * phone, where its tap reaches 44px (and 4px past its words each side, so
+   * a short one such as "Go" is a full tap). On by default with an arrow;
+   * without it the link sits inside a sentence.
    */
   standalone?: boolean;
   /*
    * `action` is the link red; `quiet` is secondary ink (a footer, a
-   * breadcrumb).
+   * breadcrumb); `inherit` takes the colour of the sentence it sits in (a
+   * warning's own ink), always underlined so it still reads as a link.
    */
-  tone?: "action" | "quiet";
+  tone?: "action" | "inherit" | "quiet";
 };
 
 type TextLinkProps = TextLinkBaseProps &
@@ -40,6 +47,7 @@ type TextLinkProps = TextLinkBaseProps &
 
 const toneClassNames = {
   action: "font-extrabold text-link",
+  inherit: "font-extrabold text-current underline",
   quiet: "font-bold text-ink-2 hover:text-ink",
 };
 
@@ -52,6 +60,7 @@ export const TextLink = ({
   arrow,
   children,
   className,
+  size,
   standalone = Boolean(arrow),
   tone = "action",
   ...props
@@ -59,8 +68,10 @@ export const TextLink = ({
   const classNames = cn(
     "rounded-xs underline-offset-3 hover:underline focus-ring",
     toneClassNames[tone],
+    size === "sm" &&
+      "text-13 relative after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-['']",
     standalone &&
-      "text-15 relative inline-flex min-h-9 max-md:min-h-11 items-center gap-1.5 max-md:after:absolute max-md:after:inset-y-0 max-md:after:-inset-x-1 max-md:after:content-['']",
+      "text-15 relative inline-flex min-h-9 items-center gap-1.5 max-md:after:absolute max-md:after:-inset-y-1 max-md:after:-inset-x-1 max-md:after:content-['']",
     className,
   );
   const content = (
@@ -74,7 +85,13 @@ export const TextLink = ({
 
   if (props.href !== undefined) {
     return (
-      <Link {...props} className={classNames}>
+      <Link
+        {...props}
+        data-slot="text-link"
+        data-control="text-link"
+        data-size={standalone ? "standalone" : "inline"}
+        className={classNames}
+      >
         {content}
       </Link>
     );
@@ -84,6 +101,9 @@ export const TextLink = ({
     <button
       type="button"
       {...(props as ComponentProps<"button">)}
+      data-slot="text-link"
+      data-control="text-link"
+      data-size={standalone ? "standalone" : "inline"}
       className={classNames}
     >
       {content}

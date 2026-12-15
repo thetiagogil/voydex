@@ -8,18 +8,33 @@ import { Button } from "@/shared/components/ui/button";
 import { fieldSurfaceClassName } from "@/shared/components/ui/field-surface";
 
 /*
- * A field with addons, such as the search field (v3 `.search`): 46px, the
- * field look, the icon in ink-3 and the text in ink. The whole group shows
- * the focus outline while its control has focus.
+ * A field with addons, such as the search field (v3 `.search`): the field
+ * look, the icon in ink-3 and the text in ink. The whole group shows the
+ * focus outline while its control has focus. `default` is a form's 48px
+ * field, `sm` a filter bar's 36px one (and a small number field), and
+ * `sm-phone` a search that is 36px on phones and 48px from 768px.
  */
-const InputGroup = ({ className, ...props }: React.ComponentProps<"div">) => {
+const inputGroupSizes = {
+  default: "h-12",
+  sm: "h-9",
+  "sm-phone": "h-12 max-md:h-9",
+} as const;
+
+const InputGroup = ({
+  className,
+  size = "default",
+  ...props
+}: React.ComponentProps<"div"> & { size?: keyof typeof inputGroupSizes }) => {
   return (
     <div
       data-slot="input-group"
+      data-control="input-group"
+      data-size={size}
       role="group"
       className={cn(
         fieldSurfaceClassName,
-        "group/input-group text-ink-3 has-[[data-slot=input-group-control]:focus-visible]:outline-focus has-[[data-slot][aria-invalid=true]]:border-danger relative flex h-12 w-full min-w-0 items-center rounded-full px-2.5 has-disabled:opacity-60 has-[[data-slot=input-group-control]:focus-visible]:outline-3 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-1 has-[[data-slot=input-group-control]:focus-visible]:outline-solid has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto has-[>textarea]:rounded-2xl has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5",
+        "group/input-group text-ink-3 has-[[data-slot=input-group-control]:focus-visible]:outline-focus has-[[data-slot][aria-invalid=true]]:border-danger relative flex w-full min-w-0 items-center rounded-full px-2.5 has-disabled:opacity-60 has-[[data-slot=input-group-control]:focus-visible]:outline-3 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-1 has-[[data-slot=input-group-control]:focus-visible]:outline-solid has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto has-[>textarea]:rounded-2xl has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=inline-start]]:[&>input]:pl-1.5",
+        inputGroupSizes[size],
         className,
       )}
       {...props}

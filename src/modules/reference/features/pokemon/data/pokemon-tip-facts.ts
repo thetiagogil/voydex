@@ -5,6 +5,11 @@ export type PokemonTipFacts = {
   imageUrl: string | null;
   /* Its own name, its form's where it has one ("Galarian Meowth"). */
   name: string;
+  /*
+   * Facts about it where it is drawn, a row each under the head: where a
+   * place has it and at what levels ("Surfing", "Lv. 5–35").
+   */
+  rows?: readonly { chip: string | null; name: string }[];
   /* Every type it has, in order: the first tints the card. */
   typeSlugs: readonly (string | null | undefined)[];
 };

@@ -24,7 +24,7 @@ import {
 } from "@/shared/components/page-trail";
 import {
   PhoneBarTools,
-  phoneBarButtonClassName,
+  PhoneBarButton,
 } from "@/shared/components/phone-title-bar";
 import { SelectControl } from "@/shared/components/select-control";
 import { Button } from "@/shared/components/ui/button";
@@ -244,30 +244,21 @@ export const PlannerTopSection = ({
               reason={gameDownloadReason}
             >
               {(offline) => (
-                <button
-                  type="button"
-                  aria-label={saveLabel}
+                <PhoneBarButton
+                  label={saveLabel}
+                  icon={appIcons.actions.save}
+                  busy={isSaving}
                   disabled={!canSave || isSaving || offline}
                   onClick={onSave}
-                  className={cn(phoneBarButtonClassName, "disabled:opacity-50")}
-                >
-                  {isSaving ? (
-                    <Spinner className="size-5" />
-                  ) : (
-                    <AppIcon icon={appIcons.actions.save} size="lg" />
-                  )}
-                </button>
+                />
               )}
             </NeedsInternet>
           ) : (
-            <button
-              type="button"
-              aria-label="Unlock to edit"
+            <PhoneBarButton
+              label="Unlock to edit"
+              icon={appIcons.actions.unlock}
               onClick={unlock}
-              className={phoneBarButtonClassName}
-            >
-              <AppIcon icon={appIcons.actions.unlock} size="lg" />
-            </button>
+            />
           )}
         </PhoneBarTools>
       )}

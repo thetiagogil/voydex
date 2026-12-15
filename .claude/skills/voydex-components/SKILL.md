@@ -1,0 +1,98 @@
+---
+name: voydex-components
+description: Voydex's list of every shared UI component by the job it does, with its variants, measured sizes and what never to use instead. Use with Tiago's component-rules skill before building, restyling or reviewing any Voydex screen, control, card, row, sheet, dialog, tip or Pokémon or game piece, and before adding a component.
+---
+
+# Voydex components
+
+Apply `component-rules` first; the rules here win where they differ. The
+look rules (colours, depth, type, phones) are in the
+[Design System](../../../docs/app/design-system.md). This skill says which
+component does which job.
+
+## The rule
+
+Same job, one component. A screen places components and nothing else: on a
+shared component it may set margins, widths, grid and flex placement, order
+and `hidden`, never a corner, height, size, padding, edge, fill, text, font
+or shadow. When a component can't do what a screen needs, the component
+gets the option (a variant, a size, a slot) and its specimen in the dev-only
+`/gallery` (`src/features/system/components/gallery/`).
+
+Where things live:
+
+- **Primitives**, `src/shared/components/ui`: one per job, edited in place
+  for looks, variants and sizes. Never wrapped in a second component that
+  redoes the look. No product logic.
+- **Shared components**, `src/shared/components`: domain-neutral pieces
+  built on the primitives.
+- **Pokémon and game pieces**, `src/modules/reference/features/*/components`.
+- **Mainline pieces** shared by Plays, Plans, Collection and Statistics,
+  `src/modules/mainline/shared/components`.
+
+## Before you build
+
+1. Find the job in the family files below, by what it does, not by its name.
+2. Use that component with an existing variant and size.
+3. Missing an option? Add it to that component and its gallery specimen.
+4. A new job? One new component in the right folder above, and its row in
+   the right family file, in the same change. `npm run components:check`
+   fails until it is listed.
+5. Restyle its siblings with it, or say they now differ.
+6. The pull request's **Components** section names what was reused,
+   extended and added.
+
+## Sizes at a glance
+
+Measured on the rendered app. A control is 36px wherever it sits, the same
+on phones (its tap reaches 44px past it); 48px only beside fields. Corners:
+`rounded-full` for every control and label, `rounded-lg` (24px) for a card
+in a list and blocks inside a card, `rounded-2xl` (32px) for page cards and
+sheets, `rounded-sm` (14px) for inset rows.
+
+| Control                         | Size                                                                             |
+| ------------------------------- | -------------------------------------------------------------------------------- |
+| Button                          | 36px pill (`default`); `lg` 48px only beside fields; `icon` 36px, `icon-xs` 28px |
+| Select, combobox, search, input | 48px pill in a form; 36px in a filter bar (`FilterBarControls`)                  |
+| Option set, chip, tab           | 36px pill; `ChoiceChip` `lg` 48px beside fields                                  |
+| Textarea                        | 96px tall at least, 24px corners                                                 |
+| Badge                           | `sm` 24px, `md` 28px pill                                                        |
+
+## The list, by family
+
+| Family              | File                                                    | Jobs                                                    |
+| ------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| Actions and links   | [actions.md](references/actions.md)                     | Buttons, links, the way back, remove marks              |
+| Fields and selects  | [fields.md](references/fields.md)                       | Typing, picking from a list, dates, numbers, passwords  |
+| Option pickers      | [choices.md](references/choices.md)                     | One of a few, several of a few, on and off, slots       |
+| Overlays            | [overlays.md](references/overlays.md)                   | Sheets, dialogs, confirms, menus, popovers, toasts      |
+| Surfaces            | [surfaces.md](references/surfaces.md)                   | Cards, tiles, sections, figures, offers, empty states   |
+| Rows and lists      | [rows.md](references/rows.md)                           | Settings rows, page rows, toolbars, filters, long lists |
+| Labels and marks    | [labels.md](references/labels.md)                       | Badges, tags, status, corner marks, icons, steps        |
+| Tips                | [tips.md](references/tips.md)                           | Hover and focus labels, tip cards, explanations         |
+| Page and navigation | [page.md](references/page.md)                           | Bands, heads, bars, tabs, loading, offline              |
+| Pokémon and games   | [pokemon-and-games.md](references/pokemon-and-games.md) | Cards, avatars, slots, types, covers, moves             |
+| Mainline pieces     | [mainline.md](references/mainline.md)                   | Play rows, team strips, matchups, rule fields, sheets   |
+
+Each row says the job, the component, its variants and sizes, and what
+never to use instead. A screen that needs a job not listed adds the
+component and its row.
+
+## Checks
+
+- `npm run components:check` (in `npm run verify`): every exported
+  component in the four folders above is named in one of these files, and
+  every component a row names still exists.
+- `npm run design:check` (in `npm run verify`): retired looks, hand-set text
+  sizes, gaps, corners and hand-drawn edges, tiles and bands. Its control
+  look rules (`scripts/design/check-control-looks.mjs`) fail when a screen
+  sets anything but layout on a shared control, draws a raw button or link
+  as a control, or exports a look in a `…ClassName` for others to wear.
+  Today's offenders are in `scripts/design/control-looks-allow.json`, each
+  with what removes it; the counts must match exactly, so the list only
+  shrinks.
+- `e2e/app/same-job.spec.ts` (a browser test, run on the Mac before a UI
+  pull request merges): measures every shared control and label on every
+  page, desktop and phone, by its `data-control` and `data-size`, and fails
+  on one off its height or not a pill. Its known misses are the allow
+  list's `measured` part. A new shared control gets `data-control`.

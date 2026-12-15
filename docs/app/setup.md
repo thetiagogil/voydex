@@ -4,7 +4,7 @@ This repository owns both the app and its Voydex database source.
 
 ## Requirements
 
-- Node.js 20.19+, 22.12+, or 24+, matching the supported intersection of the
+- Node.js 22.12+ or 24+, matching the supported intersection of the
   locked Next.js and test-tool versions.
 - npm.
 - Access to the Voydex Supabase project or a local Supabase instance.
@@ -34,8 +34,9 @@ Status icons, trainer portraits and gym badges. Without it, images show the
 first letter of their name instead, items a stand-in icon, badges their
 type's icon, and move categories their word.
 
-Legacy anon-key aliases are not accepted. Use the publishable key for browser
-runtime configuration.
+The app accepts only these three names; only `src/shared/utils/asset-url.ts`
+reads `NEXT_PUBLIC_ASSETS_URL`. Legacy anon-key aliases are not accepted (do
+not restore them). Use the publishable key for browser runtime configuration.
 
 Do not commit `.env.local`.
 
@@ -46,7 +47,7 @@ file directly; local start, reset, lint, pgTAP, and type generation do not
 require it. Never put private keys or database passwords in `NEXT_PUBLIC_*`
 variables.
 
-Voydex private tooling accepts `SUPABASE_DB_PASSWORD` and optional
+Voydex private tooling accepts only `SUPABASE_DB_PASSWORD` and optional
 `SUPABASE_ACCESS_TOKEN`. The token is unnecessary when the CLI is already
 authenticated with `supabase login`.
 
