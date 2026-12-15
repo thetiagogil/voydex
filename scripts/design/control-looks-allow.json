@@ -26,84 +26,6 @@
       "removedBy": "Story redesign thread"
     },
     {
-      "file": "src/features/app-shell/components/navigation/offline-status.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "file": "src/features/auth/components/auth-panel.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "file": "src/modules/mainline/features/plans/planner/sections/planner-dock-section.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/hub/shell/phone/play-add-menu.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/hub/shell/phone/play-phone-bar.tsx",
-      "rule": "hand-drawn control",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/hub/shell/top-section/mainline-play-details.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/new/components/new-play-wizard.tsx",
-      "rule": "hand-drawn control",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/shared/components/record-milestone-button.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/shared/components/rule-warning-text.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "file": "src/shared/components/bar-link.tsx",
-      "rule": "exported look",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "file": "src/shared/components/bottom-tab-bar.tsx",
-      "rule": "exported look",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "file": "src/shared/components/filter-toolbar.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "file": "src/shared/components/phone-title-bar.tsx",
-      "rule": "exported look",
-      "count": 1,
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
       "file": "src/modules/mainline/features/plans/planner/sections/planner-share-dialog.tsx",
       "rule": "layout only",
       "count": 1,
@@ -135,6 +57,12 @@
     },
     {
       "file": "src/modules/mainline/features/plays/hub/views/team/team-roster/sections/editor/team-member-editor-who-step.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/shared/components/filter-toolbar.tsx",
       "rule": "layout only",
       "count": 1,
       "removedBy": "slice 5: fields, pickers and labels"
@@ -242,6 +170,12 @@
       "removedBy": "slice 7: Plays, Plans and Codex"
     },
     {
+      "file": "src/modules/mainline/features/plays/new/components/new-play-wizard.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
       "file": "src/modules/mainline/features/stats/sections/stats-regions-section.tsx",
       "rule": "hand-drawn control",
       "count": 1,
@@ -272,6 +206,18 @@
       "removedBy": "slice 8: exported looks become components"
     },
     {
+      "file": "src/shared/components/bar-link.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/shared/components/bottom-tab-bar.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
       "file": "src/shared/components/explanatory-tip.tsx",
       "rule": "exported look",
       "count": 1,
@@ -291,14 +237,6 @@
     }
   ],
   "measured": [
-    {
-      "slot": "button",
-      "size": "default",
-      "height": 42,
-      "viewport": "desktop",
-      "what": "Offline data pill in the bar",
-      "removedBy": "slice 4: buttons and links"
-    },
     {
       "slot": "button",
       "size": "default",
@@ -325,22 +263,6 @@
       "viewport": "phone",
       "what": "Codex page trail's generation picker",
       "removedBy": "slice 8: exported looks become components"
-    },
-    {
-      "slot": "button",
-      "size": "icon",
-      "height": 48,
-      "viewport": "phone",
-      "what": "A Play's red + on phones",
-      "removedBy": "slice 4: buttons and links"
-    },
-    {
-      "slot": "text-link",
-      "size": "standalone",
-      "height": 44,
-      "viewport": "phone",
-      "what": "Links on their own line drawn 44px on phones",
-      "removedBy": "slice 4: buttons and links"
     },
     {
       "slot": "segmented-control",

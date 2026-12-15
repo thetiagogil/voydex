@@ -21,7 +21,7 @@ import { PageBand } from "@/shared/components/page-band";
 import { PageHeader } from "@/shared/components/page-header";
 import {
   PhoneBarTools,
-  phoneBarButtonClassName,
+  PhoneBarButton,
 } from "@/shared/components/phone-title-bar";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 
@@ -104,14 +104,11 @@ export const MainlineMyPlansPage = ({
   const head = (
     <div className="flex flex-col gap-1">
       <PhoneBarTools>
-        <button
-          type="button"
-          aria-label="New Plan"
-          className={phoneBarButtonClassName}
+        <PhoneBarButton
+          label="New Plan"
+          icon={appIcons.actions.create}
           onClick={() => setIsNewPlanOpen(true)}
-        >
-          <AppIcon icon={appIcons.actions.create} size="lg" />
-        </button>
+        />
       </PhoneBarTools>
       <PageHeader
         title="Planner"

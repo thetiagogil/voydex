@@ -204,16 +204,17 @@ export const MainlinePlayDetails = ({
     <Button
       type="button"
       variant="secondary"
+      size={isMobile ? "icon" : "default"}
       aria-label="Play details"
-      className="max-sm:size-12 max-sm:rounded-full max-sm:p-0"
     >
-      <AppIcon icon={appIcons.status.info} className="sm:hidden" />
-      <span className="max-sm:hidden">Play details</span>
-      <AppIcon
-        icon={appIcons.actions.expand}
-        inline="end"
-        className="max-sm:hidden"
-      />
+      {isMobile ? (
+        <AppIcon icon={appIcons.status.info} />
+      ) : (
+        <>
+          Play details
+          <AppIcon icon={appIcons.actions.expand} inline="end" />
+        </>
+      )}
     </Button>
   );
 

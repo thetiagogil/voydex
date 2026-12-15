@@ -32,7 +32,8 @@ export const RuleWarningText = ({ warning }: { warning: RuleWarning }) => {
       <TextLink
         onClick={plays.show}
         aria-haspopup="dialog"
-        className="relative z-10 text-current underline"
+        tone="inherit"
+        className="relative z-10"
       >
         {count === 1 ? "another Play" : `${count} other Plays`}
       </TextLink>

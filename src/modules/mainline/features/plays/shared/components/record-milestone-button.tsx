@@ -38,10 +38,6 @@ export const RecordMilestoneButton = ({
   phoneLabel,
   ...props
 }: RecordMilestoneButtonProps) => {
-  const classNames = cn(
-    "h-auto min-h-9 py-1.5 text-left whitespace-normal sm:whitespace-nowrap",
-    className,
-  );
   const content = (
     <>
       {pending ? (
@@ -64,7 +60,10 @@ export const RecordMilestoneButton = ({
 
   if (href) {
     return (
-      <Link href={href} className={cn(buttonVariants(), classNames)}>
+      <Link
+        href={href}
+        className={cn(buttonVariants({ wrap: true }), className)}
+      >
         {content}
       </Link>
     );
@@ -74,7 +73,8 @@ export const RecordMilestoneButton = ({
     <Button
       type="button"
       aria-busy={pending || undefined}
-      className={classNames}
+      wrap
+      className={className}
       {...props}
     >
       {content}

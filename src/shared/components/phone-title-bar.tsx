@@ -11,6 +11,8 @@ import { createPortal } from "react-dom";
 
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Link } from "@/shared/components/link";
+import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 
 /*
@@ -25,12 +27,12 @@ export const PhoneBarTitleProvider = PhoneBarTitleContext.Provider;
 export const usePhoneBarTitle = () => useContext(PhoneBarTitleContext);
 
 /*
- * A control on the red bar: a 44px round tap with a white icon, a soft
- * white wash under the finger. One look for the back arrow, a search and a
- * gear.
+ * A control on the red bar: a white icon, drawn 36px like every button with
+ * its tap reaching 44px, a soft white wash under the finger (`Button`
+ * `bar`). One look for the back arrow, a search, a gear and a page's + or
+ * Save: a link is `PhoneBarLink`, an action `PhoneBarButton`.
  */
-export const phoneBarButtonClassName =
-  "focus-ring grid size-11 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-(--bar-hover) active:bg-(--bar-hover)";
+type PhoneBarIcon = ComponentProps<typeof AppIcon>["icon"];
 
 export const PhoneBarLink = ({
   className,
@@ -38,16 +40,57 @@ export const PhoneBarLink = ({
   label,
   ...props
 }: Omit<ComponentProps<typeof Link>, "aria-label" | "children"> & {
-  icon: ComponentProps<typeof AppIcon>["icon"];
+  icon: PhoneBarIcon;
   label: string;
 }) => (
   <Link
     aria-label={label}
-    className={cn(phoneBarButtonClassName, className)}
+    className={cn(buttonVariants({ variant: "bar", size: "icon" }), className)}
     {...props}
   >
     <AppIcon icon={icon} size="lg" />
   </Link>
+);
+
+export const PhoneBarButton = ({
+  busy = false,
+  icon,
+  label,
+  ...props
+}: Omit<
+  ComponentProps<typeof Button>,
+  "aria-label" | "children" | "size" | "variant"
+> & {
+  /* Shows a spinner in the icon's place while it works. */
+  busy?: boolean;
+  icon: PhoneBarIcon;
+  label: string;
+}) => (
+  <Button type="button" variant="bar" size="icon" aria-label={label} {...props}>
+    {busy ? <Spinner className="size-5" /> : <AppIcon icon={icon} size="lg" />}
+  </Button>
+);
+
+/*
+ * The bar's title as a control: the page's name (with a picture before it,
+ * such as a Play's cover) that opens the page's own head under the bar.
+ * Drawn 36px like every button, its tap reaching 44px.
+ */
+export const PhoneBarTitleButton = ({
+  children,
+  className,
+  ...props
+}: Omit<ComponentProps<"button">, "type">) => (
+  <button
+    type="button"
+    className={cn(
+      "focus-ring relative flex h-9 max-w-full min-w-0 items-center gap-2 rounded-full pr-2 pl-1 transition-colors after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] hover:bg-(--bar-hover)",
+      className,
+    )}
+    {...props}
+  >
+    {children}
+  </button>
 );
 
 type PhoneBarToolSlot = {
@@ -84,7 +127,7 @@ export const PhoneBarToolSlot = () => {
 
 /*
  * A page's few tools on the phone's title bar, each a 44px round tap with a
- * white icon (`PhoneBarLink`, `phoneBarButtonClassName`). Nothing where the
+ * white icon (`PhoneBarLink`, `PhoneBarButton`). Nothing where the
  * bar isn't shown (from 768px).
  */
 export const PhoneBarTools = ({ children }: { children: ReactNode }) => {

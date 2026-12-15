@@ -178,13 +178,7 @@ export const PlayAddMenu = ({
         }}
       >
         <DropdownMenuTrigger
-          render={
-            <Button
-              size="icon"
-              aria-label="Add to this Play"
-              className="size-12 max-md:size-12"
-            />
-          }
+          render={<Button size="icon-lg" aria-label="Add to this Play" />}
         >
           <AppIcon icon={appIcons.actions.create} size="xl" strokeWidth={2.5} />
         </DropdownMenuTrigger>
