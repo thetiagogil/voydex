@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 
 import { appRoutes } from "@/config/routes";
-import { pageTrailPickerTriggerClassName } from "@/shared/components/page-trail";
 import { getPokedexShortName } from "@/modules/codex/shared/utils/game-names";
 import { formatPokedexName } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 import type { GamePokedexData } from "@/modules/reference/types";
@@ -26,7 +25,7 @@ export const GamePokedexPicker = ({ data }: GamePokedexPickerProps) => {
   return (
     <SelectControl
       ariaLabel={`Choose another Pokédex. Now showing the ${label}`}
-      className={pageTrailPickerTriggerClassName}
+      variant="trail"
       options={data.pokedexes.map((pokedex) => {
         const count = data.pokemonCountByPokedexId[pokedex.id];
 
@@ -42,7 +41,6 @@ export const GamePokedexPicker = ({ data }: GamePokedexPickerProps) => {
       placeholder={label}
       triggerContent={<span className="truncate">{label}</span>}
       value={data.pokedex.slug}
-      variant="ghost"
       onValueChange={(slug) => {
         if (slug !== data.pokedex.slug) {
           router.push(

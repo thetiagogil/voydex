@@ -43,6 +43,12 @@ const buttonStyles = cva(
         ghost:
           "font-bold text-ink-2 hover:bg-hover hover:text-ink aria-expanded:bg-hover aria-expanded:text-ink aria-pressed:bg-select-soft aria-pressed:text-select-ink",
         bar: "text-white hover:bg-(--bar-hover) active:bg-(--bar-hover) aria-expanded:bg-(--bar-hover) [&_svg:not([class*='size-'])]:size-5",
+        /*
+         * A picker at the end of a page trail (a Codex entry's Pokémon):
+         * read as the link beside it with a chevron, never as a button.
+         */
+        trail:
+          "text-ink-2 hover:text-ink rounded-xs underline-offset-3 hover:underline",
       },
       size: {
         /*
@@ -92,6 +98,16 @@ const buttonStyles = cva(
         variant: "default",
         size: "default",
         className: "text-15 [&_svg:not([class*='size-'])]:size-4",
+      },
+      /*
+       * The trail's own size: its words, no height of its own. On phones
+       * its tap reaches 12px past its words above and below, a whole 44px.
+       */
+      {
+        variant: "trail",
+        size: "default",
+        className:
+          "copy-label! h-auto max-w-full gap-1 px-1 py-0.5 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 max-md:after:-inset-y-3",
       },
     ],
     defaultVariants: {

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import {
   AppIcon,
@@ -18,17 +18,13 @@ type PageRowContentProps = {
   title: string;
 };
 
-/* A row's look, for a row that is a button (it opens a dialog). */
-export const pageRowClassName = cn(
+/* A row's look, as a link or as a button. */
+const pageRowClassName = cn(
   rowInteractionVariants({ interaction: "action" }),
   "grid min-h-16 w-full grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-4 rounded-sm px-2.5 py-3 text-left",
 );
 
-export const PageRowContent = ({
-  description,
-  icon,
-  title,
-}: PageRowContentProps) => (
+const PageRowContent = ({ description, icon, title }: PageRowContentProps) => (
   <>
     <IconDisc size="lg">
       <AppIcon icon={icon} size="lg" />
@@ -39,6 +35,20 @@ export const PageRowContent = ({
     </span>
     <AppIcon icon={appIcons.actions.next} size="sm" className="text-ink-3" />
   </>
+);
+
+/* A row that opens a sheet or a dialog instead of a page (Offline data). */
+export const PageRowButton = ({
+  className,
+  description,
+  icon,
+  title,
+  ...props
+}: PageRowContentProps &
+  Omit<ComponentProps<"button">, "children" | "type">) => (
+  <button type="button" className={cn(pageRowClassName, className)} {...props}>
+    <PageRowContent description={description} icon={icon} title={title} />
+  </button>
 );
 
 /*

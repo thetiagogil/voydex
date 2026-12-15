@@ -21,12 +21,12 @@ import { NewPlayTracking } from "@/modules/mainline/features/plays/new/component
 import { PickLabel } from "@/modules/mainline/features/plays/shared/components/partner-figure";
 import { PartnerCast } from "@/modules/mainline/features/plays/shared/components/partner-cast";
 import {
+  PickCard,
+  PickCardBody,
   PickCardClose,
+  PickCardFoot,
   PickCardStage,
-  pickCardBodyClassName,
-  pickCardClassName,
   pickCardFootButtonClassName,
-  pickCardFootClassName,
 } from "@/modules/mainline/shared/components/pick-card";
 import type { NewPlayWizardData } from "@/modules/mainline/features/plays/new/types";
 import {
@@ -233,13 +233,9 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
         : null;
 
   return (
-    <section
-      aria-labelledby={titleId}
-      data-slot="card"
-      className={pickCardClassName}
-    >
+    <PickCard aria-labelledby={titleId}>
       <PickCardClose label="Close New Play" onClose={onClose} />
-      <div className={pickCardBodyClassName}>
+      <PickCardBody>
         <PickCardStage
           fill={step !== 3}
           castClassName={cn(
@@ -389,9 +385,9 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
             </div>
           </div>
         ) : null}
-      </div>
+      </PickCardBody>
 
-      <div className={pickCardFootClassName}>
+      <PickCardFoot>
         {download ? (
           <div className="mr-auto flex min-w-0 basis-full flex-col gap-1.5 sm:basis-64">
             <p aria-live="polite" className="text-ink-2 copy-note">
@@ -490,8 +486,8 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
             )}
           </NeedsInternet>
         )}
-      </div>
-    </section>
+      </PickCardFoot>
+    </PickCard>
   );
 };
 
@@ -504,13 +500,9 @@ export const NewPlayUnavailable = ({ onClose }: { onClose: () => void }) => {
   const titleId = useId();
 
   return (
-    <section
-      aria-labelledby={titleId}
-      data-slot="card"
-      className={pickCardClassName}
-    >
+    <PickCard aria-labelledby={titleId}>
       <PickCardClose label="Close New Play" onClose={onClose} />
-      <div className={pickCardBodyClassName}>
+      <PickCardBody>
         <PickCardStage fill castClassName="min-h-6">
           <NewPlaySteps step={1} onStepChange={() => undefined} />
           <div className="px-6 pt-5 text-center sm:px-10">
@@ -532,9 +524,9 @@ export const NewPlayUnavailable = ({ onClose }: { onClose: () => void }) => {
             </Button>
           </div>
         </PickCardStage>
-      </div>
+      </PickCardBody>
 
-      <div className={pickCardFootClassName}>
+      <PickCardFoot>
         <p className="text-ink-2 copy-note mr-auto min-w-0 basis-full sm:basis-auto">
           Pick a game to continue
         </p>
@@ -550,7 +542,7 @@ export const NewPlayUnavailable = ({ onClose }: { onClose: () => void }) => {
           Next
           <AppIcon icon={appIcons.actions.continue} inline="end" />
         </Button>
-      </div>
-    </section>
+      </PickCardFoot>
+    </PickCard>
   );
 };

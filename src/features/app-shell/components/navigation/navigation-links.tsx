@@ -2,14 +2,13 @@
 
 import type { MouseEvent } from "react";
 
-import { Link } from "@/shared/components/link";
 import { usePathname } from "next/navigation";
 
 import {
   isCurrentLink,
   type AppNavigationLink,
 } from "@/features/app-shell/utils/app-navigation";
-import { getBarLinkClassName } from "@/shared/components/bar-link";
+import { BarLink } from "@/shared/components/bar-link";
 import { cn } from "@/shared/utils/cn";
 
 type NavigationLinksProps = {
@@ -64,15 +63,14 @@ export const NavigationLinks = ({
         const isCurrent = isCurrentLink(pathname, link);
 
         return (
-          <Link
+          <BarLink
             key={link.href}
             href={link.href}
-            aria-current={isCurrent ? "page" : undefined}
+            current={isCurrent}
             onClick={(event) => glideToPart(event, pathname, link.href)}
-            className={getBarLinkClassName(isCurrent)}
           >
             {link.label}
-          </Link>
+          </BarLink>
         );
       })}
     </nav>

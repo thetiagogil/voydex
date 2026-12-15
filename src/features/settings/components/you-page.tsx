@@ -25,12 +25,10 @@ import { appIcons } from "@/shared/components/app-icon";
 import { PageHeader } from "@/shared/components/page-header";
 import {
   PageRow,
-  PageRowContent,
+  PageRowButton,
   PageRows,
-  pageRowClassName,
 } from "@/shared/components/page-rows";
 import { plural } from "@/shared/utils/plural";
-import { cn } from "@/shared/utils/cn";
 
 /* The figures Mainline gives the You page, through its route. */
 export type YouPageSummary = {
@@ -81,13 +79,12 @@ const YouOfflineDataRow = () => {
       usageBytes={data.usageBytes}
       waitingForWifi={data.waitingForWifi}
       trigger={
-        <button type="button" className={cn(pageRowClassName, "md:hidden")}>
-          <PageRowContent
-            description={offlineDataSummaries[data.state]}
-            icon={appIcons.actions.download}
-            title="Offline data"
-          />
-        </button>
+        <PageRowButton
+          className="md:hidden"
+          description={offlineDataSummaries[data.state]}
+          icon={appIcons.actions.download}
+          title="Offline data"
+        />
       }
     />
   );
