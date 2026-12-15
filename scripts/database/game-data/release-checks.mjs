@@ -307,12 +307,20 @@ export async function readMilestones(db) {
   );
 }
 
+/* The version groups that have milestones, as a release records them. */
+export const readMilestoneVersionGroups = (milestones) =>
+  [
+    ...new Set(Object.values(milestones).map((item) => item.versionGroupId)),
+  ].sort((left, right) => left - right);
+
 /*
  * What the added milestones check reports. A milestone that counts and
  * wasn't in the last release, in a game that had milestones then, needs an
  * `added` entry: devices tick it in Plays already past it. A new game's
- * milestones need none, since no Play has it yet. Each added entry names a
- * milestone that counts and is new since the last release, once.
+ * milestones need none, since no Play has it yet, and neither does a new
+ * ID an entry moves a shipped milestone to (its ticks move with it). Each
+ * added entry names a milestone that counts and is new since the last
+ * release, once.
  */
 export function findAddedMilestoneProblems({
   idChanges,
@@ -358,10 +366,22 @@ export function findAddedMilestoneProblems({
 
   if (!lastRelease) return problems;
 
+  /* Releases from before this was recorded: the games of shipped IDs still here. */
   const shippedGames = new Set(
-    Object.keys(shipped)
-      .map((id) => milestones[id]?.versionGroupId)
-      .filter((id) => id !== undefined),
+    lastRelease.milestoneVersionGroups ??
+      Object.keys(shipped)
+        .map((id) => milestones[id]?.versionGroupId)
+        .filter((id) => id !== undefined),
+  );
+  const movedTo = new Set(
+    idChanges
+      .filter(
+        (change) =>
+          !isAdded(change) &&
+          change.table === milestonesTable &&
+          change.becomes !== null,
+      )
+      .map((change) => change.becomes),
   );
 
   for (const [id, milestone] of Object.entries(milestones)) {
@@ -369,10 +389,11 @@ export function findAddedMilestoneProblems({
       milestone.counts &&
       !(id in shipped) &&
       shippedGames.has(milestone.versionGroupId) &&
-      !added.has(id)
+      !added.has(id) &&
+      !movedTo.has(id)
     ) {
       problems.push(
-        `${milestonesTable} ${id} is a new milestone that counts in a game that shipped; add { "table": "${milestonesTable}", "id": "${id}", "added": true, "reason": "..." } to the ID changes list.`,
+        `${milestonesTable} ${id} is a new milestone that counts in a game that shipped. Add { "table": "${milestonesTable}", "id": "${id}", "added": true, "reason": "..." } to the ID changes list.`,
       );
     }
   }

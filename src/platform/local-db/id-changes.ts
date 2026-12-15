@@ -25,10 +25,13 @@ import {
  *   and anything else can't follow (the release checks stop that list).
  *
  * A milestone that counts, new in a game that already shipped (an `added`
- * entry): a Play already past it in Story order (a later milestone that
- * counts is ticked) gets it ticked, at that later milestone's time, so a
- * finished Play stays complete. A Play not there yet sees it as its next
- * milestone. No History moment comes with it.
+ * entry): a Play already past it gets it ticked, with no History moment.
+ * Past it means a later milestone that counts is ticked (the tick takes the
+ * first one's time), or, for the new last one of a chapter, every one
+ * before it in the chapter is (the tick takes the last one's time). A Play
+ * not there yet sees it as its next milestone. Added entries run after the
+ * moves of the same batch, on the ID the moves after them leave, so rows
+ * and game data agree however many releases a device skipped.
  *
  * An ID change isn't an edit of yours: the change records move with the
  * rows and keep their times, and an added tick has none, so a backup never
@@ -54,18 +57,45 @@ export const addedTable = "tracking.mainline_milestones";
 
 /*
  * What following an added milestone needs from the game data: the game it
- * is for (null: every game of its version group), and the milestones that
- * count after it in Story order, in that order. A chapter played in any
- * order beside its own isn't after it.
+ * is for (null: every game of its version group), the milestones that count
+ * before it in its own chapter, and those that count after it in Story
+ * order (`sameChapter` marks its own chapter's), each in order. A chapter
+ * played in any order beside its own isn't after it.
  */
 export type AddedMilestone = {
+  before: { gameId: number | null; id: number }[];
   gameId: number | null;
-  later: { gameId: number | null; id: number }[];
+  later: { gameId: number | null; id: number; sameChapter: boolean }[];
   versionGroupId: number;
 };
 
 /* Added milestones by ID, as the device's game data has them. */
 export type AddedMilestones = Map<string, AddedMilestone>;
+
+/*
+ * Each added entry with the milestone it ticks once every change has run:
+ * its ID followed through the moves listed after it (null when one
+ * removes it).
+ */
+export const findAddedMilestones = (changes: readonly IdChange[]) =>
+  changes.flatMap((change, index) => {
+    if (!isAdded(change)) return [];
+
+    let id: string | null = change.id;
+
+    for (const later of changes.slice(index + 1)) {
+      if (
+        id !== null &&
+        !isAdded(later) &&
+        later.table === change.table &&
+        later.id === id
+      ) {
+        id = later.becomes;
+      }
+    }
+
+    return [{ change, id }];
+  });
 
 /* A snapshot with how many ID changes its rows have had. */
 export type VersionedSnapshot = UserSnapshot & { idChanges: number };
@@ -352,20 +382,12 @@ class IdChangeRun {
     this.rows = new Rows(snapshot, shape);
   }
 
-  apply(change: IdChange) {
-    if (isAdded(change)) {
-      this.add(change);
-    } else {
-      this.move(change);
-    }
-  }
-
   /*
    * Rows that point at others of yours go first (a History moment before
    * its milestone's progress), so a row clearing its link never leaves
    * another to follow it into a clash.
    */
-  private move(change: IdMove) {
+  move(change: IdMove) {
     const links = this.shape.gameLinks
       .filter((link) => link.parent === change.table)
       .sort(
@@ -381,20 +403,21 @@ class IdChangeRun {
   }
 
   /*
-   * Ticks an added milestone in each Play already past it: one of its
+   * Ticks an added milestone (`id`, as the moves left it) in each of its
    * Plays (its game and version group, or a content scope the Play has)
-   * with a later milestone that counts ticked. The tick copies the first
-   * such one's (its time), with no notes. A device without the
-   * milestone's game data has no Play with a tick there.
+   * already past it: one with a later milestone that counts ticked, or,
+   * for the new last one of a chapter, every one before it in the chapter.
+   * The tick copies the tick it goes by (its time), with no notes. A
+   * device without the milestone's game data has no Play with a tick there.
    */
-  private add(change: IdAdded) {
+  add(change: IdAdded, id: string | null) {
     if (change.table !== addedTable) {
       throw new IdChangeError(
-        `Only a milestone can be added; ${change.table} ${change.id} can't.`,
+        `Only a milestone can be added. ${change.table} ${change.id} can't be.`,
       );
     }
 
-    const milestone = this.milestones.get(change.id);
+    const milestone = id === null ? undefined : this.milestones.get(id);
 
     if (!milestone) return;
 
@@ -415,7 +438,7 @@ class IdChangeRun {
 
       if (!inScope || !forGame(milestone.gameId)) continue;
 
-      const milestoneId = Number(change.id);
+      const milestoneId = Number(id);
       const key = this.rows.keyOf(progressTable, {
         milestone_id: milestoneId,
         play_id: play.id,
@@ -423,20 +446,26 @@ class IdChangeRun {
 
       if (key === null || this.rows.has(progressTable, key)) continue;
 
-      const next = milestone.later
-        .filter((later) => forGame(later.gameId))
-        .map((later) =>
-          ticks.find(
-            (tick) =>
-              sameId(tick.play_id, play.id) &&
-              sameId(tick.milestone_id, later.id),
-          ),
-        )
-        .find(Boolean);
+      const tickOf = (milestoneOf: { id: number }) =>
+        ticks.find(
+          (tick) =>
+            sameId(tick.play_id, play.id) &&
+            sameId(tick.milestone_id, milestoneOf.id),
+        );
+      const later = milestone.later.filter((item) => forGame(item.gameId));
+      let from = later.map(tickOf).find(Boolean);
 
-      if (next) {
+      if (!from && !later.some((item) => item.sameChapter)) {
+        const before = milestone.before
+          .filter((item) => forGame(item.gameId))
+          .map(tickOf);
+
+        if (before.length && before.every(Boolean)) from = before.at(-1);
+      }
+
+      if (from) {
         this.rows.insert(progressTable, {
-          ...next,
+          ...from,
           milestone_id: milestoneId,
           notes: null,
         });
@@ -650,7 +679,10 @@ export const applyIdChanges = (
 
   const run = new IdChangeRun(snapshot, shape, targets, milestones);
 
-  for (const change of changes) run.apply(change);
+  for (const change of changes) if (!isAdded(change)) run.move(change);
+  for (const { change, id } of findAddedMilestones(changes)) {
+    run.add(change, id);
+  }
 
   return run.result(snapshot);
 };

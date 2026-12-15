@@ -36,6 +36,7 @@ import {
   readDroppableTables,
   readLastRelease,
   readMilestones,
+  readMilestoneVersionGroups,
   readReleaseIds,
   readUserLinks,
 } from "./release-checks.mjs";
@@ -74,6 +75,7 @@ try {
   const idChanges = readIdChanges();
   const deviceUpdates = readDeviceUpdates();
   const ids = await readReleaseIds(db);
+  const milestones = await readMilestones(db);
   const problems = [
     ...findIdProblems({ idChanges, ids, lastRelease }),
     ...findIdChangeProblems({
@@ -86,7 +88,7 @@ try {
     ...findAddedMilestoneProblems({
       idChanges,
       lastRelease,
-      milestones: await readMilestones(db),
+      milestones,
     }),
     ...findSchemaProblems({ deviceUpdates, lastRelease, schemaHash }),
   ];
@@ -186,6 +188,7 @@ try {
             deviceUpdate: deviceUpdates.at(-1) ?? null,
             idChanges,
             ids,
+            milestoneVersionGroups: readMilestoneVersionGroups(milestones),
             releasedAt: versions.builtAt,
             schemaHash,
           },

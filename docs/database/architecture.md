@@ -194,13 +194,17 @@ added: true, reason }`). Every release ships the whole list in
   decisions, collectibles, Pokédex marks, move slots, content scopes,
   chosen rules, favourites, library games, rules in a set). A Play, Pokémon or History moment never goes.
 - **Added** (a new milestone that counts): a Play already past it gets it
-  ticked, at the time of its first later tick, with no notes and no History
-  moment, so a finished Play stays complete. Past it means a later milestone
-  that counts, of the same version group and for the Play's game, is ticked
-  (Story's order: chapter, then the milestone's own order; a chapter played
-  in any order beside the milestone's isn't later). A Play that hasn't got
-  there sees it as its next milestone, and a Play without the DLC the
-  milestone belongs to isn't touched.
+  ticked, with no notes and no History moment, so a finished Play stays
+  complete. Past it means a later milestone that counts, of the same
+  version group and for the Play's game, is ticked (Story's order: chapter,
+  then the milestone's own order; a chapter played in any order beside the
+  milestone's isn't later), and the tick takes the first one's time. A new
+  last milestone of a chapter is also ticked when every one that counts
+  before it in the chapter is, at the last one's time. A Play that hasn't
+  got there sees it as its next milestone, and a Play without the DLC the
+  milestone belongs to isn't touched. Added entries run after the moves
+  listed with them, on the ID the moves after them leave, so a device or
+  backup several releases behind ends up where an up-to-date one is.
 - An ID change isn't your edit: change records move with their rows and
   keep their times, and an added tick has none, so an account backup never
   counts it as new.
@@ -335,8 +339,9 @@ schema change freely; the first `--release` is run at launch.
   [ID Changes](#id-changes)).
 - **Added milestone check:** a milestone that counts (a Story milestone
   required for completion) that wasn't in the last release, in a game that
-  had milestones then, needs an `added` entry. Each added entry names one
-  such milestone, once; a new game's milestones need none.
+  had milestones then (recorded with the release), needs an `added` entry.
+  Each added entry names one such milestone, once. A new game's milestones
+  need none, and neither does a new ID a shipped milestone moved to.
 - **Schema check:** a device schema that changed since the last release
   needs a new device update in `database/device-updates/` (a `.sql` file,
   run in name order), and a shipped device update is never removed.

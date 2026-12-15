@@ -8,6 +8,7 @@ import {
   findSchemaProblems,
   readDroppableTables,
   readMilestones,
+  readMilestoneVersionGroups,
   readReleaseIds,
   readUserLinks,
 } from "./release-checks.mjs";
@@ -284,6 +285,36 @@ describe("findAddedMilestoneProblems", () => {
       "ID change 2 (tracking.mainline_milestones 11): the milestone is already added by an earlier entry.",
       "ID change 3 (reference.moves 1): only a milestone (tracking.mainline_milestones) can be added.",
     ]);
+  });
+
+  it("asks no entry for a new ID a shipped milestone moved to", () => {
+    expect(
+      check([
+        { becomes: "11", id: "10", reason: "Renumbered.", table },
+        add("11"),
+      ]),
+    ).toEqual([]);
+    expect(
+      check([{ becomes: "11", id: "10", reason: "Renumbered.", table }]),
+    ).toEqual([]);
+  });
+
+  it("goes by the games the release recorded, even once their IDs moved", () => {
+    /* Every shipped ID of Red moved: Red still shipped, so 11 needs an entry. */
+    const moved = {
+      ...released,
+      ids: { [table]: { 50: "old-brock" } },
+      milestoneVersionGroups: [1],
+    };
+
+    expect(check([], moved)).toEqual(
+      ["10", "11", "12"].map((id) =>
+        expect.stringContaining(
+          `${table} ${id} is a new milestone that counts`,
+        ),
+      ),
+    );
+    expect(readMilestoneVersionGroups(milestones)).toEqual([1, 2]);
   });
 
   it("keeps passing an entry that shipped once its milestone is in a release", () => {

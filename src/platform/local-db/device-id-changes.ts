@@ -1,9 +1,11 @@
 import {
   addedTable,
   applyIdChanges,
+  findAddedMilestones,
   IdChangeError,
   isAdded,
   targetId,
+  type AddedMilestone,
   type AddedMilestones,
   type GameLink,
   type IdChange,
@@ -145,32 +147,33 @@ export const readIdChangeTargets = async (
 };
 
 /*
- * What the changes' added milestones need, where the device has their game
- * data: each one's game and version group, and the milestones that count
- * after it in Story order (chapter, then the milestone's own order), in
- * that order. A chapter played in any order beside its own isn't after
- * it.
+ * What the changes' added milestones need (see `AddedMilestone`), where
+ * the device has their game data, by the ID each ticks once every change
+ * has run. Story's order is the chapter's, then the milestone's own; a
+ * chapter played in any order beside the milestone's isn't after it.
  */
 export const readAddedMilestones = async (
   db: Queryable,
   changes: readonly IdChange[],
 ): Promise<AddedMilestones> => {
-  const ids = changes
-    .filter((change) => isAdded(change) && change.table === addedTable)
-    .map((change) => change.id);
+  const ids = findAddedMilestones(changes)
+    .filter(({ change, id }) => change.table === addedTable && id !== null)
+    .map(({ id }) => id);
 
   if (!ids.length) return new Map();
 
   const rows = await runQuery<{
+    before: AddedMilestone["before"];
     game_id: number | null;
     id: string;
-    later: { gameId: number | null; id: number }[];
+    later: AddedMilestone["later"];
     version_group_id: number;
   }>(
     db,
     `SELECT m.id::text AS id, m.game_id, m.version_group_id,
        coalesce((
-         SELECT jsonb_agg(jsonb_build_object('id', l.id, 'gameId', l.game_id)
+         SELECT jsonb_agg(jsonb_build_object('id', l.id, 'gameId', l.game_id,
+             'sameChapter', lc.id = c.id)
            ORDER BY lc.sort_order, l.sort_order, l.id)
          FROM tracking.mainline_milestones l
          JOIN tracking.mainline_categories lc
@@ -180,7 +183,16 @@ export const readAddedMilestones = async (
            AND lc.category_kind = 'story'
            AND (lc.sort_order, l.sort_order, l.id) > (c.sort_order, m.sort_order, m.id)
            AND NOT (lc.id <> c.id AND lc.plays_in_any_order AND c.plays_in_any_order)
-       ), '[]'::jsonb) AS later
+       ), '[]'::jsonb) AS later,
+       coalesce((
+         SELECT jsonb_agg(jsonb_build_object('id', b.id, 'gameId', b.game_id)
+           ORDER BY b.sort_order, b.id)
+         FROM tracking.mainline_milestones b
+         WHERE b.version_group_id = m.version_group_id
+           AND b.category_id = m.category_id
+           AND b.is_required_for_completion
+           AND (b.sort_order, b.id) < (m.sort_order, m.id)
+       ), '[]'::jsonb) AS before
      FROM tracking.mainline_milestones m
      JOIN tracking.mainline_categories c
        ON c.id = m.category_id AND c.version_group_id = m.version_group_id
@@ -192,6 +204,7 @@ export const readAddedMilestones = async (
     rows.map((row) => [
       row.id,
       {
+        before: row.before,
         gameId: row.game_id,
         later: row.later,
         versionGroupId: row.version_group_id,
