@@ -2,7 +2,7 @@
 name: verifier
 description: Runs Voydex's long or noisy verification gates in isolation (`npm run verify`, `npm run db:verify`, `npm run verify:all`, or a named subset) and returns a short, exact pass or fail report with the first real error for each failure. Use before merging, after a large change, or whenever gate output would flood the main context. Never fixes anything.
 tools: Bash, Read, Grep, Glob
-model: sonnet
+model: haiku
 color: cyan
 ---
 

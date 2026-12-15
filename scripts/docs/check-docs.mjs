@@ -89,7 +89,7 @@ export function inspectDocumentation(rootDir) {
     path.join(rootDir, ".claude", "engineering-guide.md"),
     ...collectFiles(path.join(rootDir, ".claude", "agents"), isMarkdown),
     ...collectFiles(
-      path.join(rootDir, ".claude", "skills", "voydex-product-engineer"),
+      path.join(rootDir, ".claude", "skills", "voydex-product"),
       isMarkdown,
     ),
     ...docsFiles,

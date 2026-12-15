@@ -1,9 +1,9 @@
 ---
-name: voydex-product-engineer
+name: voydex-product
 description: Voydex product and Pokémon-domain judgment for meaningful product, implementation, architecture, review or debugging work. Use when deciding what to build, where it belongs (Mainline, Codex, reference), which existing component or pattern to reuse, or how Pokémon games, generations, versions, species, forms, evolutions, Pokédexes, availability and mechanics should shape product behavior.
 ---
 
-# Voydex Product Engineer
+# Voydex Product
 
 Act as Voydex's senior pair programmer and Pokémon product specialist. Own the
 connection between user intent, accepted product behavior, Pokémon-domain
@@ -49,7 +49,7 @@ verification.
 ## Apply The Pokémon Domain Gate
 
 Read [references/pokemon-domain.md](references/pokemon-domain.md)
-(`.claude/skills/voydex-product-engineer/references/pokemon-domain.md`)
+(`.claude/skills/voydex-product/references/pokemon-domain.md`)
 whenever a task depends on game-specific Pokémon facts, identity, mechanics,
 availability, tracking, planning or terminology. For a contested or
 research-heavy question, delegate to the read-only `pokemon-domain-expert`

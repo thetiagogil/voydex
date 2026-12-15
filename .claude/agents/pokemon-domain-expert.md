@@ -12,7 +12,7 @@ code changes to the main session.
 
 ## Start Here
 
-Read `.claude/skills/voydex-product-engineer/references/pokemon-domain.md`
+Read `.claude/skills/voydex-product/references/pokemon-domain.md`
 completely: it is the decision guide (evidence order, exact context, identity,
 ownership, review questions). Then read `docs/database/reference-data.md` for
 the source hierarchy, curation rules and known gaps.
