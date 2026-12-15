@@ -136,10 +136,19 @@ test.describe("Team", () => {
 
     const details = page.getByRole("dialog", { name: "Pidgey" });
 
-    /* As a Plan's slot, its Codex entry in the Play's game is a tap away. */
-    await expect(
-      details.getByRole("link", { name: "Open in Codex" }),
-    ).toHaveAttribute("href", /\/app\/codex\/pokemon\/pidgey\?game=rb$/);
+    /*
+     * As a Plan's slot, its Codex entry in the Play's game is a tap away, in
+     * a new tab so what is typed stays (the installed app opens it in place).
+     */
+    const codex = details.getByRole("link", { name: /^Open in Codex/ });
+    await expect(codex).toHaveAttribute(
+      "href",
+      /\/app\/codex\/pokemon\/pidgey\?game=rb$/,
+    );
+    await expect(codex).toHaveAttribute("target", "_blank");
+    await expect(codex).toHaveAccessibleName(
+      "Open in Codex (opens in a new tab)",
+    );
 
     const nickname = details.getByRole("textbox", { name: "Nickname" });
     await nickname.fill("Gale");

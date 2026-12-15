@@ -31,8 +31,7 @@ import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/t
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { SearchControl } from "@/shared/components/search-control";
 import { appRoutes } from "@/config/routes";
-import { Button, buttonVariants } from "@/shared/components/ui/button";
-import { Link } from "@/shared/components/link";
+import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
@@ -57,6 +56,7 @@ import {
   type AddPokemonPlacement,
 } from "@/modules/mainline/features/plays/shared/components/add-pokemon-details-step";
 import type { PokemonBuildOptions } from "@/modules/mainline/features/plays/shared/client/pokemon-build-options-reader";
+import { CodexEntryLink } from "@/modules/mainline/shared/components/codex-entry-link";
 import { toItemOptions } from "@/modules/mainline/shared/components/item-options";
 import { toMoveSlotOptions } from "@/modules/mainline/shared/components/move-slot-select";
 import {
@@ -638,15 +638,7 @@ export const AddPokemonSheet = ({
                     <AppIcon icon={appIcons.actions.search} inline="start" />
                     Swap Pokémon
                   </Button>
-                  {codexHref ? (
-                    <Link
-                      href={codexHref}
-                      className={buttonVariants({ variant: "secondary" })}
-                    >
-                      <AppIcon icon={appIcons.modules.codex} inline="start" />
-                      Open in Codex
-                    </Link>
-                  ) : null}
+                  {codexHref ? <CodexEntryLink href={codexHref} /> : null}
                 </div>
               ),
             })
