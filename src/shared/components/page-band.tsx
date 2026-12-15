@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { cn } from "@/shared/utils/cn";
 
 type PageBandProps = {
@@ -12,8 +11,9 @@ type PageBandProps = {
    */
   fill?: boolean;
   /*
-   * The large, faint mark at the band's right edge, filling its box: the
-   * Poké Ball unless the page has its own (a Specialist's type).
+   * A large, faint mark at the band's right edge, filling its box, only
+   * where it says something: the front page's Poké Ball, a Specialist's
+   * type. Other pages' bands carry none.
    */
   mark?: ReactNode;
   /*
@@ -25,12 +25,13 @@ type PageBandProps = {
 
 /*
  * The band that opens every page: the page's head and, on a list, its
- * toolbar, or a subject's hero, on the pale band colour, edge to edge under
+ * toolbar, or a subject's hero, on the band's flat blue, edge to edge under
  * the red top bar. The site's pages open on the same band as the app's.
  * Its bottom corners are round, like everything else: a soft panel hanging
- * from the bar. The band stays neutral so what the page shows
- * (type-coloured cards, covers) brings the colour. What follows the band
- * sits on the wall.
+ * from the bar. It is a clear step deeper than the wall and has no dots, so
+ * the two read as two layers: the band on top, the dotted wall under it.
+ * The band stays neutral so what the page shows (type-coloured cards,
+ * covers) brings the colour. What follows the band sits on the wall.
  */
 export const PageBand = ({
   children,
@@ -47,29 +48,23 @@ export const PageBand = ({
     )}
   >
     {/*
-     * A large, faint Poké Ball at the band's right edge (or the page's own
-     * mark): the band's one touch of identity, quiet enough to sit under
-     * anything.
+     * The page's mark, if it has one: quiet enough to sit under anything.
      * It is clipped on its own layer, so a handle can sit on the band's edge,
      * and anchored to the top, so it stays put when the band grows.
      */}
-    <span
-      aria-hidden
-      className={cn(
-        "pointer-events-none absolute inset-0 -z-1 overflow-hidden",
-        !pinnedBarBelow && "rounded-b-2xl",
-      )}
-    >
-      <span className="text-calm absolute -top-24 -right-16 flex size-96 -rotate-12 opacity-6 max-sm:-top-16 max-sm:size-64">
-        {mark ?? (
-          <AppIcon
-            icon={appIcons.product.caught}
-            strokeWidth={1.25}
-            className="size-full"
-          />
+    {mark ? (
+      <span
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-0 -z-1 overflow-hidden",
+          !pinnedBarBelow && "rounded-b-2xl",
         )}
+      >
+        <span className="text-calm absolute -top-24 -right-16 flex size-96 -rotate-12 opacity-6 max-sm:-top-16 max-sm:size-64">
+          {mark}
+        </span>
       </span>
-    </span>
+    ) : null}
     <div
       className={cn(
         "mx-auto w-full max-w-(--page-width) px-(--page-gutter)",
