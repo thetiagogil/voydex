@@ -102,7 +102,9 @@ Browser tests, and when they run, are in
 [Verification](./docs/app/verification.md#browser-tests). Meaningful UI work
 also needs desktop and phone browser checks (`voydex-dev` in
 `.claude/launch.json`, port 3000) with keyboard, focus and console checks.
-Report exact commands and outcomes; never claim a check that was not run.
+Report exact commands and outcomes; never claim a check that was not run. A
+hook in `.claude/settings.json` blocks a `git push` until `design:check`,
+`components:check` and `typecheck` pass (`scripts/agents/pre-push-check.mjs`).
 
 ## Durable Knowledge
 
