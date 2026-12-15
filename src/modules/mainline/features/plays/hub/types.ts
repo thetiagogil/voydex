@@ -23,7 +23,8 @@ import type { BadgeCase } from "@/modules/mainline/features/plays/hub/views/over
 import type { StoryMilestone } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/types";
 import type { OverviewMilestone } from "@/modules/mainline/features/plays/hub/views/overview/data/overview-milestones-mapper";
 import type { OverviewCatch } from "@/modules/mainline/features/plays/hub/views/overview/data/latest-catches-mapper";
-import type { OverviewFreshPlay } from "@/modules/mainline/features/plays/hub/views/overview/data/partner-choice-mapper";
+import type { OverviewPartnerChoice } from "@/modules/mainline/features/plays/hub/views/overview/data/partner-choice-mapper";
+import type { OverviewStartStep } from "@/modules/mainline/features/plays/hub/views/overview/data/start-here";
 import type {
   ChapterProgress,
   JourneyPosition,
@@ -247,8 +248,6 @@ export type MainlinePlayOverviewData = {
    * its expansions'), so the card names its scope when that is over one.
    */
   countedPokedexCount: number;
-  /* A brand-new Play opens on its partner choice and first steps. */
-  freshPlay: OverviewFreshPlay | null;
   /* The newest catches, each species once, for Overview's Pokédex card. */
   latestCatches: OverviewCatch[];
   nextMilestone: OverviewMilestone | null;
@@ -262,7 +261,15 @@ export type MainlinePlayOverviewData = {
   /* Its place in its journey, for the toast's count once recorded. */
   nextMilestonePosition: JourneyPosition | null;
   overview: MainlinePlayOverview | null;
+  /*
+   * The partner still to choose, while that is the next objective: its card
+   * offers the options to tap. Null once recorded, and in a game that hands
+   * you your partner.
+   */
+  partnerChoice: OverviewPartnerChoice | null;
   play: MainlinePlaySummary;
+  /* What "Start here" still offers a Play that is getting going. */
+  startSteps: OverviewStartStep[];
   teamPreview: MainlinePlayTeamPreviewMember[];
   /* Milestones that are trophies, gold in Latest moments as in History. */
   trophyMilestoneIds: number[];

@@ -1021,8 +1021,8 @@ layout. The look is the same Center look.
   Overview's stamp card, six across, each a whole tap (its row takes 6px
   of the card's room each side, so it fits a 320px phone). Words that go
   somewhere (a `TextLink` in a line of text) keep their line's height,
-  and a row of small marks (the activity squares, a badge case beside the
-  objective: `data-small-marks`) may be smaller, each still opening on a
+  and a row of small marks (the activity squares, Story's stamp card:
+  `data-small-marks`) may be smaller, each still opening on a
   tap. A browser test hit-tests every control on a Play's screens at 390,
   360 and 320 (`findSmallTaps` with `hitTest`). The size lives in each shared component
   (`max-md:` variants), never on a screen.
@@ -1290,7 +1290,7 @@ layout. The look is the same Center look.
 Every screen is on Soft Clay, merged into `main` on 2026-10-16 (#8) after
 the owner's review, and every v3 screen is built: the app shell and
 bars, Mainline Home, Plays, New Play, the Play header and tabs (Overview with
-its partner and first steps, Team: Roster with Add and Edit Pokémon, Plan,
+its Start here row, Team: Roster with Add and Edit Pokémon, Plan,
 Analysis; Story as one route with its battles in each milestone's detail,
 Pokédex, Collectibles, History and
 Settings), the Team Planner and Plans, Statistics, Collection, You,

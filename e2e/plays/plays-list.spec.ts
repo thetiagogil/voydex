@@ -102,16 +102,8 @@ test.describe("Plays list", () => {
     await page.goto(`/app/plays/play?id=${olderId}`, {
       waitUntil: "networkidle",
     });
-    const partnerChoice = page.getByRole("region", {
-      name: "Which Pokémon did you choose?",
-    });
-    await partnerChoice
-      .getByRole("button", { name: "Totodile is my partner" })
-      .click();
     const saved = waitForAction(page);
-    await partnerChoice
-      .getByRole("button", { name: "Choose Totodile" })
-      .click();
+    await page.getByRole("button", { name: "Totodile is my partner" }).click();
     await saved;
 
     await page.goto(`/app/plays?q=${encodeURIComponent(label)}`);

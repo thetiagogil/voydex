@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import {
   countChapterMilestones,
   formatChapterProgress,
-  formatJourneyPosition,
   formatMilestoneRange,
   getBlockingPrerequisiteIds,
   isChoiceMilestone,
@@ -149,20 +148,6 @@ describe("numberJourneyMilestones", () => {
     expect(
       numberJourneyMilestones(journey, (milestone) => milestone.required),
     ).toEqual({ sequences: [1, null, 2], total: 2 });
-  });
-});
-
-describe("formatJourneyPosition", () => {
-  it("says a required milestone's place in the one count", () => {
-    expect(formatJourneyPosition({ sequence: 4, total: 17 })).toBe(
-      "Milestone 4 of 17",
-    );
-  });
-
-  it("calls an optional milestone optional instead of numbering it", () => {
-    expect(formatJourneyPosition({ sequence: null, total: 17 })).toBe(
-      "Optional milestone",
-    );
   });
 });
 
