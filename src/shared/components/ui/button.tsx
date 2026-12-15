@@ -20,7 +20,8 @@ import { cva, type VariantProps } from "class-variance-authority";
  * or hide a password, clear a search), a calendar's days, a menu's row, a
  * breadcrumb's picker, the more-actions dots in a card's corner. It shows
  * `aria-pressed`. A button that stands on its own on a page is never
- * `ghost`. Words that go somewhere are a
+ * `ghost`. `bar` is a white icon on the phone's red title bar (back, search,
+ * a page's + or Save), a soft white wash under the finger. Words that go somewhere are a
  * `TextLink`, not a button. A switched-off button keeps its own colour, paler
  * and without its shadow, whether it is `disabled` or only `aria-disabled`
  * (one that keeps focus).
@@ -41,6 +42,7 @@ const buttonStyles = cva(
           "bg-surface bg-clip-border font-extrabold text-action-ink shadow-button hover:bg-action-soft active:shadow-button-pressed",
         ghost:
           "font-bold text-ink-2 hover:bg-hover hover:text-ink aria-expanded:bg-hover aria-expanded:text-ink aria-pressed:bg-select-soft aria-pressed:text-select-ink",
+        bar: "text-white hover:bg-(--bar-hover) active:bg-(--bar-hover) aria-expanded:bg-(--bar-hover) [&_svg:not([class*='size-'])]:size-5",
       },
       size: {
         /*
@@ -65,6 +67,19 @@ const buttonStyles = cva(
          */
         "icon-xs":
           "size-7 [&_svg:not([class*='size-'])]:size-3.5 max-md:after:absolute max-md:after:inset-[-9.5px] max-md:after:content-['']",
+        /*
+         * 48px, only for the one action in the phone's bottom bar (a Play's
+         * red +), level with the bar's 48px tabs.
+         */
+        "icon-lg": "size-12 [&_svg:not([class*='size-'])]:size-6",
+      },
+      /*
+       * A long label (a milestone's name) wraps onto a second line on
+       * phones instead of running out of the button, which then grows from
+       * its 36px.
+       */
+      wrap: {
+        true: "h-auto min-h-9 py-1.5 text-left whitespace-normal sm:whitespace-nowrap",
       },
     },
     compoundVariants: [
@@ -98,6 +113,7 @@ const Button = ({
   className,
   variant = "default",
   size = "default",
+  wrap,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonStyles>) => {
   return (
@@ -106,7 +122,7 @@ const Button = ({
       data-control="button"
       data-variant={variant}
       data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, wrap, className }))}
       {...props}
     />
   );

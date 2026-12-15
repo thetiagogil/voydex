@@ -56,10 +56,7 @@ export const AuthPanel = ({
       <Field>
         <div className="flex items-baseline justify-between gap-3">
           <FieldLabel htmlFor="password">Password</FieldLabel>
-          <TextLink
-            href={forgotPasswordHref}
-            className="text-13 relative after:absolute after:-inset-x-1 after:-inset-y-2.5"
-          >
+          <TextLink href={forgotPasswordHref} size="sm">
             Forgot password?
           </TextLink>
         </div>
