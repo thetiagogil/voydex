@@ -46,13 +46,13 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            locations.name, mainline_milestones.slug FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
+            locations.name, mainline_milestones.slug FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN reference.locations ON locations.id = story_battles.location_id
             WHERE
                 mainline_opponents.slug = 'eusine'
-                AND mainline_milestone_opponent_refs.version_group_id = 4 $$, $$
+                AND story_battles.version_group_id = 4 $$, $$
             VALUES ('Cianwood City'::text, 'olivine-lighthouse'::text) $$, 'Eusine is met in Cianwood City, on the way to the Olivine Lighthouse beat');
 SELECT
     results_eq ($$
@@ -79,10 +79,10 @@ SELECT
                 SELECT
                     COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
                 WHERE
-                    mainline_opponent_team_members.battle_id = mainline_milestone_opponent_refs.battle_id)
-                FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-                JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-                JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    mainline_opponent_team_members.battle_id = story_battles.battle_id)
+                FROM views.mainline_story_battles AS story_battles
+                JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+                JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                 WHERE
                     mainline_milestones.version_group_id = 4
                     AND mainline_milestones.slug IN ('suicune', 'ho-oh')

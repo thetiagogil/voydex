@@ -65,41 +65,41 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_milestone_opponent_refs.location_id, (
+            story_battles.sort_order, mainline_opponents.slug, story_battles.location_id, (
                 SELECT
                     COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
                 WHERE
-                    mainline_opponent_team_members.battle_id = mainline_milestone_opponent_refs.battle_id)
-                FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-                JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-                JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    mainline_opponent_team_members.battle_id = story_battles.battle_id)
+                FROM views.mainline_story_battles AS story_battles
+                JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+                JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                 WHERE
                     mainline_milestones.version_group_id = 3
-                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY story_battles.sort_order $$, $$
                 VALUES (1, 'silver'::text, 75, 18), (2, 'will', NULL, 5), (3, 'koga', NULL, 5), (4, 'bruno', NULL, 5), (5, 'karen', NULL, 5), (6, 'lance', NULL, 6) $$, 'Gold / Silver''s Pokémon League holds its six battles and their teams');
 -- A Gym lists only its own battle: the hideout's Executives are on Team Rocket HQ.
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, mainline_milestone_opponent_refs.sort_order FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_milestones.slug, mainline_opponents.slug, story_battles.sort_order FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
                 mainline_milestones.version_group_id = 3
                 AND mainline_milestones.slug IN ('team-rocket-hq', 'glacier-badge')
-            ORDER BY mainline_milestones.sort_order, mainline_milestone_opponent_refs.sort_order $$, $$
+            ORDER BY mainline_milestones.sort_order, story_battles.sort_order $$, $$
             VALUES ('team-rocket-hq'::text, 'petrel'::text, 1), ('team-rocket-hq', 'ariana', 2), ('glacier-badge', 'pryce', 1) $$, 'the Mahogany hideout''s Executives are on Team Rocket HQ and the Glacier Badge lists only Pryce');
 -- Silver's battles on the way sit on the place where he is met, and Petrel,
 -- disguised as the Director, is fought before Silver in the Underground.
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
-            JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
+            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
+            JOIN reference.locations ON locations.id = story_battles.location_id
             WHERE
-                mainline_milestone_opponent_refs.version_group_id = 3 ORDER BY mainline_milestones.category_id, mainline_milestones.sort_order, mainline_milestone_opponent_refs.sort_order $$, $$
+                story_battles.version_group_id = 3 ORDER BY mainline_milestones.category_id, mainline_milestones.sort_order, story_battles.sort_order $$, $$
             VALUES ('zephyr-badge'::text, 'silver'::text, 'Cherrygrove City'::text), ('ilex-forest', 'silver', 'Azalea Town'), ('radio-tower', 'petrel', 'Goldenrod Radio Tower'), ('radio-tower', 'silver', 'Goldenrod Underground'), ('pokemon-league', 'silver', 'Victory Road'), ('volcano-badge', 'silver', 'Mt. Moon') $$, 'Silver''s battles on the way, and Petrel''s before him, name their own places');
 -- The roadmap walks Johto, then Kanto.
 SELECT

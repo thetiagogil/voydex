@@ -43,28 +43,28 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_milestone_opponent_refs.location_id, (
+            story_battles.sort_order, mainline_opponents.slug, story_battles.location_id, (
                 SELECT
                     COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
                 WHERE
-                    mainline_opponent_team_members.battle_id = mainline_milestone_opponent_refs.battle_id)
-                FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-                JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-                JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    mainline_opponent_team_members.battle_id = story_battles.battle_id)
+                FROM views.mainline_story_battles AS story_battles
+                JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+                JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                 WHERE
                     mainline_milestones.version_group_id = 15
-                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY story_battles.sort_order $$, $$
                 VALUES (1, 'gladion'::text, 531, 12), (2, 'hau', 531, 12), (3, 'hala-e4', NULL, 5), (4, 'olivia-e4', NULL, 5), (5, 'acerola-e4', NULL, 5), (6, 'kahili', NULL, 5), (7, 'kukui', NULL, 18) $$, 'Sun / Moon''s closing milestone holds its battles in order, each with its team');
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
+            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
             JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
-            JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
+            JOIN reference.locations ON locations.id = story_battles.location_id
             WHERE
-                mainline_milestones.version_group_id = 15 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestone_opponent_refs.sort_order $$, $$
+                mainline_milestones.version_group_id = 15 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, story_battles.sort_order $$, $$
             VALUES ('ilima-trial'::text, 'ilima'::text, 'Hau''oli City'::text), ('hala-grand-trial', 'hau', 'Route 3'), ('lana-trial', 'hau', 'Paniola Town'), ('lana-trial', 'gladion', 'Route 5'), ('kiawe-trial', 'battle-royal', 'Royal Avenue'), ('olivia-grand-trial', 'plumeria', 'Akala Outskirts'), ('sophocles-trial', 'hau', 'Malie City'), ('sophocles-trial', 'guzma', 'Malie Garden'), ('sophocles-trial', 'molayne', 'Mount Hokulani'), ('po-town', 'plumeria', 'Route 15'), ('nanu-grand-trial', 'gladion', 'Aether House'), ('pokemon-league', 'gladion', 'Mount Lanakila'), ('pokemon-league', 'hau', 'Mount Lanakila'), ('ultra-beast-missions', 'tapu-koko', 'Ruins of Conflict') $$, 'Sun / Moon''s battles fought away from their beat name their places');
 SELECT
     results_eq ($$

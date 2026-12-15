@@ -29,13 +29,13 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
+            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
             JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
-            JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
+            JOIN reference.locations ON locations.id = story_battles.location_id
             WHERE
-                mainline_milestones.version_group_id = 26 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id, mainline_milestone_opponent_refs.sort_order $$, $$
+                mainline_milestones.version_group_id = 26 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id, story_battles.sort_order $$, $$
             VALUES ('reach-rank-x'::text, 'emma'::text, 'Looker Bureau'::text), ('reach-rank-w', 'naveen', 'Hotel Z'), ('reach-rank-v', 'lida', 'Hotel Z'), ('rogue-mega-absol', 'rogue-mega-absol', 'Jaune Sector 6'), ('reach-rank-e', 'zygarde', 'Hotel Z'), ('reach-rank-e', 'naveen', 'Hotel Z'), ('rogue-mega-mawile', 'philippe', 'Rust Syndicate Office'), ('rogue-mega-froslass', 'lida', 'Hotel Z'), ('rogue-mega-froslass', 'naveen', 'Hotel Z'), ('reach-rank-b', 'lebanne', 'Hotel Z'), ('reach-rank-a', 'emma', 'Looker Bureau') $$, 'Legends: Z-A''s battles fought away from their beat name their places');
 SELECT
     results_eq ($$

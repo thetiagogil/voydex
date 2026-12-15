@@ -43,29 +43,29 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_milestone_opponent_refs.location_id IS NOT NULL, (
+            story_battles.sort_order, mainline_opponents.slug, story_battles.location_id IS NOT NULL, (
                 SELECT
                     COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
                 WHERE
-                    mainline_opponent_team_members.battle_id = mainline_milestone_opponent_refs.battle_id)
-                FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-                JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-                JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    mainline_opponent_team_members.battle_id = story_battles.battle_id)
+                FROM views.mainline_story_battles AS story_battles
+                JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+                JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                 WHERE
                     mainline_milestones.version_group_id = 5
-                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY story_battles.sort_order $$, $$
                 VALUES (1, 'wally'::text, TRUE, 5), (2, 'sidney', FALSE, 5), (3, 'phoebe', FALSE, 5), (4, 'glacia', FALSE, 5), (5, 'drake', FALSE, 5), (6, 'steven', FALSE, 6) $$, 'Ruby / Sapphire''s Pokémon League holds its six battles and their teams');
 -- A Gym lists only its own battles: the Admins are on the Weather Institute and the hideout.
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, mainline_milestone_opponent_refs.sort_order FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_milestones.slug, mainline_opponents.slug, story_battles.sort_order FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
                 mainline_milestones.version_group_id = 5
                 AND mainline_milestones.slug IN ('weather-institute', 'team-hideout', 'mind-badge')
-                AND mainline_milestone_opponent_refs.location_id IS NULL ORDER BY mainline_milestones.sort_order, mainline_milestone_opponent_refs.sort_order $$, $$
+                AND story_battles.location_id IS NULL ORDER BY mainline_milestones.sort_order, story_battles.sort_order $$, $$
             VALUES ('weather-institute'::text, 'courtney'::text, 1), ('weather-institute', 'shelly', 2), ('team-hideout', 'may-brendan', 1), ('team-hideout', 'tabitha', 2), ('team-hideout', 'matt', 3), ('mind-badge', 'tate-liza', 1) $$, 'the Admins are on the Weather Institute and the hideout, and the Mind Badge lists only Tate & Liza');
 SELECT
     results_eq ($$

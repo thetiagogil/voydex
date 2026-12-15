@@ -60,17 +60,17 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_milestone_opponent_refs.location_id, (
+            story_battles.sort_order, mainline_opponents.slug, story_battles.location_id, (
                 SELECT
                     COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
                 WHERE
-                    mainline_opponent_team_members.battle_id = mainline_milestone_opponent_refs.battle_id)
-                FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-                JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-                JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    mainline_opponent_team_members.battle_id = story_battles.battle_id)
+                FROM views.mainline_story_battles AS story_battles
+                JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+                JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                 WHERE
                     mainline_milestones.version_group_id = 6
-                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY story_battles.sort_order $$, $$
                 VALUES (1, 'blue-rival'::text, 52, 18), (2, 'lorelei', NULL, 5), (3, 'bruno', NULL, 5), (4, 'agatha', NULL, 5), (5, 'lance', NULL, 5), (6, 'blue', NULL, 18) $$, 'FireRed / LeafGreen''s Pokémon League holds its six battles and their teams');
 SELECT
     results_eq ($$

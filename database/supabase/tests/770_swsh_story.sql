@@ -42,28 +42,28 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_milestone_opponent_refs.location_id, (
+            story_battles.sort_order, mainline_opponents.slug, story_battles.location_id, (
                 SELECT
                     COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
                 WHERE
-                    mainline_opponent_team_members.battle_id = mainline_milestone_opponent_refs.battle_id)
-                FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-                JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-                JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    mainline_opponent_team_members.battle_id = story_battles.battle_id)
+                FROM views.mainline_story_battles AS story_battles
+                JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+                JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                 WHERE
                     mainline_milestones.version_group_id = 18
-                    AND mainline_milestones.slug = 'champion-leon' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                    AND mainline_milestones.slug = 'champion-leon' ORDER BY story_battles.sort_order $$, $$
                 VALUES (1, 'leon'::text, NULL::integer, 18) $$, 'Sword / Shield''s closing milestone holds its battles in order, each with its team');
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
+            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
             JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
-            JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
+            JOIN reference.locations ON locations.id = story_battles.location_id
             WHERE
-                mainline_milestones.version_group_id = 18 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id, mainline_milestone_opponent_refs.sort_order $$, $$
+                mainline_milestones.version_group_id = 18 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id, story_battles.sort_order $$, $$
             VALUES ('grass-badge'::text, 'hop'::text, 'Route 2'::text), ('grass-badge', 'hop', 'Motostoke'), ('grass-badge', 'bede', 'Galar Mine'), ('water-badge', 'hop', 'Route 5'), ('fire-badge', 'bede', 'Galar Mine No. 2'), ('fire-badge', 'marnie', 'Motostoke'), ('fighting-badge', 'hop', 'Stow-on-Side'), ('ghost-badge', 'hop', 'Stow-on-Side'), ('rock-badge', 'hop', 'Route 7'), ('ice-badge', 'hop', 'Route 7'), ('dark-badge', 'hop', 'Circhester'), ('dark-badge', 'marnie', 'Route 9') $$, 'Sword / Shield''s battles fought away from their beat name their places');
 SELECT
     results_eq ($$

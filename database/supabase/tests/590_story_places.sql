@@ -43,19 +43,19 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, locations.name, mainline_milestone_opponent_refs.notes FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
+            mainline_milestones.slug, locations.name, story_battles.notes FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN reference.locations ON locations.id = story_battles.location_id
             WHERE
-                mainline_milestone_opponent_refs.version_group_id = 1
-                AND mainline_milestone_opponent_refs.opponent_id = 1014 ORDER BY mainline_milestones.category_id, mainline_milestones.sort_order $$, $$
+                story_battles.version_group_id = 1
+                AND story_battles.opponent_id = 1014 ORDER BY mainline_milestones.category_id, mainline_milestones.sort_order $$, $$
             VALUES ('boulder-badge', 'Route 22', 'Skipped if you stay off Route 22 until you beat Brock.'), ('cascade-badge', 'Cerulean City', 'At the north exit, before Nugget Bridge.'), ('pokemon-league', 'Route 22', NULL::text) $$, 'Blue''s battles away from a Gym or the League carry their own place');
 SELECT
     IS ((
             SELECT
                 COUNT(*)::integer
             FROM
-                views.mainline_story_battles AS mainline_milestone_opponent_refs
+                views.mainline_story_battles AS story_battles
             WHERE
                 version_group_id = 1
                 AND location_id IS NOT NULL),

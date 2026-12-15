@@ -20,7 +20,7 @@ SELECT
             SELECT
                 player_side
             FROM
-                views.mainline_story_battles AS mainline_milestone_opponent_refs
+                views.mainline_story_battles AS story_battles
             WHERE
                 milestone_id = 260005
                 AND opponent_id = 26002),
@@ -31,7 +31,7 @@ SELECT
             SELECT
                 COUNT(*)::integer
             FROM
-                views.mainline_story_battles AS mainline_milestone_opponent_refs
+                views.mainline_story_battles AS story_battles
             WHERE
                 milestone_id = 230031
                 AND player_side = 'one-own-pokemon'),
@@ -42,7 +42,7 @@ SELECT
             SELECT
                 COUNT(*)::integer
             FROM
-                views.mainline_story_battles AS mainline_milestone_opponent_refs
+                views.mainline_story_battles AS story_battles
             WHERE
                 version_group_id = 22
                 AND player_side = 'not-a-battle'),

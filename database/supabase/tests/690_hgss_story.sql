@@ -43,28 +43,28 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_milestone_opponent_refs.location_id, (
+            story_battles.sort_order, mainline_opponents.slug, story_battles.location_id, (
                 SELECT
                     COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
                 WHERE
-                    mainline_opponent_team_members.battle_id = mainline_milestone_opponent_refs.battle_id)
-                FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-                JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-                JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    mainline_opponent_team_members.battle_id = story_battles.battle_id)
+                FROM views.mainline_story_battles AS story_battles
+                JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+                JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                 WHERE
                     mainline_milestones.version_group_id = 10
-                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY story_battles.sort_order $$, $$
                 VALUES (1, 'ho-oh'::text, 81, 1), (2, 'lugia', 139, 1), (3, 'silver', 75, 18), (4, 'will', NULL, 5), (5, 'koga', NULL, 5), (6, 'bruno', NULL, 5), (7, 'karen', NULL, 5), (8, 'lance', NULL, 6) $$, 'HeartGold / SoulSilver''s Pokémon League holds its battles in order, each with its team, Ho-Oh and Lugia on the way to it');
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
+            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
             JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
-            JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
+            JOIN reference.locations ON locations.id = story_battles.location_id
             WHERE
-                mainline_milestones.version_group_id = 10 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestone_opponent_refs.sort_order $$, $$
+                mainline_milestones.version_group_id = 10 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, story_battles.sort_order $$, $$
             VALUES ('zephyr-badge'::text, 'silver'::text, 'Cherrygrove City'::text), ('ilex-forest', 'silver', 'Azalea Town'), ('olivine-lighthouse', 'eusine', 'Cianwood City'), ('radio-tower', 'petrel', 'Goldenrod Radio Tower'), ('radio-tower', 'silver', 'Goldenrod Underground'), ('pokemon-league', 'ho-oh', 'Bell Tower'), ('pokemon-league', 'lugia', 'Whirl Islands'), ('pokemon-league', 'silver', 'Victory Road'), ('volcano-badge', 'silver', 'Mt. Moon') $$, 'HeartGold / SoulSilver''s battles fought away from their beat name their places');
 SELECT
     results_eq ($$

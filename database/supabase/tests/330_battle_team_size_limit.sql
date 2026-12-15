@@ -23,7 +23,7 @@ SELECT
 SELECT
     bag_eq ($$
         SELECT
-            milestone_id, opponent_id, team_size_limit FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
+            milestone_id, opponent_id, team_size_limit FROM views.mainline_story_battles AS story_battles
             WHERE
                 team_size_limit IS NOT NULL $$, $$
             VALUES (70027, 7018, 3), (120030, 12009, 3), (120030, 12016, 3), (150006, 15018, 1), (160006, 16021, 1) $$, 'only Maxie & Tabitha in Emerald, the Pokémon World Tournament in Black 2 / White 2 and the Battle Royal in Sun / Moon and Ultra Sun / Ultra Moon limit your team');

@@ -23,8 +23,8 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_milestone_opponent_refs.battle_id FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
+            story_battles.battle_id FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
             JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
             WHERE
                 mainline_categories.chapter_kind = 'side-content'
@@ -33,7 +33,7 @@ SELECT
                         1
                     FROM story_team_members AS mainline_opponent_team_members
                     WHERE
-                        mainline_opponent_team_members.battle_id = mainline_milestone_opponent_refs.battle_id
+                        mainline_opponent_team_members.battle_id = story_battles.battle_id
                         AND mainline_opponent_team_members.ally_opponent_id IS NULL) $$, 'every Side Content battle has a team');
 -- A legendary in Side Content never counts toward completion.
 SELECT
@@ -59,18 +59,18 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.name, games.slug FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_opponents.name, games.slug FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             JOIN reference.games ON games.id = mainline_opponents.game_id
             WHERE
-                mainline_milestone_opponent_refs.milestone_id = (
+                story_battles.milestone_id = (
                     SELECT
                         id
                     FROM tracking.mainline_milestones
                     WHERE
                         version_group_id = 11
                         AND slug = 'pokemon-league')
-            ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+            ORDER BY story_battles.sort_order $$, $$
             VALUES ('Reshiram', 'black'), ('Zekrom', 'white') $$, 'a story legendary is its version''s Boss battle on its story point');
 -- FireRed / LeafGreen: one roaming beast per save, picked by the starter.
 SELECT
@@ -87,11 +87,11 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_opponents.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
-                mainline_milestone_opponent_refs.milestone_id = 240004
-                AND mainline_opponents.opponent_role = 'titan' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                story_battles.milestone_id = 240004
+                AND mainline_opponents.opponent_role = 'titan' ORDER BY story_battles.sort_order $$, $$
             VALUES ('Okidogi'), ('Munkidori'), ('Fezandipiti') $$, 'the Loyal Three are three Titan battles');
 SELECT
     is_empty ($$
@@ -103,10 +103,10 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_milestone_opponent_refs.battle_id FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            story_battles.battle_id FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
-                mainline_milestone_opponent_refs.milestone_id = 260008
+                story_battles.milestone_id = 260008
                 AND mainline_opponents.slug = 'zygarde' $$, 'Zygarde is not a foe in the Ange crisis');
 SELECT
     *

@@ -102,7 +102,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            opponent_id FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
+            opponent_id FROM views.mainline_story_battles AS story_battles
             WHERE
                 milestone_id = 140018 ORDER BY sort_order $$, $$
             VALUES (14054), (14059), (14014), (14053), (14058), (14008), (14021), (14014), (14022), (14015) $$, 'the Delta Episode battles come in story order, the rival''s last battle after it');

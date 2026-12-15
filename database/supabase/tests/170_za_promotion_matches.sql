@@ -44,11 +44,11 @@ SELECT
                 FROM tracking.mainline_milestones
                 JOIN tracking.mainline_milestone_types ON mainline_milestone_types.id = mainline_milestones.milestone_type_id
                 JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
-                JOIN views.mainline_story_battles AS mainline_milestone_opponent_refs ON mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id
-                JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                JOIN views.mainline_story_battles AS story_battles ON story_battles.milestone_id = mainline_milestones.id
+                JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                 WHERE
                     mainline_milestones.version_group_id = 26
-                    AND mainline_milestone_types.slug = 'promotion-match' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestone_opponent_refs.sort_order DESC $$, $$
+                    AND mainline_milestone_types.slug = 'promotion-match' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, story_battles.sort_order DESC $$, $$
                 VALUES ('reach-rank-y'::text, 'Zach'::text, 'za-royale'::text, 9), ('reach-rank-x', 'Yvon', 'za-royale', 16), ('reach-rank-w', 'Xavi', 'za-royale', 21), ('reach-rank-v', 'Rintaro', 'za-royale', 24), ('reach-rank-f', 'Vinnie', 'za-royale', 32), ('reach-rank-e', 'Canari', 'za-royale', 39), ('reach-rank-d', 'Ivor', 'za-royale', 47), ('reach-rank-c', 'Corbeau', 'za-royale', 52), ('reach-rank-b', 'Jacinthe', 'za-royale', 59), ('reach-rank-a', 'Grisham', 'za-royale', 63) $$, 'each promotion match ends with its trainer and their team');
 -- Story reads Z-A in the game's order: the Royale's early ranks, then Mega
 -- Evolution with ranks F to B between the rogue Mega batches, then Lysandre
@@ -85,10 +85,10 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_opponents.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
-                mainline_milestone_opponent_refs.milestone_id = 260006 ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                story_battles.milestone_id = 260006 ORDER BY story_battles.sort_order $$, $$
             VALUES ('Lebanne'::text), ('Canari'), ('Ivor'), ('Corbeau'), ('Zygarde'), ('Jacinthe') $$, 'after Lebanne at Hotel Z, Jacinthe''s tournament holds its rounds, Zygarde and the final in order');
 -- Canari, Ivor and Corbeau field stronger teams in the tournament than in their own promotion matches.
 SELECT
@@ -106,10 +106,10 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_opponents.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
-                mainline_milestone_opponent_refs.milestone_id = 260018 ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                story_battles.milestone_id = 260018 ORDER BY story_battles.sort_order $$, $$
             VALUES ('Zygarde'::text), ('Naveen'), ('Tarragon'), ('Canari') $$, 'Zygarde, Naveen and Tarragon come before Canari on the way to Rank E');
 -- Grisham fields a full team, Charizard last.
 SELECT

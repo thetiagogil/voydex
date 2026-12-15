@@ -67,10 +67,10 @@ SELECT
                 AND NOT EXISTS (
                     SELECT
                         1
-                    FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-                    JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    FROM views.mainline_story_battles AS story_battles
+                    JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                     WHERE
-                        mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id
+                        story_battles.milestone_id = mainline_milestones.id
                         AND mainline_opponents.sprite_slug IS NULL
                         AND POSITION(mainline_opponents.name IN mainline_milestones.name) > 0)
                 -- Magearna is repaired and joins you: no battle.
@@ -86,17 +86,17 @@ SELECT
                 AND (
                     SELECT
                         COUNT(DISTINCT COALESCE(mainline_opponents.game_id, 0))
-                    FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-                    JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    FROM views.mainline_story_battles AS story_battles
+                    JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                     WHERE
-                        mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id
+                        story_battles.milestone_id = mainline_milestones.id
                         AND mainline_opponents.sprite_slug IS NULL) <> (
                         SELECT
                             COUNT(*)
-                        FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-                        JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                        FROM views.mainline_story_battles AS story_battles
+                        JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                         WHERE
-                            mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id
+                            story_battles.milestone_id = mainline_milestones.id
                             AND mainline_opponents.sprite_slug IS NULL) $$, 'a legendary Pokémon''s milestone holds one Pokémon in each game');
 -- What History says: written by hand only where no rule writes it.
 SELECT

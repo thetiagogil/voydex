@@ -30,10 +30,10 @@ SELECT
                 AND NOT EXISTS (
                     SELECT
                         1
-                    FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-                    JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    FROM views.mainline_story_battles AS story_battles
+                    JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                     WHERE
-                        mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id
+                        story_battles.milestone_id = mainline_milestones.id
                         AND mainline_opponents.opponent_role = 'totem') $$, $$
             VALUES (0) $$, 'every Alola trial names its totem as an opponent');
 -- Ilima battles you in Hau'oli City before his trial, with a Smeargle that
@@ -52,7 +52,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            count(*)::integer FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
+            count(*)::integer FROM views.mainline_story_battles AS story_battles
             WHERE
                 milestone_id = 160012 $$, $$
             VALUES (8) $$, 'Mina''s trial lists Mina, the five captains she sends, Nanu and Totem Ribombee');
@@ -60,10 +60,10 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_opponents.slug FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
-                mainline_milestone_opponent_refs.milestone_id = 160022 ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                story_battles.milestone_id = 160022 ORDER BY story_battles.sort_order $$, $$
             VALUES ('faba'::text), ('archie'::text), ('maxie'::text), ('cyrus'::text), ('lysandre'::text), ('ghetsis'::text), ('giovanni'::text) $$, 'Team Rainbow Rocket runs Faba, Archie, Maxie, Cyrus, Lysandre and Ghetsis before Giovanni');
 -- The Necrozma caught at Mount Lanakila's crater holds an Ultranecrozium Z.
 SELECT
@@ -78,11 +78,11 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_opponents.slug FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
-                mainline_milestone_opponent_refs.milestone_id = 180015
-                AND mainline_opponents.opponent_role = 'gym-leader' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                story_battles.milestone_id = 180015
+                AND mainline_opponents.opponent_role = 'gym-leader' ORDER BY story_battles.sort_order $$, $$
             VALUES ('nessa'::text), ('bea'::text), ('allister'::text), ('raihan'::text) $$, 'the Champion Cup finals field Nessa, Bea / Allister and Raihan');
 -- Zacian and Zamazenta fight the post-game Crowned, holding their rusted item.
 SELECT
@@ -114,8 +114,8 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            count(*)::integer FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            count(*)::integer FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
                 mainline_opponents.version_group_id = 21
                 AND mainline_opponents.slug IN ('mars', 'jupiter', 'saturn', 'mars-jupiter') $$, $$

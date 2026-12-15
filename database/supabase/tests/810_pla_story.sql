@@ -30,13 +30,13 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
+            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
             JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
-            JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
+            JOIN reference.locations ON locations.id = story_battles.location_id
             WHERE
-                mainline_milestones.version_group_id = 22 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id, mainline_milestone_opponent_refs.sort_order $$, $$
+                mainline_milestones.version_group_id = 22 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id, story_battles.sort_order $$, $$
             VALUES ('lord-kleavor'::text, 'akari-rei'::text, 'Jubilife Village'::text), ('lord-kleavor', 'mai', 'Deertrack Path'), ('lady-lilligant', 'akari-rei', 'Jubilife Village'), ('lady-lilligant', 'coin', 'Golden Lowlands'), ('lady-lilligant', 'volo', 'Solaceon Ruins'), ('lord-electrode', 'adaman', 'Jubilife Village'), ('lord-electrode', 'ingo', 'Clamberclaw Cliffs'), ('lord-avalugg', 'akari-rei', 'Jubilife Village'), ('lord-avalugg', 'gaeric', 'Avalugg''s Legacy'), ('lord-avalugg', 'sabi', 'Snowpoint Temple'), ('commander-kamado', 'beni', 'Stone Portal') $$, 'Legends: Arceus''s battles fought away from their beat name their places');
 SELECT
     results_eq ($$

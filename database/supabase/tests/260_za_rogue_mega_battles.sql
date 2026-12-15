@@ -54,23 +54,23 @@ SELECT
                 OR (
                     SELECT
                         COUNT(*)
-                    FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
+                    FROM views.mainline_story_battles AS story_battles
                     WHERE
-                        mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id
-                        AND mainline_milestone_opponent_refs.opponent_id IN (
+                        story_battles.milestone_id = mainline_milestones.id
+                        AND story_battles.opponent_id IN (
                             SELECT
                                 id
                             FROM tracking.mainline_opponents
                             WHERE
                                 slug LIKE 'rogue-mega-%')
-                        AND mainline_milestone_opponent_refs.player_side = 'own-team') <> 1
+                        AND story_battles.player_side = 'own-team') <> 1
                     OR (
                         SELECT
                             COUNT(*)
-                        FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
+                        FROM views.mainline_story_battles AS story_battles
                     WHERE
-                        mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id
-                        AND mainline_milestone_opponent_refs.opponent_id IN (
+                        story_battles.milestone_id = mainline_milestones.id
+                        AND story_battles.opponent_id IN (
                             SELECT
                                 id
                             FROM tracking.mainline_opponents
