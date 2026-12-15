@@ -131,15 +131,16 @@ WHERE
             mainline_milestone_pokemon_refs.milestone_id = mainline_milestones.id) AS pokemon_refs ON TRUE
     LEFT JOIN LATERAL (
         SELECT
-            jsonb_agg(jsonb_build_object('relation_kind', mainline_milestone_opponent_refs.relation_kind, 'opponent_id', mainline_opponents.id, 'slug', mainline_opponents.slug, 'name', mainline_opponents.name, 'opponent_role', mainline_opponents.opponent_role, 'primary_type_id', mainline_opponents.primary_type_id, 'secondary_type_id', mainline_opponents.secondary_type_id, 'sprite_slug', mainline_opponents.sprite_slug, 'notes', mainline_milestone_opponent_refs.notes, 'player_side', mainline_milestone_opponent_refs.player_side, 'team_size_limit', mainline_milestone_opponent_refs.team_size_limit, 'location_id', mainline_milestone_opponent_refs.location_id, 'location_name', opponent_ref_locations.name, 'sort_order', mainline_milestone_opponent_refs.sort_order)
-            ORDER BY mainline_milestone_opponent_refs.sort_order) AS opponent_refs
+            jsonb_agg(jsonb_build_object('battle_id', mainline_story_battles.battle_id, 'opponent_id', mainline_opponents.id, 'slug', mainline_opponents.slug, 'name', mainline_opponents.name, 'opponent_role', mainline_opponents.opponent_role, 'primary_type_id', mainline_opponents.primary_type_id, 'secondary_type_id', mainline_opponents.secondary_type_id, 'sprite_slug', mainline_opponents.sprite_slug, 'notes', mainline_story_battles.notes, 'player_side', mainline_story_battles.player_side, 'team_size_limit', mainline_story_battles.team_size_limit, 'location_id', mainline_story_battles.location_id, 'location_name', battle_locations.name, 'sort_order', mainline_story_battles.sort_order)
+            ORDER BY mainline_story_battles.sort_order) AS opponent_refs
         FROM
-            tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
-                AND mainline_opponents.version_group_id = mainline_milestone_opponent_refs.version_group_id
-        LEFT JOIN reference.locations AS opponent_ref_locations ON opponent_ref_locations.id = mainline_milestone_opponent_refs.location_id
-    WHERE
-        mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id) AS opponent_refs ON TRUE
+            views.mainline_story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_story_battles.opponent_id
+            LEFT JOIN reference.locations AS battle_locations ON battle_locations.id = mainline_story_battles.location_id
+        WHERE
+            mainline_story_battles.milestone_id = mainline_milestones.id
+            AND (mainline_story_battles.game_id IS NULL
+                OR mainline_story_battles.game_id = mainline_plays.game_id)) AS opponent_refs ON TRUE
     LEFT JOIN LATERAL (
         SELECT
             jsonb_agg(jsonb_build_object('relation_kind', mainline_milestone_badge_refs.relation_kind, 'badge_id', mainline_badges.id, 'slug', mainline_badges.slug, 'name', mainline_badges.name, 'type_id', mainline_badges.type_id, 'sprite_slug', mainline_badges.sprite_slug, 'badge_sort_order', mainline_badges.sort_order, 'notes', mainline_milestone_badge_refs.notes, 'sort_order', mainline_milestone_badge_refs.sort_order)
@@ -163,4 +164,4 @@ WHERE
     WHERE
         mainline_milestone_collectible_refs.milestone_id = mainline_milestones.id) AS collectible_refs ON TRUE;
 
-COMMENT ON VIEW views.mainline_play_milestone_detail IS 'Story milestones available to each play with their place, progress, prerequisites, decisions, static refs (each battle with its own place when it is fought away from the milestone''s), and linked completion event state. Uses security_invoker.';
+COMMENT ON VIEW views.mainline_play_milestone_detail IS 'Story milestones available to each play with their place, progress, prerequisites, decisions, static refs (its battles: its own, and those on the way to it with their place), and linked completion event state. Uses security_invoker.';

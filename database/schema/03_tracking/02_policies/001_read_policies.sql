@@ -25,7 +25,7 @@ ALTER TABLE tracking.mainline_collectible_entries ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE tracking.mainline_milestone_pokemon_refs ENABLE ROW LEVEL SECURITY;
 
-ALTER TABLE tracking.mainline_milestone_opponent_refs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tracking.mainline_battles ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE tracking.mainline_milestone_badge_refs ENABLE ROW LEVEL SECURITY;
 
@@ -63,7 +63,7 @@ REVOKE ALL ON TABLE tracking.mainline_collectible_entries FROM anon, authenticat
 
 REVOKE ALL ON TABLE tracking.mainline_milestone_pokemon_refs FROM anon, authenticated;
 
-REVOKE ALL ON TABLE tracking.mainline_milestone_opponent_refs FROM anon, authenticated;
+REVOKE ALL ON TABLE tracking.mainline_battles FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_milestone_badge_refs FROM anon, authenticated;
 
@@ -101,7 +101,7 @@ GRANT SELECT ON TABLE tracking.mainline_collectible_entries TO authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_milestone_pokemon_refs TO authenticated;
 
-GRANT SELECT ON TABLE tracking.mainline_milestone_opponent_refs TO authenticated;
+GRANT SELECT ON TABLE tracking.mainline_battles TO anon, authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_milestone_badge_refs TO authenticated;
 
@@ -139,7 +139,7 @@ GRANT ALL ON TABLE tracking.mainline_collectible_entries TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_milestone_pokemon_refs TO service_role;
 
-GRANT ALL ON TABLE tracking.mainline_milestone_opponent_refs TO service_role;
+GRANT ALL ON TABLE tracking.mainline_battles TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_milestone_badge_refs TO service_role;
 
@@ -201,8 +201,8 @@ CREATE POLICY mainline_milestone_pokemon_refs_read_all ON tracking.mainline_mile
     FOR SELECT TO authenticated
     USING (TRUE);
 
-CREATE POLICY mainline_milestone_opponent_refs_read_all ON tracking.mainline_milestone_opponent_refs
-    FOR SELECT TO authenticated
+CREATE POLICY mainline_battles_read_all ON tracking.mainline_battles
+    FOR SELECT TO anon, authenticated
     USING (TRUE);
 
 CREATE POLICY mainline_milestone_badge_refs_read_all ON tracking.mainline_milestone_badge_refs

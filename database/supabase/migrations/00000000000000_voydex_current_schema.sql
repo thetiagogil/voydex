@@ -3418,56 +3418,54 @@ WHERE
 COMMENT ON TABLE tracking.mainline_milestone_pokemon_refs IS 'Static Pokémon references related to milestone definitions, such as legendary, starter, gift, or opponent-team context.';
 
 -- ============================================================================
--- Source: database/schema/03_tracking/01_tables/013_mainline_milestone_opponent_refs.sql
+-- Source: database/schema/03_tracking/01_tables/013_mainline_battles.sql
 -- ============================================================================
 -- ============================================================================
--- Table: tracking.mainline_milestone_opponent_refs
--- Opponent references attached to milestone definitions.
+-- Table: tracking.mainline_battles
+-- Every Story battle: who you fight, and either the milestone it is or the
+-- step of the route it sits on.
 -- ============================================================================
-CREATE TABLE tracking.mainline_milestone_opponent_refs (
-    id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    milestone_id integer NOT NULL,
+CREATE TABLE tracking.mainline_battles (
+    id integer PRIMARY KEY,
+    version_group_id integer NOT NULL REFERENCES reference.version_groups (id) ON UPDATE CASCADE ON DELETE RESTRICT,
     opponent_id integer NOT NULL,
-    version_group_id integer NOT NULL,
-    relation_kind text NOT NULL,
-    sort_order integer NOT NULL,
-    notes text,
+    milestone_id integer,
+    sort_order integer,
     player_side text NOT NULL DEFAULT 'own-team',
     team_size_limit integer,
-    location_id integer,
+    notes text,
     created_at timestamptz NOT NULL DEFAULT NOW(),
-    CONSTRAINT mainline_milestone_opponent_refs_id_positive_check CHECK (id > 0),
-    CONSTRAINT mainline_milestone_opponent_refs_milestone_version_group_fkey FOREIGN KEY (milestone_id, version_group_id) REFERENCES tracking.mainline_milestones (id, version_group_id) ON UPDATE CASCADE ON DELETE CASCADE,
-    CONSTRAINT mainline_milestone_opponent_refs_opponent_version_group_fkey FOREIGN KEY (opponent_id, version_group_id) REFERENCES tracking.mainline_opponents (id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    CONSTRAINT mainline_milestone_opponent_refs_location_version_group_fkey FOREIGN KEY (location_id, version_group_id) REFERENCES reference.location_version_groups (location_id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    CONSTRAINT mainline_milestone_opponent_refs_relation_kind_format_check CHECK (relation_kind = LOWER(relation_kind) AND relation_kind ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$' AND CHAR_LENGTH(relation_kind) <= 80),
-    CONSTRAINT mainline_milestone_opponent_refs_sort_order_positive_check CHECK (sort_order > 0),
-    CONSTRAINT mainline_milestone_opponent_refs_notes_length_check CHECK (notes IS NULL OR CHAR_LENGTH(BTRIM(notes)) BETWEEN 1 AND 1000),
-    CONSTRAINT mainline_milestone_opponent_refs_player_side_check CHECK (player_side IN ('own-team', 'lent-pokemon', 'one-own-pokemon', 'not-a-battle')),
-    CONSTRAINT mainline_milestone_opponent_refs_team_size_limit_range_check CHECK (team_size_limit IS NULL OR team_size_limit BETWEEN 1 AND 5),
-    CONSTRAINT mainline_milestone_opponent_refs_team_size_limit_own_team_check CHECK (team_size_limit IS NULL OR player_side = 'own-team'),
-    CONSTRAINT mainline_milestone_opponent_refs_unique UNIQUE (milestone_id, opponent_id, version_group_id)
+    CONSTRAINT mainline_battles_id_positive_check CHECK (id > 0),
+    CONSTRAINT mainline_battles_opponent_version_group_fkey FOREIGN KEY (opponent_id, version_group_id) REFERENCES tracking.mainline_opponents (id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT mainline_battles_milestone_version_group_fkey FOREIGN KEY (milestone_id, version_group_id) REFERENCES tracking.mainline_milestones (id, version_group_id) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT mainline_battles_milestone_sort_order_pair_check CHECK ((milestone_id IS NULL) = (sort_order IS NULL)),
+    CONSTRAINT mainline_battles_sort_order_positive_check CHECK (sort_order IS NULL OR sort_order > 0),
+    CONSTRAINT mainline_battles_notes_length_check CHECK (notes IS NULL OR CHAR_LENGTH(BTRIM(notes)) BETWEEN 1 AND 1000),
+    CONSTRAINT mainline_battles_player_side_check CHECK (player_side IN ('own-team', 'lent-pokemon', 'one-own-pokemon', 'not-a-battle')),
+    CONSTRAINT mainline_battles_team_size_limit_range_check CHECK (team_size_limit IS NULL OR team_size_limit BETWEEN 1 AND 5),
+    CONSTRAINT mainline_battles_team_size_limit_own_team_check CHECK (team_size_limit IS NULL OR player_side = 'own-team'),
+    CONSTRAINT mainline_battles_id_version_group_unique UNIQUE (id, version_group_id)
 );
 
-CREATE UNIQUE INDEX mainline_milestone_opponent_refs_sort_order_unique ON tracking.mainline_milestone_opponent_refs (milestone_id, sort_order);
-
-CREATE INDEX mainline_milestone_opponent_refs_opponent_idx ON tracking.mainline_milestone_opponent_refs (opponent_id);
-
-CREATE INDEX mainline_milestone_opponent_refs_location_idx ON tracking.mainline_milestone_opponent_refs (location_id, version_group_id)
+CREATE UNIQUE INDEX mainline_battles_milestone_sort_order_unique ON tracking.mainline_battles (milestone_id, sort_order)
 WHERE
-    location_id IS NOT NULL;
+    milestone_id IS NOT NULL;
 
-COMMENT ON TABLE tracking.mainline_milestone_opponent_refs IS 'Static opponent references related to milestone definitions.';
+CREATE INDEX mainline_battles_version_group_idx ON tracking.mainline_battles (version_group_id);
 
-COMMENT ON COLUMN tracking.mainline_milestone_opponent_refs.player_side IS 'What the player battles with: own-team, a lent-pokemon given for the fight, one-own-pokemon alone (such as the ride legendary), or not-a-battle where the fight is mostly dodging and balms.';
+CREATE INDEX mainline_battles_opponent_idx ON tracking.mainline_battles (opponent_id);
 
-COMMENT ON COLUMN tracking.mainline_milestone_opponent_refs.team_size_limit IS 'How many of their own Pokémon the player may bring to this battle, where the game limits it (Emerald''s Space Center Multi Battle: three). NULL means the whole team; only for own-team battles.';
+COMMENT ON TABLE tracking.mainline_battles IS 'Every Story battle. A battle that is a milestone (Brock for the Boulder Badge) names it; any other sits on its own step of the route (tracking.mainline_roadmap_steps.battle_id), right after the place it is fought at, and leads to the next required milestone. An opponent may have many battles.';
 
-COMMENT ON COLUMN tracking.mainline_milestone_opponent_refs.location_id IS 'Where the battle happens when it is not at its milestone''s own place (Red / Blue''s Route 22 rival fights), one of the version group''s places. NULL means at the milestone''s place. The battle stays owned by its milestone.';
+COMMENT ON COLUMN tracking.mainline_battles.milestone_id IS 'The milestone this battle is, fought at its place. NULL for a battle on the way, which sits on a step of the route instead.';
 
-COMMENT ON COLUMN tracking.mainline_milestone_opponent_refs.version_group_id IS 'Enforces that the milestone and opponent belong to the same version group.';
+COMMENT ON COLUMN tracking.mainline_battles.sort_order IS 'The order a milestone''s battles are fought in, counting 1, 2, 3. NULL for a battle on the way, which the route orders.';
 
-CREATE FUNCTION private.enforce_mainline_milestone_opponent_ref_game_scope ()
+COMMENT ON COLUMN tracking.mainline_battles.player_side IS 'What the player battles with: own-team, a lent-pokemon given for the fight, one-own-pokemon alone (such as the ride legendary), or not-a-battle where the fight is mostly dodging and balms.';
+
+COMMENT ON COLUMN tracking.mainline_battles.team_size_limit IS 'How many of their own Pokémon the player may bring to this battle, where the game limits it (Emerald''s Space Center Multi Battle: three). NULL means the whole team; only for own-team battles.';
+
+CREATE FUNCTION private.enforce_mainline_battle_game_scope ()
     RETURNS TRIGGER
     LANGUAGE plpgsql
     SET search_path = ''
@@ -3476,6 +3474,9 @@ DECLARE
     milestone_game_id integer;
     opponent_game_id integer;
 BEGIN
+    IF NEW.milestone_id IS NULL THEN
+        RETURN NEW;
+    END IF;
     SELECT
         mainline_milestones.game_id
     INTO
@@ -3500,22 +3501,22 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION private.enforce_mainline_milestone_opponent_ref_game_scope () FROM PUBLIC;
+REVOKE ALL ON FUNCTION private.enforce_mainline_battle_game_scope () FROM PUBLIC;
 
-REVOKE ALL ON FUNCTION private.enforce_mainline_milestone_opponent_ref_game_scope () FROM anon;
+REVOKE ALL ON FUNCTION private.enforce_mainline_battle_game_scope () FROM anon;
 
-REVOKE ALL ON FUNCTION private.enforce_mainline_milestone_opponent_ref_game_scope () FROM authenticated;
+REVOKE ALL ON FUNCTION private.enforce_mainline_battle_game_scope () FROM authenticated;
 
-GRANT EXECUTE ON FUNCTION private.enforce_mainline_milestone_opponent_ref_game_scope () TO service_role;
+GRANT EXECUTE ON FUNCTION private.enforce_mainline_battle_game_scope () TO service_role;
 
-CREATE TRIGGER enforce_mainline_milestone_opponent_ref_game_scope
+CREATE TRIGGER enforce_mainline_battle_game_scope
     BEFORE INSERT OR UPDATE OF milestone_id,
     opponent_id,
-    version_group_id ON tracking.mainline_milestone_opponent_refs
+    version_group_id ON tracking.mainline_battles
     FOR EACH ROW
-    EXECUTE FUNCTION private.enforce_mainline_milestone_opponent_ref_game_scope ();
+    EXECUTE FUNCTION private.enforce_mainline_battle_game_scope ();
 
-COMMENT ON FUNCTION private.enforce_mainline_milestone_opponent_ref_game_scope () IS 'Prevents linking game-specific mainline_milestones and mainline_opponents from different games.';
+COMMENT ON FUNCTION private.enforce_mainline_battle_game_scope () IS 'Prevents a battle that is a milestone from naming an opponent of another game.';
 
 -- ============================================================================
 -- Source: database/schema/03_tracking/01_tables/014_mainline_milestone_badge_refs.sql
@@ -3755,8 +3756,7 @@ COMMENT ON COLUMN tracking.mainline_milestone_decision_options.item_id IS 'Optio
 -- ============================================================================
 CREATE TABLE tracking.mainline_opponent_team_members (
     id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    milestone_id integer NOT NULL,
-    opponent_id integer NOT NULL,
+    battle_id integer NOT NULL,
     ally_opponent_id integer,
     version_group_id integer NOT NULL,
     game_id integer,
@@ -3773,13 +3773,11 @@ CREATE TABLE tracking.mainline_opponent_team_members (
     dynamaxes boolean NOT NULL DEFAULT FALSE,
     created_at timestamptz NOT NULL DEFAULT NOW(),
     CONSTRAINT mainline_opponent_team_members_id_positive_check CHECK (id > 0),
-    CONSTRAINT mainline_opponent_team_members_battle_fkey FOREIGN KEY (milestone_id, opponent_id, version_group_id) REFERENCES tracking.mainline_milestone_opponent_refs (milestone_id, opponent_id, version_group_id) ON UPDATE CASCADE ON DELETE CASCADE,
-    CONSTRAINT mainline_opponent_team_members_opponent_version_group_fkey FOREIGN KEY (opponent_id, version_group_id) REFERENCES tracking.mainline_opponents (id, version_group_id) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT mainline_opponent_team_members_battle_fkey FOREIGN KEY (battle_id, version_group_id) REFERENCES tracking.mainline_battles (id, version_group_id) ON UPDATE CASCADE ON DELETE CASCADE,
     CONSTRAINT mainline_opponent_team_members_ally_version_group_fkey FOREIGN KEY (ally_opponent_id, version_group_id) REFERENCES tracking.mainline_opponents (id, version_group_id) ON UPDATE CASCADE ON DELETE CASCADE,
     CONSTRAINT mainline_opponent_team_members_game_scope_fkey FOREIGN KEY (game_id, version_group_id) REFERENCES reference.game_content_scopes (game_id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT mainline_opponent_team_members_decision_option_fkey FOREIGN KEY (decision_milestone_id, decision_option_slug) REFERENCES tracking.mainline_milestone_decision_options (milestone_id, slug) ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT mainline_opponent_team_members_form_fkey FOREIGN KEY (species_id, form_id) REFERENCES reference.pokemon_forms (species_id, id) ON UPDATE CASCADE ON DELETE RESTRICT,
-    CONSTRAINT mainline_opponent_team_members_ally_not_opponent_check CHECK (ally_opponent_id IS NULL OR ally_opponent_id <> opponent_id),
     CONSTRAINT mainline_opponent_team_members_decision_pair_check CHECK ((decision_milestone_id IS NULL) = (decision_option_slug IS NULL)),
     CONSTRAINT mainline_opponent_team_members_variant_pair_check CHECK ((variant_slug IS NULL) = (variant_label IS NULL)),
     CONSTRAINT mainline_opponent_team_members_variant_slug_format_check CHECK (variant_slug IS NULL OR (variant_slug = LOWER(variant_slug) AND variant_slug ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$' AND CHAR_LENGTH(variant_slug) <= 80)),
@@ -3787,10 +3785,8 @@ CREATE TABLE tracking.mainline_opponent_team_members (
     CONSTRAINT mainline_opponent_team_members_slot_range_check CHECK (slot BETWEEN 1 AND 6),
     CONSTRAINT mainline_opponent_team_members_level_range_check CHECK (level BETWEEN 1 AND 100),
     CONSTRAINT mainline_opponent_team_members_one_mechanic_check CHECK (NOT (dynamaxes AND tera_type_id IS NOT NULL)),
-    CONSTRAINT mainline_opponent_team_members_slot_unique UNIQUE NULLS NOT DISTINCT (milestone_id, opponent_id, ally_opponent_id, game_id, decision_milestone_id, decision_option_slug, variant_slug, slot)
+    CONSTRAINT mainline_opponent_team_members_slot_unique UNIQUE NULLS NOT DISTINCT (battle_id, ally_opponent_id, game_id, decision_milestone_id, decision_option_slug, variant_slug, slot)
 );
-
-CREATE INDEX mainline_opponent_team_members_opponent_idx ON tracking.mainline_opponent_team_members (opponent_id);
 
 CREATE INDEX mainline_opponent_team_members_ally_opponent_idx ON tracking.mainline_opponent_team_members (ally_opponent_id)
 WHERE
@@ -3814,9 +3810,9 @@ WHERE
 
 COMMENT ON TABLE tracking.mainline_opponent_team_members IS 'Curated teams of mainline_opponents in each Story battle, and of any ally fighting beside the player there: one row per Pokémon, in slot order.';
 
-COMMENT ON COLUMN tracking.mainline_opponent_team_members.milestone_id IS 'With opponent_id: the Story battle (a mainline_milestone_opponent_refs row) this team is for, so a rematch has its own team.';
+COMMENT ON COLUMN tracking.mainline_opponent_team_members.battle_id IS 'The Story battle this team is for, so a rematch has its own team. The rows are the battle''s opponent''s Pokémon, or an ally''s where ally_opponent_id is set.';
 
-COMMENT ON COLUMN tracking.mainline_opponent_team_members.ally_opponent_id IS 'Set when the row is not the opponent''s Pokémon but an ally''s, fighting beside the player against opponent_id in this battle (a Multi Battle partner). NULL for the opponent''s own team.';
+COMMENT ON COLUMN tracking.mainline_opponent_team_members.ally_opponent_id IS 'Set when the row is not the opponent''s Pokémon but an ally''s, fighting beside the player against the battle''s opponent (a Multi Battle partner). NULL for the opponent''s own team.';
 
 COMMENT ON COLUMN tracking.mainline_opponent_team_members.game_id IS 'Set when a version-group-wide opponent uses a different team in each game of the version group in one battle; then every team of that opponent in that battle names its game, and it is the battle''s game when the story point belongs to one.';
 
@@ -3838,36 +3834,39 @@ CREATE FUNCTION private.enforce_mainline_opponent_team_member_scope ()
     SET search_path = ''
     AS $$
 DECLARE
+    battle_opponent_id integer;
     opponent_game_id integer;
     ally_game_id integer;
     milestone_game_id integer;
     decision_version_group_id integer;
 BEGIN
     SELECT
-        mainline_opponents.game_id
-    INTO
-        opponent_game_id
-    FROM
-        tracking.mainline_opponents
-    WHERE
-        mainline_opponents.id = NEW.opponent_id;
-    IF opponent_game_id IS NOT NULL AND NEW.game_id IS NOT NULL THEN
-        RAISE EXCEPTION 'Opponent % already belongs to one game; its team cannot name another', NEW.opponent_id
-            USING ERRCODE = '23514';
-    END IF;
-    SELECT
+        mainline_battles.opponent_id,
+        mainline_opponents.game_id,
         mainline_milestones.game_id
     INTO
+        battle_opponent_id,
+        opponent_game_id,
         milestone_game_id
     FROM
-        tracking.mainline_milestones
+        tracking.mainline_battles
+        JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_battles.opponent_id
+        LEFT JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_battles.milestone_id
     WHERE
-        mainline_milestones.id = NEW.milestone_id;
+        mainline_battles.id = NEW.battle_id;
+    IF opponent_game_id IS NOT NULL AND NEW.game_id IS NOT NULL THEN
+        RAISE EXCEPTION 'Opponent % already belongs to one game; its team cannot name another', battle_opponent_id
+            USING ERRCODE = '23514';
+    END IF;
     IF milestone_game_id IS NOT NULL AND NEW.game_id IS NOT NULL AND NEW.game_id <> milestone_game_id THEN
-        RAISE EXCEPTION 'Story battle % belongs to game %; its team cannot name another', NEW.milestone_id, milestone_game_id
+        RAISE EXCEPTION 'Story battle % belongs to game %; its team cannot name another', NEW.battle_id, milestone_game_id
             USING ERRCODE = '23514';
     END IF;
     IF NEW.ally_opponent_id IS NOT NULL THEN
+        IF NEW.ally_opponent_id = battle_opponent_id THEN
+            RAISE EXCEPTION 'Opponent % cannot fight beside the player against themself', NEW.ally_opponent_id
+                USING ERRCODE = '23514';
+        END IF;
         SELECT
             mainline_opponents.game_id
         INTO
@@ -3876,7 +3875,7 @@ BEGIN
             tracking.mainline_opponents
         WHERE
             mainline_opponents.id = NEW.ally_opponent_id;
-        -- The battle's game: the row's, else its Story battle's, else its opponent's.
+        -- The battle's game: the row's, else its milestone's, else its opponent's.
         IF ally_game_id IS NOT NULL AND COALESCE(NEW.game_id, milestone_game_id, opponent_game_id) IS DISTINCT FROM ally_game_id THEN
             RAISE EXCEPTION 'Ally % belongs to game %; it cannot fight beside the player in another game', NEW.ally_opponent_id, ally_game_id
                 USING ERRCODE = '23514';
@@ -3892,7 +3891,7 @@ BEGIN
         WHERE
             mainline_milestones.id = NEW.decision_milestone_id;
         IF decision_version_group_id IS DISTINCT FROM NEW.version_group_id THEN
-            RAISE EXCEPTION 'Decision milestone % and opponent % belong to different version groups', NEW.decision_milestone_id, NEW.opponent_id
+            RAISE EXCEPTION 'Decision milestone % and battle % belong to different version groups', NEW.decision_milestone_id, NEW.battle_id
                 USING ERRCODE = '23514';
         END IF;
     END IF;
@@ -3909,8 +3908,7 @@ REVOKE ALL ON FUNCTION private.enforce_mainline_opponent_team_member_scope () FR
 GRANT EXECUTE ON FUNCTION private.enforce_mainline_opponent_team_member_scope () TO service_role;
 
 CREATE TRIGGER enforce_mainline_opponent_team_member_scope
-    BEFORE INSERT OR UPDATE OF milestone_id,
-    opponent_id,
+    BEFORE INSERT OR UPDATE OF battle_id,
     ally_opponent_id,
     version_group_id,
     game_id,
@@ -3924,7 +3922,7 @@ CREATE TRIGGER enforce_mainline_opponent_team_member_fixed_tera_type
     FOR EACH ROW
     EXECUTE FUNCTION private.enforce_fixed_tera_type ('form_id', 'tera_type_id');
 
-COMMENT ON FUNCTION private.enforce_mainline_opponent_team_member_scope () IS 'Keeps an opponent team row, and an ally''s, in its opponent''s and its Story battle''s game, and in its version group.';
+COMMENT ON FUNCTION private.enforce_mainline_opponent_team_member_scope () IS 'Keeps an opponent team row, and an ally''s, in its battle''s game, and in its version group.';
 
 -- ============================================================================
 -- Source: database/schema/03_tracking/01_tables/018_mainline_opponent_team_member_moves.sql
@@ -3964,6 +3962,7 @@ CREATE TABLE tracking.mainline_roadmap_steps (
     milestone_id integer,
     note text,
     game_id integer,
+    battle_id integer,
     created_at timestamptz NOT NULL DEFAULT NOW(),
     CONSTRAINT mainline_roadmap_steps_id_positive_check CHECK (id > 0),
     CONSTRAINT mainline_roadmap_steps_sort_order_positive_check CHECK (sort_order > 0),
@@ -3974,6 +3973,8 @@ CREATE TABLE tracking.mainline_roadmap_steps (
     CONSTRAINT mainline_roadmap_steps_one_target_check CHECK (num_nonnulls (location_id, milestone_id) = 1),
     CONSTRAINT mainline_roadmap_steps_note_length_check CHECK (note IS NULL OR CHAR_LENGTH(BTRIM(note)) BETWEEN 1 AND 300),
     CONSTRAINT mainline_roadmap_steps_note_place_check CHECK (note IS NULL OR location_id IS NOT NULL),
+    CONSTRAINT mainline_roadmap_steps_battle_version_group_fkey FOREIGN KEY (battle_id, version_group_id) REFERENCES tracking.mainline_battles (id, version_group_id) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT mainline_roadmap_steps_battle_place_check CHECK (battle_id IS NULL OR (location_id IS NOT NULL AND note IS NULL)),
     CONSTRAINT mainline_roadmap_steps_version_group_sort_order_unique UNIQUE (version_group_id, sort_order)
 );
 
@@ -3981,11 +3982,15 @@ CREATE UNIQUE INDEX mainline_roadmap_steps_milestone_unique ON tracking.mainline
 WHERE
     milestone_id IS NOT NULL;
 
+CREATE UNIQUE INDEX mainline_roadmap_steps_battle_unique ON tracking.mainline_roadmap_steps (battle_id)
+WHERE
+    battle_id IS NOT NULL;
+
 CREATE INDEX mainline_roadmap_steps_location_idx ON tracking.mainline_roadmap_steps (location_id, version_group_id)
 WHERE
     location_id IS NOT NULL;
 
-COMMENT ON TABLE tracking.mainline_roadmap_steps IS 'A version group''s Story roadmap in walkthrough order. A step is a place you pass (location_id) or a milestone (milestone_id), which carries its own place. Places may repeat (revisits); a milestone appears once.';
+COMMENT ON TABLE tracking.mainline_roadmap_steps IS 'A version group''s Story roadmap in walkthrough order. A step is a place you pass (location_id), a battle fought there on the way (location_id and battle_id, right after the place), or a milestone (milestone_id), which carries its own place. Places may repeat (revisits); a milestone and a battle appear once.';
 
 COMMENT ON COLUMN tracking.mainline_roadmap_steps.sort_order IS 'The step''s position on the version group''s roadmap, counting 1, 2, 3.';
 
@@ -3996,6 +4001,8 @@ COMMENT ON COLUMN tracking.mainline_roadmap_steps.milestone_id IS 'A milestone o
 COMMENT ON COLUMN tracking.mainline_roadmap_steps.note IS 'What happens at a place step, in a line (pick up Oak''s Parcel, needs Cut); NULL where nothing does. Milestones have their own description.';
 
 COMMENT ON COLUMN tracking.mainline_roadmap_steps.game_id IS 'Set on a place step found in only one game of the version group (Team Magma''s hideout in Ruby, Team Aqua''s in Sapphire); a Play of the other game skips it. NULL for a step every game shares.';
+
+COMMENT ON COLUMN tracking.mainline_roadmap_steps.battle_id IS 'A battle fought on the way, at this step''s place, right after the place step it follows. It leads to the next required milestone on the route. NULL on any other step. A battle that is a milestone has no step of its own.';
 
 -- ============================================================================
 -- Source: database/schema/03_tracking/02_policies/001_read_policies.sql
@@ -4027,7 +4034,7 @@ ALTER TABLE tracking.mainline_collectible_entries ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE tracking.mainline_milestone_pokemon_refs ENABLE ROW LEVEL SECURITY;
 
-ALTER TABLE tracking.mainline_milestone_opponent_refs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tracking.mainline_battles ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE tracking.mainline_milestone_badge_refs ENABLE ROW LEVEL SECURITY;
 
@@ -4065,7 +4072,7 @@ REVOKE ALL ON TABLE tracking.mainline_collectible_entries FROM anon, authenticat
 
 REVOKE ALL ON TABLE tracking.mainline_milestone_pokemon_refs FROM anon, authenticated;
 
-REVOKE ALL ON TABLE tracking.mainline_milestone_opponent_refs FROM anon, authenticated;
+REVOKE ALL ON TABLE tracking.mainline_battles FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_milestone_badge_refs FROM anon, authenticated;
 
@@ -4103,7 +4110,7 @@ GRANT SELECT ON TABLE tracking.mainline_collectible_entries TO authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_milestone_pokemon_refs TO authenticated;
 
-GRANT SELECT ON TABLE tracking.mainline_milestone_opponent_refs TO authenticated;
+GRANT SELECT ON TABLE tracking.mainline_battles TO anon, authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_milestone_badge_refs TO authenticated;
 
@@ -4141,7 +4148,7 @@ GRANT ALL ON TABLE tracking.mainline_collectible_entries TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_milestone_pokemon_refs TO service_role;
 
-GRANT ALL ON TABLE tracking.mainline_milestone_opponent_refs TO service_role;
+GRANT ALL ON TABLE tracking.mainline_battles TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_milestone_badge_refs TO service_role;
 
@@ -4203,8 +4210,8 @@ CREATE POLICY mainline_milestone_pokemon_refs_read_all ON tracking.mainline_mile
     FOR SELECT TO authenticated
     USING (TRUE);
 
-CREATE POLICY mainline_milestone_opponent_refs_read_all ON tracking.mainline_milestone_opponent_refs
-    FOR SELECT TO authenticated
+CREATE POLICY mainline_battles_read_all ON tracking.mainline_battles
+    FOR SELECT TO anon, authenticated
     USING (TRUE);
 
 CREATE POLICY mainline_milestone_badge_refs_read_all ON tracking.mainline_milestone_badge_refs
@@ -9502,7 +9509,78 @@ FROM
 COMMENT ON VIEW views.mainline_play_overview IS 'Play hub overview with settings and optional content. Uses security_invoker.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/004_mainline_play_milestone_detail.sql
+-- Source: database/schema/06_views/01_views/004_mainline_story_battles.sql
+-- ============================================================================
+-- ============================================================================
+-- View: views.mainline_story_battles
+-- Every Story battle with the milestone it is or leads to, and its place.
+-- ============================================================================
+CREATE VIEW views.mainline_story_battles WITH ( security_invoker = TRUE
+) AS
+WITH placed AS (
+    SELECT
+        mainline_battles.id AS battle_id,
+        mainline_battles.version_group_id,
+        mainline_battles.opponent_id,
+        mainline_battles.milestone_id AS own_milestone_id,
+        mainline_battles.sort_order AS own_sort_order,
+        mainline_battles.player_side,
+        mainline_battles.team_size_limit,
+        mainline_battles.notes,
+        mainline_roadmap_steps.id AS roadmap_step_id,
+        mainline_roadmap_steps.sort_order AS step_sort_order,
+        mainline_roadmap_steps.location_id AS step_location_id,
+        mainline_roadmap_steps.game_id AS step_game_id,
+        mainline_opponents.game_id AS opponent_game_id,
+        toward.milestone_id AS toward_milestone_id
+    FROM
+        tracking.mainline_battles
+        LEFT JOIN tracking.mainline_roadmap_steps ON mainline_roadmap_steps.battle_id = mainline_battles.id
+        JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_battles.opponent_id
+        -- A battle on the way leads to the next required milestone its game
+        -- reaches, or past the last of them to the next milestone of any kind.
+        LEFT JOIN LATERAL (
+            SELECT
+                next_steps.milestone_id
+            FROM
+                tracking.mainline_roadmap_steps AS next_steps
+                JOIN tracking.mainline_milestones AS next_milestones ON next_milestones.id = next_steps.milestone_id
+            WHERE
+                mainline_roadmap_steps.id IS NOT NULL
+                AND next_steps.version_group_id = mainline_roadmap_steps.version_group_id
+                AND next_steps.sort_order > mainline_roadmap_steps.sort_order
+                AND (next_milestones.game_id IS NULL
+                    OR COALESCE(mainline_roadmap_steps.game_id, mainline_opponents.game_id) IS NULL
+                    OR next_milestones.game_id = COALESCE(mainline_roadmap_steps.game_id, mainline_opponents.game_id))
+            ORDER BY
+                next_milestones.is_required_for_completion DESC,
+                next_steps.sort_order
+            LIMIT 1) AS toward ON TRUE
+)
+SELECT
+    placed.battle_id,
+    placed.version_group_id,
+    placed.opponent_id,
+    COALESCE(placed.own_milestone_id, placed.toward_milestone_id) AS milestone_id,
+    (placed.own_milestone_id IS NOT NULL) AS is_milestone_battle,
+    placed.roadmap_step_id,
+    placed.step_location_id AS location_id,
+    COALESCE(placed.step_game_id, own_milestones.game_id, placed.opponent_game_id) AS game_id,
+    ROW_NUMBER() OVER (PARTITION BY COALESCE(placed.own_milestone_id, placed.toward_milestone_id) ORDER BY placed.own_milestone_id IS NOT NULL,
+        placed.step_sort_order,
+        placed.own_sort_order,
+        placed.battle_id)::integer AS sort_order,
+    placed.player_side,
+    placed.team_size_limit,
+    placed.notes
+FROM
+    placed
+    LEFT JOIN tracking.mainline_milestones AS own_milestones ON own_milestones.id = placed.own_milestone_id;
+
+COMMENT ON VIEW views.mainline_story_battles IS 'Every Story battle with the milestone it counts toward: its own when it is a milestone, else the next required milestone after its step on the route (past the last one, the next milestone of any kind). location_id is the place of a battle on the way (NULL at its milestone''s place); sort_order orders a milestone''s battles, the ones on the way first. Uses security_invoker.';
+
+-- ============================================================================
+-- Source: database/schema/06_views/01_views/005_mainline_play_milestone_detail.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_play_milestone_detail
@@ -9637,15 +9715,16 @@ WHERE
             mainline_milestone_pokemon_refs.milestone_id = mainline_milestones.id) AS pokemon_refs ON TRUE
     LEFT JOIN LATERAL (
         SELECT
-            jsonb_agg(jsonb_build_object('relation_kind', mainline_milestone_opponent_refs.relation_kind, 'opponent_id', mainline_opponents.id, 'slug', mainline_opponents.slug, 'name', mainline_opponents.name, 'opponent_role', mainline_opponents.opponent_role, 'primary_type_id', mainline_opponents.primary_type_id, 'secondary_type_id', mainline_opponents.secondary_type_id, 'sprite_slug', mainline_opponents.sprite_slug, 'notes', mainline_milestone_opponent_refs.notes, 'player_side', mainline_milestone_opponent_refs.player_side, 'team_size_limit', mainline_milestone_opponent_refs.team_size_limit, 'location_id', mainline_milestone_opponent_refs.location_id, 'location_name', opponent_ref_locations.name, 'sort_order', mainline_milestone_opponent_refs.sort_order)
-            ORDER BY mainline_milestone_opponent_refs.sort_order) AS opponent_refs
+            jsonb_agg(jsonb_build_object('battle_id', mainline_story_battles.battle_id, 'opponent_id', mainline_opponents.id, 'slug', mainline_opponents.slug, 'name', mainline_opponents.name, 'opponent_role', mainline_opponents.opponent_role, 'primary_type_id', mainline_opponents.primary_type_id, 'secondary_type_id', mainline_opponents.secondary_type_id, 'sprite_slug', mainline_opponents.sprite_slug, 'notes', mainline_story_battles.notes, 'player_side', mainline_story_battles.player_side, 'team_size_limit', mainline_story_battles.team_size_limit, 'location_id', mainline_story_battles.location_id, 'location_name', battle_locations.name, 'sort_order', mainline_story_battles.sort_order)
+            ORDER BY mainline_story_battles.sort_order) AS opponent_refs
         FROM
-            tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
-                AND mainline_opponents.version_group_id = mainline_milestone_opponent_refs.version_group_id
-        LEFT JOIN reference.locations AS opponent_ref_locations ON opponent_ref_locations.id = mainline_milestone_opponent_refs.location_id
-    WHERE
-        mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id) AS opponent_refs ON TRUE
+            views.mainline_story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_story_battles.opponent_id
+            LEFT JOIN reference.locations AS battle_locations ON battle_locations.id = mainline_story_battles.location_id
+        WHERE
+            mainline_story_battles.milestone_id = mainline_milestones.id
+            AND (mainline_story_battles.game_id IS NULL
+                OR mainline_story_battles.game_id = mainline_plays.game_id)) AS opponent_refs ON TRUE
     LEFT JOIN LATERAL (
         SELECT
             jsonb_agg(jsonb_build_object('relation_kind', mainline_milestone_badge_refs.relation_kind, 'badge_id', mainline_badges.id, 'slug', mainline_badges.slug, 'name', mainline_badges.name, 'type_id', mainline_badges.type_id, 'sprite_slug', mainline_badges.sprite_slug, 'badge_sort_order', mainline_badges.sort_order, 'notes', mainline_milestone_badge_refs.notes, 'sort_order', mainline_milestone_badge_refs.sort_order)
@@ -9669,10 +9748,10 @@ WHERE
     WHERE
         mainline_milestone_collectible_refs.milestone_id = mainline_milestones.id) AS collectible_refs ON TRUE;
 
-COMMENT ON VIEW views.mainline_play_milestone_detail IS 'Story milestones available to each play with their place, progress, prerequisites, decisions, static refs (each battle with its own place when it is fought away from the milestone''s), and linked completion event state. Uses security_invoker.';
+COMMENT ON VIEW views.mainline_play_milestone_detail IS 'Story milestones available to each play with their place, progress, prerequisites, decisions, static refs (its battles: its own, and those on the way to it with their place), and linked completion event state. Uses security_invoker.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/005_mainline_play_team_detail.sql
+-- Source: database/schema/06_views/01_views/006_mainline_play_team_detail.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_play_team_detail
@@ -9755,7 +9834,7 @@ FROM
 COMMENT ON VIEW views.mainline_play_team_detail IS 'Pokémon team detail rows with display identity, move slots and the form''s fixed Tera Type, if any. Uses security_invoker.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/006_mainline_play_timeline_detail.sql
+-- Source: database/schema/06_views/01_views/007_mainline_play_timeline_detail.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_play_timeline_detail
@@ -9846,7 +9925,7 @@ FROM
 COMMENT ON VIEW views.mainline_play_timeline_detail IS 'Timeline events with display labels and attached Pokémon history. Uses security_invoker.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/007_mainline_play_pokedex_detail.sql
+-- Source: database/schema/06_views/01_views/008_mainline_play_pokedex_detail.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_play_pokedex_detail
@@ -9927,7 +10006,7 @@ FROM
 COMMENT ON VIEW views.mainline_play_pokedex_detail IS 'Available Pokedex entries for each play with species-level progress. Uses security_invoker.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/008_mainline_play_collectible_detail.sql
+-- Source: database/schema/06_views/01_views/009_mainline_play_collectible_detail.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_play_collectible_detail
@@ -9992,7 +10071,7 @@ FROM
 COMMENT ON VIEW views.mainline_play_collectible_detail IS 'Available collectible entries for each play with collected state. Uses security_invoker.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/009_mainline_team_plan_summary.sql
+-- Source: database/schema/06_views/01_views/010_mainline_team_plan_summary.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_team_plan_summary
@@ -10060,7 +10139,7 @@ FROM
 COMMENT ON VIEW views.mainline_team_plan_summary IS 'Compact team Plan summary rows with ordered-member and linked-Play counts. Uses security_invoker.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/010_mainline_team_plan_detail.sql
+-- Source: database/schema/06_views/01_views/011_mainline_team_plan_detail.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_team_plan_detail
@@ -10120,7 +10199,7 @@ FROM
 COMMENT ON VIEW views.mainline_team_plan_detail IS 'Ordered team Plan members with target identity, optional build preferences, and planned moves. Uses security_invoker.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/011_mainline_collection_used_identities.sql
+-- Source: database/schema/06_views/01_views/012_mainline_collection_used_identities.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_collection_used_identities
@@ -10205,7 +10284,7 @@ FROM
 COMMENT ON VIEW views.mainline_collection_used_identities IS 'Pokémon identities used across current play Pokémon, event refs, and team snapshots. event_id names the History moment for event refs and snapshots. Uses security_invoker.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/012_mainline_collection_detail.sql
+-- Source: database/schema/06_views/01_views/013_mainline_collection_detail.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_collection_detail
@@ -10251,7 +10330,7 @@ GROUP BY
 COMMENT ON VIEW views.mainline_collection_detail IS 'Aggregated Pokémon usage by user and species/form. Uses security_invoker.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/013_mainline_dashboard_summary.sql
+-- Source: database/schema/06_views/01_views/014_mainline_dashboard_summary.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_dashboard_summary
@@ -10341,7 +10420,7 @@ FROM
 COMMENT ON VIEW views.mainline_dashboard_summary IS 'Dashboard counters scoped by profile ownership. Uses security_invoker.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/014_mainline_stats_summary.sql
+-- Source: database/schema/06_views/01_views/015_mainline_stats_summary.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_stats_summary
@@ -10452,7 +10531,7 @@ FROM
 COMMENT ON VIEW views.mainline_stats_summary IS 'User-level aggregate stats. Uses security_invoker.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/015_reference_content_scope_closure.sql
+-- Source: database/schema/06_views/01_views/016_reference_content_scope_closure.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.reference_content_scope_closure
@@ -10523,7 +10602,7 @@ FROM
     JOIN reference.version_groups AS included_version_groups ON included_version_groups.id = deduped_closure.included_version_group_id;
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/016_reference_resolved_pokemon_availability.sql
+-- Source: database/schema/06_views/01_views/017_reference_resolved_pokemon_availability.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.reference_resolved_pokemon_availability
@@ -10570,7 +10649,7 @@ WHERE
     AND ranked_rows.scope_operation <> 'remove';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/017_reference_resolved_move_availability.sql
+-- Source: database/schema/06_views/01_views/018_reference_resolved_move_availability.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.reference_resolved_move_availability
@@ -10609,7 +10688,7 @@ WHERE
     AND ranked_rows.scope_operation <> 'remove';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/018_reference_resolved_item_availability.sql
+-- Source: database/schema/06_views/01_views/019_reference_resolved_item_availability.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.reference_resolved_item_availability
@@ -10653,7 +10732,7 @@ WHERE
     AND ranked_rows.scope_operation <> 'remove';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/019_reference_resolved_move_machines.sql
+-- Source: database/schema/06_views/01_views/020_reference_resolved_move_machines.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.reference_resolved_move_machines
@@ -10700,7 +10779,7 @@ WHERE
     AND ranked_rows.scope_operation <> 'remove';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/020_reference_resolved_pokemon_learnsets.sql
+-- Source: database/schema/06_views/01_views/021_reference_resolved_pokemon_learnsets.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.reference_resolved_pokemon_learnsets
@@ -10766,7 +10845,7 @@ WHERE
     AND ranked_rows.scope_operation <> 'remove';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/021_mainline_play_milestone_category_summary.sql
+-- Source: database/schema/06_views/01_views/022_mainline_play_milestone_category_summary.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_play_milestone_category_summary
@@ -10900,7 +10979,7 @@ FROM
 COMMENT ON VIEW views.mainline_play_milestone_category_summary IS 'Per-play milestone category progress counts for Story UI sections. Required completion uses milestone-level is_required_for_completion; optional rows remain visible without contributing to play completion.';
 
 -- ============================================================================
--- Source: database/schema/06_views/01_views/022_mainline_play_team_plan_detail.sql
+-- Source: database/schema/06_views/01_views/023_mainline_play_team_plan_detail.sql
 -- ============================================================================
 -- ============================================================================
 -- View: views.mainline_play_team_plan_detail
@@ -11006,6 +11085,8 @@ REVOKE ALL ON TABLE views.mainline_play_completion_summary FROM PUBLIC, anon, au
 
 REVOKE ALL ON TABLE views.mainline_play_overview FROM PUBLIC, anon, authenticated;
 
+REVOKE ALL ON TABLE views.mainline_story_battles FROM PUBLIC, anon, authenticated;
+
 REVOKE ALL ON TABLE views.mainline_play_milestone_detail FROM PUBLIC, anon, authenticated;
 
 REVOKE ALL ON TABLE views.mainline_play_milestone_category_summary FROM PUBLIC, anon, authenticated;
@@ -11037,6 +11118,8 @@ GRANT SELECT ON TABLE views.mainline_play_summary TO service_role;
 GRANT SELECT ON TABLE views.mainline_play_completion_summary TO service_role;
 
 GRANT SELECT ON TABLE views.mainline_play_overview TO service_role;
+
+GRANT SELECT ON TABLE views.mainline_story_battles TO service_role;
 
 GRANT SELECT ON TABLE views.mainline_play_milestone_detail TO service_role;
 
