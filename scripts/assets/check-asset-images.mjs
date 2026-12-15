@@ -8,6 +8,10 @@
  * nothing else notices it. Items are left out: only held items and Poké
  * Balls have sprites, and the rest keep their stand-in icon on purpose.
  *
+ * It also holds the app's list of cover sizes
+ * (`game-cover-sizes.json`) to the stored covers: a cover stands at that
+ * size before it loads, so a wrong size makes it jump as its art arrives.
+ *
  * The assets live in their own repository, so this runs on a computer that
  * has both checkouts: `npm run assets:check`, reading `../voydex-assets` or
  * the folder in VOYDEX_ASSETS_DIR. Without that folder it says so and passes.
@@ -150,6 +154,70 @@ export const findMissingImages = (
   ),
 });
 
+/*
+ * How many pixels wide and tall a WebP file is, read from its first bytes
+ * (the simple, lossless and extended layouts), or null when it isn't one.
+ */
+export const readWebpSize = (bytes) => {
+  if (
+    bytes.length < 30 ||
+    bytes.toString("latin1", 0, 4) !== "RIFF" ||
+    bytes.toString("latin1", 8, 12) !== "WEBP"
+  ) {
+    return null;
+  }
+
+  switch (bytes.toString("latin1", 12, 16)) {
+    case "VP8 ":
+      return {
+        height: bytes.readUInt16LE(28) & 0x3fff,
+        width: bytes.readUInt16LE(26) & 0x3fff,
+      };
+    case "VP8L": {
+      const bits = bytes.readUInt32LE(21);
+
+      return {
+        height: ((bits >>> 14) & 0x3fff) + 1,
+        width: (bits & 0x3fff) + 1,
+      };
+    }
+    case "VP8X":
+      return {
+        height: bytes.readUIntLE(27, 3) + 1,
+        width: bytes.readUIntLE(24, 3) + 1,
+      };
+    default:
+      return null;
+  }
+};
+
+/*
+ * Covers whose listed size is missing or isn't the stored file's.
+ * `listedSizes` is `game-cover-sizes.json`; `readSize` gives a stored
+ * cover's size by its slug, or null when there is no file to read.
+ */
+export const findWrongCoverSizes = (gameSlugs, listedSizes, readSize) =>
+  gameSlugs.flatMap((slug) => {
+    const stored = readSize(slug);
+
+    if (!stored) return [];
+
+    const [width, height] = listedSizes[slug] ?? [];
+
+    return width === stored.width && height === stored.height
+      ? []
+      : [
+          `${slug}: the file is [${stored.width}, ${stored.height}], the list says ${
+            width ? `[${width}, ${height}]` : "nothing"
+          }`,
+        ];
+  });
+
+const coverSizesPath = path.join(
+  rootDir,
+  "src/modules/reference/features/games/domain/game-cover-sizes.json",
+);
+
 const main = () => {
   const assetsDir = path.resolve(
     process.env.VOYDEX_ASSETS_DIR ?? path.join(rootDir, "..", "voydex-assets"),
@@ -162,9 +230,21 @@ const main = () => {
     return;
   }
 
-  const expected = listExpectedImages(readSeedRows());
+  const seedRows = readSeedRows();
+  const expected = listExpectedImages(seedRows);
   const { missing, filledGaps } = findMissingImages(expected, (image) =>
     existsSync(path.join(assetsDir, image)),
+  );
+  const wrongCoverSizes = findWrongCoverSizes(
+    seedRows
+      .filter(({ table }) => table === "reference.games")
+      .map(({ row }) => row.slug),
+    JSON.parse(readFileSync(coverSizesPath, "utf8")),
+    (slug) => {
+      const cover = path.join(assetsDir, "games/covers", `${slug}.webp`);
+
+      return existsSync(cover) ? readWebpSize(readFileSync(cover)) : null;
+    },
   );
 
   for (const image of filledGaps) {
@@ -181,7 +261,17 @@ const main = () => {
     return;
   }
 
-  console.log(`All ${expected.length} images the seeds name are there.`);
+  if (wrongCoverSizes.length > 0) {
+    console.error(
+      `${wrongCoverSizes.length} cover sizes in ${path.relative(rootDir, coverSizesPath)} don't match the stored covers:\n${wrongCoverSizes.map((line) => `  ${line}`).join("\n")}`,
+    );
+    process.exitCode = 1;
+    return;
+  }
+
+  console.log(
+    `All ${expected.length} images the seeds name are there, and every cover's listed size is its file's.`,
+  );
 };
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

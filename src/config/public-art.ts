@@ -40,8 +40,15 @@ export type PublicGame = {
 };
 
 export type PublicArt = {
-  /* A game's cover, decorative: the words beside it name the game. */
-  gameCover: (props: { className?: string; game: PublicGame }) => ReactNode;
+  /*
+   * A game's cover, decorative: the words beside it name the game. `eager`
+   * where it is in view as the page opens, so it is drawn with the page.
+   */
+  gameCover: (props: {
+    className?: string;
+    eager?: boolean;
+    game: PublicGame;
+  }) => ReactNode;
   /* A Pokémon's render URL, or null when there is none. */
   pokemon: (form: PublicPokemonForm) => string | null;
   /*
@@ -50,6 +57,7 @@ export type PublicArt = {
    */
   pokemonAvatar: (props: {
     className?: string;
+    eager?: boolean;
     pokemon: PublicPokemon;
   }) => ReactNode;
   /* The open slot beside those portraits, decorative. */
@@ -91,7 +99,9 @@ export type PublicSamplePlay = {
  */
 export type PublicPlayArt = {
   /* An earned gym badge stamp at its resting tilt, decorative. */
-  badgeStamp: (props: PublicBadge & { tilt: number }) => ReactNode;
+  badgeStamp: (
+    props: PublicBadge & { eager?: boolean; tilt: number },
+  ) => ReactNode;
   /* One moment as the Play's history lists it. */
   momentCard: (props: {
     headline: ReactNode;

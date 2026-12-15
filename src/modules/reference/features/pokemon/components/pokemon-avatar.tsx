@@ -27,6 +27,7 @@ export const PokemonAvatar = ({
   className,
   decorative = false,
   detail,
+  eager,
   imageUrl,
   letters,
   name,
@@ -40,6 +41,8 @@ export const PokemonAvatar = ({
   decorative?: boolean;
   /* The quiet words beside its name in the tip: "Lv. 48", "#006". */
   detail?: string | null;
+  /* Loads at once, for a picture in view when the page opens. */
+  eager?: boolean;
   imageUrl: string | null;
   /* What its stand-in shows instead of the first letter (a trainer's initials). */
   letters?: string;
@@ -68,6 +71,7 @@ export const PokemonAvatar = ({
       data-no-pokemon-tip={art === "portrait" ? "trainer" : noTip}
       art={art}
       className={className}
+      eager={eager}
       imageUrl={imageUrl}
       letters={letters}
       name={name}

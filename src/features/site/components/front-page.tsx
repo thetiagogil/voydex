@@ -24,11 +24,23 @@ type FrontPageProps = {
 const frontFacts = ["38 games", "1,025 Pokémon", "Works offline"];
 
 /*
+ * The shelf's covers that are in view as the page opens, on a window up to
+ * about 2400px wide: they load at once, so they are drawn with the page.
+ * The rest load as they drift in.
+ */
+const SHELF_COVERS_IN_VIEW = 24;
+
+/* A picture of nothing, for a cover no one can see. */
+const blankPicture =
+  "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
+/*
  * The shelf along the bottom of the first screen: every game's cover in a
  * row that drifts slowly past, so the page shows how far Voydex reaches
  * without saying it. Two copies of the row make the drift endless. It is a
  * moving picture, not a control: hidden from a screen reader, and still
- * when motion is turned off.
+ * when motion is turned off. A phone hides the shelf, so there the covers
+ * that load at once load a blank picture instead of art no one sees.
  */
 const FrontShelf = ({ art }: { art: PublicArt }) => (
   <div
@@ -39,11 +51,22 @@ const FrontShelf = ({ art }: { art: PublicArt }) => (
     <div className="animate-shelf-drift flex w-max items-end motion-reduce:animate-none">
       {[0, 1].map((copy) => (
         <div key={copy} className="flex shrink-0 items-end gap-3 pr-3">
-          {frontShelfGames.map((game) => (
-            <span key={game.slug} className="shrink-0">
-              {art.gameCover({ className: "h-18 lg:h-21", game })}
-            </span>
-          ))}
+          {frontShelfGames.map((game, index) => {
+            const className = "h-18 lg:h-21";
+
+            return (
+              <span key={game.slug} className="shrink-0">
+                {copy === 0 && index < SHELF_COVERS_IN_VIEW ? (
+                  <picture className="contents">
+                    <source media="(width < 40rem)" srcSet={blankPicture} />
+                    {art.gameCover({ className, eager: true, game })}
+                  </picture>
+                ) : (
+                  art.gameCover({ className, game })
+                )}
+              </span>
+            );
+          })}
         </div>
       ))}
     </div>

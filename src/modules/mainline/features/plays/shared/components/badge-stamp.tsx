@@ -45,6 +45,8 @@ export type BadgeStampFacts = {
 
 type BadgeStampProps = {
   className?: string;
+  /* Loads its picture at once, for a stamp in view when the page opens. */
+  eager?: boolean;
   /*
    * Given, the stamp says more under the pointer: a card with its picture,
    * what earns it and when you did. Without them the tip is the label.
@@ -116,6 +118,7 @@ export const BadgeStampTip = ({
 
 export const BadgeStamp = ({
   className,
+  eager,
   facts,
   label,
   onSlapEnd,
@@ -167,7 +170,11 @@ export const BadgeStamp = ({
       )}
     >
       {state.kind === "badge" && state.badge ? (
-        <BadgeArt badge={state.badge} iconClassName="size-[46%]" />
+        <BadgeArt
+          badge={state.badge}
+          eager={eager}
+          iconClassName="size-[46%]"
+        />
       ) : state.kind !== "badge" && state.icon ? (
         <AppIcon icon={state.icon} className="size-[44%]" aria-hidden />
       ) : null}

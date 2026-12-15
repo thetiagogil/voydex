@@ -5,6 +5,8 @@ import { cn } from "@/shared/utils/cn";
 
 type BadgeArtProps = {
   badge: MilestoneBadge;
+  /* Loads at once and ahead of the rest, for a badge in view when the page opens. */
+  eager?: boolean;
   /* Sizes the type icon a badge without a picture shows. */
   iconClassName: string;
 };
@@ -16,11 +18,16 @@ type BadgeArtProps = {
  * thin and so sits closer to the edge), or its type's icon on the full type
  * colour when it has no picture or the picture fails to load.
  */
-export const BadgeArt = ({ badge, iconClassName }: BadgeArtProps) => (
+export const BadgeArt = ({
+  badge,
+  eager = false,
+  iconClassName,
+}: BadgeArtProps) => (
   <FallbackImage
     src={badge.imageUrl}
     name={`${badge.type} badge`}
-    loading="lazy"
+    loading={eager ? "eager" : "lazy"}
+    fetchPriority={eager ? "high" : undefined}
     className={cn(
       "size-full rounded-full object-contain",
       badge.isWide ? "p-[9%]" : "p-[17%]",

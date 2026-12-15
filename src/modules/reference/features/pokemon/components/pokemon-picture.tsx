@@ -24,6 +24,7 @@ export const PokemonPicture = ({
   alt,
   art = "pokemon",
   className,
+  eager = false,
   ground = "tint",
   imageUrl,
   letters,
@@ -35,6 +36,8 @@ export const PokemonPicture = ({
   alt: string;
   art?: "pokemon" | "portrait";
   className?: string;
+  /* Loads at once and ahead of the rest, for a picture in view when the page opens. */
+  eager?: boolean;
   ground?: "tint" | "white";
   imageUrl: string | null;
   letters?: string;
@@ -59,7 +62,8 @@ export const PokemonPicture = ({
       letters={letters}
       name={name}
       alt={alt}
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
       className={
         art === "portrait"
           ? "size-full object-cover object-top"

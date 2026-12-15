@@ -95,7 +95,8 @@ for accessibility problems. The tests live in `e2e/`, one folder per area
   host), since the app has no Sign up; the local Supabase stack
   is only needed for those and for the game catalogue.
 - Images come from a local stand-in (`e2e/support/asset-stub-server.mjs`,
-  the same 1px picture for every path): when `NEXT_PUBLIC_ASSETS_URL` (from
+  the same 1px picture for every path, except a game's cover, a blank
+  picture of the size the app lists for it): when `NEXT_PUBLIC_ASSETS_URL` (from
   the environment or `.env.local`) is on this machine, the run starts it on
   that port, or reuses whatever already serves there.
 - Tests tagged `@phone` also run at phone size (Pixel 7).
