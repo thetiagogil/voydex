@@ -435,7 +435,10 @@ run `npm run assets:check` after adding a form, game, portrait or badge: it
 compares the seeds with a `voydex-assets` checkout (`../voydex-assets`, or the
 folder in `VOYDEX_ASSETS_DIR`) and lists every picture that isn't there. The
 few that exist nowhere yet are listed with why in
-`scripts/assets/check-asset-images.mjs`.
+`scripts/assets/check-asset-images.mjs`. It also holds the app's list of
+cover sizes (`game-cover-sizes.json` in the reference module) to the stored
+covers: a cover stands at its listed size before its art loads, so a new or
+replaced cover needs its width and height there.
 
 The local Auth fixture must never be loaded into a linked project. When hosted
 development data is explicitly authorized, apply only gameplay seed files `002`

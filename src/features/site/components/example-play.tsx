@@ -22,7 +22,8 @@ const playtime = `${Math.floor(samplePlay.playtimeMinutes / 60)}h ${samplePlay.p
  * drawn with the app's own pieces (the cover, the team as a Play's card
  * shows it, badge stamps, the progress bars). It is a picture, so it is one image to a screen
  * reader, described by its label, and inert: nothing inside it can be
- * focused.
+ * focused. It is in view as the front page opens, so its pictures load at
+ * once and are drawn with the page.
  */
 export const ExamplePlay = ({
   art,
@@ -38,7 +39,11 @@ export const ExamplePlay = ({
     className="text-ink w-full gap-0 text-left"
   >
     <div className="flex gap-4">
-      {art.gameCover({ className: "h-28 sm:h-33", game: samplePlay.game })}
+      {art.gameCover({
+        className: "h-28 sm:h-33",
+        eager: true,
+        game: samplePlay.game,
+      })}
       <div className="flex min-w-0 flex-1 flex-col items-start">
         <p className="title-card">{samplePlay.name}</p>
         <StatusBadge tone="calm" className="mt-1.5">
@@ -64,7 +69,9 @@ export const ExamplePlay = ({
     </div>
     <div className="mt-4.5 grid grid-cols-6 gap-1.5 sm:gap-2">
       {samplePlayTeam.map((pokemon) => (
-        <Fragment key={pokemon.slug}>{art.pokemonAvatar({ pokemon })}</Fragment>
+        <Fragment key={pokemon.slug}>
+          {art.pokemonAvatar({ eager: true, pokemon })}
+        </Fragment>
       ))}
     </div>
     {/* The eight badges share the card's width, with room between them. */}
@@ -72,6 +79,7 @@ export const ExamplePlay = ({
       {samplePlayBadges.map((badge, index) => (
         <span key={badge.name} className="max-w-10.5 min-w-0 flex-1">
           {playArt.badgeStamp({
+            eager: true,
             spriteSlug: badge.spriteSlug,
             tilt: stampTilts[index] ?? 0,
             type: badge.type,

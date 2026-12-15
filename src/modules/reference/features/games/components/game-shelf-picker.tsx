@@ -390,7 +390,6 @@ export const GameShelfPicker = ({
                     eager={Math.abs(index - opening.index) <= EAGER_COVER_REACH}
                     gameName={game.name}
                     gameSlug={game.slug}
-                    shape={game.coverShape}
                     size={coverSize === "lg" ? "pickerLarge" : "picker"}
                   />
                   {isPicked ? <PickedMark /> : null}

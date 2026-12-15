@@ -40,8 +40,9 @@ const toMedallionContent = (moment: PublicMoment): MedallionContent => {
 };
 
 export const publicPlayArt = {
-  badgeStamp: ({ spriteSlug, tilt, type }) => (
+  badgeStamp: ({ eager, spriteSlug, tilt, type }) => (
     <BadgeStamp
+      eager={eager}
       label=""
       state={{
         badge: { imageUrl: getBadgeImageUrl(spriteSlug), type },

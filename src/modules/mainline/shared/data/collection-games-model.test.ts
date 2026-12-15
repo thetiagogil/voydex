@@ -12,7 +12,6 @@ const makeGame = (
   releaseYear: number,
 ): GameShelfGame => ({
   coverImageUrl: null,
-  coverShape: "portrait",
   generation: {
     id: generation,
     name: `Generation ${generation}`,

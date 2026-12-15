@@ -308,7 +308,6 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
                     coverImageUrl={game.coverImageUrl}
                     gameName={game.name}
                     gameSlug={game.slug}
-                    shape={game.coverShape}
                     size="picker"
                     eager
                   />
