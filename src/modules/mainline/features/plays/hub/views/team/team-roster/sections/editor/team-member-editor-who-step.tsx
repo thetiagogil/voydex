@@ -59,7 +59,6 @@ export const TeamMemberEditorWhoStep = ({
                 ? `${member.species_name ?? ""} (${member.form_name})`
                 : (member.species_name ?? "")
             }
-            className="text-ink-2 cursor-default"
           />
         </Field>
       ) : null}

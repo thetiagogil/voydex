@@ -53,7 +53,7 @@ const heights: Record<string, Record<string, number[]>> = {
     lg: [48],
   },
   "choice-chip": { lg: [48], md: [36] },
-  "input-group": { "": [36, 48] },
+  "input-group": { default: [48], sm: [36], "sm-phone": [36, 48] },
   "select-trigger": { default: [48], sm: [36] },
   "tag-label": { lg: [36], md: [28] },
   "text-link": { inline: [], standalone: [36] },

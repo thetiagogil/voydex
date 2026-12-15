@@ -26,82 +26,10 @@
       "removedBy": "Story redesign thread"
     },
     {
-      "file": "src/modules/mainline/features/plans/planner/sections/planner-share-dialog.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 5: fields, pickers and labels"
-    },
-    {
       "file": "src/modules/mainline/features/plans/planner/sections/planner-top-section.tsx",
       "rule": "layout only",
       "count": 1,
-      "removedBy": "slice 5: fields, pickers and labels"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/hub/components/add-note-dialog.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 5: fields, pickers and labels"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/hub/components/play-playtime-fields.tsx",
-      "rule": "layout only",
-      "count": 2,
-      "removedBy": "slice 5: fields, pickers and labels"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/hub/shell/play-tab-control.tsx",
-      "rule": "exported look",
-      "count": 1,
-      "removedBy": "slice 5: fields, pickers and labels"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/hub/views/team/team-roster/sections/editor/team-member-editor-who-step.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 5: fields, pickers and labels"
-    },
-    {
-      "file": "src/shared/components/filter-toolbar.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 5: fields, pickers and labels"
-    },
-    {
-      "file": "src/shared/components/navigation-menu/navigation-menu-option.tsx",
-      "rule": "exported look",
-      "count": 1,
-      "removedBy": "slice 5: fields, pickers and labels"
-    },
-    {
-      "file": "src/shared/components/number-stepper.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 5: fields, pickers and labels"
-    },
-    {
-      "file": "src/shared/components/password-input.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 5: fields, pickers and labels"
-    },
-    {
-      "file": "src/shared/components/search-control.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 5: fields, pickers and labels"
-    },
-    {
-      "file": "src/shared/components/stat-tile.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 5: fields, pickers and labels"
-    },
-    {
-      "file": "src/shared/components/status-badge.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 5: fields, pickers and labels"
+      "removedBy": "slice 8: exported looks become components"
     },
     {
       "file": "src/features/app-shell/components/navigation/brand-link.tsx",
@@ -263,14 +191,6 @@
       "viewport": "phone",
       "what": "Codex page trail's generation picker",
       "removedBy": "slice 8: exported looks become components"
-    },
-    {
-      "slot": "segmented-control",
-      "size": "sm",
-      "height": 52,
-      "viewport": "phone",
-      "what": "Segment switches growing on phones",
-      "removedBy": "slice 5: fields, pickers and labels"
     }
   ]
 }
