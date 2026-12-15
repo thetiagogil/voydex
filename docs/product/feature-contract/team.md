@@ -156,13 +156,15 @@ expansions it tracks) by name or number, each variant the game has standing
 beside its species as its own card with the same number (never a battle form
 or a form it switches to later); a variant that only changes its looks
 (Vivillon's patterns, Unown's letters, Gastrodon's seas) is picked from a
-Pattern select in the details step instead. Then its nickname, level and team
-or reserve, and an optional **More details** step: nature, ability and held
-item (each only where the game records it) and its four moves, the same
-fields as Edit, loaded while the details step is open; its button counts what
-is picked. The server checks them as Edit's save does, takes the first open
-slot, the moment joins History and the toast offers Undo, which deletes the
-Pokémon and that moment together. Replacing a Pokémon skips More details. **Edit Pokémon** is the same kind of sheet: Who (with shiny and can Gigantamax), Slot,
+Pattern select in the details step instead. Then the Pokémon is laid out as
+a Plan's slot sheet (the same head, with Swap Pokémon back to the list and Open in Codex for its entry in the Play's game, left out when the sheet opened from that entry):
+Nickname and level, Where it goes (team or reserve), and the shared **Build**
+section (`PokemonBuildSection`, the Planner's too): "Add build details" opens
+ability, nature and held item (each only where the game records it) and the
+four moves in place, loaded once the Pokémon is picked. The server checks them
+as Edit's save does, takes the first open slot, the moment joins History and
+the toast offers Undo, which deletes the Pokémon and that moment together.
+Replacing a Pokémon has no Build section. **Edit Pokémon** is the same kind of sheet: Who (with shiny and can Gigantamax), Slot,
 Details (nature, ability, held item, Poké Ball, and where and at what level it
 was met; held items are only the holdable items the Play's exact game has,
 grouped by category), Moves (in Add, Edit and the Team Planner, the move

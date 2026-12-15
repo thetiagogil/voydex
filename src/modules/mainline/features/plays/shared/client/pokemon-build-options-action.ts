@@ -15,7 +15,12 @@ import {
 } from "@/modules/mainline/features/plays/shared/client/pokemon-build-options-reader";
 
 export type PokemonBuildOptionsResult =
-  | { options: PokemonBuildOptions; status: "success" }
+  | {
+      /* The Play's game, as the build names it: "What Pokémon Sword lets you choose". */
+      gameName: string;
+      options: PokemonBuildOptions;
+      status: "success";
+    }
   | { message: string; status: "error" };
 
 const pokemonBuildOptionsInputSchema = z.object({
@@ -24,8 +29,8 @@ const pokemonBuildOptionsInputSchema = z.object({
 });
 
 /*
- * Add Pokémon's More details loads the picked form's natures, abilities,
- * held items and moves in the Play's exact game while you fill in step 2.
+ * Add Pokémon's build loads the picked form's natures, abilities, held
+ * items and moves in the Play's exact game once it is picked.
  * It only reads, as the signed-in owner.
  */
 export const loadPokemonBuildOptionsAction = async (input: {
@@ -47,7 +52,7 @@ export const loadPokemonBuildOptionsAction = async (input: {
     const playResult = await supabase
       .schema("views")
       .from("mainline_play_summary")
-      .select("game_id, generation_id, version_group_id")
+      .select("game_id, game_name, generation_id, version_group_id")
       .eq("play_id", playId)
       .maybeSingle();
     const play = playResult.data;
@@ -74,7 +79,7 @@ export const loadPokemonBuildOptionsAction = async (input: {
       versionGroupId: play.version_group_id,
     });
 
-    return { options, status: "success" };
+    return { gameName: play.game_name, options, status: "success" };
   } catch (error) {
     return {
       message:

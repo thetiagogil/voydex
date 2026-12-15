@@ -37,6 +37,13 @@ test.describe("Codex: Add to a Play", () => {
     const sheet = await openAddSheet(page);
 
     await expect(sheet.getByText("#025")).toBeVisible();
+    /* Opened from Pikachu's entry: no link back to the page you are on. */
+    await expect(
+      sheet.getByRole("button", { name: "Swap Pokémon" }),
+    ).toBeVisible();
+    await expect(
+      sheet.getByRole("link", { name: "Open in Codex" }),
+    ).toHaveCount(0);
     await expectAccessible(page);
     await sheet.getByRole("button", { name: "Add Pikachu" }).click();
     await expect(sheet).toBeHidden(forTheAnswer);

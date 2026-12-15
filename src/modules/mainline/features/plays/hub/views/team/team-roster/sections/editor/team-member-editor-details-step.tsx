@@ -1,4 +1,5 @@
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
+import { FieldGrid } from "@/shared/components/field-grid";
 import { SheetSection } from "@/shared/components/sheet-section";
 import { EmptyState } from "@/shared/components/empty-state";
 import { toItemOptions } from "@/modules/mainline/shared/components/item-options";
@@ -76,7 +77,7 @@ export const TeamMemberEditorDetailsStep = ({
         />
       </div>
     ) : (
-      <div className="grid gap-4 sm:grid-cols-2">
+      <FieldGrid>
         <TeamMemberBuildFields
           change={change}
           edited={edited}
@@ -124,7 +125,7 @@ export const TeamMemberEditorDetailsStep = ({
             />
           </Field>
         ) : null}
-      </div>
+      </FieldGrid>
     );
 
   return (

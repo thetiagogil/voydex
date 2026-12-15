@@ -1,7 +1,6 @@
 "use client";
 
 import { SheetSection } from "@/shared/components/sheet-section";
-import { TextLink } from "@/shared/components/text-link";
 import { Link } from "@/shared/components/link";
 import { useState } from "react";
 
@@ -11,13 +10,21 @@ import { appRoutes } from "@/config/routes";
 import type { PlannerSlots } from "@/modules/mainline/features/plans/planner/client/use-planner-team";
 import { emptyPlanMoveSlots } from "@/modules/mainline/features/plans/types";
 import type {
-  PlanGender,
   PlanMember,
   PlannerBuildFields,
   PlannerPokemon,
   PlannerVersionGroup,
 } from "@/modules/mainline/features/plans/types";
-import { PlannerSlotMoves } from "./planner-slot-moves";
+import { usePlanMemberOptions } from "@/modules/mainline/features/plans/planner/client/use-plan-member-options";
+import {
+  fromBuildValues,
+  toBuildChoices,
+  toBuildValues,
+} from "@/modules/mainline/features/plans/planner/utils/plan-build-values";
+import {
+  hasPokemonBuild,
+  PokemonBuildSection,
+} from "@/modules/mainline/shared/components/pokemon-build-section";
 import {
   getShownPlanSlot,
   type ShownPlanSlot,
@@ -28,11 +35,8 @@ import { toNatureOptions } from "@/modules/reference/features/pokemon/components
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SelectControl } from "@/shared/components/select-control";
 import { SlotPicker } from "@/shared/components/slot-picker";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
-import { Field, FieldLabel } from "@/shared/components/ui/field";
 import { Textarea } from "@/shared/components/ui/textarea";
 import {
   AlertDialog,
@@ -68,15 +72,6 @@ type PlannerSlotSheetProps = {
   slots: PlannerSlots;
   versionGroup: PlannerVersionGroup;
 };
-
-/*
- * Fields side by side that share the row: each fills its share, wraps when
- * narrower than 15rem, and one alone takes the whole width.
- */
-const fieldRowClassName =
-  "flex flex-wrap gap-4 *:min-w-[min(100%,15rem)] *:flex-1";
-
-const anyValue = "";
 
 /*
  * v3's slot sheet (`targetSheet`): one planned Pokémon. Move it to another
@@ -135,6 +130,18 @@ export const PlannerSlotSheet = ({
   const savedMember = shown?.member ?? null;
   const member = savedMember ? { ...savedMember, ...draft } : null;
   const pokemon = member ? byId.get(member.formId) : undefined;
+  /* A build with anything in it stays open; an empty one opens on request. */
+  const isBuildOpen = Boolean(
+    shown &&
+    member &&
+    (buildOpenFor === shown.index || hasPokemonBuild(toBuildValues(member))),
+  );
+  /* Its held items and moves load once the build opens. */
+  const memberOptions = usePlanMemberOptions({
+    enabled: isBuildOpen,
+    formId: member?.formId ?? 0,
+    versionGroupSlug: versionGroup.slug,
+  });
 
   if (!shown || !member || !pokemon) {
     return null;
@@ -160,29 +167,9 @@ export const PlannerSlotSheet = ({
     onClose();
   };
 
-  const hasBuild = Boolean(
-    member.abilityId ||
-    member.natureId ||
-    member.gender ||
-    member.heldItemId ||
-    member.moveIds.some((moveId) => moveId !== null),
-  );
-  const isBuildOpen = buildOpenFor === slotIndex || hasBuild;
   const isSlotShown =
     !isPhone || moveOpenFor === slotIndex || targetSlot !== slotIndex;
   const primaryType = pokemon.types[0]?.slug;
-  const unsupported = [
-    !buildFields.ability && "abilities",
-    !buildFields.nature && "natures",
-    !buildFields.heldItem && "held items",
-  ].filter((value): value is string => Boolean(value));
-  const offered = [
-    buildFields.ability && "ability",
-    buildFields.nature && "nature",
-    buildFields.gender && "gender",
-    buildFields.heldItem && "held item",
-    "moves",
-  ].filter(Boolean);
 
   return (
     <OverlaySheet
@@ -204,7 +191,6 @@ export const PlannerSlotSheet = ({
       head={pokemonSheetHead({
         imageUrl: pokemon.imageUrl,
         name: pokemon.name,
-        planned: true,
         type:
           primaryType && isPokemonTypeSlug(primaryType) ? primaryType : null,
         actions: (
@@ -327,133 +313,51 @@ export const PlannerSlotSheet = ({
             />
           </SheetSection>
 
-          {isBuildOpen ? (
-            <SheetSection
-              title="Build"
-              aside={`What ${versionGroup.name} lets you choose`}
-            >
-              <div className={fieldRowClassName}>
-                {buildFields.ability && pokemon.abilities.length ? (
-                  <Field>
-                    <FieldLabel htmlFor="plan-slot-ability">Ability</FieldLabel>
-                    <SelectControl
-                      id="plan-slot-ability"
-                      ariaLabel="Ability"
-                      placeholder="Any"
-                      value={
-                        member.abilityId ? String(member.abilityId) : anyValue
-                      }
-                      onValueChange={(value) =>
-                        change({ abilityId: value ? Number(value) : null })
-                      }
-                      options={[
-                        { label: "Any", value: anyValue },
-                        ...pokemon.abilities.map((ability) => ({
-                          info: abilityEffects[ability.id],
-                          label: ability.hidden
-                            ? `${ability.name} (hidden)`
-                            : ability.name,
-                          value: String(ability.id),
-                        })),
-                      ]}
-                    />
-                  </Field>
-                ) : null}
-                {buildFields.nature && natures.length ? (
-                  <Field>
-                    <FieldLabel htmlFor="plan-slot-nature">Nature</FieldLabel>
-                    <SelectControl
-                      id="plan-slot-nature"
-                      ariaLabel="Nature"
-                      placeholder="Any"
-                      value={
-                        member.natureId ? String(member.natureId) : anyValue
-                      }
-                      onValueChange={(value) =>
-                        change({ natureId: value ? Number(value) : null })
-                      }
-                      options={[
-                        { label: "Any", value: anyValue },
-                        ...toNatureOptions(
-                          natures.map((nature) => ({
-                            decreased: nature.decreased_stat,
-                            id: nature.id,
-                            increased: nature.increased_stat,
-                            name: nature.name,
-                          })),
-                        ),
-                      ]}
-                    />
-                  </Field>
-                ) : null}
-              </div>
-              {buildFields.gender ? (
-                <Field className="w-auto max-w-full min-w-0 justify-self-start">
-                  <FieldLabel>Gender</FieldLabel>
-                  <SegmentedControl
-                    ariaLabel="Gender"
-                    variant="segment"
-                    value={member.gender ?? "any"}
-                    onValueChange={(value) =>
-                      change({
-                        gender: value === "any" ? null : (value as PlanGender),
-                      })
-                    }
-                    options={[
-                      { label: "Any", value: "any" },
-                      { label: "Male", value: "male" },
-                      { label: "Female", value: "female" },
-                    ]}
-                  />
-                </Field>
-              ) : null}
-              <PlannerSlotMoves
-                heldItemsApply={buildFields.heldItem}
-                member={member}
-                versionGroupSlug={versionGroup.slug}
-                onChange={change}
-              />
-              {unsupported.length ? (
-                <p className="text-ink-3 copy-meta first-letter:uppercase">
-                  {unsupported.join(", ").replace(/, ([^,]*)$/, " and $1")}{" "}
-                  don&apos;t exist in {versionGroup.name}, so they aren&apos;t
-                  offered.
-                </p>
-              ) : null}
-              {hasBuild && !readOnly ? (
-                <TextLink
-                  standalone
-                  className="justify-self-start"
-                  onClick={() => {
-                    setBuildOpenFor(null);
-                    change({
-                      abilityId: null,
-                      gender: null,
-                      heldItemId: null,
-                      moveIds: emptyPlanMoveSlots(),
-                      natureId: null,
-                    });
-                  }}
-                >
-                  Remove build
-                </TextLink>
-              ) : null}
-            </SheetSection>
-          ) : offered.length && !readOnly ? (
-            <button
-              type="button"
-              onClick={() => setBuildOpenFor(slotIndex)}
-              className="empty-slot hover:bg-hover focus-ring flex items-center gap-3 rounded-sm px-4 py-3 text-left"
-            >
-              <AppIcon icon={appIcons.actions.create} size="md" />
-              <span>
-                <b className="text-ink copy-strong block">Add build details</b>
-                <span className="text-ink-2 copy-meta">
-                  Optional: {offered.join(", ")}
-                </span>
-              </span>
-            </button>
-          ) : null}
+          <PokemonBuildSection
+            id="plan-slot"
+            gameName={versionGroup.name}
+            emptyLabel="Any"
+            emptyMoveLabel="Any move"
+            offers={{
+              ability: buildFields.ability,
+              gender: buildFields.gender,
+              heldItem: buildFields.heldItem,
+              nature: buildFields.nature,
+            }}
+            open={isBuildOpen}
+            onOpen={() => setBuildOpenFor(slotIndex)}
+            readOnly={readOnly}
+            values={toBuildValues(member)}
+            known={{
+              abilities: pokemon.abilities.map((ability) => ({
+                info: abilityEffects[ability.id],
+                label: ability.hidden
+                  ? `${ability.name} (hidden)`
+                  : ability.name,
+                value: String(ability.id),
+              })),
+              natures: toNatureOptions(
+                natures.map((nature) => ({
+                  decreased: nature.decreased_stat,
+                  id: nature.id,
+                  increased: nature.increased_stat,
+                  name: nature.name,
+                })),
+              ),
+            }}
+            choices={toBuildChoices(memberOptions, member.moveIds)}
+            onChange={(changes) => change(fromBuildValues(changes))}
+            onRemove={() => {
+              setBuildOpenFor(null);
+              change({
+                abilityId: null,
+                gender: null,
+                heldItemId: null,
+                moveIds: emptyPlanMoveSlots(),
+                natureId: null,
+              });
+            }}
+          />
         </div>
       </fieldset>
 

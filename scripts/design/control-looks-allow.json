@@ -8,12 +8,6 @@
       "removedBy": "#515 new Pokémon sheet thread"
     },
     {
-      "file": "src/modules/mainline/shared/components/move-slot-select.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "#515 new Pokémon sheet thread"
-    },
-    {
       "file": "src/modules/mainline/features/plays/hub/views/progress/progress-story/sections/detail/story-milestone-editor-form.tsx",
       "rule": "layout only",
       "count": 1,
@@ -81,12 +75,6 @@
     },
     {
       "file": "src/modules/mainline/features/home/components/home-activity-history.tsx",
-      "rule": "hand-drawn control",
-      "count": 1,
-      "removedBy": "slice 7: Plays, Plans and Codex"
-    },
-    {
-      "file": "src/modules/mainline/features/plans/planner/sections/planner-slot-sheet.tsx",
       "rule": "hand-drawn control",
       "count": 1,
       "removedBy": "slice 7: Plays, Plans and Codex"

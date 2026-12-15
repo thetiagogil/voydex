@@ -365,7 +365,7 @@ export const TeamMemberQuickSheet = ({
                 ) : null}
                 {codexHref ? (
                   <DropdownMenuItem onClick={() => router.push(codexHref)}>
-                    <AppIcon icon={appIcons.actions.browseCodex} />
+                    <AppIcon icon={appIcons.modules.codex} />
                     Open in Codex
                   </DropdownMenuItem>
                 ) : null}

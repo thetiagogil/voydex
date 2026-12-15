@@ -22,7 +22,7 @@ import {
 } from "@/modules/mainline/features/plays/shared/client/team-member-action-support";
 
 export type AddTeamMemberInput = {
-  /* More details: null (and no moves) when it wasn't recorded. */
+  /* The build: null (and no moves) when it was not recorded. */
   abilityId?: number | null;
   formId: number;
   heldItemId?: number | null;
@@ -67,7 +67,7 @@ const addTeamMemberInputSchema = z.object({
 /*
  * Add Pokémon (v3 `addMonSheet`): a species of the Play's Pokédexes joins
  * the first open slot of the team or the reserve, with any nature, ability,
- * held item and moves picked in More details, through
+ * held item and moves picked in its build, through
  * `add_mainline_play_pokemon`, and the moment joins History. The slot is
  * picked here, so two quick adds can't both claim the same one.
  */

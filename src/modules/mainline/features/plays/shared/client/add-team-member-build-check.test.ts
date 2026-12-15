@@ -66,7 +66,7 @@ const genSeven = { game_id: 25, generation_id: 7, version_group_id: 15 };
 const genOne = { game_id: 1, generation_id: 1, version_group_id: 1 };
 
 describe("assertAddedBuildOffered", () => {
-  it("reads nothing when More details picked nothing", async () => {
+  it("reads nothing when the build picked nothing", async () => {
     const { client, schema } = createClient(genSeven);
 
     await assertAddedBuildOffered(client, { build: none, formId: 722, playId });
@@ -74,7 +74,7 @@ describe("assertAddedBuildOffered", () => {
     expect(schema).not.toHaveBeenCalled();
   });
 
-  it("accepts what More details offered", async () => {
+  it("accepts what the build offered", async () => {
     const { client } = createClient(genSeven);
 
     await expect(

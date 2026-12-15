@@ -140,4 +140,20 @@ describe("SlotPicker", () => {
     expect(html).toContain("leaf.png");
     expect(html).not.toContain("empty-slot");
   });
+
+  it("draws every slot as a pill, round as every other control", () => {
+    const buttons =
+      render([
+        slot(),
+        slot({ label: "Move to slot 2", mark: "2", value: 2 }),
+        slot({ disabledReason: "Full", label: "Move to slot 3", value: 3 }),
+      ]).match(/<button[^>]*>/g) ?? [];
+
+    expect(buttons).toHaveLength(3);
+
+    for (const button of buttons) {
+      expect(button).toContain("rounded-full");
+      expect(button).not.toContain("rounded-sm");
+    }
+  });
 });
