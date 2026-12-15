@@ -264,7 +264,7 @@ export type StoryMatchupBattle = {
   isTrainer: boolean;
   /* Their team, or null where Voydex doesn't have it. */
   party: StoryMatchupParty | null;
-  /* Where it happens when that isn't its milestone's place (Route 22); null at the milestone. */
+  /* Where a battle on the way is fought (Route 22); null for the milestone's own battle. */
   placeId: number | null;
   /* Their team's levels ("Lv. 19–20"), for the battle's row. */
   partyLevels: string | null;
@@ -1331,6 +1331,10 @@ export const buildPlayStoryMatchups = ({
         types: teamRows.types,
       })
     : null;
+
+/* A milestone's own battles, for its sheet: those on the way show on their place. */
+export const getOwnStoryBattles = (battles: readonly StoryMatchupBattle[]) =>
+  battles.filter((battle) => battle.placeId === null);
 
 /* The battles at each story point, in Story order, for its milestone's sheet. */
 export const groupStoryBattlesByMilestone = (

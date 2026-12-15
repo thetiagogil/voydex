@@ -15,6 +15,7 @@ import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { ListWithPanel } from "@/shared/components/list-with-panel";
 
 import {
+  getOwnStoryBattles,
   groupStoryBattlesByMilestone,
   type StoryMatchupBattle,
   type StoryMatchupsModel,
@@ -323,7 +324,7 @@ export const MainlinePlayProgressStory = ({
       : target
         ? `stop-${target.milestone.id}`
         : null;
-  /* A milestone's battles at its own place; a place's, those on the way at this visit. */
+  /* A milestone's own battles; a place's, those on the way at this visit. */
   const getTargetBattles = (target: StoryDetailTarget | null) => {
     if (target?.kind === "place") {
       return target.battleIds.length
@@ -336,10 +337,8 @@ export const MainlinePlayProgressStory = ({
     }
 
     return target
-      ? (battlesByMilestone.get(target.milestone.id) ?? noBattles).filter(
-          (battle) =>
-            battle.placeId === null ||
-            battle.placeId === target.milestone.place?.id,
+      ? getOwnStoryBattles(
+          battlesByMilestone.get(target.milestone.id) ?? noBattles,
         )
       : noBattles;
   };

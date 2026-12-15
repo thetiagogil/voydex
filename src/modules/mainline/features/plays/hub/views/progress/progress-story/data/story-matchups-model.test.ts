@@ -5,6 +5,7 @@ import { resolveGameMechanics } from "@/modules/reference/features/games/domain/
 import type { Type } from "@/modules/reference/types";
 
 import {
+  getOwnStoryBattles,
   buildPlayStoryMatchups,
   buildStoryLevelCap,
   buildStoryMatchupsModel,
@@ -1844,5 +1845,19 @@ describe("buildStoryMatchupsModel telling people from Pokémon", () => {
       ["Stony Cliff Titan", false],
       ["Jessie & James", true],
     ]);
+  });
+});
+
+describe("getOwnStoryBattles", () => {
+  it("keeps a battle on the way off its milestone's sheet, even at the milestone's own place", () => {
+    const battles = [
+      /* Petrel on the way, at the Radio Tower where its milestone is. */
+      { battleId: 3016, placeId: 59 },
+      { battleId: 3017, placeId: null },
+    ] as StoryMatchupBattle[];
+
+    expect(
+      getOwnStoryBattles(battles).map((battle) => battle.battleId),
+    ).toEqual([3017]);
   });
 });
