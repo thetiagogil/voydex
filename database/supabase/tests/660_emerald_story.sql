@@ -6,7 +6,6 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- milestone, the Admins sit on the beats where they are fought, and the
 -- rival's and Wally's battles on the way name their places.
 BEGIN;
-
 -- Each opponent team row with its battle's milestone and opponent.
 CREATE TEMP VIEW story_team_members AS
 SELECT
@@ -17,7 +16,6 @@ FROM
     tracking.mainline_opponent_team_members
     JOIN views.mainline_story_battles USING (battle_id);
 GRANT SELECT ON story_team_members TO anon, authenticated;
-
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (5);

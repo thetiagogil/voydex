@@ -4,7 +4,6 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- journey, side content says what opens it without locking, and each battle
 -- sits on the beat where it happens.
 BEGIN;
-
 -- Each opponent team row with its battle's milestone and opponent.
 CREATE TEMP VIEW story_team_members AS
 SELECT
@@ -15,7 +14,6 @@ FROM
     tracking.mainline_opponent_team_members
     JOIN views.mainline_story_battles USING (battle_id);
 GRANT SELECT ON story_team_members TO anon, authenticated;
-
 SET LOCAL search_path = extensions, public;
 INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
     VALUES ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000d1', 'authenticated', 'authenticated', 'chapters@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW());

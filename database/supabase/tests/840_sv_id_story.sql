@@ -3,7 +3,6 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- The Indigo Disk's Story in the pattern: every beat at its place, on the
 -- roadmap once, with the academy's places between them.
 BEGIN;
-
 -- Each opponent team row with its battle's milestone and opponent.
 CREATE TEMP VIEW story_team_members AS
 SELECT
@@ -14,7 +13,6 @@ FROM
     tracking.mainline_opponent_team_members
     JOIN views.mainline_story_battles USING (battle_id);
 GRANT SELECT ON story_team_members TO anon, authenticated;
-
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (4);

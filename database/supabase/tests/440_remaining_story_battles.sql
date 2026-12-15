@@ -6,7 +6,6 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- two fights, N after the credits and the Dragon's Den Multi Battle, pinned on
 -- their beats with the teams the games give them.
 BEGIN;
-
 -- Each opponent team row with its battle's milestone and opponent.
 CREATE TEMP VIEW story_team_members AS
 SELECT
@@ -17,7 +16,6 @@ FROM
     tracking.mainline_opponent_team_members
     JOIN views.mainline_story_battles USING (battle_id);
 GRANT SELECT ON story_team_members TO anon, authenticated;
-
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (16);

@@ -5,7 +5,6 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- description, and anonymous visitors can read the opponents and their
 -- teams (for each leader's ace) but still nothing else of tracking.
 BEGIN;
-
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (15);
