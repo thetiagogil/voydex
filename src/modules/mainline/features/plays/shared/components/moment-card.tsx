@@ -6,7 +6,6 @@ import {
 } from "@/shared/components/explanatory-tip";
 import { FactRow } from "@/shared/components/fact-row";
 import { Link } from "@/shared/components/link";
-import { TipScope } from "@/shared/components/tip-scope";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 
@@ -144,16 +143,17 @@ export const MomentCard = ({
     return card;
   }
 
-  /* A Pokémon medallion on a link opens no tip of its own. */
+  /*
+   * The moment's own tip stays off (its press opens the page), but a
+   * Pokémon medallion still opens the Pokémon's tip, as every Pokémon does.
+   */
   return (
-    <TipScope>
-      <Link
-        href={href}
-        className="group/card-link block h-full rounded-lg outline-none"
-      >
-        {card}
-      </Link>
-    </TipScope>
+    <Link
+      href={href}
+      className="group/card-link block h-full rounded-lg outline-none"
+    >
+      {card}
+    </Link>
   );
 };
 

@@ -80,6 +80,20 @@ describe("MomentCard", () => {
     expect(markup).toContain(`line-clamp-2">${description}</p>`);
   });
 
+  it("still opens a Pokémon medallion's tip when it opens a page", () => {
+    const markup = card({
+      href: "/app/plays/play/history?id=1#moment-2",
+      medallion: {
+        imageUrl: "/art/squirtle.png",
+        kind: "pokemon",
+        name: "Squirtle",
+        typeSlugs: ["water"],
+      },
+    });
+
+    expect(markup.match(/data-slot="tooltip-trigger"/g)).toHaveLength(1);
+  });
+
   it("says which Play last, where moments come from several", () => {
     const markup = card({ description, play: "Red run" });
 
