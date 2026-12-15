@@ -4,7 +4,7 @@ import { getProfileIconTintStyle } from "@/config/profile-icons";
 import type { ProfileIconChoice } from "@/features/settings/types";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { IconTip } from "@/shared/components/icon-tip";
-import { cn } from "@/shared/utils/cn";
+import { PictureChoice } from "@/shared/components/picture-choice";
 
 type ProfileIconPickerProps = {
   /* What names the group to a screen reader, such as "Your icon". */
@@ -39,16 +39,12 @@ export const ProfileIconPicker = ({
           key={choice.formId}
           label={choice.name}
           trigger={
-            <button
-              type="button"
-              aria-label={choice.name}
-              aria-pressed={isPicked}
+            <PictureChoice
+              label={choice.name}
+              picked={isPicked}
+              tint
               onClick={() => onChange(choice.formId)}
               style={getProfileIconTintStyle(choice.typeSlug)}
-              className={cn(
-                "type-tint focus-ring grid size-12 place-items-center overflow-hidden rounded-full border-2 hover:brightness-95",
-                isPicked ? "border-calm" : "border-transparent",
-              )}
             >
               <FallbackImage
                 /* An icon for the trainer, named by its own tag. */
@@ -57,7 +53,7 @@ export const ProfileIconPicker = ({
                 name={choice.name}
                 className="size-full object-contain"
               />
-            </button>
+            </PictureChoice>
           }
         />
       );

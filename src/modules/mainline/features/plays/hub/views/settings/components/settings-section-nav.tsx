@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 
-import { cn } from "@/shared/utils/cn";
+import { SideNavLink } from "@/shared/components/side-nav-link";
 import { getScrollBehavior } from "@/shared/utils/motion";
 
 type SettingsSection = { href: `#${string}`; label: string };
@@ -99,19 +99,13 @@ export const SettingsSectionNav = ({
 
           return (
             <li key={section.href}>
-              <a
+              <SideNavLink
                 href={section.href}
-                aria-current={isCurrent ? "location" : undefined}
+                current={isCurrent}
                 onClick={(event) => glideTo(event, section.href)}
-                className={cn(
-                  "copy-strong focus-ring-inset flex min-h-10 items-center rounded-lg px-3.5 py-2.5 transition-colors",
-                  isCurrent
-                    ? "bg-select-soft text-select-ink"
-                    : "text-ink-2 hover:bg-hover hover:text-ink",
-                )}
               >
                 {section.label}
-              </a>
+              </SideNavLink>
             </li>
           );
         })}

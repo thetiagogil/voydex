@@ -32,36 +32,6 @@
       "removedBy": "slice 8: exported looks become components"
     },
     {
-      "file": "src/features/app-shell/components/navigation/brand-link.tsx",
-      "rule": "hand-drawn control",
-      "count": 1,
-      "removedBy": "slice 6: app shell and Settings"
-    },
-    {
-      "file": "src/features/app-shell/components/navigation/user-menu.tsx",
-      "rule": "hand-drawn control",
-      "count": 1,
-      "removedBy": "slice 6: app shell and Settings"
-    },
-    {
-      "file": "src/features/auth/components/dev-account-picker.tsx",
-      "rule": "layout only",
-      "count": 1,
-      "removedBy": "slice 6: app shell and Settings"
-    },
-    {
-      "file": "src/features/settings/components/profile-icon-picker.tsx",
-      "rule": "hand-drawn control",
-      "count": 1,
-      "removedBy": "slice 6: app shell and Settings"
-    },
-    {
-      "file": "src/modules/mainline/features/plays/hub/views/settings/components/settings-section-nav.tsx",
-      "rule": "hand-drawn control",
-      "count": 1,
-      "removedBy": "slice 6: app shell and Settings"
-    },
-    {
       "file": "src/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector-mobile.tsx",
       "rule": "layout only",
       "count": 2,
