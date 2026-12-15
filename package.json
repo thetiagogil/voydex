@@ -26,7 +26,7 @@
     "test:e2e": "playwright test",
     "test:e2e:report": "playwright show-report e2e/.report",
     "docs:check": "node scripts/docs/check-docs.mjs",
-    "design:check": "node scripts/design/check-design-leftovers.mjs",
+    "design:check": "node scripts/design/check-design-leftovers.mjs && node scripts/design/check-control-looks.mjs",
     "components:check": "node scripts/design/check-component-list.mjs",
     "architecture:check": "node scripts/check-architecture.mjs",
     "assets:check": "node scripts/assets/check-asset-images.mjs",

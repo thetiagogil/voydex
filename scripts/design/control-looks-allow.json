@@ -1,0 +1,293 @@
+{
+  "about": "Today's control looks set outside their components (#516). Each entry says what removes it; the check fails on a new one and on a count that is now too high.",
+  "entries": [
+    {
+      "file": "src/modules/mainline/features/plays/hub/views/team/team-roster/sections/selected-pokemon/team-member-moves.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "#515 new Pokémon sheet thread"
+    },
+    {
+      "file": "src/modules/mainline/shared/components/move-slot-select.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "#515 new Pokémon sheet thread"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/views/progress/progress-story/sections/detail/story-milestone-editor-form.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "Story redesign thread"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/views/progress/progress-story/sections/route/story-route-stop.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "Story redesign thread"
+    },
+    {
+      "file": "src/features/app-shell/components/navigation/offline-status.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/features/auth/components/auth-panel.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/modules/mainline/features/plans/planner/sections/planner-dock-section.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/shell/phone/play-add-menu.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/shell/phone/play-phone-bar.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/shell/top-section/mainline-play-details.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/new/components/new-play-wizard.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/shared/components/record-milestone-button.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/shared/components/rule-warning-text.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/shared/components/bar-link.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/shared/components/bottom-tab-bar.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/shared/components/filter-toolbar.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/shared/components/phone-title-bar.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "file": "src/modules/mainline/features/plans/planner/sections/planner-share-dialog.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/modules/mainline/features/plans/planner/sections/planner-top-section.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/components/add-note-dialog.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/components/play-playtime-fields.tsx",
+      "rule": "layout only",
+      "count": 2,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/shell/play-tab-control.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/views/team/team-roster/sections/editor/team-member-editor-who-step.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/shared/components/navigation-menu/navigation-menu-option.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/shared/components/number-stepper.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/shared/components/password-input.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/shared/components/search-control.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/shared/components/stat-tile.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/shared/components/status-badge.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 5: fields, pickers and labels"
+    },
+    {
+      "file": "src/features/app-shell/components/navigation/brand-link.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 6: app shell and Settings"
+    },
+    {
+      "file": "src/features/app-shell/components/navigation/user-menu.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 6: app shell and Settings"
+    },
+    {
+      "file": "src/features/auth/components/dev-account-picker.tsx",
+      "rule": "layout only",
+      "count": 1,
+      "removedBy": "slice 6: app shell and Settings"
+    },
+    {
+      "file": "src/features/settings/components/profile-icon-picker.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 6: app shell and Settings"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/views/settings/components/settings-section-nav.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 6: app shell and Settings"
+    },
+    {
+      "file": "src/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector-mobile.tsx",
+      "rule": "layout only",
+      "count": 2,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector-option.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/codex/features/pokemon/detail/sections/evolution/pokemon-detail-evolution-condition.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/mainline/features/home/components/home-activity-history.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/mainline/features/plans/planner/sections/planner-slot-sheet.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/mainline/features/plays/hub/shell/top-section/play-header-edit.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/mainline/features/stats/sections/stats-regions-section.tsx",
+      "rule": "hand-drawn control",
+      "count": 1,
+      "removedBy": "slice 7: Plays, Plans and Codex"
+    },
+    {
+      "file": "src/modules/mainline/shared/components/pick-card.tsx",
+      "rule": "exported look",
+      "count": 2,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/modules/reference/features/pokemon/components/collector-card-face.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/modules/reference/features/pokemon/components/pokemon-collector-card.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/modules/reference/features/pokemon/components/pokemon-picture.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/shared/components/explanatory-tip.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/shared/components/page-rows.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "file": "src/shared/components/page-trail.tsx",
+      "rule": "exported look",
+      "count": 1,
+      "removedBy": "slice 8: exported looks become components"
+    }
+  ]
+}
