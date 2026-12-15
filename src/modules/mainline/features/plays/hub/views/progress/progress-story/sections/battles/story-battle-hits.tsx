@@ -179,7 +179,7 @@ export const HitCell = ({
         {`${head}: ${hits
           .map(
             (hit) =>
-              `${hit.pokemon.name} ${formatMultiplier(hit.multiplier)} by ${hit.via[0]}`,
+              `${hit.pokemon.name} ${formatMultiplier(hit.multiplier)} by ${hit.byType ? `${hit.via[0]} type` : hit.via[0]}`,
           )
           .join(", ")}`}
       </span>

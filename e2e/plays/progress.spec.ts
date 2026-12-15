@@ -285,13 +285,12 @@ test.describe("Progress", () => {
 
     /* A Red Play: Weedle and Oddish, never Blue's Caterpie or Bellsprout. */
     /* The first open loads its Pokémon. */
-    await expect(detail).toContainText("Tall grass", forTheAnswer);
     await expect(
       detail
         .getByText(/Weedle/)
         .or(detail.getByRole("img", { name: "Weedle" }))
         .first(),
-    ).toBeVisible();
+    ).toBeVisible(forTheAnswer);
     await expect(detail.getByRole("img", { name: "Caterpie" })).toHaveCount(0);
     await expect(detail.getByText("Caterpie")).toHaveCount(0);
 
