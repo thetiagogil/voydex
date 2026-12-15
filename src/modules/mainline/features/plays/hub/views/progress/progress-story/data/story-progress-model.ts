@@ -460,6 +460,7 @@ export const buildStoryProgressModel = ({
         .filter((step) => step.version_group_id === scopeId)
         .sort((a, b) => a.sort_order - b.sort_order)
         .map((step) => ({
+          battleId: step.battle_id,
           id: step.id,
           milestoneId: step.milestone_id,
           note: step.note,

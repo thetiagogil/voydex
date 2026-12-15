@@ -51,7 +51,9 @@ import type {
 type StorySelection =
   | { id: number; kind: "milestone" }
   | {
-      /* Its battles fought here show: the first pass on the way to that milestone. */
+      /* The battles fought on the way at this visit. */
+      battleIds: number[];
+      /* The milestone it leads to shows on the first pass on the way to it. */
       firstPass: boolean;
       key: string;
       kind: "place";
@@ -127,6 +129,15 @@ export const MainlinePlayProgressStory = ({
   const battlesByMilestone = useMemo(
     () => groupStoryBattlesByMilestone(matchups),
     [matchups],
+  );
+  const battlesById = useMemo(
+    () =>
+      new Map(
+        [...battlesByMilestone.values()]
+          .flat()
+          .map((battle) => [battle.battleId, battle]),
+      ),
+    [battlesByMilestone],
   );
   const findMilestone = (milestoneId: number | null) =>
     model.scopes
@@ -282,6 +293,7 @@ export const MainlinePlayProgressStory = ({
   ): StoryDetailTarget | null => {
     if (picked?.kind === "place") {
       return {
+        battleIds: picked.battleIds,
         key: picked.key,
         kind: "place",
         note: picked.note,
@@ -311,14 +323,16 @@ export const MainlinePlayProgressStory = ({
       : target
         ? `stop-${target.milestone.id}`
         : null;
-  /* A milestone's battles at its own place; a place's, those fought there. */
+  /* A milestone's battles at its own place; a place's, those on the way at this visit. */
   const getTargetBattles = (target: StoryDetailTarget | null) => {
     if (target?.kind === "place") {
-      return (
-        target.toward
-          ? (battlesByMilestone.get(target.toward.id) ?? noBattles)
-          : noBattles
-      ).filter((battle) => battle.placeId === target.place.id);
+      return target.battleIds.length
+        ? target.battleIds.flatMap((battleId) => {
+            const battle = battlesById.get(battleId);
+
+            return battle ? [battle] : [];
+          })
+        : noBattles;
     }
 
     return target
@@ -489,6 +503,7 @@ export const MainlinePlayProgressStory = ({
             fadingMilestoneIds={fadingMilestoneIds}
             getPlaceBattleCount={(entry) =>
               getTargetBattles({
+                battleIds: entry.battleIds,
                 key: entry.key,
                 kind: "place",
                 note: entry.note,
@@ -507,6 +522,7 @@ export const MainlinePlayProgressStory = ({
             }}
             onPlaceSelect={(entry) => {
               setSelection({
+                battleIds: entry.battleIds,
                 firstPass: entry.firstPass,
                 key: entry.key,
                 kind: "place",

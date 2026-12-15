@@ -68,14 +68,14 @@ const teamRow = (
   decision_option_slug: null,
   form_id: 150,
   game_id: null,
-  milestone_id: 1,
-  opponent_id: 9,
+  battle_id: 9,
   slot: 1,
   ...overrides,
 });
 
 const lone = (name: string, role = "boss", opponentId = 9) => ({
   name,
+  battle_id: opponentId,
   opponent_id: opponentId,
   opponent_role: role,
   sort_order: opponentId,
@@ -103,6 +103,7 @@ describe("buildMomentMilestones", () => {
             opponent_refs: [
               {
                 name: "Archie",
+                battle_id: 4,
                 opponent_id: 4,
                 opponent_role: "boss",
                 sort_order: 4,
@@ -110,6 +111,7 @@ describe("buildMomentMilestones", () => {
               },
               {
                 name: "Maxie",
+                battle_id: 2,
                 opponent_id: 2,
                 opponent_role: "boss",
                 primary_type_id: 10,
@@ -118,6 +120,7 @@ describe("buildMomentMilestones", () => {
               },
               {
                 name: "Steven",
+                battle_id: 5,
                 opponent_id: 5,
                 opponent_role: "ally",
                 sort_order: 1,
@@ -153,12 +156,14 @@ describe("buildMomentMilestones", () => {
             opponent_refs: [
               {
                 name: "Mewtwo",
+                battle_id: 9,
                 opponent_id: 9,
                 opponent_role: "boss",
                 sort_order: 1,
               },
               {
                 name: "Eusine",
+                battle_id: 10,
                 opponent_id: 10,
                 opponent_role: "boss",
                 sort_order: 2,
@@ -168,8 +173,8 @@ describe("buildMomentMilestones", () => {
         ],
         teamRows: [
           teamRow({ form_id: 150 }),
-          teamRow({ form_id: 400, opponent_id: 10 }),
-          teamRow({ form_id: 255, opponent_id: 10, slot: 2 }),
+          teamRow({ form_id: 400, battle_id: 10 }),
+          teamRow({ form_id: 255, battle_id: 10, slot: 2 }),
         ],
       }),
     );
@@ -198,15 +203,15 @@ describe("buildMomentMilestones", () => {
         teamRows: [
           teamRow({ form_id: 488, slot: 1 }),
           teamRow({ form_id: 487, slot: 2 }),
-          teamRow({ form_id: 778, opponent_id: 10, slot: 1 }),
-          teamRow({ form_id: 93, opponent_id: 10, slot: 2 }),
-          teamRow({ form_id: 121, opponent_id: 11 }),
+          teamRow({ form_id: 778, battle_id: 10, slot: 1 }),
+          teamRow({ form_id: 93, battle_id: 10, slot: 2 }),
+          teamRow({ form_id: 121, battle_id: 11 }),
           /* Your ally's Starmie is not the rogue Mega's own team. */
-          teamRow({ ally_opponent_id: 40, form_id: 120, opponent_id: 11 }),
+          teamRow({ ally_opponent_id: 40, form_id: 120, battle_id: 11 }),
           teamRow({
             ally_opponent_id: 40,
             form_id: 400,
-            opponent_id: 11,
+            battle_id: 11,
             slot: 2,
           }),
         ],
@@ -290,7 +295,7 @@ describe("buildMomentMilestones", () => {
             decision_milestone_id: 3,
             decision_option_slug: "irida",
             form_id: 400,
-            opponent_id: 10,
+            battle_id: 10,
           }),
         ],
       }),

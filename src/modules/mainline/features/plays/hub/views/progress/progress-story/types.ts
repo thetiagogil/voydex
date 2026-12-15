@@ -97,6 +97,8 @@ export type StoryPlace = {
 
 /* One step of a version group's roadmap, as the reader hands it over. */
 export type StoryRoadmapStepSource = {
+  /* The battle a battle step holds; null on a place or milestone step. */
+  battle_id: number | null;
   id: number;
   location_id: number | null;
   /* The place's name, for a place step. */
@@ -119,6 +121,8 @@ export type StoryPlacePokemonSource = {
  * milestone (which carries its own place). A place may come again.
  */
 export type StoryRoadmapStep = {
+  /* A battle fought on the way, on its own step right after its place. */
+  battleId: number | null;
   id: number;
   milestoneId: number | null;
   /* What happens at a place, in a line (pick up Oak's Parcel); null where nothing does. */
