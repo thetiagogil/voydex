@@ -74,7 +74,13 @@ export const TextLink = ({
 
   if (props.href !== undefined) {
     return (
-      <Link {...props} className={classNames}>
+      <Link
+        {...props}
+        data-slot="text-link"
+        data-control="text-link"
+        data-size={standalone ? "standalone" : "inline"}
+        className={classNames}
+      >
         {content}
       </Link>
     );
@@ -84,6 +90,9 @@ export const TextLink = ({
     <button
       type="button"
       {...(props as ComponentProps<"button">)}
+      data-slot="text-link"
+      data-control="text-link"
+      data-size={standalone ? "standalone" : "inline"}
       className={classNames}
     >
       {content}

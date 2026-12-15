@@ -91,3 +91,8 @@ component and its row.
   Today's offenders are in `scripts/design/control-looks-allow.json`, each
   with what removes it; the counts must match exactly, so the list only
   shrinks.
+- `e2e/app/same-job.spec.ts` (a browser test, run on the Mac before a UI
+  pull request merges): measures every shared control and label on every
+  page, desktop and phone, by its `data-control` and `data-size`, and fails
+  on one off its height or not a pill. Its known misses are the allow
+  list's `measured` part. A new shared control gets `data-control`.

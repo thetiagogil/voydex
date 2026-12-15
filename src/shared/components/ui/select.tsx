@@ -113,6 +113,7 @@ const SelectTrigger = ({
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
+      data-control="select-trigger"
       data-size={size}
       data-variant={variant}
       className={cn(selectTriggerVariants({ variant }), className)}

@@ -19,6 +19,9 @@ export const TagLabel = ({
   size?: "lg" | "md";
 }) => (
   <span
+    data-slot="tag-label"
+    data-control="tag-label"
+    data-size={size}
     className={cn(
       "border-line bg-surface text-ink copy-label inline-flex max-w-full items-center gap-1.5 rounded-full border",
       size === "lg" ? "min-h-9 px-3.5" : "min-h-7 px-3",

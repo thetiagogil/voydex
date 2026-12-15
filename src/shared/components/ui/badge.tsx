@@ -58,7 +58,9 @@ const Badge = ({
     render,
     state: {
       slot: "badge",
+      control: "badge",
       variant,
+      size,
     },
   });
 };

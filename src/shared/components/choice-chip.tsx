@@ -34,6 +34,10 @@ export const ChoiceChip = ({
 }: ChoiceChipProps) => (
   <button
     type="button"
+    data-slot="choice-chip"
+    data-control="choice-chip"
+    data-variant={variant}
+    data-size={size}
     aria-pressed={variant === "choice" ? pressed : undefined}
     className={cn(
       "text-13 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-transparent px-4 font-bold whitespace-nowrap transition-colors",
