@@ -30,6 +30,7 @@ import { PokemonTypeList } from "@/modules/reference/features/pokemon/components
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { SearchControl } from "@/shared/components/search-control";
+import { appRoutes } from "@/config/routes";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
@@ -54,13 +55,16 @@ import {
   AddPokemonDetailsStep,
   type AddPokemonPlacement,
 } from "@/modules/mainline/features/plays/shared/components/add-pokemon-details-step";
+import type { PokemonBuildOptions } from "@/modules/mainline/features/plays/shared/client/pokemon-build-options-reader";
+import { CodexEntryLink } from "@/modules/mainline/shared/components/codex-entry-link";
+import { toItemOptions } from "@/modules/mainline/shared/components/item-options";
+import { toMoveSlotOptions } from "@/modules/mainline/shared/components/move-slot-select";
 import {
-  AddPokemonMoreStep,
-  emptyAddPokemonBuild,
-  hasAddPokemonBuild,
-  type AddPokemonBuild,
-  type AddPokemonBuildState,
-} from "@/modules/mainline/features/plays/shared/components/add-pokemon-more-step";
+  PokemonBuildSection,
+  type PokemonBuildChoicesState,
+  type PokemonBuildValues,
+} from "@/modules/mainline/shared/components/pokemon-build-section";
+import { toNatureOptions } from "@/modules/reference/features/pokemon/components/nature-options";
 import { FactRow } from "@/shared/components/fact-row";
 
 /*
@@ -96,17 +100,60 @@ export type AddPokemonMode =
 /* The list grows as you scroll, so a whole Pokédex opens at once. */
 const choiceBatchSize = 48;
 
-/* A More details pick as the add action takes it; null when not recorded. */
+/* A build pick as the add action takes it; null when not recorded. */
 const toBuildId = (value: string, supported: boolean) =>
   supported && value ? Number(value) : null;
 
+/* Nothing picked: the build every new pick starts from. */
+const emptyBuild: PokemonBuildValues = {
+  abilityId: "",
+  gender: "any",
+  heldItemId: "",
+  moveIds: ["", "", "", ""],
+  natureId: "",
+};
+
+/* The picked form's choices, loaded once it is picked. */
+type AddPokemonBuildState =
+  | { formId: number; message: string; status: "error" }
+  | {
+      formId: number;
+      gameName: string;
+      options: PokemonBuildOptions;
+      status: "ready";
+    };
+
+/* What the shared Build section lists, from the Play's game. */
+const toBuildChoices = (
+  state: AddPokemonBuildState | null,
+): PokemonBuildChoicesState =>
+  !state
+    ? { status: "loading" }
+    : state.status === "error"
+      ? { message: state.message, status: "error" }
+      : {
+          choices: {
+            abilities: state.options.abilities.map((ability) => ({
+              info: ability.effect ?? undefined,
+              label: ability.name,
+              value: String(ability.id),
+            })),
+            heldItems: toItemOptions(state.options.heldItems, "held"),
+            moves: toMoveSlotOptions(state.options.moves),
+            movesOnDevice: state.options.movesOnDevice,
+            natures: toNatureOptions(state.options.natures),
+          },
+          status: "ready",
+        };
+
 /*
  * Add Pokémon (v3 `addMonSheet`): first which Pokémon, from the whole of the
- * Play's Pokédex in order or searched by name or number, then its nickname,
- * level and where it goes, and, if you like, More details: its nature,
- * ability, held item and moves, which load while step 2 is open. A bottom
- * sheet on phones, v3's side sheet wider. Once added, the toast offers Undo.
- * It also picks who replaces a Pokémon, from the editor.
+ * Play's Pokédex in order or searched by name or number, then the Pokémon
+ * laid out as a Plan's slot sheet: its nickname, level and where it goes,
+ * and its build (nature, ability, held item and moves), which opens in
+ * place through the same Build section as the Planner's. A bottom sheet on
+ * phones, a side sheet wider. Once added, the toast offers Undo. It also
+ * picks who replaces a Pokémon, from the editor.
  */
 export const AddPokemonSheet = ({
   mechanics,
@@ -122,7 +169,7 @@ export const AddPokemonSheet = ({
   ruleChecks = emptyRuleCheckContext,
   teamCount,
 }: {
-  /* The Play's game: More details offers only what it records. */
+  /* The Play's game: the build offers only what it records. */
   mechanics: GameMechanicsProfile;
   mode?: AddPokemonMode;
   /* The new Pokémon, so the Roster can select it. */
@@ -158,8 +205,8 @@ export const AddPokemonSheet = ({
   const [picked, setPicked] = useState<PokemonChoice | null>(null);
   const [nickname, setNickname] = useState("");
   const [level, setLevel] = useState("");
-  const [detailsOpen, setDetailsOpen] = useState(false);
-  const [build, setBuild] = useState<AddPokemonBuild>(emptyAddPokemonBuild);
+  const [buildOpen, setBuildOpen] = useState(false);
+  const [build, setBuild] = useState<PokemonBuildValues>(emptyBuild);
   const [buildState, setBuildState] = useState<AddPokemonBuildState | null>(
     null,
   );
@@ -192,6 +239,12 @@ export const AddPokemonSheet = ({
     natures: supportsGameMechanic(mechanics, gameMechanics.natures),
   };
   const pickedFormId = picked?.formId ?? null;
+  const versionGroupSlug =
+    loadState.status === "ready" ? loadState.versionGroupSlug : null;
+  const codexHref =
+    picked && versionGroupSlug && picked.speciesSlug !== preset?.speciesSlug
+      ? appRoutes.codexPokemonEntry(versionGroupSlug, picked.speciesSlug)
+      : null;
 
   /* The choices load once, the first time the sheet opens. */
   const isLoadingRef = useRef(false);
@@ -218,6 +271,7 @@ export const AddPokemonSheet = ({
         choices: result.choices,
         pokedexName: result.pokedexName,
         status: "ready",
+        versionGroupSlug: result.versionGroupSlug,
       });
 
       if (preset) {
@@ -235,7 +289,7 @@ export const AddPokemonSheet = ({
     buildState?.status === "ready" && !buildState.options.movesOnDevice,
   );
 
-  /* More details' choices load once a Pokémon is picked to add. */
+  /* The build's choices load once a Pokémon is picked to add. */
   useEffect(() => {
     if (!open || isReplace || pickedFormId === null) {
       return;
@@ -254,6 +308,7 @@ export const AddPokemonSheet = ({
             ? { formId: pickedFormId, message: result.message, status: "error" }
             : {
                 formId: pickedFormId,
+                gameName: result.gameName,
                 options: result.options,
                 status: "ready",
               },
@@ -269,8 +324,8 @@ export const AddPokemonSheet = ({
   /* Another Pokémon, or another of its patterns, starts its details over. */
   const pick = (choice: PokemonChoice | null) => {
     setPicked(choice);
-    setBuild(emptyAddPokemonBuild);
-    setDetailsOpen(false);
+    setBuild(emptyBuild);
+    setBuildOpen(false);
   };
 
   const search = (nextQuery: string) => {
@@ -400,7 +455,7 @@ export const AddPokemonSheet = ({
   const pokedexName =
     loadState.status === "ready" ? (loadState.pokedexName ?? "Pokédex") : "";
   const results = query.trim() ? filterPokemonChoices(choices, query) : choices;
-  const step = picked ? (detailsOpen ? 3 : 2) : 1;
+  const step = picked ? 2 : 1;
 
   const searchControl = (
     <SearchControl
@@ -459,22 +514,50 @@ export const AddPokemonSheet = ({
 
   const stepTwo = picked ? (
     <AddPokemonDetailsStep
+      build={
+        isReplace ? null : (
+          <PokemonBuildSection
+            id={id}
+            gameName={
+              buildState?.status === "ready" ? buildState.gameName : null
+            }
+            emptyLabel="Not recorded"
+            emptyMoveLabel="Empty move slot"
+            offers={{
+              ability: supports.abilities,
+              /* Add doesn't record a gender yet; Edit does. */
+              gender: false,
+              heldItem: supports.heldItems,
+              nature: supports.natures,
+            }}
+            open={buildOpen}
+            onOpen={() => setBuildOpen(true)}
+            values={build}
+            choices={toBuildChoices(
+              buildState?.formId === pickedFormId ? buildState : null,
+            )}
+            onChange={(changes) =>
+              setBuild((current) => ({ ...current, ...changes }))
+            }
+            onRemove={() => {
+              setBuild(emptyBuild);
+              setBuildOpen(false);
+            }}
+          />
+        )
+      }
       error={error}
       id={id}
       level={level}
-      moreDetails={
-        isReplace
-          ? null
-          : {
-              onOpen: () => setDetailsOpen(true),
-              picked: hasAddPokemonBuild(build),
-            }
-      }
       nickname={nickname}
       onLevelChange={setLevel}
       onNicknameChange={setNickname}
+      /*
+       * Another of its patterns keeps what is typed and picked: a pattern
+       * changes only its looks.
+       */
       onPatternChange={(pattern) =>
-        pick({ ...pattern, patterns: picked.patterns })
+        setPicked({ ...pattern, patterns: picked.patterns })
       }
       onPlacementChange={setPlacement}
       focusLevel={isPhone}
@@ -488,18 +571,6 @@ export const AddPokemonSheet = ({
     />
   ) : null;
 
-  const stepThree = (
-    <AddPokemonMoreStep
-      build={build}
-      error={error}
-      id={id}
-      onBuildChange={setBuild}
-      onSubmit={save}
-      state={buildState?.formId === pickedFormId ? buildState : null}
-      supports={supports}
-    />
-  );
-
   return (
     <OverlaySheet
       open={open}
@@ -510,25 +581,28 @@ export const AddPokemonSheet = ({
           ? () => document.getElementById(`${id}-search`)
           : undefined
       }
-      description={isReplace ? `Replace ${mode.name}` : undefined}
+      /* As a Plan's slot sheet: its types, then what it is here. */
+      description={
+        isReplace ? (
+          `Replace ${mode.name}`
+        ) : picked ? (
+          <FactRow
+            className="tabular-nums"
+            facts={[formatPokedexNumber(picked.number), picked.formName]}
+          />
+        ) : undefined
+      }
       title={step === 1 ? "Which Pokémon?" : (picked?.speciesName ?? "")}
       toolbar={step === 1 ? searchControl : undefined}
       headBleed={Boolean(picked)}
       meta={
         picked ? (
-          <div className="grid gap-2">
-            <FactRow
-              as="p"
-              className="text-ink-2 copy-note tabular-nums"
-              facts={[formatPokedexNumber(picked.number), picked.formName]}
-            />
-            <PokemonTypeList
-              types={getPokemonChoiceTypes(picked)}
-              badgeDisplay="icon-label"
-              badgeSize="sm"
-              className="flex gap-1.5"
-            />
-          </div>
+          <PokemonTypeList
+            types={getPokemonChoiceTypes(picked)}
+            badgeDisplay="icon-label"
+            badgeSize="sm"
+            className="flex flex-wrap gap-1.5"
+          />
         ) : undefined
       }
       head={
@@ -540,6 +614,33 @@ export const AddPokemonSheet = ({
                 picked.primaryType && isPokemonTypeSlug(picked.primaryType.slug)
                   ? picked.primaryType.slug
                   : null,
+              /*
+               * As a Plan's slot: another Pokémon, from the list again, and
+               * its Codex entry in the Play's game, unless the sheet was
+               * opened from that entry.
+               */
+              actions: (
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    disabled={isSaving}
+                    onClick={() => {
+                      pick(null);
+                      setError(null);
+                      /* The list again, with focus back in its search. */
+                      setTimeout(
+                        () => document.getElementById(`${id}-search`)?.focus(),
+                        0,
+                      );
+                    }}
+                  >
+                    <AppIcon icon={appIcons.actions.search} inline="start" />
+                    Swap Pokémon
+                  </Button>
+                  {codexHref ? <CodexEntryLink href={codexHref} /> : null}
+                </div>
+              ),
             })
           : undefined
       }
@@ -556,44 +657,26 @@ export const AddPokemonSheet = ({
             </Button>
           </>
         ) : (
-          <>
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={isSaving}
-              onClick={() => {
-                if (step === 3) {
-                  setDetailsOpen(false);
-                } else {
-                  pick(null);
-                }
-
-                setError(null);
-              }}
-            >
-              Back
-            </Button>
-
-            <Button
-              type="submit"
-              form={`${id}-form`}
-              disabled={isSaving || rosterIsFull}
-              aria-busy={isSaving}
-            >
-              {isSaving ? (
-                <Spinner data-icon="inline-start" />
-              ) : (
-                <AppIcon icon={appIcons.actions.create} inline="start" />
-              )}
-              {isReplace
-                ? `Replace with ${picked?.speciesName ?? ""}`
-                : `Add ${picked?.speciesName ?? ""}`}
-            </Button>
-          </>
+          <Button
+            type="submit"
+            form={`${id}-form`}
+            className="ml-auto"
+            disabled={isSaving || rosterIsFull}
+            aria-busy={isSaving}
+          >
+            {isSaving ? (
+              <Spinner data-icon="inline-start" />
+            ) : (
+              <AppIcon icon={appIcons.actions.create} inline="start" />
+            )}
+            {isReplace
+              ? `Replace with ${picked?.speciesName ?? ""}`
+              : `Add ${picked?.speciesName ?? ""}`}
+          </Button>
         )
       }
     >
-      {step === 1 ? stepOne : step === 2 ? stepTwo : stepThree}
+      {step === 1 ? stepOne : stepTwo}
     </OverlaySheet>
   );
 };

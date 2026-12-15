@@ -31,6 +31,8 @@ export type AddPokemonLoadState =
       choices: PokemonChoice[];
       pokedexName: string | null;
       status: "ready";
+      /* The Play's game, for the picked Pokémon's Codex entry. */
+      versionGroupSlug: string | null;
     };
 
 /*

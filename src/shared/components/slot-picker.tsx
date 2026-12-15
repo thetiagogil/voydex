@@ -28,8 +28,8 @@ export type SlotPickerGroup = {
 };
 
 /*
- * The slots of a team as small squares, six to a row: each shows its sprite
- * and number, and the picked one takes the selected tint with its border (a
+ * The slots of a team as small pills, six to a row, round as every
+ * control: each shows its sprite and number, and the picked one takes the selected tint with its border (a
  * move being previewed also marks the place it leaves, dashed). One picker
  * for the roster editor (team and reserve) and the Team Planner's slot sheet.
  */
@@ -64,7 +64,7 @@ export const SlotPicker = ({
                 disabled={Boolean(slot.disabledReason)}
                 onClick={() => onPick(slot.value)}
                 className={cn(
-                  "copy-label focus-ring flex h-15 min-w-0 flex-col items-center justify-center gap-0.5 rounded-sm border-[1.5px] tabular-nums disabled:opacity-50",
+                  "copy-label focus-ring flex h-15 min-w-0 flex-col items-center justify-center gap-0.5 rounded-full border-[1.5px] tabular-nums disabled:opacity-50",
                   isSelected
                     ? "bg-select-soft text-select-ink border-transparent"
                     : slot.tone === "from"

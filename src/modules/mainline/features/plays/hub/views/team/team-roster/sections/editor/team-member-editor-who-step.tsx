@@ -1,4 +1,5 @@
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
+import { FieldGrid } from "@/shared/components/field-grid";
 import { CheckboxCard } from "@/shared/components/checkbox-card";
 import { EditedMark } from "@/shared/components/edited-mark";
 import { SheetSection } from "@/shared/components/sheet-section";
@@ -46,7 +47,7 @@ export const TeamMemberEditorWhoStep = ({
   withSpeciesAndLevel?: boolean;
 }) => (
   <SheetSection title="Who">
-    <div className="grid gap-4 sm:grid-cols-2">
+    <FieldGrid>
       {withSpeciesAndLevel ? (
         <Field>
           <FieldLabel htmlFor={`${id}-species`}>Species</FieldLabel>
@@ -133,6 +134,6 @@ export const TeamMemberEditorWhoStep = ({
           }
         />
       ) : null}
-    </div>
+    </FieldGrid>
   </SheetSection>
 );

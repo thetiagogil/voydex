@@ -67,7 +67,7 @@ export const TeamMemberActions = ({
               size="icon"
               aria-label={codexLabel}
             >
-              <AppIcon icon={appIcons.actions.browseCodex} />
+              <AppIcon icon={appIcons.modules.codex} />
             </Button>
           ) : (
             <Button
@@ -77,7 +77,7 @@ export const TeamMemberActions = ({
               disabled
               aria-label={codexLabel}
             >
-              <AppIcon icon={appIcons.actions.browseCodex} />
+              <AppIcon icon={appIcons.modules.codex} />
             </Button>
           )
         }

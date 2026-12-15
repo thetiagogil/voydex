@@ -8,23 +8,17 @@ const squareOf = (html: string) =>
   html.match(/<span [^>]*class="([^"]*)"/)?.[1] ?? "";
 
 describe("PokemonSheetArt", () => {
-  it("draws a Pokémon that is yours as a sticker", () => {
+  it("draws every sheet's art in one plain square with no edge, yours or planned", () => {
     const html = renderToStaticMarkup(
       <PokemonSheetArt imageUrl="/pikachu.webp" name="Pikachu" />,
     );
 
-    expect(squareOf(html)).toContain("sticker");
+    expect(squareOf(html)).toContain("bg-white/70");
+    expect(squareOf(html)).not.toMatch(/sticker|border/);
     expect(html).not.toContain("brightness-0");
   });
 
-  it("draws a plain square, or the art alone, with no edge when asked", () => {
-    const html = renderToStaticMarkup(
-      <PokemonSheetArt imageUrl="/pikachu.webp" name="Pikachu" look="plain" />,
-    );
-
-    expect(squareOf(html)).toContain("bg-white/70");
-    expect(squareOf(html)).not.toMatch(/sticker|border/);
-
+  it("draws the art alone when asked", () => {
     const bare = squareOf(
       renderToStaticMarkup(
         <PokemonSheetArt imageUrl="/pikachu.webp" name="Pikachu" look="bare" />,

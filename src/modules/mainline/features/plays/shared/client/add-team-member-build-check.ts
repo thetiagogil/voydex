@@ -25,8 +25,8 @@ export type AddedBuild = {
 };
 
 /*
- * What More details picked, checked as Edit's save is: a mechanic the Play's
- * game doesn't have can't be recorded, nor a choice More details wouldn't
+ * What the build picked, checked as Edit's save is: a mechanic the Play's
+ * game doesn't have can't be recorded, nor a choice the build wouldn't
  * offer this form. Nothing picked reads nothing.
  */
 export const assertAddedBuildOffered = async (
