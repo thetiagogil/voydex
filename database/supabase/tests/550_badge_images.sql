@@ -26,10 +26,11 @@ SELECT
             WHERE
                 kind = 'badge'), 68, '68 gym badge pictures, one per design');
 SELECT
-    results_eq ($$ SELECT
+    results_eq ($$
+        SELECT
             COUNT(DISTINCT sprite_slug)::integer, COUNT(*) FILTER (WHERE sprite_slug IS DISTINCT FROM slug)::integer FROM tracking.mainline_badges
             WHERE
-                kind = 'z-crystal' $$, $$
+                kind = 'z-crystal'     $$, $$
             VALUES (12, 0) $$, '12 Z-Crystal pictures, each named after its crystal');
 SELECT
     results_eq ($$ SELECT DISTINCT

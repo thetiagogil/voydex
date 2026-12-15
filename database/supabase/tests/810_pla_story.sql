@@ -30,7 +30,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM tracking.mainline_milestone_opponent_refs
+            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
@@ -41,10 +41,10 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
+            COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 22 $$, $$
-            VALUES (117, 93, 24) $$, 'Legends: Arceus''s roadmap has 117 steps: 93 places and its 24 milestones');
+            VALUES (117, 93, 24, 11) $$, 'Legends: Arceus''s roadmap has 117 steps: 93 places and its 24 milestones, and 11 battles on the way on steps of their own');
 SELECT
     *
 FROM

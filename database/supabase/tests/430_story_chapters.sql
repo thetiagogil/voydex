@@ -4,6 +4,18 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- journey, side content says what opens it without locking, and each battle
 -- sits on the beat where it happens.
 BEGIN;
+
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
+
 SET LOCAL search_path = extensions, public;
 INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
     VALUES ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000d1', 'authenticated', 'authenticated', 'chapters@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW());
@@ -97,7 +109,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.name FROM tracking.mainline_milestone_opponent_refs
+            mainline_milestones.slug, mainline_opponents.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             WHERE
@@ -120,7 +132,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.version_group_id, mainline_milestones.slug FROM tracking.mainline_milestone_opponent_refs
+            mainline_milestones.version_group_id, mainline_milestones.slug FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             WHERE
                 mainline_milestone_opponent_refs.notes = 'Cherrygrove City'
@@ -130,7 +142,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_milestone_opponent_refs.id FROM tracking.mainline_milestone_opponent_refs
+            mainline_milestone_opponent_refs.battle_id FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             WHERE
@@ -142,7 +154,7 @@ SELECT
     results_eq ($$
         SELECT
             mainline_milestones.slug, mainline_opponents.name, max(mainline_opponent_team_members.level)
-            FROM tracking.mainline_opponent_team_members
+            FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_opponent_team_members.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             WHERE
@@ -155,12 +167,12 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug FROM tracking.mainline_milestone_opponent_refs
+            mainline_opponents.slug FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             WHERE
                 mainline_milestones.slug = 'dojo-trials' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
-            VALUES ('klara-avery-warm-up-tunnel'), ('klara-avery') $$, 'the Dojo Trials beat fights Klara or Avery in the tunnel, then at the dojo');
+            VALUES ('klara-avery'), ('klara-avery') $$, 'the Dojo Trials beat fights Klara or Avery in the tunnel, then at the dojo');
 -- X / Y: the League milestone takes in AZ; the Kiloude City rival battle is post-game.
 SELECT
     results_eq ($$
@@ -176,7 +188,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.version_group_id, mainline_opponents.name FROM tracking.mainline_milestone_opponent_refs
+            mainline_milestones.version_group_id, mainline_opponents.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             WHERE
@@ -186,13 +198,13 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug FROM tracking.mainline_milestone_opponent_refs
+            mainline_opponents.slug FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             WHERE
                 mainline_milestones.version_group_id = 18
                 AND mainline_milestones.slug = 'grass-badge' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
-            VALUES ('hop-route-2'), ('hop'), ('bede'), ('milo') $$, 'Grass Badge lists its battles in play order');
+            VALUES ('hop'), ('hop'), ('bede'), ('milo') $$, 'Grass Badge lists its battles in play order');
 -- After the credits only Johto's Kanto, through Red, still counts.
 SELECT
     results_eq ($$ SELECT DISTINCT
@@ -206,7 +218,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_milestones.version_group_id FROM tracking.mainline_milestone_opponent_refs
+            mainline_milestones.version_group_id FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             WHERE

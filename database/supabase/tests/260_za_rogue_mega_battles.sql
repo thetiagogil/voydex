@@ -3,6 +3,18 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- Legends: Z-A's rogue Mega battles: each is its own Story milestone with one
 -- rogue Mega fought in its Mega form, holding no stone, with its moves.
 BEGIN;
+
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
+
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (6);
@@ -12,7 +24,7 @@ SELECT
         SELECT
             mainline_milestones.slug, pokemon_forms.slug, mainline_opponent_team_members.level FROM tracking.mainline_milestones
             JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.milestone_id = mainline_milestones.id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.milestone_id = mainline_milestones.id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             WHERE
                 mainline_milestones.version_group_id IN (26, 27)
@@ -42,7 +54,7 @@ SELECT
                 OR (
                     SELECT
                         COUNT(*)
-                    FROM tracking.mainline_milestone_opponent_refs
+                    FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
                     WHERE
                         mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id
                         AND mainline_milestone_opponent_refs.opponent_id IN (
@@ -55,7 +67,7 @@ SELECT
                     OR (
                         SELECT
                             COUNT(*)
-                        FROM tracking.mainline_milestone_opponent_refs
+                        FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
                     WHERE
                         mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id
                         AND mainline_milestone_opponent_refs.opponent_id IN (
@@ -68,7 +80,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_opponent_team_members.id FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.id FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             WHERE
                 mainline_opponents.slug LIKE 'rogue-mega-%'
@@ -78,7 +90,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_opponent_team_members.id FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.id FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             WHERE
                 mainline_opponents.slug LIKE 'rogue-mega-%'
@@ -94,7 +106,7 @@ SELECT
         SELECT
             mainline_opponents.slug, ARRAY_AGG(mainline_opponent_team_member_moves.move_id ORDER BY mainline_opponent_team_member_moves.slot)
             FROM tracking.mainline_opponent_team_member_moves
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             WHERE
                 mainline_opponents.id BETWEEN 27011 AND 27014

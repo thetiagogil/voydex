@@ -5,6 +5,18 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- game's default moves, and the Pokédex is handed over in Professor Oak's
 -- Laboratory, where the starter is chosen.
 BEGIN;
+
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
+
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (4);
@@ -12,7 +24,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_opponents.opponent_role, mainline_milestone_opponent_refs.location_id FROM tracking.mainline_milestone_opponent_refs
+            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_opponents.opponent_role, mainline_milestone_opponent_refs.location_id FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             WHERE
@@ -23,7 +35,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            pokemon_species.slug, mainline_opponent_team_members.level, mainline_opponent_team_members.decision_option_slug FROM tracking.mainline_opponent_team_members
+            pokemon_species.slug, mainline_opponent_team_members.level, mainline_opponent_team_members.decision_option_slug FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_species ON pokemon_species.id = mainline_opponent_team_members.species_id
             WHERE
@@ -36,7 +48,7 @@ SELECT
         SELECT
             string_agg(moves.slug, ', ' ORDER BY mainline_opponent_team_member_moves.slot)
             FROM tracking.mainline_opponent_team_member_moves
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.moves ON moves.id = mainline_opponent_team_member_moves.move_id
             WHERE

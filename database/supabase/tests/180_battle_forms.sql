@@ -4,6 +4,18 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- types, never become a Play or Plan member's stored form, and name what
 -- unlocks them; opponents who battle in one are stored in it.
 BEGIN;
+
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
+
 SET LOCAL search_path = extensions, public;
 INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
     VALUES ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000f1', 'authenticated', 'authenticated', 'battle-forms@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW());
@@ -151,7 +163,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.name, pokemon_forms.slug FROM tracking.mainline_opponent_team_members
+            mainline_opponents.name, pokemon_forms.slug FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             WHERE
@@ -165,7 +177,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug, pokemon_forms.slug FROM tracking.mainline_opponent_team_members
+            mainline_opponents.slug, pokemon_forms.slug FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             WHERE

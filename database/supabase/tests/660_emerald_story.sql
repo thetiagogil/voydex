@@ -6,6 +6,18 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- milestone, the Admins sit on the beats where they are fought, and the
 -- rival's and Wally's battles on the way name their places.
 BEGIN;
+
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
+
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (5);
@@ -35,11 +47,10 @@ SELECT
         SELECT
             mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_milestone_opponent_refs.location_id, (
                 SELECT
-                    COUNT(*)::integer FROM tracking.mainline_opponent_team_members
+                    COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
                 WHERE
-                    mainline_opponent_team_members.milestone_id = mainline_milestone_opponent_refs.milestone_id
-                    AND mainline_opponent_team_members.opponent_id = mainline_milestone_opponent_refs.opponent_id)
-                FROM tracking.mainline_milestone_opponent_refs
+                    mainline_opponent_team_members.battle_id = mainline_milestone_opponent_refs.battle_id)
+                FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
                 JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
                 JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
                 WHERE
@@ -50,7 +61,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, locations.name, mainline_milestone_opponent_refs.team_size_limit FROM tracking.mainline_milestone_opponent_refs
+            mainline_milestones.slug, mainline_opponents.slug, locations.name, mainline_milestone_opponent_refs.team_size_limit FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             LEFT JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
@@ -63,10 +74,10 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
+            COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 7 $$, $$
-            VALUES (134, 102, 32) $$, 'Emerald''s roadmap has 134 steps: 102 places and its 32 milestones');
+            VALUES (134, 102, 32, 7) $$, 'Emerald''s roadmap has 134 steps: 102 places and its 32 milestones, and 7 battles on the way on steps of their own');
 SELECT
     *
 FROM

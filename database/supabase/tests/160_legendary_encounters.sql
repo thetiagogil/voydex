@@ -4,6 +4,18 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- point, optional and roaming ones are optional Side Content, and each has
 -- its team.
 BEGIN;
+
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
+
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (8);
@@ -11,7 +23,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_milestone_opponent_refs.id FROM tracking.mainline_milestone_opponent_refs
+            mainline_milestone_opponent_refs.battle_id FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
             WHERE
@@ -19,10 +31,9 @@ SELECT
                 AND NOT EXISTS (
                     SELECT
                         1
-                    FROM tracking.mainline_opponent_team_members
+                    FROM story_team_members AS mainline_opponent_team_members
                     WHERE
-                        mainline_opponent_team_members.milestone_id = mainline_milestone_opponent_refs.milestone_id
-                        AND mainline_opponent_team_members.opponent_id = mainline_milestone_opponent_refs.opponent_id
+                        mainline_opponent_team_members.battle_id = mainline_milestone_opponent_refs.battle_id
                         AND mainline_opponent_team_members.ally_opponent_id IS NULL) $$, 'every Side Content battle has a team');
 -- A legendary in Side Content never counts toward completion.
 SELECT
@@ -37,7 +48,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.name, mainline_opponents.opponent_role, mainline_opponent_team_members.level FROM tracking.mainline_opponent_team_members
+            mainline_opponents.name, mainline_opponents.opponent_role, mainline_opponent_team_members.level FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_opponent_team_members.milestone_id
             WHERE
@@ -48,7 +59,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.name, games.slug FROM tracking.mainline_milestone_opponent_refs
+            mainline_opponents.name, games.slug FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             JOIN reference.games ON games.id = mainline_opponents.game_id
             WHERE
@@ -65,7 +76,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.name, mainline_opponent_team_members.decision_option_slug FROM tracking.mainline_opponent_team_members
+            mainline_opponents.name, mainline_opponent_team_members.decision_option_slug FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_opponent_team_members.milestone_id
             WHERE
@@ -76,7 +87,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.name FROM tracking.mainline_milestone_opponent_refs
+            mainline_opponents.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             WHERE
                 mainline_milestone_opponent_refs.milestone_id = 240004
@@ -92,7 +103,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_milestone_opponent_refs.id FROM tracking.mainline_milestone_opponent_refs
+            mainline_milestone_opponent_refs.battle_id FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             WHERE
                 mainline_milestone_opponent_refs.milestone_id = 260008

@@ -4,6 +4,18 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- its game has, read by signed-in users only, and every Gen 1 to 4 team
 -- complete from the games' own trainer data; Gen 5 to 9 from reference sources.
 BEGIN;
+
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
+
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (18);
@@ -42,7 +54,7 @@ SELECT
     is_empty ($$
         SELECT
             mainline_opponent_team_member_moves.team_member_id FROM tracking.mainline_opponent_team_member_moves
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
             WHERE
                 NOT EXISTS (
                     SELECT
@@ -57,7 +69,7 @@ SELECT
 SELECT
     throws_ok ($$ INSERT INTO tracking.mainline_opponent_team_member_moves (team_member_id, slot, move_id)
         SELECT
-            id, 5, 1 FROM tracking.mainline_opponent_team_members ORDER BY id LIMIT 1 $$, '23514', NULL, 'a Pokémon has four move slots');
+            id, 5, 1 FROM story_team_members AS mainline_opponent_team_members ORDER BY id LIMIT 1 $$, '23514', NULL, 'a Pokémon has four move slots');
 SELECT
     throws_ok ($$ INSERT INTO tracking.mainline_opponent_team_member_moves (team_member_id, slot, move_id)
         SELECT
@@ -75,7 +87,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_opponent_team_members.id FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.id FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 version_group_id <= 10
                 AND NOT EXISTS (
@@ -90,7 +102,7 @@ SELECT
         SELECT
             string_agg(moves.slug, ', ' ORDER BY mainline_opponent_team_member_moves.slot)
             FROM tracking.mainline_opponent_team_member_moves
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.moves ON moves.id = mainline_opponent_team_member_moves.move_id
             WHERE
@@ -103,7 +115,7 @@ SELECT
         SELECT
             string_agg(moves.slug, ', ' ORDER BY mainline_opponent_team_member_moves.slot)
             FROM tracking.mainline_opponent_team_member_moves
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             JOIN reference.moves ON moves.id = mainline_opponent_team_member_moves.move_id
@@ -117,7 +129,7 @@ SELECT
         SELECT
             string_agg(moves.slug, ', ' ORDER BY mainline_opponent_team_member_moves.slot)
             FROM tracking.mainline_opponent_team_member_moves
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             JOIN reference.moves ON moves.id = mainline_opponent_team_member_moves.move_id
@@ -130,7 +142,7 @@ SELECT
     results_eq ($$ SELECT DISTINCT
             string_agg(moves.slug, ', ' ORDER BY mainline_opponent_team_member_moves.slot)
             FROM tracking.mainline_opponent_team_member_moves
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             JOIN reference.moves ON moves.id = mainline_opponent_team_member_moves.move_id
@@ -144,7 +156,7 @@ SELECT
         SELECT
             string_agg(moves.slug, ', ' ORDER BY mainline_opponent_team_member_moves.slot)
             FROM tracking.mainline_opponent_team_member_moves
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             JOIN reference.moves ON moves.id = mainline_opponent_team_member_moves.move_id
@@ -157,7 +169,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_opponent_team_members.id FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.id FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 NOT EXISTS (
                     SELECT
@@ -170,7 +182,7 @@ SELECT
         SELECT
             string_agg(moves.slug, ', ' ORDER BY mainline_opponent_team_member_moves.slot)
             FROM tracking.mainline_opponent_team_member_moves
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_opponent_team_members.milestone_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
@@ -186,7 +198,7 @@ SELECT
         SELECT
             string_agg(moves.slug, ', ' ORDER BY mainline_opponent_team_member_moves.slot)
             FROM tracking.mainline_opponent_team_member_moves
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.moves ON moves.id = mainline_opponent_team_member_moves.move_id
             WHERE
@@ -198,7 +210,7 @@ SELECT
         SELECT
             mainline_milestones.slug, string_agg(moves.slug, ', ' ORDER BY mainline_opponent_team_member_moves.slot)
             FROM tracking.mainline_opponent_team_member_moves
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_opponent_team_members.milestone_id
             JOIN reference.moves ON moves.id = mainline_opponent_team_member_moves.move_id

@@ -5,6 +5,18 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- Flare scientists, and the Magma and Aqua Admins, pinned so they stay as
 -- the games have them.
 BEGIN;
+
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
+
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (10);
@@ -12,7 +24,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            refs.milestone_id, opponents.slug, refs.sort_order FROM tracking.mainline_milestone_opponent_refs AS refs
+            refs.milestone_id, opponents.slug, refs.sort_order FROM views.mainline_story_battles AS refs
             JOIN tracking.mainline_opponents AS opponents ON opponents.id = refs.opponent_id
             WHERE
                 refs.milestone_id IN (120009, 120031, 120010, 120011, 120012)
@@ -21,7 +33,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            refs.milestone_id, opponents.slug, refs.sort_order FROM tracking.mainline_milestone_opponent_refs AS refs
+            refs.milestone_id, opponents.slug, refs.sort_order FROM views.mainline_story_battles AS refs
             JOIN tracking.mainline_opponents AS opponents ON opponents.id = refs.opponent_id
             WHERE
                 refs.milestone_id IN (130027, 130028, 130029, 130021)
@@ -30,27 +42,27 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            refs.milestone_id, opponents.slug, opponents.game_id, refs.sort_order FROM tracking.mainline_milestone_opponent_refs AS refs
+            refs.milestone_id, opponents.slug, opponents.game_id, refs.sort_order FROM views.mainline_story_battles AS refs
             JOIN tracking.mainline_opponents AS opponents ON opponents.id = refs.opponent_id
             WHERE
                 refs.milestone_id IN (140018, 140019, 140036, 140037, 140038, 140039, 140040)
                 AND opponents.slug ~ '^(tabitha|courtney|shelly|matt)' ORDER BY refs.milestone_id, refs.sort_order $$, $$
-            VALUES (140018, 'courtney', 23, 1), (140018, 'matt', 24, 2), (140018, 'courtney-grunt', 23, 4), (140018, 'matt-grunt', 24, 5), (140019, 'tabitha', 23, 1), (140019, 'shelly', 24, 3), (140036, 'tabitha-grunt', 23, 1), (140036, 'shelly-grunt', 24, 2), (140037, 'courtney-grunt', 23, 1), (140037, 'matt-grunt', 24, 2), (140038, 'tabitha', 23, 1), (140038, 'shelly', 24, 2), (140039, 'courtney', 23, 1), (140039, 'matt', 24, 2), (140040, 'courtney-magma-hideout', 23, 2), (140040, 'matt-aqua-hideout', 24, 3) $$, 'Omega Ruby / Alpha Sapphire: each game''s own Admins, in Story order');
+            VALUES (140018, 'courtney', 23, 1), (140018, 'matt', 24, 2), (140018, 'courtney-grunt', 23, 4), (140018, 'matt-grunt', 24, 5), (140019, 'tabitha', 23, 1), (140019, 'shelly', 24, 3), (140036, 'tabitha-grunt', 23, 1), (140036, 'shelly-grunt', 24, 2), (140037, 'courtney-grunt', 23, 1), (140037, 'matt-grunt', 24, 2), (140038, 'tabitha', 23, 1), (140038, 'shelly', 24, 2), (140039, 'courtney', 23, 1), (140039, 'matt', 24, 2), (140040, 'courtney', 23, 2), (140040, 'matt', 24, 3) $$, 'Omega Ruby / Alpha Sapphire: each game''s own Admins, in Story order');
 -- Every new battle has its full team.
 SELECT
     results_eq ($$
         SELECT
-            opponent_id, COUNT(*)::integer FROM tracking.mainline_opponent_team_members
+            opponent_id, COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
             WHERE (opponent_id BETWEEN 12034 AND 12038
                 OR opponent_id BETWEEN 13030 AND 13035
                 OR opponent_id BETWEEN 14051 AND 14060)
             AND ally_opponent_id IS NULL GROUP BY opponent_id ORDER BY opponent_id $$, $$
-        VALUES (12034, 6), (12035, 10), (12036, 6), (12037, 3), (12038, 3), (13030, 3), (13031, 2), (13032, 2), (13033, 2), (13034, 3), (13035, 2), (14051, 3), (14052, 3), (14053, 5), (14054, 2), (14055, 1), (14056, 3), (14057, 3), (14058, 5), (14059, 2), (14060, 1) $$, 'each admin battle carries its whole party');
+        VALUES (12034, 6), (12035, 10), (12036, 6), (12037, 3), (12038, 3), (13030, 3), (13031, 2), (13032, 2), (13033, 2), (13034, 3), (13035, 2), (14051, 3), (14052, 3), (14053, 5), (14054, 3), (14056, 3), (14057, 3), (14058, 5), (14059, 3) $$, 'each admin battle carries its whole party');
 -- A Grunt beside Zinzolin fights at the game's Normal Mode level.
 SELECT
     results_eq ($$
         SELECT
-            species_id, level FROM tracking.mainline_opponent_team_members
+            species_id, level FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 milestone_id = 120009
                 AND opponent_id = 12035
@@ -60,7 +72,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            members.opponent_id, forms.slug, items.slug FROM tracking.mainline_opponent_team_members AS members
+            members.opponent_id, forms.slug, items.slug FROM story_team_members AS members
             JOIN reference.pokemon_forms AS forms ON forms.id = members.form_id
             JOIN reference.items AS items ON items.id = members.held_item_id
             WHERE
@@ -70,7 +82,7 @@ SELECT
             VALUES (14053, 'mega-camerupt', 'cameruptite'), (14058, 'mega-sharpedo', 'sharpedonite') $$, 'Courtney''s Camerupt and Matt''s Sharpedo Mega Evolve at the Space Center');
 SELECT
     results_eq ($$ SELECT DISTINCT
-            forms.slug, items.slug FROM tracking.mainline_opponent_team_members AS members
+            forms.slug, items.slug FROM story_team_members AS members
             JOIN reference.pokemon_forms AS forms ON forms.id = members.form_id
             JOIN reference.items AS items ON items.id = members.held_item_id
             WHERE
@@ -81,7 +93,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            members.milestone_id, CONCAT_WS('-', members.variant_slug, members.decision_option_slug), species.slug FROM tracking.mainline_opponent_team_members AS members
+            members.milestone_id, CONCAT_WS('-', members.variant_slug, members.decision_option_slug), species.slug FROM story_team_members AS members
             JOIN reference.pokemon_species AS species ON species.id = members.species_id
             WHERE
                 members.ally_opponent_id IN (12016, 13018, 14015)
@@ -92,7 +104,7 @@ SELECT
 -- Serena's Meowstic is female, Calem's male.
 SELECT
     results_eq ($$ SELECT DISTINCT
-            split_part(members.variant_slug, '-', 1), forms.slug FROM tracking.mainline_opponent_team_members AS members
+            split_part(members.variant_slug, '-', 1), forms.slug FROM story_team_members AS members
             JOIN reference.pokemon_forms AS forms ON forms.id = members.form_id
             WHERE
                 members.milestone_id = 130028
@@ -102,7 +114,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            COUNT(DISTINCT (milestone_id, opponent_id, ally_opponent_id))::integer FROM tracking.mainline_opponent_team_members
+            COUNT(DISTINCT (milestone_id, opponent_id, ally_opponent_id))::integer FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 ally_opponent_id IS NOT NULL
                 AND version_group_id IN (12, 13, 14)

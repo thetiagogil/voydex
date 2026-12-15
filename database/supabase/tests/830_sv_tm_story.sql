@@ -29,21 +29,21 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM tracking.mainline_milestone_opponent_refs
+            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
             WHERE
                 mainline_milestones.version_group_id = 24 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id, mainline_milestone_opponent_refs.sort_order $$, $$
-            VALUES ('festival-of-masks'::text, 'kieran'::text, 'Oni Mountain'::text), ('festival-of-masks', 'carmine', 'Mossui Town'), ('loyal-three-quest', 'kieran', 'Loyalty Plaza'), ('loyal-three-quest', 'okidogi', 'Paradise Barrens'), ('loyal-three-quest', 'munkidori-titan', 'Wistful Fields') $$, 'The Teal Mask''s battles fought away from their beat name their places');
+            VALUES ('festival-of-masks'::text, 'kieran'::text, 'Oni Mountain'::text), ('festival-of-masks', 'carmine', 'Mossui Town'), ('loyal-three-quest', 'kieran', 'Loyalty Plaza'), ('loyal-three-quest', 'munkidori', 'Oni Mountain'), ('loyal-three-quest', 'okidogi', 'Paradise Barrens'), ('loyal-three-quest', 'munkidori-titan', 'Wistful Fields') $$, 'The Teal Mask''s battles fought away from their beat name their places');
 SELECT
     results_eq ($$
         SELECT
-            COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
+            COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 24 $$, $$
-            VALUES (32, 23, 9) $$, 'The Teal Mask''s roadmap has 32 steps: 23 places and its 9 milestones');
+            VALUES (32, 23, 9, 6) $$, 'The Teal Mask''s roadmap has 32 steps: 23 places and its 9 milestones, and 6 battles on the way on steps of their own');
 SELECT
     *
 FROM

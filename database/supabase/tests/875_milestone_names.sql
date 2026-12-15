@@ -67,7 +67,7 @@ SELECT
                 AND NOT EXISTS (
                     SELECT
                         1
-                    FROM tracking.mainline_milestone_opponent_refs
+                    FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
                     JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
                     WHERE
                         mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id
@@ -86,14 +86,14 @@ SELECT
                 AND (
                     SELECT
                         COUNT(DISTINCT COALESCE(mainline_opponents.game_id, 0))
-                    FROM tracking.mainline_milestone_opponent_refs
+                    FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
                     JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
                     WHERE
                         mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id
                         AND mainline_opponents.sprite_slug IS NULL) <> (
                         SELECT
                             COUNT(*)
-                        FROM tracking.mainline_milestone_opponent_refs
+                        FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
                         JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
                         WHERE
                             mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id

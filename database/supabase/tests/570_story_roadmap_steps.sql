@@ -108,6 +108,7 @@ SELECT
                 JOIN reference.locations ON locations.id = mainline_roadmap_steps.location_id
             WHERE
                 mainline_roadmap_steps.version_group_id = 1
+                AND mainline_roadmap_steps.battle_id IS NULL
                 AND locations.name = 'Route 22'),
             2,
             'Red / Blue passes Route 22 twice');
@@ -120,18 +121,20 @@ SELECT
                 mainline_roadmap_steps.version_group_id = 1
                 AND mainline_roadmap_steps.sort_order < 999 ORDER BY mainline_roadmap_steps.sort_order DESC LIMIT 1 $$, $$
         VALUES ('mewtwo'::text) $$, 'Red / Blue''s roadmap ends at Cerulean Cave');
--- The League is one step: Route 22, Route 23, Victory Road and the Indigo Plateau lead to it, then Cerulean Cave.
+-- The League is one step: Route 22 (and Blue's battle there), Route 23, Victory Road and the Indigo Plateau lead to it, then Cerulean Cave.
 SELECT
     results_eq ($$
         SELECT
-            mainline_roadmap_steps.sort_order, COALESCE(locations.name, mainline_milestones.slug)
+            mainline_roadmap_steps.sort_order, COALESCE(mainline_opponents.slug, locations.name, mainline_milestones.slug)
             FROM tracking.mainline_roadmap_steps
         LEFT JOIN reference.locations ON locations.id = mainline_roadmap_steps.location_id
         LEFT JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_roadmap_steps.milestone_id
+        LEFT JOIN tracking.mainline_battles ON mainline_battles.id = mainline_roadmap_steps.battle_id
+        LEFT JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_battles.opponent_id
         WHERE
             mainline_roadmap_steps.version_group_id = 1
-            AND mainline_roadmap_steps.sort_order BETWEEN 86 AND 998 ORDER BY mainline_roadmap_steps.sort_order $$, $$
-        VALUES (86, 'Route 22'::text), (87, 'Route 23'), (88, 'moltres'), (89, 'Indigo Plateau'), (90, 'pokemon-league'), (91, 'mewtwo') $$, 'Red / Blue''s League is one step after the Indigo Plateau, before Cerulean Cave');
+            AND mainline_roadmap_steps.sort_order BETWEEN 88 AND 998 ORDER BY mainline_roadmap_steps.sort_order $$, $$
+        VALUES (88, 'Route 22'::text), (89, 'blue-rival'), (90, 'Route 23'), (91, 'moltres'), (92, 'Indigo Plateau'), (93, 'pokemon-league'), (94, 'mewtwo') $$, 'Red / Blue''s League is one step after the Indigo Plateau, before Cerulean Cave');
 SELECT
     IS ((
             SELECT
@@ -141,8 +144,8 @@ SELECT
             WHERE
                 version_group_id = 1
                 AND sort_order < 999),
-            91,
-            'Red / Blue''s roadmap runs 1 to 91 with no gaps');
+            94,
+            'Red / Blue''s roadmap runs 1 to 94 with no gaps');
 SELECT
     IS ((
             SELECT
@@ -152,8 +155,8 @@ SELECT
             WHERE
                 version_group_id = 1
                 AND sort_order < 999),
-            91,
-            'Red / Blue''s roadmap has 91 steps');
+            94,
+            'Red / Blue''s roadmap has 94 steps');
 -- The Pewter Museum of Science is Kanto's (it was filed under Johto).
 SELECT
     results_eq ($$

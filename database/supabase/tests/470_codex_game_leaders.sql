@@ -5,9 +5,10 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- description, and anonymous visitors can read the opponents and their
 -- teams (for each leader's ace) but still nothing else of tracking.
 BEGIN;
+
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (14);
+    plan (15);
 SELECT
     has_column ('tracking', 'mainline_opponents', 'place', 'an opponent can name where it is fought');
 SELECT
@@ -24,15 +25,15 @@ SELECT
             FROM
                 tracking.mainline_opponents
             WHERE
-                place IS NOT NULL), 203, 'the 172 Gym Leaders, 9 kahunas and 22 Champions carry a place, and nobody else');
+                place IS NOT NULL), 201, 'the 170 Gym Leaders, 9 kahunas and 22 Champions carry a place, and nobody else');
 SELECT
     results_eq ($$
         SELECT
             id, place FROM tracking.mainline_opponents
             WHERE
-                id IN (1001, 10020, 15009, 16052, 18012, 23014, 25005, 14050)
+                id IN (1001, 10020, 15009, 16052, 18012, 23014, 25005)
             ORDER BY id $$, $$
-            VALUES (1001, 'Pewter City'), (10020, 'Seafoam Islands'), (14050, 'Sky Pillar'), (15009, 'Malie City'), (16052, 'Aether House'), (18012, 'Wyndon'), (23014, 'Mesagoza'), (25005, 'Blueberry Academy') $$, 'places follow each game: Blaine moved to the Seafoam Islands, Nanu holds his grand trial in Malie City and stands in at the Aether House, Nemona battles in Mesagoza');
+            VALUES (1001, 'Pewter City'), (10020, 'Seafoam Islands'), (15009, 'Malie City'), (16052, 'Aether House'), (18012, 'Wyndon'), (23014, 'Mesagoza'), (25005, 'Blueberry Academy') $$, 'places follow each game: Blaine moved to the Seafoam Islands, Nanu holds his grand trial in Malie City and stands in at the Aether House, Nemona battles in Mesagoza');
 SELECT
     throws_ok ($$ UPDATE
             tracking.mainline_opponents
@@ -74,6 +75,10 @@ SELECT
     isnt_empty ($$
         SELECT
             id FROM tracking.mainline_opponent_team_members $$, 'anonymous visitors read the opponents'' teams, for each leader''s ace');
+SELECT
+    isnt_empty ($$
+        SELECT
+            id FROM tracking.mainline_battles $$, 'anonymous visitors read the Story battles, to find each leader''s own battle');
 SELECT
     throws_ok ($$
         SELECT

@@ -6,6 +6,18 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- is named in the Story, and notes and descriptions keep to plain words.
 -- Each exception below says why it stands.
 BEGIN;
+
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
+
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (5);
@@ -50,20 +62,17 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            refs.milestone_id, refs.opponent_id FROM tracking.mainline_milestone_opponent_refs AS refs
-            WHERE
-                refs.relation_kind = 'battle-opponent'
-                AND NOT EXISTS (
+            refs.milestone_id, refs.opponent_id FROM views.mainline_story_battles AS refs
+            WHERE NOT EXISTS (
                     SELECT
                         1
-                    FROM tracking.mainline_opponent_team_members AS members
+                    FROM story_team_members AS members
                     WHERE
-                        members.milestone_id = refs.milestone_id
-                        AND members.opponent_id = refs.opponent_id) $$, 'every Story battle has a team');
+                        members.battle_id = refs.battle_id) $$, 'every Story battle has a team');
 SELECT
     is_empty ($$
         SELECT
-            members.id FROM tracking.mainline_opponent_team_members AS members
+            members.id FROM story_team_members AS members
             WHERE
                 NOT EXISTS (
                     SELECT

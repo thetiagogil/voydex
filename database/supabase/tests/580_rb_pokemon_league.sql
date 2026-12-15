@@ -5,6 +5,18 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- the Hall of Fame, so the journey has no League chapter and no separate
 -- Elite Four or Hall of Fame milestones. Every battle and team moved onto it.
 BEGIN;
+
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
+
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (11);
@@ -55,7 +67,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_opponents.opponent_role, mainline_milestone_opponent_refs.location_id, mainline_milestone_opponent_refs.notes, mainline_milestone_opponent_refs.player_side, mainline_milestone_opponent_refs.team_size_limit FROM tracking.mainline_milestone_opponent_refs
+            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_opponents.opponent_role, mainline_milestone_opponent_refs.location_id, mainline_milestone_opponent_refs.notes, mainline_milestone_opponent_refs.player_side, mainline_milestone_opponent_refs.team_size_limit FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
             WHERE
@@ -66,11 +78,10 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug, COUNT(*)::integer FROM tracking.mainline_opponent_team_members
+            mainline_opponents.slug, COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_opponent_team_members.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
-            JOIN tracking.mainline_milestone_opponent_refs ON mainline_milestone_opponent_refs.milestone_id = mainline_opponent_team_members.milestone_id
-                AND mainline_milestone_opponent_refs.opponent_id = mainline_opponent_team_members.opponent_id
+            JOIN views.mainline_story_battles AS mainline_milestone_opponent_refs ON mainline_milestone_opponent_refs.battle_id = mainline_opponent_team_members.battle_id
             WHERE
                 mainline_milestones.version_group_id = 1
                 AND mainline_milestones.slug = 'pokemon-league'
@@ -79,7 +90,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_opponent_team_members.id FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.id FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_opponent_team_members.milestone_id
             WHERE
                 mainline_milestones.slug = 'pokemon-league'
@@ -94,16 +105,15 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_opponent_team_members.id FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.id FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 mainline_opponent_team_members.version_group_id = 1
                 AND NOT EXISTS (
                     SELECT
                         1
-                    FROM tracking.mainline_milestone_opponent_refs
+                    FROM views.mainline_story_battles AS mainline_milestone_opponent_refs
                     WHERE
-                        mainline_milestone_opponent_refs.milestone_id = mainline_opponent_team_members.milestone_id
-                        AND mainline_milestone_opponent_refs.opponent_id = mainline_opponent_team_members.opponent_id
+                        mainline_milestone_opponent_refs.battle_id = mainline_opponent_team_members.battle_id
                         AND mainline_milestone_opponent_refs.version_group_id = 1) $$, 'every Red / Blue team row points at an existing battle');
 -- The League suggests the Earth Badge, and Cerulean Cave suggests the League.
 SELECT
