@@ -89,6 +89,7 @@ The roster lives in [CLAUDE.md](../CLAUDE.md#workforce) and each definition in
 - Read-only subagents (`code-reviewer`, `pokemon-domain-expert`) never edit;
   `verifier` may only produce ignored build, cache or test artifacts and must
   stop if tracked files change.
+- Specialists never delegate further.
 - Validate a specialist's evidence before relying on it; the main session
   completes verification and answers the user.
 
@@ -190,6 +191,9 @@ data.
   crossed: 150–250 lines can stay cohesive, above 250 deserves a
   responsibility review, above 400 is exceptional outside generated data,
   configuration or third-party primitives.
+- Keep route orchestration, external I/O, pure mapping or domain logic and
+  UI separate when those responsibilities change independently. Do not force
+  a file trio onto a simple use case.
 - Avoid tiny one-use helpers that make a workflow harder to follow. Runtime
   helpers do not belong in type-only files.
 

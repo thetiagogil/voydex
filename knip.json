@@ -1,6 +1,10 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.mjs"],
+  "entry": [
+    "src/**/*.test.{ts,tsx}",
+    "scripts/**/*.test.mjs",
+    "scripts/agents/*.mjs"
+  ],
   "project": ["src/**/*.{ts,tsx,css}!", "scripts/**/*.mjs!", "e2e/**/*.ts"],
   "ignoreExportsUsedInFile": true,
   "ignoreDependencies": ["supabase", "sharp"],

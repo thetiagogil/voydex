@@ -410,7 +410,8 @@ Every data fix adds a pgTAP check that failed before it (see
   owns every row; simple direct CRUD is acceptable where one table owns the
   change.
 - Multi-table or history-producing mutations use the reviewed gameplay or
-  planning functions listed in [Schema Contract](./schema-contract.md).
+  planning functions listed in [Schema Contract](./schema-contract.md),
+  one function per write; `local-db` calls stay thin adapters over them.
 
 ## Local Workflow
 
