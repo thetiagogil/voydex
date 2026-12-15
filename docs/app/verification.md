@@ -99,6 +99,12 @@ for accessibility problems. The tests live in `e2e/`, one folder per area
   the environment or `.env.local`) is on this machine, the run starts it on
   that port, or reuses whatever already serves there.
 - Tests tagged `@phone` also run at phone size (Pixel 7).
+- Playwright's Chrome hides scrollbars, and a Mac floats them over the page,
+  so a layout that only breaks where a scrollbar takes room (Windows, a Mac
+  with a mouse) never shows. `e2e/app/scrollbars.spec.ts` opens Chrome with
+  Windows-style scrollbars (`classicScrollbars` in `e2e/support/scrollbars.ts`)
+  at desktop, tablet and phone widths: every page keeps the bar's room, nothing
+  runs under it (`measurePageEdges`) and the strip it sits in is never red.
 - Tests wait for what they depend on, never for a fixed time: `waitForAction`
   (`e2e/support/actions.ts`) for a save on the device (each save counts itself
   on the page's root, `data-saves`, once it is in IndexedDB) before reloading

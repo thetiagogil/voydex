@@ -5,6 +5,12 @@
  * red of the bar's strip while you are in the page's top half and the wall's
  * colour past it: pulling down at the top shows red above the bar, pulling
  * up at the bottom shows the wall.
+ *
+ * Where a scrollbar takes room (Windows, a Mac with a mouse), the root's
+ * colour also fills the scrollbar's room whenever no scrollbar is drawn in
+ * it (a page too short to scroll, a dialog or menu holding the page still).
+ * There the root keeps the scrollbar track's colour instead
+ * (`scrollbarRoomAttribute`), so that strip never turns red.
  */
 
 /* Set on <html> while the bottom half is in view. */
@@ -70,6 +76,33 @@ export const followPageEnd = (
   update();
 };
 
+/* Set on <html> where a scrollbar takes room beside the page. */
+export const scrollbarRoomAttribute = "data-scrollbar-room";
+
+/*
+ * Whether this device's scrollbars take room (a classic bar) or float over
+ * the page (phones, a Mac's trackpad), measured on a box that always
+ * scrolls, before paint and again on resize (a mouse plugged into a Mac
+ * changes it). Serialised into the HTML like `followPageEnd`.
+ */
+export const markScrollbarRoom = (attribute: string) => {
+  const root = document.documentElement;
+  const measure = () => {
+    const probe = document.createElement("div");
+
+    probe.style.cssText =
+      "position:absolute;top:0;left:0;width:64px;height:64px;overflow:scroll;visibility:hidden;pointer-events:none";
+    root.append(probe);
+    root.toggleAttribute(attribute, probe.offsetWidth > probe.clientWidth);
+    probe.remove();
+  };
+
+  window.addEventListener("resize", measure, { passive: true });
+  measure();
+};
+
 export const pageOverscrollScript = `(${followPageEnd.toString()})(${JSON.stringify(
   pageEndAttribute,
-)}, ${isNearPageEnd.toString()})`;
+)}, ${isNearPageEnd.toString()});(${markScrollbarRoom.toString()})(${JSON.stringify(
+  scrollbarRoomAttribute,
+)})`;
