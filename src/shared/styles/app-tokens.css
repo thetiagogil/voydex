@@ -98,10 +98,12 @@
   --hill: #dbe9d4;
   --hill-2: #cddfc4;
   /*
-   * The band that opens every page but Home: the pale blue of a Pokémon
-   * Center's windows, under the top bar and the page's head.
+   * The band that opens every page: the blue of a Pokémon Center's windows,
+   * under the top bar and the page's head. A clear step deeper than the wall
+   * (and its dots), so the two never blur into one, yet calm on a tall band.
+   * ink-3 holds 4.5:1 on it down to #d3e2f8 and no deeper.
    */
-  --band-fill: #e2ebf9;
+  --band-fill: #dbe7f9;
   /* The strip the bar sits on: the Center's red roof. */
   --band-deep: var(--action);
 
