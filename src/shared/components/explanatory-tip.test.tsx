@@ -31,12 +31,12 @@ describe("ExplanatoryTip", () => {
     expect(markup).toContain('aria-label="12 of 30 found, and more"');
   });
 
-  it("keeps a picker row's faint info icon for touch screens only", () => {
+  it("keeps a picker row's faint info icon off a wide window with a mouse", () => {
     const markup = renderToStaticMarkup(
       <ExplanatoryTip inert content="Effect" triggerVariant="subtle" />,
     );
 
-    expect(markup).toContain("pointer-fine:hidden");
+    expect(markup).toContain(" md:pointer-fine:hidden");
     expect(markup).toContain('aria-hidden="true"');
   });
 });

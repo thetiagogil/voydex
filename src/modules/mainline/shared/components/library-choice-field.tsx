@@ -26,8 +26,18 @@ import {
 } from "@/shared/components/ui/combobox";
 import { menuOptionShapeClassName } from "@/shared/components/ui/menu-surface";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { HoverInfo } from "@/shared/components/hover-info";
+import { OptionTip } from "@/shared/components/option-tip";
+import {
+  TipBody,
+  TipCard,
+  TipHead,
+  TipNamed,
+  TipRow,
+  TipRows,
+  TipScroll,
+} from "@/shared/components/tip-parts";
 import { cn } from "@/shared/utils/cn";
+import { plural } from "@/shared/utils/plural";
 
 export type LibraryCreateResult =
   | { choice: LibraryChoice; status: "success" }
@@ -59,38 +69,59 @@ const toSearchText = (text: string) =>
 
 const newItemId = "new";
 
+/* The most rows a preset's tip draws, so the card fits a short window. */
+const bundleTipRows = 8;
+
 /*
- * A picker option's name and, for a choice that explains itself (Voydex's
- * rules), what it asks: on hover over the name, as every picker's option;
- * on a touch screen, which has no hover, under the name instead.
+ * A preset's tip: each of its rules with what it does, and which of them
+ * the Play already keeps. How many they are is on the preset's row, so the
+ * card doesn't count them again. A preset longer than the card names the
+ * rest on its last row, and the rows scroll where the screen leaves less
+ * room.
  */
-const ChoiceOptionLabel = ({
-  description,
-  meta,
+export const BundleTip = ({
+  choices,
+  keptIds,
   name,
 }: {
-  description?: string | null;
-  /* A quiet word after the name, such as a preset's "4 rules". */
-  meta?: string;
+  choices: readonly LibraryChoice[];
+  keptIds: readonly string[];
   name: string;
-}) => (
-  <span className="grid min-w-0 flex-1">
-    <span className="truncate">
-      <HoverInfo inline info={description} name={name} side="right">
-        {name}
-      </HoverInfo>
-      {meta ? <span className="text-ink-3 copy-meta ml-2">{meta}</span> : null}
-    </span>
-    {description ? (
-      <span
-        aria-hidden
-        className="text-ink-2 copy-meta hidden whitespace-normal pointer-coarse:block"
-      >
-        {description}
-      </span>
-    ) : null}
-  </span>
-);
+}) => {
+  const shown =
+    choices.length > bundleTipRows
+      ? choices.slice(0, bundleTipRows - 1)
+      : choices;
+  const rest = choices.slice(shown.length);
+
+  return (
+    <TipCard width="lg">
+      <TipHead name={name} />
+      <TipBody>
+        {/* On a phone the card opens over the list: its rows scroll to fit. */}
+        <TipScroll className="max-h-[calc(var(--available-height)-(--spacing(24)))]">
+          <TipRows>
+            {shown.map((choice) => (
+              <TipRow
+                key={choice.id}
+                name={choice.name}
+                detail={choice.description}
+                chip={keptIds.includes(choice.id) ? "Added" : undefined}
+                tone="plain"
+              />
+            ))}
+            {rest.length ? (
+              <TipRow
+                name={`And ${rest.length} more`}
+                detail={rest.map((choice) => choice.name).join(", ")}
+              />
+            ) : null}
+          </TipRows>
+        </TipScroll>
+      </TipBody>
+    </TipCard>
+  );
+};
 
 /*
  * The rules or tags a Play keeps, as chips (the corner × takes one off this
@@ -98,8 +129,9 @@ const ChoiceOptionLabel = ({
  * Library with a search. A name nothing has yet offers Create, which makes
  * it in your Library and adds it here; the foot links to the Library, where
  * names are fixed and deleted for good. A choice with options (Monotype's
- * type) opens them from its chip, and right after it's added; one that
- * explains itself shows an "i" with its explanation in the list.
+ * type) opens them from its chip, and right after it's added. In the list
+ * a choice that explains itself opens what it asks from its row, and a
+ * preset its rules, each with what it does (`OptionTip`).
  */
 export const LibraryChoiceField = ({
   addLabel,
@@ -224,13 +256,42 @@ export const LibraryChoiceField = ({
     if (waiting) openOptions(waiting);
   };
 
+  const getItemCard = (item: PickerItem) => {
+    if (item.bundle) {
+      return (
+        <BundleTip
+          /* In the order the list below shows them. */
+          choices={known.filter((choice) => item.bundle?.includes(choice.id))}
+          keptIds={selectedIds}
+          name={item.name}
+        />
+      );
+    }
+
+    return item.description ? (
+      <TipNamed name={item.name}>{item.description}</TipNamed>
+    ) : undefined;
+  };
+
   const renderItem = (item: PickerItem) => (
-    <ComboboxItem
+    <OptionTip
       key={item.id}
-      value={item}
-      check={false}
-      aria-label={item.isNew ? undefined : item.name}
-      aria-description={item.description ?? undefined}
+      card={item.isNew ? undefined : getItemCard(item)}
+      row={
+        <ComboboxItem
+          value={item}
+          check={false}
+          /* A preset's count is in its row, so it is in its name too. */
+          aria-label={
+            item.isNew
+              ? undefined
+              : item.bundle
+                ? `${item.name}, ${plural(item.bundle.length, noun, `${noun}s`)}`
+                : item.name
+          }
+          aria-description={item.description ?? undefined}
+        />
+      }
     >
       {item.isNew ? (
         <span className="flex min-w-0 items-center gap-2">
@@ -238,13 +299,17 @@ export const LibraryChoiceField = ({
           <span className="truncate">Create “{item.name}”</span>
         </span>
       ) : (
-        <ChoiceOptionLabel
-          description={item.description}
-          meta={item.bundle ? `${item.bundle.length} rules` : undefined}
-          name={item.name}
-        />
+        <span className="min-w-0 flex-1 truncate">
+          {/* A real space, so the row reads as its name says it. */}
+          {item.name}{" "}
+          {item.bundle ? (
+            <span className="text-ink-3 copy-meta ml-1">
+              {plural(item.bundle.length, noun, `${noun}s`)}
+            </span>
+          ) : null}
+        </span>
       )}
-    </ComboboxItem>
+    </OptionTip>
   );
 
   const create = (newName: string) =>

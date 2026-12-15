@@ -176,14 +176,24 @@ test.describe("Battle forms", () => {
     await page.getByRole("button", { name: "Edit Fuecoco" }).click();
     const editor = page.getByRole("dialog", { name: "Fuecoco" });
 
-    /* Each ability has an "i" with what it does, read aloud with it. */
+    /* Each ability says what it does from its row, read aloud with it. */
     await editor.getByRole("combobox", { name: "Ability" }).click();
     const blaze = page.getByRole("option", {
       name: /Blaze.*Powers up Fire-type moves/,
     });
     await expect(blaze).toBeVisible();
     await expectAccessible(page);
+    /* Anywhere on the row, not only on the name. */
+    const row = (await blaze.boundingBox())!;
+
+    await page.mouse.move(row.x + row.width - 10, row.y + row.height / 2, {
+      steps: 3,
+    });
+    await expect(page.locator('[data-slot="tooltip-content"]')).toContainText(
+      "Powers up Fire-type moves",
+    );
     await blaze.click();
+    await expect(page.locator('[data-slot="tooltip-content"]')).toHaveCount(0);
     /* The field reads what the picked one does, and shows it on hover. */
     const abilityField = editor.getByRole("combobox", { name: "Ability" });
     await expect(abilityField).toHaveAccessibleDescription(
@@ -193,6 +203,20 @@ test.describe("Battle forms", () => {
     await expect(page.locator('[data-slot="tooltip-content"]')).toContainText(
       "Powers up Fire-type moves",
     );
+    /* By keyboard too, and it steps aside as the list opens. */
+    await page.mouse.move(8, 8);
+    await expect(page.locator('[data-slot="tooltip-content"]')).toHaveCount(0);
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    await expect(abilityField).toBeFocused();
+    await expect(page.locator('[data-slot="tooltip-content"]')).toContainText(
+      "Powers up Fire-type moves",
+    );
+    await page.keyboard.press("Enter");
+    await expect(blaze).toBeVisible();
+    await expect(page.locator('[data-slot="tooltip-content"]')).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(blaze).toBeHidden();
     /* Every nature says what it does, the neutral ones too. */
     await editor.getByRole("combobox", { name: "Nature" }).click();
     await expect(
@@ -210,7 +234,17 @@ test.describe("Battle forms", () => {
     await page
       .getByRole("combobox", { name: "Search held item" })
       .fill("Leftovers");
-    await page.getByRole("option", { name: "Leftovers" }).click();
+    /* An item's tip shows its picture with what it does. */
+    const leftovers = page.getByRole("option", { name: "Leftovers" });
+
+    await leftovers.hover();
+    await expect(
+      page.locator('[data-slot="tooltip-content"] [data-slot="tip-head"]'),
+    ).toContainText("Leftovers");
+    await expect(
+      page.locator('[data-slot="tooltip-content"] [data-item="Leftovers"]'),
+    ).toBeVisible();
+    await leftovers.click();
     const saved = waitForAction(page);
     await editor.getByRole("button", { name: "Save", exact: true }).click();
     await saved;

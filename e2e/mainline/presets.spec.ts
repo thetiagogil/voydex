@@ -111,7 +111,7 @@ test.describe("Presets", () => {
     await expect(
       list
         .getByRole("group", { name: "Presets" })
-        .getByRole("option", { name: "Nuzlocke", exact: true }),
+        .getByRole("option", { name: "Nuzlocke, 4 rules", exact: true }),
     ).toBeVisible();
     await expect(
       list

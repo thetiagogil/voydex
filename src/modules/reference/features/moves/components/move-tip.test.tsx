@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { MoveTip } from "./move-tip";
 
 describe("MoveTip", () => {
-  it("shows a move's type and category, its figures, then what it does", () => {
+  it("shows a move's type as its mark, its category, its figures, then what it does", () => {
     const markup = renderToStaticMarkup(
       <MoveTip
         move={{
@@ -21,7 +21,11 @@ describe("MoveTip", () => {
     );
 
     expect(markup).toContain("--t:var(--type-normal)");
-    expect(markup.replace(/<[^>]+>/g, "")).toContain("Normal, Physical");
+    /* Each fact once. The type is the mark, named for a screen reader only. */
+    expect(markup.match(/Normal/g)).toHaveLength(1);
+    expect(markup).toContain('<span class="sr-only">, Normal</span>');
+    /* The category is its word: no icon repeats it. */
+    expect(markup.match(/Physical/g)).toHaveLength(1);
     expect(markup.indexOf("Power")).toBeLessThan(markup.indexOf("Accuracy"));
     expect(markup.indexOf("PP")).toBeLessThan(
       markup.indexOf("May make the target flinch."),
@@ -61,11 +65,15 @@ describe("MoveTip", () => {
     expect(bare).not.toContain("tip-body");
   });
 
-  it("falls back to the pale blue frame for a type it doesn't know", () => {
+  it("falls back to the pale blue frame for a type it doesn't know, and names it", () => {
     const markup = renderToStaticMarkup(
-      <MoveTip move={{ name: "Mystery", typeSlug: "shadow" }} />,
+      <MoveTip
+        move={{ name: "Mystery", typeName: "Shadow", typeSlug: "shadow" }}
+      />,
     );
 
     expect(markup).not.toContain("data-tint");
+    expect(markup).not.toContain("sr-only");
+    expect(markup.replace(/<[^>]+>/g, " ")).toContain("Shadow");
   });
 });

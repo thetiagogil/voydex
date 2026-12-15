@@ -1,4 +1,3 @@
-import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/move-category-icon";
 import { getMoveCategory } from "@/modules/reference/features/moves/domain/move-categories";
 import { PokemonTypeMark } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { getPokemonTypeColour } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
@@ -30,9 +29,12 @@ const formatMoveFigure = (value: number | null | undefined) => value ?? "–";
 
 /*
  * The one tip of a move, wherever a move shows (a roster's rows, the move
- * field and its list): a card in its type's colour with its type and
- * category on the frame, then its power, accuracy and PP as figures and
- * what it does. The figures are left out where none is known.
+ * field and its list): a card in its type's colour, then its power,
+ * accuracy and PP as figures and what it does. Each fact is on it once.
+ * Its type is the mark and the card's colour, with no word beside them (a
+ * type with no mark is named). Its category is the word alone, as the row
+ * the tip opens from already draws its icon. The figures are left out
+ * where none is known.
  */
 export const MoveTip = ({ move }: { move: MoveTipMove }) => {
   const type =
@@ -54,9 +56,24 @@ export const MoveTip = ({ move }: { move: MoveTipMove }) => {
             />
           ) : undefined
         }
-        name={move.name}
-        sub={<FactRow facts={[move.typeName, category?.label]} />}
-        trailing={<MoveCategoryIcon damageClass={move.category} tip={false} />}
+        name={
+          type && move.typeName ? (
+            <>
+              {move.name}
+              {/* The mark is a picture: a screen reader gets its word. */}
+              <span className="sr-only">, {move.typeName}</span>
+            </>
+          ) : (
+            move.name
+          )
+        }
+        sub={
+          type ? (
+            category?.label
+          ) : (
+            <FactRow facts={[move.typeName, category?.label]} />
+          )
+        }
       />
       {hasFigures || move.effect ? (
         <TipBody>
