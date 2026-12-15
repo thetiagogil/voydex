@@ -5,7 +5,7 @@ import { newTestEmail, newDevice } from "../support/accounts";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import { openFilters } from "../support/filters";
 import { logInToNewAccount } from "../support/auth";
-import { startPlay, uniquePlayName } from "../support/plays";
+import { getContinueCard, startPlay, uniquePlayName } from "../support/plays";
 
 /* Settings change the trainer's own preferences, so each test makes its own account. */
 test.use({ storageState: newDevice });
@@ -143,7 +143,10 @@ test.describe("Saved settings: look and feel, New Play defaults and tracking", (
 
     /* With Story off, Home never asks which partner was decided later. */
     await page.goto(`/app?play=${playId}`, { waitUntil: "networkidle" });
-    await expect(page.getByRole("link", { name: "Continue" })).toBeVisible();
+    await expect(getContinueCard(page)).toHaveAttribute(
+      "href",
+      `/app/plays/play?id=${playId}`,
+    );
     await expect(
       page.getByRole("group", { name: "First partners" }),
     ).toHaveCount(0);

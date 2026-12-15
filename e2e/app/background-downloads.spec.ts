@@ -1,6 +1,7 @@
 import { expect, test, type Page, type Route } from "../support/test";
 
 import { newDevice } from "../support/accounts";
+import { forTheAnswer } from "../support/actions";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /*
@@ -68,7 +69,14 @@ test.describe("Background game downloads", () => {
     ).json()) as { games: { slug: string }[] };
 
     await page.goto("/app");
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    /*
+     * A new device's first open makes its database and passes the trainer
+     * step, which saves and gets every tab ready before Home shows: device
+     * work, waited for as a save is.
+     */
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible(
+      forTheAnswer,
+    );
     await waitForDownloadsWritten(page);
 
     const slugs = versions.games.map((game) => game.slug).sort();
@@ -179,7 +187,14 @@ test.describe("Background game downloads", () => {
     });
 
     await page.goto("/app");
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    /*
+     * A new device's first open makes its database and passes the trainer
+     * step, which saves and gets every tab ready before Home shows: device
+     * work, waited for as a save is.
+     */
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible(
+      forTheAnswer,
+    );
     await waitForDownloadsWritten(page);
 
     const status = page.locator("[data-offline-status]");
