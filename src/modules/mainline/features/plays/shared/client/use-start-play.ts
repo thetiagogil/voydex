@@ -46,10 +46,7 @@ export const useStartPlay = () => {
   const { save } = useLocalDb();
   const [isPending, setIsPending] = useState(false);
 
-  const startPlay = async (
-    input: Omit<NewPlayInput, "startedOn">,
-    gameShortName: string,
-  ) => {
+  const startPlay = async (input: Omit<NewPlayInput, "startedOn">) => {
     if (isPending) return;
 
     setIsPending(true);
@@ -72,7 +69,7 @@ export const useStartPlay = () => {
         }),
       );
 
-      toast.success(`${gameShortName}: ${result.playName} started`);
+      toast.success(`${result.playName} started`);
       router.push(appRoutes.mainlinePlay(result.playId));
     } catch (error) {
       toast.error(describeFailure(error, step));

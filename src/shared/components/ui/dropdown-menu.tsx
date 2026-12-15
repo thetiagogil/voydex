@@ -63,7 +63,10 @@ const DropdownMenuContent = ({
   return (
     <MenuPrimitive.Portal container={stepHost ?? undefined}>
       {stepHost ? null : (
-        <MenuPrimitive.Backdrop className={menuSheetBackdropClassName} />
+        <MenuPrimitive.Backdrop
+          data-slot="menu-sheet-overlay"
+          className={menuSheetBackdropClassName}
+        />
       )}
       <MenuPrimitive.Positioner
         className={cn(

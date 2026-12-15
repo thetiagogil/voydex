@@ -165,7 +165,10 @@ const ComboboxContent = ({
   return (
     <ComboboxPrimitive.Portal container={stepHost ?? undefined}>
       {stepHost ? null : (
-        <ComboboxPrimitive.Backdrop className={menuSheetBackdropClassName} />
+        <ComboboxPrimitive.Backdrop
+          data-slot="menu-sheet-overlay"
+          className={menuSheetBackdropClassName}
+        />
       )}
       <ComboboxPrimitive.Positioner
         side={side}
