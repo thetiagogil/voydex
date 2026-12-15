@@ -1,5 +1,6 @@
 "use client";
 
+import { PlainButton } from "@/shared/components/plain-button";
 import { useId, useState, useTransition, type ReactNode } from "react";
 import { toast } from "sonner";
 
@@ -136,14 +137,9 @@ const EditText = ({
   children: ReactNode;
   onClick: () => void;
 }) => (
-  <button
-    type="button"
-    aria-haspopup="dialog"
-    onClick={onClick}
-    className="focus-ring -mx-2 -my-1 cursor-pointer rounded-full px-2 py-1 transition-colors hover:bg-white/60"
-  >
+  <PlainButton variant="inline" aria-haspopup="dialog" onClick={onClick}>
     {children}
-  </button>
+  </PlainButton>
 );
 
 /* A dialog's own state: closed to start, back to the saved value on opening. */

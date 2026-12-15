@@ -10,10 +10,6 @@ import { ComboboxItem } from "@/shared/components/ui/combobox";
 import { menuGroupLabelClassName } from "@/shared/components/ui/menu-surface";
 import { formatPokedexNumber } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 
-/* The picker's rows: the soft selected tint on the Pokémon you're reading. */
-export const pokemonDetailSpeciesSelectorActiveClassName =
-  "bg-select-soft text-select-ink";
-
 type PokemonDetailSpeciesSelectorOptionProps = {
   groupHeader?: string;
   isActive: boolean;
@@ -90,14 +86,7 @@ export const PokemonDetailSpeciesSelectorOption = ({
   return (
     <Fragment>
       <PokemonDetailSpeciesSelectorGroupHeader groupHeader={groupHeader} />
-      <ComboboxItem
-        value={pokemonItem}
-        aria-current={isActive ? "page" : undefined}
-        className={cn(
-          "min-h-14",
-          isActive && pokemonDetailSpeciesSelectorActiveClassName,
-        )}
-      >
+      <ComboboxItem value={pokemonItem} current={isActive}>
         <PokemonDetailSpeciesSelectorOptionContent pokemonItem={pokemonItem} />
       </ComboboxItem>
     </Fragment>

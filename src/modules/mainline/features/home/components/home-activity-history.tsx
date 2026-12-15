@@ -16,23 +16,16 @@ import {
 } from "@/modules/mainline/features/home/data/home-activity-model";
 import type { HomeActivity } from "@/modules/mainline/features/home/types";
 import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
+import {
+  ActivitySquare,
+  ActivitySquareButton,
+  activityLevels,
+} from "@/shared/components/activity-square";
 import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
 import { cn } from "@/shared/utils/cn";
 
 /* Phones show the last half of the weeks, so each day stays a fair size. */
 const PHONE_WEEKS = 13;
-
-/*
- * A day with nothing is an empty square with a thin line. Any moment fills
- * it in blue, deeper the more there were, so a day with one moment never
- * reads like a day with none.
- */
-const levelClassNames = [
-  "border-lip border",
-  "bg-calm/45",
-  "bg-calm/70",
-  "bg-calm",
-] as const;
 
 const describeDay = (day: HomeActivityDay) =>
   `${formatHomeActivityDay(day.day)}, ${describeHomeActivityCount(day)}`;
@@ -88,11 +81,7 @@ export const HomeActivityHistory = ({
       >
         {weeks.flatMap((week, weekIndex) =>
           week.map((day) => {
-            const className = cn(
-              "aspect-square rounded-[3px]",
-              day.future ? "bg-transparent" : levelClassNames[day.level],
-              hiddenOnPhone(weekIndex),
-            );
+            const className = cn(hiddenOnPhone(weekIndex));
 
             return day.count ? (
               <ExplanatoryTip
@@ -106,11 +95,12 @@ export const HomeActivityHistory = ({
                   />
                 }
                 trigger={
-                  <button
-                    type="button"
+                  <ActivitySquareButton
+                    level={day.level}
+                    future={day.future}
                     aria-label={describeDay(day)}
                     aria-haspopup="dialog"
-                    className={cn(className, "focus-ring")}
+                    className={className}
                     onClick={(event) => {
                       opener.current = event.currentTarget;
                       setSheetDay(day);
@@ -120,7 +110,12 @@ export const HomeActivityHistory = ({
                 }
               />
             ) : (
-              <span key={day.day} aria-hidden className={className} />
+              <ActivitySquare
+                key={day.day}
+                level={day.level}
+                future={day.future}
+                className={className}
+              />
             );
           }),
         )}
@@ -133,11 +128,8 @@ export const HomeActivityHistory = ({
         </p>
         <p aria-hidden className="text-ink-3 copy-meta flex items-center gap-1">
           Less
-          {levelClassNames.map((levelClassName) => (
-            <span
-              key={levelClassName}
-              className={cn("size-3 rounded-[3px]", levelClassName)}
-            />
+          {activityLevels.map((level) => (
+            <ActivitySquare key={level} legend level={level} />
           ))}
           More
         </p>
