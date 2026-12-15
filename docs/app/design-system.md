@@ -503,6 +503,11 @@ wall over its card.
 
 ## Components
 
+The [voydex-components skill](../../.claude/skills/voydex-components/SKILL.md)
+lists every shared component by its job, with its variants, sizes and what
+never to use instead; `npm run components:check` keeps it complete. This
+section holds the look each one keeps.
+
 Restyled primitives under `src/shared/components/ui` keep their names:
 `Button` (two looks: `default` is the page's main action, solid in the
 one red on a soft shadow; every other button is white with a thin outline: `secondary` the quiet action, `destructive` the same button for an action that

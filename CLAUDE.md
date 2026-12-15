@@ -57,6 +57,7 @@ task; use more only when the user asks for parallel work on independent scopes.
 | Subagent | `code-reviewer`           | Read-only, fresh-context defect review after non-trivial or high-risk changes             |
 | Subagent | `verifier`                | Running long or noisy gates (`verify`, `db:verify`) and reporting results without fixing  |
 | Skill    | `voydex-product-engineer` | Product, architecture and Pokémon-domain judgment for meaningful work in the main session |
+| Skill    | `voydex-components`       | Every shared component by job: check it before building UI, add new ones to it            |
 | Skill    | `shadcn`                  | Vendored shadcn/ui know-how; Soft Clay rules win where they disagree                      |
 
 - Keep one source writer at a time. Never run two writing agents against the
@@ -169,7 +170,11 @@ Voydex is quiet where you work and loud where you remember. The
 - One component per family. Primitives in `src/shared/components/ui` are one
   per job, edited in place; product components build on them and add
   meaning; screens use one of the two and never re-type a component's
-  classes. If a screen needs more, the component gets the option.
+  classes. If a screen needs more, the component gets the option. The
+  `voydex-components` skill lists every shared component by its job: check
+  it before building any UI, and add a new component to it in the same
+  change (`components:check`, part of `verify`, fails otherwise). A UI pull
+  request says which components it reused, extended and added.
 - Each colour has its jobs: the red (`action`) is the top bar and actions,
   nothing else; the blue (`calm`) says where you are and what is on (picked rows, chips and pills
   take `bg-select-soft text-select-ink`, a mode switch, a scope picker, a
