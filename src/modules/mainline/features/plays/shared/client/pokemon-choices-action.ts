@@ -11,7 +11,11 @@ import {
 } from "@/modules/mainline/features/plays/shared/client/pokemon-choices-reader";
 
 export type PokemonChoicesActionResult =
-  | ({ status: "success" } & PokemonChoices)
+  | ({
+      status: "success";
+      /* The Play's game, for a Pokémon's Codex entry in it. */
+      versionGroupSlug: string | null;
+    } & PokemonChoices)
   | { message: string; status: "error" };
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -56,7 +60,7 @@ export const loadMainlinePlayPokemonChoicesAction = async (input: {
     const playResult = await supabase
       .schema("views")
       .from("mainline_play_summary")
-      .select("generation_id")
+      .select("generation_id, version_group_slug")
       .eq("play_id", playId)
       .eq("user_id", userId)
       .maybeSingle();
@@ -72,7 +76,11 @@ export const loadMainlinePlayPokemonChoicesAction = async (input: {
       preset,
     });
 
-    return { status: "success", ...choices };
+    return {
+      status: "success",
+      versionGroupSlug: playResult.data.version_group_slug,
+      ...choices,
+    };
   } catch (error) {
     return {
       message:

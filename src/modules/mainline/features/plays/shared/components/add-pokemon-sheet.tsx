@@ -30,7 +30,9 @@ import { PokemonTypeList } from "@/modules/reference/features/pokemon/components
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { SearchControl } from "@/shared/components/search-control";
-import { Button } from "@/shared/components/ui/button";
+import { appRoutes } from "@/config/routes";
+import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { Link } from "@/shared/components/link";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
@@ -237,6 +239,12 @@ export const AddPokemonSheet = ({
     natures: supportsGameMechanic(mechanics, gameMechanics.natures),
   };
   const pickedFormId = picked?.formId ?? null;
+  const versionGroupSlug =
+    loadState.status === "ready" ? loadState.versionGroupSlug : null;
+  const codexHref =
+    picked && versionGroupSlug && picked.speciesSlug !== preset?.speciesSlug
+      ? appRoutes.codexPokemonEntry(versionGroupSlug, picked.speciesSlug)
+      : null;
 
   /* The choices load once, the first time the sheet opens. */
   const isLoadingRef = useRef(false);
@@ -263,6 +271,7 @@ export const AddPokemonSheet = ({
         choices: result.choices,
         pokedexName: result.pokedexName,
         status: "ready",
+        versionGroupSlug: result.versionGroupSlug,
       });
 
       if (preset) {
@@ -605,25 +614,40 @@ export const AddPokemonSheet = ({
                 picked.primaryType && isPokemonTypeSlug(picked.primaryType.slug)
                   ? picked.primaryType.slug
                   : null,
-              /* Another Pokémon, from the list again: the Planner's Swap. */
+              /*
+               * As a Plan's slot: another Pokémon, from the list again, and
+               * its Codex entry in the Play's game, unless the sheet was
+               * opened from that entry.
+               */
               actions: (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  disabled={isSaving}
-                  onClick={() => {
-                    pick(null);
-                    setError(null);
-                    /* The list again, with focus back in its search. */
-                    setTimeout(
-                      () => document.getElementById(`${id}-search`)?.focus(),
-                      0,
-                    );
-                  }}
-                >
-                  <AppIcon icon={appIcons.actions.search} inline="start" />
-                  Swap Pokémon
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    disabled={isSaving}
+                    onClick={() => {
+                      pick(null);
+                      setError(null);
+                      /* The list again, with focus back in its search. */
+                      setTimeout(
+                        () => document.getElementById(`${id}-search`)?.focus(),
+                        0,
+                      );
+                    }}
+                  >
+                    <AppIcon icon={appIcons.actions.search} inline="start" />
+                    Swap Pokémon
+                  </Button>
+                  {codexHref ? (
+                    <Link
+                      href={codexHref}
+                      className={buttonVariants({ variant: "secondary" })}
+                    >
+                      <AppIcon icon={appIcons.modules.codex} inline="start" />
+                      Open in Codex
+                    </Link>
+                  ) : null}
+                </div>
               ),
             })
           : undefined

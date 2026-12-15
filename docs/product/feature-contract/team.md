@@ -157,7 +157,7 @@ beside its species as its own card with the same number (never a battle form
 or a form it switches to later); a variant that only changes its looks
 (Vivillon's patterns, Unown's letters, Gastrodon's seas) is picked from a
 Pattern select in the details step instead. Then the Pokémon is laid out as
-a Plan's slot sheet (the same head, with Swap Pokémon back to the list):
+a Plan's slot sheet (the same head, with Swap Pokémon back to the list and Open in Codex for its entry in the Play's game, left out when the sheet opened from that entry):
 Nickname and level, Where it goes (team or reserve), and the shared **Build**
 section (`PokemonBuildSection`, the Planner's too): "Add build details" opens
 ability, nature and held item (each only where the game records it) and the

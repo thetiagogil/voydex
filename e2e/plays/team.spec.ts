@@ -135,6 +135,12 @@ test.describe("Team", () => {
     await picker.getByRole("button", { name: "Pidgey, #016" }).click();
 
     const details = page.getByRole("dialog", { name: "Pidgey" });
+
+    /* As a Plan's slot, its Codex entry in the Play's game is a tap away. */
+    await expect(
+      details.getByRole("link", { name: "Open in Codex" }),
+    ).toHaveAttribute("href", /\/app\/codex\/pokemon\/pidgey\?game=rb$/);
+
     const nickname = details.getByRole("textbox", { name: "Nickname" });
     await nickname.fill("Gale");
 
