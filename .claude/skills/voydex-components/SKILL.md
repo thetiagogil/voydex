@@ -84,4 +84,10 @@ component and its row.
   component in the four folders above is named in one of these files, and
   every component a row names still exists.
 - `npm run design:check` (in `npm run verify`): retired looks, hand-set text
-  sizes, gaps, corners and hand-drawn edges, tiles and bands.
+  sizes, gaps, corners and hand-drawn edges, tiles and bands. Its control
+  look rules (`scripts/design/check-control-looks.mjs`) fail when a screen
+  sets anything but layout on a shared control, draws a raw button or link
+  as a control, or exports a look in a `…ClassName` for others to wear.
+  Today's offenders are in `scripts/design/control-looks-allow.json`, each
+  with what removes it; the counts must match exactly, so the list only
+  shrinks.
