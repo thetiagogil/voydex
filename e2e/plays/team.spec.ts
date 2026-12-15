@@ -143,6 +143,8 @@ test.describe("Team", () => {
     await expect(
       details.getByRole("heading", { name: "Build", exact: true }),
     ).toBeVisible();
+    /* The pressed row is gone, so focus moves into the build. */
+    await expect(details.locator(":focus")).toContainText("Build");
     await expect(nickname).toHaveValue("Gale");
     await expect(
       details.getByRole("group", { name: "Where it goes" }),
@@ -171,8 +173,22 @@ test.describe("Team", () => {
     await expect(
       details.getByRole("combobox", { name: "Move 1: Gust" }),
     ).toBeVisible();
-    await expect(details.getByText("Remove build")).toBeVisible();
     await expectAccessible(page);
+
+    /* Remove build folds it again, focus back on the row that opens it. */
+    await details.getByRole("button", { name: "Remove build" }).click();
+    const openBuild = details.getByRole("button", {
+      name: /^Add build details/,
+    });
+    await expect(openBuild).toBeFocused();
+    await expect(nickname).toHaveValue("Gale");
+    await openBuild.click();
+    await details.getByRole("combobox", { name: /^Move 1/ }).click();
+    await page.getByRole("combobox", { name: "Search moves" }).fill("gust");
+    await page.getByRole("option", { name: /Gust/ }).click();
+    await expect(
+      details.getByRole("combobox", { name: "Move 1: Gust" }),
+    ).toBeVisible();
 
     await details.getByRole("button", { name: "Add Pidgey" }).click();
     await expect(details).toBeHidden();
