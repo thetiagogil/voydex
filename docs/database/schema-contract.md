@@ -49,27 +49,39 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   `required` and `story-unlock` prerequisites block.
 - A milestone's `location_id` is the place it happens at, one of its version
   group's places (a composite key to `reference.location_version_groups`),
-  and pins it on the Story roadmap. A battle on
-  `tracking.mainline_milestone_opponent_refs` names its own `location_id` only
-  when it is fought away from its milestone's place (Red / Blue's Route 22
-  rival battles); NULL means at the milestone's place, and the battle stays
-  owned by its milestone. `views.mainline_play_milestone_detail` exposes
-  `location_id` and `location_name`, and each `opponent_refs` entry carries
-  its own, and each `badge_refs` entry its `badge_sort_order` (its place in
-  the badge case, which can differ from Story order). Red / Blue is placed so
-  far; other journeys' places are NULL.
+  and pins it on the Story roadmap. `views.mainline_play_milestone_detail`
+  exposes `location_id` and `location_name`, and each `badge_refs` entry its
+  `badge_sort_order` (its place in the badge case, which can differ from
+  Story order).
+- `tracking.mainline_battles` holds every Story battle once, with its own
+  fixed id (`version_group_id` × 1000 + n). A battle that is a milestone (a
+  Gym Leader, the League's Elite Four) names `milestone_id` and its
+  `sort_order` there. Every other battle names no milestone: it sits on its
+  own roadmap step (`battle_id`) right after the place it is fought at, and
+  counts toward the next required milestone after that step that its game
+  reaches, or past the last one the next milestone of any kind. Nothing
+  stores that milestone: `views.mainline_story_battles` works it out, with
+  the battle's place, game and order there (the ones on the way first), and
+  each `opponent_refs` entry of the milestone detail carries its
+  `battle_id` and place. A person fought more than once is one opponent
+  with several battles (Hop on Route 2 and in Motostoke); pgTAP holds that
+  no two opponents are copies and that no battle is left off the Story.
 - `tracking.mainline_roadmap_steps` is a version group's Story roadmap in
   walkthrough order (`sort_order` 1, 2, 3, unique per version group). Each
   step is either a place you pass (`location_id`, one of the version group's
-  places) or a milestone (`milestone_id`, of the same version group, which
-  carries its own place), never both. Places may repeat for revisits; a
+  places), a battle fought on the way (`battle_id` with its place, and no
+  note) or a milestone (`milestone_id`, of the same version group, which
+  carries its own place), never two of these. Places may repeat for revisits; a
   milestone appears once, and a version group with a roadmap lists every one
   of its milestones. A place found in only one game of the version group
   (Ruby's Team Magma Hideout, Sun's Lake of the Moone) names that game in
-  `game_id`, and a Play of the other game skips the step. Signed-in read
-  only, like the other Story tables.
+  `game_id`, and a Play of the other game skips the step, as it does a battle
+  step of the other game (Ho-Oh at the Bell Tower in HeartGold). Signed-in
+  read only, like the other Story tables. Battles and opponent teams are
+  readable signed out too, for the Codex game page's leaders.
 - An opponent's team in a Story battle and the team of an ally fighting
-  beside the player there share `tracking.mainline_opponent_team_members`:
+  beside the player there share `tracking.mainline_opponent_team_members`,
+  keyed on the battle (`battle_id`):
   an ally's rows name it in `ally_opponent_id` (an opponent of the same
   version group, role `ally` when it never battles the player), are their own
   side for slots, choices and variants, and never count as the opponent's.
@@ -79,7 +91,7 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   and on which rival you have carries the starter as the choice and the
   rival as the variant, so Story narrows by the recorded starter and asks
   only for the rival. A variant's label never repeats a recorded choice.
-- `team_size_limit` on `tracking.mainline_milestone_opponent_refs` is how
+- `team_size_limit` on `tracking.mainline_battles` is how
   many of their own Pokémon the player may bring to that battle (1-5), only
   where they battle with their own team; NULL means the whole team. The
   game's own rule wins (Emerald's Space Center Multi Battle lets the player
