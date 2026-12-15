@@ -67,6 +67,45 @@ export const addTestIdChange = async (db: PGlite) => {
 };
 
 /*
+ * Red's Main Story on top of `addTestGameData`: Brock (101) and Misty
+ * (103), both counting.
+ */
+export const addTestMilestones = async (db: PGlite) => {
+  await db.exec(`
+    SET session_replication_role = replica;
+    INSERT INTO tracking.mainline_categories (id, version_group_id, slug, name, category_kind, chapter_kind, sort_order)
+      VALUES (1, 1, 'main-story', 'Main Story', 'story', 'main-story', 1);
+    INSERT INTO tracking.mainline_milestone_types (id, slug, name, sort_order)
+      VALUES (2, 'gym', 'Gym', 1);
+    INSERT INTO tracking.mainline_snapshot_policies (id, slug, name, sort_order)
+      VALUES (1, 'none', 'None', 1);
+    INSERT INTO tracking.mainline_milestones (id, version_group_id, category_id, milestone_type_id, snapshot_policy_id, slug, name, sort_order)
+      VALUES (101, 1, 1, 2, 1, 'boulder-badge', 'Boulder Badge', 1),
+        (103, 1, 1, 2, 1, 'cascade-badge', 'Cascade Badge', 3);
+    SET session_replication_role = origin;
+  `);
+};
+
+/*
+ * A later release on top of `addTestMilestones`: a counting milestone (102,
+ * Mt. Moon) added between Brock and Misty, followed by the device's rows as
+ * a game data update follows it.
+ */
+export const addTestAddedMilestone = async (db: PGlite) => {
+  await db.exec(`
+    SET session_replication_role = replica;
+    INSERT INTO tracking.mainline_milestones (id, version_group_id, category_id, milestone_type_id, snapshot_policy_id, slug, name, sort_order)
+      VALUES (102, 1, 1, 2, 1, 'mt-moon', 'Mt. Moon', 2);
+    SET session_replication_role = origin;
+  `);
+  await db.transaction((tx) =>
+    followIdChanges(tx, [
+      { added: true, id: "102", table: "tracking.mainline_milestones" },
+    ]),
+  );
+};
+
+/*
  * How many rows Postgres last learnt `table` has (`table-stats`): -1 for a
  * table it never looked at.
  */

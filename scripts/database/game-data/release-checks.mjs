@@ -11,6 +11,9 @@ import { databaseDir, rootDir } from "../context.mjs";
  *   meaning (its slug), unless the ID changes list says what happened to it.
  *   Devices follow that list (src/platform/local-db/id-changes.ts), so it
  *   only grows, and each entry must be one saved rows can follow.
+ * - Added milestones: a milestone that counts, new in a game that shipped,
+ *   has an `added` entry in the same list, so Plays already past it get it
+ *   ticked and stay complete.
  * - Schema: a schema change since the last release ships with a device
  *   update, which moves each device's existing data to the new schema.
  *
@@ -41,7 +44,16 @@ export function readLastRelease() {
   return fs.existsSync(lastReleasePath) ? readJson(lastReleasePath) : null;
 }
 
-/* The ordered ID changes list: what became of each removed or reused ID. */
+/* An entry for a new milestone that counts, rather than a changed ID. */
+export const isAdded = (change) => change.added === true;
+
+const entryKeys = (change) => Object.keys(change).sort().join();
+
+/*
+ * The ordered ID changes list: what became of each removed or reused ID
+ * ({ table, id, becomes, reason }), and each milestone that counts added to
+ * a game that shipped ({ table, id, added: true, reason }).
+ */
 export function readIdChanges() {
   const changes = readJson(idChangesPath);
   const valid =
@@ -50,14 +62,17 @@ export function readIdChanges() {
       (change) =>
         typeof change?.table === "string" &&
         typeof change.id === "string" &&
-        (change.becomes === null || typeof change.becomes === "string") &&
         typeof change.reason === "string" &&
-        change.reason.length > 0,
+        change.reason.length > 0 &&
+        (entryKeys(change) === "becomes,id,reason,table"
+          ? change.becomes === null || typeof change.becomes === "string"
+          : entryKeys(change) === "added,id,reason,table" &&
+            change.added === true),
     );
 
   if (!valid) {
     throw new Error(
-      `${path.relative(databaseDir, idChangesPath)} must be a list of { table, id, becomes, reason } (becomes is an ID or null).`,
+      `${path.relative(databaseDir, idChangesPath)} must be a list of { table, id, becomes, reason } (becomes is an ID or null) or { table, id, added: true, reason }.`,
     );
   }
 
@@ -123,7 +138,9 @@ export function findIdProblems({ idChanges, ids, lastRelease }) {
   if (!lastRelease) return [];
 
   const explained = new Set(
-    idChanges.map((change) => `${change.table} ${change.id}`),
+    idChanges
+      .filter((change) => !isAdded(change))
+      .map((change) => `${change.table} ${change.id}`),
   );
   const problems = [];
 
@@ -262,7 +279,106 @@ export async function readUserLinks(db) {
 const sameChange = (left, right) =>
   left.table === right.table &&
   left.id === right.id &&
-  left.becomes === right.becomes;
+  isAdded(left) === isAdded(right) &&
+  (isAdded(left) || left.becomes === right.becomes);
+
+const milestonesTable = "tracking.mainline_milestones";
+
+/*
+ * Every milestone with what the added check needs: its version group, and
+ * whether it counts (a Story milestone required for completion).
+ * `{ "20017": { counts: true, versionGroupId: 2 } }`.
+ */
+export async function readMilestones(db) {
+  const { rows } = await db.query(
+    `SELECT m.id::text AS id, m.version_group_id AS "versionGroupId",
+       (m.is_required_for_completion AND c.category_kind = 'story') AS counts
+     FROM tracking.mainline_milestones m
+     JOIN tracking.mainline_categories c
+       ON c.id = m.category_id AND c.version_group_id = m.version_group_id
+     ORDER BY m.id`,
+  );
+
+  return Object.fromEntries(
+    rows.map(({ counts, id, versionGroupId }) => [
+      id,
+      { counts, versionGroupId },
+    ]),
+  );
+}
+
+/*
+ * What the added milestones check reports. A milestone that counts and
+ * wasn't in the last release, in a game that had milestones then, needs an
+ * `added` entry: devices tick it in Plays already past it. A new game's
+ * milestones need none, since no Play has it yet. Each added entry names a
+ * milestone that counts and is new since the last release, once.
+ */
+export function findAddedMilestoneProblems({
+  idChanges,
+  lastRelease,
+  milestones,
+}) {
+  const problems = [];
+  const shipped = lastRelease?.ids[milestonesTable] ?? {};
+  const added = new Set();
+
+  idChanges.forEach((change, index) => {
+    if (!isAdded(change)) return;
+
+    const label = `ID change ${index + 1} (${change.table} ${change.id})`;
+
+    if (change.table !== milestonesTable) {
+      problems.push(
+        `${label}: only a milestone (${milestonesTable}) can be added.`,
+      );
+      return;
+    }
+
+    if (added.has(change.id)) {
+      problems.push(
+        `${label}: the milestone is already added by an earlier entry.`,
+      );
+    }
+
+    added.add(change.id);
+
+    if (index < (lastRelease?.idChanges ?? []).length) return;
+
+    if (!milestones[change.id]?.counts) {
+      problems.push(
+        `${label}: added entries are for milestones that count, and this one ${milestones[change.id] ? "doesn't" : "isn't there"}.`,
+      );
+    } else if (lastRelease && change.id in shipped) {
+      problems.push(
+        `${label}: the milestone was in the last release, so it isn't new.`,
+      );
+    }
+  });
+
+  if (!lastRelease) return problems;
+
+  const shippedGames = new Set(
+    Object.keys(shipped)
+      .map((id) => milestones[id]?.versionGroupId)
+      .filter((id) => id !== undefined),
+  );
+
+  for (const [id, milestone] of Object.entries(milestones)) {
+    if (
+      milestone.counts &&
+      !(id in shipped) &&
+      shippedGames.has(milestone.versionGroupId) &&
+      !added.has(id)
+    ) {
+      problems.push(
+        `${milestonesTable} ${id} is a new milestone that counts in a game that shipped; add { "table": "${milestonesTable}", "id": "${id}", "added": true, "reason": "..." } to the ID changes list.`,
+      );
+    }
+  }
+
+  return problems;
+}
 
 /*
  * What the ID changes check reports. The list only grows: devices remember
@@ -294,6 +410,9 @@ export function findIdChangeProblems({
   }
 
   idChanges.forEach((change, index) => {
+    /* The added milestones check covers these. */
+    if (isAdded(change)) return;
+
     const label = `ID change ${index + 1} (${change.table} ${change.id})`;
     const tableLinks = links.filter((link) => link.parent === change.table);
 
@@ -342,7 +461,9 @@ export function findIdChangeProblems({
         .slice(index + 1)
         .some(
           (later) =>
-            later.table === change.table && later.id === change.becomes,
+            !isAdded(later) &&
+            later.table === change.table &&
+            later.id === change.becomes,
         );
 
       if (!(change.becomes in (ids[change.table] ?? {})) && !changedLater) {

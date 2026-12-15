@@ -59,14 +59,27 @@ const versionsSchema = z.object({
       versionGroupIds: z.array(z.number().int().positive()).min(1),
     }),
   ),
-  /* What became of each removed or reused ID, applied to saved Plays. */
+  /*
+   * What became of each removed or reused ID, and each milestone that
+   * counts added to a game that shipped, applied to saved Plays. An added
+   * entry has no `becomes`, so an app from before added entries refuses the
+   * list instead of reading one as a removal.
+   */
   idChanges: z.array(
-    z.object({
-      becomes: z.string().nullable(),
-      id: z.string(),
-      reason: z.string(),
-      table: z.string().regex(tableNamePattern),
-    }),
+    z.union([
+      z.strictObject({
+        becomes: z.string().nullable(),
+        id: z.string(),
+        reason: z.string(),
+        table: z.string().regex(tableNamePattern),
+      }),
+      z.strictObject({
+        added: z.literal(true),
+        id: z.string(),
+        reason: z.string(),
+        table: z.string().regex(tableNamePattern),
+      }),
+    ]),
   ),
   /* The device schema these files fit. */
   schemaHash: z.string().regex(/^[0-9a-f]{64}$/),

@@ -4,6 +4,7 @@ import type { PGlite } from "@electric-sql/pglite";
 import {
   applyIdChanges,
   droppableTables,
+  type AddedMilestones,
   findPendingIdChanges,
   IdChangeError,
   type IdChange,
@@ -341,6 +342,217 @@ describe("applyIdChanges", () => {
   });
 });
 
+/*
+ * A milestone (12) added to Red and Blue (version group 1) between 11 and
+ * 13; 14 is Blue's own, and 15 comes after it in a DLC (version group 2).
+ */
+describe("applyIdChanges with an added milestone", () => {
+  const otherPlay = "10000000-0000-4000-8000-000000000002";
+  const scopes = "gameplay.mainline_play_optional_content_scopes";
+  const red = { game_id: 1, id: playId, version_group_id: 1 };
+  const blue = { game_id: 2, id: otherPlay, version_group_id: 1 };
+  const addMilestone = (id: string) => ({
+    added: true as const,
+    id,
+    table: milestones,
+  });
+  const timed = (playOf: string, milestoneId: number, at: string) => ({
+    completed_at: at,
+    created_at: at,
+    milestone_id: milestoneId,
+    notes: `Ticked ${milestoneId}.`,
+    play_id: playOf,
+    updated_at: at,
+  });
+  const context: AddedMilestones = new Map([
+    [
+      "12",
+      {
+        gameId: null,
+        later: [
+          { gameId: null, id: 13 },
+          { gameId: 2, id: 14 },
+          { gameId: null, id: 16 },
+        ],
+        versionGroupId: 1,
+      },
+    ],
+    [
+      "15",
+      { gameId: null, later: [{ gameId: null, id: 17 }], versionGroupId: 2 },
+    ],
+    ["18", { gameId: 2, later: [{ gameId: null, id: 13 }], versionGroupId: 1 }],
+  ]);
+  const applyAdded = (snapshot: UserSnapshot, changes: IdChange[]) =>
+    applyIdChanges(snapshot, changes, {
+      milestones: context,
+      shape,
+      targets: new Map(),
+    });
+
+  it("ticks it in a Play past it, at the next tick's time, with no record", () => {
+    const records = [added(progress, tick(13))];
+    const snapshot: UserSnapshot = {
+      changes: records,
+      tables: {
+        [plays]: [red],
+        [progress]: [
+          timed(playId, 11, "2026-01-01T00:00:00+00:00"),
+          timed(playId, 16, "2026-03-01T00:00:00+00:00"),
+          timed(playId, 13, "2026-02-01T00:00:00+00:00"),
+        ],
+      },
+    };
+
+    expect(applyAdded(snapshot, [addMilestone("12")])).toEqual({
+      changes: records,
+      tables: {
+        [plays]: [red],
+        [progress]: [
+          ...snapshot.tables[progress]!,
+          { ...timed(playId, 12, "2026-02-01T00:00:00+00:00"), notes: null },
+        ],
+      },
+    });
+  });
+
+  it("leaves a Play that hasn't reached it, to see it as its next", () => {
+    const snapshot: UserSnapshot = {
+      changes: [],
+      tables: {
+        [plays]: [red],
+        [progress]: [timed(playId, 11, "2026-01-01T00:00:00+00:00")],
+      },
+    };
+
+    expect(applyAdded(snapshot, [addMilestone("12")])).toBe(snapshot);
+  });
+
+  it("only counts a later tick for the Play's own game", () => {
+    /* 14 is Blue's: a Red Play can't be past 12 through it. */
+    const snapshot: UserSnapshot = {
+      changes: [],
+      tables: {
+        [plays]: [red, blue],
+        [progress]: [
+          timed(playId, 14, "2026-01-01T00:00:00+00:00"),
+          timed(otherPlay, 14, "2026-01-02T00:00:00+00:00"),
+        ],
+      },
+    };
+
+    expect(applyAdded(snapshot, [addMilestone("12")]).tables[progress]).toEqual(
+      [
+        ...snapshot.tables[progress]!,
+        { ...timed(otherPlay, 12, "2026-01-02T00:00:00+00:00"), notes: null },
+      ],
+    );
+  });
+
+  it("only ticks a milestone of one game in that game's Plays", () => {
+    const snapshot: UserSnapshot = {
+      changes: [],
+      tables: {
+        [plays]: [red, blue],
+        [progress]: [
+          timed(playId, 13, "2026-01-01T00:00:00+00:00"),
+          timed(otherPlay, 13, "2026-01-02T00:00:00+00:00"),
+        ],
+      },
+    };
+
+    expect(applyAdded(snapshot, [addMilestone("18")]).tables[progress]).toEqual(
+      [
+        ...snapshot.tables[progress]!,
+        { ...timed(otherPlay, 18, "2026-01-02T00:00:00+00:00"), notes: null },
+      ],
+    );
+  });
+
+  it("ticks a DLC milestone only in a Play with that DLC", () => {
+    const snapshot: UserSnapshot = {
+      changes: [],
+      tables: {
+        [plays]: [red, blue],
+        [progress]: [
+          timed(playId, 17, "2026-01-01T00:00:00+00:00"),
+          timed(otherPlay, 17, "2026-01-02T00:00:00+00:00"),
+        ],
+        [scopes]: [{ game_id: 1, play_id: playId, version_group_id: 2 }],
+      },
+    };
+
+    expect(applyAdded(snapshot, [addMilestone("15")]).tables[progress]).toEqual(
+      [
+        ...snapshot.tables[progress]!,
+        { ...timed(playId, 15, "2026-01-01T00:00:00+00:00"), notes: null },
+      ],
+    );
+  });
+
+  it("keeps a tick already there, and doesn't bring back a deleted one", () => {
+    const ticked: UserSnapshot = {
+      changes: [],
+      tables: {
+        [plays]: [red],
+        [progress]: [
+          timed(playId, 12, "2026-01-01T00:00:00+00:00"),
+          timed(playId, 13, "2026-01-02T00:00:00+00:00"),
+        ],
+      },
+    };
+    const untickedByYou: UserSnapshot = {
+      changes: [deleted(progress, tick(12))],
+      tables: {
+        [plays]: [red],
+        [progress]: [timed(playId, 13, "2026-01-02T00:00:00+00:00")],
+      },
+    };
+
+    expect(applyAdded(ticked, [addMilestone("12")])).toBe(ticked);
+    expect(applyAdded(untickedByYou, [addMilestone("12")])).toBe(untickedByYou);
+  });
+
+  it("does nothing where the device lacks the milestone's game data", () => {
+    const snapshot: UserSnapshot = {
+      changes: [],
+      tables: {
+        [plays]: [red],
+        [progress]: [timed(playId, 13, "2026-01-01T00:00:00+00:00")],
+      },
+    };
+
+    expect(applyAdded(snapshot, [addMilestone("99")])).toBe(snapshot);
+  });
+
+  it("refuses an added entry for anything but a milestone", () => {
+    expect(() =>
+      applyAdded({ changes: [], tables: {} }, [
+        { added: true, id: "1", table: "reference.moves" },
+      ]),
+    ).toThrow("Only a milestone can be added");
+  });
+
+  it("ticks it after earlier entries, as a merge into a later milestone", () => {
+    /* 10 merged into 13 first: the Play is then past 12. */
+    const snapshot: UserSnapshot = {
+      changes: [],
+      tables: {
+        [plays]: [red],
+        [progress]: [timed(playId, 10, "2026-01-01T00:00:00+00:00")],
+      },
+    };
+
+    expect(
+      applyAdded(snapshot, [merge(milestones, "10", "13"), addMilestone("12")])
+        .tables[progress],
+    ).toEqual([
+      { ...timed(playId, 10, "2026-01-01T00:00:00+00:00"), milestone_id: 13 },
+      { ...timed(playId, 12, "2026-01-01T00:00:00+00:00"), notes: null },
+    ]);
+  });
+});
+
 describe("droppableTables", () => {
   it("names only tables of yours that point at game data", () => {
     for (const table of droppableTables) {
@@ -366,6 +578,12 @@ describe("findPendingIdChanges", () => {
   it("refuses a list that changed an entry the device followed", () => {
     expect(() =>
       findPendingIdChanges([first], [{ ...first, becomes: "12" }]),
+    ).toThrow(IdChangeError);
+    expect(() =>
+      findPendingIdChanges(
+        [{ becomes: null, id: "12", table: milestones }],
+        [{ added: true, id: "12", table: milestones }],
+      ),
     ).toThrow(IdChangeError);
     expect(() =>
       findPendingIdChanges([first, second], [{ ...first, id: "9" }]),

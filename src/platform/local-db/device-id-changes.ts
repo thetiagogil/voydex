@@ -1,7 +1,10 @@
 import {
+  addedTable,
   applyIdChanges,
   IdChangeError,
+  isAdded,
   targetId,
+  type AddedMilestones,
   type GameLink,
   type IdChange,
   type IdChangeShape,
@@ -111,7 +114,7 @@ export const readIdChangeTargets = async (
   const wanted = new Map<string, Set<string>>();
 
   for (const change of changes) {
-    if (change.becomes === null) continue;
+    if (isAdded(change) || change.becomes === null) continue;
 
     wanted.set(
       change.table,
@@ -141,13 +144,81 @@ export const readIdChangeTargets = async (
   return targets;
 };
 
-/* The ID changes this device's rows have had, in order. */
-export const readAppliedIdChanges = async (db: Queryable) =>
-  runQuery<IdChange>(
+/*
+ * What the changes' added milestones need, where the device has their game
+ * data: each one's game and version group, and the milestones that count
+ * after it in Story order (chapter, then the milestone's own order), in
+ * that order. A chapter played in any order beside its own isn't after
+ * it.
+ */
+export const readAddedMilestones = async (
+  db: Queryable,
+  changes: readonly IdChange[],
+): Promise<AddedMilestones> => {
+  const ids = changes
+    .filter((change) => isAdded(change) && change.table === addedTable)
+    .map((change) => change.id);
+
+  if (!ids.length) return new Map();
+
+  const rows = await runQuery<{
+    game_id: number | null;
+    id: string;
+    later: { gameId: number | null; id: number }[];
+    version_group_id: number;
+  }>(
     db,
-    `SELECT table_name AS "table", id, becomes
+    `SELECT m.id::text AS id, m.game_id, m.version_group_id,
+       coalesce((
+         SELECT jsonb_agg(jsonb_build_object('id', l.id, 'gameId', l.game_id)
+           ORDER BY lc.sort_order, l.sort_order, l.id)
+         FROM tracking.mainline_milestones l
+         JOIN tracking.mainline_categories lc
+           ON lc.id = l.category_id AND lc.version_group_id = l.version_group_id
+         WHERE l.version_group_id = m.version_group_id
+           AND l.is_required_for_completion
+           AND lc.category_kind = 'story'
+           AND (lc.sort_order, l.sort_order, l.id) > (c.sort_order, m.sort_order, m.id)
+           AND NOT (lc.id <> c.id AND lc.plays_in_any_order AND c.plays_in_any_order)
+       ), '[]'::jsonb) AS later
+     FROM tracking.mainline_milestones m
+     JOIN tracking.mainline_categories c
+       ON c.id = m.category_id AND c.version_group_id = m.version_group_id
+     WHERE m.id::text = ANY ($1)`,
+    [ids],
+  );
+
+  return new Map(
+    rows.map((row) => [
+      row.id,
+      {
+        gameId: row.game_id,
+        later: row.later,
+        versionGroupId: row.version_group_id,
+      },
+    ]),
+  );
+};
+
+/* The ID changes this device's rows have had, in order. */
+export const readAppliedIdChanges = async (
+  db: Queryable,
+): Promise<IdChange[]> => {
+  const rows = await runQuery<{
+    added: boolean;
+    becomes: string | null;
+    id: string;
+    table: string;
+  }>(
+    db,
+    `SELECT table_name AS "table", id, becomes, added
      FROM device.id_changes ORDER BY position`,
   );
+
+  return rows.map(({ added, becomes, id, table }) =>
+    added ? { added: true, id, table } : { becomes, id, table },
+  );
+};
 
 /* How many ID changes this device's rows have had. */
 export const countAppliedIdChanges = async (db: Queryable) => {
@@ -167,13 +238,23 @@ export const recordIdChanges = async (
   if (!list.length) return;
 
   await db.query(
-    `INSERT INTO device.id_changes (position, table_name, id, becomes)
-     SELECT position, change ->> 'table', change ->> 'id', change ->> 'becomes'
+    `INSERT INTO device.id_changes (position, table_name, id, becomes, added)
+     SELECT position, change ->> 'table', change ->> 'id', change ->> 'becomes',
+       (change ->> 'added')::boolean
      FROM jsonb_array_elements($1::jsonb) WITH ORDINALITY AS list (change, position)
      ON CONFLICT (position) DO NOTHING`,
     [
       JSON.stringify(
-        list.map(({ becomes, id, table }) => ({ becomes, id, table })),
+        list.map((change) =>
+          isAdded(change)
+            ? { added: true, becomes: null, id: change.id, table: change.table }
+            : {
+                added: false,
+                becomes: change.becomes,
+                id: change.id,
+                table: change.table,
+              },
+        ),
       ),
     ],
   );
@@ -203,9 +284,10 @@ export const bringSnapshotUpToDate = async (
 
   const shape = await readIdChangeShape(db);
   const targets = await readIdChangeTargets(db, pending, shape);
+  const milestones = await readAddedMilestones(db, pending);
 
   return {
-    ...applyIdChanges(snapshot, pending, { shape, targets }),
+    ...applyIdChanges(snapshot, pending, { milestones, shape, targets }),
     idChanges: applied.length,
   };
 };

@@ -10,7 +10,7 @@
  *                                           launch on)
  *
  * It loads the device schema and the seeds (no development fixtures) into an
- * in-memory PGlite, runs the ID and schema checks, and writes to
+ * in-memory PGlite, runs the ID, added milestone and schema checks, and writes to
  * public/game-data/ one shared base file, one file per game (a version group
  * with its expansions), one learnsets file per game and the version list,
  * versions.json. File names carry a hash of their content, so a device
@@ -26,6 +26,7 @@ import { rootDir } from "../context.mjs";
 import { hashDeviceSchemaSql, readDeviceSchemaSql } from "../device-schema.mjs";
 import { relativePath } from "../files.mjs";
 import {
+  findAddedMilestoneProblems,
   findIdChangeProblems,
   findIdProblems,
   findSchemaProblems,
@@ -34,6 +35,7 @@ import {
   readIdChanges,
   readDroppableTables,
   readLastRelease,
+  readMilestones,
   readReleaseIds,
   readUserLinks,
 } from "./release-checks.mjs";
@@ -81,6 +83,11 @@ try {
       lastRelease,
       links: await readUserLinks(db),
     }),
+    ...findAddedMilestoneProblems({
+      idChanges,
+      lastRelease,
+      milestones: await readMilestones(db),
+    }),
     ...findSchemaProblems({ deviceUpdates, lastRelease, schemaHash }),
   ];
 
@@ -91,7 +98,7 @@ try {
       console.error(`  ...and ${problems.length - 40} more.`);
     }
     console.error(
-      "\nAdd each removed or reused ID to database/game-data/id-changes.json, and each schema change to database/device-updates/.",
+      "\nAdd each removed or reused ID, and each new milestone that counts, to database/game-data/id-changes.json, and each schema change to database/device-updates/.",
     );
     process.exitCode = 1;
   } else {
