@@ -209,22 +209,22 @@ test.describe("Progress", () => {
     await expect(
       routeDetail.getByRole("button", { name: /^Blue/ }),
     ).toBeVisible();
-    /* Its Pokémon, by how you meet them, as sprites with their names a sheet away. */
-    await expect(
-      routeDetail.getByRole("region", { name: "Tall grass" }),
-    ).toBeVisible(forTheAnswer);
-    await expect(
-      routeDetail.getByRole("img", { name: "Spearow" }),
-    ).toBeVisible();
+    /* Its Pokémon, each once as a small picture, their ways and levels a sheet away. */
+    await expect(routeDetail.getByRole("img", { name: "Spearow" })).toBeVisible(
+      forTheAnswer,
+    );
+    await expect(routeDetail.getByRole("img", { name: "Spearow" })).toHaveCount(
+      1,
+    );
     await routeDetail.getByRole("button", { name: "See details" }).click();
     const details = page.getByRole("dialog", { name: "Pokémon at Route 22" });
-    /* Each rod is its own group: Magikarp on the Old Rod, Poliwag from the Good Rod on. */
+    /* Each Pokémon once, with each rod it bites on: Magikarp the Old Rod, Poliwag the Good Rod. */
     await expect(
-      details.getByRole("region", { name: "Old Rod" }),
-    ).toContainText("Magikarp");
+      details.getByRole("listitem").filter({ hasText: "Magikarp" }),
+    ).toContainText("Old Rod");
     await expect(
-      details.getByRole("region", { name: "Good Rod" }),
-    ).toContainText("Poliwag");
+      details.getByRole("listitem").filter({ hasText: "Poliwag" }),
+    ).toContainText("Good Rod");
     await expect(details.getByText(/rod not recorded/)).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(details).toBeHidden();
@@ -236,6 +236,33 @@ test.describe("Progress", () => {
     const badge = storyDetail(page, "Boulder Badge");
     await expect(badge.getByRole("button", { name: /^Brock/ })).toBeVisible();
     await expect(badge.getByRole("button", { name: /^Blue/ })).toHaveCount(0);
+  });
+
+  test("keeps the side panel in place while a battle's sheet is open", async ({
+    page,
+  }) => {
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await page
+      .getByRole("region", { name: "Main game route" })
+      .getByRole("button", { name: /^Boulder Badge Pewter Gym/ })
+      .click();
+    const badge = storyDetail(page, "Boulder Badge");
+
+    await expect(badge.getByRole("button", { name: /^Brock/ })).toBeVisible();
+    /* Down the route, the panel stays at the top of the screen. */
+    await page.mouse.wheel(0, 1200);
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(400);
+    /* Under the open sheet the panel is hidden from the roles, so it is found by its part. */
+    const panel = page.locator('[data-slot="list-with-panel-panel"]');
+    const before = await panel.boundingBox();
+
+    await badge.getByRole("button", { name: /^Brock/ }).click();
+    await expect(page.getByRole("dialog", { name: "Brock" })).toBeVisible();
+    expect((await panel.boundingBox())?.y).toBe(before?.y);
   });
 
   test("lists only the Play's own game's Pokémon at a place @phone", async ({

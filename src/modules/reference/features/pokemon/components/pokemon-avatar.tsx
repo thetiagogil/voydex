@@ -4,6 +4,7 @@ import {
   type PokemonPictureShape,
 } from "@/modules/reference/features/pokemon/components/pokemon-picture";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
+import type { PokemonTipFacts } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
@@ -34,6 +35,7 @@ export const PokemonAvatar = ({
   noTip,
   shape,
   tint,
+  tipRows,
   typeSlugs,
 }: {
   art?: "pokemon" | "portrait";
@@ -59,6 +61,8 @@ export const PokemonAvatar = ({
    * the trainer's type). Left out, the first of `typeSlugs` tints it.
    */
   tint?: string | null;
+  /* Rows its tip adds under the head: where a place has it and at what levels. */
+  tipRows?: PokemonTipFacts["rows"];
   /*
    * Every type it has, in order: the first tints the disc and its tip, and
    * the tip shows them all. Empty where the caller doesn't know them.
@@ -84,7 +88,7 @@ export const PokemonAvatar = ({
     picture
   ) : (
     <PokemonTip
-      pokemon={{ detail, imageUrl, name, typeSlugs }}
+      pokemon={{ detail, imageUrl, name, rows: tipRows, typeSlugs }}
       trigger={picture}
     />
   );
