@@ -13,7 +13,11 @@ The command runs documentation validation, the retired-design guard, the
 component list check, formatting, lint, type-checking, architecture boundaries, the game data files
 with their release checks and the Codex's pre-built files (which run every
 Codex reader against the seeds), Knip, Vitest, and the production build. `design:check` fails on any reference to the journal design
-that Soft Clay replaced; see [Design System](./design-system.md).
+that Soft Clay replaced; see [Design System](./design-system.md). It also
+fails when a screen sets a shared control's corner, height, padding, edge,
+fill or text, draws a raw button or link as a control, or exports a look for
+others to wear (`scripts/design/control-looks-allow.json` holds today's
+offenders, each with the slice of #516 that removes it).
 `components:check` fails when a shared component is missing from the
 `voydex-components` skill's list, or the list names one that is gone. `knip` fails
 on a file, export, type or package nothing uses; its settings are in
