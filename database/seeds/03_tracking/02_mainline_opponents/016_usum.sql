@@ -115,10 +115,6 @@ INSERT INTO tracking.mainline_opponents (
   (16045, 16, NULL, 'totem-ribombee', 'Totem Ribombee', 'totem', 12, 18, NULL, NULL, 37),
   -- Faba (boss; Aether Paradise entrance)
   (16046, 16, NULL, 'faba', 'Faba', 'boss', NULL, NULL, 'faba', NULL, 38),
-  -- Faba (boss; Aether Paradise labs, second battle)
-  (16047, 16, NULL, 'faba-labs', 'Faba', 'boss', NULL, NULL, 'faba', NULL, 39),
-  -- Faba (boss; Episode RR, Aether Paradise exterior)
-  (16048, 16, NULL, 'faba-rr', 'Faba', 'boss', NULL, NULL, 'faba', NULL, 40),
   -- Plumeria (boss)
   (16049, 16, NULL, 'plumeria', 'Plumeria', 'boss', NULL, NULL, 'plumeria', NULL, 41),
   -- Dulse (boss, ultra-sun; Ultra Recon Squad)
