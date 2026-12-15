@@ -203,9 +203,12 @@ test.describe("Overview on a phone", () => {
   }) => {
     await startPhonePlay(page);
 
-    /* A brand-new Play still opens on its partner and first steps. */
-    await expect(page.getByText("Bulbasaur is your partner")).toBeVisible();
+    /*
+     * A new Play opens on the same Overview, with Start here between the
+     * objective and the team until its steps are done or it is closed.
+     */
     await recordShownObjective(page);
+    await page.getByRole("button", { name: "Hide Start here" }).click();
 
     const journey = page.getByRole("region", { name: "Boulder Badge" });
     const team = page.getByRole("region", { name: "Your team" });

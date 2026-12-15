@@ -2,7 +2,6 @@ import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { startPlay, uniquePlayName } from "../support/plays";
-import { forTheAnswer, waitForAction } from "../support/actions";
 
 test.describe("New Play", () => {
   test("starts a Play with a partner @phone", async ({ page }) => {
@@ -13,9 +12,6 @@ test.describe("New Play", () => {
       partner: "Charmander",
     });
 
-    await expect(
-      page.getByRole("region", { name: "Charmander is your partner" }),
-    ).toBeVisible();
     await expect(
       /* Its card, or on a phone the small Pokémon in the team's row. */
       page.getByRole("region", { name: "Your team" }).getByRole("link", {
@@ -30,36 +26,6 @@ test.describe("New Play", () => {
     await page.goto("/app/plays");
     await expect(
       page.getByRole("link", { name: new RegExp(name) }),
-    ).toBeVisible();
-  });
-
-  test("decides the partner later, from Overview", async ({ page }) => {
-    await startPlay(page, {
-      game: "Pokémon Gold, 1999",
-      name: uniquePlayName("Johto run"),
-      partner: null,
-    });
-
-    const partnerChoice = page.getByRole("region", {
-      name: "Which Pokémon did you choose?",
-    });
-
-    await partnerChoice
-      .getByRole("button", { name: "Totodile is my partner" })
-      .click();
-    const saved = waitForAction(page);
-    await partnerChoice
-      .getByRole("button", { name: "Choose Totodile" })
-      .click();
-    await saved;
-
-    await expect(
-      page.getByRole("region", { name: "Totodile is your partner" }),
-    ).toBeVisible(forTheAnswer);
-    await expect(
-      page.getByRole("region", { name: "Your team" }).getByRole("link", {
-        name: "Totodile Water",
-      }),
     ).toBeVisible();
   });
 

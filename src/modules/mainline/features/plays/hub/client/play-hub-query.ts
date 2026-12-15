@@ -285,9 +285,12 @@ export const getMainlinePlayOverviewData = async (
   });
   const next = data.nextMilestone;
 
-  /* A choice records through Story's form, so Overview reads it as Story does. */
+  /*
+   * A choice records through Story's form, so Overview reads it as Story
+   * does. The partner is chosen on its card instead.
+   */
   if (
-    !data.freshPlay &&
+    !data.partnerChoice &&
     next?.milestone_id != null &&
     Array.isArray(next.decision_options) &&
     next.decision_options.length > 0

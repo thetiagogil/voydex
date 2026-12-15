@@ -36,25 +36,19 @@ type PokemonCardProps = {
   /* The one picked (a Planner pick, the evolution you are reading): its type's tint inside a ring. */
   picked?: boolean;
   /*
-   * `md` is the grid card. `sm` fits three cards in a narrow card; `fluid` is
-   * `sm` on phones and `md` from `sm` up.
+   * `md` is the grid card. `sm` fits three cards in a narrow card.
    */
   size?: PokemonCardSize;
   subtitle?: string | null;
   types: PokemonCardType[];
 };
 
-export type PokemonCardSize = "fluid" | "md" | "sm";
+export type PokemonCardSize = "md" | "sm";
 
 const sizeClassNames: Record<
   PokemonCardSize,
   { art: string; circle: string; name: string }
 > = {
-  fluid: {
-    art: "size-14.5 sm:size-19.5",
-    circle: "size-15.5 sm:size-21",
-    name: "text-13",
-  },
   md: {
     art: "size-19.5",
     circle: "size-21",
@@ -73,7 +67,7 @@ const sizeClassNames: Record<
  * never moves its number, art or name.
  */
 const paddingClassNames: Record<
-  "md" | "sm",
+  PokemonCardSize,
   { picked: string; plain: string }
 > = {
   md: { picked: "px-1.5 pt-1.5 pb-2.5", plain: "px-2 pt-2 pb-3" },
@@ -114,9 +108,7 @@ export const PokemonCard = ({
       className={cn(
         "relative flex h-full min-w-0 flex-col items-center rounded-lg text-center transition-transform duration-150 hover:-translate-y-0.75",
         picked ? "sticker sticker-type-band" : "plain-card",
-        paddingClassNames[size === "sm" ? "sm" : "md"][
-          picked ? "picked" : "plain"
-        ],
+        paddingClassNames[size][picked ? "picked" : "plain"],
         className,
       )}
     >

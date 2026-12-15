@@ -35,12 +35,12 @@ import { buildMainlinePlayBadgeCase } from "@/modules/mainline/features/plays/hu
 import {
   getOverviewMilestoneSummary,
   type MainlinePlayOverviewMilestoneRows,
+  type OverviewMilestone,
 } from "@/modules/mainline/features/plays/hub/views/overview/data/overview-milestones-mapper";
 import {
   buildOverviewPartnerChoice,
-  findOverviewPartnerMilestone,
+  findPendingPartnerMilestone,
   getOverviewPartnerFormIds,
-  isOverviewFreshPlay,
   type OverviewPartnerFormRows,
 } from "@/modules/mainline/features/plays/hub/views/overview/data/partner-choice-mapper";
 import {
@@ -53,6 +53,7 @@ import {
   getTeamRosterSummary,
   getTeamRuleBreakers,
 } from "@/modules/mainline/features/plays/hub/views/team/team-roster/sections/roster/team-roster-model";
+import { getOverviewStartSteps } from "@/modules/mainline/features/plays/hub/views/overview/data/start-here";
 import { orderPlayMilestones } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import {
   describeRuleConfig,
@@ -136,28 +137,37 @@ const getOverviewTeamCount = (overview: MainlinePlayOverview | null) =>
   (overview?.active_team_count ?? 0) + (overview?.reserve_team_count ?? 0);
 
 /*
- * The partner options to read for a brand-new Play's hero, or none once the
- * Play is under way.
+ * The partner milestone while the partner is still to choose. A Play that
+ * tracks no Story has no objective card to choose it in.
+ */
+const getPendingPartnerMilestone = (params: {
+  orderedMilestones: OverviewMilestone[];
+  overview: MainlinePlayOverview | null;
+  play: MainlinePlaySummary;
+}) =>
+  params.overview?.story_tracking_enabled === false
+    ? null
+    : findPendingPartnerMilestone(
+        params.orderedMilestones,
+        params.play.version_group_id,
+      );
+
+/*
+ * The partner options to read while the partner is still to choose, or none
+ * once it is recorded.
  */
 export const getMainlinePlayOverviewPartnerFormIds = (params: {
   milestoneRows: MainlinePlayOverviewMilestoneRows;
   overview: MainlinePlayOverview | null;
   play: MainlinePlaySummary;
 }): number[] => {
-  const orderedMilestones = orderPlayMilestones(params.milestoneRows);
-  const partnerMilestone = findOverviewPartnerMilestone(
-    orderedMilestones,
-    params.play.version_group_id,
-  );
+  const partnerMilestone = getPendingPartnerMilestone({
+    orderedMilestones: orderPlayMilestones(params.milestoneRows),
+    overview: params.overview,
+    play: params.play,
+  });
 
-  return partnerMilestone &&
-    isOverviewFreshPlay({
-      orderedMilestones,
-      partnerMilestone,
-      teamCount: getOverviewTeamCount(params.overview),
-    })
-    ? getOverviewPartnerFormIds(partnerMilestone)
-    : [];
+  return partnerMilestone ? getOverviewPartnerFormIds(partnerMilestone) : [];
 };
 
 /*
@@ -190,7 +200,7 @@ export const buildMainlinePlayOverviewData = (params: {
   latestCatches?: OverviewCatch[];
   milestoneRows: MainlinePlayOverviewMilestoneRows;
   overview: MainlinePlayOverview | null;
-  /* Read only for a brand-new Play (see getMainlinePlayOverviewPartnerFormIds). */
+  /* Read only while the partner is still to choose (see getMainlinePlayOverviewPartnerFormIds). */
   partnerRows: OverviewPartnerFormRows | null;
   play: MainlinePlaySummary;
   teamPreviewRows: MainlinePlayTeamPreviewRows;
@@ -202,29 +212,42 @@ export const buildMainlinePlayOverviewData = (params: {
     types: params.milestoneRows.types,
   };
   const partnerMilestone = params.partnerRows
-    ? findOverviewPartnerMilestone(
+    ? getPendingPartnerMilestone({
         orderedMilestones,
-        params.play.version_group_id,
-      )
+        overview: params.overview,
+        play: params.play,
+      })
     : null;
-  const partner =
-    partnerMilestone && params.partnerRows
-      ? buildOverviewPartnerChoice({
-          formRows: params.partnerRows,
-          milestone: partnerMilestone,
-          orderedMilestones,
-        })
-      : null;
 
   return {
     badgeCase: buildMainlinePlayBadgeCase(badgeRows),
     countedPokedexCount: params.countedPokedexCount ?? 1,
-    freshPlay: partner ? { partner } : null,
     latestCatches: params.latestCatches ?? [],
     nextDecisionMilestone: null,
     ...getOverviewMilestoneSummary(orderedMilestones),
     overview: params.overview,
+    partnerChoice:
+      partnerMilestone && params.partnerRows
+        ? buildOverviewPartnerChoice({
+            formRows: params.partnerRows,
+            milestone: partnerMilestone,
+          })
+        : null,
     play: params.play,
+    startSteps: getOverviewStartSteps({
+      pokedexMarkCount:
+        (params.overview?.pokedex_caught_count ?? 0) +
+        (params.overview?.pokedex_seen_count ?? 0),
+      recordedMilestoneCount: orderedMilestones.filter(
+        (milestone) => milestone.is_completed,
+      ).length,
+      teamCount: getOverviewTeamCount(params.overview),
+      /* As the Pokédex card: tracked, and the game has one to fill. */
+      tracksPokedex:
+        params.overview?.pokedex_tracking_enabled !== false &&
+        (params.overview?.required_pokedex_species_count ?? 0) > 0,
+      tracksStory: params.overview?.story_tracking_enabled !== false,
+    }),
     teamPreview: buildMainlinePlayOverviewTeamPreview(params.teamPreviewRows),
     timelinePreview: params.timelinePreview,
     /* Its trophies (the League, trials), gold in Latest moments as in History. */

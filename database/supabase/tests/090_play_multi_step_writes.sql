@@ -5,7 +5,7 @@ SET LOCAL search_path = extensions, public;
 INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
     VALUES ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000c1', 'authenticated', 'authenticated', 'multi-step-a@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW()), ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000d2', 'authenticated', 'authenticated', 'multi-step-b@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW());
 SELECT
-    plan (37);
+    plan (39);
 SELECT
     set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000c1', TRUE);
 CREATE TEMPORARY TABLE alola ON COMMIT DROP AS
@@ -604,6 +604,29 @@ SELECT
                     FROM mistakes
                     WHERE
                         label = 'kept')), '23503', NULL, 'a deleted Pokémon cannot be deleted twice');
+-- A game that hands you your partner has no partner milestone: a later choice
+-- of Pokémon (Yellow's fossil) is never the partner.
+SELECT
+    results_eq ($$
+        SELECT
+            games.slug::text FROM reference.games
+            WHERE
+                gameplay.find_mainline_partner_milestone (games.id) IS NULL ORDER BY games.slug $$, $$
+            VALUES ('lets-go-eevee'::text), ('lets-go-pikachu'), ('yellow') $$, 'only the games that hand you your partner have no partner milestone');
+SELECT
+    set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000c1', TRUE);
+CREATE TEMPORARY TABLE kanto ON COMMIT DROP AS
+SELECT
+    result_play_id AS play_id
+FROM
+    gameplay.create_mainline_play (p_game_id => 3, p_name => 'Yellow Run');
+SELECT
+    throws_ok (FORMAT($$
+            SELECT
+                gameplay.choose_mainline_play_partner (%L, 8) $$, (
+                    SELECT
+                        play_id
+                    FROM kanto)), '23503', NULL, 'a fossil is not a partner choice in Yellow');
 -- No client role outside the owner reaches the new functions anonymously.
 SELECT
     ok (NOT has_function_privilege('anon', 'gameplay.choose_mainline_play_partner(uuid, integer)', 'EXECUTE')

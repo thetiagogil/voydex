@@ -26,7 +26,7 @@ type RecordMilestoneButtonProps = Omit<
 
 /*
  * The one button that records a Story milestone, wherever it sits (Overview's
- * next objective, the partner hero, Story's panel): the page's main action,
+ * next objective, Story's panel): the page's main action,
  * led by a check, its long names wrapping on phones instead of overflowing,
  * or one short word there where the name is already beside it (`phoneLabel`).
  */

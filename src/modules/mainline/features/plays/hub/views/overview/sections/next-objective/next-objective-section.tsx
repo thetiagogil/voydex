@@ -40,6 +40,7 @@ import {
   getOverviewMilestoneWhere,
   type OverviewMilestone,
 } from "@/modules/mainline/features/plays/hub/views/overview/data/overview-milestones-mapper";
+import type { OverviewPartnerChoice } from "@/modules/mainline/features/plays/hub/views/overview/data/partner-choice-mapper";
 import {
   ObjectiveCard,
   ObjectiveEyebrow,
@@ -52,6 +53,8 @@ import { buttonVariants } from "@/shared/components/ui/button";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
+
+import { PartnerPicks } from "./partner-picks";
 
 type ShownObjective = {
   chapter: ChapterProgress | null;
@@ -177,7 +180,8 @@ export const NextObjectiveProvider = ({
  * it leaves you on Overview, and from 1024px on Story's page, where the
  * milestone shows beside the route. `inset` sits in the objective's card
  * (tablets and the computer); `section` stands on its own under the team
- * (phones), its stamps a 44px tap each.
+ * (phones). Either way a stamp is a 44px place drawn a little inside it, so
+ * neighbours' rims never touch.
  */
 export const OverviewStampCard = ({
   playId,
@@ -226,7 +230,6 @@ export const OverviewStampCard = ({
       }}
       label="Stamps"
       slapMilestoneId={handover === "stamping" ? shownId : null}
-      smallMarks={variant === "inset"}
       stamps={stamps}
     />
   );
@@ -261,9 +264,9 @@ export const OverviewStampCard = ({
         />
         <Card size="sm">
           {/*
-           * Six across, each stamp a whole tap, and room between the rows:
-           * a stamp's rim stands out past its tap. The row takes 6px of
-           * the card's room each side, so six 44px taps fit a 320px phone.
+           * Six across, each stamp a whole tap, and room between the rows.
+           * The row takes 6px of the card's room each side, so six 44px
+           * taps fit a 320px phone.
            */}
           {grid("-mx-1.5 grid-cols-6 gap-x-1.5 gap-y-3")}
         </Card>
@@ -282,10 +285,10 @@ export const OverviewStampCard = ({
         <span className="text-ink-3 font-semibold tabular-nums">{count}</span>
       </p>
       {/*
-       * A badge case: small stamps in even rows, six across beside
-       * the objective and nine where the card stacks from 640px, so a
-       * game with seventeen stays as short as one with eight. Room all
-       * round, so a lift, slap or focus ring is never cut.
+       * A badge case: stamps in even rows, six across beside the
+       * objective and nine where the card stacks from 640px, so a game
+       * with seventeen stays as short as one with eight. Room all round,
+       * so a lift, slap or focus ring is never cut.
        */}
       {grid(
         "grid-cols-6 gap-x-2 gap-y-3 px-4 pt-3 pb-4 sm:grid-cols-9 lg:grid-cols-6",
@@ -304,10 +307,13 @@ export const OverviewStampCard = ({
  * the milestone. On the computer the stamp card sits in the same card, beside the
  * words from 1024px and under them below that; on phones it stands apart
  * (`OverviewStampCard`).
+ * While the partner is still to choose, that is the objective: the card
+ * offers the partners to tap where its buttons would be (`PartnerPicks`).
  */
 export const NextObjectiveSection = ({
   decisionRecord,
   layout,
+  partnerChoice = null,
   playId,
 }: {
   /* The page's main button when the next milestone is a choice: it records in place. */
@@ -317,10 +323,15 @@ export const NextObjectiveSection = ({
    * round Add a note share one line, and the stamp card stands apart.
    */
   layout: "computer" | "phone";
+  /* The partner still to choose, when that is the next objective. */
+  partnerChoice?: OverviewPartnerChoice | null;
   playId: string;
 }) => {
   const { afterAnimation, handover, shown } = useNextObjective();
   const nextMilestone = shown.milestone;
+  const choosesPartner =
+    partnerChoice !== null &&
+    partnerChoice.milestoneId === nextMilestone?.milestone_id;
   /* Where it stands, in the words of Story's chapter heading. */
   const chapter = shown.chapter ? formatChapterProgress(shown.chapter) : null;
   const where = nextMilestone ? getOverviewMilestoneWhere(nextMilestone) : null;
@@ -351,48 +362,50 @@ export const NextObjectiveSection = ({
         },
       }}
       actions={
-        <div
-          className={cn(
-            "contents",
-            /* One line on phones: the main button takes the room left. */
-            layout === "phone" && "flex items-center gap-3 *:first:flex-1",
-          )}
-        >
-          {nextMilestone?.milestone_id != null ? (
-            hasMilestoneDecision(nextMilestone) ? (
-              (decisionRecord ?? (
-                <RecordMilestoneButton
-                  href={appRoutes.mainlinePlayProgressStoryRecord(
-                    playId,
-                    nextMilestone.milestone_id,
-                  )}
-                  label={`Record ${nextMilestone.milestone_name}`}
+        choosesPartner ? undefined : (
+          <div
+            className={cn(
+              "contents",
+              /* One line on phones: the main button takes the room left. */
+              layout === "phone" && "flex items-center gap-3 *:first:flex-1",
+            )}
+          >
+            {nextMilestone?.milestone_id != null ? (
+              hasMilestoneDecision(nextMilestone) ? (
+                (decisionRecord ?? (
+                  <RecordMilestoneButton
+                    href={appRoutes.mainlinePlayProgressStoryRecord(
+                      playId,
+                      nextMilestone.milestone_id,
+                    )}
+                    label={`Record ${nextMilestone.milestone_name}`}
+                    phoneLabel="Record"
+                  />
+                ))
+              ) : (
+                <PlayRecordButton
+                  milestoneId={nextMilestone.milestone_id}
+                  milestoneName={nextMilestone.milestone_name ?? "Milestone"}
+                  /* The title names it right above the button. */
                   phoneLabel="Record"
+                  nextObjective={
+                    getNextObjectiveRecord(nextMilestone, shown.position) ??
+                    undefined
+                  }
                 />
-              ))
+              )
             ) : (
-              <PlayRecordButton
-                milestoneId={nextMilestone.milestone_id}
-                milestoneName={nextMilestone.milestone_name ?? "Milestone"}
-                /* The title names it right above the button. */
-                phoneLabel="Record"
-                nextObjective={
-                  getNextObjectiveRecord(nextMilestone, shown.position) ??
-                  undefined
-                }
-              />
-            )
-          ) : (
-            <Link
-              href={appRoutes.mainlinePlayProgressStory(playId)}
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              <AppIcon icon={appIcons.milestones.story} />
-              See the Story
-            </Link>
-          )}
-          <AddNoteDialog iconOnly={layout === "phone"} playId={playId} />
-        </div>
+              <Link
+                href={appRoutes.mainlinePlayProgressStory(playId)}
+                className={buttonVariants({ variant: "secondary" })}
+              >
+                <AppIcon icon={appIcons.milestones.story} />
+                See the Story
+              </Link>
+            )}
+            <AddNoteDialog iconOnly={layout === "phone"} playId={playId} />
+          </div>
+        )
       }
     >
       <ObjectiveEyebrow
@@ -407,6 +420,9 @@ export const NextObjectiveSection = ({
         {nextMilestone?.milestone_name ?? "Every milestone recorded"}
       </h2>
       {where ? <ObjectiveWhere>{where}</ObjectiveWhere> : null}
+      {choosesPartner ? (
+        <PartnerPicks options={partnerChoice.options} playId={playId} />
+      ) : null}
     </ObjectiveCard>
   );
 };

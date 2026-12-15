@@ -12,9 +12,20 @@ CREATE FUNCTION gameplay.find_mainline_partner_milestone (p_game_id integer)
     SET search_path = ''
     AS $$
     -- The partner milestone is the game's first milestone, in Story order,
-    -- whose decision is a choice of Pokémon.
+    -- when its decision is a choice of Pokémon. A game that hands you your
+    -- partner (Yellow, the Let's Go games) opens on another milestone and has
+    -- none: a later choice of Pokémon (a fossil) is never the partner.
     SELECT
-        mainline_milestones.id
+        CASE WHEN EXISTS (
+            SELECT
+                1
+            FROM
+                tracking.mainline_milestone_decision_options
+            WHERE
+                mainline_milestone_decision_options.milestone_id = mainline_milestones.id
+                AND mainline_milestone_decision_options.pokemon_species_id IS NOT NULL) THEN
+            mainline_milestones.id
+        END
     FROM
         reference.games
         JOIN tracking.mainline_milestones ON mainline_milestones.version_group_id = games.version_group_id
@@ -24,14 +35,6 @@ CREATE FUNCTION gameplay.find_mainline_partner_milestone (p_game_id integer)
             AND mainline_categories.version_group_id = mainline_milestones.version_group_id
     WHERE
         games.id = p_game_id
-        AND EXISTS (
-            SELECT
-                1
-            FROM
-                tracking.mainline_milestone_decision_options
-            WHERE
-                mainline_milestone_decision_options.milestone_id = mainline_milestones.id
-                AND mainline_milestone_decision_options.pokemon_species_id IS NOT NULL)
     ORDER BY
         mainline_categories.sort_order,
         mainline_milestones.sort_order,
@@ -658,7 +661,7 @@ COMMENT ON FUNCTION gameplay.add_mainline_play_event (UUID, TEXT, TEXT, TEXT, TE
 
 COMMENT ON FUNCTION gameplay.create_mainline_play (INTEGER, TEXT, DATE, TEXT, INTEGER[], INTEGER, INTEGER, JSONB, BOOLEAN, TEXT, BOOLEAN) IS 'Atomically starts a playing Play for the caller with its settings (Story, Pokédex mode and collectible tracking, from the arguments, else the caller''s saved New Play defaults, else on / caught_and_seen / on), owned expansions, challenge rules (each with its options), and optional first partner: recorded through the game partner milestone and decision when the game offers that partner as a choice, otherwise added to slot 1 with its own Added moment. Runs as SECURITY INVOKER.';
 
-COMMENT ON FUNCTION gameplay.find_mainline_partner_milestone (INTEGER) IS 'The game''s partner milestone: its first milestone, in Story order, whose decision is a choice of Pokémon. Null when the game hands you your partner. Shared by the partner write functions. Runs as SECURITY INVOKER over client-readable tracking data.';
+COMMENT ON FUNCTION gameplay.find_mainline_partner_milestone (INTEGER) IS 'The game''s partner milestone: its first milestone, in Story order, when its decision is a choice of Pokémon. Null when the game hands you your partner: a later choice of Pokémon (a fossil) is never the partner. Shared by the partner write functions. Runs as SECURITY INVOKER over client-readable tracking data.';
 
 COMMENT ON FUNCTION gameplay.update_mainline_play_general_settings (UUID, TEXT, INTEGER, TEXT, DATE, INTEGER) IS 'Atomically saves a Play''s general settings (name, trainer, start day, playtime and status; every field is written) and, when the status actually changes, adds one recorded-action status-change moment titled with the new status. Runs as SECURITY INVOKER.';
 

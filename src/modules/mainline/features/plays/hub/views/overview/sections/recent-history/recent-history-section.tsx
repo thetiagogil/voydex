@@ -21,7 +21,7 @@ const recentMomentLimit = 3;
  * Latest moments: the Play's newest records as moment cards, the same ones
  * History draws, under a heading on the wall (as Home's are), with the way
  * on to History once there are any. A short list has no line: History alone
- * draws it.
+ * draws it. With none yet it says so in its card, the same size as ever.
  */
 export const RecentHistorySection = ({
   context,
@@ -37,6 +37,11 @@ export const RecentHistorySection = ({
       className="flex min-w-0 flex-col gap-3"
     >
       <SectionHead
+        /*
+         * As tall with no way on as with one, so its title lines up with
+         * the Pokédex's beside it (from 1024px) before the first moment.
+         */
+        className="lg:min-h-9"
         title="Latest moments"
         titleId={headingId}
         more={

@@ -1,11 +1,18 @@
 import { appRoutes } from "@/config/routes";
 import type { MainlinePlayTeamPreviewMember } from "@/modules/mainline/features/plays/hub/types";
 import {
+  getOverviewOpenSlots,
+  type OverviewOpenSlot,
+} from "@/modules/mainline/features/plays/hub/views/overview/data/team-open-slots";
+import {
   getPlayTeamMemberImageUrl,
   getPlayTeamMemberName,
   getPlayTeamMemberPokemonName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
-import { getPlayTeamSlots } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
+import {
+  getPlayTeamSlots,
+  type PlayTeamSlot,
+} from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
 import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { PokemonEmptySlot } from "@/modules/reference/features/pokemon/components/pokemon-empty-slot";
 import {
@@ -15,11 +22,6 @@ import {
 import { SectionHead } from "@/shared/components/section-head";
 
 type TeamSectionProps = {
-  /*
-   * A brand-new Play (v3 `fresh`): open slots invite you to add Pokémon, and
-   * the first waits for your partner until you choose one.
-   */
-  fresh?: { partnerChosen: boolean } | null;
   href: string;
   /*
    * `cards` the collector cards, one row of six (tablets and the computer);
@@ -27,6 +29,8 @@ type TeamSectionProps = {
    * a phone's first screen.
    */
   layout?: "cards" | "row";
+  /* The partner is still to choose: an open first slot waits for it. */
+  partnerPending?: boolean;
   playId: string;
   reserveCount: number | null;
   team: MainlinePlayTeamPreviewMember[];
@@ -35,23 +39,18 @@ type TeamSectionProps = {
 /*
  * A grid of cards keeps its heading on the page: your team, as its cards,
  * each under its nickname (or its species when it has none). Each opens the
- * Roster with that Pokémon selected.
+ * Roster with that Pokémon selected. The first open slot adds a Pokémon.
  */
 export const TeamSection = ({
-  fresh = null,
   href,
   layout = "cards",
+  partnerPending = false,
   playId,
   reserveCount,
   team,
 }: TeamSectionProps) => {
-  const aside = fresh
-    ? team.length
-      ? `${team.length} of 6`
-      : "Empty for now"
-    : reserveCount
-      ? `${reserveCount} in reserve`
-      : undefined;
+  const slots = getPlayTeamSlots(team);
+  const openSlots = getOverviewOpenSlots(slots, partnerPending);
 
   return (
     <section
@@ -61,16 +60,14 @@ export const TeamSection = ({
       <SectionHead
         title="Your team"
         titleId="overview-team-title"
-        aside={aside}
+        aside={reserveCount ? `${reserveCount} in reserve` : undefined}
         more={
           /* Phones reach the team from the Play's bottom bar. */
-          layout === "row" || (fresh && !team.length)
-            ? undefined
-            : { href, label: "Open team" }
+          layout === "row" ? undefined : { href, label: "Open team" }
         }
       />
       {layout === "row" ? (
-        <TeamRow fresh={fresh} playId={playId} team={team} />
+        <TeamRow openSlots={openSlots} playId={playId} slots={slots} />
       ) : (
         /*
          * One row of six from 768px, where this layout starts: on a tablet
@@ -79,16 +76,11 @@ export const TeamSection = ({
          * first screen.
          */
         <div className="grid grid-cols-6 gap-2 lg:gap-4">
-          {getPlayTeamSlots(team).map(({ member, position }) => {
-            if (!member && fresh) {
-              return position === 1 && !fresh.partnerChosen ? (
-                <PokemonEmptySlot
-                  key={position}
-                  label="Your partner"
-                  text="Your partner"
-                  ring
-                />
-              ) : (
+          {slots.map(({ member, position }) => {
+            if (!member) {
+              const open = openSlots.get(position);
+
+              return open === "add" ? (
                 <PokemonEmptySlot
                   key={position}
                   href={appRoutes.mainlinePlayTeamAdd(playId)}
@@ -96,14 +88,15 @@ export const TeamSection = ({
                   text="Add Pokémon"
                   ring
                 />
-              );
-            }
-
-            if (!member) {
-              return (
+              ) : (
                 <PokemonEmptySlot
                   key={position}
-                  label={`Open team slot ${position}`}
+                  label={
+                    open === "partner"
+                      ? "Your partner"
+                      : `Open team slot ${position}`
+                  }
+                  text={open === "partner" ? "Your partner" : ""}
                 />
               );
             }
@@ -140,37 +133,36 @@ export const TeamSection = ({
 /*
  * Phones: the team as one row of six small Pokémon (`PokemonAvatarTile`),
  * each with its level under it, opening that Pokémon. Open slots are dashed
- * rings; in a brand-new Play they add a Pokémon, and the first waits for
- * the partner until one is chosen.
+ * rings: the first adds a Pokémon, or waits for the partner while it is
+ * still to choose.
  */
 const TeamRow = ({
-  fresh,
+  openSlots,
   playId,
-  team,
+  slots,
 }: {
-  fresh: { partnerChosen: boolean } | null;
+  openSlots: Map<number, OverviewOpenSlot>;
   playId: string;
-  team: MainlinePlayTeamPreviewMember[];
+  slots: PlayTeamSlot<MainlinePlayTeamPreviewMember>[];
 }) => (
   <ul className="grid grid-cols-6 gap-2">
-    {getPlayTeamSlots(team).map(({ member, position }) => {
+    {slots.map(({ member, position }) => {
       if (!member) {
-        const isPartnerSlot =
-          fresh !== null && position === 1 && !fresh.partnerChosen;
+        const open = openSlots.get(position);
 
         return (
           <li key={position}>
             <PokemonAvatarSlot
               href={
-                fresh && !isPartnerSlot
+                open === "add"
                   ? appRoutes.mainlinePlayTeamAdd(playId)
                   : undefined
               }
               label={
-                isPartnerSlot
-                  ? "Your partner"
-                  : fresh
-                    ? "Add Pokémon"
+                open === "add"
+                  ? "Add Pokémon"
+                  : open === "partner"
+                    ? "Your partner"
                     : `Open team slot ${position}`
               }
             />

@@ -23,18 +23,16 @@ import { cn } from "@/shared/utils/cn";
 const PickableStamp = ({
   children,
   compact,
-  inset,
   label,
   onSelect,
 }: {
   children: ReactNode;
-  compact: boolean;
   /*
-   * The stamp drawn a little inside its tap, so rims never touch. Each is
-   * a whole tap: on a phone it reaches 3px round it, into the gap, so six
-   * across a 320px phone still take 44px.
+   * A badge case's stamp: drawn a little inside its tap, so rims never
+   * touch. Each is a whole tap: on a phone it reaches 3px round it, into the
+   * gap, so six across a 320px phone still take 44px.
    */
-  inset: boolean;
+  compact: boolean;
   label: string;
   /* Called with the stamp's button, where focus returns from what it opens. */
   onSelect: (button: HTMLButtonElement) => void;
@@ -53,9 +51,9 @@ const PickableStamp = ({
       className={cn(
         /* A stamp keeps its size where its column is wider than it. */
         "focus-ring ease-hop flex w-full flex-col transition-transform duration-200 hover:-translate-y-1",
-        compact ? "max-w-11 rounded-full" : "max-w-14 rounded-lg sm:max-w-16",
-        inset &&
-          "relative p-0.75 max-md:after:absolute max-md:after:-inset-0.75 max-md:after:content-['']",
+        compact
+          ? "relative max-w-11 rounded-full p-0.75 max-md:after:absolute max-md:after:-inset-0.75 max-md:after:content-['']"
+          : "max-w-14 rounded-lg sm:max-w-16",
         isPopping && "animate-pop",
       )}
     >
@@ -107,7 +105,6 @@ export const StampGrid = ({
   onStampSelect,
   scrollLabel,
   slapMilestoneId = null,
-  smallMarks = true,
   stamps,
 }: {
   /* The grid's columns and gaps. */
@@ -115,7 +112,10 @@ export const StampGrid = ({
   /*
    * A badge case: small stamps with no words under them (each still says
    * its name to a pointer, the keyboard and a screen reader), so a game with
-   * seventeen fits where another has eight.
+   * seventeen fits where another has eight. Each is a whole 44px tap, drawn
+   * a little inside it so neighbours' rims stay apart. Without it the row
+   * is small marks that keep their count on one line (Story's stamp card),
+   * so a stamp may be under a phone's 44px tap.
    */
   compact?: boolean;
   /* Names the list where it doesn't scroll. */
@@ -137,12 +137,6 @@ export const StampGrid = ({
   scrollLabel?: string;
   /* The stamp that slaps down now. */
   slapMilestoneId?: number | null;
-  /*
-   * A row of small marks that keeps its count on one line, so a stamp may
-   * be under a phone's 44px tap; false where each stamp is a whole tap,
-   * drawn a little inside it so neighbours' rims stay apart.
-   */
-  smallMarks?: boolean;
   stamps: PlayStamp[];
 }) => {
   const clock = useViewerClock();
@@ -154,7 +148,7 @@ export const StampGrid = ({
     <ul
       ref={listRef}
       aria-label={scrollLabel ?? listLabel}
-      data-small-marks={smallMarks || undefined}
+      data-small-marks={!compact || undefined}
       tabIndex={scrollLabel ? 0 : undefined}
       className={cn(
         "grid",
@@ -174,7 +168,6 @@ export const StampGrid = ({
           <li key={stamp.milestoneId} className="flex flex-col items-center">
             <PickableStamp
               compact={compact}
-              inset={compact && !smallMarks}
               label={label}
               onSelect={(button) => onStampSelect(stamp.milestoneId, button)}
             >

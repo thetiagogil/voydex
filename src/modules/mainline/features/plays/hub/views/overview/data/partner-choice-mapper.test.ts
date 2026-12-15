@@ -4,7 +4,7 @@ import type { OverviewMilestone } from "./overview-milestones-mapper";
 import {
   buildOverviewPartnerChoice,
   findOverviewPartnerMilestone,
-  isOverviewFreshPlay,
+  findPendingPartnerMilestone,
 } from "./partner-choice-mapper";
 
 const milestone = (overrides: Partial<OverviewMilestone>): OverviewMilestone =>
@@ -51,30 +51,49 @@ const partner = milestone({
 const gym = milestone({ milestone_id: 2, milestone_name: "Grass Badge" });
 
 describe("partner choice", () => {
-  it("finds the base game's first Pokémon choice", () => {
-    expect(findOverviewPartnerMilestone([gym, partner], 20)?.milestone_id).toBe(
+  it("is the base game's first milestone when that is a choice of Pokémon", () => {
+    expect(findOverviewPartnerMilestone([partner, gym], 20)?.milestone_id).toBe(
       1,
     );
-    expect(findOverviewPartnerMilestone([gym, partner], 99)).toBeNull();
+    expect(findOverviewPartnerMilestone([partner, gym], 99)).toBeNull();
   });
 
-  it("reads a Play as brand new until more than the partner is recorded", () => {
-    const fresh = (milestones: OverviewMilestone[], teamCount = 0) =>
-      isOverviewFreshPlay({
-        orderedMilestones: milestones,
-        partnerMilestone: partner,
-        teamCount,
-      });
+  it("is none in a game that hands you your partner, whatever it lets you choose later", () => {
+    /* Yellow: Pikachu is given, and the fossils come after the first badge. */
+    const receivePikachu = milestone({ milestone_id: 3 });
+    const fossil = { ...partner, milestone_id: 4, milestone_name: "Fossil" };
 
-    expect(fresh([partner, gym])).toBe(true);
-    expect(fresh([{ ...partner, is_completed: true }, gym], 1)).toBe(true);
-    expect(fresh([partner, gym], 2)).toBe(false);
     expect(
-      fresh([
-        { ...partner, is_completed: true },
-        { ...gym, is_completed: true },
-      ]),
-    ).toBe(false);
+      findOverviewPartnerMilestone([receivePikachu, gym, fossil], 20),
+    ).toBeNull();
+    expect(
+      findPendingPartnerMilestone([receivePikachu, gym, fossil], 20),
+    ).toBeNull();
+  });
+
+  it("is still to choose only while it is the next objective", () => {
+    expect(findPendingPartnerMilestone([partner, gym], 20)?.milestone_id).toBe(
+      1,
+    );
+    /* Recorded, with its decision or (through a later milestone) without. */
+    expect(
+      findPendingPartnerMilestone(
+        [
+          { ...partner, is_completed: true, selected_decision_option_id: 11 },
+          gym,
+        ],
+        20,
+      ),
+    ).toBeNull();
+    expect(
+      findPendingPartnerMilestone(
+        [
+          { ...partner, is_completed: true },
+          { ...gym, is_completed: true },
+        ],
+        20,
+      ),
+    ).toBeNull();
   });
 
   it("draws each option with its art and types at the Play's generation", () => {
@@ -91,19 +110,10 @@ describe("partner choice", () => {
         forms: [{ id: 810, name: "Grookey", slug: "grookey" }],
         types: [{ id: 12, name: "Grass", slug: "grass" }],
       },
-      milestone: {
-        ...partner,
-        is_completed: true,
-        selected_decision_option_id: 11,
-      },
-      orderedMilestones: [partner, gym],
+      milestone: partner,
     });
 
-    expect(choice).toMatchObject({
-      chosenOptionId: 11,
-      isRecorded: true,
-      position: { sequence: 1, total: 2 },
-    });
+    expect(choice?.milestoneId).toBe(1);
     expect(choice?.options[0]).toMatchObject({
       name: "Grookey",
       primaryType: { slug: "grass" },
