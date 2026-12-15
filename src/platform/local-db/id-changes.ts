@@ -409,8 +409,10 @@ class IdChangeRun {
    * for the new last one of a chapter, every one before it in the chapter.
    * The tick copies the tick it goes by (its time), with no notes. A
    * device without the milestone's game data has no Play with a tick there.
+   * Milestones `batch` adds with it don't hold the chapter's end back: a
+   * device that skipped their releases ticks what an up-to-date one did.
    */
-  add(change: IdAdded, id: string | null) {
+  add(change: IdAdded, id: string | null, batch: ReadonlySet<string>) {
     if (change.table !== addedTable) {
       throw new IdChangeError(
         `Only a milestone can be added. ${change.table} ${change.id} can't be.`,
@@ -453,11 +455,12 @@ class IdChangeRun {
             sameId(tick.milestone_id, milestoneOf.id),
         );
       const later = milestone.later.filter((item) => forGame(item.gameId));
+      const old = (item: { id: number }) => !batch.has(String(item.id));
       let from = later.map(tickOf).find(Boolean);
 
-      if (!from && !later.some((item) => item.sameChapter)) {
+      if (!from && !later.some((item) => item.sameChapter && old(item))) {
         const before = milestone.before
-          .filter((item) => forGame(item.gameId))
+          .filter((item) => forGame(item.gameId) && old(item))
           .map(tickOf);
 
         if (before.length && before.every(Boolean)) from = before.at(-1);
@@ -679,10 +682,11 @@ export const applyIdChanges = (
 
   const run = new IdChangeRun(snapshot, shape, targets, milestones);
 
+  const added = findAddedMilestones(changes);
+  const batch = new Set(added.flatMap(({ id }) => (id === null ? [] : [id])));
+
   for (const change of changes) if (!isAdded(change)) run.move(change);
-  for (const { change, id } of findAddedMilestones(changes)) {
-    run.add(change, id);
-  }
+  for (const { change, id } of added) run.add(change, id, batch);
 
   return run.result(snapshot);
 };

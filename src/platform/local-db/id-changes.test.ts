@@ -602,6 +602,51 @@ describe("applyIdChanges with an added milestone", () => {
     );
   });
 
+  it("ticks two new last ones of a chapter added together, in either order", () => {
+    /* 19 and then 21 both close Main Story, in the same batch. */
+    const both: AddedMilestones = new Map([
+      [
+        "19",
+        {
+          ...context.get("19")!,
+          later: [main(21), postGame],
+        },
+      ],
+      [
+        "21",
+        {
+          ...context.get("19")!,
+          before: [...context.get("19")!.before, { gameId: null, id: 19 }],
+        },
+      ],
+    ]);
+    const snapshot: UserSnapshot = {
+      changes: [],
+      tables: {
+        [plays]: [red],
+        [progress]: [
+          timed(playId, 11, "2026-01-01T00:00:00+00:00"),
+          timed(playId, 13, "2026-01-02T00:00:00+00:00"),
+        ],
+      },
+    };
+
+    for (const order of [
+      ["19", "21"],
+      ["21", "19"],
+    ]) {
+      const ticked = applyIdChanges(snapshot, order.map(addMilestone), {
+        milestones: both,
+        shape,
+        targets: new Map(),
+      }).tables[progress]!;
+
+      expect(ticked.map((row) => row.milestone_id).sort()).toEqual([
+        11, 13, 19, 21,
+      ]);
+    }
+  });
+
   it("leaves a chapter's new last one while one before it isn't ticked", () => {
     const snapshot: UserSnapshot = {
       changes: [],
