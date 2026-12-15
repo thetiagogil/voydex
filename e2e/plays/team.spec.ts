@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
-import { measureCollectorGrid } from "../support/boxes";
-import { startPlay, uniquePlayName } from "../support/plays";
+import { measureCollectorGrid, measureSheetControls } from "../support/boxes";
+import { openAddPokemon, startPlay, uniquePlayName } from "../support/plays";
 import { forTheAnswer, waitForAction } from "../support/actions";
 
 /* Pick it on the roster (a sheet on phones), then Edit; its choices read from the device. */
@@ -120,20 +120,50 @@ test.describe("Team", () => {
     ).toBeVisible(forTheAnswer);
   });
 
-  test("adds a Pokémon with its moves from More details", async ({ page }) => {
+  test("adds a Pokémon with its moves from the build, which opens in place", async ({
+    page,
+  }) => {
     await page.getByRole("button", { name: "Add Pokémon" }).first().click();
+    const picker = page.getByRole("dialog", { name: "Which Pokémon?" });
+    await picker.getByRole("button", { name: "Rattata, #019" }).click();
+
+    /* Swap Pokémon goes back to the list, as on a Plan's slot. */
     await page
-      .getByRole("dialog", { name: "Which Pokémon?" })
-      .getByRole("button", { name: "Pidgey, #016" })
+      .getByRole("dialog", { name: "Rattata" })
+      .getByRole("button", { name: "Swap Pokémon" })
       .click();
+    await picker.getByRole("button", { name: "Pidgey, #016" }).click();
 
     const details = page.getByRole("dialog", { name: "Pidgey" });
-    await details.getByRole("button", { name: "More details" }).click();
+    const nickname = details.getByRole("textbox", { name: "Nickname" });
+    await nickname.fill("Gale");
+
+    /* The build opens under what is typed; nothing else in the sheet moves. */
+    await details.getByRole("button", { name: /^Add build details/ }).click();
+    await expect(
+      details.getByRole("heading", { name: "Build", exact: true }),
+    ).toBeVisible();
+    await expect(nickname).toHaveValue("Gale");
+    await expect(
+      details.getByRole("group", { name: "Where it goes" }),
+    ).toBeVisible();
+    await expect(
+      details.getByRole("button", { name: /^Add build details/ }),
+    ).toHaveCount(0);
+    await expect(details.getByRole("button", { name: "Back" })).toHaveCount(0);
+
     /* Red has no natures, abilities or held items: only the moves. */
     await expect(
       details.getByRole("combobox", { name: /^Move 1/ }),
     ).toBeVisible(forTheAnswer);
-    await expect(details.getByText("Nature")).toHaveCount(0);
+    await expect(
+      details.getByRole("combobox", { name: "Nature" }),
+    ).toHaveCount(0);
+    await expect(
+      details.getByText(
+        "Abilities, natures and held items don't exist in Pokémon Red",
+      ),
+    ).toBeVisible();
 
     await details.getByRole("combobox", { name: /^Move 1/ }).click();
     await page.getByRole("combobox", { name: "Search moves" }).fill("gust");
@@ -141,23 +171,50 @@ test.describe("Team", () => {
     await expect(
       details.getByRole("combobox", { name: "Move 1: Gust" }),
     ).toBeVisible();
+    await expect(details.getByText("Remove build")).toBeVisible();
     await expectAccessible(page);
 
-    await details.getByRole("button", { name: "Back" }).click();
-    await details.getByRole("button", { name: "Change details" }).click();
-    await expect(
-      details.getByRole("combobox", { name: "Move 1: Gust" }),
-    ).toBeVisible();
     await details.getByRole("button", { name: "Add Pidgey" }).click();
     await expect(details).toBeHidden();
 
     await expect(
       page.getByRole("region", { name: /^Active team/ }),
     ).toHaveAccessibleDescription("2 / 6", forTheAnswer);
-    await openEditor(page, "Pidgey");
+    await openEditor(page, "Gale");
     await expect(
       page.getByRole("combobox", { name: "Move 1: Gust" }),
     ).toBeVisible();
+  });
+
+  test("draws every control of Add Pokémon round, and every select as a white field @phone", async ({
+    page,
+  }) => {
+    await openAddPokemon(page);
+    await page
+      .getByRole("dialog", { name: "Which Pokémon?" })
+      .getByRole("button", { name: "Pidgey, #016" })
+      .click();
+    const details = page.getByRole("dialog", { name: "Pidgey" });
+    await details.getByRole("button", { name: /^Add build details/ }).click();
+    await expect(
+      details.getByRole("combobox", { name: /^Move 4/ }),
+    ).toBeAttached(forTheAnswer);
+
+    const controls = await measureSheetControls(details);
+
+    expect(controls.map((control) => control.name)).toEqual(
+      expect.arrayContaining(["Nickname", "Move 1: Empty move slot"]),
+    );
+
+    for (const control of controls) {
+      expect(control.roundness, control.name).toBeGreaterThanOrEqual(0.5);
+    }
+
+    for (const move of controls.filter(({ name }) =>
+      name.startsWith("Move "),
+    )) {
+      expect(move.outlined && move.white, move.name).toBe(true);
+    }
   });
 
   test("evolves the partner, then retires it", async ({ page }) => {

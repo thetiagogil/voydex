@@ -116,7 +116,7 @@ test.describe("Offline states", () => {
       .click();
     const details = page.getByRole("dialog", { name: "Pidgey" });
 
-    await details.getByRole("button", { name: "More details" }).click();
+    await details.getByRole("button", { name: /^Add build details/ }).click();
     await expect(
       details.getByText(
         "This game's moves download the next time you're online.",

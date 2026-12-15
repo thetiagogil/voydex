@@ -364,3 +364,67 @@ export const measureListWithPanel = (page: Page) =>
         panelShown: getComputedStyle(panel).display !== "none",
       };
     });
+
+export type ControlShape = {
+  /* What it is called, as a screen reader names it. */
+  name: string;
+  /* Its rendered corner as a share of its height: 0.5 or more is a pill. */
+  roundness: number;
+  /* Whether it draws its own outline (a field or a quiet button). */
+  outlined: boolean;
+  /* Whether its ground is the white of a field (not a tint). */
+  white: boolean;
+};
+
+/*
+ * Every button and field a sheet draws, as rendered: how round its corners
+ * are and whether it is a white field with an outline. A text area is left
+ * out (it takes the softer card corner), and so is a dashed "add" row.
+ */
+export const measureSheetControls = (sheet: Locator) =>
+  sheet.evaluate((root): ControlShape[] => {
+    const surface = getComputedStyle(document.documentElement)
+      .getPropertyValue("--surface")
+      .trim();
+    const probe = document.createElement("span");
+
+    probe.style.backgroundColor = surface || "#fff";
+    document.body.append(probe);
+    const white = getComputedStyle(probe).backgroundColor;
+
+    probe.remove();
+
+    return [
+      ...root.querySelectorAll<HTMLElement>(
+        'button, input:not([type="hidden"]), [role="combobox"]',
+      ),
+    ].flatMap((element) => {
+      const box = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+
+      if (
+        box.width < 2 ||
+        box.height < 2 ||
+        element.classList.contains("empty-slot")
+      ) {
+        return [];
+      }
+
+      return [
+        {
+          name:
+            element.getAttribute("aria-label") ??
+            (element instanceof HTMLInputElement
+              ? element.labels?.[0]?.textContent?.trim()
+              : undefined) ??
+            element.textContent?.trim() ??
+            element.tagName,
+          outlined: Number.parseFloat(style.borderTopWidth) > 0,
+          roundness:
+            Math.min(Number.parseFloat(style.borderTopLeftRadius), box.height) /
+            box.height,
+          white: style.backgroundColor === white,
+        },
+      ];
+    });
+  });

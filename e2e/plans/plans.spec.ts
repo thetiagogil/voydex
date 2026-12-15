@@ -6,6 +6,7 @@ import {
   type CollectorArtBox,
   measureCollectorArt,
   measureCollectorGrid,
+  measureSheetControls,
 } from "../support/boxes";
 import { openSearchBar } from "../support/filters";
 import { savePlan } from "../support/plans";
@@ -936,6 +937,49 @@ test.describe("Team Planner", () => {
         .getByRole("region", { name: "Your team" })
         .getByRole("button", { name: /^Charizard\b.*slot 1\. Edit$/ }),
     ).toBeVisible();
+  });
+
+  test("draws every control of a Plan's slot sheet round, and every select as a white field @phone", async ({
+    page,
+  }) => {
+    await page.goto("/app/planner?vg=swsh");
+    const picker = page.getByRole("region", { name: "Pick your Pokémon" });
+    await openSearchBar(page);
+    await picker.getByRole("searchbox").fill("Scorbunny");
+    await picker.getByRole("button", { name: /^Scorbunny\b(?!:)/ }).click();
+
+    await page
+      .getByRole("region", { name: "Your team" })
+      .getByRole("button", { name: /^Scorbunny\b.*slot 1\. Edit$/ })
+      .click();
+    const sheet = page.getByRole("dialog", { name: /Scorbunny/ });
+
+    /* On a phone the slots wait behind Move. */
+    const move = sheet.getByRole("button", { name: "Move", exact: true });
+    if (await move.isVisible()) await move.click();
+
+    await sheet.getByRole("button", { name: /^Add build details/ }).click();
+    await expect(sheet.getByRole("combobox", { name: /^Move 4/ })).toBeAttached(
+      forTheAnswer,
+    );
+
+    const controls = await measureSheetControls(sheet);
+    const names = controls.map((control) => control.name);
+
+    expect(names).toEqual(
+      expect.arrayContaining(["Slot 1", "Ability", "Move 1: Any move"]),
+    );
+
+    for (const control of controls) {
+      expect(control.roundness, control.name).toBeGreaterThanOrEqual(0.5);
+    }
+
+    /* The build's selects and the move slots are one field. */
+    for (const field of controls.filter(({ name }) =>
+      /^(Ability|Nature|Held item|Move \d)/.test(name),
+    )) {
+      expect(field.outlined && field.white, field.name).toBe(true);
+    }
   });
 
   test("deletes a Plan from Plans", async ({ page }) => {
