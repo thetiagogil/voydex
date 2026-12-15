@@ -1,5 +1,6 @@
 "use client";
 
+import { MenuOptionButton } from "@/shared/components/menu-option-button";
 import { OverlaySheet } from "@/shared/components/overlay-sheet";
 import { SearchControl } from "@/shared/components/search-control";
 import type { UIEventHandler } from "react";
@@ -8,7 +9,6 @@ import { cn } from "@/shared/utils/cn";
 import {
   PokemonDetailSpeciesSelectorGroupHeader,
   PokemonDetailSpeciesSelectorOptionContent,
-  pokemonDetailSpeciesSelectorActiveClassName,
 } from "@/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector-option";
 import {
   getPokemonMenuEmptyLabel,
@@ -110,13 +110,8 @@ export const PokemonDetailSpeciesSelectorMobile = ({
                   <PokemonDetailSpeciesSelectorGroupHeader
                     groupHeader={groupHeader}
                   />
-                  <Button
-                    variant="ghost"
-                    aria-current={isActive ? "page" : undefined}
-                    className={cn(
-                      "text-ink text-15 copy-strong h-auto min-h-14 w-full justify-start gap-3 rounded-sm py-1.5 pr-3 pl-2 text-left whitespace-normal",
-                      isActive && pokemonDetailSpeciesSelectorActiveClassName,
-                    )}
+                  <MenuOptionButton
+                    current={isActive}
                     onClick={() => {
                       navigateToPokemon(pokemonItem);
                       onOpenChange(false);
@@ -125,7 +120,7 @@ export const PokemonDetailSpeciesSelectorMobile = ({
                     <PokemonDetailSpeciesSelectorOptionContent
                       pokemonItem={pokemonItem}
                     />
-                  </Button>
+                  </MenuOptionButton>
                 </div>
               );
             })}

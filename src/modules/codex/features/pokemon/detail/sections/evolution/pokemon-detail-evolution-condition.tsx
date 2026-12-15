@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 
+import { PlainButton } from "@/shared/components/plain-button";
 import {
   getPokemonDetailDistinctEvolutionEdges,
   getPokemonDetailEvolutionConditionDescription,
@@ -242,11 +243,8 @@ export const PokemonDetailEvolutionCondition = ({
       <ExplanatoryTip
         side="top"
         trigger={
-          <button
-            type="button"
-            /* The marks alone, 28px tall, their reach 44px on a phone. */
-            className="text-ink-2 hover:text-ink focus-ring relative inline-flex h-7 min-w-7 cursor-help items-center justify-center gap-1 rounded-full px-1 transition-colors max-md:after:absolute max-md:after:-inset-2 max-md:after:content-['']"
-          />
+          /* The marks alone, 28px tall, their reach 44px on a phone. */
+          <PlainButton variant="marks" />
         }
         content={
           <EvolutionConditionTip

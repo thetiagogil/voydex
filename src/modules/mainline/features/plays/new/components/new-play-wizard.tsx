@@ -44,7 +44,7 @@ import { GameCover } from "@/modules/reference/features/games/components/game-co
 import { GameShelfPicker } from "@/modules/reference/features/games/components/game-shelf-picker";
 import { hasGameCollectibles } from "@/modules/reference/features/games/data/game-collectibles";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { StepNumber } from "@/shared/components/step-number";
+import { StepTrail } from "@/shared/components/step-trail";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { FieldLabel } from "@/shared/components/ui/field";
@@ -62,7 +62,7 @@ type NewPlayWizardProps = {
 
 type Step = 1 | 2 | 3;
 
-const stepLabels: Record<Step, string> = { 1: "Game", 2: "Partner", 3: "Name" };
+const stepLabels = ["Game", "Partner", "Name"] as const;
 
 /* v3 `.npx-steps`: where you are; finished steps take you back. */
 const NewPlaySteps = ({
@@ -72,55 +72,12 @@ const NewPlaySteps = ({
   onStepChange: (step: Step) => void;
   step: Step;
 }) => (
-  <ol
-    aria-label="Steps"
-    className="relative z-7 flex items-center justify-center gap-1.5 px-14 pt-4"
-  >
-    {([1, 2, 3] as const).map((number) => {
-      const isDone = number < step;
-      const isCurrent = number === step;
-
-      return (
-        <li key={number} className="flex items-center gap-1.5">
-          {number > 1 ? (
-            <span
-              aria-hidden
-              className="bg-line mr-1 h-0.5 w-4 rounded-full sm:w-6"
-            />
-          ) : null}
-          {isDone ? (
-            <button
-              type="button"
-              onClick={() => onStepChange(number)}
-              /* On a phone it is its tick alone: the reach makes it a 44px tap. */
-              className="text-calm-ink copy-label hover:bg-surface focus-ring relative inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 max-md:after:absolute max-md:after:-inset-x-1.5 max-md:after:-inset-y-1 max-md:after:content-['']"
-            >
-              <AppIcon
-                icon={appIcons.status.active}
-                size="sm"
-                strokeWidth={3}
-              />
-              <span className="max-sm:sr-only">{stepLabels[number]}</span>
-            </button>
-          ) : (
-            <span
-              aria-current={isCurrent ? "step" : undefined}
-              className={cn(
-                "copy-label inline-flex h-9 items-center gap-1.5 px-2",
-                isCurrent ? "text-ink" : "text-ink-2",
-              )}
-            >
-              {/* Where you are: the blue disc. A step ahead stays quiet. */}
-              <StepNumber number={number} quiet={!isCurrent} />
-              <span className={isCurrent ? undefined : "max-sm:sr-only"}>
-                {stepLabels[number]}
-              </span>
-            </span>
-          )}
-        </li>
-      );
-    })}
-  </ol>
+  <StepTrail
+    className="relative z-7 px-14 pt-4"
+    current={step}
+    labels={stepLabels}
+    onStepChange={(number) => onStepChange(number as Step)}
+  />
 );
 
 /*

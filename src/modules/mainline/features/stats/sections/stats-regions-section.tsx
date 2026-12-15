@@ -2,11 +2,11 @@ import type {
   StatsModel,
   StatsRegion,
 } from "@/modules/mainline/shared/data/stats-model";
+import { TileButton } from "@/shared/components/tile-button";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
 import { SectionHead } from "@/shared/components/section-head";
 import { Card } from "@/shared/components/ui/card";
-import { cn } from "@/shared/utils/cn";
 import {
   TipBody,
   TipCard,
@@ -100,8 +100,6 @@ export const StatsRegionsSection = ({ stats }: StatsRegionsSectionProps) => {
                 </span>
               </>
             );
-            const tileClassName =
-              "flex w-full min-w-0 flex-col items-center gap-1.5 rounded-lg px-2 pt-3 pb-2.5 text-center";
 
             return (
               <li key={region.slug} className="flex min-w-0">
@@ -112,20 +110,14 @@ export const StatsRegionsSection = ({ stats }: StatsRegionsSectionProps) => {
                 {count ? (
                   <ExplanatoryTip
                     content={<RegionTip region={region} />}
-                    trigger={
-                      <button
-                        type="button"
-                        className={cn(
-                          tileClassName,
-                          "bg-surface-2 focus-ring cursor-help",
-                        )}
-                      />
-                    }
+                    trigger={<TileButton />}
                   >
                     {tile}
                   </ExplanatoryTip>
                 ) : (
-                  <div className={cn(tileClassName, "empty-slot")}>{tile}</div>
+                  <div className="empty-slot flex w-full min-w-0 flex-col items-center gap-1.5 rounded-lg px-2 pt-3 pb-2.5 text-center">
+                    {tile}
+                  </div>
                 )}
               </li>
             );
