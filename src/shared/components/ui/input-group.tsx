@@ -16,6 +16,7 @@ const InputGroup = ({ className, ...props }: React.ComponentProps<"div">) => {
   return (
     <div
       data-slot="input-group"
+      data-control="input-group"
       role="group"
       className={cn(
         fieldSurfaceClassName,

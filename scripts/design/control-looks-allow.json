@@ -1,8 +1,8 @@
 {
-  "about": "Today's control looks set outside their components (#516). Each entry says what removes it; the check fails on a new one and on a count that is now too high.",
+  "about": "Today's control looks set outside their components (#516). `entries` are what check-control-looks.mjs finds in the source, `measured` what e2e/app/same-job.spec.ts measures on screen. Each says what removes it, and both checks fail on a new miss and on one that is gone, so the list only shrinks.",
   "entries": [
     {
-      "file": "src/modules/mainline/features/plays/hub/views/team/team-roster/sections/selected-pokemon/team-member-moves.tsx",
+      "file": "src/modules/mainline/features/plays/hub/components/move-rows.tsx",
       "rule": "hand-drawn control",
       "count": 1,
       "removedBy": "#515 new Pokémon sheet thread"
@@ -288,6 +288,67 @@
       "rule": "exported look",
       "count": 1,
       "removedBy": "slice 8: exported looks become components"
+    }
+  ],
+  "measured": [
+    {
+      "slot": "button",
+      "size": "default",
+      "height": 42,
+      "viewport": "desktop",
+      "what": "Offline data pill in the bar",
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "slot": "button",
+      "size": "default",
+      "height": 25,
+      "notPill": true,
+      "viewport": "desktop",
+      "what": "Codex page trail's Pokémon picker",
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "slot": "button",
+      "size": "default",
+      "height": 25,
+      "notPill": true,
+      "viewport": "phone",
+      "what": "Codex page trail's Pokémon picker",
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "slot": "select-trigger",
+      "size": "default",
+      "height": 25,
+      "notPill": true,
+      "viewport": "phone",
+      "what": "Codex page trail's generation picker",
+      "removedBy": "slice 8: exported looks become components"
+    },
+    {
+      "slot": "button",
+      "size": "icon",
+      "height": 48,
+      "viewport": "phone",
+      "what": "A Play's red + on phones",
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "slot": "text-link",
+      "size": "standalone",
+      "height": 44,
+      "viewport": "phone",
+      "what": "Links on their own line drawn 44px on phones",
+      "removedBy": "slice 4: buttons and links"
+    },
+    {
+      "slot": "segmented-control",
+      "size": "sm",
+      "height": 52,
+      "viewport": "phone",
+      "what": "Segment switches growing on phones",
+      "removedBy": "slice 5: fields, pickers and labels"
     }
   ]
 }

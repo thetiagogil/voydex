@@ -161,6 +161,10 @@ export const SegmentedControl = <TValue extends string>({
   return (
     <Container
       ref={containerRef}
+      data-slot="segmented-control"
+      data-control="segmented-control"
+      data-variant={variant}
+      data-size={size}
       role={isNavigation ? undefined : "group"}
       aria-label={ariaLabel}
       className={cn(
