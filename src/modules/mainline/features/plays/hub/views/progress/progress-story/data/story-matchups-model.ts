@@ -104,7 +104,13 @@ export type StoryOpponentPartyRow = {
   formSlug: string;
   /* Set when the team is one game's of its version group. */
   gameId: number | null;
-  heldItem: { isZCrystal: boolean; name: string; slug: string } | null;
+  heldItem: {
+    /* What it does, for its tip; null where Voydex has no words for it. */
+    effect: string | null;
+    isZCrystal: boolean;
+    name: string;
+    slug: string;
+  } | null;
   /* Set when the species is Legendary or Mythical. */
   legendary: LegendaryRarity | null;
   level: number;
@@ -150,7 +156,7 @@ export type StoryMatchupsRows = {
 /* One of your active Pokémon against a battle still ahead. */
 export type StoryMatchupMember = Pick<
   StoryMemberReading,
-  "bestHit" | "lands" | "role" | "takes"
+  "bestHit" | "duels" | "lands" | "role" | "takes"
 > & {
   member: MainlinePlayTeamMember;
   /*
@@ -537,7 +543,11 @@ const groupParties = (
       formSlug: row.formSlug,
       heldItem:
         hasHeldItems && row.heldItem
-          ? { name: row.heldItem.name, slug: row.heldItem.slug }
+          ? {
+              effect: row.heldItem.effect,
+              name: row.heldItem.name,
+              slug: row.heldItem.slug,
+            }
           : null,
       imageUrl: getPokemonFormImageUrl({ name: row.name, slug: row.formSlug }),
       key: `${sideKey}-${key}-${row.slot}`,
@@ -967,6 +977,7 @@ export const buildStoryMatchupsModel = ({
             if (memberReading) {
               return {
                 bestHit: memberReading.bestHit,
+                duels: memberReading.duels,
                 lands: memberReading.lands,
                 member,
                 role: memberReading.role,
@@ -982,6 +993,7 @@ export const buildStoryMatchupsModel = ({
 
             return {
               bestHit: null,
+              duels: [],
               lands: [],
               member,
               role: null,
@@ -1010,6 +1022,7 @@ export const buildStoryMatchupsModel = ({
                 state: reading.state,
                 summary: reading.summary,
                 uncoveredTypes: reading.uncoveredTypes,
+                weaknesses: reading.weaknesses,
               }
             : null,
         };

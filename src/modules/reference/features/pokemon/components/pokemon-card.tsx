@@ -47,17 +47,20 @@ export type PokemonCardSize = "md" | "sm";
 
 const sizeClassNames: Record<
   PokemonCardSize,
-  { art: string; circle: string; name: string }
+  { art: string; circle: string; name: string; number: string }
 > = {
   md: {
     art: "size-19.5",
     circle: "size-21",
     name: "text-13",
+    number: "px-1",
   },
+  /* The number sits in from the rounder corner, clear of its curve. */
   sm: {
     art: "size-13",
     circle: "size-14",
     name: "text-13",
+    number: "px-1.5",
   },
 };
 
@@ -71,7 +74,7 @@ const paddingClassNames: Record<
   { picked: string; plain: string }
 > = {
   md: { picked: "px-1.5 pt-1.5 pb-2.5", plain: "px-2 pt-2 pb-3" },
-  sm: { picked: "px-0.5 pt-1 pb-2", plain: "px-1 pt-1.5 pb-2.5" },
+  sm: { picked: "px-1.5 pt-2 pb-2", plain: "px-2 pt-2.5 pb-2.5" },
 };
 
 /*
@@ -115,7 +118,8 @@ export const PokemonCard = ({
       <span
         aria-hidden={number ? undefined : true}
         className={cn(
-          "copy-number flex w-full items-center justify-between px-1 tabular-nums",
+          "copy-number flex w-full items-center justify-between tabular-nums",
+          sizes.number,
           /* On a Planner pick's tint, the number takes the tint's ink. */
           picked ? "text-ink-tint" : "text-ink-3",
         )}
