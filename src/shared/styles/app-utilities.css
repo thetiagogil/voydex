@@ -360,14 +360,22 @@
 }
 
 /*
- * A page's top band: it leaves the page column
- * for the full width of the window and tucks under the bar, which sits on
+ * Out of the page column to the page's two edges (a top band, a Play's
+ * phone bar). It spans `--window-width`, never `100vw`, so where a scrollbar
+ * takes room it stops at the scrollbar instead of running under it.
+ */
+@utility full-bleed {
+  width: var(--window-width);
+  margin-inline: calc(50% - var(--window-width) / 2);
+}
+
+/*
+ * A page's top band: it leaves the page column (`full-bleed`, beside it)
+ * for the full width of the page and tucks under the bar, which sits on
  * its colour, so the band and the bar read as one. Only the first thing on a
  * page wears it; what it holds goes back in the column (`max-w-(--page-width)`).
  */
 @utility page-band {
-  width: 100vw;
-  margin-inline: calc(50% - 50vw);
   margin-top: calc(-1 * (var(--bar-h) + var(--page-top)));
   padding-top: calc(var(--bar-h) + var(--band-step) + 0.25rem);
 }
@@ -385,7 +393,7 @@
   --band-tab: calc(
     max(
         var(--page-gutter),
-        (100vw - var(--page-width)) / 2 + var(--page-gutter)
+        (var(--window-width) - var(--page-width)) / 2 + var(--page-gutter)
       ) +
       3.25rem
   );
@@ -402,7 +410,7 @@
     --band-tab: calc(
       max(
           var(--page-gutter),
-          (100vw - var(--page-width)) / 2 + var(--page-gutter)
+          (var(--window-width) - var(--page-width)) / 2 + var(--page-gutter)
         ) +
         8.5rem
     );
@@ -423,17 +431,16 @@
 /*
  * A navigation list that follows the scroll beside a longer page (Play
  * settings' menu). It never grows past the screen:
- * when its own content is taller, it scrolls on its own.
+ * when its own content is taller, it scrolls on its own, its bottom edge
+ * fading until you reach the end.
  */
 @utility sticky-column {
+  @apply fade-more-below;
   position: sticky;
   top: calc(var(--play-dock-offset, 0px) + 0.75rem);
   max-height: calc(100dvh - var(--play-dock-offset, 0px) - 1.5rem);
   overflow-y: auto;
   overscroll-behavior: contain;
-  /* More below: the bottom edge fades until you reach the end. */
-  animation: sticky-column-more linear both;
-  animation-timeline: scroll(self);
 
   /* The scrollbar keeps clear of the rounded corners. */
   &::-webkit-scrollbar-track {
@@ -442,10 +449,20 @@
 }
 
 /*
- * Runs only while the column overflows (its scroll timeline is inactive
- * otherwise), so a column that fits never fades.
+ * More below: a box that scrolls on its own fades its bottom edge until you
+ * reach the end, so the cut says there is more without a scrollbar (a pick
+ * card, whose band a scrollbar would cut into at its round corner).
  */
-@keyframes sticky-column-more {
+@utility fade-more-below {
+  animation: fade-more-below linear both;
+  animation-timeline: scroll(self);
+}
+
+/*
+ * Runs only while the box overflows (its scroll timeline is inactive
+ * otherwise), so a box that fits never fades.
+ */
+@keyframes fade-more-below {
   0%,
   96% {
     mask-image: linear-gradient(

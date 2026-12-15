@@ -160,6 +160,13 @@
   --page-gutter: 1rem;
   --page-top: 0.5rem;
   --bar-h: 3.75rem;
+  /*
+   * The page's whole width, edge to edge: the window less the room a
+   * scrollbar takes (`100vw` counts it). It is `body`'s width (a container)
+   * only for what sits outside every other container, as a page's band and
+   * bars do: inside a card's `@container` it would be the card's.
+   */
+  --window-width: 100cqw;
   /* How far the bar's strip steps down round the logo. */
   --band-step: 0.75rem;
 

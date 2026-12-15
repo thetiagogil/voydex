@@ -38,7 +38,7 @@ export const PlayPhoneBar = ({
 
   return (
     <PhoneTitleBar
-      className="-mt-(--page-top) ml-[calc(50%-50vw)] w-screen"
+      className="full-bleed -mt-(--page-top)"
       back={{ href: appRoutes.mainlinePlays, label: "Back to Plays" }}
       title={
         <h1 className="min-w-0">

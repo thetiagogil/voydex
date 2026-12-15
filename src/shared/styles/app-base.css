@@ -15,10 +15,54 @@
   html {
     background: var(--bg);
     overscroll-behavior-x: none;
+    /*
+     * Where a scrollbar takes room (Windows, a Mac with a mouse), every page
+     * keeps that room, short or long and with a dialog open, so nothing
+     * moves when the bar comes and goes. The track is solid, never the
+     * root's colour. Scrollbars that float over the page (phones, a Mac's
+     * trackpad) take no room, so nothing changes there.
+     */
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--mute) var(--track);
   }
 
-  html:has(.page-band-strip):not([data-page-end]) {
+  html:has(.page-band-strip):not([data-page-end], [data-scrollbar-room]) {
     background: var(--band-deep);
+  }
+
+  /*
+   * Where the scrollbar takes room, the root fills that room whenever no bar
+   * is drawn in it (a page too short to scroll, the page held still under a
+   * menu or dialog), so it takes the track's colour, under a dialog's scrim
+   * the scrim over it, and the strip never turns red.
+   */
+  html[data-scrollbar-room] {
+    background: var(--track);
+  }
+
+  html[data-scrollbar-room]:has(
+      :is(
+        [data-slot="dialog-overlay"],
+        [data-slot="alert-dialog-overlay"],
+        [data-slot="sheet-overlay"]
+      )[data-open]
+    ) {
+    background: color-mix(in srgb, rgb(var(--shade)) 42%, var(--track));
+  }
+
+  /* A menu is a sheet on its own scrim only below 768px. */
+  @media (width < 48rem) {
+    html[data-scrollbar-room]:has([data-slot="menu-sheet-overlay"][data-open]) {
+      background: color-mix(in srgb, rgb(var(--shade)) 42%, var(--track));
+    }
+  }
+
+  /*
+   * The page's width, read as `--window-width` (app-tokens.css): what a
+   * band edge to edge spans, without the room a scrollbar takes.
+   */
+  body {
+    container-type: inline-size;
   }
 
   /*
@@ -74,6 +118,11 @@
   *::-webkit-scrollbar-track,
   *::-webkit-scrollbar-corner {
     background: transparent;
+  }
+
+  html::-webkit-scrollbar-track,
+  html::-webkit-scrollbar-corner {
+    background: var(--track);
   }
 
   *::-webkit-scrollbar-thumb {
