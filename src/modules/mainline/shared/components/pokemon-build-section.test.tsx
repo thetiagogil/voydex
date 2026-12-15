@@ -146,4 +146,41 @@ describe("PokemonBuildSection", () => {
       render({ readOnly: true, values: { ...empty, natureId: "3" } }),
     ).not.toContain("Remove build");
   });
+
+  it("shows abilities and natures it already knows while the rest loads, or fails", () => {
+    const known = {
+      abilities: [{ label: "Blaze", value: "66" }],
+      natures: [{ label: "Adamant", value: "3" }],
+    };
+
+    for (const choices of [
+      { status: "loading" as const },
+      { message: "That game isn't here yet.", status: "error" as const },
+    ]) {
+      const html = render({
+        choices,
+        known,
+        open: true,
+        values: { ...empty, abilityId: "66" },
+      });
+
+      expect(html).toContain('aria-label="Ability"');
+      expect(html).toContain('aria-label="Nature"');
+      expect(html).toContain('aria-label="Gender"');
+      expect(html).toContain("Blaze");
+      expect(html).not.toContain('aria-label="Held item"');
+      expect(html).not.toContain('aria-label="Move 1');
+    }
+  });
+
+  it("waits for abilities and natures that load with the rest", () => {
+    const html = render({
+      choices: { status: "loading" },
+      offers: { ...allOffered, gender: false },
+      open: true,
+    });
+
+    expect(html).toContain("Loading what it can have");
+    expect(html).not.toContain('aria-label="Ability"');
+  });
 });

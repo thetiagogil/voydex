@@ -20,8 +20,8 @@ export type TeamMemberBuildField = "abilityId" | "heldItemId" | "natureId";
 
 /*
  * Nature, ability and held item, each only where the Play's game records it.
- * Edit lays them out beside its Poké Ball and Tera Type; Add Pokémon's More
- * details shows them before the moves. Each starts at Not recorded.
+ * Edit lays them out beside its Poké Ball and Tera Type (Add Pokémon uses
+ * the shared Build section instead). Each starts at Not recorded.
  */
 export const TeamMemberBuildFields = ({
   change,

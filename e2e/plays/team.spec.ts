@@ -156,9 +156,9 @@ test.describe("Team", () => {
     await expect(
       details.getByRole("combobox", { name: /^Move 1/ }),
     ).toBeVisible(forTheAnswer);
-    await expect(
-      details.getByRole("combobox", { name: "Nature" }),
-    ).toHaveCount(0);
+    await expect(details.getByRole("combobox", { name: "Nature" })).toHaveCount(
+      0,
+    );
     await expect(
       details.getByText(
         "Abilities, natures and held items don't exist in Pokémon Red",

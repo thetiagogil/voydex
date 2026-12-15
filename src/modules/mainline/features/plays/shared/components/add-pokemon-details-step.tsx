@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { toPokemonFormOption } from "@/modules/reference/features/pokemon/components/pokemon-form-menu";
 import { formatShortFormName } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
+import { FieldRow } from "@/shared/components/field-row";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import { SelectControl } from "@/shared/components/select-control";
 import { SheetSection } from "@/shared/components/sheet-section";
@@ -14,14 +15,6 @@ import type { PokemonChoice } from "@/modules/mainline/features/plays/shared/uti
 import { RuleWarningsNote } from "@/modules/mainline/features/plays/shared/components/rule-warnings-note";
 
 export type AddPokemonPlacement = "reserve" | "team";
-
-/*
- * Fields side by side that share the row: each fills its share, wraps when
- * narrower than 15rem, and one alone takes the whole width. The same row
- * as the build's.
- */
-const fieldRowClassName =
-  "flex flex-wrap gap-4 *:min-w-[min(100%,15rem)] *:flex-1";
 
 /*
  * The picked Pokémon, laid out as a Plan's slot sheet: what the Play's
@@ -121,7 +114,7 @@ export const AddPokemonDetailsStep = ({
             />
           </Field>
         ) : null}
-        <div className={fieldRowClassName}>
+        <FieldRow>
           <Field>
             <FieldLabel htmlFor={`${id}-nickname`}>Nickname</FieldLabel>
             <Input
@@ -147,7 +140,7 @@ export const AddPokemonDetailsStep = ({
               onChange={(event) => onLevelChange(event.target.value)}
             />
           </Field>
-        </div>
+        </FieldRow>
       </SheetSection>
       {replacesName !== null ? (
         <SheetSection title="Replaces" aside={replacesName}>

@@ -11,24 +11,20 @@ import type { PlannerSlots } from "@/modules/mainline/features/plans/planner/cli
 import { emptyPlanMoveSlots } from "@/modules/mainline/features/plans/types";
 import type {
   PlanMember,
-  PlanMoveSlots,
   PlannerBuildFields,
   PlannerPokemon,
   PlannerVersionGroup,
 } from "@/modules/mainline/features/plans/types";
+import { usePlanMemberOptions } from "@/modules/mainline/features/plans/planner/client/use-plan-member-options";
 import {
-  usePlanMemberOptions,
-  type PlanMemberOptionsState,
-} from "@/modules/mainline/features/plans/planner/client/use-plan-member-options";
+  fromBuildValues,
+  toBuildChoices,
+  toBuildValues,
+} from "@/modules/mainline/features/plans/planner/utils/plan-build-values";
 import {
   hasPokemonBuild,
   PokemonBuildSection,
-  type PokemonBuildChoicesState,
-  type PokemonBuildValues,
 } from "@/modules/mainline/shared/components/pokemon-build-section";
-import { toItemOptions } from "@/modules/mainline/shared/components/item-options";
-import { toMoveSlotOptions } from "@/modules/mainline/shared/components/move-slot-select";
-import type { SelectControlOption } from "@/shared/components/select-control";
 import {
   getShownPlanSlot,
   type ShownPlanSlot,
@@ -75,78 +71,6 @@ type PlannerSlotSheetProps = {
   readOnly: boolean;
   slots: PlannerSlots;
   versionGroup: PlannerVersionGroup;
-};
-
-/* A planned Pokémon's build as the shared build fields hold it. */
-const toBuildValues = (member: PlanMember): PokemonBuildValues => ({
-  abilityId: member.abilityId ? String(member.abilityId) : "",
-  gender: member.gender ?? "any",
-  heldItemId: member.heldItemId ? String(member.heldItemId) : "",
-  moveIds: member.moveIds.map((moveId) =>
-    moveId === null ? "" : String(moveId),
-  ),
-  natureId: member.natureId ? String(member.natureId) : "",
-});
-
-const toId = (value: string) => (value ? Number(value) : null);
-
-/* The build fields' changes as the Plan saves them. */
-const fromBuildValues = (
-  changes: Partial<PokemonBuildValues>,
-): Partial<PlanMember> => ({
-  ...(changes.abilityId === undefined
-    ? {}
-    : { abilityId: toId(changes.abilityId) }),
-  ...(changes.natureId === undefined
-    ? {}
-    : { natureId: toId(changes.natureId) }),
-  ...(changes.heldItemId === undefined
-    ? {}
-    : { heldItemId: toId(changes.heldItemId) }),
-  ...(changes.gender === undefined
-    ? {}
-    : { gender: changes.gender === "any" ? null : changes.gender }),
-  ...(changes.moveIds === undefined
-    ? {}
-    : { moveIds: changes.moveIds.map(toId) as PlanMoveSlots }),
-});
-
-/*
- * What the build lists: the form's abilities and the natures come with the
- * Planner, its held items and moves load with the build. A saved move its
- * learnset here no longer lists stays visible.
- */
-const toBuildChoices = (
-  state: PlanMemberOptionsState,
-  {
-    abilities,
-    natures,
-    savedMoveIds,
-  }: {
-    abilities: SelectControlOption[];
-    natures: SelectControlOption[];
-    savedMoveIds: PlanMember["moveIds"];
-  },
-): PokemonBuildChoicesState => {
-  if (state.status !== "ready") return state;
-
-  const { heldItems, moves, movesOnDevice } = state.options;
-  const savedOnly = savedMoveIds.flatMap((moveId) =>
-    moveId !== null && !moves.some((move) => move.id === moveId)
-      ? [{ label: "A move not in its learnset here", value: String(moveId) }]
-      : [],
-  );
-
-  return {
-    choices: {
-      abilities,
-      heldItems: toItemOptions(heldItems, "held"),
-      moves: [...toMoveSlotOptions(moves), ...savedOnly],
-      movesOnDevice,
-      natures,
-    },
-    status: "ready",
-  };
 };
 
 /*
@@ -405,7 +329,7 @@ export const PlannerSlotSheet = ({
             onOpen={() => setBuildOpenFor(slotIndex)}
             readOnly={readOnly}
             values={toBuildValues(member)}
-            choices={toBuildChoices(memberOptions, {
+            known={{
               abilities: pokemon.abilities.map((ability) => ({
                 info: abilityEffects[ability.id],
                 label: ability.hidden
@@ -421,8 +345,8 @@ export const PlannerSlotSheet = ({
                   name: nature.name,
                 })),
               ),
-              savedMoveIds: member.moveIds,
-            })}
+            }}
+            choices={toBuildChoices(memberOptions, member.moveIds)}
             onChange={(changes) => change(fromBuildValues(changes))}
             onRemove={() => {
               setBuildOpenFor(null);

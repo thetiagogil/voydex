@@ -1,11 +1,14 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 import {
   MoveSlotGrid,
   type MoveSlotOption,
 } from "@/modules/mainline/shared/components/move-slot-select";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { EmptyState } from "@/shared/components/empty-state";
+import { FieldRow } from "@/shared/components/field-row";
 import { ItemIcon } from "@/shared/components/item-icon";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import {
@@ -38,14 +41,18 @@ export type PokemonBuildOffers = {
   nature: boolean;
 };
 
-/* What each field lists, once loaded. */
+/*
+ * What each field lists, once loaded. Abilities and natures come here when
+ * they load with the rest (a Play), or as `known` when the sheet has them
+ * already (a Plan).
+ */
 export type PokemonBuildChoices = {
-  abilities: SelectControlOption[];
+  abilities?: SelectControlOption[];
   heldItems: SelectControlOption[];
   moves: MoveSlotOption[];
   /* False while the game's moves haven't downloaded. */
   movesOnDevice: boolean;
-  natures: SelectControlOption[];
+  natures?: SelectControlOption[];
 };
 
 export type PokemonBuildChoicesState =
@@ -62,13 +69,6 @@ export const hasPokemonBuild = (values: PokemonBuildValues) =>
     values.gender !== "any" ||
     values.moveIds.some(Boolean),
   );
-
-/*
- * Fields side by side that share the row: each fills its share, wraps when
- * narrower than 15rem, and one alone takes the whole width.
- */
-const fieldRowClassName =
-  "flex flex-wrap gap-4 *:min-w-[min(100%,15rem)] *:flex-1";
 
 /* The empty choice's value in a select; the build holds "" for it. */
 const noneValue = "none";
@@ -92,6 +92,7 @@ export const PokemonBuildSection = ({
   emptyMoveLabel,
   gameName,
   id,
+  known,
   offers,
   onChange,
   onOpen,
@@ -111,6 +112,11 @@ export const PokemonBuildSection = ({
   gameName: string | null;
   /* The sheet's prefix for every field id. */
   id: string;
+  /*
+   * Abilities and natures the sheet has before the rest loads: they show at
+   * once, and stay when the held items and moves fail to load.
+   */
+  known?: Pick<Required<PokemonBuildChoices>, "abilities" | "natures">;
   offers: PokemonBuildOffers;
   onChange: (changes: Partial<PokemonBuildValues>) => void;
   onOpen: () => void;
@@ -121,6 +127,28 @@ export const PokemonBuildSection = ({
   values: PokemonBuildValues;
 }) => {
   const hasBuild = hasPokemonBuild(values);
+  /*
+   * Opening the build takes focus to it, and Remove build back to the row
+   * that opens it, since the control pressed goes away.
+   */
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const openRowRef = useRef<HTMLButtonElement>(null);
+  const focusNext = useRef<"open-row" | "section" | null>(null);
+  const isOpen = open || hasBuild;
+
+  useEffect(() => {
+    const target =
+      focusNext.current === "section"
+        ? sectionRef.current
+        : focusNext.current === "open-row"
+          ? openRowRef.current
+          : null;
+
+    if (target) {
+      focusNext.current = null;
+      target.focus();
+    }
+  }, [isOpen]);
   const offered = [
     offers.ability && "ability",
     offers.nature && "nature",
@@ -134,11 +162,15 @@ export const PokemonBuildSection = ({
     !offers.heldItem && "held items",
   ].filter((value): value is string => Boolean(value));
 
-  if (!open && !hasBuild) {
+  if (!isOpen) {
     return readOnly ? null : (
       <button
+        ref={openRowRef}
         type="button"
-        onClick={onOpen}
+        onClick={() => {
+          focusNext.current = "section";
+          onOpen();
+        }}
         className="empty-slot hover:bg-hover focus-ring flex items-center gap-3 rounded-sm px-4 py-3 text-left"
       >
         <AppIcon icon={appIcons.actions.create} size="md" />
@@ -153,8 +185,14 @@ export const PokemonBuildSection = ({
   }
 
   const emptyOption = { label: emptyLabel, value: noneValue };
+  const loaded = choices.status === "ready" ? choices.choices : null;
+  /* Null until they are known: they then wait with the rest. */
+  const abilities = known?.abilities ?? loaded?.abilities ?? null;
+  const natures = known?.natures ?? loaded?.natures ?? null;
+  const showsAbility = offers.ability && Boolean(abilities?.length);
+  const showsNature = offers.nature && Boolean(natures?.length);
 
-  const fields =
+  const loadedFields =
     choices.status === "loading" ? (
       <div className="grid place-items-center py-4">
         <Spinner
@@ -166,59 +204,6 @@ export const PokemonBuildSection = ({
       <EmptyState variant="bare" title={choices.message} />
     ) : (
       <>
-        {(offers.ability && choices.choices.abilities.length) ||
-        (offers.nature && choices.choices.natures.length) ? (
-          <div className={fieldRowClassName}>
-            {offers.ability && choices.choices.abilities.length ? (
-              <Field>
-                <FieldLabel htmlFor={`${id}-ability`}>Ability</FieldLabel>
-                <SelectControl
-                  id={`${id}-ability`}
-                  ariaLabel="Ability"
-                  placeholder={emptyLabel}
-                  value={toSelect(values.abilityId)}
-                  onValueChange={(value) =>
-                    onChange({ abilityId: fromSelect(value) })
-                  }
-                  options={[emptyOption, ...choices.choices.abilities]}
-                />
-              </Field>
-            ) : null}
-            {offers.nature && choices.choices.natures.length ? (
-              <Field>
-                <FieldLabel htmlFor={`${id}-nature`}>Nature</FieldLabel>
-                <SelectControl
-                  id={`${id}-nature`}
-                  ariaLabel="Nature"
-                  placeholder={emptyLabel}
-                  value={toSelect(values.natureId)}
-                  onValueChange={(value) =>
-                    onChange({ natureId: fromSelect(value) })
-                  }
-                  options={[emptyOption, ...choices.choices.natures]}
-                />
-              </Field>
-            ) : null}
-          </div>
-        ) : null}
-        {offers.gender ? (
-          <Field className="w-auto max-w-full min-w-0 justify-self-start">
-            <FieldLabel>Gender</FieldLabel>
-            <SegmentedControl
-              ariaLabel="Gender"
-              variant="segment"
-              value={values.gender}
-              onValueChange={(value) =>
-                onChange({ gender: value as PokemonBuildGender })
-              }
-              options={[
-                { label: "Any", value: "any" },
-                { label: "Male", value: "male" },
-                { label: "Female", value: "female" },
-              ]}
-            />
-          </Field>
-        ) : null}
         {offers.heldItem ? (
           <Field>
             <FieldLabel htmlFor={`${id}-held-item`}>Held item</FieldLabel>
@@ -257,23 +242,91 @@ export const PokemonBuildSection = ({
       </>
     );
 
+  const fields = (
+    <>
+      {showsAbility || showsNature ? (
+        <FieldRow>
+          {showsAbility && abilities ? (
+            <Field>
+              <FieldLabel htmlFor={`${id}-ability`}>Ability</FieldLabel>
+              <SelectControl
+                id={`${id}-ability`}
+                ariaLabel="Ability"
+                placeholder={emptyLabel}
+                value={toSelect(values.abilityId)}
+                onValueChange={(value) =>
+                  onChange({ abilityId: fromSelect(value) })
+                }
+                options={[emptyOption, ...abilities]}
+              />
+            </Field>
+          ) : null}
+          {showsNature && natures ? (
+            <Field>
+              <FieldLabel htmlFor={`${id}-nature`}>Nature</FieldLabel>
+              <SelectControl
+                id={`${id}-nature`}
+                ariaLabel="Nature"
+                placeholder={emptyLabel}
+                value={toSelect(values.natureId)}
+                onValueChange={(value) =>
+                  onChange({ natureId: fromSelect(value) })
+                }
+                options={[emptyOption, ...natures]}
+              />
+            </Field>
+          ) : null}
+        </FieldRow>
+      ) : null}
+      {offers.gender ? (
+        <Field className="w-auto max-w-full min-w-0 justify-self-start">
+          <FieldLabel>Gender</FieldLabel>
+          <SegmentedControl
+            ariaLabel="Gender"
+            variant="segment"
+            value={values.gender}
+            onValueChange={(value) =>
+              onChange({ gender: value as PokemonBuildGender })
+            }
+            options={[
+              { label: "Any", value: "any" },
+              { label: "Male", value: "male" },
+              { label: "Female", value: "female" },
+            ]}
+          />
+        </Field>
+      ) : null}
+      {loadedFields}
+    </>
+  );
+
   return (
-    <SheetSection
-      title="Build"
-      aside={gameName ? `What ${gameName} lets you choose` : "Optional"}
-    >
-      {fields}
-      {missing.length ? (
-        <p className="text-ink-3 copy-meta first-letter:uppercase">
-          {toList(missing)} don&apos;t exist in {gameName ?? "this game"}, so
-          they aren&apos;t offered.
-        </p>
-      ) : null}
-      {hasBuild && !readOnly ? (
-        <TextLink standalone className="justify-self-start" onClick={onRemove}>
-          Remove build
-        </TextLink>
-      ) : null}
-    </SheetSection>
+    /* Focus lands here when the build opens, never shown as a ring. */
+    <div ref={sectionRef} tabIndex={-1} className="grid outline-none">
+      <SheetSection
+        title="Build"
+        aside={gameName ? `What ${gameName} lets you choose` : "Optional"}
+      >
+        {fields}
+        {missing.length ? (
+          <p className="text-ink-3 copy-meta first-letter:uppercase">
+            {toList(missing)} don&apos;t exist in {gameName ?? "this game"}, so
+            they aren&apos;t offered.
+          </p>
+        ) : null}
+        {hasBuild && !readOnly ? (
+          <TextLink
+            standalone
+            className="justify-self-start"
+            onClick={() => {
+              focusNext.current = "open-row";
+              onRemove();
+            }}
+          >
+            Remove build
+          </TextLink>
+        ) : null}
+      </SheetSection>
+    </div>
   );
 };

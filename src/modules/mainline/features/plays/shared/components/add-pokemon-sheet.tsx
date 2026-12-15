@@ -543,8 +543,12 @@ export const AddPokemonSheet = ({
       nickname={nickname}
       onLevelChange={setLevel}
       onNicknameChange={setNickname}
+      /*
+       * Another of its patterns keeps what is typed and picked: a pattern
+       * changes only its looks.
+       */
       onPatternChange={(pattern) =>
-        pick({ ...pattern, patterns: picked.patterns })
+        setPicked({ ...pattern, patterns: picked.patterns })
       }
       onPlacementChange={setPlacement}
       focusLevel={isPhone}
@@ -610,6 +614,11 @@ export const AddPokemonSheet = ({
                   onClick={() => {
                     pick(null);
                     setError(null);
+                    /* The list again, with focus back in its search. */
+                    setTimeout(
+                      () => document.getElementById(`${id}-search`)?.focus(),
+                      0,
+                    );
                   }}
                 >
                   <AppIcon icon={appIcons.actions.search} inline="start" />
