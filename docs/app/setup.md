@@ -4,7 +4,7 @@ This repository owns both the app and its Voydex database source.
 
 ## Requirements
 
-- Node.js 20.19+, 22.12+, or 24+, matching the supported intersection of the
+- Node.js 22.12+ or 24+, matching the supported intersection of the
   locked Next.js and test-tool versions.
 - npm.
 - Access to the Voydex Supabase project or a local Supabase instance.
