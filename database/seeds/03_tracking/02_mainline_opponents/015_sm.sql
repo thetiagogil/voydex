@@ -103,6 +103,4 @@ INSERT INTO tracking.mainline_opponents (
   -- Plumeria (boss)
   (15044, 15, NULL, 'plumeria', 'Plumeria', 'boss', NULL, NULL, 'plumeria', NULL, 36),
   -- Molayne (boss; Mount Hokulani)
-  (15045, 15, NULL, 'molayne', 'Molayne', 'boss', NULL, NULL, 'molayne', NULL, 37),
-  -- Faba (boss; Aether Paradise labs, second battle)
-  (15046, 15, NULL, 'faba-labs', 'Faba', 'boss', NULL, NULL, 'faba', NULL, 38);
+  (15045, 15, NULL, 'molayne', 'Molayne', 'boss', NULL, NULL, 'molayne', NULL, 37);

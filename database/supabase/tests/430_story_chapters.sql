@@ -4,6 +4,16 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- journey, side content says what opens it without locking, and each battle
 -- sits on the beat where it happens.
 BEGIN;
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
 SET LOCAL search_path = extensions, public;
 INSERT INTO auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at)
     VALUES ('00000000-0000-0000-0000-000000000000', '00000000-0000-0000-0000-0000000000d1', 'authenticated', 'authenticated', 'chapters@example.test', '', NOW(), '{"provider":"email","providers":["email"]}', '{}', NOW(), NOW());
@@ -97,13 +107,13 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.name FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_milestones.slug, mainline_opponents.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
                 mainline_milestones.version_group_id IN (5, 14)
                 AND mainline_milestones.slug IN ('cave-of-origin', 'rain-badge')
-            ORDER BY mainline_milestones.version_group_id, mainline_milestones.slug, mainline_milestone_opponent_refs.sort_order $$, $$
+            ORDER BY mainline_milestones.version_group_id, mainline_milestones.slug, story_battles.sort_order $$, $$
             VALUES ('cave-of-origin', 'Groudon'), ('cave-of-origin', 'Kyogre'), ('rain-badge', 'Wallace'), ('cave-of-origin', 'Groudon'), ('cave-of-origin', 'Kyogre'), ('rain-badge', 'Wallace') $$, 'the Cave of Origin holds the forced legendary and Rain Badge holds Wallace');
 -- Emerald: the Space Center and Sky Pillar are beats between Mind Badge and Rain Badge.
 SELECT
@@ -120,19 +130,19 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.version_group_id, mainline_milestones.slug FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
+            mainline_milestones.version_group_id, mainline_milestones.slug FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
             WHERE
-                mainline_milestone_opponent_refs.notes = 'Cherrygrove City'
-                OR mainline_milestone_opponent_refs.location_id = 84 ORDER BY mainline_milestones.version_group_id $$, $$
+                story_battles.notes = 'Cherrygrove City'
+                OR story_battles.location_id = 84 ORDER BY mainline_milestones.version_group_id $$, $$
             VALUES (3, 'zephyr-badge'), (4, 'zephyr-badge'), (10, 'zephyr-badge') $$, 'Silver''s first battle sits on Zephyr Badge');
 -- A rematch is never a Story battle: Wally's Victory Road rematch and Colress's P2 Laboratory rematch are gone.
 SELECT
     is_empty ($$
         SELECT
-            mainline_milestone_opponent_refs.id FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            story_battles.battle_id FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
                 mainline_milestones.slug = 'hall-of-fame'
                 AND mainline_opponents.name IN ('Wally', 'Colress') $$, 'rematches stay off the Hall of Fame');
@@ -142,7 +152,7 @@ SELECT
     results_eq ($$
         SELECT
             mainline_milestones.slug, mainline_opponents.name, max(mainline_opponent_team_members.level)
-            FROM tracking.mainline_opponent_team_members
+            FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_opponent_team_members.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             WHERE
@@ -155,12 +165,12 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_opponents.slug FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
-                mainline_milestones.slug = 'dojo-trials' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
-            VALUES ('klara-avery-warm-up-tunnel'), ('klara-avery') $$, 'the Dojo Trials beat fights Klara or Avery in the tunnel, then at the dojo');
+                mainline_milestones.slug = 'dojo-trials' ORDER BY story_battles.sort_order $$, $$
+            VALUES ('klara-avery'), ('klara-avery') $$, 'the Dojo Trials beat fights Klara or Avery in the tunnel, then at the dojo');
 -- X / Y: the League milestone takes in AZ; the Kiloude City rival battle is post-game.
 SELECT
     results_eq ($$
@@ -176,9 +186,9 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.version_group_id, mainline_opponents.name FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_milestones.version_group_id, mainline_opponents.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
                 mainline_milestones.slug = 'iki-town-festival' ORDER BY mainline_milestones.version_group_id $$, $$
             VALUES (15, 'Hau'), (16, 'Hau') $$, 'the Iki Town festival beat holds Hau''s festival battle');
@@ -186,13 +196,13 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_opponents.slug FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
                 mainline_milestones.version_group_id = 18
-                AND mainline_milestones.slug = 'grass-badge' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
-            VALUES ('hop-route-2'), ('hop'), ('bede'), ('milo') $$, 'Grass Badge lists its battles in play order');
+                AND mainline_milestones.slug = 'grass-badge' ORDER BY story_battles.sort_order $$, $$
+            VALUES ('hop'), ('hop'), ('bede'), ('milo') $$, 'Grass Badge lists its battles in play order');
 -- After the credits only Johto's Kanto, through Red, still counts.
 SELECT
     results_eq ($$ SELECT DISTINCT
@@ -206,14 +216,14 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_milestones.version_group_id FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_milestones.version_group_id FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
                 mainline_milestones.slug = 'receive-pokedex'
                 AND mainline_opponents.opponent_role = 'rival'
-                AND mainline_milestone_opponent_refs.location_id IS NULL
-                AND mainline_milestone_opponent_refs.notes NOT IN ('Route 103', 'Professor Oak''s Laboratory, Pallet Town', 'Before you leave the lab.', 'Poco Path lighthouse', 'South gate of Mesagoza (South Province Area One)') $$, 'Receive Pokedex only keeps the battles fought on the way to it or there');
+                AND story_battles.location_id IS NULL
+                AND story_battles.notes NOT IN ('Route 103', 'Professor Oak''s Laboratory, Pallet Town', 'Before you leave the lab.', 'Poco Path lighthouse', 'South gate of Mesagoza (South Province Area One)') $$, 'Receive Pokedex only keeps the battles fought on the way to it or there');
 SELECT
     *
 FROM

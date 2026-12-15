@@ -19,21 +19,21 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
+            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
             JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
-            JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
+            JOIN reference.locations ON locations.id = story_battles.location_id
             WHERE
-                mainline_milestones.version_group_id = 19 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id, mainline_milestone_opponent_refs.sort_order $$, $$
-            VALUES ('arrive-isle-of-armor'::text, 'klara-avery'::text, 'Fields of Honor'::text), ('dojo-trials', 'klara-avery-warm-up-tunnel', 'Warm-Up Tunnel') $$, 'The Isle of Armor''s battles fought away from their beat name their places');
+                mainline_milestones.version_group_id = 19 ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id, story_battles.sort_order $$, $$
+            VALUES ('arrive-isle-of-armor'::text, 'klara-avery'::text, 'Fields of Honor'::text), ('dojo-trials', 'klara-avery', 'Warm-Up Tunnel') $$, 'The Isle of Armor''s battles fought away from their beat name their places');
 SELECT
     results_eq ($$
         SELECT
-            COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
+            COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 19 $$, $$
-            VALUES (28, 22, 6) $$, 'The Isle of Armor''s roadmap has 28 steps: 22 places and its 6 milestones');
+            VALUES (28, 22, 6, 2) $$, 'The Isle of Armor''s roadmap has 28 steps: 22 places and its 6 milestones, and 2 battles on the way on steps of their own');
 SELECT
     *
 FROM

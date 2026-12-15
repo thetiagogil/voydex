@@ -526,6 +526,8 @@ export function assertPositiveIntegers(context, table, rows) {
   for (const { row, filePath } of rows) {
     for (const column of ["id", "sort_order"]) {
       if (!(column in row)) continue;
+      /* A battle on the way has no sort_order: the route orders it. */
+      if (column === "sort_order" && row[column] === null) continue;
       if (!Number.isInteger(row[column]) || row[column] <= 0) {
         context.errors.push(
           `${relative(filePath)}: ${table}.${column} must be a positive integer.`,

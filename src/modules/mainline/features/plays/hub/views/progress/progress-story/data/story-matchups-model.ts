@@ -117,9 +117,8 @@ export type StoryOpponentPartyRow = {
   /* Its moves in slot order; empty when Voydex doesn't have them. */
   moves: StoryOpponentMoveRow[];
   /* The Story battle this team is for. */
-  milestoneId: number;
+  battleId: number;
   name: string;
-  opponentId: number;
   primaryTypeId: number | null;
   secondaryTypeId: number | null;
   slot: number;
@@ -245,7 +244,9 @@ export type StoryMatchupBattle = {
   badgeType: PokemonTypeSlug | null;
   chapter: string;
   completedAt: string | null;
-  /* The story point and opponent ("10005/1002"): a story point can hold several battles. */
+  /* The Story battle's own id. */
+  battleId: number;
+  /* The story point and battle ("10005/1002"): a story point can hold several battles. */
   id: string;
   /* "Gym Leader", "Champion" and so on; "Legendary" or "Mythical" for those encounters. */
   kind: string;
@@ -263,7 +264,7 @@ export type StoryMatchupBattle = {
   isTrainer: boolean;
   /* Their team, or null where Voydex doesn't have it. */
   party: StoryMatchupParty | null;
-  /* Where it happens when that isn't its milestone's place (Route 22); null at the milestone. */
+  /* Where a battle on the way is fought (Route 22); null for the milestone's own battle. */
   placeId: number | null;
   /* Their team's levels ("Lv. 19–20"), for the battle's row. */
   partyLevels: string | null;
@@ -358,7 +359,9 @@ const isPlayerSide = (value: unknown): value is StoryPlayerSide =>
   playerSides.has(value as StoryPlayerSide);
 
 type OpponentRef = {
-  /* Where it happens when that isn't the milestone's own place. */
+  /* The Story battle's own id. */
+  battle_id: number;
+  /* The place of a battle fought on the way; null at the milestone's own place. */
   location_id: number | null;
   opponent_id: number;
   name: string;
@@ -381,11 +384,13 @@ const readOpponentRefs = (value: Json | null): OpponentRef[] =>
           return [];
         }
 
-        return typeof ref.opponent_id === "number" &&
+        return typeof ref.battle_id === "number" &&
+          typeof ref.opponent_id === "number" &&
           typeof ref.name === "string" &&
           typeof ref.opponent_role === "string"
           ? [
               {
+                battle_id: ref.battle_id,
                 name: ref.name,
                 location_id:
                   typeof ref.location_id === "number" ? ref.location_id : null,
@@ -464,8 +469,7 @@ const getOpponentMechanic = (
 };
 
 /* The key one opponent's teams in one battle share. */
-const getBattleOpponentKey = (milestoneId: number, opponentId: number) =>
-  `${milestoneId}/${opponentId}`;
+const getBattleOpponentKey = (battleId: number) => `battle-${battleId}`;
 
 /* The key one side's teams in one battle share: the opponent's, or one ally's. */
 const getSideKey = (battleOpponentKey: string, allyId: number | null) =>
@@ -504,10 +508,7 @@ const groupParties = (
   >();
 
   for (const row of [...rows].sort((left, right) => left.slot - right.slot)) {
-    const battleOpponentKey = getBattleOpponentKey(
-      row.milestoneId,
-      row.opponentId,
-    );
+    const battleOpponentKey = getBattleOpponentKey(row.battleId);
     const sideKey = getSideKey(battleOpponentKey, row.ally?.id ?? null);
 
     if (row.ally) {
@@ -898,10 +899,7 @@ export const buildStoryMatchupsModel = ({
         typeOf(ref.primary_type_id),
         typeOf(ref.secondary_type_id),
       ].filter((type): type is Type => type !== null);
-      const battleOpponentKey = getBattleOpponentKey(
-        milestone.milestone_id,
-        ref.opponent_id,
-      );
+      const battleOpponentKey = getBattleOpponentKey(ref.battle_id);
       const resolved = resolveParty(
         battleOpponentKey,
         ref.opponent_role,
@@ -1108,7 +1106,8 @@ export const buildStoryMatchupsModel = ({
               : null,
           chapter: milestone.category_name ?? "Story",
           completedAt: milestone.completed_at,
-          id: getBattleOpponentKey(milestone.milestone_id, ref.opponent_id),
+          battleId: ref.battle_id,
+          id: `${milestone.milestone_id}/${ref.battle_id}`,
           isOptional: !milestone.is_required_for_completion,
           isTrainer: isTrainerOpponent(
             ref.opponent_role,
@@ -1213,7 +1212,7 @@ const levelCapKinds = new Set([
   battleKinds["za-royale"],
 ]);
 
-/* The story point a battle belongs to ("10005/1002" -> "10005"). */
+/* The story point a battle counts toward ("10005/1002" -> "10005"). */
 const getBattleMilestoneKey = (battleId: string) =>
   battleId.slice(0, battleId.indexOf("/"));
 
@@ -1332,6 +1331,10 @@ export const buildPlayStoryMatchups = ({
         types: teamRows.types,
       })
     : null;
+
+/* A milestone's own battles, for its sheet: those on the way show on their place. */
+export const getOwnStoryBattles = (battles: readonly StoryMatchupBattle[]) =>
+  battles.filter((battle) => battle.placeId === null);
 
 /* The battles at each story point, in Story order, for its milestone's sheet. */
 export const groupStoryBattlesByMilestone = (

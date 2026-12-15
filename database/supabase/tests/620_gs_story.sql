@@ -7,6 +7,16 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- Mahogany hideout are on the Team Rocket HQ milestone, and Unown's 26 forms
 -- are a collectible set.
 BEGIN;
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (9);
@@ -53,49 +63,50 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_milestone_opponent_refs.location_id, (
+            story_battles.sort_order, mainline_opponents.slug, story_battles.location_id, (
                 SELECT
-                    COUNT(*)::integer FROM tracking.mainline_opponent_team_members
+                    COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
                 WHERE
-                    mainline_opponent_team_members.milestone_id = mainline_milestone_opponent_refs.milestone_id
-                    AND mainline_opponent_team_members.opponent_id = mainline_milestone_opponent_refs.opponent_id)
-                FROM tracking.mainline_milestone_opponent_refs
-                JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-                JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    mainline_opponent_team_members.battle_id = story_battles.battle_id)
+                FROM views.mainline_story_battles AS story_battles
+                JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+                JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                 WHERE
                     mainline_milestones.version_group_id = 3
-                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY story_battles.sort_order $$, $$
                 VALUES (1, 'silver'::text, 75, 18), (2, 'will', NULL, 5), (3, 'koga', NULL, 5), (4, 'bruno', NULL, 5), (5, 'karen', NULL, 5), (6, 'lance', NULL, 6) $$, 'Gold / Silver''s Pokémon League holds its six battles and their teams');
 -- A Gym lists only its own battle: the hideout's Executives are on Team Rocket HQ.
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, mainline_opponents.slug, mainline_milestone_opponent_refs.sort_order FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_milestones.slug, mainline_opponents.slug, story_battles.sort_order FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
                 mainline_milestones.version_group_id = 3
                 AND mainline_milestones.slug IN ('team-rocket-hq', 'glacier-badge')
-            ORDER BY mainline_milestones.sort_order, mainline_milestone_opponent_refs.sort_order $$, $$
+            ORDER BY mainline_milestones.sort_order, story_battles.sort_order $$, $$
             VALUES ('team-rocket-hq'::text, 'petrel'::text, 1), ('team-rocket-hq', 'ariana', 2), ('glacier-badge', 'pryce', 1) $$, 'the Mahogany hideout''s Executives are on Team Rocket HQ and the Glacier Badge lists only Pryce');
--- Silver's battles on the way sit on the place where he is met.
+-- Silver's battles on the way sit on the place where he is met, and Petrel,
+-- disguised as the Director, is fought before Silver in the Underground.
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, locations.name FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
+            mainline_milestones.slug, mainline_opponents.slug, locations.name FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
+            JOIN reference.locations ON locations.id = story_battles.location_id
             WHERE
-                mainline_milestone_opponent_refs.version_group_id = 3 ORDER BY mainline_milestones.category_id, mainline_milestones.sort_order $$, $$
-            VALUES ('zephyr-badge'::text, 'Cherrygrove City'::text), ('ilex-forest', 'Azalea Town'), ('radio-tower', 'Goldenrod Underground'), ('pokemon-league', 'Victory Road'), ('volcano-badge', 'Mt. Moon') $$, 'Silver''s battles on the way name their own places');
+                story_battles.version_group_id = 3 ORDER BY mainline_milestones.category_id, mainline_milestones.sort_order, story_battles.sort_order $$, $$
+            VALUES ('zephyr-badge'::text, 'silver'::text, 'Cherrygrove City'::text), ('ilex-forest', 'silver', 'Azalea Town'), ('radio-tower', 'petrel', 'Goldenrod Radio Tower'), ('radio-tower', 'silver', 'Goldenrod Underground'), ('pokemon-league', 'silver', 'Victory Road'), ('volcano-badge', 'silver', 'Mt. Moon') $$, 'Silver''s battles on the way, and Petrel''s before him, name their own places');
 -- The roadmap walks Johto, then Kanto.
 SELECT
     results_eq ($$
         SELECT
-            COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
+            COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 3 $$, $$
-            VALUES (141, 108, 33) $$, 'Gold / Silver''s roadmap has 141 steps: 108 places and its 33 milestones');
+            VALUES (141, 108, 33, 6) $$, 'Gold / Silver''s roadmap has 141 steps: 108 places and its 33 milestones, and 6 battles on the way on steps of their own');
 -- Unown's 26 forms, by the puzzle that wakes them.
 SELECT
     results_eq ($$

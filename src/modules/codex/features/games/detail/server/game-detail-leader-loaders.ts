@@ -50,24 +50,46 @@ export const loadGameLeaderRows = async (
     };
   }
 
-  const membersResult = await tracking
-    .from("mainline_opponent_team_members")
-    .select(
-      "ally_opponent_id, decision_option_slug, form_id, game_id, level, milestone_id, opponent_id, slot, species_id, variant_slug",
-    )
+  const battlesResult = await tracking
+    .from("mainline_battles")
+    .select("id, opponent_id")
     .eq("version_group_id", versionGroupId)
     .in(
       "opponent_id",
       opponents.map((opponent) => opponent.id),
-    )
-    .order("milestone_id")
-    .order("slot");
+    );
 
-  if (membersResult.error) {
+  if (battlesResult.error) {
     throw new Error(readFailure);
   }
 
-  const members = membersResult.data ?? [];
+  const opponentIdByBattleId = new Map(
+    (battlesResult.data ?? []).map((battle) => [battle.id, battle.opponent_id]),
+  );
+  const membersResult = opponentIdByBattleId.size
+    ? await tracking
+        .from("mainline_opponent_team_members")
+        .select(
+          "ally_opponent_id, battle_id, decision_option_slug, form_id, game_id, level, slot, species_id, variant_slug",
+        )
+        .eq("version_group_id", versionGroupId)
+        .in("battle_id", [...opponentIdByBattleId.keys()])
+        .order("battle_id")
+        .order("slot")
+    : null;
+
+  if (membersResult?.error) {
+    throw new Error(readFailure);
+  }
+
+  /* Each Pokémon with the opponent of its battle. */
+  const members = (membersResult?.data ?? []).flatMap((member) => {
+    const opponentId = opponentIdByBattleId.get(member.battle_id);
+
+    return opponentId === undefined
+      ? []
+      : [{ ...member, opponent_id: opponentId }];
+  });
   const memberFormIds = uniqueNumberIds(
     members.map((member) => member.form_id),
   );

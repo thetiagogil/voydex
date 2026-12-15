@@ -4,6 +4,16 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- the rows it corrected and the battles it added, pinned so they stay as the
 -- games have them.
 BEGIN;
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (9);
@@ -12,7 +22,7 @@ SELECT
     results_eq ($$
         SELECT
             array_agg(move_id ORDER BY member_moves.slot)
-            FROM tracking.mainline_opponent_team_members AS members
+            FROM story_team_members AS members
             JOIN tracking.mainline_opponent_team_member_moves AS member_moves ON member_moves.team_member_id = members.id
             WHERE
                 members.milestone_id = 110010
@@ -24,7 +34,7 @@ SELECT
     results_eq ($$
         SELECT
             array_agg(move_id ORDER BY member_moves.slot)
-            FROM tracking.mainline_opponent_team_members AS members
+            FROM story_team_members AS members
             JOIN tracking.mainline_opponent_team_member_moves AS member_moves ON member_moves.team_member_id = members.id
             WHERE
                 members.milestone_id = 110010
@@ -38,7 +48,7 @@ SELECT
     results_eq ($$
         SELECT
             array_agg(move_id ORDER BY member_moves.slot)
-            FROM tracking.mainline_opponent_team_members AS members
+            FROM story_team_members AS members
             JOIN tracking.mainline_opponent_team_member_moves AS member_moves ON member_moves.team_member_id = members.id
             WHERE
                 members.milestone_id = 120005
@@ -49,7 +59,7 @@ SELECT
     results_eq ($$
         SELECT
             array_agg(move_id ORDER BY member_moves.slot)
-            FROM tracking.mainline_opponent_team_members AS members
+            FROM story_team_members AS members
             JOIN tracking.mainline_opponent_team_member_moves AS member_moves ON member_moves.team_member_id = members.id
             WHERE
                 members.milestone_id = 120009
@@ -61,7 +71,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            members.id FROM tracking.mainline_opponent_team_members AS members
+            members.id FROM story_team_members AS members
             JOIN tracking.mainline_opponent_team_member_moves AS member_moves ON member_moves.team_member_id = members.id
             WHERE
                 members.milestone_id = 140020
@@ -70,7 +80,7 @@ SELECT
     results_eq ($$
         SELECT
             array_agg(move_id ORDER BY member_moves.slot)
-            FROM tracking.mainline_opponent_team_members AS members
+            FROM story_team_members AS members
             JOIN tracking.mainline_opponent_team_member_moves AS member_moves ON member_moves.team_member_id = members.id
             WHERE
                 members.milestone_id = 140020
@@ -81,28 +91,27 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            species_id, level FROM tracking.mainline_opponent_team_members
+            species_id, level FROM story_team_members AS mainline_opponent_team_members
             WHERE
-                milestone_id = 130007
-                AND opponent_id = 13029 ORDER BY slot $$, $$
+                battle_id = 13006 ORDER BY slot $$, $$
             VALUES (448, 25), (448, 25) $$, 'Korrina fights with two Lucario in Geosenge Town');
 -- Omega Ruby / Alpha Sapphire: the Delta Episode runs Zinnia (Granite Cave),
 -- Wallace, Rayquaza, Zinnia (Sky Pillar), Deoxys, then Brendan / May on Route 103.
 SELECT
     results_eq ($$
         SELECT
-            opponent_id FROM tracking.mainline_milestone_opponent_refs
+            opponent_id FROM views.mainline_story_battles AS story_battles
             WHERE
                 milestone_id = 140018 ORDER BY sort_order $$, $$
-            VALUES (14054), (14059), (14049), (14053), (14058), (14050), (14021), (14014), (14022), (14015) $$, 'the Delta Episode battles come in story order, the rival''s last battle after it');
+            VALUES (14054), (14059), (14014), (14053), (14058), (14008), (14021), (14014), (14022), (14015) $$, 'the Delta Episode battles come in story order, the rival''s last battle after it');
 SELECT
     results_eq ($$
         SELECT
-            opponent_id, COUNT(*)::integer FROM tracking.mainline_opponent_team_members
+            battle_id, COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
             WHERE
-                opponent_id IN (14049, 14050)
-            GROUP BY opponent_id ORDER BY opponent_id $$, $$
-            VALUES (14049, 3), (14050, 6) $$, 'Zinnia brings three Pokémon to Granite Cave and Wallace six to the Sky Pillar');
+                battle_id IN (14043, 14046)
+            GROUP BY battle_id ORDER BY battle_id $$, $$
+            VALUES (14043, 3), (14046, 6) $$, 'Zinnia brings three Pokémon to Granite Cave and Wallace six to the Sky Pillar');
 SELECT
     *
 FROM

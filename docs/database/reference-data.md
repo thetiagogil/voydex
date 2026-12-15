@@ -155,8 +155,8 @@ sources remain authoritative for game-specific mechanics and availability.
   own battles, the Galar Champion Cup finals, and the Legends: Arceus wardens,
   clan leaders and Miss Fortunes. Every Alola totem is its own `totem`
   opponent, as Totem Kommo-o was. An opponent fought twice on one Story point
-  has one row per battle (Faba, Sordward, Shielbert, Hop in the Slumbering
-  Weald). Team Star's five Starmobiles are battle forms of Revavroom with
+  is one opponent with a battle each time (Faba, Sordward, Shielbert, Hop in
+  the Slumbering Weald), since #311. Team Star's five Starmobiles are battle forms of Revavroom with
   Bulbapedia's type and ability and Revavroom's base stats, since the game
   scripts their stats per boss. The audit refuses a team row whose form is
   shown only while holding an item (the Crowned forms, Ogerpon's masks,
@@ -228,7 +228,7 @@ sources remain authoritative for game-specific mechanics and availability.
   at Meteor Falls and Steven at Southern Island and the Delta Episode's Space
   Center. Black 2 / White 2 levels are Normal Mode's (Serebii lists the
   Challenge Mode level for the Lacunosa Grunt). An Admin fought twice before
-  one badge gets a second opponent row (Courtney and Matt at the hideouts).
+  one badge gets a second battle (Courtney and Matt at the hideouts).
   Rood's optional battle in Driftveil City and the post-game Shadow Triad
   rematches in Icirrus City are left out. `370_gen5_6_admin_battles.sql` pins
   the battles.
@@ -340,9 +340,9 @@ sources remain authoritative for game-specific mechanics and availability.
   Stardust, Tiny Mushroom, Berry Juice, Heart Scale, Max Elixir, Yellow
   Shard, Balm Mushroom, Upgrade) stay empty until it holds them (#317).
 - Story places: each Red / Blue milestone names the place it happens at
-  (`location_id`), a badge its Gym, and a battle fought elsewhere names its
-  own (Blue on Route 22 before the Boulder Badge and before Victory Road, and
-  in Cerulean City before Nugget Bridge). Once a version group's milestones
+  (`location_id`), a badge its Gym, and a battle fought elsewhere sits on
+  its own roadmap step after that place (Blue on Route 22 before the Boulder
+  Badge and before Victory Road, and in Cerulean City before Nugget Bridge). Once a version group's milestones
   are placed, its place list also holds the places with no wild Pokémon the
   story stops at (Pewter City, the S.S. Anne, the Pewter Museum of Science,
   Lavender Town, the Underground Path between Routes 7 and 8, the Rocket

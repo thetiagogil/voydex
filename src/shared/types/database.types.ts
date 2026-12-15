@@ -4624,6 +4624,58 @@ export type Database = {
         };
         Relationships: [];
       };
+      mainline_battles: {
+        Row: {
+          created_at: string;
+          id: number;
+          milestone_id: number | null;
+          notes: string | null;
+          opponent_id: number;
+          player_side: string;
+          sort_order: number | null;
+          team_size_limit: number | null;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id: number;
+          milestone_id?: number | null;
+          notes?: string | null;
+          opponent_id: number;
+          player_side?: string;
+          sort_order?: number | null;
+          team_size_limit?: number | null;
+          version_group_id: number;
+        };
+        Update: {
+          created_at?: string;
+          id?: number;
+          milestone_id?: number | null;
+          notes?: string | null;
+          opponent_id?: number;
+          player_side?: string;
+          sort_order?: number | null;
+          team_size_limit?: number | null;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "mainline_battles_milestone_version_group_fkey";
+            columns: ["milestone_id", "version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "mainline_milestones";
+            referencedColumns: ["id", "version_group_id"];
+          },
+          {
+            foreignKeyName: "mainline_battles_opponent_version_group_fkey";
+            columns: ["opponent_id", "version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "mainline_opponents";
+            referencedColumns: ["id", "version_group_id"];
+          },
+        ];
+      };
       mainline_categories: {
         Row: {
           category_kind: string;
@@ -4941,64 +4993,6 @@ export type Database = {
           },
         ];
       };
-      mainline_milestone_opponent_refs: {
-        Row: {
-          created_at: string;
-          id: number;
-          location_id: number | null;
-          milestone_id: number;
-          notes: string | null;
-          opponent_id: number;
-          player_side: string;
-          relation_kind: string;
-          sort_order: number;
-          team_size_limit: number | null;
-          version_group_id: number;
-        };
-        ComputedFields: never;
-        Insert: {
-          created_at?: string;
-          id?: never;
-          location_id?: number | null;
-          milestone_id: number;
-          notes?: string | null;
-          opponent_id: number;
-          player_side?: string;
-          relation_kind: string;
-          sort_order: number;
-          team_size_limit?: number | null;
-          version_group_id: number;
-        };
-        Update: {
-          created_at?: string;
-          id?: never;
-          location_id?: number | null;
-          milestone_id?: number;
-          notes?: string | null;
-          opponent_id?: number;
-          player_side?: string;
-          relation_kind?: string;
-          sort_order?: number;
-          team_size_limit?: number | null;
-          version_group_id?: number;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "mainline_milestone_opponent_refs_milestone_version_group_fkey";
-            columns: ["milestone_id", "version_group_id"];
-            isOneToOne: false;
-            referencedRelation: "mainline_milestones";
-            referencedColumns: ["id", "version_group_id"];
-          },
-          {
-            foreignKeyName: "mainline_milestone_opponent_refs_opponent_version_group_fkey";
-            columns: ["opponent_id", "version_group_id"];
-            isOneToOne: false;
-            referencedRelation: "mainline_opponents";
-            referencedColumns: ["id", "version_group_id"];
-          },
-        ];
-      };
       mainline_milestone_pokemon_refs: {
         Row: {
           created_at: string;
@@ -5267,6 +5261,7 @@ export type Database = {
       mainline_opponent_team_members: {
         Row: {
           ally_opponent_id: number | null;
+          battle_id: number;
           created_at: string;
           decision_milestone_id: number | null;
           decision_option_slug: string | null;
@@ -5276,8 +5271,6 @@ export type Database = {
           held_item_id: number | null;
           id: number;
           level: number;
-          milestone_id: number;
-          opponent_id: number;
           slot: number;
           species_id: number;
           tera_type_id: number | null;
@@ -5288,6 +5281,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           ally_opponent_id?: number | null;
+          battle_id: number;
           created_at?: string;
           decision_milestone_id?: number | null;
           decision_option_slug?: string | null;
@@ -5297,8 +5291,6 @@ export type Database = {
           held_item_id?: number | null;
           id?: never;
           level: number;
-          milestone_id: number;
-          opponent_id: number;
           slot: number;
           species_id: number;
           tera_type_id?: number | null;
@@ -5308,6 +5300,7 @@ export type Database = {
         };
         Update: {
           ally_opponent_id?: number | null;
+          battle_id?: number;
           created_at?: string;
           decision_milestone_id?: number | null;
           decision_option_slug?: string | null;
@@ -5317,8 +5310,6 @@ export type Database = {
           held_item_id?: number | null;
           id?: never;
           level?: number;
-          milestone_id?: number;
-          opponent_id?: number;
           slot?: number;
           species_id?: number;
           tera_type_id?: number | null;
@@ -5336,14 +5327,10 @@ export type Database = {
           },
           {
             foreignKeyName: "mainline_opponent_team_members_battle_fkey";
-            columns: ["milestone_id", "opponent_id", "version_group_id"];
+            columns: ["battle_id", "version_group_id"];
             isOneToOne: false;
-            referencedRelation: "mainline_milestone_opponent_refs";
-            referencedColumns: [
-              "milestone_id",
-              "opponent_id",
-              "version_group_id",
-            ];
+            referencedRelation: "mainline_battles";
+            referencedColumns: ["id", "version_group_id"];
           },
           {
             foreignKeyName: "mainline_opponent_team_members_decision_option_fkey";
@@ -5351,13 +5338,6 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "mainline_milestone_decision_options";
             referencedColumns: ["milestone_id", "slug"];
-          },
-          {
-            foreignKeyName: "mainline_opponent_team_members_opponent_version_group_fkey";
-            columns: ["opponent_id", "version_group_id"];
-            isOneToOne: false;
-            referencedRelation: "mainline_opponents";
-            referencedColumns: ["id", "version_group_id"];
           },
         ];
       };
@@ -5409,6 +5389,7 @@ export type Database = {
       };
       mainline_roadmap_steps: {
         Row: {
+          battle_id: number | null;
           created_at: string;
           game_id: number | null;
           id: number;
@@ -5420,6 +5401,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          battle_id?: number | null;
           created_at?: string;
           game_id?: number | null;
           id?: never;
@@ -5430,6 +5412,7 @@ export type Database = {
           version_group_id: number;
         };
         Update: {
+          battle_id?: number | null;
           created_at?: string;
           game_id?: number | null;
           id?: never;
@@ -5440,6 +5423,13 @@ export type Database = {
           version_group_id?: number;
         };
         Relationships: [
+          {
+            foreignKeyName: "mainline_roadmap_steps_battle_version_group_fkey";
+            columns: ["battle_id", "version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "mainline_battles";
+            referencedColumns: ["id", "version_group_id"];
+          },
           {
             foreignKeyName: "mainline_roadmap_steps_milestone_version_group_fkey";
             columns: ["milestone_id", "version_group_id"];
@@ -6208,6 +6198,24 @@ export type Database = {
           used_species_count?: never;
           user_id?: string | null;
         };
+        Relationships: [];
+      };
+      mainline_story_battles: {
+        Row: {
+          battle_id: number;
+          game_id: number | null;
+          is_milestone_battle: boolean | null;
+          location_id: number | null;
+          milestone_id: number | null;
+          notes: string | null;
+          opponent_id: number;
+          player_side: string;
+          roadmap_step_id: number | null;
+          sort_order: number | null;
+          team_size_limit: number | null;
+          version_group_id: number;
+        };
+        ComputedFields: never;
         Relationships: [];
       };
       mainline_team_plan_detail: {

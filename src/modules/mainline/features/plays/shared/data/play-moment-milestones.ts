@@ -67,8 +67,8 @@ export type MomentOpponentTeamRow = {
   decision_option_slug: string | null;
   form_id: number;
   game_id: number | null;
-  milestone_id: number;
-  opponent_id: number;
+  /* The Story battle the team is for. */
+  battle_id: number;
   slot: number;
 };
 
@@ -149,15 +149,10 @@ const getLonePokemonName = (name: string, formName: string) =>
  * ally's, and where the team follows a choice the Play recorded, that
  * choice's only. `other` says every team it has there is another choice's.
  */
-const getOwnTeamRows = (
-  milestoneId: number,
-  opponentId: number,
-  source: MomentMilestoneSource,
-) => {
+const getOwnTeamRows = (battleId: number, source: MomentMilestoneSource) => {
   const rows = source.teamRows.filter(
     (row) =>
-      row.milestone_id === milestoneId &&
-      row.opponent_id === opponentId &&
+      row.battle_id === battleId &&
       row.ally_opponent_id === null &&
       (row.game_id === null ||
         source.gameId === null ||
@@ -240,7 +235,6 @@ const getLonePokemon = ({
 };
 
 const getOpponents = (
-  milestoneId: number,
   refs: Json | null,
   source: MomentMilestoneSource,
   /* The options you didn't pick, by name: the Latios of "Chose Latias". */
@@ -252,11 +246,13 @@ const getOpponents = (
         (asNumber(left.sort_order) ?? 0) - (asNumber(right.sort_order) ?? 0),
     )
     .flatMap((ref): MomentOpponent[] => {
+      const battleId = asNumber(ref.battle_id);
       const opponentId = asNumber(ref.opponent_id);
       const name = asString(ref.name);
       const role = asString(ref.opponent_role) ?? "";
 
       if (
+        battleId === null ||
         opponentId === null ||
         !name ||
         role === ALLY_ROLE ||
@@ -275,7 +271,7 @@ const getOpponents = (
         return [];
       }
 
-      const team = getOwnTeamRows(milestoneId, opponentId, source);
+      const team = getOwnTeamRows(battleId, source);
 
       /* You only meet it on another choice (Palkia, having sided with Irida). */
       if (team.other) {
@@ -358,16 +354,17 @@ export const getMomentMilestoneFormIds = (
   ]),
 ];
 
-/* Every opponent a set of milestones names, for one read of their games. */
-export const getMomentMilestoneOpponentIds = (
+/* Every opponent (or battle) a set of milestones names, for one read of them. */
+export const getMomentMilestoneRefIds = (
   milestones: readonly MomentMilestoneRow[],
+  field: "battle_id" | "opponent_id",
 ): number[] => [
   ...new Set(
     milestones.flatMap((row) =>
       toRecords(row.opponent_refs).flatMap((ref) => {
-        const opponentId = asNumber(ref.opponent_id);
+        const id = asNumber(ref[field]);
 
-        return opponentId === null ? [] : [opponentId];
+        return id === null ? [] : [id];
       }),
     ),
   ),
@@ -391,7 +388,6 @@ export const buildMomentMilestones = (
               kind: row.milestone_type_name,
               name: row.milestone_name,
               opponents: getOpponents(
-                row.milestone_id,
                 row.opponent_refs,
                 source,
                 getNotChosenNames(row),

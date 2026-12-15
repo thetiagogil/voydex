@@ -3,6 +3,16 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- The per-game Story data audit from Sun / Moon to Z-A (#115): the rows it
 -- corrected and the battles it added stay as the games have them.
 BEGIN;
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (14);
@@ -18,10 +28,10 @@ SELECT
                 AND NOT EXISTS (
                     SELECT
                         1
-                    FROM tracking.mainline_milestone_opponent_refs
-                    JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    FROM views.mainline_story_battles AS story_battles
+                    JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                     WHERE
-                        mainline_milestone_opponent_refs.milestone_id = mainline_milestones.id
+                        story_battles.milestone_id = mainline_milestones.id
                         AND mainline_opponents.opponent_role = 'totem') $$, $$
             VALUES (0) $$, 'every Alola trial names its totem as an opponent');
 -- Ilima battles you in Hau'oli City before his trial, with a Smeargle that
@@ -29,7 +39,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            count(*)::integer FROM tracking.mainline_opponent_team_members
+            count(*)::integer FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             WHERE
                 mainline_opponents.slug = 'ilima'
@@ -40,7 +50,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            count(*)::integer FROM tracking.mainline_milestone_opponent_refs
+            count(*)::integer FROM views.mainline_story_battles AS story_battles
             WHERE
                 milestone_id = 160012 $$, $$
             VALUES (8) $$, 'Mina''s trial lists Mina, the five captains she sends, Nanu and Totem Ribombee');
@@ -48,16 +58,16 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_opponents.slug FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
-                mainline_milestone_opponent_refs.milestone_id = 160022 ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
-            VALUES ('faba-rr'::text), ('archie'::text), ('maxie'::text), ('cyrus'::text), ('lysandre'::text), ('ghetsis'::text), ('giovanni'::text) $$, 'Team Rainbow Rocket runs Faba, Archie, Maxie, Cyrus, Lysandre and Ghetsis before Giovanni');
+                story_battles.milestone_id = 160022 ORDER BY story_battles.sort_order $$, $$
+            VALUES ('faba'::text), ('archie'::text), ('maxie'::text), ('cyrus'::text), ('lysandre'::text), ('ghetsis'::text), ('giovanni'::text) $$, 'Team Rainbow Rocket runs Faba, Archie, Maxie, Cyrus, Lysandre and Ghetsis before Giovanni');
 -- The Necrozma caught at Mount Lanakila's crater holds an Ultranecrozium Z.
 SELECT
     results_eq ($$
         SELECT
-            items.slug FROM tracking.mainline_opponent_team_members
+            items.slug FROM story_team_members AS mainline_opponent_team_members
             JOIN reference.items ON items.id = mainline_opponent_team_members.held_item_id
             WHERE
                 mainline_opponent_team_members.milestone_id = 160025 $$, $$
@@ -66,17 +76,17 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            mainline_opponents.slug FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
-                mainline_milestone_opponent_refs.milestone_id = 180015
-                AND mainline_opponents.opponent_role = 'gym-leader' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                story_battles.milestone_id = 180015
+                AND mainline_opponents.opponent_role = 'gym-leader' ORDER BY story_battles.sort_order $$, $$
             VALUES ('nessa'::text), ('bea'::text), ('allister'::text), ('raihan'::text) $$, 'the Champion Cup finals field Nessa, Bea / Allister and Raihan');
 -- Zacian and Zamazenta fight the post-game Crowned, holding their rusted item.
 SELECT
     results_eq ($$
         SELECT
-            pokemon_forms.slug, items.slug FROM tracking.mainline_opponent_team_members
+            pokemon_forms.slug, items.slug FROM story_team_members AS mainline_opponent_team_members
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             LEFT JOIN reference.items ON items.id = mainline_opponent_team_members.held_item_id
             WHERE
@@ -88,7 +98,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponent_team_members.decision_option_slug, pokemon_forms.slug, moves.slug FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.decision_option_slug, pokemon_forms.slug, moves.slug FROM story_team_members AS mainline_opponent_team_members
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             JOIN tracking.mainline_opponent_team_member_moves ON mainline_opponent_team_member_moves.team_member_id = mainline_opponent_team_members.id
             JOIN reference.moves ON moves.id = mainline_opponent_team_member_moves.move_id
@@ -102,8 +112,8 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            count(*)::integer FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            count(*)::integer FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
                 mainline_opponents.version_group_id = 21
                 AND mainline_opponents.slug IN ('mars', 'jupiter', 'saturn', 'mars-jupiter') $$, $$
@@ -112,7 +122,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug, pokemon_forms.slug FROM tracking.mainline_opponent_team_members
+            mainline_opponents.slug, pokemon_forms.slug FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             WHERE
@@ -120,7 +130,7 @@ SELECT
                 AND mainline_opponent_team_members.slot = (
                     SELECT
                         max(slot)
-                    FROM tracking.mainline_opponent_team_members AS team
+                    FROM story_team_members AS team
                     WHERE
                         team.opponent_id = mainline_opponents.id
                         AND team.milestone_id = mainline_opponent_team_members.milestone_id)
@@ -131,7 +141,7 @@ SELECT
     is_empty ($$
         SELECT
             mainline_opponent_team_member_moves.team_member_id FROM tracking.mainline_opponent_team_member_moves
-            JOIN tracking.mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
+            JOIN story_team_members AS mainline_opponent_team_members ON mainline_opponent_team_members.id = mainline_opponent_team_member_moves.team_member_id
             JOIN reference.moves ON moves.id = mainline_opponent_team_member_moves.move_id
             WHERE
                 mainline_opponent_team_members.species_id = 977
@@ -140,7 +150,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            count(*)::integer FROM tracking.mainline_opponent_team_members
+            count(*)::integer FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponent_team_member_moves ON mainline_opponent_team_member_moves.team_member_id = mainline_opponent_team_members.id
             JOIN reference.moves ON moves.id = mainline_opponent_team_member_moves.move_id
             WHERE
@@ -152,7 +162,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            count(*)::integer FROM tracking.mainline_opponent_team_members
+            count(*)::integer FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             WHERE
                 mainline_opponents.slug = 'red'
@@ -163,7 +173,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug, pokemon_forms.slug, mainline_opponent_team_members.level FROM tracking.mainline_opponent_team_members
+            mainline_opponents.slug, pokemon_forms.slug, mainline_opponent_team_members.level FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             WHERE

@@ -323,10 +323,7 @@ export function assertLocationRows(context, tableRows) {
      roadmap, so a place there may have no wild Pokémon (a town, the S.S.
      Anne); elsewhere every place still has encounters. */
   const roadmapGroups = new Set();
-  for (const table of [
-    "tracking.mainline_milestones",
-    "tracking.mainline_milestone_opponent_refs",
-  ]) {
+  for (const table of ["tracking.mainline_milestones"]) {
     for (const { row, filePath } of tableRows.get(table) ?? []) {
       if (row.location_id === null || row.location_id === undefined) continue;
       if (table === "tracking.mainline_milestones")

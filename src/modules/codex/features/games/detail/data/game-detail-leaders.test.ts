@@ -14,7 +14,7 @@ const member = (
   decision_option_slug: null,
   form_id: 100,
   game_id: null,
-  milestone_id: 1,
+  battle_id: 1,
   opponent_id: 1,
   slot: 1,
   species_id: 1,
@@ -26,20 +26,20 @@ describe("pickLeaderAce", () => {
   it("takes the highest level of the lowest-level battle, the last slot on a tie", () => {
     const ace = pickLeaderAce([
       /* The Gym battle: Galarian Yamper 23, Drednaw 24. */
-      member({ form_id: 83600, level: 23, milestone_id: 10, slot: 1 }),
-      member({ form_id: 83400, level: 24, milestone_id: 10, slot: 2 }),
+      member({ form_id: 83600, level: 23, battle_id: 10, slot: 1 }),
+      member({ form_id: 83400, level: 24, battle_id: 10, slot: 2 }),
       /* The Champion Cup rematch, higher and later. */
-      member({ form_id: 83600, level: 51, milestone_id: 20, slot: 1 }),
-      member({ form_id: 83400, level: 53, milestone_id: 20, slot: 2 }),
-      member({ form_id: 83400, level: 53, milestone_id: 20, slot: 3 }),
+      member({ form_id: 83600, level: 51, battle_id: 20, slot: 1 }),
+      member({ form_id: 83400, level: 53, battle_id: 20, slot: 2 }),
+      member({ form_id: 83400, level: 53, battle_id: 20, slot: 3 }),
     ]);
 
     expect(ace?.form_id).toBe(83400);
     expect(ace?.level).toBe(24);
     expect(
       pickLeaderAce([
-        member({ form_id: 1, level: 20, milestone_id: 1, slot: 1 }),
-        member({ form_id: 2, level: 20, milestone_id: 1, slot: 2 }),
+        member({ form_id: 1, level: 20, battle_id: 1, slot: 1 }),
+        member({ form_id: 2, level: 20, battle_id: 1, slot: 2 }),
       ])?.form_id,
     ).toBe(2);
     expect(pickLeaderAce([])).toBeNull();
@@ -121,14 +121,14 @@ describe("buildGameLeaders", () => {
       member({
         form_id: 83401,
         level: 24,
-        milestone_id: 10,
+        battle_id: 10,
         opponent_id: 2,
         species_id: 834,
       }),
       member({
         form_id: 83400,
         level: 53,
-        milestone_id: 20,
+        battle_id: 20,
         opponent_id: 2,
         species_id: 834,
       }),
@@ -137,14 +137,14 @@ describe("buildGameLeaders", () => {
         form_id: 86100,
         game_id: 31,
         level: 36,
-        milestone_id: 11,
+        battle_id: 11,
         opponent_id: 4,
         species_id: 861,
       }),
       member({
         form_id: 5202,
         level: 50,
-        milestone_id: 30,
+        battle_id: 30,
         opponent_id: 12,
         species_id: 52,
       }),
@@ -287,7 +287,7 @@ describe("buildGameLeaders", () => {
           member({
             form_id: 86100,
             level: 38,
-            milestone_id: 40,
+            battle_id: 40,
             opponent_id: 50,
             species_id: 861,
           }),
@@ -295,7 +295,7 @@ describe("buildGameLeaders", () => {
             form_id: 5202,
             game_id: 31,
             level: 52,
-            milestone_id: 41,
+            battle_id: 41,
             opponent_id: 51,
             species_id: 52,
           }),
