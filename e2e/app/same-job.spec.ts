@@ -45,7 +45,13 @@ const allowList = JSON.parse(
 /* What each slot may measure, by its `data-size`. */
 const heights: Record<string, Record<string, number[]>> = {
   badge: { md: [28], sm: [24] },
-  button: { default: [36], icon: [36], "icon-xs": [28], lg: [48] },
+  button: {
+    default: [36],
+    icon: [36],
+    "icon-lg": [48],
+    "icon-xs": [28],
+    lg: [48],
+  },
   "choice-chip": { lg: [48], md: [36] },
   "input-group": { "": [36, 48] },
   "select-trigger": { default: [48], sm: [36] },

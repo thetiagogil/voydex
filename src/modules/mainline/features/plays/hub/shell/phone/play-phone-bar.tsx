@@ -6,6 +6,7 @@ import { GameCover } from "@/modules/reference/features/games/components/game-co
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import {
   PhoneBarLink,
+  PhoneBarTitleButton,
   PhoneTitleBar,
 } from "@/shared/components/phone-title-bar";
 import { cn } from "@/shared/utils/cn";
@@ -42,12 +43,10 @@ export const PlayPhoneBar = ({
       back={{ href: appRoutes.mainlinePlays, label: "Back to Plays" }}
       title={
         <h1 className="min-w-0">
-          <button
-            type="button"
+          <PhoneBarTitleButton
             aria-controls={head.headId}
             aria-expanded={head.open}
             onClick={head.toggle}
-            className="focus-ring flex min-h-11 max-w-full min-w-0 items-center gap-2 rounded-full pr-2 pl-1 transition-colors hover:bg-(--bar-hover)"
           >
             <GameCover
               alt=""
@@ -63,7 +62,7 @@ export const PlayPhoneBar = ({
               size="md"
               className={cn("shrink-0", head.open && "rotate-180")}
             />
-          </button>
+          </PhoneBarTitleButton>
         </h1>
       }
       trailing={

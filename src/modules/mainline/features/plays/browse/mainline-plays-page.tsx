@@ -22,10 +22,7 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { EmptyState } from "@/shared/components/empty-state";
 import { PageBand } from "@/shared/components/page-band";
 import { PageHeader } from "@/shared/components/page-header";
-import {
-  PhoneBarTools,
-  phoneBarButtonClassName,
-} from "@/shared/components/phone-title-bar";
+import { PhoneBarTools } from "@/shared/components/phone-title-bar";
 import { buttonVariants } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
@@ -101,7 +98,10 @@ const PhonePlaysHead = () => (
   <>
     <h1 className="sr-only">Plays</h1>
     <PhoneBarTools>
-      <NewPlayTrigger aria-label="New Play" className={phoneBarButtonClassName}>
+      <NewPlayTrigger
+        aria-label="New Play"
+        className={buttonVariants({ variant: "bar", size: "icon" })}
+      >
         <AppIcon icon={appIcons.actions.create} size="lg" />
       </NewPlayTrigger>
     </PhoneBarTools>
