@@ -8,7 +8,6 @@ import {
   type MoveTipMove,
 } from "@/modules/reference/features/moves/components/move-tip";
 import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
-import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import {
   isPokemonTypeSlug,
   type PokemonTypeSlug,
@@ -28,6 +27,8 @@ import {
   ComboboxList,
   ComboboxTrigger,
 } from "@/shared/components/ui/combobox";
+import { selectTriggerVariants } from "@/shared/components/ui/select";
+import { cn } from "@/shared/utils/cn";
 import type { BuildMoveOption } from "@/modules/mainline/shared/types";
 
 export type MoveSlotOption = {
@@ -144,9 +145,10 @@ const MoveType = ({ option }: { option: MoveSlotOption }) => {
 };
 
 /*
- * v3 `.mvslot`: one of a Pokémon's four moves, tinted by the move's type,
- * with its slot number, type icon and name, and its category's icon
- * (Physical, Special or Status) at the end, all on one line. Its list groups the moves
+ * One of a Pokémon's four moves, as every other select: a white pill with a
+ * thin outline, 48px tall. Its slot number, the move's type icon and name,
+ * and its category's icon (Physical, Special or Status) at the end, all on
+ * one line. Its list groups the moves
  * by how they are learned, as Codex does. It opens a searchable list;
  * the first entry leaves the slot empty. Shared by a Play's roster editor
  * and the Team Planner's slot sheet.
@@ -169,7 +171,6 @@ export const MoveSlotSelect = ({
   const empty: MoveSlotOption = { label: emptyLabel, value: emptyValue };
   const groups = groupMoveSlotOptions(empty, options);
   const selected = options.find((option) => option.value === value) ?? null;
-  const type = toTypeSlug(selected?.typeSlug);
 
   const field = (
     <Combobox
@@ -194,8 +195,12 @@ export const MoveSlotSelect = ({
       <ComboboxTrigger
         aria-label={`Move ${slot}: ${selected?.label ?? emptyLabel}`}
         aria-description={selected?.info ?? undefined}
-        style={getPokemonTypeCssVariables(type)}
-        className="text-13 focus-ring flex h-13 w-full min-w-0 items-center gap-2 rounded-sm bg-[color-mix(in_oklab,var(--t)_12%,var(--surface-2))] px-3.5 text-left hover:bg-[color-mix(in_oklab,var(--t)_18%,var(--surface-2))]"
+        data-size="default"
+        data-placeholder={selected ? undefined : ""}
+        className={cn(
+          selectTriggerVariants(),
+          "w-full min-w-0 justify-start gap-2 text-left",
+        )}
       >
         <span className="text-ink-3 copy-mark w-3 shrink-0 tabular-nums">
           {slot}
@@ -203,7 +208,7 @@ export const MoveSlotSelect = ({
         {selected ? (
           <>
             <MoveType option={selected} />
-            <b className="min-w-0 truncate font-extrabold">{selected.label}</b>
+            <span className="min-w-0 truncate">{selected.label}</span>
             <MoveCategoryIcon
               damageClass={selected.category}
               className="ml-auto"
@@ -211,7 +216,7 @@ export const MoveSlotSelect = ({
             />
           </>
         ) : (
-          <span className="text-ink-3 min-w-0 truncate font-semibold">
+          <span className="text-ink-3 min-w-0 flex-1 truncate">
             {emptyLabel}
           </span>
         )}
