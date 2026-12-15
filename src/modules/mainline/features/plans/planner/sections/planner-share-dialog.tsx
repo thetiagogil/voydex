@@ -78,7 +78,7 @@ export const PlannerShareDialog = ({
               readOnly
               value={link}
               onFocus={(event) => event.currentTarget.select()}
-              className="text-13 min-w-0 flex-1 font-mono"
+              className="min-w-0 flex-1"
             />
             <Button
               type="button"

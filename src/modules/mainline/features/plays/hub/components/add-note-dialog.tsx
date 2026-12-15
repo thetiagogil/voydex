@@ -147,7 +147,7 @@ export const AddNoteDialog = ({
             <FieldLabel htmlFor={fieldId}>Note</FieldLabel>
             <Textarea
               id={fieldId}
-              className="min-h-32"
+              size="lg"
               maxLength={playNoteMaxLength}
               value={text}
               aria-invalid={error ? true : undefined}

@@ -16,7 +16,7 @@ export const PasswordInput = (props: PasswordInputProps) => {
   const [isVisible, setIsVisible] = useState(false);
 
   return (
-    <InputGroup className="h-12">
+    <InputGroup>
       <InputGroupInput
         type={isVisible ? "text" : "password"}
         className="px-2.5 font-bold"
