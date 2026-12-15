@@ -119,20 +119,56 @@ export type StoryBestHit = {
 export type StoryHitDetail = {
   /* True when `via` names its types, not moves. */
   byType: boolean;
+  /*
+   * Which type beats which in its hardest hit: the hit's type and the type
+   * of the one hit that it lands on for 2× or more.
+   */
+  edge: { attack: PokemonTypeSlug; defend: PokemonTypeSlug } | null;
   multiplier: number;
   pokemon: StoryOpponentPokemon;
   via: string[];
+};
+
+/* How one of yours fares against one of theirs, levels first, then types. */
+export type StoryDuelOutcome = "close" | "loses" | "wins";
+
+export type StoryDuel = {
+  /* Your level minus theirs; null while yours isn't recorded. */
+  gap: number | null;
+  /*
+   * The 2× hit that decides it, yours or theirs; null where the levels
+   * decide it alone.
+   */
+  hit: { detail: StoryHitDetail; side: "theirs" | "yours" } | null;
+  outcome: StoryDuelOutcome;
+  pokemon: StoryOpponentPokemon;
+};
+
+/*
+ * A type the one Pokémon you face is weak to, how hard, and the move of
+ * yours that has it; null where none of your recorded moves does.
+ */
+export type StoryWeakness = {
+  cover: { memberIndex: number; moveName: string } | null;
+  multiplier: number;
+  type: Type;
 };
 
 /* How one of your Pokémon reads against their team. */
 export type StoryMemberReading = {
   /* Its strongest hit against any of them, when it hits for more than 1×. */
   bestHit: StoryBestHit | null;
+  /* How it fares against each of theirs alone, in their order. */
+  duels: StoryDuel[];
   /* Their Pokémon this one hits for more than 1×, and with what, hardest first. */
   lands: StoryHitDetail[];
   /* Their Pokémon that hit this one for 2× or more, with what, hardest first. */
   takes: StoryHitDetail[];
-  /* Advantage, Even or At risk; null while its types aren't recorded. */
+  /*
+   * Strong, Even or At risk, from its duels: Strong loses none and is close
+   * in one at most, At risk loses half of them or more. Null while its types
+   * aren't recorded.
+   */
   role: MatchupState | null;
   /* Their types that hit this Pokémon for 2× or more, strongest first. */
   weakTo: Type[];
@@ -162,6 +198,11 @@ export type StoryBattleReading = {
   members: StoryMemberReading[];
   /* Types that hit one of them for 2× that none of your recorded moves has. */
   uncoveredTypes: Type[];
+  /*
+   * Where you face one Pokémon: every type it is weak to, hardest first,
+   * each with the move of yours that has it. Empty against a team.
+   */
+  weaknesses: StoryWeakness[];
   /* Where you may bring only some of your team: the best pick, as indexes into your team. Null for your whole team. */
   picked: number[] | null;
 };
@@ -357,11 +398,31 @@ const getAttackingSlugs = (pokemon: StoryOpponentPokemon) =>
   getAttacks(pokemon).map((attack) => attack.slug);
 
 type Hit = {
+  attack: PokemonTypeSlug;
+  defend: PokemonTypeSlug[];
   index: number;
   multiplier: number;
   name: string;
   strength: number;
 };
+
+/*
+ * The levels that decide a duel on their own: 3 or more either way, as the
+ * battle verdict weighs a level edge before types.
+ */
+const duelLevelEdge = 3;
+
+/* The one of the hit's types it lands on for 2× or more, as "Fighting beats Normal" says it. */
+const getBeatenType = (
+  attack: PokemonTypeSlug,
+  defend: PokemonTypeSlug[],
+  generationOrder: number,
+) =>
+  defend.find(
+    (slug) => getDefensiveTypeMultiplier(attack, [slug], generationOrder) >= 2,
+  ) ??
+  defend[0] ??
+  null;
 
 /*
  * Groups hits by their Pokémon: each one's strongest multiplier and every
@@ -372,16 +433,25 @@ const toHitDetails = (
   hits: Hit[],
   their: StoryOpponentPokemon[],
   isByType: (pokemon: StoryOpponentPokemon) => boolean,
+  generationOrder: number,
 ) => {
   const byIndex = new Map<
     number,
-    { multiplier: number; strength: number; via: string[] }
+    {
+      edge: StoryHitDetail["edge"];
+      multiplier: number;
+      strength: number;
+      via: string[];
+    }
   >();
 
   for (const hit of [...hits].sort(
     (left, right) => right.strength - left.strength,
   )) {
+    const beaten = getBeatenType(hit.attack, hit.defend, generationOrder);
+    /* The hardest hit comes first, so it names the edge. */
     const detail = byIndex.get(hit.index) ?? {
+      edge: beaten ? { attack: hit.attack, defend: beaten } : null,
       multiplier: 0,
       strength: 0,
       via: [],
@@ -401,6 +471,7 @@ const toHitDetails = (
     .sort(([, left], [, right]) => right.strength - left.strength)
     .map(([index, detail]): StoryHitDetail => ({
       byType: isByType(their[index]),
+      edge: detail.edge,
       multiplier: detail.multiplier,
       pokemon: their[index],
       via: detail.via,
@@ -600,7 +671,14 @@ const readSide = ({
         const strength = getHitStrength(attack, multiplier);
 
         if (multiplier > 1) {
-          landed.push({ index, multiplier, name: attack.name, strength });
+          landed.push({
+            attack: attack.slug,
+            defend: theirSlugs[index],
+            index,
+            multiplier,
+            name: attack.name,
+            strength,
+          });
         }
 
         if (multiplier > 1 && strength > bestStrength) {
@@ -628,6 +706,8 @@ const readSide = ({
 
           if (multiplier >= 2) {
             taken.push({
+              attack: attack.slug,
+              defend: memberSlugs,
               index,
               multiplier,
               name: attack.name,
@@ -657,23 +737,28 @@ const readSide = ({
     const weakTo = [...hitsTaken]
       .sort((left, right) => right[1] - left[1])
       .flatMap(([slug]) => typeBySlug.get(slug) ?? []);
-    /* Its role is what taking on their whole team alone would cost it, on average. */
-    const meanCost = costs[row].length
-      ? costs[row].reduce((sum, cost) => sum + cost, 0) / costs[row].length
-      : null;
+    const lands = toHitDetails(landed, their, () => isByType, generationOrder);
+    const takes = toHitDetails(
+      taken,
+      their,
+      (pokemon) => !pokemon.moves.length,
+      generationOrder,
+    );
+    const duels = their.map((pokemon) =>
+      getDuelReading({
+        level: member.level,
+        lands: lands.find((detail) => detail.pokemon === pokemon) ?? null,
+        pokemon,
+        takes: takes.find((detail) => detail.pokemon === pokemon) ?? null,
+      }),
+    );
 
     return {
       bestHit,
-      lands: toHitDetails(landed, their, () => isByType),
-      takes: toHitDetails(taken, their, (pokemon) => !pokemon.moves.length),
-      role:
-        !memberSlugs.length || meanCost === null
-          ? null
-          : meanCost <= battleCostLimits.strong
-            ? "strong"
-            : meanCost >= battleCostLimits.challenging
-              ? "challenging"
-              : "balanced",
+      duels,
+      lands,
+      takes,
+      role: memberSlugs.length ? getRole(duels) : null,
       weakTo,
     };
   });
@@ -697,6 +782,28 @@ const readSide = ({
         .sort((left, right) => right.count - left.count)
         .flatMap(({ slug }) => typeBySlug.get(slug) ?? [])
     : [];
+
+  /* Where you face one Pokémon, every type it is weak to and who has a move of it. */
+  const weaknesses =
+    their.length === 1
+      ? getPokemonTypesForGeneration(generationOrder)
+          .map((slug) => ({
+            cover: getCover(members, slug),
+            multiplier: hitOn(slug, theirSlugs[0]),
+            slug,
+          }))
+          .filter(({ multiplier }) => multiplier >= 2)
+          .sort(
+            (left, right) =>
+              right.multiplier - left.multiplier ||
+              Number(Boolean(right.cover)) - Number(Boolean(left.cover)),
+          )
+          .flatMap(({ cover, multiplier, slug }): StoryWeakness[] => {
+            const type = typeBySlug.get(slug);
+
+            return type ? [{ cover, multiplier, type }] : [];
+          })
+      : [];
 
   const teamRange = getLevelRange(
     members.flatMap((member) => (member.level ? [member.level] : [])),
@@ -728,6 +835,7 @@ const readSide = ({
       state: null,
       summary: null,
       uncoveredTypes,
+      weaknesses,
     };
   }
 
@@ -775,7 +883,108 @@ const readSide = ({
       theirCount: their.length,
     }),
     uncoveredTypes,
+    weaknesses,
   };
+};
+
+/*
+ * How one of yours fares against one of theirs, as the battle verdict weighs
+ * it: levels first, then types. It wins 3 or more levels up with no 2× hit
+ * against it, or with a 2× hit of its own while they aren't 3 or more levels
+ * up; it loses 3 or more levels down, or to a 2× hit while it isn't 3 or
+ * more levels up; anything else (both hitting 2× at close levels) is close.
+ */
+const getDuelReading = ({
+  lands,
+  level,
+  pokemon,
+  takes,
+}: {
+  lands: StoryHitDetail | null;
+  level: number | null;
+  pokemon: StoryOpponentPokemon;
+  takes: StoryHitDetail | null;
+}): StoryDuel => {
+  const gap = level ? level - pokemon.level : null;
+  const above = (gap ?? 0) >= duelLevelEdge;
+  const below = (gap ?? 0) <= -duelLevelEdge;
+  const yours = lands && lands.multiplier >= 2 ? lands : null;
+  const theirs = takes;
+  const wins = (above && !theirs) || (Boolean(yours) && !below);
+  const loses = below || (Boolean(theirs) && !above);
+  const outcome: StoryDuelOutcome =
+    wins && !loses ? "wins" : loses && !wins ? "loses" : "close";
+  const hit =
+    outcome === "wins"
+      ? above && !theirs
+        ? null
+        : yours
+      : outcome === "loses"
+        ? below
+          ? null
+          : theirs
+        : (theirs ?? yours);
+
+  return {
+    gap,
+    hit: hit ? { detail: hit, side: hit === yours ? "yours" : "theirs" } : null,
+    outcome,
+    pokemon,
+  };
+};
+
+/* Strong loses none and is close in one at most; At risk loses half or more. */
+const getRole = (duels: StoryDuel[]): MatchupState | null => {
+  if (!duels.length) {
+    return null;
+  }
+
+  const losses = duels.filter((duel) => duel.outcome === "loses").length;
+  const closes = duels.filter((duel) => duel.outcome === "close").length;
+
+  return losses * 2 >= duels.length
+    ? "challenging"
+    : losses === 0 && closes <= 1
+      ? "strong"
+      : "balanced";
+};
+
+/*
+ * Which of yours has a recorded move of the type, and which move: the
+ * hardest of them, by power and the same-type bonus.
+ */
+const getCover = (
+  members: MainlinePlayTeamMember[],
+  slug: PokemonTypeSlug,
+): StoryWeakness["cover"] => {
+  let best: { memberIndex: number; moveName: string; strength: number } | null =
+    null;
+
+  for (const [memberIndex, member] of members.entries()) {
+    const ownSlugs = toTypeSlugs(
+      [member.primaryType, member.secondaryType].filter(
+        (type): type is Type => type !== null,
+      ),
+    );
+
+    for (const move of member.moves) {
+      if (getDamagingMoveTypeSlug(move, member) !== slug) {
+        continue;
+      }
+
+      const strength =
+        (move.attributes?.power ?? VARYING_POWER) *
+        (ownSlugs.includes(slug) ? 1.5 : 1);
+
+      if (!best || strength > best.strength) {
+        best = { memberIndex, moveName: move.name, strength };
+      }
+    }
+  }
+
+  return best
+    ? { memberIndex: best.memberIndex, moveName: best.moveName }
+    : null;
 };
 
 /*
@@ -853,6 +1062,7 @@ export const readStoryBattle = ({
     state,
     summary,
     uncoveredTypes,
+    weaknesses: whole.weaknesses,
   };
 };
 

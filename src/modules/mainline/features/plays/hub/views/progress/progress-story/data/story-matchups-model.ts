@@ -150,7 +150,7 @@ export type StoryMatchupsRows = {
 /* One of your active Pokémon against a battle still ahead. */
 export type StoryMatchupMember = Pick<
   StoryMemberReading,
-  "bestHit" | "lands" | "role" | "takes"
+  "bestHit" | "duels" | "lands" | "role" | "takes"
 > & {
   member: MainlinePlayTeamMember;
   /*
@@ -967,6 +967,7 @@ export const buildStoryMatchupsModel = ({
             if (memberReading) {
               return {
                 bestHit: memberReading.bestHit,
+                duels: memberReading.duels,
                 lands: memberReading.lands,
                 member,
                 role: memberReading.role,
@@ -982,6 +983,7 @@ export const buildStoryMatchupsModel = ({
 
             return {
               bestHit: null,
+              duels: [],
               lands: [],
               member,
               role: null,
@@ -1010,6 +1012,7 @@ export const buildStoryMatchupsModel = ({
                 state: reading.state,
                 summary: reading.summary,
                 uncoveredTypes: reading.uncoveredTypes,
+                weaknesses: reading.weaknesses,
               }
             : null,
         };

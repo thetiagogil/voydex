@@ -428,6 +428,139 @@ describe("readStoryBattle", () => {
     );
   });
 
+  describe("Role, levels first and then types", () => {
+    /* Norman's team in Emerald, all Normal, one of them with Feint Attack. */
+    const norman = [
+      opponent("Spinda", ["normal"], 27),
+      {
+        ...opponent("Vigoroth", ["normal"], 27),
+        moves: [theirMove("Feint Attack", "dark")],
+      },
+      opponent("Linoone", ["normal"], 29),
+      {
+        ...opponent("Slaking", ["normal"], 31),
+        moves: [theirMove("Feint Attack", "dark")],
+      },
+    ];
+    const readOne = (one: MainlinePlayTeamMember) =>
+      readStoryBattle({
+        generationOrder: 3,
+        members: [one],
+        opponentName: "Norman",
+        their: norman,
+        types,
+      }).members[0];
+
+    it("reads Strong 3 levels up with no type against it, even with no type edge of its own", () => {
+      const comet = readOne(
+        member("a", ["grass"], 32, [move("Giga Drain", "grass")]),
+      );
+
+      expect(comet?.duels.map((duel) => duel.outcome)).toEqual([
+        "wins",
+        "wins",
+        "wins",
+        "close",
+      ]);
+      expect(comet?.role).toBe("strong");
+    });
+
+    it("reads a 2× hit against it as close when it is 3 levels up, and as a loss when it isn't", () => {
+      const kirlia = readOne(
+        member("a", ["psychic"], 33, [move("Confusion", "psychic")]),
+      );
+
+      expect(kirlia?.duels.map((duel) => duel.outcome)).toEqual([
+        "wins",
+        "close",
+        "wins",
+        "loses",
+      ]);
+      expect(kirlia?.role).toBe("balanced");
+      expect(kirlia?.duels[3]?.hit).toMatchObject({
+        detail: {
+          edge: { attack: "dark", defend: "psychic" },
+          via: ["Feint Attack"],
+        },
+        side: "theirs",
+      });
+    });
+
+    it("names its own 2× hit as what wins it, with the type it beats", () => {
+      const hariyama = readOne(
+        member("a", ["fighting"], 30, [move("Brick Break", "fighting")]),
+      );
+
+      expect(hariyama?.duels[3]).toMatchObject({
+        gap: -1,
+        hit: {
+          detail: { edge: { attack: "fighting", defend: "normal" } },
+          side: "yours",
+        },
+        outcome: "wins",
+      });
+      expect(hariyama?.role).toBe("strong");
+    });
+
+    it("reads At risk far below, whatever the types", () => {
+      const reading = readStoryBattle({
+        generationOrder: 3,
+        members: [member("a", ["ice"], 36, [move("Blizzard", "ice")])],
+        opponentName: "Rayquaza",
+        their: [opponent("Rayquaza", ["dragon", "flying"], 70)],
+        types,
+      });
+
+      expect(reading.members[0]).toMatchObject({
+        duels: [{ gap: -34, hit: null, outcome: "loses" }],
+        role: "challenging",
+      });
+    });
+  });
+
+  it("lists every type the one Pokémon you face is weak to, hardest first, with the move of yours that has it", () => {
+    const reading = readStoryBattle({
+      generationOrder: 3,
+      members: [
+        member("a", ["grass"], 32, [move("Giga Drain", "grass")]),
+        member("b", ["ground", "dragon"], 36, [move("Rock Slide", "rock", 75)]),
+        member("c", ["water"], 37, [
+          move("Surf", "water"),
+          move("Blizzard", "ice", 120),
+        ]),
+      ],
+      opponentKind: "legendary",
+      opponentName: "Rayquaza",
+      their: [opponent("Rayquaza", ["dragon", "flying"], 70)],
+      types,
+    });
+
+    expect(
+      reading.weaknesses.map(({ cover, multiplier, type }) => [
+        type.slug,
+        multiplier,
+        cover?.moveName ?? null,
+        cover?.memberIndex ?? null,
+      ]),
+    ).toEqual([
+      ["ice", 4, "Blizzard", 2],
+      ["rock", 2, "Rock Slide", 1],
+      ["dragon", 2, null, null],
+    ]);
+  });
+
+  it("lists no weaknesses against a team", () => {
+    expect(
+      readStoryBattle({
+        generationOrder: 1,
+        members: [member("a", ["water"], 15, [move("Water Gun", "water")])],
+        opponentName: "Brock",
+        their: brock,
+        types,
+      }).weaknesses,
+    ).toEqual([]);
+  });
+
   it("leaves a Pokémon unread while its types aren't recorded", () => {
     const reading = readStoryBattle({
       generationOrder: 1,
@@ -723,7 +856,8 @@ describe("readStoryBattle by the battle math", () => {
     };
     const psychic = member("a", ["psychic"], 56, [move("Psychic", "psychic")]);
 
-    expect(read([psychic], [gengar]).members[0]?.role).not.toBe("strong");
+    /* The verdict weighs the math; Role weighs levels and types alone. */
+    expect(read([psychic], [gengar]).state).not.toBe("strong");
   });
 
   it("says it's a rough read while your levels or moves aren't recorded", () => {
