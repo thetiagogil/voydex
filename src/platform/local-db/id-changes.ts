@@ -24,14 +24,78 @@ import {
  *   History moment keeps its title), a row that only marks progress goes,
  *   and anything else can't follow (the release checks stop that list).
  *
+ * A milestone that counts, new in a game that already shipped (an `added`
+ * entry): a Play already past it gets it ticked, with no History moment.
+ * Past it means a later milestone that counts is ticked (the tick takes the
+ * first one's time), or, for the new last one of a chapter, every one
+ * before it in the chapter is (the tick takes the last one's time). A Play
+ * not there yet sees it as its next milestone. Added entries run after the
+ * moves of the same batch, on the ID the moves after them leave, so rows
+ * and game data agree however many releases a device skipped.
+ *
  * An ID change isn't an edit of yours: the change records move with the
- * rows and keep their times, so a backup never counts it as new. The device
+ * rows and keep their times, and an added tick has none, so a backup never
+ * counts it as new. The device
  * remembers the entries its rows have had (device.id_changes), and a
  * backup carries how many its rows have had, so one saved before a change
  * is brought up to date before it is restored or merged.
  */
 
-export type IdChange = { becomes: string | null; id: string; table: string };
+/* A game data ID a release removed or reused, and what it becomes. */
+export type IdMove = { becomes: string | null; id: string; table: string };
+
+/* A milestone that counts, new in a game that already shipped. */
+export type IdAdded = { added: true; id: string; table: string };
+
+export type IdChange = IdAdded | IdMove;
+
+export const isAdded = (change: IdChange): change is IdAdded =>
+  "added" in change && change.added === true;
+
+/* The only table an `added` entry may name. */
+export const addedTable = "tracking.mainline_milestones";
+
+/*
+ * What following an added milestone needs from the game data: the game it
+ * is for (null: every game of its version group), the milestones that count
+ * before it in its own chapter, and those that count after it in Story
+ * order (`sameChapter` marks its own chapter's), each in order. A chapter
+ * played in any order beside its own isn't after it.
+ */
+export type AddedMilestone = {
+  before: { gameId: number | null; id: number }[];
+  gameId: number | null;
+  later: { gameId: number | null; id: number; sameChapter: boolean }[];
+  versionGroupId: number;
+};
+
+/* Added milestones by ID, as the device's game data has them. */
+export type AddedMilestones = Map<string, AddedMilestone>;
+
+/*
+ * Each added entry with the milestone it ticks once every change has run:
+ * its ID followed through the moves listed after it (null when one
+ * removes it).
+ */
+export const findAddedMilestones = (changes: readonly IdChange[]) =>
+  changes.flatMap((change, index) => {
+    if (!isAdded(change)) return [];
+
+    let id: string | null = change.id;
+
+    for (const later of changes.slice(index + 1)) {
+      if (
+        id !== null &&
+        !isAdded(later) &&
+        later.table === change.table &&
+        later.id === id
+      ) {
+        id = later.becomes;
+      }
+    }
+
+    return [{ change, id }];
+  });
 
 /* A snapshot with how many ID changes its rows have had. */
 export type VersionedSnapshot = UserSnapshot & { idChanges: number };
@@ -209,6 +273,20 @@ class Rows {
     }
   }
 
+  /* A new row with no change record: not an edit of yours. */
+  insert(table: string, row: UserRow) {
+    this.tables.set(table, [...this.rowsOf(table), row]);
+    this.changed = true;
+  }
+
+  /* Whether a row or a record (a deleted row) is at this key. */
+  has(table: string, key: string) {
+    return (
+      this.records.has(recordId(table, key)) ||
+      this.rowsOf(table).some((row) => this.keyOf(table, row) === key)
+    );
+  }
+
   remove(table: string, row: UserRow) {
     const rows = this.rowsOf(table);
     const index = rows.indexOf(row);
@@ -275,7 +353,7 @@ const fallbackOf = (link: GameLink): Fallback => {
   return droppableTables.has(link.child) ? "drop" : "fail";
 };
 
-const cantFollow = (change: IdChange, table: string) =>
+const cantFollow = (change: IdMove, table: string) =>
   new IdChangeError(
     change.becomes === null
       ? `${change.table} ${change.id} is gone, and rows of ${table} can't lose it.`
@@ -285,6 +363,13 @@ const cantFollow = (change: IdChange, table: string) =>
 const insertOrder = (table: string) =>
   userTables.findIndex((item) => item.name === table);
 
+const playsTable = "gameplay.mainline_plays";
+const scopesTable = "gameplay.mainline_play_optional_content_scopes";
+const progressTable = "gameplay.mainline_play_milestone_progress";
+
+const sameId = (left: unknown, right: unknown) =>
+  !isEmpty(left) && !isEmpty(right) && String(left) === String(right);
+
 class IdChangeRun {
   private readonly rows: Rows;
 
@@ -292,6 +377,7 @@ class IdChangeRun {
     snapshot: UserSnapshot,
     private readonly shape: IdChangeShape,
     private readonly targets: IdChangeTargets,
+    private readonly milestones: AddedMilestones,
   ) {
     this.rows = new Rows(snapshot, shape);
   }
@@ -301,7 +387,7 @@ class IdChangeRun {
    * its milestone's progress), so a row clearing its link never leaves
    * another to follow it into a clash.
    */
-  apply(change: IdChange) {
+  move(change: IdMove) {
     const links = this.shape.gameLinks
       .filter((link) => link.parent === change.table)
       .sort(
@@ -316,7 +402,81 @@ class IdChangeRun {
     return this.rows.changed ? this.rows.toSnapshot() : snapshot;
   }
 
-  private follow(change: IdChange, link: GameLink) {
+  /*
+   * Ticks an added milestone (`id`, as the moves left it) in each of its
+   * Plays (its game and version group, or a content scope the Play has)
+   * already past it: one with a later milestone that counts ticked, or,
+   * for the new last one of a chapter, every one before it in the chapter.
+   * The tick copies the tick it goes by (its time), with no notes. A
+   * device without the milestone's game data has no Play with a tick there.
+   * Milestones `batch` adds with it don't hold the chapter's end back: a
+   * device that skipped their releases ticks what an up-to-date one did.
+   */
+  add(change: IdAdded, id: string | null, batch: ReadonlySet<string>) {
+    if (change.table !== addedTable) {
+      throw new IdChangeError(
+        `Only a milestone can be added. ${change.table} ${change.id} can't be.`,
+      );
+    }
+
+    const milestone = id === null ? undefined : this.milestones.get(id);
+
+    if (!milestone) return;
+
+    const ticks = this.rows.rowsOf(progressTable);
+
+    for (const play of this.rows.rowsOf(playsTable)) {
+      const forGame = (gameId: number | null) =>
+        gameId === null || sameId(gameId, play.game_id);
+      const inScope =
+        sameId(play.version_group_id, milestone.versionGroupId) ||
+        this.rows
+          .rowsOf(scopesTable)
+          .some(
+            (scope) =>
+              sameId(scope.play_id, play.id) &&
+              sameId(scope.version_group_id, milestone.versionGroupId),
+          );
+
+      if (!inScope || !forGame(milestone.gameId)) continue;
+
+      const milestoneId = Number(id);
+      const key = this.rows.keyOf(progressTable, {
+        milestone_id: milestoneId,
+        play_id: play.id,
+      });
+
+      if (key === null || this.rows.has(progressTable, key)) continue;
+
+      const tickOf = (milestoneOf: { id: number }) =>
+        ticks.find(
+          (tick) =>
+            sameId(tick.play_id, play.id) &&
+            sameId(tick.milestone_id, milestoneOf.id),
+        );
+      const later = milestone.later.filter((item) => forGame(item.gameId));
+      const old = (item: { id: number }) => !batch.has(String(item.id));
+      let from = later.map(tickOf).find(Boolean);
+
+      if (!from && !later.some((item) => item.sameChapter && old(item))) {
+        const before = milestone.before
+          .filter((item) => forGame(item.gameId) && old(item))
+          .map(tickOf);
+
+        if (before.length && before.every(Boolean)) from = before.at(-1);
+      }
+
+      if (from) {
+        this.rows.insert(progressTable, {
+          ...from,
+          milestone_id: milestoneId,
+          notes: null,
+        });
+      }
+    }
+  }
+
+  private follow(change: IdMove, link: GameLink) {
     const keyColumns = link.parentKeyColumns.map(
       (column) => link.childColumns[link.parentColumns.indexOf(column)],
     );
@@ -502,27 +662,41 @@ class IdChangeRun {
 /*
  * Applies ID changes, in order, to a snapshot of your rows and their
  * records. Pure: `targets` holds the rows the new IDs name, for the other
- * columns a link carries (a form's species). Throws IdChangeError when a
- * row can't follow.
+ * columns a link carries (a form's species), and `milestones` what each
+ * added milestone needs. Throws IdChangeError when a row can't follow.
  */
 export const applyIdChanges = (
   snapshot: UserSnapshot,
   changes: readonly IdChange[],
-  { shape, targets }: { shape: IdChangeShape; targets: IdChangeTargets },
+  {
+    milestones = new Map(),
+    shape,
+    targets,
+  }: {
+    milestones?: AddedMilestones;
+    shape: IdChangeShape;
+    targets: IdChangeTargets;
+  },
 ): UserSnapshot => {
   if (!changes.length) return snapshot;
 
-  const run = new IdChangeRun(snapshot, shape, targets);
+  const run = new IdChangeRun(snapshot, shape, targets, milestones);
 
-  for (const change of changes) run.apply(change);
+  const added = findAddedMilestones(changes);
+  const batch = new Set(added.flatMap(({ id }) => (id === null ? [] : [id])));
+
+  for (const change of changes) if (!isAdded(change)) run.move(change);
+  for (const { change, id } of added) run.add(change, id, batch);
 
   return run.result(snapshot);
 };
 
-const sameChange = (left: IdChange, right: IdChange) =>
-  left.table === right.table &&
-  left.id === right.id &&
-  left.becomes === right.becomes;
+const sameChange = (left: IdChange, right: IdChange) => {
+  if (left.table !== right.table || left.id !== right.id) return false;
+  if (isAdded(left) || isAdded(right)) return isAdded(left) && isAdded(right);
+
+  return left.becomes === right.becomes;
+};
 
 /*
  * The entries of a release's list this device's rows haven't had. An

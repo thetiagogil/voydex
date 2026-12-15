@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PGlite } from "@electric-sql/pglite";
 
+import { hasUnsavedChanges } from "@/platform/local-db/device-account";
 import { ensureDeviceSchema } from "@/platform/local-db/device-schema";
 import {
   downloadGameDataFileWithin,
@@ -28,6 +29,10 @@ import {
 } from "@/platform/local-db/local-db-test-support";
 import { currentPageReadRevision } from "@/platform/local-db/page-reads";
 import { readUserData } from "@/platform/local-db/user-data";
+import {
+  markBackedUp,
+  readWriteCount,
+} from "@/platform/local-db/user-snapshot";
 import {
   hashDeviceSchemaSql,
   readDeviceSchemaSql,
@@ -1201,5 +1206,105 @@ describe.skipIf(!hasBuiltFiles)("ID changes with the built files", () => {
     );
 
     expect(rows).toEqual([{ moments: [`Got there ${kept}`], ticked: [kept] }]);
+  }, 120_000);
+
+  it("ticks an added milestone in a real Play already past it, as no edit of yours", async () => {
+    const built = parseGameDataVersions(
+      JSON.parse(readFileSync(`${builtDir}/versions.json`, "utf8")),
+    );
+    const download = async (path: string, onBytes: (bytes: number) => void) => {
+      const bytes = new Uint8Array(readFileSync(`${builtDir}/${path}`));
+
+      onBytes(bytes.byteLength);
+
+      return bytes;
+    };
+    const db = await createDevice();
+    const past = "10000000-0000-4000-8000-000000000001";
+    const before = "10000000-0000-4000-8000-000000000002";
+
+    await installGame(db, "swsh", { download, versions: built });
+
+    for (const playId of [past, before]) {
+      await db.query(
+        `INSERT INTO gameplay.mainline_plays (id, user_id, game_id, version_group_id, name)
+           SELECT $1, auth.uid(), id, version_group_id, 'Run'
+           FROM reference.games WHERE slug = 'sword'`,
+        [playId],
+      );
+    }
+
+    /* Sword's first three milestones that count, in Story's order. */
+    const { rows: story } = await db.query<{ id: number }>(
+      `SELECT milestone_id AS id FROM views.mainline_play_milestone_detail
+       WHERE play_id = $1 AND is_included_in_completion
+         AND version_group_id = (SELECT version_group_id FROM gameplay.mainline_plays WHERE id = $1)
+       ORDER BY category_sort_order, sort_order, milestone_id LIMIT 3`,
+      [past],
+    );
+    const [first, added, third] = story.map((row) => row.id);
+
+    await db.query(
+      `INSERT INTO gameplay.mainline_play_milestone_progress (play_id, milestone_id, completed_at)
+         VALUES ($1, $3, '2026-01-01T10:00:00Z'), ($1, $4, '2026-02-01T10:00:00Z'),
+           ($2, $3, '2026-01-01T10:00:00Z')`,
+      [past, before, first, third],
+    );
+    await markBackedUp(db, await readWriteCount(db));
+    await db.exec("UPDATE device.game_data_files SET hash = repeat('0', 64)");
+
+    await updateGameData(db, {
+      download,
+      versions: {
+        ...built,
+        idChanges: [
+          ...built.idChanges,
+          {
+            added: true,
+            id: String(added),
+            reason: "A milestone added in a later release.",
+            table: "tracking.mainline_milestones",
+          },
+        ],
+      },
+    });
+
+    const { rows } = await db.query(
+      `SELECT play_id, milestone_id, completed_at::text
+       FROM gameplay.mainline_play_milestone_progress
+       ORDER BY play_id, completed_at, milestone_id`,
+    );
+
+    expect(rows).toEqual([
+      {
+        completed_at: "2026-01-01 10:00:00+00",
+        milestone_id: first,
+        play_id: past,
+      },
+      {
+        completed_at: "2026-02-01 10:00:00+00",
+        milestone_id: added,
+        play_id: past,
+      },
+      {
+        completed_at: "2026-02-01 10:00:00+00",
+        milestone_id: third,
+        play_id: past,
+      },
+      {
+        completed_at: "2026-01-01 10:00:00+00",
+        milestone_id: first,
+        play_id: before,
+      },
+    ]);
+    /* Nothing new to back up, and the device remembers the entry as added. */
+    await expect(hasUnsavedChanges(db)).resolves.toBe(false);
+    await expect(
+      db.query(
+        "SELECT id, added, becomes FROM device.id_changes ORDER BY position DESC LIMIT 1",
+      ),
+    ).resolves.toMatchObject({
+      rows: [{ added: true, becomes: null, id: String(added) }],
+    });
   }, 120_000);
 });

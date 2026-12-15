@@ -446,7 +446,9 @@ sources remain authoritative for game-specific mechanics and availability.
     that hands out many is one milestone (Ramanas Park, the Ultra Beast
     missions, Snacksworth's treats, the Special Scans, Perrin's photos), and
     a roamer that follows your starter is one (FireRed / LeafGreen's beast).
-    A split milestone gets an entry in `database/game-data/id-changes.json`.
+    A split milestone gets an entry in `database/game-data/id-changes.json`,
+    and so does a milestone that counts added to a game that shipped (an
+    `added` entry), so Plays already past it stay complete.
   - What History says of a milestone, in the past tense, is a rule of its
     kind wherever one fits (see the
     [History contract](../product/feature-contract/history-and-settings.md)).

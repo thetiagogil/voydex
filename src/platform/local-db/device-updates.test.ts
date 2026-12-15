@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 
+import { readAppliedIdChanges } from "@/platform/local-db/device-id-changes";
 import { ensureDeviceSchema } from "@/platform/local-db/device-schema";
 import {
   parseDeviceUpdates,
@@ -196,10 +197,11 @@ describe("the shipped device updates", () => {
       ORDER BY ordinal_position`;
     const fresh = (await db.query(tableSql)).rows;
 
-    /* As a device had it before 0003: no table, the update not run. */
+    /* As a device had it before 0003: no table, the updates not run. */
     await db.exec(`
       DROP TABLE device.id_changes;
-      DELETE FROM device.updates WHERE name = '0003-id-changes.sql';
+      DELETE FROM device.updates
+        WHERE name IN ('0003-id-changes.sql', '0009-added-milestones.sql');
     `);
 
     await expect(
@@ -208,9 +210,38 @@ describe("the shipped device updates", () => {
         schemaHash,
         updates: readDeviceUpdateFiles(),
       }),
-    ).resolves.toEqual({ names: ["0003-id-changes.sql"], status: "updated" });
-    expect(fresh).toHaveLength(5);
+    ).resolves.toEqual({
+      names: ["0003-id-changes.sql", "0009-added-milestones.sql"],
+      status: "updated",
+    });
+    expect(fresh).toHaveLength(6);
     await expect(db.query(tableSql)).resolves.toMatchObject({ rows: fresh });
+  });
+
+  it("keep the entries a device followed before added milestones, as changed IDs", async () => {
+    const db = await openOldBackup();
+
+    /* As a device had it before 0009, with one entry followed. */
+    await db.exec(`
+      ALTER TABLE device.id_changes DROP COLUMN added;
+      DELETE FROM device.updates WHERE name = '0009-added-milestones.sql';
+      INSERT INTO device.id_changes (position, table_name, id, becomes)
+        VALUES (1, 'tracking.mainline_milestones', '20013', '20017');
+    `);
+
+    await expect(
+      runDeviceUpdates(db, {
+        saveCopy: () => Promise.resolve(),
+        schemaHash,
+        updates: readDeviceUpdateFiles(),
+      }),
+    ).resolves.toEqual({
+      names: ["0009-added-milestones.sql"],
+      status: "updated",
+    });
+    await expect(readAppliedIdChanges(db)).resolves.toEqual([
+      { becomes: "20017", id: "20013", table: "tracking.mainline_milestones" },
+    ]);
   });
 });
 
