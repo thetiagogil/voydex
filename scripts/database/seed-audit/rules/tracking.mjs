@@ -73,8 +73,8 @@ export function assertTrackingCoreRows(context, tableRows) {
   const milestones = tableRows.get("tracking.mainline_milestones") ?? [];
   const pokemonRefs =
     tableRows.get("tracking.mainline_milestone_pokemon_refs") ?? [];
-  const opponentRefs =
-    tableRows.get("tracking.mainline_milestone_opponent_refs") ?? [];
+  const battles = tableRows.get("tracking.mainline_battles") ?? [];
+  const roadmapSteps = tableRows.get("tracking.mainline_roadmap_steps") ?? [];
   const badgeRefs =
     tableRows.get("tracking.mainline_milestone_badge_refs") ?? [];
   const collectibleRefs =
@@ -368,9 +368,7 @@ export function assertTrackingCoreRows(context, tableRows) {
     "promotion-match",
   ]);
   const milestoneIdsWithOpponents = new Set(
-    opponentRefs
-      .filter(({ row }) => row.relation_kind === "battle-opponent")
-      .map(({ row }) => row.milestone_id),
+    battles.map(({ row }) => row.milestone_id).filter((id) => id !== null),
   );
   for (const { row, filePath } of milestones) {
     const typeSlug = milestoneTypesById.get(row.milestone_type_id)?.slug;
@@ -379,7 +377,7 @@ export function assertTrackingCoreRows(context, tableRows) {
       !milestoneIdsWithOpponents.has(row.id)
     ) {
       context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestones row ${row.id} is a ${typeSlug} battle with no opponent in tracking.mainline_milestone_opponent_refs.`,
+        `${relative(filePath)}: tracking.mainline_milestones row ${row.id} is a ${typeSlug} battle with no battle of its own in tracking.mainline_battles.`,
       );
     }
   }
@@ -580,46 +578,64 @@ export function assertTrackingCoreRows(context, tableRows) {
       );
     }
   }
+  const ownBattles = battles.filter(({ row }) => row.milestone_id !== null);
   addCompositeDuplicateErrors(
     context,
-    "tracking.mainline_milestone_opponent_refs",
-    opponentRefs,
-    "milestone_id/opponent_id/version_group_id",
-    (row) => `${row.milestone_id}/${row.opponent_id}/${row.version_group_id}`,
-  );
-  addCompositeDuplicateErrors(
-    context,
-    "tracking.mainline_milestone_opponent_refs",
-    opponentRefs,
+    "tracking.mainline_battles",
+    ownBattles,
     "milestone_id/sort_order",
     (row) => `${row.milestone_id}/${row.sort_order}`,
   );
   assertScopedContiguousSortOrder(
     context,
-    "tracking.mainline_milestone_opponent_refs",
-    opponentRefs,
+    "tracking.mainline_battles",
+    ownBattles,
     "milestone_id",
     (row) => row.milestone_id,
   );
-  for (const { row, filePath } of opponentRefs) {
-    const milestone = milestonesById.get(row.milestone_id)?.row;
+  /* A battle on the way sits on one step of the route; a milestone's on none. */
+  const stepCountByBattle = new Map();
+  for (const { row } of roadmapSteps) {
+    if (row.battle_id !== null && row.battle_id !== undefined) {
+      stepCountByBattle.set(
+        row.battle_id,
+        (stepCountByBattle.get(row.battle_id) ?? 0) + 1,
+      );
+    }
+  }
+  for (const { row, filePath } of battles) {
+    const label = `${relative(filePath)}: tracking.mainline_battles row ${row.id}`;
     const opponent = opponentsById.get(row.opponent_id)?.row;
-    if (!milestone) {
-      context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_opponent_refs row ${row.milestone_id}/${row.opponent_id} references unseeded milestone_id ${row.milestone_id}.`,
-      );
-    } else if (milestone.version_group_id !== row.version_group_id) {
-      context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_opponent_refs row ${row.milestone_id}/${row.opponent_id} has version_group_id ${row.version_group_id}, but milestone ${row.milestone_id} belongs to ${milestone.version_group_id}.`,
-      );
+    if (row.milestone_id !== null) {
+      const milestone = milestonesById.get(row.milestone_id)?.row;
+      if (!milestone) {
+        context.errors.push(
+          `${label} references unseeded milestone_id ${row.milestone_id}.`,
+        );
+      } else if (milestone.version_group_id !== row.version_group_id) {
+        context.errors.push(
+          `${label} has version_group_id ${row.version_group_id}, but milestone ${row.milestone_id} belongs to ${milestone.version_group_id}.`,
+        );
+      }
     }
     if (!opponent) {
       context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_opponent_refs row ${row.milestone_id}/${row.opponent_id} references unseeded opponent_id ${row.opponent_id}.`,
+        `${label} references unseeded opponent_id ${row.opponent_id}.`,
       );
     } else if (opponent.version_group_id !== row.version_group_id) {
       context.errors.push(
-        `${relative(filePath)}: tracking.mainline_milestone_opponent_refs row ${row.milestone_id}/${row.opponent_id} has version_group_id ${row.version_group_id}, but opponent ${row.opponent_id} belongs to ${opponent.version_group_id}.`,
+        `${label} has version_group_id ${row.version_group_id}, but opponent ${row.opponent_id} belongs to ${opponent.version_group_id}.`,
+      );
+    }
+    const steps = stepCountByBattle.get(row.id) ?? 0;
+    if (row.milestone_id === null && steps !== 1) {
+      context.errors.push(
+        `${label} is a battle on the way on ${steps} steps of the route; it needs exactly one.`,
+      );
+    }
+    if (row.milestone_id !== null && steps !== 0) {
+      context.errors.push(
+        `${label} is milestone ${row.milestone_id}'s battle, so it can't also be a step of the route.`,
       );
     }
   }
@@ -752,8 +768,8 @@ export function assertTrackingCoreRows(context, tableRows) {
 }
 
 /*
- * Opponent teams: each row belongs to one Story battle (a milestone's
- * opponent ref) of a seeded opponent in its version group, names a seeded
+ * Opponent teams: each row belongs to one seeded Story battle of an opponent
+ * in its version group, names a seeded
  * form and level, and each team (one per game, choice or variant) fills slots
  * 1..n. An opponent's teams in one battle are either one plain team or teams
  * that each follow a choice or variant; teams that follow a choice cover
@@ -763,7 +779,22 @@ export function assertTrackingCoreRows(context, tableRows) {
  */
 export function assertOpponentTeamRows(context, tableRows) {
   const table = "tracking.mainline_opponent_team_members";
-  const rows = tableRows.get(table) ?? [];
+  const battlesById = mapRowsByColumn(
+    tableRows.get("tracking.mainline_battles") ?? [],
+    "id",
+  );
+  /* Each row reads its battle's opponent and milestone (none on the way). */
+  const rows = (tableRows.get(table) ?? []).map((entry) => {
+    const battle = battlesById.get(entry.row.battle_id);
+    return {
+      ...entry,
+      row: {
+        ...entry.row,
+        milestone_id: battle?.milestone_id ?? null,
+        opponent_id: battle?.opponent_id ?? null,
+      },
+    };
+  });
   const opponentsById = mapRowsByColumn(
     tableRows.get("tracking.mainline_opponents") ?? [],
     "id",
@@ -771,11 +802,6 @@ export function assertOpponentTeamRows(context, tableRows) {
   const milestonesById = mapRowsByColumn(
     tableRows.get("tracking.mainline_milestones") ?? [],
     "id",
-  );
-  const battleKeys = new Set(
-    (tableRows.get("tracking.mainline_milestone_opponent_refs") ?? []).map(
-      ({ row }) => `${row.milestone_id}/${row.opponent_id}`,
-    ),
   );
   const formKeys = new Set(
     (tableRows.get("reference.pokemon_forms") ?? []).map(
@@ -898,7 +924,7 @@ export function assertOpponentTeamRows(context, tableRows) {
     }
     optionSlugsByMilestone.get(row.milestone_id).add(row.slug);
   }
-  const battleKey = (row) => `${row.milestone_id}/${row.opponent_id}`;
+  const battleKey = (row) => `${row.battle_id}`;
   /* One side of a battle: the opponent's own team, or one ally's. */
   const sideKey = (row) =>
     row.ally_opponent_id === null || row.ally_opponent_id === undefined
@@ -947,7 +973,7 @@ export function assertOpponentTeamRows(context, tableRows) {
         );
       } else if (
         ally.game_id !== null &&
-        /* The battle's game: the row's, else its Story battle's, else its opponent's. */
+        /* The battle's game: the row's, else its milestone's, else its opponent's. */
         (row.game_id ?? milestoneGameId ?? opponent?.game_id ?? null) !==
           ally.game_id
       ) {
@@ -957,9 +983,9 @@ export function assertOpponentTeamRows(context, tableRows) {
         context.errors.push(`${label} names its opponent as its own ally.`);
       }
     }
-    if (!battleKeys.has(battleKey(row))) {
+    if (!battlesById.has(row.battle_id)) {
       context.errors.push(
-        `${label} names milestone_id ${row.milestone_id}, which is not a Story battle of opponent ${row.opponent_id}.`,
+        `${label} names battle_id ${row.battle_id}, which is not a seeded Story battle.`,
       );
     }
     if (

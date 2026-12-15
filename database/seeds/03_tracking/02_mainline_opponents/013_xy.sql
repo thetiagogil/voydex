@@ -80,10 +80,6 @@ INSERT INTO tracking.mainline_opponents (
   (13026, 13, NULL, 'zapdos', 'Zapdos', 'boss', 4, 10, NULL, NULL, 24),
   -- Moltres (boss)
   (13027, 13, NULL, 'moltres', 'Moltres', 'boss', 2, 10, NULL, NULL, 25),
-  -- Lysandre (boss, first Team Flare Secret HQ battle, so he can fight twice there)
-  (13028, 13, NULL, 'lysandre-secret-hq', 'Lysandre', 'boss', NULL, NULL, 'lysandre', NULL, 26),
-  -- Korrina (gym-leader, Geosenge Town battle before her Gym, so she can fight twice)
-  (13029, 13, NULL, 'korrina-geosenge', 'Korrina', 'gym-leader', 7, NULL, 'korrina', 'Geosenge Town', 27),
   -- Aliana (boss; Team Flare scientist)
   (13030, 13, NULL, 'aliana', 'Aliana', 'boss', NULL, NULL, 'aliana', NULL, 28),
   -- Celosia & Bryony (boss; the Multi Battle with Serena / Calem at your side)

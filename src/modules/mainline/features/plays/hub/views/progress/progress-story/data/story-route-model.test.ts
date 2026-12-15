@@ -213,16 +213,26 @@ describe("buildStoryRoute signs", () => {
 
 describe("buildStoryRoute from a roadmap", () => {
   const place = (id: number) => ({
+    battleId: null,
     id: 100 + id,
     milestoneId: null,
     note: id === 2 ? "Pick up the Parcel." : null,
     place: { id, name: `Place ${id}` },
   });
   const at = (milestoneId: number) => ({
+    battleId: null,
     id: 200 + milestoneId,
     milestoneId,
     note: null,
     place: null,
+  });
+  /* A battle fought on the way, on its own step at a place. */
+  const battle = (placeId: number, battleId: number) => ({
+    battleId,
+    id: 300 + battleId,
+    milestoneId: null,
+    note: null,
+    place: { id: placeId, name: `Place ${placeId}` },
   });
   const roadmap = (
     sections: StorySection[],
@@ -349,6 +359,85 @@ describe("buildStoryRoute from a roadmap", () => {
         ),
       ),
     ).toEqual([[["main-story", "11", "@5", "41?", "12"]]]);
+  });
+
+  it("puts a battle on the way on the visit of its place it follows, and on no other", () => {
+    const [block] = buildStoryRoute(
+      roadmap(
+        [section(1, "main-story", [milestone(11), milestone(12)])],
+        /* Place 1 twice before 11, its battle on the second visit only. */
+        [
+          place(1),
+          place(2),
+          place(1),
+          battle(1, 7),
+          battle(1, 8),
+          at(11),
+          place(1),
+          at(12),
+        ],
+      ),
+    );
+
+    expect(
+      block.kind === "route"
+        ? block.entries.flatMap((entry) =>
+            entry.kind === "place" ? [[entry.place.id, entry.battleIds]] : [],
+          )
+        : [],
+    ).toEqual([
+      [1, []],
+      [2, []],
+      [1, [7, 8]],
+      [1, []],
+    ]);
+  });
+
+  it("makes a battle away from the place before it a stop at its own place", () => {
+    const [block] = buildStoryRoute(
+      roadmap(
+        [section(1, "main-story", [milestone(11)])],
+        /* Petrel at the Radio Tower, between Goldenrod City and the Underground. */
+        [place(1), battle(3, 7), place(2), battle(2, 8), at(11)],
+      ),
+    );
+
+    expect(
+      block.kind === "route"
+        ? block.entries.flatMap((entry) =>
+            entry.kind === "place"
+              ? [[entry.place.id, entry.battleIds, entry.note]]
+              : [],
+          )
+        : [],
+    ).toEqual([
+      [1, [], null],
+      [3, [7], null],
+      [2, [8], "Pick up the Parcel."],
+    ]);
+  });
+
+  it("leads a place past the last required milestone to the next milestone of any kind", () => {
+    const [block] = buildStoryRoute(
+      roadmap(
+        [
+          section(1, "main-story", [milestone(11)]),
+          section(2, "post-game", [optional(21)]),
+        ],
+        /* Tapu Koko at the Ruins of Conflict, after the League. */
+        [at(11), place(4), battle(4, 9), at(21)],
+      ),
+    );
+
+    expect(
+      block.kind === "route"
+        ? block.entries.flatMap((entry) =>
+            entry.kind === "place"
+              ? [[entry.place.id, entry.toward.id, entry.battleIds]]
+              : [],
+          )
+        : [],
+    ).toEqual([[4, 21, [9]]]);
   });
 
   it("still shows a milestone the roadmap leaves out", () => {

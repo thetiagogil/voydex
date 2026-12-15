@@ -15,7 +15,7 @@ SELECT
 SELECT
     has_column ('tracking', 'mainline_milestones', 'location_id', 'a milestone has a place');
 SELECT
-    has_column ('tracking', 'mainline_milestone_opponent_refs', 'location_id', 'a Story battle can have its own place');
+    has_column ('tracking', 'mainline_roadmap_steps', 'battle_id', 'a Story battle on the way has its own place, as a step of the route');
 -- Every Red / Blue milestone has a place.
 SELECT
     is_empty ($$
@@ -34,29 +34,28 @@ SELECT
                 id = 10001 $$, '23503', NULL, 'a milestone cannot sit at a place its version group does not have');
 SELECT
     throws_ok ($$ UPDATE
-            tracking.mainline_milestone_opponent_refs
+            tracking.mainline_roadmap_steps
         SET
             location_id = 107
             WHERE
-                milestone_id = 10003
-                AND opponent_id = 1014 $$, '23503', NULL, 'a battle cannot be fought at a place its version group does not have');
+                battle_id = 1002 $$, '23503', NULL, 'a battle cannot be fought at a place its version group does not have');
 -- The two rival battles on Route 22 carry Route 22 and the one before Nugget Bridge carries Cerulean City; every other Red / Blue battle is at its milestone's place.
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestones.slug, locations.name, mainline_milestone_opponent_refs.notes FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN reference.locations ON locations.id = mainline_milestone_opponent_refs.location_id
+            mainline_milestones.slug, locations.name, story_battles.notes FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN reference.locations ON locations.id = story_battles.location_id
             WHERE
-                mainline_milestone_opponent_refs.version_group_id = 1
-                AND mainline_milestone_opponent_refs.opponent_id = 1014 ORDER BY mainline_milestones.category_id, mainline_milestones.sort_order $$, $$
+                story_battles.version_group_id = 1
+                AND story_battles.opponent_id = 1014 ORDER BY mainline_milestones.category_id, mainline_milestones.sort_order $$, $$
             VALUES ('boulder-badge', 'Route 22', 'Skipped if you stay off Route 22 until you beat Brock.'), ('cascade-badge', 'Cerulean City', 'At the north exit, before Nugget Bridge.'), ('pokemon-league', 'Route 22', NULL::text) $$, 'Blue''s battles away from a Gym or the League carry their own place');
 SELECT
     IS ((
             SELECT
                 COUNT(*)::integer
             FROM
-                tracking.mainline_milestone_opponent_refs
+                views.mainline_story_battles AS story_battles
             WHERE
                 version_group_id = 1
                 AND location_id IS NOT NULL),
@@ -120,12 +119,11 @@ SELECT
 -- Any of the version group's own places is accepted.
 SELECT
     lives_ok ($$ UPDATE
-            tracking.mainline_milestone_opponent_refs
+            tracking.mainline_roadmap_steps
         SET
             location_id = 38
             WHERE
-                milestone_id = 10003
-                AND opponent_id = 1014 $$, 'a battle can move to another of its version group''s places');
+                battle_id = 1002 $$, 'a battle can move to another of its version group''s places');
 -- The milestone detail view gives each milestone and battle its place. It is the device's read model (ADR 0008), so only the database reads it.
 SELECT
     results_eq ($$

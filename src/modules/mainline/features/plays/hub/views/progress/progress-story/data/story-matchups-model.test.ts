@@ -5,6 +5,7 @@ import { resolveGameMechanics } from "@/modules/reference/features/games/domain/
 import type { Type } from "@/modules/reference/types";
 
 import {
+  getOwnStoryBattles,
   buildPlayStoryMatchups,
   buildStoryLevelCap,
   buildStoryMatchupsModel,
@@ -35,6 +36,8 @@ const types = [
 const milestone = (
   id: number,
   opponents: {
+    /* Its own battle id; by default the milestone's and opponent's together. */
+    battleId?: number;
     gameId?: number;
     id: number;
     name: string;
@@ -57,6 +60,7 @@ const milestone = (
   milestone_id: id,
   milestone_name: `Milestone ${id}`,
   opponent_refs: opponents.map((opponent) => ({
+    battle_id: opponent.battleId ?? id * 1000 + opponent.id,
     name: opponent.name,
     notes: opponent.notes ?? null,
     opponent_id: opponent.id,
@@ -134,7 +138,7 @@ describe("buildStoryMatchupsModel", () => {
     ]);
     expect(model).toMatchObject({
       battleCount: 4,
-      defaultBattleId: "2/2",
+      defaultBattleId: "2/2002",
       wonCount: 1,
     });
     expect(battles[0]?.badgeType).toBe("grass");
@@ -195,8 +199,8 @@ describe("buildStoryMatchupsModel with several battles at one story point", () =
     expect(
       battles.map((battle) => [battle.id, battle.name, battle.milestoneName]),
     ).toEqual([
-      ["5/9", "Blue", "Cascade Badge"],
-      ["5/2", "Misty", "Cascade Badge"],
+      ["5/5009", "Blue", "Cascade Badge"],
+      ["5/5002", "Misty", "Cascade Badge"],
     ]);
   });
 
@@ -247,6 +251,63 @@ describe("buildStoryMatchupsModel in Alola", () => {
   });
 });
 
+describe("buildStoryMatchupsModel with one opponent fought twice", () => {
+  const hopRow = (battleId: number, name: string, level: number) =>
+    ({
+      ally: null,
+      baseStats: null,
+      battleFormMechanic: null,
+      battleId,
+      choiceKey: null,
+      choiceLabel: null,
+      dynamaxes: false,
+      formSlug: name.toLowerCase(),
+      gameId: null,
+      heldItem: null,
+      legendary: null,
+      level,
+      moves: [],
+      name,
+      primaryTypeId: 11,
+      secondaryTypeId: null,
+      slot: 1,
+      teraType: null,
+      variantKey: null,
+      variantLabel: null,
+    }) satisfies StoryOpponentPartyRow;
+
+  it("keeps each battle's own team when one rival is fought twice on the way", () => {
+    const battles = buildStoryMatchupsModel({
+      chosenChoiceKeys: new Set(),
+      generationOrder: 8,
+      mechanics: noMechanics,
+      members: [grassMember],
+      opponentGameIdById: new Map(),
+      orderedMilestones: [
+        milestone(3, [
+          { battleId: 31, id: 9, name: "Hop", role: "rival", typeId: 11 },
+          { battleId: 32, id: 9, name: "Hop", role: "rival", typeId: 11 },
+        ]),
+      ],
+      partyRows: [hopRow(31, "Wooloo", 3), hopRow(32, "Rookidee", 6)],
+      playGameId: 1,
+      snapshotsByMilestoneId: new Map(),
+      types,
+    }).chapters.flatMap((chapter) => chapter.battles);
+
+    expect(
+      battles.map((battle) => [
+        battle.id,
+        battle.battleId,
+        battle.party?.pokemon.map((pokemon) => pokemon.name),
+      ]),
+    ).toEqual([
+      ["3/31", 31, ["Wooloo"]],
+      ["3/32", 32, ["Rookidee"]],
+    ]);
+  });
+});
+
 describe("buildStoryMatchupsModel with opponent teams", () => {
   const partyRow = (
     opponentId: number,
@@ -270,9 +331,8 @@ describe("buildStoryMatchupsModel with opponent teams", () => {
     legendary: null,
     level,
     /* Each of these opponents has one battle, numbered like them. */
-    milestoneId: opponentId,
+    battleId: opponentId * 1000 + opponentId,
     name,
-    opponentId,
     primaryTypeId,
     secondaryTypeId: null,
     slot,
@@ -468,9 +528,8 @@ describe("buildStoryMatchupsModel with a battle only one choice leads to", () =>
     gameId: null,
     legendary: "Legendary",
     level: 50,
-    milestoneId: 7,
+    battleId: 7 * 1000 + opponentId,
     name,
-    opponentId,
     primaryTypeId: 10,
     secondaryTypeId: null,
     slot: 1,
@@ -523,12 +582,12 @@ describe("buildStoryMatchupsModel with a battle only one choice leads to", () =>
       partyRows: [
         {
           ...beastRow(81, "Raikou", { slug: "squirtle", label: "Squirtle" }),
-          milestoneId: 8,
+          battleId: 8 * 1000 + 81,
         },
         {
           ...beastRow(81, "Entei", { slug: "fossil", label: "Dome Fossil" }),
           choiceKey: "10002/dome",
-          milestoneId: 8,
+          battleId: 8 * 1000 + 81,
         },
       ],
       playGameId: 1,
@@ -649,9 +708,8 @@ describe("buildStoryMatchupsModel with a team that follows a choice and a varian
     gameId: null,
     legendary: null,
     level: 60,
-    milestoneId: 9,
+    battleId: 9 * 1000 + 91,
     name,
-    opponentId: 91,
     primaryTypeId: 10,
     secondaryTypeId: null,
     slot: 1,
@@ -738,9 +796,8 @@ describe("buildStoryMatchupsModel with game and outcome teams", () => {
     gameId: null,
     legendary: null,
     level: 61,
-    milestoneId: 1,
+    battleId: 1 * 1000 + 1,
     name: "Sandslash",
-    opponentId: 1,
     primaryTypeId: 13,
     secondaryTypeId: null,
     slot: 1,
@@ -819,9 +876,8 @@ describe("buildStoryMatchupsModel with an ally beside you", () => {
     gameId: null,
     legendary: null,
     level: 35,
-    milestoneId: 1,
+    battleId: 1 * 1000 + 1,
     name: "Okidogi",
-    opponentId: 1,
     primaryTypeId: 13,
     secondaryTypeId: null,
     slot: 1,
@@ -986,10 +1042,9 @@ describe("buildStoryMatchupsModel where you may bring only some of your team", (
           heldItem: null,
           legendary: null,
           level: 19,
-          milestoneId: 1,
+          battleId: 1 * 1000 + 1,
           moves: [],
           name: "Brionne",
-          opponentId: 1,
           primaryTypeId: 11,
           secondaryTypeId: null,
           slot: 1,
@@ -1038,9 +1093,8 @@ describe("buildStoryMatchupsModel with a rematch", () => {
     gameId: null,
     legendary: null,
     level,
-    milestoneId,
+    battleId: milestoneId * 1000 + 7,
     name,
-    opponentId: 7,
     primaryTypeId: 5,
     secondaryTypeId: null,
     slot: 1,
@@ -1112,9 +1166,8 @@ describe("buildStoryLevelCap", () => {
     gameId: null,
     legendary: null,
     level,
-    milestoneId,
+    battleId: milestoneId * 1000 + opponentId,
     name: `Pokémon ${slot}`,
-    opponentId,
     primaryTypeId: null,
     secondaryTypeId: null,
     slot,
@@ -1332,9 +1385,8 @@ describe("buildStoryMatchupsModel with legendary encounters", () => {
     gameId: null,
     legendary,
     level: 40,
-    milestoneId: opponentId,
+    battleId: opponentId * 1000 + opponentId,
     name,
-    opponentId,
     primaryTypeId: 10,
     secondaryTypeId: null,
     slot,
@@ -1444,7 +1496,7 @@ describe("buildStoryMatchupsModel with legendary encounters", () => {
       partyRows: [
         row(11, 1, "Giratina", "Legendary"),
         row(11, 2, "Dialga", "Legendary"),
-        { ...row(12, 1, "Mew", "Mythical"), milestoneId: 12 },
+        { ...row(12, 1, "Mew", "Mythical"), battleId: 12 * 1000 + 12 },
       ],
       playGameId: 1,
       snapshotsByMilestoneId: new Map(),
@@ -1459,9 +1511,9 @@ describe("buildStoryMatchupsModel with legendary encounters", () => {
     const model = build();
 
     /* Giovanni and Reshiram count; Raikou and Mew are optional catches. */
-    expect(model.defaultBattleId).toBe("1/1");
-    expect(build([1, 2]).defaultBattleId).toBe("5/5");
-    expect(build([1, 2, 5]).defaultBattleId).toBe("3/3");
+    expect(model.defaultBattleId).toBe("1/1001");
+    expect(build([1, 2]).defaultBattleId).toBe("5/5005");
+    expect(build([1, 2, 5]).defaultBattleId).toBe("3/3003");
   });
 });
 
@@ -1496,9 +1548,8 @@ describe("buildStoryMatchupsModel with battle mechanics", () => {
     heldItem: null,
     legendary: null,
     level: 62,
-    milestoneId: 1,
+    battleId: 1 * 1000 + 1,
     name: "Glimmora",
-    opponentId: 1,
     primaryTypeId: 13,
     secondaryTypeId: null,
     slot: 1,
@@ -1746,10 +1797,9 @@ describe("buildStoryMatchupsModel telling people from Pokémon", () => {
     heldItem: null,
     legendary,
     level: 50,
-    milestoneId: opponentId,
+    battleId: opponentId * 1000 + opponentId,
     moves: [],
     name,
-    opponentId,
     primaryTypeId: 11,
     secondaryTypeId: null,
     slot: 1,
@@ -1795,5 +1845,19 @@ describe("buildStoryMatchupsModel telling people from Pokémon", () => {
       ["Stony Cliff Titan", false],
       ["Jessie & James", true],
     ]);
+  });
+});
+
+describe("getOwnStoryBattles", () => {
+  it("keeps a battle on the way off its milestone's sheet, even at the milestone's own place", () => {
+    const battles = [
+      /* Petrel on the way, at the Radio Tower where its milestone is. */
+      { battleId: 3016, placeId: 59 },
+      { battleId: 3017, placeId: null },
+    ] as StoryMatchupBattle[];
+
+    expect(
+      getOwnStoryBattles(battles).map((battle) => battle.battleId),
+    ).toEqual([3017]);
   });
 });

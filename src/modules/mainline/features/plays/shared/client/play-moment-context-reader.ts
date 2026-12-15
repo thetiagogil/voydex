@@ -2,7 +2,7 @@ import type { PlayMomentContextEntries } from "@/modules/mainline/features/plays
 import {
   buildMomentMilestones,
   getMomentMilestoneFormIds,
-  getMomentMilestoneOpponentIds,
+  getMomentMilestoneRefIds,
   getMomentMilestoneSubject,
   type MomentMilestoneSubject,
   type MomentOpponentTeamRow,
@@ -31,10 +31,16 @@ import { uniqueNumberIds } from "@/shared/utils/collections";
 const readMomentMilestoneSources = async (
   supabase: ServerSupabaseClient,
   {
+    battleIds,
     milestoneIds,
     opponentIds,
     playId,
-  }: { milestoneIds: number[]; opponentIds: number[]; playId: string },
+  }: {
+    battleIds: number[];
+    milestoneIds: number[];
+    opponentIds: number[];
+    playId: string;
+  },
 ) => {
   const [
     playResult,
@@ -58,9 +64,9 @@ const readMomentMilestoneSources = async (
       .schema("tracking")
       .from("mainline_opponent_team_members")
       .select(
-        "milestone_id, opponent_id, ally_opponent_id, game_id, decision_milestone_id, decision_option_slug, slot, form_id",
+        "battle_id, ally_opponent_id, game_id, decision_milestone_id, decision_option_slug, slot, form_id",
       )
-      .in("milestone_id", milestoneIds.length ? milestoneIds : [-1]),
+      .in("battle_id", battleIds.length ? battleIds : [-1]),
     supabase
       .schema("gameplay")
       .from("mainline_play_milestone_decisions")
@@ -161,8 +167,9 @@ export const readMainlinePlayMomentContext = async (
   const milestones = milestonesResult.data ?? [];
   const sources = milestones.length
     ? await readMomentMilestoneSources(supabase, {
+        battleIds: getMomentMilestoneRefIds(milestones, "battle_id"),
         milestoneIds,
-        opponentIds: getMomentMilestoneOpponentIds(milestones),
+        opponentIds: getMomentMilestoneRefIds(milestones, "opponent_id"),
         playId,
       }).catch(() => null)
     : null;

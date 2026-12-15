@@ -4,6 +4,16 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- Terastallizes or Dynamaxes, and the battle form it fights in, each only in
 -- the games that have the mechanic.
 BEGIN;
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (16);
@@ -11,21 +21,21 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            id FROM tracking.mainline_opponent_team_members
+            id FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 tera_type_id IS NOT NULL
                 AND version_group_id NOT IN (23, 24, 25) $$, 'only Scarlet / Violet opponents Terastallize');
 SELECT
     is_empty ($$
         SELECT
-            id FROM tracking.mainline_opponent_team_members
+            id FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 dynamaxes
                 AND version_group_id NOT IN (18, 19, 20) $$, 'only Sword / Shield opponents Dynamax');
 SELECT
     is_empty ($$
         SELECT
-            mainline_opponent_team_members.id FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.id FROM story_team_members AS mainline_opponent_team_members
             JOIN reference.items ON items.id = mainline_opponent_team_members.held_item_id
             JOIN reference.item_categories ON item_categories.id = items.primary_category_id
             WHERE
@@ -34,7 +44,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            id FROM tracking.mainline_opponent_team_members
+            id FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 held_item_id IS NOT NULL
                 AND version_group_id IN (17, 22) $$, 'Let''s Go and Legends: Arceus opponents hold nothing');
@@ -42,7 +52,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_opponent_team_members.id FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.id FROM story_team_members AS mainline_opponent_team_members
             JOIN reference.pokemon_form_rules ON pokemon_form_rules.form_id = mainline_opponent_team_members.form_id
             WHERE
                 pokemon_form_rules.battle_mechanic = 'dynamax'
@@ -51,7 +61,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_opponent_team_members.id FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.id FROM story_team_members AS mainline_opponent_team_members
             JOIN reference.pokemon_form_rules ON pokemon_form_rules.form_id = mainline_opponent_team_members.form_id
             WHERE
                 pokemon_form_rules.battle_mechanic = 'mega-evolution'
@@ -66,7 +76,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            pokemon_forms.slug, items.slug FROM tracking.mainline_opponent_team_members
+            pokemon_forms.slug, items.slug FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             JOIN reference.items ON items.id = mainline_opponent_team_members.held_item_id
@@ -78,7 +88,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            games.slug, pokemon_forms.slug, items.slug FROM tracking.mainline_opponent_team_members
+            games.slug, pokemon_forms.slug, items.slug FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.games ON games.id = mainline_opponent_team_members.game_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
@@ -92,7 +102,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponent_team_members.decision_option_slug, pokemon_forms.slug, items.slug FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.decision_option_slug, pokemon_forms.slug, items.slug FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             JOIN reference.items ON items.id = mainline_opponent_team_members.held_item_id
@@ -103,7 +113,7 @@ SELECT
 -- Leon's Charizard Gigantamaxes; Nessa's Drednaw only Dynamaxes at her Gym.
 SELECT
     results_eq ($$ SELECT DISTINCT
-            mainline_opponents.slug, pokemon_forms.slug, mainline_opponent_team_members.dynamaxes FROM tracking.mainline_opponent_team_members
+            mainline_opponents.slug, pokemon_forms.slug, mainline_opponent_team_members.dynamaxes FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             WHERE
@@ -116,7 +126,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            pokemon_forms.slug, tera_types.slug FROM tracking.mainline_opponent_team_members
+            pokemon_forms.slug, tera_types.slug FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             JOIN reference.tera_types ON tera_types.id = mainline_opponent_team_members.tera_type_id
@@ -125,7 +135,7 @@ SELECT
             VALUES ('glimmora'::text, 'rock'::text) $$, 'Geeta''s Glimmora Terastallizes into Rock');
 SELECT
     results_eq ($$ SELECT DISTINCT
-            pokemon_forms.slug, tera_types.slug, items.slug FROM tracking.mainline_opponent_team_members
+            pokemon_forms.slug, tera_types.slug, items.slug FROM story_team_members AS mainline_opponent_team_members
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             JOIN reference.tera_types ON tera_types.id = mainline_opponent_team_members.tera_type_id
             LEFT JOIN reference.items ON items.id = mainline_opponent_team_members.held_item_id
@@ -137,7 +147,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            pokemon_forms.slug, tera_types.slug FROM tracking.mainline_opponent_team_members
+            pokemon_forms.slug, tera_types.slug FROM story_team_members AS mainline_opponent_team_members
             JOIN reference.pokemon_forms ON pokemon_forms.id = mainline_opponent_team_members.form_id
             LEFT JOIN reference.tera_types ON tera_types.id = mainline_opponent_team_members.tera_type_id
             WHERE
@@ -153,9 +163,9 @@ SELECT
                 version_group_id = 18
                 AND dynamaxes $$, '23514', NULL, 'a Pokémon cannot both Dynamax and Terastallize');
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_opponent_team_members (milestone_id, opponent_id, version_group_id, slot, species_id, form_id, level, tera_type_id)
+    throws_ok ($$ INSERT INTO tracking.mainline_opponent_team_members (battle_id, version_group_id, slot, species_id, form_id, level, tera_type_id)
         SELECT
-            milestone_id, opponent_id, version_group_id, 6, 1017, 101701, 70, 1 FROM tracking.mainline_opponent_team_members
+            battle_id, version_group_id, 6, 1017, 101701, 70, 1 FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 version_group_id = 24 LIMIT 1 $$, '23514', NULL, 'a Wellspring Mask Ogerpon cannot take a Tera Type other than Water');
 SELECT

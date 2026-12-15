@@ -9,7 +9,10 @@ import {
   useRecordMilestoneInstantly,
 } from "@/modules/mainline/features/plays/hub/client/play-recording";
 import type { StoryMilestoneActionIntent } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/client/story-milestone-action";
-import { groupStoryBattlesByMilestone } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/data/story-matchups-model";
+import {
+  getOwnStoryBattles,
+  groupStoryBattlesByMilestone,
+} from "@/modules/mainline/features/plays/hub/views/progress/progress-story/data/story-matchups-model";
 import { buildStoryProgressModel } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/data/story-progress-model";
 import { StoryDetail } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/sections/detail/story-detail";
 import { StoryMilestoneEditor } from "@/modules/mainline/features/plays/hub/views/progress/progress-story/sections/detail/story-milestone-editor";
@@ -108,11 +111,8 @@ export const StoryMilestoneSheet = ({
   return (
     <>
       <StoryDetail
-        /* Its battles at its own place, as Story's sheet shows them. */
-        battles={(battlesByMilestone.get(milestone.id) ?? []).filter(
-          (battle) =>
-            battle.placeId === null || battle.placeId === milestone.place?.id,
-        )}
+        /* Its own battles, as Story's sheet shows them. */
+        battles={getOwnStoryBattles(battlesByMilestone.get(milestone.id) ?? [])}
         chapterName={section.name}
         layout="sheet"
         onAction={act}

@@ -9,6 +9,8 @@ REVOKE ALL ON TABLE views.mainline_play_completion_summary FROM PUBLIC, anon, au
 
 REVOKE ALL ON TABLE views.mainline_play_overview FROM PUBLIC, anon, authenticated;
 
+REVOKE ALL ON TABLE views.mainline_story_battles FROM PUBLIC, anon, authenticated;
+
 REVOKE ALL ON TABLE views.mainline_play_milestone_detail FROM PUBLIC, anon, authenticated;
 
 REVOKE ALL ON TABLE views.mainline_play_milestone_category_summary FROM PUBLIC, anon, authenticated;
@@ -40,6 +42,8 @@ GRANT SELECT ON TABLE views.mainline_play_summary TO service_role;
 GRANT SELECT ON TABLE views.mainline_play_completion_summary TO service_role;
 
 GRANT SELECT ON TABLE views.mainline_play_overview TO service_role;
+
+GRANT SELECT ON TABLE views.mainline_story_battles TO service_role;
 
 GRANT SELECT ON TABLE views.mainline_play_milestone_detail TO service_role;
 

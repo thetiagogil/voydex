@@ -22,44 +22,44 @@
 -- and team slot.
 -- ============================================================================
 
-WITH team_moves (milestone_id, opponent_id, game_id, decision_milestone_id, decision_option_slug, variant_slug, member_slot, move_ids) AS (
+WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug, variant_slug, member_slot, move_ids) AS (
   VALUES
     -- Calyrex: Calyrex (Ice Rider) Lv. 80: Glacial Lance, Psychic, Iron Defense, Giga Drain
-    (200004, 20002, NULL, 200003, 'glastrier', NULL, 1, ARRAY[824, 94, 334, 202]),
+    (20004, NULL, 200003, 'glastrier', NULL, 1, ARRAY[824, 94, 334, 202]),
     -- Calyrex: Calyrex (Shadow Rider) Lv. 80: Astral Barrage, Psychic, Agility, Giga Drain
-    (200004, 20002, NULL, 200003, 'spectrier', NULL, 1, ARRAY[825, 94, 97, 202]),
+    (20004, NULL, 200003, 'spectrier', NULL, 1, ARRAY[825, 94, 97, 202]),
     -- Glastrier: Glastrier Lv. 75: Icicle Crash, Thrash, Avalanche, Stomp
-    (200004, 20003, NULL, 200003, 'glastrier', NULL, 1, ARRAY[556, 37, 419, 23]),
+    (20002, NULL, 200003, 'glastrier', NULL, 1, ARRAY[556, 37, 419, 23]),
     -- Spectrier: Spectrier Lv. 75: Shadow Ball, Thrash, Hex, Double Kick
-    (200004, 20004, NULL, 200003, 'spectrier', NULL, 1, ARRAY[247, 37, 506, 24]),
+    (20003, NULL, 200003, 'spectrier', NULL, 1, ARRAY[247, 37, 506, 24]),
     -- Registeel: Registeel Lv. 70: Heavy Slam, Flash Cannon, Iron Defense, Charge Beam
-    (200013, 20005, NULL, NULL, NULL, NULL, 1, ARRAY[484, 430, 334, 451]),
+    (20007, NULL, NULL, NULL, NULL, 1, ARRAY[484, 430, 334, 451]),
     -- Regirock: Regirock Lv. 70: Superpower, Stone Edge, Hammer Arm, Curse
-    (200011, 20006, NULL, NULL, NULL, NULL, 1, ARRAY[276, 444, 359, 174]),
+    (20005, NULL, NULL, NULL, NULL, 1, ARRAY[276, 444, 359, 174]),
     -- Regice: Regice Lv. 70: Ice Beam, Zap Cannon, Amnesia, Icy Wind
-    (200012, 20007, NULL, NULL, NULL, NULL, 1, ARRAY[58, 192, 133, 196]),
+    (20006, NULL, NULL, NULL, NULL, 1, ARRAY[58, 192, 133, 196]),
     -- Regieleki: Regieleki Lv. 70: Thunder Cage, Electroweb, Extreme Speed, Magnet Rise
-    (200005, 20008, NULL, 200005, 'regieleki', NULL, 1, ARRAY[819, 527, 245, 393]),
+    (20008, NULL, 200005, 'regieleki', NULL, 1, ARRAY[819, 527, 245, 393]),
     -- Regidrago: Regidrago Lv. 70: Dragon Energy, Dragon Claw, Hammer Arm, Laser Focus
-    (200005, 20009, NULL, 200005, 'regidrago', NULL, 1, ARRAY[820, 337, 359, 673]),
+    (20009, NULL, 200005, 'regidrago', NULL, 1, ARRAY[820, 337, 359, 673]),
     -- Galarian Articuno: Galarian Articuno Lv. 70: Freezing Glare, Hurricane, Psycho Cut, Psycho Shift
-    (200014, 20010, NULL, NULL, NULL, NULL, 1, ARRAY[821, 542, 427, 375]),
+    (20010, NULL, NULL, NULL, NULL, 1, ARRAY[821, 542, 427, 375]),
     -- Galarian Zapdos: Galarian Zapdos Lv. 70: Thunderous Kick, Drill Peck, Reversal, Focus Energy
-    (200015, 20011, NULL, NULL, NULL, NULL, 1, ARRAY[823, 65, 179, 116]),
+    (20011, NULL, NULL, NULL, NULL, 1, ARRAY[823, 65, 179, 116]),
     -- Galarian Moltres: Galarian Moltres Lv. 70: Fiery Wrath, Hurricane, Sucker Punch, Nasty Plot
-    (200016, 20012, NULL, NULL, NULL, NULL, 1, ARRAY[822, 542, 389, 417]),
+    (20012, NULL, NULL, NULL, NULL, 1, ARRAY[822, 542, 389, 417]),
     -- Cobalion: Cobalion Lv. 70: Sacred Sword, Swords Dance, Iron Head, Close Combat
-    (200017, 20013, NULL, NULL, NULL, NULL, 1, ARRAY[533, 14, 442, 370]),
+    (20013, NULL, NULL, NULL, NULL, 1, ARRAY[533, 14, 442, 370]),
     -- Terrakion: Terrakion Lv. 70: Sacred Sword, Swords Dance, Stone Edge, Close Combat
-    (200018, 20014, NULL, NULL, NULL, NULL, 1, ARRAY[533, 14, 444, 370]),
+    (20014, NULL, NULL, NULL, NULL, 1, ARRAY[533, 14, 444, 370]),
     -- Virizion: Virizion Lv. 70: Sacred Sword, Swords Dance, Leaf Blade, Close Combat
-    (200019, 20015, NULL, NULL, NULL, NULL, 1, ARRAY[533, 14, 348, 370]),
+    (20015, NULL, NULL, NULL, NULL, 1, ARRAY[533, 14, 348, 370]),
     -- Keldeo: Keldeo (Resolute Form) Lv. 65: Secret Sword, Sacred Sword, Swords Dance, Hydro Pump
-    (200010, 20016, NULL, NULL, NULL, NULL, 1, ARRAY[548, 533, 14, 56]),
+    (20016, NULL, NULL, NULL, NULL, 1, ARRAY[548, 533, 14, 56]),
     -- Peony: Copperajah Lv. 70: Heavy Slam, Play Rough, High Horsepower, Superpower
-    (200002, 20001, NULL, NULL, NULL, NULL, 1, ARRAY[484, 583, 667, 276]),
+    (20001, NULL, NULL, NULL, NULL, 1, ARRAY[484, 583, 667, 276]),
     -- Peony: Aggron Lv. 70: Crunch, Iron Head, Stone Edge, Body Press
-    (200002, 20001, NULL, NULL, NULL, NULL, 2, ARRAY[242, 442, 444, 776])
+    (20001, NULL, NULL, NULL, NULL, 2, ARRAY[242, 442, 444, 776])
 )
 INSERT INTO tracking.mainline_opponent_team_member_moves (team_member_id, slot, move_id)
 SELECT
@@ -68,8 +68,7 @@ SELECT
   moves.move_id
 FROM team_moves
 LEFT JOIN tracking.mainline_opponent_team_members AS members
-  ON members.milestone_id = team_moves.milestone_id
-  AND members.opponent_id = team_moves.opponent_id
+  ON members.battle_id = team_moves.battle_id
   AND members.ally_opponent_id IS NULL
   AND members.game_id IS NOT DISTINCT FROM team_moves.game_id::integer
   AND members.decision_milestone_id IS NOT DISTINCT FROM team_moves.decision_milestone_id::integer

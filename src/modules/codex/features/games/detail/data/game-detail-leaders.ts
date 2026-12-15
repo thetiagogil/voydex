@@ -34,9 +34,11 @@ export type CodexLeaderTeamMemberRow = {
   /* The player's choice (usually the starter) this team follows, when the team depends on one. */
   decision_option_slug: string | null;
   form_id: number;
+  /* The Story battle the team is for. */
+  battle_id: number;
   game_id: number | null;
   level: number;
-  milestone_id: number;
+  /* The battle's opponent. */
   opponent_id: number;
   slot: number;
   species_id: number;
@@ -79,7 +81,7 @@ const battlesInOrder = (members: readonly CodexLeaderTeamMemberRow[]) =>
   [
     ...groupBy(
       members.filter((member) => member.ally_opponent_id === null),
-      (member) => member.milestone_id,
+      (member) => member.battle_id,
     ).values(),
   ].toSorted((left, right) => topLevel(left) - topLevel(right));
 

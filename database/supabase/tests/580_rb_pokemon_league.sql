@@ -5,6 +5,16 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- the Hall of Fame, so the journey has no League chapter and no separate
 -- Elite Four or Hall of Fame milestones. Every battle and team moved onto it.
 BEGIN;
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (11);
@@ -55,31 +65,30 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_opponents.opponent_role, mainline_milestone_opponent_refs.location_id, mainline_milestone_opponent_refs.notes, mainline_milestone_opponent_refs.player_side, mainline_milestone_opponent_refs.team_size_limit FROM tracking.mainline_milestone_opponent_refs
-            JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+            story_battles.sort_order, mainline_opponents.slug, mainline_opponents.opponent_role, story_battles.location_id, story_battles.notes, story_battles.player_side, story_battles.team_size_limit FROM views.mainline_story_battles AS story_battles
+            JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
             WHERE
                 mainline_milestones.version_group_id = 1
-                AND mainline_milestones.slug = 'pokemon-league' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                AND mainline_milestones.slug = 'pokemon-league' ORDER BY story_battles.sort_order $$, $$
             VALUES (1, 'blue-rival'::text, 'rival'::text, 52, NULL::text, 'own-team'::text, NULL::integer), (2, 'lorelei', 'elite-four', NULL, NULL, 'own-team', NULL), (3, 'bruno', 'elite-four', NULL, NULL, 'own-team', NULL), (4, 'agatha', 'elite-four', NULL, NULL, 'own-team', NULL), (5, 'lance', 'elite-four', NULL, NULL, 'own-team', NULL), (6, 'blue', 'champion', NULL, NULL, 'own-team', NULL) $$, 'the Pokémon League fights Blue on Route 22, the Elite Four, then Champion Blue');
 -- Every team moved with its battle: Blue's two by starter, the Elite Four's one each.
 SELECT
     results_eq ($$
         SELECT
-            mainline_opponents.slug, COUNT(*)::integer FROM tracking.mainline_opponent_team_members
+            mainline_opponents.slug, COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_opponent_team_members.milestone_id
             JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
-            JOIN tracking.mainline_milestone_opponent_refs ON mainline_milestone_opponent_refs.milestone_id = mainline_opponent_team_members.milestone_id
-                AND mainline_milestone_opponent_refs.opponent_id = mainline_opponent_team_members.opponent_id
+            JOIN views.mainline_story_battles AS story_battles ON story_battles.battle_id = mainline_opponent_team_members.battle_id
             WHERE
                 mainline_milestones.version_group_id = 1
                 AND mainline_milestones.slug = 'pokemon-league'
-                AND mainline_opponent_team_members.ally_opponent_id IS NULL GROUP BY mainline_opponents.slug, mainline_milestone_opponent_refs.sort_order ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                AND mainline_opponent_team_members.ally_opponent_id IS NULL GROUP BY mainline_opponents.slug, story_battles.sort_order ORDER BY story_battles.sort_order $$, $$
             VALUES ('blue-rival'::text, 18), ('lorelei', 5), ('bruno', 5), ('agatha', 5), ('lance', 5), ('blue', 18) $$, 'every League team kept its Pokémon');
 SELECT
     is_empty ($$
         SELECT
-            mainline_opponent_team_members.id FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.id FROM story_team_members AS mainline_opponent_team_members
             JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_opponent_team_members.milestone_id
             WHERE
                 mainline_milestones.slug = 'pokemon-league'
@@ -94,17 +103,16 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            mainline_opponent_team_members.id FROM tracking.mainline_opponent_team_members
+            mainline_opponent_team_members.id FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 mainline_opponent_team_members.version_group_id = 1
                 AND NOT EXISTS (
                     SELECT
                         1
-                    FROM tracking.mainline_milestone_opponent_refs
+                    FROM views.mainline_story_battles AS story_battles
                     WHERE
-                        mainline_milestone_opponent_refs.milestone_id = mainline_opponent_team_members.milestone_id
-                        AND mainline_milestone_opponent_refs.opponent_id = mainline_opponent_team_members.opponent_id
-                        AND mainline_milestone_opponent_refs.version_group_id = 1) $$, 'every Red / Blue team row points at an existing battle');
+                        story_battles.battle_id = mainline_opponent_team_members.battle_id
+                        AND story_battles.version_group_id = 1) $$, 'every Red / Blue team row points at an existing battle');
 -- The League suggests the Earth Badge, and Cerulean Cave suggests the League.
 SELECT
     results_eq ($$

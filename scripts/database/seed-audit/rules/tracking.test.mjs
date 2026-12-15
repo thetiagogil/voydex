@@ -88,20 +88,23 @@ function buildTableRows({ withOpponentRef }) {
     ]),
     rows("tracking.mainline_milestone_pokemon_refs", []),
     rows(
-      "tracking.mainline_milestone_opponent_refs",
+      "tracking.mainline_battles",
       withOpponentRef
         ? [
             {
-              milestone_id: 10003,
-              opponent_id: 1001,
+              id: 1001,
               version_group_id: 1,
-              relation_kind: "battle-opponent",
+              opponent_id: 1001,
+              milestone_id: 10003,
               sort_order: 1,
+              player_side: "own-team",
+              team_size_limit: null,
               notes: null,
             },
           ]
         : [],
     ),
+    rows("tracking.mainline_roadmap_steps", []),
     rows("tracking.mainline_milestone_badge_refs", []),
     rows("tracking.mainline_milestone_collectible_refs", []),
     rows("tracking.mainline_milestone_decision_options", []),
@@ -137,7 +140,39 @@ describe("tracking seed rules", () => {
     assertTrackingCoreRows(context, buildTableRows({ withOpponentRef: false }));
 
     expect(context.errors).toEqual([
-      "seeds/03_tracking/fixture.sql: tracking.mainline_milestones row 10003 is a gym battle with no opponent in tracking.mainline_milestone_opponent_refs.",
+      "seeds/03_tracking/fixture.sql: tracking.mainline_milestones row 10003 is a gym battle with no battle of its own in tracking.mainline_battles.",
+    ]);
+  });
+
+  it("rejects a battle on the way that sits on no step of the route", () => {
+    const context = createAuditContext();
+    const tableRows = buildTableRows({ withOpponentRef: true });
+    const [battle] = tableRows.get("tracking.mainline_battles");
+
+    tableRows.get("tracking.mainline_battles").push({
+      ...battle,
+      row: { ...battle.row, id: 1002, milestone_id: null, sort_order: null },
+    });
+    assertTrackingCoreRows(context, tableRows);
+
+    expect(context.errors).toEqual([
+      "seeds/03_tracking/fixture.sql: tracking.mainline_battles row 1002 is a battle on the way on 0 steps of the route; it needs exactly one.",
+    ]);
+  });
+
+  it("rejects a milestone's battle that is also a step of the route", () => {
+    const context = createAuditContext();
+    const tableRows = buildTableRows({ withOpponentRef: true });
+
+    tableRows.get("tracking.mainline_roadmap_steps").push({
+      filePath: seedPath,
+      row: { battle_id: 1001, location_id: 52, version_group_id: 1 },
+      table: "tracking.mainline_roadmap_steps",
+    });
+    assertTrackingCoreRows(context, tableRows);
+
+    expect(context.errors).toEqual([
+      "seeds/03_tracking/fixture.sql: tracking.mainline_battles row 1001 is milestone 10003's battle, so it can't also be a step of the route.",
     ]);
   });
 });
@@ -194,14 +229,13 @@ function buildTeamTableRows({ heldItemId }) {
     rows("tracking.mainline_milestones", [
       { id: 180014, version_group_id: 18, game_id: null },
     ]),
-    rows("tracking.mainline_milestone_opponent_refs", [
-      { milestone_id: 180014, opponent_id: 18018 },
+    rows("tracking.mainline_battles", [
+      { id: 18001, milestone_id: 180014, opponent_id: 18018 },
     ]),
     rows("tracking.mainline_milestone_decision_options", []),
     rows("tracking.mainline_opponent_team_members", [
       {
-        milestone_id: 180014,
-        opponent_id: 18018,
+        battle_id: 18001,
         ally_opponent_id: null,
         version_group_id: 18,
         game_id: null,
@@ -236,7 +270,7 @@ describe("opponent team held-item rules", () => {
     assertOpponentTeamRows(context, buildTeamTableRows({ heldItemId: null }));
 
     expect(context.errors).toEqual([
-      "seeds/03_tracking/fixture.sql: tracking.mainline_opponent_team_members row 180014/18018/////1 battles as form 88801 without the item that form requires.",
+      "seeds/03_tracking/fixture.sql: tracking.mainline_opponent_team_members row 18001/////1 battles as form 88801 without the item that form requires.",
     ]);
   });
 });

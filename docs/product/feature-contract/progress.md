@@ -66,18 +66,20 @@ with a named boss (Giovanni's hideouts, Mt. Chimney, the Galactic HQ, Lysandre
 Labs, the Mossdeep Space Center); the legendary the story forces you to face
 (Spear Pillar, the Cave of Origin, Ultra Space); or a landmark event (S.S. Anne,
 the Burned Tower, the Iki Town festival, waking Rayquaza). Rival fights, admin
-fights and grunt raids never make a beat of their own. Each battle sits on one
-beat: the beat at whose place it is fought (Blue in Oak's lab on Choose
-Starter, Jupiter in Eterna City on Forest Badge, Hugh at the Driftveil
-tournament on Quake Badge) or, for a battle on the road between two beats, the
-beat it leads to (Silver at Cherrygrove on Zephyr Badge). A battle fought
-away from its beat's place says where (`location_id` on its opponent row:
-Red / Blue's rival on Route 22) and shows on that place where the roadmap
-passes it on the way to the beat. The stamp card and badge case keep the
-game's badge order even where the walkthrough reaches the gyms in another. A beat
-with no fight
-of its own never carries later battles, a rematch is never a Story battle, and
-a character fought twice on one beat has one opponent row per battle.
+fights and grunt raids never make a beat of their own. A battle fought at a
+beat's place belongs to that beat (Blue in Oak's lab on Choose Starter,
+Jupiter in Eterna City on Forest Badge, Hugh at the Driftveil tournament on
+Quake Badge). Every other battle sits on the roadmap itself, on a step of its
+own right after the place it is fought at (Red / Blue's rival on Route 22,
+Silver at Cherrygrove, Ho-Oh at the Bell Tower), shows on that visit of the
+place and no other, and counts toward the next required beat (past the last
+one, the next beat of any kind, as Tapu Koko after the League). A battle step
+that doesn't follow its place is a place on the route of its own (Petrel at
+the Radio Tower, before Silver in the Underground). The stamp card and badge
+case keep the game's badge order even where the walkthrough reaches the gyms
+in another. A beat with no fight of its own never carries later battles, a
+rematch is never a Story battle, and a character fought twice before one beat
+is one opponent with a battle each time.
 
 Every story chapter says what it is to the journey (`chapter_kind`): main
 story runs to the credits, the League included; post game continues after

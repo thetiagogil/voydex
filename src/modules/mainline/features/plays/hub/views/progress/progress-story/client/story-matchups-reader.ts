@@ -30,7 +30,11 @@ import {
   type StoryOpponentPartyRow,
 } from "../data/story-matchups-model";
 
-const readOpponentIds = (milestones: StoryMatchupMilestone[]) => [
+/* Each Story battle's id, or each opponent's, from the milestones' battles. */
+const readRefIds = (
+  milestones: StoryMatchupMilestone[],
+  field: "battle_id" | "opponent_id",
+) => [
   ...new Set(
     milestones.flatMap((milestone) =>
       Array.isArray(milestone.opponent_refs)
@@ -38,8 +42,8 @@ const readOpponentIds = (milestones: StoryMatchupMilestone[]) => [
             ref &&
             typeof ref === "object" &&
             !Array.isArray(ref) &&
-            typeof ref.opponent_id === "number"
-              ? [ref.opponent_id]
+            typeof ref[field] === "number"
+              ? [ref[field]]
               : [],
           )
         : [],
@@ -164,13 +168,13 @@ export const readOpponentMoves = async (
 const readOpponentTeams = async (
   supabase: ServerSupabaseClient,
   {
+    battleIds,
     generationId,
-    opponentIds,
     playId,
     versionGroupId,
   }: {
+    battleIds: number[];
     generationId: number | null;
-    opponentIds: number[];
     playId: string;
     versionGroupId: number | null;
   },
@@ -180,9 +184,9 @@ const readOpponentTeams = async (
       .schema("tracking")
       .from("mainline_opponent_team_members")
       .select(
-        "id, milestone_id, opponent_id, ally_opponent_id, game_id, decision_milestone_id, decision_option_slug, variant_slug, variant_label, slot, form_id, level, held_item_id, tera_type_id, dynamaxes",
+        "id, battle_id, ally_opponent_id, game_id, decision_milestone_id, decision_option_slug, variant_slug, variant_label, slot, form_id, level, held_item_id, tera_type_id, dynamaxes",
       )
-      .in("opponent_id", opponentIds)
+      .in("battle_id", battleIds)
       .order("id", { ascending: true }),
     supabase
       .schema("gameplay")
@@ -439,9 +443,8 @@ const readOpponentTeams = async (
                   zSources,
                 })
               : (movesByMember.get(member.id) ?? []),
-          milestoneId: member.milestone_id,
+          battleId: member.battle_id,
           name: form.name,
-          opponentId: member.opponent_id,
           primaryTypeId: attributes?.primary_type_id ?? null,
           secondaryTypeId: attributes?.secondary_type_id ?? null,
           slot: member.slot,
@@ -495,7 +498,8 @@ export const readMainlinePlayStoryMatchupRows = async (
   }
 
   const milestones = milestonesResult.data ?? [];
-  const opponentIds = readOpponentIds(milestones);
+  const opponentIds = readRefIds(milestones, "opponent_id");
+  const battleIds = readRefIds(milestones, "battle_id");
   const [opponentsResult, teams] = opponentIds.length
     ? await Promise.all([
         supabase
@@ -504,8 +508,8 @@ export const readMainlinePlayStoryMatchupRows = async (
           .select("id, game_id")
           .in("id", opponentIds),
         readOpponentTeams(supabase, {
+          battleIds,
           generationId,
-          opponentIds,
           playId,
           versionGroupId,
         }),

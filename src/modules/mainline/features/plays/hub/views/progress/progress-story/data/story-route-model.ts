@@ -18,10 +18,11 @@ import type {
  * route is that roadmap: its places and milestones in the walkthrough's
  * order, places as quiet stops (a place the story comes back to shows again),
  * side content where the walkthrough meets it, and a chapter's sign where
- * its first step comes. A place's battles are those of the milestone it
- * leads to that are fought there (Red and Blue's rival on Route 22), shown
- * the first time the way to that milestone passes the place (Gold and
- * Silver pass Cherrygrove City twice before the Zephyr Badge).
+ * its first step comes. A battle fought on the way has a step of its own
+ * right after its place (Red and Blue's rival on Route 22), so it shows on
+ * that visit of the place and no other. A battle step that doesn't follow
+ * its place is a stop at that place of its own (Petrel at the Radio Tower,
+ * before Silver in the Underground).
  */
 
 export type StoryRouteEntry =
@@ -53,6 +54,8 @@ export type StoryRouteEntry =
       firstPass: boolean;
       /* The first time the route comes to this place at all (#322). */
       firstVisit: boolean;
+      /* The battles fought on the way at this visit, in route order. */
+      battleIds: number[];
       kind: "place";
       /* What happens there, in a line; null where nothing does. */
       note: string | null;
@@ -60,7 +63,7 @@ export type StoryRouteEntry =
       place: StoryPlace;
       /* The milestone it leads to is recorded: you've walked it. */
       reached: boolean;
-      /* The milestone it leads to, whose battles here it shows. */
+      /* The milestone it leads to: the next required one, else the next of any kind. */
       toward: StoryMilestone;
     };
 
@@ -163,30 +166,64 @@ const buildRoadmapRoute = (scope: StoryScope): StoryRouteBlock[] => {
   }
 
   type RoadmapStep = {
+    battleIds: number[];
     id: number;
     milestone: StoryMilestone | null;
     note: string | null;
     place: StoryPlace | null;
   };
 
-  const steps = scope.steps.flatMap((step): RoadmapStep[] => {
+  /* A battle step joins the place step it follows, or stands as that place on its own. */
+  const steps: RoadmapStep[] = [];
+
+  for (const step of scope.steps) {
     const milestone =
       step.milestoneId === null ? null : milestoneById.get(step.milestoneId);
+    const previous = steps.at(-1);
 
-    return milestone
-      ? [{ id: step.id, milestone, note: null, place: null }]
-      : step.place
-        ? [{ id: step.id, milestone: null, note: step.note, place: step.place }]
-        : [];
-  });
+    if (milestone) {
+      steps.push({
+        battleIds: [],
+        id: step.id,
+        milestone,
+        note: null,
+        place: null,
+      });
+    } else if (step.place && step.battleId !== null) {
+      if (previous?.place?.id === step.place.id) {
+        previous.battleIds.push(step.battleId);
+      } else {
+        steps.push({
+          battleIds: [step.battleId],
+          id: step.id,
+          milestone: null,
+          note: null,
+          place: step.place,
+        });
+      }
+    } else if (step.place) {
+      steps.push({
+        battleIds: [],
+        id: step.id,
+        milestone: null,
+        note: step.note,
+        place: step.place,
+      });
+    }
+  }
   const isStoryStep = (step: RoadmapStep) =>
     step.milestone !== null &&
     !isSideContent(sectionOf.get(step.milestone.id) as StorySection);
-  /* The chapter each step belongs to, and the milestone each place leads to. */
+  /*
+   * The chapter each step belongs to, and the milestone each place leads to:
+   * the next required one, or past the last of them (the Post Game's places)
+   * the next milestone of any kind, as a battle fought there counts toward.
+   */
   const chapterAt: (StorySection | null)[] = [];
   const towardAt: (StoryMilestone | null)[] = [];
   let chapter: StorySection | null = null;
   let toward: StoryMilestone | null = null;
+  let next: StoryMilestone | null = null;
 
   for (let index = steps.length - 1; index >= 0; index -= 1) {
     const step = steps[index];
@@ -199,8 +236,9 @@ const buildRoadmapRoute = (scope: StoryScope): StoryRouteBlock[] => {
       toward = step.milestone;
     }
 
+    next = step.milestone ?? next;
     chapterAt[index] = chapter;
-    towardAt[index] = toward;
+    towardAt[index] = toward ?? next;
   }
 
   const entries: StoryRouteEntry[] = [];
@@ -242,6 +280,7 @@ const buildRoadmapRoute = (scope: StoryScope): StoryRouteBlock[] => {
       passed.add(pass);
       visited.add(step.place.id);
       entries.push({
+        battleIds: step.battleIds,
         firstPass,
         firstVisit,
         key: `place-${step.id}`,

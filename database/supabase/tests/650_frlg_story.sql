@@ -5,6 +5,16 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- milestone, the Sevii Islands quest for Celio as the Post Game that counts,
 -- and the two battles the remake adds (the ghost Marowak and Gideon).
 BEGIN;
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (5);
@@ -37,7 +47,7 @@ SELECT
                 JOIN reference.moves ON moves.id = mainline_opponent_team_member_moves.move_id
                 WHERE
                     mainline_opponent_team_member_moves.team_member_id = mainline_opponent_team_members.id)
-                FROM tracking.mainline_opponent_team_members
+                FROM story_team_members AS mainline_opponent_team_members
                 JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_opponent_team_members.opponent_id
                 JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_opponent_team_members.milestone_id
                 JOIN reference.pokemon_species ON pokemon_species.id = mainline_opponent_team_members.species_id
@@ -48,26 +58,25 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            mainline_milestone_opponent_refs.sort_order, mainline_opponents.slug, mainline_milestone_opponent_refs.location_id, (
+            story_battles.sort_order, mainline_opponents.slug, story_battles.location_id, (
                 SELECT
-                    COUNT(*)::integer FROM tracking.mainline_opponent_team_members
+                    COUNT(*)::integer FROM story_team_members AS mainline_opponent_team_members
                 WHERE
-                    mainline_opponent_team_members.milestone_id = mainline_milestone_opponent_refs.milestone_id
-                    AND mainline_opponent_team_members.opponent_id = mainline_milestone_opponent_refs.opponent_id)
-                FROM tracking.mainline_milestone_opponent_refs
-                JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_milestone_opponent_refs.milestone_id
-                JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_milestone_opponent_refs.opponent_id
+                    mainline_opponent_team_members.battle_id = story_battles.battle_id)
+                FROM views.mainline_story_battles AS story_battles
+                JOIN tracking.mainline_milestones ON mainline_milestones.id = story_battles.milestone_id
+                JOIN tracking.mainline_opponents ON mainline_opponents.id = story_battles.opponent_id
                 WHERE
                     mainline_milestones.version_group_id = 6
-                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY mainline_milestone_opponent_refs.sort_order $$, $$
+                    AND mainline_milestones.slug = 'pokemon-league' ORDER BY story_battles.sort_order $$, $$
                 VALUES (1, 'blue-rival'::text, 52, 18), (2, 'lorelei', NULL, 5), (3, 'bruno', NULL, 5), (4, 'agatha', NULL, 5), (5, 'lance', NULL, 5), (6, 'blue', NULL, 18) $$, 'FireRed / LeafGreen''s Pokémon League holds its six battles and their teams');
 SELECT
     results_eq ($$
         SELECT
-            COUNT(*)::integer, COUNT(location_id)::integer, COUNT(milestone_id)::integer FROM tracking.mainline_roadmap_steps
+            COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 6 $$, $$
-            VALUES (135, 99, 36) $$, 'FireRed / LeafGreen''s roadmap has 135 steps: 99 places and its 36 milestones');
+            VALUES (135, 99, 36, 3) $$, 'FireRed / LeafGreen''s roadmap has 135 steps: 99 places and its 36 milestones, and 3 battles on the way on steps of their own');
 SELECT
     *
 FROM

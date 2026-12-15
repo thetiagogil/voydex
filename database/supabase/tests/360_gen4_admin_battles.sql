@@ -4,6 +4,16 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- and HeartGold / SoulSilver: the Galactic Commanders and the Rocket
 -- Executives, pinned so they stay as the games have them.
 BEGIN;
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (11);
@@ -11,7 +21,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            refs.milestone_id, opponents.slug, refs.sort_order FROM tracking.mainline_milestone_opponent_refs AS refs
+            refs.milestone_id, opponents.slug, refs.sort_order FROM views.mainline_story_battles AS refs
             JOIN tracking.mainline_opponents AS opponents ON opponents.id = refs.opponent_id
             WHERE
                 refs.version_group_id = 8
@@ -21,7 +31,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            refs.milestone_id, opponents.slug, refs.sort_order FROM tracking.mainline_milestone_opponent_refs AS refs
+            refs.milestone_id, opponents.slug, refs.sort_order FROM views.mainline_story_battles AS refs
             JOIN tracking.mainline_opponents AS opponents ON opponents.id = refs.opponent_id
             WHERE
                 refs.version_group_id = 9
@@ -31,7 +41,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            refs.milestone_id, opponents.slug, refs.sort_order FROM tracking.mainline_milestone_opponent_refs AS refs
+            refs.milestone_id, opponents.slug, refs.sort_order FROM views.mainline_story_battles AS refs
             JOIN tracking.mainline_opponents AS opponents ON opponents.id = refs.opponent_id
             WHERE
                 refs.version_group_id = 10
@@ -42,7 +52,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            opponents.slug, refs.sort_order FROM tracking.mainline_milestone_opponent_refs AS refs
+            opponents.slug, refs.sort_order FROM views.mainline_story_battles AS refs
             JOIN tracking.mainline_opponents AS opponents ON opponents.id = refs.opponent_id
             WHERE
                 refs.milestone_id = 210018 ORDER BY refs.sort_order $$, $$
@@ -51,7 +61,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            opponents.slug, COUNT(*)::integer FROM tracking.mainline_opponent_team_members AS members
+            opponents.slug, COUNT(*)::integer FROM story_team_members AS members
             JOIN tracking.mainline_opponents AS opponents ON opponents.id = members.opponent_id
             WHERE
                 members.version_group_id IN (8, 9, 10)
@@ -62,7 +72,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            species_id, level, held_item_id FROM tracking.mainline_opponent_team_members
+            species_id, level, held_item_id FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 milestone_id = 80018
                 AND opponent_id = 8028
@@ -72,7 +82,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            decision_option_slug, species_id, level FROM tracking.mainline_opponent_team_members
+            decision_option_slug, species_id, level FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 milestone_id IN (80018, 90019)
                 AND ally_opponent_id IS NOT NULL
@@ -81,7 +91,7 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            ally_opponent_id, species_id, level FROM tracking.mainline_opponent_team_members
+            ally_opponent_id, species_id, level FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 milestone_id = 100046
                 AND opponent_id = 10043
@@ -92,7 +102,7 @@ SELECT
     results_eq ($$
         SELECT
             array_agg(move_id ORDER BY member_moves.slot)
-            FROM tracking.mainline_opponent_team_members AS members
+            FROM story_team_members AS members
             JOIN tracking.mainline_opponent_team_member_moves AS member_moves ON member_moves.team_member_id = members.id
             WHERE
                 members.milestone_id = 100029
@@ -103,7 +113,7 @@ SELECT
     results_eq ($$
         SELECT
             array_agg(move_id ORDER BY member_moves.slot)
-            FROM tracking.mainline_opponent_team_members AS members
+            FROM story_team_members AS members
             JOIN tracking.mainline_opponent_team_member_moves AS member_moves ON member_moves.team_member_id = members.id
             WHERE
                 members.milestone_id = 100046
@@ -116,7 +126,7 @@ SELECT
     results_eq ($$
         SELECT
             array_agg(move_id ORDER BY member_moves.slot)
-            FROM tracking.mainline_opponent_team_members AS members
+            FROM story_team_members AS members
             JOIN tracking.mainline_opponent_team_member_moves AS member_moves ON member_moves.team_member_id = members.id
             WHERE
                 members.milestone_id = 100042

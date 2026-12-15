@@ -34,6 +34,8 @@ import { StoryPokemonRows } from "./story-place-pokemon-list";
 export type StoryDetailTarget =
   | { kind: "milestone"; milestone: StoryMilestone }
   | {
+      /* The battles fought on the way at this visit. */
+      battleIds: number[];
       key: string;
       kind: "place";
       /* What happens there, in a line; null where nothing does. */

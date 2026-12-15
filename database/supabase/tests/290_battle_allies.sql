@@ -4,6 +4,16 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 -- (a Multi Battle partner) are stored as team rows of that battle with
 -- ally_opponent_id set, apart from the opponent's own team.
 BEGIN;
+-- Each opponent team row with its battle's milestone and opponent.
+CREATE TEMP VIEW story_team_members AS
+SELECT
+    mainline_opponent_team_members.*,
+    mainline_story_battles.milestone_id,
+    mainline_story_battles.opponent_id
+FROM
+    tracking.mainline_opponent_team_members
+    JOIN views.mainline_story_battles USING (battle_id);
+GRANT SELECT ON story_team_members TO anon, authenticated;
 SET LOCAL search_path = extensions, public;
 SELECT
     plan (15);
@@ -14,7 +24,7 @@ SELECT
             SELECT
                 COUNT(DISTINCT (milestone_id, opponent_id))::integer
             FROM
-                tracking.mainline_opponent_team_members
+                story_team_members AS mainline_opponent_team_members
             WHERE
                 ally_opponent_id IS NOT NULL), 51, '51 Story battles have an ally beside the player');
 SELECT
@@ -22,7 +32,7 @@ SELECT
             SELECT
                 COUNT(DISTINCT (milestone_id, opponent_id, ally_opponent_id))::integer
             FROM
-                tracking.mainline_opponent_team_members
+                story_team_members AS mainline_opponent_team_members
             WHERE
                 ally_opponent_id IS NOT NULL), 56, 'the Hyperspace rogue Megas and Stellar Terapagos each have two allies');
 SELECT
@@ -30,7 +40,7 @@ SELECT
             SELECT
                 string_agg(species.name || ' ' || members.level, ', ' ORDER BY members.slot)
             FROM
-                tracking.mainline_opponent_team_members AS members
+                story_team_members AS members
                 JOIN reference.pokemon_species AS species ON species.id = members.species_id
             WHERE
                 members.milestone_id = 70027
@@ -43,7 +53,7 @@ SELECT
             SELECT
                 string_agg(moves.name, ', ' ORDER BY member_moves.slot)
             FROM
-                tracking.mainline_opponent_team_members AS members
+                story_team_members AS members
                 JOIN tracking.mainline_opponent_team_member_moves AS member_moves ON member_moves.team_member_id = members.id
                 JOIN reference.moves AS moves ON moves.id = member_moves.move_id
             WHERE
@@ -58,7 +68,7 @@ SELECT
             SELECT
                 COUNT(*)::integer
             FROM
-                tracking.mainline_opponent_team_members AS members
+                story_team_members AS members
             WHERE
                 members.ally_opponent_id IS NOT NULL
                 AND NOT EXISTS (
@@ -75,7 +85,7 @@ SELECT
             SELECT
                 string_agg(moves.name, ', ' ORDER BY member_moves.slot)
             FROM
-                tracking.mainline_opponent_team_members AS members
+                story_team_members AS members
                 JOIN tracking.mainline_opponent_team_member_moves AS member_moves ON member_moves.team_member_id = members.id
                 JOIN reference.moves AS moves ON moves.id = member_moves.move_id
             WHERE
@@ -104,7 +114,7 @@ SELECT
 SELECT
     bag_eq ($$
         SELECT
-            decision_option_slug::text FROM tracking.mainline_opponent_team_members
+            decision_option_slug::text FROM story_team_members AS mainline_opponent_team_members
             WHERE
                 milestone_id = 130005
                 AND opponent_id = 13017
@@ -116,7 +126,7 @@ SELECT
             SELECT
                 COUNT(*)::integer
             FROM
-                tracking.mainline_milestone_opponent_refs AS refs
+                views.mainline_story_battles AS refs
                 JOIN tracking.mainline_opponents AS opponents ON opponents.id = refs.opponent_id
             WHERE
                 opponents.opponent_role = 'ally'), 0, 'an opponent that only fights beside the player is never a battle of its own');
@@ -124,9 +134,9 @@ SELECT
     throws_ok ($$ UPDATE
             tracking.mainline_opponent_team_members
         SET
-            ally_opponent_id = opponent_id
+            ally_opponent_id = 7018
             WHERE
-                milestone_id = 70027
+                battle_id = 7020
                 AND ally_opponent_id = 7014
                 AND slot = 1 $$, '23514', NULL, 'an opponent cannot fight beside the player against itself');
 SELECT
@@ -135,18 +145,18 @@ SELECT
         SET
             ally_opponent_id = 26032
             WHERE
-                milestone_id = 70027
+                battle_id = 7020
                 AND ally_opponent_id = 7014
                 AND slot = 1 $$, '23503', NULL, 'an ally belongs to the battle''s version group');
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_opponent_team_members (milestone_id, opponent_id, ally_opponent_id, version_group_id, slot, species_id, form_id, level)
-            VALUES (183106, 18004, 18005, 18, 1, 25, 2500, 50) $$, '23514', NULL, 'a Shield-only ally cannot fight beside the player in a Sword battle');
+    throws_ok ($$ INSERT INTO tracking.mainline_opponent_team_members (battle_id, ally_opponent_id, version_group_id, slot, species_id, form_id, level)
+            VALUES (18013, 18005, 18, 1, 25, 2500, 50) $$, '23514', NULL, 'a Shield-only ally cannot fight beside the player in a Sword battle');
 SELECT
     IS ((
             SELECT
                 COUNT(*)::integer
             FROM
-                tracking.mainline_opponent_team_members
+                story_team_members AS mainline_opponent_team_members
             WHERE
                 milestone_id = 240004
                 AND opponent_id = 24007
@@ -155,9 +165,9 @@ SELECT
             2,
             'the opponent''s slot 1 and the ally''s slot 1 are separate rows');
 SELECT
-    throws_ok ($$ INSERT INTO tracking.mainline_opponent_team_members (milestone_id, opponent_id, ally_opponent_id, version_group_id, slot, species_id, form_id, level)
+    throws_ok ($$ INSERT INTO tracking.mainline_opponent_team_members (battle_id, ally_opponent_id, version_group_id, slot, species_id, form_id, level)
         SELECT
-            refs.milestone_id, refs.opponent_id, 18005, 18, 6, 25, 2500, 50 FROM tracking.mainline_milestone_opponent_refs AS refs
+            refs.battle_id, 18005, 18, 6, 25, 2500, 50 FROM views.mainline_story_battles AS refs
             JOIN tracking.mainline_milestones AS milestones ON milestones.id = refs.milestone_id
             JOIN tracking.mainline_opponents AS opponents ON opponents.id = refs.opponent_id
             WHERE
