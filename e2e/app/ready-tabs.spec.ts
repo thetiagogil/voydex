@@ -46,7 +46,8 @@ const waitForQuiet = (page: Page) =>
     )
     .toBe(0);
 
-const tabs = ["/app/plays", "/app/planner", "/app/statistics", "/app"];
+/* The bar's tabs: Planner opens Plans. */
+const tabs = ["/app/plays", "/app/plans", "/app/statistics", "/app"];
 
 /*
  * Follows the link to `href` (path and query) on the page and says whether

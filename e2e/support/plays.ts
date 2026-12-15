@@ -104,6 +104,13 @@ export const startPlay = async (
 };
 
 /* A name no other test's Play shares. */
+/*
+ * Home's Continue: the one Play card under that title (a link named for the
+ * Play, not for the word Continue).
+ */
+export const getContinueCard = (page: Page) =>
+  page.getByRole("region", { name: "Continue" }).getByRole("link");
+
 export const uniquePlayName = (label: string) =>
   `${label} ${Math.random().toString(36).slice(2, 7)}`;
 

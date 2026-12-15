@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "../support/test";
 
-import { startPlay, uniquePlayName } from "../support/plays";
+import { getContinueCard, startPlay, uniquePlayName } from "../support/plays";
 
 /*
  * Notes the page's main content on every frame drawn from now on, so a
@@ -53,9 +53,7 @@ test.describe("Page changes", () => {
     });
 
     await page.goto(`/app?play=${firstId}`, { waitUntil: "networkidle" });
-    const continueRow = page
-      .getByRole("region", { name: "Continue" })
-      .getByRole("link");
+    const continueRow = getContinueCard(page);
 
     await expect(continueRow).toBeVisible();
 

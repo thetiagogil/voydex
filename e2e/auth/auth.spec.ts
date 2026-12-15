@@ -4,6 +4,7 @@ import { expectAccessible } from "../support/accessibility";
 import { newTestEmail, seededAccounts, newDevice } from "../support/accounts";
 import { watchForStartScreen } from "../support/actions";
 import { logIn, logInToNewAccount } from "../support/auth";
+import { getContinueCard } from "../support/plays";
 
 test.use({ storageState: newDevice });
 
@@ -154,9 +155,7 @@ test.describe("Log in", () => {
     await expect(page.getByRole("navigation").first()).toBeVisible({
       timeout: 120_000,
     });
-    await expect(page.getByRole("link", { name: /Continue/ })).toBeVisible({
-      timeout: 1_000,
-    });
+    await expect(getContinueCard(page)).toBeVisible({ timeout: 1_000 });
     await expect(
       page.getByRole("heading", { name: "Your first Play starts here" }),
     ).toHaveCount(0);

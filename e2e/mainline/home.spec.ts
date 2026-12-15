@@ -1,17 +1,13 @@
-import { expect, test, type Page } from "../support/test";
+import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { waitForAction } from "../support/actions";
-import { startPlay, uniquePlayName } from "../support/plays";
+import { getContinueCard, startPlay, uniquePlayName } from "../support/plays";
 
 /*
  * Home is the computer's page (from 768px). A phone opens on its Plays tab
  * and keeps your trainer profile on You: `plays/outside-a-play-phone.spec.ts`.
  */
-/* Home's Continue: the one Play card under that title. */
-const getContinueCard = (page: Page) =>
-  page.getByRole("region", { name: "Continue" }).getByRole("link");
-
 test.describe("Home", () => {
   test("one brand-new Play is the same Home as any other, with Continue", async ({
     page,
