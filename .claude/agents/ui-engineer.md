@@ -75,10 +75,13 @@ they win.
   for composition rules and when adding a new primitive, but Soft Clay wins
   where they disagree; never overwrite a restyled primitive with the CLI, and
   point a new primitive's `cn` import at `@/shared/utils/cn`.
-- Voydex components (PokemonCard, PokemonCollectorCard, PokemonTypeBadge, Medallion,
-  MomentCard, BadgeStamp, SegmentedControl, StatusBadge, EmptyState,
-  PageHeader, DetailSectionCard) are listed with their paths in the design
-  system. Reuse before you add.
+- Every shared component is listed by its job in the `voydex-components`
+  skill (`.claude/skills/voydex-components`). Read it before you build:
+  reuse a component with its existing variant and size, give the component
+  a new option when a screen needs more, and add a new component's row in
+  the same change (`npm run components:check`). A screen sets only layout
+  on a shared component (margins, widths, grid and flex placement), never
+  its corner, height, padding, edge, fill or text.
 - Icons only through `appIcons` and `AppIcon`
   (`src/shared/domain/icons/app-icons.ts`).
 

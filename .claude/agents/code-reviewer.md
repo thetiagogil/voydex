@@ -52,7 +52,10 @@ area before judging it. Rules come from `CLAUDE.md`,
   cards that are yours turning toward the pointer, a cover tilting by
   itself, any retired design reference.
 - Icons not from `appIcons`; duplicated components where an existing
-  primitive or variant fits.
+  primitive or variant fits. For every new or restyled control, card, row,
+  label or overlay ask: did this build something that already exists? Check
+  it against the `voydex-components` skill, and flag a screen that sets a
+  corner, height, padding, edge, fill or text on a shared component.
 - Missing accessible names, colour-only status, nested interactive controls,
   links used as buttons or the reverse, lost focus visibility.
 

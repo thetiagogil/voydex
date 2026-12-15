@@ -225,10 +225,11 @@ Before creating or materially styling a Card, Button, Navigation Menu,
 Dropdown, Link, Badge, selector, form control, list row or another recurring
 pattern:
 
-1. Search `src/shared/components/ui`, `src/shared/components`, the owning
-   feature or module, and comparable product views for existing components,
-   variants, wrappers and interaction patterns. Do not limit the search to the
-   current route.
+1. Find the job in the `voydex-components` skill
+   (`.claude/skills/voydex-components`), which lists every shared component
+   by what it does. Then search the owning feature or module and comparable
+   product views for wrappers and interaction patterns. Do not limit the
+   search to the current route.
 2. Name the closest established component or screen as the implementation
    reference. Compare structure, density, spacing, radius, edges, shadows,
    typography, icons, responsive behavior, semantics, and default, hover,
@@ -246,6 +247,9 @@ pattern:
 5. Add a new visual or behavioral variant only for a materially different
    contract. Record the reason in the design system and keep the shared
    foundation aligned where the contracts still overlap.
+6. A new shared component gets its row in the skill's family file in the
+   same change; `npm run components:check` fails until it has one. The pull
+   request's Components section names what was reused, extended and added.
 
 Review UI changes against both the target view and the chosen reference view.
 Looking coherent in isolation is not enough.

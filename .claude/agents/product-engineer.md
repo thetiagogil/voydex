@@ -37,7 +37,9 @@ product and Pokémon-domain playbook; `CLAUDE.md` and
    `src/modules/codex/features/{pokemon,games}`; shared Pokémon and game
    contracts under `src/modules/reference`.
 3. Find the nearest comparable view and reuse its read/write shape and UI
-   primitives before writing anything new.
+   primitives before writing anything new. Find each UI job in the
+   `voydex-components` skill and use the component it names; a new shared
+   component gets its row there in the same change.
 4. Implement with these boundaries:
    - routes stay thin and pass one cohesive `data` model to the feature entry;
    - Supabase clients come only from `src/platform/supabase`; components never
