@@ -980,6 +980,46 @@ test.describe("Team Planner", () => {
     )) {
       expect(field.outlined && field.white, field.name).toBe(true);
     }
+
+    /*
+     * Two to a row on shared columns from sm, one column on a phone: Held
+     * item beside Gender, the moves on the fields' columns, every one as wide.
+     */
+    const boxOf = async (name: string | RegExp, role: "combobox" | "group") => {
+      const box = await sheet
+        .getByRole(role, { name, exact: typeof name === "string" })
+        .boundingBox();
+
+      if (!box) throw new Error(`${String(name)} isn't drawn`);
+      return box;
+    };
+    const [ability, nature, gender, heldItem, move1, move2] = await Promise.all(
+      [
+        boxOf("Ability", "combobox"),
+        boxOf("Nature", "combobox"),
+        boxOf("Gender", "group"),
+        boxOf("Held item", "combobox"),
+        boxOf(/^Move 1/, "combobox"),
+        boxOf(/^Move 2/, "combobox"),
+      ],
+    );
+    const twoAcross = (page.viewportSize()?.width ?? 0) >= 640;
+
+    for (const box of [nature, gender, heldItem, move1, move2]) {
+      expect(Math.abs(box.width - ability.width)).toBeLessThanOrEqual(1);
+    }
+    expect(Math.abs(gender.x - ability.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(move1.x - ability.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(heldItem.x - nature.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(move2.x - nature.x)).toBeLessThanOrEqual(1);
+    if (twoAcross) {
+      expect(nature.x).toBeGreaterThan(ability.x + ability.width);
+      expect(
+        Math.abs(heldItem.y + heldItem.height - (gender.y + gender.height)),
+      ).toBeLessThanOrEqual(1);
+    } else {
+      expect(heldItem.y).toBeGreaterThan(gender.y + gender.height);
+    }
   });
 
   test("deletes a Plan from Plans", async ({ page }) => {

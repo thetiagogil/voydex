@@ -231,6 +231,33 @@ test.describe("Team", () => {
     )) {
       expect(move.outlined && move.white, move.name).toBe(true);
     }
+
+    /*
+     * Every field, the Team or Reserve switch and the moves share the same
+     * columns: two across from sm, one on a phone.
+     */
+    const boxes = await Promise.all(
+      [
+        details.getByRole("textbox", { name: "Nickname" }),
+        details.getByRole("spinbutton", { name: "Level" }),
+        details.getByRole("group", { name: "Where it goes" }),
+        details.getByRole("combobox", { name: /^Move 1/ }),
+        details.getByRole("combobox", { name: /^Move 2/ }),
+      ].map(async (locator) => {
+        const box = await locator.boundingBox();
+
+        if (!box) throw new Error("A control isn't drawn");
+        return box;
+      }),
+    );
+    const [nickname, level, placement, move1, move2] = boxes;
+
+    for (const box of boxes) {
+      expect(Math.abs(box.width - nickname.width)).toBeLessThanOrEqual(1);
+    }
+    expect(Math.abs(placement.x - nickname.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(move1.x - nickname.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(move2.x - level.x)).toBeLessThanOrEqual(1);
   });
 
   test("evolves the partner, then retires it", async ({ page }) => {
