@@ -2,10 +2,13 @@ import { PGlite } from "@electric-sql/pglite";
 import { describe, expect, it } from "vitest";
 
 import {
+  findAddedMilestoneProblems,
   findIdChangeProblems,
   findIdProblems,
   findSchemaProblems,
   readDroppableTables,
+  readMilestones,
+  readMilestoneVersionGroups,
   readReleaseIds,
   readUserLinks,
 } from "./release-checks.mjs";
@@ -74,6 +77,28 @@ describe("findIdProblems", () => {
         lastRelease,
       }),
     ).toEqual([]);
+  });
+});
+
+describe("findIdProblems with an added entry", () => {
+  it("doesn't take an added milestone's entry as saying where its ID went", () => {
+    expect(
+      findIdProblems({
+        idChanges: [
+          {
+            added: true,
+            id: "2",
+            reason: "Added.",
+            table: "reference.moves",
+          },
+        ],
+        ids: {
+          "reference.game_content_scopes": { "31:18": "" },
+          "reference.moves": { 1: "pound" },
+        },
+        lastRelease,
+      }),
+    ).toEqual(["reference.moves 2 (karate-chop) is gone."]);
   });
 });
 
@@ -209,6 +234,127 @@ describe("findIdChangeProblems", () => {
   });
 });
 
+describe("findAddedMilestoneProblems", () => {
+  const table = "tracking.mainline_milestones";
+  /* Red (1) shipped with 10 and 12; 11 and 13 are new, 14 is a new game's. */
+  const released = {
+    ...lastRelease,
+    idChanges: [],
+    ids: { [table]: { 10: "brock", 12: "misty" } },
+  };
+  const milestones = {
+    10: { counts: true, versionGroupId: 1 },
+    11: { counts: true, versionGroupId: 1 },
+    12: { counts: true, versionGroupId: 1 },
+    13: { counts: false, versionGroupId: 1 },
+    14: { counts: true, versionGroupId: 2 },
+  };
+  const add = (id, onTable = table) => ({
+    added: true,
+    id,
+    reason: "Added.",
+    table: onTable,
+  });
+  const check = (idChanges, release = released) =>
+    findAddedMilestoneProblems({ idChanges, lastRelease: release, milestones });
+
+  it("passes before the first release is recorded", () => {
+    expect(check([], null)).toEqual([]);
+  });
+
+  it("fails a new milestone that counts in a game that shipped, with no entry", () => {
+    expect(check([])).toEqual([
+      expect.stringContaining(`${table} 11 is a new milestone that counts`),
+    ]);
+  });
+
+  it("passes it with an entry, and asks none for an optional one or a new game's", () => {
+    expect(check([add("11")])).toEqual([]);
+  });
+
+  it("fails an entry for a milestone that shipped, doesn't count or isn't there", () => {
+    expect(check([add("11"), add("10"), add("13"), add("99")])).toEqual([
+      "ID change 2 (tracking.mainline_milestones 10): the milestone was in the last release, so it isn't new.",
+      "ID change 3 (tracking.mainline_milestones 13): added entries are for milestones that count, and this one doesn't.",
+      "ID change 4 (tracking.mainline_milestones 99): added entries are for milestones that count, and this one isn't there.",
+    ]);
+  });
+
+  it("fails an entry for anything but a milestone, or one added twice", () => {
+    expect(check([add("11"), add("11"), add("1", "reference.moves")])).toEqual([
+      "ID change 2 (tracking.mainline_milestones 11): the milestone is already added by an earlier entry.",
+      "ID change 3 (reference.moves 1): only a milestone (tracking.mainline_milestones) can be added.",
+    ]);
+  });
+
+  it("asks no entry for a new ID a shipped milestone moved to", () => {
+    expect(
+      check([
+        { becomes: "11", id: "10", reason: "Renumbered.", table },
+        add("11"),
+      ]),
+    ).toEqual([]);
+    expect(
+      check([{ becomes: "11", id: "10", reason: "Renumbered.", table }]),
+    ).toEqual([]);
+  });
+
+  it("goes by the games the release recorded, even once their IDs moved", () => {
+    /* Every shipped ID of Red moved: Red still shipped, so 11 needs an entry. */
+    const moved = {
+      ...released,
+      ids: { [table]: { 50: "old-brock" } },
+      milestoneVersionGroups: [1],
+    };
+
+    expect(check([], moved)).toEqual(
+      ["10", "11", "12"].map((id) =>
+        expect.stringContaining(
+          `${table} ${id} is a new milestone that counts`,
+        ),
+      ),
+    );
+    expect(readMilestoneVersionGroups(milestones)).toEqual([1, 2]);
+  });
+
+  it("keeps passing an entry that shipped once its milestone is in a release", () => {
+    const later = {
+      ...released,
+      idChanges: [add("11")],
+      ids: { [table]: { 10: "brock", 11: "mt-moon", 12: "misty" } },
+    };
+
+    expect(check([add("11")], later)).toEqual([]);
+  });
+});
+
+describe("findIdChangeProblems with an added entry", () => {
+  it("leaves added entries to their own check, and holds them to what shipped", () => {
+    const added = {
+      added: true,
+      id: "11",
+      reason: "Added.",
+      table: "tracking.mainline_milestones",
+    };
+    const check = (idChanges, release) =>
+      findIdChangeProblems({
+        droppable: new Set(),
+        idChanges,
+        ids: {},
+        lastRelease: release,
+        links: [],
+      });
+
+    expect(check([added], null)).toEqual([]);
+    expect(
+      check([{ ...added, added: undefined, becomes: null }], {
+        ...lastRelease,
+        idChanges: [added],
+      }),
+    ).toContainEqual(expect.stringContaining("already shipped"));
+  });
+});
+
 describe("readDroppableTables", () => {
   it("names only tables of yours", () => {
     for (const table of readDroppableTables()) {
@@ -295,6 +441,30 @@ describe("readReleaseIds", () => {
     await expect(readReleaseIds(db)).resolves.toEqual({
       "reference.moves": { 1: "pound", 2: "karate-chop" },
       "reference.scopes": { "31:18": "" },
+    });
+    await db.close();
+  });
+});
+
+describe("readMilestones", () => {
+  it("reads each milestone's game and whether it counts", async () => {
+    const db = await PGlite.create();
+
+    await db.exec(`
+      CREATE SCHEMA tracking;
+      CREATE TABLE tracking.mainline_categories (id integer, version_group_id integer,
+        category_kind text);
+      CREATE TABLE tracking.mainline_milestones (id integer, version_group_id integer,
+        category_id integer, is_required_for_completion boolean);
+      INSERT INTO tracking.mainline_categories VALUES (1, 1, 'story'), (2, 1, 'collectible');
+      INSERT INTO tracking.mainline_milestones VALUES
+        (10, 1, 1, true), (11, 1, 1, false), (12, 1, 2, true);
+    `);
+
+    await expect(readMilestones(db)).resolves.toEqual({
+      10: { counts: true, versionGroupId: 1 },
+      11: { counts: false, versionGroupId: 1 },
+      12: { counts: false, versionGroupId: 1 },
     });
     await db.close();
   });

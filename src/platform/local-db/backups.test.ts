@@ -13,8 +13,10 @@ import {
 } from "@/platform/local-db/backups";
 import { currentPageReadRevision } from "@/platform/local-db/page-reads";
 import {
+  addTestAddedMilestone,
   addTestGameData as addGameData,
   addTestIdChange,
+  addTestMilestones,
   createTestDevice,
   readKnownRowCount,
 } from "@/platform/local-db/local-db-test-support";
@@ -260,6 +262,62 @@ describe("backups on the device", () => {
 
       expect(rows).toEqual([{ game_id: 2, name: "First run" }]);
       /* Its next backup says its rows had the ID change. */
+      await expect(makeBackupFile(other)).resolves.toMatchObject({
+        backup: { idChanges: 1 },
+      });
+    } finally {
+      await other.close();
+    }
+  });
+
+  it("ticks a milestone added since an old backup in a Play already past it", async () => {
+    await addTestMilestones(db);
+    await addUserData(db);
+    await db.exec(`
+      INSERT INTO gameplay.mainline_play_milestone_progress (play_id, milestone_id, completed_at)
+        VALUES ('${playId}', 101, '2026-01-01T10:00:00Z'),
+          ('${playId}', 103, '2026-02-01T10:00:00Z');
+    `);
+
+    const { bytes } = await makeBackupFile(db);
+    const other = await createTestDevice();
+
+    try {
+      await addGameData(other);
+      await addTestMilestones(other);
+      await addTestAddedMilestone(other);
+      await restoreBackup(other, await readBackupFile(bytes), {
+        ensureGame: async () => undefined,
+      });
+
+      const { rows } = await other.query(
+        `SELECT milestone_id, completed_at::text, notes
+         FROM gameplay.mainline_play_milestone_progress ORDER BY milestone_id`,
+      );
+
+      expect(rows).toEqual([
+        {
+          completed_at: "2026-01-01 10:00:00+00",
+          milestone_id: 101,
+          notes: null,
+        },
+        {
+          completed_at: "2026-02-01 10:00:00+00",
+          milestone_id: 102,
+          notes: null,
+        },
+        {
+          completed_at: "2026-02-01 10:00:00+00",
+          milestone_id: 103,
+          notes: null,
+        },
+      ]);
+      /* No History moment comes with it. */
+      await expect(
+        other.query(
+          "SELECT count(*)::int AS count FROM gameplay.mainline_play_events",
+        ),
+      ).resolves.toMatchObject({ rows: [{ count: 0 }] });
       await expect(makeBackupFile(other)).resolves.toMatchObject({
         backup: { idChanges: 1 },
       });

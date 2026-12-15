@@ -175,8 +175,10 @@ the device swaps all its game data for the new release in one transaction
 
 `database/game-data/id-changes.json` is the ordered list of what became of
 each game data ID a release removed or reused (`{ table, id, becomes,
-reason }`; a two-column key joins with ":", as `"31:18"`). Every release
-ships the whole list in `versions.json`, and your rows follow it
+reason }`; a two-column key joins with ":", as `"31:18"`), and of each
+milestone that counts added to a game that already shipped (`{ table, id,
+added: true, reason }`). Every release ships the whole list in
+`versions.json`, and your rows follow it
 (`src/platform/local-db/id-changes.ts`):
 
 - **Becomes another ID** (renumbered or merged): every row of yours that
@@ -191,8 +193,21 @@ ships the whole list in `versions.json`, and your rows follow it
   `src/platform/local-db/id-change-drops.json`: ticked milestones,
   decisions, collectibles, Pokédex marks, move slots, content scopes,
   chosen rules, favourites, library games, rules in a set). A Play, Pokémon or History moment never goes.
+- **Added** (a new milestone that counts): a Play already past it gets it
+  ticked, with no notes and no History moment, so a finished Play stays
+  complete. Past it means a later milestone that counts, of the same
+  version group and for the Play's game, is ticked (Story's order: chapter,
+  then the milestone's own order; a chapter played in any order beside the
+  milestone's isn't later), and the tick takes the first one's time. A new
+  last milestone of a chapter is also ticked when every one that counts
+  before it in the chapter is, at the last one's time. A Play that hasn't
+  got there sees it as its next milestone, and a Play without the DLC the
+  milestone belongs to isn't touched. Added entries run after the moves
+  listed with them, on the ID the moves after them leave, so a device or
+  backup several releases behind ends up where an up-to-date one is.
 - An ID change isn't your edit: change records move with their rows and
-  keep their times, so an account backup never counts it as new.
+  keep their times, and an added tick has none, so an account backup never
+  counts it as new.
 - The device keeps the entries its rows followed in `device.id_changes`
   (`device-id-changes.ts`), and follows the rest during a game data update,
   or on opening when the release only added entries for files it doesn't
@@ -205,8 +220,10 @@ ships the whole list in `versions.json`, and your rows follow it
   backups had none, since the list was empty until this existed.
 
 When a seed edit removes, merges or renumbers an ID that saved rows can
-point at (a milestone, a move, a form), add an entry at the end of the list
-in the same change. The release checks hold the list to what devices can
+point at (a milestone, a move, a form), or adds a milestone that counts to a
+game that shipped, add an entry at the end of the list in the same change.
+An app from before added entries can't read a list that has one, and takes
+no new release until it reloads. The release checks hold the list to what devices can
 follow (see [Release Checks](#release-checks)).
 
 ### Background Downloads
@@ -320,6 +337,11 @@ schema change freely; the first `--release` is run at launch.
   table's link (a favourite's species, through its form) can't be followed,
   and neither can a new entry for an ID that kept its meaning (see
   [ID Changes](#id-changes)).
+- **Added milestone check:** a milestone that counts (a Story milestone
+  required for completion) that wasn't in the last release, in a game that
+  had milestones then (recorded with the release), needs an `added` entry.
+  Each added entry names one such milestone, once. A new game's milestones
+  need none, and neither does a new ID a shipped milestone moved to.
 - **Schema check:** a device schema that changed since the last release
   needs a new device update in `database/device-updates/` (a `.sql` file,
   run in name order), and a shipped device update is never removed.

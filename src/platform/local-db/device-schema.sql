@@ -74,10 +74,13 @@ CREATE TABLE device.sync (
 -- have followed, in the release list's order. A new device starts with
 -- every entry of the release it installs; a game data update applies the
 -- rest. Backups and account syncs from before an entry follow it too.
+-- `added` marks a milestone that counts, new in a game that shipped
+-- (`becomes` is then empty).
 CREATE TABLE device.id_changes (
     position integer PRIMARY KEY CHECK (position > 0),
     table_name text NOT NULL,
     id text NOT NULL,
     becomes text,
-    applied_at timestamptz NOT NULL DEFAULT NOW()
+    applied_at timestamptz NOT NULL DEFAULT NOW(),
+    added boolean NOT NULL DEFAULT FALSE
 );

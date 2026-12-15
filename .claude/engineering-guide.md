@@ -262,7 +262,8 @@ Looking coherent in isolation is not enough.
   device.
 - From launch on, a user-table change ships as a device update that saves a
   copy first and is tested against an old backup, and a removed or reused
-  game data ID needs an entry in the ID changes list.
+  game data ID, or a milestone that counts added to a game that shipped,
+  needs an entry in the ID changes list.
 - Keep RLS, grants, constraints, transactional functions and generated types
   aligned with app queries and actions.
 - Run `npm run db:verify` after database contract changes. Remote comparisons

@@ -1,4 +1,5 @@
 import {
+  readAddedMilestones,
   readAppliedIdChanges,
   readIdChangeShape,
   readIdChangeTargets,
@@ -152,6 +153,7 @@ export const followIdChanges = async (
     tables: await readUserData(tx),
   };
   const followed = applyIdChanges(snapshot, pending, {
+    milestones: await readAddedMilestones(tx, pending),
     shape,
     targets: await readIdChangeTargets(tx, pending, shape),
   });
