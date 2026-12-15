@@ -9,7 +9,6 @@ import type { Type } from "@/modules/reference/types";
 import {
   formatLevelRange,
   getBattleState,
-  getLevelsSentence,
   getPowerUpSentence,
   getTeamLimitWords,
   readStoryBattle,
@@ -664,41 +663,6 @@ describe("level wording", () => {
   it("writes ranges and the gap", () => {
     expect(formatLevelRange({ max: 65, min: 62 })).toBe("Lv. 62–65");
     expect(formatLevelRange({ max: 14, min: 14 })).toBe("Lv. 14");
-    expect(
-      getLevelsSentence({
-        gap: -12,
-        state: "challenging",
-        team: { max: 53, min: 48 },
-        their: { max: 65, min: 62 },
-      }),
-    ).toBe("They're 12 levels above your team");
-    expect(
-      getLevelsSentence({
-        gap: 1,
-        state: "balanced",
-        team: { max: 15, min: 15 },
-        their: { max: 14, min: 12 },
-      }),
-    ).toBe("Your levels are close to theirs");
-  });
-
-  it("reads 'it' for a legendary", () => {
-    const levels = (gap: number) => ({
-      gap,
-      state: "balanced" as const,
-      team: { max: 50, min: 50 },
-      their: { max: 50 - gap, min: 50 - gap },
-    });
-
-    expect(getLevelsSentence(levels(-12), "legendary")).toBe(
-      "It's 12 levels above your team",
-    );
-    expect(getLevelsSentence(levels(5), "legendary")).toBe(
-      "You're 5 levels above it",
-    );
-    expect(getLevelsSentence(levels(1), "legendary")).toBe(
-      "Your levels are close to its",
-    );
   });
 });
 
@@ -706,7 +670,7 @@ describe("getPowerUpSentence", () => {
   it("says what it holds and how it powers up", () => {
     expect(
       getPowerUpSentence({
-        heldItem: { name: "Assault Vest", slug: "assault-vest" },
+        heldItem: { effect: null, name: "Assault Vest", slug: "assault-vest" },
         mechanic: { kind: "tera", label: "Tera Fighting" },
         moves: [],
         name: "Hydrapple",
@@ -714,7 +678,7 @@ describe("getPowerUpSentence", () => {
     ).toBe("Hydrapple holds Assault Vest and Terastallizes into Fighting.");
     expect(
       getPowerUpSentence({
-        heldItem: { name: "Rockium Z", slug: "rockium-z" },
+        heldItem: { effect: null, name: "Rockium Z", slug: "rockium-z" },
         mechanic: { kind: "z-move", label: "Z-Move" },
         moves: [],
         name: "Lycanroc",
@@ -733,7 +697,7 @@ describe("getPowerUpSentence", () => {
   it("doesn't repeat a battle form its name already says", () => {
     expect(
       getPowerUpSentence({
-        heldItem: { name: "Gardevoirite", slug: "gardevoirite" },
+        heldItem: { effect: null, name: "Gardevoirite", slug: "gardevoirite" },
         mechanic: { kind: "mega", label: "Mega" },
         moves: [],
         name: "Mega Gardevoir",
@@ -752,7 +716,7 @@ describe("getPowerUpSentence", () => {
   it("names the Z-Move its crystal turns a move into", () => {
     expect(
       getPowerUpSentence({
-        heldItem: { name: "Normalium Z", slug: "normalium-z" },
+        heldItem: { effect: null, name: "Normalium Z", slug: "normalium-z" },
         mechanic: { kind: "z-move", label: "Z-Move" },
         moves: [
           { ...theirMove("Aqua Jet", "water"), zMoveName: null },
@@ -763,7 +727,7 @@ describe("getPowerUpSentence", () => {
     ).toBe("Brionne holds Normalium Z: its Pound becomes Breakneck Blitz.");
     expect(
       getPowerUpSentence({
-        heldItem: { name: "Rockium Z", slug: "rockium-z" },
+        heldItem: { effect: null, name: "Rockium Z", slug: "rockium-z" },
         mechanic: { kind: "z-move", label: "Z-Move" },
         moves: [
           {
@@ -786,7 +750,7 @@ describe("getPowerUpSentence", () => {
   it("keeps it general while none of its known moves turns into a Z-Move", () => {
     expect(
       getPowerUpSentence({
-        heldItem: { name: "Rockium Z", slug: "rockium-z" },
+        heldItem: { effect: null, name: "Rockium Z", slug: "rockium-z" },
         mechanic: { kind: "z-move", label: "Z-Move" },
         moves: [{ ...theirMove("Crunch", "dark"), zMoveName: null }],
         name: "Lycanroc",

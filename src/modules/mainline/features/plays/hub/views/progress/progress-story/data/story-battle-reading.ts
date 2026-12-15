@@ -85,7 +85,8 @@ export type StoryOpponentPokemon = {
   baseStats: BaseStats | null;
   formSlug: string;
   /* What it holds, where the game has held items and Voydex has it. */
-  heldItem: { name: string; slug: string } | null;
+  /* What it holds, with what the item does for its tip. */
+  heldItem: { effect: string | null; name: string; slug: string } | null;
   imageUrl: string | null;
   key: string;
   /* Set when the species is Legendary or Mythical. */
@@ -142,6 +143,8 @@ export type StoryDuel = {
   hit: { detail: StoryHitDetail; side: "theirs" | "yours" } | null;
   outcome: StoryDuelOutcome;
   pokemon: StoryOpponentPokemon;
+  /* It hits yours for 2× or more, whatever decides the duel. */
+  takesHit: boolean;
 };
 
 /*
@@ -209,7 +212,8 @@ export type StoryBattleReading = {
 
 const countWords = ["no", "one", "two", "three", "four", "five", "six"];
 
-const countWord = (count: number) => countWords[count] ?? String(count);
+/* "two", or the figure past six. */
+export const countWord = (count: number) => countWords[count] ?? String(count);
 
 const levelWord = (count: number) => (count === 1 ? "level" : "levels");
 
@@ -243,19 +247,6 @@ export const formatLevelRange = ({ max, min }: StoryLevelRange) =>
 /* An edge of 2 levels or more either way counts; anything closer is even. */
 const getLevelState = (gap: number): MatchupState =>
   gap >= 2 ? "strong" : gap <= -2 ? "challenging" : "balanced";
-
-export const getLevelsSentence = (
-  levels: StoryLevelsReading,
-  opponentKind: StoryOpponentKind = "trainer",
-) => {
-  const isLegendary = opponentKind === "legendary";
-
-  return levels.gap <= -2
-    ? `${isLegendary ? "It's" : "They're"} ${-levels.gap} ${levelWord(-levels.gap)} above your team`
-    : levels.gap >= 2
-      ? `You're ${levels.gap} ${levelWord(levels.gap)} above ${isLegendary ? "it" : "them"}`
-      : `Your levels are close to ${isLegendary ? "its" : "theirs"}`;
-};
 
 /* "Pound", "Rock Slide and Stone Edge", "Aqua Jet, Surf and Pound". */
 const joinNames = (names: string[]) =>
@@ -626,7 +617,7 @@ const readSide = ({
     row.map((cost) => Math.min(cost, Math.max(1, sideCount))),
   );
 
-  const memberReadings = members.map((member, row): StoryMemberReading => {
+  const memberReadings = members.map((member): StoryMemberReading => {
     const memberSlugs = toTypeSlugs(
       [member.primaryType, member.secondaryType].filter(
         (type): type is Type => type !== null,
@@ -930,6 +921,7 @@ const getDuelReading = ({
     hit: hit ? { detail: hit, side: hit === yours ? "yours" : "theirs" } : null,
     outcome,
     pokemon,
+    takesHit: Boolean(theirs),
   };
 };
 

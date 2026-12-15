@@ -13,23 +13,11 @@ import type {
   MemberBattleMove,
 } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 
+import type { MoveRowMove } from "@/modules/mainline/features/plays/hub/components/move-rows";
+
 import { getTeamMemberIdentity } from "../../utils/team-member-display";
 
-export type TeamMove = {
-  /* Its figures as the Play's game plays them, for its tip. */
-  accuracy?: number | null;
-  power?: number | null;
-  pp?: number | null;
-  /* Physical, Special or Status, at the end of the row. */
-  category: string | null;
-  /* Takes the category's place, such as "From Flamethrower" for a Z-Move. */
-  detail?: string;
-  /* What the move does, behind a faint "i" at the row's end. */
-  effect: string | null;
-  name: string;
-  position: number;
-  type: Pick<NonNullable<MainlinePlayTeamMove["type"]>, "name" | "slug"> | null;
-};
+export type TeamMove = MoveRowMove;
 
 export type TeamMemberFact = {
   detail: string | null;
