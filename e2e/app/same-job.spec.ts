@@ -164,6 +164,8 @@ const checkPages = async (
     const controls = await readControls(page);
     for (const control of controls) {
       if (control.slot === "text-link" && control.size === "inline") continue;
+      /* A page trail's picker is words, as the link beside it. */
+      if (control.variant === "trail") continue;
       const expected = expectedFor(control);
       const wrongHeight = !expected.includes(control.height);
       /* A link is words, not a pill. */

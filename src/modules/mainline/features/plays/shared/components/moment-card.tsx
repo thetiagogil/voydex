@@ -1,9 +1,6 @@
 import type { ReactNode } from "react";
 
-import {
-  ExplanatoryTip,
-  tipWordsClassName,
-} from "@/shared/components/explanatory-tip";
+import { ExplanatoryTip, TipWords } from "@/shared/components/explanatory-tip";
 import { FactRow } from "@/shared/components/fact-row";
 import { Link } from "@/shared/components/link";
 import { Card } from "@/shared/components/ui/card";
@@ -87,9 +84,7 @@ export const MomentCard = ({
       <ExplanatoryTip
         content={content}
         nativeButton={false}
-        trigger={
-          <span className={cn(tipWordsClassName, "block w-fit max-w-full")} />
-        }
+        trigger={<TipWords className="block w-fit max-w-full" />}
       >
         {words}
       </ExplanatoryTip>

@@ -5,10 +5,7 @@ import { useRouter } from "next/navigation";
 import { appRoutes } from "@/config/routes";
 import { PokemonDetailSpeciesSelector } from "@/modules/codex/features/pokemon/detail/components/species-selector/pokemon-detail-species-selector";
 import { CodexGenerationPills } from "@/modules/codex/shared/components/codex-generation-pills";
-import {
-  PageTrail,
-  pageTrailPickerTriggerClassName,
-} from "@/shared/components/page-trail";
+import { PageTrail } from "@/shared/components/page-trail";
 import type { SegmentedControlOption } from "@/shared/components/segmented-control";
 import { SelectControl } from "@/shared/components/select-control";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
@@ -76,11 +73,10 @@ export const PokemonDetailHead = ({
           <SelectControl
             key="generation"
             ariaLabel={`Choose another generation. Now showing ${generationLabel}`}
-            className={pageTrailPickerTriggerClassName}
             placeholder={generationLabel}
             triggerContent={<span className="truncate">{generationLabel}</span>}
             value={generationSlug}
-            variant="ghost"
+            variant="trail"
             options={generationOptions.map((option) => ({
               /*
                * The open generation names the games this form is in, as the

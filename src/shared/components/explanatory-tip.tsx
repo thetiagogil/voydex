@@ -90,8 +90,30 @@ const infoDotVariantClassNames: Record<
  * soft dots under them (`tip-words`, full colour under the pointer), and reach
  * 44px tall on a phone. Inline, so a long name wraps or cuts with its line.
  */
-export const tipWordsClassName =
+const tipWordsClassName =
   "tip-words focus-ring relative cursor-help rounded-xs max-md:after:absolute max-md:after:-inset-x-1 max-md:after:-inset-y-3.25 max-md:after:content-['']";
+
+/* Tip words as a span, for a trigger inside a line (a moment's words). */
+export const TipWords = ({ className, ...props }: ComponentProps<"span">) => (
+  <span className={cn(tipWordsClassName, className)} {...props} />
+);
+
+/*
+ * Tip words as a button, for words that are a control of their own ("10
+ * other types"); `strong` sets them bold in ink.
+ */
+export const TipWordsButton = ({
+  strong = false,
+  ...props
+}: Omit<ComponentProps<"button">, "className" | "type"> & {
+  strong?: boolean;
+}) => (
+  <button
+    type="button"
+    className={cn(tipWordsClassName, strong && "text-ink font-bold")}
+    {...props}
+  />
+);
 
 export const ExplanatoryTip = ({
   align,

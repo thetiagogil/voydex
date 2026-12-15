@@ -11,13 +11,10 @@ import { getGameCardColour } from "@/modules/reference/features/games/utils/game
 import {
   CollectorCardFace,
   CollectorCardGlint,
-  collectorCardClassName,
+  CollectorCardName,
+  CollectorCardRoot,
 } from "@/modules/reference/features/pokemon/components/collector-card-face";
-import {
-  collectorCardGridClassName,
-  collectorCardSizeClassNames,
-} from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
-import { cardTiltClassName, cardTiltHandlers } from "@/shared/utils/card-tilt";
+import { collectorCardGridClassName } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { cn } from "@/shared/utils/cn";
 import { FactRow } from "@/shared/components/fact-row";
 
@@ -76,6 +73,16 @@ const GameShelfCover = ({
 );
 
 /* The game's short name, read in full ("Pokémon Sword") by assistive tech. */
+/* A game's short name, its "Pokémon " still read. */
+const GameNameWords = ({ game }: { game: GameShelfCardGame }) => (
+  <>
+    {game.name.startsWith("Pokémon ") ? (
+      <span className="sr-only">Pokémon </span>
+    ) : null}
+    {getGameShortName(game.name)}
+  </>
+);
+
 const GameShelfName = ({
   className = "copy-strong",
   game,
@@ -84,10 +91,7 @@ const GameShelfName = ({
   game: GameShelfCardGame;
 }) => (
   <b className={cn("truncate leading-tight", className)}>
-    {game.name.startsWith("Pokémon ") ? (
-      <span className="sr-only">Pokémon </span>
-    ) : null}
-    {getGameShortName(game.name)}
+    <GameNameWords game={game} />
   </b>
 );
 
@@ -129,16 +133,14 @@ const PlayedGameFace = ({
   eager: boolean;
   game: GameShelfPlayedGame;
 }) => {
-  const sizeClassName = collectorCardSizeClassNames.md;
-
   return (
     <CollectorCardFace
+      size="md"
       name={
         /* Room for the display face's descenders, as a Pokémon's name has. */
-        <GameShelfName
-          className={cn("descender-room", sizeClassName.name)}
-          game={game}
-        />
+        <CollectorCardName size="md" className="truncate">
+          <GameNameWords game={game} />
+        </CollectorCardName>
       }
       topLine={
         <>
@@ -153,8 +155,6 @@ const PlayedGameFace = ({
         </>
       }
       foot={<GameShelfFacts className="copy-meta text-ink-tint" game={game} />}
-      footClassName={sizeClassName.typesLine}
-      artClassName={sizeClassName.art}
       art={
         /*
          * The cover stands below the top line and fits what the box
@@ -192,9 +192,8 @@ const PlayedGameFace = ({
 export const GameShelfCard = (props: GameShelfCardProps) => {
   const { eager = false, game, href, onClick } = props;
   const played = props.count === undefined ? null : props;
-  const className = played
-    ? cn(collectorCardClassName, "card-frame", cardTiltClassName)
-    : "plain-card relative flex min-w-0 flex-col gap-3 rounded-lg p-2 pb-3.5 text-left transition-transform duration-150 motion-safe:hover:-translate-y-0.75";
+  const className =
+    "plain-card relative flex min-w-0 flex-col gap-3 rounded-lg p-2 pb-3.5 text-left transition-transform duration-150 motion-safe:hover:-translate-y-0.75";
   const content = played ? (
     <>
       <PlayedGameFace count={played.count} eager={eager} game={played.game} />
@@ -216,20 +215,26 @@ export const GameShelfCard = (props: GameShelfCardProps) => {
   const style = played
     ? ({ "--t": getGameCardColour(game.slug) } as CSSProperties)
     : undefined;
-  const tiltHandlers = played ? cardTiltHandlers : undefined;
+
+  if (played) {
+    return (
+      <CollectorCardRoot
+        tilt
+        href={onClick ? undefined : href}
+        onClick={onClick}
+        style={style}
+      >
+        {content}
+      </CollectorCardRoot>
+    );
+  }
 
   return onClick ? (
-    <button
-      type="button"
-      onClick={onClick}
-      style={style}
-      className={cn(className, "w-full")}
-      {...tiltHandlers}
-    >
+    <button type="button" onClick={onClick} className={cn(className, "w-full")}>
       {content}
     </button>
   ) : (
-    <Link href={href} style={style} className={className} {...tiltHandlers}>
+    <Link href={href} className={className}>
       {content}
     </Link>
   );

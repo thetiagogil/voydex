@@ -5,12 +5,12 @@ import { useId, useState } from "react";
 
 import { appRoutes } from "@/config/routes";
 import {
+  PickCard,
+  PickCardBody,
   PickCardClose,
+  PickCardFoot,
   PickCardStage,
-  pickCardBodyClassName,
-  pickCardClassName,
   pickCardFootButtonClassName,
-  pickCardFootClassName,
 } from "@/modules/mainline/shared/components/pick-card";
 import { useGameCatalogue } from "@/modules/reference/features/games/client/game-catalogue";
 import { GameShelfPicker } from "@/modules/reference/features/games/components/game-shelf-picker";
@@ -54,13 +54,9 @@ const NewPlanCard = ({
   const game = games?.find((candidate) => candidate.slug === picked) ?? null;
 
   return (
-    <section
-      aria-labelledby={titleId}
-      data-slot="card"
-      className={pickCardClassName}
-    >
+    <PickCard aria-labelledby={titleId}>
       <PickCardClose label="Close New Plan" onClose={onClose} />
-      <div className={pickCardBodyClassName}>
+      <PickCardBody>
         <PickCardStage fill castClassName="min-h-6">
           {/* Where New Play has its steps: a Plan asks one thing. */}
           <div aria-hidden className="mt-4 h-9" />
@@ -88,9 +84,9 @@ const NewPlanCard = ({
             </div>
           )}
         </PickCardStage>
-      </div>
+      </PickCardBody>
 
-      <div className={pickCardFootClassName}>
+      <PickCardFoot>
         <p
           aria-live="polite"
           className="text-ink-2 copy-note mr-auto min-w-0 basis-full sm:basis-auto"
@@ -116,8 +112,8 @@ const NewPlanCard = ({
           Plan a team
           <AppIcon icon={appIcons.actions.continue} inline="end" />
         </Button>
-      </div>
-    </section>
+      </PickCardFoot>
+    </PickCard>
   );
 };
 

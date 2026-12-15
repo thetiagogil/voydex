@@ -2,7 +2,9 @@ import type { ComponentProps } from "react";
 
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
+import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { FallbackImage } from "@/shared/components/fallback-image";
+import { Link } from "@/shared/components/link";
 import { cn } from "@/shared/utils/cn";
 
 /*
@@ -15,7 +17,7 @@ import { cn } from "@/shared/utils/cn";
  */
 export type PokemonPictureShape = "round" | "square";
 
-export const pokemonPictureShapeClassNames = {
+const pokemonPictureShapeClassNames = {
   round: "rounded-full",
   square: "rounded-sm",
 } as const satisfies Record<PokemonPictureShape, string>;
@@ -72,3 +74,43 @@ export const PokemonPicture = ({
     />
   </span>
 );
+
+/*
+ * An open place for a picture: a dashed ring of the same size and shape.
+ * With `href` it is the way to fill it, a plus in the ring (`label` names
+ * it).
+ */
+export const PokemonPictureSlot = ({
+  className,
+  href,
+  label,
+  shape = "round",
+}: {
+  className?: string;
+  href?: string;
+  label: string;
+  shape?: PokemonPictureShape;
+}) => {
+  const ringClassName = cn(
+    "empty-slot block aspect-square",
+    pokemonPictureShapeClassNames[shape],
+    className,
+  );
+
+  return href ? (
+    <Link
+      href={href}
+      className={cn(
+        ringClassName,
+        "focus-ring text-ink-3 hover:text-ink-2 grid place-items-center transition-colors",
+      )}
+    >
+      <AppIcon icon={appIcons.actions.create} size="md" />
+      <span className="sr-only">{label}</span>
+    </Link>
+  ) : (
+    <span className={ringClassName}>
+      <span className="sr-only">{label}</span>
+    </span>
+  );
+};

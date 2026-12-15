@@ -6,7 +6,6 @@ import type { GameShelfCardGame } from "@/modules/reference/types";
 import { getGameCardColour } from "@/modules/reference/features/games/utils/game-color-styles";
 import {
   collectorCardGridClassName,
-  collectorCardSizeClassNames,
   PokemonCollectorCard,
 } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 
@@ -113,11 +112,8 @@ describe("GameShelfCard", () => {
       /class="(relative order-4 [^"]*)"/.exec(markup)?.[1];
 
     expect(footClass(played)).toBe(footClass(pokemon));
-    expect(footClass(played)).toContain(
-      collectorCardSizeClassNames.md.typesLine,
-    );
     /* Its name has room for descenders, as a Pokémon's has. */
-    expect(played).toMatch(/<b class="[^"]*descender-room/);
+    expect(played).toMatch(/<span class="descender-room/);
   });
 
   it("lays played games out on the Collection's grid with `collection`", () => {
