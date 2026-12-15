@@ -11,7 +11,8 @@ import { getStoryRouteStopId } from "./story-route-stop";
 
 /*
  * One chapter of the Story as its own card (#199): its name and how far
- * through it you are in its head, with Expand / Collapse. Folded, it shows
+ * through it you are in its head, with a round − or + that folds or opens
+ * it. Folded, it shows
  * its milestones as a strip of small medallions, each opening its milestone,
  * so the whole game reads at a glance; open, its route of milestones and
  * places.
@@ -65,13 +66,13 @@ export const StoryChapterCard = ({
           aria-expanded={open}
           aria-label={`${open ? "Collapse" : "Expand"} ${name}`}
           onClick={onToggle}
+          size="icon"
           className="ml-auto shrink-0"
         >
-          {open ? "Collapse" : "Expand"}
+          {/* − folds it, + opens it: the words are its label. */}
           <AppIcon
-            icon={appIcons.actions.expand}
-            inline="end"
-            className={cn(open && "rotate-180")}
+            icon={open ? appIcons.actions.decrease : appIcons.actions.create}
+            size="md"
           />
         </Button>
       </div>

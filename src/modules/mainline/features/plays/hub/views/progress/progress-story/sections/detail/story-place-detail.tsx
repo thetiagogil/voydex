@@ -8,25 +8,28 @@ import { Button } from "@/shared/components/ui/button";
 
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";
 import {
+  getStoryPlacePokemonByForm,
   isStoryGiftOrTradeGroup,
+  isStoryHandoverGroup,
   type StoryPlacePokemonGroup,
 } from "../../data/story-place-pokemon";
 import type { StoryPlace } from "../../types";
 import { StoryMilestoneBattles } from "./story-milestone-battles";
 import {
+  StoryPokemonFaces,
+  StoryPokemonList,
   StoryPokemonRows,
-  StoryPokemonSprites,
 } from "./story-place-pokemon-list";
 
 /*
  * A place on the Story's way opened in full (#199): what happens there, the
  * battles fought there and the Pokémon found there in the Play's game,
- * grouped by how you meet them. They come with the Story, so a place opens
- * with them at once. Beside the route (`compact`) the wild ones are sprites,
- * with their names and levels a sheet away; in a sheet they're one line
- * each. A gift or a trade (#322) is always a line, saying who gives it
- * and when, so it's never a click away; prizes and Pokémon you buy wait in
- * the sheet with the wild ones.
+ * They come with the Story, so a place opens with them at once. Beside the
+ * route (`compact`) the rest are one row of small pictures, each once, its
+ * ways and levels in its tip and in a sheet away; in a sheet each is one
+ * line with its ways and levels. A gift or a trade (#322) is always a line,
+ * saying who gives it and when, so it's never a click away; prizes and
+ * Pokémon you buy are lines in the sheet, as they're handed over too.
  */
 export const StoryPlaceDetail = ({
   battles,
@@ -47,7 +50,20 @@ export const StoryPlaceDetail = ({
 }) => {
   const [detailsOpen, setDetailsOpen] = useState(false);
   /* Beside the route, what only sprites show waits in the sheet. */
-  const glance = pokemon.filter((group) => !isStoryGiftOrTradeGroup(group));
+  const glance = getStoryPlacePokemonByForm(
+    pokemon.filter((group) => !isStoryGiftOrTradeGroup(group)),
+  );
+  const handedOver = pokemon.filter(isStoryHandoverGroup);
+  const met = getStoryPlacePokemonByForm(
+    pokemon.filter((group) => !isStoryHandoverGroup(group)),
+  );
+  /* Everything at the place in full: the ones met, then the ones handed over. */
+  const fullList = (
+    <>
+      {met.length ? <StoryPokemonList pokemon={met} /> : null}
+      {handedOver.length ? <StoryPokemonRows groups={handedOver} /> : null}
+    </>
+  );
 
   return (
     <>
@@ -60,6 +76,11 @@ export const StoryPlaceDetail = ({
       <SheetSection
         heading={compact ? "label" : "title"}
         title="Pokémon found here"
+        aside={
+          compact && pokemon.length
+            ? getStoryPlacePokemonByForm(pokemon).length
+            : undefined
+        }
         action={
           compact && glance.length ? (
             <Button
@@ -75,18 +96,17 @@ export const StoryPlaceDetail = ({
         {!pokemon.length ? (
           <p className="text-ink-3 copy-note">No wild Pokémon here.</p>
         ) : compact ? (
-          /* In the ways' order: a gift or a trade a line, the rest sprites. */
+          /* One row of pictures, then a gift or a trade a line each. */
           <div className="grid gap-4">
-            {pokemon.map((group) =>
-              isStoryGiftOrTradeGroup(group) ? (
-                <StoryPokemonRows key={group.way} groups={[group]} />
-              ) : (
-                <StoryPokemonSprites key={group.way} groups={[group]} />
-              ),
-            )}
+            {glance.length ? <StoryPokemonFaces pokemon={glance} /> : null}
+            {pokemon.some(isStoryGiftOrTradeGroup) ? (
+              <StoryPokemonRows
+                groups={pokemon.filter(isStoryGiftOrTradeGroup)}
+              />
+            ) : null}
           </div>
         ) : (
-          <StoryPokemonRows groups={pokemon} />
+          <div className="grid gap-6">{fullList}</div>
         )}
       </SheetSection>
       {compact && glance.length ? (
@@ -97,7 +117,7 @@ export const StoryPlaceDetail = ({
           title={`Pokémon at ${place.name}`}
           bodyClassName="grid content-start gap-6"
         >
-          <StoryPokemonRows groups={pokemon} />
+          {fullList}
         </OverlaySheet>
       ) : null}
     </>

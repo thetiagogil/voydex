@@ -30,7 +30,7 @@ export const matchupStates = {
     alert: "success",
     icon: appIcons.matchup.strong,
     label: "Strong",
-    role: "Advantage",
+    role: "Strong",
     text: "text-ok-deep",
     tone: "ok",
   },

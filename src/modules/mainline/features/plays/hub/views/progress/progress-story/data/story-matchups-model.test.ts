@@ -1560,7 +1560,12 @@ describe("buildStoryMatchupsModel with battle mechanics", () => {
     const lycanroc = build(
       [
         row({
-          heldItem: { isZCrystal: true, name: "Rockium Z", slug: "rockium-z" },
+          heldItem: {
+            effect: null,
+            isZCrystal: true,
+            name: "Rockium Z",
+            slug: "rockium-z",
+          },
         }),
       ],
       sunMoon,
@@ -1582,7 +1587,12 @@ describe("buildStoryMatchupsModel with battle mechanics", () => {
       zMoveName: "Continental Crush",
     };
     const lycanroc = {
-      heldItem: { isZCrystal: true, name: "Rockium Z", slug: "rockium-z" },
+      heldItem: {
+        effect: null,
+        isZCrystal: true,
+        name: "Rockium Z",
+        slug: "rockium-z",
+      },
       moves: [rockSlide],
     };
 
@@ -1600,6 +1610,7 @@ describe("buildStoryMatchupsModel with battle mechanics", () => {
         row({
           battleFormMechanic: "mega-evolution",
           heldItem: {
+            effect: null,
             isZCrystal: false,
             name: "Gardevoirite",
             slug: "gardevoirite",
@@ -1618,6 +1629,7 @@ describe("buildStoryMatchupsModel with battle mechanics", () => {
       [
         row({
           heldItem: {
+            effect: null,
             isZCrystal: false,
             name: "Sitrus Berry",
             slug: "sitrus-berry",

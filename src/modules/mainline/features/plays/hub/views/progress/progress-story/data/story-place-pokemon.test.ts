@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  getStoryPlacePokemonByForm,
   countStoryPlaceHandovers,
   getRuledOutDecisionFormIds,
   getStoryChoiceFormIds,
@@ -255,5 +256,45 @@ describe("getRuledOutDecisionFormIds", () => {
     ]);
 
     expect(names(ruledOut.get(20))).toEqual(["Glastrier", "Spectrier"]);
+  });
+});
+
+describe("getStoryPlacePokemonByForm", () => {
+  it("lists each Pokémon once with every way you meet it and its levels", () => {
+    const mon = (formId: number, name: string, levels: string | null) => ({
+      formId,
+      handover: null,
+      levels,
+      name,
+      slug: name.toLowerCase(),
+      typeSlugs: ["water"],
+    });
+
+    expect(
+      getStoryPlacePokemonByForm([
+        {
+          pokemon: [
+            mon(72, "Tentacool", "Lv. 5–35"),
+            mon(129, "Magikarp", "Lv. 5–10"),
+          ],
+          way: "Surfing",
+          waySlug: "surf",
+        },
+        {
+          pokemon: [mon(129, "Magikarp", "Lv. 5–10")],
+          way: "Old Rod",
+          waySlug: "old-rod",
+        },
+      ]).map(({ name, ways }) => [name, ways]),
+    ).toEqual([
+      ["Tentacool", [{ levels: "Lv. 5–35", way: "Surfing" }]],
+      [
+        "Magikarp",
+        [
+          { levels: "Lv. 5–10", way: "Surfing" },
+          { levels: "Lv. 5–10", way: "Old Rod" },
+        ],
+      ],
+    ]);
   });
 });

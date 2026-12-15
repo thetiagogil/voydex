@@ -24,6 +24,13 @@
      */
     scrollbar-gutter: stable;
     scrollbar-color: var(--mute) var(--track);
+    /*
+     * The page scrolls on the root, so an open sheet or dialog holds it
+     * still there. Left visible, the hold lands on <body>, which then clips
+     * as a box of its own, and a sticky part (the side panel beside Story's
+     * route) loses its place and leaves the screen.
+     */
+    overflow-y: auto;
   }
 
   html:has(.page-band-strip):not([data-page-end], [data-scrollbar-room]) {

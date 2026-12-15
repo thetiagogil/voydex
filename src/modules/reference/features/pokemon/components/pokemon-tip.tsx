@@ -10,7 +10,14 @@ import {
   isPokemonTypeSlug,
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { TipCard, TipHead, TipMarks } from "@/shared/components/tip-parts";
+import {
+  TipBody,
+  TipCard,
+  TipHead,
+  TipMarks,
+  TipRow,
+  TipRows,
+} from "@/shared/components/tip-parts";
 import { TipScope, useInsideTip } from "@/shared/components/tip-scope";
 import {
   Tooltip,
@@ -22,10 +29,11 @@ import {
  * What a Pokémon says under the pointer, all on the frame in its first
  * type's colour: its picture on a white disc, then its name with its number
  * or level quiet beside it ("Flapple #841"), and every type it has under
- * them.
+ * them. Where it is drawn can add rows of its own under that (where a place
+ * has it and at what levels).
  */
 export const PokemonTipCard = ({
-  pokemon: { detail, imageUrl, name, typeSlugs },
+  pokemon: { detail, imageUrl, name, rows, typeSlugs },
 }: {
   pokemon: PokemonTipFacts;
 }) => {
@@ -67,6 +75,20 @@ export const PokemonTipCard = ({
           }
         />
       </div>
+      {rows?.length ? (
+        <TipBody>
+          <TipRows>
+            {rows.map((row) => (
+              <TipRow
+                key={row.name}
+                chip={row.chip}
+                name={row.name}
+                tone="plain"
+              />
+            ))}
+          </TipRows>
+        </TipBody>
+      ) : null}
     </TipCard>
   );
 };

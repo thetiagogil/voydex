@@ -9,7 +9,6 @@ import type { Type } from "@/modules/reference/types";
 import {
   formatLevelRange,
   getBattleState,
-  getLevelsSentence,
   getPowerUpSentence,
   getTeamLimitWords,
   readStoryBattle,
@@ -428,6 +427,139 @@ describe("readStoryBattle", () => {
     );
   });
 
+  describe("Role, levels first and then types", () => {
+    /* Norman's team in Emerald, all Normal, one of them with Feint Attack. */
+    const norman = [
+      opponent("Spinda", ["normal"], 27),
+      {
+        ...opponent("Vigoroth", ["normal"], 27),
+        moves: [theirMove("Feint Attack", "dark")],
+      },
+      opponent("Linoone", ["normal"], 29),
+      {
+        ...opponent("Slaking", ["normal"], 31),
+        moves: [theirMove("Feint Attack", "dark")],
+      },
+    ];
+    const readOne = (one: MainlinePlayTeamMember) =>
+      readStoryBattle({
+        generationOrder: 3,
+        members: [one],
+        opponentName: "Norman",
+        their: norman,
+        types,
+      }).members[0];
+
+    it("reads Strong 3 levels up with no type against it, even with no type edge of its own", () => {
+      const comet = readOne(
+        member("a", ["grass"], 32, [move("Giga Drain", "grass")]),
+      );
+
+      expect(comet?.duels.map((duel) => duel.outcome)).toEqual([
+        "wins",
+        "wins",
+        "wins",
+        "close",
+      ]);
+      expect(comet?.role).toBe("strong");
+    });
+
+    it("reads a 2× hit against it as close when it is 3 levels up, and as a loss when it isn't", () => {
+      const kirlia = readOne(
+        member("a", ["psychic"], 33, [move("Confusion", "psychic")]),
+      );
+
+      expect(kirlia?.duels.map((duel) => duel.outcome)).toEqual([
+        "wins",
+        "close",
+        "wins",
+        "loses",
+      ]);
+      expect(kirlia?.role).toBe("balanced");
+      expect(kirlia?.duels[3]?.hit).toMatchObject({
+        detail: {
+          edge: { attack: "dark", defend: "psychic" },
+          via: ["Feint Attack"],
+        },
+        side: "theirs",
+      });
+    });
+
+    it("names its own 2× hit as what wins it, with the type it beats", () => {
+      const hariyama = readOne(
+        member("a", ["fighting"], 30, [move("Brick Break", "fighting")]),
+      );
+
+      expect(hariyama?.duels[3]).toMatchObject({
+        gap: -1,
+        hit: {
+          detail: { edge: { attack: "fighting", defend: "normal" } },
+          side: "yours",
+        },
+        outcome: "wins",
+      });
+      expect(hariyama?.role).toBe("strong");
+    });
+
+    it("reads At risk far below, whatever the types", () => {
+      const reading = readStoryBattle({
+        generationOrder: 3,
+        members: [member("a", ["ice"], 36, [move("Blizzard", "ice")])],
+        opponentName: "Rayquaza",
+        their: [opponent("Rayquaza", ["dragon", "flying"], 70)],
+        types,
+      });
+
+      expect(reading.members[0]).toMatchObject({
+        duels: [{ gap: -34, hit: null, outcome: "loses" }],
+        role: "challenging",
+      });
+    });
+  });
+
+  it("lists every type the one Pokémon you face is weak to, hardest first, with the move of yours that has it", () => {
+    const reading = readStoryBattle({
+      generationOrder: 3,
+      members: [
+        member("a", ["grass"], 32, [move("Giga Drain", "grass")]),
+        member("b", ["ground", "dragon"], 36, [move("Rock Slide", "rock", 75)]),
+        member("c", ["water"], 37, [
+          move("Surf", "water"),
+          move("Blizzard", "ice", 120),
+        ]),
+      ],
+      opponentKind: "legendary",
+      opponentName: "Rayquaza",
+      their: [opponent("Rayquaza", ["dragon", "flying"], 70)],
+      types,
+    });
+
+    expect(
+      reading.weaknesses.map(({ cover, multiplier, type }) => [
+        type.slug,
+        multiplier,
+        cover?.moveName ?? null,
+        cover?.memberIndex ?? null,
+      ]),
+    ).toEqual([
+      ["ice", 4, "Blizzard", 2],
+      ["rock", 2, "Rock Slide", 1],
+      ["dragon", 2, null, null],
+    ]);
+  });
+
+  it("lists no weaknesses against a team", () => {
+    expect(
+      readStoryBattle({
+        generationOrder: 1,
+        members: [member("a", ["water"], 15, [move("Water Gun", "water")])],
+        opponentName: "Brock",
+        their: brock,
+        types,
+      }).weaknesses,
+    ).toEqual([]);
+  });
+
   it("leaves a Pokémon unread while its types aren't recorded", () => {
     const reading = readStoryBattle({
       generationOrder: 1,
@@ -531,41 +663,6 @@ describe("level wording", () => {
   it("writes ranges and the gap", () => {
     expect(formatLevelRange({ max: 65, min: 62 })).toBe("Lv. 62–65");
     expect(formatLevelRange({ max: 14, min: 14 })).toBe("Lv. 14");
-    expect(
-      getLevelsSentence({
-        gap: -12,
-        state: "challenging",
-        team: { max: 53, min: 48 },
-        their: { max: 65, min: 62 },
-      }),
-    ).toBe("They're 12 levels above your team");
-    expect(
-      getLevelsSentence({
-        gap: 1,
-        state: "balanced",
-        team: { max: 15, min: 15 },
-        their: { max: 14, min: 12 },
-      }),
-    ).toBe("Your levels are close to theirs");
-  });
-
-  it("reads 'it' for a legendary", () => {
-    const levels = (gap: number) => ({
-      gap,
-      state: "balanced" as const,
-      team: { max: 50, min: 50 },
-      their: { max: 50 - gap, min: 50 - gap },
-    });
-
-    expect(getLevelsSentence(levels(-12), "legendary")).toBe(
-      "It's 12 levels above your team",
-    );
-    expect(getLevelsSentence(levels(5), "legendary")).toBe(
-      "You're 5 levels above it",
-    );
-    expect(getLevelsSentence(levels(1), "legendary")).toBe(
-      "Your levels are close to its",
-    );
   });
 });
 
@@ -573,7 +670,7 @@ describe("getPowerUpSentence", () => {
   it("says what it holds and how it powers up", () => {
     expect(
       getPowerUpSentence({
-        heldItem: { name: "Assault Vest", slug: "assault-vest" },
+        heldItem: { effect: null, name: "Assault Vest", slug: "assault-vest" },
         mechanic: { kind: "tera", label: "Tera Fighting" },
         moves: [],
         name: "Hydrapple",
@@ -581,7 +678,7 @@ describe("getPowerUpSentence", () => {
     ).toBe("Hydrapple holds Assault Vest and Terastallizes into Fighting.");
     expect(
       getPowerUpSentence({
-        heldItem: { name: "Rockium Z", slug: "rockium-z" },
+        heldItem: { effect: null, name: "Rockium Z", slug: "rockium-z" },
         mechanic: { kind: "z-move", label: "Z-Move" },
         moves: [],
         name: "Lycanroc",
@@ -600,7 +697,7 @@ describe("getPowerUpSentence", () => {
   it("doesn't repeat a battle form its name already says", () => {
     expect(
       getPowerUpSentence({
-        heldItem: { name: "Gardevoirite", slug: "gardevoirite" },
+        heldItem: { effect: null, name: "Gardevoirite", slug: "gardevoirite" },
         mechanic: { kind: "mega", label: "Mega" },
         moves: [],
         name: "Mega Gardevoir",
@@ -619,7 +716,7 @@ describe("getPowerUpSentence", () => {
   it("names the Z-Move its crystal turns a move into", () => {
     expect(
       getPowerUpSentence({
-        heldItem: { name: "Normalium Z", slug: "normalium-z" },
+        heldItem: { effect: null, name: "Normalium Z", slug: "normalium-z" },
         mechanic: { kind: "z-move", label: "Z-Move" },
         moves: [
           { ...theirMove("Aqua Jet", "water"), zMoveName: null },
@@ -630,7 +727,7 @@ describe("getPowerUpSentence", () => {
     ).toBe("Brionne holds Normalium Z: its Pound becomes Breakneck Blitz.");
     expect(
       getPowerUpSentence({
-        heldItem: { name: "Rockium Z", slug: "rockium-z" },
+        heldItem: { effect: null, name: "Rockium Z", slug: "rockium-z" },
         mechanic: { kind: "z-move", label: "Z-Move" },
         moves: [
           {
@@ -653,7 +750,7 @@ describe("getPowerUpSentence", () => {
   it("keeps it general while none of its known moves turns into a Z-Move", () => {
     expect(
       getPowerUpSentence({
-        heldItem: { name: "Rockium Z", slug: "rockium-z" },
+        heldItem: { effect: null, name: "Rockium Z", slug: "rockium-z" },
         mechanic: { kind: "z-move", label: "Z-Move" },
         moves: [{ ...theirMove("Crunch", "dark"), zMoveName: null }],
         name: "Lycanroc",
@@ -723,7 +820,8 @@ describe("readStoryBattle by the battle math", () => {
     };
     const psychic = member("a", ["psychic"], 56, [move("Psychic", "psychic")]);
 
-    expect(read([psychic], [gengar]).members[0]?.role).not.toBe("strong");
+    /* The verdict weighs the math; Role weighs levels and types alone. */
+    expect(read([psychic], [gengar]).state).not.toBe("strong");
   });
 
   it("says it's a rough read while your levels or moves aren't recorded", () => {

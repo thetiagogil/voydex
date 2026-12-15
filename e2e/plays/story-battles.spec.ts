@@ -66,13 +66,14 @@ test.describe("Story battles", () => {
     await expect(report.getByText("Legendary", { exact: true })).toBeVisible();
     await expect(report.getByText("Optional", { exact: true })).toBeVisible();
     await expect(report).not.toContainText("Boss");
+    /* One Pokémon has no team's cards: its moves stand in for them. */
     await expect(
-      report.getByRole("heading", { name: "The Pokémon" }),
-    ).toBeVisible();
+      report.getByRole("heading", { name: "Their team" }),
+    ).toHaveCount(0);
     /* Gold's own data gives Raikou its moves for its level. */
     await expect(
-      report.getByRole("button", { name: "Show moves" }),
-    ).toBeVisible();
+      report.getByRole("list", { name: "Its moves" }).getByRole("listitem"),
+    ).not.toHaveCount(0);
     await expect(report).not.toContainText("aren't in Voydex");
     await expect(report).not.toContainText("Their");
     await expectAccessible(page);
@@ -101,9 +102,11 @@ test.describe("Story battles", () => {
 
     /* The Kyurem of the Giant Chasm knows Glaciate at Lv. 75. */
     await expect(report).not.toContainText("aren't in Voydex");
-    await report.getByRole("button", { name: "Show moves" }).click();
     await expect(
-      report.getByRole("listitem").filter({ hasText: /^Glaciate$/ }),
+      report
+        .getByRole("list", { name: "Its moves" })
+        .getByRole("listitem")
+        .filter({ hasText: "Glaciate" }),
     ).toBeVisible();
     await expectAccessible(page);
   });
@@ -259,8 +262,9 @@ test.describe("Story battles", () => {
     await expect(report).toContainText(
       "Brionne holds Normalium Z: its Pound becomes Breakneck Blitz.",
     );
+    /* Its sprite opens what the crystal is. */
     await expect(
-      report.getByRole("img", { name: "Holds Normalium Z" }),
+      report.getByRole("button", { name: "Holds Normalium Z" }),
     ).toBeVisible();
 
     /* Show moves puts the crystal on the move it upgrades, and only that one. */
@@ -298,8 +302,10 @@ test.describe("Story battles", () => {
       "By type, you have an answer to each of Brock's two Pokémon",
     );
     const squirtle = report.getByRole("row", { name: /Squirtle/ });
-    await expect(squirtle).toContainText("Advantage");
-    await expect(squirtle).toContainText(/Water type, 4× on (Geodude|Onix)/);
+    await expect(squirtle).toContainText("Strong");
+    await expect(squirtle).toContainText(
+      "Hits two of theirs hard: Geodude 4× by Water type, Onix 4× by Water type",
+    );
     await expectAccessible(page);
   });
   test("switches between the teams a rival could bring while your starter isn't recorded", async ({

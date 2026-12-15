@@ -87,6 +87,46 @@ export const countStoryPlaceHandovers = (
   return { gifts, trades };
 };
 
+/* A Pokémon found at a place, once, with every way you meet it there. */
+export type StoryPlacePokemonWays = Pick<
+  StoryPlacePokemon,
+  "formId" | "name" | "slug" | "typeSlugs"
+> & {
+  /* In the ways' order, each with its levels that way ("Lv. 5–35"). */
+  ways: { levels: string | null; way: string }[];
+};
+
+/*
+ * The Pokémon of a place's groups, each once, in the order they first come,
+ * with each way it is met and its levels that way: one picture or line per
+ * Pokémon where the place is read at a glance.
+ */
+export const getStoryPlacePokemonByForm = (
+  groups: readonly StoryPlacePokemonGroup[],
+): StoryPlacePokemonWays[] => {
+  const byForm = new Map<number, StoryPlacePokemonWays>();
+
+  for (const group of groups) {
+    for (const pokemon of group.pokemon) {
+      const entry =
+        byForm.get(pokemon.formId) ??
+        byForm
+          .set(pokemon.formId, {
+            formId: pokemon.formId,
+            name: pokemon.name,
+            slug: pokemon.slug,
+            typeSlugs: pokemon.typeSlugs,
+            ways: [],
+          })
+          .get(pokemon.formId)!;
+
+      entry.ways.push({ levels: pokemon.levels, way: group.way });
+    }
+  }
+
+  return [...byForm.values()];
+};
+
 /*
  * The Pokémon a Story's choices offer (the starters, the Fighting Dojo's
  * pair), which their own milestone already shows.

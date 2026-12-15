@@ -267,7 +267,7 @@ const readOpponentTeams = async (
       ? supabase
           .schema("reference")
           .from("items")
-          .select("id, name, slug, primary_category_id")
+          .select("id, effect_summary, name, slug, primary_category_id")
           .in("id", heldItemIds)
       : null,
     heldItemIds.length
@@ -326,6 +326,7 @@ const readOpponentTeams = async (
     (itemsResult?.data ?? []).map((item) => [
       item.id,
       {
+        effect: item.effect_summary,
         isZCrystal: item.primary_category_id === zCrystalCategoryId,
         name: item.name,
         slug: item.slug,
