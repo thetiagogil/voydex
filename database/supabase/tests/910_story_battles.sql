@@ -7,7 +7,7 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (14);
+    plan (16);
 SELECT
     has_table ('tracking', 'mainline_battles', 'a Story battle is its own row');
 SELECT
@@ -27,13 +27,13 @@ SELECT
                     FROM tracking.mainline_roadmap_steps
                     WHERE
                         mainline_roadmap_steps.battle_id = mainline_battles.id))
-                OR (mainline_battles.milestone_id IS NOT NULL
-                    AND EXISTS (
-                        SELECT
-                            1
-                        FROM tracking.mainline_roadmap_steps
-                        WHERE
-                            mainline_roadmap_steps.battle_id = mainline_battles.id)) $$, 'a battle on the way has a step of its own and a milestone''s battle has none');
+            OR (mainline_battles.milestone_id IS NOT NULL
+                AND EXISTS (
+                    SELECT
+                        1
+                    FROM tracking.mainline_roadmap_steps
+                    WHERE
+                        mainline_roadmap_steps.battle_id = mainline_battles.id)) $$, 'a battle on the way has a step of its own and a milestone''s battle has none');
 SELECT
     is_empty ($$
         SELECT
@@ -56,8 +56,7 @@ SELECT
 SELECT
     is_empty ($$
         SELECT
-            version_group_id, name FROM tracking.mainline_opponents
-        GROUP BY version_group_id, COALESCE(game_id, 0), name, opponent_role
+            version_group_id, name FROM tracking.mainline_opponents GROUP BY version_group_id, COALESCE(game_id, 0), name, opponent_role
         HAVING
             COUNT(*) > 1 $$, 'a person fought more than once is one opponent, not a copy per battle');
 -- Hop is fought on Route 2 and in Motostoke before the Grass Badge, as one opponent.
@@ -104,6 +103,25 @@ SELECT
 SELECT
     throws_ok ($$ INSERT INTO tracking.mainline_roadmap_steps (version_group_id, sort_order, location_id, battle_id)
             VALUES (1, 998, 38, 1020) $$, '23505', NULL, 'a battle sits on one step only');
+-- A battle on a one-game step is fought by an opponent of that game, or of both.
+SELECT
+    is_empty ($$
+        SELECT
+            mainline_roadmap_steps.battle_id FROM tracking.mainline_roadmap_steps
+            JOIN tracking.mainline_battles ON mainline_battles.id = mainline_roadmap_steps.battle_id
+            JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_battles.opponent_id
+            WHERE
+                mainline_roadmap_steps.game_id IS NOT NULL
+                AND mainline_opponents.game_id IS NOT NULL
+                AND mainline_opponents.game_id <> mainline_roadmap_steps.game_id $$, 'a battle step and its opponent belong to the same game');
+-- Hop's Sword battle sits on a Sword step, so its team cannot be Shield's.
+SELECT
+    throws_ok ($$ UPDATE
+            tracking.mainline_opponent_team_members
+        SET
+            game_id = 32
+            WHERE
+                battle_id = 18011 $$, '23514', NULL, 'a battle on the way keeps the game of its step');
 SELECT
     matches (pg_get_viewdef('views.mainline_play_milestone_detail'::regclass), '''battle_id'', mainline_story_battles\.battle_id', 'a Play''s Story battles carry their battle id');
 SELECT

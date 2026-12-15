@@ -3837,29 +3837,31 @@ DECLARE
     battle_opponent_id integer;
     opponent_game_id integer;
     ally_game_id integer;
-    milestone_game_id integer;
+    battle_game_id integer;
     decision_version_group_id integer;
 BEGIN
     SELECT
         mainline_battles.opponent_id,
         mainline_opponents.game_id,
-        mainline_milestones.game_id
+        -- A milestone's battle takes its milestone's game, a battle on the way its step's.
+        COALESCE(mainline_milestones.game_id, mainline_roadmap_steps.game_id)
     INTO
         battle_opponent_id,
         opponent_game_id,
-        milestone_game_id
+        battle_game_id
     FROM
         tracking.mainline_battles
         JOIN tracking.mainline_opponents ON mainline_opponents.id = mainline_battles.opponent_id
         LEFT JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_battles.milestone_id
+        LEFT JOIN tracking.mainline_roadmap_steps ON mainline_roadmap_steps.battle_id = mainline_battles.id
     WHERE
         mainline_battles.id = NEW.battle_id;
     IF opponent_game_id IS NOT NULL AND NEW.game_id IS NOT NULL THEN
         RAISE EXCEPTION 'Opponent % already belongs to one game; its team cannot name another', battle_opponent_id
             USING ERRCODE = '23514';
     END IF;
-    IF milestone_game_id IS NOT NULL AND NEW.game_id IS NOT NULL AND NEW.game_id <> milestone_game_id THEN
-        RAISE EXCEPTION 'Story battle % belongs to game %; its team cannot name another', NEW.battle_id, milestone_game_id
+    IF battle_game_id IS NOT NULL AND NEW.game_id IS NOT NULL AND NEW.game_id <> battle_game_id THEN
+        RAISE EXCEPTION 'Story battle % belongs to game %; its team cannot name another', NEW.battle_id, battle_game_id
             USING ERRCODE = '23514';
     END IF;
     IF NEW.ally_opponent_id IS NOT NULL THEN
@@ -3875,8 +3877,8 @@ BEGIN
             tracking.mainline_opponents
         WHERE
             mainline_opponents.id = NEW.ally_opponent_id;
-        -- The battle's game: the row's, else its milestone's, else its opponent's.
-        IF ally_game_id IS NOT NULL AND COALESCE(NEW.game_id, milestone_game_id, opponent_game_id) IS DISTINCT FROM ally_game_id THEN
+        -- The battle's game: the row's, else its milestone's or step's, else its opponent's.
+        IF ally_game_id IS NOT NULL AND COALESCE(NEW.game_id, battle_game_id, opponent_game_id) IS DISTINCT FROM ally_game_id THEN
             RAISE EXCEPTION 'Ally % belongs to game %; it cannot fight beside the player in another game', NEW.ally_opponent_id, ally_game_id
                 USING ERRCODE = '23514';
         END IF;
