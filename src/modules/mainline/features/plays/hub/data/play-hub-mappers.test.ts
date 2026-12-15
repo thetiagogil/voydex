@@ -9,6 +9,7 @@ import {
   buildMainlinePlayShellData,
   buildMainlinePlayTeamRosterData,
   buildMainlinePlayTeamPlanData,
+  getMainlinePlayOverviewPartnerFormIds,
   getMainlinePlayVersionGroupIds,
 } from "@/modules/mainline/features/plays/hub/data/play-hub-mappers";
 import type {
@@ -354,5 +355,110 @@ describe("buildMainlinePlayOverviewData Pokédex count", () => {
   it("counts one Pokédex where none was read", () => {
     expect(build().countedPokedexCount).toBe(1);
     expect(build(3).countedPokedexCount).toBe(3);
+  });
+});
+
+describe("a new Play's Overview", () => {
+  type OverviewParams = Parameters<typeof buildMainlinePlayOverviewData>[0];
+  type MilestoneRow = OverviewParams["milestoneRows"]["milestones"][number];
+
+  const milestone = (overrides: Partial<MilestoneRow>) =>
+    ({
+      category_id: 1,
+      decision_options: [],
+      is_completed: false,
+      is_required_for_completion: true,
+      milestone_type_slug: "story",
+      prerequisites: [],
+      sort_order: 1,
+      version_group_id: 3,
+      ...overrides,
+    }) as MilestoneRow;
+  const starter = milestone({
+    decision_options: [
+      {
+        decision_option_id: 21,
+        label: "Totodile",
+        pokemon_form_id: 158,
+        pokemon_species_id: 158,
+        pokemon_species_name: "Totodile",
+      },
+    ],
+    milestone_id: 1,
+    milestone_type_slug: "decision",
+  });
+  const pokedex = milestone({ milestone_id: 2, sort_order: 2 });
+  const play = { version_group_id: 3 } as OverviewParams["play"];
+  const partnerRows = { attributes: [], forms: [], types: [] };
+  const build = (
+    overview: Partial<NonNullable<OverviewParams["overview"]>>,
+    milestones: MilestoneRow[] = [starter, pokedex],
+  ) => {
+    const milestoneRows = { categories: [], milestones, types: [] };
+    const params = {
+      milestoneRows,
+      overview: overview as OverviewParams["overview"],
+      play,
+    };
+
+    return {
+      data: buildMainlinePlayOverviewData({
+        ...params,
+        partnerRows,
+        teamPreviewRows: { attributes: [], members: [], types: [] },
+        timelinePreview: [],
+      }),
+      partnerFormIds: getMainlinePlayOverviewPartnerFormIds(params),
+    };
+  };
+
+  it("offers the partner still to choose, and every way in", () => {
+    const { data, partnerFormIds } = build({
+      required_pokedex_species_count: 251,
+    });
+
+    expect(partnerFormIds).toEqual([158]);
+    expect(data.partnerChoice).toMatchObject({
+      milestoneId: 1,
+      options: [{ decisionOptionId: 21, name: "Totodile" }],
+    });
+    expect(data.startSteps).toEqual(["add-pokemon", "pokedex", "story"]);
+  });
+
+  it("asks for no partner once it is recorded", () => {
+    const { data, partnerFormIds } = build({}, [
+      { ...starter, is_completed: true },
+      pokedex,
+    ]);
+
+    expect(partnerFormIds).toEqual([]);
+    expect(data.partnerChoice).toBeNull();
+  });
+
+  it("asks for no partner, and offers no Story, in a Play that tracks none", () => {
+    const { data, partnerFormIds } = build({
+      required_pokedex_species_count: 251,
+      story_tracking_enabled: false,
+    });
+
+    expect(partnerFormIds).toEqual([]);
+    expect(data.partnerChoice).toBeNull();
+    expect(data.startSteps).toEqual(["add-pokemon", "pokedex"]);
+  });
+
+  it("offers nothing once the Play is under way", () => {
+    const { data } = build(
+      {
+        active_team_count: 2,
+        pokedex_caught_count: 0,
+        required_pokedex_species_count: 251,
+      },
+      [
+        { ...starter, is_completed: true },
+        { ...pokedex, is_completed: true },
+      ],
+    );
+
+    expect(data.startSteps).toEqual([]);
   });
 });

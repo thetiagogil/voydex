@@ -53,8 +53,8 @@ export const ObjectiveWhere = ({ children }: { children: ReactNode }) => (
 
 /*
  * The objective card (v3 `.cont`), Overview's next objective and Story's
- * panel: quiet, a Baloo 2 title over the page's main button, and an optional
- * footer line at the bottom. Its heading names the region.
+ * panel: quiet, a Baloo 2 title over the page's main button. Its heading
+ * names the region.
  */
 export const ObjectiveCard = ({
   actions,
@@ -64,7 +64,6 @@ export const ObjectiveCard = ({
   children,
   className,
   closeLabel,
-  footer,
   onClose,
   titleId,
 }: {
@@ -82,7 +81,6 @@ export const ObjectiveCard = ({
   children: ReactNode;
   className?: string;
   closeLabel?: string;
-  footer?: ReactNode;
   /* Shows a close button in the corner, such as back to the next objective. */
   onClose?: () => void;
   titleId: string;
@@ -117,13 +115,6 @@ export const ObjectiveCard = ({
       {actions ? (
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           {actions}
-        </div>
-      ) : null}
-      {footer ? (
-        <div className="mt-auto pt-6">
-          <div className="text-ink-2 copy-note flex items-center gap-4 pt-4">
-            {footer}
-          </div>
         </div>
       ) : null}
     </div>

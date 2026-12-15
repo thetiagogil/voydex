@@ -182,8 +182,11 @@ Use reviewed security-invoker functions for atomic workflows:
   titled with the new status, in one transaction.
 - `gameplay.choose_mainline_play_partner` records a Play's partner from a
   decision option: `gameplay.find_mainline_partner_milestone` resolves the
-  game's partner milestone (the rule `create_mainline_play` uses), the option
-  must be one of its Pokémon choices and the milestone not yet completed; an
+  game's partner milestone (the rule `create_mainline_play` uses): the game's
+  first milestone in Story order, only when its decision is a choice of
+  Pokémon. A game that hands you your partner (Yellow, the Let's Go games)
+  has none, so a later choice of Pokémon (a fossil) is never the partner.
+  The option must be one of its Pokémon choices and the milestone not yet completed; an
   empty team gets the partner in slot 1 with no Added moment, and the
   milestone is completed with the decision and one "<Species> chose you"
   moment. `gameplay.undo_mainline_play_partner` marks that milestone

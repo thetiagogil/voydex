@@ -24,8 +24,8 @@ const toUndoPartnerErrorMessage = ({ code }: DatabaseError) =>
     : "Unable to undo that right now.";
 
 /*
- * A brand-new Play's first decision (v3 `fresh`), in one database call:
- * `gameplay.choose_mainline_play_partner` finds the game's partner
+ * A Play's partner, chosen from Overview's objective card, in one database
+ * call: `gameplay.choose_mainline_play_partner` finds the game's partner
  * milestone, accepts only one of its Pokémon options, puts the partner in
  * slot 1 when the team is empty and records the milestone with that choice.
  * Its one moment reads "X chose you".

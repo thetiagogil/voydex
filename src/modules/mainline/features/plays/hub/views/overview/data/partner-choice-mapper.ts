@@ -1,8 +1,5 @@
 import type { OverviewMilestone } from "@/modules/mainline/features/plays/hub/views/overview/data/overview-milestones-mapper";
-import {
-  numberJourneyMilestones,
-  type JourneyPosition,
-} from "@/modules/mainline/features/plays/shared/data/play-milestones";
+import { pickNextMilestoneRow } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import type { Json } from "@/shared/types/database.types";
 
@@ -18,22 +15,13 @@ export type OverviewPartnerOption = {
   speciesId: number;
 };
 
-/* The choice a brand-new Play opens on: which partner you picked. */
-export type OverviewPartnerChoice = {
-  chosenOptionId: number | null;
-  isRecorded: boolean;
-  milestoneName: string;
-  options: OverviewPartnerOption[];
-  /* Numbered within its journey, as Story numbers it. */
-  position: JourneyPosition;
-};
-
 /*
- * A brand-new Play (v3 `fresh`): its partner milestone is the only thing
- * recorded, if anything, and at most the partner is on the team.
+ * The partner still to choose: the options to tap in the next objective's
+ * card, and the milestone they record.
  */
-export type OverviewFreshPlay = {
-  partner: OverviewPartnerChoice;
+export type OverviewPartnerChoice = {
+  milestoneId: number;
+  options: OverviewPartnerOption[];
 };
 
 export type OverviewPartnerFormRows = {
@@ -90,71 +78,64 @@ const readDecisionPokemonOptions = (
     : [];
 
 /*
- * The partner milestone: the first milestone of the Play's own game (in
- * Story's order) whose decision is a choice of Pokémon.
+ * The partner milestone: the first milestone of the Play's own game, in
+ * Story's order, when its decision is a choice of Pokémon. A game that hands
+ * you your partner (Yellow, the Let's Go games) opens on another milestone
+ * and has none: a later choice of Pokémon (a fossil) is never the partner.
+ * `gameplay.find_mainline_partner_milestone` applies the same rule to writes.
  */
 export const findOverviewPartnerMilestone = (
   orderedMilestones: OverviewMilestone[],
   baseVersionGroupId: number | null,
-) =>
-  orderedMilestones.find(
-    (milestone) =>
-      milestone.version_group_id === baseVersionGroupId &&
-      readDecisionPokemonOptions(milestone.decision_options).length > 0,
-  ) ?? null;
+) => {
+  const first =
+    orderedMilestones.find(
+      (milestone) => milestone.version_group_id === baseVersionGroupId,
+    ) ?? null;
+
+  return first && readDecisionPokemonOptions(first.decision_options).length > 0
+    ? first
+    : null;
+};
+
+/*
+ * The partner milestone while the partner is still to choose: it is the
+ * Play's next objective. Null once it is recorded, with a partner or
+ * without (recording a later milestone records it too).
+ */
+export const findPendingPartnerMilestone = (
+  orderedMilestones: OverviewMilestone[],
+  baseVersionGroupId: number | null,
+) => {
+  const partnerMilestone = findOverviewPartnerMilestone(
+    orderedMilestones,
+    baseVersionGroupId,
+  );
+
+  return partnerMilestone &&
+    !partnerMilestone.is_completed &&
+    pickNextMilestoneRow(orderedMilestones)?.milestone_id ===
+      partnerMilestone.milestone_id
+    ? partnerMilestone
+    : null;
+};
 
 export const getOverviewPartnerFormIds = (milestone: OverviewMilestone) =>
   readDecisionPokemonOptions(milestone.decision_options).map(
     (option) => option.formId,
   );
 
-/*
- * Whether the Play is brand new: nothing recorded but its partner milestone,
- * and at most one Pokémon (the partner) on the team.
- */
-export const isOverviewFreshPlay = ({
-  orderedMilestones,
-  partnerMilestone,
-  teamCount,
-}: {
-  orderedMilestones: OverviewMilestone[];
-  partnerMilestone: OverviewMilestone | null;
-  teamCount: number;
-}) => {
-  if (!partnerMilestone || teamCount > 1) {
-    return false;
-  }
-
-  const recorded = orderedMilestones.filter(
-    (milestone) => milestone.is_completed,
-  );
-
-  return (
-    recorded.length === 0 ||
-    (recorded.length === 1 &&
-      recorded[0].milestone_id === partnerMilestone.milestone_id)
-  );
-};
-
 export const buildOverviewPartnerChoice = ({
   formRows,
   milestone,
-  orderedMilestones,
 }: {
   formRows: OverviewPartnerFormRows;
   milestone: OverviewMilestone;
-  orderedMilestones: OverviewMilestone[];
 }): OverviewPartnerChoice | null => {
   if (milestone.milestone_id === null) {
     return null;
   }
 
-  const journey = orderedMilestones.filter(
-    (item) => item.version_group_id === milestone.version_group_id,
-  );
-  const { sequences, total } = numberJourneyMilestones(journey, (item) =>
-    Boolean(item.is_required_for_completion),
-  );
   const formById = new Map(formRows.forms.map((form) => [form.id, form]));
   const typeById = new Map(formRows.types.map((type) => [type.id, type]));
   /* Newest generation first, so each form keeps the first row it meets. */
@@ -172,9 +153,7 @@ export const buildOverviewPartnerChoice = ({
   }
 
   return {
-    chosenOptionId: milestone.selected_decision_option_id,
-    isRecorded: milestone.is_completed === true,
-    milestoneName: milestone.milestone_name ?? "Choose your partner",
+    milestoneId: milestone.milestone_id,
     options: readDecisionPokemonOptions(milestone.decision_options).map(
       (option) => {
         const form = formById.get(option.formId) ?? null;
@@ -202,14 +181,5 @@ export const buildOverviewPartnerChoice = ({
         };
       },
     ),
-    position: {
-      sequence:
-        sequences[
-          journey.findIndex(
-            (item) => item.milestone_id === milestone.milestone_id,
-          )
-        ] ?? null,
-      total,
-    },
   };
 };

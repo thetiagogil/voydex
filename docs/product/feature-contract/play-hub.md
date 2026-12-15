@@ -116,7 +116,8 @@ happens in two lines at most, then Record and Add a note, and in the same card (
 from 1024px, under them below that) the game's stamp card with its count, as
 a small badge case: stamps without words under them, in even rows of six
 (nine where the card stacks from 640px), so a game with seventeen stays as
-short as one with eight. Each still says its name to a pointer, the keyboard
+short as one with eight. Each is drawn a little inside its tap, so two
+stamps never touch. Each still says its name to a pointer, the keyboard
 and a screen reader.
 Recording a gym, trial or League objective slaps its stamp down there, the
 page's one badge moment, then the words hand over to the next objective; a
@@ -134,8 +135,28 @@ starts "All Pokédexes", since the Pokédex page counts each on its own), the tw
 species once, drawn as the form its Pokédex shows or its default form;
 "Nothing caught yet" until the first), and the way on to the Pokédex. Collectibles are
 not on Overview (they keep their own tab). A Play that tracks no Pokédex
-draws no card and Latest moments take the row. There is no Progress card. A brand-new Play still
-opens on its partner and first steps, with the team under them.
+draws no card and Latest moments take the row. There is no Progress card.
+
+A brand-new Play opens on this same Overview (#496), its sections in their
+usual order and empty where nothing happened yet (Latest moments keep their
+half of the row and say "What happens in this Play shows up here."). Two
+things are added while it is new. Start here is a small section above the
+team with up to three steps, each a link to where it is done, and a step
+goes once done: "Add a Pokémon" when a second Pokémon joins, "Mark your
+Pokédex" at the first mark (never offered in a Play that tracks no
+Pokédex), "Already further in?" once a second milestone is recorded (never
+in a Play that tracks no Story). The Pokédex step never stands alone, so a
+Play with a team and a Story under way shows no Start here. Its close button
+hides the rest on that device only: nothing is saved in the Play. And while
+the partner is still to choose (a Play started with Decide later), the
+journey card asks for it: in place of Record and Add a note it shows the
+game's partners as equal tiles, each with its picture, name and type icons
+(a pointer tip names the types). One tap records the partner, and its toast
+offers Undo. A game that hands you your partner never asks.
+
+The team's open places read the same on every Play: the first adds a
+Pokémon, the rest are plain outlines, and the first place says "Your
+partner" while that choice is pending.
 
 On a phone (below 768px, #376) Overview opens on what you do next, and at
 390 x 664 Record, the team and the stamp card show without scrolling: the
@@ -144,10 +165,12 @@ there), the journey card with its where on two lines at most and a button
 that says "Record" alone (the title right above names the milestone, and a
 screen reader still hears "Record Boulder Badge") beside a
 round Add a note, the team as one row of six small Pokémon with their
-levels (each opens that Pokémon, open slots dashed, and in a brand-new Play
-they add one), the stamp card standing apart, six stamps across, each a
-whole tap, then the Pokédex and Latest moments. The partner and first steps
-of a brand-new Play still come first. The computer layout is unchanged.
+levels (each opens that Pokémon, open slots dashed, the first adding
+one), the stamp card standing apart, six stamps across, each a
+whole tap, then the Pokédex and Latest moments. While a Play is new, Start
+here sits between the journey card and the team, its steps one under the
+other, and the first screen holds Record and every step. The computer
+layout is unchanged.
 
 The red + on a Play's phone bar does its four things where you are:
 Record records the next objective exactly as Overview's button does (the
@@ -244,7 +267,6 @@ Record): one tap, no form, the moment joins History, the current team is saved
 with it where the milestone keeps snapshots, the stamp slaps once and the
 toast offers Undo, which marks it incomplete again (the database refuses if
 something recorded since depends on it). A choice milestone opens Story's
-form instead. `Add a note` keeps a note in History. A brand-new Play
-opens on its partner choice (the pick becomes your card, with Undo) and
-three first steps: choose your partner, add the Pokémon you catch, mark your
-Pokédex.
+form instead. `Add a note` keeps a note in History. The partner still to
+choose is the one choice recorded in place: its tiles sit in the journey
+card, and a tap records it with Undo in its toast.

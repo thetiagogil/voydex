@@ -188,11 +188,6 @@ export const numberJourneyMilestones = <TMilestone>(
 /* A milestone's place in its journey, numbered by `numberJourneyMilestones`. */
 export type JourneyPosition = { sequence: number | null; total: number };
 
-export const formatJourneyPosition = ({ sequence, total }: JourneyPosition) =>
-  sequence === null
-    ? "Optional milestone"
-    : `Milestone ${sequence} of ${total}`;
-
 /* How far through a chapter a Play is, as Story heads that chapter. */
 export type ChapterProgress = {
   completed: number;
