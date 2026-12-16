@@ -32,7 +32,7 @@ VALUES
   -- Ice Beam Generation VI
   (58, 6, 6, 90, 100, 10, 0, 'special', 'May freeze the target (10% chance).'),
   -- Blizzard Generation VI
-  (59, 6, 6, 110, 70, 5, 0, 'special', 'May freeze the target (10% chance); never misses in hail or snow.'),
+  (59, 6, 6, 110, 70, 5, 0, 'special', 'May freeze the target (10% chance). Never misses in hail or snow.'),
   -- Submission Generation VI
   (66, 6, 7, 80, 80, 20, 0, 'physical', 'The user takes 1/4 of the damage dealt as recoil.'),
   -- Growth Generation VI
@@ -68,7 +68,7 @@ VALUES
   -- Thief Generation VI
   (168, 6, 16, 60, 100, 25, 0, 'physical', 'Steals the target''s held item if the user holds none.'),
   -- Snore Generation VI
-  (173, 6, 1, 50, 100, 15, 0, 'special', 'Usable only while asleep; may make the target flinch (30% chance).'),
+  (173, 6, 1, 50, 100, 15, 0, 'special', 'Usable only while asleep. May make the target flinch (30% chance).'),
   -- Sweet Kiss Generation VI
   (186, 6, 18, NULL, 75, 10, 0, 'status', 'Confuses the target.'),
   -- Charm Generation VI
@@ -78,7 +78,7 @@ VALUES
   -- Moonlight Generation VI
   (236, 6, 18, NULL, NULL, 5, 0, 'status', 'Restores the user''s HP, healing more in harsh sunlight and less in rain or sand.'),
   -- Hidden Power Generation VI
-  (237, 6, 1, 60, 100, 15, 0, 'special', 'Its type depends on the user''s individual values; power is fixed at 60.'),
+  (237, 6, 1, 60, 100, 15, 0, 'special', 'Its type depends on the user''s individual values. Power is fixed at 60.'),
   -- Future Sight Generation VI
   (248, 6, 11, 120, 100, 10, 0, 'special', 'Strikes the target two turns after it is used.'),
   -- Heat Wave Generation VI

@@ -86,11 +86,11 @@ VALUES
   -- #0036 Clefable - Evolution
   (36, 3600, 10, NULL, 7, NULL),
   -- #0037 Vulpix - HeartGold - External Trade
-  (37, 3700, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (37, 3700, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0037 Vulpix - SoulSilver - Native Encounter
   (37, 3700, 10, 16, 1, NULL),
   -- #0038 Ninetales - HeartGold - External Trade
-  (38, 3800, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (38, 3800, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0038 Ninetales - SoulSilver - Evolution
   (38, 3800, 10, 16, 7, NULL),
   -- #0039 Jigglypuff - Native Encounter
@@ -120,11 +120,11 @@ VALUES
   -- #0051 Dugtrio - Native Encounter
   (51, 5100, 10, NULL, 1, NULL),
   -- #0052 Meowth - HeartGold - External Trade
-  (52, 5200, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (52, 5200, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0052 Meowth - SoulSilver - Native Encounter
   (52, 5200, 10, 16, 1, NULL),
   -- #0053 Persian - HeartGold - External Trade
-  (53, 5300, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (53, 5300, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0053 Persian - SoulSilver - Native Encounter
   (53, 5300, 10, 16, 1, NULL),
   -- #0054 Psyduck - Native Encounter
@@ -134,19 +134,19 @@ VALUES
   -- #0056 Mankey - HeartGold - Native Encounter
   (56, 5600, 10, 15, 1, NULL),
   -- #0056 Mankey - SoulSilver - External Trade
-  (56, 5600, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (56, 5600, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0057 Primeape - HeartGold - Native Encounter
   (57, 5700, 10, 15, 1, NULL),
   -- #0057 Primeape - SoulSilver - External Trade
-  (57, 5700, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (57, 5700, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0058 Growlithe - HeartGold - Native Encounter
   (58, 5800, 10, 15, 1, NULL),
   -- #0058 Growlithe - SoulSilver - External Trade
-  (58, 5800, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (58, 5800, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0059 Arcanine - HeartGold - Evolution
   (59, 5900, 10, 15, 7, NULL),
   -- #0059 Arcanine - SoulSilver - External Trade
-  (59, 5900, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (59, 5900, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0060 Poliwag - Native Encounter
   (60, 6000, 10, NULL, 1, NULL),
   -- #0061 Poliwhirl - Native Encounter
@@ -306,17 +306,17 @@ VALUES
   -- #0138 Omanyte - HeartGold - Fossil Restoration
   (138, 13800, 10, 15, 6, 'Helix Fossil restored in HeartGold.'),
   -- #0138 Omanyte - SoulSilver - External Trade
-  (138, 13800, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (138, 13800, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0139 Omastar - HeartGold - Evolution
   (139, 13900, 10, 15, 7, 'Evolves from a fossil-restored source Pokémon.'),
   -- #0139 Omastar - SoulSilver - External Trade
-  (139, 13900, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (139, 13900, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0140 Kabuto - HeartGold - External Trade
-  (140, 14000, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (140, 14000, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0140 Kabuto - SoulSilver - Fossil Restoration
   (140, 14000, 10, 16, 6, 'Dome Fossil restored in SoulSilver.'),
   -- #0141 Kabutops - HeartGold - External Trade
-  (141, 14100, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (141, 14100, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0141 Kabutops - SoulSilver - Evolution
   (141, 14100, 10, 16, 7, 'Evolves from a fossil-restored source Pokémon.'),
   -- #0142 Aerodactyl - Fossil Restoration
@@ -338,7 +338,7 @@ VALUES
   -- #0150 Mewtwo - Static Encounter
   (150, 15000, 10, NULL, 2, 'Cerulean Cave static encounter after all Kanto badges.'),
   -- #0151 Mew - Event
-  (151, 15100, 10, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal HeartGold/SoulSilver gameplay.'),
+  (151, 15100, 10, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal HeartGold/SoulSilver gameplay.'),
   -- #0152 Chikorita - Starter
   (152, 15200, 10, NULL, 3, 'One Johto first partner choice from Professor Elm.'),
   -- #0153 Bayleef - Evolution
@@ -366,21 +366,21 @@ VALUES
   -- #0164 Noctowl - Native Encounter
   (164, 16400, 10, NULL, 1, NULL),
   -- #0165 Ledyba - HeartGold - External Trade
-  (165, 16500, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (165, 16500, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0165 Ledyba - SoulSilver - Native Encounter
   (165, 16500, 10, 16, 1, NULL),
   -- #0166 Ledian - HeartGold - External Trade
-  (166, 16600, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (166, 16600, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0166 Ledian - SoulSilver - Native Encounter
   (166, 16600, 10, 16, 1, NULL),
   -- #0167 Spinarak - HeartGold - Native Encounter
   (167, 16700, 10, 15, 1, NULL),
   -- #0167 Spinarak - SoulSilver - External Trade
-  (167, 16700, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (167, 16700, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0168 Ariados - HeartGold - Native Encounter
   (168, 16800, 10, 15, 1, NULL),
   -- #0168 Ariados - SoulSilver - External Trade
-  (168, 16800, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (168, 16800, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0169 Crobat - Evolution
   (169, 16900, 10, NULL, 7, NULL),
   -- #0170 Chinchou - Native Encounter
@@ -460,7 +460,7 @@ VALUES
   -- #0207 Gligar - HeartGold - Native Encounter
   (207, 20700, 10, 15, 1, NULL),
   -- #0207 Gligar - SoulSilver - External Trade
-  (207, 20700, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (207, 20700, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0208 Steelix - Native Encounter
   (208, 20800, 10, NULL, 1, NULL),
   -- #0209 Snubbull - Native Encounter
@@ -478,11 +478,11 @@ VALUES
   -- #0215 Sneasel - Native Encounter
   (215, 21500, 10, NULL, 1, NULL),
   -- #0216 Teddiursa - HeartGold - External Trade
-  (216, 21600, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (216, 21600, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0216 Teddiursa - SoulSilver - Native Encounter
   (216, 21600, 10, 16, 1, NULL),
   -- #0217 Ursaring - HeartGold - External Trade
-  (217, 21700, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (217, 21700, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0217 Ursaring - SoulSilver - Native Encounter
   (217, 21700, 10, 16, 1, NULL),
   -- #0218 Slugma - Native Encounter
@@ -500,15 +500,15 @@ VALUES
   -- #0224 Octillery - Evolution
   (224, 22400, 10, NULL, 7, NULL),
   -- #0225 Delibird - HeartGold - External Trade
-  (225, 22500, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (225, 22500, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0225 Delibird - SoulSilver - Native Encounter
   (225, 22500, 10, 16, 1, NULL),
   -- #0226 Mantine - HeartGold - Native Encounter
   (226, 22600, 10, 15, 1, NULL),
   -- #0226 Mantine - SoulSilver - External Trade
-  (226, 22600, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (226, 22600, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0227 Skarmory - HeartGold - External Trade
-  (227, 22700, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (227, 22700, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0227 Skarmory - SoulSilver - Native Encounter
   (227, 22700, 10, 16, 1, NULL),
   -- #0228 Houndour - Native Encounter
@@ -520,11 +520,11 @@ VALUES
   -- #0231 Phanpy - HeartGold - Native Encounter
   (231, 23100, 10, 15, 1, NULL),
   -- #0231 Phanpy - SoulSilver - External Trade
-  (231, 23100, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (231, 23100, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0232 Donphan - HeartGold - Native Encounter
   (232, 23200, 10, 15, 1, NULL),
   -- #0232 Donphan - SoulSilver - External Trade
-  (232, 23200, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (232, 23200, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0233 Porygon2 - Evolution
   (233, 23300, 10, NULL, 7, 'Trade evolution from an available source Pokémon in HeartGold/SoulSilver.'),
   -- #0234 Stantler - Native Encounter
@@ -558,11 +558,11 @@ VALUES
   -- #0248 Tyranitar - Evolution
   (248, 24800, 10, NULL, 7, NULL),
   -- #0249 Lugia - Static Encounter
-  (249, 24900, 10, NULL, 2, 'Whirl Islands or Pewter City static encounter; main story order differs by version.'),
+  (249, 24900, 10, NULL, 2, 'Whirl Islands or Pewter City static encounter. Main story order differs by version.'),
   -- #0250 Ho-Oh - Static Encounter
-  (250, 25000, 10, NULL, 2, 'Bell Tower or Pewter City static encounter; main story order differs by version.'),
+  (250, 25000, 10, NULL, 2, 'Bell Tower or Pewter City static encounter. Main story order differs by version.'),
   -- #0251 Celebi - Event
-  (251, 25100, 10, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal HeartGold/SoulSilver gameplay.'),
+  (251, 25100, 10, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal HeartGold/SoulSilver gameplay.'),
   -- #0252 Treecko - Gift
   (252, 25200, 10, NULL, 4, 'One Hoenn first partner gift choice from Steven Stone after defeating Red.'),
   -- #0253 Grovyle - Evolution
@@ -660,15 +660,15 @@ VALUES
   -- #0299 Nosepass - Native Encounter
   (299, 29900, 10, NULL, 1, NULL),
   -- #0300 Skitty - Raid or Special Encounter
-  (300, 30000, 10, NULL, 10, 'Pokewalker route source; transferred to HeartGold/SoulSilver.'),
+  (300, 30000, 10, NULL, 10, 'Pokewalker route source. Transferred to HeartGold/SoulSilver.'),
   -- #0301 Delcatty - Evolution
   (301, 30100, 10, NULL, 7, 'Evolves from a Pokewalker source Pokémon in HeartGold/SoulSilver.'),
   -- #0302 Sableye - HeartGold - Raid or Special Encounter
   (302, 30200, 10, 15, 10, 'Special availability such as swarm, Safari Zone, radio, headbutt, or daily/conditional source.'),
   -- #0302 Sableye - SoulSilver - External Trade
-  (302, 30200, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (302, 30200, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0303 Mawile - HeartGold - External Trade
-  (303, 30300, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (303, 30300, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0303 Mawile - SoulSilver - Raid or Special Encounter
   (303, 30300, 10, 16, 10, 'Special availability such as swarm, Safari Zone, radio, headbutt, or daily/conditional source.'),
   -- #0304 Aron - Native Encounter
@@ -696,19 +696,19 @@ VALUES
   -- #0315 Roselia - Native Encounter
   (315, 31500, 10, NULL, 1, NULL),
   -- #0316 Gulpin - HeartGold - External Trade
-  (316, 31600, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (316, 31600, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0316 Gulpin - SoulSilver - Raid or Special Encounter
   (316, 31600, 10, 16, 10, 'Special availability such as swarm, Safari Zone, radio, headbutt, or daily/conditional source.'),
   -- #0317 Swalot - HeartGold - External Trade
-  (317, 31700, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (317, 31700, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0317 Swalot - SoulSilver - Evolution
   (317, 31700, 10, 16, 7, NULL),
   -- #0318 Carvanha - Raid or Special Encounter
-  (318, 31800, 10, NULL, 10, 'Pokewalker route source; transferred to HeartGold/SoulSilver.'),
+  (318, 31800, 10, NULL, 10, 'Pokewalker route source. Transferred to HeartGold/SoulSilver.'),
   -- #0319 Sharpedo - Evolution
   (319, 31900, 10, NULL, 7, 'Evolves from a Pokewalker source Pokémon in HeartGold/SoulSilver.'),
   -- #0320 Wailmer - Raid or Special Encounter
-  (320, 32000, 10, NULL, 10, 'Pokewalker route source; transferred to HeartGold/SoulSilver.'),
+  (320, 32000, 10, NULL, 10, 'Pokewalker route source. Transferred to HeartGold/SoulSilver.'),
   -- #0321 Wailord - Evolution
   (321, 32100, 10, NULL, 7, 'Evolves from a Pokewalker source Pokémon in HeartGold/SoulSilver.'),
   -- #0322 Numel - Native Encounter
@@ -756,35 +756,35 @@ VALUES
   -- #0343 Baltoy - HeartGold - Raid or Special Encounter
   (343, 34300, 10, 15, 10, 'Special availability such as swarm, Safari Zone, radio, headbutt, or daily/conditional source.'),
   -- #0343 Baltoy - SoulSilver - External Trade
-  (343, 34300, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (343, 34300, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0344 Claydol - HeartGold - Evolution
   (344, 34400, 10, 15, 7, NULL),
   -- #0344 Claydol - SoulSilver - External Trade
-  (344, 34400, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (344, 34400, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0345 Lileep - HeartGold - External Trade
-  (345, 34500, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (345, 34500, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0345 Lileep - SoulSilver - Fossil Restoration
   (345, 34500, 10, 16, 6, 'Root Fossil restored in SoulSilver.'),
   -- #0346 Cradily - HeartGold - External Trade
-  (346, 34600, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (346, 34600, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0346 Cradily - SoulSilver - Evolution
   (346, 34600, 10, 16, 7, 'Evolves from a fossil-restored source Pokémon.'),
   -- #0347 Anorith - HeartGold - Fossil Restoration
   (347, 34700, 10, 15, 6, 'Claw Fossil restored in HeartGold.'),
   -- #0347 Anorith - SoulSilver - External Trade
-  (347, 34700, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (347, 34700, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0348 Armaldo - HeartGold - Evolution
   (348, 34800, 10, 15, 7, 'Evolves from a fossil-restored source Pokémon.'),
   -- #0348 Armaldo - SoulSilver - External Trade
-  (348, 34800, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (348, 34800, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0349 Feebas - Raid or Special Encounter
-  (349, 34900, 10, NULL, 10, 'Pokewalker route source; transferred to HeartGold/SoulSilver.'),
+  (349, 34900, 10, NULL, 10, 'Pokewalker route source. Transferred to HeartGold/SoulSilver.'),
   -- #0350 Milotic - Evolution
   (350, 35000, 10, NULL, 7, 'Evolves from a Pokewalker source Pokémon in HeartGold/SoulSilver.'),
   -- #0351 Castform - Raid or Special Encounter
-  (351, 35100, 10, NULL, 10, 'Pokewalker route source; transferred to HeartGold/SoulSilver.'),
+  (351, 35100, 10, NULL, 10, 'Pokewalker route source. Transferred to HeartGold/SoulSilver.'),
   -- #0352 Kecleon - Raid or Special Encounter
-  (352, 35200, 10, NULL, 10, 'Pokewalker route source; transferred to HeartGold/SoulSilver.'),
+  (352, 35200, 10, NULL, 10, 'Pokewalker route source. Transferred to HeartGold/SoulSilver.'),
   -- #0353 Shuppet - Native Encounter
   (353, 35300, 10, NULL, 1, NULL),
   -- #0354 Banette - Native Encounter
@@ -794,7 +794,7 @@ VALUES
   -- #0356 Dusclops - Native Encounter
   (356, 35600, 10, NULL, 1, NULL),
   -- #0357 Tropius - Raid or Special Encounter
-  (357, 35700, 10, NULL, 10, 'Pokewalker route source; transferred to HeartGold/SoulSilver.'),
+  (357, 35700, 10, NULL, 10, 'Pokewalker route source. Transferred to HeartGold/SoulSilver.'),
   -- #0358 Chimecho - Native Encounter
   (358, 35800, 10, NULL, 1, NULL),
   -- #0359 Absol - Native Encounter
@@ -802,7 +802,7 @@ VALUES
   -- #0360 Wynaut - Breeding
   (360, 36000, 10, NULL, 8, NULL),
   -- #0361 Snorunt - Raid or Special Encounter
-  (361, 36100, 10, NULL, 10, 'Pokewalker route source; transferred to HeartGold/SoulSilver.'),
+  (361, 36100, 10, NULL, 10, 'Pokewalker route source. Transferred to HeartGold/SoulSilver.'),
   -- #0362 Glalie - Evolution
   (362, 36200, 10, NULL, 7, 'Evolves from a Pokewalker source Pokémon in HeartGold/SoulSilver.'),
   -- #0363 Spheal - Native Encounter
@@ -834,11 +834,11 @@ VALUES
   -- #0376 Metagross - Evolution
   (376, 37600, 10, NULL, 7, NULL),
   -- #0377 Regirock - External Trade
-  (377, 37700, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (377, 37700, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0378 Regice - External Trade
-  (378, 37800, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (378, 37800, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0379 Registeel - External Trade
-  (379, 37900, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (379, 37900, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0380 Latias - HeartGold - Roaming Encounter
   (380, 38000, 10, 15, 9, 'Roaming encounter in Kanto after National Dex and Steven Stone event.'),
   -- #0380 Latias - SoulSilver - Event
@@ -850,41 +850,41 @@ VALUES
   -- #0382 Kyogre - HeartGold - Static Encounter
   (382, 38200, 10, 15, 2, 'Embedded Tower static encounter in HeartGold.'),
   -- #0382 Kyogre - SoulSilver - External Trade
-  (382, 38200, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (382, 38200, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0383 Groudon - HeartGold - External Trade
-  (383, 38300, 10, 15, 12, 'Version source is SoulSilver; available in HeartGold by trade or compatible external transfer.'),
+  (383, 38300, 10, 15, 12, 'Version source is SoulSilver. Available in HeartGold by trade or compatible external transfer.'),
   -- #0383 Groudon - SoulSilver - Static Encounter
   (383, 38300, 10, 16, 2, 'Embedded Tower static encounter in SoulSilver.'),
   -- #0384 Rayquaza - Static Encounter
   (384, 38400, 10, NULL, 2, 'Embedded Tower static encounter requiring Kyogre and Groudon from HeartGold/SoulSilver.'),
   -- #0385 Jirachi - Event
-  (385, 38500, 10, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal HeartGold/SoulSilver gameplay.'),
+  (385, 38500, 10, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal HeartGold/SoulSilver gameplay.'),
   -- #0386 Deoxys - Event
-  (386, 38600, 10, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal HeartGold/SoulSilver gameplay.'),
+  (386, 38600, 10, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal HeartGold/SoulSilver gameplay.'),
   -- #0386 Deoxys (Attack) - Event
-  (386, 38601, 10, NULL, 11, 'Requires event/distribution Deoxys; form can be changed with Route 3 meteorites in HeartGold/SoulSilver.'),
+  (386, 38601, 10, NULL, 11, 'Requires event/distribution Deoxys. Form can be changed with Route 3 meteorites in HeartGold/SoulSilver.'),
   -- #0386 Deoxys (Defense) - Event
-  (386, 38602, 10, NULL, 11, 'Requires event/distribution Deoxys; form can be changed with Route 3 meteorites in HeartGold/SoulSilver.'),
+  (386, 38602, 10, NULL, 11, 'Requires event/distribution Deoxys. Form can be changed with Route 3 meteorites in HeartGold/SoulSilver.'),
   -- #0386 Deoxys (Speed) - Event
-  (386, 38603, 10, NULL, 11, 'Requires event/distribution Deoxys; form can be changed with Route 3 meteorites in HeartGold/SoulSilver.'),
+  (386, 38603, 10, NULL, 11, 'Requires event/distribution Deoxys. Form can be changed with Route 3 meteorites in HeartGold/SoulSilver.'),
   -- #0387 Turtwig - External Trade
-  (387, 38700, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (387, 38700, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0388 Grotle - External Trade
-  (388, 38800, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (388, 38800, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0389 Torterra - External Trade
-  (389, 38900, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (389, 38900, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0390 Chimchar - External Trade
-  (390, 39000, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (390, 39000, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0391 Monferno - External Trade
-  (391, 39100, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (391, 39100, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0392 Infernape - External Trade
-  (392, 39200, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (392, 39200, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0393 Piplup - External Trade
-  (393, 39300, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (393, 39300, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0394 Prinplup - External Trade
-  (394, 39400, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (394, 39400, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0395 Empoleon - External Trade
-  (395, 39500, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (395, 39500, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0396 Starly - Native Encounter
   (396, 39600, 10, NULL, 1, NULL),
   -- #0397 Staravia - Evolution
@@ -910,19 +910,19 @@ VALUES
   -- #0407 Roserade - Evolution
   (407, 40700, 10, NULL, 7, NULL),
   -- #0408 Cranidos - External Trade
-  (408, 40800, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (408, 40800, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0409 Rampardos - External Trade
-  (409, 40900, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (409, 40900, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0410 Shieldon - External Trade
-  (410, 41000, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (410, 41000, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0411 Bastiodon - External Trade
-  (411, 41100, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (411, 41100, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0412 Burmy - Native Encounter
   (412, 41200, 10, NULL, 1, NULL),
   -- #0412 Burmy (Sandy Cloak) - Native Encounter
-  (412, 41201, 10, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain; all cloaks are persistent team-selectable forms.'),
+  (412, 41201, 10, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain. All cloaks are persistent team-selectable forms.'),
   -- #0412 Burmy (Trash Cloak) - Native Encounter
-  (412, 41202, 10, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain; all cloaks are persistent team-selectable forms.'),
+  (412, 41202, 10, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain. All cloaks are persistent team-selectable forms.'),
   -- #0413 Wormadam - Evolution
   (413, 41300, 10, NULL, 7, NULL),
   -- #0413 Wormadam (Sandy Cloak) - Evolution
@@ -946,15 +946,15 @@ VALUES
   -- #0421 Cherrim - Evolution
   (421, 42100, 10, NULL, 7, NULL),
   -- #0422 Shellos - Raid or Special Encounter
-  (422, 42200, 10, NULL, 10, 'Pokewalker route source; transferred to HeartGold/SoulSilver.'),
+  (422, 42200, 10, NULL, 10, 'Pokewalker route source. Transferred to HeartGold/SoulSilver.'),
   -- #0423 Gastrodon - Evolution
   (423, 42300, 10, NULL, 7, 'Evolves from a Pokewalker source Pokémon in HeartGold/SoulSilver.'),
   -- #0424 Ambipom - Evolution
   (424, 42400, 10, NULL, 7, NULL),
   -- #0425 Drifloon - External Trade
-  (425, 42500, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (425, 42500, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0426 Drifblim - External Trade
-  (426, 42600, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (426, 42600, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0427 Buneary - Raid or Special Encounter
   (427, 42700, 10, NULL, 10, 'Special availability such as swarm, Safari Zone, radio, headbutt, or daily/conditional source.'),
   -- #0428 Lopunny - Evolution
@@ -964,15 +964,15 @@ VALUES
   -- #0430 Honchkrow - Evolution
   (430, 43000, 10, NULL, 7, NULL),
   -- #0431 Glameow - External Trade
-  (431, 43100, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (431, 43100, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0432 Purugly - External Trade
-  (432, 43200, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (432, 43200, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0433 Chingling - Native Encounter
   (433, 43300, 10, NULL, 1, NULL),
   -- #0434 Stunky - External Trade
-  (434, 43400, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (434, 43400, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0435 Skuntank - External Trade
-  (435, 43500, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (435, 43500, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0436 Bronzor - Native Encounter
   (436, 43600, 10, NULL, 1, NULL),
   -- #0437 Bronzong - Native Encounter
@@ -986,7 +986,7 @@ VALUES
   -- #0441 Chatot - Native Encounter
   (441, 44100, 10, NULL, 1, NULL),
   -- #0442 Spiritomb - Raid or Special Encounter
-  (442, 44200, 10, NULL, 10, 'Pokewalker route source; transferred to HeartGold/SoulSilver.'),
+  (442, 44200, 10, NULL, 10, 'Pokewalker route source. Transferred to HeartGold/SoulSilver.'),
   -- #0443 Gible - Native Encounter
   (443, 44300, 10, NULL, 1, NULL),
   -- #0444 Gabite - Evolution
@@ -1014,15 +1014,15 @@ VALUES
   -- #0455 Carnivine - Native Encounter
   (455, 45500, 10, NULL, 1, NULL),
   -- #0456 Finneon - Raid or Special Encounter
-  (456, 45600, 10, NULL, 10, 'Pokewalker route source; transferred to HeartGold/SoulSilver.'),
+  (456, 45600, 10, NULL, 10, 'Pokewalker route source. Transferred to HeartGold/SoulSilver.'),
   -- #0457 Lumineon - Evolution
   (457, 45700, 10, NULL, 7, 'Evolves from a Pokewalker source Pokémon in HeartGold/SoulSilver.'),
   -- #0458 Mantyke - HeartGold - Breeding
   (458, 45800, 10, 15, 8, NULL),
   -- #0458 Mantyke - SoulSilver - External Trade
-  (458, 45800, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (458, 45800, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0459 Snover - Raid or Special Encounter
-  (459, 45900, 10, NULL, 10, 'Pokewalker route source; transferred to HeartGold/SoulSilver.'),
+  (459, 45900, 10, NULL, 10, 'Pokewalker route source. Transferred to HeartGold/SoulSilver.'),
   -- #0460 Abomasnow - Evolution
   (460, 46000, 10, NULL, 7, 'Evolves from a Pokewalker source Pokémon in HeartGold/SoulSilver.'),
   -- #0461 Weavile - Evolution
@@ -1050,7 +1050,7 @@ VALUES
   -- #0472 Gliscor - HeartGold - Evolution
   (472, 47200, 10, 15, 7, NULL),
   -- #0472 Gliscor - SoulSilver - External Trade
-  (472, 47200, 10, 16, 12, 'Version source is HeartGold; available in SoulSilver by trade or compatible external transfer.'),
+  (472, 47200, 10, 16, 12, 'Version source is HeartGold. Available in SoulSilver by trade or compatible external transfer.'),
   -- #0473 Mamoswine - Evolution
   (473, 47300, 10, NULL, 7, NULL),
   -- #0474 Porygon-Z - Evolution
@@ -1064,49 +1064,49 @@ VALUES
   -- #0478 Froslass - Evolution
   (478, 47800, 10, NULL, 7, 'Evolves from a Pokewalker source Pokémon in HeartGold/SoulSilver.'),
   -- #0479 Rotom - External Trade
-  (479, 47900, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (479, 47900, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0479 Rotom (Heat) - External Trade
-  (479, 47901, 10, NULL, 12, 'Requires external Rotom; appliance forms can be changed in Silph Co. in HeartGold/SoulSilver.'),
+  (479, 47901, 10, NULL, 12, 'Requires external Rotom. Appliance forms can be changed in Silph Co. in HeartGold/SoulSilver.'),
   -- #0479 Rotom (Wash) - External Trade
-  (479, 47902, 10, NULL, 12, 'Requires external Rotom; appliance forms can be changed in Silph Co. in HeartGold/SoulSilver.'),
+  (479, 47902, 10, NULL, 12, 'Requires external Rotom. Appliance forms can be changed in Silph Co. in HeartGold/SoulSilver.'),
   -- #0479 Rotom (Frost) - External Trade
-  (479, 47903, 10, NULL, 12, 'Requires external Rotom; appliance forms can be changed in Silph Co. in HeartGold/SoulSilver.'),
+  (479, 47903, 10, NULL, 12, 'Requires external Rotom. Appliance forms can be changed in Silph Co. in HeartGold/SoulSilver.'),
   -- #0479 Rotom (Fan) - External Trade
-  (479, 47904, 10, NULL, 12, 'Requires external Rotom; appliance forms can be changed in Silph Co. in HeartGold/SoulSilver.'),
+  (479, 47904, 10, NULL, 12, 'Requires external Rotom. Appliance forms can be changed in Silph Co. in HeartGold/SoulSilver.'),
   -- #0479 Rotom (Mow) - External Trade
-  (479, 47905, 10, NULL, 12, 'Requires external Rotom; appliance forms can be changed in Silph Co. in HeartGold/SoulSilver.'),
+  (479, 47905, 10, NULL, 12, 'Requires external Rotom. Appliance forms can be changed in Silph Co. in HeartGold/SoulSilver.'),
   -- #0480 Uxie - External Trade
-  (480, 48000, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (480, 48000, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0481 Mesprit - External Trade
-  (481, 48100, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (481, 48100, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0482 Azelf - External Trade
-  (482, 48200, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (482, 48200, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0483 Dialga - Event
   (483, 48300, 10, NULL, 11, 'Sinjoh Ruins event choice requiring event Arceus transferred to HeartGold/SoulSilver.'),
   -- #0484 Palkia - Event
   (484, 48400, 10, NULL, 11, 'Sinjoh Ruins event choice requiring event Arceus transferred to HeartGold/SoulSilver.'),
   -- #0485 Heatran - Event
-  (485, 48500, 10, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal HeartGold/SoulSilver gameplay.'),
+  (485, 48500, 10, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal HeartGold/SoulSilver gameplay.'),
   -- #0486 Regigigas - External Trade
-  (486, 48600, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (486, 48600, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0487 Giratina - Event
   (487, 48700, 10, NULL, 11, 'Sinjoh Ruins event choice requiring event Arceus transferred to HeartGold/SoulSilver.'),
   -- #0487 Giratina (Origin) - Event
   (487, 48701, 10, NULL, 11, 'Sinjoh Ruins event Giratina can hold Griseous Orb for Origin Forme in HeartGold/SoulSilver.'),
   -- #0488 Cresselia - External Trade
-  (488, 48800, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (488, 48800, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0489 Phione - Breeding
-  (489, 48900, 10, NULL, 8, 'Breed Manaphy with Ditto; requires Manaphy from Pokémon Ranger Egg or official distribution source.'),
+  (489, 48900, 10, NULL, 8, 'Breed Manaphy with Ditto. Requires Manaphy from Pokémon Ranger Egg or official distribution source.'),
   -- #0490 Manaphy - Event
-  (490, 49000, 10, NULL, 11, 'Pokémon Ranger Egg or official distribution source; not obtainable through normal HeartGold/SoulSilver gameplay.'),
+  (490, 49000, 10, NULL, 11, 'Pokémon Ranger Egg or official distribution source. Not obtainable through normal HeartGold/SoulSilver gameplay.'),
   -- #0491 Darkrai - Event
-  (491, 49100, 10, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal HeartGold/SoulSilver gameplay.'),
+  (491, 49100, 10, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal HeartGold/SoulSilver gameplay.'),
   -- #0492 Shaymin - Event
-  (492, 49200, 10, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal HeartGold/SoulSilver gameplay.'),
+  (492, 49200, 10, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal HeartGold/SoulSilver gameplay.'),
   -- #0492 Shaymin (Sky) - Event
   (492, 49201, 10, NULL, 11, 'Requires event/distribution Shaymin and Gracidea use in HeartGold/SoulSilver during valid time conditions.'),
   -- #0493 Arceus - External Trade
-  (493, 49300, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (493, 49300, 10, NULL, 12, 'Not obtainable through normal HeartGold/SoulSilver gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0493 Arceus (Fighting) - External Trade
   (493, 49301, 10, NULL, 12, 'Requires compatible Arceus plus Plate item access in HeartGold/SoulSilver.'),
   -- #0493 Arceus (Flying) - External Trade

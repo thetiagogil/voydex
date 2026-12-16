@@ -56,7 +56,7 @@ VALUES
   -- Zamazenta (Crowned Shield)
   (88901, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Takes this form when it enters battle holding the Rusted Shield.', NULL),
   -- Eternamax Eternatus
-  (89001, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'dynamax', 'Story battle form only; it cannot be caught or used.', NULL),
+  (89001, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'dynamax', 'Story battle form only. It cannot be caught or used.', NULL),
   -- Palafin (Hero Form)
   (96401, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Takes this form after it switches out of battle once (Zero to Hero).', NULL),
   -- Terapagos (Terastal Form)
@@ -64,12 +64,12 @@ VALUES
   -- Terapagos (Stellar Form)
   (102402, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Takes this form when it Terastallizes from its Terastal Form.', NULL),
   -- Segin Starmobile
-  (96601, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Team Star''s Dark-type Starmobile; only Giacomo''s Revavroom fights in it.', NULL),
+  (96601, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Team Star''s Dark-type Starmobile. Only Giacomo''s Revavroom fights in it.', NULL),
   -- Schedar Starmobile
-  (96602, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Team Star''s Fire-type Starmobile; only Mela''s Revavroom fights in it.', NULL),
+  (96602, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Team Star''s Fire-type Starmobile. Only Mela''s Revavroom fights in it.', NULL),
   -- Navi Starmobile
-  (96603, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Team Star''s Poison-type Starmobile; only Atticus''s Revavroom fights in it.', NULL),
+  (96603, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Team Star''s Poison-type Starmobile. Only Atticus''s Revavroom fights in it.', NULL),
   -- Ruchbah Starmobile
-  (96604, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Team Star''s Fairy-type Starmobile; only Ortega''s Revavroom fights in it.', NULL),
+  (96604, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Team Star''s Fairy-type Starmobile. Only Ortega''s Revavroom fights in it.', NULL),
   -- Caph Starmobile
-  (96605, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Team Star''s Fighting-type Starmobile; only Eri''s Revavroom fights in it.', NULL);
+  (96605, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'in-battle', 'Team Star''s Fighting-type Starmobile. Only Eri''s Revavroom fights in it.', NULL);

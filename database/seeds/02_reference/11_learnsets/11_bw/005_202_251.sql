@@ -899,7 +899,7 @@ VALUES
   -- Snubbull - Rock Smash - TM94
   (209, 20900, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 55),
   -- Snubbull - Snarl - TM95
-  (209, 20900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 56),
+  (209, 20900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 56),
   -- Snubbull - Strength - HM04
   (209, 20900, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 57),
   -- Snubbull - Close Combat - Egg Move
@@ -1055,7 +1055,7 @@ VALUES
   -- Granbull - Rock Smash - TM94
   (210, 21000, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 62),
   -- Granbull - Snarl - TM95
-  (210, 21000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 63),
+  (210, 21000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 63),
   -- Granbull - Strength - HM04
   (210, 21000, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 64),
   -- Qwilfish - Spikes - Level 1
@@ -1619,7 +1619,7 @@ VALUES
   -- Sneasel - Rock Smash - TM94
   (215, 21500, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 54),
   -- Sneasel - Snarl - TM95
-  (215, 21500, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 55),
+  (215, 21500, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 55),
   -- Sneasel - Cut - HM01
   (215, 21500, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 56),
   -- Sneasel - Surf - HM03
@@ -3029,7 +3029,7 @@ VALUES
   -- Houndour - Rock Smash - TM94
   (228, 22800, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 47),
   -- Houndour - Snarl - TM95
-  (228, 22800, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 48),
+  (228, 22800, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 48),
   -- Houndour - Beat Up - Egg Move
   (228, 22800, 251, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Houndour - Counter - Egg Move
@@ -3161,7 +3161,7 @@ VALUES
   -- Houndoom - Rock Smash - TM94
   (229, 22900, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 52),
   -- Houndoom - Snarl - TM95
-  (229, 22900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 53),
+  (229, 22900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 53),
   -- Houndoom - Strength - HM04
   (229, 22900, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 54),
   -- Kingdra - Yawn - Level 1
@@ -4507,7 +4507,7 @@ VALUES
   -- Raikou - Rock Smash - TM94
   (243, 24300, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 47),
   -- Raikou - Snarl - TM95
-  (243, 24300, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 48),
+  (243, 24300, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 48),
   -- Raikou - Cut - HM01
   (243, 24300, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 49),
   -- Raikou - Strength - HM04
@@ -4609,7 +4609,7 @@ VALUES
   -- Entei - Rock Smash - TM94
   (244, 24400, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 48),
   -- Entei - Snarl - TM95
-  (244, 24400, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 49),
+  (244, 24400, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 49),
   -- Entei - Cut - HM01
   (244, 24400, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 50),
   -- Entei - Strength - HM04
@@ -4701,7 +4701,7 @@ VALUES
   -- Suicune - Rock Smash - TM94
   (245, 24500, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 43),
   -- Suicune - Snarl - TM95
-  (245, 24500, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 44),
+  (245, 24500, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 44),
   -- Suicune - Cut - HM01
   (245, 24500, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 45),
   -- Suicune - Surf - HM03
@@ -4799,7 +4799,7 @@ VALUES
   -- Larvitar - Rock Smash - TM94
   (246, 24600, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 44),
   -- Larvitar - Snarl - TM95
-  (246, 24600, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 45),
+  (246, 24600, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 45),
   -- Larvitar - Ancient Power - Egg Move
   (246, 24600, 246, 11, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Larvitar - Assurance - Egg Move
@@ -4917,7 +4917,7 @@ VALUES
   -- Pupitar - Rock Smash - TM94
   (247, 24700, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 46),
   -- Pupitar - Snarl - TM95
-  (247, 24700, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 47),
+  (247, 24700, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 47),
   -- Tyranitar - Thunder Fang - Level 1
   (248, 24800, 422, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tyranitar - Ice Fang - Level 1
@@ -5053,7 +5053,7 @@ VALUES
   -- Tyranitar - Rock Smash - TM94
   (248, 24800, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 67),
   -- Tyranitar - Snarl - TM95
-  (248, 24800, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 68),
+  (248, 24800, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 68),
   -- Tyranitar - Cut - HM01
   (248, 24800, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 69),
   -- Tyranitar - Surf - HM03

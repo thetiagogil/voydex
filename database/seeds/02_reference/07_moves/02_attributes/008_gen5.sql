@@ -76,7 +76,7 @@ VALUES
   -- Chip Away Generation V
   (498, 5, 1, 70, 100, 20, 0, 'physical', 'Ignores the target''s stat changes.'),
   -- Clear Smog Generation V
-  (499, 5, 8, 50, NULL, 15, 0, 'special', 'Resets the target''s stat changes; never misses.'),
+  (499, 5, 8, 50, NULL, 15, 0, 'special', 'Resets the target''s stat changes. Never misses.'),
   -- Stored Power Generation V
   (500, 5, 11, 20, 100, 10, 0, 'special', 'Gains 20 power for each of the user''s stat boosts.'),
   -- Quick Guard Generation V
@@ -84,7 +84,7 @@ VALUES
   -- Ally Switch Generation V
   (502, 5, 11, NULL, NULL, 15, 2, 'status', 'Swaps places with an ally.'),
   -- Scald Generation V
-  (503, 5, 3, 80, 100, 15, 0, 'special', 'May burn the target (30% chance); thaws the user if frozen.'),
+  (503, 5, 3, 80, 100, 15, 0, 'special', 'May burn the target (30% chance). Thaws the user if frozen.'),
   -- Shell Smash Generation V
   (504, 5, 1, NULL, NULL, 15, 0, 'status', 'Raises the user''s Attack, Sp. Atk and Speed by two stages, but lowers Defense and Sp. Def by one.'),
   -- Heal Pulse Generation V
@@ -172,7 +172,7 @@ VALUES
   -- Techno Blast Generation V
   (546, 5, 1, 85, 100, 5, 0, 'special', 'Its type matches the Drive the user holds.'),
   -- Relic Song Generation V
-  (547, 5, 1, 75, 100, 10, 0, 'special', 'May put the target to sleep (10% chance); changes Meloetta''s form.'),
+  (547, 5, 1, 75, 100, 10, 0, 'special', 'May put the target to sleep (10% chance). Changes Meloetta''s form.'),
   -- Secret Sword Generation V
   (548, 5, 7, 85, 100, 10, 0, 'special', 'A special attack that deals damage against the target''s Defense.'),
   -- Glaciate Generation V
@@ -184,9 +184,9 @@ VALUES
   -- Fiery Dance Generation V
   (552, 5, 2, 80, 100, 10, 0, 'special', 'May raise the user''s Sp. Atk by one stage (50% chance).'),
   -- Freeze Shock Generation V
-  (553, 5, 6, 140, 90, 5, 0, 'physical', 'Charges on the first turn and strikes on the second; may paralyze the target (30% chance).'),
+  (553, 5, 6, 140, 90, 5, 0, 'physical', 'Charges on the first turn and strikes on the second. May paralyze the target (30% chance).'),
   -- Ice Burn Generation V
-  (554, 5, 6, 140, 90, 5, 0, 'special', 'Charges on the first turn and strikes on the second; may burn the target (30% chance).'),
+  (554, 5, 6, 140, 90, 5, 0, 'special', 'Charges on the first turn and strikes on the second. May burn the target (30% chance).'),
   -- Snarl Generation V
   (555, 5, 16, 55, 95, 15, 0, 'special', 'Lowers the target''s Sp. Atk by one stage.'),
   -- Icicle Crash Generation V

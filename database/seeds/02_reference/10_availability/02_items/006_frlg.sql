@@ -37,9 +37,9 @@ VALUES
   -- Up-Grade
   (72, 6, NULL, NULL, NULL),
   -- Deep Sea Tooth -> external trade
-  (73, 6, NULL, 12, 'Deep Sea Tooth is listed for FireRed/LeafGreen through trade only; modeled as external_trade rather than native item acquisition.'),
+  (73, 6, NULL, 12, 'Deep Sea Tooth is listed for FireRed/LeafGreen through trade only. Modeled as external_trade rather than native item acquisition.'),
   -- Deep Sea Scale -> external trade
-  (74, 6, NULL, 12, 'Deep Sea Scale is listed for FireRed/LeafGreen through trade only; modeled as external_trade rather than native item acquisition.'),
+  (74, 6, NULL, 12, 'Deep Sea Scale is listed for FireRed/LeafGreen through trade only. Modeled as external_trade rather than native item acquisition.'),
   -- Poke Balls
   -- Poke Ball
   (117, 6, NULL, NULL, 'Poke Ball is available through shop, gift, reward, pickup, or printer acquisition in this scope.'),

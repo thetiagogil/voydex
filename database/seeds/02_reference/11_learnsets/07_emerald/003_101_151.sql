@@ -98,25 +98,25 @@ VALUES
   -- Electrode - Flash - HM05
   (101, 10100, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 32),
   -- Electrode - Endure - Move Tutor
-  (101, 10100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (101, 10100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Electrode - Explosion - Move Tutor
-  (101, 10100, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (101, 10100, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Electrode - Mimic - Move Tutor
-  (101, 10100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (101, 10100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Electrode - Rollout - Move Tutor
-  (101, 10100, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (101, 10100, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Electrode - Sleep Talk - Move Tutor
-  (101, 10100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (101, 10100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Electrode - Snore - Move Tutor
-  (101, 10100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (101, 10100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Electrode - Substitute - Move Tutor
-  (101, 10100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (101, 10100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Electrode - Swagger - Move Tutor
-  (101, 10100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (101, 10100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Electrode - Swift - Move Tutor
-  (101, 10100, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (101, 10100, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Electrode - Thunder Wave - Move Tutor
-  (101, 10100, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (101, 10100, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Exeggcute - Uproar - Level 1
   (102, 10200, 253, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Exeggcute - Barrage - Level 1
@@ -196,27 +196,27 @@ VALUES
   -- Exeggcute - Synthesis - Egg Move
   (102, 10200, 235, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Exeggcute - Double-Edge - Move Tutor
-  (102, 10200, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (102, 10200, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Exeggcute - Dream Eater - Move Tutor
-  (102, 10200, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (102, 10200, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Exeggcute - Endure - Move Tutor
-  (102, 10200, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (102, 10200, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Exeggcute - Explosion - Move Tutor
-  (102, 10200, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (102, 10200, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Exeggcute - Mimic - Move Tutor
-  (102, 10200, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (102, 10200, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Exeggcute - Psych Up - Move Tutor
-  (102, 10200, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (102, 10200, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Exeggcute - Rollout - Move Tutor
-  (102, 10200, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (102, 10200, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Exeggcute - Sleep Talk - Move Tutor
-  (102, 10200, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (102, 10200, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Exeggcute - Snore - Move Tutor
-  (102, 10200, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (102, 10200, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Exeggcute - Substitute - Move Tutor
-  (102, 10200, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (102, 10200, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Exeggcute - Swagger - Move Tutor
-  (102, 10200, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (102, 10200, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Exeggutor - Confusion - Level 1
   (103, 10300, 93, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Exeggutor - Barrage - Level 1
@@ -274,27 +274,27 @@ VALUES
   -- Exeggutor - Flash - HM05
   (103, 10300, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 28),
   -- Exeggutor - Double-Edge - Move Tutor
-  (103, 10300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 29),
+  (103, 10300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 29),
   -- Exeggutor - Dream Eater - Move Tutor
-  (103, 10300, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 30),
+  (103, 10300, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 30),
   -- Exeggutor - Endure - Move Tutor
-  (103, 10300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 31),
+  (103, 10300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 31),
   -- Exeggutor - Explosion - Move Tutor
-  (103, 10300, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
+  (103, 10300, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
   -- Exeggutor - Mimic - Move Tutor
-  (103, 10300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (103, 10300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Exeggutor - Psych Up - Move Tutor
-  (103, 10300, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (103, 10300, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Exeggutor - Rollout - Move Tutor
-  (103, 10300, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (103, 10300, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Exeggutor - Sleep Talk - Move Tutor
-  (103, 10300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (103, 10300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Exeggutor - Snore - Move Tutor
-  (103, 10300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (103, 10300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Exeggutor - Substitute - Move Tutor
-  (103, 10300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (103, 10300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Exeggutor - Swagger - Move Tutor
-  (103, 10300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (103, 10300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Cubone - Growl - Level 1
   (104, 10400, 45, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Cubone - Tail Whip - Level 5
@@ -386,43 +386,43 @@ VALUES
   -- Cubone - Swords Dance - Egg Move
   (104, 10400, 14, 7, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Cubone - Body Slam - Move Tutor
-  (104, 10400, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (104, 10400, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Cubone - Counter - Move Tutor
-  (104, 10400, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (104, 10400, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Cubone - Double-Edge - Move Tutor
-  (104, 10400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (104, 10400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Cubone - Dynamic Punch - Move Tutor
-  (104, 10400, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (104, 10400, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Cubone - Endure - Move Tutor
-  (104, 10400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (104, 10400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Cubone - Fire Punch - Move Tutor
-  (104, 10400, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (104, 10400, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Cubone - Icy Wind - Move Tutor
-  (104, 10400, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (104, 10400, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Cubone - Mega Kick - Move Tutor
-  (104, 10400, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (104, 10400, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Cubone - Mega Punch - Move Tutor
-  (104, 10400, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (104, 10400, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Cubone - Mimic - Move Tutor
-  (104, 10400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (104, 10400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Cubone - Mud-Slap - Move Tutor
-  (104, 10400, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (104, 10400, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Cubone - Rock Slide - Move Tutor
-  (104, 10400, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (104, 10400, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Cubone - Seismic Toss - Move Tutor
-  (104, 10400, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (104, 10400, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Cubone - Sleep Talk - Move Tutor
-  (104, 10400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (104, 10400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Cubone - Snore - Move Tutor
-  (104, 10400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (104, 10400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Cubone - Substitute - Move Tutor
-  (104, 10400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (104, 10400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Cubone - Swagger - Move Tutor
-  (104, 10400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (104, 10400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Cubone - Swords Dance - Move Tutor
-  (104, 10400, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (104, 10400, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
   -- Cubone - Thunder Punch - Move Tutor
-  (104, 10400, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (104, 10400, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
   -- Marowak - Growl - Level 1
   (105, 10500, 45, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Marowak - Tail Whip - Level 1
@@ -508,43 +508,43 @@ VALUES
   -- Marowak - Rock Smash - HM06
   (105, 10500, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 42),
   -- Marowak - Body Slam - Move Tutor
-  (105, 10500, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (105, 10500, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Marowak - Counter - Move Tutor
-  (105, 10500, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (105, 10500, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Marowak - Double-Edge - Move Tutor
-  (105, 10500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (105, 10500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Marowak - Dynamic Punch - Move Tutor
-  (105, 10500, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (105, 10500, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Marowak - Endure - Move Tutor
-  (105, 10500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (105, 10500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Marowak - Fire Punch - Move Tutor
-  (105, 10500, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (105, 10500, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Marowak - Icy Wind - Move Tutor
-  (105, 10500, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (105, 10500, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Marowak - Mega Kick - Move Tutor
-  (105, 10500, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (105, 10500, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Marowak - Mega Punch - Move Tutor
-  (105, 10500, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (105, 10500, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Marowak - Mimic - Move Tutor
-  (105, 10500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (105, 10500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Marowak - Mud-Slap - Move Tutor
-  (105, 10500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (105, 10500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Marowak - Rock Slide - Move Tutor
-  (105, 10500, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (105, 10500, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Marowak - Seismic Toss - Move Tutor
-  (105, 10500, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (105, 10500, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Marowak - Sleep Talk - Move Tutor
-  (105, 10500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (105, 10500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Marowak - Snore - Move Tutor
-  (105, 10500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (105, 10500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Marowak - Substitute - Move Tutor
-  (105, 10500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (105, 10500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Marowak - Swagger - Move Tutor
-  (105, 10500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (105, 10500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Marowak - Swords Dance - Move Tutor
-  (105, 10500, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (105, 10500, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Marowak - Thunder Punch - Move Tutor
-  (105, 10500, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (105, 10500, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Hitmonlee - Double Kick - Level 1
   (106, 10600, 24, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Hitmonlee - Revenge - Level 1
@@ -612,39 +612,39 @@ VALUES
   -- Hitmonlee - Rock Smash - HM06
   (106, 10600, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 33),
   -- Hitmonlee - Body Slam - Move Tutor
-  (106, 10600, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (106, 10600, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Hitmonlee - Counter - Move Tutor
-  (106, 10600, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (106, 10600, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Hitmonlee - Double-Edge - Move Tutor
-  (106, 10600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (106, 10600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Hitmonlee - Dynamic Punch - Move Tutor
-  (106, 10600, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (106, 10600, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Hitmonlee - Endure - Move Tutor
-  (106, 10600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (106, 10600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Hitmonlee - Mega Kick - Move Tutor
-  (106, 10600, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (106, 10600, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Hitmonlee - Mega Punch - Move Tutor
-  (106, 10600, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (106, 10600, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Hitmonlee - Metronome - Move Tutor
-  (106, 10600, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (106, 10600, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Hitmonlee - Mimic - Move Tutor
-  (106, 10600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (106, 10600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Hitmonlee - Mud-Slap - Move Tutor
-  (106, 10600, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (106, 10600, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Hitmonlee - Rock Slide - Move Tutor
-  (106, 10600, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (106, 10600, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Hitmonlee - Seismic Toss - Move Tutor
-  (106, 10600, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (106, 10600, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Hitmonlee - Sleep Talk - Move Tutor
-  (106, 10600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (106, 10600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Hitmonlee - Snore - Move Tutor
-  (106, 10600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (106, 10600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Hitmonlee - Substitute - Move Tutor
-  (106, 10600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (106, 10600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Hitmonlee - Swagger - Move Tutor
-  (106, 10600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (106, 10600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Hitmonlee - Swift - Move Tutor
-  (106, 10600, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (106, 10600, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Hitmonchan - Comet Punch - Level 1
   (107, 10700, 4, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Hitmonchan - Revenge - Level 1
@@ -710,45 +710,45 @@ VALUES
   -- Hitmonchan - Rock Smash - HM06
   (107, 10700, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 32),
   -- Hitmonchan - Body Slam - Move Tutor
-  (107, 10700, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (107, 10700, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Hitmonchan - Counter - Move Tutor
-  (107, 10700, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (107, 10700, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Hitmonchan - Double-Edge - Move Tutor
-  (107, 10700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (107, 10700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Hitmonchan - Dynamic Punch - Move Tutor
-  (107, 10700, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (107, 10700, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Hitmonchan - Endure - Move Tutor
-  (107, 10700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (107, 10700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Hitmonchan - Fire Punch - Move Tutor
-  (107, 10700, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (107, 10700, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Hitmonchan - Ice Punch - Move Tutor
-  (107, 10700, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (107, 10700, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Hitmonchan - Mega Kick - Move Tutor
-  (107, 10700, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (107, 10700, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Hitmonchan - Mega Punch - Move Tutor
-  (107, 10700, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (107, 10700, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Hitmonchan - Metronome - Move Tutor
-  (107, 10700, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (107, 10700, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Hitmonchan - Mimic - Move Tutor
-  (107, 10700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (107, 10700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Hitmonchan - Mud-Slap - Move Tutor
-  (107, 10700, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (107, 10700, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Hitmonchan - Rock Slide - Move Tutor
-  (107, 10700, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (107, 10700, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Hitmonchan - Seismic Toss - Move Tutor
-  (107, 10700, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (107, 10700, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Hitmonchan - Sleep Talk - Move Tutor
-  (107, 10700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (107, 10700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Hitmonchan - Snore - Move Tutor
-  (107, 10700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (107, 10700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Hitmonchan - Substitute - Move Tutor
-  (107, 10700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (107, 10700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Hitmonchan - Swagger - Move Tutor
-  (107, 10700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (107, 10700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Hitmonchan - Swift - Move Tutor
-  (107, 10700, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (107, 10700, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Hitmonchan - Thunder Punch - Move Tutor
-  (107, 10700, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (107, 10700, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Lickitung - Lick - Level 1
   (108, 10800, 122, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Lickitung - Supersonic - Level 7
@@ -856,53 +856,53 @@ VALUES
   -- Lickitung - Substitute - Egg Move
   (108, 10800, 164, 7, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Lickitung - Body Slam - Move Tutor
-  (108, 10800, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (108, 10800, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Lickitung - Counter - Move Tutor
-  (108, 10800, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (108, 10800, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Lickitung - Defense Curl - Move Tutor
-  (108, 10800, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (108, 10800, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Lickitung - Double-Edge - Move Tutor
-  (108, 10800, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (108, 10800, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Lickitung - Dream Eater - Move Tutor
-  (108, 10800, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (108, 10800, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Lickitung - Dynamic Punch - Move Tutor
-  (108, 10800, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (108, 10800, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Lickitung - Endure - Move Tutor
-  (108, 10800, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (108, 10800, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Lickitung - Fire Punch - Move Tutor
-  (108, 10800, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (108, 10800, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Lickitung - Ice Punch - Move Tutor
-  (108, 10800, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (108, 10800, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Lickitung - Icy Wind - Move Tutor
-  (108, 10800, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (108, 10800, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
   -- Lickitung - Mega Kick - Move Tutor
-  (108, 10800, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (108, 10800, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
   -- Lickitung - Mega Punch - Move Tutor
-  (108, 10800, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
+  (108, 10800, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
   -- Lickitung - Mimic - Move Tutor
-  (108, 10800, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
+  (108, 10800, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
   -- Lickitung - Mud-Slap - Move Tutor
-  (108, 10800, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
+  (108, 10800, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
   -- Lickitung - Psych Up - Move Tutor
-  (108, 10800, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
+  (108, 10800, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
   -- Lickitung - Rock Slide - Move Tutor
-  (108, 10800, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
+  (108, 10800, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
   -- Lickitung - Rollout - Move Tutor
-  (108, 10800, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
+  (108, 10800, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
   -- Lickitung - Seismic Toss - Move Tutor
-  (108, 10800, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
+  (108, 10800, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
   -- Lickitung - Sleep Talk - Move Tutor
-  (108, 10800, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
+  (108, 10800, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
   -- Lickitung - Snore - Move Tutor
-  (108, 10800, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
+  (108, 10800, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
   -- Lickitung - Substitute - Move Tutor
-  (108, 10800, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 74),
+  (108, 10800, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 74),
   -- Lickitung - Swagger - Move Tutor
-  (108, 10800, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 75),
+  (108, 10800, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 75),
   -- Lickitung - Swords Dance - Move Tutor
-  (108, 10800, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 76),
+  (108, 10800, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 76),
   -- Lickitung - Thunder Punch - Move Tutor
-  (108, 10800, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 77),
+  (108, 10800, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 77),
   -- Koffing - Poison Gas - Level 1
   (109, 10900, 139, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Koffing - Tackle - Level 1
@@ -982,21 +982,21 @@ VALUES
   -- Koffing - Will-O-Wisp - Egg Move
   (109, 10900, 261, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Koffing - Endure - Move Tutor
-  (109, 10900, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (109, 10900, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Koffing - Explosion - Move Tutor
-  (109, 10900, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (109, 10900, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Koffing - Mimic - Move Tutor
-  (109, 10900, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (109, 10900, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Koffing - Rollout - Move Tutor
-  (109, 10900, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (109, 10900, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Koffing - Sleep Talk - Move Tutor
-  (109, 10900, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (109, 10900, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Koffing - Snore - Move Tutor
-  (109, 10900, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (109, 10900, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Koffing - Substitute - Move Tutor
-  (109, 10900, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (109, 10900, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Koffing - Swagger - Move Tutor
-  (109, 10900, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (109, 10900, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Weezing - Poison Gas - Level 1
   (110, 11000, 139, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Weezing - Tackle - Level 1
@@ -1070,21 +1070,21 @@ VALUES
   -- Weezing - Flash - HM05
   (110, 11000, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 36),
   -- Weezing - Endure - Move Tutor
-  (110, 11000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (110, 11000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Weezing - Explosion - Move Tutor
-  (110, 11000, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (110, 11000, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Weezing - Mimic - Move Tutor
-  (110, 11000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (110, 11000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Weezing - Rollout - Move Tutor
-  (110, 11000, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (110, 11000, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Weezing - Sleep Talk - Move Tutor
-  (110, 11000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (110, 11000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Weezing - Snore - Move Tutor
-  (110, 11000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (110, 11000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Weezing - Substitute - Move Tutor
-  (110, 11000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (110, 11000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Weezing - Swagger - Move Tutor
-  (110, 11000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (110, 11000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Rhyhorn - Horn Attack - Level 1
   (111, 11100, 30, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Rhyhorn - Tail Whip - Level 1
@@ -1178,33 +1178,33 @@ VALUES
   -- Rhyhorn - Swords Dance - Egg Move
   (111, 11100, 14, 7, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Rhyhorn - Body Slam - Move Tutor
-  (111, 11100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (111, 11100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Rhyhorn - Counter - Move Tutor
-  (111, 11100, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (111, 11100, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Rhyhorn - Double-Edge - Move Tutor
-  (111, 11100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (111, 11100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Rhyhorn - Endure - Move Tutor
-  (111, 11100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (111, 11100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Rhyhorn - Icy Wind - Move Tutor
-  (111, 11100, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (111, 11100, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Rhyhorn - Mimic - Move Tutor
-  (111, 11100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (111, 11100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Rhyhorn - Mud-Slap - Move Tutor
-  (111, 11100, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (111, 11100, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Rhyhorn - Rock Slide - Move Tutor
-  (111, 11100, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (111, 11100, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Rhyhorn - Rollout - Move Tutor
-  (111, 11100, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (111, 11100, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Rhyhorn - Sleep Talk - Move Tutor
-  (111, 11100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (111, 11100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Rhyhorn - Snore - Move Tutor
-  (111, 11100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (111, 11100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Rhyhorn - Substitute - Move Tutor
-  (111, 11100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (111, 11100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Rhyhorn - Swagger - Move Tutor
-  (111, 11100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (111, 11100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Rhyhorn - Swords Dance - Move Tutor
-  (111, 11100, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (111, 11100, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Rhydon - Horn Attack - Level 1
   (112, 11200, 30, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Rhydon - Tail Whip - Level 1
@@ -1296,47 +1296,47 @@ VALUES
   -- Rhydon - Rock Smash - HM06
   (112, 11200, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 45),
   -- Rhydon - Body Slam - Move Tutor
-  (112, 11200, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (112, 11200, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Rhydon - Counter - Move Tutor
-  (112, 11200, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (112, 11200, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Rhydon - Double-Edge - Move Tutor
-  (112, 11200, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (112, 11200, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Rhydon - Dynamic Punch - Move Tutor
-  (112, 11200, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (112, 11200, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Rhydon - Endure - Move Tutor
-  (112, 11200, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (112, 11200, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Rhydon - Fire Punch - Move Tutor
-  (112, 11200, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (112, 11200, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Rhydon - Fury Cutter - Move Tutor
-  (112, 11200, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (112, 11200, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Rhydon - Icy Wind - Move Tutor
-  (112, 11200, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (112, 11200, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Rhydon - Mega Kick - Move Tutor
-  (112, 11200, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (112, 11200, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Rhydon - Mega Punch - Move Tutor
-  (112, 11200, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (112, 11200, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Rhydon - Mimic - Move Tutor
-  (112, 11200, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (112, 11200, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Rhydon - Mud-Slap - Move Tutor
-  (112, 11200, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (112, 11200, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Rhydon - Rock Slide - Move Tutor
-  (112, 11200, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (112, 11200, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Rhydon - Rollout - Move Tutor
-  (112, 11200, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (112, 11200, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Rhydon - Seismic Toss - Move Tutor
-  (112, 11200, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (112, 11200, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Rhydon - Sleep Talk - Move Tutor
-  (112, 11200, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (112, 11200, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Rhydon - Snore - Move Tutor
-  (112, 11200, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (112, 11200, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Rhydon - Substitute - Move Tutor
-  (112, 11200, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (112, 11200, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
   -- Rhydon - Swagger - Move Tutor
-  (112, 11200, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (112, 11200, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
   -- Rhydon - Swords Dance - Move Tutor
-  (112, 11200, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
+  (112, 11200, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
   -- Rhydon - Thunder Punch - Move Tutor
-  (112, 11200, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
+  (112, 11200, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
   -- Chansey - Pound - Level 1
   (113, 11300, 1, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Chansey - Growl - Level 1
@@ -1450,49 +1450,49 @@ VALUES
   -- Chansey - Substitute - Egg Move
   (113, 11300, 164, 7, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Chansey - Body Slam - Move Tutor
-  (113, 11300, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (113, 11300, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Chansey - Counter - Move Tutor
-  (113, 11300, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (113, 11300, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Chansey - Defense Curl - Move Tutor
-  (113, 11300, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (113, 11300, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Chansey - Double-Edge - Move Tutor
-  (113, 11300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (113, 11300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Chansey - Dream Eater - Move Tutor
-  (113, 11300, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (113, 11300, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Chansey - Dynamic Punch - Move Tutor
-  (113, 11300, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (113, 11300, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Chansey - Endure - Move Tutor
-  (113, 11300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (113, 11300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
   -- Chansey - Icy Wind - Move Tutor
-  (113, 11300, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (113, 11300, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
   -- Chansey - Mega Kick - Move Tutor
-  (113, 11300, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
+  (113, 11300, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
   -- Chansey - Mega Punch - Move Tutor
-  (113, 11300, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
+  (113, 11300, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
   -- Chansey - Metronome - Move Tutor
-  (113, 11300, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
+  (113, 11300, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
   -- Chansey - Mimic - Move Tutor
-  (113, 11300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
+  (113, 11300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
   -- Chansey - Mud-Slap - Move Tutor
-  (113, 11300, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
+  (113, 11300, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
   -- Chansey - Psych Up - Move Tutor
-  (113, 11300, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
+  (113, 11300, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
   -- Chansey - Rollout - Move Tutor
-  (113, 11300, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
+  (113, 11300, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
   -- Chansey - Seismic Toss - Move Tutor
-  (113, 11300, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
+  (113, 11300, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
   -- Chansey - Sleep Talk - Move Tutor
-  (113, 11300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
+  (113, 11300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
   -- Chansey - Snore - Move Tutor
-  (113, 11300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 74),
+  (113, 11300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 74),
   -- Chansey - Soft-Boiled - Move Tutor
-  (113, 11300, 135, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 75),
+  (113, 11300, 135, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 75),
   -- Chansey - Substitute - Move Tutor
-  (113, 11300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 76),
+  (113, 11300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 76),
   -- Chansey - Swagger - Move Tutor
-  (113, 11300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 77),
+  (113, 11300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 77),
   -- Chansey - Thunder Wave - Move Tutor
-  (113, 11300, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 78),
+  (113, 11300, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 78),
   -- Tangela - Ingrain - Level 1
   (114, 11400, 275, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tangela - Constrict - Level 1
@@ -1572,25 +1572,25 @@ VALUES
   -- Tangela - Reflect - Egg Move
   (114, 11400, 115, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Tangela - Body Slam - Move Tutor
-  (114, 11400, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (114, 11400, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Tangela - Double-Edge - Move Tutor
-  (114, 11400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (114, 11400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Tangela - Endure - Move Tutor
-  (114, 11400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (114, 11400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Tangela - Mimic - Move Tutor
-  (114, 11400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (114, 11400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Tangela - Psych Up - Move Tutor
-  (114, 11400, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (114, 11400, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Tangela - Sleep Talk - Move Tutor
-  (114, 11400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (114, 11400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Tangela - Snore - Move Tutor
-  (114, 11400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (114, 11400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Tangela - Substitute - Move Tutor
-  (114, 11400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (114, 11400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Tangela - Swagger - Move Tutor
-  (114, 11400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (114, 11400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Tangela - Swords Dance - Move Tutor
-  (114, 11400, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (114, 11400, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Kangaskhan - Comet Punch - Level 1
   (115, 11500, 4, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Kangaskhan - Leer - Level 1
@@ -1704,45 +1704,45 @@ VALUES
   -- Kangaskhan - Substitute - Egg Move
   (115, 11500, 164, 7, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Kangaskhan - Body Slam - Move Tutor
-  (115, 11500, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (115, 11500, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Kangaskhan - Counter - Move Tutor
-  (115, 11500, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (115, 11500, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Kangaskhan - Double-Edge - Move Tutor
-  (115, 11500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (115, 11500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Kangaskhan - Dynamic Punch - Move Tutor
-  (115, 11500, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (115, 11500, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Kangaskhan - Endure - Move Tutor
-  (115, 11500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (115, 11500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Kangaskhan - Fire Punch - Move Tutor
-  (115, 11500, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (115, 11500, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Kangaskhan - Fury Cutter - Move Tutor
-  (115, 11500, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (115, 11500, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
   -- Kangaskhan - Ice Punch - Move Tutor
-  (115, 11500, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (115, 11500, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
   -- Kangaskhan - Icy Wind - Move Tutor
-  (115, 11500, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
+  (115, 11500, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
   -- Kangaskhan - Mega Kick - Move Tutor
-  (115, 11500, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
+  (115, 11500, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
   -- Kangaskhan - Mega Punch - Move Tutor
-  (115, 11500, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
+  (115, 11500, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
   -- Kangaskhan - Mimic - Move Tutor
-  (115, 11500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
+  (115, 11500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
   -- Kangaskhan - Mud-Slap - Move Tutor
-  (115, 11500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
+  (115, 11500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
   -- Kangaskhan - Rock Slide - Move Tutor
-  (115, 11500, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
+  (115, 11500, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
   -- Kangaskhan - Seismic Toss - Move Tutor
-  (115, 11500, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
+  (115, 11500, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
   -- Kangaskhan - Sleep Talk - Move Tutor
-  (115, 11500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
+  (115, 11500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
   -- Kangaskhan - Snore - Move Tutor
-  (115, 11500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
+  (115, 11500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
   -- Kangaskhan - Substitute - Move Tutor
-  (115, 11500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 74),
+  (115, 11500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 74),
   -- Kangaskhan - Swagger - Move Tutor
-  (115, 11500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 75),
+  (115, 11500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 75),
   -- Kangaskhan - Thunder Punch - Move Tutor
-  (115, 11500, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 76),
+  (115, 11500, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 76),
   -- Horsea - Bubble - Level 1
   (116, 11600, 145, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Horsea - Smokescreen - Level 8
@@ -1810,23 +1810,23 @@ VALUES
   -- Horsea - Splash - Egg Move
   (116, 11600, 150, 7, NULL, 5, NULL, NULL, NULL, NULL, 33),
   -- Horsea - Double-Edge - Move Tutor
-  (116, 11600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (116, 11600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Horsea - Endure - Move Tutor
-  (116, 11600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (116, 11600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Horsea - Icy Wind - Move Tutor
-  (116, 11600, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (116, 11600, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Horsea - Mimic - Move Tutor
-  (116, 11600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (116, 11600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Horsea - Sleep Talk - Move Tutor
-  (116, 11600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (116, 11600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Horsea - Snore - Move Tutor
-  (116, 11600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (116, 11600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Horsea - Substitute - Move Tutor
-  (116, 11600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (116, 11600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Horsea - Swagger - Move Tutor
-  (116, 11600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (116, 11600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Horsea - Swift - Move Tutor
-  (116, 11600, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (116, 11600, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Seadra - Bubble - Level 1
   (117, 11700, 145, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Seadra - Smokescreen - Level 1
@@ -1888,23 +1888,23 @@ VALUES
   -- Seadra - Dive - HM08
   (117, 11700, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 30),
   -- Seadra - Double-Edge - Move Tutor
-  (117, 11700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 31),
+  (117, 11700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 31),
   -- Seadra - Endure - Move Tutor
-  (117, 11700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
+  (117, 11700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
   -- Seadra - Icy Wind - Move Tutor
-  (117, 11700, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (117, 11700, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Seadra - Mimic - Move Tutor
-  (117, 11700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (117, 11700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Seadra - Sleep Talk - Move Tutor
-  (117, 11700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (117, 11700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Seadra - Snore - Move Tutor
-  (117, 11700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (117, 11700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Seadra - Substitute - Move Tutor
-  (117, 11700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (117, 11700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Seadra - Swagger - Move Tutor
-  (117, 11700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (117, 11700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Seadra - Swift - Move Tutor
-  (117, 11700, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (117, 11700, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Goldeen - Peck - Level 1
   (118, 11800, 64, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Goldeen - Tail Whip - Level 1
@@ -1974,23 +1974,23 @@ VALUES
   -- Goldeen - Psybeam - Egg Move
   (118, 11800, 60, 7, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Goldeen - Double-Edge - Move Tutor
-  (118, 11800, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (118, 11800, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Goldeen - Endure - Move Tutor
-  (118, 11800, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (118, 11800, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Goldeen - Icy Wind - Move Tutor
-  (118, 11800, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (118, 11800, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Goldeen - Mimic - Move Tutor
-  (118, 11800, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (118, 11800, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Goldeen - Sleep Talk - Move Tutor
-  (118, 11800, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (118, 11800, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Goldeen - Snore - Move Tutor
-  (118, 11800, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (118, 11800, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Goldeen - Substitute - Move Tutor
-  (118, 11800, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (118, 11800, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Goldeen - Swagger - Move Tutor
-  (118, 11800, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (118, 11800, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Goldeen - Swift - Move Tutor
-  (118, 11800, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (118, 11800, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Seaking - Peck - Level 1
   (119, 11900, 64, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Seaking - Tail Whip - Level 1
@@ -2054,23 +2054,23 @@ VALUES
   -- Seaking - Dive - HM08
   (119, 11900, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 31),
   -- Seaking - Double-Edge - Move Tutor
-  (119, 11900, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
+  (119, 11900, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
   -- Seaking - Endure - Move Tutor
-  (119, 11900, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (119, 11900, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Seaking - Icy Wind - Move Tutor
-  (119, 11900, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (119, 11900, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Seaking - Mimic - Move Tutor
-  (119, 11900, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (119, 11900, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Seaking - Sleep Talk - Move Tutor
-  (119, 11900, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (119, 11900, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Seaking - Snore - Move Tutor
-  (119, 11900, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (119, 11900, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Seaking - Substitute - Move Tutor
-  (119, 11900, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (119, 11900, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Seaking - Swagger - Move Tutor
-  (119, 11900, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (119, 11900, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Seaking - Swift - Move Tutor
-  (119, 11900, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (119, 11900, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Staryu - Tackle - Level 1
   (120, 12000, 33, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Staryu - Harden - Level 1
@@ -2142,27 +2142,27 @@ VALUES
   -- Staryu - Dive - HM08
   (120, 12000, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 35),
   -- Staryu - Double-Edge - Move Tutor
-  (120, 12000, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (120, 12000, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Staryu - Endure - Move Tutor
-  (120, 12000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (120, 12000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Staryu - Icy Wind - Move Tutor
-  (120, 12000, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (120, 12000, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Staryu - Mimic - Move Tutor
-  (120, 12000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (120, 12000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Staryu - Psych Up - Move Tutor
-  (120, 12000, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (120, 12000, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Staryu - Sleep Talk - Move Tutor
-  (120, 12000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (120, 12000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Staryu - Snore - Move Tutor
-  (120, 12000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (120, 12000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Staryu - Substitute - Move Tutor
-  (120, 12000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (120, 12000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Staryu - Swagger - Move Tutor
-  (120, 12000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (120, 12000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Staryu - Swift - Move Tutor
-  (120, 12000, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (120, 12000, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Staryu - Thunder Wave - Move Tutor
-  (120, 12000, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (120, 12000, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Starmie - Water Gun - Level 1
   (121, 12100, 55, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Starmie - Rapid Spin - Level 1
@@ -2224,29 +2224,29 @@ VALUES
   -- Starmie - Dive - HM08
   (121, 12100, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 30),
   -- Starmie - Dream Eater - Move Tutor
-  (121, 12100, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 31),
+  (121, 12100, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 31),
   -- Starmie - Double-Edge - Move Tutor
-  (121, 12100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
+  (121, 12100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
   -- Starmie - Endure - Move Tutor
-  (121, 12100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (121, 12100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Starmie - Icy Wind - Move Tutor
-  (121, 12100, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (121, 12100, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Starmie - Mimic - Move Tutor
-  (121, 12100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (121, 12100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Starmie - Psych Up - Move Tutor
-  (121, 12100, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (121, 12100, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Starmie - Sleep Talk - Move Tutor
-  (121, 12100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (121, 12100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Starmie - Snore - Move Tutor
-  (121, 12100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (121, 12100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Starmie - Substitute - Move Tutor
-  (121, 12100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (121, 12100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Starmie - Swagger - Move Tutor
-  (121, 12100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (121, 12100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Starmie - Swift - Move Tutor
-  (121, 12100, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (121, 12100, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Starmie - Thunder Wave - Move Tutor
-  (121, 12100, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (121, 12100, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Mr. Mime - Barrier - Level 1
   (122, 12200, 112, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Mr. Mime - Confusion - Level 5
@@ -2354,45 +2354,45 @@ VALUES
   -- Mr. Mime - Trick - Egg Move
   (122, 12200, 271, 7, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Mr. Mime - Body Slam - Move Tutor
-  (122, 12200, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (122, 12200, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Mr. Mime - Counter - Move Tutor
-  (122, 12200, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (122, 12200, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Mr. Mime - Double-Edge - Move Tutor
-  (122, 12200, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (122, 12200, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Mr. Mime - Dream Eater - Move Tutor
-  (122, 12200, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (122, 12200, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Mr. Mime - Endure - Move Tutor
-  (122, 12200, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (122, 12200, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Mr. Mime - Fire Punch - Move Tutor
-  (122, 12200, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (122, 12200, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Mr. Mime - Ice Punch - Move Tutor
-  (122, 12200, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (122, 12200, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Mr. Mime - Mega Kick - Move Tutor
-  (122, 12200, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (122, 12200, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Mr. Mime - Mega Punch - Move Tutor
-  (122, 12200, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (122, 12200, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Mr. Mime - Metronome - Move Tutor
-  (122, 12200, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (122, 12200, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
   -- Mr. Mime - Mimic - Move Tutor
-  (122, 12200, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (122, 12200, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
   -- Mr. Mime - Mud-Slap - Move Tutor
-  (122, 12200, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
+  (122, 12200, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
   -- Mr. Mime - Psych Up - Move Tutor
-  (122, 12200, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
+  (122, 12200, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
   -- Mr. Mime - Seismic Toss - Move Tutor
-  (122, 12200, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
+  (122, 12200, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
   -- Mr. Mime - Sleep Talk - Move Tutor
-  (122, 12200, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
+  (122, 12200, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
   -- Mr. Mime - Snore - Move Tutor
-  (122, 12200, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
+  (122, 12200, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
   -- Mr. Mime - Substitute - Move Tutor
-  (122, 12200, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
+  (122, 12200, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
   -- Mr. Mime - Swagger - Move Tutor
-  (122, 12200, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
+  (122, 12200, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
   -- Mr. Mime - Thunder Punch - Move Tutor
-  (122, 12200, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
+  (122, 12200, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
   -- Mr. Mime - Thunder Wave - Move Tutor
-  (122, 12200, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
+  (122, 12200, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
   -- Scyther - Quick Attack - Level 1
   (123, 12300, 98, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Scyther - Leer - Level 1
@@ -2468,27 +2468,27 @@ VALUES
   -- Scyther - Silver Wind - Egg Move
   (123, 12300, 318, 7, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Scyther - Counter - Move Tutor
-  (123, 12300, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (123, 12300, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Scyther - Double-Edge - Move Tutor
-  (123, 12300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (123, 12300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Scyther - Endure - Move Tutor
-  (123, 12300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (123, 12300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Scyther - Fury Cutter - Move Tutor
-  (123, 12300, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (123, 12300, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Scyther - Mimic - Move Tutor
-  (123, 12300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (123, 12300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Scyther - Sleep Talk - Move Tutor
-  (123, 12300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (123, 12300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Scyther - Snore - Move Tutor
-  (123, 12300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (123, 12300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Scyther - Substitute - Move Tutor
-  (123, 12300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (123, 12300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Scyther - Swagger - Move Tutor
-  (123, 12300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (123, 12300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Scyther - Swift - Move Tutor
-  (123, 12300, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (123, 12300, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Scyther - Swords Dance - Move Tutor
-  (123, 12300, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (123, 12300, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Jynx - Pound - Level 1
   (124, 12400, 1, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Jynx - Lick - Level 1
@@ -2572,43 +2572,43 @@ VALUES
   -- Jynx - Flash - HM05
   (124, 12400, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 41),
   -- Jynx - Body Slam - Move Tutor
-  (124, 12400, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (124, 12400, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Jynx - Counter - Move Tutor
-  (124, 12400, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (124, 12400, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Jynx - Double-Edge - Move Tutor
-  (124, 12400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (124, 12400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Jynx - Dream Eater - Move Tutor
-  (124, 12400, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (124, 12400, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Jynx - Dynamic Punch - Move Tutor
-  (124, 12400, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (124, 12400, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Jynx - Endure - Move Tutor
-  (124, 12400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (124, 12400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Jynx - Ice Punch - Move Tutor
-  (124, 12400, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (124, 12400, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Jynx - Icy Wind - Move Tutor
-  (124, 12400, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (124, 12400, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Jynx - Mega Kick - Move Tutor
-  (124, 12400, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (124, 12400, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Jynx - Mega Punch - Move Tutor
-  (124, 12400, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (124, 12400, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Jynx - Metronome - Move Tutor
-  (124, 12400, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (124, 12400, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Jynx - Mimic - Move Tutor
-  (124, 12400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (124, 12400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Jynx - Mud-Slap - Move Tutor
-  (124, 12400, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (124, 12400, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Jynx - Psych Up - Move Tutor
-  (124, 12400, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (124, 12400, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Jynx - Seismic Toss - Move Tutor
-  (124, 12400, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (124, 12400, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Jynx - Sleep Talk - Move Tutor
-  (124, 12400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (124, 12400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Jynx - Snore - Move Tutor
-  (124, 12400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (124, 12400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Jynx - Substitute - Move Tutor
-  (124, 12400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (124, 12400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Jynx - Swagger - Move Tutor
-  (124, 12400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (124, 12400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Electabuzz - Quick Attack - Level 1
   (125, 12500, 98, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Electabuzz - Leer - Level 1
@@ -2676,43 +2676,43 @@ VALUES
   -- Electabuzz - Rock Smash - HM06
   (125, 12500, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 33),
   -- Electabuzz - Body Slam - Move Tutor
-  (125, 12500, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (125, 12500, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Electabuzz - Counter - Move Tutor
-  (125, 12500, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (125, 12500, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Electabuzz - Double-Edge - Move Tutor
-  (125, 12500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (125, 12500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Electabuzz - Dynamic Punch - Move Tutor
-  (125, 12500, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (125, 12500, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Electabuzz - Endure - Move Tutor
-  (125, 12500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (125, 12500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Electabuzz - Fire Punch - Move Tutor
-  (125, 12500, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (125, 12500, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Electabuzz - Ice Punch - Move Tutor
-  (125, 12500, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (125, 12500, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Electabuzz - Mega Kick - Move Tutor
-  (125, 12500, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (125, 12500, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Electabuzz - Mega Punch - Move Tutor
-  (125, 12500, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (125, 12500, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Electabuzz - Mimic - Move Tutor
-  (125, 12500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (125, 12500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Electabuzz - Mud-Slap - Move Tutor
-  (125, 12500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (125, 12500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Electabuzz - Seismic Toss - Move Tutor
-  (125, 12500, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (125, 12500, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Electabuzz - Sleep Talk - Move Tutor
-  (125, 12500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (125, 12500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Electabuzz - Snore - Move Tutor
-  (125, 12500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (125, 12500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Electabuzz - Substitute - Move Tutor
-  (125, 12500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (125, 12500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Electabuzz - Swagger - Move Tutor
-  (125, 12500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (125, 12500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Electabuzz - Swift - Move Tutor
-  (125, 12500, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (125, 12500, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Electabuzz - Thunder Punch - Move Tutor
-  (125, 12500, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (125, 12500, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Electabuzz - Thunder Wave - Move Tutor
-  (125, 12500, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (125, 12500, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Magmar - Ember - Level 1
   (126, 12600, 52, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Magmar - Leer - Level 1
@@ -2780,37 +2780,37 @@ VALUES
   -- Magmar - Rock Smash - HM06
   (126, 12600, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 33),
   -- Magmar - Body Slam - Move Tutor
-  (126, 12600, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (126, 12600, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Magmar - Counter - Move Tutor
-  (126, 12600, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (126, 12600, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Magmar - Double-Edge - Move Tutor
-  (126, 12600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (126, 12600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Magmar - Dynamic Punch - Move Tutor
-  (126, 12600, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (126, 12600, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Magmar - Endure - Move Tutor
-  (126, 12600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (126, 12600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Magmar - Fire Punch - Move Tutor
-  (126, 12600, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (126, 12600, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Magmar - Mega Kick - Move Tutor
-  (126, 12600, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (126, 12600, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Magmar - Mega Punch - Move Tutor
-  (126, 12600, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (126, 12600, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Magmar - Mimic - Move Tutor
-  (126, 12600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (126, 12600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Magmar - Mud-Slap - Move Tutor
-  (126, 12600, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (126, 12600, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Magmar - Seismic Toss - Move Tutor
-  (126, 12600, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (126, 12600, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Magmar - Sleep Talk - Move Tutor
-  (126, 12600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (126, 12600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Magmar - Snore - Move Tutor
-  (126, 12600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (126, 12600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Magmar - Substitute - Move Tutor
-  (126, 12600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (126, 12600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Magmar - Swagger - Move Tutor
-  (126, 12600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (126, 12600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Magmar - Thunder Punch - Move Tutor
-  (126, 12600, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (126, 12600, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Pinsir - Vise Grip - Level 1
   (127, 12700, 11, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pinsir - Focus Energy - Level 1
@@ -2886,29 +2886,29 @@ VALUES
   -- Pinsir - Fury Attack - Egg Move
   (127, 12700, 31, 7, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Pinsir - Body Slam - Move Tutor
-  (127, 12700, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (127, 12700, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Pinsir - Double-Edge - Move Tutor
-  (127, 12700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (127, 12700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Pinsir - Endure - Move Tutor
-  (127, 12700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (127, 12700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Pinsir - Fury Cutter - Move Tutor
-  (127, 12700, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (127, 12700, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Pinsir - Mimic - Move Tutor
-  (127, 12700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (127, 12700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Pinsir - Rock Slide - Move Tutor
-  (127, 12700, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (127, 12700, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Pinsir - Seismic Toss - Move Tutor
-  (127, 12700, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (127, 12700, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Pinsir - Sleep Talk - Move Tutor
-  (127, 12700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (127, 12700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Pinsir - Snore - Move Tutor
-  (127, 12700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (127, 12700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Pinsir - Substitute - Move Tutor
-  (127, 12700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (127, 12700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Pinsir - Swagger - Move Tutor
-  (127, 12700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (127, 12700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Pinsir - Swords Dance - Move Tutor
-  (127, 12700, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (127, 12700, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Tauros - Tackle - Level 1
   (128, 12800, 33, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tauros - Tail Whip - Level 1
@@ -2988,23 +2988,23 @@ VALUES
   -- Tauros - Rock Smash - HM06
   (128, 12800, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 39),
   -- Tauros - Body Slam - Move Tutor
-  (128, 12800, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (128, 12800, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Tauros - Double-Edge - Move Tutor
-  (128, 12800, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (128, 12800, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Tauros - Endure - Move Tutor
-  (128, 12800, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (128, 12800, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Tauros - Icy Wind - Move Tutor
-  (128, 12800, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (128, 12800, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Tauros - Mimic - Move Tutor
-  (128, 12800, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (128, 12800, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Tauros - Sleep Talk - Move Tutor
-  (128, 12800, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (128, 12800, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Tauros - Snore - Move Tutor
-  (128, 12800, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (128, 12800, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Tauros - Substitute - Move Tutor
-  (128, 12800, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (128, 12800, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Tauros - Swagger - Move Tutor
-  (128, 12800, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (128, 12800, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Magikarp - Splash - Level 1
   (129, 12900, 150, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Magikarp - Tackle - Level 15
@@ -3090,25 +3090,25 @@ VALUES
   -- Gyarados - Dive - HM08
   (130, 13000, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 39),
   -- Gyarados - Body Slam - Move Tutor
-  (130, 13000, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (130, 13000, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Gyarados - Double-Edge - Move Tutor
-  (130, 13000, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (130, 13000, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Gyarados - Endure - Move Tutor
-  (130, 13000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (130, 13000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Gyarados - Icy Wind - Move Tutor
-  (130, 13000, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (130, 13000, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Gyarados - Mimic - Move Tutor
-  (130, 13000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (130, 13000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Gyarados - Sleep Talk - Move Tutor
-  (130, 13000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (130, 13000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Gyarados - Snore - Move Tutor
-  (130, 13000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (130, 13000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Gyarados - Substitute - Move Tutor
-  (130, 13000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (130, 13000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Gyarados - Swagger - Move Tutor
-  (130, 13000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (130, 13000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Gyarados - Thunder Wave - Move Tutor
-  (130, 13000, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (130, 13000, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Lapras - Water Gun - Level 1
   (131, 13100, 55, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Lapras - Growl - Level 1
@@ -3206,25 +3206,25 @@ VALUES
   -- Lapras - Tickle - Egg Move
   (131, 13100, 321, 7, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Lapras - Body Slam - Move Tutor
-  (131, 13100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (131, 13100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Lapras - Double-Edge - Move Tutor
-  (131, 13100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (131, 13100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Lapras - Dream Eater - Move Tutor
-  (131, 13100, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (131, 13100, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Lapras - Endure - Move Tutor
-  (131, 13100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (131, 13100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Lapras - Icy Wind - Move Tutor
-  (131, 13100, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (131, 13100, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Lapras - Mimic - Move Tutor
-  (131, 13100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (131, 13100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Lapras - Sleep Talk - Move Tutor
-  (131, 13100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (131, 13100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Lapras - Snore - Move Tutor
-  (131, 13100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (131, 13100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Lapras - Substitute - Move Tutor
-  (131, 13100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (131, 13100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Lapras - Swagger - Move Tutor
-  (131, 13100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (131, 13100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Ditto - Transform - Level 1
   (132, 13200, 144, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Eevee - Tackle - Level 1
@@ -3288,25 +3288,25 @@ VALUES
   -- Eevee - Wish - Egg Move
   (133, 13300, 273, 7, NULL, 5, NULL, NULL, NULL, NULL, 30),
   -- Eevee - Body Slam - Move Tutor
-  (133, 13300, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 31),
+  (133, 13300, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 31),
   -- Eevee - Double-Edge - Move Tutor
-  (133, 13300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
+  (133, 13300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
   -- Eevee - Endure - Move Tutor
-  (133, 13300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (133, 13300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Eevee - Mimic - Move Tutor
-  (133, 13300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (133, 13300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Eevee - Mud-Slap - Move Tutor
-  (133, 13300, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (133, 13300, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Eevee - Sleep Talk - Move Tutor
-  (133, 13300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (133, 13300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Eevee - Snore - Move Tutor
-  (133, 13300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (133, 13300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Eevee - Substitute - Move Tutor
-  (133, 13300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (133, 13300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Eevee - Swagger - Move Tutor
-  (133, 13300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (133, 13300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Eevee - Swift - Move Tutor
-  (133, 13300, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (133, 13300, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Vaporeon - Tackle - Level 1
   (134, 13400, 33, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Vaporeon - Tail Whip - Level 1
@@ -3378,27 +3378,27 @@ VALUES
   -- Vaporeon - Dive - HM08
   (134, 13400, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 35),
   -- Vaporeon - Body Slam - Move Tutor
-  (134, 13400, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (134, 13400, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Vaporeon - Double-Edge - Move Tutor
-  (134, 13400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (134, 13400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Vaporeon - Endure - Move Tutor
-  (134, 13400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (134, 13400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Vaporeon - Icy Wind - Move Tutor
-  (134, 13400, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (134, 13400, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Vaporeon - Mimic - Move Tutor
-  (134, 13400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (134, 13400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Vaporeon - Mud-Slap - Move Tutor
-  (134, 13400, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (134, 13400, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Vaporeon - Sleep Talk - Move Tutor
-  (134, 13400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (134, 13400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Vaporeon - Snore - Move Tutor
-  (134, 13400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (134, 13400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Vaporeon - Substitute - Move Tutor
-  (134, 13400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (134, 13400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Vaporeon - Swagger - Move Tutor
-  (134, 13400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (134, 13400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Vaporeon - Swift - Move Tutor
-  (134, 13400, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (134, 13400, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Jolteon - Tackle - Level 1
   (135, 13500, 33, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Jolteon - Tail Whip - Level 1
@@ -3464,27 +3464,27 @@ VALUES
   -- Jolteon - Flash - HM05
   (135, 13500, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 32),
   -- Jolteon - Body Slam - Move Tutor
-  (135, 13500, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (135, 13500, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Jolteon - Double-Edge - Move Tutor
-  (135, 13500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (135, 13500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Jolteon - Endure - Move Tutor
-  (135, 13500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (135, 13500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Jolteon - Mimic - Move Tutor
-  (135, 13500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (135, 13500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Jolteon - Mud-Slap - Move Tutor
-  (135, 13500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (135, 13500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Jolteon - Sleep Talk - Move Tutor
-  (135, 13500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (135, 13500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Jolteon - Snore - Move Tutor
-  (135, 13500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (135, 13500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Jolteon - Substitute - Move Tutor
-  (135, 13500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (135, 13500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Jolteon - Swagger - Move Tutor
-  (135, 13500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (135, 13500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Jolteon - Swift - Move Tutor
-  (135, 13500, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (135, 13500, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Jolteon - Thunder Wave - Move Tutor
-  (135, 13500, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (135, 13500, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Flareon - Tackle - Level 1
   (136, 13600, 33, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Flareon - Tail Whip - Level 1
@@ -3548,25 +3548,25 @@ VALUES
   -- Flareon - Overheat - TM50
   (136, 13600, 315, 7, NULL, 2, NULL, NULL, 7002050, NULL, 31),
   -- Flareon - Body Slam - Move Tutor
-  (136, 13600, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
+  (136, 13600, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
   -- Flareon - Double-Edge - Move Tutor
-  (136, 13600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (136, 13600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Flareon - Endure - Move Tutor
-  (136, 13600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (136, 13600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Flareon - Mimic - Move Tutor
-  (136, 13600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (136, 13600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Flareon - Mud-Slap - Move Tutor
-  (136, 13600, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (136, 13600, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Flareon - Sleep Talk - Move Tutor
-  (136, 13600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (136, 13600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Flareon - Snore - Move Tutor
-  (136, 13600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (136, 13600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Flareon - Substitute - Move Tutor
-  (136, 13600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (136, 13600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Flareon - Swagger - Move Tutor
-  (136, 13600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (136, 13600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Flareon - Swift - Move Tutor
-  (136, 13600, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (136, 13600, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Porygon - Tackle - Level 1
   (137, 13700, 33, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Porygon - Conversion - Level 1
@@ -3638,29 +3638,29 @@ VALUES
   -- Porygon - Flash - HM05
   (137, 13700, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 35),
   -- Porygon - Double-Edge - Move Tutor
-  (137, 13700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (137, 13700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Porygon - Dream Eater - Move Tutor
-  (137, 13700, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (137, 13700, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Porygon - Endure - Move Tutor
-  (137, 13700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (137, 13700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Porygon - Icy Wind - Move Tutor
-  (137, 13700, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (137, 13700, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Porygon - Mimic - Move Tutor
-  (137, 13700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (137, 13700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Porygon - Psych Up - Move Tutor
-  (137, 13700, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (137, 13700, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Porygon - Sleep Talk - Move Tutor
-  (137, 13700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (137, 13700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Porygon - Snore - Move Tutor
-  (137, 13700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (137, 13700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Porygon - Substitute - Move Tutor
-  (137, 13700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (137, 13700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Porygon - Swagger - Move Tutor
-  (137, 13700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (137, 13700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Porygon - Swift - Move Tutor
-  (137, 13700, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (137, 13700, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Porygon - Thunder Wave - Move Tutor
-  (137, 13700, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (137, 13700, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Omanyte - Constrict - Level 1
   (138, 13800, 132, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Omanyte - Withdraw - Level 1
@@ -3740,27 +3740,27 @@ VALUES
   -- Omanyte - Supersonic - Egg Move
   (138, 13800, 48, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Omanyte - Body Slam - Move Tutor
-  (138, 13800, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (138, 13800, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Omanyte - Double-Edge - Move Tutor
-  (138, 13800, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (138, 13800, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Omanyte - Endure - Move Tutor
-  (138, 13800, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (138, 13800, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Omanyte - Icy Wind - Move Tutor
-  (138, 13800, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (138, 13800, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Omanyte - Mimic - Move Tutor
-  (138, 13800, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (138, 13800, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Omanyte - Rock Slide - Move Tutor
-  (138, 13800, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (138, 13800, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Omanyte - Rollout - Move Tutor
-  (138, 13800, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (138, 13800, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Omanyte - Sleep Talk - Move Tutor
-  (138, 13800, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (138, 13800, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Omanyte - Snore - Move Tutor
-  (138, 13800, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (138, 13800, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Omanyte - Substitute - Move Tutor
-  (138, 13800, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (138, 13800, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Omanyte - Swagger - Move Tutor
-  (138, 13800, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (138, 13800, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Omastar - Constrict - Level 1
   (139, 13900, 132, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Omastar - Withdraw - Level 1
@@ -3834,29 +3834,29 @@ VALUES
   -- Omastar - Dive - HM08
   (139, 13900, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 36),
   -- Omastar - Body Slam - Move Tutor
-  (139, 13900, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (139, 13900, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Omastar - Double-Edge - Move Tutor
-  (139, 13900, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (139, 13900, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Omastar - Endure - Move Tutor
-  (139, 13900, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (139, 13900, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Omastar - Icy Wind - Move Tutor
-  (139, 13900, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (139, 13900, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Omastar - Mimic - Move Tutor
-  (139, 13900, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (139, 13900, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Omastar - Rock Slide - Move Tutor
-  (139, 13900, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (139, 13900, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Omastar - Rollout - Move Tutor
-  (139, 13900, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (139, 13900, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Omastar - Seismic Toss - Move Tutor
-  (139, 13900, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (139, 13900, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Omastar - Sleep Talk - Move Tutor
-  (139, 13900, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (139, 13900, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Omastar - Snore - Move Tutor
-  (139, 13900, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (139, 13900, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Omastar - Substitute - Move Tutor
-  (139, 13900, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (139, 13900, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Omastar - Swagger - Move Tutor
-  (139, 13900, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (139, 13900, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Kabuto - Scratch - Level 1
   (140, 14000, 10, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Kabuto - Harden - Level 1
@@ -3940,27 +3940,27 @@ VALUES
   -- Kabuto - Rapid Spin - Egg Move
   (140, 14000, 229, 7, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Kabuto - Body Slam - Move Tutor
-  (140, 14000, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (140, 14000, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Kabuto - Double-Edge - Move Tutor
-  (140, 14000, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (140, 14000, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Kabuto - Endure - Move Tutor
-  (140, 14000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (140, 14000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Kabuto - Icy Wind - Move Tutor
-  (140, 14000, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (140, 14000, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Kabuto - Mimic - Move Tutor
-  (140, 14000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (140, 14000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Kabuto - Rock Slide - Move Tutor
-  (140, 14000, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (140, 14000, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Kabuto - Rollout - Move Tutor
-  (140, 14000, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (140, 14000, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Kabuto - Sleep Talk - Move Tutor
-  (140, 14000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (140, 14000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Kabuto - Snore - Move Tutor
-  (140, 14000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (140, 14000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Kabuto - Substitute - Move Tutor
-  (140, 14000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (140, 14000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Kabuto - Swagger - Move Tutor
-  (140, 14000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (140, 14000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Kabutops - Fury Cutter - Level 1
   (141, 14100, 210, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Kabutops - Scratch - Level 1
@@ -4046,35 +4046,35 @@ VALUES
   -- Kabutops - Dive - HM08
   (141, 14100, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 42),
   -- Kabutops - Body Slam - Move Tutor
-  (141, 14100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (141, 14100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Kabutops - Double-Edge - Move Tutor
-  (141, 14100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (141, 14100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Kabutops - Endure - Move Tutor
-  (141, 14100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (141, 14100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Kabutops - Fury Cutter - Move Tutor
-  (141, 14100, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (141, 14100, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Kabutops - Icy Wind - Move Tutor
-  (141, 14100, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (141, 14100, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Kabutops - Mega Kick - Move Tutor
-  (141, 14100, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (141, 14100, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Kabutops - Mimic - Move Tutor
-  (141, 14100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (141, 14100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Kabutops - Rock Slide - Move Tutor
-  (141, 14100, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (141, 14100, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Kabutops - Rollout - Move Tutor
-  (141, 14100, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (141, 14100, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Kabutops - Seismic Toss - Move Tutor
-  (141, 14100, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (141, 14100, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Kabutops - Sleep Talk - Move Tutor
-  (141, 14100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (141, 14100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Kabutops - Snore - Move Tutor
-  (141, 14100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (141, 14100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Kabutops - Substitute - Move Tutor
-  (141, 14100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (141, 14100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Kabutops - Swagger - Move Tutor
-  (141, 14100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (141, 14100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Kabutops - Swords Dance - Move Tutor
-  (141, 14100, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (141, 14100, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Aerodactyl - Wing Attack - Level 1
   (142, 14200, 17, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Aerodactyl - Agility - Level 8
@@ -4162,23 +4162,23 @@ VALUES
   -- Aerodactyl - Whirlwind - Egg Move
   (142, 14200, 18, 7, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Aerodactyl - Double-Edge - Move Tutor
-  (142, 14200, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (142, 14200, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Aerodactyl - Endure - Move Tutor
-  (142, 14200, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (142, 14200, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Aerodactyl - Mimic - Move Tutor
-  (142, 14200, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (142, 14200, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Aerodactyl - Rock Slide - Move Tutor
-  (142, 14200, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (142, 14200, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Aerodactyl - Sleep Talk - Move Tutor
-  (142, 14200, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (142, 14200, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Aerodactyl - Snore - Move Tutor
-  (142, 14200, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (142, 14200, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Aerodactyl - Substitute - Move Tutor
-  (142, 14200, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (142, 14200, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Aerodactyl - Swagger - Move Tutor
-  (142, 14200, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (142, 14200, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Aerodactyl - Swift - Move Tutor
-  (142, 14200, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (142, 14200, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Snorlax - Tackle - Level 1
   (143, 14300, 33, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Snorlax - Amnesia - Level 5
@@ -4282,51 +4282,51 @@ VALUES
   -- Snorlax - Substitute - Egg Move
   (143, 14300, 164, 7, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Snorlax - Body Slam - Move Tutor
-  (143, 14300, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (143, 14300, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Snorlax - Counter - Move Tutor
-  (143, 14300, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (143, 14300, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Snorlax - Defense Curl - Move Tutor
-  (143, 14300, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (143, 14300, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Snorlax - Double-Edge - Move Tutor
-  (143, 14300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (143, 14300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Snorlax - Dynamic Punch - Move Tutor
-  (143, 14300, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (143, 14300, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Snorlax - Endure - Move Tutor
-  (143, 14300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (143, 14300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Snorlax - Fire Punch - Move Tutor
-  (143, 14300, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (143, 14300, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Snorlax - Ice Punch - Move Tutor
-  (143, 14300, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (143, 14300, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Snorlax - Icy Wind - Move Tutor
-  (143, 14300, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (143, 14300, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Snorlax - Mega Kick - Move Tutor
-  (143, 14300, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (143, 14300, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Snorlax - Mega Punch - Move Tutor
-  (143, 14300, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (143, 14300, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Snorlax - Metronome - Move Tutor
-  (143, 14300, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (143, 14300, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
   -- Snorlax - Mimic - Move Tutor
-  (143, 14300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (143, 14300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
   -- Snorlax - Mud-Slap - Move Tutor
-  (143, 14300, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
+  (143, 14300, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
   -- Snorlax - Psych Up - Move Tutor
-  (143, 14300, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
+  (143, 14300, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
   -- Snorlax - Rock Slide - Move Tutor
-  (143, 14300, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
+  (143, 14300, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
   -- Snorlax - Rollout - Move Tutor
-  (143, 14300, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
+  (143, 14300, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
   -- Snorlax - Seismic Toss - Move Tutor
-  (143, 14300, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
+  (143, 14300, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
   -- Snorlax - Sleep Talk - Move Tutor
-  (143, 14300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
+  (143, 14300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
   -- Snorlax - Snore - Move Tutor
-  (143, 14300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
+  (143, 14300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
   -- Snorlax - Substitute - Move Tutor
-  (143, 14300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
+  (143, 14300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
   -- Snorlax - Swagger - Move Tutor
-  (143, 14300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
+  (143, 14300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
   -- Snorlax - Thunder Punch - Move Tutor
-  (143, 14300, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 74),
+  (143, 14300, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 74),
   -- Articuno - Gust - Level 1
   (144, 14400, 16, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Articuno - Powder Snow - Level 1
@@ -4392,25 +4392,25 @@ VALUES
   -- Articuno - Rock Smash - HM06
   (144, 14400, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 32),
   -- Articuno - Double-Edge - Move Tutor
-  (144, 14400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (144, 14400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Articuno - Endure - Move Tutor
-  (144, 14400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (144, 14400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Articuno - Icy Wind - Move Tutor
-  (144, 14400, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (144, 14400, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Articuno - Mimic - Move Tutor
-  (144, 14400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (144, 14400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Articuno - Mud-Slap - Move Tutor
-  (144, 14400, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (144, 14400, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Articuno - Sleep Talk - Move Tutor
-  (144, 14400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (144, 14400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Articuno - Snore - Move Tutor
-  (144, 14400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (144, 14400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Articuno - Substitute - Move Tutor
-  (144, 14400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (144, 14400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Articuno - Swagger - Move Tutor
-  (144, 14400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (144, 14400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Articuno - Swift - Move Tutor
-  (144, 14400, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (144, 14400, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Zapdos - Peck - Level 1
   (145, 14500, 64, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Zapdos - Thunder Shock - Level 1
@@ -4476,25 +4476,25 @@ VALUES
   -- Zapdos - Rock Smash - HM06
   (145, 14500, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 32),
   -- Zapdos - Double-Edge - Move Tutor
-  (145, 14500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (145, 14500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Zapdos - Endure - Move Tutor
-  (145, 14500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (145, 14500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Zapdos - Mimic - Move Tutor
-  (145, 14500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (145, 14500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Zapdos - Mud-Slap - Move Tutor
-  (145, 14500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (145, 14500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Zapdos - Sleep Talk - Move Tutor
-  (145, 14500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (145, 14500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Zapdos - Snore - Move Tutor
-  (145, 14500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (145, 14500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Zapdos - Substitute - Move Tutor
-  (145, 14500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (145, 14500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Zapdos - Swagger - Move Tutor
-  (145, 14500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (145, 14500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Zapdos - Swift - Move Tutor
-  (145, 14500, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (145, 14500, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Zapdos - Thunder Wave - Move Tutor
-  (145, 14500, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (145, 14500, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Moltres - Wing Attack - Level 1
   (146, 14600, 17, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Moltres - Ember - Level 1
@@ -4558,23 +4558,23 @@ VALUES
   -- Moltres - Rock Smash - HM06
   (146, 14600, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 31),
   -- Moltres - Double-Edge - Move Tutor
-  (146, 14600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
+  (146, 14600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
   -- Moltres - Endure - Move Tutor
-  (146, 14600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (146, 14600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Moltres - Mimic - Move Tutor
-  (146, 14600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (146, 14600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Moltres - Mud-Slap - Move Tutor
-  (146, 14600, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (146, 14600, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Moltres - Sleep Talk - Move Tutor
-  (146, 14600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (146, 14600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Moltres - Snore - Move Tutor
-  (146, 14600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (146, 14600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Moltres - Substitute - Move Tutor
-  (146, 14600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (146, 14600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Moltres - Swagger - Move Tutor
-  (146, 14600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (146, 14600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Moltres - Swift - Move Tutor
-  (146, 14600, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (146, 14600, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Dratini - Wrap - Level 1
   (147, 14700, 35, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Dratini - Leer - Level 1
@@ -4660,27 +4660,27 @@ VALUES
   -- Dratini - Supersonic - Egg Move
   (147, 14700, 48, 7, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Dratini - Body Slam - Move Tutor
-  (147, 14700, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (147, 14700, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Dratini - Double-Edge - Move Tutor
-  (147, 14700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (147, 14700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Dratini - Endure - Move Tutor
-  (147, 14700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (147, 14700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Dratini - Icy Wind - Move Tutor
-  (147, 14700, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (147, 14700, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Dratini - Mimic - Move Tutor
-  (147, 14700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (147, 14700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Dratini - Sleep Talk - Move Tutor
-  (147, 14700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (147, 14700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Dratini - Snore - Move Tutor
-  (147, 14700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (147, 14700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Dratini - Substitute - Move Tutor
-  (147, 14700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (147, 14700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Dratini - Swagger - Move Tutor
-  (147, 14700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (147, 14700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Dratini - Swift - Move Tutor
-  (147, 14700, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (147, 14700, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Dratini - Thunder Wave - Move Tutor
-  (147, 14700, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (147, 14700, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Dragonair - Wrap - Level 1
   (148, 14800, 35, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Dragonair - Leer - Level 1
@@ -4758,27 +4758,27 @@ VALUES
   -- Dragonair - Waterfall - HM07
   (148, 14800, 127, 7, NULL, 3, NULL, NULL, 7003007, NULL, 38),
   -- Dragonair - Body Slam - Move Tutor
-  (148, 14800, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (148, 14800, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Dragonair - Double-Edge - Move Tutor
-  (148, 14800, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (148, 14800, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Dragonair - Endure - Move Tutor
-  (148, 14800, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (148, 14800, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Dragonair - Icy Wind - Move Tutor
-  (148, 14800, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (148, 14800, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Dragonair - Mimic - Move Tutor
-  (148, 14800, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (148, 14800, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Dragonair - Sleep Talk - Move Tutor
-  (148, 14800, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (148, 14800, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Dragonair - Snore - Move Tutor
-  (148, 14800, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (148, 14800, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Dragonair - Substitute - Move Tutor
-  (148, 14800, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (148, 14800, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Dragonair - Swagger - Move Tutor
-  (148, 14800, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (148, 14800, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Dragonair - Swift - Move Tutor
-  (148, 14800, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (148, 14800, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Dragonair - Thunder Wave - Move Tutor
-  (148, 14800, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (148, 14800, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Dragonite - Wrap - Level 1
   (149, 14900, 35, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Dragonite - Leer - Level 1
@@ -4886,39 +4886,39 @@ VALUES
   -- Dragonite - Dive - HM08
   (149, 14900, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 53),
   -- Dragonite - Body Slam - Move Tutor
-  (149, 14900, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (149, 14900, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Dragonite - Double-Edge - Move Tutor
-  (149, 14900, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (149, 14900, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Dragonite - Dynamic Punch - Move Tutor
-  (149, 14900, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (149, 14900, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Dragonite - Endure - Move Tutor
-  (149, 14900, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (149, 14900, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Dragonite - Fire Punch - Move Tutor
-  (149, 14900, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (149, 14900, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Dragonite - Fury Cutter - Move Tutor
-  (149, 14900, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (149, 14900, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Dragonite - Ice Punch - Move Tutor
-  (149, 14900, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (149, 14900, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Dragonite - Icy Wind - Move Tutor
-  (149, 14900, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (149, 14900, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Dragonite - Mimic - Move Tutor
-  (149, 14900, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (149, 14900, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Dragonite - Mud-Slap - Move Tutor
-  (149, 14900, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (149, 14900, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
   -- Dragonite - Sleep Talk - Move Tutor
-  (149, 14900, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (149, 14900, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
   -- Dragonite - Snore - Move Tutor
-  (149, 14900, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
+  (149, 14900, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
   -- Dragonite - Substitute - Move Tutor
-  (149, 14900, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
+  (149, 14900, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
   -- Dragonite - Swagger - Move Tutor
-  (149, 14900, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
+  (149, 14900, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
   -- Dragonite - Swift - Move Tutor
-  (149, 14900, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
+  (149, 14900, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
   -- Dragonite - Thunder Punch - Move Tutor
-  (149, 14900, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
+  (149, 14900, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
   -- Dragonite - Thunder Wave - Move Tutor
-  (149, 14900, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
+  (149, 14900, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
   -- Mewtwo - Confusion - Level 1
   (150, 15000, 93, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Mewtwo - Disable - Level 1
@@ -5028,51 +5028,51 @@ VALUES
   -- Mewtwo - Rock Smash - HM06
   (150, 15000, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 54),
   -- Mewtwo - Body Slam - Move Tutor
-  (150, 15000, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (150, 15000, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Mewtwo - Counter - Move Tutor
-  (150, 15000, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (150, 15000, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Mewtwo - Double-Edge - Move Tutor
-  (150, 15000, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (150, 15000, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Mewtwo - Dream Eater - Move Tutor
-  (150, 15000, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (150, 15000, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Mewtwo - Dynamic Punch - Move Tutor
-  (150, 15000, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (150, 15000, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Mewtwo - Endure - Move Tutor
-  (150, 15000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (150, 15000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Mewtwo - Fire Punch - Move Tutor
-  (150, 15000, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (150, 15000, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Mewtwo - Ice Punch - Move Tutor
-  (150, 15000, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (150, 15000, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Mewtwo - Icy Wind - Move Tutor
-  (150, 15000, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (150, 15000, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
   -- Mewtwo - Mega Kick - Move Tutor
-  (150, 15000, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (150, 15000, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
   -- Mewtwo - Mega Punch - Move Tutor
-  (150, 15000, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
+  (150, 15000, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
   -- Mewtwo - Metronome - Move Tutor
-  (150, 15000, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
+  (150, 15000, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
   -- Mewtwo - Mimic - Move Tutor
-  (150, 15000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
+  (150, 15000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
   -- Mewtwo - Mud-Slap - Move Tutor
-  (150, 15000, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
+  (150, 15000, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
   -- Mewtwo - Psych Up - Move Tutor
-  (150, 15000, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
+  (150, 15000, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
   -- Mewtwo - Seismic Toss - Move Tutor
-  (150, 15000, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
+  (150, 15000, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
   -- Mewtwo - Sleep Talk - Move Tutor
-  (150, 15000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
+  (150, 15000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
   -- Mewtwo - Snore - Move Tutor
-  (150, 15000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
+  (150, 15000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
   -- Mewtwo - Substitute - Move Tutor
-  (150, 15000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
+  (150, 15000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
   -- Mewtwo - Swagger - Move Tutor
-  (150, 15000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 74),
+  (150, 15000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 74),
   -- Mewtwo - Swift - Move Tutor
-  (150, 15000, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 75),
+  (150, 15000, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 75),
   -- Mewtwo - Thunder Punch - Move Tutor
-  (150, 15000, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 76),
+  (150, 15000, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 76),
   -- Mewtwo - Thunder Wave - Move Tutor
-  (150, 15000, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 77),
+  (150, 15000, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 77),
   -- Mew - Pound - Level 1
   (151, 15100, 1, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Mew - Transform - Level 10
@@ -5202,62 +5202,62 @@ VALUES
   -- Mew - Dive - HM08
   (151, 15100, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 64),
   -- Mew - Body Slam - Move Tutor
-  (151, 15100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
+  (151, 15100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
   -- Mew - Counter - Move Tutor
-  (151, 15100, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
+  (151, 15100, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
   -- Mew - Defense Curl - Move Tutor
-  (151, 15100, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
+  (151, 15100, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
   -- Mew - Double-Edge - Move Tutor
-  (151, 15100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
+  (151, 15100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
   -- Mew - Dream Eater - Move Tutor
-  (151, 15100, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
+  (151, 15100, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 69),
   -- Mew - Dynamic Punch - Move Tutor
-  (151, 15100, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
+  (151, 15100, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 70),
   -- Mew - Endure - Move Tutor
-  (151, 15100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
+  (151, 15100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 71),
   -- Mew - Explosion - Move Tutor
-  (151, 15100, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
+  (151, 15100, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 72),
   -- Mew - Fire Punch - Move Tutor
-  (151, 15100, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
+  (151, 15100, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 73),
   -- Mew - Fury Cutter - Move Tutor
-  (151, 15100, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 74),
+  (151, 15100, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 74),
   -- Mew - Ice Punch - Move Tutor
-  (151, 15100, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 75),
+  (151, 15100, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 75),
   -- Mew - Icy Wind - Move Tutor
-  (151, 15100, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 76),
+  (151, 15100, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 76),
   -- Mew - Mega Kick - Move Tutor
-  (151, 15100, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 77),
+  (151, 15100, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 77),
   -- Mew - Mega Punch - Move Tutor
-  (151, 15100, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 78),
+  (151, 15100, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 78),
   -- Mew - Metronome - Move Tutor
-  (151, 15100, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 79),
+  (151, 15100, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 79),
   -- Mew - Mimic - Move Tutor
-  (151, 15100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 80),
+  (151, 15100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 80),
   -- Mew - Mud-Slap - Move Tutor
-  (151, 15100, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 81),
+  (151, 15100, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 81),
   -- Mew - Psych Up - Move Tutor
-  (151, 15100, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 82),
+  (151, 15100, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 82),
   -- Mew - Rock Slide - Move Tutor
-  (151, 15100, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 83),
+  (151, 15100, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 83),
   -- Mew - Rollout - Move Tutor
-  (151, 15100, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 84),
+  (151, 15100, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 84),
   -- Mew - Seismic Toss - Move Tutor
-  (151, 15100, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 85),
+  (151, 15100, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 85),
   -- Mew - Sleep Talk - Move Tutor
-  (151, 15100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 86),
+  (151, 15100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 86),
   -- Mew - Snore - Move Tutor
-  (151, 15100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 87),
+  (151, 15100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 87),
   -- Mew - Soft-Boiled - Move Tutor
-  (151, 15100, 135, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 88),
+  (151, 15100, 135, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 88),
   -- Mew - Substitute - Move Tutor
-  (151, 15100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 89),
+  (151, 15100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 89),
   -- Mew - Swagger - Move Tutor
-  (151, 15100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 90),
+  (151, 15100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 90),
   -- Mew - Swift - Move Tutor
-  (151, 15100, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 91),
+  (151, 15100, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 91),
   -- Mew - Swords Dance - Move Tutor
-  (151, 15100, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 92),
+  (151, 15100, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 92),
   -- Mew - Thunder Punch - Move Tutor
-  (151, 15100, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 93),
+  (151, 15100, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 93),
   -- Mew - Thunder Wave - Move Tutor
-  (151, 15100, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor; source includes one-time Hoenn tutors and Battle Frontier BP tutors.', 94);
+  (151, 15100, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 94);

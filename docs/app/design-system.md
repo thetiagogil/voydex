@@ -894,7 +894,9 @@ entry there). Type icons are
 
 ## Copy
 
-No em dashes and no semicolons in UI text (two sentences, or "and").
+No em dashes and no semicolons in UI text or the text seeds give the app
+(two sentences, a comma or "and"). `npm run copy:check` fails on a semicolon
+(Pokédex entries are the games' own words and keep theirs).
 Dates read month first.
 
 **Small facts sit apart, never on dots (2026-12-11, #473).** No middle dot

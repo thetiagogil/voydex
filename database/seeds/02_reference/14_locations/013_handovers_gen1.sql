@@ -83,9 +83,9 @@ VALUES
   (131, 13100, 67, 1, NULL, 27, 15, 15, 'After you beat Blue at Silph Co.', 'A Silph Co. employee on 7F', NULL, NULL, NULL, NULL, NULL),
   -- Fighting Dojo in rb
   -- Hitmonlee (gift)
-  (106, 10600, 14, 1, NULL, 27, 30, 30, 'After you beat him; pick one', 'The Karate Master', NULL, NULL, NULL, NULL, NULL),
+  (106, 10600, 14, 1, NULL, 27, 30, 30, 'After you beat him, pick one', 'The Karate Master', NULL, NULL, NULL, NULL, NULL),
   -- Hitmonchan (gift)
-  (107, 10700, 14, 1, NULL, 27, 30, 30, 'After you beat him; pick one', 'The Karate Master', NULL, NULL, NULL, NULL, NULL),
+  (107, 10700, 14, 1, NULL, 27, 30, 30, 'After you beat him, pick one', 'The Karate Master', NULL, NULL, NULL, NULL, NULL),
   -- Cinnabar Lab in rb
   -- Omanyte (fossil)
   (138, 13800, 12, 1, NULL, 29, 30, 30, 'Bring the Helix Fossil', 'A Cinnabar Lab scientist', NULL, NULL, NULL, NULL, NULL),
@@ -147,9 +147,9 @@ VALUES
   (131, 13100, 67, 2, NULL, 27, 15, 15, 'After you beat Blue at Silph Co.', 'A Silph Co. employee on 7F', NULL, NULL, NULL, NULL, NULL),
   -- Fighting Dojo in yellow
   -- Hitmonlee (gift)
-  (106, 10600, 14, 2, NULL, 27, 30, 30, 'After you beat him; pick one', 'The Karate Master', NULL, NULL, NULL, NULL, NULL),
+  (106, 10600, 14, 2, NULL, 27, 30, 30, 'After you beat him, pick one', 'The Karate Master', NULL, NULL, NULL, NULL, NULL),
   -- Hitmonchan (gift)
-  (107, 10700, 14, 2, NULL, 27, 30, 30, 'After you beat him; pick one', 'The Karate Master', NULL, NULL, NULL, NULL, NULL),
+  (107, 10700, 14, 2, NULL, 27, 30, 30, 'After you beat him, pick one', 'The Karate Master', NULL, NULL, NULL, NULL, NULL),
   -- Cinnabar Lab in yellow
   -- Omanyte (fossil)
   (138, 13800, 12, 2, NULL, 29, 30, 30, 'Bring the Helix Fossil', 'A Cinnabar Lab scientist', NULL, NULL, NULL, NULL, NULL),

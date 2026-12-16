@@ -128,7 +128,7 @@ VALUES
   -- Girafarig - Take Down - Egg Move
   (203, 20300, 36, 4, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Girafarig - Thunderbolt - Move Tutor
-  (203, 20300, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 45),
+  (203, 20300, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 45),
   -- Pineco - Tackle - Level 1
   (204, 20400, 33, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pineco - Protect - Level 1
@@ -352,9 +352,9 @@ VALUES
   -- Dunsparce - Rock Slide - Egg Move
   (206, 20600, 157, 4, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Dunsparce - Flamethrower - Move Tutor
-  (206, 20600, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 43),
+  (206, 20600, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 43),
   -- Dunsparce - Thunderbolt - Move Tutor
-  (206, 20600, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 44),
+  (206, 20600, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 44),
   -- Gligar - Poison Sting - Level 1
   (207, 20700, 40, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gligar - Sand Attack - Level 6
@@ -600,7 +600,7 @@ VALUES
   -- Snubbull - Reflect - Egg Move
   (209, 20900, 115, 4, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Snubbull - Thunderbolt - Move Tutor
-  (209, 20900, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 49),
+  (209, 20900, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 49),
   -- Granbull - Tackle - Level 1
   (210, 21000, 33, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Granbull - Scary Face - Level 1
@@ -684,7 +684,7 @@ VALUES
   -- Granbull - Strength - HM04
   (210, 21000, 70, 4, NULL, 3, NULL, NULL, 4003004, NULL, 41),
   -- Granbull - Thunderbolt - Move Tutor
-  (210, 21000, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 42),
+  (210, 21000, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 42),
   -- Qwilfish - Spikes - Level 1
   (211, 21100, 191, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Qwilfish - Tackle - Level 1
@@ -760,7 +760,7 @@ VALUES
   -- Qwilfish - Supersonic - Egg Move
   (211, 21100, 48, 4, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Qwilfish - Ice Beam - Move Tutor
-  (211, 21100, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 38),
+  (211, 21100, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 38),
   -- Scizor - Quick Attack - Level 1
   (212, 21200, 98, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Scizor - Leer - Level 1
@@ -1066,7 +1066,7 @@ VALUES
   -- Sneasel - Spite - Egg Move
   (215, 21500, 180, 4, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Sneasel - Ice Beam - Move Tutor
-  (215, 21500, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 51),
+  (215, 21500, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 51),
   -- Teddiursa - Scratch - Level 1
   (216, 21600, 10, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Teddiursa - Leer - Level 1
@@ -1306,7 +1306,7 @@ VALUES
   -- Slugma - Acid Armor - Egg Move
   (218, 21800, 151, 4, NULL, 5, NULL, NULL, NULL, NULL, 28),
   -- Slugma - Flamethrower - Move Tutor
-  (218, 21800, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 29),
+  (218, 21800, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 29),
   -- Magcargo - Smog - Level 1
   (219, 21900, 123, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Magcargo - Ember - Level 1
@@ -1372,7 +1372,7 @@ VALUES
   -- Magcargo - Strength - HM04
   (219, 21900, 70, 4, NULL, 3, NULL, NULL, 4003004, NULL, 32),
   -- Magcargo - Flamethrower - Move Tutor
-  (219, 21900, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 33),
+  (219, 21900, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 33),
   -- Swinub - Tackle - Level 1
   (220, 22000, 33, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Swinub - Powder Snow - Level 10
@@ -1446,7 +1446,7 @@ VALUES
   -- Swinub - Take Down - Egg Move
   (220, 22000, 36, 4, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Swinub - Ice Beam - Move Tutor
-  (220, 22000, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 37),
+  (220, 22000, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 37),
   -- Piloswine - Horn Attack - Level 1
   (221, 22100, 30, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Piloswine - Powder Snow - Level 1
@@ -1518,7 +1518,7 @@ VALUES
   -- Piloswine - Strength - HM04
   (221, 22100, 70, 4, NULL, 3, NULL, NULL, 4003004, NULL, 35),
   -- Piloswine - Ice Beam - Move Tutor
-  (221, 22100, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 36),
+  (221, 22100, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 36),
   -- Corsola - Tackle - Level 1
   (222, 22200, 33, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Corsola - Harden - Level 7
@@ -1598,7 +1598,7 @@ VALUES
   -- Corsola - Screech - Egg Move
   (222, 22200, 103, 4, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Corsola - Ice Beam - Move Tutor
-  (222, 22200, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 40),
+  (222, 22200, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 40),
   -- Remoraid - Water Gun - Level 1
   (223, 22300, 55, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Remoraid - Lock-On - Level 11
@@ -1668,9 +1668,9 @@ VALUES
   -- Remoraid - Supersonic - Egg Move
   (223, 22300, 48, 4, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Remoraid - Flamethrower - Move Tutor
-  (223, 22300, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 35),
+  (223, 22300, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 35),
   -- Remoraid - Ice Beam - Move Tutor
-  (223, 22300, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 36),
+  (223, 22300, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 36),
   -- Octillery - Water Gun - Level 1
   (224, 22400, 55, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Octillery - Constrict - Level 11
@@ -1732,9 +1732,9 @@ VALUES
   -- Octillery - Whirlpool - HM06
   (224, 22400, 250, 4, NULL, 3, NULL, NULL, 4003006, NULL, 30),
   -- Octillery - Flamethrower - Move Tutor
-  (224, 22400, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 31),
+  (224, 22400, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 31),
   -- Octillery - Ice Beam - Move Tutor
-  (224, 22400, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 32),
+  (224, 22400, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 32),
   -- Delibird - Present - Level 1
   (225, 22500, 217, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Delibird - Headbutt - TM02
@@ -1792,7 +1792,7 @@ VALUES
   -- Delibird - Splash - Egg Move
   (225, 22500, 150, 4, NULL, 5, NULL, NULL, NULL, NULL, 28),
   -- Delibird - Ice Beam - Move Tutor
-  (225, 22500, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 29),
+  (225, 22500, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 29),
   -- Mantine - Tackle - Level 1
   (226, 22600, 33, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Mantine - Bubble - Level 1
@@ -1862,7 +1862,7 @@ VALUES
   -- Mantine - Twister - Egg Move
   (226, 22600, 239, 4, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Mantine - Ice Beam - Move Tutor
-  (226, 22600, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 35),
+  (226, 22600, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 35),
   -- Skarmory - Leer - Level 1
   (227, 22700, 43, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Skarmory - Peck - Level 1
@@ -2016,7 +2016,7 @@ VALUES
   -- Houndour - Spite - Egg Move
   (228, 22800, 180, 4, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Houndour - Flamethrower - Move Tutor
-  (228, 22800, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 44),
+  (228, 22800, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 44),
   -- Houndoom - Leer - Level 1
   (229, 22900, 43, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Houndoom - Ember - Level 1
@@ -2094,7 +2094,7 @@ VALUES
   -- Houndoom - Strength - HM04
   (229, 22900, 70, 4, NULL, 3, NULL, NULL, 4003004, NULL, 38),
   -- Houndoom - Flamethrower - Move Tutor
-  (229, 22900, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 39),
+  (229, 22900, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 39),
   -- Kingdra - Bubble - Level 1
   (230, 23000, 145, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Kingdra - Smokescreen - Level 1
@@ -2162,7 +2162,7 @@ VALUES
   -- Kingdra - Waterfall - HM07
   (230, 23000, 127, 4, NULL, 3, NULL, NULL, 4003007, NULL, 33),
   -- Kingdra - Ice Beam - Move Tutor
-  (230, 23000, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 34),
+  (230, 23000, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 34),
   -- Phanpy - Tackle - Level 1
   (231, 23100, 33, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Phanpy - Growl - Level 1
@@ -2374,9 +2374,9 @@ VALUES
   -- Porygon2 - Flash - HM05
   (233, 23300, 148, 4, NULL, 3, NULL, NULL, 4003005, NULL, 38),
   -- Porygon2 - Ice Beam - Move Tutor
-  (233, 23300, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 39),
+  (233, 23300, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 39),
   -- Porygon2 - Thunderbolt - Move Tutor
-  (233, 23300, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 40),
+  (233, 23300, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 40),
   -- Stantler - Tackle - Level 1
   (234, 23400, 33, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Stantler - Leer - Level 8
@@ -2664,7 +2664,7 @@ VALUES
   -- Smoochum - Meditate - Egg Move
   (238, 23800, 96, 4, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Smoochum - Ice Beam - Move Tutor
-  (238, 23800, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 38),
+  (238, 23800, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 38),
   -- Elekid - Quick Attack - Level 1
   (239, 23900, 98, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Elekid - Leer - Level 1
@@ -2746,7 +2746,7 @@ VALUES
   -- Elekid - Rolling Kick - Egg Move
   (239, 23900, 27, 4, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Elekid - Thunderbolt - Move Tutor
-  (239, 23900, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 41),
+  (239, 23900, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 41),
   -- Magby - Ember - Level 1
   (240, 24000, 52, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Magby - Leer - Level 7
@@ -2824,7 +2824,7 @@ VALUES
   -- Magby - Screech - Egg Move
   (240, 24000, 103, 4, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Magby - Flamethrower - Move Tutor
-  (240, 24000, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 39),
+  (240, 24000, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 39),
   -- Miltank - Tackle - Level 1
   (241, 24100, 33, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Miltank - Growl - Level 4
@@ -2924,9 +2924,9 @@ VALUES
   -- Miltank - Seismic Toss - Egg Move
   (241, 24100, 69, 4, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Miltank - Ice Beam - Move Tutor
-  (241, 24100, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 50),
+  (241, 24100, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 50),
   -- Miltank - Thunderbolt - Move Tutor
-  (241, 24100, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 51),
+  (241, 24100, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 51),
   -- Blissey - Pound - Level 1
   (242, 24200, 1, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Blissey - Growl - Level 4
@@ -3018,11 +3018,11 @@ VALUES
   -- Blissey - Flash - HM05
   (242, 24200, 148, 4, NULL, 3, NULL, NULL, 4003005, NULL, 45),
   -- Blissey - Flamethrower - Move Tutor
-  (242, 24200, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 46),
+  (242, 24200, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 46),
   -- Blissey - Ice Beam - Move Tutor
-  (242, 24200, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 47),
+  (242, 24200, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 47),
   -- Blissey - Thunderbolt - Move Tutor
-  (242, 24200, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 48),
+  (242, 24200, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 48),
   -- Raikou - Bite - Level 1
   (243, 24300, 44, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Raikou - Leer - Level 1
@@ -3102,7 +3102,7 @@ VALUES
   -- Raikou - Flash - HM05
   (243, 24300, 148, 4, NULL, 3, NULL, NULL, 4003005, NULL, 39),
   -- Raikou - Thunderbolt - Move Tutor
-  (243, 24300, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 40),
+  (243, 24300, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 40),
   -- Entei - Bite - Level 1
   (244, 24400, 44, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Entei - Leer - Level 1
@@ -3182,7 +3182,7 @@ VALUES
   -- Entei - Flash - HM05
   (244, 24400, 148, 4, NULL, 3, NULL, NULL, 4003005, NULL, 39),
   -- Entei - Flamethrower - Move Tutor
-  (244, 24400, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 40),
+  (244, 24400, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 40),
   -- Suicune - Bite - Level 1
   (245, 24500, 44, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Suicune - Leer - Level 1
@@ -3264,7 +3264,7 @@ VALUES
   -- Suicune - Waterfall - HM07
   (245, 24500, 127, 4, NULL, 3, NULL, NULL, 4003007, NULL, 40),
   -- Suicune - Ice Beam - Move Tutor
-  (245, 24500, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 41),
+  (245, 24500, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 41),
   -- Larvitar - Bite - Level 1
   (246, 24600, 44, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Larvitar - Leer - Level 1
@@ -3500,11 +3500,11 @@ VALUES
   -- Tyranitar - Strength - HM04
   (248, 24800, 70, 4, NULL, 3, NULL, NULL, 4003004, NULL, 46),
   -- Tyranitar - Flamethrower - Move Tutor
-  (248, 24800, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 47),
+  (248, 24800, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 47),
   -- Tyranitar - Ice Beam - Move Tutor
-  (248, 24800, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 48),
+  (248, 24800, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 48),
   -- Tyranitar - Thunderbolt - Move Tutor
-  (248, 24800, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 49),
+  (248, 24800, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 49),
   -- Lugia - Aeroblast - Level 1
   (249, 24900, 177, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Lugia - Safeguard - Level 11
@@ -3608,9 +3608,9 @@ VALUES
   -- Lugia - Waterfall - HM07
   (249, 24900, 127, 4, NULL, 3, NULL, NULL, 4003007, NULL, 51),
   -- Lugia - Ice Beam - Move Tutor
-  (249, 24900, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 52),
+  (249, 24900, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 52),
   -- Lugia - Thunderbolt - Move Tutor
-  (249, 24900, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 53),
+  (249, 24900, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 53),
   -- Ho-Oh - Sacred Fire - Level 1
   (250, 25000, 221, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Ho-Oh - Safeguard - Level 11
@@ -3706,9 +3706,9 @@ VALUES
   -- Ho-Oh - Flash - HM05
   (250, 25000, 148, 4, NULL, 3, NULL, NULL, 4003005, NULL, 47),
   -- Ho-Oh - Flamethrower - Move Tutor
-  (250, 25000, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 48),
+  (250, 25000, 53, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 48),
   -- Ho-Oh - Thunderbolt - Move Tutor
-  (250, 25000, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame; appears Wednesday/Saturday and charges 4000 coins.', 49),
+  (250, 25000, 85, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 49),
   -- Celebi - Leech Seed - Level 1
   (251, 25100, 73, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Celebi - Confusion - Level 1

@@ -466,7 +466,7 @@ export function assertPokemonFormRuleRows(context, tableRows) {
     {
       count: expectedAllNonDefaultFormSlugs.length,
       sha256:
-        "15a71beaa2adbf4095e87c43a1b98fcdc62a94ebf8a20938185b292cb097ebd3",
+        "1e9564dfc3915b84dc9379b9a30de297e5c9675a187832fd61f6ae844d6d5fbc",
     },
   );
   if (ruleRows.length !== expectedAllNonDefaultFormSlugs.length) {
@@ -610,7 +610,7 @@ export function assertPokemonFormItemRequirementRows(context, tableRows) {
     {
       count: 164,
       sha256:
-        "24011d67d5f84a8703d7e9f75e43b361706e218af0ee53d414510afbfcbd355b",
+        "5d98e3c7db03a121ad7cce0cf6ec4a1d5738e5fb47b47429b3cb202c02ea57c7",
     },
   );
   if (requirementRows.length !== 164) {

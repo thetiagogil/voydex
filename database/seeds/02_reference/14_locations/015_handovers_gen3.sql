@@ -114,9 +114,9 @@ VALUES
   (131, 13100, 67, 6, NULL, 27, 25, 25, 'After you beat Blue at Silph Co.', 'A Silph Co. employee on 7F', NULL, NULL, NULL, NULL, NULL),
   -- Fighting Dojo in frlg
   -- Hitmonlee (gift)
-  (106, 10600, 14, 6, NULL, 27, 25, 25, 'After you beat him; pick one', 'Koichi, the Karate Master', NULL, NULL, NULL, NULL, NULL),
+  (106, 10600, 14, 6, NULL, 27, 25, 25, 'After you beat him, pick one', 'Koichi, the Karate Master', NULL, NULL, NULL, NULL, NULL),
   -- Hitmonchan (gift)
-  (107, 10700, 14, 6, NULL, 27, 25, 25, 'After you beat him; pick one', 'Koichi, the Karate Master', NULL, NULL, NULL, NULL, NULL),
+  (107, 10700, 14, 6, NULL, 27, 25, 25, 'After you beat him, pick one', 'Koichi, the Karate Master', NULL, NULL, NULL, NULL, NULL),
   -- Cinnabar Lab in frlg
   -- Omanyte (fossil)
   (138, 13800, 12, 6, NULL, 29, 5, 5, 'Bring the Helix Fossil', 'A Cinnabar Lab scientist', NULL, NULL, NULL, NULL, NULL),
@@ -145,11 +145,11 @@ VALUES
   (258, 25800, 201, 7, NULL, 27, 5, 5, 'Pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Professor Birch's Laboratory in emerald
   -- Chikorita (gift)
-  (152, 15200, 833, 7, NULL, 27, 5, 5, 'After you complete the Hoenn Pokédex; pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
+  (152, 15200, 833, 7, NULL, 27, 5, 5, 'After you complete the Hoenn Pokédex, pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Cyndaquil (gift)
-  (155, 15500, 833, 7, NULL, 27, 5, 5, 'After you complete the Hoenn Pokédex; pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
+  (155, 15500, 833, 7, NULL, 27, 5, 5, 'After you complete the Hoenn Pokédex, pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Totodile (gift)
-  (158, 15800, 833, 7, NULL, 27, 5, 5, 'After you complete the Hoenn Pokédex; pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
+  (158, 15800, 833, 7, NULL, 27, 5, 5, 'After you complete the Hoenn Pokédex, pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Rustboro City in emerald
   -- Seedot for Ralts, holds Chesto Berry
   (273, 27300, 235, 7, NULL, 28, NULL, NULL, NULL, 'Kobe', 280, 28000, 'DOTS', 179, NULL),

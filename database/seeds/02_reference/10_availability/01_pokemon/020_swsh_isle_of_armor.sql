@@ -17,13 +17,13 @@ VALUES
   -- #0079 Galarian Slowpoke - Native Encounter
   (79, 7901, 19, NULL, 1, 'Galarian Slowpoke is available in The Isle of Armor content scope.'),
   -- #0079 Slowpoke - Gift
-  (79, 7900, 19, NULL, 4, 'Kantonian Slowpoke gift from the Fields of Honor Diglett Trainer after finding 10 Alolan Diglett; it holds a King''s Rock.'),
+  (79, 7900, 19, NULL, 4, 'Kantonian Slowpoke gift from the Fields of Honor Diglett Trainer after finding 10 Alolan Diglett. It holds a King''s Rock.'),
   -- #0080 Galarian Slowbro - Evolution
   (80, 8002, 19, NULL, 7, 'Evolves from Galarian Slowpoke using the Isle of Armor Galarica Cuff.'),
   -- #0080 Slowbro - Evolution
-  (80, 8000, 19, NULL, 7, 'Evolves from Kantonian Slowpoke in Sword/Shield; Kantonian Slowpoke is available from the Isle of Armor Diglett Trainer reward.'),
+  (80, 8000, 19, NULL, 7, 'Evolves from Kantonian Slowpoke in Sword/Shield. Kantonian Slowpoke is available from the Isle of Armor Diglett Trainer reward.'),
   -- #0199 Slowking - Evolution
-  (199, 19900, 19, NULL, 7, 'Evolves from Kantonian Slowpoke in Sword/Shield; Kantonian Slowpoke is available from the Isle of Armor Diglett Trainer reward.'),
+  (199, 19900, 19, NULL, 7, 'Evolves from Kantonian Slowpoke in Sword/Shield. Kantonian Slowpoke is available from the Isle of Armor Diglett Trainer reward.'),
   -- #0427 Buneary - Native Encounter
   (427, 42700, 19, NULL, 1, 'Wild, overworld, or den availability in The Isle of Armor content scope.'),
   -- #0428 Lopunny - Native Encounter
@@ -157,17 +157,17 @@ VALUES
   -- #0589 Escavalier - Native Encounter
   (589, 58900, 19, NULL, 1, 'Wild, overworld, or den availability in The Isle of Armor content scope.'),
   -- #0001 Bulbasaur - Gift
-  (1, 100, 19, NULL, 4, 'Master Dojo gift choice from Honey after the first trial; Bulbasaur and Squirtle are mutually exclusive in one save without trade.'),
+  (1, 100, 19, NULL, 4, 'Master Dojo gift choice from Honey after the first trial. Bulbasaur and Squirtle are mutually exclusive in one save without trade.'),
   -- #0002 Ivysaur - Evolution
-  (2, 200, 19, NULL, 7, 'Evolves from the Master Dojo Bulbasaur or Squirtle gift line; the initial gift choice is mutually exclusive in one save without trade.'),
+  (2, 200, 19, NULL, 7, 'Evolves from the Master Dojo Bulbasaur or Squirtle gift line. The initial gift choice is mutually exclusive in one save without trade.'),
   -- #0003 Venusaur - Evolution
-  (3, 300, 19, NULL, 7, 'Evolves from the Master Dojo Bulbasaur or Squirtle gift line; the initial gift choice is mutually exclusive in one save without trade.'),
+  (3, 300, 19, NULL, 7, 'Evolves from the Master Dojo Bulbasaur or Squirtle gift line. The initial gift choice is mutually exclusive in one save without trade.'),
   -- #0007 Squirtle - Gift
-  (7, 700, 19, NULL, 4, 'Master Dojo gift choice from Honey after the first trial; Bulbasaur and Squirtle are mutually exclusive in one save without trade.'),
+  (7, 700, 19, NULL, 4, 'Master Dojo gift choice from Honey after the first trial. Bulbasaur and Squirtle are mutually exclusive in one save without trade.'),
   -- #0008 Wartortle - Evolution
-  (8, 800, 19, NULL, 7, 'Evolves from the Master Dojo Bulbasaur or Squirtle gift line; the initial gift choice is mutually exclusive in one save without trade.'),
+  (8, 800, 19, NULL, 7, 'Evolves from the Master Dojo Bulbasaur or Squirtle gift line. The initial gift choice is mutually exclusive in one save without trade.'),
   -- #0009 Blastoise - Evolution
-  (9, 900, 19, NULL, 7, 'Evolves from the Master Dojo Bulbasaur or Squirtle gift line; the initial gift choice is mutually exclusive in one save without trade.'),
+  (9, 900, 19, NULL, 7, 'Evolves from the Master Dojo Bulbasaur or Squirtle gift line. The initial gift choice is mutually exclusive in one save without trade.'),
   -- #0543 Venipede - Native Encounter
   (543, 54300, 19, NULL, 1, 'Wild, overworld, or den availability in The Isle of Armor content scope.'),
   -- #0544 Whirlipede - Native Encounter
@@ -225,9 +225,9 @@ VALUES
   -- #0891 Kubfu - Gift
   (891, 89100, 19, NULL, 4, 'Kubfu gift from Mustard during the Isle of Armor storyline.'),
   -- #0892 Urshifu - Evolution
-  (892, 89200, 19, NULL, 7, 'Evolves from Kubfu by completing the Tower of Darkness; Tower choice makes Urshifu style mutually exclusive in one save without trade.'),
+  (892, 89200, 19, NULL, 7, 'Evolves from Kubfu by completing the Tower of Darkness. Tower choice makes Urshifu style mutually exclusive in one save without trade.'),
   -- #0892 Urshifu (Rapid Strike) - Evolution
-  (892, 89201, 19, NULL, 7, 'Evolves from Kubfu by completing the Tower of Waters; Tower choice makes Urshifu style mutually exclusive in one save without trade.'),
+  (892, 89201, 19, NULL, 7, 'Evolves from Kubfu by completing the Tower of Waters. Tower choice makes Urshifu style mutually exclusive in one save without trade.'),
   -- #0587 Emolga - Native Encounter
   (587, 58700, 19, NULL, 1, 'Wild, overworld, or den availability in The Isle of Armor content scope.'),
   -- #0702 Dedenne - Native Encounter
@@ -265,13 +265,13 @@ VALUES
   -- #0212 Scizor - Native Encounter
   (212, 21200, 19, NULL, 1, 'Wild, overworld, or den availability in The Isle of Armor content scope.'),
   -- #0127 Pinsir - Sword - Native Encounter
-  (127, 12700, 19, 31, 1, 'Isle of Armor Sword-exclusive wild availability; Shield requires external trade for this version-exclusive line.'),
+  (127, 12700, 19, 31, 1, 'Isle of Armor Sword-exclusive wild availability. Shield requires external trade for this version-exclusive line.'),
   -- #0127 Pinsir - Shield - External Trade
   (127, 12700, 19, 32, 12, 'Shield players require external trade from Sword for this Isle of Armor version-exclusive line.'),
   -- #0214 Heracross - Sword - External Trade
   (214, 21400, 19, 31, 12, 'Sword players require external trade from Shield for this Isle of Armor version-exclusive line.'),
   -- #0214 Heracross - Shield - Native Encounter
-  (214, 21400, 19, 32, 1, 'Isle of Armor Shield-exclusive wild availability; Sword requires external trade for this version-exclusive line.'),
+  (214, 21400, 19, 32, 1, 'Isle of Armor Shield-exclusive wild availability. Sword requires external trade for this version-exclusive line.'),
   -- #0557 Dwebble - Native Encounter
   (557, 55700, 19, NULL, 1, 'Wild, overworld, or den availability in The Isle of Armor content scope.'),
   -- #0558 Crustle - Native Encounter
@@ -429,17 +429,17 @@ VALUES
   -- #0690 Skrelp - Sword - External Trade
   (690, 69000, 19, 31, 12, 'Sword players require external trade from Shield for this Isle of Armor version-exclusive line.'),
   -- #0690 Skrelp - Shield - Native Encounter
-  (690, 69000, 19, 32, 1, 'Isle of Armor Shield-exclusive wild availability; Sword requires external trade for this version-exclusive line.'),
+  (690, 69000, 19, 32, 1, 'Isle of Armor Shield-exclusive wild availability. Sword requires external trade for this version-exclusive line.'),
   -- #0691 Dragalge - Sword - External Trade
   (691, 69100, 19, 31, 12, 'Sword players require external trade from Shield for this Isle of Armor version-exclusive line.'),
   -- #0691 Dragalge - Shield - Native Encounter
-  (691, 69100, 19, 32, 1, 'Isle of Armor Shield-exclusive wild availability; Sword requires external trade for this version-exclusive line.'),
+  (691, 69100, 19, 32, 1, 'Isle of Armor Shield-exclusive wild availability. Sword requires external trade for this version-exclusive line.'),
   -- #0692 Clauncher - Sword - Native Encounter
-  (692, 69200, 19, 31, 1, 'Isle of Armor Sword-exclusive wild availability; Shield requires external trade for this version-exclusive line.'),
+  (692, 69200, 19, 31, 1, 'Isle of Armor Sword-exclusive wild availability. Shield requires external trade for this version-exclusive line.'),
   -- #0692 Clauncher - Shield - External Trade
   (692, 69200, 19, 32, 12, 'Shield players require external trade from Sword for this Isle of Armor version-exclusive line.'),
   -- #0693 Clawitzer - Sword - Native Encounter
-  (693, 69300, 19, 31, 1, 'Isle of Armor Sword-exclusive wild availability; Shield requires external trade for this version-exclusive line.'),
+  (693, 69300, 19, 31, 1, 'Isle of Armor Sword-exclusive wild availability. Shield requires external trade for this version-exclusive line.'),
   -- #0693 Clawitzer - Shield - External Trade
   (693, 69300, 19, 32, 12, 'Shield players require external trade from Sword for this Isle of Armor version-exclusive line.'),
   -- #0116 Horsea - Native Encounter
@@ -471,6 +471,6 @@ VALUES
   -- #0474 Porygon-Z - Evolution
   (474, 47400, 19, NULL, 7, 'Evolves from the Master Dojo Porygon gift using the relevant upgrade item and trade evolution path.'),
   -- #0893 Zarude - Event
-  (893, 89300, 19, NULL, 11, 'Official Zarude distribution; source-visible in the Isle of Armor Pokedex but not required for Pokedex completion.'),
+  (893, 89300, 19, NULL, 11, 'Official Zarude distribution. Source-visible in the Isle of Armor Pokedex but not required for Pokedex completion.'),
   -- #0744 Rockruff (Own Tempo) - Raid or Special Encounter
   (744, 74401, 19, NULL, 10, 'Own Tempo Rockruff is available through Isle of Armor Max Raid sources and can evolve into Dusk Form Lycanroc.');

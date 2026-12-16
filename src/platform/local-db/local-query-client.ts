@@ -189,7 +189,7 @@ const findRelation = async (
 
   if (candidates.length !== 1) {
     throw new Error(
-      `"${embed.table}" relates to "${base}" ${candidates.length ? "more than one way; add a hint" : "in no way the device knows"}.`,
+      `"${embed.table}" relates to "${base}" ${candidates.length ? "in more than one way. Add a hint" : "in no way the device knows"}.`,
     );
   }
 

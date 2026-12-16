@@ -4651,7 +4651,7 @@ VALUES
   -- Umbreon - Substitute - TM90
   (197, 19700, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 42),
   -- Umbreon - Snarl - TM95
-  (197, 19700, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 43),
+  (197, 19700, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 43),
   -- Umbreon - Cut - HM01
   (197, 19700, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 44),
   -- Murkrow - Peck - Level 1
@@ -4743,7 +4743,7 @@ VALUES
   -- Murkrow - Substitute - TM90
   (198, 19800, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 44),
   -- Murkrow - Snarl - TM95
-  (198, 19800, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 45),
+  (198, 19800, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 45),
   -- Murkrow - Fly - HM02
   (198, 19800, 19, 11, NULL, 3, NULL, NULL, 11003002, NULL, 46),
   -- Murkrow - Assurance - Egg Move

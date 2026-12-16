@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  formatTeamPlanCondition,
   getTeamPlanEarlierFormIds,
   getTeamPlanEvolutionPath,
   getTeamPlanGuide,
@@ -39,15 +38,14 @@ describe("team plan guide", () => {
 
   it("takes the game's own way to evolve over the shared one", () => {
     const own = buildEdge(1, 2, {
-      condition_summary: "Use a Fire Stone",
+      requirements: [{ mark: "item", text: "Use Fire Stone" }],
       sort_order: 9,
       version_group_id: 7,
     });
 
     expect(
-      getTeamPlanEvolutionPath(1, 2, [buildEdge(1, 2), own])?.[0]
-        ?.condition_summary,
-    ).toBe("Use a Fire Stone");
+      getTeamPlanEvolutionPath(1, 2, [buildEdge(1, 2), own])?.[0]?.requirements,
+    ).toEqual([{ mark: "item", text: "Use Fire Stone" }]);
   });
 
   it("gives a target on its way only the evolutions left", () => {
@@ -62,8 +60,8 @@ describe("team plan guide", () => {
 
     expect(guide.catchSpots).toEqual([]);
     expect(guide.evolve).toEqual([
-      { condition: "Level 20", form: forms.get(2) },
-      { condition: "Level 30", form: forms.get(3) },
+      { condition: "Level up to 20", form: forms.get(2) },
+      { condition: "Level up to 30", form: forms.get(3) },
     ]);
   });
 
@@ -94,13 +92,31 @@ describe("team plan guide", () => {
     expect(guide.placesKnown).toBe(true);
   });
 
-  it("writes an evolution's condition as one line, never with a semicolon", () => {
-    expect(formatTeamPlanCondition("friendship 220+; during day")).toBe(
-      "Friendship 220+, during day",
+  it("writes an evolution's condition as one line from the record's own words", () => {
+    const guide = getTeamPlanGuide(
+      {
+        playMember: buildMember("member-1", { form_id: 1 }),
+        plannedFormId: 2,
+        status: "earlier-evolution",
+      },
+      {
+        edges: [
+          buildEdge(1, 2, {
+            requirements: [
+              { mark: "friendship", text: "Friendship 220+" },
+              { mark: "levelUp", text: "Level up during the day" },
+            ],
+          }),
+        ],
+        forms,
+        read: true,
+        spots: [],
+      },
     );
-    expect(formatTeamPlanCondition("Level 36")).toBe("Level 36");
-    expect(formatTeamPlanCondition(" ; ")).toBeNull();
-    expect(formatTeamPlanCondition(null)).toBeNull();
+
+    expect(guide.evolve.map(({ condition }) => condition)).toEqual([
+      "Friendship 220+ and level up during the day",
+    ]);
   });
 
   it("still walks from the earliest stage when the target itself can be caught, and has no road for a match or a retired one", () => {

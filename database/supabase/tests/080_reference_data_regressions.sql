@@ -272,14 +272,14 @@ SELECT
 SELECT
     set_eq ($$
         SELECT
-            from_forms.slug || ' -> ' || coalesce(items.slug, pokemon_evolution_edges.location_label, pokemon_evolution_edges.condition_summary)
+            from_forms.slug || ' -> ' || coalesce(items.slug, pokemon_evolution_edges.location_label, pokemon_evolution_edges.requirements -> 0 ->> 'text')
             FROM reference.pokemon_evolution_edges
             JOIN reference.pokemon_forms from_forms ON from_forms.id = pokemon_evolution_edges.from_form_id
             JOIN reference.version_groups ON version_groups.id = pokemon_evolution_edges.version_group_id
             LEFT JOIN reference.items ON items.id = pokemon_evolution_edges.item_id
             WHERE
                 version_groups.slug = 'bdsp'
-                AND from_forms.slug IN ('magneton', 'nosepass', 'feebas') $$, ARRAY['magneton -> thunder-stone', 'magneton -> Mt. Coronet', 'nosepass -> Mt. Coronet', 'feebas -> beauty 170+'], 'Brilliant Diamond / Shining Pearl evolve Magneton, Nosepass and Feebas their own way');
+                AND from_forms.slug IN ('magneton', 'nosepass', 'feebas') $$, ARRAY['magneton -> thunder-stone', 'magneton -> Mt. Coronet', 'nosepass -> Mt. Coronet', 'feebas -> Level up with beauty 170+'], 'Brilliant Diamond / Shining Pearl evolve Magneton, Nosepass and Feebas their own way');
 -- Every held item says what it does; Poke Balls and other never-held items stay empty.
 SELECT
     is_empty ($$

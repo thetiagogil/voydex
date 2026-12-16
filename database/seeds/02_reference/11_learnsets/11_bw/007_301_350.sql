@@ -233,7 +233,7 @@ VALUES
   -- Sableye - Rock Smash - TM94
   (302, 30200, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 58),
   -- Sableye - Snarl - TM95
-  (302, 30200, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 59),
+  (302, 30200, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 59),
   -- Sableye - Cut - HM01
   (302, 30200, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 60),
   -- Sableye - Captivate - Egg Move
@@ -1065,7 +1065,7 @@ VALUES
   -- Electrike - Wild Charge - TM93
   (309, 30900, 528, 11, NULL, 2, NULL, NULL, 11002093, NULL, 38),
   -- Electrike - Snarl - TM95
-  (309, 30900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 39),
+  (309, 30900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 39),
   -- Electrike - Strength - HM04
   (309, 30900, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 40),
   -- Electrike - Crunch - Egg Move
@@ -1185,7 +1185,7 @@ VALUES
   -- Manectric - Wild Charge - TM93
   (310, 31000, 528, 11, NULL, 2, NULL, NULL, 11002093, NULL, 45),
   -- Manectric - Snarl - TM95
-  (310, 31000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 46),
+  (310, 31000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 46),
   -- Manectric - Strength - HM04
   (310, 31000, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 47),
   -- Plusle - Growl - Level 1
@@ -1941,7 +1941,7 @@ VALUES
   -- Carvanha - Substitute - TM90
   (318, 31800, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 35),
   -- Carvanha - Snarl - TM95
-  (318, 31800, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 36),
+  (318, 31800, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 36),
   -- Carvanha - Surf - HM03
   (318, 31800, 57, 11, NULL, 3, NULL, NULL, 11003003, NULL, 37),
   -- Carvanha - Waterfall - HM05
@@ -2059,7 +2059,7 @@ VALUES
   -- Sharpedo - Rock Smash - TM94
   (319, 31900, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 49),
   -- Sharpedo - Snarl - TM95
-  (319, 31900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 50),
+  (319, 31900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 50),
   -- Sharpedo - Surf - HM03
   (319, 31900, 57, 11, NULL, 3, NULL, NULL, 11003003, NULL, 51),
   -- Sharpedo - Strength - HM04
@@ -4543,7 +4543,7 @@ VALUES
   -- Crawdaunt - Rock Smash - TM94
   (342, 34200, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 52),
   -- Crawdaunt - Snarl - TM95
-  (342, 34200, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 53),
+  (342, 34200, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 53),
   -- Crawdaunt - Cut - HM01
   (342, 34200, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 54),
   -- Crawdaunt - Surf - HM03
