@@ -147,6 +147,7 @@ export const readOpponentMoves = async (
       id: move.id,
       name: move.name,
       power: attributes?.power ?? null,
+      priority: attributes?.priority ?? 0,
       slug: move.slug,
       typeId: attributes?.type_id ?? null,
       zMoveName: null,
@@ -155,6 +156,30 @@ export const readOpponentMoves = async (
   }
 
   return movesByMember;
+};
+
+/* Abilities' names by id, for the battle estimate. */
+export const readAbilityNames = async (
+  supabase: ServerSupabaseClient,
+  abilityIds: number[],
+): Promise<Map<number, string>> => {
+  if (!abilityIds.length) {
+    return new Map();
+  }
+
+  const result = await supabase
+    .schema("reference")
+    .from("abilities")
+    .select("id, name")
+    .in("id", abilityIds);
+
+  if (result.error) {
+    throw new Error("Unable to load abilities' names.");
+  }
+
+  return new Map(
+    (result.data ?? []).map((ability) => [ability.id, ability.name]),
+  );
 };
 
 /*
@@ -357,6 +382,20 @@ const readOpponentTeams = async (
   const attributesByForm = resolveLatestAttributesByForm(
     attributesResult?.data ?? [],
   );
+  /* The abilities each form can have: the two the game picks between, not its hidden one. */
+  const abilityIdsByForm = new Map(
+    [...attributesByForm].map(([formId, attributes]) => [
+      formId,
+      uniqueNumberIds([
+        attributes.primary_ability_id,
+        attributes.secondary_ability_id,
+      ]),
+    ]),
+  );
+  const abilityNameById = await readAbilityNames(
+    supabase,
+    uniqueNumberIds([...abilityIdsByForm.values()].flat()),
+  );
   const options = optionsResult?.data ?? [];
   const optionLabelByKey = new Map(
     options.map((option) => [
@@ -418,6 +457,9 @@ const readOpponentTeams = async (
 
       return [
         {
+          abilities: (abilityIdsByForm.get(member.form_id) ?? []).flatMap(
+            (id) => abilityNameById.get(id) ?? [],
+          ),
           ally:
             member.ally_opponent_id === null || allyName === null
               ? null

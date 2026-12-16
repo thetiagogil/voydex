@@ -30,6 +30,9 @@ import {
   type BaseStats,
 } from "@/modules/reference/features/pokemon/domain/battle-math";
 import type { LegendaryRarity } from "@/modules/reference/features/pokemon/types";
+import type { BattleEstimator } from "@/modules/reference/features/battle-estimate/domain/battle-estimator";
+import { toBattleGame } from "@/modules/reference/features/battle-estimate/domain/battle-game";
+import type { BattleGame } from "@/modules/reference/features/battle-estimate/types";
 import { getDefensiveTypeMultiplier } from "@/modules/reference/features/pokemon/domain/type-effectiveness";
 import {
   isPokemonTypeSlug,
@@ -37,6 +40,7 @@ import {
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { Generation, Type } from "@/modules/reference/types";
 import type { Json } from "@/shared/types/database.types";
+import { runSteps, runStepsPaced, type Steps } from "@/shared/utils/steps";
 
 import {
   formatLevelRange,
@@ -49,6 +53,11 @@ import {
   type StoryOpponentMechanicKind,
   type StoryOpponentPokemon,
 } from "./story-battle-reading";
+import {
+  createStoryEstimate,
+  getTheirPicker,
+  type StoryEstimate,
+} from "./story-battle-estimate";
 
 export type StoryMatchupMilestone = Pick<
   MainlinePlayMilestone,
@@ -75,6 +84,8 @@ export type StoryOpponentMoveRow = {
   name: string;
   /* Null when it varies or Voydex has no details. */
   power: number | null;
+  /* Which goes first: Quick Attack +1, Counter -5; 0 without details. */
+  priority: number;
   slug: string;
   typeId: number | null;
   /* The Z-Move its held Z-Crystal turns it into; null when it turns into none. */
@@ -86,6 +97,11 @@ export type StoryOpponentMoveRow = {
  * on a Play's choice (usually the starter) has one set of rows per choice.
  */
 export type StoryOpponentPartyRow = {
+  /*
+   * The abilities its form can have in the game, by name: the one it has, or
+   * the two the game picks between. Empty in a game without abilities.
+   */
+  abilities: string[];
   /*
    * Set when the Pokémon isn't the opponent's but an ally's, fighting beside
    * you against the opponent in this battle (a Multi Battle partner).
@@ -487,6 +503,7 @@ const groupParties = (
 ) => {
   const hasHeldItems = supportsGameMechanic(mechanics, gameMechanics.heldItems);
   const hasZMoves = supportsGameMechanic(mechanics, gameMechanics.zMoves);
+  const hasAbilities = supportsGameMechanic(mechanics, gameMechanics.abilities);
 
   const partiesByBattleOpponent = new Map<
     string,
@@ -540,6 +557,7 @@ const groupParties = (
     const mechanic = getOpponentMechanic(row, mechanics);
 
     party.pokemon.push({
+      abilities: hasAbilities ? row.abilities : [],
       baseStats: row.baseStats,
       formSlug: row.formSlug,
       heldItem:
@@ -561,6 +579,7 @@ const groupParties = (
         damaging: isTypeEffectiveMove(move),
         name: move.name,
         power: move.power,
+        priority: move.priority,
         slug: move.slug,
         type: typeOf(move.typeId),
         zMoveName: hasZMoves ? move.zMoveName : null,
@@ -824,6 +843,23 @@ const foldEitherOrBattles = (entries: EitherOrBattle[]) => {
   return folded;
 };
 
+type StoryMatchupsInput = {
+  chosenChoiceKeys: ReadonlySet<string>;
+  /* The battle estimate for the Play's game; null reads by levels and types alone. */
+  estimate?: StoryEstimate | null;
+  generationOrder: number;
+  /* The Play's game: their mechanics and held items show only where it has them. */
+  mechanics: GameMechanicsProfile;
+  members: MainlinePlayTeamMember[];
+  /* In Story's order. */
+  orderedMilestones: StoryMatchupMilestone[];
+  opponentGameIdById: ReadonlyMap<number, number | null>;
+  partyRows: StoryOpponentPartyRow[];
+  playGameId: number | null;
+  snapshotsByMilestoneId: ReadonlyMap<number, PlayTeamSnapshotMember[]>;
+  types: Type[];
+};
+
 /*
  * Story matchups (v3 `matchups`): every battle the Story names (Gym
  * Leaders, Kahunas, the Elite Four, Champions, rivals and bosses), by
@@ -836,8 +872,13 @@ const foldEitherOrBattles = (entries: EitherOrBattle[]) => {
  * left out, as is a battle that only happens after a choice the Play made
  * differently.
  */
-export const buildStoryMatchupsModel = ({
+export const buildStoryMatchupsModel = (input: StoryMatchupsInput) =>
+  runSteps(storyMatchupsSteps(input));
+
+/* The same, a battle at a time: each battle the estimate plays out is a step. */
+function* storyMatchupsSteps({
   chosenChoiceKeys,
+  estimate = null,
   generationOrder,
   mechanics,
   members,
@@ -847,20 +888,7 @@ export const buildStoryMatchupsModel = ({
   opponentGameIdById,
   snapshotsByMilestoneId,
   types,
-}: {
-  chosenChoiceKeys: ReadonlySet<string>;
-  generationOrder: number;
-  /* The Play's game: their mechanics and held items show only where it has them. */
-  mechanics: GameMechanicsProfile;
-  members: MainlinePlayTeamMember[];
-  /* In Story's order. */
-  orderedMilestones: StoryMatchupMilestone[];
-  opponentGameIdById: ReadonlyMap<number, number | null>;
-  partyRows: StoryOpponentPartyRow[];
-  playGameId: number | null;
-  snapshotsByMilestoneId: ReadonlyMap<number, PlayTeamSnapshotMember[]>;
-  types: Type[];
-}): StoryMatchupsModel => {
+}: StoryMatchupsInput): Steps<StoryMatchupsModel> {
   const typeById = new Map(types.map((type) => [type.id, type]));
   const typeOf = (id: number | null) =>
     id === null ? null : (typeById.get(id) ?? null);
@@ -953,12 +981,17 @@ export const buildStoryMatchupsModel = ({
           party && !isWon && ref.player_side === "own-team"
             ? readStoryBattle({
                 allies: allies.flatMap((ally) => ally.pokemon),
+                estimate,
                 generationOrder,
                 members,
                 opponentKind,
                 opponentName: ref.name,
                 teamSizeLimit: ref.team_size_limit,
                 their: party.pokemon,
+                theirPicker: getTheirPicker(
+                  ref.opponent_role,
+                  Boolean(legendary),
+                ),
                 types,
               })
             : null;
@@ -1140,6 +1173,10 @@ export const buildStoryMatchupsModel = ({
         },
         onlyIf,
       });
+
+      if (estimate && !isWon) {
+        yield;
+      }
     }
 
     battles.push(...foldEitherOrBattles(milestoneBattles));
@@ -1201,7 +1238,7 @@ export const buildStoryMatchupsModel = ({
     defaultBattleId: nextBattle?.id ?? battles.at(-1)?.id ?? null,
     wonCount: chapters.reduce((sum, chapter) => sum + chapter.wonCount, 0),
   };
-};
+}
 
 /* The battles Level caps takes its cap from; Z-A's promotion matches stand in for gyms. */
 const levelCapKinds = new Set([
@@ -1303,12 +1340,18 @@ export const buildStoryLevelCap = ({
  * on each milestone: the team in slot order, the game's mechanics and its
  * type chart. Null without the game's type chart.
  */
-export const buildPlayStoryMatchups = ({
+export const buildPlayStoryMatchups = async ({
+  createEstimator,
   generation,
   play,
   storyRows,
   teamRows,
 }: {
+  /*
+   * Makes the battle estimate for the Play's game, loaded with Story alone;
+   * without it, Story reads by levels and types.
+   */
+  createEstimator?: (game: BattleGame) => BattleEstimator;
   generation: Pick<Generation, "sort_order"> | null;
   play: Pick<
     MainlinePlaySummary,
@@ -1316,21 +1359,35 @@ export const buildPlayStoryMatchups = ({
   >;
   storyRows: StoryMatchupsRows;
   teamRows: MainlinePlayTeamRows;
-}): StoryMatchupsModel | null =>
-  generation
-    ? buildStoryMatchupsModel({
-        ...storyRows,
-        generationOrder: generation.sort_order,
-        mechanics: resolveGameMechanics({
-          gameId: play.game_id,
-          generationId: play.generation_id,
-          versionGroupId: play.version_group_id,
-        }),
-        members: buildMainlinePlayTeamPreview(teamRows),
-        playGameId: play.game_id,
-        types: teamRows.types,
-      })
-    : null;
+}): Promise<StoryMatchupsModel | null> => {
+  if (!generation) {
+    return null;
+  }
+
+  const mechanics = resolveGameMechanics({
+    gameId: play.game_id,
+    generationId: play.generation_id,
+    versionGroupId: play.version_group_id,
+  });
+  const game = toBattleGame(mechanics, generation.sort_order);
+
+  /* Paced, so the page keeps answering while the estimate plays battles out. */
+  return runStepsPaced(
+    storyMatchupsSteps({
+      ...storyRows,
+      /* Legends: Z-A's battles are fought in real time: read by the battle math alone. */
+      estimate:
+        createEstimator && game.ruleSet !== "legends-za"
+          ? createStoryEstimate(createEstimator(game), game)
+          : null,
+      generationOrder: generation.sort_order,
+      mechanics,
+      members: buildMainlinePlayTeamPreview(teamRows),
+      playGameId: play.game_id,
+      types: teamRows.types,
+    }),
+  );
+};
 
 /* A milestone's own battles, for its sheet: those on the way show on their place. */
 export const getOwnStoryBattles = (battles: readonly StoryMatchupBattle[]) =>

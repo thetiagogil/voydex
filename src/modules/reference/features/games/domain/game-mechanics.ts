@@ -83,6 +83,24 @@ const letsGoVersionGroupIds = [17];
 const legendsArceusVersionGroupIds = [22];
 const legendsZaVersionGroupIds = [26, 27];
 
+/*
+ * Which rules a game's battles follow: the Legends games battle their own
+ * way (Legends: Arceus by turns that come by Speed, Legends: Z-A in real
+ * time), every other game the main series' way.
+ */
+export type GameBattleStyle = "legends-arceus" | "legends-za" | "mainline";
+
+export const getGameBattleStyle = (
+  versionGroupId: number | null,
+): GameBattleStyle =>
+  versionGroupId !== null &&
+  legendsArceusVersionGroupIds.includes(versionGroupId)
+    ? "legends-arceus"
+    : versionGroupId !== null &&
+        legendsZaVersionGroupIds.includes(versionGroupId)
+      ? "legends-za"
+      : "mainline";
+
 const unsupportedVersionGroupIdsByMechanic: Partial<
   Record<GameMechanic, ReadonlySet<number>>
 > = {

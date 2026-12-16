@@ -229,26 +229,43 @@ and its report opens in the same sheet. A battle won keeps who you faced, their 
 and the team saved with it, and reads nothing. A battle ahead reads your
 active team against their team in that battle
 (`tracking.mainline_opponent_team_members`, keyed by story point and
-opponent) by types, recorded damaging moves
-and levels with the games' damage formula (`reference` battle math: stats
-from base stats and level with middling IVs and no EVs, a hit's expected
-damage from power, the attacking and defending stats, the same-type bonus,
-type effectiveness and accuracy). Each of yours hits with its recorded
-damaging moves (Hidden Power is left out, Judgment and its kind take its
-type, Tera Blast its Tera Type), or with its own types at a power usual for
-its level while none is recorded, as theirs do without moves; a set-damage
-move (Night Shade, Dragon Rage, Super Fang) deals its set amount, a two-turn
-move (Hyper Beam, Fly) counts at half, and one that knocks out its user not
-at all; a Dynamaxing opponent has twice its HP. Each of
-yours meets each of theirs one on one, both using their hardest hit, Speed
-deciding who moves first: what knocking it out costs you is the share of
-your HP lost, and one you can't beat costs your whole team. What one of theirs costs is your best answer mixed with your
-second best (60/40), as the average player fights; the battle adds those up
-across their team and shares them across yours: **Strong** at 0.3 of your
-team's HP or less, **Challenging** at 0.9 or more, **Balanced** between. So
-level weighs first, then how many they bring, then types. Each of your
-Pokémon is Advantage, Even or At risk by the same limits on what taking on
-their whole team alone would cost it, or Not recorded (no types). While a
+opponent) with the **battle estimate** (`reference` `battle-estimate`): the
+battle is played out many times, as the Play's exact game plays it, and the
+share of fights you win is your win chance. Damage comes from an open damage
+calculator for Generations 1 to 9 with Voydex's own numbers passed in (each
+Pokémon's base stats and types, each move's power, type, category, accuracy
+and priority), middling IVs and no EVs, and Gen 1 and 2 trainers' fixed DVs;
+each fight has damage rolls, critical hits, misses, abilities and held items
+where the game has them (an opponent's ability is the one its form can have,
+or each of the two half the time), Dynamax, Terastal and Z-Moves where their
+Pokémon use them. Legends: Arceus plays by its own rules in its Standard
+style (its stat and damage formulas, 2.5× and 0.4× for a double weakness or
+resistance, turns that come by Speed on a timeline, everyone at effort level
+0); Legends: Z-A, fought in real time, keeps the battle math below. Each of
+yours hits with its recorded damaging moves (Hidden Power is left out,
+Judgment and its kind take its type, Tera Blast its Tera Type), or with its
+own types at a power usual for its level while none is recorded, as theirs
+do without moves. Their side picks moves as an in-game trainer does (the
+sure knockout, else the strongest hit, status moves when they help); a wild
+legendary, Titan or Totem picks at random; you pick the strongest hit and
+never a status move. Each of yours meets each of theirs one on one from full
+HP, and the battle is played as a team battle: their Pokémon come out in
+order, yours starts with your lead and sends in whichever has the best chance
+against theirs when one faints, HP and status carrying over. **Strong** at a
+65% win chance or more, **Challenging** at 35% or less, **Balanced** between;
+each of your Pokémon wins, is close or loses each duel by the same lines and
+its role (Strong, Even, At risk) follows from those (Strong loses none and
+is close in one at most, At risk loses half or more). The words stay
+levels and types: no percentage shows. The same fight always gives the same
+answer, as it is seeded by who is in it, and Story works it out a battle at a
+time so the page keeps answering. Without the estimate (Legends: Z-A), each
+of yours meets each of theirs by the games' damage formula (`reference`
+battle math: a hit's expected damage from power, stats, the same-type bonus,
+type effectiveness and accuracy), what knocking it out costs is the share of
+your HP lost, your best answer mixed with your second best (60/40), added up
+across their team and shared across yours: Strong at 0.3 of your team's HP or
+less, Challenging at 0.9 or more, Balanced between; each of your Pokémon's
+duels go by levels and then types, or it is Not recorded (no types). While a
 Pokémon's level isn't recorded it reads at their ace's level, and while its
 damaging moves aren't, by type; the verdict then says it is a rough read and
 what to record. A battle not fought with your team (a Pokémon lent for it,
@@ -257,9 +274,9 @@ mostly balms; `player_side` on the battle) gets no reading and says why.
 Where an ally fights beside you (a Multi Battle partner such as Steven,
 Carmine or Lida: team rows of the battle with `ally_opponent_id` set), their
 Pokémon join your side in the verdict as extra team members at their own
-levels, answering theirs and sharing what the battle costs. An ally only ever
-helps, so the verdict is the easier of fighting alone and fighting beside
-them. Each of your Pokémon's role, the levels and the sentence stay about
+levels, answering theirs and sharing what the battle costs (with the
+estimate, they come in after your team). An ally only ever helps, so the
+verdict is the easier of fighting alone and fighting beside them. Each of your Pokémon's role, the levels and the sentence stay about
 your own team, and "Beside you" shows each ally's team as theirs is shown. An
 ally's team that depends on a choice follows the Play's, and one that depends
 on something Voydex doesn't record follows the one their team is read by.
@@ -268,7 +285,9 @@ battle: three for Emerald's Maxie & Tabitha, one for the Sun / Moon and
 Ultra Sun / Ultra Moon Battle Royal), the verdict reads every pick of that
 many from your team, ally included as above, and keeps the one the battle
 costs least; on a tie, the one whose Pokémon would each fare best alone, then
-the earlier in team order. The verdict, its sentence, the levels and the
+the earlier in team order. With the estimate, the pick is the one whose best
+duel against each of theirs is strongest on average (on a tie, the one that
+fares best across all its duels, then the earlier), played out as a team. The verdict, its sentence, the levels and the
 uncovered types are about that pick; each of your Pokémon is still read, and
 the rough-read note still names what your whole team doesn't record. Once
 your team is bigger than the limit, a note under "Your team" says how many
