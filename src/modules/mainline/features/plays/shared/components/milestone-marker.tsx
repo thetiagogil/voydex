@@ -54,12 +54,13 @@ const ringSizeClassNames = {
 /*
  * Where a milestone stands, the same in Story and on Overview. A recorded one
  * wears its medallion: its badge, else who or what it was about (a trainer's
- * portrait, a legendary's art), else a trophy in gold or its icon on the
- * quiet blue. The next
- * one is a ring in the blue of where you are around the objective flag, an
- * accent and not a fill; the rest show their number in a quiet ring (an optional one, which
- * has no number, its type's icon), or with `ahead="art"` what they will
- * wear, greyed (the badge's picture, the portrait, the art).
+ * portrait, a legendary's art, its place's mark), else a trophy in gold or
+ * its icon on the quiet blue. The next one is a ring in the blue of where you are, an accent and not a fill; the
+ * rest show their number in a quiet ring (an optional one, which has no
+ * number, its type's icon). With `ahead="art"` each shows what it will
+ * wear (the badge's picture, the portrait, the art, its place's mark),
+ * greyed, and the next one in colour inside its ring; without it, the next
+ * ring holds the objective flag.
  */
 export const MilestoneMarker = ({
   ahead = "number",
@@ -93,14 +94,15 @@ export const MilestoneMarker = ({
     );
   }
 
-  /* A Pokémon that waits ahead is shown, so it opens its tip like any other. */
+  const showsArt = ahead === "art";
+  /* What it will wear, greyed until it's recorded; the next one in colour. */
+  const artTone = state === "next" ? "" : "opacity-60 grayscale";
+  /* A Pokémon it shows opens its tip like any other. */
   const pokemonAhead =
-    state !== "next" &&
-    ahead === "art" &&
-    !badge?.imageUrl &&
-    subject?.kind === "pokemon"
+    showsArt && !badge?.imageUrl && subject?.kind === "pokemon"
       ? subject.pokemon
       : null;
+  const artIcon = subject?.kind === "place" ? subject.icon : icon;
   const marker = (
     <span
       aria-hidden
@@ -114,43 +116,52 @@ export const MilestoneMarker = ({
         className,
       )}
     >
-      {state === "next" ? (
+      {!showsArt && state === "next" ? (
         <AppIcon icon={appIcons.milestones.story} size="sm" />
-      ) : ahead === "art" && badge?.imageUrl ? (
-        /* The badge it will wear, greyed until it's earned. */
+      ) : showsArt && badge?.imageUrl ? (
         <FallbackImage
           src={badge.imageUrl}
           name={`${badge.type} badge`}
           alt=""
           loading="lazy"
-          className="size-full rounded-full object-contain p-[20%] opacity-60 grayscale"
+          className={cn(
+            "size-full rounded-full object-contain p-[20%]",
+            artTone,
+          )}
           fallbackClassName="p-0 text-inherit"
           standIn={<AppIcon icon={icon} size="sm" />}
         />
-      ) : ahead === "art" && subject?.kind === "trainer" ? (
-        /* Who waits there, greyed until they're beaten. */
+      ) : showsArt && subject?.kind === "trainer" ? (
+        /* Who waits there; the next one's ring stays round them. */
         <FallbackImage
           src={subject.opponent.portraitUrl}
           name={subject.opponent.name}
           letters={getTrainerInitials(subject.opponent.name)}
           alt=""
           loading="lazy"
-          className="size-full rounded-full object-cover object-top opacity-60 grayscale"
+          className={cn(
+            "size-full rounded-full object-cover object-top",
+            state === "next" && "p-0.75",
+            artTone,
+          )}
           fallbackClassName="p-0 text-inherit"
           standIn={<AppIcon icon={icon} size="sm" />}
         />
-      ) : ahead === "art" && subject?.kind === "pokemon" ? (
+      ) : showsArt && subject?.kind === "pokemon" ? (
         <FallbackImage
           src={subject.pokemon.imageUrl}
           name={subject.pokemon.name}
           alt=""
           loading="lazy"
-          className="size-full rounded-full object-contain p-[8%] opacity-60 grayscale"
+          className={cn(
+            "size-full rounded-full object-contain p-[8%]",
+            artTone,
+          )}
           fallbackClassName="p-0 text-inherit"
           standIn={<AppIcon icon={icon} size="sm" />}
         />
-      ) : ahead === "art" || sequence === null ? (
-        <AppIcon icon={icon} size="sm" />
+      ) : showsArt || sequence === null ? (
+        <AppIcon icon={artIcon} size="sm" />
       ) : (
         sequence
       )}

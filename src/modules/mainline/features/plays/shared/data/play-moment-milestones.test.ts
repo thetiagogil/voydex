@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { appIcons } from "@/shared/components/app-icon";
+
 import {
   buildMomentMilestones,
   getMomentMilestoneSubject,
@@ -21,6 +23,7 @@ const row = (overrides: Partial<MomentMilestoneRow>): MomentMilestoneRow => ({
   location_name: null,
   milestone_id: 1,
   milestone_name: "Mt. Chimney",
+  milestone_slug: "mt-chimney",
   milestone_type_name: "Story",
   milestone_type_slug: "story",
   opponent_refs: [],
@@ -89,6 +92,7 @@ const milestone = (overrides: Partial<MomentMilestone>): MomentMilestone => ({
   name: "Mt. Chimney",
   opponents: [],
   place: null,
+  slug: "mt-chimney",
   typeSlug: "story",
   ...overrides,
 });
@@ -369,8 +373,14 @@ describe("getMomentMilestoneSubject", () => {
     role: "boss",
     typeSlug: null,
   };
+  const met = (name: string) => ({
+    ...trainer,
+    name,
+    pokemon: { imageUrl: `/${name}.webp`, name, typeSlugs: [] },
+    portraitUrl: null,
+  });
 
-  it("shows the Pokémon you chose, else the last one you battled", () => {
+  it("shows the Pokémon you chose", () => {
     const torchic = {
       imageUrl: "/torchic.webp",
       name: "Torchic",
@@ -382,69 +392,94 @@ describe("getMomentMilestoneSubject", () => {
         milestone({ choice: { label: "Torchic", pokemon: torchic } }),
       ),
     ).toEqual({ kind: "pokemon", pokemon: torchic });
+  });
+
+  it("shows the place a milestone is about, not who you battled there", () => {
     expect(
       getMomentMilestoneSubject(
         milestone({
-          opponents: [{ ...trainer, name: "Blue" }, trainer],
+          name: "Pokémon Tower",
+          opponents: [met("Marowak")],
+          slug: "pokemon-tower",
         }),
       ),
-    ).toEqual({ kind: "trainer", opponent: trainer });
+    ).toEqual({ icon: appIcons.places.haunted, kind: "place" });
+    expect(
+      getMomentMilestoneSubject(
+        milestone({ opponents: [{ ...trainer, name: "Blue" }, trainer] }),
+      ),
+    ).toEqual({ icon: appIcons.places.volcano, kind: "place" });
   });
 
-  it("shows whoever the title names, though someone comes after", () => {
-    const diantha = { ...trainer, name: "Diantha", role: "champion" };
-
+  it("leaves the League to its trophy, not the Champion you beat there", () => {
     expect(
       getMomentMilestoneSubject(
         milestone({
           name: "Pokémon League",
-          opponents: [diantha, { ...trainer, name: "AZ" }],
+          opponents: [
+            { ...trainer, name: "Diantha", role: "champion" },
+            { ...trainer, name: "AZ" },
+          ],
+          slug: "pokemon-league",
           typeSlug: "champion",
         }),
       ),
-    ).toEqual({ kind: "trainer", opponent: diantha });
+    ).toBeNull();
   });
 
-  it("shows whoever the milestone is named after, if it has a picture", () => {
-    const ogerpon = {
-      ...trainer,
-      name: "Ogerpon",
-      pokemon: { imageUrl: "/ogerpon.webp", name: "Ogerpon", typeSlugs: [] },
-      portraitUrl: null,
-    };
-    const carmine = { ...trainer, name: "Carmine" };
+  it("shows whoever the milestone is named for, if it has a picture", () => {
+    const ogerpon = met("Ogerpon");
+    const red = { ...trainer, name: "Red" };
+    const lilligant = met("Hisuian Lilligant");
 
     expect(
       getMomentMilestoneSubject(
-        milestone({ name: "Ogerpon", opponents: [ogerpon, carmine] }),
+        milestone({
+          name: "Ogerpon",
+          opponents: [ogerpon, { ...trainer, name: "Carmine" }],
+        }),
       ),
     ).toEqual({ kind: "pokemon", pokemon: ogerpon.pokemon });
-    /* The Kimono Girls have no portrait, so whoever comes last shows. */
+    expect(
+      getMomentMilestoneSubject(milestone({ name: "Red", opponents: [red] })),
+    ).toEqual({ kind: "trainer", opponent: red });
+    expect(
+      getMomentMilestoneSubject(
+        milestone({ name: "Lady Lilligant", opponents: [lilligant] }),
+      ),
+    ).toEqual({ kind: "pokemon", pokemon: lilligant.pokemon });
+    /* The Kimono Girls have no portrait, so their stage shows. */
     expect(
       getMomentMilestoneSubject(
         milestone({
           name: "Kimono Girls",
           opponents: [
             { ...trainer, name: "Kimono Girls", portraitUrl: null },
-            carmine,
+            { ...trainer, name: "Carmine" },
           ],
+          slug: "kimono-girls",
         }),
       ),
-    ).toEqual({ kind: "trainer", opponent: carmine });
+    ).toEqual({ icon: appIcons.places.stage, kind: "place" });
   });
 
-  it("shows only what you chose at a choice, never who you met there", () => {
+  it("shows a choice's own mark until you record what you chose", () => {
     expect(
       getMomentMilestoneSubject(
-        milestone({ opponents: [trainer], typeSlug: "decision" }),
+        milestone({
+          name: "Choose Fossil",
+          opponents: [trainer],
+          slug: "choose-fossil",
+          typeSlug: "decision",
+        }),
       ),
-    ).toBeNull();
+    ).toEqual({ icon: appIcons.places.fossil, kind: "place" });
   });
 
-  it("leaves a trainer with no portrait to the milestone's own mark", () => {
+  it("leaves a milestone with no mark of its own to its type's icon", () => {
     expect(
       getMomentMilestoneSubject(
-        milestone({ opponents: [{ ...trainer, portraitUrl: null }] }),
+        milestone({ opponents: [trainer], slug: "unlisted" }),
       ),
     ).toBeNull();
   });

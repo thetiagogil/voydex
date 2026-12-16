@@ -43,10 +43,10 @@ export const isTrophyMilestone = (typeSlug: string | null | undefined) =>
 
 /*
  * A recorded milestone's medallion, a picture before an icon: its badge's
- * picture (a gym), else who or what it was about (the trainer you beat, the
- * legendary or totem you met, the Pokémon you chose), else its badge's type
- * (an Alola trial with no one to show), else a gold trophy or its icon on
- * the quiet blue.
+ * picture (a gym), else who or what it was about (the trainer or legendary
+ * it is named for, the Pokémon you chose), else the mark of its place (the
+ * haunted tower, the ship), else its badge's type (an Alola trial with no
+ * one to show), else a gold trophy or its icon on the quiet blue.
  */
 export const getMilestoneMedallion = ({
   badge,
@@ -61,6 +61,10 @@ export const getMilestoneMedallion = ({
 }): MedallionContent => {
   if (badge?.imageUrl) {
     return { ...badge, kind: "badge" };
+  }
+
+  if (subject?.kind === "place") {
+    return { icon: subject.icon, kind: isTrophy ? "gold" : "calm" };
   }
 
   if (subject?.kind === "pokemon" && subject.pokemon.imageUrl) {
