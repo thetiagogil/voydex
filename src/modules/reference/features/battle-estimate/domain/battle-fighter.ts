@@ -3,6 +3,7 @@ import type {
   BattleMove,
   BattlePokemon,
   MovePicker,
+  MoveStyleSlug,
 } from "../types";
 import type { Random } from "./battle-random";
 import type { BattleStat, MoveEffect, StatusSlug } from "./move-effects";
@@ -47,11 +48,34 @@ export type RuleBook = {
   getStats: (pokemon: BattlePokemon) => BattleStats;
   /* It makes contact (for Static, Rough Skin, Rocky Helmet). */
   isContact: (move: BattleMove) => boolean;
+  /*
+   * How many stages a stat can go up or down: 6, or 1 in a game whose stat
+   * changes are one step (Legends: Arceus).
+   */
+  maxStage?: number;
+  /*
+   * For a game with move styles (Legends: Arceus): the move as it's used in
+   * a style, with its own numbers and effect, and what it adds to the
+   * user's and the target's waits. Without it, a move is its own numbers.
+   */
+  useMoveStyle?: (
+    move: BattleMove,
+    style: MoveStyleSlug,
+  ) => {
+    effect: MoveEffect;
+    move: BattleMove;
+    targetWait: number;
+    userWait: number;
+  };
 };
 
 export type Fighter = {
   ability: string | null;
+  /* Agile moves it has used in a row, each counting for less than the one before. */
+  agileStreak: number;
   boosts: Record<BattleStat, number>;
+  /* Its own turns left for each stat change that wears off; none for one that lasts. */
+  boostTurns: Partial<Record<BattleStat, number>>;
   /* The move it charges or flies up with, to strike next turn. */
   charging: number | null;
   confusionTurns: number;
@@ -76,6 +100,8 @@ export type Fighter = {
   slowStartTurns: number;
   stats: BattleStats;
   status: StatusSlug | null;
+  /* Its own turns left of a status that wears off; 0 for one that lasts. */
+  statusTurns: number;
   toxicCount: number;
   /* Truant: it loafs around this turn. */
   truantLoafing: boolean;
@@ -111,7 +137,9 @@ export const createFighter = ({
 
   return {
     ability,
+    agileStreak: 0,
     boosts: noBoosts(),
+    boostTurns: {},
     charging: null,
     confusionTurns: 0,
     drowsy: 0,
@@ -129,6 +157,7 @@ export const createFighter = ({
     slowStartTurns: ability === "Slow Start" ? 5 : 0,
     stats,
     status: null,
+    statusTurns: 0,
     toxicCount: 0,
     truantLoafing: false,
     turnsOut: 0,
@@ -208,6 +237,7 @@ export const inflictStatus = (
   }
 
   target.status = status;
+  target.statusTurns = 0;
   target.toxicCount = 0;
 
   if (status === "slp") {

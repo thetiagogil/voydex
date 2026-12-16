@@ -998,6 +998,7 @@ describe("buildStoryMatchupsModel with an ally beside you", () => {
       playGameId: 1,
       rows: {
         chosenChoiceKeys: new Set(),
+        moveStylesBySlug: new Map(),
         opponentGameIdById: new Map(),
         orderedMilestones: [
           milestone(1, [
@@ -1192,6 +1193,7 @@ describe("buildStoryLevelCap", () => {
       playGameId: 1,
       rows: {
         chosenChoiceKeys: new Set(),
+        moveStylesBySlug: new Map(),
         opponentGameIdById: new Map([[5, 2]]),
         orderedMilestones: [
           milestone(1, [
@@ -1264,6 +1266,7 @@ describe("buildStoryLevelCap", () => {
         playGameId: 2,
         rows: {
           chosenChoiceKeys: new Set(),
+          moveStylesBySlug: new Map(),
           opponentGameIdById: new Map(),
           orderedMilestones: [
             milestone(1, [
@@ -1294,6 +1297,7 @@ describe("buildStoryLevelCap", () => {
       playGameId: 1,
       rows: {
         chosenChoiceKeys: new Set(),
+        moveStylesBySlug: new Map(),
         opponentGameIdById: new Map(),
         orderedMilestones: [
           milestone(1, [{ id: 1, name: "Zach", role: "za-royale", typeId: 1 }]),
@@ -1365,6 +1369,7 @@ describe("buildStoryLevelCap", () => {
         playGameId: 1,
         rows: {
           chosenChoiceKeys: new Set(),
+          moveStylesBySlug: new Map(),
           opponentGameIdById: new Map(),
           orderedMilestones: [
             milestone(1, [{ id: 1, name: "Kamado", role: "noble", typeId: 5 }]),
