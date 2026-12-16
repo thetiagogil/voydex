@@ -302,6 +302,11 @@ sources remain authoritative for game-specific mechanics and availability.
   Zygarde's three phases are one row, HP added up. The Mega Dimension bosses
   are stored at the level you catch them (75–85), not the 105–200 the battle
   shows (pgTAP 930).
+- An evolution edge keeps what it takes in `requirements`: the lines the
+  app shows, finished words with their mark ("Friendship 220+" with
+  friendship, "Level up at night" with a level-up), one per thing, all
+  needed at once. The app shows them as they are, never rewording them
+  (#539). The seed audit holds the marks to the ones the app draws.
 - Evolution edges that only exist in some games (regional forms, location
   methods) are scoped to those version groups. A game reads, for each
   Pokémon evolving into a species, the rows scoped to its version group (an

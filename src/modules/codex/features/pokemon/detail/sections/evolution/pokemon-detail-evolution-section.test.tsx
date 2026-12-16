@@ -25,15 +25,18 @@ const everywhere = (members: ReturnType<typeof species>[]) =>
     versionGroupId: 19,
   }));
 
+/* A level-up, as the record keeps it. */
+const levelUp = (level: number) => ({
+  minimum_level: level,
+  requirements: [{ mark: "levelUp", text: `Level up to ${level}` }],
+});
+
 const bulbasaur = species(1, "Bulbasaur");
 const ivysaur = species(2, "Ivysaur");
 const venusaur = species(3, "Venusaur");
 const line = family(
   [bulbasaur, ivysaur, venusaur],
-  [
-    edge(bulbasaur, ivysaur, { minimum_level: 16 }),
-    edge(ivysaur, venusaur, { minimum_level: 32 }),
-  ],
+  [edge(bulbasaur, ivysaur, levelUp(16)), edge(ivysaur, venusaur, levelUp(32))],
   everywhere([bulbasaur, ivysaur, venusaur]),
 );
 
@@ -63,7 +66,9 @@ const branching = (count: number) => {
   return family(
     [eevee, ...evolutions],
     evolutions.map((evolution, index) =>
-      edge(eevee, evolution, { condition_summary: `use stone ${index + 1}` }),
+      edge(eevee, evolution, {
+        requirements: [{ mark: "item", text: `Use stone ${index + 1}` }],
+      }),
     ),
     everywhere([eevee, ...evolutions]),
   );
@@ -78,10 +83,10 @@ const dustox = species(269, "Dustox");
 const forked = family(
   [wurmple, silcoon, beautifly, cascoon, dustox],
   [
-    edge(wurmple, silcoon, { minimum_level: 7 }),
-    edge(silcoon, beautifly, { minimum_level: 10 }),
-    edge(wurmple, cascoon, { minimum_level: 7 }),
-    edge(cascoon, dustox, { minimum_level: 10 }),
+    edge(wurmple, silcoon, levelUp(7)),
+    edge(silcoon, beautifly, levelUp(10)),
+    edge(wurmple, cascoon, levelUp(7)),
+    edge(cascoon, dustox, levelUp(10)),
   ],
   everywhere([wurmple, silcoon, beautifly, cascoon, dustox]),
 );

@@ -16,11 +16,11 @@ VALUES
   -- Primal Kyogre -> Blue Orb -> required_held_item (Omega Ruby / Alpha Sapphire to Ultra Sun / Ultra Moon)
   (38201, 360, 6, 7, 14, 16, 'required_held_item', NULL, NULL, 'Held-item trigger in Omega Ruby / Alpha Sapphire, Sun / Moon and Ultra Sun / Ultra Moon.'),
   -- Primal Kyogre -> Blue Orb -> required_held_item (Mega Dimension)
-  (38201, 360, 9, 9, 27, 27, 'required_held_item', NULL, NULL, 'The player''s own Kyogre Primal Reverts in Mega Dimension while holding the Blue Orb; the Rogue Primals are boss battles.'),
+  (38201, 360, 9, 9, 27, 27, 'required_held_item', NULL, NULL, 'The player''s own Kyogre Primal Reverts in Mega Dimension while holding the Blue Orb. The Rogue Primals are boss battles.'),
   -- Primal Groudon -> Red Orb -> required_held_item (Omega Ruby / Alpha Sapphire to Ultra Sun / Ultra Moon)
   (38301, 359, 6, 7, 14, 16, 'required_held_item', NULL, NULL, 'Held-item trigger in Omega Ruby / Alpha Sapphire, Sun / Moon and Ultra Sun / Ultra Moon.'),
   -- Primal Groudon -> Red Orb -> required_held_item (Mega Dimension)
-  (38301, 359, 9, 9, 27, 27, 'required_held_item', NULL, NULL, 'The player''s own Groudon Primal Reverts in Mega Dimension while holding the Red Orb; the Rogue Primals are boss battles.'),
+  (38301, 359, 9, 9, 27, 27, 'required_held_item', NULL, NULL, 'The player''s own Groudon Primal Reverts in Mega Dimension while holding the Red Orb. The Rogue Primals are boss battles.'),
   -- Ultra Necrozma -> Ultranecrozium Z -> required_held_item (Ultra Sun / Ultra Moon)
   (80003, 262, 7, 7, 16, 16, 'required_held_item', NULL, NULL, 'Ultra Burst exists only in Ultra Sun / Ultra Moon.'),
   -- Zacian (Crowned Sword) -> Rusted Sword -> required_held_item

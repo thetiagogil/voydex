@@ -125,7 +125,7 @@ VALUES
   -- Sandile - Substitute - TM90
   (551, 55100, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 46),
   -- Sandile - Snarl - TM95
-  (551, 55100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 47),
+  (551, 55100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 47),
   -- Sandile - Cut - HM01
   (551, 55100, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 48),
   -- Sandile - Beat Up - Egg Move
@@ -257,7 +257,7 @@ VALUES
   -- Krokorok - Rock Smash - TM94
   (552, 55200, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 54),
   -- Krokorok - Snarl - TM95
-  (552, 55200, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 55),
+  (552, 55200, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 55),
   -- Krokorok - Cut - HM01
   (552, 55200, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 56),
   -- Krokorok - Strength - HM04
@@ -387,7 +387,7 @@ VALUES
   -- Krookodile - Rock Smash - TM94
   (553, 55300, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 62),
   -- Krookodile - Snarl - TM95
-  (553, 55300, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 63),
+  (553, 55300, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 63),
   -- Krookodile - Cut - HM01
   (553, 55300, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 64),
   -- Krookodile - Strength - HM04
@@ -1051,7 +1051,7 @@ VALUES
   -- Scraggy - Rock Smash - TM94
   (559, 55900, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 53),
   -- Scraggy - Snarl - TM95
-  (559, 55900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 54),
+  (559, 55900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 54),
   -- Scraggy - Strength - HM04
   (559, 55900, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 55),
   -- Scraggy - Amnesia - Egg Move
@@ -1193,7 +1193,7 @@ VALUES
   -- Scrafty - Rock Smash - TM94
   (560, 56000, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 58),
   -- Scrafty - Snarl - TM95
-  (560, 56000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 59),
+  (560, 56000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 59),
   -- Scrafty - Strength - HM04
   (560, 56000, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 60),
   -- Sigilyph - Gust - Level 1
@@ -2239,7 +2239,7 @@ VALUES
   -- Zorua - Substitute - TM90
   (570, 57000, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 48),
   -- Zorua - Snarl - TM95
-  (570, 57000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 49),
+  (570, 57000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 49),
   -- Zorua - Cut - HM01
   (570, 57000, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 50),
   -- Zorua - Captivate - Egg Move
@@ -2377,7 +2377,7 @@ VALUES
   -- Zoroark - Rock Smash - TM94
   (571, 57100, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 59),
   -- Zoroark - Snarl - TM95
-  (571, 57100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 60),
+  (571, 57100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 60),
   -- Zoroark - Cut - HM01
   (571, 57100, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 61),
   -- Minccino - Pound - Level 1

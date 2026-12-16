@@ -16,19 +16,19 @@
 INSERT INTO reference.pokemon_availability (species_id, form_id, version_group_id, game_id, availability_method_id, notes)
 VALUES
   -- #0722 Rowlet - Starter
-  (722, 72200, 22, NULL, 3, 'Hisui first partner Pokémon from Professor Laventon; remaining first partners are available after the main story.'),
+  (722, 72200, 22, NULL, 3, 'Hisui first partner Pokémon from Professor Laventon. Remaining first partners are available after the main story.'),
   -- #0723 Dartrix - Evolution
   (723, 72300, 22, NULL, 7, 'Evolves from a Hisui first partner line source in Pokémon Legends: Arceus.'),
   -- #0724 Hisuian Decidueye - Evolution
   (724, 72401, 22, NULL, 7, 'Evolves from a Hisui first partner line source in Pokémon Legends: Arceus.'),
   -- #0155 Cyndaquil - Starter
-  (155, 15500, 22, NULL, 3, 'Hisui first partner Pokémon from Professor Laventon; remaining first partners are available after the main story.'),
+  (155, 15500, 22, NULL, 3, 'Hisui first partner Pokémon from Professor Laventon. Remaining first partners are available after the main story.'),
   -- #0156 Quilava - Evolution
   (156, 15600, 22, NULL, 7, 'Evolves from a Hisui first partner line source in Pokémon Legends: Arceus.'),
   -- #0157 Hisuian Typhlosion - Evolution
   (157, 15701, 22, NULL, 7, 'Evolves from a Hisui first partner line source in Pokémon Legends: Arceus.'),
   -- #0501 Oshawott - Starter
-  (501, 50100, 22, NULL, 3, 'Hisui first partner Pokémon from Professor Laventon; remaining first partners are available after the main story.'),
+  (501, 50100, 22, NULL, 3, 'Hisui first partner Pokémon from Professor Laventon. Remaining first partners are available after the main story.'),
   -- #0502 Dewott - Evolution
   (502, 50200, 22, NULL, 7, 'Evolves from a Hisui first partner line source in Pokémon Legends: Arceus.'),
   -- #0503 Hisuian Samurott - Evolution
@@ -292,13 +292,13 @@ VALUES
   -- #0094 Gengar - Native Encounter
   (94, 9400, 22, NULL, 1, 'Ordinary wild, overworld, alpha, outbreak, or area-source availability in Pokémon Legends: Arceus.'),
   -- #0442 Spiritomb - Static Encounter
-  (442, 44200, 22, NULL, 2, 'Static/request source after collecting all wisps for the Eerie Apparitions in the Night request; rare repeat source can appear afterward.'),
+  (442, 44200, 22, NULL, 2, 'Static/request source after collecting all wisps for the Eerie Apparitions in the Night request. Rare repeat source can appear afterward.'),
   -- #0198 Murkrow - Native Encounter
   (198, 19800, 22, NULL, 1, 'Ordinary wild, overworld, alpha, outbreak, or area-source availability in Pokémon Legends: Arceus.'),
   -- #0430 Honchkrow - Native Encounter
   (430, 43000, 22, NULL, 1, 'Ordinary wild, overworld, alpha, outbreak, or area-source availability in Pokémon Legends: Arceus.'),
   -- #0201 Unown - Static Encounter
-  (201, 20100, 22, NULL, 2, 'Static Unown letter encounters across Hisui; individual letter forms are excluded by current Voydex form policy.'),
+  (201, 20100, 22, NULL, 2, 'Static Unown letter encounters across Hisui. Individual letter forms are excluded by current Voydex form policy.'),
   -- #0363 Spheal - Native Encounter
   (363, 36300, 22, NULL, 1, 'Ordinary wild, overworld, alpha, outbreak, or area-source availability in Pokémon Legends: Arceus.'),
   -- #0364 Sealeo - Native Encounter
@@ -484,9 +484,9 @@ VALUES
   -- #0905 Enamorus - Static Encounter
   (905, 90500, 22, NULL, 2, 'Static weather/quest encounter from the Incarnate Forces of Hisui request chain.'),
   -- #0483 Dialga - Static Encounter
-  (483, 48300, 22, NULL, 2, 'Main-story static legendary encounter; one of Dialga or Palkia is caught in the Origin Ball depending on story route.'),
+  (483, 48300, 22, NULL, 2, 'Main-story static legendary encounter. One of Dialga or Palkia is caught in the Origin Ball depending on story route.'),
   -- #0484 Palkia - Static Encounter
-  (484, 48400, 22, NULL, 2, 'Main-story static legendary encounter; one of Dialga or Palkia is caught in the Origin Ball depending on story route.'),
+  (484, 48400, 22, NULL, 2, 'Main-story static legendary encounter. One of Dialga or Palkia is caught in the Origin Ball depending on story route.'),
   -- #0487 Giratina - Static Encounter
   (487, 48700, 22, NULL, 2, 'Static Giratina encounter unlocked after defeating Volo and following the postgame request chain.'),
   -- #0493 Arceus - Static Encounter

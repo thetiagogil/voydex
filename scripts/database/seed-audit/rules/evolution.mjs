@@ -590,6 +590,62 @@ export function assertPokemonEvolutionEdgeRows(context, tableRows) {
     "move-known",
     "special-condition",
   ]);
+  /*
+   * What an evolution takes, as the app shows it: finished lines, each with
+   * a mark the app knows, the item mark only where the edge names an item.
+   */
+  const requirementMarks = new Set([
+    "friendship",
+    "games",
+    "gender",
+    "item",
+    "levelUp",
+    "location",
+    "party",
+    "special",
+    "time",
+    "trade",
+  ]);
+  for (const { filePath, row } of edgeRows) {
+    const label = `${relative(filePath)}: evolution ${row.from_form_id} -> ${row.to_form_id}`;
+    let lines = null;
+    try {
+      lines = JSON.parse(row.requirements);
+    } catch {
+      lines = null;
+    }
+    if (!Array.isArray(lines) || lines.length < 1 || lines.length > 5) {
+      context.errors.push(
+        `${label} needs requirements as a list of one to five lines.`,
+      );
+      continue;
+    }
+    const hasItem = row.item_id !== null || row.held_item_id !== null;
+    for (const line of lines) {
+      const keys = Object.keys(line ?? {});
+      const valid =
+        typeof line?.text === "string" &&
+        line.text.trim() === line.text &&
+        line.text.length > 0 &&
+        requirementMarks.has(line.mark) &&
+        keys.every((key) =>
+          ["gender", "item", "mark", "text", "time"].includes(key),
+        ) &&
+        (line.mark === "gender"
+          ? ["female", "male"].includes(line.gender)
+          : line.gender === undefined) &&
+        (line.mark === "time"
+          ? ["day", "dusk", "night"].includes(line.time)
+          : line.time === undefined) &&
+        (line.item === undefined || (line.item === true && hasItem)) &&
+        (line.mark !== "item" || hasItem);
+      if (!valid) {
+        context.errors.push(
+          `${label} has a requirement line the app can't show: ${JSON.stringify(line)}.`,
+        );
+      }
+    }
+  }
   if (edgeRows.length !== 636) {
     context.errors.push(
       `reference.pokemon_evolution_edges: expected 636 curated evolution edge rows, got ${edgeRows.length}.`,
@@ -2877,7 +2933,7 @@ export function assertPokemonEvolutionEdgeRows(context, tableRows) {
     .digest("hex");
   if (
     gen8SeedFingerprint !==
-    "e414638d509739a76d8f91dd73c02a8434c10f867d13e7f3bf425c9e6a10ebc5"
+    "8b5a470e0f75444e1764437d994c02823ffc13281794b8c1243876b7d9be04f4"
   ) {
     context.errors.push(
       `reference.pokemon_evolution_edges: Generation VIII source-verified rowset fingerprint changed (${gen8SeedFingerprint}).`,
@@ -2912,7 +2968,7 @@ export function assertPokemonEvolutionEdgeRows(context, tableRows) {
     .digest("hex");
   if (
     gen9SeedFingerprint !==
-    "2c593fd8ac9bd63528d02543c3dd8a90e7efbffb2952840e5c332672607c851e"
+    "af2f0bdd18776e23de15afb8c410765279fdb0e780fef641f10c602ad8a594d2"
   ) {
     context.errors.push(
       `reference.pokemon_evolution_edges: Generation IX source-verified rowset fingerprint changed (${gen9SeedFingerprint}).`,

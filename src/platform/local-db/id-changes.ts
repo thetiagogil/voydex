@@ -488,7 +488,7 @@ class IdChangeRun {
       (newParts && newParts.length !== keyColumns.length)
     ) {
       throw new IdChangeError(
-        `${change.table} IDs have ${keyColumns.length} parts; "${change.id}" doesn't fit.`,
+        `${change.table} IDs have ${keyColumns.length} parts, so "${change.id}" doesn't fit.`,
       );
     }
 

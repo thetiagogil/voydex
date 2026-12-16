@@ -1099,7 +1099,7 @@ VALUES
   -- Poochyena - Rock Smash - TM94
   (261, 26100, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 39),
   -- Poochyena - Snarl - TM95
-  (261, 26100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 40),
+  (261, 26100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 40),
   -- Poochyena - Astonish - Egg Move
   (261, 26100, 310, 11, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Poochyena - Covet - Egg Move
@@ -1213,7 +1213,7 @@ VALUES
   -- Mightyena - Rock Smash - TM94
   (262, 26200, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 44),
   -- Mightyena - Snarl - TM95
-  (262, 26200, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 45),
+  (262, 26200, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 45),
   -- Mightyena - Strength - HM04
   (262, 26200, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 46),
   -- Zigzagoon - Tackle - Level 1
@@ -2049,7 +2049,7 @@ VALUES
   -- Nuzleaf - Rock Smash - TM94
   (274, 27400, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 46),
   -- Nuzleaf - Snarl - TM95
-  (274, 27400, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 47),
+  (274, 27400, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 47),
   -- Nuzleaf - Cut - HM01
   (274, 27400, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 48),
   -- Nuzleaf - Strength - HM04
@@ -2145,7 +2145,7 @@ VALUES
   -- Shiftry - Rock Smash - TM94
   (275, 27500, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 45),
   -- Shiftry - Snarl - TM95
-  (275, 27500, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 46),
+  (275, 27500, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 46),
   -- Shiftry - Cut - HM01
   (275, 27500, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 47),
   -- Shiftry - Strength - HM04

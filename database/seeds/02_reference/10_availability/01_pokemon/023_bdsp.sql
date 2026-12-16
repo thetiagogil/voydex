@@ -16,35 +16,35 @@
 INSERT INTO reference.pokemon_availability (species_id, form_id, version_group_id, game_id, availability_method_id, notes)
 VALUES
   -- #0001 Bulbasaur - Native Encounter
-  (1, 100, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source; may require National Dex or postgame access.'),
+  (1, 100, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source. May require National Dex or postgame access.'),
   -- #0002 Ivysaur - Evolution
-  (2, 200, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (2, 200, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0003 Venusaur - Evolution
-  (3, 300, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (3, 300, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0004 Charmander - Native Encounter
-  (4, 400, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source; may require National Dex or postgame access.'),
+  (4, 400, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source. May require National Dex or postgame access.'),
   -- #0005 Charmeleon - Evolution
-  (5, 500, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (5, 500, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0006 Charizard - Evolution
-  (6, 600, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (6, 600, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0007 Squirtle - Native Encounter
-  (7, 700, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source; may require National Dex or postgame access.'),
+  (7, 700, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source. May require National Dex or postgame access.'),
   -- #0008 Wartortle - Evolution
-  (8, 800, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (8, 800, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0009 Blastoise - Evolution
-  (9, 900, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (9, 900, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0010 Caterpie - Raid or Special Encounter
   (10, 1000, 21, NULL, 10, 'Special BDSP availability through Grand Underground, swarm, Poke Radar, Trophy Garden, Great Marsh, or a National Dex/postgame source.'),
   -- #0011 Metapod - Raid or Special Encounter
   (11, 1100, 21, NULL, 10, 'Special BDSP availability through Grand Underground, swarm, Poke Radar, Trophy Garden, Great Marsh, or a National Dex/postgame source.'),
   -- #0012 Butterfree - Evolution
-  (12, 1200, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (12, 1200, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0013 Weedle - Raid or Special Encounter
   (13, 1300, 21, NULL, 10, 'Special BDSP availability through Grand Underground, swarm, Poke Radar, Trophy Garden, Great Marsh, or a National Dex/postgame source.'),
   -- #0014 Kakuna - Raid or Special Encounter
   (14, 1400, 21, NULL, 10, 'Special BDSP availability through Grand Underground, swarm, Poke Radar, Trophy Garden, Great Marsh, or a National Dex/postgame source.'),
   -- #0015 Beedrill - Evolution
-  (15, 1500, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (15, 1500, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0016 Pidgey - Raid or Special Encounter
   (16, 1600, 21, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0017 Pidgeotto - Evolution
@@ -90,7 +90,7 @@ VALUES
   -- #0037 Vulpix - Raid or Special Encounter
   (37, 3700, 21, NULL, 10, 'Special BDSP availability through Grand Underground, swarm, Poke Radar, Trophy Garden, Great Marsh, or a National Dex/postgame source.'),
   -- #0038 Ninetales - Evolution
-  (38, 3800, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (38, 3800, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0039 Jigglypuff - Raid or Special Encounter
   (39, 3900, 21, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0040 Wigglytuff - Evolution
@@ -132,7 +132,7 @@ VALUES
   -- #0058 Growlithe - Raid or Special Encounter
   (58, 5800, 21, NULL, 10, 'Special BDSP availability through Grand Underground, swarm, Poke Radar, Trophy Garden, Great Marsh, or a National Dex/postgame source.'),
   -- #0059 Arcanine - Evolution
-  (59, 5900, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (59, 5900, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0060 Poliwag - Native Encounter
   (60, 6000, 21, NULL, 1, NULL),
   -- #0061 Poliwhirl - Native Encounter
@@ -172,11 +172,11 @@ VALUES
   -- #0078 Rapidash - Evolution
   (78, 7800, 21, NULL, 7, NULL),
   -- #0079 Slowpoke - Brilliant Diamond - External Trade
-  (79, 7900, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (79, 7900, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0079 Slowpoke - Shining Pearl - Native Encounter
   (79, 7900, 21, 34, 1, NULL),
   -- #0080 Slowbro - Brilliant Diamond - External Trade
-  (80, 8000, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (80, 8000, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0080 Slowbro - Shining Pearl - Evolution
   (80, 8000, 21, 34, 7, NULL),
   -- #0081 Magnemite - Raid or Special Encounter
@@ -192,11 +192,11 @@ VALUES
   -- #0086 Seel - Brilliant Diamond - Native Encounter
   (86, 8600, 21, 33, 1, NULL),
   -- #0086 Seel - Shining Pearl - External Trade
-  (86, 8600, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (86, 8600, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0087 Dewgong - Brilliant Diamond - Native Encounter
   (87, 8700, 21, 33, 1, NULL),
   -- #0087 Dewgong - Shining Pearl - External Trade
-  (87, 8700, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (87, 8700, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0088 Grimer - Native Encounter
   (88, 8800, 21, NULL, 1, NULL),
   -- #0089 Muk - Evolution
@@ -250,7 +250,7 @@ VALUES
   -- #0113 Chansey - Native Encounter
   (113, 11300, 21, NULL, 1, NULL),
   -- #0114 Tangela - Native Encounter
-  (114, 11400, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source; may require National Dex or postgame access.'),
+  (114, 11400, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source. May require National Dex or postgame access.'),
   -- #0115 Kangaskhan - Raid or Special Encounter
   (115, 11500, 21, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0116 Horsea - Native Encounter
@@ -272,15 +272,15 @@ VALUES
   -- #0123 Scyther - Brilliant Diamond - Native Encounter
   (123, 12300, 21, 33, 1, NULL),
   -- #0123 Scyther - Shining Pearl - External Trade
-  (123, 12300, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (123, 12300, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0124 Jynx - Evolution
   (124, 12400, 21, NULL, 7, NULL),
   -- #0125 Electabuzz - Evolution
-  (125, 12500, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (125, 12500, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0126 Magmar - Evolution
-  (126, 12600, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (126, 12600, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0127 Pinsir - Brilliant Diamond - External Trade
-  (127, 12700, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (127, 12700, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0127 Pinsir - Shining Pearl - Native Encounter
   (127, 12700, 21, 34, 1, NULL),
   -- #0128 Tauros - Native Encounter
@@ -316,17 +316,17 @@ VALUES
   -- #0143 Snorlax - Evolution
   (143, 14300, 21, NULL, 7, NULL),
   -- #0144 Articuno - Shining Pearl - Static Encounter
-  (144, 14400, 21, 34, 2, 'Ramanas Park static encounter in Shining Pearl; version-exclusive source according to BDSP version-exclusive lists.'),
+  (144, 14400, 21, 34, 2, 'Ramanas Park static encounter in Shining Pearl. Version-exclusive source according to BDSP version-exclusive lists.'),
   -- #0144 Articuno - Brilliant Diamond - External Trade
-  (144, 14400, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (144, 14400, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0145 Zapdos - Shining Pearl - Static Encounter
-  (145, 14500, 21, 34, 2, 'Ramanas Park static encounter in Shining Pearl; version-exclusive source according to BDSP version-exclusive lists.'),
+  (145, 14500, 21, 34, 2, 'Ramanas Park static encounter in Shining Pearl. Version-exclusive source according to BDSP version-exclusive lists.'),
   -- #0145 Zapdos - Brilliant Diamond - External Trade
-  (145, 14500, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (145, 14500, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0146 Moltres - Shining Pearl - Static Encounter
-  (146, 14600, 21, 34, 2, 'Ramanas Park static encounter in Shining Pearl; version-exclusive source according to BDSP version-exclusive lists.'),
+  (146, 14600, 21, 34, 2, 'Ramanas Park static encounter in Shining Pearl. Version-exclusive source according to BDSP version-exclusive lists.'),
   -- #0146 Moltres - Brilliant Diamond - External Trade
-  (146, 14600, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (146, 14600, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0147 Dratini - Native Encounter
   (147, 14700, 21, NULL, 1, NULL),
   -- #0148 Dragonair - Native Encounter
@@ -338,23 +338,23 @@ VALUES
   -- #0151 Mew - Gift
   (151, 15100, 21, NULL, 4, 'Floaroma Town gift if the Nintendo Switch profile has Pokémon Let''s Go, Pikachu! or Let''s Go, Eevee! save data.'),
   -- #0152 Chikorita - Native Encounter
-  (152, 15200, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source; may require National Dex or postgame access.'),
+  (152, 15200, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source. May require National Dex or postgame access.'),
   -- #0153 Bayleef - Evolution
-  (153, 15300, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (153, 15300, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0154 Meganium - Evolution
-  (154, 15400, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (154, 15400, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0155 Cyndaquil - Native Encounter
-  (155, 15500, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source; may require National Dex or postgame access.'),
+  (155, 15500, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source. May require National Dex or postgame access.'),
   -- #0156 Quilava - Evolution
-  (156, 15600, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (156, 15600, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0157 Typhlosion - Evolution
-  (157, 15700, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (157, 15700, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0158 Totodile - Native Encounter
-  (158, 15800, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source; may require National Dex or postgame access.'),
+  (158, 15800, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source. May require National Dex or postgame access.'),
   -- #0159 Croconaw - Evolution
-  (159, 15900, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (159, 15900, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0160 Feraligatr - Evolution
-  (160, 16000, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (160, 16000, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0161 Sentret - Native Encounter
   (161, 16100, 21, NULL, 1, NULL),
   -- #0162 Furret - Evolution
@@ -434,13 +434,13 @@ VALUES
   -- #0198 Murkrow - Brilliant Diamond - Native Encounter
   (198, 19800, 21, 33, 1, NULL),
   -- #0198 Murkrow - Shining Pearl - External Trade
-  (198, 19800, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (198, 19800, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0199 Slowking - Brilliant Diamond - External Trade
-  (199, 19900, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (199, 19900, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0199 Slowking - Shining Pearl - Evolution
   (199, 19900, 21, 34, 7, 'Trade evolution from an available source Pokémon in Brilliant Brilliant Diamond/Shining Shining Pearl.'),
   -- #0200 Misdreavus - Brilliant Diamond - External Trade
-  (200, 20000, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (200, 20000, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0200 Misdreavus - Shining Pearl - Native Encounter
   (200, 20000, 21, 34, 1, NULL),
   -- #0201 Unown - Native Encounter
@@ -452,7 +452,7 @@ VALUES
   -- #0204 Pineco - Raid or Special Encounter
   (204, 20400, 21, NULL, 10, 'Special BDSP availability through Grand Underground, swarm, Poke Radar, Trophy Garden, Great Marsh, or a National Dex/postgame source.'),
   -- #0205 Forretress - Evolution
-  (205, 20500, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (205, 20500, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0206 Dunsparce - Raid or Special Encounter
   (206, 20600, 21, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0207 Gligar - Raid or Special Encounter
@@ -468,7 +468,7 @@ VALUES
   -- #0212 Scizor - Brilliant Diamond - Evolution
   (212, 21200, 21, 33, 7, 'Trade evolution from an available source Pokémon in Brilliant Brilliant Diamond/Shining Shining Pearl.'),
   -- #0212 Scizor - Shining Pearl - External Trade
-  (212, 21200, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (212, 21200, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0213 Shuckle - Raid or Special Encounter
   (213, 21300, 21, NULL, 10, 'Special BDSP availability through Grand Underground, swarm, Poke Radar, Trophy Garden, Great Marsh, or a National Dex/postgame source.'),
   -- #0214 Heracross - Native Encounter
@@ -500,11 +500,11 @@ VALUES
   -- #0227 Skarmory - Native Encounter
   (227, 22700, 21, NULL, 1, NULL),
   -- #0228 Houndour - Brilliant Diamond - External Trade
-  (228, 22800, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (228, 22800, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0228 Houndour - Shining Pearl - Breeding
   (228, 22800, 21, 34, 8, NULL),
   -- #0229 Houndoom - Brilliant Diamond - External Trade
-  (229, 22900, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (229, 22900, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0229 Houndoom - Shining Pearl - Native Encounter
   (229, 22900, 21, 34, 1, NULL),
   -- #0230 Kingdra - Evolution
@@ -516,7 +516,7 @@ VALUES
   -- #0233 Porygon2 - Evolution
   (233, 23300, 21, NULL, 7, 'Trade evolution from an available source Pokémon in Brilliant Brilliant Diamond/Shining Shining Pearl.'),
   -- #0234 Stantler - Brilliant Diamond - External Trade
-  (234, 23400, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (234, 23400, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0234 Stantler - Shining Pearl - Native Encounter
   (234, 23400, 21, 34, 1, NULL),
   -- #0235 Smeargle - Native Encounter
@@ -536,65 +536,65 @@ VALUES
   -- #0242 Blissey - Evolution
   (242, 24200, 21, NULL, 7, NULL),
   -- #0243 Raikou - Brilliant Diamond - Static Encounter
-  (243, 24300, 21, 33, 2, 'Ramanas Park static encounter in Brilliant Diamond; version-exclusive source according to BDSP version-exclusive lists.'),
+  (243, 24300, 21, 33, 2, 'Ramanas Park static encounter in Brilliant Diamond. Version-exclusive source according to BDSP version-exclusive lists.'),
   -- #0243 Raikou - Shining Pearl - External Trade
-  (243, 24300, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (243, 24300, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0244 Entei - Brilliant Diamond - Static Encounter
-  (244, 24400, 21, 33, 2, 'Ramanas Park static encounter in Brilliant Diamond; version-exclusive source according to BDSP version-exclusive lists.'),
+  (244, 24400, 21, 33, 2, 'Ramanas Park static encounter in Brilliant Diamond. Version-exclusive source according to BDSP version-exclusive lists.'),
   -- #0244 Entei - Shining Pearl - External Trade
-  (244, 24400, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (244, 24400, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0245 Suicune - Brilliant Diamond - Static Encounter
-  (245, 24500, 21, 33, 2, 'Ramanas Park static encounter in Brilliant Diamond; version-exclusive source according to BDSP version-exclusive lists.'),
+  (245, 24500, 21, 33, 2, 'Ramanas Park static encounter in Brilliant Diamond. Version-exclusive source according to BDSP version-exclusive lists.'),
   -- #0245 Suicune - Shining Pearl - External Trade
-  (245, 24500, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (245, 24500, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0246 Larvitar - Brilliant Diamond - Native Encounter
   (246, 24600, 21, 33, 1, NULL),
   -- #0246 Larvitar - Shining Pearl - External Trade
-  (246, 24600, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (246, 24600, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0247 Pupitar - Brilliant Diamond - Evolution
   (247, 24700, 21, 33, 7, NULL),
   -- #0247 Pupitar - Shining Pearl - External Trade
-  (247, 24700, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (247, 24700, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0248 Tyranitar - Brilliant Diamond - Evolution
   (248, 24800, 21, 33, 7, NULL),
   -- #0248 Tyranitar - Shining Pearl - External Trade
-  (248, 24800, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (248, 24800, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0249 Lugia - Shining Pearl - Static Encounter
-  (249, 24900, 21, 34, 2, 'Ramanas Park static encounter in Shining Pearl; version-exclusive source according to BDSP version-exclusive lists.'),
+  (249, 24900, 21, 34, 2, 'Ramanas Park static encounter in Shining Pearl. Version-exclusive source according to BDSP version-exclusive lists.'),
   -- #0249 Lugia - Brilliant Diamond - External Trade
-  (249, 24900, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (249, 24900, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0250 Ho-Oh - Brilliant Diamond - Static Encounter
-  (250, 25000, 21, 33, 2, 'Ramanas Park static encounter in Brilliant Diamond; version-exclusive source according to BDSP version-exclusive lists.'),
+  (250, 25000, 21, 33, 2, 'Ramanas Park static encounter in Brilliant Diamond. Version-exclusive source according to BDSP version-exclusive lists.'),
   -- #0250 Ho-Oh - Shining Pearl - External Trade
-  (250, 25000, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (250, 25000, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0251 Celebi - Transfer Only
-  (251, 25100, 21, NULL, 13, 'Transfer only in BDSP; Celebi is compatible but not normally obtainable in Brilliant Diamond/Shining Pearl.'),
+  (251, 25100, 21, NULL, 13, 'Transfer only in BDSP. Celebi is compatible but not normally obtainable in Brilliant Diamond/Shining Pearl.'),
   -- #0252 Treecko - Native Encounter
-  (252, 25200, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source; may require National Dex or postgame access.'),
+  (252, 25200, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source. May require National Dex or postgame access.'),
   -- #0253 Grovyle - Evolution
-  (253, 25300, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (253, 25300, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0254 Sceptile - Evolution
-  (254, 25400, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (254, 25400, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0255 Torchic - Native Encounter
-  (255, 25500, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source; may require National Dex or postgame access.'),
+  (255, 25500, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source. May require National Dex or postgame access.'),
   -- #0256 Combusken - Evolution
-  (256, 25600, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (256, 25600, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0257 Blaziken - Evolution
-  (257, 25700, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (257, 25700, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0258 Mudkip - Native Encounter
-  (258, 25800, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source; may require National Dex or postgame access.'),
+  (258, 25800, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source. May require National Dex or postgame access.'),
   -- #0259 Marshtomp - Evolution
-  (259, 25900, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (259, 25900, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0260 Swampert - Evolution
-  (260, 26000, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (260, 26000, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0261 Poochyena - Brilliant Diamond - Breeding
   (261, 26100, 21, 33, 8, NULL),
   -- #0261 Poochyena - Shining Pearl - External Trade
-  (261, 26100, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (261, 26100, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0262 Mightyena - Brilliant Diamond - Native Encounter
   (262, 26200, 21, 33, 1, NULL),
   -- #0262 Mightyena - Shining Pearl - External Trade
-  (262, 26200, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (262, 26200, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0263 Zigzagoon - Raid or Special Encounter
   (263, 26300, 21, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0264 Linoone - Evolution
@@ -620,13 +620,13 @@ VALUES
   -- #0271 Lombre - Raid or Special Encounter
   (271, 27100, 21, NULL, 10, 'Special BDSP availability through Grand Underground, swarm, Poke Radar, Trophy Garden, Great Marsh, or a National Dex/postgame source.'),
   -- #0272 Ludicolo - Evolution
-  (272, 27200, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (272, 27200, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0273 Seedot - Raid or Special Encounter
   (273, 27300, 21, NULL, 10, 'Special BDSP availability through Grand Underground, swarm, Poke Radar, Trophy Garden, Great Marsh, or a National Dex/postgame source.'),
   -- #0274 Nuzleaf - Raid or Special Encounter
   (274, 27400, 21, NULL, 10, 'Special BDSP availability through Grand Underground, swarm, Poke Radar, Trophy Garden, Great Marsh, or a National Dex/postgame source.'),
   -- #0275 Shiftry - Evolution
-  (275, 27500, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (275, 27500, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0276 Taillow - Breeding
   (276, 27600, 21, NULL, 8, NULL),
   -- #0277 Swellow - Native Encounter
@@ -686,15 +686,15 @@ VALUES
   -- #0304 Aron - Brilliant Diamond - Native Encounter
   (304, 30400, 21, 33, 1, NULL),
   -- #0304 Aron - Shining Pearl - External Trade
-  (304, 30400, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (304, 30400, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0305 Lairon - Brilliant Diamond - Evolution
   (305, 30500, 21, 33, 7, NULL),
   -- #0305 Lairon - Shining Pearl - External Trade
-  (305, 30500, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (305, 30500, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0306 Aggron - Brilliant Diamond - Evolution
   (306, 30600, 21, 33, 7, NULL),
   -- #0306 Aggron - Shining Pearl - External Trade
-  (306, 30600, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (306, 30600, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0307 Meditite - Native Encounter
   (307, 30700, 21, NULL, 1, NULL),
   -- #0308 Medicham - Native Encounter
@@ -788,7 +788,7 @@ VALUES
   -- #0352 Kecleon - Brilliant Diamond - Native Encounter
   (352, 35200, 21, 33, 1, NULL),
   -- #0352 Kecleon - Shining Pearl - External Trade
-  (352, 35200, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (352, 35200, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0353 Shuppet - Breeding
   (353, 35300, 21, NULL, 8, NULL),
   -- #0354 Banette - Native Encounter
@@ -798,7 +798,7 @@ VALUES
   -- #0356 Dusclops - Native Encounter
   (356, 35600, 21, NULL, 1, NULL),
   -- #0357 Tropius - Native Encounter
-  (357, 35700, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source; may require National Dex or postgame access.'),
+  (357, 35700, 21, NULL, 1, 'Normally available in BDSP through wild, Grand Underground, or additional in-game source. May require National Dex or postgame access.'),
   -- #0358 Chimecho - Native Encounter
   (358, 35800, 21, NULL, 1, NULL),
   -- #0359 Absol - Raid or Special Encounter
@@ -810,15 +810,15 @@ VALUES
   -- #0362 Glalie - Evolution
   (362, 36200, 21, NULL, 7, NULL),
   -- #0363 Spheal - Brilliant Diamond - External Trade
-  (363, 36300, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (363, 36300, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0363 Spheal - Shining Pearl - Native Encounter
   (363, 36300, 21, 34, 1, NULL),
   -- #0364 Sealeo - Brilliant Diamond - External Trade
-  (364, 36400, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (364, 36400, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0364 Sealeo - Shining Pearl - Native Encounter
   (364, 36400, 21, 34, 1, NULL),
   -- #0365 Walrein - Brilliant Diamond - External Trade
-  (365, 36500, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (365, 36500, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0365 Walrein - Shining Pearl - Evolution
   (365, 36500, 21, 34, 7, NULL),
   -- #0366 Clamperl - Native Encounter
@@ -832,15 +832,15 @@ VALUES
   -- #0370 Luvdisc - Native Encounter
   (370, 37000, 21, NULL, 1, NULL),
   -- #0371 Bagon - Brilliant Diamond - External Trade
-  (371, 37100, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (371, 37100, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0371 Bagon - Shining Pearl - Native Encounter
   (371, 37100, 21, 34, 1, NULL),
   -- #0372 Shelgon - Brilliant Diamond - External Trade
-  (372, 37200, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (372, 37200, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0372 Shelgon - Shining Pearl - Evolution
   (372, 37200, 21, 34, 7, NULL),
   -- #0373 Salamence - Brilliant Diamond - External Trade
-  (373, 37300, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (373, 37300, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0373 Salamence - Shining Pearl - Evolution
   (373, 37300, 21, 34, 7, NULL),
   -- #0374 Beldum - Raid or Special Encounter
@@ -868,13 +868,13 @@ VALUES
   -- #0385 Jirachi - Gift
   (385, 38500, 21, NULL, 4, 'Floaroma Town gift if the Nintendo Switch profile has Pokémon Sword or Pokémon Shield save data.'),
   -- #0386 Deoxys - Transfer Only
-  (386, 38600, 21, NULL, 13, 'Transfer only in BDSP; Deoxys is compatible but not normally obtainable in Brilliant Diamond/Shining Pearl.'),
+  (386, 38600, 21, NULL, 13, 'Transfer only in BDSP. Deoxys is compatible but not normally obtainable in Brilliant Diamond/Shining Pearl.'),
   -- #0386 Deoxys (Attack) - Transfer Only
-  (386, 38601, 21, NULL, 13, 'Transfer only in BDSP; Deoxys can be changed to this form with the Veilstone meteorites after transfer.'),
+  (386, 38601, 21, NULL, 13, 'Transfer only in BDSP. Deoxys can be changed to this form with the Veilstone meteorites after transfer.'),
   -- #0386 Deoxys (Defense) - Transfer Only
-  (386, 38602, 21, NULL, 13, 'Transfer only in BDSP; Deoxys can be changed to this form with the Veilstone meteorites after transfer.'),
+  (386, 38602, 21, NULL, 13, 'Transfer only in BDSP. Deoxys can be changed to this form with the Veilstone meteorites after transfer.'),
   -- #0386 Deoxys (Speed) - Transfer Only
-  (386, 38603, 21, NULL, 13, 'Transfer only in BDSP; Deoxys can be changed to this form with the Veilstone meteorites after transfer.'),
+  (386, 38603, 21, NULL, 13, 'Transfer only in BDSP. Deoxys can be changed to this form with the Veilstone meteorites after transfer.'),
   -- #0387 Turtwig - Starter
   (387, 38700, 21, NULL, 3, NULL),
   -- #0388 Grotle - Evolution
@@ -920,25 +920,25 @@ VALUES
   -- #0408 Cranidos - Brilliant Diamond - Fossil Restoration
   (408, 40800, 21, 33, 6, 'Fossil restored from Underground fossil item.'),
   -- #0408 Cranidos - Shining Pearl - External Trade
-  (408, 40800, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (408, 40800, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0409 Rampardos - Brilliant Diamond - Evolution
   (409, 40900, 21, 33, 7, 'Evolves from a fossil-restored source Pokémon.'),
   -- #0409 Rampardos - Shining Pearl - External Trade
-  (409, 40900, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (409, 40900, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0410 Shieldon - Brilliant Diamond - External Trade
-  (410, 41000, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (410, 41000, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0410 Shieldon - Shining Pearl - Fossil Restoration
   (410, 41000, 21, 34, 6, 'Fossil restored from Underground fossil item.'),
   -- #0411 Bastiodon - Brilliant Diamond - External Trade
-  (411, 41100, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (411, 41100, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0411 Bastiodon - Shining Pearl - Evolution
   (411, 41100, 21, 34, 7, 'Evolves from a fossil-restored source Pokémon.'),
   -- #0412 Burmy - Native Encounter
   (412, 41200, 21, NULL, 1, NULL),
   -- #0412 Burmy (Sandy Cloak) - Native Encounter
-  (412, 41201, 21, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain; all cloaks are persistent team-selectable forms.'),
+  (412, 41201, 21, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain. All cloaks are persistent team-selectable forms.'),
   -- #0412 Burmy (Trash Cloak) - Native Encounter
-  (412, 41202, 21, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain; all cloaks are persistent team-selectable forms.'),
+  (412, 41202, 21, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain. All cloaks are persistent team-selectable forms.'),
   -- #0413 Wormadam - Evolution
   (413, 41300, 21, NULL, 7, NULL),
   -- #0413 Wormadam (Sandy Cloak) - Evolution
@@ -976,19 +976,19 @@ VALUES
   -- #0428 Lopunny - Evolution
   (428, 42800, 21, NULL, 7, NULL),
   -- #0429 Mismagius - Brilliant Diamond - External Trade
-  (429, 42900, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (429, 42900, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0429 Mismagius - Shining Pearl - Evolution
   (429, 42900, 21, 34, 7, NULL),
   -- #0430 Honchkrow - Brilliant Diamond - Evolution
   (430, 43000, 21, 33, 7, NULL),
   -- #0430 Honchkrow - Shining Pearl - External Trade
-  (430, 43000, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (430, 43000, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0431 Glameow - Brilliant Diamond - External Trade
-  (431, 43100, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (431, 43100, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0431 Glameow - Shining Pearl - Native Encounter
   (431, 43100, 21, 34, 1, NULL),
   -- #0432 Purugly - Brilliant Diamond - External Trade
-  (432, 43200, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (432, 43200, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0432 Purugly - Shining Pearl - Native Encounter
   (432, 43200, 21, 34, 1, NULL),
   -- #0433 Chingling - Native Encounter
@@ -996,11 +996,11 @@ VALUES
   -- #0434 Stunky - Brilliant Diamond - Native Encounter
   (434, 43400, 21, 33, 1, NULL),
   -- #0434 Stunky - Shining Pearl - External Trade
-  (434, 43400, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (434, 43400, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0435 Skuntank - Brilliant Diamond - Native Encounter
   (435, 43500, 21, 33, 1, NULL),
   -- #0435 Skuntank - Shining Pearl - External Trade
-  (435, 43500, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (435, 43500, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0436 Bronzor - Native Encounter
   (436, 43600, 21, NULL, 1, NULL),
   -- #0437 Bronzong - Native Encounter
@@ -1064,11 +1064,11 @@ VALUES
   -- #0464 Rhyperior - Evolution
   (464, 46400, 21, NULL, 7, 'Trade evolution from an available source Pokémon in Brilliant Brilliant Diamond/Shining Shining Pearl.'),
   -- #0465 Tangrowth - Evolution
-  (465, 46500, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (465, 46500, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0466 Electivire - Evolution
-  (466, 46600, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (466, 46600, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0467 Magmortar - Evolution
-  (467, 46700, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (467, 46700, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0468 Togekiss - Evolution
   (468, 46800, 21, NULL, 7, NULL),
   -- #0469 Yanmega - Evolution
@@ -1078,7 +1078,7 @@ VALUES
   -- #0471 Glaceon - Evolution
   (471, 47100, 21, NULL, 7, NULL),
   -- #0472 Gliscor - Evolution
-  (472, 47200, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon; may require National Dex, item, trade, friendship, move, or location conditions.'),
+  (472, 47200, 21, NULL, 7, 'Evolves from an available BDSP source Pokémon. May require National Dex, item, trade, friendship, move, or location conditions.'),
   -- #0473 Mamoswine - Evolution
   (473, 47300, 21, NULL, 7, NULL),
   -- #0474 Porygon-Z - Evolution
@@ -1092,7 +1092,7 @@ VALUES
   -- #0478 Froslass - Evolution
   (478, 47800, 21, NULL, 7, NULL),
   -- #0479 Rotom - Static Encounter
-  (479, 47900, 21, NULL, 2, 'Old Chateau static encounter after National Dex at night; alternate Rotom appliance forms are seeded as curated form rows below.'),
+  (479, 47900, 21, NULL, 2, 'Old Chateau static encounter after National Dex at night. Alternate Rotom appliance forms are seeded as curated form rows below.'),
   -- #0480 Uxie - Static Encounter
   (480, 48000, 21, NULL, 2, 'Lake Acuity static encounter.'),
   -- #0481 Mesprit - Roaming Encounter
@@ -1102,9 +1102,9 @@ VALUES
   -- #0483 Dialga - Brilliant Diamond - Static Encounter
   (483, 48300, 21, 33, 2, 'Spear Pillar static encounter in Brilliant Diamond.'),
   -- #0483 Dialga - Shining Pearl - External Trade
-  (483, 48300, 21, 34, 12, 'Version source is Brilliant Diamond; available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
+  (483, 48300, 21, 34, 12, 'Version source is Brilliant Diamond. Available in Shining Pearl by trading from Brilliant Diamond or through compatible HOME transfer.'),
   -- #0484 Palkia - Brilliant Diamond - External Trade
-  (484, 48400, 21, 33, 12, 'Version source is Shining Pearl; available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
+  (484, 48400, 21, 33, 12, 'Version source is Shining Pearl. Available in Brilliant Diamond by trading from Shining Pearl or through compatible HOME transfer.'),
   -- #0484 Palkia - Shining Pearl - Static Encounter
   (484, 48400, 21, 34, 2, 'Spear Pillar static encounter in Shining Pearl.'),
   -- #0485 Heatran - Static Encounter
@@ -1112,11 +1112,11 @@ VALUES
   -- #0486 Regigigas - Static Encounter
   (486, 48600, 21, NULL, 2, 'Snowpoint Temple static encounter requiring Regirock, Regice, and Registeel in the party.'),
   -- #0487 Giratina - Static Encounter
-  (487, 48700, 21, NULL, 2, 'Turnback Cave static encounter after National Dex; Origin Form is seeded as a curated form row below.'),
+  (487, 48700, 21, NULL, 2, 'Turnback Cave static encounter after National Dex. Origin Form is seeded as a curated form row below.'),
   -- #0488 Cresselia - Roaming Encounter
   (488, 48800, 21, NULL, 9, 'Roaming encounter after the Fullmoon Island event.'),
   -- #0489 Phione - Event
-  (489, 48900, 21, NULL, 11, 'Event-only source classification in BDSP; Phione is obtained by breeding Manaphy when an event or transferred Manaphy is available.'),
+  (489, 48900, 21, NULL, 11, 'Event-only source classification in BDSP. Phione is obtained by breeding Manaphy when an event or transferred Manaphy is available.'),
   -- #0490 Manaphy - Event
   (490, 49000, 21, NULL, 11, 'Event-only in BDSP through the official limited-time Mystery Gift Manaphy Egg distribution or compatible transfer source.'),
   -- #0491 Darkrai - Event
@@ -1138,7 +1138,7 @@ VALUES
   -- #0487 Giratina (Origin) - Static Encounter
   (487, 48701, 21, NULL, 2, 'Origin Form is available by using the Griseous Orb obtained through BDSP Giratina/Ramanas Park postgame form mechanics.'),
   -- #0492 Shaymin (Sky) - Event
-  (492, 49201, 21, NULL, 11, 'Event-only Shaymin Sky Form; requires an event/transfer Shaymin and Gracidea-enabled form change.'),
+  (492, 49201, 21, NULL, 11, 'Event-only Shaymin Sky Form. Requires an event/transfer Shaymin and Gracidea-enabled form change.'),
   -- #0493 Arceus (Fighting) - Static Encounter
   (493, 49301, 21, NULL, 2, 'Arceus type form available through the Azure Flute Arceus encounter and the corresponding Plate held-item form mechanic in BDSP.'),
   -- #0493 Arceus (Flying) - Static Encounter

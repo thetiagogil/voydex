@@ -17,4 +17,4 @@ VALUES
   -- Palkia (Origin Forme) -> Lustrous Globe -> form_change_item
   (48401, 58, 8, NULL, 22, NULL, 'form_change_item', NULL, NULL, 'Item behavior is game-specific: form-change item in Legends: Arceus and held-item form enabler where supported.'),
   -- Giratina (Origin) -> Griseous Core -> form_change_item
-  (48701, 116, 8, NULL, 22, NULL, 'form_change_item', NULL, NULL, 'Form-change item in Legends: Arceus and held-item form enabler in Scarlet/Violet; Griseous Orb remains the relevant item in Sword/Shield and Brilliant Diamond/Shining Pearl.');
+  (48701, 116, 8, NULL, 22, NULL, 'form_change_item', NULL, NULL, 'Form-change item in Legends: Arceus and held-item form enabler in Scarlet/Violet. Griseous Orb remains the relevant item in Sword/Shield and Brilliant Diamond/Shining Pearl.');

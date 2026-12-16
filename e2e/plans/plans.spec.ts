@@ -605,8 +605,8 @@ test.describe("Team Planner", () => {
       compare.getByRole("list", { name: "Evolution" }).getByRole("listitem"),
     ).toHaveText([
       /^Charmander$/,
-      /^Level 16\s*Charmeleon$/,
-      /^Level 36\s*Charizard$/,
+      /^Level up to 16\s*Charmeleon$/,
+      /^Level up to 36\s*Charizard$/,
     ]);
     await expect(
       compare.getByRole("heading", { name: "What the Plan sets" }),

@@ -275,7 +275,7 @@ VALUES
   -- Drapion - Rock Smash - TM94
   (452, 45200, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 59),
   -- Drapion - Snarl - TM95
-  (452, 45200, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 60),
+  (452, 45200, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 60),
   -- Drapion - Cut - HM01
   (452, 45200, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 61),
   -- Drapion - Strength - HM04
@@ -1243,7 +1243,7 @@ VALUES
   -- Weavile - Rock Smash - TM94
   (461, 46100, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 61),
   -- Weavile - Snarl - TM95
-  (461, 46100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 62),
+  (461, 46100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 62),
   -- Weavile - Cut - HM01
   (461, 46100, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 63),
   -- Weavile - Surf - HM03
@@ -4417,7 +4417,7 @@ VALUES
   -- Darkrai - Rock Smash - TM94
   (491, 49100, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 59),
   -- Darkrai - Snarl - TM95
-  (491, 49100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 60),
+  (491, 49100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 60),
   -- Darkrai - Cut - HM01
   (491, 49100, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 61),
   -- Darkrai - Strength - HM04
@@ -4651,7 +4651,7 @@ VALUES
   -- Arceus - Rock Smash - TM94
   (493, 49300, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 80),
   -- Arceus - Snarl - TM95
-  (493, 49300, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 81),
+  (493, 49300, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 81),
   -- Arceus - Cut - HM01
   (493, 49300, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 82),
   -- Arceus - Fly - HM02

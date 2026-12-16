@@ -945,7 +945,7 @@ VALUES
   -- Growlithe - Rock Smash - TM94
   (58, 5800, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 44),
   -- Growlithe - Snarl - TM95
-  (58, 5800, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 45),
+  (58, 5800, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 45),
   -- Growlithe - Strength - HM04
   (58, 5800, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 46),
   -- Growlithe - Body Slam - Egg Move
@@ -1049,7 +1049,7 @@ VALUES
   -- Arcanine - Rock Smash - TM94
   (59, 5900, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 37),
   -- Arcanine - Snarl - TM95
-  (59, 5900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 38),
+  (59, 5900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 38),
   -- Arcanine - Strength - HM04
   (59, 5900, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 39),
   -- Poliwag - Water Sport - Level 1

@@ -29,4 +29,4 @@ VALUES
   -- Infiltrator
   (151, 13, 'Passes through substitutes and protective barriers such as Reflect, Light Screen, and Safeguard.'),
   -- Prankster
-  (158, 13, 'Gives status moves +1 priority; Quick Guard can block the boosted moves.');
+  (158, 13, 'Gives status moves +1 priority. Quick Guard can block the boosted moves.');

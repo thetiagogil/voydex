@@ -70,55 +70,55 @@ VALUES
   -- Gastrodon (East Sea)
   (42301, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Keeps the sea of the Shellos it evolved from.', NULL),
   -- Deerling (Summer Form)
-  (58501, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Season form: follows the season in Black/White and Black 2/White 2 and the boot area in Scarlet/Violet; fixed in between.', NULL),
+  (58501, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Season form: follows the season in Black/White and Black 2/White 2 and the boot area in Scarlet/Violet. It stays fixed in between.', NULL),
   -- Deerling (Autumn Form)
-  (58502, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Season form: follows the season in Black/White and Black 2/White 2 and the boot area in Scarlet/Violet; fixed in between.', NULL),
+  (58502, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Season form: follows the season in Black/White and Black 2/White 2 and the boot area in Scarlet/Violet. It stays fixed in between.', NULL),
   -- Deerling (Winter Form)
-  (58503, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Season form: follows the season in Black/White and Black 2/White 2 and the boot area in Scarlet/Violet; fixed in between.', NULL),
+  (58503, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Season form: follows the season in Black/White and Black 2/White 2 and the boot area in Scarlet/Violet. It stays fixed in between.', NULL),
   -- Sawsbuck (Summer Form)
-  (58601, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Season form: follows the season in Black/White and Black 2/White 2 and the boot area in Scarlet/Violet; fixed in between.', NULL),
+  (58601, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Season form: follows the season in Black/White and Black 2/White 2 and the boot area in Scarlet/Violet. It stays fixed in between.', NULL),
   -- Sawsbuck (Autumn Form)
-  (58602, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Season form: follows the season in Black/White and Black 2/White 2 and the boot area in Scarlet/Violet; fixed in between.', NULL),
+  (58602, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Season form: follows the season in Black/White and Black 2/White 2 and the boot area in Scarlet/Violet. It stays fixed in between.', NULL),
   -- Sawsbuck (Winter Form)
-  (58603, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Season form: follows the season in Black/White and Black 2/White 2 and the boot area in Scarlet/Violet; fixed in between.', NULL),
+  (58603, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Season form: follows the season in Black/White and Black 2/White 2 and the boot area in Scarlet/Violet. It stays fixed in between.', NULL),
   -- Vivillon (Icy Snow Pattern)
-  (66601, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66601, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Polar Pattern)
-  (66602, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66602, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Tundra Pattern)
-  (66603, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66603, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Continental Pattern)
-  (66604, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66604, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Garden Pattern)
-  (66605, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66605, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Elegant Pattern)
-  (66606, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66606, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Modern Pattern)
-  (66607, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66607, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Marine Pattern)
-  (66608, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66608, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Archipelago Pattern)
-  (66609, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66609, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (High Plains Pattern)
-  (66610, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66610, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Sandstorm Pattern)
-  (66611, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66611, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (River Pattern)
-  (66612, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66612, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Monsoon Pattern)
-  (66613, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66613, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Savanna Pattern)
-  (66614, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66614, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Sun Pattern)
-  (66615, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66615, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Ocean Pattern)
-  (66616, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66616, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Jungle Pattern)
-  (66617, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66617, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Fancy Pattern)
-  (66618, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66618, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Vivillon (Poke Ball Pattern)
-  (66619, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region; Fancy and Poke Ball come from events.', NULL),
+  (66619, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Pattern fixed when it evolves, from the system region. Fancy and Poke Ball come from events.', NULL),
   -- Flabebe (Yellow Flower)
   (66901, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Flower colour fixed when it is caught and kept through evolution.', NULL),
   -- Flabebe (Orange Flower)
@@ -144,86 +144,86 @@ VALUES
   -- Florges (White Flower)
   (67104, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Flower colour fixed when it is caught and kept through evolution.', NULL),
   -- Furfrou (Heart Trim)
-  (67601, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer; it goes back to Natural after five days.', NULL),
+  (67601, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer. It goes back to Natural after five days.', NULL),
   -- Furfrou (Star Trim)
-  (67602, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer; it goes back to Natural after five days.', NULL),
+  (67602, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer. It goes back to Natural after five days.', NULL),
   -- Furfrou (Diamond Trim)
-  (67603, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer; it goes back to Natural after five days.', NULL),
+  (67603, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer. It goes back to Natural after five days.', NULL),
   -- Furfrou (Debutante Trim)
-  (67604, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer; it goes back to Natural after five days.', NULL),
+  (67604, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer. It goes back to Natural after five days.', NULL),
   -- Furfrou (Matron Trim)
-  (67605, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer; it goes back to Natural after five days.', NULL),
+  (67605, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer. It goes back to Natural after five days.', NULL),
   -- Furfrou (Dandy Trim)
-  (67606, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer; it goes back to Natural after five days.', NULL),
+  (67606, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer. It goes back to Natural after five days.', NULL),
   -- Furfrou (La Reine Trim)
-  (67607, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer; it goes back to Natural after five days.', NULL),
+  (67607, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer. It goes back to Natural after five days.', NULL),
   -- Furfrou (Kabuki Trim)
-  (67608, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer; it goes back to Natural after five days.', NULL),
+  (67608, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer. It goes back to Natural after five days.', NULL),
   -- Furfrou (Pharaoh Trim)
-  (67609, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer; it goes back to Natural after five days.', NULL),
+  (67609, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Trim given by a groomer. It goes back to Natural after five days.', NULL),
   -- Alcremie (Ruby Cream)
-  (86902, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves; its sweet is a separate detail.', NULL),
+  (86902, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves. Its sweet is a separate detail.', NULL),
   -- Alcremie (Matcha Cream)
-  (86903, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves; its sweet is a separate detail.', NULL),
+  (86903, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves. Its sweet is a separate detail.', NULL),
   -- Alcremie (Mint Cream)
-  (86904, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves; its sweet is a separate detail.', NULL),
+  (86904, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves. Its sweet is a separate detail.', NULL),
   -- Alcremie (Lemon Cream)
-  (86905, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves; its sweet is a separate detail.', NULL),
+  (86905, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves. Its sweet is a separate detail.', NULL),
   -- Alcremie (Salted Cream)
-  (86906, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves; its sweet is a separate detail.', NULL),
+  (86906, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves. Its sweet is a separate detail.', NULL),
   -- Alcremie (Ruby Swirl)
-  (86907, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves; its sweet is a separate detail.', NULL),
+  (86907, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves. Its sweet is a separate detail.', NULL),
   -- Alcremie (Caramel Swirl)
-  (86908, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves; its sweet is a separate detail.', NULL),
+  (86908, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves. Its sweet is a separate detail.', NULL),
   -- Alcremie (Rainbow Swirl)
-  (86909, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves; its sweet is a separate detail.', NULL),
+  (86909, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Cream fixed when it evolves. Its sweet is a separate detail.', NULL),
   -- Pikachu (Original Cap)
-  (2503, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap; it can''t evolve.', NULL),
+  (2503, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap. It can''t evolve.', NULL),
   -- Pikachu (Hoenn Cap)
-  (2504, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap; it can''t evolve.', NULL),
+  (2504, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap. It can''t evolve.', NULL),
   -- Pikachu (Sinnoh Cap)
-  (2505, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap; it can''t evolve.', NULL),
+  (2505, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap. It can''t evolve.', NULL),
   -- Pikachu (Unova Cap)
-  (2506, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap; it can''t evolve.', NULL),
+  (2506, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap. It can''t evolve.', NULL),
   -- Pikachu (Kalos Cap)
-  (2507, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap; it can''t evolve.', NULL),
+  (2507, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap. It can''t evolve.', NULL),
   -- Pikachu (Alola Cap)
-  (2508, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap; it can''t evolve.', NULL),
+  (2508, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap. It can''t evolve.', NULL),
   -- Pikachu (Partner Cap)
-  (2509, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap; it can''t evolve.', NULL),
+  (2509, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap. It can''t evolve.', NULL),
   -- Pikachu (World Cap)
-  (2510, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap; it can''t evolve.', NULL),
+  (2510, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pikachu in a cap. It can''t evolve.', NULL),
   -- Pikachu (Cosplay)
-  (2511, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Cosplay costume from Omega Ruby / Alpha Sapphire; it can''t evolve.', NULL),
+  (2511, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Cosplay costume from Omega Ruby / Alpha Sapphire. It can''t evolve.', NULL),
   -- Pikachu (Rock Star)
-  (2512, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Cosplay costume from Omega Ruby / Alpha Sapphire; it can''t evolve.', NULL),
+  (2512, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Cosplay costume from Omega Ruby / Alpha Sapphire. It can''t evolve.', NULL),
   -- Pikachu (Belle)
-  (2513, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Cosplay costume from Omega Ruby / Alpha Sapphire; it can''t evolve.', NULL),
+  (2513, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Cosplay costume from Omega Ruby / Alpha Sapphire. It can''t evolve.', NULL),
   -- Pikachu (Pop Star)
-  (2514, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Cosplay costume from Omega Ruby / Alpha Sapphire; it can''t evolve.', NULL),
+  (2514, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Cosplay costume from Omega Ruby / Alpha Sapphire. It can''t evolve.', NULL),
   -- Pikachu (PhD)
-  (2515, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Cosplay costume from Omega Ruby / Alpha Sapphire; it can''t evolve.', NULL),
+  (2515, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Cosplay costume from Omega Ruby / Alpha Sapphire. It can''t evolve.', NULL),
   -- Pikachu (Libre)
-  (2516, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Cosplay costume from Omega Ruby / Alpha Sapphire; it can''t evolve.', NULL),
+  (2516, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Cosplay costume from Omega Ruby / Alpha Sapphire. It can''t evolve.', NULL),
   -- Minior (Orange Core)
-  (77402, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Core colour fixed when it is caught; the Meteor shell and the Core share it.', NULL),
+  (77402, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Core colour fixed when it is caught. The Meteor shell and the Core share it.', NULL),
   -- Minior (Yellow Core)
-  (77403, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Core colour fixed when it is caught; the Meteor shell and the Core share it.', NULL),
+  (77403, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Core colour fixed when it is caught. The Meteor shell and the Core share it.', NULL),
   -- Minior (Green Core)
-  (77404, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Core colour fixed when it is caught; the Meteor shell and the Core share it.', NULL),
+  (77404, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Core colour fixed when it is caught. The Meteor shell and the Core share it.', NULL),
   -- Minior (Blue Core)
-  (77405, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Core colour fixed when it is caught; the Meteor shell and the Core share it.', NULL),
+  (77405, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Core colour fixed when it is caught. The Meteor shell and the Core share it.', NULL),
   -- Minior (Indigo Core)
-  (77406, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Core colour fixed when it is caught; the Meteor shell and the Core share it.', NULL),
+  (77406, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Core colour fixed when it is caught. The Meteor shell and the Core share it.', NULL),
   -- Minior (Violet Core)
-  (77407, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Core colour fixed when it is caught; the Meteor shell and the Core share it.', NULL),
+  (77407, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Core colour fixed when it is caught. The Meteor shell and the Core share it.', NULL),
   -- Greninja (Battle Bond)
-  (65802, 'variant', TRUE, FALSE, FALSE, FALSE, FALSE, NULL, 'Event Greninja with the Battle Bond ability instead of Torrent; it becomes Ash-Greninja in battle.', NULL),
+  (65802, 'variant', TRUE, FALSE, FALSE, FALSE, FALSE, NULL, 'Event Greninja with the Battle Bond ability instead of Torrent. It becomes Ash-Greninja in battle.', NULL),
   -- Pichu (Spiky-eared)
-  (17201, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pichu from HeartGold and SoulSilver; it can''t evolve.', NULL),
+  (17201, 'variant', TRUE, FALSE, TRUE, FALSE, TRUE, NULL, 'Event Pichu from HeartGold and SoulSilver. It can''t evolve.', NULL),
   -- Zarude (Dada)
   (89301, 'variant', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Event Zarude from the Secrets of the Jungle distribution.', NULL),
   -- Gimmighoul (Roaming Form)
-  (99901, 'variant', TRUE, FALSE, FALSE, FALSE, FALSE, NULL, 'Roaming Form, only from Pokemon GO; its own stats and ability.', NULL),
+  (99901, 'variant', TRUE, FALSE, FALSE, FALSE, FALSE, NULL, 'Roaming Form, only from Pokemon GO, with its own stats and ability.', NULL),
   -- Keldeo (Resolute Form)
   (64701, 'form', TRUE, FALSE, TRUE, FALSE, FALSE, NULL, 'Resolute Form while it knows Secret Sword.', NULL);

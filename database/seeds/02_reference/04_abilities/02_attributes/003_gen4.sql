@@ -57,7 +57,7 @@ VALUES
   -- Sniper
   (97, 8, 'Powers up moves if they become critical hits.'),
   -- Magic Guard
-  (98, 8, 'Only takes damage from direct attacks; in Generation IV it also blocks Toxic Spikes poisoning and full paralysis.'),
+  (98, 8, 'Only takes damage from direct attacks. In Generation IV it also blocks Toxic Spikes poisoning and full paralysis.'),
   -- No Guard
   (99, 8, 'Ensures attacks by or against the Pokémon land.'),
   -- Stall

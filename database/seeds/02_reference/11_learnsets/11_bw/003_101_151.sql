@@ -5457,7 +5457,7 @@ VALUES
   -- Mew - Rock Smash - TM94
   (151, 15100, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 107),
   -- Mew - Snarl - TM95
-  (151, 15100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 108),
+  (151, 15100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 108),
   -- Mew - Cut - HM01
   (151, 15100, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 109),
   -- Mew - Fly - HM02

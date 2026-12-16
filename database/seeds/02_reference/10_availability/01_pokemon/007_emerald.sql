@@ -14,53 +14,53 @@
 INSERT INTO reference.pokemon_availability (species_id, form_id, version_group_id, game_id, availability_method_id, notes)
 VALUES
   -- #0001 Bulbasaur - External Trade
-  (1, 100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (1, 100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0002 Ivysaur - External Trade
-  (2, 200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (2, 200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0003 Venusaur - External Trade
-  (3, 300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (3, 300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0004 Charmander - External Trade
-  (4, 400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (4, 400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0005 Charmeleon - External Trade
-  (5, 500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (5, 500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0006 Charizard - External Trade
-  (6, 600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (6, 600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0007 Squirtle - External Trade
-  (7, 700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (7, 700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0008 Wartortle - External Trade
-  (8, 800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (8, 800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0009 Blastoise - External Trade
-  (9, 900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (9, 900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0010 Caterpie - External Trade
-  (10, 1000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (10, 1000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0011 Metapod - External Trade
-  (11, 1100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (11, 1100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0012 Butterfree - External Trade
-  (12, 1200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (12, 1200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0013 Weedle - External Trade
-  (13, 1300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (13, 1300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0014 Kakuna - External Trade
-  (14, 1400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (14, 1400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0015 Beedrill - External Trade
-  (15, 1500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (15, 1500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0016 Pidgey - External Trade
-  (16, 1600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (16, 1600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0017 Pidgeotto - External Trade
-  (17, 1700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (17, 1700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0018 Pidgeot - External Trade
-  (18, 1800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (18, 1800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0019 Rattata - External Trade
-  (19, 1900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (19, 1900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0020 Raticate - External Trade
-  (20, 2000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (20, 2000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0021 Spearow - External Trade
-  (21, 2100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (21, 2100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0022 Fearow - External Trade
-  (22, 2200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (22, 2200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0023 Ekans - External Trade
-  (23, 2300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (23, 2300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0024 Arbok - External Trade
-  (24, 2400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (24, 2400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0025 Pikachu - Native Encounter
   (25, 2500, 7, NULL, 1, NULL),
   -- #0026 Raichu - Evolution
@@ -70,21 +70,21 @@ VALUES
   -- #0028 Sandslash - Evolution
   (28, 2800, 7, NULL, 7, NULL),
   -- #0029 Nidoran F - External Trade
-  (29, 2900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (29, 2900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0030 Nidorina - External Trade
-  (30, 3000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (30, 3000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0031 Nidoqueen - External Trade
-  (31, 3100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (31, 3100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0032 Nidoran M - External Trade
-  (32, 3200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (32, 3200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0033 Nidorino - External Trade
-  (33, 3300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (33, 3300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0034 Nidoking - External Trade
-  (34, 3400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (34, 3400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0035 Clefairy - External Trade
-  (35, 3500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (35, 3500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0036 Clefable - External Trade
-  (36, 3600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (36, 3600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0037 Vulpix - Native Encounter
   (37, 3700, 7, NULL, 1, NULL),
   -- #0038 Ninetales - Evolution
@@ -104,17 +104,17 @@ VALUES
   -- #0045 Vileplume - Evolution
   (45, 4500, 7, NULL, 7, NULL),
   -- #0046 Paras - External Trade
-  (46, 4600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (46, 4600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0047 Parasect - External Trade
-  (47, 4700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (47, 4700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0048 Venonat - External Trade
-  (48, 4800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (48, 4800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0049 Venomoth - External Trade
-  (49, 4900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (49, 4900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0050 Diglett - External Trade
-  (50, 5000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (50, 5000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0051 Dugtrio - External Trade
-  (51, 5100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (51, 5100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0052 Meowth - In-Game Trade
   (52, 5200, 7, NULL, 5, 'Battle Frontier in-game trade: trade Skitty for Meowth.'),
   -- #0053 Persian - Evolution
@@ -124,19 +124,19 @@ VALUES
   -- #0055 Golduck - Evolution
   (55, 5500, 7, NULL, 7, NULL),
   -- #0056 Mankey - External Trade
-  (56, 5600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (56, 5600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0057 Primeape - External Trade
-  (57, 5700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (57, 5700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0058 Growlithe - External Trade
-  (58, 5800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (58, 5800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0059 Arcanine - External Trade
-  (59, 5900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (59, 5900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0060 Poliwag - External Trade
-  (60, 6000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (60, 6000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0061 Poliwhirl - External Trade
-  (61, 6100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (61, 6100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0062 Poliwrath - External Trade
-  (62, 6200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (62, 6200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0063 Abra - Native Encounter
   (63, 6300, 7, NULL, 1, NULL),
   -- #0064 Kadabra - Evolution
@@ -150,11 +150,11 @@ VALUES
   -- #0068 Machamp - Evolution
   (68, 6800, 7, NULL, 7, NULL),
   -- #0069 Bellsprout - External Trade
-  (69, 6900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (69, 6900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0070 Weepinbell - External Trade
-  (70, 7000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (70, 7000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0071 Victreebel - External Trade
-  (71, 7100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (71, 7100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0072 Tentacool - Native Encounter
   (72, 7200, 7, NULL, 1, NULL),
   -- #0073 Tentacruel - Evolution
@@ -166,69 +166,69 @@ VALUES
   -- #0076 Golem - Evolution
   (76, 7600, 7, NULL, 7, NULL),
   -- #0077 Ponyta - External Trade
-  (77, 7700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (77, 7700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0078 Rapidash - External Trade
-  (78, 7800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (78, 7800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0079 Slowpoke - External Trade
-  (79, 7900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (79, 7900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0080 Slowbro - External Trade
-  (80, 8000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (80, 8000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0081 Magnemite - Native Encounter
   (81, 8100, 7, NULL, 1, NULL),
   -- #0082 Magneton - Evolution
   (82, 8200, 7, NULL, 7, NULL),
   -- #0083 Farfetch'd - External Trade
-  (83, 8300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (83, 8300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0084 Doduo - Native Encounter
   (84, 8400, 7, NULL, 1, NULL),
   -- #0085 Dodrio - Evolution
   (85, 8500, 7, NULL, 7, NULL),
   -- #0086 Seel - External Trade
-  (86, 8600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (86, 8600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0087 Dewgong - External Trade
-  (87, 8700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (87, 8700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0088 Grimer - Native Encounter
   (88, 8800, 7, NULL, 1, NULL),
   -- #0089 Muk - Evolution
   (89, 8900, 7, NULL, 7, NULL),
   -- #0090 Shellder - External Trade
-  (90, 9000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (90, 9000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0091 Cloyster - External Trade
-  (91, 9100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (91, 9100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0092 Gastly - External Trade
-  (92, 9200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (92, 9200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0093 Haunter - External Trade
-  (93, 9300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (93, 9300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0094 Gengar - External Trade
-  (94, 9400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (94, 9400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0095 Onix - External Trade
-  (95, 9500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (95, 9500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0096 Drowzee - External Trade
-  (96, 9600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (96, 9600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0097 Hypno - External Trade
-  (97, 9700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (97, 9700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0098 Krabby - External Trade
-  (98, 9800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (98, 9800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0099 Kingler - External Trade
-  (99, 9900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (99, 9900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0100 Voltorb - Native Encounter
   (100, 10000, 7, NULL, 1, NULL),
   -- #0101 Electrode - Evolution
   (101, 10100, 7, NULL, 7, NULL),
   -- #0102 Exeggcute - External Trade
-  (102, 10200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (102, 10200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0103 Exeggutor - External Trade
-  (103, 10300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (103, 10300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0104 Cubone - External Trade
-  (104, 10400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (104, 10400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0105 Marowak - External Trade
-  (105, 10500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (105, 10500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0106 Hitmonlee - External Trade
-  (106, 10600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (106, 10600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0107 Hitmonchan - External Trade
-  (107, 10700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (107, 10700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0108 Lickitung - External Trade
-  (108, 10800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (108, 10800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0109 Koffing - Native Encounter
   (109, 10900, 7, NULL, 1, NULL),
   -- #0110 Weezing - Evolution
@@ -238,11 +238,11 @@ VALUES
   -- #0112 Rhydon - Evolution
   (112, 11200, 7, NULL, 7, NULL),
   -- #0113 Chansey - External Trade
-  (113, 11300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (113, 11300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0114 Tangela - External Trade
-  (114, 11400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (114, 11400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0115 Kangaskhan - External Trade
-  (115, 11500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (115, 11500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0116 Horsea - Native Encounter
   (116, 11600, 7, NULL, 1, NULL),
   -- #0117 Seadra - Evolution
@@ -256,87 +256,87 @@ VALUES
   -- #0121 Starmie - Evolution
   (121, 12100, 7, NULL, 7, NULL),
   -- #0122 Mr. Mime - External Trade
-  (122, 12200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (122, 12200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0123 Scyther - External Trade
-  (123, 12300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (123, 12300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0124 Jynx - External Trade
-  (124, 12400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (124, 12400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0125 Electabuzz - External Trade
-  (125, 12500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (125, 12500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0126 Magmar - External Trade
-  (126, 12600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (126, 12600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0127 Pinsir - Native Encounter
   (127, 12700, 7, NULL, 1, NULL),
   -- #0128 Tauros - External Trade
-  (128, 12800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (128, 12800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0129 Magikarp - Native Encounter
   (129, 12900, 7, NULL, 1, NULL),
   -- #0130 Gyarados - Evolution
   (130, 13000, 7, NULL, 7, NULL),
   -- #0131 Lapras - External Trade
-  (131, 13100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (131, 13100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0132 Ditto - External Trade
-  (132, 13200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (132, 13200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0133 Eevee - External Trade
-  (133, 13300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (133, 13300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0134 Vaporeon - External Trade
-  (134, 13400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (134, 13400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0135 Jolteon - External Trade
-  (135, 13500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (135, 13500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0136 Flareon - External Trade
-  (136, 13600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (136, 13600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0137 Porygon - External Trade
-  (137, 13700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (137, 13700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0138 Omanyte - External Trade
-  (138, 13800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (138, 13800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0139 Omastar - External Trade
-  (139, 13900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (139, 13900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0140 Kabuto - External Trade
-  (140, 14000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (140, 14000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0141 Kabutops - External Trade
-  (141, 14100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (141, 14100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0142 Aerodactyl - External Trade
-  (142, 14200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (142, 14200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0143 Snorlax - External Trade
-  (143, 14300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (143, 14300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0144 Articuno - External Trade
-  (144, 14400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (144, 14400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0145 Zapdos - External Trade
-  (145, 14500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (145, 14500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0146 Moltres - External Trade
-  (146, 14600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (146, 14600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0147 Dratini - External Trade
-  (147, 14700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (147, 14700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0148 Dragonair - External Trade
-  (148, 14800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (148, 14800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0149 Dragonite - External Trade
-  (149, 14900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (149, 14900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0150 Mewtwo - External Trade
-  (150, 15000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (150, 15000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0151 Mew - Event
-  (151, 15100, 7, NULL, 11, 'Old Sea Map event-unlocked Faraway Island encounter in Emerald; original distribution was limited by region.'),
+  (151, 15100, 7, NULL, 11, 'Old Sea Map event-unlocked Faraway Island encounter in Emerald. Original distribution was limited by region.'),
   -- #0152 Chikorita - Gift
-  (152, 15200, 7, NULL, 4, 'One Johto first partner gift choice after completing the Hoenn Pokedex; only one of the three lines per save without trading.'),
+  (152, 15200, 7, NULL, 4, 'One Johto first partner gift choice after completing the Hoenn Pokedex. Only one of the three lines per save without trading.'),
   -- #0153 Bayleef - Evolution
   (153, 15300, 7, NULL, 7, NULL),
   -- #0154 Meganium - Evolution
   (154, 15400, 7, NULL, 7, NULL),
   -- #0155 Cyndaquil - Gift
-  (155, 15500, 7, NULL, 4, 'One Johto first partner gift choice after completing the Hoenn Pokedex; only one of the three lines per save without trading.'),
+  (155, 15500, 7, NULL, 4, 'One Johto first partner gift choice after completing the Hoenn Pokedex. Only one of the three lines per save without trading.'),
   -- #0156 Quilava - Evolution
   (156, 15600, 7, NULL, 7, NULL),
   -- #0157 Typhlosion - Evolution
   (157, 15700, 7, NULL, 7, NULL),
   -- #0158 Totodile - Gift
-  (158, 15800, 7, NULL, 4, 'One Johto first partner gift choice after completing the Hoenn Pokedex; only one of the three lines per save without trading.'),
+  (158, 15800, 7, NULL, 4, 'One Johto first partner gift choice after completing the Hoenn Pokedex. Only one of the three lines per save without trading.'),
   -- #0159 Croconaw - Evolution
   (159, 15900, 7, NULL, 7, NULL),
   -- #0160 Feraligatr - Evolution
   (160, 16000, 7, NULL, 7, NULL),
   -- #0161 Sentret - External Trade
-  (161, 16100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (161, 16100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0162 Furret - External Trade
-  (162, 16200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (162, 16200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0163 Hoothoot - Native Encounter
   (163, 16300, 7, NULL, 1, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0164 Noctowl - Evolution
@@ -358,13 +358,13 @@ VALUES
   -- #0172 Pichu - Breeding
   (172, 17200, 7, NULL, 8, NULL),
   -- #0173 Cleffa - External Trade
-  (173, 17300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (173, 17300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0174 Igglybuff - Breeding
   (174, 17400, 7, NULL, 8, NULL),
   -- #0175 Togepi - External Trade
-  (175, 17500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (175, 17500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0176 Togetic - External Trade
-  (176, 17600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (176, 17600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0177 Natu - Native Encounter
   (177, 17700, 7, NULL, 1, NULL),
   -- #0178 Xatu - Evolution
@@ -382,15 +382,15 @@ VALUES
   -- #0184 Azumarill - Evolution
   (184, 18400, 7, NULL, 7, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0185 Sudowoodo - Static Encounter
-  (185, 18500, 7, NULL, 2, 'Battle Frontier static encounter; water the strange tree with the Wailmer Pail.'),
+  (185, 18500, 7, NULL, 2, 'Battle Frontier static encounter. Water the strange tree with the Wailmer Pail.'),
   -- #0186 Politoed - External Trade
-  (186, 18600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (186, 18600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0187 Hoppip - External Trade
-  (187, 18700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (187, 18700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0188 Skiploom - External Trade
-  (188, 18800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (188, 18800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0189 Jumpluff - External Trade
-  (189, 18900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (189, 18900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0190 Aipom - Native Encounter
   (190, 19000, 7, NULL, 1, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0191 Sunkern - Native Encounter
@@ -398,23 +398,23 @@ VALUES
   -- #0192 Sunflora - Evolution
   (192, 19200, 7, NULL, 7, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0193 Yanma - External Trade
-  (193, 19300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (193, 19300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0194 Wooper - Native Encounter
   (194, 19400, 7, NULL, 1, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0195 Quagsire - Evolution
   (195, 19500, 7, NULL, 7, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0196 Espeon - External Trade
-  (196, 19600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (196, 19600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0197 Umbreon - External Trade
-  (197, 19700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (197, 19700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0198 Murkrow - External Trade
-  (198, 19800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (198, 19800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0199 Slowking - External Trade
-  (199, 19900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (199, 19900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0200 Misdreavus - External Trade
-  (200, 20000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (200, 20000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0201 Unown - External Trade
-  (201, 20100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (201, 20100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0202 Wobbuffet - Native Encounter
   (202, 20200, 7, NULL, 1, NULL),
   -- #0203 Girafarig - Native Encounter
@@ -424,25 +424,25 @@ VALUES
   -- #0205 Forretress - Evolution
   (205, 20500, 7, NULL, 7, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0206 Dunsparce - External Trade
-  (206, 20600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (206, 20600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0207 Gligar - Native Encounter
   (207, 20700, 7, NULL, 1, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0208 Steelix - External Trade
-  (208, 20800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (208, 20800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0209 Snubbull - Native Encounter
   (209, 20900, 7, NULL, 1, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0210 Granbull - Evolution
   (210, 21000, 7, NULL, 7, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0211 Qwilfish - External Trade
-  (211, 21100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (211, 21100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0212 Scizor - External Trade
-  (212, 21200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (212, 21200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0213 Shuckle - Native Encounter
   (213, 21300, 7, NULL, 1, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0214 Heracross - Native Encounter
   (214, 21400, 7, NULL, 1, NULL),
   -- #0215 Sneasel - External Trade
-  (215, 21500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (215, 21500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0216 Teddiursa - Native Encounter
   (216, 21600, 7, NULL, 1, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0217 Ursaring - Evolution
@@ -452,9 +452,9 @@ VALUES
   -- #0219 Magcargo - Evolution
   (219, 21900, 7, NULL, 7, NULL),
   -- #0220 Swinub - External Trade
-  (220, 22000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (220, 22000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0221 Piloswine - External Trade
-  (221, 22100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (221, 22100, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0222 Corsola - Native Encounter
   (222, 22200, 7, NULL, 1, NULL),
   -- #0223 Remoraid - Native Encounter
@@ -462,9 +462,9 @@ VALUES
   -- #0224 Octillery - Evolution
   (224, 22400, 7, NULL, 7, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0225 Delibird - External Trade
-  (225, 22500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (225, 22500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0226 Mantine - External Trade
-  (226, 22600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (226, 22600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0227 Skarmory - Native Encounter
   (227, 22700, 7, NULL, 1, NULL),
   -- #0228 Houndour - Native Encounter
@@ -478,43 +478,43 @@ VALUES
   -- #0232 Donphan - Evolution
   (232, 23200, 7, NULL, 7, NULL),
   -- #0233 Porygon2 - External Trade
-  (233, 23300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (233, 23300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0234 Stantler - Native Encounter
   (234, 23400, 7, NULL, 1, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0235 Smeargle - Native Encounter
   (235, 23500, 7, NULL, 1, 'Artisan Cave wild encounter in Emerald.'),
   -- #0236 Tyrogue - External Trade
-  (236, 23600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (236, 23600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0237 Hitmontop - External Trade
-  (237, 23700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (237, 23700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0238 Smoochum - External Trade
-  (238, 23800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (238, 23800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0239 Elekid - External Trade
-  (239, 23900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (239, 23900, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0240 Magby - External Trade
-  (240, 24000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (240, 24000, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0241 Miltank - Native Encounter
   (241, 24100, 7, NULL, 1, 'Post-National Dex Hoenn Safari Zone expansion availability in Emerald.'),
   -- #0242 Blissey - External Trade
-  (242, 24200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (242, 24200, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0243 Raikou - External Trade
-  (243, 24300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (243, 24300, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0244 Entei - External Trade
-  (244, 24400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (244, 24400, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0245 Suicune - External Trade
-  (245, 24500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (245, 24500, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0246 Larvitar - External Trade
-  (246, 24600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (246, 24600, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0247 Pupitar - External Trade
-  (247, 24700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (247, 24700, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0248 Tyranitar - External Trade
-  (248, 24800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay; must be traded from a compatible Generation III core-series or Orre game.'),
+  (248, 24800, 7, NULL, 12, 'Not obtainable through normal Emerald gameplay. Must be traded from a compatible Generation III core-series or Orre game.'),
   -- #0249 Lugia - Event
   (249, 24900, 7, NULL, 11, 'MysticTicket event-unlocked Navel Rock encounter in Emerald.'),
   -- #0250 Ho-Oh - Event
   (250, 25000, 7, NULL, 11, 'MysticTicket event-unlocked Navel Rock encounter in Emerald.'),
   -- #0251 Celebi - Event
-  (251, 25100, 7, NULL, 11, 'Event/distribution-only in Generation III; not obtainable through normal Emerald gameplay.'),
+  (251, 25100, 7, NULL, 11, 'Event/distribution-only in Generation III. Not obtainable through normal Emerald gameplay.'),
   -- #0252 Treecko - Starter
   (252, 25200, 7, NULL, 3, NULL),
   -- #0253 Grovyle - Evolution
@@ -578,7 +578,7 @@ VALUES
   -- #0282 Gardevoir - Evolution
   (282, 28200, 7, NULL, 7, NULL),
   -- #0283 Surskit - Raid or Special Encounter
-  (283, 28300, 7, NULL, 10, 'Wild Surskit can appear only through a mass outbreak transferred by record mixing from Ruby/Sapphire; otherwise it requires another game.'),
+  (283, 28300, 7, NULL, 10, 'Wild Surskit can appear only through a mass outbreak transferred by record mixing from Ruby/Sapphire. Otherwise it requires another game.'),
   -- #0284 Masquerain - Evolution
   (284, 28400, 7, NULL, 7, 'Requires Surskit obtained through record-mixed outbreak or external trade, then evolution.'),
   -- #0285 Shroomish - Native Encounter
@@ -626,9 +626,9 @@ VALUES
   -- #0306 Aggron - Evolution
   (306, 30600, 7, NULL, 7, NULL),
   -- #0307 Meditite - External Trade
-  (307, 30700, 7, NULL, 12, 'Listed as missing from Emerald by source; must be obtained from another compatible Generation III game.'),
+  (307, 30700, 7, NULL, 12, 'Listed as missing from Emerald by source. Must be obtained from another compatible Generation III game.'),
   -- #0308 Medicham - External Trade
-  (308, 30800, 7, NULL, 12, 'Listed as missing from Emerald by source; must be obtained from another compatible Generation III game.'),
+  (308, 30800, 7, NULL, 12, 'Listed as missing from Emerald by source. Must be obtained from another compatible Generation III game.'),
   -- #0309 Electrike - Native Encounter
   (309, 30900, 7, NULL, 1, NULL),
   -- #0310 Manectric - Evolution
@@ -642,7 +642,7 @@ VALUES
   -- #0314 Illumise - Native Encounter
   (314, 31400, 7, NULL, 1, NULL),
   -- #0315 Roselia - External Trade
-  (315, 31500, 7, NULL, 12, 'Listed as missing from Emerald by source; must be obtained from another compatible Generation III game.'),
+  (315, 31500, 7, NULL, 12, 'Listed as missing from Emerald by source. Must be obtained from another compatible Generation III game.'),
   -- #0316 Gulpin - Native Encounter
   (316, 31600, 7, NULL, 1, NULL),
   -- #0317 Swalot - Evolution
@@ -682,11 +682,11 @@ VALUES
   -- #0334 Altaria - Evolution
   (334, 33400, 7, NULL, 7, NULL),
   -- #0335 Zangoose - External Trade
-  (335, 33500, 7, NULL, 12, 'Listed as missing from Emerald by source; must be obtained from another compatible Generation III game.'),
+  (335, 33500, 7, NULL, 12, 'Listed as missing from Emerald by source. Must be obtained from another compatible Generation III game.'),
   -- #0336 Seviper - Native Encounter
   (336, 33600, 7, NULL, 1, NULL),
   -- #0337 Lunatone - External Trade
-  (337, 33700, 7, NULL, 12, 'Listed as missing from Emerald by source; must be obtained from another compatible Generation III game.'),
+  (337, 33700, 7, NULL, 12, 'Listed as missing from Emerald by source. Must be obtained from another compatible Generation III game.'),
   -- #0338 Solrock - Native Encounter
   (338, 33800, 7, NULL, 1, NULL),
   -- #0339 Barboach - Native Encounter
@@ -702,11 +702,11 @@ VALUES
   -- #0344 Claydol - Evolution
   (344, 34400, 7, NULL, 7, NULL),
   -- #0345 Lileep - Fossil Restoration
-  (345, 34500, 7, NULL, 6, 'One Hoenn fossil is chosen before postgame; the second Hoenn fossil can be recovered in Desert Underpass after entering the Hall of Fame.'),
+  (345, 34500, 7, NULL, 6, 'One Hoenn fossil is chosen before postgame. The second Hoenn fossil can be recovered in Desert Underpass after entering the Hall of Fame.'),
   -- #0346 Cradily - Evolution
   (346, 34600, 7, NULL, 7, NULL),
   -- #0347 Anorith - Fossil Restoration
-  (347, 34700, 7, NULL, 6, 'One Hoenn fossil is chosen before postgame; the second Hoenn fossil can be recovered in Desert Underpass after entering the Hall of Fame.'),
+  (347, 34700, 7, NULL, 6, 'One Hoenn fossil is chosen before postgame. The second Hoenn fossil can be recovered in Desert Underpass after entering the Hall of Fame.'),
   -- #0348 Armaldo - Evolution
   (348, 34800, 7, NULL, 7, NULL),
   -- #0349 Feebas - Native Encounter
@@ -786,6 +786,6 @@ VALUES
   -- #0384 Rayquaza - Static Encounter
   (384, 38400, 7, NULL, 2, NULL),
   -- #0385 Jirachi - Event
-  (385, 38500, 7, NULL, 11, 'Event/distribution-only in Generation III; not obtainable through normal Emerald gameplay.'),
+  (385, 38500, 7, NULL, 11, 'Event/distribution-only in Generation III. Not obtainable through normal Emerald gameplay.'),
   -- #0386 Deoxys (Speed) - Event
-  (386, 38603, 7, NULL, 11, 'AuroraTicket event-unlocked Birth Island encounter; Deoxys is Speed Forme in Emerald.');
+  (386, 38603, 7, NULL, 11, 'AuroraTicket event-unlocked Birth Island encounter. Deoxys is Speed Forme in Emerald.');

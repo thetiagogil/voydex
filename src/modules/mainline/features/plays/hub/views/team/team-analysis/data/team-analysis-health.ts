@@ -171,7 +171,7 @@ export const buildTeamAnalysisHealth = ({
     scale: [],
     summary: typingComplete
       ? "This Play's generation has no type chart to read."
-      : `Every Pokémon needs its typing for this reading; ${evidence.typedMemberCount} of ${evidence.activeCount} have one.`,
+      : `Every Pokémon needs its typing for this reading, and ${evidence.typedMemberCount} of ${evidence.activeCount} have one.`,
   };
   const roughNote = getTeamFieldRoughNote(field);
   /* What the team leaves out of the math closes what was found. */

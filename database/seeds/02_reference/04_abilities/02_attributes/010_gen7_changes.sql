@@ -17,7 +17,7 @@ VALUES
   -- Normalize
   (96, 15, 'Turns the Pokémon''s moves into Normal-type moves and boosts their power by 20%.'),
   -- Prankster
-  (158, 15, 'Gives status moves +1 priority; opposing Dark-type Pokémon are immune to affected status moves.'),
+  (158, 15, 'Gives status moves +1 priority. Opposing Dark-type Pokémon are immune to affected status moves.'),
   -- Bulletproof
   (171, 15, 'Protects from ball and bomb moves.'),
   -- Refrigerate
@@ -29,4 +29,4 @@ VALUES
   -- Aerilate
   (184, 15, 'Turns Normal-type moves into Flying-type moves and boosts their power by 20%.'),
   -- Parental Bond
-  (185, 15, 'Attacks twice; the second hit has 25% of the first hit''s power.');
+  (185, 15, 'Attacks twice. The second hit has 25% of the first hit''s power.');

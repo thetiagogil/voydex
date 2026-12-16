@@ -294,7 +294,7 @@ export function assertCoreMechanicsRowsetFingerprints(context, tableRows) {
       expected: {
         count: 382,
         sha256:
-          "dc0c497d12e317e930f2752bfe58d1014327e34f66d231ad9dcd88c804e87fa5",
+          "d5dbc182a71ec257181cff8a6480b24e42d4780029e7cded3d8ab4eaf4ebc353",
       },
     },
     {
@@ -333,7 +333,7 @@ export function assertCoreMechanicsRowsetFingerprints(context, tableRows) {
       expected: {
         count: 1159,
         sha256:
-          "0b83b9076a6e011f76310dfe28aeb9922415aefb0bc407bb0735a24b3fda0c28",
+          "305bf685677567462a3bf5f3858e0a313bd85cdcb93e666101546bf1d97c4977",
       },
     },
   ];

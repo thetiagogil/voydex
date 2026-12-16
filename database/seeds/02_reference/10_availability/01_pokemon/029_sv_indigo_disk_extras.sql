@@ -16,55 +16,55 @@
 INSERT INTO reference.pokemon_availability (species_id, form_id, version_group_id, game_id, availability_method_id, notes)
 VALUES
   -- #0144 Articuno - Static Encounter
-  (144, 14400, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (144, 14400, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0145 Zapdos - Static Encounter
-  (145, 14500, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (145, 14500, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0146 Moltres - Static Encounter
-  (146, 14600, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (146, 14600, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0243 Raikou - Static Encounter
-  (243, 24300, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (243, 24300, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0244 Entei - Static Encounter
-  (244, 24400, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (244, 24400, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0245 Suicune - Static Encounter
-  (245, 24500, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (245, 24500, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0249 Lugia - Static Encounter
-  (249, 24900, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (249, 24900, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0250 Ho-Oh - Static Encounter
-  (250, 25000, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (250, 25000, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0380 Latias - Static Encounter
-  (380, 38000, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (380, 38000, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0381 Latios - Static Encounter
-  (381, 38100, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (381, 38100, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0382 Kyogre - Static Encounter
-  (382, 38200, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (382, 38200, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0383 Groudon - Static Encounter
-  (383, 38300, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (383, 38300, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0384 Rayquaza - Static Encounter
-  (384, 38400, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (384, 38400, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0638 Cobalion - Static Encounter
-  (638, 63800, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (638, 63800, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0639 Terrakion - Static Encounter
-  (639, 63900, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (639, 63900, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0640 Virizion - Static Encounter
-  (640, 64000, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (640, 64000, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0643 Reshiram - Static Encounter
-  (643, 64300, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (643, 64300, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0644 Zekrom - Static Encounter
-  (644, 64400, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (644, 64400, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0646 Kyurem - Static Encounter
-  (646, 64600, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (646, 64600, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0791 Solgaleo - Static Encounter
-  (791, 79100, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (791, 79100, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0792 Lunala - Static Encounter
-  (792, 79200, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (792, 79200, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0800 Necrozma - Static Encounter
-  (800, 80000, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (800, 80000, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0891 Kubfu - Static Encounter
-  (891, 89100, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (891, 89100, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0896 Glastrier - Static Encounter
-  (896, 89600, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (896, 89600, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0897 Spectrier - Static Encounter
-  (897, 89700, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression; solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
+  (897, 89700, 25, NULL, 2, 'Static Legendary Pokémon encounter unlocked by Snacksworth treats after The Indigo Disk progression. Solo/group BBQ route varies by version, but all are obtainable within the content scope.'),
   -- #0646 Kyurem (White) - Static Encounter
   (646, 64601, 25, NULL, 2, 'Kyurem White form is available through The Indigo Disk Snacksworth Kyurem source plus DNA Splicers and the matching Reshiram source.'),
   -- #0646 Kyurem (Black) - Static Encounter
@@ -78,4 +78,4 @@ VALUES
   -- #0892 Urshifu (Rapid Strike) - Evolution
   (892, 89201, 25, NULL, 7, 'Urshifu Rapid Strike Style evolves from Snacksworth Kubfu with the Scroll of Waters in Scarlet/Violet.'),
   -- #0648 Meloetta - Static Encounter
-  (648, 64800, 25, NULL, 2, 'Meloetta is a hidden static encounter in the Coastal Biome in The Indigo Disk; Pirouette Forme remains excluded by current form policy.');
+  (648, 64800, 25, NULL, 2, 'Meloetta is a hidden static encounter in the Coastal Biome in The Indigo Disk. Pirouette Forme remains excluded by current form policy.');

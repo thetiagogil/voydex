@@ -16,7 +16,7 @@ VALUES
   -- Karate Chop Generation II
   (2, 2, 7, 50, 100, 25, 0, 'physical', 'Has a high critical-hit ratio.'),
   -- Razor Wind Generation II
-  (13, 2, 1, 80, 100, 10, 0, 'physical', 'Charges on the first turn and strikes on the second; has a high critical-hit ratio.'),
+  (13, 2, 1, 80, 100, 10, 0, 'physical', 'Charges on the first turn and strikes on the second. Has a high critical-hit ratio.'),
   -- Gust Generation II
   (16, 2, 10, 40, 100, 35, 0, 'physical', 'Doubles in power against a target in the air from Fly or Bounce.'),
   -- Wing Attack Generation II

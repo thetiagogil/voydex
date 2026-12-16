@@ -1095,7 +1095,7 @@ VALUES
   -- Absol - Rock Smash - TM94
   (359, 35900, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 67),
   -- Absol - Snarl - TM95
-  (359, 35900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 68),
+  (359, 35900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 68),
   -- Absol - Cut - HM01
   (359, 35900, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 69),
   -- Absol - Strength - HM04

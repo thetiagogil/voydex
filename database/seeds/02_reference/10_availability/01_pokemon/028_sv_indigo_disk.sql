@@ -22,9 +22,9 @@ VALUES
   -- #0102 Exeggcute - Native Encounter
   (102, 10200, 25, NULL, 1, NULL),
   -- #0103 Exeggutor - Evolution
-  (103, 10300, 25, NULL, 7, 'Default Exeggutor evolves from Exeggcute in Scarlet/Violet; Blueberry source displays default and Alolan forms.'),
+  (103, 10300, 25, NULL, 7, 'Default Exeggutor evolves from Exeggcute in Scarlet/Violet. Blueberry source displays default and Alolan forms.'),
   -- #0103 Alolan Exeggutor - Native Encounter
-  (103, 10301, 25, NULL, 1, 'Alolan Exeggutor is a Blueberry Terarium wild encounter; source displays default and Alolan forms.'),
+  (103, 10301, 25, NULL, 1, 'Alolan Exeggutor is a Blueberry Terarium wild encounter. Source displays default and Alolan forms.'),
   -- #0111 Rhyhorn - Native Encounter
   (111, 11100, 25, NULL, 1, NULL),
   -- #0112 Rhydon - Evolution
@@ -58,7 +58,7 @@ VALUES
   -- #0212 Scizor - Evolution
   (212, 21200, 25, NULL, 7, NULL),
   -- #0900 Kleavor - Native Encounter
-  (900, 90000, 25, NULL, 1, 'Kleavor is a wild Canyon Biome encounter in The Indigo Disk; Scyther cannot normally evolve into Kleavor in Scarlet/Violet because Black Augurite is not available.'),
+  (900, 90000, 25, NULL, 1, 'Kleavor is a wild Canyon Biome encounter in The Indigo Disk. Scyther cannot normally evolve into Kleavor in Scarlet/Violet because Black Augurite is not available.'),
   -- #0128 Tauros - Native Encounter
   (128, 12800, 25, NULL, 1, NULL),
   -- #0522 Blitzle - Native Encounter
@@ -98,7 +98,7 @@ VALUES
   -- #0235 Smeargle - Native Encounter
   (235, 23500, 25, NULL, 1, NULL),
   -- #0479 Rotom - Native Encounter
-  (479, 47900, 25, NULL, 1, 'Default Rotom is available as a Blueberry Terarium encounter; source displays Rotom appliance forms.'),
+  (479, 47900, 25, NULL, 1, 'Default Rotom is available as a Blueberry Terarium encounter. Source displays Rotom appliance forms.'),
   -- #0479 Rotom (Heat) - Static Encounter
   (479, 47901, 25, NULL, 2, 'Rotom (Heat) is available through Rotom and Rotom Catalog form access in The Indigo Disk.'),
   -- #0479 Rotom (Wash) - Static Encounter
@@ -540,12 +540,12 @@ VALUES
   -- #1024 Terapagos - Static Encounter
   (1024, 102400, 25, NULL, 2, 'Terapagos is a required story static encounter in The Indigo Disk. Terastal/Stellar battle forms remain excluded by current form policy.'),
   -- #1009 Walking Wake - Event
-  (1009, 100900, 25, NULL, 11, 'Optional Blueberry Pokedex entry; source is official Scarlet/Violet Tera Raid Battle event access, also compatible through Pokémon HOME transfer.'),
+  (1009, 100900, 25, NULL, 11, 'Optional Blueberry Pokedex entry. Source is official Scarlet/Violet Tera Raid Battle event access, also compatible through Pokémon HOME transfer.'),
   -- #1009 Walking Wake - Transfer Only
-  (1009, 100900, 25, NULL, 13, 'Optional Blueberry Pokedex entry; compatible through Pokémon HOME transfer when the event source is unavailable in this scope.'),
+  (1009, 100900, 25, NULL, 13, 'Optional Blueberry Pokedex entry. Compatible through Pokémon HOME transfer when the event source is unavailable in this scope.'),
   -- #1010 Iron Leaves - Event
-  (1010, 101000, 25, NULL, 11, 'Optional Blueberry Pokedex entry; source is official Scarlet/Violet Tera Raid Battle event access, also compatible through Pokémon HOME transfer.'),
+  (1010, 101000, 25, NULL, 11, 'Optional Blueberry Pokedex entry. Source is official Scarlet/Violet Tera Raid Battle event access, also compatible through Pokémon HOME transfer.'),
   -- #1010 Iron Leaves - Transfer Only
-  (1010, 101000, 25, NULL, 13, 'Optional Blueberry Pokedex entry; compatible through Pokémon HOME transfer when the event source is unavailable in this scope.'),
+  (1010, 101000, 25, NULL, 13, 'Optional Blueberry Pokedex entry. Compatible through Pokémon HOME transfer when the event source is unavailable in this scope.'),
   -- #1025 Pecharunt - Event
-  (1025, 102500, 25, NULL, 11, 'Optional Blueberry Pokedex entry; Pecharunt is available through the Mythical Pecha Berry event-unlocked Mochi Mayhem epilogue.');
+  (1025, 102500, 25, NULL, 11, 'Optional Blueberry Pokedex entry. Pecharunt is available through the Mythical Pecha Berry event-unlocked Mochi Mayhem epilogue.');

@@ -103,39 +103,39 @@ VALUES
   (546, 54600, 392, 12, 20, 28, 20, 20, NULL, 'Cotton', 548, 54800, 'Fluffee', 439, NULL),
   -- Nimbasa City in b2w2
   -- Meowth (trade)
-  (52, 5200, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (52, 5200, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Mankey (trade)
-  (56, 5600, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (56, 5600, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Rhyhorn (trade)
-  (111, 11100, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (111, 11100, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Snorlax (trade)
-  (143, 14300, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (143, 14300, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Togepi (trade)
-  (175, 17500, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (175, 17500, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Wobbuffet (trade)
-  (202, 20200, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (202, 20200, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Teddiursa (trade)
-  (216, 21600, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (216, 21600, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Phanpy (trade)
-  (231, 23100, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (231, 23100, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Ralts (trade)
-  (280, 28000, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (280, 28000, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Sableye (trade)
-  (302, 30200, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (302, 30200, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Mawile (trade)
-  (303, 30300, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (303, 30300, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Spinda (trade)
-  (327, 32700, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (327, 32700, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Cranidos (trade)
-  (408, 40800, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (408, 40800, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Shieldon (trade)
-  (410, 41000, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (410, 41000, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Shellos (trade)
-  (422, 42200, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (422, 42200, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Shellos (East Sea) (trade)
-  (422, 42201, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (422, 42201, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Spiritomb (trade)
-  (442, 44200, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random; takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
+  (442, 44200, 368, 12, NULL, 28, 50, 50, 'Over the Xtransceiver, one a day at random. Takes any Pokémon of yours', 'Yancy or Curtis', NULL, NULL, NULL, NULL, NULL),
   -- Driftveil City in b2w2
   -- Zorua (gift)
   (570, 57000, 355, 12, NULL, 27, 25, 25, 'After you beat him', 'Rood', NULL, NULL, NULL, NULL, NULL),

@@ -83,7 +83,7 @@ VALUES
   -- Sap Sipper
   (157, 11, 'Boosts Attack when hit by a Grass-type move.'),
   -- Prankster
-  (158, 11, 'Gives status moves +1 priority; Quick Guard does not block the boosted moves.'),
+  (158, 11, 'Gives status moves +1 priority. Quick Guard does not block the boosted moves.'),
   -- Sand Force
   (159, 11, 'Boosts certain moves'' power in a sandstorm.'),
   -- Iron Barbs

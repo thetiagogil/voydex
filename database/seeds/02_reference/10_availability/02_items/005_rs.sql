@@ -35,7 +35,7 @@ VALUES
   -- Dragon Scale
   (71, 5, NULL, NULL, NULL),
   -- Up-Grade -> external trade
-  (72, 5, NULL, 12, 'Up-Grade is listed for this scope through trade only; modeled as external_trade rather than native item acquisition.'),
+  (72, 5, NULL, 12, 'Up-Grade is listed for this scope through trade only. Modeled as external_trade rather than native item acquisition.'),
   -- Deep Sea Tooth
   (73, 5, NULL, NULL, 'Deep Sea Tooth is obtainable in this scope and can be held for Clamperl trade evolution.'),
   -- Deep Sea Scale

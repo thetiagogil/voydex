@@ -14,35 +14,35 @@
 INSERT INTO reference.pokemon_availability (species_id, form_id, version_group_id, game_id, availability_method_id, notes)
 VALUES
   -- #0001 Bulbasaur - External Trade
-  (1, 100, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (1, 100, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0002 Ivysaur - External Trade
-  (2, 200, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (2, 200, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0003 Venusaur - External Trade
-  (3, 300, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (3, 300, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0004 Charmander - External Trade
-  (4, 400, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (4, 400, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0005 Charmeleon - External Trade
-  (5, 500, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (5, 500, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0006 Charizard - External Trade
-  (6, 600, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (6, 600, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0007 Squirtle - External Trade
-  (7, 700, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (7, 700, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0008 Wartortle - External Trade
-  (8, 800, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (8, 800, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0009 Blastoise - External Trade
-  (9, 900, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (9, 900, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0010 Caterpie - Raid or Special Encounter
-  (10, 1000, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (10, 1000, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0011 Metapod - Raid or Special Encounter
-  (11, 1100, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (11, 1100, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0012 Butterfree - Evolution
-  (12, 1200, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (12, 1200, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0013 Weedle - Raid or Special Encounter
-  (13, 1300, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (13, 1300, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0014 Kakuna - Raid or Special Encounter
-  (14, 1400, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (14, 1400, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0015 Beedrill - Evolution
-  (15, 1500, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (15, 1500, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0016 Pidgey - Native Encounter
   (16, 1600, 9, NULL, 1, NULL),
   -- #0017 Pidgeotto - Evolution
@@ -58,17 +58,17 @@ VALUES
   -- #0022 Fearow - Native Encounter
   (22, 2200, 9, NULL, 1, NULL),
   -- #0023 Ekans - Raid or Special Encounter
-  (23, 2300, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (23, 2300, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0024 Arbok - Raid or Special Encounter
-  (24, 2400, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (24, 2400, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0025 Pikachu - Native Encounter
   (25, 2500, 9, NULL, 1, NULL),
   -- #0026 Raichu - Evolution
   (26, 2600, 9, NULL, 7, NULL),
   -- #0027 Sandshrew - Raid or Special Encounter
-  (27, 2700, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (27, 2700, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0028 Sandslash - Raid or Special Encounter
-  (28, 2800, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (28, 2800, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0029 Nidoran F - Native Encounter
   (29, 2900, 9, NULL, 1, NULL),
   -- #0030 Nidorina - Native Encounter
@@ -86,9 +86,9 @@ VALUES
   -- #0036 Clefable - Evolution
   (36, 3600, 9, NULL, 7, NULL),
   -- #0037 Vulpix - Raid or Special Encounter
-  (37, 3700, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (37, 3700, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0038 Ninetales - Evolution
-  (38, 3800, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (38, 3800, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0039 Jigglypuff - Raid or Special Encounter
   (39, 3900, 9, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0040 Wigglytuff - Evolution
@@ -128,9 +128,9 @@ VALUES
   -- #0057 Primeape - Native Encounter
   (57, 5700, 9, NULL, 1, NULL),
   -- #0058 Growlithe - Raid or Special Encounter
-  (58, 5800, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (58, 5800, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0059 Arcanine - Evolution
-  (59, 5900, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (59, 5900, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0060 Poliwag - Native Encounter
   (60, 6000, 9, NULL, 1, NULL),
   -- #0061 Poliwhirl - Native Encounter
@@ -200,7 +200,7 @@ VALUES
   -- #0093 Haunter - Native Encounter
   (93, 9300, 9, NULL, 1, NULL),
   -- #0094 Gengar - Raid or Special Encounter
-  (94, 9400, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (94, 9400, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0095 Onix - Native Encounter
   (95, 9500, 9, NULL, 1, NULL),
   -- #0096 Drowzee - Raid or Special Encounter
@@ -312,27 +312,27 @@ VALUES
   -- #0149 Dragonite - Evolution
   (149, 14900, 9, NULL, 7, NULL),
   -- #0150 Mewtwo - External Trade
-  (150, 15000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (150, 15000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0151 Mew - Event
-  (151, 15100, 9, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal Platinum gameplay.'),
+  (151, 15100, 9, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal Platinum gameplay.'),
   -- #0152 Chikorita - External Trade
-  (152, 15200, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (152, 15200, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0153 Bayleef - External Trade
-  (153, 15300, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (153, 15300, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0154 Meganium - External Trade
-  (154, 15400, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (154, 15400, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0155 Cyndaquil - External Trade
-  (155, 15500, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (155, 15500, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0156 Quilava - External Trade
-  (156, 15600, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (156, 15600, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0157 Typhlosion - External Trade
-  (157, 15700, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (157, 15700, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0158 Totodile - External Trade
-  (158, 15800, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (158, 15800, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0159 Croconaw - External Trade
-  (159, 15900, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (159, 15900, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0160 Feraligatr - External Trade
-  (160, 16000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (160, 16000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0161 Sentret - Native Encounter
   (161, 16100, 9, NULL, 1, NULL),
   -- #0162 Furret - Evolution
@@ -408,11 +408,11 @@ VALUES
   -- #0197 Umbreon - Evolution
   (197, 19700, 9, NULL, 7, NULL),
   -- #0198 Murkrow - External Trade
-  (198, 19800, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (198, 19800, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0199 Slowking - Evolution
   (199, 19900, 9, NULL, 7, 'Trade evolution from an available source Pokémon in Platinum.'),
   -- #0200 Misdreavus - External Trade
-  (200, 20000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (200, 20000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0201 Unown - Native Encounter
   (201, 20100, 9, NULL, 1, NULL),
   -- #0202 Wobbuffet - Native Encounter
@@ -420,9 +420,9 @@ VALUES
   -- #0203 Girafarig - Native Encounter
   (203, 20300, 9, NULL, 1, NULL),
   -- #0204 Pineco - Raid or Special Encounter
-  (204, 20400, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (204, 20400, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0205 Forretress - Evolution
-  (205, 20500, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (205, 20500, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0206 Dunsparce - Raid or Special Encounter
   (206, 20600, 9, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0207 Gligar - Native Encounter
@@ -438,15 +438,15 @@ VALUES
   -- #0212 Scizor - Evolution
   (212, 21200, 9, NULL, 7, 'Trade evolution from an available source Pokémon in Platinum.'),
   -- #0213 Shuckle - Raid or Special Encounter
-  (213, 21300, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (213, 21300, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0214 Heracross - Native Encounter
   (214, 21400, 9, NULL, 1, NULL),
   -- #0215 Sneasel - Native Encounter
   (215, 21500, 9, NULL, 1, NULL),
   -- #0216 Teddiursa - Raid or Special Encounter
-  (216, 21600, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (216, 21600, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0217 Ursaring - Raid or Special Encounter
-  (217, 21700, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (217, 21700, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0218 Slugma - Native Encounter
   (218, 21800, 9, NULL, 1, NULL),
   -- #0219 Magcargo - Native Encounter
@@ -498,11 +498,11 @@ VALUES
   -- #0242 Blissey - Evolution
   (242, 24200, 9, NULL, 7, NULL),
   -- #0243 Raikou - External Trade
-  (243, 24300, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (243, 24300, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0244 Entei - External Trade
-  (244, 24400, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (244, 24400, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0245 Suicune - External Trade
-  (245, 24500, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (245, 24500, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0246 Larvitar - Raid or Special Encounter
   (246, 24600, 9, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0247 Pupitar - Evolution
@@ -510,29 +510,29 @@ VALUES
   -- #0248 Tyranitar - Evolution
   (248, 24800, 9, NULL, 7, NULL),
   -- #0249 Lugia - External Trade
-  (249, 24900, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (249, 24900, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0250 Ho-Oh - External Trade
-  (250, 25000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (250, 25000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0251 Celebi - Event
-  (251, 25100, 9, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal Platinum gameplay.'),
+  (251, 25100, 9, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal Platinum gameplay.'),
   -- #0252 Treecko - External Trade
-  (252, 25200, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (252, 25200, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0253 Grovyle - External Trade
-  (253, 25300, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (253, 25300, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0254 Sceptile - External Trade
-  (254, 25400, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (254, 25400, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0255 Torchic - External Trade
-  (255, 25500, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (255, 25500, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0256 Combusken - External Trade
-  (256, 25600, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (256, 25600, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0257 Blaziken - External Trade
-  (257, 25700, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (257, 25700, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0258 Mudkip - External Trade
-  (258, 25800, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (258, 25800, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0259 Marshtomp - External Trade
-  (259, 25900, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (259, 25900, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0260 Swampert - External Trade
-  (260, 26000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (260, 26000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0261 Poochyena - Native Encounter
   (261, 26100, 9, NULL, 1, NULL),
   -- #0262 Mightyena - Evolution
@@ -552,17 +552,17 @@ VALUES
   -- #0269 Dustox - Native Encounter
   (269, 26900, 9, NULL, 1, NULL),
   -- #0270 Lotad - Raid or Special Encounter
-  (270, 27000, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (270, 27000, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0271 Lombre - Raid or Special Encounter
-  (271, 27100, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (271, 27100, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0272 Ludicolo - Evolution
-  (272, 27200, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (272, 27200, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0273 Seedot - Raid or Special Encounter
-  (273, 27300, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (273, 27300, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0274 Nuzleaf - Raid or Special Encounter
-  (274, 27400, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (274, 27400, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0275 Shiftry - Evolution
-  (275, 27500, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (275, 27500, 9, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0276 Taillow - Breeding
   (276, 27600, 9, NULL, 8, NULL),
   -- #0277 Swellow - Native Encounter
@@ -616,9 +616,9 @@ VALUES
   -- #0301 Delcatty - Evolution
   (301, 30100, 9, NULL, 7, NULL),
   -- #0302 Sableye - Raid or Special Encounter
-  (302, 30200, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (302, 30200, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0303 Mawile - Raid or Special Encounter
-  (303, 30300, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (303, 30300, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0304 Aron - Native Encounter
   (304, 30400, 9, NULL, 1, NULL),
   -- #0305 Lairon - Evolution
@@ -668,11 +668,11 @@ VALUES
   -- #0327 Spinda - Raid or Special Encounter
   (327, 32700, 9, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0328 Trapinch - External Trade
-  (328, 32800, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (328, 32800, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0329 Vibrava - External Trade
-  (329, 32900, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (329, 32900, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0330 Flygon - External Trade
-  (330, 33000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (330, 33000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0331 Cacnea - Native Encounter
   (331, 33100, 9, NULL, 1, NULL),
   -- #0332 Cacturne - Native Encounter
@@ -682,13 +682,13 @@ VALUES
   -- #0334 Altaria - Evolution
   (334, 33400, 9, NULL, 7, NULL),
   -- #0335 Zangoose - Raid or Special Encounter
-  (335, 33500, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (335, 33500, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0336 Seviper - Raid or Special Encounter
-  (336, 33600, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (336, 33600, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0337 Lunatone - Raid or Special Encounter
-  (337, 33700, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (337, 33700, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0338 Solrock - Raid or Special Encounter
-  (338, 33800, 9, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (338, 33800, 9, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0339 Barboach - Native Encounter
   (339, 33900, 9, NULL, 1, NULL),
   -- #0340 Whiscash - Native Encounter
@@ -744,11 +744,11 @@ VALUES
   -- #0365 Walrein - Evolution
   (365, 36500, 9, NULL, 7, NULL),
   -- #0366 Clamperl - External Trade
-  (366, 36600, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (366, 36600, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0367 Huntail - External Trade
-  (367, 36700, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (367, 36700, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0368 Gorebyss - External Trade
-  (368, 36800, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (368, 36800, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0369 Relicanth - Native Encounter
   (369, 36900, 9, NULL, 1, NULL),
   -- #0370 Luvdisc - Native Encounter
@@ -772,25 +772,25 @@ VALUES
   -- #0379 Registeel - Event
   (379, 37900, 9, NULL, 11, 'Event-unlocked Iron Ruins encounter requiring fateful encounter Regigigas in the party.'),
   -- #0380 Latias - External Trade
-  (380, 38000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (380, 38000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0381 Latios - External Trade
-  (381, 38100, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (381, 38100, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0382 Kyogre - External Trade
-  (382, 38200, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (382, 38200, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0383 Groudon - External Trade
-  (383, 38300, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (383, 38300, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0384 Rayquaza - External Trade
-  (384, 38400, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (384, 38400, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0385 Jirachi - Event
-  (385, 38500, 9, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal Platinum gameplay.'),
+  (385, 38500, 9, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal Platinum gameplay.'),
   -- #0386 Deoxys - Event
-  (386, 38600, 9, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal Platinum gameplay.'),
+  (386, 38600, 9, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal Platinum gameplay.'),
   -- #0386 Deoxys (Attack) - Event
-  (386, 38601, 9, NULL, 11, 'Requires event/distribution Deoxys; form can be changed with Veilstone meteorites in Platinum.'),
+  (386, 38601, 9, NULL, 11, 'Requires event/distribution Deoxys. Form can be changed with Veilstone meteorites in Platinum.'),
   -- #0386 Deoxys (Defense) - Event
-  (386, 38602, 9, NULL, 11, 'Requires event/distribution Deoxys; form can be changed with Veilstone meteorites in Platinum.'),
+  (386, 38602, 9, NULL, 11, 'Requires event/distribution Deoxys. Form can be changed with Veilstone meteorites in Platinum.'),
   -- #0386 Deoxys (Speed) - Event
-  (386, 38603, 9, NULL, 11, 'Requires event/distribution Deoxys; form can be changed with Veilstone meteorites in Platinum.'),
+  (386, 38603, 9, NULL, 11, 'Requires event/distribution Deoxys. Form can be changed with Veilstone meteorites in Platinum.'),
   -- #0387 Turtwig - Starter
   (387, 38700, 9, NULL, 3, NULL),
   -- #0388 Grotle - Evolution
@@ -834,19 +834,19 @@ VALUES
   -- #0407 Roserade - Evolution
   (407, 40700, 9, NULL, 7, NULL),
   -- #0408 Cranidos - Fossil Restoration
-  (408, 40800, 9, NULL, 6, 'Fossil restored from Underground fossil item; Skull Fossil and Armor Fossil availability depends on Trainer ID parity.'),
+  (408, 40800, 9, NULL, 6, 'Fossil restored from Underground fossil item. Skull Fossil and Armor Fossil availability depends on Trainer ID parity.'),
   -- #0409 Rampardos - Evolution
   (409, 40900, 9, NULL, 7, 'Evolves from a fossil-restored source Pokémon.'),
   -- #0410 Shieldon - Fossil Restoration
-  (410, 41000, 9, NULL, 6, 'Fossil restored from Underground fossil item; Skull Fossil and Armor Fossil availability depends on Trainer ID parity.'),
+  (410, 41000, 9, NULL, 6, 'Fossil restored from Underground fossil item. Skull Fossil and Armor Fossil availability depends on Trainer ID parity.'),
   -- #0411 Bastiodon - Evolution
   (411, 41100, 9, NULL, 7, 'Evolves from a fossil-restored source Pokémon.'),
   -- #0412 Burmy - Native Encounter
   (412, 41200, 9, NULL, 1, NULL),
   -- #0412 Burmy (Sandy Cloak) - Native Encounter
-  (412, 41201, 9, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain; all cloaks are persistent team-selectable forms.'),
+  (412, 41201, 9, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain. All cloaks are persistent team-selectable forms.'),
   -- #0412 Burmy (Trash Cloak) - Native Encounter
-  (412, 41202, 9, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain; all cloaks are persistent team-selectable forms.'),
+  (412, 41202, 9, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain. All cloaks are persistent team-selectable forms.'),
   -- #0413 Wormadam - Evolution
   (413, 41300, 9, NULL, 7, NULL),
   -- #0413 Wormadam (Sandy Cloak) - Evolution
@@ -884,19 +884,19 @@ VALUES
   -- #0428 Lopunny - Evolution
   (428, 42800, 9, NULL, 7, NULL),
   -- #0429 Mismagius - External Trade
-  (429, 42900, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (429, 42900, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0430 Honchkrow - External Trade
-  (430, 43000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (430, 43000, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0431 Glameow - External Trade
-  (431, 43100, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (431, 43100, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0432 Purugly - External Trade
-  (432, 43200, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (432, 43200, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0433 Chingling - Native Encounter
   (433, 43300, 9, NULL, 1, NULL),
   -- #0434 Stunky - External Trade
-  (434, 43400, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (434, 43400, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0435 Skuntank - External Trade
-  (435, 43500, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (435, 43500, 9, NULL, 12, 'Not obtainable through normal Platinum gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0436 Bronzor - Native Encounter
   (436, 43600, 9, NULL, 1, NULL),
   -- #0437 Bronzong - Native Encounter
@@ -1012,13 +1012,13 @@ VALUES
   -- #0487 Giratina - Static Encounter
   (487, 48700, 9, NULL, 2, 'Distortion World static encounter.'),
   -- #0487 Giratina (Origin) - Static Encounter
-  (487, 48701, 9, NULL, 2, 'Distortion World encounter uses Origin Forme; outside Distortion World, Origin Forme requires Griseous Orb.'),
+  (487, 48701, 9, NULL, 2, 'Distortion World encounter uses Origin Forme. Outside Distortion World, Origin Forme requires Griseous Orb.'),
   -- #0488 Cresselia - Roaming Encounter
   (488, 48800, 9, NULL, 9, 'Roaming encounter after the Fullmoon Island event.'),
   -- #0489 Phione - Breeding
-  (489, 48900, 9, NULL, 8, 'Breed Manaphy with Ditto; requires Manaphy from Pokémon Ranger Egg or official distribution source.'),
+  (489, 48900, 9, NULL, 8, 'Breed Manaphy with Ditto. Requires Manaphy from Pokémon Ranger Egg or official distribution source.'),
   -- #0490 Manaphy - Event
-  (490, 49000, 9, NULL, 11, 'Pokémon Ranger Egg or official distribution source; not obtainable through normal Platinum gameplay.'),
+  (490, 49000, 9, NULL, 11, 'Pokémon Ranger Egg or official distribution source. Not obtainable through normal Platinum gameplay.'),
   -- #0491 Darkrai - Event
   (491, 49100, 9, NULL, 11, 'Member Card event-unlocked Newmoon Island encounter.'),
   -- #0492 Shaymin - Event
@@ -1026,7 +1026,7 @@ VALUES
   -- #0492 Shaymin (Sky) - Event
   (492, 49201, 9, NULL, 11, 'Requires event/distribution Shaymin and Gracidea use in Platinum during valid time conditions.'),
   -- #0493 Arceus - Event
-  (493, 49300, 9, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal Platinum gameplay.'),
+  (493, 49300, 9, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal Platinum gameplay.'),
   -- #0493 Arceus (Fighting) - Event
   (493, 49301, 9, NULL, 11, 'Requires event/distribution Arceus and Plate item access in Platinum.'),
   -- #0493 Arceus (Flying) - Event

@@ -50,11 +50,11 @@ VALUES
   -- Twinkle Tackle Generation VII
   (656, 7, 18, NULL, NULL, 1, 0, 'variable', 'A Z-Move whose power depends on the move it comes from.'),
   -- Catastropika Generation VII
-  (658, 7, 4, 210, NULL, 1, 0, 'physical', 'Pikachu''s own Z-Move; a plain attack with no added effect.'),
+  (658, 7, 4, 210, NULL, 1, 0, 'physical', 'Pikachu''s own Z-Move. A plain attack with no added effect.'),
   -- Shore Up Generation VII
   (659, 7, 9, NULL, NULL, 5, 0, 'status', 'Restores half of the user''s max HP, or more in a sandstorm.'),
   -- First Impression Generation VII
-  (660, 7, 12, 90, 100, 10, 2, 'physical', 'Strikes first (+2 priority); works only on the user''s first turn out.'),
+  (660, 7, 12, 90, 100, 10, 2, 'physical', 'Strikes first (+2 priority). Works only on the user''s first turn out.'),
   -- Baneful Bunker Generation VII
   (661, 7, 8, NULL, NULL, 10, 4, 'status', 'Blocks moves this turn and poisons a contact attacker.'),
   -- Spirit Shackle Generation VII
@@ -98,7 +98,7 @@ VALUES
   -- Power Trip Generation VII
   (681, 7, 16, 20, 100, 10, 0, 'physical', 'Gains 20 power for each of the user''s stat boosts.'),
   -- Burn Up Generation VII
-  (682, 7, 2, 130, 100, 5, 0, 'special', 'Removes the user''s Fire type; only a Fire-type user can use it.'),
+  (682, 7, 2, 130, 100, 5, 0, 'special', 'Removes the user''s Fire type. Only a Fire-type user can use it.'),
   -- Speed Swap Generation VII
   (683, 7, 11, NULL, NULL, 10, 0, 'status', 'Swaps Speed stats with the target.'),
   -- Smart Strike Generation VII
@@ -122,25 +122,25 @@ VALUES
   -- Brutal Swing Generation VII
   (693, 7, 16, 60, 100, 20, 0, 'physical', 'A plain attack with no added effect.'),
   -- Aurora Veil Generation VII
-  (694, 7, 6, NULL, NULL, 20, 0, 'status', 'Weakens physical and special attacks against the user''s side for five turns; needs hail or snow.'),
+  (694, 7, 6, NULL, NULL, 20, 0, 'status', 'Weakens physical and special attacks against the user''s side for five turns. Needs hail or snow.'),
   -- Sinister Arrow Raid Generation VII
-  (695, 7, 14, 180, NULL, 1, 0, 'physical', 'Decidueye''s own Z-Move; a plain attack with no added effect.'),
+  (695, 7, 14, 180, NULL, 1, 0, 'physical', 'Decidueye''s own Z-Move. A plain attack with no added effect.'),
   -- Malicious Moonsault Generation VII
-  (696, 7, 16, 180, NULL, 1, 0, 'physical', 'Incineroar''s own Z-Move; a plain attack with no added effect.'),
+  (696, 7, 16, 180, NULL, 1, 0, 'physical', 'Incineroar''s own Z-Move. A plain attack with no added effect.'),
   -- Oceanic Operetta Generation VII
-  (697, 7, 3, 195, NULL, 1, 0, 'special', 'Primarina''s own Z-Move; a plain attack with no added effect.'),
+  (697, 7, 3, 195, NULL, 1, 0, 'special', 'Primarina''s own Z-Move. A plain attack with no added effect.'),
   -- Guardian of Alola Generation VII
-  (698, 7, 18, NULL, NULL, 1, 0, 'special', 'The Tapu Z-Move; cuts the target''s HP by 3/4.'),
+  (698, 7, 18, NULL, NULL, 1, 0, 'special', 'The Tapu Z-Move. Cuts the target''s HP by 3/4.'),
   -- Soul-Stealing 7-Star Strike Generation VII
-  (699, 7, 14, 195, NULL, 1, 0, 'physical', 'Marshadow''s own Z-Move; a plain attack with no added effect.'),
+  (699, 7, 14, 195, NULL, 1, 0, 'physical', 'Marshadow''s own Z-Move. A plain attack with no added effect.'),
   -- Stoked Sparksurfer Generation VII
-  (700, 7, 4, 175, NULL, 1, 0, 'special', 'Alolan Raichu''s own Z-Move; paralyzes the target.'),
+  (700, 7, 4, 175, NULL, 1, 0, 'special', 'Alolan Raichu''s own Z-Move. Paralyzes the target.'),
   -- Pulverizing Pancake Generation VII
-  (701, 7, 1, 210, NULL, 1, 0, 'physical', 'Snorlax''s own Z-Move; a plain attack with no added effect.'),
+  (701, 7, 1, 210, NULL, 1, 0, 'physical', 'Snorlax''s own Z-Move. A plain attack with no added effect.'),
   -- Extreme Evoboost Generation VII
-  (702, 7, 1, NULL, NULL, 1, 0, 'status', 'Eevee''s own Z-Move; raises all of the user''s stats by two stages.'),
+  (702, 7, 1, NULL, NULL, 1, 0, 'status', 'Eevee''s own Z-Move. Raises all of the user''s stats by two stages.'),
   -- Genesis Supernova Generation VII
-  (703, 7, 11, 185, NULL, 1, 0, 'special', 'Mew''s own Z-Move; sets Psychic Terrain after it hits.'),
+  (703, 7, 11, 185, NULL, 1, 0, 'special', 'Mew''s own Z-Move. Sets Psychic Terrain after it hits.'),
   -- Shell Trap Generation VII
   (704, 7, 2, 150, 100, 5, -3, 'special', 'Sets a trap that blasts the attacker if a physical move hits the user first.'),
   -- Fleur Cannon Generation VII
@@ -164,7 +164,7 @@ VALUES
   -- Moongeist Beam Generation VII
   (714, 7, 14, 100, 100, 5, 0, 'special', 'Ignores the target''s Ability.'),
   -- Tearful Look Generation VII
-  (715, 7, 1, NULL, NULL, 20, 0, 'status', 'Lowers the target''s Attack and Sp. Atk by one stage; never misses.'),
+  (715, 7, 1, NULL, NULL, 20, 0, 'status', 'Lowers the target''s Attack and Sp. Atk by one stage. Never misses.'),
   -- Zing Zap Generation VII
   (716, 7, 4, 80, 100, 10, 0, 'physical', 'May make the target flinch (30% chance).'),
   -- Nature's Madness Generation VII
@@ -172,7 +172,7 @@ VALUES
   -- Multi-Attack Generation VII
   (718, 7, 1, 90, 100, 10, 0, 'physical', 'Its type matches the Memory the user holds.'),
   -- 10,000,000 Volt Thunderbolt Generation VII
-  (719, 7, 4, 195, NULL, 1, 0, 'special', 'Pikachu''s own Z-Move in a cap; has a high critical-hit ratio.'),
+  (719, 7, 4, 195, NULL, 1, 0, 'special', 'Pikachu''s own Z-Move in a cap. Has a high critical-hit ratio.'),
   -- Mind Blown Generation VII
   (720, 7, 2, 150, 100, 5, 0, 'special', 'The user loses half of its max HP to blast every Pokémon around it.'),
   -- Plasma Fists Generation VII
@@ -180,17 +180,17 @@ VALUES
   -- Photon Geyser Generation VII
   (722, 7, 11, 100, 100, 5, 0, 'special', 'Uses Attack or Sp. Atk, whichever is higher, and ignores the target''s Ability.'),
   -- Light That Burns the Sky Generation VII
-  (723, 7, 11, 200, NULL, 1, 0, 'special', 'Ultra Necrozma''s own Z-Move; uses its higher attacking stat and ignores the target''s Ability.'),
+  (723, 7, 11, 200, NULL, 1, 0, 'special', 'Ultra Necrozma''s own Z-Move. Uses its higher attacking stat and ignores the target''s Ability.'),
   -- Searing Sunraze Smash Generation VII
-  (724, 7, 17, 200, NULL, 1, 0, 'physical', 'Solgaleo''s own Z-Move; ignores the target''s Ability.'),
+  (724, 7, 17, 200, NULL, 1, 0, 'physical', 'Solgaleo''s own Z-Move. Ignores the target''s Ability.'),
   -- Menacing Moonraze Maelstrom Generation VII
-  (725, 7, 14, 200, NULL, 1, 0, 'special', 'Lunala''s own Z-Move; ignores the target''s Ability.'),
+  (725, 7, 14, 200, NULL, 1, 0, 'special', 'Lunala''s own Z-Move. Ignores the target''s Ability.'),
   -- Let's Snuggle Forever Generation VII
-  (726, 7, 18, 190, NULL, 1, 0, 'physical', 'Mimikyu''s own Z-Move; a plain attack with no added effect.'),
+  (726, 7, 18, 190, NULL, 1, 0, 'physical', 'Mimikyu''s own Z-Move. A plain attack with no added effect.'),
   -- Splintered Stormshards Generation VII
-  (727, 7, 13, 190, NULL, 1, 0, 'physical', 'Lycanroc''s own Z-Move; clears any terrain after it hits.'),
+  (727, 7, 13, 190, NULL, 1, 0, 'physical', 'Lycanroc''s own Z-Move. Clears any terrain after it hits.'),
   -- Clangorous Soulblaze Generation VII
-  (728, 7, 15, 185, NULL, 1, 0, 'special', 'Kommo-o''s own Z-Move; raises all of the user''s stats by one stage.'),
+  (728, 7, 15, 185, NULL, 1, 0, 'special', 'Kommo-o''s own Z-Move. Raises all of the user''s stats by one stage.'),
   -- Zippy Zap Generation VII
   (729, 7, 4, 50, 100, 15, 2, 'physical', 'Strikes first (+2 priority) and always lands a critical hit.'),
   -- Splishy Splash Generation VII
@@ -198,7 +198,7 @@ VALUES
   -- Floaty Fall Generation VII
   (731, 7, 10, 90, 95, 15, 0, 'physical', 'May make the target flinch (30% chance).'),
   -- Pika Papow Generation VII
-  (732, 7, 4, NULL, NULL, 20, 0, 'special', 'Stronger the more the user likes its trainer; never misses.'),
+  (732, 7, 4, NULL, NULL, 20, 0, 'special', 'Stronger the more the user likes its trainer. Never misses.'),
   -- Bouncy Bubble Generation VII
   (733, 7, 3, 90, 100, 15, 0, 'special', 'Restores the user''s HP by half of the damage dealt.'),
   -- Buzzy Buzz Generation VII
@@ -216,6 +216,6 @@ VALUES
   -- Sparkly Swirl Generation VII
   (740, 7, 18, 90, 100, 15, 0, 'special', 'Cures the status conditions of the user''s whole party after it hits.'),
   -- Veevee Volley Generation VII
-  (741, 7, 1, NULL, NULL, 20, 0, 'physical', 'Stronger the more the user likes its trainer; never misses.'),
+  (741, 7, 1, NULL, NULL, 20, 0, 'physical', 'Stronger the more the user likes its trainer. Never misses.'),
   -- Double Iron Bash Generation VII
-  (742, 7, 17, 60, 100, 5, 0, 'physical', 'Hits twice in a row; may make the target flinch (30% chance).');
+  (742, 7, 17, 60, 100, 5, 0, 'physical', 'Hits twice in a row. May make the target flinch (30% chance).');

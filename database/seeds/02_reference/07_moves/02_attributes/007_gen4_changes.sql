@@ -20,7 +20,7 @@ VALUES
   -- Thunder Punch Generation IV
   (9, 4, 4, 75, 100, 15, 0, 'physical', 'May paralyze the target (10% chance).'),
   -- Razor Wind Generation IV
-  (13, 4, 1, 80, 100, 10, 0, 'special', 'Charges on the first turn and strikes on the second; has a high critical-hit ratio.'),
+  (13, 4, 1, 80, 100, 10, 0, 'special', 'Charges on the first turn and strikes on the second. Has a high critical-hit ratio.'),
   -- Gust Generation IV
   (16, 4, 10, 40, 100, 35, 0, 'special', 'Doubles in power against a target in the air from Fly or Bounce.'),
   -- Fly Generation IV
@@ -74,9 +74,9 @@ VALUES
   -- Thief Generation IV
   (168, 4, 16, 40, 100, 10, 0, 'physical', 'Steals the target''s held item if the user holds none.'),
   -- Flame Wheel Generation IV
-  (172, 4, 2, 60, 100, 25, 0, 'physical', 'May burn the target (10% chance); thaws the user if frozen.'),
+  (172, 4, 2, 60, 100, 25, 0, 'physical', 'May burn the target (10% chance). Thaws the user if frozen.'),
   -- Snore Generation IV
-  (173, 4, 1, 40, 100, 15, 0, 'special', 'Usable only while asleep; may make the target flinch (30% chance).'),
+  (173, 4, 1, 40, 100, 15, 0, 'special', 'Usable only while asleep. May make the target flinch (30% chance).'),
   -- Aeroblast Generation IV
   (177, 4, 10, 100, 95, 5, 0, 'special', 'Has a high critical-hit ratio.'),
   -- Feint Attack Generation IV
@@ -94,7 +94,7 @@ VALUES
   -- Spark Generation IV
   (209, 4, 4, 65, 100, 20, 0, 'physical', 'May paralyze the target (30% chance).'),
   -- Sacred Fire Generation IV
-  (221, 4, 2, 100, 95, 5, 0, 'physical', 'May burn the target (50% chance); thaws the user if frozen.'),
+  (221, 4, 2, 100, 95, 5, 0, 'physical', 'May burn the target (50% chance). Thaws the user if frozen.'),
   -- Pursuit Generation IV
   (228, 4, 16, 40, 100, 20, 0, 'physical', 'Doubles in power and hits first against a target that is switching out.'),
   -- Hidden Power Generation IV
@@ -114,15 +114,15 @@ VALUES
   -- Stockpile Generation IV
   (254, 4, 1, NULL, NULL, 20, 0, 'status', 'Stores power up to three times, raising Defense and Sp. Def by one stage each time.'),
   -- Spit Up Generation IV
-  (255, 4, 1, NULL, 100, 10, 0, 'special', 'Releases stored power; stronger the more times the user used Stockpile.'),
+  (255, 4, 1, NULL, 100, 10, 0, 'special', 'Releases stored power. Stronger the more times the user used Stockpile.'),
   -- Knock Off Generation IV
   (282, 4, 16, 20, 100, 20, 0, 'physical', 'Makes the target lose its held item for the rest of the battle.'),
   -- Dive Generation IV
   (291, 4, 3, 80, 100, 10, 0, 'physical', 'Dives underwater on the first turn, avoiding most attacks, and strikes on the second.'),
   -- Blaze Kick Generation IV
-  (299, 4, 2, 85, 90, 10, 0, 'physical', 'May burn the target (10% chance); has a high critical-hit ratio.'),
+  (299, 4, 2, 85, 90, 10, 0, 'physical', 'May burn the target (10% chance). Has a high critical-hit ratio.'),
   -- Ice Ball Generation IV
-  (301, 4, 6, 30, 90, 20, 0, 'physical', 'Attacks for five turns, gaining power with each hit; stops if it misses.'),
+  (301, 4, 6, 30, 90, 20, 0, 'physical', 'Attacks for five turns, gaining power with each hit. Stops if it misses.'),
   -- Needle Arm Generation IV
   (302, 4, 5, 60, 100, 15, 0, 'physical', 'May make the target flinch (30% chance).'),
   -- Hyper Voice Generation IV
@@ -144,7 +144,7 @@ VALUES
   -- Mud Shot Generation IV
   (341, 4, 9, 55, 95, 15, 0, 'special', 'Lowers the target''s Speed by one stage.'),
   -- Volt Tackle Generation IV
-  (344, 4, 4, 120, 100, 15, 0, 'physical', 'May paralyze the target (10% chance); the user takes 1/3 of the damage dealt as recoil.'),
+  (344, 4, 4, 120, 100, 15, 0, 'physical', 'May paralyze the target (10% chance). The user takes 1/3 of the damage dealt as recoil.'),
   -- Leaf Blade Generation IV
   (348, 4, 5, 90, 100, 15, 0, 'physical', 'Has a high critical-hit ratio.'),
   -- Doom Desire Generation IV

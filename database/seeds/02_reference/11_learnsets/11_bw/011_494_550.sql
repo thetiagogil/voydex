@@ -1411,7 +1411,7 @@ VALUES
   -- Lillipup - Rock Smash - TM94
   (506, 50600, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 39),
   -- Lillipup - Snarl - TM95
-  (506, 50600, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 40),
+  (506, 50600, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 40),
   -- Lillipup - Charm - Egg Move
   (506, 50600, 204, 11, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Lillipup - Endure - Egg Move
@@ -1519,7 +1519,7 @@ VALUES
   -- Herdier - Rock Smash - TM94
   (507, 50700, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 42),
   -- Herdier - Snarl - TM95
-  (507, 50700, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 43),
+  (507, 50700, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 43),
   -- Herdier - Surf - HM03
   (507, 50700, 57, 11, NULL, 3, NULL, NULL, 11003003, NULL, 44),
   -- Herdier - Strength - HM04
@@ -1619,7 +1619,7 @@ VALUES
   -- Stoutland - Rock Smash - TM94
   (508, 50800, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 47),
   -- Stoutland - Snarl - TM95
-  (508, 50800, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 48),
+  (508, 50800, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 48),
   -- Stoutland - Surf - HM03
   (508, 50800, 57, 11, NULL, 3, NULL, NULL, 11003003, NULL, 49),
   -- Stoutland - Strength - HM04
@@ -1715,7 +1715,7 @@ VALUES
   -- Purrloin - Substitute - TM90
   (509, 50900, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 45),
   -- Purrloin - Snarl - TM95
-  (509, 50900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 46),
+  (509, 50900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 46),
   -- Purrloin - Cut - HM01
   (509, 50900, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 47),
   -- Purrloin - Charm - Egg Move
@@ -1837,7 +1837,7 @@ VALUES
   -- Liepard - Rock Smash - TM94
   (510, 51000, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 51),
   -- Liepard - Snarl - TM95
-  (510, 51000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 52),
+  (510, 51000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 52),
   -- Liepard - Cut - HM01
   (510, 51000, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 53),
   -- Pansage - Scratch - Level 1

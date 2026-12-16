@@ -54,9 +54,9 @@ VALUES
   -- #0018 Pidgeot - Evolution
   (18, 1800, 13, NULL, 7, NULL),
   -- #0019 Rattata - Transfer Only
-  (19, 1900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (19, 1900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0020 Raticate - Transfer Only
-  (20, 2000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (20, 2000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0021 Spearow - Breeding
   (21, 2100, 13, NULL, 8, NULL),
   -- #0022 Fearow - Native Encounter
@@ -120,9 +120,9 @@ VALUES
   -- #0051 Dugtrio - Native Encounter
   (51, 5100, 13, NULL, 1, NULL),
   -- #0052 Meowth - Transfer Only
-  (52, 5200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (52, 5200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0053 Persian - Transfer Only
-  (53, 5300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (53, 5300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0054 Psyduck - Native Encounter
   (54, 5400, 13, NULL, 1, NULL),
   -- #0055 Golduck - Evolution
@@ -238,9 +238,9 @@ VALUES
   -- #0108 Lickitung - Native Encounter
   (108, 10800, 13, NULL, 1, NULL),
   -- #0109 Koffing - Transfer Only
-  (109, 10900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (109, 10900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0110 Weezing - Transfer Only
-  (110, 11000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (110, 11000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0111 Rhyhorn - Native Encounter
   (111, 11100, 13, NULL, 1, NULL),
   -- #0112 Rhydon - Evolution
@@ -262,11 +262,11 @@ VALUES
   -- #0120 Staryu - X - Native Encounter
   (120, 12000, 13, 21, 1, NULL),
   -- #0120 Staryu - Y - External Trade
-  (120, 12000, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (120, 12000, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0121 Starmie - X - Native Encounter
   (121, 12100, 13, 21, 1, NULL),
   -- #0121 Starmie - Y - External Trade
-  (121, 12100, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (121, 12100, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0122 Mr. Mime - Native Encounter
   (122, 12200, 13, NULL, 1, NULL),
   -- #0123 Scyther - Native Encounter
@@ -300,21 +300,21 @@ VALUES
   -- #0136 Flareon - Evolution
   (136, 13600, 13, NULL, 7, NULL),
   -- #0137 Porygon - Transfer Only
-  (137, 13700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (137, 13700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0138 Omanyte - X - External Trade
-  (138, 13800, 13, 21, 12, 'Version source is Pokémon Y; available in Pokémon X by trade from the paired version or compatible external source.'),
+  (138, 13800, 13, 21, 12, 'Version source is Pokémon Y. Available in Pokémon X by trade from the paired version or compatible external source.'),
   -- #0138 Omanyte - Y - Fossil Restoration
   (138, 13800, 13, 22, 6, 'Available by restoring a fossil obtainable in X/Y.'),
   -- #0139 Omastar - X - External Trade
-  (139, 13900, 13, 21, 12, 'Version source is Pokémon Y; available in Pokémon X by trade from the paired version or compatible external source.'),
+  (139, 13900, 13, 21, 12, 'Version source is Pokémon Y. Available in Pokémon X by trade from the paired version or compatible external source.'),
   -- #0139 Omastar - Y - Evolution
   (139, 13900, 13, 22, 7, NULL),
   -- #0140 Kabuto - X - External Trade
-  (140, 14000, 13, 21, 12, 'Version source is Pokémon Y; available in Pokémon X by trade from the paired version or compatible external source.'),
+  (140, 14000, 13, 21, 12, 'Version source is Pokémon Y. Available in Pokémon X by trade from the paired version or compatible external source.'),
   -- #0140 Kabuto - Y - Fossil Restoration
   (140, 14000, 13, 22, 6, 'Available by restoring a fossil obtainable in X/Y.'),
   -- #0141 Kabutops - X - External Trade
-  (141, 14100, 13, 21, 12, 'Version source is Pokémon Y; available in Pokémon X by trade from the paired version or compatible external source.'),
+  (141, 14100, 13, 21, 12, 'Version source is Pokémon Y. Available in Pokémon X by trade from the paired version or compatible external source.'),
   -- #0141 Kabutops - Y - Evolution
   (141, 14100, 13, 22, 7, NULL),
   -- #0142 Aerodactyl - Fossil Restoration
@@ -434,9 +434,9 @@ VALUES
   -- #0199 Slowking - Evolution
   (199, 19900, 13, NULL, 7, 'Requires trade evolution from an available source Pokémon.'),
   -- #0200 Misdreavus - Transfer Only
-  (200, 20000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (200, 20000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0201 Unown - Transfer Only
-  (201, 20100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (201, 20100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0202 Wobbuffet - Native Encounter
   (202, 20200, 13, NULL, 1, NULL),
   -- #0203 Girafarig - Raid or Special Encounter
@@ -494,11 +494,11 @@ VALUES
   -- #0228 Houndour - X - Native Encounter
   (228, 22800, 13, 21, 1, NULL),
   -- #0228 Houndour - Y - External Trade
-  (228, 22800, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (228, 22800, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0229 Houndoom - X - Evolution
   (229, 22900, 13, 21, 7, NULL),
   -- #0229 Houndoom - Y - External Trade
-  (229, 22900, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (229, 22900, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0230 Kingdra - Evolution
   (230, 23000, 13, NULL, 7, 'Requires trade evolution from an available source Pokémon.'),
   -- #0231 Phanpy - Raid or Special Encounter
@@ -506,9 +506,9 @@ VALUES
   -- #0232 Donphan - Evolution
   (232, 23200, 13, NULL, 7, 'Requires evolving a Friend Safari source Pokémon in X/Y.'),
   -- #0233 Porygon2 - Transfer Only
-  (233, 23300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (233, 23300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0234 Stantler - Transfer Only
-  (234, 23400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (234, 23400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0235 Smeargle - Native Encounter
   (235, 23500, 13, NULL, 1, NULL),
   -- #0236 Tyrogue - Raid or Special Encounter
@@ -526,11 +526,11 @@ VALUES
   -- #0242 Blissey - Evolution
   (242, 24200, 13, NULL, 7, 'Requires evolving a Friend Safari source Pokémon in X/Y.'),
   -- #0243 Raikou - Transfer Only
-  (243, 24300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (243, 24300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0244 Entei - Transfer Only
-  (244, 24400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (244, 24400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0245 Suicune - Transfer Only
-  (245, 24500, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (245, 24500, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0246 Larvitar - X - Breeding
   (246, 24600, 13, 21, 8, 'Requires breeding a Friend Safari source Pokémon in X/Y.'),
   -- #0246 Larvitar - Y - Native Encounter
@@ -546,15 +546,15 @@ VALUES
   -- #0249 Lugia - Event
   (249, 24900, 13, NULL, 11, 'Official X/Y event or distribution source.'),
   -- #0250 Ho-Oh - Transfer Only
-  (250, 25000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (250, 25000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0251 Celebi - Event
   (251, 25100, 13, NULL, 11, 'Official X/Y event or distribution source.'),
   -- #0252 Treecko - Transfer Only
-  (252, 25200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (252, 25200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0253 Grovyle - Transfer Only
-  (253, 25300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (253, 25300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0254 Sceptile - Transfer Only
-  (254, 25400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (254, 25400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0255 Torchic - Event
   (255, 25500, 13, NULL, 11, 'Official X/Y event or distribution source.'),
   -- #0256 Combusken - Evolution
@@ -562,11 +562,11 @@ VALUES
   -- #0257 Blaziken - Evolution
   (257, 25700, 13, NULL, 7, 'Requires evolving an event or distribution source Pokémon.'),
   -- #0258 Mudkip - Transfer Only
-  (258, 25800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (258, 25800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0259 Marshtomp - Transfer Only
-  (259, 25900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (259, 25900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0260 Swampert - Transfer Only
-  (260, 26000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (260, 26000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0261 Poochyena - X - Breeding
   (261, 26100, 13, 21, 8, NULL),
   -- #0261 Poochyena - Y - Breeding
@@ -624,11 +624,11 @@ VALUES
   -- #0286 Breloom - Raid or Special Encounter
   (286, 28600, 13, NULL, 10, 'Friend Safari source in X/Y.'),
   -- #0287 Slakoth - Transfer Only
-  (287, 28700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (287, 28700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0288 Vigoroth - Transfer Only
-  (288, 28800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (288, 28800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0289 Slaking - Transfer Only
-  (289, 28900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (289, 28900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0290 Nincada - Native Encounter
   (290, 29000, 13, NULL, 1, NULL),
   -- #0291 Ninjask - Evolution
@@ -660,15 +660,15 @@ VALUES
   -- #0304 Aron - X - Native Encounter
   (304, 30400, 13, 21, 1, NULL),
   -- #0304 Aron - Y - External Trade
-  (304, 30400, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (304, 30400, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0305 Lairon - X - Native Encounter
   (305, 30500, 13, 21, 1, NULL),
   -- #0305 Lairon - Y - External Trade
-  (305, 30500, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (305, 30500, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0306 Aggron - X - Evolution
   (306, 30600, 13, 21, 7, NULL),
   -- #0306 Aggron - Y - External Trade
-  (306, 30600, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (306, 30600, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0307 Meditite - Native Encounter
   (307, 30700, 13, NULL, 1, NULL),
   -- #0308 Medicham - Evolution
@@ -746,31 +746,31 @@ VALUES
   -- #0342 Crawdaunt - Native Encounter
   (342, 34200, 13, NULL, 1, NULL),
   -- #0343 Baltoy - Transfer Only
-  (343, 34300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (343, 34300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0344 Claydol - Transfer Only
-  (344, 34400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (344, 34400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0345 Lileep - X - Fossil Restoration
   (345, 34500, 13, 21, 6, 'Available by restoring a fossil obtainable in X/Y.'),
   -- #0345 Lileep - Y - External Trade
-  (345, 34500, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (345, 34500, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0346 Cradily - X - Evolution
   (346, 34600, 13, 21, 7, NULL),
   -- #0346 Cradily - Y - External Trade
-  (346, 34600, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (346, 34600, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0347 Anorith - X - Fossil Restoration
   (347, 34700, 13, 21, 6, 'Available by restoring a fossil obtainable in X/Y.'),
   -- #0347 Anorith - Y - External Trade
-  (347, 34700, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (347, 34700, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0348 Armaldo - X - Evolution
   (348, 34800, 13, 21, 7, NULL),
   -- #0348 Armaldo - Y - External Trade
-  (348, 34800, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (348, 34800, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0349 Feebas - Transfer Only
-  (349, 34900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (349, 34900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0350 Milotic - Transfer Only
-  (350, 35000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (350, 35000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0351 Castform - Transfer Only
-  (351, 35100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (351, 35100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0352 Kecleon - Native Encounter
   (352, 35200, 13, NULL, 1, NULL),
   -- #0353 Shuppet - Breeding
@@ -832,7 +832,7 @@ VALUES
   -- #0379 Registeel - Event
   (379, 37900, 13, NULL, 11, 'Official X/Y event or distribution source.'),
   -- #0380 Latias - Transfer Only
-  (380, 38000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (380, 38000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0381 Latios - Event
   (381, 38100, 13, NULL, 11, 'Official X/Y event or distribution source.'),
   -- #0382 Kyogre - Event
@@ -844,7 +844,7 @@ VALUES
   -- #0385 Jirachi - Event
   (385, 38500, 13, NULL, 11, 'Official X/Y event or distribution source.'),
   -- #0386 Deoxys - Transfer Only
-  (386, 38600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (386, 38600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0386 Deoxys (Attack) - Transfer Only
   (386, 38601, 13, NULL, 13, 'Requires transferred Deoxys and meteorite form access in X/Y.'),
   -- #0386 Deoxys (Defense) - Transfer Only
@@ -852,11 +852,11 @@ VALUES
   -- #0386 Deoxys (Speed) - Transfer Only
   (386, 38603, 13, NULL, 13, 'Requires transferred Deoxys and meteorite form access in X/Y.'),
   -- #0387 Turtwig - Transfer Only
-  (387, 38700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (387, 38700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0388 Grotle - Transfer Only
-  (388, 38800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (388, 38800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0389 Torterra - Transfer Only
-  (389, 38900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (389, 38900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0390 Chimchar - Breeding
   (390, 39000, 13, NULL, 8, 'Requires breeding an event or distribution source Pokémon.'),
   -- #0391 Monferno - Breeding
@@ -880,9 +880,9 @@ VALUES
   -- #0400 Bibarel - Native Encounter
   (400, 40000, 13, NULL, 1, NULL),
   -- #0401 Kricketot - Transfer Only
-  (401, 40100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (401, 40100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0402 Kricketune - Transfer Only
-  (402, 40200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (402, 40200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0403 Shinx - Breeding
   (403, 40300, 13, NULL, 8, 'Requires breeding a Friend Safari source Pokémon in X/Y.'),
   -- #0404 Luxio - Raid or Special Encounter
@@ -918,9 +918,9 @@ VALUES
   -- #0419 Floatzel - Native Encounter
   (419, 41900, 13, NULL, 1, NULL),
   -- #0420 Cherubi - Transfer Only
-  (420, 42000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (420, 42000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0421 Cherrim - Transfer Only
-  (421, 42100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (421, 42100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0422 Shellos - Breeding
   (422, 42200, 13, NULL, 8, 'Requires breeding a Friend Safari source Pokémon in X/Y.'),
   -- #0423 Gastrodon - Raid or Special Encounter
@@ -932,17 +932,17 @@ VALUES
   -- #0426 Drifblim - Evolution
   (426, 42600, 13, NULL, 7, NULL),
   -- #0427 Buneary - Transfer Only
-  (427, 42700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (427, 42700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0428 Lopunny - Transfer Only
-  (428, 42800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (428, 42800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0429 Mismagius - Transfer Only
-  (429, 42900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (429, 42900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0430 Honchkrow - Evolution
   (430, 43000, 13, NULL, 7, NULL),
   -- #0431 Glameow - Transfer Only
-  (431, 43100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (431, 43100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0432 Purugly - Transfer Only
-  (432, 43200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (432, 43200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0433 Chingling - Native Encounter
   (433, 43300, 13, NULL, 1, NULL),
   -- #0434 Stunky - Native Encounter
@@ -990,9 +990,9 @@ VALUES
   -- #0455 Carnivine - Native Encounter
   (455, 45500, 13, NULL, 1, NULL),
   -- #0456 Finneon - Transfer Only
-  (456, 45600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (456, 45600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0457 Lumineon - Transfer Only
-  (457, 45700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (457, 45700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0458 Mantyke - Native Encounter
   (458, 45800, 13, NULL, 1, NULL),
   -- #0459 Snover - Native Encounter
@@ -1026,7 +1026,7 @@ VALUES
   -- #0473 Mamoswine - Evolution
   (473, 47300, 13, NULL, 7, NULL),
   -- #0474 Porygon-Z - Transfer Only
-  (474, 47400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (474, 47400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0475 Gallade - Evolution
   (475, 47500, 13, NULL, 7, NULL),
   -- #0476 Probopass - Evolution
@@ -1048,25 +1048,25 @@ VALUES
   -- #0479 Rotom (Mow) - Raid or Special Encounter
   (479, 47905, 13, NULL, 10, 'Requires Rotom and appliance form access in X/Y after obtaining Rotom.'),
   -- #0480 Uxie - Transfer Only
-  (480, 48000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (480, 48000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0481 Mesprit - Transfer Only
-  (481, 48100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (481, 48100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0482 Azelf - Transfer Only
-  (482, 48200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (482, 48200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0483 Dialga - Event
   (483, 48300, 13, NULL, 11, 'Official X/Y event or distribution source.'),
   -- #0484 Palkia - Event
   (484, 48400, 13, NULL, 11, 'Official X/Y event or distribution source.'),
   -- #0485 Heatran - Transfer Only
-  (485, 48500, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (485, 48500, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0486 Regigigas - Transfer Only
-  (486, 48600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (486, 48600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0487 Giratina - Event
   (487, 48700, 13, NULL, 11, 'Official X/Y event or distribution source.'),
   -- #0487 Giratina (Origin) - Event
   (487, 48701, 13, NULL, 11, 'Requires event/distribution Giratina and Griseous Orb form access in X/Y.'),
   -- #0488 Cresselia - Transfer Only
-  (488, 48800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (488, 48800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0489 Phione - Breeding
   (489, 48900, 13, NULL, 8, 'Requires breeding an event or distribution source Pokémon.'),
   -- #0490 Manaphy - Event
@@ -1116,23 +1116,23 @@ VALUES
   -- #0494 Victini - Event
   (494, 49400, 13, NULL, 11, 'Official X/Y event or distribution source.'),
   -- #0495 Snivy - Transfer Only
-  (495, 49500, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (495, 49500, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0496 Servine - Transfer Only
-  (496, 49600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (496, 49600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0497 Serperior - Transfer Only
-  (497, 49700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (497, 49700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0498 Tepig - Transfer Only
-  (498, 49800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (498, 49800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0499 Pignite - Transfer Only
-  (499, 49900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (499, 49900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0500 Emboar - Transfer Only
-  (500, 50000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (500, 50000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0501 Oshawott - Transfer Only
-  (501, 50100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (501, 50100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0502 Dewott - Transfer Only
-  (502, 50200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (502, 50200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0503 Samurott - Transfer Only
-  (503, 50300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (503, 50300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0504 Patrat - Breeding
   (504, 50400, 13, NULL, 8, NULL),
   -- #0505 Watchog - Native Encounter
@@ -1226,9 +1226,9 @@ VALUES
   -- #0545 Scolipede - Evolution
   (545, 54500, 13, NULL, 7, NULL),
   -- #0546 Cottonee - Transfer Only
-  (546, 54600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (546, 54600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0547 Whimsicott - Transfer Only
-  (547, 54700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (547, 54700, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0548 Petilil - Raid or Special Encounter
   (548, 54800, 13, NULL, 10, 'Friend Safari source in X/Y.'),
   -- #0549 Lilligant - Evolution
@@ -1244,9 +1244,9 @@ VALUES
   -- #0553 Krookodile - Evolution
   (553, 55300, 13, NULL, 7, NULL),
   -- #0554 Darumaka - Transfer Only
-  (554, 55400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (554, 55400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0555 Darmanitan - Transfer Only
-  (555, 55500, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (555, 55500, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0556 Maractus - Raid or Special Encounter
   (556, 55600, 13, NULL, 10, 'Friend Safari source in X/Y.'),
   -- #0557 Dwebble - Native Encounter
@@ -1260,9 +1260,9 @@ VALUES
   -- #0561 Sigilyph - Native Encounter
   (561, 56100, 13, NULL, 1, NULL),
   -- #0562 Yamask - Transfer Only
-  (562, 56200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (562, 56200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0563 Cofagrigus - Transfer Only
-  (563, 56300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (563, 56300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0564 Tirtouga - Fossil Restoration
   (564, 56400, 13, NULL, 6, 'Available by restoring a fossil obtainable in X/Y.'),
   -- #0565 Carracosta - Evolution
@@ -1320,9 +1320,9 @@ VALUES
   -- #0591 Amoonguss - Native Encounter
   (591, 59100, 13, NULL, 1, NULL),
   -- #0592 Frillish - Transfer Only
-  (592, 59200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (592, 59200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0593 Jellicent - Transfer Only
-  (593, 59300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (593, 59300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0594 Alomomola - Native Encounter
   (594, 59400, 13, NULL, 1, NULL),
   -- #0595 Joltik - Breeding
@@ -1340,15 +1340,15 @@ VALUES
   -- #0601 Klinklang - Evolution
   (601, 60100, 13, NULL, 7, 'Requires evolving a Friend Safari source Pokémon in X/Y.'),
   -- #0602 Tynamo - Transfer Only
-  (602, 60200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (602, 60200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0603 Eelektrik - Transfer Only
-  (603, 60300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (603, 60300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0604 Eelektross - Transfer Only
-  (604, 60400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (604, 60400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0605 Elgyem - Transfer Only
-  (605, 60500, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (605, 60500, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0606 Beheeyem - Transfer Only
-  (606, 60600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (606, 60600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0607 Litwick - Native Encounter
   (607, 60700, 13, NULL, 1, NULL),
   -- #0608 Lampent - Evolution
@@ -1388,7 +1388,7 @@ VALUES
   -- #0625 Bisharp - In-Game Trade
   (625, 62500, 13, NULL, 5, 'NPC in-game trade source in X/Y.'),
   -- #0626 Bouffalant - Transfer Only
-  (626, 62600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (626, 62600, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0627 Rufflet - Raid or Special Encounter
   (627, 62700, 13, NULL, 10, 'Friend Safari source in X/Y.'),
   -- #0628 Braviary - Evolution
@@ -1412,25 +1412,25 @@ VALUES
   -- #0637 Volcarona - Evolution
   (637, 63700, 13, NULL, 7, 'Requires evolving a Friend Safari source Pokémon in X/Y.'),
   -- #0638 Cobalion - Transfer Only
-  (638, 63800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (638, 63800, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0639 Terrakion - Transfer Only
-  (639, 63900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (639, 63900, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0640 Virizion - Transfer Only
-  (640, 64000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (640, 64000, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0641 Tornadus - Transfer Only
-  (641, 64100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (641, 64100, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0641 Tornadus (Therian) - Transfer Only
   (641, 64101, 13, NULL, 13, 'Requires transferred Forces of Nature and Reveal Glass form access in X/Y.'),
   -- #0642 Thundurus - Transfer Only
-  (642, 64200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (642, 64200, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0642 Thundurus (Therian) - Transfer Only
   (642, 64201, 13, NULL, 13, 'Requires transferred Forces of Nature and Reveal Glass form access in X/Y.'),
   -- #0643 Reshiram - Transfer Only
-  (643, 64300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (643, 64300, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0644 Zekrom - Transfer Only
-  (644, 64400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (644, 64400, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0645 Landorus - Transfer Only
-  (645, 64500, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay; requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
+  (645, 64500, 13, NULL, 13, 'Not obtainable through normal X/Y gameplay. Requires Pokémon Bank, Poke Transporter, compatible transfer, or historical official distribution.'),
   -- #0645 Landorus (Therian) - Transfer Only
   (645, 64501, 13, NULL, 13, 'Requires transferred Forces of Nature and Reveal Glass form access in X/Y.'),
   -- #0646 Kyurem - Event
@@ -1544,21 +1544,21 @@ VALUES
   -- #0689 Barbaracle - Evolution
   (689, 68900, 13, NULL, 7, NULL),
   -- #0690 Skrelp - X - External Trade
-  (690, 69000, 13, 21, 12, 'Version source is Pokémon Y; available in Pokémon X by trade from the paired version or compatible external source.'),
+  (690, 69000, 13, 21, 12, 'Version source is Pokémon Y. Available in Pokémon X by trade from the paired version or compatible external source.'),
   -- #0690 Skrelp - Y - Native Encounter
   (690, 69000, 13, 22, 1, NULL),
   -- #0691 Dragalge - X - External Trade
-  (691, 69100, 13, 21, 12, 'Version source is Pokémon Y; available in Pokémon X by trade from the paired version or compatible external source.'),
+  (691, 69100, 13, 21, 12, 'Version source is Pokémon Y. Available in Pokémon X by trade from the paired version or compatible external source.'),
   -- #0691 Dragalge - Y - Native Encounter
   (691, 69100, 13, 22, 1, NULL),
   -- #0692 Clauncher - X - Native Encounter
   (692, 69200, 13, 21, 1, NULL),
   -- #0692 Clauncher - Y - External Trade
-  (692, 69200, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (692, 69200, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0693 Clawitzer - X - Native Encounter
   (693, 69300, 13, 21, 1, NULL),
   -- #0693 Clawitzer - Y - External Trade
-  (693, 69300, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (693, 69300, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0694 Helioptile - Native Encounter
   (694, 69400, 13, NULL, 1, NULL),
   -- #0695 Heliolisk - Evolution
@@ -1618,9 +1618,9 @@ VALUES
   -- #0716 Xerneas - X - Static Encounter
   (716, 71600, 13, 21, 2, 'Team Flare Secret HQ static encounter in Pokémon X.'),
   -- #0716 Xerneas - Y - External Trade
-  (716, 71600, 13, 22, 12, 'Version source is Pokémon X; available in Pokémon Y by trade from the paired version or compatible external source.'),
+  (716, 71600, 13, 22, 12, 'Version source is Pokémon X. Available in Pokémon Y by trade from the paired version or compatible external source.'),
   -- #0717 Yveltal - X - External Trade
-  (717, 71700, 13, 21, 12, 'Version source is Pokémon Y; available in Pokémon X by trade from the paired version or compatible external source.'),
+  (717, 71700, 13, 21, 12, 'Version source is Pokémon Y. Available in Pokémon X by trade from the paired version or compatible external source.'),
   -- #0717 Yveltal - Y - Static Encounter
   (717, 71700, 13, 22, 2, 'Team Flare Secret HQ static encounter in Pokémon Y.'),
   -- #0718 Zygarde - Static Encounter

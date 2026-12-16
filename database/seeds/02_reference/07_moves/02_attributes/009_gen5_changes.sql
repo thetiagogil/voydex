@@ -48,15 +48,15 @@ VALUES
   -- Mind Reader Generation V
   (170, 5, 1, NULL, NULL, 5, 0, 'status', 'Makes the user''s next move certain to hit the target.'),
   -- Curse Generation V
-  (174, 5, 14, NULL, NULL, 10, 0, 'status', 'A non-Ghost user lowers its Speed to raise Attack and Defense by one stage; a Ghost user spends half its HP to curse the target.'),
+  (174, 5, 14, NULL, NULL, 10, 0, 'status', 'A non-Ghost user lowers its Speed to raise Attack and Defense by one stage. A Ghost user spends half its HP to curse the target.'),
   -- Cotton Spore Generation V
   (178, 5, 5, NULL, 100, 40, 0, 'status', 'Lowers the target''s Speed by two stages.'),
   -- Protect Generation V
-  (182, 5, 1, NULL, NULL, 10, 4, 'status', 'Blocks moves aimed at the user this turn; fails more often when used in a row.'),
+  (182, 5, 1, NULL, NULL, 10, 4, 'status', 'Blocks moves aimed at the user this turn. Fails more often when used in a row.'),
   -- Scary Face Generation V
   (184, 5, 1, NULL, 100, 10, 0, 'status', 'Lowers the target''s Speed by two stages.'),
   -- Detect Generation V
-  (197, 5, 7, NULL, NULL, 5, 4, 'status', 'Blocks moves aimed at the user this turn; fails more often when used in a row.'),
+  (197, 5, 7, NULL, NULL, 5, 4, 'status', 'Blocks moves aimed at the user this turn. Fails more often when used in a row.'),
   -- Bone Rush Generation V
   (198, 5, 9, 25, 90, 10, 0, 'physical', 'Hits two to five times in a row.'),
   -- Outrage Generation V
@@ -64,7 +64,7 @@ VALUES
   -- Giga Drain Generation V
   (202, 5, 5, 75, 100, 10, 0, 'special', 'Restores the user''s HP by half of the damage dealt.'),
   -- Endure Generation V
-  (203, 5, 1, NULL, NULL, 10, 4, 'status', 'Leaves the user with at least 1 HP this turn; fails more often when used in a row.'),
+  (203, 5, 1, NULL, NULL, 10, 4, 'status', 'Leaves the user with at least 1 HP this turn. Fails more often when used in a row.'),
   -- Fury Cutter Generation V
   (210, 5, 12, 20, 95, 20, 0, 'physical', 'Doubles in power each time it hits in a row.'),
   -- Extreme Speed Generation V
@@ -76,7 +76,7 @@ VALUES
   -- Beat Up Generation V
   (251, 5, 16, NULL, 100, 10, 0, 'physical', 'Each healthy member of the user''s party joins in for one hit.'),
   -- Fake Out Generation V
-  (252, 5, 1, 40, 100, 10, 3, 'physical', 'Strikes first and makes the target flinch; works only on the user''s first turn out.'),
+  (252, 5, 1, 40, 100, 10, 3, 'physical', 'Strikes first and makes the target flinch. Works only on the user''s first turn out.'),
   -- Uproar Generation V
   (253, 5, 1, 90, 100, 10, 0, 'special', 'Causes an uproar for three turns that keeps every Pokémon awake.'),
   -- Sand Tomb Generation V

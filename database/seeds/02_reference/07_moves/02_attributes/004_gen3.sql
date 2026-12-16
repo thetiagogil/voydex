@@ -14,13 +14,13 @@
 INSERT INTO reference.move_attributes (move_id, generation_start_id, type_id, power, accuracy, pp, priority, damage_class, effect_summary)
 VALUES
   -- Fake Out Generation III
-  (252, 3, 1, 40, 100, 10, 1, 'physical', 'Strikes first and makes the target flinch; works only on the user''s first turn out.'),
+  (252, 3, 1, 40, 100, 10, 1, 'physical', 'Strikes first and makes the target flinch. Works only on the user''s first turn out.'),
   -- Uproar Generation III
   (253, 3, 1, 50, 100, 10, 0, 'physical', 'Causes an uproar for two to five turns that keeps every Pokémon awake.'),
   -- Stockpile Generation III
   (254, 3, 1, NULL, NULL, 10, 0, 'status', 'Stores power up to three times for Spit Up and Swallow.'),
   -- Spit Up Generation III
-  (255, 3, 1, NULL, 100, 10, 0, 'physical', 'Releases stored power; stronger the more times the user used Stockpile.'),
+  (255, 3, 1, NULL, 100, 10, 0, 'physical', 'Releases stored power. Stronger the more times the user used Stockpile.'),
   -- Swallow Generation III
   (256, 3, 1, NULL, NULL, 10, 0, 'status', 'Heals the user more the more times it used Stockpile.'),
   -- Heat Wave Generation III
@@ -68,7 +68,7 @@ VALUES
   -- Recycle Generation III
   (278, 3, 1, NULL, NULL, 10, 0, 'status', 'Restores the held item the user last used up.'),
   -- Revenge Generation III
-  (279, 3, 7, 60, 100, 10, -4, 'physical', 'Moves last; doubles in power if the target hurt the user this turn.'),
+  (279, 3, 7, 60, 100, 10, -4, 'physical', 'Moves last. Doubles in power if the target hurt the user this turn.'),
   -- Brick Break Generation III
   (280, 3, 7, 75, 100, 15, 0, 'physical', 'Breaks Reflect and Light Screen on the target''s side.'),
   -- Yawn Generation III
@@ -108,11 +108,11 @@ VALUES
   -- Teeter Dance Generation III
   (298, 3, 1, NULL, 100, 20, 0, 'status', 'Confuses every Pokémon around the user.'),
   -- Blaze Kick Generation III
-  (299, 3, 2, 85, 90, 10, 0, 'special', 'May burn the target (10% chance); has a high critical-hit ratio.'),
+  (299, 3, 2, 85, 90, 10, 0, 'special', 'May burn the target (10% chance). Has a high critical-hit ratio.'),
   -- Mud Sport Generation III
   (300, 3, 9, NULL, NULL, 15, 0, 'status', 'Weakens Electric moves for five turns. In Gen 3-5 it lasted while the user stayed in.'),
   -- Ice Ball Generation III
-  (301, 3, 6, 30, 90, 20, 0, 'special', 'Attacks for five turns, gaining power with each hit; stops if it misses.'),
+  (301, 3, 6, 30, 90, 20, 0, 'special', 'Attacks for five turns, gaining power with each hit. Stops if it misses.'),
   -- Needle Arm Generation III
   (302, 3, 5, 60, 100, 15, 0, 'special', 'May make the target flinch (30% chance).'),
   -- Slack Off Generation III
@@ -168,7 +168,7 @@ VALUES
   -- Sand Tomb Generation III
   (328, 3, 9, 15, 70, 15, 0, 'physical', 'Traps the target for two to five turns, dealing 1/16 of its max HP each turn.'),
   -- Sheer Cold Generation III
-  (329, 3, 6, NULL, 30, 5, 0, 'special', 'Knocks out the target in one hit if it lands; fails on a higher-level target. From Gen 7 Ice types are immune.'),
+  (329, 3, 6, NULL, 30, 5, 0, 'special', 'Knocks out the target in one hit if it lands. Fails on a higher-level target. From Gen 7 Ice types are immune.'),
   -- Muddy Water Generation III
   (330, 3, 3, 95, 85, 10, 0, 'special', 'May lower the target''s accuracy by one stage (30% chance).'),
   -- Bullet Seed Generation III
@@ -190,11 +190,11 @@ VALUES
   -- Bulk Up Generation III
   (339, 3, 7, NULL, NULL, 20, 0, 'status', 'Raises the user''s Attack and Defense by one stage.'),
   -- Bounce Generation III
-  (340, 3, 10, 85, 85, 5, 0, 'physical', 'Springs up on the first turn and strikes on the second; may paralyze the target (30% chance).'),
+  (340, 3, 10, 85, 85, 5, 0, 'physical', 'Springs up on the first turn and strikes on the second. May paralyze the target (30% chance).'),
   -- Mud Shot Generation III
   (341, 3, 9, 55, 95, 15, 0, 'physical', 'Lowers the target''s Speed by one stage.'),
   -- Poison Tail Generation III
-  (342, 3, 8, 50, 100, 25, 0, 'physical', 'May poison the target (10% chance); has a high critical-hit ratio.'),
+  (342, 3, 8, 50, 100, 25, 0, 'physical', 'May poison the target (10% chance). Has a high critical-hit ratio.'),
   -- Covet Generation III
   (343, 3, 1, 40, 100, 40, 0, 'physical', 'Steals the target''s held item if the user holds none.'),
   -- Volt Tackle Generation III

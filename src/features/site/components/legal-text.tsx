@@ -79,7 +79,7 @@ export const legalTexts: Record<LegalPageKind, LegalText> = {
                 Backups of your data. A few seconds after each change, a copy of
                 everything on your device goes to your account, with the kind of
                 device it came from (such as &quot;iPhone&quot; or
-                &quot;Mac&quot;). Only the last three are kept; older ones are
+                &quot;Mac&quot;). Only the last three are kept. Older ones are
                 deleted. Only you can read them.
               </li>
               <li>

@@ -15,7 +15,7 @@
 INSERT INTO reference.ability_attributes (ability_id, version_group_start_id, effect_summary)
 VALUES
   -- Stench
-  (1, 11, 'Damaging moves may make the target flinch; as lead, lowers wild encounter rate.'),
+  (1, 11, 'Damaging moves may make the target flinch. As lead, lowers wild encounter rate.'),
   -- Sturdy
   (5, 11, 'Blocks one-hit KO moves and lets the Pokémon survive a full-HP knockout with 1 HP.'),
   -- Color Change
@@ -23,7 +23,7 @@ VALUES
   -- Wonder Guard
   (25, 11, 'Only super-effective damaging moves hit.'),
   -- Synchronize
-  (28, 11, 'Mirrors poison, paralysis, burn, or bad poison; as lead, makes same-nature wild encounters more likely.'),
+  (28, 11, 'Mirrors poison, paralysis, burn, or bad poison. As lead, makes same-nature wild encounters more likely.'),
   -- Lightning Rod
   (31, 11, 'Draws in Electric-type moves, grants immunity, and raises Sp. Atk.'),
   -- Pickup

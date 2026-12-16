@@ -14,7 +14,7 @@
 INSERT INTO reference.pokemon_availability (species_id, form_id, version_group_id, game_id, availability_method_id, notes)
 VALUES
   -- #0001 Bulbasaur - Gift
-  (1, 100, 2, NULL, 4, 'Gift in Cerulean City; requires sufficient starter Pikachu friendship.'),
+  (1, 100, 2, NULL, 4, 'Gift in Cerulean City. Requires sufficient starter Pikachu friendship.'),
   -- #0002 Ivysaur - Evolution
   (2, 200, 2, NULL, 7, NULL),
   -- #0003 Venusaur - Evolution
@@ -38,11 +38,11 @@ VALUES
   -- #0012 Butterfree - Evolution
   (12, 1200, 2, NULL, 7, NULL),
   -- #0013 Weedle - External Trade
-  (13, 1300, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (13, 1300, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0014 Kakuna - External Trade
-  (14, 1400, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (14, 1400, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0015 Beedrill - External Trade
-  (15, 1500, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (15, 1500, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0016 Pidgey - Native Encounter
   (16, 1600, 2, NULL, 1, NULL),
   -- #0017 Pidgeotto - Evolution
@@ -58,13 +58,13 @@ VALUES
   -- #0022 Fearow - Evolution
   (22, 2200, 2, NULL, 7, NULL),
   -- #0023 Ekans - External Trade
-  (23, 2300, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (23, 2300, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0024 Arbok - External Trade
-  (24, 2400, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (24, 2400, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0025 Pikachu - Starter
-  (25, 2500, 2, NULL, 3, 'Only the starter Pikachu is available in Yellow; it follows the player and cannot evolve into Raichu in the same game.'),
+  (25, 2500, 2, NULL, 3, 'Only the starter Pikachu is available in Yellow. It follows the player and cannot evolve into Raichu in the same game.'),
   -- #0026 Raichu - External Trade
-  (26, 2600, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (26, 2600, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0027 Sandshrew - Native Encounter
   (27, 2700, 2, NULL, 1, NULL),
   -- #0028 Sandslash - Evolution
@@ -116,9 +116,9 @@ VALUES
   -- #0051 Dugtrio - Evolution
   (51, 5100, 2, NULL, 7, NULL),
   -- #0052 Meowth - External Trade
-  (52, 5200, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (52, 5200, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0053 Persian - External Trade
-  (53, 5300, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (53, 5300, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0054 Psyduck - Native Encounter
   (54, 5400, 2, NULL, 1, NULL),
   -- #0055 Golduck - Evolution
@@ -148,7 +148,7 @@ VALUES
   -- #0067 Machoke - Evolution
   (67, 6700, 2, NULL, 7, NULL),
   -- #0068 Machamp - In-Game Trade
-  (68, 6800, 2, NULL, 5, 'Received as Machoke from Yellow''s Underground Path in-game trade; it evolves into Machamp during the trade.'),
+  (68, 6800, 2, NULL, 5, 'Received as Machoke from Yellow''s Underground Path in-game trade. It evolves into Machamp during the trade.'),
   -- #0069 Bellsprout - Native Encounter
   (69, 6900, 2, NULL, 1, NULL),
   -- #0070 Weepinbell - Evolution
@@ -230,9 +230,9 @@ VALUES
   -- #0108 Lickitung - Native Encounter
   (108, 10800, 2, NULL, 1, NULL),
   -- #0109 Koffing - External Trade
-  (109, 10900, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (109, 10900, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0110 Weezing - External Trade
-  (110, 11000, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (110, 11000, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0111 Rhyhorn - Native Encounter
   (111, 11100, 2, NULL, 1, NULL),
   -- #0112 Rhydon - Evolution
@@ -260,11 +260,11 @@ VALUES
   -- #0123 Scyther - Native Encounter
   (123, 12300, 2, NULL, 1, NULL),
   -- #0124 Jynx - External Trade
-  (124, 12400, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (124, 12400, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0125 Electabuzz - External Trade
-  (125, 12500, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (125, 12500, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0126 Magmar - External Trade
-  (126, 12600, 2, NULL, 12, 'Unavailable through normal Yellow gameplay; available only by trading from a compatible external game.'),
+  (126, 12600, 2, NULL, 12, 'Unavailable through normal Yellow gameplay. Available only by trading from a compatible external game.'),
   -- #0127 Pinsir - Native Encounter
   (127, 12700, 2, NULL, 1, NULL),
   -- #0128 Tauros - Native Encounter
@@ -278,7 +278,7 @@ VALUES
   -- #0132 Ditto - Native Encounter
   (132, 13200, 2, NULL, 1, NULL),
   -- #0133 Eevee - Gift
-  (133, 13300, 2, NULL, 4, 'Single Celadon Mansion gift; Eeveelution choice is mutually exclusive in one save file without external trades.'),
+  (133, 13300, 2, NULL, 4, 'Single Celadon Mansion gift. Eeveelution choice is mutually exclusive in one save file without external trades.'),
   -- #0134 Vaporeon - Evolution
   (134, 13400, 2, NULL, 7, 'Evolves from the single Eevee gift, making Eeveelutions mutually exclusive in one save file without external trades.'),
   -- #0135 Jolteon - Evolution
@@ -314,4 +314,4 @@ VALUES
   -- #0150 Mewtwo - Static Encounter
   (150, 15000, 2, NULL, 2, NULL),
   -- #0151 Mew - Event
-  (151, 15100, 2, NULL, 11, 'Event-exclusive in Generation I; not normally obtainable during regular Yellow gameplay.');
+  (151, 15100, 2, NULL, 11, 'Event-exclusive in Generation I. Not normally obtainable during regular Yellow gameplay.');

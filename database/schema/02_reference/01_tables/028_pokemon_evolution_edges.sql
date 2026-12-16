@@ -19,7 +19,7 @@ CREATE TABLE reference.pokemon_evolution_edges (
     gender text,
     time_of_day text,
     location_label text,
-    condition_summary text,
+    requirements jsonb NOT NULL,
     condition_data jsonb,
     sort_order integer NOT NULL,
     created_at timestamptz NOT NULL DEFAULT NOW(),
@@ -31,7 +31,7 @@ CREATE TABLE reference.pokemon_evolution_edges (
     CONSTRAINT pokemon_evolution_edges_gender_check CHECK (gender IS NULL OR gender IN ('male', 'female')),
     CONSTRAINT pokemon_evolution_edges_time_of_day_length_check CHECK (time_of_day IS NULL OR CHAR_LENGTH(BTRIM(time_of_day)) BETWEEN 1 AND 80),
     CONSTRAINT pokemon_evolution_edges_location_label_length_check CHECK (location_label IS NULL OR CHAR_LENGTH(BTRIM(location_label)) BETWEEN 1 AND 200),
-    CONSTRAINT pokemon_evolution_edges_condition_summary_length_check CHECK (condition_summary IS NULL OR CHAR_LENGTH(BTRIM(condition_summary)) BETWEEN 1 AND 500),
+    CONSTRAINT pokemon_evolution_edges_requirements_check CHECK (JSONB_TYPEOF(requirements) = 'array' AND JSONB_ARRAY_LENGTH(requirements) BETWEEN 1 AND 5),
     CONSTRAINT pokemon_evolution_edges_condition_data_object_check CHECK (condition_data IS NULL OR JSONB_TYPEOF(condition_data) = 'object'),
     CONSTRAINT pokemon_evolution_edges_sort_order_positive_check CHECK (sort_order > 0)
 );
@@ -45,5 +45,7 @@ COMMENT ON COLUMN reference.pokemon_evolution_edges.id IS 'Generated surrogate k
 COMMENT ON TABLE reference.pokemon_evolution_edges IS 'Version-aware evolution edges between Pokémon species/forms for team evolution actions and planning.';
 
 COMMENT ON COLUMN reference.pokemon_evolution_edges.version_group_id IS 'Nullable when the edge is broadly applicable across version groups.';
+
+COMMENT ON COLUMN reference.pokemon_evolution_edges.requirements IS 'What this way to evolve takes, as the app shows it: one line per thing, all needed at once. Each line is {"text", "mark"}: text is the finished words, mark the picture beside them (levelUp, item, trade, friendship, gender, time, location, party, games or special, a way no other mark stands for). A gender mark adds "gender" (female or male), a time mark adds "time" (day, dusk or night), and "item": true puts the edge''s item beside a level-up line.';
 
 COMMENT ON COLUMN reference.pokemon_evolution_edges.condition_data IS 'Structured details for hard-to-model evolution edge cases.';

@@ -55,7 +55,7 @@ VALUES
   -- Aerilate
   (184, 13, 'Turns Normal-type moves into Flying-type moves and boosts their power by 30%.'),
   -- Parental Bond
-  (185, 13, 'Attacks twice; the second hit has 50% of the first hit''s power.'),
+  (185, 13, 'Attacks twice. The second hit has 50% of the first hit''s power.'),
   -- Dark Aura
   (186, 13, 'Raises power of Dark type moves for all Pokémon in battle.'),
   -- Fairy Aura

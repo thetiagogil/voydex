@@ -28,9 +28,9 @@ INSERT INTO tracking.mainline_milestone_decision_options (
   -- Choose Starter -> Mudkip
   (70001, 'mudkip', 'Mudkip', 'Choose Mudkip as the first partner Pokémon.', 258, 25800, NULL, 3),
   -- Fossil Choice -> Root Fossil
-  (70006, 'root-fossil', 'Root Fossil (Lileep)', 'Choose the Root Fossil first; the remaining fossil can later be found after entering the Hall of Fame.', 345, 34500, 156, 1),
+  (70006, 'root-fossil', 'Root Fossil (Lileep)', 'Choose the Root Fossil first. The remaining fossil can later be found after entering the Hall of Fame.', 345, 34500, 156, 1),
   -- Fossil Choice -> Claw Fossil
-  (70006, 'claw-fossil', 'Claw Fossil (Anorith)', 'Choose the Claw Fossil first; the remaining fossil can later be found after entering the Hall of Fame.', 347, 34700, 157, 2),
+  (70006, 'claw-fossil', 'Claw Fossil (Anorith)', 'Choose the Claw Fossil first. The remaining fossil can later be found after entering the Hall of Fame.', 347, 34700, 157, 2),
   -- Lati Choice -> Latias
   (70018, 'latias', 'Latias', 'Choose red on the TV report, making Latias roam Hoenn.', 380, 38000, NULL, 1),
   -- Lati Choice -> Latios

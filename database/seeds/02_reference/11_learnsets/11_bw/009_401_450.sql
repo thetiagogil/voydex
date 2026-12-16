@@ -195,7 +195,7 @@ VALUES
   -- Shinx - Wild Charge - TM93
   (403, 40300, 528, 11, NULL, 2, NULL, NULL, 11002093, NULL, 35),
   -- Shinx - Snarl - TM95
-  (403, 40300, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 36),
+  (403, 40300, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 36),
   -- Shinx - Strength - HM04
   (403, 40300, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 37),
   -- Shinx - Double Kick - Egg Move
@@ -295,7 +295,7 @@ VALUES
   -- Luxio - Wild Charge - TM93
   (404, 40400, 528, 11, NULL, 2, NULL, NULL, 11002093, NULL, 36),
   -- Luxio - Snarl - TM95
-  (404, 40400, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 37),
+  (404, 40400, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 37),
   -- Luxio - Strength - HM04
   (404, 40400, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 38),
   -- Luxray - Tackle - Level 1
@@ -377,7 +377,7 @@ VALUES
   -- Luxray - Wild Charge - TM93
   (405, 40500, 528, 11, NULL, 2, NULL, NULL, 11002093, NULL, 39),
   -- Luxray - Snarl - TM95
-  (405, 40500, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 40),
+  (405, 40500, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 40),
   -- Luxray - Strength - HM04
   (405, 40500, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 41),
   -- Budew - Absorb - Level 1
@@ -2625,7 +2625,7 @@ VALUES
   -- Honchkrow - Substitute - TM90
   (430, 43000, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 42),
   -- Honchkrow - Snarl - TM95
-  (430, 43000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 43),
+  (430, 43000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 43),
   -- Honchkrow - Fly - HM02
   (430, 43000, 19, 11, NULL, 3, NULL, NULL, 11003002, NULL, 44),
   -- Glameow - Fake Out - Level 1
@@ -3027,7 +3027,7 @@ VALUES
   -- Stunky - Rock Smash - TM94
   (434, 43400, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 43),
   -- Stunky - Snarl - TM95
-  (434, 43400, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 44),
+  (434, 43400, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 44),
   -- Stunky - Cut - HM01
   (434, 43400, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 45),
   -- Stunky - Astonish - Egg Move
@@ -3151,7 +3151,7 @@ VALUES
   -- Skuntank - Rock Smash - TM94
   (435, 43500, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 48),
   -- Skuntank - Snarl - TM95
-  (435, 43500, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 49),
+  (435, 43500, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 49),
   -- Skuntank - Cut - HM01
   (435, 43500, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 50),
   -- Skuntank - Strength - HM04
@@ -3887,7 +3887,7 @@ VALUES
   -- Spiritomb - Substitute - TM90
   (442, 44200, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 44),
   -- Spiritomb - Snarl - TM95
-  (442, 44200, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 45),
+  (442, 44200, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 45),
   -- Spiritomb - Captivate - Egg Move
   (442, 44200, 445, 11, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Spiritomb - Destiny Bond - Egg Move

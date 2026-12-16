@@ -54,15 +54,15 @@ const place = (formId: number, gameId: number | null, name: string) => ({
 /* Magneton into Magnezone: a place in Generations 4 to 7, a stone in 8. */
 const edges = [
   buildEdge(1, 2, {
-    condition_summary: "Level 30",
+    requirements: [{ mark: "levelUp", text: "Level 30" }],
     introduced_generation_id: 1,
   }),
   buildEdge(2, 3, {
-    condition_summary: "Level up at Chargestone Cave",
+    requirements: [{ mark: "levelUp", text: "Level up at Chargestone Cave" }],
     introduced_generation_id: 5,
   }),
   buildEdge(2, 3, {
-    condition_summary: "Use a Thunder Stone",
+    requirements: [{ mark: "item", text: "Use a Thunder Stone" }],
     introduced_generation_id: 8,
   }),
 ];
@@ -84,13 +84,13 @@ describe("readMainlinePlayTeamPlanGuide", () => {
     expect(
       sword?.edges
         .filter((edge) => edge.to_form_id === 3)
-        .map((edge) => edge.condition_summary),
-    ).toEqual(["Use a Thunder Stone"]);
+        .map((edge) => edge.requirements),
+    ).toEqual([[{ mark: "item", text: "Use a Thunder Stone" }]]);
     expect(
       platinum?.edges
         .filter((edge) => edge.to_form_id === 3)
-        .map((edge) => edge.condition_summary),
-    ).toEqual(["Level up at Chargestone Cave"]);
+        .map((edge) => edge.requirements),
+    ).toEqual([[{ mark: "levelUp", text: "Level up at Chargestone Cave" }]]);
   });
 
   it("names the target and every stage before it, and where this game has them", async () => {

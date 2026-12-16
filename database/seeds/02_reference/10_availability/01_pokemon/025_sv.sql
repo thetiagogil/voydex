@@ -244,11 +244,11 @@ VALUES
   -- #0200 Misdreavus - Violet - Native Encounter
   (200, 20000, 23, 37, 1, NULL),
   -- #0200 Misdreavus - Scarlet - External Trade
-  (200, 20000, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (200, 20000, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0429 Mismagius - Violet - Evolution
   (429, 42900, 23, 37, 7, NULL),
   -- #0429 Mismagius - Scarlet - External Trade
-  (429, 42900, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (429, 42900, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0296 Makuhita - Native Encounter
   (296, 29600, 23, NULL, 1, NULL),
   -- #0297 Hariyama - Evolution
@@ -298,11 +298,11 @@ VALUES
   -- #0316 Gulpin - Violet - Native Encounter
   (316, 31600, 23, 37, 1, NULL),
   -- #0316 Gulpin - Scarlet - External Trade
-  (316, 31600, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (316, 31600, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0317 Swalot - Violet - Evolution
   (317, 31700, 23, 37, 7, NULL),
   -- #0317 Swalot - Scarlet - External Trade
-  (317, 31700, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (317, 31700, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0052 Meowth - Native Encounter
   (52, 5200, 23, NULL, 1, NULL),
   -- #0053 Persian - Evolution
@@ -310,11 +310,11 @@ VALUES
   -- #0425 Drifloon - Scarlet - Native Encounter
   (425, 42500, 23, 36, 1, NULL),
   -- #0425 Drifloon - Violet - External Trade
-  (425, 42500, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (425, 42500, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0426 Drifblim - Scarlet - Evolution
   (426, 42600, 23, 36, 7, NULL),
   -- #0426 Drifblim - Violet - External Trade
-  (426, 42600, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (426, 42600, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0669 Flabebe - Native Encounter
   (669, 66900, 23, NULL, 1, NULL),
   -- #0670 Floette - Evolution
@@ -360,11 +360,11 @@ VALUES
   -- #0936 Armarouge - Scarlet - Evolution
   (936, 93600, 23, 36, 7, 'Evolves from Charcadet with Auspicious Armor, whose normal item source is Pokémon Scarlet.'),
   -- #0936 Armarouge - Violet - External Trade
-  (936, 93600, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (936, 93600, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0937 Ceruledge - Violet - Evolution
   (937, 93700, 23, 37, 7, 'Evolves from Charcadet with Malicious Armor, whose normal item source is Pokémon Violet.'),
   -- #0937 Ceruledge - Scarlet - External Trade
-  (937, 93700, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (937, 93700, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0339 Barboach - Native Encounter
   (339, 33900, 23, NULL, 1, NULL),
   -- #0340 Whiscash - Evolution
@@ -480,11 +480,11 @@ VALUES
   -- #0128 Paldean Tauros (Blaze Breed) - Scarlet - Native Encounter
   (128, 12802, 23, 36, 1, 'Paldean Tauros Blaze Breed wild encounter in Pokémon Scarlet.'),
   -- #0128 Paldean Tauros (Blaze Breed) - Violet - External Trade
-  (128, 12802, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (128, 12802, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0128 Paldean Tauros (Aqua Breed) - Violet - Native Encounter
   (128, 12803, 23, 37, 1, 'Paldean Tauros Aqua Breed wild encounter in Pokémon Violet.'),
   -- #0128 Paldean Tauros (Aqua Breed) - Scarlet - External Trade
-  (128, 12803, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (128, 12803, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0667 Litleo - Native Encounter
   (667, 66700, 23, NULL, 1, NULL),
   -- #0668 Pyroar - Evolution
@@ -492,11 +492,11 @@ VALUES
   -- #0434 Stunky - Scarlet - Native Encounter
   (434, 43400, 23, 36, 1, NULL),
   -- #0434 Stunky - Violet - External Trade
-  (434, 43400, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (434, 43400, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0435 Skuntank - Scarlet - Evolution
   (435, 43500, 23, 36, 7, NULL),
   -- #0435 Skuntank - Violet - External Trade
-  (435, 43500, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (435, 43500, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0570 Zorua - Native Encounter
   (570, 57000, 23, NULL, 1, NULL),
   -- #0571 Zoroark - Evolution
@@ -596,15 +596,15 @@ VALUES
   -- #0371 Bagon - Violet - Native Encounter
   (371, 37100, 23, 37, 1, NULL),
   -- #0371 Bagon - Scarlet - External Trade
-  (371, 37100, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (371, 37100, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0372 Shelgon - Violet - Evolution
   (372, 37200, 23, 37, 7, NULL),
   -- #0372 Shelgon - Scarlet - External Trade
-  (372, 37200, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (372, 37200, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0373 Salamence - Violet - Evolution
   (373, 37300, 23, 37, 7, NULL),
   -- #0373 Salamence - Scarlet - External Trade
-  (373, 37300, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (373, 37300, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0957 Tinkatink - Native Encounter
   (957, 95700, 23, NULL, 1, NULL),
   -- #0958 Tinkatuff - Evolution
@@ -660,15 +660,15 @@ VALUES
   -- #0885 Dreepy - Violet - Native Encounter
   (885, 88500, 23, 37, 1, NULL),
   -- #0885 Dreepy - Scarlet - External Trade
-  (885, 88500, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (885, 88500, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0886 Drakloak - Violet - Evolution
   (886, 88600, 23, 37, 7, NULL),
   -- #0886 Drakloak - Scarlet - External Trade
-  (886, 88600, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (886, 88600, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0887 Dragapult - Violet - Evolution
   (887, 88700, 23, 37, 7, NULL),
   -- #0887 Dragapult - Scarlet - External Trade
-  (887, 88700, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (887, 88700, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0969 Glimmet - Native Encounter
   (969, 96900, 23, NULL, 1, NULL),
   -- #0970 Glimmora - Evolution
@@ -682,33 +682,33 @@ VALUES
   -- #0765 Oranguru - Scarlet - Native Encounter
   (765, 76500, 23, 36, 1, NULL),
   -- #0765 Oranguru - Violet - External Trade
-  (765, 76500, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (765, 76500, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0766 Passimian - Violet - Native Encounter
   (766, 76600, 23, 37, 1, NULL),
   -- #0766 Passimian - Scarlet - External Trade
-  (766, 76600, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (766, 76600, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0775 Komala - Native Encounter
   (775, 77500, 23, NULL, 1, NULL),
   -- #0246 Larvitar - Scarlet - Native Encounter
   (246, 24600, 23, 36, 1, NULL),
   -- #0246 Larvitar - Violet - External Trade
-  (246, 24600, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (246, 24600, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0247 Pupitar - Scarlet - Evolution
   (247, 24700, 23, 36, 7, NULL),
   -- #0247 Pupitar - Violet - External Trade
-  (247, 24700, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (247, 24700, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0248 Tyranitar - Scarlet - Evolution
   (248, 24800, 23, 36, 7, NULL),
   -- #0248 Tyranitar - Violet - External Trade
-  (248, 24800, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (248, 24800, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0874 Stonjourner - Scarlet - Native Encounter
   (874, 87400, 23, 36, 1, NULL),
   -- #0874 Stonjourner - Violet - External Trade
-  (874, 87400, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (874, 87400, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0875 Eiscue - Violet - Native Encounter
   (875, 87500, 23, 37, 1, NULL),
   -- #0875 Eiscue - Scarlet - External Trade
-  (875, 87500, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (875, 87500, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0871 Pincurchin - Native Encounter
   (871, 87100, 23, NULL, 1, NULL),
   -- #0769 Sandygast - Native Encounter
@@ -744,19 +744,19 @@ VALUES
   -- #0690 Skrelp - Scarlet - Native Encounter
   (690, 69000, 23, 36, 1, NULL),
   -- #0690 Skrelp - Violet - External Trade
-  (690, 69000, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (690, 69000, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0691 Dragalge - Scarlet - Evolution
   (691, 69100, 23, 36, 7, NULL),
   -- #0691 Dragalge - Violet - External Trade
-  (691, 69100, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (691, 69100, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0692 Clauncher - Violet - Native Encounter
   (692, 69200, 23, 37, 1, NULL),
   -- #0692 Clauncher - Scarlet - External Trade
-  (692, 69200, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (692, 69200, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0693 Clawitzer - Violet - Evolution
   (693, 69300, 23, 37, 7, NULL),
   -- #0693 Clawitzer - Scarlet - External Trade
-  (693, 69300, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (693, 69300, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0602 Tynamo - Native Encounter
   (602, 60200, 23, NULL, 1, NULL),
   -- #0603 Eelektrik - Evolution
@@ -818,15 +818,15 @@ VALUES
   -- #0633 Deino - Scarlet - Native Encounter
   (633, 63300, 23, 36, 1, NULL),
   -- #0633 Deino - Violet - External Trade
-  (633, 63300, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (633, 63300, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0634 Zweilous - Scarlet - Evolution
   (634, 63400, 23, 36, 7, NULL),
   -- #0634 Zweilous - Violet - External Trade
-  (634, 63400, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (634, 63400, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0635 Hydreigon - Scarlet - Evolution
   (635, 63500, 23, 36, 7, NULL),
   -- #0635 Hydreigon - Violet - External Trade
-  (635, 63500, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (635, 63500, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0976 Veluza - Native Encounter
   (976, 97600, 23, NULL, 1, NULL),
   -- #0977 Dondozo - Native Encounter
@@ -836,51 +836,51 @@ VALUES
   -- #0984 Great Tusk - Scarlet - Native Encounter
   (984, 98400, 23, 36, 1, 'Area Zero wild encounter in Pokémon Scarlet.'),
   -- #0984 Great Tusk - Violet - External Trade
-  (984, 98400, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (984, 98400, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0985 Scream Tail - Scarlet - Native Encounter
   (985, 98500, 23, 36, 1, 'Area Zero wild encounter in Pokémon Scarlet.'),
   -- #0985 Scream Tail - Violet - External Trade
-  (985, 98500, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (985, 98500, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0986 Brute Bonnet - Scarlet - Native Encounter
   (986, 98600, 23, 36, 1, 'Area Zero wild encounter in Pokémon Scarlet.'),
   -- #0986 Brute Bonnet - Violet - External Trade
-  (986, 98600, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (986, 98600, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0987 Flutter Mane - Scarlet - Native Encounter
   (987, 98700, 23, 36, 1, 'Area Zero wild encounter in Pokémon Scarlet.'),
   -- #0987 Flutter Mane - Violet - External Trade
-  (987, 98700, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (987, 98700, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0988 Slither Wing - Scarlet - Native Encounter
   (988, 98800, 23, 36, 1, 'Area Zero wild encounter in Pokémon Scarlet.'),
   -- #0988 Slither Wing - Violet - External Trade
-  (988, 98800, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (988, 98800, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0989 Sandy Shocks - Scarlet - Native Encounter
   (989, 98900, 23, 36, 1, 'Area Zero wild encounter in Pokémon Scarlet.'),
   -- #0989 Sandy Shocks - Violet - External Trade
-  (989, 98900, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (989, 98900, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0990 Iron Treads - Violet - Native Encounter
   (990, 99000, 23, 37, 1, 'Area Zero wild encounter in Pokémon Violet.'),
   -- #0990 Iron Treads - Scarlet - External Trade
-  (990, 99000, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (990, 99000, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0991 Iron Bundle - Violet - Native Encounter
   (991, 99100, 23, 37, 1, 'Area Zero wild encounter in Pokémon Violet.'),
   -- #0991 Iron Bundle - Scarlet - External Trade
-  (991, 99100, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (991, 99100, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0992 Iron Hands - Violet - Native Encounter
   (992, 99200, 23, 37, 1, 'Area Zero wild encounter in Pokémon Violet.'),
   -- #0992 Iron Hands - Scarlet - External Trade
-  (992, 99200, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (992, 99200, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0993 Iron Jugulis - Violet - Native Encounter
   (993, 99300, 23, 37, 1, 'Area Zero wild encounter in Pokémon Violet.'),
   -- #0993 Iron Jugulis - Scarlet - External Trade
-  (993, 99300, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (993, 99300, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0994 Iron Moth - Violet - Native Encounter
   (994, 99400, 23, 37, 1, 'Area Zero wild encounter in Pokémon Violet.'),
   -- #0994 Iron Moth - Scarlet - External Trade
-  (994, 99400, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (994, 99400, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0995 Iron Thorns - Violet - Native Encounter
   (995, 99500, 23, 37, 1, 'Area Zero wild encounter in Pokémon Violet.'),
   -- #0995 Iron Thorns - Scarlet - External Trade
-  (995, 99500, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (995, 99500, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0996 Frigibax - Native Encounter
   (996, 99600, 23, NULL, 1, NULL),
   -- #0997 Arctibax - Evolution
@@ -902,19 +902,19 @@ VALUES
   -- #1005 Roaring Moon - Scarlet - Native Encounter
   (1005, 100500, 23, 36, 1, 'Area Zero wild encounter in Pokémon Scarlet.'),
   -- #1005 Roaring Moon - Violet - External Trade
-  (1005, 100500, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (1005, 100500, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #1006 Iron Valiant - Violet - Native Encounter
   (1006, 100600, 23, 37, 1, 'Area Zero wild encounter in Pokémon Violet.'),
   -- #1006 Iron Valiant - Scarlet - External Trade
-  (1006, 100600, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (1006, 100600, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #1007 Koraidon - Scarlet - Static Encounter
   (1007, 100700, 23, 36, 2, 'Pokémon Scarlet version legendary static encounter.'),
   -- #1007 Koraidon - Violet - External Trade
-  (1007, 100700, 23, 37, 12, 'Version source is Pokémon Scarlet; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (1007, 100700, 23, 37, 12, 'Version source is Pokémon Scarlet. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #1008 Miraidon - Violet - Static Encounter
   (1008, 100800, 23, 37, 2, 'Pokémon Violet version legendary static encounter.'),
   -- #1008 Miraidon - Scarlet - External Trade
-  (1008, 100800, 23, 36, 12, 'Version source is Pokémon Violet; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (1008, 100800, 23, 36, 12, 'Version source is Pokémon Violet. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0194 Wooper - In-Game Trade
   (194, 19400, 23, NULL, 5, 'Cascarrafa in-game trade for a Paldean Wooper in Scarlet/Violet.'),
   -- #0195 Quagsire - Evolution

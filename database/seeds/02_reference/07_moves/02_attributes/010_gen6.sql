@@ -16,7 +16,7 @@ VALUES
   -- Flying Press Generation VI
   (560, 6, 7, 80, 95, 10, 0, 'physical', 'Counts as both Fighting and Flying type for damage.'),
   -- Mat Block Generation VI
-  (561, 6, 7, NULL, NULL, 10, 0, 'status', 'Blocks damaging moves aimed at the user''s side; works only on the user''s first turn out.'),
+  (561, 6, 7, NULL, NULL, 10, 0, 'status', 'Blocks damaging moves aimed at the user''s side. Works only on the user''s first turn out.'),
   -- Belch Generation VI
   (562, 6, 8, 120, 90, 10, 0, 'special', 'Usable only after the user has eaten a Berry.'),
   -- Rototiller Generation VI
@@ -40,7 +40,7 @@ VALUES
   -- Petal Blizzard Generation VI
   (572, 6, 5, 90, 100, 15, 0, 'physical', 'A plain attack with no added effect.'),
   -- Freeze-Dry Generation VI
-  (573, 6, 6, 70, 100, 20, 0, 'special', 'May freeze the target (10% chance); super effective on Water types.'),
+  (573, 6, 6, 70, 100, 20, 0, 'special', 'May freeze the target (10% chance). Super effective on Water types.'),
   -- Disarming Voice Generation VI
   (574, 6, 18, 40, NULL, 15, 0, 'special', 'A plain attack that never misses.'),
   -- Parting Shot Generation VI
@@ -72,9 +72,9 @@ VALUES
   -- King's Shield Generation VI
   (588, 6, 17, NULL, NULL, 10, 4, 'status', 'Blocks damaging moves this turn and lowers a contact attacker''s Attack by one stage. In Gen 6-7 it was two stages.'),
   -- Play Nice Generation VI
-  (589, 6, 1, NULL, NULL, 20, 0, 'status', 'Lowers the target''s Attack by one stage; never misses.'),
+  (589, 6, 1, NULL, NULL, 20, 0, 'status', 'Lowers the target''s Attack by one stage. Never misses.'),
   -- Confide Generation VI
-  (590, 6, 1, NULL, NULL, 20, 0, 'status', 'Lowers the target''s Sp. Atk by one stage; never misses.'),
+  (590, 6, 1, NULL, NULL, 20, 0, 'status', 'Lowers the target''s Sp. Atk by one stage. Never misses.'),
   -- Diamond Storm Generation VI
   (591, 6, 13, 100, 95, 5, 0, 'physical', 'May raise the user''s Defense by two stages (50% chance). In Gen 6 it was one stage.'),
   -- Steam Eruption Generation VI
@@ -106,9 +106,9 @@ VALUES
   -- Dazzling Gleam Generation VI
   (605, 6, 18, 80, 100, 10, 0, 'special', 'A plain attack with no added effect.'),
   -- Celebrate Generation VI
-  (606, 6, 1, NULL, NULL, 40, 0, 'status', 'Does nothing; the user just celebrates.'),
+  (606, 6, 1, NULL, NULL, 40, 0, 'status', 'Does nothing. The user just celebrates.'),
   -- Hold Hands Generation VI
-  (607, 6, 1, NULL, NULL, 40, 0, 'status', 'Does nothing; the user and an ally hold hands.'),
+  (607, 6, 1, NULL, NULL, 40, 0, 'status', 'Does nothing. The user and an ally hold hands.'),
   -- Baby-Doll Eyes Generation VI
   (608, 6, 18, NULL, 100, 30, 1, 'status', 'Strikes first (+1 priority) and lowers the target''s Attack by one stage.'),
   -- Nuzzle Generation VI

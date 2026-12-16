@@ -1,4 +1,7 @@
-import { getPokemonDetailEvolutionRequirements } from "@/modules/codex/features/pokemon/detail/utils/pokemon-detail-evolution-marks";
+import {
+  describeEvolutionRequirements,
+  readEvolutionRequirements,
+} from "@/modules/reference/features/pokemon/domain/evolution-requirements";
 import type {
   PokemonEvolutionEdgeSummary,
   PokemonEvolutionSpeciesSummary,
@@ -44,7 +47,7 @@ const getPokemonDetailEvolutionConditionKey = (
   return [
     edge.method?.slug,
     edge.method?.name,
-    edge.edge.condition_summary,
+    JSON.stringify(edge.edge.requirements),
     edge.edge.item_id ? `item-${edge.edge.item_id}` : null,
     edge.edge.held_item_id ? `held-${edge.edge.held_item_id}` : null,
     edge.edge.known_move_id ? `move-${edge.edge.known_move_id}` : null,
@@ -93,16 +96,12 @@ export const getPokemonDetailDistinctEvolutionEdges = (
 };
 
 /*
- * What it takes to evolve, as a short phrase in the tip's words: "Level 16",
- * "Use Fire Stone". Two things it needs at once are joined by "and":
- * Umbreon's "friendship 220+; during night" reads "Friendship 220+ and
- * level up at night".
+ * What it takes to evolve, as a short phrase in the tip's words: "Use Fire
+ * Stone", or "Friendship 220+ and level up at night".
  */
 export const getPokemonDetailEvolutionConditionDescription = (
   edge: PokemonEvolutionEdgeSummary,
 ) =>
-  getPokemonDetailEvolutionRequirements(edge)
-    .map(({ text }, index) =>
-      index === 0 ? text : text.charAt(0).toLowerCase() + text.slice(1),
-    )
-    .join(" and ");
+  describeEvolutionRequirements(
+    readEvolutionRequirements(edge.edge.requirements),
+  );

@@ -36,7 +36,7 @@ VALUES
   -- Vise Grip Generation I
   (11, 1, 1, 55, 100, 30, 0, 'physical', 'A plain attack with no added effect.'),
   -- Guillotine Generation I
-  (12, 1, 1, NULL, 30, 5, 0, 'physical', 'Knocks out the target in one hit if it lands; fails on a higher-level target. In Gen 1 it failed on a faster target.'),
+  (12, 1, 1, NULL, 30, 5, 0, 'physical', 'Knocks out the target in one hit if it lands. Fails on a higher-level target. In Gen 1 it failed on a faster target.'),
   -- Razor Wind Generation I
   (13, 1, 1, 80, 75, 10, 0, 'physical', 'Charges on the first turn and strikes on the second.'),
   -- Swords Dance Generation I
@@ -48,7 +48,7 @@ VALUES
   -- Wing Attack Generation I
   (17, 1, 10, 35, 100, 35, 0, 'physical', 'A plain attack with no added effect.'),
   -- Whirlwind Generation I
-  (18, 1, 1, NULL, 85, 20, 0, 'status', 'Ends a wild battle; has no effect in trainer battles.'),
+  (18, 1, 1, NULL, 85, 20, 0, 'status', 'Ends a wild battle. Has no effect in trainer battles.'),
   -- Fly Generation I
   (19, 1, 10, 70, 95, 15, 0, 'physical', 'Flies up on the first turn, avoiding most attacks, and strikes on the second.'),
   -- Bind Generation I
@@ -76,7 +76,7 @@ VALUES
   -- Fury Attack Generation I
   (31, 1, 1, 15, 85, 20, 0, 'physical', 'Hits two to five times in a row.'),
   -- Horn Drill Generation I
-  (32, 1, 1, NULL, 30, 5, 0, 'physical', 'Knocks out the target in one hit if it lands; fails on a higher-level target. In Gen 1 it failed on a faster target.'),
+  (32, 1, 1, NULL, 30, 5, 0, 'physical', 'Knocks out the target in one hit if it lands. Fails on a higher-level target. In Gen 1 it failed on a faster target.'),
   -- Tackle Generation I
   (33, 1, 1, 35, 95, 35, 0, 'physical', 'A plain attack with no added effect.'),
   -- Body Slam Generation I
@@ -104,7 +104,7 @@ VALUES
   -- Growl Generation I
   (45, 1, 1, NULL, 100, 40, 0, 'status', 'Lowers the target''s Attack by one stage.'),
   -- Roar Generation I
-  (46, 1, 1, NULL, 100, 20, 0, 'status', 'Ends a wild battle; has no effect in trainer battles.'),
+  (46, 1, 1, NULL, 100, 20, 0, 'status', 'Ends a wild battle. Has no effect in trainer battles.'),
   -- Sing Generation I
   (47, 1, 1, NULL, 55, 15, 0, 'status', 'Puts the target to sleep.'),
   -- Supersonic Generation I
@@ -160,7 +160,7 @@ VALUES
   -- Leech Seed Generation I
   (73, 1, 5, NULL, 90, 10, 0, 'status', 'Seeds the target to drain 1/8 of its max HP each turn and heal the user. In Gen 1 it drained 1/16.'),
   -- Growth Generation I
-  (74, 1, 1, NULL, NULL, 40, 0, 'status', 'Raises the user''s Sp. Atk by one stage. In Gen 1 it raised Special; in Gen 5 also Attack, by two in harsh sunlight.'),
+  (74, 1, 1, NULL, NULL, 40, 0, 'status', 'Raises the user''s Sp. Atk by one stage. In Gen 1 it raised Special. In Gen 5 also Attack, by two in harsh sunlight.'),
   -- Razor Leaf Generation I
   (75, 1, 5, 55, 95, 25, 0, 'special', 'Has a high critical-hit ratio.'),
   -- Solar Beam Generation I
@@ -192,7 +192,7 @@ VALUES
   -- Earthquake Generation I
   (89, 1, 9, 100, 100, 10, 0, 'physical', 'Hits a target underground from Dig for double damage. In Gen 1 it could not hit Dig.'),
   -- Fissure Generation I
-  (90, 1, 9, NULL, 30, 5, 0, 'physical', 'Knocks out the target in one hit if it lands; fails on a higher-level target. In Gen 1 it failed on a faster target.'),
+  (90, 1, 9, NULL, 30, 5, 0, 'physical', 'Knocks out the target in one hit if it lands. Fails on a higher-level target. In Gen 1 it failed on a faster target.'),
   -- Dig Generation I
   (91, 1, 9, 100, 100, 10, 0, 'physical', 'Digs underground on the first turn, avoiding most attacks, and strikes on the second.'),
   -- Toxic Generation I
@@ -260,7 +260,7 @@ VALUES
   -- Smog Generation I
   (123, 1, 8, 20, 70, 20, 0, 'physical', 'May poison the target (40% chance).'),
   -- Sludge Generation I
-  (124, 1, 8, 65, 100, 20, 0, 'physical', 'May poison the target (30% chance; 40% in Gen 1).'),
+  (124, 1, 8, 65, 100, 20, 0, 'physical', 'May poison the target (30% chance, 40% in Gen 1).'),
   -- Bone Club Generation I
   (125, 1, 9, 65, 85, 20, 0, 'physical', 'May make the target flinch (10% chance).'),
   -- Fire Blast Generation I
@@ -288,7 +288,7 @@ VALUES
   -- Glare Generation I
   (137, 1, 1, NULL, 75, 30, 0, 'status', 'Paralyzes the target.'),
   -- Dream Eater Generation I
-  (138, 1, 11, 100, 100, 15, 0, 'special', 'Works only on a sleeping target; restores the user''s HP by half of the damage dealt.'),
+  (138, 1, 11, 100, 100, 15, 0, 'special', 'Works only on a sleeping target. Restores the user''s HP by half of the damage dealt.'),
   -- Poison Gas Generation I
   (139, 1, 8, NULL, 55, 40, 0, 'status', 'Poisons the target.'),
   -- Barrage Generation I
@@ -298,7 +298,7 @@ VALUES
   -- Lovely Kiss Generation I
   (142, 1, 1, NULL, 75, 10, 0, 'status', 'Puts the target to sleep.'),
   -- Sky Attack Generation I
-  (143, 1, 10, 140, 90, 5, 0, 'physical', 'Charges on the first turn and strikes on the second; may make the target flinch (30% chance) and lands critical hits more often. In Gen 1-2 it did neither.'),
+  (143, 1, 10, 140, 90, 5, 0, 'physical', 'Charges on the first turn and strikes on the second. May make the target flinch (30% chance) and lands critical hits more often. In Gen 1-2 it did neither.'),
   -- Transform Generation I
   (144, 1, 1, NULL, NULL, 10, 0, 'status', 'Turns the user into a copy of the target, taking its moves and stats.'),
   -- Bubble Generation I
@@ -332,7 +332,7 @@ VALUES
   -- Sharpen Generation I
   (159, 1, 1, NULL, NULL, 30, 0, 'status', 'Raises the user''s Attack by one stage.'),
   -- Conversion Generation I
-  (160, 1, 1, NULL, NULL, 30, 0, 'status', 'Changes the user''s type to match its first move. In Gen 1 it copied the target''s type; in Gen 2-5 it used a random move''s type.'),
+  (160, 1, 1, NULL, NULL, 30, 0, 'status', 'Changes the user''s type to match its first move. In Gen 1 it copied the target''s type. In Gen 2-5 it used a random move''s type.'),
   -- Tri Attack Generation I
   (161, 1, 1, 80, 100, 10, 0, 'physical', 'May burn, freeze or paralyze the target (20% chance). In Gen 1 it had no added effect.'),
   -- Super Fang Generation I
@@ -342,4 +342,4 @@ VALUES
   -- Substitute Generation I
   (164, 1, 1, NULL, NULL, 10, 0, 'status', 'Spends 1/4 of the user''s max HP to make a decoy that takes hits for it.'),
   -- Struggle Generation I
-  (165, 1, 1, 50, NULL, 1, 0, 'physical', 'Used only when no move has PP left; the user loses 1/4 of its max HP. In Gen 1-3 the recoil came from damage dealt.');
+  (165, 1, 1, 50, NULL, 1, 0, 'physical', 'Used only when no move has PP left. The user loses 1/4 of its max HP. In Gen 1-3 the recoil came from damage dealt.');

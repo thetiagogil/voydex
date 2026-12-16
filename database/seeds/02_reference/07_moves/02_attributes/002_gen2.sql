@@ -26,11 +26,11 @@ VALUES
   -- Nightmare Generation II
   (171, 2, 14, NULL, 100, 15, 0, 'status', 'A sleeping target loses 1/4 of its max HP each turn.'),
   -- Flame Wheel Generation II
-  (172, 2, 2, 60, 100, 25, 0, 'special', 'May burn the target (10% chance); thaws the user if frozen.'),
+  (172, 2, 2, 60, 100, 25, 0, 'special', 'May burn the target (10% chance). Thaws the user if frozen.'),
   -- Snore Generation II
-  (173, 2, 1, 40, 100, 15, 0, 'physical', 'Usable only while asleep; may make the target flinch (30% chance).'),
+  (173, 2, 1, 40, 100, 15, 0, 'physical', 'Usable only while asleep. May make the target flinch (30% chance).'),
   -- Curse Generation II
-  (174, 2, 14, NULL, NULL, 10, 0, 'status', 'A non-Ghost user lowers its Speed to raise Attack and Defense by one stage; a Ghost user spends half its HP to curse the target.'),
+  (174, 2, 14, NULL, NULL, 10, 0, 'status', 'A non-Ghost user lowers its Speed to raise Attack and Defense by one stage. A Ghost user spends half its HP to curse the target.'),
   -- Flail Generation II
   (175, 2, 1, NULL, 100, 15, 0, 'physical', 'Stronger the less HP the user has left.'),
   -- Conversion 2 Generation II
@@ -46,7 +46,7 @@ VALUES
   -- Powder Snow Generation II
   (181, 2, 6, 40, 100, 25, 0, 'special', 'May freeze the target (10% chance).'),
   -- Protect Generation II
-  (182, 2, 1, NULL, NULL, 10, 3, 'status', 'Blocks moves aimed at the user this turn; fails more often when used in a row.'),
+  (182, 2, 1, NULL, NULL, 10, 3, 'status', 'Blocks moves aimed at the user this turn. Fails more often when used in a row.'),
   -- Mach Punch Generation II
   (183, 2, 7, 40, 100, 30, 1, 'physical', 'Always strikes first (+1 priority).'),
   -- Scary Face Generation II
@@ -76,7 +76,7 @@ VALUES
   -- Icy Wind Generation II
   (196, 2, 6, 55, 95, 15, 0, 'special', 'Lowers the target''s Speed by one stage.'),
   -- Detect Generation II
-  (197, 2, 7, NULL, NULL, 5, 3, 'status', 'Blocks moves aimed at the user this turn; fails more often when used in a row.'),
+  (197, 2, 7, NULL, NULL, 5, 3, 'status', 'Blocks moves aimed at the user this turn. Fails more often when used in a row.'),
   -- Bone Rush Generation II
   (198, 2, 9, 25, 80, 10, 0, 'physical', 'Hits two to five times in a row.'),
   -- Lock-On Generation II
@@ -88,11 +88,11 @@ VALUES
   -- Giga Drain Generation II
   (202, 2, 5, 60, 100, 5, 0, 'special', 'Restores the user''s HP by half of the damage dealt.'),
   -- Endure Generation II
-  (203, 2, 1, NULL, NULL, 10, 3, 'status', 'Leaves the user with at least 1 HP this turn; fails more often when used in a row.'),
+  (203, 2, 1, NULL, NULL, 10, 3, 'status', 'Leaves the user with at least 1 HP this turn. Fails more often when used in a row.'),
   -- Charm Generation II
   (204, 2, 1, NULL, 100, 20, 0, 'status', 'Lowers the target''s Attack by two stages.'),
   -- Rollout Generation II
-  (205, 2, 13, 30, 90, 20, 0, 'physical', 'Attacks for five turns, gaining power with each hit; stops if it misses.'),
+  (205, 2, 13, 30, 90, 20, 0, 'physical', 'Attacks for five turns, gaining power with each hit. Stops if it misses.'),
   -- False Swipe Generation II
   (206, 2, 1, 40, 100, 40, 0, 'physical', 'Always leaves the target with at least 1 HP.'),
   -- Swagger Generation II
@@ -124,7 +124,7 @@ VALUES
   -- Pain Split Generation II
   (220, 2, 1, NULL, NULL, 20, 0, 'status', 'Shares out the combined HP of the user and the target evenly.'),
   -- Sacred Fire Generation II
-  (221, 2, 2, 100, 95, 5, 0, 'special', 'May burn the target (50% chance); thaws the user if frozen.'),
+  (221, 2, 2, 100, 95, 5, 0, 'special', 'May burn the target (50% chance). Thaws the user if frozen.'),
   -- Magnitude Generation II
   (222, 2, 9, NULL, 100, 30, 0, 'physical', 'Strikes with a random power from 10 to 150.'),
   -- Dynamic Punch Generation II
@@ -160,7 +160,7 @@ VALUES
   -- Cross Chop Generation II
   (238, 2, 7, 100, 80, 5, 0, 'physical', 'Has a high critical-hit ratio.'),
   -- Twister Generation II
-  (239, 2, 15, 40, 100, 20, 0, 'special', 'May make the target flinch (20% chance); doubles in power against a target in the air.'),
+  (239, 2, 15, 40, 100, 20, 0, 'special', 'May make the target flinch (20% chance). Doubles in power against a target in the air.'),
   -- Rain Dance Generation II
   (240, 2, 3, NULL, NULL, 5, 0, 'status', 'Makes it rain for five turns, powering up Water moves and weakening Fire moves.'),
   -- Sunny Day Generation II

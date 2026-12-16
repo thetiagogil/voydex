@@ -3754,7 +3754,6 @@ export type Database = {
       pokemon_evolution_edges: {
         Row: {
           condition_data: Json | null;
-          condition_summary: string | null;
           created_at: string;
           evolution_method_id: number;
           from_form_id: number;
@@ -3768,6 +3767,7 @@ export type Database = {
           known_type_id: number | null;
           location_label: string | null;
           minimum_level: number | null;
+          requirements: NonNullable<Json>;
           sort_order: number;
           time_of_day: string | null;
           to_form_id: number;
@@ -3777,7 +3777,6 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           condition_data?: Json | null;
-          condition_summary?: string | null;
           created_at?: string;
           evolution_method_id: number;
           from_form_id: number;
@@ -3791,6 +3790,7 @@ export type Database = {
           known_type_id?: number | null;
           location_label?: string | null;
           minimum_level?: number | null;
+          requirements: NonNullable<Json>;
           sort_order: number;
           time_of_day?: string | null;
           to_form_id: number;
@@ -3799,7 +3799,6 @@ export type Database = {
         };
         Update: {
           condition_data?: Json | null;
-          condition_summary?: string | null;
           created_at?: string;
           evolution_method_id?: number;
           from_form_id?: number;
@@ -3813,6 +3812,7 @@ export type Database = {
           known_type_id?: number | null;
           location_label?: string | null;
           minimum_level?: number | null;
+          requirements?: NonNullable<Json>;
           sort_order?: number;
           time_of_day?: string | null;
           to_form_id?: number;

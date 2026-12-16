@@ -118,29 +118,29 @@ VALUES
   -- #0609 Chandelure - Native Encounter
   (609, 60900, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0574 Gothita - Sword - Native Encounter
-  (574, 57400, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (574, 57400, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0574 Gothita - Shield - External Trade
   (574, 57400, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0575 Gothorita - Sword - Native Encounter
-  (575, 57500, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (575, 57500, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0575 Gothorita - Shield - External Trade
   (575, 57500, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0576 Gothitelle - Sword - Native Encounter
-  (576, 57600, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (576, 57600, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0576 Gothitelle - Shield - External Trade
   (576, 57600, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0577 Solosis - Sword - External Trade
   (577, 57700, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0577 Solosis - Shield - Native Encounter
-  (577, 57700, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (577, 57700, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0578 Duosion - Sword - External Trade
   (578, 57800, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0578 Duosion - Shield - Native Encounter
-  (578, 57800, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (578, 57800, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0579 Reuniclus - Sword - External Trade
   (579, 57900, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0579 Reuniclus - Shield - Native Encounter
-  (579, 57900, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (579, 57900, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0532 Timburr - Native Encounter
   (532, 53200, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0533 Gurdurr - Native Encounter
@@ -216,13 +216,13 @@ VALUES
   -- #0437 Bronzong - Native Encounter
   (437, 43700, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0874 Stonjourner - Sword - Native Encounter
-  (874, 87400, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (874, 87400, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0874 Stonjourner - Shield - External Trade
   (874, 87400, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0875 Eiscue - Sword - External Trade
   (875, 87500, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0875 Eiscue - Shield - Native Encounter
-  (875, 87500, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (875, 87500, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0751 Dewpider - Native Encounter
   (751, 75100, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0752 Araquanid - Native Encounter
@@ -248,7 +248,7 @@ VALUES
   -- #0631 Heatmor - Native Encounter
   (631, 63100, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0554 Galarian Darumaka - Sword - Native Encounter
-  (554, 55401, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (554, 55401, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0554 Galarian Darumaka - Shield - External Trade
   (554, 55401, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0554 Darumaka - Sword - Raid or Special Encounter
@@ -256,7 +256,7 @@ VALUES
   -- #0554 Darumaka - Shield - External Trade
   (554, 55400, 20, 32, 12, 'Shield requires external trade from Sword for this source-visible form.'),
   -- #0555 Galarian Darmanitan - Sword - Native Encounter
-  (555, 55502, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (555, 55502, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0555 Galarian Darmanitan - Shield - External Trade
   (555, 55502, 20, 32, 12, 'Shield requires external trade from Sword for this source-visible form.'),
   -- #0555 Darmanitan - Sword - Raid or Special Encounter
@@ -266,7 +266,7 @@ VALUES
   -- #0077 Galarian Ponyta - Sword - External Trade
   (77, 7701, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0077 Galarian Ponyta - Shield - Native Encounter
-  (77, 7701, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (77, 7701, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0077 Ponyta - Sword - External Trade
   (77, 7700, 20, 31, 12, 'Sword requires external trade from Shield for this source-visible form.'),
   -- #0077 Ponyta - Shield - Raid or Special Encounter
@@ -292,29 +292,29 @@ VALUES
   -- #0887 Dragapult - Native Encounter
   (887, 88700, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0371 Bagon - Sword - Native Encounter
-  (371, 37100, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (371, 37100, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0371 Bagon - Shield - External Trade
   (371, 37100, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0372 Shelgon - Sword - Native Encounter
-  (372, 37200, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (372, 37200, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0372 Shelgon - Shield - External Trade
   (372, 37200, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0373 Salamence - Sword - Native Encounter
-  (373, 37300, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (373, 37300, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0373 Salamence - Shield - External Trade
   (373, 37300, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0443 Gible - Sword - External Trade
   (443, 44300, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0443 Gible - Shield - Native Encounter
-  (443, 44300, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (443, 44300, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0444 Gabite - Sword - External Trade
   (444, 44400, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0444 Gabite - Shield - Native Encounter
-  (444, 44400, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (444, 44400, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0445 Garchomp - Sword - External Trade
   (445, 44500, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0445 Garchomp - Shield - Native Encounter
-  (445, 44500, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (445, 44500, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0621 Druddigon - Native Encounter
   (621, 62100, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0225 Delibird - Native Encounter
@@ -324,21 +324,21 @@ VALUES
   -- #0614 Beartic - Native Encounter
   (614, 61400, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0138 Omanyte - Sword - Native Encounter
-  (138, 13800, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (138, 13800, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0138 Omanyte - Shield - External Trade
   (138, 13800, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0139 Omastar - Sword - Native Encounter
-  (139, 13900, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (139, 13900, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0139 Omastar - Shield - External Trade
   (139, 13900, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0140 Kabuto - Sword - External Trade
   (140, 14000, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0140 Kabuto - Shield - Native Encounter
-  (140, 14000, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (140, 14000, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0141 Kabutops - Sword - External Trade
   (141, 14100, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0141 Kabutops - Shield - Native Encounter
-  (141, 14100, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (141, 14100, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0142 Aerodactyl - Native Encounter
   (142, 14200, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0703 Carbink - Native Encounter
@@ -358,29 +358,29 @@ VALUES
   -- #0448 Lucario - Native Encounter
   (448, 44800, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0633 Deino - Sword - Native Encounter
-  (633, 63300, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (633, 63300, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0633 Deino - Shield - External Trade
   (633, 63300, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0634 Zweilous - Sword - Native Encounter
-  (634, 63400, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (634, 63400, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0634 Zweilous - Shield - External Trade
   (634, 63400, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0635 Hydreigon - Sword - Native Encounter
-  (635, 63500, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (635, 63500, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0635 Hydreigon - Shield - External Trade
   (635, 63500, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0246 Larvitar - Sword - External Trade
   (246, 24600, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0246 Larvitar - Shield - Native Encounter
-  (246, 24600, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (246, 24600, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0247 Pupitar - Sword - External Trade
   (247, 24700, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0247 Pupitar - Shield - Native Encounter
-  (247, 24700, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (247, 24700, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0248 Tyranitar - Sword - External Trade
   (248, 24800, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0248 Tyranitar - Shield - Native Encounter
-  (248, 24800, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (248, 24800, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0712 Bergmite - Native Encounter
   (712, 71200, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0713 Avalugg - Native Encounter
@@ -440,13 +440,13 @@ VALUES
   -- #0213 Shuckle - Native Encounter
   (213, 21300, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0876 Indeedee - Sword - Native Encounter
-  (876, 87600, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (876, 87600, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0876 Indeedee - Shield - Breeding
   (876, 87600, 20, 32, 8, 'Male Indeedee can be bred in Shield from compatible Indeedee availability, but wild/source-native encounters are Sword-exclusive.'),
   -- #0876 Indeedee (Female) - Sword - Breeding
   (876, 87601, 20, 31, 8, 'Female Indeedee can be bred in Sword from compatible Indeedee availability, but wild/source-native encounters are Shield-exclusive.'),
   -- #0876 Indeedee (Female) - Shield - Native Encounter
-  (876, 87601, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (876, 87601, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0446 Munchlax - Native Encounter
   (446, 44600, 20, NULL, 1, 'Wild, overworld, or den availability in The Crown Tundra content scope.'),
   -- #0143 Snorlax - Native Encounter
@@ -454,9 +454,9 @@ VALUES
   -- #0302 Sableye - Sword - External Trade
   (302, 30200, 20, 31, 12, 'Requires external trade from Shield for this Crown Tundra version-exclusive line.'),
   -- #0302 Sableye - Shield - Native Encounter
-  (302, 30200, 20, 32, 1, 'Crown Tundra Shield-exclusive availability; Sword requires external trade for this version-exclusive line.'),
+  (302, 30200, 20, 32, 1, 'Crown Tundra Shield-exclusive availability. Sword requires external trade for this version-exclusive line.'),
   -- #0303 Mawile - Sword - Native Encounter
-  (303, 30300, 20, 31, 1, 'Crown Tundra Sword-exclusive availability; Shield requires external trade for this version-exclusive line.'),
+  (303, 30300, 20, 31, 1, 'Crown Tundra Sword-exclusive availability. Shield requires external trade for this version-exclusive line.'),
   -- #0303 Mawile - Shield - External Trade
   (303, 30300, 20, 32, 12, 'Requires external trade from Sword for this Crown Tundra version-exclusive line.'),
   -- #0837 Rolycoly - Native Encounter
@@ -512,15 +512,15 @@ VALUES
   -- #0895 Regidrago - Static Encounter
   (895, 89500, 20, NULL, 2, 'Static Legendary Clue encounter in The Crown Tundra temple questline. Regieleki and Regidrago are mutually exclusive Split-Decision Ruins choices in one save.'),
   -- #0144 Galarian Articuno - Roaming Encounter
-  (144, 14401, 20, NULL, 9, 'Galarian Legendary bird unlocked by the Crown Tundra Legendary Tree event; roaming encounter occurs across Galar after the Crown Tundra story trigger.'),
+  (144, 14401, 20, NULL, 9, 'Galarian Legendary bird unlocked by the Crown Tundra Legendary Tree event. Roaming encounter occurs across Galar after the Crown Tundra story trigger.'),
   -- #0144 Articuno - Raid or Special Encounter
   (144, 14400, 20, NULL, 10, 'Kantonian Legendary bird source-visible through Crown Tundra Dynamax Adventures.'),
   -- #0145 Galarian Zapdos - Roaming Encounter
-  (145, 14501, 20, NULL, 9, 'Galarian Legendary bird unlocked by the Crown Tundra Legendary Tree event; roaming encounter occurs across Galar after the Crown Tundra story trigger.'),
+  (145, 14501, 20, NULL, 9, 'Galarian Legendary bird unlocked by the Crown Tundra Legendary Tree event. Roaming encounter occurs across Galar after the Crown Tundra story trigger.'),
   -- #0145 Zapdos - Raid or Special Encounter
   (145, 14500, 20, NULL, 10, 'Kantonian Legendary bird source-visible through Crown Tundra Dynamax Adventures.'),
   -- #0146 Galarian Moltres - Roaming Encounter
-  (146, 14601, 20, NULL, 9, 'Galarian Legendary bird unlocked by the Crown Tundra Legendary Tree event; roaming encounter occurs across Galar after the Crown Tundra story trigger.'),
+  (146, 14601, 20, NULL, 9, 'Galarian Legendary bird unlocked by the Crown Tundra Legendary Tree event. Roaming encounter occurs across Galar after the Crown Tundra story trigger.'),
   -- #0146 Moltres - Raid or Special Encounter
   (146, 14600, 20, NULL, 10, 'Kantonian Legendary bird source-visible through Crown Tundra Dynamax Adventures.'),
   -- #0638 Cobalion - Static Encounter
@@ -530,9 +530,9 @@ VALUES
   -- #0640 Virizion - Static Encounter
   (640, 64000, 20, NULL, 2, 'Static Swords of Justice encounter unlocked through Crown Tundra footprint evidence.'),
   -- #0896 Glastrier - Static Encounter
-  (896, 89600, 20, NULL, 2, 'Static steed encounter in the Crown Tundra Calyrex questline; Glastrier and Spectrier are mutually exclusive choices in one save.'),
+  (896, 89600, 20, NULL, 2, 'Static steed encounter in the Crown Tundra Calyrex questline. Glastrier and Spectrier are mutually exclusive choices in one save.'),
   -- #0897 Spectrier - Static Encounter
-  (897, 89700, 20, NULL, 2, 'Static steed encounter in the Crown Tundra Calyrex questline; Glastrier and Spectrier are mutually exclusive choices in one save.'),
+  (897, 89700, 20, NULL, 2, 'Static steed encounter in the Crown Tundra Calyrex questline. Glastrier and Spectrier are mutually exclusive choices in one save.'),
   -- #0898 Calyrex - Static Encounter
   (898, 89800, 20, NULL, 2, 'Static Calyrex encounter in the Crown Tundra King of Bountiful Harvests questline.'),
   -- #0898 Calyrex (Ice Rider) - Static Encounter

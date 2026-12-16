@@ -52,7 +52,7 @@ VALUES
   -- #0016 Spewpa - Evolution
   (665, 66500, 26, NULL, 7, NULL),
   -- #0017 Vivillon - Native Encounter
-  (666, 66600, 26, NULL, 1, 'Meadow Pattern is available as a wild encounter; non-modeled cosmetic patterns remain outside current Voydex form scope.'),
+  (666, 66600, 26, NULL, 1, 'Meadow Pattern is available as a wild encounter. Non-modeled cosmetic patterns remain outside current Voydex form scope.'),
   -- #0018 Weedle - Native Encounter
   (13, 1300, 26, NULL, 1, NULL),
   -- #0019 Kakuna - Native Encounter
@@ -94,13 +94,13 @@ VALUES
   -- #0037 Starmie - Native Encounter
   (121, 12100, 26, NULL, 1, NULL),
   -- #0038 Flabebe - Native Encounter
-  (669, 66900, 26, NULL, 1, 'Source displays form or size variants; current Voydex scope keeps the default/planning-relevant form row here.'),
+  (669, 66900, 26, NULL, 1, 'Source displays form or size variants. Current Voydex scope keeps the default/planning-relevant form row here.'),
   -- #0039 Floette - Native Encounter
   (670, 67000, 26, NULL, 1, 'Standard Floette flower colors are available as wild encounters.'),
   -- #0039 Floette (Eternal Flower) - Gift
   (670, 67002, 26, NULL, 4, 'Received after the main story as a Z-A Royale reward.'),
   -- #0040 Florges - Native Encounter
-  (671, 67100, 26, NULL, 1, 'Source displays form or size variants; current Voydex scope keeps the default/planning-relevant form row here.'),
+  (671, 67100, 26, NULL, 1, 'Source displays form or size variants. Current Voydex scope keeps the default/planning-relevant form row here.'),
   -- #0041 Skiddo - Native Encounter
   (672, 67200, 26, NULL, 1, NULL),
   -- #0042 Gogoat - Native Encounter
@@ -108,11 +108,11 @@ VALUES
   -- #0043 Espurr - Native Encounter
   (677, 67700, 26, NULL, 1, NULL),
   -- #0044 Meowstic - Native Encounter
-  (678, 67800, 26, NULL, 1, 'Source displays form or size variants; current Voydex scope keeps the default/planning-relevant form row here.'),
+  (678, 67800, 26, NULL, 1, 'Source displays form or size variants. Current Voydex scope keeps the default/planning-relevant form row here.'),
   -- #0045 Litleo - Native Encounter
   (667, 66700, 26, NULL, 1, NULL),
   -- #0046 Pyroar - Native Encounter
-  (668, 66800, 26, NULL, 1, 'Source displays form or size variants; current Voydex scope keeps the default/planning-relevant form row here.'),
+  (668, 66800, 26, NULL, 1, 'Source displays form or size variants. Current Voydex scope keeps the default/planning-relevant form row here.'),
   -- #0047 Pancham - Native Encounter
   (674, 67400, 26, NULL, 1, NULL),
   -- #0048 Pangoro - Evolution
@@ -126,7 +126,7 @@ VALUES
   -- #0052 Pichu - Native Encounter
   (172, 17200, 26, NULL, 1, NULL),
   -- #0053 Pikachu - Native Encounter
-  (25, 2500, 26, NULL, 1, 'Default Pikachu is encounterable; cap forms remain outside current Voydex form scope.'),
+  (25, 2500, 26, NULL, 1, 'Default Pikachu is encounterable. Cap forms remain outside current Voydex form scope.'),
   -- #0054 Raichu - Native Encounter
   (26, 2600, 26, NULL, 1, 'Kantonian Raichu is available as a Wild Zone 20 encounter.'),
   -- #0054 Alolan Raichu - In-Game Trade
@@ -284,15 +284,15 @@ VALUES
   -- #0130 Garchomp - Native Encounter
   (445, 44500, 26, NULL, 1, NULL),
   -- #0131 Carbink - Native Encounter
-  (703, 70300, 26, NULL, 1, 'Wild encounters are available; one event-gated side mission source is source-visible but not modeled as a separate row.'),
+  (703, 70300, 26, NULL, 1, 'Wild encounters are available. One event-gated side mission source is source-visible but not modeled as a separate row.'),
   -- #0132 Sableye - Native Encounter
   (302, 30200, 26, NULL, 1, NULL),
   -- #0133 Mawile - Native Encounter
   (303, 30300, 26, NULL, 1, NULL),
   -- #0134 Absol - Native Encounter
-  (359, 35900, 26, NULL, 1, 'Available as wild encounters; one Main Mission reward source is source-visible but not modeled as a separate row.'),
+  (359, 35900, 26, NULL, 1, 'Available as wild encounters. One Main Mission reward source is source-visible but not modeled as a separate row.'),
   -- #0135 Riolu - Native Encounter
-  (447, 44700, 26, NULL, 1, 'Wild encounter source is available; NPC trade source is source-visible but not modeled as a separate default-form row.'),
+  (447, 44700, 26, NULL, 1, 'Wild encounter source is available. NPC trade source is source-visible but not modeled as a separate default-form row.'),
   -- #0136 Lucario - Evolution
   (448, 44800, 26, NULL, 7, NULL),
   -- #0137 Slowpoke - Native Encounter
@@ -300,7 +300,7 @@ VALUES
   -- #0137 Galarian Slowpoke - In-Game Trade
   (79, 7901, 26, NULL, 5, 'Galarian Slowpoke is available through an NPC trade for Kantonian Slowpoke during Side Mission 39.'),
   -- #0138 Slowbro - Evolution
-  (80, 8000, 26, NULL, 7, 'Kantonian Slowbro evolves from Kantonian Slowpoke; it is also listed as a wild encounter.'),
+  (80, 8000, 26, NULL, 7, 'Kantonian Slowbro evolves from Kantonian Slowpoke. It is also listed as a wild encounter.'),
   -- #0138 Galarian Slowbro - Evolution
   (80, 8002, 26, NULL, 7, 'Galarian Slowbro evolves from Galarian Slowpoke.'),
   -- #0139 Slowking - Evolution
@@ -400,7 +400,7 @@ VALUES
   -- #0178 Pinsir - Native Encounter
   (127, 12700, 26, NULL, 1, NULL),
   -- #0179 Heracross - Native Encounter
-  (214, 21400, 26, NULL, 1, 'Wild encounter source is available; NPC trade source is source-visible but not modeled as a separate default-form row.'),
+  (214, 21400, 26, NULL, 1, 'Wild encounter source is available. NPC trade source is source-visible but not modeled as a separate default-form row.'),
   -- #0180 Emolga - Native Encounter
   (587, 58700, 26, NULL, 1, NULL),
   -- #0181 Hawlucha - Native Encounter
@@ -450,9 +450,9 @@ VALUES
   -- #0203 Heliolisk - Native Encounter
   (695, 69500, 26, NULL, 1, NULL),
   -- #0204 Pumpkaboo - Native Encounter
-  (710, 71000, 26, NULL, 1, 'Source displays form or size variants; current Voydex scope keeps the default/planning-relevant form row here.'),
+  (710, 71000, 26, NULL, 1, 'Source displays form or size variants. Current Voydex scope keeps the default/planning-relevant form row here.'),
   -- #0205 Gourgeist - Native Encounter
-  (711, 71100, 26, NULL, 1, 'Source displays form or size variants; current Voydex scope keeps the default/planning-relevant form row here.'),
+  (711, 71100, 26, NULL, 1, 'Source displays form or size variants. Current Voydex scope keeps the default/planning-relevant form row here.'),
   -- #0206 Larvitar - Native Encounter
   (246, 24600, 26, NULL, 1, NULL),
   -- #0207 Pupitar - Evolution
@@ -460,7 +460,7 @@ VALUES
   -- #0208 Tyranitar - Native Encounter
   (248, 24800, 26, NULL, 1, NULL),
   -- #0209 Froakie - Native Encounter
-  (656, 65600, 26, NULL, 1, 'Available as a wild encounter; one side-mission source is source-visible but not modeled as a separate row.'),
+  (656, 65600, 26, NULL, 1, 'Available as a wild encounter. One side-mission source is source-visible but not modeled as a separate row.'),
   -- #0210 Frogadier - Evolution
   (657, 65700, 26, NULL, 7, NULL),
   -- #0211 Greninja - Evolution
@@ -468,7 +468,7 @@ VALUES
   -- #0212 Falinks - Native Encounter
   (870, 87000, 26, NULL, 1, NULL),
   -- #0213 Chespin - Native Encounter
-  (650, 65000, 26, NULL, 1, 'Available as a wild encounter; one side-mission source is source-visible but not modeled as a separate row.'),
+  (650, 65000, 26, NULL, 1, 'Available as a wild encounter. One side-mission source is source-visible but not modeled as a separate row.'),
   -- #0214 Quilladin - Evolution
   (651, 65100, 26, NULL, 7, NULL),
   -- #0215 Chesnaught - Evolution
@@ -476,7 +476,7 @@ VALUES
   -- #0216 Skarmory - Native Encounter
   (227, 22700, 26, NULL, 1, NULL),
   -- #0217 Fennekin - Native Encounter
-  (653, 65300, 26, NULL, 1, 'Available as a wild encounter; one side-mission source is source-visible but not modeled as a separate row.'),
+  (653, 65300, 26, NULL, 1, 'Available as a wild encounter. One side-mission source is source-visible but not modeled as a separate row.'),
   -- #0218 Braixen - Evolution
   (654, 65400, 26, NULL, 7, NULL),
   -- #0219 Delphox - Evolution

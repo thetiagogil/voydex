@@ -108,11 +108,11 @@ VALUES
   -- #0164 Noctowl - Evolution
   (164, 16400, 24, NULL, 7, NULL),
   -- #0190 Aipom - Scarlet - External Trade
-  (190, 19000, 24, 36, 12, 'Version source is Pokémon Violet: The Teal Mask; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (190, 19000, 24, 36, 12, 'Version source is Pokémon Violet: The Teal Mask. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0190 Aipom - Violet - Native Encounter
   (190, 19000, 24, 37, 1, 'Kitakami native encounter in Pokémon Violet: The Teal Mask.'),
   -- #0424 Ambipom - Scarlet - External Trade
-  (424, 42400, 24, 36, 12, 'Version source is Pokémon Violet: The Teal Mask; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (424, 42400, 24, 36, 12, 'Version source is Pokémon Violet: The Teal Mask. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0424 Ambipom - Violet - Evolution
   (424, 42400, 24, 37, 7, 'Kitakami evolution in Pokémon Violet: The Teal Mask.'),
   -- #0214 Heracross - Native Encounter
@@ -174,7 +174,7 @@ VALUES
   -- #1012 Poltchageist - Native Encounter
   (1012, 101200, 24, NULL, 1, 'Counterfeit Form Poltchageist wild encounter in Kitakami.'),
   -- #1012 Poltchageist (Artisan) - Native Encounter
-  (1012, 101201, 24, NULL, 1, 'Artisan Form Poltchageist wild encounter in Kitakami; rare authentic-form equivalent.'),
+  (1012, 101201, 24, NULL, 1, 'Artisan Form Poltchageist wild encounter in Kitakami. Rare authentic-form equivalent.'),
   -- #1013 Sinistcha - Evolution
   (1013, 101300, 24, NULL, 7, 'Unremarkable Form Sinistcha evolves from Counterfeit Form Poltchageist with the Unremarkable Teacup.'),
   -- #1013 Sinistcha (Masterpiece) - Evolution
@@ -214,7 +214,7 @@ VALUES
   -- #0858 Hatterene - Evolution
   (858, 85800, 24, NULL, 7, NULL),
   -- #0877 Morpeko - Scarlet - External Trade
-  (877, 87700, 24, 36, 12, 'Version source is Pokémon Violet: The Teal Mask; available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
+  (877, 87700, 24, 36, 12, 'Version source is Pokémon Violet: The Teal Mask. Available in Pokémon Scarlet by trade from the paired version or compatible HOME transfer.'),
   -- #0877 Morpeko - Violet - Native Encounter
   (877, 87700, 24, 37, 1, 'Kitakami native encounter in Pokémon Violet: The Teal Mask.'),
   -- #0968 Orthworm - Native Encounter
@@ -278,11 +278,11 @@ VALUES
   -- #0207 Gligar - Scarlet - Native Encounter
   (207, 20700, 24, 36, 1, 'Kitakami native encounter in Pokémon Scarlet: The Teal Mask.'),
   -- #0207 Gligar - Violet - External Trade
-  (207, 20700, 24, 37, 12, 'Version source is Pokémon Scarlet: The Teal Mask; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (207, 20700, 24, 37, 12, 'Version source is Pokémon Scarlet: The Teal Mask. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0472 Gliscor - Scarlet - Evolution
   (472, 47200, 24, 36, 7, 'Kitakami evolution in Pokémon Scarlet: The Teal Mask.'),
   -- #0472 Gliscor - Violet - External Trade
-  (472, 47200, 24, 37, 12, 'Version source is Pokémon Scarlet: The Teal Mask; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (472, 47200, 24, 37, 12, 'Version source is Pokémon Scarlet: The Teal Mask. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0228 Houndour - Native Encounter
   (228, 22800, 24, NULL, 1, NULL),
   -- #0229 Houndoom - Evolution
@@ -412,7 +412,7 @@ VALUES
   -- #0845 Cramorant - Scarlet - Native Encounter
   (845, 84500, 24, 36, 1, 'Kitakami native encounter in Pokémon Scarlet: The Teal Mask.'),
   -- #0845 Cramorant - Violet - External Trade
-  (845, 84500, 24, 37, 12, 'Version source is Pokémon Scarlet: The Teal Mask; available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
+  (845, 84500, 24, 37, 12, 'Version source is Pokémon Scarlet: The Teal Mask. Available in Pokémon Violet by trade from the paired version or compatible HOME transfer.'),
   -- #0624 Pawniard - Native Encounter
   (624, 62400, 24, NULL, 1, NULL),
   -- #0625 Bisharp - Evolution
@@ -432,7 +432,7 @@ VALUES
   -- #0876 Indeedee (Female) - Native Encounter
   (876, 87601, 24, NULL, 1, 'Indeedee Female is available as a gender/form variant in Scarlet/Violet and The Teal Mask.'),
   -- #0550 Basculin (White-Striped) - Native Encounter
-  (550, 55002, 24, NULL, 1, 'White-Striped Basculin wild encounter in Kitakami; this is the Kitakami form relevant to Basculegion.'),
+  (550, 55002, 24, NULL, 1, 'White-Striped Basculin wild encounter in Kitakami. This is the Kitakami form relevant to Basculegion.'),
   -- #0902 Basculegion - Evolution
   (902, 90200, 24, NULL, 7, 'Male Basculegion evolves from male White-Striped Basculin after the recoil-damage condition.'),
   -- #0902 Basculegion (Female) - Evolution
@@ -458,19 +458,19 @@ VALUES
   -- #0059 Hisuian Arcanine - Evolution
   (59, 5901, 24, NULL, 7, 'Evolves from Perrin''s Hisuian Growlithe gift with a Fire Stone.'),
   -- #0387 Turtwig - Gift
-  (387, 38700, 24, NULL, 4, 'Random Sinnoh first partner egg gift from Jacq in The Teal Mask; one of Turtwig, Chimchar, or Piplup per save without trade.'),
+  (387, 38700, 24, NULL, 4, 'Random Sinnoh first partner egg gift from Jacq in The Teal Mask. One of Turtwig, Chimchar, or Piplup per save without trade.'),
   -- #0388 Grotle - Evolution
   (388, 38800, 24, NULL, 7, 'Evolves from the Turtwig line available through Jacq''s Sinnoh starter egg gift in The Teal Mask.'),
   -- #0389 Torterra - Evolution
   (389, 38900, 24, NULL, 7, 'Evolves from the Turtwig line available through Jacq''s Sinnoh starter egg gift in The Teal Mask.'),
   -- #0390 Chimchar - Gift
-  (390, 39000, 24, NULL, 4, 'Random Sinnoh first partner egg gift from Jacq in The Teal Mask; one of Turtwig, Chimchar, or Piplup per save without trade.'),
+  (390, 39000, 24, NULL, 4, 'Random Sinnoh first partner egg gift from Jacq in The Teal Mask. One of Turtwig, Chimchar, or Piplup per save without trade.'),
   -- #0391 Monferno - Evolution
   (391, 39100, 24, NULL, 7, 'Evolves from the Chimchar line available through Jacq''s Sinnoh starter egg gift in The Teal Mask.'),
   -- #0392 Infernape - Evolution
   (392, 39200, 24, NULL, 7, 'Evolves from the Chimchar line available through Jacq''s Sinnoh starter egg gift in The Teal Mask.'),
   -- #0393 Piplup - Gift
-  (393, 39300, 24, NULL, 4, 'Random Sinnoh first partner egg gift from Jacq in The Teal Mask; one of Turtwig, Chimchar, or Piplup per save without trade.'),
+  (393, 39300, 24, NULL, 4, 'Random Sinnoh first partner egg gift from Jacq in The Teal Mask. One of Turtwig, Chimchar, or Piplup per save without trade.'),
   -- #0394 Prinplup - Evolution
   (394, 39400, 24, NULL, 7, 'Evolves from the Piplup line available through Jacq''s Sinnoh starter egg gift in The Teal Mask.'),
   -- #0395 Empoleon - Evolution

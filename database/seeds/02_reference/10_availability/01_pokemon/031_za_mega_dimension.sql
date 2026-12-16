@@ -44,7 +44,7 @@ VALUES
   -- #0010 Alolan Marowak - Native Encounter
   (105, 10501, 27, NULL, 1, 'Hyperspace Lumiose source lists all forms.'),
   -- #0011 Porygon - Native Encounter
-  (137, 13700, 27, NULL, 1, 'Porygon is available in Hyperspace Lumiose; the source also lists an NPC trade that immediately evolves it.'),
+  (137, 13700, 27, NULL, 1, 'Porygon is available in Hyperspace Lumiose. The source also lists an NPC trade that immediately evolves it.'),
   -- #0012 Porygon2 - Evolution
   (233, 23300, 27, NULL, 7, 'Porygon2 is obtained by evolving Porygon through the Side Mission 167 NPC trade.'),
   -- #0013 Porygon-Z - Raid or Special Encounter
@@ -116,23 +116,23 @@ VALUES
   -- #0038 Overqwil - Evolution
   (904, 90400, 27, NULL, 7, 'Overqwil evolves from Hisuian Qwilfish in Mega Dimension.'),
   -- #0039 Treecko - Native Encounter
-  (252, 25200, 27, NULL, 1, 'Treecko is available in lower-star Hyperspace wild zones; higher-star sources require Special Scan.'),
+  (252, 25200, 27, NULL, 1, 'Treecko is available in lower-star Hyperspace wild zones. Higher-star sources require Special Scan.'),
   -- #0040 Grovyle - Evolution
   (253, 25300, 27, NULL, 7, NULL),
   -- #0041 Sceptile - Evolution
-  (254, 25400, 27, NULL, 7, 'Sceptile evolves from Grovyle; source also lists high-star wild-zone encounters.'),
+  (254, 25400, 27, NULL, 7, 'Sceptile evolves from Grovyle. Source also lists high-star wild-zone encounters.'),
   -- #0042 Torchic - Native Encounter
-  (255, 25500, 27, NULL, 1, 'Torchic is available in lower-star Hyperspace wild zones; higher-star sources require Special Scan.'),
+  (255, 25500, 27, NULL, 1, 'Torchic is available in lower-star Hyperspace wild zones. Higher-star sources require Special Scan.'),
   -- #0043 Combusken - Evolution
   (256, 25600, 27, NULL, 7, NULL),
   -- #0044 Blaziken - Evolution
-  (257, 25700, 27, NULL, 7, 'Blaziken evolves from Combusken; source also lists high-star wild-zone encounters.'),
+  (257, 25700, 27, NULL, 7, 'Blaziken evolves from Combusken. Source also lists high-star wild-zone encounters.'),
   -- #0045 Mudkip - Native Encounter
-  (258, 25800, 27, NULL, 1, 'Mudkip is available in lower-star Hyperspace wild zones; higher-star sources require Special Scan.'),
+  (258, 25800, 27, NULL, 1, 'Mudkip is available in lower-star Hyperspace wild zones. Higher-star sources require Special Scan.'),
   -- #0046 Marshtomp - Evolution
   (259, 25900, 27, NULL, 7, NULL),
   -- #0047 Swampert - Evolution
-  (260, 26000, 27, NULL, 7, 'Swampert evolves from Marshtomp; source also lists high-star wild-zone encounters.'),
+  (260, 26000, 27, NULL, 7, 'Swampert evolves from Marshtomp. Source also lists high-star wild-zone encounters.'),
   -- #0048 Feebas - Native Encounter
   (349, 34900, 27, NULL, 1, NULL),
   -- #0049 Milotic - Evolution
@@ -208,7 +208,7 @@ VALUES
   -- #0082 Staravia - Native Encounter
   (397, 39700, 27, NULL, 1, NULL),
   -- #0083 Staraptor - Evolution
-  (398, 39800, 27, NULL, 7, 'Staraptor evolves from Staravia; source also lists a one-time Hyperspace Hunting Grounds encounter.'),
+  (398, 39800, 27, NULL, 7, 'Staraptor evolves from Staravia. Source also lists a one-time Hyperspace Hunting Grounds encounter.'),
   -- #0084 Spoink - Native Encounter
   (325, 32500, 27, NULL, 1, NULL),
   -- #0085 Grumpig - Native Encounter

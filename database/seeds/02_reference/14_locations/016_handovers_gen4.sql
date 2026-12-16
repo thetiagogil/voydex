@@ -154,7 +154,7 @@ VALUES
   (213, 21300, 85, 10, NULL, 27, 20, 20, 'He asks you to look after it', 'Kirk', NULL, NULL, 'Shuckie', NULL, NULL),
   -- Olivine Gym in hgss
   -- Steelix (trade), holds Soothe Bell
-  (208, 20800, 103, 10, NULL, 28, NULL, NULL, 'Early afternoons after a rematch; takes any Pokémon of yours', 'Jasmine', NULL, NULL, 'Rusty', 450, NULL),
+  (208, 20800, 103, 10, NULL, 28, NULL, NULL, 'Early afternoons after a rematch. Takes any Pokémon of yours', 'Jasmine', NULL, NULL, 'Rusty', 450, NULL),
   -- Mt. Mortar in hgss
   -- Tyrogue (gift)
   (236, 23600, 97, 10, NULL, 27, 10, 10, 'After you beat him', 'Kiyo', NULL, NULL, NULL, NULL, NULL),
@@ -200,17 +200,17 @@ VALUES
   (410, 41000, 105, 10, NULL, 29, 20, 20, 'Bring the Armor Fossil', 'A Pewter Museum scientist', NULL, NULL, NULL, NULL, NULL),
   -- Professor Oak's Laboratory in hgss
   -- Bulbasaur (gift)
-  (1, 100, 35, 10, NULL, 27, 5, 5, 'After you beat Red; pick one', 'Professor Oak', NULL, NULL, NULL, NULL, NULL),
+  (1, 100, 35, 10, NULL, 27, 5, 5, 'After you beat Red, pick one', 'Professor Oak', NULL, NULL, NULL, NULL, NULL),
   -- Charmander (gift)
-  (4, 400, 35, 10, NULL, 27, 5, 5, 'After you beat Red; pick one', 'Professor Oak', NULL, NULL, NULL, NULL, NULL),
+  (4, 400, 35, 10, NULL, 27, 5, 5, 'After you beat Red, pick one', 'Professor Oak', NULL, NULL, NULL, NULL, NULL),
   -- Squirtle (gift)
-  (7, 700, 35, 10, NULL, 27, 5, 5, 'After you beat Red; pick one', 'Professor Oak', NULL, NULL, NULL, NULL, NULL),
+  (7, 700, 35, 10, NULL, 27, 5, 5, 'After you beat Red, pick one', 'Professor Oak', NULL, NULL, NULL, NULL, NULL),
   -- Silph Co. in hgss
   -- Treecko (gift)
-  (252, 25200, 67, 10, NULL, 27, 5, 5, 'After you beat Red and get a Kanto partner; pick one', 'Steven', NULL, NULL, NULL, NULL, NULL),
+  (252, 25200, 67, 10, NULL, 27, 5, 5, 'After you beat Red and get a Kanto partner, pick one', 'Steven', NULL, NULL, NULL, NULL, NULL),
   -- Torchic (gift)
-  (255, 25500, 67, 10, NULL, 27, 5, 5, 'After you beat Red and get a Kanto partner; pick one', 'Steven', NULL, NULL, NULL, NULL, NULL),
+  (255, 25500, 67, 10, NULL, 27, 5, 5, 'After you beat Red and get a Kanto partner, pick one', 'Steven', NULL, NULL, NULL, NULL, NULL),
   -- Mudkip (gift)
-  (258, 25800, 67, 10, NULL, 27, 5, 5, 'After you beat Red and get a Kanto partner; pick one', 'Steven', NULL, NULL, NULL, NULL, NULL),
+  (258, 25800, 67, 10, NULL, 27, 5, 5, 'After you beat Red and get a Kanto partner, pick one', 'Steven', NULL, NULL, NULL, NULL, NULL),
   -- Beldum for Forretress, holds Dawn Stone
   (374, 37400, 67, 10, NULL, 28, NULL, NULL, NULL, 'Steven', 205, 20500, 'Iron', 77, NULL);

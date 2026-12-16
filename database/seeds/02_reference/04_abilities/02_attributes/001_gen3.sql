@@ -15,7 +15,7 @@
 INSERT INTO reference.ability_attributes (ability_id, version_group_start_id, effect_summary)
 VALUES
   -- Stench
-  (1, 5, 'No battle effect; no overworld effect before Emerald.'),
+  (1, 5, 'No battle effect. No overworld effect before Emerald.'),
   -- Drizzle
   (2, 5, 'Summons rain indefinitely when entering battle.'),
   -- Speed Boost
@@ -45,7 +45,7 @@ VALUES
   -- Insomnia
   (15, 5, 'Prevents the Pokémon from falling asleep.'),
   -- Color Change
-  (16, 5, 'Changes type after the first hit of a multi-hit move; later hits use the new type.'),
+  (16, 5, 'Changes type after the first hit of a multi-hit move. Later hits use the new type.'),
   -- Immunity
   (17, 5, 'Prevents the Pokémon from getting poisoned.'),
   -- Flash Fire
@@ -57,7 +57,7 @@ VALUES
   -- Suction Cups
   (21, 5, 'Prevents forced switching.'),
   -- Intimidate
-  (22, 5, 'Lowers opposing Attack when entering battle; no overworld effect.'),
+  (22, 5, 'Lowers opposing Attack when entering battle. No overworld effect.'),
   -- Shadow Tag
   (23, 5, 'Prevents opposing Pokémon from fleeing or switching, including Shadow Tag users.'),
   -- Rough Skin
@@ -69,7 +69,7 @@ VALUES
   -- Effect Spore
   (27, 5, 'Contact may poison or cause paralysis or sleep.'),
   -- Synchronize
-  (28, 5, 'Mirrors poison, paralysis, or burn to the attacker; no overworld effect.'),
+  (28, 5, 'Mirrors poison, paralysis, or burn to the attacker. No overworld effect.'),
   -- Clear Body
   (29, 5, 'Prevents stat drops caused by opposing Pokémon.'),
   -- Natural Cure
@@ -83,7 +83,7 @@ VALUES
   -- Chlorophyll
   (34, 5, 'Boosts the Pokémon''s Speed in sunshine.'),
   -- Illuminate
-  (35, 5, 'No battle effect; as lead, increases wild encounter rate.'),
+  (35, 5, 'No battle effect. As lead, increases wild encounter rate.'),
   -- Trace
   (36, 5, 'The Pokémon copies a foe''s Ability.'),
   -- Huge Power
@@ -119,7 +119,7 @@ VALUES
   -- Hyper Cutter
   (52, 5, 'Prevents Attack drops.'),
   -- Pickup
-  (53, 5, 'May pick up items after battle; no battle effect.'),
+  (53, 5, 'May pick up items after battle. No battle effect.'),
   -- Truant
   (54, 5, 'Pokémon can''t attack on consecutive turns.'),
   -- Hustle

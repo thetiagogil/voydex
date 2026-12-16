@@ -2115,7 +2115,7 @@ VALUES
   -- Druddigon - Rock Smash - TM94
   (621, 62100, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 56),
   -- Druddigon - Snarl - TM95
-  (621, 62100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 57),
+  (621, 62100, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 57),
   -- Druddigon - Cut - HM01
   (621, 62100, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 58),
   -- Druddigon - Surf - HM03
@@ -2459,7 +2459,7 @@ VALUES
   -- Pawniard - Rock Smash - TM94
   (624, 62400, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 52),
   -- Pawniard - Snarl - TM95
-  (624, 62400, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 53),
+  (624, 62400, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 53),
   -- Pawniard - Cut - HM01
   (624, 62400, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 54),
   -- Pawniard - Headbutt - Egg Move
@@ -2597,7 +2597,7 @@ VALUES
   -- Bisharp - Rock Smash - TM94
   (625, 62500, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 60),
   -- Bisharp - Snarl - TM95
-  (625, 62500, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 61),
+  (625, 62500, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 61),
   -- Bisharp - Cut - HM01
   (625, 62500, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 62),
   -- Bouffalant - Pursuit - Level 1
@@ -2987,7 +2987,7 @@ VALUES
   -- Vullaby - Rock Smash - TM94
   (629, 62900, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 44),
   -- Vullaby - Snarl - TM95
-  (629, 62900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 45),
+  (629, 62900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 45),
   -- Vullaby - Cut - HM01
   (629, 62900, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 46),
   -- Vullaby - Fly - HM02
@@ -3103,7 +3103,7 @@ VALUES
   -- Mandibuzz - Rock Smash - TM94
   (630, 63000, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 49),
   -- Mandibuzz - Snarl - TM95
-  (630, 63000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White; source-visible but not normally obtainable.', 50),
+  (630, 63000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 50),
   -- Mandibuzz - Cut - HM01
   (630, 63000, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 51),
   -- Mandibuzz - Fly - HM02

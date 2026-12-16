@@ -27,6 +27,6 @@ INSERT INTO tracking.mainline_collectibles (
 )
 VALUES
   -- Zygarde Cells
-  (15001, 15, NULL, 1, 'zygarde-cells', 'Zygarde Cells', 95, 'zygarde-cell', 'All 95 Cells and 5 Cores build a Zygarde with Power Construct that turns Complete in battle; 10 and 50 pieces build its 10% and 50% Formes.', 1, true),
+  (15001, 15, NULL, 1, 'zygarde-cells', 'Zygarde Cells', 95, 'zygarde-cell', 'All 95 Cells and 5 Cores build a Zygarde with Power Construct that turns Complete in battle. Its 10% and 50% Formes take 10 and 50 pieces.', 1, true),
   -- Zygarde Cores
   (15002, 15, NULL, 1, 'zygarde-cores', 'Zygarde Cores', 5, 'zygarde-core', 'Each Core lets the Zygarde Cube teach Zygarde a move: Core Enforcer, Thousand Arrows, Thousand Waves, Extreme Speed and Dragon Dance.', 2, true);

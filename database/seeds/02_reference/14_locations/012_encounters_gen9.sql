@@ -3011,7 +3011,7 @@ VALUES
   (529, 52900, 489, 26, NULL, 5, 28, 37, NULL),
   (530, 53000, 489, 26, NULL, 5, 38, 39, NULL),
   (587, 58700, 489, 26, NULL, 5, 36, 37, NULL),
-  (694, 69400, 489, 26, NULL, 5, 37, 38, 'Day; in clear skies and harsh sunlight'),
+  (694, 69400, 489, 26, NULL, 5, 37, 38, 'Day, in clear skies and harsh sunlight'),
   (530, 53000, 489, 26, NULL, 25, 48, 49, NULL),
   -- Wild Zone 15 in za
   (15, 1500, 490, 26, NULL, 5, 41, 42, 'Day'),

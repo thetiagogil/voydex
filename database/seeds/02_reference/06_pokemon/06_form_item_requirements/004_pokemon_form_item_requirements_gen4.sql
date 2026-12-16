@@ -48,4 +48,4 @@ VALUES
 INSERT INTO reference.pokemon_form_item_requirements (form_id, item_id, generation_start_id, generation_end_id, version_group_start_id, version_group_end_id, requirement_kind, type_effect_scope, type_id, notes)
 VALUES
   -- Giratina (Origin) -> Griseous Orb -> required_held_item
-  (48701, 1, 4, 8, NULL, 21, 'required_held_item', NULL, NULL, 'Used for Origin Forme from Platinum through Sword/Shield and Brilliant Diamond/Shining Pearl; Legends: Arceus and Scarlet/Violet use Griseous Core.');
+  (48701, 1, 4, 8, NULL, 21, 'required_held_item', NULL, NULL, 'Used for Origin Forme from Platinum through Sword/Shield and Brilliant Diamond/Shining Pearl. Legends: Arceus and Scarlet/Violet use Griseous Core.');

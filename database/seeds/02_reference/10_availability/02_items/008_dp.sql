@@ -128,7 +128,7 @@ VALUES
   -- Quick Ball
   (139, 8, NULL, NULL, NULL),
   -- Cherish Ball
-  (140, 8, NULL, NULL, 'Cherish Ball comes only with event Pokémon in this scope; the ball itself cannot be obtained.'),
+  (140, 8, NULL, NULL, 'Cherish Ball comes only with event Pokémon in this scope. The ball itself cannot be obtained.'),
   -- Fossils
   -- Helix Fossil
   (153, 8, NULL, NULL, NULL),

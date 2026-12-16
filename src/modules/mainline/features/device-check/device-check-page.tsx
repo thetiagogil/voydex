@@ -220,7 +220,7 @@ export const DeviceCheckPage = ({ durability }: { durability: Durability }) => {
                 Until the data can be read
               </StatTile>
               <StatTile label="Schema" value={formatMs(result.schemaMs)}>
-                {schemaLabels[result.schema]}; database{" "}
+                {schemaLabels[result.schema]}, database{" "}
                 {formatMs(result.startMs)}
               </StatTile>
               <StatTile
