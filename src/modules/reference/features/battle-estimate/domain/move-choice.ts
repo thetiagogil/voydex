@@ -6,15 +6,46 @@ import {
   type Weather,
 } from "./battle-fighter";
 import { pickOne, type Random } from "./battle-random";
-import { getMoveEffect, type MoveEffect } from "./move-effects";
+import type { MoveChoice } from "./battle-turns";
+import type { MoveEffect } from "./move-effects";
+import {
+  getMoveUse,
+  getStyleChoices,
+  getUseWaits,
+  type MoveUse,
+} from "./move-styles";
 
 /*
  * How each side picks its move. The player plays their best hit. An in-game
  * trainer plays as the games' trainers do: a boss (Gym Leader, Elite Four,
  * Champion, rival) goes for the knockout and its strongest hit, and uses a
  * status move when it helps. Other trainers pick at random among moves that
- * would do something.
+ * would do something. In a game with move styles, the player and a boss
+ * also pick the style that would knock the target out soonest, and other
+ * trainers keep to the standard style.
  */
+
+/*
+ * How much time `uses` uses of a move in a row cost on a timeline: each
+ * time the user's wait for its next turn, less the push on the target's,
+ * with an agile move's waits fading the more it's used in a row.
+ */
+const getTimeCost = (
+  attacker: Fighter,
+  use: MoveUse,
+  uses: number,
+  actionTime: number,
+) => {
+  let time = 0;
+
+  for (let count = 0; count < uses; count += 1) {
+    const waits = getUseWaits(attacker.agileStreak + count, use);
+
+    time += Math.max(1, actionTime + waits.user - waits.target);
+  }
+
+  return time;
+};
 
 /* A move's expected damage on the target this turn, as a share of the target's HP left. */
 const getExpectedShare = ({
@@ -53,6 +84,37 @@ const getExpectedShare = ({
 };
 
 /*
+ * How many uses of a move it takes, on average, to knock the target out:
+ * whole hits, so a move just short of a knockout needs one more. Infinite
+ * for a move that does no damage.
+ */
+const getUsesToKnockOut = ({
+  defender,
+  effect,
+  move,
+  rolls,
+}: {
+  defender: Fighter;
+  effect: MoveEffect;
+  move: BattleMove;
+  rolls: number[];
+}) => {
+  const average = rolls.length
+    ? rolls.reduce((sum, value) => sum + value, 0) / rolls.length
+    : 0;
+
+  if (move.category === "status" || effect.ohko || average <= 0) {
+    return Infinity;
+  }
+
+  const hits = effect.multihit
+    ? (effect.multihit[0] + effect.multihit[1]) / 2
+    : 1;
+
+  return Math.ceil(defender.hp / (average * hits));
+};
+
+/*
  * Whether a status move would do anything now: a condition the target can
  * take, a stat stage that can still move, healing with HP to heal.
  */
@@ -60,8 +122,11 @@ const isUsefulStatusMove = (
   attacker: Fighter,
   defender: Fighter,
   effect: MoveEffect,
-  generation: number,
+  rules: RuleBook,
 ) => {
+  const { generation } = rules.game;
+  const maxStage = rules.maxStage ?? 6;
+
   if (effect.status) {
     return canTakeStatus(defender, effect.status, generation);
   }
@@ -84,7 +149,7 @@ const isUsefulStatusMove = (
     return Object.entries(effect.boosts).some(([stat, change]) => {
       const stage = target.boosts[stat as keyof typeof target.boosts];
 
-      return change > 0 ? stage < 6 : stage > -6;
+      return change > 0 ? stage < maxStage : stage > -maxStage;
     });
   }
 
@@ -136,44 +201,82 @@ export const pickMove = ({
   random: Random;
   rules: RuleBook;
   weather: Weather | null;
-}): { index: number; useZ: boolean } => {
-  const { generation } = rules.game;
-  const options = attacker.pokemon.moves.map((move, index) => {
-    const effect = getMoveEffect(move.slug, generation);
-    const useZ =
-      Boolean(move.zMoveName) && !attacker.zUsed && attacker.item !== null;
-    const rolls =
-      move.category === "status"
-        ? []
-        : rules.getRolls({
-            attacker,
-            crit: false,
-            defender,
-            move,
-            useMax: attacker.dynamaxTurns > 0,
-            useZ,
-            weather,
-          });
-    const share = getExpectedShare({ attacker, defender, effect, move, rolls });
-    /* Its smallest roll knocks the target out. */
-    const knocksOut =
-      rolls.length > 0 && !effect.ohko && Math.min(...rolls) >= defender.hp;
-    const useful =
-      move.category === "status"
-        ? isUsefulStatusMove(attacker, defender, effect, generation)
-        : share > 0;
+}): MoveChoice => {
+  const options = attacker.pokemon.moves.flatMap((baseMove, index) =>
+    getStyleChoices(attacker, baseMove, rules).map((style) => {
+      const use = getMoveUse(rules, baseMove, style);
+      const { effect, move } = use;
+      const useZ =
+        Boolean(move.zMoveName) && !attacker.zUsed && attacker.item !== null;
+      const rolls =
+        move.category === "status"
+          ? []
+          : rules.getRolls({
+              attacker,
+              crit: false,
+              defender,
+              move,
+              useMax: attacker.dynamaxTurns > 0,
+              useZ,
+              weather,
+            });
+      const share = getExpectedShare({
+        attacker,
+        defender,
+        effect,
+        move,
+        rolls,
+      });
+      /* Its smallest roll knocks the target out. */
+      const knocksOut =
+        rolls.length > 0 && !effect.ohko && Math.min(...rolls) >= defender.hp;
+      const useful =
+        move.category === "status"
+          ? isUsefulStatusMove(attacker, defender, effect, rules)
+          : share > 0;
+      const actionTime = rules.getActionTime?.(attacker) ?? null;
+      const cost =
+        actionTime === null ? 1 : getTimeCost(attacker, use, 1, actionTime);
+      /*
+       * On a timeline, a hit is worth how soon it would knock the target
+       * out, used again and again: a weaker, quicker style only wins when
+       * it doesn't need an extra hit for it. Elsewhere, by its damage now.
+       */
+      const uses = getUsesToKnockOut({ defender, effect, move, rolls });
+      const hitScore =
+        actionTime === null
+          ? share
+          : uses === Infinity
+            ? 0
+            : (move.accuracy === null ? 1 : move.accuracy / 100) /
+              getTimeCost(attacker, use, uses, actionTime);
 
-    return { effect, index, knocksOut, move, share, useful, useZ };
+      return {
+        cost,
+        effect,
+        hitScore,
+        index,
+        knocksOut,
+        move,
+        style,
+        useful,
+        useZ,
+      };
+    }),
+  );
+  const choose = (option: (typeof options)[number]): MoveChoice => ({
+    index: option.index,
+    style: option.style,
+    useZ: option.useZ,
   });
 
   if (attacker.picker === "basic-trainer") {
     const useful = options.filter((option) => option.useful);
-    const picked = pickOne(random, useful.length ? useful : options);
 
-    return { index: picked.index, useZ: picked.useZ };
+    return choose(pickOne(random, useful.length ? useful : options));
   }
 
-  /* A move that surely knocks out wins, the most accurate first. */
+  /* A move that surely knocks out wins, the most accurate first, then the quickest. */
   const knockouts = options.filter(
     (option) =>
       !option.effect.charge &&
@@ -184,28 +287,33 @@ export const pickMove = ({
   if (knockouts.length) {
     const best = knockouts.reduce((left, right) =>
       (right.move.accuracy ?? 101) > (left.move.accuracy ?? 101) ||
-      right.move.priority > left.move.priority
+      right.move.priority > left.move.priority ||
+      ((right.move.accuracy ?? 101) === (left.move.accuracy ?? 101) &&
+        right.move.priority === left.move.priority &&
+        right.cost < left.cost)
         ? right
         : left,
     );
 
-    return { index: best.index, useZ: best.useZ };
+    return choose(best);
   }
 
   const scored = options.map((option) => ({
     ...option,
     score:
       option.move.category === "status"
-        ? attacker.picker === "smart-trainer" && option.useful
+        ? attacker.picker === "smart-trainer" &&
+          option.useful &&
+          option.style !== "agile" &&
+          option.style !== "strong"
           ? getStatusScore(attacker, defender, option.effect)
           : -1
         : option.effect.selfDestruct && attacker.picker === "player"
           ? -1
-          : option.share,
+          : option.hitScore,
   }));
   const top = Math.max(...scored.map((option) => option.score));
   const best = scored.filter((option) => option.score >= top - 1e-9);
-  const picked = pickOne(random, best);
 
-  return { index: picked.index, useZ: picked.useZ };
+  return choose(pickOne(random, best));
 };

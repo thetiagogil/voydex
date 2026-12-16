@@ -2891,6 +2891,70 @@ export type Database = {
           },
         ];
       };
+      move_style_attributes: {
+        Row: {
+          accuracy: number | null;
+          created_at: string;
+          crit_stage: number;
+          damage_hp_percent: number | null;
+          effect_chance: number | null;
+          effect_turns: number | null;
+          max_hp_percent: number | null;
+          move_id: number;
+          power: number | null;
+          style: string;
+          target_wait: number;
+          user_wait: number;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          accuracy?: number | null;
+          created_at?: string;
+          crit_stage?: number;
+          damage_hp_percent?: number | null;
+          effect_chance?: number | null;
+          effect_turns?: number | null;
+          max_hp_percent?: number | null;
+          move_id: number;
+          power?: number | null;
+          style: string;
+          target_wait?: number;
+          user_wait?: number;
+          version_group_id: number;
+        };
+        Update: {
+          accuracy?: number | null;
+          created_at?: string;
+          crit_stage?: number;
+          damage_hp_percent?: number | null;
+          effect_chance?: number | null;
+          effect_turns?: number | null;
+          max_hp_percent?: number | null;
+          move_id?: number;
+          power?: number | null;
+          style?: string;
+          target_wait?: number;
+          user_wait?: number;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "move_style_attributes_move_id_fkey";
+            columns: ["move_id"];
+            isOneToOne: false;
+            referencedRelation: "moves";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "move_style_attributes_version_group_id_fkey";
+            columns: ["version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "version_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       move_version_group_attributes: {
         Row: {
           accuracy: number | null;

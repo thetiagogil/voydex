@@ -15,6 +15,7 @@ import { readZMoveSources } from "@/modules/reference/features/pokemon/server/ba
 import { toBaseStats } from "@/modules/reference/features/pokemon/domain/battle-math";
 import { applyMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/data/move-attribute-overrides";
 import { readMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/server/move-override-reader";
+import { readMoveStyles } from "@/modules/reference/features/battle-estimate/server/move-style-reader";
 import { readLegendarySpecies } from "@/modules/reference/features/pokemon/server/legendary-species-reader";
 import { readFormTypeSlugs } from "@/modules/reference/features/pokemon/server/form-type-reader";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
@@ -516,7 +517,7 @@ export const readMainlinePlayStoryMatchupRows = async (
     versionGroupId = null,
   }: { teamsThen?: boolean; versionGroupId?: number | null } = {},
 ): Promise<StoryMatchupsRows> => {
-  const [categoriesResult, milestonesResult, snapshotEvents] =
+  const [categoriesResult, milestonesResult, snapshotEvents, moveStylesBySlug] =
     await Promise.all([
       supabase
         .schema("views")
@@ -533,6 +534,10 @@ export const readMainlinePlayStoryMatchupRows = async (
       teamsThen
         ? readMainlinePlayMilestoneTimelineSnapshots(supabase, playId)
         : [],
+      /* Level caps read levels only, so no move is read. */
+      generationId !== null
+        ? readMoveStyles(supabase, versionGroupId)
+        : new Map(),
     ]);
 
   if (categoriesResult.error || milestonesResult.error) {
@@ -586,6 +591,7 @@ export const readMainlinePlayStoryMatchupRows = async (
 
   return {
     ...teams,
+    moveStylesBySlug,
     opponentGameIdById: new Map(
       (opponentsResult?.data ?? []).map((opponent) => [
         opponent.id,

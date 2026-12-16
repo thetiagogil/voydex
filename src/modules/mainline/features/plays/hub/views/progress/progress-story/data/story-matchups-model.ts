@@ -32,7 +32,10 @@ import {
 import type { LegendaryRarity } from "@/modules/reference/features/pokemon/types";
 import type { BattleEstimator } from "@/modules/reference/features/battle-estimate/domain/battle-estimator";
 import { toBattleGame } from "@/modules/reference/features/battle-estimate/domain/battle-game";
-import type { BattleGame } from "@/modules/reference/features/battle-estimate/types";
+import type {
+  BattleGame,
+  BattleMoveStyles,
+} from "@/modules/reference/features/battle-estimate/types";
 import { getDefensiveTypeMultiplier } from "@/modules/reference/features/pokemon/domain/type-effectiveness";
 import {
   isPokemonTypeSlug,
@@ -162,6 +165,8 @@ const getChoiceMilestoneKey = (choiceKey: string) =>
 export type StoryMatchupsRows = {
   /* The choices the Play has recorded, such as its starter, by `getStoryChoiceKey`. */
   chosenChoiceKeys: ReadonlySet<string>;
+  /* Each move's numbers in every style, by its slug, where the game has move styles. */
+  moveStylesBySlug: ReadonlyMap<string, BattleMoveStyles>;
   opponentGameIdById: ReadonlyMap<number, number | null>;
   orderedMilestones: StoryMatchupMilestone[];
   partyRows: StoryOpponentPartyRow[];
@@ -1378,7 +1383,11 @@ export const buildPlayStoryMatchups = async ({
       /* Legends: Z-A's battles are fought in real time: read by the battle math alone. */
       estimate:
         createEstimator && game.ruleSet !== "legends-za"
-          ? createStoryEstimate(createEstimator(game), game)
+          ? createStoryEstimate(
+              createEstimator(game),
+              game,
+              storyRows.moveStylesBySlug,
+            )
           : null,
       generationOrder: generation.sort_order,
       mechanics,

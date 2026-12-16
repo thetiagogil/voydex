@@ -272,8 +272,15 @@ sources remain authoritative for game-specific mechanics and availability.
 - Evolution edges, mechanics, move/ability attributes, and type matchups retain
   generation boundaries when behavior changed. A change row starts in the
   first generation that has the new value (Flamethrower 90 starts in
-  Generation VI). Let's Go values that differ from their generation are
-  version-group overrides, never generation rows.
+  Generation VI). Let's Go and Legends: Arceus values that differ from their
+  generation are version-group overrides, never generation rows.
+- Legends: Arceus moves have three styles in `reference.move_style_attributes`
+  (game data, every value checked against Bulbapedia): power and accuracy per
+  style, what each adds to the user's and the target's wait for their next
+  turn, the added effect's chance and turns, crit stage, drain or recoil and
+  healing or HP cost. The standard row repeats the game's own move row (pgTAP
+  920). Teleport, Mimic and Splash can never be mastered and have only the
+  standard row.
 - Evolution edges that only exist in some games (regional forms, location
   methods) are scoped to those version groups. A game reads, for each
   Pokémon evolving into a species, the rows scoped to its version group (an

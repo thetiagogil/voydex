@@ -24,6 +24,32 @@ export type BattleGame = {
 
 export type BattleCategory = "physical" | "special" | "status";
 
+/* A move's styles, in a game that has them (Legends: Arceus). */
+export type MoveStyleSlug = "agile" | "standard" | "strong";
+
+/* One move's numbers in one style. */
+export type BattleMoveStyle = {
+  /* Out of 100; null for a move that never misses. */
+  accuracy: number | null;
+  /* Extra critical-hit stages. */
+  critStage: number;
+  /* HP the user gets from the damage it deals, as a share: drain above 0, recoil below. */
+  damageHpShare: number | null;
+  /* The added effect's chance out of 100; null when there's none or it always happens. */
+  effectChance: number | null;
+  /* How many turns its status condition or stat change lasts; null for none. */
+  effectTurns: number | null;
+  /* HP the user gets as a share of its full HP: healing above 0, a cost below. */
+  maxHpShare: number | null;
+  power: number | null;
+  /* What it adds to the target's wait for its next turn. */
+  targetWait: number;
+  /* What it adds to the user's wait for its next turn; below 0 brings it sooner. */
+  userWait: number;
+};
+
+export type BattleMoveStyles = Partial<Record<MoveStyleSlug, BattleMoveStyle>>;
+
 /* One move as this game has it. */
 export type BattleMove = {
   /* Out of 100; null for a move that never misses. */
@@ -35,6 +61,8 @@ export type BattleMove = {
   priority: number;
   /* Null for a move read from a type alone, when the real moves aren't known. */
   slug: string | null;
+  /* Its numbers in each style, in a game with move styles; absent elsewhere. */
+  styles?: BattleMoveStyles;
   /* The type it hits with (Tera Blast's Tera Type, Judgment's plate already applied). */
   typeSlug: PokemonTypeSlug;
   /* The Z-Move its held Z-Crystal turns it into, by name; null for none. */

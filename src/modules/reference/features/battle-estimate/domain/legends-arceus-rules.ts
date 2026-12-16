@@ -2,14 +2,24 @@ import { Generations, toID } from "@smogon/calc";
 
 import { getDefensiveTypeMultiplier } from "@/modules/reference/features/pokemon/domain/type-effectiveness";
 
-import type { BattleGame, BattlePokemon } from "../types";
+import type {
+  BattleGame,
+  BattleMove,
+  BattlePokemon,
+  MoveStyleSlug,
+} from "../types";
 import type { BattleStats, Fighter, RuleBook } from "./battle-fighter";
+import {
+  getMoveEffect,
+  type MoveEffect,
+  type StatBoosts,
+} from "./move-effects";
 
 /*
- * Legends: Arceus's rules, in its Standard style (no Agile or Strong
- * moves): its own stat and damage formulas, a type chart where a double
- * weakness is 2.5× and a double resistance 0.4×, and turns that come by
- * Speed on a timeline instead of one each. Its Pokémon have natures but no
+ * Legends: Arceus's rules: its own stat and damage formulas, a type chart
+ * where a double weakness is 2.5× and a double resistance 0.4×, turns that
+ * come by Speed on a timeline instead of one each, and moves used in a
+ * standard, agile or strong style. Its Pokémon have natures but no
  * abilities or held items, and the trainers' effort levels aren't known, so
  * every Pokémon fights at effort level 0.
  */
@@ -97,6 +107,127 @@ const actionTimes: [number, number][] = [
 export const getActionTime = (speed: number) =>
   actionTimes.find(([limit]) => speed <= limit)?.[1] ?? 5;
 
+/*
+ * Its stat changes come in two: power (Attack and Sp. Atk together) and
+ * guard (Defense and Sp. Def together), one step up or down. It has no
+ * Speed, accuracy or evasion stages.
+ */
+const toPowerAndGuard = (boosts: StatBoosts | undefined) => {
+  if (!boosts) {
+    return undefined;
+  }
+
+  const changes: StatBoosts = {};
+
+  for (const [stat, change] of Object.entries(boosts)) {
+    const step = Math.sign(change);
+
+    if (stat === "atk" || stat === "spa") {
+      changes.atk = step;
+      changes.spa = step;
+    } else if (stat === "def" || stat === "spd") {
+      changes.def = step;
+      changes.spd = step;
+    }
+  }
+
+  return Object.keys(changes).length ? changes : undefined;
+};
+
+/*
+ * A move as it plays in a style. Its numbers, its added effect's chance
+ * and turns, its crit stage, draining, recoil, healing and HP cost come
+ * from that style. Flinching is replaced by the push on the target's wait,
+ * and no move hits more than once, charges first or needs a rest after:
+ * its waits carry that. A move without style numbers plays as standard,
+ * with its own numbers.
+ */
+const playMoveStyle = (move: BattleMove, style: MoveStyleSlug) => {
+  const base = getMoveEffect(move.slug, 8);
+  const numbers = move.styles?.[style] ?? move.styles?.standard;
+  const secondaries = (base.secondaries ?? []).flatMap((secondary) => {
+    const boosts = toPowerAndGuard(secondary.boosts);
+
+    return secondary.status || boosts
+      ? [
+          {
+            boosts,
+            chance: numbers?.effectChance ?? secondary.chance,
+            self: secondary.self,
+            status: secondary.status,
+          },
+        ]
+      : [];
+  });
+  const effect: MoveEffect = {
+    alwaysCrit: base.alwaysCrit,
+    boosts: toPowerAndGuard(base.boosts),
+    boostsSelf: base.boostsSelf,
+    confuse: base.confuse,
+    crit: numbers ? numbers.critStage : base.crit,
+    drain: numbers
+      ? numbers.damageHpShare !== null && numbers.damageHpShare > 0
+        ? numbers.damageHpShare
+        : undefined
+      : base.drain,
+    heal: numbers
+      ? numbers.maxHpShare !== null && numbers.maxHpShare > 0
+        ? numbers.maxHpShare
+        : undefined
+      : base.heal,
+    hpCost:
+      numbers?.maxHpShare !== null &&
+      numbers?.maxHpShare !== undefined &&
+      numbers.maxHpShare < 0
+        ? -numbers.maxHpShare
+        : undefined,
+    protect: base.protect,
+    recoil: numbers
+      ? numbers.damageHpShare !== null && numbers.damageHpShare < 0
+        ? -numbers.damageHpShare
+        : undefined
+      : base.recoil,
+    rest: base.rest,
+    secondaries: secondaries.length ? secondaries : undefined,
+    selfBoosts: toPowerAndGuard(base.selfBoosts),
+    selfDestruct: numbers ? false : base.selfDestruct,
+    status: base.status,
+    turns: numbers?.effectTurns ?? undefined,
+    yawn: base.yawn,
+  };
+
+  return {
+    effect,
+    move: numbers
+      ? { ...move, accuracy: numbers.accuracy, power: numbers.power }
+      : move,
+    targetWait: numbers?.targetWait ?? 0,
+    userWait: numbers?.userWait ?? 0,
+  };
+};
+
+/* Each move in each style is worked out once, as every turn asks again. */
+const styledMoves = new WeakMap<
+  BattleMove,
+  Map<MoveStyleSlug, ReturnType<typeof playMoveStyle>>
+>();
+
+const useMoveStyle = (move: BattleMove, style: MoveStyleSlug) => {
+  const byStyle = styledMoves.get(move) ?? new Map();
+  const kept = byStyle.get(style);
+
+  if (kept) {
+    return kept;
+  }
+
+  const used = playMoveStyle(move, style);
+
+  byStyle.set(style, used);
+  styledMoves.set(move, byStyle);
+
+  return used;
+};
+
 export const createLegendsArceusRules = (game: BattleGame): RuleBook => ({
   game,
   getActionTime: (fighter) =>
@@ -162,4 +293,6 @@ export const createLegendsArceusRules = (game: BattleGame): RuleBook => ({
   },
   getStats,
   isContact: () => false,
+  maxStage: 1,
+  useMoveStyle,
 });

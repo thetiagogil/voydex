@@ -8,6 +8,7 @@ import type { BattleEstimator } from "@/modules/reference/features/battle-estima
 import type {
   BattleGame,
   BattleMove,
+  BattleMoveStyles,
   BattleSide,
   MovePicker,
 } from "@/modules/reference/features/battle-estimate/types";
@@ -78,6 +79,7 @@ const toYourSide = (
   member: MainlinePlayTeamMember,
   game: BattleGame,
   fallbackLevel: number,
+  moveStylesBySlug: ReadonlyMap<string, BattleMoveStyles>,
 ): BattleSide => {
   const baseStats = member.baseStats ?? middlingStats;
   const level = member.level ?? fallbackLevel;
@@ -98,6 +100,7 @@ const toYourSide = (
             power: move.attributes?.power ?? null,
             priority: move.attributes?.priority ?? 0,
             slug: move.slug,
+            styles: moveStylesBySlug.get(move.slug),
             typeSlug,
             zMoveName: null,
           },
@@ -134,6 +137,7 @@ const toTheirSide = (
   pokemon: StoryOpponentPokemon,
   game: BattleGame,
   picker: MovePicker,
+  moveStylesBySlug: ReadonlyMap<string, BattleMoveStyles>,
 ): BattleSide => {
   const baseStats = pokemon.baseStats ?? middlingStats;
   const isTera = pokemon.mechanic?.kind === "tera";
@@ -161,6 +165,7 @@ const toTheirSide = (
         power: move.power,
         priority: move.priority,
         slug: move.slug,
+        styles: moveStylesBySlug.get(move.slug),
         typeSlug,
         zMoveName: move.zMoveName,
       },
@@ -199,13 +204,15 @@ const toTheirSide = (
 };
 
 /*
- * The estimate for a Play's game. Each of yours and theirs is turned into a
- * fighter once and kept, so every battle and every pick of your team reuses
- * the damage already worked out for it.
+ * The estimate for a Play's game, with each move's styles where the game
+ * has them. Each of yours and theirs is turned into a fighter once and
+ * kept, so every battle and every pick of your team reuses the damage
+ * already worked out for it.
  */
 export const createStoryEstimate = (
   estimator: BattleEstimator,
   game: BattleGame,
+  moveStylesBySlug: ReadonlyMap<string, BattleMoveStyles> = new Map(),
 ) => {
   const yours = new WeakMap<MainlinePlayTeamMember, Map<number, BattleSide>>();
   const theirs = new WeakMap<
@@ -218,7 +225,9 @@ export const createStoryEstimate = (
     game,
     theirSide: (pokemon: StoryOpponentPokemon, picker: MovePicker) => {
       const byPicker = theirs.get(pokemon) ?? new Map<MovePicker, BattleSide>();
-      const side = byPicker.get(picker) ?? toTheirSide(pokemon, game, picker);
+      const side =
+        byPicker.get(picker) ??
+        toTheirSide(pokemon, game, picker, moveStylesBySlug);
 
       byPicker.set(picker, side);
       theirs.set(pokemon, byPicker);
@@ -228,7 +237,8 @@ export const createStoryEstimate = (
     yourSide: (member: MainlinePlayTeamMember, fallbackLevel: number) => {
       const level = member.level ?? fallbackLevel;
       const byLevel = yours.get(member) ?? new Map<number, BattleSide>();
-      const side = byLevel.get(level) ?? toYourSide(member, game, level);
+      const side =
+        byLevel.get(level) ?? toYourSide(member, game, level, moveStylesBySlug);
 
       byLevel.set(level, side);
       yours.set(member, byLevel);

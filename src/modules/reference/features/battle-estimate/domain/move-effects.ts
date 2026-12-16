@@ -40,6 +40,8 @@ export type MoveEffect = {
   drain?: number;
   /* Share of its full HP the user gets back (Recover: 0.5). */
   heal?: number;
+  /* Share of its full HP the user pays to use it (Legends: Arceus's Self-Destruct: 0.8). */
+  hpCost?: number;
   /* How many times it hits: [2, 5] for Fury Attack, [2, 2] for Double Kick. */
   multihit?: [number, number];
   /* It knocks out in one hit if it lands (Fissure). */
@@ -61,6 +63,11 @@ export type MoveEffect = {
   semiInvulnerable?: boolean;
   /* A status move's condition (Thunder Wave: "par"). */
   status?: StatusSlug;
+  /*
+   * How many turns its status condition and stat changes last, in a game
+   * where they wear off (Legends: Arceus); for good without it.
+   */
+  turns?: number;
   /* It makes the target drowsy, to fall asleep at the end of the next turn. */
   yawn?: boolean;
 };
