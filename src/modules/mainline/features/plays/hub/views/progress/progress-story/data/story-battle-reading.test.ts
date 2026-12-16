@@ -88,7 +88,7 @@ const opponent = (
   abilities: [],
   baseStats: null,
   boss: null,
-  speciesName: name,
+  cardName: name,
   formSlug: name.toLowerCase(),
   heldItem: null,
   imageUrl: null,

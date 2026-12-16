@@ -602,7 +602,7 @@ const groupParties = (
         zMoveName: hasZMoves ? move.zMoveName : null,
       })),
       name: row.name,
-      speciesName: row.speciesName,
+      cardName: row.battleFormMechanic ? row.name : row.speciesName,
       teraType:
         mechanic?.kind === "tera" ? typeOf(row.teraType?.typeId ?? null) : null,
       types: [typeOf(row.primaryTypeId), typeOf(row.secondaryTypeId)].filter(

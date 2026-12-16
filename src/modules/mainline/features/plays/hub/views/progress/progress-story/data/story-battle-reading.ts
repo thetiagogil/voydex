@@ -108,8 +108,11 @@ export type StoryOpponentPokemon = {
   moves: StoryOpponentMove[];
   /* Its form's name: "Gourgeist (Small)", "Mega Chandelure". */
   name: string;
-  /* Its species' name, which its card shows: "Gourgeist", "Chandelure". */
-  speciesName: string;
+  /*
+   * The name its card shows: its species' ("Gourgeist" for "Gourgeist
+   * (Small)"), but a battle form's own ("Mega Chandelure").
+   */
+  cardName: string;
   /*
    * The type it Terastallizes into, which replaces its own types for what
    * hits it; null when it doesn't, or Terastallizes into Stellar, which

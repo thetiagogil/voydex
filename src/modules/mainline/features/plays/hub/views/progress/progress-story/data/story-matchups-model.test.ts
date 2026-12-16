@@ -1731,6 +1731,21 @@ describe("buildStoryMatchupsModel with battle mechanics", () => {
     expect(gardevoir?.heldItem?.name).toBe("Gardevoirite");
   });
 
+  it("shows a form by its species' name on its card, but a Mega by its own", () => {
+    const [pumpkin, mega] = [
+      row({ name: "Gourgeist (Small)", speciesName: "Gourgeist" }),
+      row({
+        battleFormMechanic: "mega-evolution",
+        name: "Mega Chandelure",
+        speciesName: "Chandelure",
+      }),
+    ].map((one) => build([one], scarletViolet));
+
+    expect(pumpkin?.cardName).toBe("Gourgeist");
+    expect(pumpkin?.name).toBe("Gourgeist (Small)");
+    expect(mega?.cardName).toBe("Mega Chandelure");
+  });
+
   it("names no held item in a game without them", () => {
     const pokemon = build(
       [
