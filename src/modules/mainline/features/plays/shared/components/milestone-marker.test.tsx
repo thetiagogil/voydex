@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { appIcons } from "@/shared/components/app-icon";
+
 import { MilestoneMarker } from "./milestone-marker";
 
 const render = (props: Partial<Parameters<typeof MilestoneMarker>[0]> = {}) =>
@@ -158,5 +160,35 @@ describe("MilestoneMarker", () => {
 
   it("never moves on load", () => {
     expect(render({ state: "done" })).not.toContain("animate-");
+  });
+
+  it("shows the next one's own picture in colour inside its ring, with ahead=art", () => {
+    const markup = render({
+      ahead: "art",
+      badge: {
+        imageUrl: "https://assets.test/badges/boulder.webp",
+        type: "rock",
+      },
+      state: "next",
+    });
+
+    expect(markup).toContain("boulder.webp");
+    expect(markup).toContain("inset-ring-calm");
+    expect(markup).not.toContain("grayscale");
+  });
+
+  it("holds the objective flag in the next ring without ahead=art", () => {
+    expect(render({ state: "next" })).toContain("lucide-flag");
+  });
+
+  it("shows its place's mark ahead and once recorded", () => {
+    const place = { icon: appIcons.places.haunted, kind: "place" as const };
+
+    expect(
+      render({ ahead: "art", subject: place, typeSlug: "story" }),
+    ).toContain("lucide-ghost");
+    expect(
+      render({ state: "done", subject: place, typeSlug: "story" }),
+    ).toContain("lucide-ghost");
   });
 });
