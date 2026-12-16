@@ -261,6 +261,8 @@ describe("buildStoryMatchupsModel with one opponent fought twice", () => {
       abilities: [],
       ally: null,
       baseStats: null,
+      boss: null,
+      speciesName: name,
       battleFormMechanic: null,
       battleId,
       choiceKey: null,
@@ -325,6 +327,8 @@ describe("buildStoryMatchupsModel with opponent teams", () => {
     abilities: [],
     ally: null,
     baseStats: null,
+    boss: null,
+    speciesName: name,
     battleFormMechanic: null,
     choiceKey: choice ? `10001/${choice.slug}` : null,
     choiceLabel: choice?.label ?? null,
@@ -527,6 +531,8 @@ describe("buildStoryMatchupsModel with a battle only one choice leads to", () =>
     abilities: [],
     ally: null,
     baseStats: null,
+    boss: null,
+    speciesName: name,
     battleFormMechanic: null,
     choiceKey: `10001/${choice.slug}`,
     choiceLabel: choice.label,
@@ -708,6 +714,8 @@ describe("buildStoryMatchupsModel with a team that follows a choice and a varian
     abilities: [],
     ally: null,
     baseStats: null,
+    boss: null,
+    speciesName: name,
     battleFormMechanic: null,
     choiceKey: `10001/${starter.slug}`,
     choiceLabel: starter.label,
@@ -797,6 +805,8 @@ describe("buildStoryMatchupsModel with game and outcome teams", () => {
     abilities: [],
     ally: null,
     baseStats: null,
+    boss: null,
+    speciesName: "Sandslash",
     battleFormMechanic: null,
     choiceKey: null,
     choiceLabel: null,
@@ -878,6 +888,8 @@ describe("buildStoryMatchupsModel with an ally beside you", () => {
     abilities: [],
     ally: null,
     baseStats: null,
+    boss: null,
+    speciesName: "Okidogi",
     battleFormMechanic: null,
     choiceKey: null,
     choiceLabel: null,
@@ -1002,6 +1014,7 @@ describe("buildStoryMatchupsModel with an ally beside you", () => {
       playGameId: 1,
       rows: {
         chosenChoiceKeys: new Set(),
+        bossMovesBySlug: new Map(),
         moveStylesBySlug: new Map(),
         moveTimingsBySlug: new Map(),
         opponentGameIdById: new Map(),
@@ -1049,6 +1062,8 @@ describe("buildStoryMatchupsModel where you may bring only some of your team", (
           abilities: [],
           ally: null,
           baseStats: null,
+          boss: null,
+          speciesName: "Brionne",
           battleFormMechanic: null,
           choiceKey: null,
           choiceLabel: null,
@@ -1099,6 +1114,8 @@ describe("buildStoryMatchupsModel with a rematch", () => {
     abilities: [],
     ally: null,
     baseStats: null,
+    boss: null,
+    speciesName: name,
     battleFormMechanic: null,
     choiceKey: null,
     choiceLabel: null,
@@ -1173,6 +1190,8 @@ describe("buildStoryLevelCap", () => {
     abilities: [],
     ally: null,
     baseStats: null,
+    boss: null,
+    speciesName: `Pokémon ${slot}`,
     battleFormMechanic: null,
     choiceKey: null,
     choiceLabel: null,
@@ -1198,6 +1217,7 @@ describe("buildStoryLevelCap", () => {
       playGameId: 1,
       rows: {
         chosenChoiceKeys: new Set(),
+        bossMovesBySlug: new Map(),
         moveStylesBySlug: new Map(),
         moveTimingsBySlug: new Map(),
         opponentGameIdById: new Map([[5, 2]]),
@@ -1272,6 +1292,7 @@ describe("buildStoryLevelCap", () => {
         playGameId: 2,
         rows: {
           chosenChoiceKeys: new Set(),
+          bossMovesBySlug: new Map(),
           moveStylesBySlug: new Map(),
           moveTimingsBySlug: new Map(),
           opponentGameIdById: new Map(),
@@ -1304,6 +1325,7 @@ describe("buildStoryLevelCap", () => {
       playGameId: 1,
       rows: {
         chosenChoiceKeys: new Set(),
+        bossMovesBySlug: new Map(),
         moveStylesBySlug: new Map(),
         moveTimingsBySlug: new Map(),
         opponentGameIdById: new Map(),
@@ -1377,6 +1399,7 @@ describe("buildStoryLevelCap", () => {
         playGameId: 1,
         rows: {
           chosenChoiceKeys: new Set(),
+          bossMovesBySlug: new Map(),
           moveStylesBySlug: new Map(),
           moveTimingsBySlug: new Map(),
           opponentGameIdById: new Map(),
@@ -1401,6 +1424,8 @@ describe("buildStoryMatchupsModel with legendary encounters", () => {
     abilities: [],
     ally: null,
     baseStats: null,
+    boss: null,
+    speciesName: name,
     battleFormMechanic: null,
     choiceKey: null,
     choiceLabel: null,
@@ -1566,6 +1591,8 @@ describe("buildStoryMatchupsModel with battle mechanics", () => {
     abilities: [],
     ally: null,
     baseStats: null,
+    boss: null,
+    speciesName: "Glimmora",
     battleFormMechanic: null,
     choiceKey: null,
     choiceLabel: null,
@@ -1818,6 +1845,8 @@ describe("buildStoryMatchupsModel telling people from Pokémon", () => {
     abilities: [],
     ally: null,
     baseStats: null,
+    boss: null,
+    speciesName: name,
     battleFormMechanic: null,
     choiceKey: null,
     choiceLabel: null,
@@ -1900,10 +1929,15 @@ describe("buildStoryMatchupsModel in Legends: Z-A", () => {
   });
   const zaGame = toBattleGame(zaMechanics, 9);
   const faced: string[] = [];
+  const bossesFaced: BattleSide["pokemon"][] = [];
   /* An estimate that always wins, noting who it plays against. */
   const estimator = {
     duel: (_your: BattleSide, their: BattleSide) => {
       faced.push(their.pokemon.label);
+
+      if (their.pokemon.boss) {
+        bossesFaced.push(their.pokemon);
+      }
 
       return 1;
     },
@@ -1918,6 +1952,8 @@ describe("buildStoryMatchupsModel in Legends: Z-A", () => {
     abilities: [],
     ally: null,
     baseStats: null,
+    boss: null,
+    speciesName: name,
     battleFormMechanic: null,
     choiceKey: null,
     choiceLabel: null,
@@ -1937,9 +1973,50 @@ describe("buildStoryMatchupsModel in Legends: Z-A", () => {
     variantKey: null,
     variantLabel: null,
   });
+  const rogueAmpharos: StoryOpponentPartyRow = {
+    ...lone(3, "Mega Ampharos"),
+    boss: {
+      cutsNonPlusDamage: true,
+      cutsSuperEffectiveDamage: true,
+      multipliers: { atk: 1, def: 1, hp: 14, spa: 1, spd: 1, spe: 1 },
+    },
+    moves: [
+      {
+        accuracy: 100,
+        damageClass: "special",
+        id: 408,
+        name: "Power Gem",
+        power: 80,
+        priority: 0,
+        slug: "power-gem",
+        typeId: 13,
+        zMoveName: null,
+      },
+    ],
+  };
   const battles = buildStoryMatchupsModel({
     chosenChoiceKeys: new Set(),
-    estimate: createStoryEstimate(estimator, zaGame),
+    estimate: createStoryEstimate(estimator, zaGame, {
+      bossMovesBySlug: new Map([
+        [
+          "power-gem",
+          { cooldown: null, execution: 1, hits: 6, power: 7, windUp: 1 },
+        ],
+      ]),
+      moveStylesBySlug: new Map(),
+      moveTimingsBySlug: new Map([
+        [
+          "power-gem",
+          {
+            cooldown: 8,
+            effectSeconds: null,
+            execution: 0.5,
+            hits: 1,
+            windUp: 0.5,
+          },
+        ],
+      ]),
+    }),
     generationOrder: 9,
     mechanics: zaMechanics,
     members: [grassMember],
@@ -1949,8 +2026,11 @@ describe("buildStoryMatchupsModel in Legends: Z-A", () => {
       milestone(2, [
         { id: 2, name: "Rogue Mega Absol", role: "boss", typeId: 13 },
       ]),
+      milestone(3, [
+        { id: 3, name: "Rogue Mega Ampharos", role: "boss", typeId: 13 },
+      ]),
     ],
-    partyRows: [lone(1, "Golem"), lone(2, "Mega Absol")],
+    partyRows: [lone(1, "Golem"), lone(2, "Mega Absol"), rogueAmpharos],
     playGameId: 45,
     snapshotsByMilestoneId: new Map(),
     types,
@@ -1962,7 +2042,18 @@ describe("buildStoryMatchupsModel in Legends: Z-A", () => {
     expect(battles[0].reading?.realTime).toBe(true);
   });
 
-  it("keeps the reading by levels and types for a rogue Mega", () => {
+  it("plays a rogue Mega out as a boss, with its boss moves", () => {
+    expect(bossesFaced[0]?.label).toBe("Mega Ampharos");
+    expect(bossesFaced[0]?.boss?.multipliers.hp).toBe(14);
+    expect(bossesFaced[0]?.moves[0]).toMatchObject({
+      power: 7,
+      timing: { cooldown: 8, execution: 1, hits: 6, windUp: 1 },
+    });
+    expect(battles[2].members[0].duels[0].outcome).toBe("wins");
+    expect(battles[2].reading?.realTime).toBe(true);
+  });
+
+  it("keeps the reading by levels and types for a rogue Mega without boss numbers", () => {
     expect(faced).not.toContain("Mega Absol");
     expect(battles[1].members[0].duels[0].outcome).not.toBe("wins");
     expect(battles[1].reading?.realTime).toBe(false);

@@ -48,6 +48,7 @@ const getPokemonKey = (pokemon: BattlePokemon) =>
     pokemon.nature,
     pokemon.teraType,
     pokemon.dynamaxes,
+    pokemon.boss ? JSON.stringify(pokemon.boss) : "",
     pokemon.moves
       .map((move) => `${move.slug ?? move.typeSlug}:${move.power}`)
       .join(","),
@@ -77,12 +78,22 @@ export const createBattleEstimator = (
     teamRuns = TEAM_RUNS,
   }: { duelRuns?: number; teamRuns?: number } = {},
 ) => {
-  const rules: RuleBook =
+  /*
+   * The rule books its fights take turns with. Legends: Z-A plays half with
+   * every hit on a rogue Mega a Plus Move and half with none, so its answer
+   * is the middle of the best case and the worst.
+   */
+  const rulesByRun: RuleBook[] =
     game.ruleSet === "legends-arceus"
-      ? createLegendsArceusRules(game)
+      ? [createLegendsArceusRules(game)]
       : game.ruleSet === "legends-za"
-        ? createLegendsZaRules(game)
-        : createMainlineRules(game);
+        ? [
+            createLegendsZaRules(game, { plusMoves: true }),
+            createLegendsZaRules(game, { plusMoves: false }),
+          ]
+        : [createMainlineRules(game)];
+  const getRules = (runIndex: number) =>
+    rulesByRun[runIndex % rulesByRun.length];
   const duelChanceByKey = new Map<string, number>();
 
   const toFighter = (
@@ -94,7 +105,7 @@ export const createBattleEstimator = (
       ability: pickAbility(side.pokemon, game, runIndex),
       picker: side.picker,
       pokemon: side.pokemon,
-      rules,
+      rules: getRules(runIndex),
       side: owner,
     });
 
@@ -106,7 +117,12 @@ export const createBattleEstimator = (
     random: Random,
     log: BattleEvent[] | null = null,
   ) => {
-    const context = { field: newField(), log, random, rules };
+    const context = {
+      field: newField(),
+      log,
+      random,
+      rules: getRules(runIndex),
+    };
     const yourFighter = toFighter(your, runIndex, "your");
     /* Their ability alternates on its own beat, so each pair of abilities meets. */
     const theirFighter = toFighter(
@@ -174,7 +190,12 @@ export const createBattleEstimator = (
         break;
       }
 
-      const context = { field: newField(), log: null, random, rules };
+      const context = {
+        field: newField(),
+        log: null,
+        random,
+        rules: getRules(run),
+      };
       const waiting = yours.map((_, index) => index).slice(1);
       let theirIndex = 0;
       let your = toFighter(yours[0], run, "your");

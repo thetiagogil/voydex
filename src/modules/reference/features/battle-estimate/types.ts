@@ -85,6 +85,30 @@ export type BattleMove = {
 };
 
 /* One Pokémon as it enters a battle. */
+/*
+ * A boss in a game with boss battles (Legends: Z-A's rogue Megas): how many
+ * times its plain stats it has, and the damage cuts it takes.
+ */
+export type BattleBoss = {
+  /* It takes 0.3× from moves that aren't Plus Moves (the rogue Mega arena). */
+  cutsNonPlusDamage: boolean;
+  /* It takes a further 0.63× from moves that hit it for 4× or more. */
+  cutsSuperEffectiveDamage: boolean;
+  multipliers: Record<"atk" | "def" | "hp" | "spa" | "spd" | "spe", number>;
+};
+
+/*
+ * A move as a boss uses it: its own power and timing. Its cooldown is null
+ * where the game leaves it to the boss's attack pattern.
+ */
+export type BattleBossMove = {
+  cooldown: number | null;
+  execution: number;
+  hits: number;
+  power: number;
+  windUp: number;
+};
+
 export type BattlePokemon = {
   /*
    * The abilities it may have: one when it's known, two when the game picks
@@ -92,6 +116,8 @@ export type BattlePokemon = {
    */
   abilities: string[];
   baseStats: BaseStats;
+  /* Set for a boss, which is many times stronger than its plain self. */
+  boss?: BattleBoss;
   /* It Dynamaxes for three turns as it comes out. */
   dynamaxes: boolean;
   /* Its form, as a slug ("charizard-mega-x"), for its weight and gender. */

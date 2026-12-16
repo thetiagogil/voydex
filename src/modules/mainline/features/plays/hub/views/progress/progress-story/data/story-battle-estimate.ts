@@ -5,7 +5,9 @@ import {
   toTypeSlugs,
 } from "@/modules/mainline/features/plays/hub/data/team-battlers";
 import type { BattleEstimator } from "@/modules/reference/features/battle-estimate/domain/battle-estimator";
+import { typicalTiming } from "@/modules/reference/features/battle-estimate/domain/legends-za-rules";
 import type {
+  BattleBossMove,
   BattleGame,
   BattleMove,
   BattleMoveStyles,
@@ -48,16 +50,44 @@ export const getTheirPicker = (
 ): MovePicker =>
   isLegendary || wildRoles.has(role) ? "basic-trainer" : "smart-trainer";
 
-/* Each move's styles and timing, by its slug, where the game has them. */
+/* Each move's styles, timing and boss version, by its slug, where the game has them. */
 export type StoryMoveNumbers = {
+  bossMovesBySlug: ReadonlyMap<string, BattleBossMove>;
   moveStylesBySlug: ReadonlyMap<string, BattleMoveStyles>;
   moveTimingsBySlug: ReadonlyMap<string, BattleMoveTiming>;
 };
 
 const noMoveNumbers: StoryMoveNumbers = {
+  bossMovesBySlug: new Map(),
   moveStylesBySlug: new Map(),
   moveTimingsBySlug: new Map(),
 };
+
+/*
+ * A boss's move: its boss version's power and timing where the game has
+ * one, with the move's own cooldown (or a typical one) where the boss's
+ * attack pattern times it.
+ */
+const toBossMove = (
+  move: BattleMove,
+  bossMove: BattleBossMove | undefined,
+): BattleMove =>
+  bossMove
+    ? {
+        ...move,
+        power: move.category === "status" ? move.power : bossMove.power,
+        timing: {
+          cooldown:
+            bossMove.cooldown ??
+            move.timing?.cooldown ??
+            typicalTiming.cooldown,
+          effectSeconds: move.timing?.effectSeconds ?? null,
+          execution: bossMove.execution,
+          hits: bossMove.hits,
+          windUp: bossMove.windUp,
+        },
+      }
+    : move;
 
 /* A move from a type alone, for a Pokémon whose moves Voydex doesn't have. */
 const toTypeMove = (
@@ -149,7 +179,7 @@ const toTheirSide = (
   pokemon: StoryOpponentPokemon,
   game: BattleGame,
   picker: MovePicker,
-  { moveStylesBySlug, moveTimingsBySlug }: StoryMoveNumbers,
+  { bossMovesBySlug, moveStylesBySlug, moveTimingsBySlug }: StoryMoveNumbers,
 ): BattleSide => {
   const baseStats = pokemon.baseStats ?? middlingStats;
   const isTera = pokemon.mechanic?.kind === "tera";
@@ -165,23 +195,27 @@ const toTheirSide = (
       return [];
     }
 
+    const battleMove: BattleMove = {
+      accuracy: move.accuracy,
+      category:
+        move.damageClass ??
+        (move.damaging
+          ? getTypeDamageClass(typeSlug, game.generation, baseStats)
+          : "status"),
+      name: move.name,
+      power: move.power,
+      priority: move.priority,
+      slug: move.slug,
+      styles: moveStylesBySlug.get(move.slug),
+      timing: moveTimingsBySlug.get(move.slug),
+      typeSlug,
+      zMoveName: move.zMoveName,
+    };
+
     return [
-      {
-        accuracy: move.accuracy,
-        category:
-          move.damageClass ??
-          (move.damaging
-            ? getTypeDamageClass(typeSlug, game.generation, baseStats)
-            : "status"),
-        name: move.name,
-        power: move.power,
-        priority: move.priority,
-        slug: move.slug,
-        styles: moveStylesBySlug.get(move.slug),
-        timing: moveTimingsBySlug.get(move.slug),
-        typeSlug,
-        zMoveName: move.zMoveName,
-      },
+      pokemon.boss
+        ? toBossMove(battleMove, bossMovesBySlug.get(move.slug))
+        : battleMove,
     ];
   });
   const moveTypes = pokemon.teraType
@@ -193,6 +227,7 @@ const toTheirSide = (
     pokemon: {
       abilities: pokemon.abilities,
       baseStats,
+      boss: pokemon.boss ?? undefined,
       dynamaxes:
         pokemon.mechanic?.kind === "dynamax" ||
         pokemon.mechanic?.kind === "gigantamax",

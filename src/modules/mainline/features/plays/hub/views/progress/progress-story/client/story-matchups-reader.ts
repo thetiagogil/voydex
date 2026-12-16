@@ -16,7 +16,11 @@ import { toBaseStats } from "@/modules/reference/features/pokemon/domain/battle-
 import { applyMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/data/move-attribute-overrides";
 import { readMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/server/move-override-reader";
 import { readMoveStyles } from "@/modules/reference/features/battle-estimate/server/move-style-reader";
-import { readMoveTimings } from "@/modules/reference/features/battle-estimate/server/move-timing-reader";
+import type { BattleBoss } from "@/modules/reference/features/battle-estimate/types";
+import {
+  readBossMoves,
+  readMoveTimings,
+} from "@/modules/reference/features/battle-estimate/server/move-timing-reader";
 import { readLegendarySpecies } from "@/modules/reference/features/pokemon/server/legendary-species-reader";
 import { readFormTypeSlugs } from "@/modules/reference/features/pokemon/server/form-type-reader";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
@@ -264,6 +268,7 @@ const readOpponentTeams = async (
     zCrystalCategoryResult,
     teraTypesResult,
     alliesResult,
+    bossesResult,
     legendaryBySpecies,
     movesByMember,
   ] = await Promise.all([
@@ -323,6 +328,16 @@ const readOpponentTeams = async (
           .select("id, name")
           .in("id", allyIds)
       : null,
+    readsMechanics
+      ? supabase
+          .schema("tracking")
+          .from("mainline_opponent_boss_strengths")
+          .select("*")
+          .in(
+            "team_member_id",
+            members.map((member) => member.id),
+          )
+      : null,
     readLegendarySpecies(supabase),
     movesByMemberPromise,
   ]);
@@ -335,13 +350,49 @@ const readOpponentTeams = async (
     itemsResult?.error ||
     zCrystalCategoryResult?.error ||
     teraTypesResult?.error ||
-    alliesResult?.error
+    alliesResult?.error ||
+    bossesResult?.error
   ) {
     throw new Error("Unable to load the Play's Story opponents' Pokémon.");
   }
 
+  const bossByMember = new Map<number, BattleBoss>(
+    (bossesResult?.data ?? []).map((boss) => [
+      boss.team_member_id,
+      {
+        cutsNonPlusDamage: boss.cuts_non_plus_damage,
+        cutsSuperEffectiveDamage: boss.cuts_super_effective_damage,
+        multipliers: {
+          atk: boss.attack_multiplier,
+          def: boss.defense_multiplier,
+          hp: boss.hp_multiplier,
+          spa: boss.special_attack_multiplier,
+          spd: boss.special_defense_multiplier,
+          spe: boss.speed_multiplier,
+        },
+      },
+    ]),
+  );
+
   const formById = new Map(
     (formsResult.data ?? []).map((form) => [form.id, form]),
+  );
+  /* Each species' own name, which its card shows ("Gourgeist", not its size). */
+  const speciesResult = await supabase
+    .schema("reference")
+    .from("pokemon_species")
+    .select("id, name")
+    .in(
+      "id",
+      uniqueNumberIds([...formById.values()].map((form) => form.species_id)),
+    );
+
+  if (speciesResult.error) {
+    throw new Error("Unable to load the Play's Story opponents' Pokémon.");
+  }
+
+  const speciesNameById = new Map(
+    (speciesResult.data ?? []).map((species) => [species.id, species.name]),
   );
   const allyNameById = new Map(
     (alliesResult?.data ?? []).map((ally) => [ally.id, ally.name]),
@@ -467,6 +518,7 @@ const readOpponentTeams = async (
               ? null
               : { id: member.ally_opponent_id, name: allyName },
           baseStats: attributes ? toBaseStats(attributes) : null,
+          boss: bossByMember.get(member.id) ?? null,
           battleFormMechanic: battleMechanicByForm.get(member.form_id) ?? null,
           choiceKey,
           choiceLabel: choiceKey
@@ -489,6 +541,7 @@ const readOpponentTeams = async (
               : (movesByMember.get(member.id) ?? []),
           battleId: member.battle_id,
           name: form.name,
+          speciesName: speciesNameById.get(form.species_id) ?? form.name,
           primaryTypeId: attributes?.primary_type_id ?? null,
           secondaryTypeId: attributes?.secondary_type_id ?? null,
           slot: member.slot,
@@ -524,6 +577,7 @@ export const readMainlinePlayStoryMatchupRows = async (
     snapshotEvents,
     moveStylesBySlug,
     moveTimingsBySlug,
+    bossMovesBySlug,
   ] = await Promise.all([
     supabase
       .schema("views")
@@ -547,6 +601,7 @@ export const readMainlinePlayStoryMatchupRows = async (
     generationId !== null
       ? readMoveTimings(supabase, versionGroupId)
       : new Map(),
+    generationId !== null ? readBossMoves(supabase, versionGroupId) : new Map(),
   ]);
 
   if (categoriesResult.error || milestonesResult.error) {
@@ -600,6 +655,7 @@ export const readMainlinePlayStoryMatchupRows = async (
 
   return {
     ...teams,
+    bossMovesBySlug,
     moveStylesBySlug,
     moveTimingsBySlug,
     opponentGameIdById: new Map(

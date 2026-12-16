@@ -1,7 +1,13 @@
 import { getDefensiveTypeMultiplier } from "@/modules/reference/features/pokemon/domain/type-effectiveness";
 
-import type { BattleGame, BattleMove, BattleMoveTiming } from "../types";
-import type { Fighter, RuleBook } from "./battle-fighter";
+import type {
+  BattleBoss,
+  BattleGame,
+  BattleMove,
+  BattleMoveTiming,
+  BattlePokemon,
+} from "../types";
+import type { BattleStats, Fighter, RuleBook } from "./battle-fighter";
 import { createCalcDamage } from "./calc-damage";
 import {
   getMoveEffect,
@@ -20,7 +26,9 @@ import {
  * at 1.5×. Nothing misses, as there is no accuracy (dodging decides that,
  * and has no numbers). Stat changes are one step and last their seconds.
  * Status conditions are left out: how long they last and how much they hurt
- * aren't known. So are the Mega gauge and Plus Moves.
+ * aren't known. So are the Mega gauge and Plus Moves. A boss (a rogue Mega)
+ * has many times its plain stats, uses its own versions of its moves, hits
+ * a Pokémon immune to them for 0.3×, and takes less from 4× hits.
  */
 
 const calc = createCalcDamage(9);
@@ -32,6 +40,41 @@ const CRIT_MULTIPLIER = 1.5;
 /* Its critical-hit odds by stage: 1 in 24, then 1 in 8, 1 in 2, always. */
 const critChances = [1 / 24, 1 / 8, 1 / 2, 1];
 
+/* A boss's hit on a Pokémon immune to it. */
+const BOSS_IMMUNE_HIT = 0.3;
+/* A rogue Mega in its arena takes 0.3× from moves that aren't Plus Moves. */
+const NON_PLUS_CUT = 0.3;
+/* A boss takes a further 0.63× from a 4× or 8× hit. */
+const SUPER_EFFECTIVE_CUT = 0.63;
+/* What a boss's damage cuts leave of a hit on it. */
+const getBossCut = (
+  boss: BattleBoss | undefined,
+  typeMultiplier: number,
+  plusMoves: boolean,
+) =>
+  !boss
+    ? 1
+    : (boss.cutsNonPlusDamage && !plusMoves ? NON_PLUS_CUT : 1) *
+      (boss.cutsSuperEffectiveDamage && typeMultiplier >= 4
+        ? SUPER_EFFECTIVE_CUT
+        : 1);
+
+/* A boss's stats: its plain stats, times its multipliers. */
+const getBossStats = (pokemon: BattlePokemon, stats: BattleStats) => {
+  const { boss } = pokemon;
+
+  return boss
+    ? {
+        atk: Math.floor(stats.atk * boss.multipliers.atk),
+        def: Math.floor(stats.def * boss.multipliers.def),
+        hp: Math.floor(stats.hp * boss.multipliers.hp),
+        spa: Math.floor(stats.spa * boss.multipliers.spa),
+        spd: Math.floor(stats.spd * boss.multipliers.spd),
+        spe: Math.floor(stats.spe * boss.multipliers.spe),
+      }
+    : stats;
+};
+
 /* Frames a second, for wind-ups and executions. */
 const FRAMES_PER_SECOND = 30;
 /* No move's cooldown goes under this, however fast the user. */
@@ -41,7 +84,7 @@ const MIN_COOLDOWN = 3;
  * A typical damaging move's timing, for a move Voydex has no timing for (a
  * stand-in from its types): the middle of the game's own damaging moves.
  */
-const typicalTiming: BattleMoveTiming = {
+export const typicalTiming: BattleMoveTiming = {
   cooldown: 8,
   effectSeconds: null,
   execution: 20 / FRAMES_PER_SECOND,
@@ -188,20 +231,37 @@ const useRealTimeMove = (move: BattleMove) => {
   return used;
 };
 
-export const createLegendsZaRules = (game: BattleGame): RuleBook => ({
+/*
+ * `plusMoves`: every hit on a rogue Mega is a Plus Move, which its 0.3× cut
+ * spares (the best case), or none is (the worst). How many are depends on
+ * the player, so the estimate plays half its fights each way.
+ */
+export const createLegendsZaRules = (
+  game: BattleGame,
+  { plusMoves }: { plusMoves: boolean } = { plusMoves: true },
+): RuleBook => ({
   game,
   getCritChance: (_attacker, effect) =>
     critChances[Math.min(3, effect.crit ?? 0)],
   getRolls: ({ attacker, crit, defender, move }) => {
-    if (move.category === "status" || move.power === null) {
+    if (move.category === "status" || !move.power) {
       return [0];
     }
 
-    const typeMultiplier = getTypeMultiplier(move.typeSlug, defender);
+    /* A boss's moves still hit a Pokémon immune to them, for 0.3×. */
+    const typeMultiplier =
+      getTypeMultiplier(move.typeSlug, defender) ||
+      (attacker.pokemon.boss ? BOSS_IMMUNE_HIT : 0);
 
     if (typeMultiplier === 0) {
       return [0];
     }
+
+    const bossCut = getBossCut(
+      defender.pokemon.boss,
+      typeMultiplier,
+      plusMoves,
+    );
 
     const physical = move.category === "physical";
     const attackStage = physical ? attacker.boosts.atk : attacker.boosts.spa;
@@ -233,12 +293,13 @@ export const createLegendsZaRules = (game: BattleGame): RuleBook => ({
 
       damage = isStab ? Math.floor(damage * STAB_MULTIPLIER) : damage;
       damage = Math.floor(damage * typeMultiplier);
+      damage = Math.floor(damage * bossCut);
       damage = Math.floor(damage * BATTLE_DAMAGE_SHARE);
 
       return Math.max(1, damage);
     });
   },
-  getStats: (pokemon) => calc.getStats(pokemon),
+  getStats: (pokemon) => getBossStats(pokemon, calc.getStats(pokemon)),
   isContact: () => false,
   maxStage: 1,
   realTime: {

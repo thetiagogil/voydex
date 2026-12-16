@@ -33,6 +33,8 @@ import type { LegendaryRarity } from "@/modules/reference/features/pokemon/types
 import type { BattleEstimator } from "@/modules/reference/features/battle-estimate/domain/battle-estimator";
 import { toBattleGame } from "@/modules/reference/features/battle-estimate/domain/battle-game";
 import type {
+  BattleBoss,
+  BattleBossMove,
   BattleGame,
   BattleMoveStyles,
   BattleMoveTiming,
@@ -113,6 +115,8 @@ export type StoryOpponentPartyRow = {
   ally: { id: number; name: string } | null;
   /* Its form's base stats in the Play's generation; null without them. */
   baseStats: BaseStats | null;
+  /* Set for a boss (a Legends: Z-A rogue Mega): how much stronger it is than its plain self. */
+  boss: BattleBoss | null;
   /* The mechanic its stored form needs (a Mega, a Gigantamax form); null for any other form. */
   battleFormMechanic: BattleFormMechanic | null;
   /* The Play's choice this team follows ("10001/bulbasaur"); null when it follows none. */
@@ -142,6 +146,8 @@ export type StoryOpponentPartyRow = {
   primaryTypeId: number | null;
   secondaryTypeId: number | null;
   slot: number;
+  /* Its species' name ("Gourgeist"), where `name` is its form's ("Gourgeist (Small)"). */
+  speciesName: string;
   /* The Tera Type it Terastallizes into; `typeId` is null for Stellar. */
   teraType: { name: string; typeId: number | null } | null;
   /*
@@ -164,6 +170,8 @@ const getChoiceMilestoneKey = (choiceKey: string) =>
 
 /* What the reader hands the model. */
 export type StoryMatchupsRows = {
+  /* The boss versions of moves, by slug, where the game has boss battles. */
+  bossMovesBySlug: ReadonlyMap<string, BattleBossMove>;
   /* The choices the Play has recorded, such as its starter, by `getStoryChoiceKey`. */
   chosenChoiceKeys: ReadonlySet<string>;
   /* Each move's numbers in every style, by its slug, where the game has move styles. */
@@ -567,6 +575,7 @@ const groupParties = (
     party.pokemon.push({
       abilities: hasAbilities ? row.abilities : [],
       baseStats: row.baseStats,
+      boss: row.boss,
       formSlug: row.formSlug,
       heldItem:
         hasHeldItems && row.heldItem
@@ -593,6 +602,7 @@ const groupParties = (
         zMoveName: hasZMoves ? move.zMoveName : null,
       })),
       name: row.name,
+      speciesName: row.speciesName,
       teraType:
         mechanic?.kind === "tera" ? typeOf(row.teraType?.typeId ?? null) : null,
       types: [typeOf(row.primaryTypeId), typeOf(row.secondaryTypeId)].filter(
@@ -986,13 +996,14 @@ function* storyMatchupsSteps({
           ? "legendary"
           : "trainer";
         /*
-         * A rogue Mega or a legendary you face alone in Legends: Z-A turns on
-         * Plus Moves and the Mega gauge, which the estimate leaves out: it
-         * keeps the reading by levels and types.
+         * A Pokémon you face alone in Legends: Z-A is a boss (a rogue Mega)
+         * the estimate plays with its boss numbers, or a battle it has no
+         * numbers for, read by levels and types.
          */
         const battleEstimate =
           estimate?.game.ruleSet === "legends-za" &&
-          !isTrainerOpponent(ref.opponent_role, ref.name, party?.pokemon)
+          !isTrainerOpponent(ref.opponent_role, ref.name, party?.pokemon) &&
+          !party?.pokemon.every((pokemon) => pokemon.boss)
             ? null
             : estimate;
         const reading =
@@ -1396,6 +1407,7 @@ export const buildPlayStoryMatchups = async ({
       ...storyRows,
       estimate: createEstimator
         ? createStoryEstimate(createEstimator(game), game, {
+            bossMovesBySlug: storyRows.bossMovesBySlug,
             moveStylesBySlug: storyRows.moveStylesBySlug,
             moveTimingsBySlug: storyRows.moveTimingsBySlug,
           })

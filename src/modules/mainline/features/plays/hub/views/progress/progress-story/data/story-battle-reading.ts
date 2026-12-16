@@ -19,7 +19,10 @@ import {
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { LegendaryRarity } from "@/modules/reference/features/pokemon/types";
-import type { MovePicker } from "@/modules/reference/features/battle-estimate/types";
+import type {
+  BattleBoss,
+  MovePicker,
+} from "@/modules/reference/features/battle-estimate/types";
 import type { Type } from "@/modules/reference/types";
 
 import { getDamagingMoveTypeSlug } from "@/modules/mainline/features/plays/hub/data/team-battlers";
@@ -90,6 +93,8 @@ export type StoryOpponentPokemon = {
   abilities: string[];
   /* Its form's base stats in the Play's generation; null without them. */
   baseStats: BaseStats | null;
+  /* Set for a boss (a Legends: Z-A rogue Mega): how much stronger it is than its plain self. */
+  boss: BattleBoss | null;
   formSlug: string;
   /* What it holds, with what the item does for its tip, where the game has held items. */
   heldItem: { effect: string | null; name: string; slug: string } | null;
@@ -101,7 +106,10 @@ export type StoryOpponentPokemon = {
   mechanic: StoryOpponentMechanic | null;
   /* Its moves in slot order; empty when Voydex doesn't have them. */
   moves: StoryOpponentMove[];
+  /* Its form's name: "Gourgeist (Small)", "Mega Chandelure". */
   name: string;
+  /* Its species' name, which its card shows: "Gourgeist", "Chandelure". */
+  speciesName: string;
   /*
    * The type it Terastallizes into, which replaces its own types for what
    * hits it; null when it doesn't, or Terastallizes into Stellar, which

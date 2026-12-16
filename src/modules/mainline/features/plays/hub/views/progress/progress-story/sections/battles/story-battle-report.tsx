@@ -317,7 +317,9 @@ export const StoryBattleReport = ({
             ) : null}
             {reading.realTime ? (
               <span className="max-md:hidden">
-                {" A rough estimate, as dodging and Plus Moves can turn a Z-A battle."}
+                {
+                  " A rough estimate, as dodging and Plus Moves can turn a Z-A battle."
+                }
               </span>
             ) : null}
             {reading.levels ? (

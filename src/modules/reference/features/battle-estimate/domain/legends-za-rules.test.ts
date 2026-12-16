@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type {
+  BattleBoss,
   BattleGame,
   BattleMove,
   BattleMoveTiming,
@@ -76,6 +77,13 @@ const pokemon = (fields: Partial<BattlePokemon> = {}): BattlePokemon => ({
   types: ["psychic"],
   ...fields,
 });
+
+/* A rogue Mega in its arena: 22 times its HP, and both damage cuts. */
+const rogue: BattleBoss = {
+  cutsNonPlusDamage: true,
+  cutsSuperEffectiveDamage: true,
+  multipliers: { atk: 1, def: 1, hp: 22, spa: 1, spd: 1, spe: 1.3 },
+};
 
 const fighter = (
   fields: Partial<BattlePokemon> = {},
@@ -168,6 +176,58 @@ describe("Legends: Z-A damage", () => {
       Math.max(...rollsOf({}, { types: ["rock", "steel"] }, move("Tackle"))),
     ).toBe(7);
     expect(rollsOf({}, { types: ["ghost"] }, move("Tackle"))).toEqual([0]);
+  });
+
+  it("gives a boss its stats times its multipliers", () => {
+    const plain = fighter().stats;
+    const boss = fighter({ boss: rogue }).stats;
+
+    expect(boss.hp).toBe(plain.hp * 22);
+    expect(boss.atk).toBe(plain.atk);
+    expect(boss.spe).toBe(Math.floor(plain.spe * 1.3));
+  });
+
+  it("cuts a rogue Mega's damage to 0.3× unless the hit is a Plus Move", () => {
+    const worst = createLegendsZaRules(game, { plusMoves: false });
+    const attacker = fighter();
+    const defender = fighter({ boss: rogue }, "their");
+
+    attacker.stats.atk = 100;
+    defender.stats.def = 100;
+
+    const hit = {
+      attacker,
+      crit: false,
+      defender,
+      move: move("Tackle"),
+      useMax: false,
+      useZ: false,
+      weather: null,
+    };
+
+    expect(Math.max(...rules.getRolls(hit))).toBe(25);
+    expect(Math.max(...worst.getRolls(hit))).toBe(7);
+  });
+
+  it("cuts a 4× hit on a boss to 0.63×", () => {
+    const punch = move("Close Combat", { typeSlug: "fighting" });
+
+    expect(Math.max(...rollsOf({}, { types: ["rock", "steel"] }, punch))).toBe(
+      103,
+    );
+    expect(
+      Math.max(
+        ...rollsOf({}, { boss: rogue, types: ["rock", "steel"] }, punch),
+      ),
+    ).toBe(65);
+  });
+
+  it("lets a boss hit a Pokémon immune to its move for 0.3×", () => {
+    expect(
+      Math.max(
+        ...rollsOf({ boss: rogue }, { types: ["ghost"] }, move("Tackle")),
+      ),
+    ).toBe(7);
   });
 });
 
@@ -359,6 +419,57 @@ describe("Legends: Z-A battles", () => {
       reason: "flinch",
       side: "their",
     });
+  });
+
+  it("makes a boss with 22 times its HP far harder to beat", () => {
+    const you = side({ formSlug: "you", label: "You" });
+    const plain = side({ formSlug: "plain", label: "Plain" });
+    const boss = side({ boss: rogue, formSlug: "boss", label: "Boss" });
+
+    expect(estimator.duel(you, plain)).toBeGreaterThan(0.3);
+    expect(estimator.duel(you, boss)).toBeLessThan(0.05);
+  });
+
+  it("plays half its fights with your hits as Plus Moves and half without, for the middle of the two", () => {
+    const you = side({ formSlug: "you", label: "You", level: 60 });
+    const boss = side({
+      boss: { ...rogue, multipliers: { ...rogue.multipliers, hp: 3 } },
+      formSlug: "middle-boss",
+      label: "Boss",
+      moves: [move("Tackle", { power: 40 })],
+    });
+    const best = createLegendsZaRules(game, { plusMoves: true });
+    const worst = createLegendsZaRules(game, { plusMoves: false });
+    const winsWith = (book: typeof rules) => {
+      const context = {
+        field: { weather: null, weatherTurns: 0 },
+        log: null,
+        random: createRandom(1),
+        rules: book,
+      };
+      const yours = createFighter({
+        ability: null,
+        picker: "player",
+        pokemon: you.pokemon,
+        rules: book,
+        side: "your",
+      });
+      const theirs = createFighter({
+        ability: null,
+        picker: "player",
+        pokemon: boss.pokemon,
+        rules: book,
+        side: "their",
+      });
+
+      playUntilFaint(yours, theirs, context);
+
+      return theirs.hp <= 0;
+    };
+
+    expect(winsWith(best)).toBe(true);
+    expect(winsWith(worst)).toBe(false);
+    expect(estimator.duel(you, boss)).toBe(0.5);
   });
 
   it("gives the same answer every time", () => {
