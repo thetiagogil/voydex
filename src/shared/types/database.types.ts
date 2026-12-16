@@ -2891,6 +2891,55 @@ export type Database = {
           },
         ];
       };
+      move_real_time_attributes: {
+        Row: {
+          cooldown_seconds: number;
+          created_at: string;
+          effect_seconds: number | null;
+          execution_frames: number;
+          hits: number;
+          move_id: number;
+          version_group_id: number;
+          wind_up_frames: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          cooldown_seconds: number;
+          created_at?: string;
+          effect_seconds?: number | null;
+          execution_frames: number;
+          hits?: number;
+          move_id: number;
+          version_group_id: number;
+          wind_up_frames: number;
+        };
+        Update: {
+          cooldown_seconds?: number;
+          created_at?: string;
+          effect_seconds?: number | null;
+          execution_frames?: number;
+          hits?: number;
+          move_id?: number;
+          version_group_id?: number;
+          wind_up_frames?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "move_real_time_attributes_move_id_fkey";
+            columns: ["move_id"];
+            isOneToOne: false;
+            referencedRelation: "moves";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "move_real_time_attributes_version_group_id_fkey";
+            columns: ["version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "version_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       move_style_attributes: {
         Row: {
           accuracy: number | null;

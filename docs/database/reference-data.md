@@ -281,6 +281,14 @@ sources remain authoritative for game-specific mechanics and availability.
   healing or HP cost. The standard row repeats the game's own move row (pgTAP
   920). Teleport, Mimic and Splash can never be mastered and have only the
   standard row.
+- Legends: Z-A moves have a cooldown instead of PP. Every move it lets you use
+  has a row in `reference.move_real_time_attributes` (game data, every value
+  checked against Bulbapedia): base cooldown in seconds, wind-up and execution
+  in frames (30 a second), hits per use and how long a timed effect lasts
+  (pgTAP 930). Its own power, type and category are version-group overrides
+  from Bulbapedia, where the game's dumped move table still holds the Scarlet
+  / Violet numbers. Plus Moves and the moves rogue Mega Evolutions use instead
+  are left out.
 - Evolution edges that only exist in some games (regional forms, location
   methods) are scoped to those version groups. A game reads, for each
   Pokémon evolving into a species, the rows scoped to its version group (an
