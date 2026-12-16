@@ -50,6 +50,19 @@ export type BattleMoveStyle = {
 
 export type BattleMoveStyles = Partial<Record<MoveStyleSlug, BattleMoveStyle>>;
 
+/* A move's timing, in a game whose battles play out in real time (Legends: Z-A). */
+export type BattleMoveTiming = {
+  /* Its base cooldown in seconds, before the user's Speed shortens it. */
+  cooldown: number;
+  /* Seconds its timed effect (a stat change) lasts; null for none. */
+  effectSeconds: number | null;
+  /* Seconds it takes to play out once it takes effect. */
+  execution: number;
+  hits: number;
+  /* Seconds the user winds up before it takes effect. */
+  windUp: number;
+};
+
 /* One move as this game has it. */
 export type BattleMove = {
   /* Out of 100; null for a move that never misses. */
@@ -63,6 +76,8 @@ export type BattleMove = {
   slug: string | null;
   /* Its numbers in each style, in a game with move styles; absent elsewhere. */
   styles?: BattleMoveStyles;
+  /* Its timing, in a game whose battles play out in real time; absent elsewhere. */
+  timing?: BattleMoveTiming;
   /* The type it hits with (Tera Blast's Tera Type, Judgment's plate already applied). */
   typeSlug: PokemonTypeSlug;
   /* The Z-Move its held Z-Crystal turns it into, by name; null for none. */

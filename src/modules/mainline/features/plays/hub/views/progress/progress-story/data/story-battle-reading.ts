@@ -214,6 +214,11 @@ export type StoryBattleReading = {
   weaknesses: StoryWeakness[];
   /* Where you may bring only some of your team: the best pick, as indexes into your team. Null for your whole team. */
   picked: number[] | null;
+  /*
+   * Whether the estimate played it out in real time (Legends: Z-A), where
+   * dodging and Plus Moves, which it leaves out, count for a lot: a rougher read.
+   */
+  realTime: boolean;
 };
 
 const countWords = ["no", "one", "two", "three", "four", "five", "six"];
@@ -593,7 +598,7 @@ const chanceOutcomes: Record<MatchupState, StoryDuelOutcome> = {
 };
 
 /* A reading of one side, with the share of its HP the battle costs it. */
-type SideReading = Omit<StoryBattleReading, "picked"> & {
+type SideReading = Omit<StoryBattleReading, "picked" | "realTime"> & {
   share: number | null;
 };
 
@@ -1150,6 +1155,7 @@ export const readStoryBattle = ({
     members: whole.members,
     missing: whole.missing,
     picked: best?.indexes ?? null,
+    realTime: input.estimate?.game.ruleSet === "legends-za",
     state,
     summary,
     uncoveredTypes,

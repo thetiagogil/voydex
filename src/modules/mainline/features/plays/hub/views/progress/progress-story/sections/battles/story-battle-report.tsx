@@ -315,6 +315,11 @@ export const StoryBattleReport = ({
                 {` A rough read: record your team's ${reading.missing.join(" and ")} for a closer one.`}
               </span>
             ) : null}
+            {reading.realTime ? (
+              <span className="max-md:hidden">
+                {" A rough estimate, as dodging and Plus Moves can turn a Z-A battle."}
+              </span>
+            ) : null}
             {reading.levels ? (
               <FactRow
                 as="div"

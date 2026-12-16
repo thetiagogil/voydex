@@ -35,6 +35,7 @@ import { toBattleGame } from "@/modules/reference/features/battle-estimate/domai
 import type {
   BattleGame,
   BattleMoveStyles,
+  BattleMoveTiming,
 } from "@/modules/reference/features/battle-estimate/types";
 import { getDefensiveTypeMultiplier } from "@/modules/reference/features/pokemon/domain/type-effectiveness";
 import {
@@ -167,6 +168,8 @@ export type StoryMatchupsRows = {
   chosenChoiceKeys: ReadonlySet<string>;
   /* Each move's numbers in every style, by its slug, where the game has move styles. */
   moveStylesBySlug: ReadonlyMap<string, BattleMoveStyles>;
+  /* Each move's timing, by its slug, where the game's battles play out in real time. */
+  moveTimingsBySlug: ReadonlyMap<string, BattleMoveTiming>;
   opponentGameIdById: ReadonlyMap<number, number | null>;
   orderedMilestones: StoryMatchupMilestone[];
   partyRows: StoryOpponentPartyRow[];
@@ -982,11 +985,21 @@ function* storyMatchupsSteps({
         const opponentKind: StoryOpponentKind = legendary
           ? "legendary"
           : "trainer";
+        /*
+         * A rogue Mega or a legendary you face alone in Legends: Z-A turns on
+         * Plus Moves and the Mega gauge, which the estimate leaves out: it
+         * keeps the reading by levels and types.
+         */
+        const battleEstimate =
+          estimate?.game.ruleSet === "legends-za" &&
+          !isTrainerOpponent(ref.opponent_role, ref.name, party?.pokemon)
+            ? null
+            : estimate;
         const reading =
           party && !isWon && ref.player_side === "own-team"
             ? readStoryBattle({
                 allies: allies.flatMap((ally) => ally.pokemon),
-                estimate,
+                estimate: battleEstimate,
                 generationOrder,
                 members,
                 opponentKind,
@@ -1055,6 +1068,7 @@ function* storyMatchupsSteps({
                 levels: reading.levels,
                 missing: reading.missing,
                 picked: reading.picked,
+                realTime: reading.realTime,
                 state: reading.state,
                 summary: reading.summary,
                 uncoveredTypes: reading.uncoveredTypes,
@@ -1380,15 +1394,12 @@ export const buildPlayStoryMatchups = async ({
   return runStepsPaced(
     storyMatchupsSteps({
       ...storyRows,
-      /* Legends: Z-A's battles are fought in real time: read by the battle math alone. */
-      estimate:
-        createEstimator && game.ruleSet !== "legends-za"
-          ? createStoryEstimate(
-              createEstimator(game),
-              game,
-              storyRows.moveStylesBySlug,
-            )
-          : null,
+      estimate: createEstimator
+        ? createStoryEstimate(createEstimator(game), game, {
+            moveStylesBySlug: storyRows.moveStylesBySlug,
+            moveTimingsBySlug: storyRows.moveTimingsBySlug,
+          })
+        : null,
       generationOrder: generation.sort_order,
       mechanics,
       members: buildMainlinePlayTeamPreview(teamRows),

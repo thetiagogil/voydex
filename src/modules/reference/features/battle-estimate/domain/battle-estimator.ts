@@ -13,6 +13,7 @@ import {
   type BattleField,
 } from "./battle-turns";
 import { createLegendsArceusRules } from "./legends-arceus-rules";
+import { createLegendsZaRules } from "./legends-za-rules";
 import { createMainlineRules } from "./mainline-rules";
 
 /*
@@ -79,7 +80,9 @@ export const createBattleEstimator = (
   const rules: RuleBook =
     game.ruleSet === "legends-arceus"
       ? createLegendsArceusRules(game)
-      : createMainlineRules(game);
+      : game.ruleSet === "legends-za"
+        ? createLegendsZaRules(game)
+        : createMainlineRules(game);
   const duelChanceByKey = new Map<string, number>();
 
   const toFighter = (

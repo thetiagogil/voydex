@@ -1,6 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
+import type { BattleEstimator } from "@/modules/reference/features/battle-estimate/domain/battle-estimator";
+import { toBattleGame } from "@/modules/reference/features/battle-estimate/domain/battle-game";
+import type { BattleSide } from "@/modules/reference/features/battle-estimate/types";
 import { resolveGameMechanics } from "@/modules/reference/features/games/domain/game-mechanics";
 import type { Type } from "@/modules/reference/types";
 
@@ -15,6 +18,7 @@ import {
   type StoryMatchupsRows,
   type StoryOpponentPartyRow,
 } from "./story-matchups-model";
+import { createStoryEstimate } from "./story-battle-estimate";
 
 const type = (id: number, slug: string) =>
   ({ id, name: slug[0].toUpperCase() + slug.slice(1), slug }) as Type;
@@ -999,6 +1003,7 @@ describe("buildStoryMatchupsModel with an ally beside you", () => {
       rows: {
         chosenChoiceKeys: new Set(),
         moveStylesBySlug: new Map(),
+        moveTimingsBySlug: new Map(),
         opponentGameIdById: new Map(),
         orderedMilestones: [
           milestone(1, [
@@ -1194,6 +1199,7 @@ describe("buildStoryLevelCap", () => {
       rows: {
         chosenChoiceKeys: new Set(),
         moveStylesBySlug: new Map(),
+        moveTimingsBySlug: new Map(),
         opponentGameIdById: new Map([[5, 2]]),
         orderedMilestones: [
           milestone(1, [
@@ -1267,6 +1273,7 @@ describe("buildStoryLevelCap", () => {
         rows: {
           chosenChoiceKeys: new Set(),
           moveStylesBySlug: new Map(),
+          moveTimingsBySlug: new Map(),
           opponentGameIdById: new Map(),
           orderedMilestones: [
             milestone(1, [
@@ -1298,6 +1305,7 @@ describe("buildStoryLevelCap", () => {
       rows: {
         chosenChoiceKeys: new Set(),
         moveStylesBySlug: new Map(),
+        moveTimingsBySlug: new Map(),
         opponentGameIdById: new Map(),
         orderedMilestones: [
           milestone(1, [{ id: 1, name: "Zach", role: "za-royale", typeId: 1 }]),
@@ -1370,6 +1378,7 @@ describe("buildStoryLevelCap", () => {
         rows: {
           chosenChoiceKeys: new Set(),
           moveStylesBySlug: new Map(),
+          moveTimingsBySlug: new Map(),
           opponentGameIdById: new Map(),
           orderedMilestones: [
             milestone(1, [{ id: 1, name: "Kamado", role: "noble", typeId: 5 }]),
@@ -1880,5 +1889,82 @@ describe("getOwnStoryBattles", () => {
     expect(
       getOwnStoryBattles(battles).map((battle) => battle.battleId),
     ).toEqual([3017]);
+  });
+});
+
+describe("buildStoryMatchupsModel in Legends: Z-A", () => {
+  const zaMechanics = resolveGameMechanics({
+    gameId: 45,
+    generationId: 9,
+    versionGroupId: 26,
+  });
+  const zaGame = toBattleGame(zaMechanics, 9);
+  const faced: string[] = [];
+  /* An estimate that always wins, noting who it plays against. */
+  const estimator = {
+    duel: (_your: BattleSide, their: BattleSide) => {
+      faced.push(their.pokemon.label);
+
+      return 1;
+    },
+    replayDuel: () => ({ log: [], score: 1 }),
+    team: (_yours: BattleSide[], theirs: BattleSide[]) => {
+      faced.push(...theirs.map((side) => side.pokemon.label));
+
+      return 1;
+    },
+  } as BattleEstimator;
+  const lone = (opponentId: number, name: string): StoryOpponentPartyRow => ({
+    abilities: [],
+    ally: null,
+    baseStats: null,
+    battleFormMechanic: null,
+    choiceKey: null,
+    choiceLabel: null,
+    dynamaxes: false,
+    formSlug: name.toLowerCase().replaceAll(" ", "-"),
+    gameId: null,
+    heldItem: null,
+    legendary: null,
+    level: 50,
+    battleId: opponentId * 1000 + opponentId,
+    moves: [],
+    name,
+    primaryTypeId: 13,
+    secondaryTypeId: null,
+    slot: 1,
+    teraType: null,
+    variantKey: null,
+    variantLabel: null,
+  });
+  const battles = buildStoryMatchupsModel({
+    chosenChoiceKeys: new Set(),
+    estimate: createStoryEstimate(estimator, zaGame),
+    generationOrder: 9,
+    mechanics: zaMechanics,
+    members: [grassMember],
+    opponentGameIdById: new Map(),
+    orderedMilestones: [
+      milestone(1, [{ id: 1, name: "Zach", role: "za-royale", typeId: 13 }]),
+      milestone(2, [
+        { id: 2, name: "Rogue Mega Absol", role: "boss", typeId: 13 },
+      ]),
+    ],
+    partyRows: [lone(1, "Golem"), lone(2, "Mega Absol")],
+    playGameId: 45,
+    snapshotsByMilestoneId: new Map(),
+    types,
+  }).chapters.flatMap((chapter) => chapter.battles);
+
+  it("plays a trainer battle out with the estimate", () => {
+    expect(faced).toContain("Golem");
+    expect(battles[0].members[0].duels[0].outcome).toBe("wins");
+    expect(battles[0].reading?.realTime).toBe(true);
+  });
+
+  it("keeps the reading by levels and types for a rogue Mega", () => {
+    expect(faced).not.toContain("Mega Absol");
+    expect(battles[1].members[0].duels[0].outcome).not.toBe("wins");
+    expect(battles[1].reading?.realTime).toBe(false);
   });
 });

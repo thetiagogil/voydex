@@ -9,6 +9,7 @@ import type {
   BattleGame,
   BattleMove,
   BattleMoveStyles,
+  BattleMoveTiming,
   BattleSide,
   MovePicker,
 } from "@/modules/reference/features/battle-estimate/types";
@@ -27,8 +28,7 @@ import type { StoryOpponentPokemon } from "./story-battle-reading";
 /*
  * Story's battles read by the battle estimate: each of yours and each of
  * theirs as the game's battles take them, and the win chance turned into
- * Story's words. Legends: Z-A has none, as its battles are fought in real
- * time, and is read by the battle math alone.
+ * Story's words. Legends: Z-A's battles are played as a rough estimate.
  */
 export type StoryEstimate = ReturnType<typeof createStoryEstimate>;
 
@@ -47,6 +47,17 @@ export const getTheirPicker = (
   isLegendary: boolean,
 ): MovePicker =>
   isLegendary || wildRoles.has(role) ? "basic-trainer" : "smart-trainer";
+
+/* Each move's styles and timing, by its slug, where the game has them. */
+export type StoryMoveNumbers = {
+  moveStylesBySlug: ReadonlyMap<string, BattleMoveStyles>;
+  moveTimingsBySlug: ReadonlyMap<string, BattleMoveTiming>;
+};
+
+const noMoveNumbers: StoryMoveNumbers = {
+  moveStylesBySlug: new Map(),
+  moveTimingsBySlug: new Map(),
+};
 
 /* A move from a type alone, for a Pokémon whose moves Voydex doesn't have. */
 const toTypeMove = (
@@ -79,7 +90,7 @@ const toYourSide = (
   member: MainlinePlayTeamMember,
   game: BattleGame,
   fallbackLevel: number,
-  moveStylesBySlug: ReadonlyMap<string, BattleMoveStyles>,
+  { moveStylesBySlug, moveTimingsBySlug }: StoryMoveNumbers,
 ): BattleSide => {
   const baseStats = member.baseStats ?? middlingStats;
   const level = member.level ?? fallbackLevel;
@@ -101,6 +112,7 @@ const toYourSide = (
             priority: move.attributes?.priority ?? 0,
             slug: move.slug,
             styles: moveStylesBySlug.get(move.slug),
+            timing: moveTimingsBySlug.get(move.slug),
             typeSlug,
             zMoveName: null,
           },
@@ -137,7 +149,7 @@ const toTheirSide = (
   pokemon: StoryOpponentPokemon,
   game: BattleGame,
   picker: MovePicker,
-  moveStylesBySlug: ReadonlyMap<string, BattleMoveStyles>,
+  { moveStylesBySlug, moveTimingsBySlug }: StoryMoveNumbers,
 ): BattleSide => {
   const baseStats = pokemon.baseStats ?? middlingStats;
   const isTera = pokemon.mechanic?.kind === "tera";
@@ -166,6 +178,7 @@ const toTheirSide = (
         priority: move.priority,
         slug: move.slug,
         styles: moveStylesBySlug.get(move.slug),
+        timing: moveTimingsBySlug.get(move.slug),
         typeSlug,
         zMoveName: move.zMoveName,
       },
@@ -204,15 +217,15 @@ const toTheirSide = (
 };
 
 /*
- * The estimate for a Play's game, with each move's styles where the game
- * has them. Each of yours and theirs is turned into a fighter once and
+ * The estimate for a Play's game, with each move's styles and timing where
+ * the game has them. Each of yours and theirs is turned into a fighter once and
  * kept, so every battle and every pick of your team reuses the damage
  * already worked out for it.
  */
 export const createStoryEstimate = (
   estimator: BattleEstimator,
   game: BattleGame,
-  moveStylesBySlug: ReadonlyMap<string, BattleMoveStyles> = new Map(),
+  moveNumbers: StoryMoveNumbers = noMoveNumbers,
 ) => {
   const yours = new WeakMap<MainlinePlayTeamMember, Map<number, BattleSide>>();
   const theirs = new WeakMap<
@@ -226,8 +239,7 @@ export const createStoryEstimate = (
     theirSide: (pokemon: StoryOpponentPokemon, picker: MovePicker) => {
       const byPicker = theirs.get(pokemon) ?? new Map<MovePicker, BattleSide>();
       const side =
-        byPicker.get(picker) ??
-        toTheirSide(pokemon, game, picker, moveStylesBySlug);
+        byPicker.get(picker) ?? toTheirSide(pokemon, game, picker, moveNumbers);
 
       byPicker.set(picker, side);
       theirs.set(pokemon, byPicker);
@@ -238,7 +250,7 @@ export const createStoryEstimate = (
       const level = member.level ?? fallbackLevel;
       const byLevel = yours.get(member) ?? new Map<number, BattleSide>();
       const side =
-        byLevel.get(level) ?? toYourSide(member, game, level, moveStylesBySlug);
+        byLevel.get(level) ?? toYourSide(member, game, level, moveNumbers);
 
       byLevel.set(level, side);
       yours.set(member, byLevel);

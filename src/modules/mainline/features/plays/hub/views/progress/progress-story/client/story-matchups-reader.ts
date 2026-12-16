@@ -16,6 +16,7 @@ import { toBaseStats } from "@/modules/reference/features/pokemon/domain/battle-
 import { applyMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/data/move-attribute-overrides";
 import { readMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/server/move-override-reader";
 import { readMoveStyles } from "@/modules/reference/features/battle-estimate/server/move-style-reader";
+import { readMoveTimings } from "@/modules/reference/features/battle-estimate/server/move-timing-reader";
 import { readLegendarySpecies } from "@/modules/reference/features/pokemon/server/legendary-species-reader";
 import { readFormTypeSlugs } from "@/modules/reference/features/pokemon/server/form-type-reader";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
@@ -517,28 +518,36 @@ export const readMainlinePlayStoryMatchupRows = async (
     versionGroupId = null,
   }: { teamsThen?: boolean; versionGroupId?: number | null } = {},
 ): Promise<StoryMatchupsRows> => {
-  const [categoriesResult, milestonesResult, snapshotEvents, moveStylesBySlug] =
-    await Promise.all([
-      supabase
-        .schema("views")
-        .from("mainline_play_milestone_category_summary")
-        .select("category_id, category_sort_order, content_scope_sort_order")
-        .eq("play_id", playId),
-      supabase
-        .schema("views")
-        .from("mainline_play_milestone_detail")
-        .select(
-          "badge_refs, category_id, category_name, completed_at, description, is_completed, is_required_for_completion, milestone_id, milestone_name, opponent_refs, sort_order",
-        )
-        .eq("play_id", playId),
-      teamsThen
-        ? readMainlinePlayMilestoneTimelineSnapshots(supabase, playId)
-        : [],
-      /* Level caps read levels only, so no move is read. */
-      generationId !== null
-        ? readMoveStyles(supabase, versionGroupId)
-        : new Map(),
-    ]);
+  const [
+    categoriesResult,
+    milestonesResult,
+    snapshotEvents,
+    moveStylesBySlug,
+    moveTimingsBySlug,
+  ] = await Promise.all([
+    supabase
+      .schema("views")
+      .from("mainline_play_milestone_category_summary")
+      .select("category_id, category_sort_order, content_scope_sort_order")
+      .eq("play_id", playId),
+    supabase
+      .schema("views")
+      .from("mainline_play_milestone_detail")
+      .select(
+        "badge_refs, category_id, category_name, completed_at, description, is_completed, is_required_for_completion, milestone_id, milestone_name, opponent_refs, sort_order",
+      )
+      .eq("play_id", playId),
+    teamsThen
+      ? readMainlinePlayMilestoneTimelineSnapshots(supabase, playId)
+      : [],
+    /* Level caps read levels only, so no move is read. */
+    generationId !== null
+      ? readMoveStyles(supabase, versionGroupId)
+      : new Map(),
+    generationId !== null
+      ? readMoveTimings(supabase, versionGroupId)
+      : new Map(),
+  ]);
 
   if (categoriesResult.error || milestonesResult.error) {
     throw new Error("Unable to load the Play's Story battles.");
@@ -592,6 +601,7 @@ export const readMainlinePlayStoryMatchupRows = async (
   return {
     ...teams,
     moveStylesBySlug,
+    moveTimingsBySlug,
     opponentGameIdById: new Map(
       (opponentsResult?.data ?? []).map((opponent) => [
         opponent.id,
