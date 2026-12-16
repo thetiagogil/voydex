@@ -1,4 +1,3 @@
-import { TipWords } from "@/shared/components/explanatory-tip";
 import { cn } from "@/shared/utils/cn";
 import {
   AppIcon,
@@ -73,8 +72,8 @@ const IconRow = ({ icons }: { icons: DrawnIcon[] }) => (
 );
 
 /*
- * The shapes Voydex draws for game ideas (#537), at the four icon sizes, and
- * tip words in the text blue. `MoveCategoryIcon` shows on its pages.
+ * The shapes Voydex draws for game ideas (#537), at the four icon sizes.
+ * `MoveCategoryIcon` shows on its pages.
  */
 export const GalleryIcons = () => (
   <GallerySection
@@ -90,13 +89,6 @@ export const GalleryIcons = () => (
     <GalleryGroup title="Move kinds" columns={1}>
       <Specimen label="appIcons.moves" note="The games' shapes and colours">
         <IconRow icons={moves} />
-      </Specimen>
-    </GalleryGroup>
-    <GalleryGroup title="In a line" columns={1}>
-      <Specimen label="TipWords" note="Words you can hover, in the text blue">
-        <span className="copy-body">
-          Holding <TipWords>Leftovers</TipWords>
-        </span>
       </Specimen>
     </GalleryGroup>
   </GallerySection>

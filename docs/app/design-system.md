@@ -911,13 +911,6 @@ Generic icons (arrows, check, plus, close, search) stay the library's.
 - `game-icons.test.tsx` fails when a stock icon comes back for one of these
   ideas. The dev gallery's Icons family shows them all.
 
-**The text blue (`--mark-ink`, #537).** Words you can hover for a tip
-(`tip-words`) are the accent's text blue, #2563c9: 5.7:1 on white and 5:1
-on a tile. They also keep their dotted underline, so colour is never their
-only mark.
-Links stay red and a pick stays a filled blue, so the text blue reads as
-neither. A nature's lowered stat is ink, not blue, for the same reason.
-
 ## Copy
 
 No em dashes and no semicolons in UI text (two sentences, or "and").

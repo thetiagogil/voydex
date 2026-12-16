@@ -4,13 +4,13 @@ import { describe, expect, it } from "vitest";
 import { NatureEffect } from "./nature-effect";
 
 describe("NatureEffect", () => {
-  it("shows the raised stat in red and the lowered one in ink, in short form", () => {
+  it("shows the raised stat in red and the lowered one in blue, in short form", () => {
     const html = renderToStaticMarkup(
       <NatureEffect increased="attack" decreased="special_attack" />,
     );
 
     expect(html).toMatch(/text-action-ink[^>]*>.*ATK/);
-    expect(html).toMatch(/text-ink-2[^>]*>.*SPA/);
+    expect(html).toMatch(/text-calm-ink[^>]*>.*SPA/);
     expect(html.indexOf("ATK")).toBeLessThan(html.indexOf("SPA"));
   });
 
