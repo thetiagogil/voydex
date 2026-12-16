@@ -586,7 +586,12 @@ export const getMainlinePlayStoryMatchups = async (
     ),
   ]);
 
+  /* The battle estimate's damage calculator loads with Story alone. */
+  const { createBattleEstimator } =
+    await import("@/modules/reference/features/battle-estimate/domain/battle-estimator");
+
   return buildPlayStoryMatchups({
+    createEstimator: createBattleEstimator,
     generation: teamRows.generation,
     play: context.play,
     storyRows,

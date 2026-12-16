@@ -1,0 +1,1044 @@
+{
+  "absorb": [[1, { "drain": 0.5 }]],
+  "acid": [
+    [1, { "secondaries": [{ "chance": 33, "boosts": { "def": -1 } }] }],
+    [2, { "secondaries": [{ "chance": 10, "boosts": { "def": -1 } }] }],
+    [4, { "secondaries": [{ "chance": 10, "boosts": { "spd": -1 } }] }]
+  ],
+  "acidarmor": [[1, { "boosts": { "def": 2 }, "boostsSelf": true }]],
+  "acidspray": [
+    [5, { "secondaries": [{ "chance": 100, "boosts": { "spd": -2 } }] }]
+  ],
+  "aeroblast": [
+    [2, { "crit": 2 }],
+    [3, { "crit": 1 }]
+  ],
+  "agility": [[1, { "boosts": { "spe": 2 }, "boostsSelf": true }]],
+  "aircutter": [[3, { "crit": 1 }]],
+  "airslash": [
+    [4, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "amnesia": [
+    [1, { "boosts": { "spa": 2, "spd": 2 }, "boostsSelf": true }],
+    [2, { "boosts": { "spd": 2 }, "boostsSelf": true }]
+  ],
+  "ancientpower": [
+    [
+      2,
+      {
+        "secondaries": [
+          {
+            "chance": 10,
+            "boosts": { "atk": 1, "def": 1, "spa": 1, "spd": 1, "spe": 1 },
+            "self": true
+          }
+        ]
+      }
+    ]
+  ],
+  "appleacid": [
+    [8, { "secondaries": [{ "chance": 100, "boosts": { "spd": -1 } }] }]
+  ],
+  "aquacutter": [[9, { "crit": 1 }]],
+  "aquastep": [
+    [
+      9,
+      {
+        "secondaries": [{ "chance": 100, "boosts": { "spe": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "armorcannon": [[9, { "selfBoosts": { "def": -1, "spd": -1 } }]],
+  "armthrust": [[3, { "multihit": [2, 5] }]],
+  "aromaticmist": [[6, { "boosts": { "spd": 1 } }]],
+  "astonish": [
+    [3, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "attackorder": [[4, { "crit": 1 }]],
+  "aurawheel": [
+    [
+      8,
+      {
+        "secondaries": [{ "chance": 100, "boosts": { "spe": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "aurorabeam": [
+    [1, { "secondaries": [{ "chance": 33, "boosts": { "atk": -1 } }] }],
+    [2, { "secondaries": [{ "chance": 10, "boosts": { "atk": -1 } }] }]
+  ],
+  "autotomize": [[5, { "boosts": { "spe": 2 }, "boostsSelf": true }]],
+  "axekick": [
+    [9, { "secondaries": [{ "chance": 30, "volatile": "confusion" }] }]
+  ],
+  "babydolleyes": [[6, { "boosts": { "atk": -1 } }]],
+  "barbbarrage": [[9, { "secondaries": [{ "chance": 50, "status": "psn" }] }]],
+  "barrage": [[1, { "multihit": [2, 5] }]],
+  "barrier": [[1, { "boosts": { "def": 2 }, "boostsSelf": true }]],
+  "bite": [
+    [1, { "secondaries": [{ "chance": 10, "volatile": "flinch" }] }],
+    [2, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "bitterblade": [[9, { "drain": 0.5 }]],
+  "bittermalice": [
+    [9, { "secondaries": [{ "chance": 100, "boosts": { "atk": -1 } }] }]
+  ],
+  "blastburn": [[3, { "recharge": true }]],
+  "blazekick": [
+    [3, { "crit": 1, "secondaries": [{ "chance": 10, "status": "brn" }] }]
+  ],
+  "blazingtorque": [
+    [9, { "secondaries": [{ "chance": 30, "status": "brn" }] }]
+  ],
+  "bleakwindstorm": [
+    [9, { "secondaries": [{ "chance": 30, "boosts": { "spe": -1 } }] }]
+  ],
+  "blizzard": [[1, { "secondaries": [{ "chance": 10, "status": "frz" }] }]],
+  "blueflare": [[5, { "secondaries": [{ "chance": 20, "status": "brn" }] }]],
+  "bodyslam": [[1, { "secondaries": [{ "chance": 30, "status": "par" }] }]],
+  "boltstrike": [[5, { "secondaries": [{ "chance": 20, "status": "par" }] }]],
+  "boneclub": [
+    [1, { "secondaries": [{ "chance": 10, "volatile": "flinch" }] }]
+  ],
+  "bonemerang": [[1, { "multihit": [2, 2] }]],
+  "bonerush": [[2, { "multihit": [2, 5] }]],
+  "bounce": [
+    [
+      3,
+      {
+        "charge": true,
+        "semiInvulnerable": true,
+        "secondaries": [{ "chance": 30, "status": "par" }]
+      }
+    ]
+  ],
+  "bouncybubble": [[7, { "drain": 0.5 }]],
+  "bravebird": [
+    [4, { "recoil": 0.333 }],
+    [5, { "recoil": 0.33 }]
+  ],
+  "breakingswipe": [
+    [8, { "secondaries": [{ "chance": 100, "boosts": { "atk": -1 } }] }]
+  ],
+  "bubble": [
+    [1, { "secondaries": [{ "chance": 33, "boosts": { "spe": -1 } }] }],
+    [2, { "secondaries": [{ "chance": 10, "boosts": { "spe": -1 } }] }]
+  ],
+  "bubblebeam": [
+    [1, { "secondaries": [{ "chance": 33, "boosts": { "spe": -1 } }] }],
+    [2, { "secondaries": [{ "chance": 10, "boosts": { "spe": -1 } }] }]
+  ],
+  "bugbuzz": [
+    [4, { "secondaries": [{ "chance": 10, "boosts": { "spd": -1 } }] }]
+  ],
+  "bulkup": [[3, { "boosts": { "atk": 1, "def": 1 }, "boostsSelf": true }]],
+  "bulldoze": [
+    [5, { "secondaries": [{ "chance": 100, "boosts": { "spe": -1 } }] }]
+  ],
+  "bulletseed": [[3, { "multihit": [2, 5] }]],
+  "buzzybuzz": [[7, { "secondaries": [{ "chance": 100, "status": "par" }] }]],
+  "calmmind": [[3, { "boosts": { "spa": 1, "spd": 1 }, "boostsSelf": true }]],
+  "captivate": [[4, { "boosts": { "spa": -2 } }]],
+  "charge": [[3, { "boosts": { "spd": 1 }, "boostsSelf": true }]],
+  "chargebeam": [
+    [
+      4,
+      {
+        "secondaries": [{ "chance": 70, "boosts": { "spa": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "charm": [[2, { "boosts": { "atk": -2 } }]],
+  "chatter": [
+    [4, { "secondaries": [{ "chance": 31, "volatile": "confusion" }] }],
+    [5, { "secondaries": [{ "chance": 10, "volatile": "confusion" }] }],
+    [6, { "secondaries": [{ "chance": 100, "volatile": "confusion" }] }]
+  ],
+  "chillingwater": [
+    [9, { "secondaries": [{ "chance": 100, "boosts": { "atk": -1 } }] }]
+  ],
+  "clangingscales": [[7, { "selfBoosts": { "def": -1 } }]],
+  "clangoroussoul": [
+    [
+      8,
+      {
+        "boosts": { "atk": 1, "def": 1, "spa": 1, "spd": 1, "spe": 1 },
+        "boostsSelf": true
+      }
+    ]
+  ],
+  "closecombat": [[4, { "selfBoosts": { "def": -1, "spd": -1 } }]],
+  "coaching": [[8, { "boosts": { "atk": 1, "def": 1 } }]],
+  "coil": [
+    [5, { "boosts": { "atk": 1, "def": 1, "accuracy": 1 }, "boostsSelf": true }]
+  ],
+  "combattorque": [[9, { "secondaries": [{ "chance": 30, "status": "par" }] }]],
+  "cometpunch": [[1, { "multihit": [2, 5] }]],
+  "confide": [[6, { "boosts": { "spa": -1 } }]],
+  "confuseray": [[1, { "confuse": true }]],
+  "confusion": [
+    [1, { "secondaries": [{ "chance": 10, "volatile": "confusion" }] }]
+  ],
+  "constrict": [
+    [1, { "secondaries": [{ "chance": 33, "boosts": { "spe": -1 } }] }],
+    [2, { "secondaries": [{ "chance": 10, "boosts": { "spe": -1 } }] }]
+  ],
+  "cosmicpower": [
+    [3, { "boosts": { "def": 1, "spd": 1 }, "boostsSelf": true }]
+  ],
+  "cottonguard": [[5, { "boosts": { "def": 3 }, "boostsSelf": true }]],
+  "cottonspore": [[2, { "boosts": { "spe": -2 } }]],
+  "crabhammer": [
+    [1, { "crit": 1 }],
+    [2, { "crit": 2 }],
+    [3, { "crit": 1 }]
+  ],
+  "crosschop": [
+    [2, { "crit": 2 }],
+    [3, { "crit": 1 }]
+  ],
+  "crosspoison": [
+    [4, { "crit": 1, "secondaries": [{ "chance": 10, "status": "psn" }] }]
+  ],
+  "crunch": [
+    [2, { "secondaries": [{ "chance": 20, "boosts": { "spd": -1 } }] }],
+    [4, { "secondaries": [{ "chance": 20, "boosts": { "def": -1 } }] }]
+  ],
+  "crushclaw": [
+    [3, { "secondaries": [{ "chance": 50, "boosts": { "def": -1 } }] }]
+  ],
+  "darkpulse": [
+    [4, { "secondaries": [{ "chance": 20, "volatile": "flinch" }] }]
+  ],
+  "darkvoid": [[4, { "status": "slp" }]],
+  "decorate": [[8, { "boosts": { "atk": 2, "spa": 2 } }]],
+  "defendorder": [
+    [4, { "boosts": { "def": 1, "spd": 1 }, "boostsSelf": true }]
+  ],
+  "defensecurl": [[1, { "boosts": { "def": 1 }, "boostsSelf": true }]],
+  "detect": [[2, { "protect": true }]],
+  "diamondstorm": [
+    [
+      6,
+      {
+        "selfBoosts": { "def": 2 },
+        "secondaries": [{ "chance": 50, "boosts": { "def": 1 }, "self": true }]
+      }
+    ],
+    [7, { "selfBoosts": { "def": 2 } }]
+  ],
+  "dig": [[1, { "charge": true, "semiInvulnerable": true }]],
+  "discharge": [[4, { "secondaries": [{ "chance": 30, "status": "par" }] }]],
+  "dive": [[3, { "charge": true, "semiInvulnerable": true }]],
+  "dizzypunch": [
+    [1, { "secondaries": [{ "chance": 20, "volatile": "confusion" }] }]
+  ],
+  "doubleedge": [
+    [1, { "recoil": 0.25 }],
+    [3, { "recoil": 0.333 }],
+    [5, { "recoil": 0.33 }]
+  ],
+  "doublehit": [[4, { "multihit": [2, 2] }]],
+  "doubleironbash": [
+    [
+      7,
+      {
+        "multihit": [2, 2],
+        "secondaries": [{ "chance": 30, "volatile": "flinch" }]
+      }
+    ]
+  ],
+  "doublekick": [[1, { "multihit": [2, 2] }]],
+  "doubleslap": [[1, { "multihit": [2, 5] }]],
+  "doubleteam": [[1, { "boosts": { "evasion": 1 }, "boostsSelf": true }]],
+  "dracometeor": [[4, { "selfBoosts": { "spa": -2 } }]],
+  "dragonascent": [[6, { "selfBoosts": { "def": -1, "spd": -1 } }]],
+  "dragonbreath": [[2, { "secondaries": [{ "chance": 30, "status": "par" }] }]],
+  "dragondance": [
+    [3, { "boosts": { "atk": 1, "spe": 1 }, "boostsSelf": true }]
+  ],
+  "dragondarts": [[8, { "multihit": [2, 2] }]],
+  "dragonrush": [
+    [4, { "secondaries": [{ "chance": 20, "volatile": "flinch" }] }]
+  ],
+  "drainingkiss": [[6, { "drain": 0.75 }]],
+  "drainpunch": [[4, { "drain": 0.5 }]],
+  "dreameater": [[1, { "drain": 0.5 }]],
+  "drillrun": [[5, { "crit": 1 }]],
+  "drumbeating": [
+    [8, { "secondaries": [{ "chance": 100, "boosts": { "spe": -1 } }] }]
+  ],
+  "dualchop": [[5, { "multihit": [2, 2] }]],
+  "dualwingbeat": [[8, { "multihit": [2, 2] }]],
+  "dynamicpunch": [
+    [2, { "secondaries": [{ "chance": 100, "volatile": "confusion" }] }]
+  ],
+  "earthpower": [
+    [4, { "secondaries": [{ "chance": 10, "boosts": { "spd": -1 } }] }]
+  ],
+  "eerieimpulse": [[6, { "boosts": { "spa": -2 } }]],
+  "electroshot": [[9, { "charge": true }]],
+  "electroweb": [
+    [5, { "secondaries": [{ "chance": 100, "boosts": { "spe": -1 } }] }]
+  ],
+  "ember": [[1, { "secondaries": [{ "chance": 10, "status": "brn" }] }]],
+  "energyball": [
+    [4, { "secondaries": [{ "chance": 10, "boosts": { "spd": -1 } }] }]
+  ],
+  "esperwing": [
+    [
+      9,
+      {
+        "crit": 1,
+        "secondaries": [{ "chance": 100, "boosts": { "spe": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "eternabeam": [[8, { "recharge": true }]],
+  "explosion": [[1, { "selfDestruct": true }]],
+  "extrasensory": [
+    [3, { "secondaries": [{ "chance": 10, "volatile": "flinch" }] }]
+  ],
+  "fakeout": [
+    [3, { "secondaries": [{ "chance": 100, "volatile": "flinch" }] }]
+  ],
+  "faketears": [[3, { "boosts": { "spd": -2 } }]],
+  "featherdance": [[3, { "boosts": { "atk": -2 } }]],
+  "fierydance": [
+    [
+      5,
+      {
+        "secondaries": [{ "chance": 50, "boosts": { "spa": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "fierywrath": [
+    [8, { "secondaries": [{ "chance": 20, "volatile": "flinch" }] }]
+  ],
+  "filletaway": [
+    [9, { "boosts": { "atk": 2, "spa": 2, "spe": 2 }, "boostsSelf": true }]
+  ],
+  "fireblast": [
+    [1, { "secondaries": [{ "chance": 30, "status": "brn" }] }],
+    [2, { "secondaries": [{ "chance": 10, "status": "brn" }] }]
+  ],
+  "firefang": [
+    [
+      4,
+      {
+        "secondaries": [
+          { "chance": 10, "status": "brn" },
+          { "chance": 10, "volatile": "flinch" }
+        ]
+      }
+    ]
+  ],
+  "firelash": [
+    [7, { "secondaries": [{ "chance": 100, "boosts": { "def": -1 } }] }]
+  ],
+  "firepunch": [[1, { "secondaries": [{ "chance": 10, "status": "brn" }] }]],
+  "fissure": [[1, { "ohko": true }]],
+  "flamecharge": [
+    [
+      5,
+      {
+        "secondaries": [{ "chance": 100, "boosts": { "spe": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "flamethrower": [[1, { "secondaries": [{ "chance": 10, "status": "brn" }] }]],
+  "flamewheel": [[2, { "secondaries": [{ "chance": 10, "status": "brn" }] }]],
+  "flareblitz": [
+    [
+      4,
+      { "recoil": 0.333, "secondaries": [{ "chance": 10, "status": "brn" }] }
+    ],
+    [5, { "recoil": 0.33, "secondaries": [{ "chance": 10, "status": "brn" }] }]
+  ],
+  "flash": [[1, { "boosts": { "accuracy": -1 } }]],
+  "flashcannon": [
+    [4, { "secondaries": [{ "chance": 10, "boosts": { "spd": -1 } }] }]
+  ],
+  "flatter": [[3, { "confuse": true, "boosts": { "spa": 1 } }]],
+  "fleurcannon": [[7, { "selfBoosts": { "spa": -2 } }]],
+  "floatyfall": [
+    [7, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "flowertrick": [[9, { "alwaysCrit": true }]],
+  "fly": [[1, { "charge": true, "semiInvulnerable": true }]],
+  "focusblast": [
+    [4, { "secondaries": [{ "chance": 10, "boosts": { "spd": -1 } }] }]
+  ],
+  "forcepalm": [[4, { "secondaries": [{ "chance": 30, "status": "par" }] }]],
+  "freezedry": [[6, { "secondaries": [{ "chance": 10, "status": "frz" }] }]],
+  "freezeshock": [
+    [5, { "charge": true, "secondaries": [{ "chance": 30, "status": "par" }] }]
+  ],
+  "freezingglare": [
+    [8, { "secondaries": [{ "chance": 10, "status": "frz" }] }]
+  ],
+  "frenzyplant": [[3, { "recharge": true }]],
+  "frostbreath": [[5, { "alwaysCrit": true }]],
+  "furyattack": [[1, { "multihit": [2, 5] }]],
+  "furyswipes": [[1, { "multihit": [2, 5] }]],
+  "geargrind": [[5, { "multihit": [2, 2] }]],
+  "geomancy": [
+    [
+      6,
+      {
+        "charge": true,
+        "boosts": { "spa": 2, "spd": 2, "spe": 2 },
+        "boostsSelf": true
+      }
+    ]
+  ],
+  "gigadrain": [[2, { "drain": 0.5 }]],
+  "gigaimpact": [[4, { "recharge": true }]],
+  "glaciate": [
+    [5, { "secondaries": [{ "chance": 100, "boosts": { "spe": -1 } }] }]
+  ],
+  "glare": [[1, { "status": "par" }]],
+  "grasswhistle": [[3, { "status": "slp" }]],
+  "gravapple": [
+    [8, { "secondaries": [{ "chance": 100, "boosts": { "def": -1 } }] }]
+  ],
+  "growl": [[1, { "boosts": { "atk": -1 } }]],
+  "growth": [
+    [1, { "boosts": { "spa": 1, "spd": 1 }, "boostsSelf": true }],
+    [2, { "boosts": { "spa": 1 }, "boostsSelf": true }],
+    [5, { "boosts": { "atk": 1, "spa": 1 }, "boostsSelf": true }]
+  ],
+  "guillotine": [[1, { "ohko": true }]],
+  "gunkshot": [[4, { "secondaries": [{ "chance": 30, "status": "psn" }] }]],
+  "hammerarm": [[4, { "selfBoosts": { "spe": -1 } }]],
+  "harden": [[1, { "boosts": { "def": 1 }, "boostsSelf": true }]],
+  "headbutt": [
+    [1, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "headcharge": [[5, { "recoil": 0.25 }]],
+  "headlongrush": [[9, { "selfBoosts": { "def": -1, "spd": -1 } }]],
+  "headsmash": [[4, { "recoil": 0.5 }]],
+  "healorder": [[4, { "heal": 0.5 }]],
+  "heartstamp": [
+    [5, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "heatwave": [[3, { "secondaries": [{ "chance": 10, "status": "brn" }] }]],
+  "honeclaws": [
+    [5, { "boosts": { "atk": 1, "accuracy": 1 }, "boostsSelf": true }]
+  ],
+  "horndrill": [[1, { "ohko": true }]],
+  "hornleech": [[5, { "drain": 0.5 }]],
+  "howl": [[3, { "boosts": { "atk": 1 }, "boostsSelf": true }]],
+  "hurricane": [
+    [5, { "secondaries": [{ "chance": 30, "volatile": "confusion" }] }]
+  ],
+  "hydrocannon": [[3, { "recharge": true }]],
+  "hyperbeam": [[1, { "recharge": true }]],
+  "hyperfang": [
+    [1, { "secondaries": [{ "chance": 10, "volatile": "flinch" }] }]
+  ],
+  "hyperspacefury": [[6, { "selfBoosts": { "def": -1 } }]],
+  "hypnosis": [[1, { "status": "slp" }]],
+  "icebeam": [[1, { "secondaries": [{ "chance": 10, "status": "frz" }] }]],
+  "iceburn": [
+    [5, { "charge": true, "secondaries": [{ "chance": 30, "status": "brn" }] }]
+  ],
+  "icefang": [
+    [
+      4,
+      {
+        "secondaries": [
+          { "chance": 10, "status": "frz" },
+          { "chance": 10, "volatile": "flinch" }
+        ]
+      }
+    ]
+  ],
+  "icehammer": [[7, { "selfBoosts": { "spe": -1 } }]],
+  "icepunch": [[1, { "secondaries": [{ "chance": 10, "status": "frz" }] }]],
+  "iciclecrash": [
+    [5, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "iciclespear": [[3, { "multihit": [2, 5] }]],
+  "icywind": [
+    [2, { "secondaries": [{ "chance": 100, "boosts": { "spe": -1 } }] }]
+  ],
+  "infernalparade": [
+    [9, { "secondaries": [{ "chance": 30, "status": "brn" }] }]
+  ],
+  "inferno": [[5, { "secondaries": [{ "chance": 100, "status": "brn" }] }]],
+  "irondefense": [[3, { "boosts": { "def": 2 }, "boostsSelf": true }]],
+  "ironhead": [
+    [4, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "irontail": [
+    [2, { "secondaries": [{ "chance": 30, "boosts": { "def": -1 } }] }]
+  ],
+  "ivycudgel": [[9, { "crit": 1 }]],
+  "karatechop": [
+    [1, { "crit": 1 }],
+    [2, { "crit": 2 }],
+    [3, { "crit": 1 }]
+  ],
+  "kinesis": [[1, { "boosts": { "accuracy": -1 } }]],
+  "lavaplume": [[4, { "secondaries": [{ "chance": 30, "status": "brn" }] }]],
+  "leafblade": [[3, { "crit": 1 }]],
+  "leafstorm": [[4, { "selfBoosts": { "spa": -2 } }]],
+  "leaftornado": [
+    [5, { "secondaries": [{ "chance": 50, "boosts": { "accuracy": -1 } }] }]
+  ],
+  "leechlife": [[1, { "drain": 0.5 }]],
+  "leer": [[1, { "boosts": { "def": -1 } }]],
+  "lick": [[1, { "secondaries": [{ "chance": 30, "status": "par" }] }]],
+  "lifedew": [[8, { "heal": 0.25 }]],
+  "lightofruin": [[6, { "recoil": 0.5 }]],
+  "liquidation": [
+    [7, { "secondaries": [{ "chance": 20, "boosts": { "def": -1 } }] }]
+  ],
+  "lovelykiss": [[1, { "status": "slp" }]],
+  "lowkick": [
+    [1, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }],
+    [3, {}]
+  ],
+  "lowsweep": [
+    [5, { "secondaries": [{ "chance": 100, "boosts": { "spe": -1 } }] }]
+  ],
+  "luminacrash": [
+    [9, { "secondaries": [{ "chance": 100, "boosts": { "spd": -2 } }] }]
+  ],
+  "lunge": [
+    [7, { "secondaries": [{ "chance": 100, "boosts": { "atk": -1 } }] }]
+  ],
+  "lusterpurge": [
+    [3, { "secondaries": [{ "chance": 50, "boosts": { "spd": -1 } }] }]
+  ],
+  "magicaltorque": [
+    [9, { "secondaries": [{ "chance": 30, "volatile": "confusion" }] }]
+  ],
+  "makeitrain": [[9, { "selfBoosts": { "spa": -1 } }]],
+  "malignantchain": [
+    [9, { "secondaries": [{ "chance": 50, "status": "tox" }] }]
+  ],
+  "matchagotcha": [
+    [9, { "drain": 0.5, "secondaries": [{ "chance": 20, "status": "brn" }] }]
+  ],
+  "meditate": [[1, { "boosts": { "atk": 1 }, "boostsSelf": true }]],
+  "megadrain": [[1, { "drain": 0.5 }]],
+  "memento": [[3, { "boosts": { "atk": -2, "spa": -2 } }]],
+  "metalclaw": [
+    [
+      2,
+      {
+        "secondaries": [{ "chance": 10, "boosts": { "atk": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "metalsound": [[3, { "boosts": { "spd": -2 } }]],
+  "meteorassault": [[8, { "recharge": true }]],
+  "meteorbeam": [[8, { "charge": true }]],
+  "meteormash": [
+    [
+      3,
+      {
+        "secondaries": [{ "chance": 20, "boosts": { "atk": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "milkdrink": [[2, { "heal": 0.5 }]],
+  "minimize": [
+    [1, { "boosts": { "evasion": 1 }, "boostsSelf": true }],
+    [5, { "boosts": { "evasion": 2 }, "boostsSelf": true }]
+  ],
+  "mirrorshot": [
+    [4, { "secondaries": [{ "chance": 30, "boosts": { "accuracy": -1 } }] }]
+  ],
+  "mistball": [
+    [3, { "secondaries": [{ "chance": 50, "boosts": { "spa": -1 } }] }]
+  ],
+  "mistyexplosion": [[8, { "selfDestruct": true }]],
+  "moonblast": [
+    [6, { "secondaries": [{ "chance": 30, "boosts": { "spa": -1 } }] }]
+  ],
+  "mortalspin": [[9, { "secondaries": [{ "chance": 100, "status": "psn" }] }]],
+  "mountaingale": [
+    [9, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "mudbomb": [
+    [4, { "secondaries": [{ "chance": 30, "boosts": { "accuracy": -1 } }] }]
+  ],
+  "muddywater": [
+    [3, { "secondaries": [{ "chance": 30, "boosts": { "accuracy": -1 } }] }]
+  ],
+  "mudshot": [
+    [3, { "secondaries": [{ "chance": 100, "boosts": { "spe": -1 } }] }]
+  ],
+  "mudslap": [
+    [2, { "secondaries": [{ "chance": 100, "boosts": { "accuracy": -1 } }] }]
+  ],
+  "mysticalfire": [
+    [6, { "secondaries": [{ "chance": 100, "boosts": { "spa": -1 } }] }]
+  ],
+  "mysticalpower": [
+    [
+      9,
+      {
+        "secondaries": [{ "chance": 100, "boosts": { "spa": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "nastyplot": [[4, { "boosts": { "spa": 2 }, "boostsSelf": true }]],
+  "needlearm": [
+    [3, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "nightdaze": [
+    [5, { "secondaries": [{ "chance": 40, "boosts": { "accuracy": -1 } }] }]
+  ],
+  "nightslash": [[4, { "crit": 1 }]],
+  "nobleroar": [[6, { "boosts": { "atk": -1, "spa": -1 } }]],
+  "noretreat": [
+    [
+      8,
+      {
+        "boosts": { "atk": 1, "def": 1, "spa": 1, "spd": 1, "spe": 1 },
+        "boostsSelf": true
+      }
+    ]
+  ],
+  "noxioustorque": [
+    [9, { "secondaries": [{ "chance": 30, "status": "psn" }] }]
+  ],
+  "nuzzle": [[6, { "secondaries": [{ "chance": 100, "status": "par" }] }]],
+  "oblivionwing": [[6, { "drain": 0.75 }]],
+  "octazooka": [
+    [2, { "secondaries": [{ "chance": 50, "boosts": { "accuracy": -1 } }] }]
+  ],
+  "ominouswind": [
+    [
+      4,
+      {
+        "secondaries": [
+          {
+            "chance": 10,
+            "boosts": { "atk": 1, "def": 1, "spa": 1, "spd": 1, "spe": 1 },
+            "self": true
+          }
+        ]
+      }
+    ]
+  ],
+  "overheat": [[3, { "selfBoosts": { "spa": -2 } }]],
+  "paraboliccharge": [[6, { "drain": 0.5 }]],
+  "phantomforce": [[6, { "charge": true, "semiInvulnerable": true }]],
+  "pinmissile": [[1, { "multihit": [2, 5] }]],
+  "playnice": [[6, { "boosts": { "atk": -1 } }]],
+  "playrough": [
+    [6, { "secondaries": [{ "chance": 10, "boosts": { "atk": -1 } }] }]
+  ],
+  "poisonfang": [
+    [3, { "secondaries": [{ "chance": 30, "status": "tox" }] }],
+    [6, { "secondaries": [{ "chance": 50, "status": "tox" }] }]
+  ],
+  "poisongas": [[1, { "status": "psn" }]],
+  "poisonjab": [[4, { "secondaries": [{ "chance": 30, "status": "psn" }] }]],
+  "poisonpowder": [[1, { "status": "psn" }]],
+  "poisonsting": [
+    [1, { "secondaries": [{ "chance": 20, "status": "psn" }] }],
+    [2, { "secondaries": [{ "chance": 30, "status": "psn" }] }]
+  ],
+  "poisontail": [
+    [3, { "crit": 1, "secondaries": [{ "chance": 10, "status": "psn" }] }]
+  ],
+  "populationbomb": [[9, { "multihit": [10, 10] }]],
+  "pounce": [
+    [9, { "secondaries": [{ "chance": 100, "boosts": { "spe": -1 } }] }]
+  ],
+  "powdersnow": [[2, { "secondaries": [{ "chance": 10, "status": "frz" }] }]],
+  "poweruppunch": [
+    [
+      6,
+      {
+        "secondaries": [{ "chance": 100, "boosts": { "atk": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "prismaticlaser": [[7, { "recharge": true }]],
+  "protect": [[2, { "protect": true }]],
+  "psybeam": [
+    [1, { "secondaries": [{ "chance": 10, "volatile": "confusion" }] }]
+  ],
+  "psychic": [
+    [
+      1,
+      { "secondaries": [{ "chance": 33, "boosts": { "spa": -1, "spd": -1 } }] }
+    ],
+    [2, { "secondaries": [{ "chance": 10, "boosts": { "spd": -1 } }] }]
+  ],
+  "psychoboost": [[3, { "selfBoosts": { "spa": -2 } }]],
+  "psychocut": [[4, { "crit": 1 }]],
+  "psyshieldbash": [
+    [
+      9,
+      {
+        "secondaries": [{ "chance": 100, "boosts": { "def": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "pyroball": [[8, { "secondaries": [{ "chance": 10, "status": "brn" }] }]],
+  "quiverdance": [
+    [5, { "boosts": { "spa": 1, "spd": 1, "spe": 1 }, "boostsSelf": true }]
+  ],
+  "rapidspin": [
+    [
+      2,
+      {
+        "secondaries": [{ "chance": 100, "boosts": { "spe": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "razorleaf": [
+    [1, { "crit": 1 }],
+    [2, { "crit": 2 }],
+    [3, { "crit": 1 }]
+  ],
+  "razorshell": [
+    [5, { "secondaries": [{ "chance": 50, "boosts": { "def": -1 } }] }]
+  ],
+  "razorwind": [
+    [1, { "charge": true }],
+    [2, { "crit": 2, "charge": true }],
+    [3, { "crit": 1, "charge": true }]
+  ],
+  "recover": [[1, { "heal": 0.5 }]],
+  "relicsong": [[5, { "secondaries": [{ "chance": 10, "status": "slp" }] }]],
+  "rest": [[1, { "rest": true }]],
+  "roaroftime": [[4, { "recharge": true }]],
+  "rockblast": [[3, { "multihit": [2, 5] }]],
+  "rockclimb": [
+    [4, { "secondaries": [{ "chance": 20, "volatile": "confusion" }] }]
+  ],
+  "rockpolish": [[4, { "boosts": { "spe": 2 }, "boostsSelf": true }]],
+  "rockslide": [
+    [1, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "rocksmash": [
+    [2, { "secondaries": [{ "chance": 50, "boosts": { "def": -1 } }] }]
+  ],
+  "rocktomb": [
+    [3, { "secondaries": [{ "chance": 100, "boosts": { "spe": -1 } }] }]
+  ],
+  "rockwrecker": [[4, { "recharge": true }]],
+  "rollingkick": [
+    [1, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "roost": [[4, { "heal": 0.5 }]],
+  "sacredfire": [[2, { "secondaries": [{ "chance": 50, "status": "brn" }] }]],
+  "sandattack": [[1, { "boosts": { "accuracy": -1 } }]],
+  "sandsearstorm": [
+    [9, { "secondaries": [{ "chance": 20, "status": "brn" }] }]
+  ],
+  "scald": [[5, { "secondaries": [{ "chance": 30, "status": "brn" }] }]],
+  "scaleshot": [
+    [8, { "multihit": [2, 5], "selfBoosts": { "def": -1, "spe": 1 } }]
+  ],
+  "scaryface": [[2, { "boosts": { "spe": -2 } }]],
+  "scorchingsands": [
+    [8, { "secondaries": [{ "chance": 30, "status": "brn" }] }]
+  ],
+  "screech": [[1, { "boosts": { "def": -2 } }]],
+  "searingshot": [[5, { "secondaries": [{ "chance": 30, "status": "brn" }] }]],
+  "secretpower": [
+    [3, { "secondaries": [{ "chance": 30, "status": "par" }] }],
+    [5, { "secondaries": [{ "chance": 30, "boosts": { "accuracy": -1 } }] }],
+    [6, { "secondaries": [{ "chance": 30, "status": "par" }] }]
+  ],
+  "seedflare": [
+    [4, { "secondaries": [{ "chance": 40, "boosts": { "spd": -2 } }] }]
+  ],
+  "selfdestruct": [[1, { "selfDestruct": true }]],
+  "shadowball": [
+    [2, { "secondaries": [{ "chance": 20, "boosts": { "spd": -1 } }] }]
+  ],
+  "shadowbone": [
+    [7, { "secondaries": [{ "chance": 20, "boosts": { "def": -1 } }] }]
+  ],
+  "shadowclaw": [[4, { "crit": 1 }]],
+  "shadowforce": [[4, { "charge": true, "semiInvulnerable": true }]],
+  "sharpen": [[1, { "boosts": { "atk": 1 }, "boostsSelf": true }]],
+  "sheercold": [[3, { "ohko": true }]],
+  "shellsidearm": [[8, { "secondaries": [{ "chance": 20, "status": "psn" }] }]],
+  "shellsmash": [
+    [
+      5,
+      {
+        "boosts": { "def": -1, "spd": -1, "atk": 2, "spa": 2, "spe": 2 },
+        "boostsSelf": true
+      }
+    ]
+  ],
+  "shelter": [[9, { "boosts": { "def": 2 }, "boostsSelf": true }]],
+  "shiftgear": [[5, { "boosts": { "spe": 2, "atk": 1 }, "boostsSelf": true }]],
+  "signalbeam": [
+    [3, { "secondaries": [{ "chance": 10, "volatile": "confusion" }] }]
+  ],
+  "silverwind": [
+    [
+      3,
+      {
+        "secondaries": [
+          {
+            "chance": 10,
+            "boosts": { "atk": 1, "def": 1, "spa": 1, "spd": 1, "spe": 1 },
+            "self": true
+          }
+        ]
+      }
+    ]
+  ],
+  "sing": [[1, { "status": "slp" }]],
+  "sizzlyslide": [[7, { "secondaries": [{ "chance": 100, "status": "brn" }] }]],
+  "skittersmack": [
+    [8, { "secondaries": [{ "chance": 100, "boosts": { "spa": -1 } }] }]
+  ],
+  "skullbash": [[1, { "charge": true }]],
+  "skyattack": [
+    [
+      1,
+      {
+        "charge": true,
+        "secondaries": [{ "chance": 30, "volatile": "flinch" }]
+      }
+    ],
+    [
+      3,
+      {
+        "crit": 1,
+        "charge": true,
+        "secondaries": [{ "chance": 30, "volatile": "flinch" }]
+      }
+    ]
+  ],
+  "skydrop": [[5, { "charge": true, "semiInvulnerable": true }]],
+  "slackoff": [[3, { "heal": 0.5 }]],
+  "slash": [
+    [1, { "crit": 1 }],
+    [2, { "crit": 2 }],
+    [3, { "crit": 1 }]
+  ],
+  "sleeppowder": [[1, { "status": "slp" }]],
+  "sludge": [
+    [1, { "secondaries": [{ "chance": 40, "status": "psn" }] }],
+    [2, { "secondaries": [{ "chance": 30, "status": "psn" }] }]
+  ],
+  "sludgebomb": [[2, { "secondaries": [{ "chance": 30, "status": "psn" }] }]],
+  "sludgewave": [[5, { "secondaries": [{ "chance": 10, "status": "psn" }] }]],
+  "smog": [[1, { "secondaries": [{ "chance": 40, "status": "psn" }] }]],
+  "smokescreen": [[1, { "boosts": { "accuracy": -1 } }]],
+  "snarl": [
+    [5, { "secondaries": [{ "chance": 100, "boosts": { "spa": -1 } }] }]
+  ],
+  "snipeshot": [[8, { "crit": 1 }]],
+  "snore": [[2, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]],
+  "softboiled": [[1, { "heal": 0.5 }]],
+  "solarbeam": [[1, { "charge": true }]],
+  "solarblade": [[7, { "charge": true }]],
+  "spacialrend": [[4, { "crit": 1 }]],
+  "spark": [[2, { "secondaries": [{ "chance": 30, "status": "par" }] }]],
+  "spicyextract": [[9, { "boosts": { "atk": 2, "def": -2 } }]],
+  "spikecannon": [[1, { "multihit": [2, 5] }]],
+  "spinout": [[9, { "selfBoosts": { "spe": -2 } }]],
+  "spiritbreak": [
+    [8, { "secondaries": [{ "chance": 100, "boosts": { "spa": -1 } }] }]
+  ],
+  "splishysplash": [
+    [7, { "secondaries": [{ "chance": 30, "status": "par" }] }]
+  ],
+  "spore": [[1, { "status": "slp" }]],
+  "springtidestorm": [
+    [9, { "secondaries": [{ "chance": 30, "boosts": { "atk": -1 } }] }]
+  ],
+  "steameruption": [
+    [6, { "secondaries": [{ "chance": 30, "status": "brn" }] }]
+  ],
+  "steamroller": [
+    [5, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]
+  ],
+  "steelwing": [
+    [
+      2,
+      {
+        "secondaries": [{ "chance": 10, "boosts": { "def": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "stomp": [[1, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]],
+  "stoneedge": [[4, { "crit": 1 }]],
+  "stormthrow": [[5, { "alwaysCrit": true }]],
+  "strangesteam": [
+    [8, { "secondaries": [{ "chance": 20, "volatile": "confusion" }] }]
+  ],
+  "stringshot": [
+    [1, { "boosts": { "spe": -1 } }],
+    [6, { "boosts": { "spe": -2 } }]
+  ],
+  "struggle": [
+    [1, { "recoil": 0.5 }],
+    [2, { "recoil": 0.25 }],
+    [4, {}]
+  ],
+  "strugglebug": [
+    [5, { "secondaries": [{ "chance": 100, "boosts": { "spa": -1 } }] }]
+  ],
+  "stunspore": [[1, { "status": "par" }]],
+  "submission": [[1, { "recoil": 0.25 }]],
+  "superpower": [[3, { "selfBoosts": { "atk": -1, "def": -1 } }]],
+  "supersonic": [[1, { "confuse": true }]],
+  "surgingstrikes": [[8, { "alwaysCrit": true, "multihit": [3, 3] }]],
+  "swagger": [[2, { "confuse": true, "boosts": { "atk": 2 } }]],
+  "sweetkiss": [[2, { "confuse": true }]],
+  "sweetscent": [
+    [2, { "boosts": { "evasion": -1 } }],
+    [6, { "boosts": { "evasion": -2 } }]
+  ],
+  "swordsdance": [[1, { "boosts": { "atk": 2 }, "boostsSelf": true }]],
+  "tachyoncutter": [[9, { "multihit": [2, 2] }]],
+  "tailglow": [
+    [3, { "boosts": { "spa": 2 }, "boostsSelf": true }],
+    [5, { "boosts": { "spa": 3 }, "boostsSelf": true }]
+  ],
+  "tailslap": [[5, { "multihit": [2, 5] }]],
+  "tailwhip": [[1, { "boosts": { "def": -1 } }]],
+  "takedown": [[1, { "recoil": 0.25 }]],
+  "tarshot": [[8, { "boosts": { "spe": -1 } }]],
+  "tearfullook": [[7, { "boosts": { "atk": -1, "spa": -1 } }]],
+  "teeterdance": [[3, { "confuse": true }]],
+  "thunder": [
+    [1, { "secondaries": [{ "chance": 10, "status": "par" }] }],
+    [2, { "secondaries": [{ "chance": 30, "status": "par" }] }]
+  ],
+  "thunderbolt": [[1, { "secondaries": [{ "chance": 10, "status": "par" }] }]],
+  "thunderfang": [
+    [
+      4,
+      {
+        "secondaries": [
+          { "chance": 10, "status": "par" },
+          { "chance": 10, "volatile": "flinch" }
+        ]
+      }
+    ]
+  ],
+  "thunderouskick": [
+    [8, { "secondaries": [{ "chance": 100, "boosts": { "def": -1 } }] }]
+  ],
+  "thunderpunch": [[1, { "secondaries": [{ "chance": 10, "status": "par" }] }]],
+  "thundershock": [[1, { "secondaries": [{ "chance": 10, "status": "par" }] }]],
+  "thunderwave": [[1, { "status": "par" }]],
+  "tickle": [[3, { "boosts": { "atk": -1, "def": -1 } }]],
+  "torchsong": [
+    [
+      9,
+      {
+        "secondaries": [{ "chance": 100, "boosts": { "spa": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "toxic": [[1, { "status": "tox" }]],
+  "toxicthread": [[7, { "status": "psn", "boosts": { "spe": -1 } }]],
+  "trailblaze": [
+    [
+      9,
+      {
+        "secondaries": [{ "chance": 100, "boosts": { "spe": 1 }, "self": true }]
+      }
+    ]
+  ],
+  "triplearrows": [
+    [
+      9,
+      {
+        "crit": 1,
+        "secondaries": [
+          { "chance": 50, "boosts": { "def": -1 } },
+          { "chance": 30, "volatile": "flinch" }
+        ]
+      }
+    ]
+  ],
+  "tripleaxel": [[8, { "multihit": [3, 3] }]],
+  "tripledive": [[9, { "multihit": [3, 3] }]],
+  "triplekick": [
+    [2, { "multihit": [1, 3] }],
+    [3, { "multihit": [3, 3] }]
+  ],
+  "tropkick": [
+    [7, { "secondaries": [{ "chance": 100, "boosts": { "atk": -1 } }] }]
+  ],
+  "twinbeam": [[9, { "multihit": [2, 2] }]],
+  "twineedle": [
+    [
+      1,
+      { "multihit": [2, 2], "secondaries": [{ "chance": 20, "status": "psn" }] }
+    ]
+  ],
+  "twister": [[2, { "secondaries": [{ "chance": 20, "volatile": "flinch" }] }]],
+  "upperhand": [
+    [9, { "secondaries": [{ "chance": 100, "volatile": "flinch" }] }]
+  ],
+  "vcreate": [[5, { "selfBoosts": { "spe": -1, "def": -1, "spd": -1 } }]],
+  "victorydance": [
+    [9, { "boosts": { "atk": 1, "def": 1, "spe": 1 }, "boostsSelf": true }]
+  ],
+  "volttackle": [
+    [
+      3,
+      { "recoil": 0.333, "secondaries": [{ "chance": 10, "status": "par" }] }
+    ],
+    [5, { "recoil": 0.33, "secondaries": [{ "chance": 10, "status": "par" }] }]
+  ],
+  "waterfall": [
+    [1, { "secondaries": [{ "chance": 20, "volatile": "flinch" }] }]
+  ],
+  "waterpulse": [
+    [3, { "secondaries": [{ "chance": 20, "volatile": "confusion" }] }]
+  ],
+  "watershuriken": [[6, { "multihit": [2, 5] }]],
+  "wavecrash": [[9, { "recoil": 0.33 }]],
+  "wickedblow": [[8, { "alwaysCrit": true }]],
+  "wickedtorque": [[9, { "secondaries": [{ "chance": 10, "status": "slp" }] }]],
+  "wildboltstorm": [
+    [9, { "secondaries": [{ "chance": 20, "status": "par" }] }]
+  ],
+  "wildcharge": [[5, { "recoil": 0.25 }]],
+  "willowisp": [[3, { "status": "brn" }]],
+  "withdraw": [[1, { "boosts": { "def": 1 }, "boostsSelf": true }]],
+  "woodhammer": [
+    [4, { "recoil": 0.333 }],
+    [5, { "recoil": 0.33 }]
+  ],
+  "workup": [[5, { "boosts": { "atk": 1, "spa": 1 }, "boostsSelf": true }]],
+  "yawn": [[3, { "yawn": true }]],
+  "zapcannon": [[2, { "secondaries": [{ "chance": 100, "status": "par" }] }]],
+  "zenheadbutt": [
+    [4, { "secondaries": [{ "chance": 20, "volatile": "flinch" }] }]
+  ],
+  "zingzap": [[7, { "secondaries": [{ "chance": 30, "volatile": "flinch" }] }]],
+  "zippyzap": [
+    [
+      7,
+      {
+        "alwaysCrit": true,
+        "secondaries": [
+          { "chance": 100, "boosts": { "evasion": 1 }, "self": true }
+        ]
+      }
+    ],
+    [
+      8,
+      {
+        "secondaries": [
+          { "chance": 100, "boosts": { "evasion": 1 }, "self": true }
+        ]
+      }
+    ]
+  ]
+}

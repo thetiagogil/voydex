@@ -14,6 +14,9 @@ import {
   readStoryBattle,
   type StoryOpponentPokemon,
 } from "./story-battle-reading";
+import { createStoryEstimate } from "./story-battle-estimate";
+import { createBattleEstimator } from "@/modules/reference/features/battle-estimate/domain/battle-estimator";
+import type { BattleGame } from "@/modules/reference/features/battle-estimate/types";
 
 const slugs = [
   "normal",
@@ -82,6 +85,7 @@ const opponent = (
   level: number,
   teraType: (typeof slugs)[number] | null = null,
 ): StoryOpponentPokemon => ({
+  abilities: [],
   baseStats: null,
   formSlug: name.toLowerCase(),
   heldItem: null,
@@ -107,6 +111,7 @@ const theirMove = (
   damaging,
   name,
   power: damaging ? 80 : null,
+  priority: 0,
   slug: name.toLowerCase().replaceAll(" ", "-"),
   type: typeOf(slug),
   zMoveName: null,
@@ -812,6 +817,7 @@ describe("readStoryBattle by the battle math", () => {
           damaging: false,
           name: "Night Shade",
           power: null,
+          priority: 0,
           slug: "night-shade",
           type: typeOf("ghost"),
           zMoveName: null,
@@ -1021,5 +1027,59 @@ describe("battle verdict", () => {
     expect(
       getBattleState({ answerCosts: [0.5, 0.5, 0.5, 0.5], teamCount: 2 }),
     ).toBe("challenging");
+  });
+});
+
+describe("readStoryBattle with the battle estimate", () => {
+  const game: BattleGame = {
+    generation: 3,
+    hasAbilities: true,
+    hasHeldItems: true,
+    hasNatures: true,
+    ruleSet: "mainline",
+  };
+  const stats = {
+    attack: 80,
+    defense: 80,
+    hp: 80,
+    specialAttack: 80,
+    specialDefense: 80,
+    speed: 80,
+  };
+  const yours = (level: number) =>
+    ({
+      ...member("a", ["water"], level, [move("Surf", "water", 90)]),
+      baseStats: stats,
+      form_slug: "vaporeon",
+      species_name: "Vaporeon",
+    }) as MainlinePlayTeamMember;
+  const theirs = (level: number): StoryOpponentPokemon => ({
+    ...opponent("Golem", ["rock", "ground"], level),
+    baseStats: stats,
+    moves: [theirMove("Rock Slide", "rock")],
+  });
+  const read = (yourLevel: number, theirLevel: number) =>
+    readStoryBattle({
+      estimate: createStoryEstimate(createBattleEstimator(game), game),
+      generationOrder: 3,
+      members: [yours(yourLevel)],
+      opponentName: "Brock",
+      their: [theirs(theirLevel)],
+      types,
+    });
+
+  it("reads the verdict and each duel from the win chance", () => {
+    const easy = read(40, 30);
+
+    expect(easy.state).toBe("strong");
+    expect(easy.members[0].duels[0].outcome).toBe("wins");
+    expect(easy.members[0].role).toBe("strong");
+  });
+
+  it("says a battle far above you is challenging, whatever the types", () => {
+    const hard = read(15, 60);
+
+    expect(hard.state).toBe("challenging");
+    expect(hard.members[0].duels[0].outcome).toBe("loses");
   });
 });
