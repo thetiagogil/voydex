@@ -3,7 +3,8 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 
 /*
  * What a nature does, in one short line wherever natures are listed: the raised
- * stat with a red up arrow, the lowered one with a blue down arrow ("ATK
+ * stat with a red up arrow, the lowered one with an ink down arrow, as blue
+ * is for words with a tip (#537) ("ATK
  * SPA", or "Attack Sp. Atk" with room), or "Neutral" for a nature that changes nothing. A screen reader
  * hears the words, not the abbreviations. Both are one 20px line, so a
  * neutral nature takes the same room as any other.
@@ -39,7 +40,7 @@ export const NatureEffect = ({
           ? effect.increased.label
           : effect.increased.abbreviation}
       </span>
-      <span aria-hidden className="text-calm-ink flex items-center gap-0.5">
+      <span aria-hidden className="text-ink-2 flex items-center gap-0.5">
         <AppIcon icon={appIcons.status.statDown} size="sm" strokeWidth={3} />
         {size === "label"
           ? effect.decreased.label

@@ -102,10 +102,10 @@ describe("PokemonDetailEvolutionSection as a phone's row", () => {
     const order = [
       ">Bulbasaur<",
       "Into Ivysaur: Level up to 16",
-      "Lv. 16",
+      "Level </span>16",
       ">Ivysaur<",
       "Into Venusaur: Level up to 32",
-      "Lv. 32",
+      "Level </span>32",
       ">Venusaur<",
     ];
     const places = order.map((text) => chart.indexOf(text));

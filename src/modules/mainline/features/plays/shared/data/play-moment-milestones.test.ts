@@ -403,7 +403,7 @@ describe("getMomentMilestoneSubject", () => {
           slug: "pokemon-tower",
         }),
       ),
-    ).toEqual({ icon: appIcons.places.haunted, kind: "place" });
+    ).toEqual({ icon: appIcons.places.tower, kind: "place" });
     expect(
       getMomentMilestoneSubject(
         milestone({ opponents: [{ ...trainer, name: "Blue" }, trainer] }),

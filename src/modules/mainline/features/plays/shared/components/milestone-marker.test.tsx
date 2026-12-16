@@ -182,13 +182,13 @@ describe("MilestoneMarker", () => {
   });
 
   it("shows its place's mark ahead and once recorded", () => {
-    const place = { icon: appIcons.places.haunted, kind: "place" as const };
+    const place = { icon: appIcons.places.tower, kind: "place" as const };
 
     expect(
       render({ ahead: "art", subject: place, typeSlug: "story" }),
-    ).toContain("lucide-ghost");
+    ).toContain('data-drawn-icon="TowerPlaceIcon"');
     expect(
       render({ state: "done", subject: place, typeSlug: "story" }),
-    ).toContain("lucide-ghost");
+    ).toContain('data-drawn-icon="TowerPlaceIcon"');
   });
 });

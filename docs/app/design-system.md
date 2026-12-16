@@ -887,10 +887,39 @@ No skeletons.
 entries through `AppIcon`. Add a semantic entry before using a new icon.
 `appIcons.actions.close` closes a menu or panel; `actions.clear` empties a
 field or filter. Milestone medallion icons live under `appIcons.milestones`;
-the mark of each place a milestone is about lives under `appIcons.places` (library
-icons standing in until Voydex draws its own set, so a drawn icon replaces one
-entry there). Type icons are
-`public/icons/types/*.svg`, drawn white on type colour.
+the mark of each place a milestone is about lives under `appIcons.places`.
+Type icons are `public/icons/types/*.svg`, drawn white on type colour.
+
+**Voydex's own icons (#537).** One game idea, one shape, drawn by Voydex in
+`src/shared/domain/icons/game-icons.tsx` (solid shapes on the 24px grid, the
+details cut out so any background shows through, all readable at 14px).
+Generic icons (arrows, check, plus, close, search) stay the library's.
+
+- Marks: Level (the Lv plate), Evolution, Battle (the VS plate), Gift,
+  Location, Item (a bag, only while an item has no picture) and Shiny (three
+  stars, as the games mark one).
+- Move kinds: Physical, Special and Status in the games' shapes and the
+  colours players know (`--move-physical`, `--move-special`,
+  `--move-status`), wide like the games' pictures, through
+  `MoveCategoryIcon`. The assets site's pictures are no longer used.
+- Places: Route, Town, Someone's home, Lab, Cave, Tower, Fossil, Ship,
+  Villain base, Safari Zone, Mansion, Pokémon League and Legendary. A place
+  not drawn yet keeps a library stand-in until it is.
+- A level standing beside a name (a card's top line, a battle's team, the
+  evolution chart, Stats) is the Lv plate tight before its number
+  (`LevelMark`), not the word "Lv.". Levels inside a tip's quiet line, a
+  chip or a sentence still say "Lv." until those lines can hold a mark.
+- No icon beside a field that already has a label (Nature, Ability, Held
+  item), and never an icon, a label, a picture and a name stacked together.
+- `game-icons.test.tsx` fails when a stock icon comes back for one of these
+  ideas. The dev gallery's Icons family shows them all.
+
+**The text blue (`--mark-ink`, #537).** Words you can hover for a tip
+(`tip-words`) and a drawn mark with its words (the Lv plate and its number)
+are the accent's text blue, #2563c9: 5.7:1 on white and 5:1 on a tile. Tip
+words also keep their dotted underline, so colour is never their only mark.
+Links stay red and a pick stays a filled blue, so the text blue reads as
+neither. A nature's lowered stat is ink, not blue, for the same reason.
 
 ## Copy
 

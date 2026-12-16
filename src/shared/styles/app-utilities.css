@@ -229,15 +229,17 @@
 }
 
 /*
- * Words that open a tip (#474): the browser's own square dots under them,
- * at about a third of the words' colour, so they hint without reading as a link and
- * stay whole and sharp on every screen and on every line a name wraps
- * onto. Under the pointer the dots take the words' full colour.
+ * Words that open a tip (#474, blue since #537): the accent's text blue,
+ * with the browser's own square dots under them at about half its colour,
+ * so they are marked by more than colour, never read as a link (red) and
+ * stay whole and sharp on every line a name wraps onto. Under the pointer
+ * the dots take the words' full colour.
  */
 @utility tip-words {
+  color: var(--mark-ink);
   text-decoration-line: underline;
   text-decoration-style: dotted;
-  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
 

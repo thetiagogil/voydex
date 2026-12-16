@@ -33,6 +33,7 @@ import { LoneMoves, LoneWeaknesses } from "./story-battle-lone";
 import { BattleTeam, BesideYou } from "./story-battle-opponents";
 import { StoryBattleTeam } from "./story-battle-team";
 import { matchupStates } from "./story-matchup-state";
+import { LevelMark } from "@/modules/reference/features/pokemon/components/level-mark";
 
 /* A list of types in a sentence: "Ice, Ground, Fire or Fighting". */
 /* How many types a sentence names before "or 3 more", which opens the rest. */
@@ -154,9 +155,7 @@ const ReportTop = ({
               {battle.name}
             </h2>
             {lone ? (
-              <span className="text-ink-3 copy-strong tabular-nums">
-                Lv. {lone.level}
-              </span>
+              <LevelMark className="copy-strong">{lone.level}</LevelMark>
             ) : null}
           </div>
           {/* What kind of battle and its types, as badges. */}

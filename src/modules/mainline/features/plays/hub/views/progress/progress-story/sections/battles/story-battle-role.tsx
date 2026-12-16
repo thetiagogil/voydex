@@ -20,6 +20,7 @@ import type {
 import { getDuelLevelWords, getRoleLine } from "../../data/story-role-words";
 import { HitEdge, OpponentFace } from "./story-battle-hits";
 import { MatchupStateLabel, matchupStates } from "./story-matchup-state";
+import { LevelMark } from "@/modules/reference/features/pokemon/components/level-mark";
 
 const outcomes: Record<StoryDuelOutcome, { label: string; tone: TipTone }> = {
   close: { label: "Close", tone: "warn" },
@@ -81,7 +82,7 @@ export const RoleCell = ({
                 name={
                   <>
                     {duel.pokemon.name}{" "}
-                    <span className="text-ink-3">Lv. {duel.pokemon.level}</span>
+                    <LevelMark>{duel.pokemon.level}</LevelMark>
                   </>
                 }
                 tone={outcomes[duel.outcome].tone}

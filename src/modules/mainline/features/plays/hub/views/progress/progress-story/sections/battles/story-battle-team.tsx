@@ -14,6 +14,7 @@ import {
   SpecialtyWeakness,
 } from "./story-battle-hits";
 import { RoleCell } from "./story-battle-role";
+import { LevelMark } from "@/modules/reference/features/pokemon/components/level-mark";
 
 type TeamReading = StoryMatchupBattle["members"][number];
 
@@ -45,9 +46,7 @@ const TeamRow = ({
           <span className="grid min-w-0">
             <b className="copy-strong truncate">{name}</b>
             {member.level ? (
-              <span className="text-ink-3 copy-meta tabular-nums">
-                Lv. {member.level}
-              </span>
+              <LevelMark className="copy-meta">{member.level}</LevelMark>
             ) : null}
           </span>
         </span>

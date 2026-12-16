@@ -41,6 +41,7 @@ import {
   TipRows,
 } from "@/shared/components/tip-parts";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
+import { LevelMark } from "@/modules/reference/features/pokemon/components/level-mark";
 
 type StatsStyleSectionProps = {
   onOpenFriend: (friend: StatsFriend) => void;
@@ -219,7 +220,8 @@ const MostPickedCard = ({
         ) : null}
         {highestLevel ? (
           <PickedFact icon={appIcons.product.evolved}>
-            Reached max <b className="text-ink">Lv. {highestLevel}</b>
+            Reached max{" "}
+            <LevelMark className="font-bold">{highestLevel}</LevelMark>
           </PickedFact>
         ) : null}
         {firstJoined ? (

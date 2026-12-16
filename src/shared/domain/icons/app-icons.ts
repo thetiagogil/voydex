@@ -4,7 +4,6 @@ import {
   Aperture,
   Archive,
   ArchiveRestore,
-  ArrowBigUp,
   ArrowDown,
   ArrowLeft,
   ArrowLeftRight,
@@ -13,20 +12,17 @@ import {
   Backpack,
   BarChart3,
   BicepsFlexed,
-  Bone,
   BookMarked,
   BookOpen,
   BookOpenCheck,
   Building2,
   CalendarDays,
   Camera,
-  Castle,
   Check,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ChevronsUp,
   Circle,
   CircleCheck,
   CircleDot,
@@ -53,12 +49,9 @@ import {
   Factory,
   Flag,
   Flame,
-  Footprints,
   Gamepad2,
   Gauge,
   Gem,
-  Ghost,
-  Gift,
   Grid2X2,
   GripVertical,
   Heart,
@@ -67,7 +60,6 @@ import {
   Home,
   Hotel,
   Hourglass,
-  House,
   Info,
   Landmark,
   Layers3,
@@ -81,7 +73,6 @@ import {
   LogOut,
   Mail,
   Map,
-  MapPin,
   Mars,
   Medal,
   Menu,
@@ -110,7 +101,6 @@ import {
   Shield,
   ShieldAlert,
   ShieldCheck,
-  Ship,
   Signpost,
   Siren,
   SlidersHorizontal,
@@ -131,7 +121,6 @@ import {
   UserRoundPlus,
   UsersRound,
   Venus,
-  Warehouse,
   Waves,
   WifiOff,
   Wind,
@@ -140,6 +129,31 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import {
+  BattleIcon,
+  CavePlaceIcon,
+  EvolutionIcon,
+  FossilPlaceIcon,
+  GiftIcon,
+  HideoutPlaceIcon,
+  HomePlaceIcon,
+  ItemBagIcon,
+  LabPlaceIcon,
+  LeaguePlaceIcon,
+  LegendPlaceIcon,
+  LevelIcon,
+  LocationIcon,
+  MansionPlaceIcon,
+  PhysicalMoveIcon,
+  RoutePlaceIcon,
+  SafariPlaceIcon,
+  ShinyIcon,
+  ShipPlaceIcon,
+  SpecialMoveIcon,
+  StatusMoveIcon,
+  TowerPlaceIcon,
+  TownPlaceIcon,
+} from "@/shared/domain/icons/game-icons";
 import { PokeballIcon } from "@/shared/domain/icons/pokeball-icon";
 
 export type AppIconComponent = LucideIcon;
@@ -205,13 +219,14 @@ export const appIcons = {
   },
   /*
    * What a milestone stands for where no badge or person does: the place or
-   * thing it is about (a haunted tower, a ship, a fossil). Stand-ins from the
-   * icon library until Voydex draws its own.
+   * thing it is about (a tower, a ship, a fossil). Voydex draws the places
+   * it has its own shape for (`game-icons.tsx`); the rest are stand-ins from
+   * the icon library until it does.
    */
   places: {
-    arrival: MapPin,
+    arrival: LocationIcon,
     /* A cave or a mountain: the same mark as an evolution's landmark. */
-    cave: Mountain,
+    cave: CavePlaceIcon,
     /* The same marks as a recorded decision and a Pokédex. */
     choice: Signpost,
     city: Building2,
@@ -220,16 +235,18 @@ export const appIcons = {
     festival: PartyPopper,
     flute: Music,
     forest: Trees,
-    fossil: Bone,
-    haunted: Ghost,
-    hideout: Warehouse,
+    fossil: FossilPlaceIcon,
+    hideout: HideoutPlaceIcon,
     hotel: Hotel,
-    house: House,
+    house: HomePlaceIcon,
+    lab: LabPlaceIcon,
+    league: LeaguePlaceIcon,
+    legend: LegendPlaceIcon,
     ice: Snowflake,
     lake: Waves,
     lighthouse: Lighthouse,
     machine: Cog,
-    mansion: Castle,
+    mansion: MansionPlaceIcon,
     museum: Anchor,
     otherworld: Orbit,
     partner: HeartHandshake,
@@ -240,12 +257,15 @@ export const appIcons = {
     radio: Radio,
     roaming: Route,
     ruins: Landmark,
-    safari: Footprints,
+    safari: SafariPlaceIcon,
     scan: ScanLine,
-    ship: Ship,
+    route: RoutePlaceIcon,
+    ship: ShipPlaceIcon,
     space: Telescope,
     stage: Drama,
     timed: Timer,
+    tower: TowerPlaceIcon,
+    town: TownPlaceIcon,
     tournament: Medal,
     training: Swords,
     treats: Cookie,
@@ -255,6 +275,12 @@ export const appIcons = {
     well: Droplets,
     wind: Wind,
   },
+  /* A move's kind, in the colours players know (`MoveCategoryIcon`). */
+  moves: {
+    physical: PhysicalMoveIcon,
+    special: SpecialMoveIcon,
+    status: StatusMoveIcon,
+  },
   modules: {
     codex: BookOpen,
     mainline: Map,
@@ -262,7 +288,7 @@ export const appIcons = {
   product: {
     activity: Sparkles,
     archived: Archive,
-    battle: Shield,
+    battle: BattleIcon,
     caught: PokeballIcon,
     collected: CheckCircle2,
     collectible: Gem,
@@ -271,7 +297,7 @@ export const appIcons = {
     /* A milestone where a choice was recorded (first partner, fossil). */
     decision: Signpost,
     details: ClipboardList,
-    evolved: ChevronsUp,
+    evolved: EvolutionIcon,
     favourite: Heart,
     family: Dna,
     event: Circle,
@@ -282,16 +308,19 @@ export const appIcons = {
     genderless: CircleOff,
     genderMale: Mars,
     /* A Pokémon someone hands you: a gift, a fossil revived, an Egg. */
-    gift: Gift,
+    gift: GiftIcon,
     health: HeartPulse,
     /* A held item's stand-in until it has its own sprite. */
-    heldItem: Package,
+    heldItem: ItemBagIcon,
     journey: Compass,
     /* A place an evolution happens: a mountain, a cave, a forest. */
     landmark: Mountain,
-    /* An evolution by levelling up, whatever else it takes. */
-    levelUp: ArrowBigUp,
-    location: MapPin,
+    /*
+     * A level, before its number in place of the word "Lv.", and an
+     * evolution by levelling up, whatever else it takes.
+     */
+    level: LevelIcon,
+    location: LocationIcon,
     milestone: ListChecks,
     optionalEntries: ShieldCheck,
     play: Backpack,
@@ -304,7 +333,7 @@ export const appIcons = {
     roster: ShieldAlert,
     rule: ScrollText,
     seen: Eye,
-    shiny: Sparkles,
+    shiny: ShinyIcon,
     /* A special way to evolve, one no other mark stands for (a spin). */
     special: Puzzle,
     stats: BarChart3,
@@ -358,6 +387,8 @@ export const appIcons = {
       list: List,
     },
     mainline: {
+      /* Team analysis: how the team holds up. */
+      analysis: Shield,
       collectibles: Gem,
       collection: Library,
       dashboard: LayoutDashboard,
