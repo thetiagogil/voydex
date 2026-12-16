@@ -60,6 +60,18 @@ describe("seed audit SQL parsing", () => {
     expect(context.errors).toEqual([]);
   });
 
+  it("reads decimal values as numbers", () => {
+    const context = createAuditContext();
+
+    expect(splitTupleValues(context, "1, 5.1, -0.5, NULL")).toEqual([
+      1,
+      5.1,
+      -0.5,
+      null,
+    ]);
+    expect(context.errors).toEqual([]);
+  });
+
   it("records malformed and unsupported input as diagnostics", () => {
     const context = createAuditContext();
 

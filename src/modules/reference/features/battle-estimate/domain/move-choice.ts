@@ -192,77 +192,82 @@ const getStatusScore = (
 export const pickMove = ({
   attacker,
   defender,
+  isReady = () => true,
   random,
   rules,
   weather,
 }: {
   attacker: Fighter;
   defender: Fighter;
+  /* In a game played in real time, whether a move is off its cooldown; every move is otherwise. */
+  isReady?: (index: number) => boolean;
   random: Random;
   rules: RuleBook;
   weather: Weather | null;
 }): MoveChoice => {
   const options = attacker.pokemon.moves.flatMap((baseMove, index) =>
-    getStyleChoices(attacker, baseMove, rules).map((style) => {
-      const use = getMoveUse(rules, baseMove, style);
-      const { effect, move } = use;
-      const useZ =
-        Boolean(move.zMoveName) && !attacker.zUsed && attacker.item !== null;
-      const rolls =
-        move.category === "status"
-          ? []
-          : rules.getRolls({
-              attacker,
-              crit: false,
-              defender,
-              move,
-              useMax: attacker.dynamaxTurns > 0,
-              useZ,
-              weather,
-            });
-      const share = getExpectedShare({
-        attacker,
-        defender,
-        effect,
-        move,
-        rolls,
-      });
-      /* Its smallest roll knocks the target out. */
-      const knocksOut =
-        rolls.length > 0 && !effect.ohko && Math.min(...rolls) >= defender.hp;
-      const useful =
-        move.category === "status"
-          ? isUsefulStatusMove(attacker, defender, effect, rules)
-          : share > 0;
-      const actionTime = rules.getActionTime?.(attacker) ?? null;
-      const cost =
-        actionTime === null ? 1 : getTimeCost(attacker, use, 1, actionTime);
-      /*
-       * On a timeline, a hit is worth how soon it would knock the target
-       * out, used again and again: a weaker, quicker style only wins when
-       * it doesn't need an extra hit for it. Elsewhere, by its damage now.
-       */
-      const uses = getUsesToKnockOut({ defender, effect, move, rolls });
-      const hitScore =
-        actionTime === null
-          ? share
-          : uses === Infinity
-            ? 0
-            : (move.accuracy === null ? 1 : move.accuracy / 100) /
-              getTimeCost(attacker, use, uses, actionTime);
+    (isReady(index) ? getStyleChoices(attacker, baseMove, rules) : []).map(
+      (style) => {
+        const use = getMoveUse(rules, baseMove, style);
+        const { effect, move } = use;
+        const useZ =
+          Boolean(move.zMoveName) && !attacker.zUsed && attacker.item !== null;
+        const rolls =
+          move.category === "status"
+            ? []
+            : rules.getRolls({
+                attacker,
+                crit: false,
+                defender,
+                move,
+                useMax: attacker.dynamaxTurns > 0,
+                useZ,
+                weather,
+              });
+        const share = getExpectedShare({
+          attacker,
+          defender,
+          effect,
+          move,
+          rolls,
+        });
+        /* Its smallest roll knocks the target out. */
+        const knocksOut =
+          rolls.length > 0 && !effect.ohko && Math.min(...rolls) >= defender.hp;
+        const useful =
+          move.category === "status"
+            ? isUsefulStatusMove(attacker, defender, effect, rules)
+            : share > 0;
+        const actionTime = rules.getActionTime?.(attacker) ?? null;
+        const cost =
+          actionTime === null ? 1 : getTimeCost(attacker, use, 1, actionTime);
+        /*
+         * On a timeline, a hit is worth how soon it would knock the target
+         * out, used again and again: a weaker, quicker style only wins when
+         * it doesn't need an extra hit for it. Elsewhere, by its damage now.
+         */
+        const uses = getUsesToKnockOut({ defender, effect, move, rolls });
+        const hitScore =
+          actionTime === null
+            ? share
+            : uses === Infinity
+              ? 0
+              : (move.accuracy === null ? 1 : move.accuracy / 100) /
+                getTimeCost(attacker, use, uses, actionTime);
 
-      return {
-        cost,
-        effect,
-        hitScore,
-        index,
-        knocksOut,
-        move,
-        style,
-        useful,
-        useZ,
-      };
-    }),
+        return {
+          cost,
+          effect,
+          hitScore,
+          index,
+          knocksOut,
+          move,
+          style,
+          useful,
+          useZ,
+        };
+      },
+    ),
   );
   const choose = (option: (typeof options)[number]): MoveChoice => ({
     index: option.index,

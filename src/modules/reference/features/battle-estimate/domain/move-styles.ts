@@ -19,7 +19,10 @@ export type MoveUse = {
   userWait: number;
 };
 
-/* A move as it's used: in its style, or with its own numbers in a game without styles. */
+/*
+ * A move as it's used: in its style, as it plays in real time, or with its
+ * own numbers in a game without either.
+ */
 export const getMoveUse = (
   rules: RuleBook,
   move: BattleMove,
@@ -27,13 +30,20 @@ export const getMoveUse = (
 ): MoveUse =>
   rules.useMoveStyle && style
     ? { ...rules.useMoveStyle(move, style), style }
-    : {
-        effect: getMoveEffect(move.slug, rules.game.generation),
-        move,
-        style: null,
-        targetWait: 0,
-        userWait: 0,
-      };
+    : rules.realTime
+      ? {
+          ...rules.realTime.useMove(move),
+          style: null,
+          targetWait: 0,
+          userWait: 0,
+        }
+      : {
+          effect: getMoveEffect(move.slug, rules.game.generation),
+          move,
+          style: null,
+          targetWait: 0,
+          userWait: 0,
+        };
 
 /*
  * The styles a Pokémon may use a move in: every style the move has for the

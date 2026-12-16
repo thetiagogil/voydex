@@ -1,6 +1,7 @@
 import type {
   BattleGame,
   BattleMove,
+  BattleMoveTiming,
   BattlePokemon,
   MovePicker,
   MoveStyleSlug,
@@ -54,6 +55,19 @@ export type RuleBook = {
    */
   maxStage?: number;
   /*
+   * For a game whose battles play out in real time (Legends: Z-A): the move
+   * as it plays there, with its timing, and how long this user waits after
+   * it before it can use it again. Without it, battles go by turns.
+   */
+  realTime?: {
+    getCooldown: (fighter: Fighter, timing: BattleMoveTiming) => number;
+    useMove: (move: BattleMove) => {
+      effect: MoveEffect;
+      move: BattleMove;
+      timing: BattleMoveTiming;
+    };
+  };
+  /*
    * For a game with move styles (Legends: Arceus): the move as it's used in
    * a style, with its own numbers and effect, and what it adds to the
    * user's and the target's waits. Without it, a move is its own numbers.
@@ -74,7 +88,11 @@ export type Fighter = {
   /* Agile moves it has used in a row, each counting for less than the one before. */
   agileStreak: number;
   boosts: Record<BattleStat, number>;
-  /* Its own turns left for each stat change that wears off; none for one that lasts. */
+  /*
+   * How long each stat change that wears off has left: its own turns, or
+   * seconds in a game whose battles play out in real time. None for one
+   * that lasts.
+   */
   boostTurns: Partial<Record<BattleStat, number>>;
   /* The move it charges or flies up with, to strike next turn. */
   charging: number | null;

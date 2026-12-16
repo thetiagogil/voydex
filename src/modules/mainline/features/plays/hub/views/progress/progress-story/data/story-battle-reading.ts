@@ -19,7 +19,10 @@ import {
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { LegendaryRarity } from "@/modules/reference/features/pokemon/types";
-import type { MovePicker } from "@/modules/reference/features/battle-estimate/types";
+import type {
+  BattleBoss,
+  MovePicker,
+} from "@/modules/reference/features/battle-estimate/types";
 import type { Type } from "@/modules/reference/types";
 
 import { getDamagingMoveTypeSlug } from "@/modules/mainline/features/plays/hub/data/team-battlers";
@@ -90,6 +93,8 @@ export type StoryOpponentPokemon = {
   abilities: string[];
   /* Its form's base stats in the Play's generation; null without them. */
   baseStats: BaseStats | null;
+  /* Set for a boss (a Legends: Z-A rogue Mega): how much stronger it is than its plain self. */
+  boss: BattleBoss | null;
   formSlug: string;
   /* What it holds, with what the item does for its tip, where the game has held items. */
   heldItem: { effect: string | null; name: string; slug: string } | null;
@@ -101,7 +106,13 @@ export type StoryOpponentPokemon = {
   mechanic: StoryOpponentMechanic | null;
   /* Its moves in slot order; empty when Voydex doesn't have them. */
   moves: StoryOpponentMove[];
+  /* Its form's name: "Gourgeist (Small)", "Mega Chandelure". */
   name: string;
+  /*
+   * The name its card shows: its species' ("Gourgeist" for "Gourgeist
+   * (Small)"), but a battle form's own ("Mega Chandelure").
+   */
+  cardName: string;
   /*
    * The type it Terastallizes into, which replaces its own types for what
    * hits it; null when it doesn't, or Terastallizes into Stellar, which
@@ -214,6 +225,11 @@ export type StoryBattleReading = {
   weaknesses: StoryWeakness[];
   /* Where you may bring only some of your team: the best pick, as indexes into your team. Null for your whole team. */
   picked: number[] | null;
+  /*
+   * Whether the estimate played it out in real time (Legends: Z-A), where
+   * dodging and Plus Moves, which it leaves out, count for a lot: a rougher read.
+   */
+  realTime: boolean;
 };
 
 const countWords = ["no", "one", "two", "three", "four", "five", "six"];
@@ -593,7 +609,7 @@ const chanceOutcomes: Record<MatchupState, StoryDuelOutcome> = {
 };
 
 /* A reading of one side, with the share of its HP the battle costs it. */
-type SideReading = Omit<StoryBattleReading, "picked"> & {
+type SideReading = Omit<StoryBattleReading, "picked" | "realTime"> & {
   share: number | null;
 };
 
@@ -1150,6 +1166,7 @@ export const readStoryBattle = ({
     members: whole.members,
     missing: whole.missing,
     picked: best?.indexes ?? null,
+    realTime: input.estimate?.game.ruleSet === "legends-za",
     state,
     summary,
     uncoveredTypes,

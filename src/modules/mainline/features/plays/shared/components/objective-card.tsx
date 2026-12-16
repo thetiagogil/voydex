@@ -10,12 +10,13 @@ import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 
 /*
- * v3 `.cont-title`: Overview's next objective is the larger one; Story's
- * panel sits in a narrower column.
+ * v3 `.cont-title`: Overview's next objective is the larger one; a Story
+ * battle's sheet takes a sheet's title, so "Rogue Mega Ampharos" and its
+ * level fit one line.
  */
 export const objectiveTitleClassNames = {
   lg: "title-hero mt-2.5 mb-2 outline-none",
-  md: "title-page mt-2.5 mb-2 outline-none",
+  md: "title-section mt-2.5 mb-2 outline-none",
 };
 
 /* v3 `.cont-label`: where the objective stands, in the accent's deep shade. */

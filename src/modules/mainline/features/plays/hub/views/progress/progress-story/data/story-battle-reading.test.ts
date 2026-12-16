@@ -87,6 +87,8 @@ const opponent = (
 ): StoryOpponentPokemon => ({
   abilities: [],
   baseStats: null,
+  boss: null,
+  cardName: name,
   formSlug: name.toLowerCase(),
   heldItem: null,
   imageUrl: null,

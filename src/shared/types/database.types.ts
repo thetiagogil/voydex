@@ -2797,6 +2797,55 @@ export type Database = {
           },
         ];
       };
+      move_boss_attributes: {
+        Row: {
+          cooldown_seconds: number | null;
+          created_at: string;
+          execution_frames: number;
+          hits: number;
+          move_id: number;
+          power: number;
+          version_group_id: number;
+          wind_up_frames: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          cooldown_seconds?: number | null;
+          created_at?: string;
+          execution_frames: number;
+          hits?: number;
+          move_id: number;
+          power: number;
+          version_group_id: number;
+          wind_up_frames: number;
+        };
+        Update: {
+          cooldown_seconds?: number | null;
+          created_at?: string;
+          execution_frames?: number;
+          hits?: number;
+          move_id?: number;
+          power?: number;
+          version_group_id?: number;
+          wind_up_frames?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "move_boss_attributes_move_id_fkey";
+            columns: ["move_id"];
+            isOneToOne: false;
+            referencedRelation: "moves";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "move_boss_attributes_version_group_id_fkey";
+            columns: ["version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "version_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       move_kinds: {
         Row: {
           created_at: string;
@@ -2884,6 +2933,55 @@ export type Database = {
           },
           {
             foreignKeyName: "move_machines_version_group_id_fkey";
+            columns: ["version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "version_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      move_real_time_attributes: {
+        Row: {
+          cooldown_seconds: number;
+          created_at: string;
+          effect_seconds: number | null;
+          execution_frames: number;
+          hits: number;
+          move_id: number;
+          version_group_id: number;
+          wind_up_frames: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          cooldown_seconds: number;
+          created_at?: string;
+          effect_seconds?: number | null;
+          execution_frames: number;
+          hits?: number;
+          move_id: number;
+          version_group_id: number;
+          wind_up_frames: number;
+        };
+        Update: {
+          cooldown_seconds?: number;
+          created_at?: string;
+          effect_seconds?: number | null;
+          execution_frames?: number;
+          hits?: number;
+          move_id?: number;
+          version_group_id?: number;
+          wind_up_frames?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "move_real_time_attributes_move_id_fkey";
+            columns: ["move_id"];
+            isOneToOne: false;
+            referencedRelation: "moves";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "move_real_time_attributes_version_group_id_fkey";
             columns: ["version_group_id"];
             isOneToOne: false;
             referencedRelation: "version_groups";
@@ -5288,6 +5386,54 @@ export type Database = {
             columns: ["snapshot_policy_id"];
             isOneToOne: false;
             referencedRelation: "mainline_snapshot_policies";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      mainline_opponent_boss_strengths: {
+        Row: {
+          attack_multiplier: number;
+          created_at: string;
+          cuts_non_plus_damage: boolean;
+          cuts_super_effective_damage: boolean;
+          defense_multiplier: number;
+          hp_multiplier: number;
+          special_attack_multiplier: number;
+          special_defense_multiplier: number;
+          speed_multiplier: number;
+          team_member_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          attack_multiplier?: number;
+          created_at?: string;
+          cuts_non_plus_damage: boolean;
+          cuts_super_effective_damage: boolean;
+          defense_multiplier?: number;
+          hp_multiplier: number;
+          special_attack_multiplier?: number;
+          special_defense_multiplier?: number;
+          speed_multiplier?: number;
+          team_member_id: number;
+        };
+        Update: {
+          attack_multiplier?: number;
+          created_at?: string;
+          cuts_non_plus_damage?: boolean;
+          cuts_super_effective_damage?: boolean;
+          defense_multiplier?: number;
+          hp_multiplier?: number;
+          special_attack_multiplier?: number;
+          special_defense_multiplier?: number;
+          speed_multiplier?: number;
+          team_member_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "mainline_opponent_boss_strengths_team_member_id_fkey";
+            columns: ["team_member_id"];
+            isOneToOne: true;
+            referencedRelation: "mainline_opponent_team_members";
             referencedColumns: ["id"];
           },
         ];

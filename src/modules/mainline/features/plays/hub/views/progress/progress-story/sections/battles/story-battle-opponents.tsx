@@ -1,6 +1,7 @@
 import { useRef } from "react";
 
 import { PokemonCard } from "@/modules/reference/features/pokemon/components/pokemon-card";
+import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import {
   PokemonTypeBadge,
   PokemonTypeIcon,
@@ -144,7 +145,7 @@ const OpponentMarks = ({ pokemon }: { pokemon: StoryOpponentPokemon }) => {
 const OpponentMoves = ({ pokemon }: { pokemon: StoryOpponentPokemon }) => (
   <div className="plain-card flex h-full min-w-0 flex-col gap-1 rounded-lg px-2 pt-2 pb-2 text-left">
     {/* Its level stays on the front; the back names whose moves these are. */}
-    <p className="text-ink-3 copy-mark truncate px-1">{pokemon.name}</p>
+    <p className="text-ink-3 copy-mark truncate px-1">{pokemon.cardName}</p>
     {pokemon.moves.length ? (
       <ul className="grid gap-0.5">
         {pokemon.moves.map((move) => {
@@ -229,11 +230,12 @@ export const BattleTeam = ({
       {/*
        * Three across; on a phone one row you swipe, edge to edge in the
        * sheet, a little of the next
-       * card showing and the cut end fading so the row says it goes on.
+       * card showing and the cut end fading so the row says it goes on. The
+       * swipe clips what leaves the row, so room above keeps a lifted card whole.
        */}
       <ul
         ref={rowRef}
-        className="max-md:no-scrollbar max-md:scroll-fade grid grid-cols-3 gap-2 max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-5 max-md:overflow-x-auto max-md:px-5 max-md:pb-1"
+        className="max-md:no-scrollbar max-md:scroll-fade grid grid-cols-3 gap-2 max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-5 max-md:overflow-x-auto max-md:px-5 max-md:pt-1 max-md:pb-1"
       >
         {party.pokemon.map((pokemon) => (
           <li
@@ -252,20 +254,38 @@ export const BattleTeam = ({
                 /* An explicit turn keeps the front in the 3D scene, so its back hides. */
                 className="min-w-0 transform-[rotateY(0deg)] [grid-area:1/1] backface-hidden"
               >
-                <PokemonCard
-                  size="sm"
-                  imageAlt=""
-                  imageUrl={pokemon.imageUrl}
-                  name={pokemon.name}
-                  number={`Lv. ${pokemon.level}`}
-                  types={pokemon.types}
-                  marks={
-                    pokemon.teraType || pokemon.heldItem ? (
-                      <OpponentMarks pokemon={pokemon} />
-                    ) : null
+                {/* The species' name; a form's own shows on hover, as in the Planner. */}
+                <PokemonTip
+                  pokemon={
+                    pokemon.name === pokemon.cardName
+                      ? null
+                      : {
+                          detail: `Lv. ${pokemon.level}`,
+                          imageUrl: pokemon.imageUrl,
+                          name: pokemon.name,
+                          typeSlugs: pokemon.types.map((type) => type.slug),
+                        }
                   }
-                  /* The card's place lifts instead, carrying both faces. */
-                  className="hover:translate-y-0"
+                  trigger={
+                    <div className="h-full min-w-0 rounded-lg">
+                      <PokemonCard
+                        size="sm"
+                        imageAlt=""
+                        imageUrl={pokemon.imageUrl}
+                        name={pokemon.cardName}
+                        nameReadAs={pokemon.name}
+                        number={`Lv. ${pokemon.level}`}
+                        types={pokemon.types}
+                        marks={
+                          pokemon.teraType || pokemon.heldItem ? (
+                            <OpponentMarks pokemon={pokemon} />
+                          ) : null
+                        }
+                        /* The card's place lifts instead, carrying both faces. */
+                        className="hover:translate-y-0"
+                      />
+                    </div>
+                  }
                 />
               </div>
               {hasBacks ? (
