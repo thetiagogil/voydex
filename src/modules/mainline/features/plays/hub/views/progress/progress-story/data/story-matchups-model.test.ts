@@ -463,7 +463,7 @@ describe("buildStoryMatchupsModel with opponent teams", () => {
       expect.objectContaining({ damaging: false, name: "Harden" }),
     ]);
     expect(misty?.party?.pokemon[1]?.moves[0]?.type?.id).toBe(11);
-    expect(misty?.partyLevels).toBe("Lv. 18–21");
+    expect(misty?.partyLevels).toBe("18–21");
     expect(misty?.reading?.state).toBeDefined();
     expect(misty?.members[0]?.weakTo).toEqual([]);
   });
@@ -955,7 +955,7 @@ describe("buildStoryMatchupsModel with an ally beside you", () => {
       "Mightyena",
       "Swadloon",
     ]);
-    expect(battle.partyLevels).toBe("Lv. 35");
+    expect(battle.partyLevels).toBe("35");
   });
 
   it("reads the ally's team that follows the same unrecorded outcome as theirs", () => {
@@ -1163,19 +1163,13 @@ describe("buildStoryMatchupsModel with a rematch", () => {
         battle.party?.pokemon.map((pokemon) => pokemon.name),
       ),
     ).toEqual([["Sentret"], ["Furret"]]);
-    expect(battles.map((battle) => battle.partyLevels)).toEqual([
-      "Lv. 12",
-      "Lv. 24",
-    ]);
+    expect(battles.map((battle) => battle.partyLevels)).toEqual(["12", "24"]);
   });
 
   it("keeps the specialty reading for a battle without its own team", () => {
     const battles = build([kieranRow(1, "Sentret", 12)]);
 
-    expect(battles.map((battle) => battle.partyLevels)).toEqual([
-      "Lv. 12",
-      null,
-    ]);
+    expect(battles.map((battle) => battle.partyLevels)).toEqual(["12", null]);
     expect(battles[1]).toMatchObject({ party: null, reading: null });
   });
 });

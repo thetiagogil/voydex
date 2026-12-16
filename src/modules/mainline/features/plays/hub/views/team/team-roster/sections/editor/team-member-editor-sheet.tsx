@@ -28,10 +28,7 @@ import {
   type TeamMemberEditorField,
   type TeamMemberEditorValues,
 } from "@/modules/mainline/features/plays/shared/utils/team-member-editor-model";
-import {
-  getTeamMemberEditorHeadLine,
-  getTeamMemberPlaceLabel,
-} from "../../utils/team-member-display";
+import { getTeamMemberPlaceLabel } from "../../utils/team-member-display";
 import { TeamMemberEditorActions } from "./team-member-editor-actions";
 import { TeamMemberEditorDetailsStep } from "./team-member-editor-details-step";
 import { TeamMemberEditorMovesStep } from "./team-member-editor-moves-step";
@@ -40,6 +37,7 @@ import { TeamMemberEditorReview } from "./team-member-editor-review";
 import { TeamMemberEditorWhereStep } from "./team-member-editor-where-step";
 import { TeamMemberEditorWhoStep } from "./team-member-editor-who-step";
 import { FactRow } from "@/shared/components/fact-row";
+import { LevelMark } from "@/modules/reference/features/pokemon/components/level-mark";
 
 /*
  * Edit Pokémon (v3 `editor`): a side sheet over the Roster (a bottom sheet
@@ -239,7 +237,11 @@ export const TeamMemberEditorSheet = ({
           <FactRow
             as="p"
             className="text-ink-2 copy-note"
-            facts={getTeamMemberEditorHeadLine(member)}
+            facts={[
+              /* What is saved, like the name above it, never the unsaved form. */
+              member.species_name,
+              member.level ? <LevelMark>{member.level}</LevelMark> : null,
+            ]}
           />
           <PokemonTypeList
             primaryType={member.primaryType}

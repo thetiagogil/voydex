@@ -326,8 +326,18 @@ export const StoryBattleReport = ({
                 as="div"
                 className="text-ink copy-label mt-1.5"
                 facts={[
-                  `Your team ${formatLevelRange(reading.levels.team)}`,
-                  `${battle.name} ${formatLevelRange(reading.levels.their)}`,
+                  <>
+                    Your team{" "}
+                    <LevelMark>
+                      {formatLevelRange(reading.levels.team)}
+                    </LevelMark>
+                  </>,
+                  <>
+                    {battle.name}{" "}
+                    <LevelMark>
+                      {formatLevelRange(reading.levels.their)}
+                    </LevelMark>
+                  </>,
                 ]}
               />
             ) : null}

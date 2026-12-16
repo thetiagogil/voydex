@@ -15,17 +15,6 @@ export const getTeamMemberIdentity = (
 };
 
 /*
- * The editor head's line under the name, such as "Rillaboom" and "Lv. 48".
- * It shows what is saved, like the name above it, never the unsaved form.
- */
-export const getTeamMemberEditorHeadLine = (
-  member: Pick<MainlinePlayTeamMember, "level" | "species_name">,
-): string[] =>
-  [member.species_name, member.level ? `Lv. ${member.level}` : null].filter(
-    (fact) => fact !== null,
-  );
-
-/*
  * Where it sits, under the name in its sheets, in one fact: "Team slot 2"
  * or "Reserve slot 1".
  */

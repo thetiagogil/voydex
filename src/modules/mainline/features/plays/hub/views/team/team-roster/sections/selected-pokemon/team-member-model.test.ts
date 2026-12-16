@@ -11,7 +11,6 @@ import {
   canEditTeamMember,
   getTeamMemberFacts,
   getTeamMemberGender,
-  getTeamMemberMeta,
   getTeamMemberPosition,
   getTeamMoves,
 } from "./team-member-model";
@@ -59,20 +58,6 @@ const buddy = {
   slot: 1,
   species_name: "Rillaboom",
 } as MainlinePlayTeamMember;
-
-describe("getTeamMemberMeta", () => {
-  it("reads species and level, with no slot number", () => {
-    expect(getTeamMemberMeta(buddy)).toEqual(["Rillaboom", "Lv. 48"]);
-    expect(
-      getTeamMemberMeta({
-        ...buddy,
-        nickname: null,
-        roster_state_slug: "reserve",
-        slot: 8,
-      }),
-    ).toEqual(["Lv. 48"]);
-  });
-});
 
 describe("getTeamMemberPosition", () => {
   it("names the reserve, or that a Pokémon has left the roster, for its badge", () => {

@@ -29,13 +29,14 @@ import {
   getBattleMoves,
   getTeamMemberFacts,
   getTeamMemberGender,
-  getTeamMemberMeta,
   getTeamMemberPosition,
   getTeamMoves,
 } from "./team-member-model";
 import { TeamMemberMoves } from "./team-member-moves";
 import { TipNamed } from "@/shared/components/tip-parts";
 import { FactRow } from "@/shared/components/fact-row";
+import { LevelMark } from "@/modules/reference/features/pokemon/components/level-mark";
+import { getTeamMemberIdentity } from "../../utils/team-member-display";
 
 /* The name is the panel's heading: an h3 on the page, drawn but hidden from readers in a sheet, which names itself. */
 export const teamMemberNameClassName = "title-page wrap-break-word";
@@ -148,7 +149,8 @@ export const TeamMemberProfile = ({
         as="p"
         className="text-ink-2 mt-1 mb-3 font-semibold"
         facts={[
-          ...getTeamMemberMeta(shown),
+          getTeamMemberIdentity(shown),
+          shown.level ? <LevelMark>{shown.level}</LevelMark> : null,
           gender ? <GenderIcon gender={gender} labelled /> : null,
           getTeamMemberPosition(shown) ? (
             <StatusBadge dot={false}>

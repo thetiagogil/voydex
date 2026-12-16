@@ -668,8 +668,8 @@ describe("readStoryBattle for a legendary", () => {
 
 describe("level wording", () => {
   it("writes ranges and the gap", () => {
-    expect(formatLevelRange({ max: 65, min: 62 })).toBe("Lv. 62–65");
-    expect(formatLevelRange({ max: 14, min: 14 })).toBe("Lv. 14");
+    expect(formatLevelRange({ max: 65, min: 62 })).toBe("62–65");
+    expect(formatLevelRange({ max: 14, min: 14 })).toBe("14");
   });
 });
 
