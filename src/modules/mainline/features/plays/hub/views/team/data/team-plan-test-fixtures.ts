@@ -117,7 +117,7 @@ export const buildEdge = (
   overrides: Partial<PokemonEvolutionEdge> = {},
 ) =>
   ({
-    condition_summary: `Level ${toFormId * 10}`,
+    requirements: [{ mark: "levelUp", text: `Level up to ${toFormId * 10}` }],
     from_form_id: fromFormId,
     from_species_id: fromFormId,
     sort_order: 1,

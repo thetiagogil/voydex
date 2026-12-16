@@ -223,9 +223,9 @@ VALUES
   (131, 13100, 67, 17, NULL, 27, 34, 34, NULL, 'A Silph Co. employee on 7F', NULL, NULL, NULL, NULL, NULL),
   -- Fighting Dojo in lgpe
   -- Hitmonlee (gift)
-  (106, 10600, 14, 17, NULL, 27, 30, 30, 'After you beat him; pick one', 'Koichi, the Karate Master', NULL, NULL, NULL, NULL, NULL),
+  (106, 10600, 14, 17, NULL, 27, 30, 30, 'After you beat him, pick one', 'Koichi, the Karate Master', NULL, NULL, NULL, NULL, NULL),
   -- Hitmonchan (gift)
-  (107, 10700, 14, 17, NULL, 27, 30, 30, 'After you beat him; pick one', 'Koichi, the Karate Master', NULL, NULL, NULL, NULL, NULL),
+  (107, 10700, 14, 17, NULL, 27, 30, 30, 'After you beat him, pick one', 'Koichi, the Karate Master', NULL, NULL, NULL, NULL, NULL),
   -- Fuchsia City in lgpe
   -- Alolan Marowak for Marowak
   (105, 10501, 18, 17, NULL, 28, 38, 38, NULL, 'Genmar', 105, 10500, NULL, NULL, NULL),

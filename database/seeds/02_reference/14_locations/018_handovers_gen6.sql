@@ -40,11 +40,11 @@ VALUES
   (83, 8300, 473, 13, NULL, 28, 10, 10, NULL, 'Cliff', 659, 65900, 'Quacklin''', NULL, NULL),
   -- Pokémon Research Lab in xy
   -- Bulbasaur (gift)
-  (1, 100, 445, 13, NULL, 27, 10, 10, 'After you beat him; pick one', 'Professor Sycamore', NULL, NULL, NULL, NULL, NULL),
+  (1, 100, 445, 13, NULL, 27, 10, 10, 'After you beat him, pick one', 'Professor Sycamore', NULL, NULL, NULL, NULL, NULL),
   -- Charmander (gift)
-  (4, 400, 445, 13, NULL, 27, 10, 10, 'After you beat him; pick one', 'Professor Sycamore', NULL, NULL, NULL, NULL, NULL),
+  (4, 400, 445, 13, NULL, 27, 10, 10, 'After you beat him, pick one', 'Professor Sycamore', NULL, NULL, NULL, NULL, NULL),
   -- Squirtle (gift)
-  (7, 700, 445, 13, NULL, 27, 10, 10, 'After you beat him; pick one', 'Professor Sycamore', NULL, NULL, NULL, NULL, NULL),
+  (7, 700, 445, 13, NULL, 27, 10, 10, 'After you beat him, pick one', 'Professor Sycamore', NULL, NULL, NULL, NULL, NULL),
   -- Camphrier Town in xy
   -- Magikarp for Gyarados
   (129, 12900, 418, 13, NULL, 28, 5, 5, NULL, 'Caveat at the hotel', 130, 13000, 'Carpe Diem', NULL, NULL),
@@ -113,11 +113,11 @@ VALUES
   (280, 28000, 417, 13, NULL, 28, 5, 5, 'Takes any Pokémon of yours', 'Diantha', NULL, NULL, 'Ralts', 287, NULL),
   -- Route 101 in oras
   -- Chikorita (gift)
-  (152, 15200, 201, 14, NULL, 27, 5, 5, 'After you enter the Hall of Fame and meet Zinnia; pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
+  (152, 15200, 201, 14, NULL, 27, 5, 5, 'After you enter the Hall of Fame and meet Zinnia, pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Cyndaquil (gift)
-  (155, 15500, 201, 14, NULL, 27, 5, 5, 'After you enter the Hall of Fame and meet Zinnia; pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
+  (155, 15500, 201, 14, NULL, 27, 5, 5, 'After you enter the Hall of Fame and meet Zinnia, pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Totodile (gift)
-  (158, 15800, 201, 14, NULL, 27, 5, 5, 'After you enter the Hall of Fame and meet Zinnia; pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
+  (158, 15800, 201, 14, NULL, 27, 5, 5, 'After you enter the Hall of Fame and meet Zinnia, pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Treecko (gift)
   (252, 25200, 201, 14, NULL, 27, 5, 5, 'Pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Torchic (gift)
@@ -125,17 +125,17 @@ VALUES
   -- Mudkip (gift)
   (258, 25800, 201, 14, NULL, 27, 5, 5, 'Pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Turtwig (gift)
-  (387, 38700, 201, 14, NULL, 27, 5, 5, 'After you enter the Hall of Fame a second time; pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
+  (387, 38700, 201, 14, NULL, 27, 5, 5, 'After you enter the Hall of Fame a second time, pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Chimchar (gift)
-  (390, 39000, 201, 14, NULL, 27, 5, 5, 'After you enter the Hall of Fame a second time; pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
+  (390, 39000, 201, 14, NULL, 27, 5, 5, 'After you enter the Hall of Fame a second time, pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Piplup (gift)
-  (393, 39300, 201, 14, NULL, 27, 5, 5, 'After you enter the Hall of Fame a second time; pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
+  (393, 39300, 201, 14, NULL, 27, 5, 5, 'After you enter the Hall of Fame a second time, pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Snivy (gift)
-  (495, 49500, 201, 14, NULL, 27, 5, 5, 'After the Delta Episode; pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
+  (495, 49500, 201, 14, NULL, 27, 5, 5, 'After the Delta Episode, pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Tepig (gift)
-  (498, 49800, 201, 14, NULL, 27, 5, 5, 'After the Delta Episode; pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
+  (498, 49800, 201, 14, NULL, 27, 5, 5, 'After the Delta Episode, pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Oshawott (gift)
-  (501, 50100, 201, 14, NULL, 27, 5, 5, 'After the Delta Episode; pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
+  (501, 50100, 201, 14, NULL, 27, 5, 5, 'After the Delta Episode, pick one', 'Professor Birch', NULL, NULL, NULL, NULL, NULL),
   -- Rustboro City in oras
   -- Makuhita for Slakoth
   (296, 29600, 235, 14, NULL, 28, 9, 9, NULL, 'Darrell', 287, 28700, 'Makit', NULL, NULL),

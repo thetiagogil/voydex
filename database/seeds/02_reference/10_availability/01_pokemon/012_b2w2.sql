@@ -32,35 +32,35 @@ VALUES
   -- #0009 Blastoise - Evolution
   (9, 900, 12, NULL, 7, 'Requires evolving an event or distribution source Pokémon.'),
   -- #0010 Caterpie - Black 2 - External Trade
-  (10, 1000, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (10, 1000, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0010 Caterpie - White 2 - Breeding
   (10, 1000, 12, 20, 8, NULL),
   -- #0011 Metapod - Black 2 - External Trade
-  (11, 1100, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (11, 1100, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0011 Metapod - White 2 - Breeding
   (11, 1100, 12, 20, 8, NULL),
   -- #0012 Butterfree - Black 2 - External Trade
-  (12, 1200, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (12, 1200, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0012 Butterfree - White 2 - Native Encounter
   (12, 1200, 12, 20, 1, NULL),
   -- #0013 Weedle - Black 2 - Breeding
   (13, 1300, 12, 19, 8, NULL),
   -- #0013 Weedle - White 2 - External Trade
-  (13, 1300, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (13, 1300, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0014 Kakuna - Black 2 - Breeding
   (14, 1400, 12, 19, 8, NULL),
   -- #0014 Kakuna - White 2 - External Trade
-  (14, 1400, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (14, 1400, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0015 Beedrill - Black 2 - Native Encounter
   (15, 1500, 12, 19, 1, NULL),
   -- #0015 Beedrill - White 2 - External Trade
-  (15, 1500, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (15, 1500, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0016 Pidgey - Transfer Only
-  (16, 1600, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (16, 1600, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0017 Pidgeotto - Evolution
-  (17, 1700, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (17, 1700, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0018 Pidgeot - Evolution
-  (18, 1800, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (18, 1800, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0019 Rattata - Native Encounter
   (19, 1900, 12, NULL, 1, NULL),
   -- #0020 Raticate - Native Encounter
@@ -70,9 +70,9 @@ VALUES
   -- #0022 Fearow - Raid or Special Encounter
   (22, 2200, 12, NULL, 10, 'Special availability such as swarm, Hidden Grotto, seasonal, daily, or conditional encounter source.'),
   -- #0023 Ekans - Transfer Only
-  (23, 2300, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (23, 2300, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0024 Arbok - Evolution
-  (24, 2400, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (24, 2400, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0025 Pikachu - Event
   (25, 2500, 12, NULL, 11, 'Official Black 2/White 2 event or distribution source.'),
   -- #0026 Raichu - Evolution
@@ -110,23 +110,23 @@ VALUES
   -- #0042 Golbat - Native Encounter
   (42, 4200, 12, NULL, 1, NULL),
   -- #0043 Oddish - Transfer Only
-  (43, 4300, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (43, 4300, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0044 Gloom - Evolution
-  (44, 4400, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (44, 4400, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0045 Vileplume - Evolution
-  (45, 4500, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (45, 4500, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0046 Paras - Transfer Only
-  (46, 4600, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (46, 4600, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0047 Parasect - Evolution
-  (47, 4700, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (47, 4700, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0048 Venonat - Native Encounter
   (48, 4800, 12, NULL, 1, NULL),
   -- #0049 Venomoth - Evolution
   (49, 4900, 12, NULL, 7, NULL),
   -- #0050 Diglett - Transfer Only
-  (50, 5000, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (50, 5000, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0051 Dugtrio - Evolution
-  (51, 5100, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (51, 5100, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0052 Meowth - In-Game Trade
   (52, 5200, 12, NULL, 5, 'NPC trade or received-Pokémon source in Black 2/White 2.'),
   -- #0053 Persian - Evolution
@@ -156,31 +156,31 @@ VALUES
   -- #0065 Alakazam - In-Game Trade
   (65, 6500, 12, NULL, 5, 'NPC trade or received-Pokémon source in Black 2/White 2.'),
   -- #0066 Machop - Transfer Only
-  (66, 6600, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (66, 6600, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0067 Machoke - Evolution
-  (67, 6700, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (67, 6700, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0068 Machamp - Evolution
-  (68, 6800, 12, NULL, 7, 'Requires trade evolution from a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (68, 6800, 12, NULL, 7, 'Requires trade evolution from a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0069 Bellsprout - Transfer Only
-  (69, 6900, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (69, 6900, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0070 Weepinbell - Evolution
-  (70, 7000, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (70, 7000, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0071 Victreebel - Evolution
-  (71, 7100, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (71, 7100, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0072 Tentacool - Transfer Only
-  (72, 7200, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (72, 7200, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0073 Tentacruel - Evolution
-  (73, 7300, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (73, 7300, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0074 Geodude - Transfer Only
-  (74, 7400, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (74, 7400, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0075 Graveler - Evolution
-  (75, 7500, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (75, 7500, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0076 Golem - Evolution
-  (76, 7600, 12, NULL, 7, 'Requires trade evolution from a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (76, 7600, 12, NULL, 7, 'Requires trade evolution from a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0077 Ponyta - Transfer Only
-  (77, 7700, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (77, 7700, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0078 Rapidash - Evolution
-  (78, 7800, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (78, 7800, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0079 Slowpoke - Raid or Special Encounter
   (79, 7900, 12, NULL, 10, 'Special availability such as swarm, Hidden Grotto, seasonal, daily, or conditional encounter source.'),
   -- #0080 Slowbro - Evolution
@@ -208,11 +208,11 @@ VALUES
   -- #0091 Cloyster - Native Encounter
   (91, 9100, 12, NULL, 1, NULL),
   -- #0092 Gastly - Transfer Only
-  (92, 9200, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (92, 9200, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0093 Haunter - Evolution
-  (93, 9300, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (93, 9300, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0094 Gengar - Evolution
-  (94, 9400, 12, NULL, 7, 'Requires trade evolution from a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (94, 9400, 12, NULL, 7, 'Requires trade evolution from a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0095 Onix - Native Encounter
   (95, 9500, 12, NULL, 1, NULL),
   -- #0096 Drowzee - Breeding
@@ -224,21 +224,21 @@ VALUES
   -- #0099 Kingler - Native Encounter
   (99, 9900, 12, NULL, 1, NULL),
   -- #0100 Voltorb - Transfer Only
-  (100, 10000, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (100, 10000, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0101 Electrode - Evolution
-  (101, 10100, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (101, 10100, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0102 Exeggcute - Transfer Only
-  (102, 10200, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (102, 10200, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0103 Exeggutor - Evolution
-  (103, 10300, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (103, 10300, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0104 Cubone - Transfer Only
-  (104, 10400, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (104, 10400, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0105 Marowak - Evolution
-  (105, 10500, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (105, 10500, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0106 Hitmonlee - Evolution
-  (106, 10600, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (106, 10600, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0107 Hitmonchan - Evolution
-  (107, 10700, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (107, 10700, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0108 Lickitung - Native Encounter
   (108, 10800, 12, NULL, 1, NULL),
   -- #0109 Koffing - Native Encounter
@@ -254,7 +254,7 @@ VALUES
   -- #0114 Tangela - Native Encounter
   (114, 11400, 12, NULL, 1, NULL),
   -- #0115 Kangaskhan - Transfer Only
-  (115, 11500, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (115, 11500, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0116 Horsea - Native Encounter
   (116, 11600, 12, NULL, 1, NULL),
   -- #0117 Seadra - Native Encounter
@@ -268,25 +268,25 @@ VALUES
   -- #0121 Starmie - Native Encounter
   (121, 12100, 12, NULL, 1, NULL),
   -- #0122 Mr. Mime - Black 2 - External Trade
-  (122, 12200, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (122, 12200, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0122 Mr. Mime - White 2 - Raid or Special Encounter
   (122, 12200, 12, 20, 10, 'Special availability such as swarm, Hidden Grotto, seasonal, daily, or conditional encounter source.'),
   -- #0123 Scyther - Transfer Only
-  (123, 12300, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (123, 12300, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0124 Jynx - Evolution
   (124, 12400, 12, NULL, 7, 'Requires evolving a Pokémon Dream Radar source Pokémon.'),
   -- #0125 Electabuzz - Black 2 - External Trade
-  (125, 12500, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (125, 12500, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0125 Electabuzz - White 2 - Evolution
   (125, 12500, 12, 20, 7, NULL),
   -- #0126 Magmar - Black 2 - Evolution
   (126, 12600, 12, 19, 7, NULL),
   -- #0126 Magmar - White 2 - External Trade
-  (126, 12600, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (126, 12600, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0127 Pinsir - Native Encounter
   (127, 12700, 12, NULL, 1, NULL),
   -- #0128 Tauros - Transfer Only
-  (128, 12800, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (128, 12800, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0129 Magikarp - Gift
   (129, 12900, 12, NULL, 4, 'Purchased from the Magikarp salesman on Marvelous Bridge.'),
   -- #0130 Gyarados - Evolution
@@ -318,11 +318,11 @@ VALUES
   -- #0143 Snorlax - In-Game Trade
   (143, 14300, 12, NULL, 5, 'NPC trade or received-Pokémon source in Black 2/White 2.'),
   -- #0144 Articuno - Transfer Only
-  (144, 14400, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (144, 14400, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0145 Zapdos - Transfer Only
-  (145, 14500, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (145, 14500, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0146 Moltres - Transfer Only
-  (146, 14600, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (146, 14600, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0147 Dratini - Native Encounter
   (147, 14700, 12, NULL, 1, NULL),
   -- #0148 Dragonair - Native Encounter
@@ -332,25 +332,25 @@ VALUES
   -- #0150 Mewtwo - Event
   (150, 15000, 12, NULL, 11, 'Official Black 2/White 2 event or distribution source.'),
   -- #0151 Mew - Transfer Only
-  (151, 15100, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (151, 15100, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0152 Chikorita - Transfer Only
-  (152, 15200, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (152, 15200, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0153 Bayleef - Transfer Only
-  (153, 15300, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (153, 15300, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0154 Meganium - Transfer Only
-  (154, 15400, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (154, 15400, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0155 Cyndaquil - Transfer Only
-  (155, 15500, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (155, 15500, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0156 Quilava - Transfer Only
-  (156, 15600, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (156, 15600, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0157 Typhlosion - Transfer Only
-  (157, 15700, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (157, 15700, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0158 Totodile - Transfer Only
-  (158, 15800, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (158, 15800, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0159 Croconaw - Transfer Only
-  (159, 15900, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (159, 15900, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0160 Feraligatr - Transfer Only
-  (160, 16000, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (160, 16000, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0161 Sentret - Breeding
   (161, 16100, 12, NULL, 8, NULL),
   -- #0162 Furret - Raid or Special Encounter
@@ -360,21 +360,21 @@ VALUES
   -- #0164 Noctowl - Raid or Special Encounter
   (164, 16400, 12, NULL, 10, 'Communication-required Funfest Mission, linked-game, or linked special source in Black 2/White 2.'),
   -- #0165 Ledyba - Black 2 - External Trade
-  (165, 16500, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (165, 16500, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0165 Ledyba - White 2 - Breeding
   (165, 16500, 12, 20, 8, NULL),
   -- #0166 Ledian - Black 2 - External Trade
-  (166, 16600, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (166, 16600, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0166 Ledian - White 2 - Raid or Special Encounter
   (166, 16600, 12, 20, 10, 'Special availability such as swarm, Hidden Grotto, seasonal, daily, or conditional encounter source.'),
   -- #0167 Spinarak - Black 2 - Breeding
   (167, 16700, 12, 19, 8, NULL),
   -- #0167 Spinarak - White 2 - External Trade
-  (167, 16700, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (167, 16700, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0168 Ariados - Black 2 - Raid or Special Encounter
   (168, 16800, 12, 19, 10, 'Special availability such as swarm, Hidden Grotto, seasonal, daily, or conditional encounter source.'),
   -- #0168 Ariados - White 2 - External Trade
-  (168, 16800, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (168, 16800, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0169 Crobat - Native Encounter
   (169, 16900, 12, NULL, 1, NULL),
   -- #0170 Chinchou - Native Encounter
@@ -402,7 +402,7 @@ VALUES
   -- #0181 Ampharos - Evolution
   (181, 18100, 12, NULL, 7, NULL),
   -- #0182 Bellossom - Evolution
-  (182, 18200, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (182, 18200, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0183 Marill - Native Encounter
   (183, 18300, 12, NULL, 1, NULL),
   -- #0184 Azumarill - Native Encounter
@@ -410,7 +410,7 @@ VALUES
   -- #0185 Sudowoodo - Black 2 - Raid or Special Encounter
   (185, 18500, 12, 19, 10, 'Special availability such as swarm, Hidden Grotto, seasonal, daily, or conditional encounter source.'),
   -- #0185 Sudowoodo - White 2 - External Trade
-  (185, 18500, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (185, 18500, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0186 Politoed - Native Encounter
   (186, 18600, 12, NULL, 1, NULL),
   -- #0187 Hoppip - Raid or Special Encounter
@@ -440,9 +440,9 @@ VALUES
   -- #0199 Slowking - Evolution
   (199, 19900, 12, NULL, 7, 'Requires trade evolution from an available source Pokémon.'),
   -- #0200 Misdreavus - Transfer Only
-  (200, 20000, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (200, 20000, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0201 Unown - Transfer Only
-  (201, 20100, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (201, 20100, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0202 Wobbuffet - In-Game Trade
   (202, 20200, 12, NULL, 5, 'NPC trade or received-Pokémon source in Black 2/White 2.'),
   -- #0203 Girafarig - Raid or Special Encounter
@@ -464,7 +464,7 @@ VALUES
   -- #0211 Qwilfish - Native Encounter
   (211, 21100, 12, NULL, 1, NULL),
   -- #0212 Scizor - Evolution
-  (212, 21200, 12, NULL, 7, 'Requires trade evolution from a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (212, 21200, 12, NULL, 7, 'Requires trade evolution from a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0213 Shuckle - Native Encounter
   (213, 21300, 12, NULL, 1, NULL),
   -- #0214 Heracross - Native Encounter
@@ -476,9 +476,9 @@ VALUES
   -- #0217 Ursaring - Evolution
   (217, 21700, 12, NULL, 7, NULL),
   -- #0218 Slugma - Transfer Only
-  (218, 21800, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (218, 21800, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0219 Magcargo - Evolution
-  (219, 21900, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (219, 21900, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0220 Swinub - Breeding
   (220, 22000, 12, NULL, 8, NULL),
   -- #0221 Piloswine - Native Encounter
@@ -496,9 +496,9 @@ VALUES
   -- #0227 Skarmory - Native Encounter
   (227, 22700, 12, NULL, 1, NULL),
   -- #0228 Houndour - Transfer Only
-  (228, 22800, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (228, 22800, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0229 Houndoom - Evolution
-  (229, 22900, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (229, 22900, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0230 Kingdra - Native Encounter
   (230, 23000, 12, NULL, 1, NULL),
   -- #0231 Phanpy - In-Game Trade
@@ -508,33 +508,33 @@ VALUES
   -- #0233 Porygon2 - Evolution
   (233, 23300, 12, NULL, 7, 'Requires trade evolution from a Pokémon Dream Radar source Pokémon.'),
   -- #0234 Stantler - Transfer Only
-  (234, 23400, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (234, 23400, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0235 Smeargle - Transfer Only
-  (235, 23500, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (235, 23500, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0236 Tyrogue - Transfer Only
-  (236, 23600, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (236, 23600, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0237 Hitmontop - Evolution
-  (237, 23700, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (237, 23700, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0238 Smoochum - Transfer Only
   (238, 23800, 12, NULL, 13, 'Pokémon Dream Radar transfer source for Black 2/White 2.'),
   -- #0239 Elekid - Black 2 - External Trade
-  (239, 23900, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (239, 23900, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0239 Elekid - White 2 - Native Encounter
   (239, 23900, 12, 20, 1, NULL),
   -- #0240 Magby - Black 2 - Native Encounter
   (240, 24000, 12, 19, 1, NULL),
   -- #0240 Magby - White 2 - External Trade
-  (240, 24000, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (240, 24000, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0241 Miltank - Transfer Only
-  (241, 24100, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (241, 24100, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0242 Blissey - Evolution
   (242, 24200, 12, NULL, 7, NULL),
   -- #0243 Raikou - Transfer Only
-  (243, 24300, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (243, 24300, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0244 Entei - Transfer Only
-  (244, 24400, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (244, 24400, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0245 Suicune - Transfer Only
-  (245, 24500, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (245, 24500, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0246 Larvitar - Breeding
   (246, 24600, 12, NULL, 8, NULL),
   -- #0247 Pupitar - Native Encounter
@@ -546,43 +546,43 @@ VALUES
   -- #0250 Ho-Oh - Transfer Only
   (250, 25000, 12, NULL, 13, 'Pokémon Dream Radar transfer source for Black 2/White 2.'),
   -- #0251 Celebi - Transfer Only
-  (251, 25100, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (251, 25100, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0252 Treecko - Transfer Only
-  (252, 25200, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (252, 25200, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0253 Grovyle - Transfer Only
-  (253, 25300, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (253, 25300, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0254 Sceptile - Transfer Only
-  (254, 25400, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (254, 25400, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0255 Torchic - Transfer Only
-  (255, 25500, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (255, 25500, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0256 Combusken - Transfer Only
-  (256, 25600, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (256, 25600, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0257 Blaziken - Transfer Only
-  (257, 25700, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (257, 25700, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0258 Mudkip - Transfer Only
-  (258, 25800, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (258, 25800, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0259 Marshtomp - Transfer Only
-  (259, 25900, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (259, 25900, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0260 Swampert - Transfer Only
-  (260, 26000, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (260, 26000, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0261 Poochyena - Transfer Only
-  (261, 26100, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (261, 26100, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0262 Mightyena - Evolution
-  (262, 26200, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (262, 26200, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0263 Zigzagoon - Transfer Only
-  (263, 26300, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (263, 26300, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0264 Linoone - Evolution
-  (264, 26400, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (264, 26400, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0265 Wurmple - Transfer Only
-  (265, 26500, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (265, 26500, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0266 Silcoon - Evolution
-  (266, 26600, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (266, 26600, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0267 Beautifly - Evolution
-  (267, 26700, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (267, 26700, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0268 Cascoon - Evolution
-  (268, 26800, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (268, 26800, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0269 Dustox - Evolution
-  (269, 26900, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (269, 26900, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0270 Lotad - Breeding
   (270, 27000, 12, NULL, 8, NULL),
   -- #0271 Lombre - Native Encounter
@@ -624,17 +624,17 @@ VALUES
   -- #0289 Slaking - Native Encounter
   (289, 28900, 12, NULL, 1, NULL),
   -- #0290 Nincada - Transfer Only
-  (290, 29000, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (290, 29000, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0291 Ninjask - Evolution
-  (291, 29100, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (291, 29100, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0292 Shedinja - Evolution
-  (292, 29200, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (292, 29200, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0293 Whismur - Transfer Only
-  (293, 29300, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (293, 29300, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0294 Loudred - Evolution
-  (294, 29400, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (294, 29400, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0295 Exploud - Evolution
-  (295, 29500, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (295, 29500, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0296 Makuhita - Breeding
   (296, 29600, 12, NULL, 8, NULL),
   -- #0297 Hariyama - Native Encounter
@@ -644,11 +644,11 @@ VALUES
   -- #0299 Nosepass - Native Encounter
   (299, 29900, 12, NULL, 1, NULL),
   -- #0300 Skitty - Black 2 - External Trade
-  (300, 30000, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (300, 30000, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0300 Skitty - White 2 - Native Encounter
   (300, 30000, 12, 20, 1, NULL),
   -- #0301 Delcatty - Black 2 - External Trade
-  (301, 30100, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (301, 30100, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0301 Delcatty - White 2 - Native Encounter
   (301, 30100, 12, 20, 1, NULL),
   -- #0302 Sableye - In-Game Trade
@@ -672,9 +672,9 @@ VALUES
   -- #0311 Plusle - Black 2 - Raid or Special Encounter
   (311, 31100, 12, 19, 10, 'Special availability such as swarm, Hidden Grotto, seasonal, daily, or conditional encounter source.'),
   -- #0311 Plusle - White 2 - External Trade
-  (311, 31100, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (311, 31100, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0312 Minun - Black 2 - External Trade
-  (312, 31200, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (312, 31200, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0312 Minun - White 2 - Raid or Special Encounter
   (312, 31200, 12, 20, 10, 'Special availability such as swarm, Hidden Grotto, seasonal, daily, or conditional encounter source.'),
   -- #0313 Volbeat - Black 2 - Raid or Special Encounter
@@ -700,23 +700,23 @@ VALUES
   -- #0321 Wailord - Native Encounter
   (321, 32100, 12, NULL, 1, NULL),
   -- #0322 Numel - Black 2 - External Trade
-  (322, 32200, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (322, 32200, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0322 Numel - White 2 - Native Encounter
   (322, 32200, 12, 20, 1, NULL),
   -- #0323 Camerupt - Black 2 - External Trade
-  (323, 32300, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (323, 32300, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0323 Camerupt - White 2 - Native Encounter
   (323, 32300, 12, 20, 1, NULL),
   -- #0324 Torkoal - Transfer Only
-  (324, 32400, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (324, 32400, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0325 Spoink - Black 2 - Native Encounter
   (325, 32500, 12, 19, 1, NULL),
   -- #0325 Spoink - White 2 - External Trade
-  (325, 32500, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (325, 32500, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0326 Grumpig - Black 2 - Native Encounter
   (326, 32600, 12, 19, 1, NULL),
   -- #0326 Grumpig - White 2 - External Trade
-  (326, 32600, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (326, 32600, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0327 Spinda - In-Game Trade
   (327, 32700, 12, NULL, 5, 'NPC trade or received-Pokémon source in Black 2/White 2.'),
   -- #0328 Trapinch - Native Encounter
@@ -774,21 +774,21 @@ VALUES
   -- #0354 Banette - Native Encounter
   (354, 35400, 12, NULL, 1, NULL),
   -- #0355 Duskull - Transfer Only
-  (355, 35500, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (355, 35500, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0356 Dusclops - Evolution
-  (356, 35600, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (356, 35600, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0357 Tropius - Native Encounter
   (357, 35700, 12, NULL, 1, NULL),
   -- #0358 Chimecho - Transfer Only
-  (358, 35800, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (358, 35800, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0359 Absol - Native Encounter
   (359, 35900, 12, NULL, 1, NULL),
   -- #0360 Wynaut - Breeding
   (360, 36000, 12, NULL, 8, NULL),
   -- #0361 Snorunt - Transfer Only
-  (361, 36100, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (361, 36100, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0362 Glalie - Evolution
-  (362, 36200, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (362, 36200, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0363 Spheal - Native Encounter
   (363, 36300, 12, NULL, 1, NULL),
   -- #0364 Sealeo - Native Encounter
@@ -824,31 +824,31 @@ VALUES
   -- #0377 Regirock - Static Encounter
   (377, 37700, 12, NULL, 2, 'Underground Ruins static encounter in Black 2/White 2.'),
   -- #0378 Regice - Black 2 - Static Encounter
-  (378, 37800, 12, 19, 2, 'Underground Ruins static encounter; requires Iceberg Key from White 2 via Unova Link.'),
+  (378, 37800, 12, 19, 2, 'Underground Ruins static encounter. Requires Iceberg Key from White 2 via Unova Link.'),
   -- #0378 Regice - White 2 - Static Encounter
   (378, 37800, 12, 20, 2, 'Underground Ruins static encounter in Black 2/White 2.'),
   -- #0379 Registeel - Black 2 - Static Encounter
   (379, 37900, 12, 19, 2, 'Underground Ruins static encounter in Black 2/White 2.'),
   -- #0379 Registeel - White 2 - Static Encounter
-  (379, 37900, 12, 20, 2, 'Underground Ruins static encounter; requires Iron Key from Black 2 via Unova Link.'),
+  (379, 37900, 12, 20, 2, 'Underground Ruins static encounter. Requires Iron Key from Black 2 via Unova Link.'),
   -- #0380 Latias - Black 2 - External Trade
-  (380, 38000, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (380, 38000, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0380 Latias - White 2 - Static Encounter
   (380, 38000, 12, 20, 2, 'Dreamyard fixed encounter in White 2.'),
   -- #0381 Latios - Black 2 - Static Encounter
   (381, 38100, 12, 19, 2, 'Dreamyard fixed encounter in Black 2.'),
   -- #0381 Latios - White 2 - External Trade
-  (381, 38100, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (381, 38100, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0382 Kyogre - Black 2 - External Trade
-  (382, 38200, 12, 19, 12, 'Official event/distribution source is Pokémon White 2; available in Pokémon Black 2 by trade from the paired version or compatible external source.'),
+  (382, 38200, 12, 19, 12, 'Official event/distribution source is Pokémon White 2. Available in Pokémon Black 2 by trade from the paired version or compatible external source.'),
   -- #0382 Kyogre - White 2 - Event
   (382, 38200, 12, 20, 11, 'Official Black 2/White 2 event or distribution source.'),
   -- #0383 Groudon - Black 2 - Event
   (383, 38300, 12, 19, 11, 'Official Black 2/White 2 event or distribution source.'),
   -- #0383 Groudon - White 2 - External Trade
-  (383, 38300, 12, 20, 12, 'Official event/distribution source is Pokémon Black 2; available in Pokémon White 2 by trade from the paired version or compatible external source.'),
+  (383, 38300, 12, 20, 12, 'Official event/distribution source is Pokémon Black 2. Available in Pokémon White 2 by trade from the paired version or compatible external source.'),
   -- #0384 Rayquaza - Transfer Only
-  (384, 38400, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (384, 38400, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0385 Jirachi - Event
   (385, 38500, 12, NULL, 11, 'Official Black 2/White 2 event or distribution source.'),
   -- #0386 Deoxys - Event
@@ -872,25 +872,25 @@ VALUES
   -- #0395 Empoleon - Event
   (395, 39500, 12, NULL, 11, 'Official Black 2/White 2 event or distribution source.'),
   -- #0396 Starly - Breeding
-  (396, 39600, 12, NULL, 8, 'Requires breeding a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (396, 39600, 12, NULL, 8, 'Requires breeding a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0397 Staravia - Transfer Only
-  (397, 39700, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (397, 39700, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0398 Staraptor - Evolution
-  (398, 39800, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (398, 39800, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0399 Bidoof - Breeding
   (399, 39900, 12, NULL, 8, NULL),
   -- #0400 Bibarel - Native Encounter
   (400, 40000, 12, NULL, 1, NULL),
   -- #0401 Kricketot - Transfer Only
-  (401, 40100, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (401, 40100, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0402 Kricketune - Evolution
-  (402, 40200, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (402, 40200, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0403 Shinx - Transfer Only
-  (403, 40300, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (403, 40300, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0404 Luxio - Evolution
-  (404, 40400, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (404, 40400, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0405 Luxray - Evolution
-  (405, 40500, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (405, 40500, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0406 Budew - Breeding
   (406, 40600, 12, NULL, 8, NULL),
   -- #0407 Roserade - Native Encounter
@@ -904,11 +904,11 @@ VALUES
   -- #0411 Bastiodon - Evolution
   (411, 41100, 12, NULL, 7, NULL),
   -- #0412 Burmy - Transfer Only
-  (412, 41200, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (412, 41200, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0413 Wormadam - Evolution
-  (413, 41300, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (413, 41300, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0414 Mothim - Evolution
-  (414, 41400, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (414, 41400, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0415 Combee - Native Encounter
   (415, 41500, 12, NULL, 1, NULL),
   -- #0416 Vespiquen - Native Encounter
@@ -920,9 +920,9 @@ VALUES
   -- #0419 Floatzel - Native Encounter
   (419, 41900, 12, NULL, 1, NULL),
   -- #0420 Cherubi - Transfer Only
-  (420, 42000, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (420, 42000, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0421 Cherrim - Evolution
-  (421, 42100, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (421, 42100, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0422 Shellos - In-Game Trade
   (422, 42200, 12, NULL, 5, 'NPC trade or received-Pokémon source in Black 2/White 2.'),
   -- #0423 Gastrodon - Evolution
@@ -936,13 +936,13 @@ VALUES
   -- #0427 Buneary - Black 2 - Native Encounter
   (427, 42700, 12, 19, 1, NULL),
   -- #0427 Buneary - White 2 - External Trade
-  (427, 42700, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (427, 42700, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0428 Lopunny - Black 2 - Native Encounter
   (428, 42800, 12, 19, 1, NULL),
   -- #0428 Lopunny - White 2 - External Trade
-  (428, 42800, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (428, 42800, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0429 Mismagius - Evolution
-  (429, 42900, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (429, 42900, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0430 Honchkrow - Evolution
   (430, 43000, 12, NULL, 7, NULL),
   -- #0431 Glameow - Black 2 - Raid or Special Encounter
@@ -954,7 +954,7 @@ VALUES
   -- #0432 Purugly - White 2 - Evolution
   (432, 43200, 12, 20, 7, NULL),
   -- #0433 Chingling - Breeding
-  (433, 43300, 12, NULL, 8, 'Requires breeding a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (433, 43300, 12, NULL, 8, 'Requires breeding a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0434 Stunky - Black 2 - Native Encounter
   (434, 43400, 12, 19, 1, NULL),
   -- #0434 Stunky - White 2 - Raid or Special Encounter
@@ -970,9 +970,9 @@ VALUES
   -- #0438 Bonsly - Black 2 - Breeding
   (438, 43800, 12, 19, 8, NULL),
   -- #0438 Bonsly - White 2 - External Trade
-  (438, 43800, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (438, 43800, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0439 Mime Jr. - Black 2 - External Trade
-  (439, 43900, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (439, 43900, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0439 Mime Jr. - White 2 - Breeding
   (439, 43900, 12, 20, 8, NULL),
   -- #0440 Happiny - Gift
@@ -984,15 +984,15 @@ VALUES
   -- #0443 Gible - Black 2 - Gift
   (443, 44300, 12, 19, 4, 'Black 2 gift from Benga after Black Tower completion.'),
   -- #0443 Gible - White 2 - External Trade
-  (443, 44300, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (443, 44300, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0444 Gabite - Black 2 - Evolution
   (444, 44400, 12, 19, 7, NULL),
   -- #0444 Gabite - White 2 - External Trade
-  (444, 44400, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (444, 44400, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0445 Garchomp - Black 2 - Evolution
   (445, 44500, 12, 19, 7, NULL),
   -- #0445 Garchomp - White 2 - External Trade
-  (445, 44500, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (445, 44500, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0446 Munchlax - Breeding
   (446, 44600, 12, NULL, 8, NULL),
   -- #0447 Riolu - Native Encounter
@@ -1020,9 +1020,9 @@ VALUES
   -- #0458 Mantyke - Native Encounter
   (458, 45800, 12, NULL, 1, NULL),
   -- #0459 Snover - Transfer Only
-  (459, 45900, 12, NULL, 13, 'Dream World source; online Global Link service is no longer available.'),
+  (459, 45900, 12, NULL, 13, 'Dream World source. Online Global Link service is no longer available.'),
   -- #0460 Abomasnow - Evolution
-  (460, 46000, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (460, 46000, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0461 Weavile - Evolution
   (461, 46100, 12, NULL, 7, NULL),
   -- #0462 Magnezone - Native Encounter
@@ -1034,13 +1034,13 @@ VALUES
   -- #0465 Tangrowth - Native Encounter
   (465, 46500, 12, NULL, 1, NULL),
   -- #0466 Electivire - Black 2 - External Trade
-  (466, 46600, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (466, 46600, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0466 Electivire - White 2 - Evolution
   (466, 46600, 12, 20, 7, 'Requires trade evolution from an available source Pokémon.'),
   -- #0467 Magmortar - Black 2 - Evolution
   (467, 46700, 12, 19, 7, 'Requires trade evolution from an available source Pokémon.'),
   -- #0467 Magmortar - White 2 - External Trade
-  (467, 46700, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (467, 46700, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0468 Togekiss - Evolution
   (468, 46800, 12, NULL, 7, NULL),
   -- #0469 Yanmega - Native Encounter
@@ -1060,9 +1060,9 @@ VALUES
   -- #0476 Probopass - Evolution
   (476, 47600, 12, NULL, 7, NULL),
   -- #0477 Dusknoir - Evolution
-  (477, 47700, 12, NULL, 7, 'Requires trade evolution from a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (477, 47700, 12, NULL, 7, 'Requires trade evolution from a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0478 Froslass - Evolution
-  (478, 47800, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon; online Global Link service is no longer available.'),
+  (478, 47800, 12, NULL, 7, 'Requires evolving a Dream World source Pokémon. Online Global Link service is no longer available.'),
   -- #0479 Rotom - In-Game Trade
   (479, 47900, 12, NULL, 5, 'In-game trade source for Rotom in Black 2/White 2.'),
   -- #0480 Uxie - Static Encounter
@@ -1086,15 +1086,15 @@ VALUES
   -- #0488 Cresselia - Static Encounter
   (488, 48800, 12, NULL, 2, 'Marvelous Bridge static encounter requiring the Lunar Wing quest.'),
   -- #0489 Phione - Transfer Only
-  (489, 48900, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (489, 48900, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0490 Manaphy - Transfer Only
-  (490, 49000, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (490, 49000, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0491 Darkrai - Transfer Only
-  (491, 49100, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (491, 49100, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0492 Shaymin - Transfer Only
-  (492, 49200, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (492, 49200, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0493 Arceus - Transfer Only
-  (493, 49300, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay; requires Poke Transfer, compatible external source, or historical official distribution.'),
+  (493, 49300, 12, NULL, 13, 'Not obtainable through normal Black 2/White 2 gameplay. Requires Poke Transfer, compatible external source, or historical official distribution.'),
   -- #0493 Arceus (Fighting) - Transfer Only
   (493, 49301, 12, NULL, 13, 'Requires transferred/imported Arceus and Plate item access in Black 2/White 2.'),
   -- #0493 Arceus (Flying) - Transfer Only
@@ -1300,25 +1300,25 @@ VALUES
   -- #0574 Gothita - Black 2 - Native Encounter
   (574, 57400, 12, 19, 1, NULL),
   -- #0574 Gothita - White 2 - External Trade
-  (574, 57400, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (574, 57400, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0575 Gothorita - Black 2 - Native Encounter
   (575, 57500, 12, 19, 1, NULL),
   -- #0575 Gothorita - White 2 - External Trade
-  (575, 57500, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (575, 57500, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0576 Gothitelle - Black 2 - Native Encounter
   (576, 57600, 12, 19, 1, NULL),
   -- #0576 Gothitelle - White 2 - External Trade
-  (576, 57600, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (576, 57600, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0577 Solosis - Black 2 - External Trade
-  (577, 57700, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (577, 57700, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0577 Solosis - White 2 - Native Encounter
   (577, 57700, 12, 20, 1, NULL),
   -- #0578 Duosion - Black 2 - External Trade
-  (578, 57800, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (578, 57800, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0578 Duosion - White 2 - Native Encounter
   (578, 57800, 12, 20, 1, NULL),
   -- #0579 Reuniclus - Black 2 - External Trade
-  (579, 57900, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (579, 57900, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0579 Reuniclus - White 2 - Native Encounter
   (579, 57900, 12, 20, 1, NULL),
   -- #0580 Ducklett - Native Encounter
@@ -1416,21 +1416,21 @@ VALUES
   -- #0626 Bouffalant - Native Encounter
   (626, 62600, 12, NULL, 1, NULL),
   -- #0627 Rufflet - Black 2 - External Trade
-  (627, 62700, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (627, 62700, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0627 Rufflet - White 2 - Native Encounter
   (627, 62700, 12, 20, 1, NULL),
   -- #0628 Braviary - Black 2 - External Trade
-  (628, 62800, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (628, 62800, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0628 Braviary - White 2 - Native Encounter
   (628, 62800, 12, 20, 1, NULL),
   -- #0629 Vullaby - Black 2 - Native Encounter
   (629, 62900, 12, 19, 1, NULL),
   -- #0629 Vullaby - White 2 - External Trade
-  (629, 62900, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (629, 62900, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0630 Mandibuzz - Black 2 - Native Encounter
   (630, 63000, 12, 19, 1, NULL),
   -- #0630 Mandibuzz - White 2 - External Trade
-  (630, 63000, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (630, 63000, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0631 Heatmor - Native Encounter
   (631, 63100, 12, NULL, 1, NULL),
   -- #0632 Durant - Native Encounter
@@ -1460,13 +1460,13 @@ VALUES
   -- #0642 Thundurus (Therian) - Transfer Only
   (642, 64201, 12, NULL, 13, 'Pokémon Dream Radar transfer and Reveal Glass form access in Black 2/White 2.'),
   -- #0643 Reshiram - Black 2 - External Trade
-  (643, 64300, 12, 19, 12, 'Version source is White 2; available in Black 2 by trade or compatible external transfer.'),
+  (643, 64300, 12, 19, 12, 'Version source is White 2. Available in Black 2 by trade or compatible external transfer.'),
   -- #0643 Reshiram - White 2 - Static Encounter
   (643, 64300, 12, 20, 2, 'White 2 static encounter after N''s Castle and Dragonspiral Tower progression.'),
   -- #0644 Zekrom - Black 2 - Static Encounter
   (644, 64400, 12, 19, 2, 'Black 2 static encounter after N''s Castle and Dragonspiral Tower progression.'),
   -- #0644 Zekrom - White 2 - External Trade
-  (644, 64400, 12, 20, 12, 'Version source is Black 2; available in White 2 by trade or compatible external transfer.'),
+  (644, 64400, 12, 20, 12, 'Version source is Black 2. Available in White 2 by trade or compatible external transfer.'),
   -- #0645 Landorus - Transfer Only
   (645, 64500, 12, NULL, 13, 'Pokémon Dream Radar transfer source for Black 2/White 2.'),
   -- #0645 Landorus (Therian) - Transfer Only
@@ -1484,18 +1484,18 @@ VALUES
   -- #0649 Genesect - Event
   (649, 64900, 12, NULL, 11, 'Official Black 2/White 2 event or distribution source.'),
   -- #0649 Genesect (Douse Drive) - Black 2 - External Trade
-  (649, 64901, 12, 19, 12, 'Douse Drive is obtained in White 2; available in Black 2 by held-item trade for event Genesect.'),
+  (649, 64901, 12, 19, 12, 'Douse Drive is obtained in White 2. Available in Black 2 by held-item trade for event Genesect.'),
   -- #0649 Genesect (Douse Drive) - White 2 - Event
   (649, 64901, 12, 20, 11, 'Douse Drive is obtained at P2 Laboratory in White 2 when shown an event Genesect.'),
   -- #0649 Genesect (Shock Drive) - Black 2 - Event
   (649, 64902, 12, 19, 11, 'Shock Drive is obtained at P2 Laboratory in Black 2 when shown an event Genesect.'),
   -- #0649 Genesect (Shock Drive) - White 2 - External Trade
-  (649, 64902, 12, 20, 12, 'Shock Drive is obtained in Black 2; available in White 2 by held-item trade for event Genesect.'),
+  (649, 64902, 12, 20, 12, 'Shock Drive is obtained in Black 2. Available in White 2 by held-item trade for event Genesect.'),
   -- #0649 Genesect (Burn Drive) - Black 2 - Event
   (649, 64903, 12, 19, 11, 'Burn Drive is obtained at P2 Laboratory in Black 2 when shown an event Genesect.'),
   -- #0649 Genesect (Burn Drive) - White 2 - External Trade
-  (649, 64903, 12, 20, 12, 'Burn Drive is obtained in Black 2; available in White 2 by held-item trade for event Genesect.'),
+  (649, 64903, 12, 20, 12, 'Burn Drive is obtained in Black 2. Available in White 2 by held-item trade for event Genesect.'),
   -- #0649 Genesect (Chill Drive) - Black 2 - External Trade
-  (649, 64904, 12, 19, 12, 'Chill Drive is obtained in White 2; available in Black 2 by held-item trade for event Genesect.'),
+  (649, 64904, 12, 19, 12, 'Chill Drive is obtained in White 2. Available in Black 2 by held-item trade for event Genesect.'),
   -- #0649 Genesect (Chill Drive) - White 2 - Event
   (649, 64904, 12, 20, 11, 'Chill Drive is obtained at P2 Laboratory in White 2 when shown an event Genesect.');

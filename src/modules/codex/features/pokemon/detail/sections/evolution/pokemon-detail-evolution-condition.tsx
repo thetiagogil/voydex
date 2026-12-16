@@ -83,7 +83,7 @@ const EvolutionMark = ({ mark }: { mark: PokemonDetailEvolutionMark }) => {
       return <AppIcon icon={timeIcons[mark.time]} size="md" />;
     case "trade":
       return <AppIcon icon={appIcons.product.trade} size="md" />;
-    case "other":
+    case "special":
       return <AppIcon icon={appIcons.product.special} size="md" />;
   }
 };

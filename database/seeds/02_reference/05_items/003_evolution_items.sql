@@ -32,7 +32,7 @@ VALUES
   -- Dragon Scale
   (71, 'dragon-scale', 'Dragon Scale', 3, 2, 212, 71, 'Seadra evolves into Kingdra when traded while holding it. In Gen 2 it also raised the power of Dragon-type moves by 10%.'),
   -- Up-Grade
-  (72, 'up-grade', 'Up-Grade', 3, 2, 229, 72, 'Porygon evolves into Porygon2 when traded while holding it; no effect in battle.'),
+  (72, 'up-grade', 'Up-Grade', 3, 2, 229, 72, 'Porygon evolves into Porygon2 when traded while holding it. No effect in battle.'),
   -- Deep Sea Tooth
   (73, 'deep-sea-tooth', 'Deep Sea Tooth', 3, 3, 203, 73, 'Doubles Clamperl''s Sp. Atk. Clamperl evolves into Huntail when traded holding it.'),
   -- Deep Sea Scale
@@ -46,25 +46,25 @@ VALUES
   -- Oval Stone
   (78, 'oval-stone', 'Oval Stone', 3, 4, 110, 78, 'Happiny evolves into Chansey when it levels up holding it during the day.'),
   -- Protector
-  (79, 'protector', 'Protector', 3, 4, 298, 79, 'Rhydon evolves into Rhyperior when traded while holding it; no effect in battle.'),
+  (79, 'protector', 'Protector', 3, 4, 298, 79, 'Rhydon evolves into Rhyperior when traded while holding it. No effect in battle.'),
   -- Electirizer
-  (80, 'electirizer', 'Electirizer', 3, 4, 299, 80, 'Electabuzz evolves into Electivire when traded while holding it; no effect in battle.'),
+  (80, 'electirizer', 'Electirizer', 3, 4, 299, 80, 'Electabuzz evolves into Electivire when traded while holding it. No effect in battle.'),
   -- Magmarizer
-  (81, 'magmarizer', 'Magmarizer', 3, 4, 300, 81, 'Magmar evolves into Magmortar when traded while holding it; no effect in battle.'),
+  (81, 'magmarizer', 'Magmarizer', 3, 4, 300, 81, 'Magmar evolves into Magmortar when traded while holding it. No effect in battle.'),
   -- Dubious Disc
-  (82, 'dubious-disc', 'Dubious Disc', 3, 4, 301, 82, 'Porygon2 evolves into Porygon-Z when traded while holding it; no effect in battle.'),
+  (82, 'dubious-disc', 'Dubious Disc', 3, 4, 301, 82, 'Porygon2 evolves into Porygon-Z when traded while holding it. No effect in battle.'),
   -- Reaper Cloth
-  (83, 'reaper-cloth', 'Reaper Cloth', 3, 4, 302, 83, 'Dusclops evolves into Dusknoir when traded while holding it; no effect in battle.'),
+  (83, 'reaper-cloth', 'Reaper Cloth', 3, 4, 302, 83, 'Dusclops evolves into Dusknoir when traded while holding it. No effect in battle.'),
   -- Razor Claw
   (84, 'razor-claw', 'Razor Claw', 3, 4, 303, 84, 'Raises the holder''s critical-hit ratio by one stage. Sneasel evolves when it levels up holding it at night, Hisuian Sneasel by day.'),
   -- Razor Fang
   (85, 'razor-fang', 'Razor Fang', 3, 4, 304, 85, 'Gives the holder''s attacks a 10% chance to make the target flinch. Gligar evolves when it levels up holding it at night.'),
   -- Prism Scale
-  (86, 'prism-scale', 'Prism Scale', 3, 5, 580, 86, 'Feebas evolves into Milotic when traded while holding it; no effect in battle.'),
+  (86, 'prism-scale', 'Prism Scale', 3, 5, 580, 86, 'Feebas evolves into Milotic when traded while holding it. No effect in battle.'),
   -- Sachet
-  (87, 'sachet', 'Sachet', 3, 6, 687, 87, 'Spritzee evolves into Aromatisse when traded while holding it; no effect in battle.'),
+  (87, 'sachet', 'Sachet', 3, 6, 687, 87, 'Spritzee evolves into Aromatisse when traded while holding it. No effect in battle.'),
   -- Whipped Dream
-  (88, 'whipped-dream', 'Whipped Dream', 3, 6, 686, 88, 'Swirlix evolves into Slurpuff when traded while holding it; no effect in battle.'),
+  (88, 'whipped-dream', 'Whipped Dream', 3, 6, 686, 88, 'Swirlix evolves into Slurpuff when traded while holding it. No effect in battle.'),
   -- Ice Stone
   (89, 'ice-stone', 'Ice Stone', 3, 7, 885, 89, NULL),
   -- Strawberry Sweet
@@ -108,7 +108,7 @@ VALUES
   -- Auspicious Armor
   (109, 'auspicious-armor', 'Auspicious Armor', 3, 9, 2045, 109, NULL),
   -- Leader's Crest
-  (110, 'leaders-crest', 'Leader''s Crest', 3, 9, 2046, 110, 'Carried by Bisharp that lead Pawniard; a Bisharp that defeats three of them evolves into Kingambit.'),
+  (110, 'leaders-crest', 'Leader''s Crest', 3, 9, 2046, 110, 'Carried by Bisharp that lead Pawniard. A Bisharp that defeats three of them evolves into Kingambit.'),
   -- Gimmighoul Coin
   (111, 'gimmighoul-coin', 'Gimmighoul Coin', 3, 9, 1938, 111, NULL),
   -- Syrupy Apple

@@ -76,7 +76,11 @@ describe("getTeamPlanSheet", () => {
     );
 
     expect(wordsOf(sheet)).toEqual({
-      evolution: ["Stage 1", "Level 20 Stage 2", "Level 30 Stage 3"],
+      evolution: [
+        "Stage 1",
+        "Level up to 20 Stage 2",
+        "Level up to 30 Stage 3",
+      ],
       /* Each place once, however many ways it has there. */
       finds: ["Stage 1: Forest", "Stage 2: Cave", "Stage 3: Lake"],
     });
@@ -103,7 +107,11 @@ describe("getTeamPlanSheet", () => {
     ]);
 
     expect(wordsOf(sheet)).toEqual({
-      evolution: ["Stage 1", "Level 20 Stage 2", "Level 30 Stage 3"],
+      evolution: [
+        "Stage 1",
+        "Level up to 20 Stage 2",
+        "Level up to 30 Stage 3",
+      ],
       finds: [],
     });
     /* Your own Pokémon's picture. */

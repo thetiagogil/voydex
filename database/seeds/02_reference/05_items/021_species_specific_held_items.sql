@@ -30,7 +30,7 @@ VALUES
   -- Leek
   (363, 'leek', 'Leek', 15, 2, 236, 363, 'Raises the critical-hit ratio of Farfetch''d and Sirfetch''d by two stages.'),
   -- Light Ball
-  (364, 'light-ball', 'Light Ball', 15, 2, 213, 364, 'Doubles Pikachu''s Attack and Sp. Atk; a Pikachu or Raichu parent holding it passes Volt Tackle to its Pichu Egg.'),
+  (364, 'light-ball', 'Light Ball', 15, 2, 213, 364, 'Doubles Pikachu''s Attack and Sp. Atk. A Pikachu or Raichu parent holding it passes Volt Tackle to its Pichu Egg.'),
   -- Lucky Punch
   (365, 'lucky-punch', 'Lucky Punch', 15, 2, 233, 365, 'Raises Chansey''s critical-hit ratio by two stages.'),
   -- Metal Powder

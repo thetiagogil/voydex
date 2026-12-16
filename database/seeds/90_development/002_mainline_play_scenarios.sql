@@ -181,7 +181,7 @@ SELECT
     WHEN 'early' THEN 'Saved after the latest early-route checkpoint.'
     WHEN 'middle' THEN 'Next objective is the next major badge or trial.'
     WHEN 'late' THEN 'Final preparations are underway.'
-    WHEN 'story' THEN 'Story cleared; collection cleanup remains.'
+    WHEN 'story' THEN 'Story cleared. Collection cleanup remains.'
     WHEN 'postgame' THEN 'Only the last completion tasks remain.'
     ELSE 'Everything currently tracked is complete.'
   END,

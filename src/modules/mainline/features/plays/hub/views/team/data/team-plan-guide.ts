@@ -4,6 +4,10 @@ import type {
   TeamPlanGuide,
   TeamPlanGuideForm,
 } from "@/modules/mainline/features/plays/hub/types";
+import {
+  describeEvolutionRequirements,
+  readEvolutionRequirements,
+} from "@/modules/reference/features/pokemon/domain/evolution-requirements";
 import type { PokemonEvolutionEdge } from "@/modules/reference/types";
 
 /*
@@ -24,24 +28,6 @@ export const emptyTeamPlanGuideSource: TeamPlanGuideSource = {
   forms: new Map(),
   read: false,
   spots: [],
-};
-
-/*
- * An evolution's condition as the app writes words: the seeds keep its
- * parts apart with ";" ("friendship 220+; during day"), and the app never
- * shows one, so the parts become one line ("Friendship 220+, during day").
- */
-export const formatTeamPlanCondition = (summary: string | null) => {
-  const parts = (summary ?? "")
-    .split(";")
-    .map((part) => part.trim())
-    .filter(Boolean);
-
-  if (!parts.length) return null;
-
-  const line = parts.join(", ");
-
-  return line.charAt(0).toUpperCase() + line.slice(1);
 };
 
 /*
@@ -133,7 +119,15 @@ const toEvolveSteps = (
     const form = forms.get(edge.to_form_id);
 
     return form
-      ? [{ condition: formatTeamPlanCondition(edge.condition_summary), form }]
+      ? [
+          {
+            condition:
+              describeEvolutionRequirements(
+                readEvolutionRequirements(edge.requirements),
+              ) || null,
+            form,
+          },
+        ]
       : [];
   });
 

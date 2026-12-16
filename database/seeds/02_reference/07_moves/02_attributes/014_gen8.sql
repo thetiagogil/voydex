@@ -30,7 +30,7 @@ VALUES
   -- Magic Powder Generation VIII
   (750, 8, 11, NULL, 100, 20, 0, 'status', 'Changes the target''s type to Psychic.'),
   -- Dragon Darts Generation VIII
-  (751, 8, 15, 50, 100, 10, 0, 'physical', 'Hits twice; in Doubles it can strike each foe once.'),
+  (751, 8, 15, 50, 100, 10, 0, 'physical', 'Hits twice. In Doubles it can strike each foe once.'),
   -- Teatime Generation VIII
   (752, 8, 1, NULL, NULL, 10, 0, 'status', 'Makes every Pokémon on the field eat its Berry.'),
   -- Octolock Generation VIII
@@ -42,41 +42,41 @@ VALUES
   -- Court Change Generation VIII
   (756, 8, 1, NULL, 100, 10, 0, 'status', 'Swaps the field effects on each side of the battle.'),
   -- Max Flare Generation VIII
-  (757, 8, 2, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then turns the sunlight harsh.'),
+  (757, 8, 2, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then turns the sunlight harsh.'),
   -- Max Flutterby Generation VIII
-  (758, 8, 12, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then lowers each foe''s Sp. Atk by one stage.'),
+  (758, 8, 12, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then lowers each foe''s Sp. Atk by one stage.'),
   -- Max Lightning Generation VIII
-  (759, 8, 4, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then sets Electric Terrain.'),
+  (759, 8, 4, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then sets Electric Terrain.'),
   -- Max Strike Generation VIII
-  (760, 8, 1, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then lowers each foe''s Speed by one stage.'),
+  (760, 8, 1, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then lowers each foe''s Speed by one stage.'),
   -- Max Knuckle Generation VIII
-  (761, 8, 7, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then raises the Attack of the user and its ally by one stage.'),
+  (761, 8, 7, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then raises the Attack of the user and its ally by one stage.'),
   -- Max Phantasm Generation VIII
-  (762, 8, 14, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then lowers each foe''s Defense by one stage.'),
+  (762, 8, 14, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then lowers each foe''s Defense by one stage.'),
   -- Max Hailstorm Generation VIII
-  (763, 8, 6, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then starts a hailstorm.'),
+  (763, 8, 6, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then starts a hailstorm.'),
   -- Max Ooze Generation VIII
-  (764, 8, 8, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then raises the Sp. Atk of the user and its ally by one stage.'),
+  (764, 8, 8, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then raises the Sp. Atk of the user and its ally by one stage.'),
   -- Max Geyser Generation VIII
-  (765, 8, 3, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then makes it rain.'),
+  (765, 8, 3, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then makes it rain.'),
   -- Max Airstream Generation VIII
-  (766, 8, 10, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then raises the Speed of the user and its ally by one stage.'),
+  (766, 8, 10, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then raises the Speed of the user and its ally by one stage.'),
   -- Max Starfall Generation VIII
-  (767, 8, 18, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then sets Misty Terrain.'),
+  (767, 8, 18, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then sets Misty Terrain.'),
   -- Max Wyrmwind Generation VIII
-  (768, 8, 15, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then lowers each foe''s Attack by one stage.'),
+  (768, 8, 15, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then lowers each foe''s Attack by one stage.'),
   -- Max Mindstorm Generation VIII
-  (769, 8, 11, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then sets Psychic Terrain.'),
+  (769, 8, 11, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then sets Psychic Terrain.'),
   -- Max Rockfall Generation VIII
-  (770, 8, 13, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then whips up a sandstorm.'),
+  (770, 8, 13, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then whips up a sandstorm.'),
   -- Max Quake Generation VIII
-  (771, 8, 9, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then raises the Sp. Def of the user and its ally by one stage.'),
+  (771, 8, 9, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then raises the Sp. Def of the user and its ally by one stage.'),
   -- Max Darkness Generation VIII
-  (772, 8, 16, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then lowers each foe''s Sp. Def by one stage.'),
+  (772, 8, 16, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then lowers each foe''s Sp. Def by one stage.'),
   -- Max Overgrowth Generation VIII
-  (773, 8, 5, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then sets Grassy Terrain.'),
+  (773, 8, 5, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then sets Grassy Terrain.'),
   -- Max Steelspike Generation VIII
-  (774, 8, 17, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move; then raises the Defense of the user and its ally by one stage.'),
+  (774, 8, 17, NULL, NULL, NULL, 0, 'variable', 'A Max Move whose power depends on the base move. Then raises the Defense of the user and its ally by one stage.'),
   -- Clangorous Soul Generation VIII
   (775, 8, 15, NULL, 100, 5, 0, 'status', 'Spends 1/3 of the user''s max HP to raise all of its stats by one stage.'),
   -- Body Press Generation VIII
@@ -88,13 +88,13 @@ VALUES
   -- Snap Trap Generation VIII
   (779, 8, 5, 35, 100, 15, 0, 'physical', 'Traps the target for four to five turns, dealing 1/8 of its max HP each turn.'),
   -- Pyro Ball Generation VIII
-  (780, 8, 2, 120, 90, 5, 0, 'physical', 'May burn the target (10% chance); thaws the user if frozen.'),
+  (780, 8, 2, 120, 90, 5, 0, 'physical', 'May burn the target (10% chance). Thaws the user if frozen.'),
   -- Behemoth Blade Generation VIII
   (781, 8, 17, 100, 100, 5, 0, 'physical', 'Doubles in power against a Dynamaxed target.'),
   -- Behemoth Bash Generation VIII
   (782, 8, 17, 100, 100, 5, 0, 'physical', 'Doubles in power against a Dynamaxed target.'),
   -- Aura Wheel Generation VIII
-  (783, 8, 4, 110, 100, 10, 0, 'physical', 'Raises the user''s Speed by one stage; its type follows Morpeko''s form.'),
+  (783, 8, 4, 110, 100, 10, 0, 'physical', 'Raises the user''s Speed by one stage. Its type follows Morpeko''s form.'),
   -- Breaking Swipe Generation VIII
   (784, 8, 15, 60, 100, 15, 0, 'physical', 'Lowers the target''s Attack by one stage.'),
   -- Branch Poke Generation VIII
@@ -104,7 +104,7 @@ VALUES
   -- Apple Acid Generation VIII
   (787, 8, 5, 80, 100, 10, 0, 'special', 'Lowers the target''s Sp. Def by one stage.'),
   -- Grav Apple Generation VIII
-  (788, 8, 5, 80, 100, 10, 0, 'physical', 'Lowers the target''s Defense by one stage; stronger under Gravity.'),
+  (788, 8, 5, 80, 100, 10, 0, 'physical', 'Lowers the target''s Defense by one stage. Stronger under Gravity.'),
   -- Spirit Break Generation VIII
   (789, 8, 18, 75, 100, 15, 0, 'physical', 'Lowers the target''s Sp. Atk by one stage.'),
   -- Strange Steam Generation VIII
@@ -130,9 +130,9 @@ VALUES
   -- Meteor Beam Generation VIII
   (800, 8, 13, 120, 90, 10, 0, 'special', 'Raises the user''s Sp. Atk by one stage on the first turn and strikes on the second.'),
   -- Shell Side Arm Generation VIII
-  (801, 8, 8, 90, 100, 10, 0, 'special', 'Becomes physical when that deals more damage; may poison the target (20% chance).'),
+  (801, 8, 8, 90, 100, 10, 0, 'special', 'Becomes physical when that deals more damage. May poison the target (20% chance).'),
   -- Misty Explosion Generation VIII
-  (802, 8, 18, 100, 100, 5, 0, 'special', 'The user faints after attacking; stronger on Misty Terrain.'),
+  (802, 8, 18, 100, 100, 5, 0, 'special', 'The user faints after attacking. Stronger on Misty Terrain.'),
   -- Grassy Glide Generation VIII
   (803, 8, 5, 55, 100, 20, 0, 'physical', 'Strikes first (+1 priority) on Grassy Terrain.'),
   -- Rising Voltage Generation VIII
@@ -154,11 +154,11 @@ VALUES
   -- Flip Turn Generation VIII
   (812, 8, 3, 60, 100, 20, 0, 'physical', 'Switches the user out after it attacks.'),
   -- Triple Axel Generation VIII
-  (813, 8, 6, 20, 90, 10, 0, 'physical', 'Hits three times, each hit stronger than the last; stops if a hit misses.'),
+  (813, 8, 6, 20, 90, 10, 0, 'physical', 'Hits three times, each hit stronger than the last. Stops if a hit misses.'),
   -- Dual Wingbeat Generation VIII
   (814, 8, 10, 40, 90, 10, 0, 'physical', 'Hits twice in a row.'),
   -- Scorching Sands Generation VIII
-  (815, 8, 9, 70, 100, 10, 0, 'special', 'May burn the target (30% chance); thaws a frozen target.'),
+  (815, 8, 9, 70, 100, 10, 0, 'special', 'May burn the target (30% chance). Thaws a frozen target.'),
   -- Jungle Healing Generation VIII
   (816, 8, 5, NULL, NULL, 10, 0, 'status', 'Restores 1/4 of the max HP of the user and its ally and cures their status.'),
   -- Wicked Blow Generation VIII
@@ -182,7 +182,7 @@ VALUES
   -- Eerie Spell Generation VIII
   (826, 8, 11, 80, 100, 5, 0, 'special', 'Cuts the PP of the target''s last move by three.'),
   -- Dire Claw Generation VIII
-  (827, 8, 8, 80, 100, 15, 0, 'physical', 'May poison, paralyze or put the target to sleep (50% chance); has a high critical-hit ratio.'),
+  (827, 8, 8, 80, 100, 15, 0, 'physical', 'May poison, paralyze or put the target to sleep (50% chance). Has a high critical-hit ratio.'),
   -- Psyshield Bash Generation VIII
   (828, 8, 11, 70, 90, 10, 0, 'physical', 'Raises the user''s Defense by one stage.'),
   -- Power Shift Generation VIII
@@ -206,25 +206,25 @@ VALUES
   -- Headlong Rush Generation VIII
   (838, 8, 9, 120, 100, 5, 0, 'physical', 'Lowers the user''s Defense and Sp. Def by one stage.'),
   -- Barb Barrage Generation VIII
-  (839, 8, 8, 60, 100, 10, 0, 'physical', 'May poison the target (50% chance); doubles in power against a poisoned target.'),
+  (839, 8, 8, 60, 100, 10, 0, 'physical', 'May poison the target (50% chance). Doubles in power against a poisoned target.'),
   -- Esper Wing Generation VIII
-  (840, 8, 11, 80, 100, 10, 0, 'special', 'Raises the user''s Speed by one stage; has a high critical-hit ratio.'),
+  (840, 8, 11, 80, 100, 10, 0, 'special', 'Raises the user''s Speed by one stage. Has a high critical-hit ratio.'),
   -- Bitter Malice Generation VIII
   (841, 8, 14, 75, 100, 10, 0, 'special', 'Lowers the target''s Attack by one stage.'),
   -- Shelter Generation VIII
   (842, 8, 17, NULL, NULL, 10, 0, 'status', 'Raises the user''s Defense by two stages.'),
   -- Triple Arrows Generation VIII
-  (843, 8, 7, 90, 100, 10, 0, 'physical', 'May lower the target''s Defense (50% chance) or make it flinch (30% chance); high critical-hit ratio.'),
+  (843, 8, 7, 90, 100, 10, 0, 'physical', 'May lower the target''s Defense (50% chance) or make it flinch (30% chance). High critical-hit ratio.'),
   -- Infernal Parade Generation VIII
-  (844, 8, 14, 60, 100, 15, 0, 'special', 'May burn the target (30% chance); doubles in power against a target with a status condition.'),
+  (844, 8, 14, 60, 100, 15, 0, 'special', 'May burn the target (30% chance). Doubles in power against a target with a status condition.'),
   -- Ceaseless Edge Generation VIII
   (845, 8, 16, 65, 90, 15, 0, 'physical', 'Lays spikes on the target''s side after it hits.'),
   -- Bleakwind Storm Generation VIII
-  (846, 8, 10, 100, 80, 10, 0, 'special', 'May lower the target''s Speed by one stage (30% chance); never misses in rain.'),
+  (846, 8, 10, 100, 80, 10, 0, 'special', 'May lower the target''s Speed by one stage (30% chance). Never misses in rain.'),
   -- Wildbolt Storm Generation VIII
-  (847, 8, 4, 100, 80, 10, 0, 'special', 'May paralyze the target (20% chance); never misses in rain.'),
+  (847, 8, 4, 100, 80, 10, 0, 'special', 'May paralyze the target (20% chance). Never misses in rain.'),
   -- Sandsear Storm Generation VIII
-  (848, 8, 9, 100, 80, 10, 0, 'special', 'May burn the target (20% chance); never misses in rain.'),
+  (848, 8, 9, 100, 80, 10, 0, 'special', 'May burn the target (20% chance). Never misses in rain.'),
   -- Lunar Blessing Generation VIII
   (849, 8, 11, NULL, NULL, 5, 0, 'status', 'Restores 1/4 of the max HP of the user and its ally and cures their status.'),
   -- Take Heart Generation VIII

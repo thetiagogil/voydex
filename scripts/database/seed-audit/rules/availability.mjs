@@ -112,7 +112,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 92,
         sha256:
-          "62a2f58dfab8d47e78fd0ef91ccca15a94a64b4c41de75176efa695e9afae792",
+          "43353d6e1832cf47df82e3d9dafceb4478a98a9769ea1bc85f5f76137139d7b0",
       },
     ],
     [
@@ -120,7 +120,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 61,
         sha256:
-          "ff921f57edd0a59f57d7bab042ccc561c9a5bde975f37cc1fcc8ff0ff044e89e",
+          "3ccb87674952f5c315ba05a3a4acefd7043dde8bc7ef7eeec2a1b8ffd07a1d39",
       },
     ],
     [
@@ -128,7 +128,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 94,
         sha256:
-          "0b1bf4dbc55e6f1a48e9435cab05aebafadeaa1e37f88a134d1185e6b5e3c902",
+          "70b5b7bbbd832211d75c26e75115880f370f95e4ce0ff5db108d60752fcebfd7",
       },
     ],
     [
@@ -136,7 +136,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 189,
         sha256:
-          "35346f1397c0aac4b2a21825fc210c9966303141f1c80b6f64ee1064f4836f36",
+          "1d1782933ed78a392d86d8068e519eadf7c01e87737418b7a5b1b0dca360522d",
       },
     ],
     [
@@ -144,7 +144,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 191,
         sha256:
-          "e22e96f4299ab516a0fd9d15e9f476926144e2f58e76b4bd0bf0d182034a7f1f",
+          "786eb51c00d8f2968412efd0d2bf3b18f7a3d12e56e61ea302a8588454c9686a",
       },
     ],
     [
@@ -152,7 +152,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 183,
         sha256:
-          "ebd8f51d037232acf741172264737901743e61cbac283132da98b67927a1e8c6",
+          "39f32bd0bcf4a4008a98cfae85357f537879217bef29f081c630b34700959e0a",
       },
     ],
     [
@@ -160,7 +160,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 203,
         sha256:
-          "06c3862499b9c072e1069bea37cb35e2e207145d294825492b1eeae0070dbed1",
+          "9a656c5a87705dec002bffa9606df1fffec20a6be70e94c637535fd28a10f74b",
       },
     ],
     [
@@ -168,7 +168,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 220,
         sha256:
-          "956f235437196a7c641e84c78a85adcc241dfa85132febdafb67e69ae500a45c",
+          "48b7f744e2a989149f3ae33fc7af536c8902f47bf717842a7b53928b829923ea",
       },
     ],
     [
@@ -176,7 +176,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 245,
         sha256:
-          "bbea750d2e0af5b51a0bd1b00a04d40c866c9983874b2c22c34e3380be16fee7",
+          "1f14d5d77229c49c1241409f8a27817056209adc06ccfc96b4714dbe5eb50a1f",
       },
     ],
     [
@@ -184,7 +184,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 275,
         sha256:
-          "539be28d1b2732aa54dcf5f96eed7417f4c289247c1502d099426efede7f5c77",
+          "bc75c01289551bcd9dd5a6c863bcc6b19cb6043f1c6b6e0371f8b325c5ee9d39",
       },
     ],
     [
@@ -192,7 +192,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 282,
         sha256:
-          "b6f4148e7049b148caa02078a4e700612bd9721e2a9182f4062c58fb5f84381d",
+          "2f26ca70f2cbf9594e406cab1d554c43d7d13f091bd335fe45ee1264a19e9aab",
       },
     ],
     [
@@ -200,7 +200,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 331,
         sha256:
-          "c065cbd7117ede4e96746ef31f5c86567294a8ff99224cd1c570c6fa97798c06",
+          "e8780b41ccdd5ca62d6c1313cfc4937497fd3808be9f7cedf474fc4c7391a40e",
       },
     ],
     [
@@ -208,7 +208,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 33,
         sha256:
-          "8b1e3a773ac39e3025fd2bde6e8a4e9ba16fa24b0ffb6c86dfb846acc827b04a",
+          "3fd300c2a989700814696dc0a4575c923abe82dda4a24f2e4bc7f594796cb0a1",
       },
     ],
     [
@@ -216,7 +216,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 236,
         sha256:
-          "345588dead00ab19a4b8e2cd71dad75fb033449c81a515e4fbbca4674330bcee",
+          "b9f55d9531960d884c6fce4ccb81641f21753556c398f5c34ac50f621e0392dc",
       },
     ],
     [
@@ -240,7 +240,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 221,
         sha256:
-          "2bb381859afa4aa99245730c3ae17bc18511d3d5e23757aea8ee05d679cf6c15",
+          "c7b72df5b37ad859831440a42d9ed1f4630913dc01ed69aa1ef44cf9f4341083",
       },
     ],
     [
@@ -256,7 +256,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 229,
         sha256:
-          "277e823202338f32154c04d7d988453ce4cfb68fe7cce9103c21d5bff595e227",
+          "167199885ae603ad79405062ed9ce03cfd6f140d9a0cf0a592db36f48f3ddb0d",
       },
     ],
     [
@@ -280,7 +280,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
       {
         count: 203,
         sha256:
-          "e36394bf741db2a556047a7f3130fb8e3b234bafb37845de50d5ef7d4993c415",
+          "aa7ec4d85606f3da34cebfa319cc8194d8410ce95f43a78ac2c0c9ddf878d8e2",
       },
     ],
     [
@@ -337,7 +337,7 @@ export function assertItemAvailabilityRows(context, tableRows) {
         slugs: new Set(expectedEvolutionItemSlugs),
         count: 465,
         sha256:
-          "f1f33ed52616c3e19a67b5582c0c14d7e11f7604cd0924be498ee4b8a38e4c30",
+          "94ed0f9d672c134a64b381d2ff1fbda3e1cc5a44145e5740df3a5e3c3b15589b",
       },
     ],
     [
@@ -2488,7 +2488,7 @@ export function assertPokemonLearnsetRows(context, tableRows) {
       {
         count: 9288,
         sha256:
-          "a5e6ba654f996dcddd11171791368de56778c9b8d9f10bf3ba14093b2cd0c7f7",
+          "8682c882e30b27408280ae5d8a225c12ec03356c077c154e7fabcf91ed2edb48",
       },
     ],
     [
@@ -2512,7 +2512,7 @@ export function assertPokemonLearnsetRows(context, tableRows) {
       {
         count: 19195,
         sha256:
-          "e64656934919e10965b8903c4b3a95d530e03d3113f524977acfaaaade8972f9",
+          "0ba78fa0019196e022ccfd4a41f0f4f23fbe577b089ddf8a4fb7af8ba97a2872",
       },
     ],
     [
@@ -2544,7 +2544,7 @@ export function assertPokemonLearnsetRows(context, tableRows) {
       {
         count: 33567,
         sha256:
-          "95dd8362d83d8db36d9c48bccbfe59b1ea7f248c8362fbccc723912600e0656e",
+          "5973438cb24faf0cafc26492e6d41d377ea89fb28c5f0f662a758f13e5e2f585",
       },
     ],
     [
@@ -2990,7 +2990,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 173,
         sha256:
-          "5402377f7e19e3f403d135f29fca2a2d88508772b90eed7bbc207b850b83b48d",
+          "c4108ca9ffb7c04f9614be69cea28f6c2dce4425e963b16e3f4a4f38e7c6f332",
       },
     ],
     [
@@ -2998,7 +2998,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 151,
         sha256:
-          "a455d981f2b4385651ea9207471cf7a27868d9f605b7ca5ecc1397b10701f114",
+          "37a368d848199d76f49715b9f6c5a9a4180a6b9cf56f3b26f8800d7e7275b754",
       },
     ],
     [
@@ -3006,7 +3006,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 300,
         sha256:
-          "73d7fca54e55e62ba60c8e963b4f18cab5dd33e18b73d06d055da78d74b39541",
+          "0a6260de6ec465aa0c54b3af32746ed3238ff3c61352c9511ec6b6d45501e89d",
       },
     ],
     [
@@ -3014,7 +3014,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 276,
         sha256:
-          "0fa3608415f2c470c12048a8e159eb5c93ae52f6ce72bb39ba52cb9ac530ecd8",
+          "137a67f695b26a9b61051a80c0c3607eae4175a0f062821986c83ce118b90519",
       },
     ],
     [
@@ -3022,7 +3022,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 429,
         sha256:
-          "11aff5c9441a27980503087d4c0c9c777c990fdfb265dfb6882a5e33d1a875d6",
+          "70508d92888e67f38fb43525acc7a4f1503469f3eb72e599e974adf3696cad11",
       },
     ],
     [
@@ -3030,7 +3030,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 459,
         sha256:
-          "6a156b37cf118c369c31df409ec3c302940a0c36ce8ec9281ee49cc7b1a0be43",
+          "83a48967b73d315d7d0e3a90d79894185756b60aa779a6cdf263985714e19f7a",
       },
     ],
     [
@@ -3038,7 +3038,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 415,
         sha256:
-          "a0be61e8ebbe6555ba20237b78c7b5b0c226619e3cf9cb636bd862a3308e4a93",
+          "4137aa1b43257cea8ee42a8113e5feb3f48e5ce6b77aab8e817fd36d28c5fc06",
       },
     ],
     [
@@ -3046,7 +3046,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 592,
         sha256:
-          "627620b0c6fee63dc1bb4a2aebc4b6dab96a4f3b2095e947e48a96ebe95cbf93",
+          "af393e4120e51c51f0e9d55a4f99919e8821e22e6ce1cbb44742523ab6071e08",
       },
     ],
     [
@@ -3054,7 +3054,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 552,
         sha256:
-          "8a2aea6db2d799fdd9dceb59adb07dbeb22a62eca10bd86ae168e19620680218",
+          "8b7c3531a1058e39f7876a63acf8554e5b7cd44958bd5f6c9bda4f9fc7ba0204",
       },
     ],
     [
@@ -3062,7 +3062,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 593,
         sha256:
-          "672f777fd8c1882f7ab9e9a362af357c7d5b1968137a5dd1d83a312229746da8",
+          "60c754b42a71450af235aac2f0b942c4992208f9b6927ce33d597a93765fca76",
       },
     ],
     [
@@ -3070,7 +3070,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 855,
         sha256:
-          "d5d0ba5db72b5d14aee5f5a597ce5c56700cab02bc667d133fe94add0877e01d",
+          "03e0a0791afba2ba8cf54442602c1397d39cfe0ec8f88606280c60efb9c190df",
       },
     ],
     [
@@ -3078,7 +3078,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 781,
         sha256:
-          "3138ed21190f9206e889b4a1127be06942e8a1160950768d8e43ca5cb888cc23",
+          "efb39d12d30601e52acd5e40979990c9e5ad14dc21fd31f8e9554f66a9890bf4",
       },
     ],
     [
@@ -3086,7 +3086,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 887,
         sha256:
-          "2e9a32f891542b7d1153af2f8106d2f4c5c0c098b2be5527e04413343c5fbde2",
+          "a754cf425eae8debfb6cf1214ad92f221a30d26586c4ddb7ae96810f7a1e461d",
       },
     ],
     [
@@ -3094,7 +3094,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 889,
         sha256:
-          "8123d0897528765f9921bf049b34a138af367521308118d5bd61fcddbdf7fe26",
+          "0497ce91020b9d15e6d5e0c15c866c16b826c14a483adc146269f295976cc0cd",
       },
     ],
     [
@@ -3102,7 +3102,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 1016,
         sha256:
-          "9c8128b4d8ab9c2bd57162adc5b633d934601f342ffe4a4ffaaff89aa0e502d7",
+          "49e448997d8cc87dbf5a812307df3146d923b82967b63c0cfb11328c60a32385",
       },
     ],
     [
@@ -3110,7 +3110,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 1039,
         sha256:
-          "ca2d9b9c97b29518ec21acb9f566d09fb9a1d67549c9236ea10aa6bd218908a9",
+          "8942ee47814ad42d3eeef5b3fdecbd857ac3ec9c97eb355ccf4cee867314db26",
       },
     ],
     [
@@ -3118,7 +3118,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 212,
         sha256:
-          "dedcf401c11668cb92f4b865faa217679e4392a2213b1ed8b50878bd0eae9ca3",
+          "2e31b6b352623931c9ce443b0621eb149870d367558e471eeb19d6b09a296f83",
       },
     ],
     [
@@ -3126,7 +3126,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 654,
         sha256:
-          "1f5fd7c467c5064fc82ff4d1bd5aa8c3887cf364634de78c99c259b860153e9f",
+          "052d6ce0b3d86e2bea05cb12a1d850be18362e97188c65239167cbaf83ff1776",
       },
     ],
     [
@@ -3134,7 +3134,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 231,
         sha256:
-          "720726df58e40e39bf0b8e247b5e893edf922a721c72d021fe63963c47ce5863",
+          "56ee8b6f97be9652fdca37005ee03c4b8e7bf8c1691006f77022be147041ea72",
       },
     ],
     [
@@ -3142,7 +3142,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 342,
         sha256:
-          "5c0933438c6686ad2003cab5aa216adca7d450513269efea5dc138622c3c4ecb",
+          "f4700ae3144f4aaa08893bf6fef980a3dfb850637749d52a58b572541b529a68",
       },
     ],
     [
@@ -3150,7 +3150,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 608,
         sha256:
-          "37245d5319d8116414bc7b531d01e8b62b4b7d86035580253f46131781599553",
+          "836c139217dc2d41b2535474a3f3499072b50284852ae1f92157b2e2fd720b00",
       },
     ],
     [
@@ -3158,7 +3158,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 309,
         sha256:
-          "8ac840740807ed86101b0229b636a091e6287c54ae9c86f6ae2163b952a9b190",
+          "7d9254a7a76ba6842a18f278caea8d9183378f9a2867c083154c9379b7434cd3",
       },
     ],
     [
@@ -3166,7 +3166,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 743,
         sha256:
-          "52036c3751dbb1abfd0912b8b5f9301650a8fb7a80447c1aa5c9fa1a2d3aec56",
+          "7689285f985aa5a8210e4de676494f4bb9b9d571d226c31e7ea5aafa8f204ec8",
       },
     ],
     [
@@ -3174,7 +3174,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 230,
         sha256:
-          "6cc27111044f2bce68030231b21f3c71173c0ef96cffde661d988ff5515ddb1d",
+          "70671e731106d62783b9c634d61b4cc6e3fadfdd907086bbcb9a3c30a5bca0ee",
       },
     ],
     [
@@ -3182,7 +3182,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 319,
         sha256:
-          "9efc181868cd987c89364a07573fdb33e927feddbdefdb76a3568212fd5d11a0",
+          "d0ff311172dfe4e348c6d5b4cca50af8b57dae7105acec58a92e094acceaa3de",
       },
     ],
     [
@@ -3190,7 +3190,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 294,
         sha256:
-          "beb1dc97b7f09a357c243a854457ca1886c669b9a73ece1f55053046691d1cfc",
+          "51ef0ca13d96f5687658736964b89b67f200071c7af39c9c1629c8fe07774c9b",
       },
     ],
     [
@@ -3198,7 +3198,7 @@ export function assertPokemonAvailabilityRows(context, tableRows) {
       {
         count: 153,
         sha256:
-          "277c8fa717e3ffa5953e7bde88c837b5f0ddbb3b4352343ad712072db83ee5d9",
+          "fff9483fff40bdec612eb7bb9ec063a5fe19cfa49e2f964b1de5f5fc2c61b7e7",
       },
     ],
   ]);

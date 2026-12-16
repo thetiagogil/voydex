@@ -89,7 +89,7 @@ added_events AS (
 custom_definition (version_group_id, event_key, event_type_id, title, body, minute_offset) AS (
   VALUES
     (23, 'evolved', 3, 'Fuecoco evolved into Crocalor', NULL, 1),
-    (23, 'retired', 4, 'Retired Flamigo', 'Carried the early routes; benched for the League.', 2),
+    (23, 'retired', 4, 'Retired Flamigo', 'Carried the early routes. Benched for the League.', 2),
     (23, 'replaced', 5, 'Replaced Arboliva with Tinkaton', NULL, 3),
     (18, 'form-changed', 6, 'Toxtricity changed form', NULL, 1)
 ),

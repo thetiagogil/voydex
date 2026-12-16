@@ -97,7 +97,7 @@ VALUES
   -- Quick Ball
   (139, 26, NULL, NULL, NULL),
   -- Cherish Ball
-  (140, 26, NULL, NULL, 'Cherish Ball comes only with event Pokémon in this scope; the ball itself cannot be obtained.'),
+  (140, 26, NULL, NULL, 'Cherish Ball comes only with event Pokémon in this scope. The ball itself cannot be obtained.'),
   -- Dream Ball
   (141, 26, NULL, NULL, NULL),
   -- Beast Ball

@@ -128,9 +128,9 @@ VALUES
   (222, 22200, 588, 19, 32, 28, 15, 15, 'She moves to a new spot each day', 'Regina', 222, 22201, NULL, NULL, NULL),
   -- Master Dojo in swsh-ioa
   -- Bulbasaur (gift)
-  (1, 100, 612, 19, NULL, 27, 5, 5, 'After Mustard''s first trial; pick one', 'Honey', NULL, NULL, NULL, NULL, NULL),
+  (1, 100, 612, 19, NULL, 27, 5, 5, 'After Mustard''s first trial, pick one', 'Honey', NULL, NULL, NULL, NULL, NULL),
   -- Squirtle (gift)
-  (7, 700, 612, 19, NULL, 27, 5, 5, 'After Mustard''s first trial; pick one', 'Honey', NULL, NULL, NULL, NULL, NULL),
+  (7, 700, 612, 19, NULL, 27, 5, 5, 'After Mustard''s first trial, pick one', 'Honey', NULL, NULL, NULL, NULL, NULL),
   -- Porygon (gift)
   (137, 13700, 612, 19, NULL, 27, 25, 25, 'After you beat Mustard at the Battle Court', 'Hyde', NULL, NULL, NULL, NULL, NULL),
   -- Kubfu (gift)
@@ -512,11 +512,11 @@ VALUES
   (129, 12900, 314, 21, NULL, 28, 45, 45, NULL, 'Meister', 456, 45600, 'Foppa', 186, NULL),
   -- Jubilife Village in pla
   -- Cyndaquil (gift)
-  (155, 15500, 704, 22, NULL, 27, 5, 5, 'Pick one; the rest join you after the story', 'Professor Laventon', NULL, NULL, NULL, NULL, NULL),
+  (155, 15500, 704, 22, NULL, 27, 5, 5, 'Pick one. The rest join you after the story', 'Professor Laventon', NULL, NULL, NULL, NULL, NULL),
   -- Oshawott (gift)
-  (501, 50100, 704, 22, NULL, 27, 5, 5, 'Pick one; the rest join you after the story', 'Professor Laventon', NULL, NULL, NULL, NULL, NULL),
+  (501, 50100, 704, 22, NULL, 27, 5, 5, 'Pick one. The rest join you after the story', 'Professor Laventon', NULL, NULL, NULL, NULL, NULL),
   -- Rowlet (gift)
-  (722, 72200, 704, 22, NULL, 27, 5, 5, 'Pick one; the rest join you after the story', 'Professor Laventon', NULL, NULL, NULL, NULL, NULL),
+  (722, 72200, 704, 22, NULL, 27, 5, 5, 'Pick one. The rest join you after the story', 'Professor Laventon', NULL, NULL, NULL, NULL, NULL),
   -- Whiteout Valley in pla
   -- Alolan Vulpix (gift)
   (37, 3701, 733, 22, NULL, 27, 40, 40, 'For finding all five of her Vulpix', 'Keaka', NULL, NULL, NULL, NULL, NULL),

@@ -54,55 +54,55 @@ VALUES
   -- Sitrus Berry
   (187, 'sitrus-berry', 'Sitrus Berry', 6, 3, 135, 187, 'Restores a quarter of max HP when the holder''s HP falls to half or less. In Gen 3 it restored 30 HP.'),
   -- Figy Berry
-  (188, 'figy-berry', 'Figy Berry', 6, 3, 136, 188, 'Restores a third of max HP at a quarter HP or less; confuses a holder whose nature lowers Attack.'),
+  (188, 'figy-berry', 'Figy Berry', 6, 3, 136, 188, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Attack.'),
   -- Wiki Berry
-  (189, 'wiki-berry', 'Wiki Berry', 6, 3, 137, 189, 'Restores a third of max HP at a quarter HP or less; confuses a holder whose nature lowers Sp. Atk.'),
+  (189, 'wiki-berry', 'Wiki Berry', 6, 3, 137, 189, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Sp. Atk.'),
   -- Mago Berry
-  (190, 'mago-berry', 'Mago Berry', 6, 3, 138, 190, 'Restores a third of max HP at a quarter HP or less; confuses a holder whose nature lowers Speed.'),
+  (190, 'mago-berry', 'Mago Berry', 6, 3, 138, 190, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Speed.'),
   -- Aguav Berry
-  (191, 'aguav-berry', 'Aguav Berry', 6, 3, 139, 191, 'Restores a third of max HP at a quarter HP or less; confuses a holder whose nature lowers Sp. Def.'),
+  (191, 'aguav-berry', 'Aguav Berry', 6, 3, 139, 191, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Sp. Def.'),
   -- Iapapa Berry
-  (192, 'iapapa-berry', 'Iapapa Berry', 6, 3, 140, 192, 'Restores a third of max HP at a quarter HP or less; confuses a holder whose nature lowers Defense.'),
+  (192, 'iapapa-berry', 'Iapapa Berry', 6, 3, 140, 192, 'Restores a third of max HP at a quarter HP or less. Confuses a holder whose nature lowers Defense.'),
   -- Razz Berry
-  (193, 'razz-berry', 'Razz Berry', 6, 3, 141, 193, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (193, 'razz-berry', 'Razz Berry', 6, 3, 141, 193, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Bluk Berry
-  (194, 'bluk-berry', 'Bluk Berry', 6, 3, 142, 194, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (194, 'bluk-berry', 'Bluk Berry', 6, 3, 142, 194, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Nanab Berry
-  (195, 'nanab-berry', 'Nanab Berry', 6, 3, 143, 195, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (195, 'nanab-berry', 'Nanab Berry', 6, 3, 143, 195, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Wepear Berry
-  (196, 'wepear-berry', 'Wepear Berry', 6, 3, 144, 196, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (196, 'wepear-berry', 'Wepear Berry', 6, 3, 144, 196, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Pinap Berry
-  (197, 'pinap-berry', 'Pinap Berry', 6, 3, 145, 197, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (197, 'pinap-berry', 'Pinap Berry', 6, 3, 145, 197, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Pomeg Berry
-  (198, 'pomeg-berry', 'Pomeg Berry', 6, 3, 146, 198, 'No effect when held; fed to a Pokémon, it lowers its HP EVs and raises its friendship.'),
+  (198, 'pomeg-berry', 'Pomeg Berry', 6, 3, 146, 198, 'No effect when held. Fed to a Pokémon, it lowers its HP EVs and raises its friendship.'),
   -- Kelpsy Berry
-  (199, 'kelpsy-berry', 'Kelpsy Berry', 6, 3, 147, 199, 'No effect when held; fed to a Pokémon, it lowers its Attack EVs and raises its friendship.'),
+  (199, 'kelpsy-berry', 'Kelpsy Berry', 6, 3, 147, 199, 'No effect when held. Fed to a Pokémon, it lowers its Attack EVs and raises its friendship.'),
   -- Qualot Berry
-  (200, 'qualot-berry', 'Qualot Berry', 6, 3, 148, 200, 'No effect when held; fed to a Pokémon, it lowers its Defense EVs and raises its friendship.'),
+  (200, 'qualot-berry', 'Qualot Berry', 6, 3, 148, 200, 'No effect when held. Fed to a Pokémon, it lowers its Defense EVs and raises its friendship.'),
   -- Hondew Berry
-  (201, 'hondew-berry', 'Hondew Berry', 6, 3, 149, 201, 'No effect when held; fed to a Pokémon, it lowers its Sp. Atk EVs and raises its friendship.'),
+  (201, 'hondew-berry', 'Hondew Berry', 6, 3, 149, 201, 'No effect when held. Fed to a Pokémon, it lowers its Sp. Atk EVs and raises its friendship.'),
   -- Grepa Berry
-  (202, 'grepa-berry', 'Grepa Berry', 6, 3, 150, 202, 'No effect when held; fed to a Pokémon, it lowers its Sp. Def EVs and raises its friendship.'),
+  (202, 'grepa-berry', 'Grepa Berry', 6, 3, 150, 202, 'No effect when held. Fed to a Pokémon, it lowers its Sp. Def EVs and raises its friendship.'),
   -- Tamato Berry
-  (203, 'tamato-berry', 'Tamato Berry', 6, 3, 151, 203, 'No effect when held; fed to a Pokémon, it lowers its Speed EVs and raises its friendship.'),
+  (203, 'tamato-berry', 'Tamato Berry', 6, 3, 151, 203, 'No effect when held. Fed to a Pokémon, it lowers its Speed EVs and raises its friendship.'),
   -- Cornn Berry
-  (204, 'cornn-berry', 'Cornn Berry', 6, 3, 152, 204, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (204, 'cornn-berry', 'Cornn Berry', 6, 3, 152, 204, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Magost Berry
-  (205, 'magost-berry', 'Magost Berry', 6, 3, 153, 205, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (205, 'magost-berry', 'Magost Berry', 6, 3, 153, 205, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Rabuta Berry
-  (206, 'rabuta-berry', 'Rabuta Berry', 6, 3, 154, 206, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (206, 'rabuta-berry', 'Rabuta Berry', 6, 3, 154, 206, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Nomel Berry
-  (207, 'nomel-berry', 'Nomel Berry', 6, 3, 155, 207, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (207, 'nomel-berry', 'Nomel Berry', 6, 3, 155, 207, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Spelon Berry
-  (208, 'spelon-berry', 'Spelon Berry', 6, 3, 156, 208, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (208, 'spelon-berry', 'Spelon Berry', 6, 3, 156, 208, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Pamtre Berry
-  (209, 'pamtre-berry', 'Pamtre Berry', 6, 3, 157, 209, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (209, 'pamtre-berry', 'Pamtre Berry', 6, 3, 157, 209, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Watmel Berry
-  (210, 'watmel-berry', 'Watmel Berry', 6, 3, 158, 210, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (210, 'watmel-berry', 'Watmel Berry', 6, 3, 158, 210, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Durin Berry
-  (211, 'durin-berry', 'Durin Berry', 6, 3, 159, 211, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (211, 'durin-berry', 'Durin Berry', 6, 3, 159, 211, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Belue Berry
-  (212, 'belue-berry', 'Belue Berry', 6, 3, 160, 212, 'No effect when held; used for making treats such as Pokéblocks and Poffins.'),
+  (212, 'belue-berry', 'Belue Berry', 6, 3, 160, 212, 'No effect when held. Used for making treats such as Pokéblocks and Poffins.'),
   -- Occa Berry
   (213, 'occa-berry', 'Occa Berry', 6, 4, 161, 213, 'Halves the damage of one super-effective Fire-type hit on the holder, then is eaten.'),
   -- Passho Berry

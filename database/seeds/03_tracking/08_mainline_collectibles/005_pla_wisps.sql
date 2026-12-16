@@ -27,4 +27,4 @@ INSERT INTO tracking.mainline_collectibles (
 )
 VALUES
   -- Wisps
-  (22001, 22, NULL, 4, 'wisps', 'Wisps', 107, 'wisp', 'Vessa gives items at milestones; all 107, brought to the Shrouded Ruins at night, call out Spiritomb at level 60 to catch.', 1, true);
+  (22001, 22, NULL, 4, 'wisps', 'Wisps', 107, 'wisp', 'Vessa gives items at milestones. All 107, brought to the Shrouded Ruins at night, call out Spiritomb at level 60 to catch.', 1, true);

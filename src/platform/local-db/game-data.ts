@@ -306,7 +306,7 @@ export class GameDataRefusedError extends LocalDbError {
   constructor(missing: string[]) {
     super(
       "This game data update leaves out something your Plays or Plans use, so this device keeps the game data it has.",
-      { cause: new Error(missing.join("; ")) },
+      { cause: new Error(missing.join(", ")) },
     );
     this.name = "GameDataRefusedError";
   }

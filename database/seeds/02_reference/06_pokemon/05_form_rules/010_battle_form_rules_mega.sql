@@ -94,7 +94,7 @@ VALUES
   -- Mega Latios
   (38101, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'mega-evolution', 'Mega Evolves in battle while holding Latiosite.', NULL),
   -- Mega Rayquaza
-  (38401, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'mega-evolution', 'Mega Evolves in battle when it knows Dragon Ascent; needs no Mega Stone.', NULL),
+  (38401, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'mega-evolution', 'Mega Evolves in battle when it knows Dragon Ascent. Needs no Mega Stone.', NULL),
   -- Mega Lopunny
   (42801, 'battle', FALSE, TRUE, FALSE, FALSE, FALSE, 'mega-evolution', 'Mega Evolves in battle while holding Lopunnite.', NULL),
   -- Mega Garchomp

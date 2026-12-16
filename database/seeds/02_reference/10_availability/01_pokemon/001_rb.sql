@@ -60,21 +60,21 @@ VALUES
   -- #0023 Ekans - Red - Native Encounter
   (23, 2300, 1, 1, 1, NULL),
   -- #0023 Ekans - Blue - External Trade
-  (23, 2300, 1, 2, 12, 'Version exclusive to Red; available in Blue only by trading from a compatible external game.'),
+  (23, 2300, 1, 2, 12, 'Version exclusive to Red. Available in Blue only by trading from a compatible external game.'),
   -- #0024 Arbok - Red - Evolution
   (24, 2400, 1, 1, 7, NULL),
   -- #0024 Arbok - Blue - External Trade
-  (24, 2400, 1, 2, 12, 'Version exclusive to Red; available in Blue only by trading from a compatible external game.'),
+  (24, 2400, 1, 2, 12, 'Version exclusive to Red. Available in Blue only by trading from a compatible external game.'),
   -- #0025 Pikachu - Native Encounter
   (25, 2500, 1, NULL, 1, NULL),
   -- #0026 Raichu - Native Encounter
   (26, 2600, 1, NULL, 1, NULL),
   -- #0027 Sandshrew - Red - External Trade
-  (27, 2700, 1, 1, 12, 'Version exclusive to Blue; available in Red only by trading from a compatible external game.'),
+  (27, 2700, 1, 1, 12, 'Version exclusive to Blue. Available in Red only by trading from a compatible external game.'),
   -- #0027 Sandshrew - Blue - Native Encounter
   (27, 2700, 1, 2, 1, NULL),
   -- #0028 Sandslash - Red - External Trade
-  (28, 2800, 1, 1, 12, 'Version exclusive to Blue; available in Red only by trading from a compatible external game.'),
+  (28, 2800, 1, 1, 12, 'Version exclusive to Blue. Available in Red only by trading from a compatible external game.'),
   -- #0028 Sandslash - Blue - Evolution
   (28, 2800, 1, 2, 7, NULL),
   -- #0029 Nidoran F - Native Encounter
@@ -94,11 +94,11 @@ VALUES
   -- #0036 Clefable - Evolution
   (36, 3600, 1, NULL, 7, NULL),
   -- #0037 Vulpix - Red - External Trade
-  (37, 3700, 1, 1, 12, 'Version exclusive to Blue; available in Red only by trading from a compatible external game.'),
+  (37, 3700, 1, 1, 12, 'Version exclusive to Blue. Available in Red only by trading from a compatible external game.'),
   -- #0037 Vulpix - Blue - Native Encounter
   (37, 3700, 1, 2, 1, NULL),
   -- #0038 Ninetales - Red - External Trade
-  (38, 3800, 1, 1, 12, 'Version exclusive to Blue; available in Red only by trading from a compatible external game.'),
+  (38, 3800, 1, 1, 12, 'Version exclusive to Blue. Available in Red only by trading from a compatible external game.'),
   -- #0038 Ninetales - Blue - Evolution
   (38, 3800, 1, 2, 7, NULL),
   -- #0039 Jigglypuff - Native Encounter
@@ -112,15 +112,15 @@ VALUES
   -- #0043 Oddish - Red - Native Encounter
   (43, 4300, 1, 1, 1, NULL),
   -- #0043 Oddish - Blue - External Trade
-  (43, 4300, 1, 2, 12, 'Version exclusive to Red; available in Blue only by trading from a compatible external game.'),
+  (43, 4300, 1, 2, 12, 'Version exclusive to Red. Available in Blue only by trading from a compatible external game.'),
   -- #0044 Gloom - Red - Evolution
   (44, 4400, 1, 1, 7, NULL),
   -- #0044 Gloom - Blue - External Trade
-  (44, 4400, 1, 2, 12, 'Version exclusive to Red; available in Blue only by trading from a compatible external game.'),
+  (44, 4400, 1, 2, 12, 'Version exclusive to Red. Available in Blue only by trading from a compatible external game.'),
   -- #0045 Vileplume - Red - Evolution
   (45, 4500, 1, 1, 7, NULL),
   -- #0045 Vileplume - Blue - External Trade
-  (45, 4500, 1, 2, 12, 'Version exclusive to Red; available in Blue only by trading from a compatible external game.'),
+  (45, 4500, 1, 2, 12, 'Version exclusive to Red. Available in Blue only by trading from a compatible external game.'),
   -- #0046 Paras - Native Encounter
   (46, 4600, 1, NULL, 1, NULL),
   -- #0047 Parasect - Evolution
@@ -134,11 +134,11 @@ VALUES
   -- #0051 Dugtrio - Evolution
   (51, 5100, 1, NULL, 7, NULL),
   -- #0052 Meowth - Red - External Trade
-  (52, 5200, 1, 1, 12, 'Version exclusive to Blue; available in Red only by trading from a compatible external game.'),
+  (52, 5200, 1, 1, 12, 'Version exclusive to Blue. Available in Red only by trading from a compatible external game.'),
   -- #0052 Meowth - Blue - Native Encounter
   (52, 5200, 1, 2, 1, NULL),
   -- #0053 Persian - Red - External Trade
-  (53, 5300, 1, 1, 12, 'Version exclusive to Blue; available in Red only by trading from a compatible external game.'),
+  (53, 5300, 1, 1, 12, 'Version exclusive to Blue. Available in Red only by trading from a compatible external game.'),
   -- #0053 Persian - Blue - Evolution
   (53, 5300, 1, 2, 7, NULL),
   -- #0054 Psyduck - Native Encounter
@@ -148,19 +148,19 @@ VALUES
   -- #0056 Mankey - Red - Native Encounter
   (56, 5600, 1, 1, 1, NULL),
   -- #0056 Mankey - Blue - External Trade
-  (56, 5600, 1, 2, 12, 'Version exclusive to Red; available in Blue only by trading from a compatible external game.'),
+  (56, 5600, 1, 2, 12, 'Version exclusive to Red. Available in Blue only by trading from a compatible external game.'),
   -- #0057 Primeape - Red - Evolution
   (57, 5700, 1, 1, 7, NULL),
   -- #0057 Primeape - Blue - External Trade
-  (57, 5700, 1, 2, 12, 'Version exclusive to Red; available in Blue only by trading from a compatible external game.'),
+  (57, 5700, 1, 2, 12, 'Version exclusive to Red. Available in Blue only by trading from a compatible external game.'),
   -- #0058 Growlithe - Red - Native Encounter
   (58, 5800, 1, 1, 1, NULL),
   -- #0058 Growlithe - Blue - External Trade
-  (58, 5800, 1, 2, 12, 'Version exclusive to Red; available in Blue only by trading from a compatible external game.'),
+  (58, 5800, 1, 2, 12, 'Version exclusive to Red. Available in Blue only by trading from a compatible external game.'),
   -- #0059 Arcanine - Red - Evolution
   (59, 5900, 1, 1, 7, NULL),
   -- #0059 Arcanine - Blue - External Trade
-  (59, 5900, 1, 2, 12, 'Version exclusive to Red; available in Blue only by trading from a compatible external game.'),
+  (59, 5900, 1, 2, 12, 'Version exclusive to Red. Available in Blue only by trading from a compatible external game.'),
   -- #0060 Poliwag - Native Encounter
   (60, 6000, 1, NULL, 1, NULL),
   -- #0061 Poliwhirl - Evolution
@@ -180,15 +180,15 @@ VALUES
   -- #0068 Machamp - Evolution
   (68, 6800, 1, NULL, 7, 'Requires external player trade evolution in Generation I.'),
   -- #0069 Bellsprout - Red - External Trade
-  (69, 6900, 1, 1, 12, 'Version exclusive to Blue; available in Red only by trading from a compatible external game.'),
+  (69, 6900, 1, 1, 12, 'Version exclusive to Blue. Available in Red only by trading from a compatible external game.'),
   -- #0069 Bellsprout - Blue - Native Encounter
   (69, 6900, 1, 2, 1, NULL),
   -- #0070 Weepinbell - Red - External Trade
-  (70, 7000, 1, 1, 12, 'Version exclusive to Blue; available in Red only by trading from a compatible external game.'),
+  (70, 7000, 1, 1, 12, 'Version exclusive to Blue. Available in Red only by trading from a compatible external game.'),
   -- #0070 Weepinbell - Blue - Evolution
   (70, 7000, 1, 2, 7, NULL),
   -- #0071 Victreebel - Red - External Trade
-  (71, 7100, 1, 1, 12, 'Version exclusive to Blue; available in Red only by trading from a compatible external game.'),
+  (71, 7100, 1, 1, 12, 'Version exclusive to Blue. Available in Red only by trading from a compatible external game.'),
   -- #0071 Victreebel - Blue - Evolution
   (71, 7100, 1, 2, 7, NULL),
   -- #0072 Tentacool - Native Encounter
@@ -296,19 +296,19 @@ VALUES
   -- #0123 Scyther - Red - Native Encounter
   (123, 12300, 1, 1, 1, NULL),
   -- #0123 Scyther - Blue - External Trade
-  (123, 12300, 1, 2, 12, 'Version exclusive to Red; available in Blue only by trading from a compatible external game.'),
+  (123, 12300, 1, 2, 12, 'Version exclusive to Red. Available in Blue only by trading from a compatible external game.'),
   -- #0124 Jynx - Gift
   (124, 12400, 1, NULL, 4, NULL),
   -- #0125 Electabuzz - Red - Native Encounter
   (125, 12500, 1, 1, 1, NULL),
   -- #0125 Electabuzz - Blue - External Trade
-  (125, 12500, 1, 2, 12, 'Version exclusive to Red; available in Blue only by trading from a compatible external game.'),
+  (125, 12500, 1, 2, 12, 'Version exclusive to Red. Available in Blue only by trading from a compatible external game.'),
   -- #0126 Magmar - Red - External Trade
-  (126, 12600, 1, 1, 12, 'Version exclusive to Blue; available in Red only by trading from a compatible external game.'),
+  (126, 12600, 1, 1, 12, 'Version exclusive to Blue. Available in Red only by trading from a compatible external game.'),
   -- #0126 Magmar - Blue - Native Encounter
   (126, 12600, 1, 2, 1, NULL),
   -- #0127 Pinsir - Red - External Trade
-  (127, 12700, 1, 1, 12, 'Version exclusive to Blue; available in Red only by trading from a compatible external game.'),
+  (127, 12700, 1, 1, 12, 'Version exclusive to Blue. Available in Red only by trading from a compatible external game.'),
   -- #0127 Pinsir - Blue - Native Encounter
   (127, 12700, 1, 2, 1, NULL),
   -- #0128 Tauros - Native Encounter
@@ -358,4 +358,4 @@ VALUES
   -- #0150 Mewtwo - Static Encounter
   (150, 15000, 1, NULL, 2, NULL),
   -- #0151 Mew - Event
-  (151, 15100, 1, NULL, 11, 'Event-exclusive in Generation I; not normally obtainable during regular Red/Blue gameplay.');
+  (151, 15100, 1, NULL, 11, 'Event-exclusive in Generation I. Not normally obtainable during regular Red/Blue gameplay.');
