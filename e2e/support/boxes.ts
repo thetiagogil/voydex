@@ -230,7 +230,7 @@ export type CollectorLevelBox = {
   }[];
   /* From the centre of the panel's round corner to the first mark's centre. */
   firstMarkFromCornerCentre: number | null;
-  /* The Lv plate is drawn before the number, not only read. */
+  /* "Lv." is drawn before the number, not only read. */
   prefixDrawn: boolean;
   /* The level's box runs under a mark, or a mark stands past it. */
   underMark: boolean;
@@ -262,10 +262,7 @@ export const measureCollectorLevel = (card: Locator) =>
     const context = document.createElement("canvas").getContext("2d")!;
 
     context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    /* The number's own letters, without the words only a screen reader hears. */
-    const ink = context.measureText(
-      (level.textContent ?? "").replace(/^Level\s*/, ""),
-    );
+    const ink = context.measureText(level.textContent ?? "");
     const middle =
       baseline -
       (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2;
@@ -292,7 +289,7 @@ export const measureCollectorLevel = (card: Locator) =>
         size: round(mark.width),
       })),
       prefixDrawn:
-        (level.querySelector("svg")?.getBoundingClientRect().width ?? 0) > 1,
+        (level.firstElementChild?.getBoundingClientRect().width ?? 0) > 1,
       underMark: marks.some((mark) => mark.right > box.left - 0.5),
     };
   });

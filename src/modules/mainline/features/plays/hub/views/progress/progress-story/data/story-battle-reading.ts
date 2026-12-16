@@ -263,9 +263,8 @@ export const getTeamLimitWords = (teamSizeLimit: number) => {
 export const getLevelRange = (levels: number[]): StoryLevelRange | null =>
   levels.length ? { max: Math.max(...levels), min: Math.min(...levels) } : null;
 
-/* A level range's numbers ("62–65", "14"), shown after the Lv plate. */
 export const formatLevelRange = ({ max, min }: StoryLevelRange) =>
-  max === min ? `${min}` : `${min}–${max}`;
+  max === min ? `Lv. ${min}` : `Lv. ${min}–${max}`;
 
 /* An edge of 2 levels or more either way counts; anything closer is even. */
 const getLevelState = (gap: number): MatchupState =>

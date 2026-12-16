@@ -26,7 +26,6 @@ import { StatusBadge } from "@/shared/components/status-badge";
 import type { MatchupState } from "../../data/story-battle-reading";
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";
 import { matchupStates } from "../battles/story-matchup-state";
-import { LevelMark } from "@/modules/reference/features/pokemon/components/level-mark";
 
 /* The row's button id, so focus can come back to it from the battle's report. */
 export const getStoryBattleRowId = (battleId: string) =>
@@ -173,7 +172,7 @@ const BattleTip = ({ battle }: { battle: StoryMatchupBattle }) => {
           {team.map((pokemon) => (
             <TipRow
               key={pokemon.key}
-              chip={<LevelMark>{pokemon.level}</LevelMark>}
+              chip={`Lv. ${pokemon.level}`}
               detail={
                 <span className="mt-0.5 flex items-center gap-1">
                   <PokemonTypeList
@@ -251,27 +250,25 @@ const BattleButton = ({
           </span>
           <span className="grid shrink-0 justify-items-end gap-0.5">
             <BattleState battle={battle} />
-            {battle.partyLevels ? (
-              <LevelMark className="copy-meta">{battle.partyLevels}</LevelMark>
-            ) : null}
+            <span className="text-ink-3 copy-meta tabular-nums">
+              {battle.partyLevels}
+            </span>
           </span>
         </>
       ) : (
         <>
           <span className="grid min-w-0 flex-1">
             <b className="text-ink copy-strong truncate">{battle.name}</b>
-            {/* Its kind from a fixed list is a badge; its levels the Lv plate. */}
+            {/* Its kind from a fixed list is a badge; its levels stay words. */}
             <span className="flex min-w-0 items-center gap-2">
               {battle.kind ? (
                 <StatusBadge dot={false} className="shrink-0">
                   {battle.kind}
                 </StatusBadge>
               ) : null}
-              {battle.partyLevels ? (
-                <LevelMark className="copy-meta truncate">
-                  {battle.partyLevels}
-                </LevelMark>
-              ) : null}
+              <span className="text-ink-3 copy-meta truncate">
+                {battle.partyLevels}
+              </span>
             </span>
           </span>
           <BattleState battle={battle} />

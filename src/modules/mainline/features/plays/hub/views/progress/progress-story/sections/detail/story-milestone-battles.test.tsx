@@ -32,7 +32,7 @@ const battle = (
     kind: "Rival",
     name: "Blue",
     party: null,
-    partyLevels: "5",
+    partyLevels: "Lv. 5",
     portraitUrl: null,
     reading: reading(state),
     specialtyTypes: [],

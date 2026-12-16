@@ -22,7 +22,6 @@ import {
 } from "@/shared/components/corner-bubble";
 import { FallbackImage } from "@/shared/components/fallback-image";
 import { cn } from "@/shared/utils/cn";
-import { LevelMark } from "@/modules/reference/features/pokemon/components/level-mark";
 
 type CollectorCardType = { name: string; slug: string };
 
@@ -285,18 +284,21 @@ export const PokemonCollectorCard = ({
               {topRight ? (
                 <span className="ml-auto truncate">
                   {count || (
-                    /*
-                     * On a card three across on a phone, with a mark beside
-                     * it, the level shows its number alone, so "100" stays
-                     * whole. "Level" is still read.
-                     */
-                    <LevelMark
-                      plateClassName={cn(
-                        hasMarks && "@max-[7.5rem]/collector:hidden",
-                      )}
-                    >
+                    <>
+                      {/*
+                       * On a card three across on a phone, with a mark
+                       * beside it, the level shows its number alone, so
+                       * "100" stays whole; "Lv." is still read.
+                       */}
+                      <span
+                        className={cn(
+                          hasMarks && "@max-[7.5rem]/collector:sr-only",
+                        )}
+                      >
+                        Lv.{" "}
+                      </span>
                       {level}
-                    </LevelMark>
+                    </>
                   )}
                 </span>
               ) : null}

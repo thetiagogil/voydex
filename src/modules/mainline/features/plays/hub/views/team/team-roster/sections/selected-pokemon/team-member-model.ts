@@ -15,6 +15,8 @@ import type {
 
 import type { MoveRowMove } from "@/modules/mainline/features/plays/hub/components/move-rows";
 
+import { getTeamMemberIdentity } from "../../utils/team-member-display";
+
 export type TeamMove = MoveRowMove;
 
 export type TeamMemberFact = {
@@ -51,6 +53,17 @@ const notRecorded = (
 export const canEditTeamMember = (member: MainlinePlayTeamMember) =>
   member.roster_state_slug === "active" ||
   member.roster_state_slug === "reserve";
+
+/*
+ * Under the name: who it is and its level. Its gender follows as a symbol
+ * (`getTeamMemberGender`), and where it sits as a badge
+ * (`getTeamMemberPosition`); its slot shows on the roster itself.
+ */
+export const getTeamMemberMeta = (member: MainlinePlayTeamMember): string[] =>
+  [
+    getTeamMemberIdentity(member),
+    member.level ? `Lv. ${member.level}` : null,
+  ].filter((fact) => fact !== null);
 
 /* That it sits in reserve or has left, one of a short list: a badge. */
 export const getTeamMemberPosition = (

@@ -298,7 +298,7 @@ export type StoryMatchupBattle = {
   party: StoryMatchupParty | null;
   /* Where a battle on the way is fought (Route 22); null for the milestone's own battle. */
   placeId: number | null;
-  /* Their team's levels ("19–20"), after the Lv plate in the battle's row. */
+  /* Their team's levels ("Lv. 19–20"), for the battle's row. */
   partyLevels: string | null;
   /* The trainer's portrait; null for a Pokémon or a trainer Voydex has none of. */
   portraitUrl: string | null;

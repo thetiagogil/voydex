@@ -16,11 +16,6 @@ type DrawnIcon = {
 };
 
 const marks: DrawnIcon[] = [
-  {
-    icon: appIcons.product.level,
-    label: "Level",
-    use: "Before a level's number",
-  },
   { icon: appIcons.product.evolved, label: "Evolution", use: "An evolution" },
   { icon: appIcons.product.battle, label: "Battle", use: "A battle" },
   {
@@ -59,30 +54,6 @@ const moves: DrawnIcon[] = [
   },
 ];
 
-const places: DrawnIcon[] = [
-  { icon: appIcons.places.route, label: "Route", use: "places.route" },
-  { icon: appIcons.places.town, label: "Town", use: "places.town" },
-  { icon: appIcons.places.house, label: "Someone's home", use: "places.house" },
-  { icon: appIcons.places.lab, label: "Lab", use: "places.lab" },
-  { icon: appIcons.places.cave, label: "Cave", use: "places.cave" },
-  { icon: appIcons.places.tower, label: "Tower", use: "places.tower" },
-  { icon: appIcons.places.fossil, label: "Fossil", use: "places.fossil" },
-  { icon: appIcons.places.ship, label: "Ship", use: "places.ship" },
-  {
-    icon: appIcons.places.hideout,
-    label: "Villain base",
-    use: "places.hideout",
-  },
-  { icon: appIcons.places.safari, label: "Safari Zone", use: "places.safari" },
-  { icon: appIcons.places.mansion, label: "Mansion", use: "places.mansion" },
-  {
-    icon: appIcons.places.league,
-    label: "Pokémon League",
-    use: "places.league",
-  },
-  { icon: appIcons.places.legend, label: "Legendary", use: "places.legend" },
-];
-
 const sizes = ["sm", "md", "lg", "xl"] as const;
 
 const IconRow = ({ icons }: { icons: DrawnIcon[] }) => (
@@ -103,8 +74,7 @@ const IconRow = ({ icons }: { icons: DrawnIcon[] }) => (
 
 /*
  * The shapes Voydex draws for game ideas (#537), at the four icon sizes, and
- * tip words in the text blue. `LevelMark` and `MoveCategoryIcon` show on
- * their pages.
+ * tip words in the text blue. `MoveCategoryIcon` shows on its pages.
  */
 export const GalleryIcons = () => (
   <GallerySection
@@ -113,21 +83,13 @@ export const GalleryIcons = () => (
     description="Voydex's own shapes for game ideas, at 14, 16, 20 and 24px. Generic icons stay the library's."
   >
     <GalleryGroup title="Marks" columns={1}>
-      <Specimen
-        label="appIcons.product"
-        note="In the text blue beside their words"
-      >
+      <Specimen label="appIcons.product" note="Beside their words">
         <IconRow icons={marks} />
       </Specimen>
     </GalleryGroup>
     <GalleryGroup title="Move kinds" columns={1}>
       <Specimen label="appIcons.moves" note="The games' shapes and colours">
         <IconRow icons={moves} />
-      </Specimen>
-    </GalleryGroup>
-    <GalleryGroup title="Milestone places" columns={1}>
-      <Specimen label="appIcons.places" note="What a milestone is about">
-        <IconRow icons={places} />
       </Specimen>
     </GalleryGroup>
     <GalleryGroup title="In a line" columns={1}>

@@ -15,31 +15,12 @@ const gameIdeas = {
   "product.evolved": appIcons.product.evolved,
   "product.gift": appIcons.product.gift,
   "product.heldItem": appIcons.product.heldItem,
-  "product.level": appIcons.product.level,
   "product.location": appIcons.product.location,
   "product.shiny": appIcons.product.shiny,
   ...Object.fromEntries(
     Object.entries(appIcons.moves).map(([key, icon]) => [`moves.${key}`, icon]),
   ),
-  ...Object.fromEntries(
-    (
-      [
-        "cave",
-        "fossil",
-        "hideout",
-        "house",
-        "lab",
-        "league",
-        "legend",
-        "mansion",
-        "route",
-        "safari",
-        "ship",
-        "tower",
-        "town",
-      ] as const
-    ).map((key) => [`places.${key}`, appIcons.places[key]]),
-  ),
+  "places.arrival": appIcons.places.arrival,
 };
 
 describe("Voydex's own icons", () => {
@@ -50,8 +31,8 @@ describe("Voydex's own icons", () => {
   it("cuts a shape's details out of it, with its own mask each time", () => {
     const markup = renderToStaticMarkup(
       <>
-        <gameIcons.LevelIcon />
-        <gameIcons.LevelIcon />
+        <gameIcons.BattleIcon />
+        <gameIcons.BattleIcon />
       </>,
     );
     const ids = [...markup.matchAll(/<mask id="([^"]+)"/g)].map(

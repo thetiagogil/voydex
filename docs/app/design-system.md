@@ -895,29 +895,26 @@ Type icons are `public/icons/types/*.svg`, drawn white on type colour.
 details cut out so any background shows through, all readable at 14px).
 Generic icons (arrows, check, plus, close, search) stay the library's.
 
-- Marks: Level (the Lv plate), Evolution, Battle (the VS plate), Gift,
-  Location, Item (a bag, only while an item has no picture) and Shiny (three
-  stars, as the games mark one).
+- Marks: Evolution, Battle (the VS plate), Gift, Location, Item (a bag,
+  only while an item has no picture) and Shiny (three stars, as the games
+  mark one).
 - Move kinds: Physical, Special and Status in the games' shapes and the
   colours players know (`--move-physical`, `--move-special`,
   `--move-status`), wide like the games' pictures, through
   `MoveCategoryIcon`. The assets site's pictures are no longer used.
-- Places: Route, Town, Someone's home, Lab, Cave, Tower, Fossil, Ship,
-  Villain base, Safari Zone, Mansion, Pokémon League and Legendary. A place
-  not drawn yet keeps a library stand-in until it is.
-- A level standing beside a name (a card's top line, a battle's team, the
-  evolution chart, Stats) is the Lv plate tight before its number
-  (`LevelMark`), not the word "Lv.". Levels inside a tip's quiet line, a
-  chip or a sentence still say "Lv." until those lines can hold a mark.
+- A level stays the words "Lv." before its number. A drawn Lv plate was
+  tried and dropped: the plate and the number read as two things.
+- Milestone places keep their library stand-ins for now. Drawn places wait
+  for the milestone pictures work, so places get one look.
 - No icon beside a field that already has a label (Nature, Ability, Held
   item), and never an icon, a label, a picture and a name stacked together.
 - `game-icons.test.tsx` fails when a stock icon comes back for one of these
   ideas. The dev gallery's Icons family shows them all.
 
 **The text blue (`--mark-ink`, #537).** Words you can hover for a tip
-(`tip-words`) and a drawn mark with its words (the Lv plate and its number)
-are the accent's text blue, #2563c9: 5.7:1 on white and 5:1 on a tile. Tip
-words also keep their dotted underline, so colour is never their only mark.
+(`tip-words`) are the accent's text blue, #2563c9: 5.7:1 on white and 5:1
+on a tile. They also keep their dotted underline, so colour is never their
+only mark.
 Links stay red and a pick stays a filled blue, so the text blue reads as
 neither. A nature's lowered stat is ink, not blue, for the same reason.
 

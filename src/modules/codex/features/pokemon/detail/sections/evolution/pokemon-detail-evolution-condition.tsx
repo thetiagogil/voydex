@@ -29,7 +29,6 @@ import {
   TipRows,
   TipText,
 } from "@/shared/components/tip-parts";
-import { LevelMark } from "@/modules/reference/features/pokemon/components/level-mark";
 
 const timeIcons = {
   day: appIcons.product.timeDay,
@@ -50,7 +49,11 @@ const EvolutionMark = ({ mark }: { mark: PokemonDetailEvolutionMark }) => {
         />
       );
     case "level":
-      return <LevelMark className="copy-mark">{mark.level}</LevelMark>;
+      return (
+        <span className="copy-mark text-ink tabular-nums">
+          Lv. {mark.level}
+        </span>
+      );
     case "type":
       return isPokemonTypeSlug(mark.type.slug) ? (
         <PokemonTypeMark
@@ -108,7 +111,7 @@ const RequirementMark = ({
     className="text-ink-2 grid size-6 shrink-0 place-items-center"
   >
     {mark.kind === "level" || mark.kind === "levelUp" ? (
-      <AppIcon icon={appIcons.product.level} size="md" />
+      <AppIcon icon={appIcons.product.levelUp} size="md" />
     ) : mark.kind === "games" ? (
       <AppIcon icon={appIcons.product.game} size="md" />
     ) : mark.kind === "party" ? (

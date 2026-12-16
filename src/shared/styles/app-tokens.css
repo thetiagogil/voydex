@@ -80,8 +80,7 @@
   --calm-ink: #1d4f9c;
   --calm-soft: #e1ecfb;
   /*
-   * The accent's text blue (#537): words you can hover for a tip, and a
-   * drawn mark with its words ("Lv 35", "Shiny"). Darker than the calm blue
+   * The accent's text blue (#537): words you can hover for a tip. Darker than the calm blue
    * so it passes 4.5:1 on white and on a tile, lighter than the selected ink
    * so it never reads as where you are. Links are red, so it never reads as
    * one either.

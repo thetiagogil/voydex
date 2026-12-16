@@ -74,23 +74,23 @@ describe("PokemonCollectorCard", () => {
       html,
     )?.[1];
 
-    expect(topLine?.replace(/<[^>]*>/g, "")).toContain("Level 48");
+    expect(topLine?.replace(/<[^>]*>/g, "")).toContain("Lv. 48");
     expect(topLine).toContain("ml-auto");
     /* The art starts under the line, so no Pokémon reaches under the level. */
     expect(html).toContain("mt-6 h-[calc(100%-1.5rem)]");
     expect(html).not.toContain("my-auto h-[90%]");
     expect(readOf(render({ level: 48, size: "sm" }))).toBe(
-      "Dragonite Level 48 Dragon Flying",
+      "Dragonite Lv. 48 Dragon Flying",
     );
   });
 
   it("shows a level's number alone beside a mark on a card three across on a phone", () => {
     const html = render({ level: 85, shiny: true, size: "sm" });
 
-    /* The Lv plate gives way there, so the number stays whole. */
-    expect(html).toContain("@max-[7.5rem]/collector:hidden");
+    /* "Lv." is only read there, so the number stays whole. */
+    expect(html).toContain("@max-[7.5rem]/collector:sr-only");
     expect(render({ level: 85, size: "sm" })).not.toContain(
-      "@max-[7.5rem]/collector:hidden",
+      "@max-[7.5rem]/collector:sr-only",
     );
   });
 
@@ -135,7 +135,7 @@ describe("PokemonCollectorCard", () => {
 
   it("falls back to the level for an empty count", () => {
     expect(readOf(render({ count: "", level: 48, size: "sm" }))).toBe(
-      "Dragonite Level 48 Dragon Flying",
+      "Dragonite Lv. 48 Dragon Flying",
     );
   });
 
@@ -307,7 +307,7 @@ describe("PokemonCollectorCard", () => {
     );
 
     expect(read).toBe(
-      "Dragonite Level 12 Dragon Flying , Breaks a rule , Shiny , Active slot 2",
+      "Dragonite Lv. 12 Dragon Flying , Breaks a rule , Shiny , Active slot 2",
     );
   });
 
