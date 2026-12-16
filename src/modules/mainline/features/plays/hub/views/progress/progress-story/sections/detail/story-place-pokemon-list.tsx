@@ -7,6 +7,11 @@ import type {
   StoryPlacePokemonGroup,
   StoryPlacePokemonWays,
 } from "../../data/story-place-pokemon";
+import {
+  AppIcon,
+  appIcons,
+  type AppIconComponent,
+} from "@/shared/components/app-icon";
 import { FactRow } from "@/shared/components/fact-row";
 
 const imageOf = (pokemon: { name: string; slug: string }) =>
@@ -42,6 +47,11 @@ export const getStoryHandoverSource = (
 
   return `From ${afterVerb(giver)}`;
 };
+
+/* A way's icon; a place's pin for a way without one of its own. */
+const getWayIcon = (waySlug: string) =>
+  (appIcons.ways as Record<string, AppIconComponent>)[waySlug] ??
+  appIcons.product.location;
 
 /* Its levels, nickname, held item and price, in one quiet line. */
 const getStoryPokemonFacts = (pokemon: StoryPlacePokemon) =>
@@ -112,7 +122,7 @@ const StoryPokemonLine = ({ pokemon }: { pokemon: StoryPlacePokemon }) => (
 
 /*
  * A place's Pokémon in full (#538), a part per way in the ways' order: its
- * name and count, then its Pokémon two across, one look for all. A Pokémon
+ * icon and name, then its Pokémon two across, one look for all. A Pokémon
  * met several ways is in each. A gift or a trade sits under one line
  * saying who and when, said once for the ones that share it.
  */
@@ -124,9 +134,13 @@ export const StoryPokemonByWay = ({
   <div className="grid gap-6">
     {groups.map((group) => (
       <section key={group.way} aria-label={group.way} className="grid gap-3">
-        <h4 className="flex items-baseline gap-2">
-          <span className="text-ink copy-label">{group.way}</span>
-          <span className="text-ink-3 copy-meta">{group.pokemon.length}</span>
+        <h4 className="text-ink copy-label flex items-center gap-2">
+          <AppIcon
+            className="text-ink-2"
+            icon={getWayIcon(group.waySlug)}
+            size="sm"
+          />
+          {group.way}
         </h4>
         {getStoryPokemonSets(group).map((set) => (
           <div key={set.caption ?? ""} className="grid gap-2">
