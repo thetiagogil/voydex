@@ -123,17 +123,22 @@ const applyBoosts = (
 };
 
 /*
- * The user's own stat changes: its turn ends right after, so that turn
- * doesn't count toward how long they last.
+ * The user's own stat changes: by turns, its turn ends right after, so that
+ * turn doesn't count toward how long they last. In real time they last
+ * their seconds from now.
  */
 const applySelfBoosts = (
   attacker: Fighter,
   boosts: StatBoosts,
-  { maxStage, turns }: { maxStage?: number; turns?: number },
+  {
+    maxStage,
+    realTime,
+    turns,
+  }: { maxStage?: number; realTime?: boolean; turns?: number },
 ) =>
   applyBoosts(attacker, boosts, {
     maxStage,
-    turns: turns ? turns + 1 : undefined,
+    turns: turns && !realTime ? turns + 1 : turns,
   });
 
 /*
@@ -413,7 +418,11 @@ const strike = (
   const { generation } = context.rules.game;
   const { random, rules } = context;
 
-  const boostRules = { maxStage: rules.maxStage, turns: effect.turns };
+  const boostRules = {
+    maxStage: rules.maxStage,
+    realTime: Boolean(rules.realTime),
+    turns: effect.turns,
+  };
 
   if (move.category === "status") {
     if (
@@ -708,6 +717,20 @@ const wearOff = (fighter: Fighter) => {
   }
 };
 
+/* In real time, stat changes that wear off count their seconds down. */
+const wearOffSeconds = (fighter: Fighter, seconds: number) => {
+  for (const [stat, left] of Object.entries(fighter.boostTurns)) {
+    const key = stat as BattleStat;
+
+    if (left <= seconds) {
+      fighter.boosts[key] = 0;
+      delete fighter.boostTurns[key];
+    } else {
+      fighter.boostTurns[key] = left - seconds;
+    }
+  }
+};
+
 /* End of turn: weather, status damage, Leftovers, Yawn, Speed Boost, timers. */
 const endTurn = (fighters: Fighter[], context: Context) => {
   const { generation } = context.rules.game;
@@ -866,12 +889,14 @@ const chooseMove = (
   attacker: Fighter,
   defender: Fighter,
   context: Context,
+  isReady?: (index: number) => boolean,
 ): MoveChoice =>
   attacker.charging !== null
     ? { index: attacker.charging, style: null, useZ: false }
     : pickMove({
         attacker,
         defender,
+        isReady,
         random: context.random,
         rules: context.rules,
         weather: context.field.weather,
@@ -959,6 +984,130 @@ const playTimeline = (
   }
 };
 
+/* The longest a fight in real time is played, in seconds, before it counts as a draw. */
+const REAL_TIME_LIMIT = 300;
+
+/* A move a Pokémon is using in real time: when it takes effect and when it's done. */
+type RealTimeAction = {
+  choice: MoveChoice;
+  endsAt: number;
+  landsAt: number;
+};
+
+/*
+ * Legends: Z-A's real time: each side picks a move that is off its
+ * cooldown as soon as it's free, winds it up and the move takes effect, so
+ * whoever's move lands first acts next. Once the move has played out, the
+ * user is free again and the move waits out its cooldown, while the user's
+ * other moves can still be used. A flinch cancels the target's wind-up and
+ * sends its move to its cooldown.
+ */
+const playRealTime = (
+  your: Fighter,
+  their: Fighter,
+  context: Context,
+  realTime: NonNullable<RuleBook["realTime"]>,
+) => {
+  const fighters = [your, their];
+  const freeAt = new Map(fighters.map((fighter) => [fighter, 0]));
+  const readyAt = new Map(
+    fighters.map((fighter) => [fighter, fighter.pokemon.moves.map(() => 0)]),
+  );
+  const actions = new Map<Fighter, RealTimeAction | null>();
+  const getTiming = (fighter: Fighter, index: number) =>
+    realTime.useMove(fighter.pokemon.moves[index]).timing;
+  /* The move goes on its cooldown, counting from `from`. */
+  const coolDown = (fighter: Fighter, index: number, from: number) => {
+    const ready = readyAt.get(fighter) ?? [];
+
+    ready[index] =
+      from + realTime.getCooldown(fighter, getTiming(fighter, index));
+  };
+  /* A free Pokémon picks a move as soon as one is off its cooldown. */
+  const start = (fighter: Fighter, foe: Fighter) => {
+    const ready = readyAt.get(fighter) ?? [];
+    const from = Math.max(freeAt.get(fighter) ?? 0, Math.min(...ready));
+    const choice = chooseMove(
+      fighter,
+      foe,
+      context,
+      (index) => ready[index] <= from,
+    );
+    const timing = getTiming(fighter, choice.index);
+    const landsAt = from + timing.windUp;
+
+    actions.set(fighter, {
+      choice,
+      endsAt: landsAt + timing.execution,
+      landsAt,
+    });
+  };
+  let now = 0;
+
+  for (let turn = 1; now <= REAL_TIME_LIMIT; turn += 1) {
+    for (const fighter of fighters) {
+      if (!actions.get(fighter)) {
+        start(fighter, fighter === your ? their : your);
+      }
+    }
+
+    const yourAction = actions.get(your);
+    const theirAction = actions.get(their);
+
+    if (!yourAction || !theirAction) {
+      return;
+    }
+
+    const attacker =
+      yourAction.landsAt !== theirAction.landsAt
+        ? yourAction.landsAt < theirAction.landsAt
+          ? your
+          : their
+        : context.random() < 0.5
+          ? your
+          : their;
+    const defender = attacker === your ? their : your;
+    const action = attacker === your ? yourAction : theirAction;
+
+    for (const fighter of fighters) {
+      wearOffSeconds(fighter, action.landsAt - now);
+    }
+
+    now = action.landsAt;
+    context.log?.push({
+      kind: "turn",
+      number: turn,
+      theirHp: their.hp / their.maxHp,
+      yourHp: your.hp / your.maxHp,
+    });
+    playMove(attacker, defender, action.choice, true, context);
+    actions.set(attacker, null);
+    freeAt.set(attacker, action.endsAt);
+    coolDown(attacker, action.choice.index, action.endsAt);
+
+    /* A flinch cancels a move still winding up: it goes on its cooldown unused. */
+    const foeAction = actions.get(defender);
+
+    if (defender.flinched && foeAction && foeAction.landsAt > now) {
+      context.log?.push({
+        kind: "skip",
+        reason: "flinch",
+        side: defender.side,
+      });
+      actions.set(defender, null);
+      freeAt.set(defender, now);
+      coolDown(defender, foeAction.choice.index, now);
+    }
+
+    defender.flinched = false;
+    logFaints(fighters, context);
+
+    if (your.hp <= 0 || their.hp <= 0) {
+      return;
+    }
+  }
+};
+
 /*
  * Plays turns until one of the two faints, or the fight runs too long.
  * Both fighters keep their state afterwards.
@@ -971,6 +1120,12 @@ export const playUntilFaint = (
 ) => {
   if (context.rules.getActionTime) {
     playTimeline(your, their, context, turnLimit, context.rules.getActionTime);
+
+    return;
+  }
+
+  if (context.rules.realTime) {
+    playRealTime(your, their, context, context.rules.realTime);
 
     return;
   }

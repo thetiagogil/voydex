@@ -281,6 +281,27 @@ sources remain authoritative for game-specific mechanics and availability.
   healing or HP cost. The standard row repeats the game's own move row (pgTAP
   920). Teleport, Mimic and Splash can never be mastered and have only the
   standard row.
+- Legends: Z-A moves have a cooldown instead of PP. Every move it lets you use
+  has a row in `reference.move_real_time_attributes` (game data, every value
+  checked against Bulbapedia): base cooldown in seconds, wind-up and execution
+  in frames (30 a second), hits per use and how long a timed effect lasts
+  (pgTAP 930). Its own power, type and category are version-group overrides
+  from Bulbapedia, where the game's dumped move table still holds the Scarlet
+  / Violet numbers. Plus Moves are left out.
+- The boss versions of Legends: Z-A moves (move id + 2000 in the game, used by
+  rogue Megas, Zygarde and the Mega Dimension legendaries) are in
+  `reference.move_boss_attributes` (game data, every value checked against
+  Bulbapedia's rogue rows): their own power, wind-up, execution and hits, and a
+  cooldown only where the game sets one (the boss's attack pattern times the
+  rest). Each boss's strength is in
+  `tracking.mainline_opponent_boss_strengths`, one row per boss team member:
+  its stat multipliers from the game's boss encounter data (read through the
+  "LZA Boss Battles" spreadsheet), and its damage cuts (0.3× from moves that
+  aren't Plus Moves in the rogue Mega arena, a further 0.63× from 4× hits;
+  endgame rogue Megas have neither, Zygarde only the second). The final
+  Zygarde's three phases are one row, HP added up. The Mega Dimension bosses
+  are stored at the level you catch them (75–85), not the 105–200 the battle
+  shows (pgTAP 930).
 - Evolution edges that only exist in some games (regional forms, location
   methods) are scoped to those version groups. A game reads, for each
   Pokémon evolving into a species, the rows scoped to its version group (an

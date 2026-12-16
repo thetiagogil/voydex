@@ -12,6 +12,10 @@ ALTER TABLE reference.move_version_group_attributes ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.move_style_attributes ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE reference.move_real_time_attributes ENABLE ROW LEVEL SECURITY;
+
+ALTER TABLE reference.move_boss_attributes ENABLE ROW LEVEL SECURITY;
+
 ALTER TABLE reference.move_machines ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.z_move_sources ENABLE ROW LEVEL SECURITY;
@@ -37,6 +41,10 @@ REVOKE ALL ON TABLE reference.move_attributes FROM anon, authenticated;
 REVOKE ALL ON TABLE reference.move_version_group_attributes FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.move_style_attributes FROM anon, authenticated;
+
+REVOKE ALL ON TABLE reference.move_real_time_attributes FROM anon, authenticated;
+
+REVOKE ALL ON TABLE reference.move_boss_attributes FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.move_machines FROM anon, authenticated;
 
@@ -64,6 +72,10 @@ GRANT SELECT ON TABLE reference.move_version_group_attributes TO anon, authentic
 
 GRANT SELECT ON TABLE reference.move_style_attributes TO anon, authenticated;
 
+GRANT SELECT ON TABLE reference.move_real_time_attributes TO anon, authenticated;
+
+GRANT SELECT ON TABLE reference.move_boss_attributes TO anon, authenticated;
+
 GRANT SELECT ON TABLE reference.move_machines TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.z_move_sources TO anon, authenticated;
@@ -89,6 +101,10 @@ GRANT ALL ON TABLE reference.move_attributes TO service_role;
 GRANT ALL ON TABLE reference.move_version_group_attributes TO service_role;
 
 GRANT ALL ON TABLE reference.move_style_attributes TO service_role;
+
+GRANT ALL ON TABLE reference.move_real_time_attributes TO service_role;
+
+GRANT ALL ON TABLE reference.move_boss_attributes TO service_role;
 
 GRANT ALL ON TABLE reference.move_machines TO service_role;
 
@@ -123,6 +139,14 @@ CREATE POLICY move_version_group_attributes_read_all ON reference.move_version_g
     USING (TRUE);
 
 CREATE POLICY move_style_attributes_read_all ON reference.move_style_attributes
+    FOR SELECT TO anon, authenticated
+    USING (TRUE);
+
+CREATE POLICY move_real_time_attributes_read_all ON reference.move_real_time_attributes
+    FOR SELECT TO anon, authenticated
+    USING (TRUE);
+
+CREATE POLICY move_boss_attributes_read_all ON reference.move_boss_attributes
     FOR SELECT TO anon, authenticated
     USING (TRUE);
 

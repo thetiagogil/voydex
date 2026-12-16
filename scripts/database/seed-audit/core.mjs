@@ -255,7 +255,7 @@ export function parseValue(context, rawValue) {
   if (/^NULL$/i.test(rawValue)) return null;
   if (/^true$/i.test(rawValue)) return true;
   if (/^false$/i.test(rawValue)) return false;
-  if (/^-?\d+$/.test(rawValue)) return Number(rawValue);
+  if (/^-?\d+(\.\d+)?$/.test(rawValue)) return Number(rawValue);
   if (rawValue.startsWith("'") && rawValue.endsWith("'")) {
     return rawValue.slice(1, -1).replace(/''/g, "'");
   }
