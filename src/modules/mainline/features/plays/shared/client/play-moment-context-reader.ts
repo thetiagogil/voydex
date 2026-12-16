@@ -152,7 +152,7 @@ export const readMainlinePlayMomentContext = async (
       .schema("views")
       .from("mainline_play_milestone_detail")
       .select(
-        "milestone_id, milestone_name, milestone_type_slug, milestone_type_name, location_name, badge_refs, opponent_refs, decision_options, selected_decision_option_id",
+        "milestone_id, milestone_name, milestone_slug, milestone_type_slug, milestone_type_name, location_name, badge_refs, opponent_refs, decision_options, selected_decision_option_id",
       )
       .eq("play_id", playId)
       .in("milestone_id", milestoneIds.length ? milestoneIds : [-1]),

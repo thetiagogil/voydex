@@ -90,4 +90,25 @@ describe("getMilestoneMedallion", () => {
       getMilestoneMedallion({ badge: null, icon, isTrophy: false }),
     ).toEqual({ icon: appIcons.milestones.story, kind: "calm" });
   });
+
+  it("wears a place's mark on the quiet blue, or in gold for a trophy", () => {
+    const place = { icon: appIcons.places.ship, kind: "place" as const };
+
+    expect(
+      getMilestoneMedallion({
+        badge: null,
+        icon,
+        isTrophy: false,
+        subject: place,
+      }),
+    ).toEqual({ icon: appIcons.places.ship, kind: "calm" });
+    expect(
+      getMilestoneMedallion({
+        badge: null,
+        icon,
+        isTrophy: true,
+        subject: place,
+      }),
+    ).toEqual({ icon: appIcons.places.ship, kind: "gold" });
+  });
 });

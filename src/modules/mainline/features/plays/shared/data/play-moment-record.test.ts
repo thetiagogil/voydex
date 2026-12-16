@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { appIcons } from "@/shared/components/app-icon";
+
 import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
 
 import {
@@ -208,6 +210,7 @@ describe("getPlayMomentRecord for other moments", () => {
             name: "Pokémon League",
             opponents: [lance],
             place: "Indigo Plateau",
+            slug: "pokemon-league",
             typeSlug: "champion",
           },
         ],
@@ -224,11 +227,10 @@ describe("getPlayMomentRecord for other moments", () => {
     const record = getPlayMomentRecord(league, context);
 
     expect(record.headline).toEqual([{ text: "Beat Champion Lance" }]);
+    /* The League is a trophy, not the Champion you beat there. */
     expect(record.medallion).toEqual({
-      imageUrl: lance.portraitUrl,
-      kind: "trainer",
-      name: "Lance",
-      typeSlug: "dragon",
+      icon: appIcons.milestones.champion,
+      kind: "gold",
     });
     expect(record.milestone).toMatchObject({
       gameText: "Beat the Elite Four and Champion Lance.",

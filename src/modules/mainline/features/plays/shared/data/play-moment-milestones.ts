@@ -1,9 +1,11 @@
+import { getMilestonePlaceIcon } from "@/modules/mainline/features/plays/shared/utils/milestone-places";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import {
   isPokemonTypeSlug,
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { getTrainerPortraitUrl } from "@/modules/reference/features/trainers/data/trainer-portraits";
+import type { AppIconComponent } from "@/shared/components/app-icon";
 import type { Json } from "@/shared/types/database.types";
 
 /* A Pokémon a milestone shows: one you met alone, or the one you chose. */
@@ -43,6 +45,8 @@ export type MomentMilestone = {
   /* Who you battled there, in the order you meet them, this game's only. */
   opponents: MomentOpponent[];
   place: string | null;
+  /* The milestone's own slug, for the mark of the place it is about. */
+  slug: string | null;
   /* Its kind's slug, for the rules that say what you did. */
   typeSlug: string | null;
 };
@@ -53,6 +57,7 @@ export type MomentMilestoneRow = {
   location_name: string | null;
   milestone_id: number | null;
   milestone_name: string | null;
+  milestone_slug: string | null;
   milestone_type_name: string | null;
   milestone_type_slug: string | null;
   opponent_refs: Json | null;
@@ -393,6 +398,7 @@ export const buildMomentMilestones = (
                 getNotChosenNames(row),
               ),
               place: row.location_name,
+              slug: row.milestone_slug,
               typeSlug: row.milestone_type_slug,
             },
           ],
@@ -401,13 +407,6 @@ export const buildMomentMilestones = (
 
 const findRole = (milestone: MomentMilestone, role: string) =>
   milestone.opponents.find((opponent) => opponent.role === role);
-
-/* Whose name a kind's title says: the Champion, the kahuna, the crew's boss. */
-const titleRoleByTypeSlug: Record<string, string> = {
-  champion: "champion",
-  "grand-trial": "kahuna",
-  "team-star": "team-star-boss",
-};
 
 const DECISION_TYPE = "decision";
 const LEGENDARY_TYPE = "legendary";
@@ -431,15 +430,29 @@ export const saysWords = (line: string, words: string | null | undefined) => {
 const hasPicture = (opponent: MomentOpponent) =>
   Boolean(opponent.pokemon?.imageUrl ?? opponent.portraitUrl);
 
+/* A region before a Pokémon's name: Lady Lilligant is Hisuian Lilligant. */
+const REGIONAL_PREFIX = /^(Alolan|Galarian|Hisuian|Paldean) /;
+
 /*
- * Who or what a milestone's picture shows, where it has no badge: the
- * Pokémon you chose; else whoever its title names (Diantha, though AZ comes
- * after her); else whoever the milestone is named after (Ogerpon, though
- * Carmine comes after it); else the last one you battled there (Giovanni at
- * the end of Silph Co., Kyogre in the Cave of Origin). A choice shows only what
- * you chose, and a trainer with no portrait leaves the milestone's own mark.
+ * The milestone is named for this opponent, by any name it goes by: a pair
+ * ("Klara / Avery", "Clair & Lance") by either, a Pokémon by its own name
+ * ("Rogue Mega Absol", "Origin Dialga") or without its region.
+ */
+const namesOpponent = (milestoneName: string, opponent: MomentOpponent) =>
+  [opponent.name, ...opponent.name.split(/ \/ | & /), opponent.pokemon?.name]
+    .flatMap((name) => (name ? [name, name.replace(REGIONAL_PREFIX, "")] : []))
+    .some((name) => saysWords(milestoneName, name));
+
+/*
+ * What a milestone's picture shows, where it has no badge: the Pokémon you
+ * chose; else whoever the milestone is named for ("Red", "Mewtwo", Ogerpon
+ * though Carmine comes after it); else the place or thing it is about (the
+ * haunted Pokémon Tower, not the Marowak you meet there, and not Blue at
+ * the Pokémon League). A trainer with no portrait, or a place with no mark
+ * of its own, leaves the milestone's type icon.
  */
 export type MomentMilestoneSubject =
+  | { kind: "place"; icon: AppIconComponent }
   | { kind: "pokemon"; pokemon: MomentPokemon }
   | { kind: "trainer"; opponent: MomentOpponent };
 
@@ -454,26 +467,22 @@ export const getMomentMilestoneSubject = (
     return { kind: "pokemon", pokemon: milestone.choice.pokemon };
   }
 
-  if (milestone.typeSlug === DECISION_TYPE) {
-    return null;
+  const named = milestone.opponents.findLast(
+    (opponent) =>
+      hasPicture(opponent) && namesOpponent(milestone.name ?? "", opponent),
+  );
+
+  if (named?.pokemon?.imageUrl) {
+    return { kind: "pokemon", pokemon: named.pokemon };
   }
 
-  const titleRole = titleRoleByTypeSlug[milestone.typeSlug ?? ""];
-  const subject =
-    (titleRole ? findRole(milestone, titleRole) : undefined) ??
-    milestone.opponents.findLast(
-      (opponent) =>
-        hasPicture(opponent) && saysWords(milestone.name ?? "", opponent.name),
-    ) ??
-    milestone.opponents.at(-1);
-
-  if (subject?.pokemon) {
-    return subject.pokemon.imageUrl
-      ? { kind: "pokemon", pokemon: subject.pokemon }
-      : null;
+  if (named?.portraitUrl) {
+    return { kind: "trainer", opponent: named };
   }
 
-  return subject?.portraitUrl ? { kind: "trainer", opponent: subject } : null;
+  const icon = getMilestonePlaceIcon(milestone.slug);
+
+  return icon ? { icon, kind: "place" } : null;
 };
 
 /*

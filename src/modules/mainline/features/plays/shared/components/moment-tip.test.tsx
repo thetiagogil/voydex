@@ -60,6 +60,7 @@ describe("MilestoneMomentTip", () => {
       },
     ],
     place: "Pewter Gym",
+    slug: "boulder-badge",
     team: [],
     typeSlug: "gym",
   };

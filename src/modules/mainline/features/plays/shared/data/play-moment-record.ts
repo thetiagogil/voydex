@@ -13,7 +13,10 @@ import {
   type PlayTeamSnapshotMember,
 } from "@/modules/mainline/features/plays/shared/data/play-team-snapshot";
 import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
-import { getMilestoneMedallion } from "@/modules/mainline/features/plays/shared/utils/milestone-icon";
+import {
+  getMilestoneIcon,
+  getMilestoneMedallion,
+} from "@/modules/mainline/features/plays/shared/utils/milestone-icon";
 import type { MedallionContent } from "@/modules/mainline/features/plays/shared/components/medallion";
 import {
   isPokemonTypeSlug,
@@ -165,6 +168,7 @@ const emptyMomentMilestone: MomentMilestone = {
   name: null,
   opponents: [],
   place: null,
+  slug: null,
   typeSlug: null,
 };
 
@@ -272,7 +276,8 @@ export const getPlayMomentRecord = (
     kind.medallion === "milestone"
       ? getMilestoneMedallion({
           badge,
-          icon: kind.icon,
+          /* Its type's icon, as Story shows it: the League's crown. */
+          icon: getMilestoneIcon(milestone?.typeSlug ?? ""),
           isTrophy:
             event.milestone_id !== null &&
             Boolean(context.trophyMilestoneIds?.has(event.milestone_id)),
