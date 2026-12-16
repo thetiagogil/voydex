@@ -26,16 +26,17 @@ export const LevelMark = ({
   plateClassName?: string;
   size?: Extract<AppIconSize, "md" | "sm">;
 }) => (
+  /*
+   * Inline, so the number sits on its line's baseline like any word, and
+   * the plate stands on the middle of its capitals.
+   */
   <span
-    className={cn(
-      "text-mark-ink inline-flex items-center gap-1 tabular-nums",
-      className,
-    )}
+    className={cn("text-mark-ink whitespace-nowrap tabular-nums", className)}
   >
     <AppIcon
       icon={appIcons.product.level}
       size={size}
-      className={cn("shrink-0", plateClassName)}
+      className={cn("mr-1 inline-block align-[-0.2em]", plateClassName)}
     />
     <span className="sr-only">Level </span>
     {children}

@@ -315,7 +315,7 @@ test.describe("Team on a phone", () => {
     await page.reload({ waitUntil: "networkidle" });
     await expect(
       activeTeam(page).getByRole("button", {
-        name: new RegExp(`^Squirtle Lv\\. ${before + 3}.*, Active slot 1$`),
+        name: new RegExp(`^Squirtle Level ${before + 3}.*, Active slot 1$`),
       }),
     ).toBeVisible(forTheAnswer);
   });
@@ -408,7 +408,7 @@ test.describe("Team on a phone", () => {
 
     await expect(
       reserve(page).getByRole("button", {
-        name: /^Pidgey Lv\. 4\b.*, Reserve slot 1$/,
+        name: /^Pidgey Level 4\b.*, Reserve slot 1$/,
       }),
     ).toBeVisible(forTheAnswer);
     await expectAccessible(page);
@@ -558,14 +558,14 @@ test.describe("Team on a phone", () => {
     await page.keyboard.press("Escape");
     await expect(sheet).toBeHidden();
     const card = activeTeam(page).getByRole("button", {
-      name: /^Squirtle Lv\. 100\b.*Shiny.*, Active slot 1$/,
+      name: /^Squirtle Level 100\b.*Shiny.*, Active slot 1$/,
     });
 
     await expect(card).toBeVisible(forTheAnswer);
 
     /*
-     * On every phone: "Lv. 100" whole in the right corner, 7px in (three
-     * across, "100" alone, "Lv." still read), and the two marks at the left
+     * On every phone: the Lv plate and "100" whole in the right corner, 7px
+     * in (three across, "100" alone, "Level" still read), and the two marks at the left
      * end of its line, each the bare 14px icon, the first on the centre of
      * the panel's corner, level with the letters.
      */

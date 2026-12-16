@@ -753,7 +753,7 @@ test.describe("Team Planner", () => {
       name: /\bCharmander\b.*, Active slot 1$/,
     });
     const ponyta = page.getByRole("button", {
-      name: /^Ponyta Lv\. 20\b.*, Active slot 2$/,
+      name: /^Ponyta Level 20\b.*, Active slot 2$/,
     });
 
     const onRoster = new Map<number, CollectorArtBox>();

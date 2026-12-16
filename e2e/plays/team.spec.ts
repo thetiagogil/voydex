@@ -53,7 +53,7 @@ test.describe("Team", () => {
     /* The sheet closes once it's saved; the team redraws after. */
     await expect(activeTeam).toHaveAccessibleDescription("2 / 6", forTheAnswer);
     const sparky = activeTeam.getByRole("button", {
-      name: /^Sparky Lv\. 12.*, Active slot 2$/,
+      name: /^Sparky Level 12.*, Active slot 2$/,
     });
     await expect(sparky).toBeVisible();
 
