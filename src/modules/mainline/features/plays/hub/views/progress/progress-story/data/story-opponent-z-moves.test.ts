@@ -19,6 +19,7 @@ const move = (
   id,
   name,
   power: damageClass === "status" ? null : 40,
+  priority: 0,
   slug: name.toLowerCase().replaceAll(" ", "-"),
   typeId,
   zMoveName: null,

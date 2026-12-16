@@ -1,0 +1,79 @@
+import type { GameBattleStyle } from "@/modules/reference/features/games/domain/game-mechanics";
+import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
+import type { BaseStats } from "@/modules/reference/features/pokemon/domain/battle-math";
+
+/*
+ * The battle estimate: two Pokémon fight one on one, as the game they're in
+ * plays it, many times over, and the share of fights each side wins is its
+ * win chance. Everything here is locked to one game: its rules, its move
+ * numbers and what it has (abilities, held items, natures).
+ */
+
+/* Which rule set a game battles by. */
+export type BattleRuleSet = GameBattleStyle;
+
+/* The game a battle is in, and what it has. */
+export type BattleGame = {
+  /* 1 to 9. */
+  generation: number;
+  hasAbilities: boolean;
+  hasHeldItems: boolean;
+  hasNatures: boolean;
+  ruleSet: BattleRuleSet;
+};
+
+export type BattleCategory = "physical" | "special" | "status";
+
+/* One move as this game has it. */
+export type BattleMove = {
+  /* Out of 100; null for a move that never misses. */
+  accuracy: number | null;
+  category: BattleCategory;
+  name: string;
+  /* Null when it varies (Low Kick) or isn't known. */
+  power: number | null;
+  priority: number;
+  /* Null for a move read from a type alone, when the real moves aren't known. */
+  slug: string | null;
+  /* The type it hits with (Tera Blast's Tera Type, Judgment's plate already applied). */
+  typeSlug: PokemonTypeSlug;
+  /* The Z-Move its held Z-Crystal turns it into, by name; null for none. */
+  zMoveName: string | null;
+};
+
+/* One Pokémon as it enters a battle. */
+export type BattlePokemon = {
+  /*
+   * The abilities it may have: one when it's known, two when the game picks
+   * one of them (half the fights use each), none in a game without them.
+   */
+  abilities: string[];
+  baseStats: BaseStats;
+  /* It Dynamaxes for three turns as it comes out. */
+  dynamaxes: boolean;
+  /* Its form, as a slug ("charizard-mega-x"), for its weight and gender. */
+  formSlug: string;
+  /* Its held item's name; null for none or in a game without them. */
+  item: string | null;
+  /* For what the battle says: "Comet", "Slaking". */
+  label: string;
+  level: number;
+  /* Damaging and status moves; never empty (moves from its types stand in). */
+  moves: BattleMove[];
+  /* Its nature's name; null for a neutral one or in a game without them. */
+  nature: string | null;
+  /*
+   * The type it Terastallizes into as it comes out; "stellar" keeps its own
+   * types. Null when it doesn't.
+   */
+  teraType: PokemonTypeSlug | "stellar" | null;
+  types: PokemonTypeSlug[];
+};
+
+/* How a side picks its moves: an in-game trainer's way, or the player's. */
+export type MovePicker = "basic-trainer" | "player" | "smart-trainer";
+
+export type BattleSide = {
+  picker: MovePicker;
+  pokemon: BattlePokemon;
+};

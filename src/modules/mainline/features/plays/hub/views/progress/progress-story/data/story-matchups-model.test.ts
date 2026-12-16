@@ -254,6 +254,7 @@ describe("buildStoryMatchupsModel in Alola", () => {
 describe("buildStoryMatchupsModel with one opponent fought twice", () => {
   const hopRow = (battleId: number, name: string, level: number) =>
     ({
+      abilities: [],
       ally: null,
       baseStats: null,
       battleFormMechanic: null,
@@ -317,6 +318,7 @@ describe("buildStoryMatchupsModel with opponent teams", () => {
     primaryTypeId: number,
     choice: { slug: string; label: string } | null = null,
   ): StoryOpponentPartyRow => ({
+    abilities: [],
     ally: null,
     baseStats: null,
     battleFormMechanic: null,
@@ -379,6 +381,7 @@ describe("buildStoryMatchupsModel with opponent teams", () => {
               damageClass: "special",
               id: 1001,
               power: 65,
+              priority: 0,
               name: "Bubble Beam",
               slug: "bubble-beam",
               typeId: 11,
@@ -389,6 +392,7 @@ describe("buildStoryMatchupsModel with opponent teams", () => {
               damageClass: "physical",
               id: 1002,
               power: 65,
+              priority: 0,
               name: "Seismic Toss",
               slug: "seismic-toss",
               typeId: 7,
@@ -399,6 +403,7 @@ describe("buildStoryMatchupsModel with opponent teams", () => {
               damageClass: "status",
               id: 1003,
               power: null,
+              priority: 0,
               name: "Harden",
               slug: "harden",
               typeId: 1,
@@ -515,6 +520,7 @@ describe("buildStoryMatchupsModel with a battle only one choice leads to", () =>
     name: string,
     choice: { slug: string; label: string },
   ): StoryOpponentPartyRow => ({
+    abilities: [],
     ally: null,
     baseStats: null,
     battleFormMechanic: null,
@@ -695,6 +701,7 @@ describe("buildStoryMatchupsModel with a team that follows a choice and a varian
     rival: { slug: string; label: string },
     name: string,
   ): StoryOpponentPartyRow => ({
+    abilities: [],
     ally: null,
     baseStats: null,
     battleFormMechanic: null,
@@ -783,6 +790,7 @@ describe("buildStoryMatchupsModel with game and outcome teams", () => {
   const row = (
     overrides: Partial<StoryOpponentPartyRow>,
   ): StoryOpponentPartyRow => ({
+    abilities: [],
     ally: null,
     baseStats: null,
     battleFormMechanic: null,
@@ -863,6 +871,7 @@ describe("buildStoryMatchupsModel with an ally beside you", () => {
   const row = (
     overrides: Partial<StoryOpponentPartyRow>,
   ): StoryOpponentPartyRow => ({
+    abilities: [],
     ally: null,
     baseStats: null,
     battleFormMechanic: null,
@@ -1031,6 +1040,7 @@ describe("buildStoryMatchupsModel where you may bring only some of your team", (
       ],
       partyRows: [
         {
+          abilities: [],
           ally: null,
           baseStats: null,
           battleFormMechanic: null,
@@ -1080,6 +1090,7 @@ describe("buildStoryMatchupsModel with a rematch", () => {
     name: string,
     level: number,
   ): StoryOpponentPartyRow => ({
+    abilities: [],
     ally: null,
     baseStats: null,
     battleFormMechanic: null,
@@ -1153,6 +1164,7 @@ describe("buildStoryLevelCap", () => {
     slot: number,
     level: number,
   ): StoryOpponentPartyRow => ({
+    abilities: [],
     ally: null,
     baseStats: null,
     battleFormMechanic: null,
@@ -1372,6 +1384,7 @@ describe("buildStoryMatchupsModel with legendary encounters", () => {
     name: string,
     legendary: StoryOpponentPartyRow["legendary"],
   ): StoryOpponentPartyRow => ({
+    abilities: [],
     ally: null,
     baseStats: null,
     battleFormMechanic: null,
@@ -1536,6 +1549,7 @@ describe("buildStoryMatchupsModel with battle mechanics", () => {
   const row = (
     overrides: Partial<StoryOpponentPartyRow>,
   ): StoryOpponentPartyRow => ({
+    abilities: [],
     ally: null,
     baseStats: null,
     battleFormMechanic: null,
@@ -1633,6 +1647,7 @@ describe("buildStoryMatchupsModel with battle mechanics", () => {
       id: 1,
       name: "Rock Slide",
       power: 75,
+      priority: 0,
       slug: "rock-slide",
       typeId: 6,
       zMoveName: "Continental Crush",
@@ -1768,15 +1783,15 @@ describe("groupStoryBattlesByMilestone", () => {
 });
 
 describe("buildPlayStoryMatchups", () => {
-  it("reads nothing without the game's type chart", () => {
-    expect(
+  it("reads nothing without the game's type chart", async () => {
+    await expect(
       buildPlayStoryMatchups({
         generation: null,
         play: { game_id: 1, generation_id: 1, version_group_id: 1 },
         storyRows: {} as StoryMatchupsRows,
         teamRows: { members: [], types } as never,
       }),
-    ).toBeNull();
+    ).resolves.toBeNull();
   });
 });
 
@@ -1786,6 +1801,7 @@ describe("buildStoryMatchupsModel telling people from Pokémon", () => {
     name: string,
     legendary: StoryOpponentPartyRow["legendary"] = null,
   ): StoryOpponentPartyRow => ({
+    abilities: [],
     ally: null,
     baseStats: null,
     battleFormMechanic: null,

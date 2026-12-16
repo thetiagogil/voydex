@@ -19,6 +19,7 @@ import {
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { LegendaryRarity } from "@/modules/reference/features/pokemon/types";
+import type { MovePicker } from "@/modules/reference/features/battle-estimate/types";
 import type { Type } from "@/modules/reference/types";
 
 import { getDamagingMoveTypeSlug } from "@/modules/mainline/features/plays/hub/data/team-battlers";
@@ -32,6 +33,8 @@ import {
   toTypeSlugs,
   toYourBattler,
 } from "@/modules/mainline/features/plays/hub/data/team-battlers";
+
+import { estimateLimits, type StoryEstimate } from "./story-battle-estimate";
 
 /* The three readings a battle, one of your Pokémon or the levels can take. */
 export type MatchupState = "balanced" | "challenging" | "strong";
@@ -73,6 +76,8 @@ export type StoryOpponentMove = {
   name: string;
   /* Null when it varies (Low Kick) or Voydex has no details. */
   power: number | null;
+  /* Which goes first: Quick Attack +1, Counter -5. */
+  priority: number;
   slug: string;
   type: Type | null;
   /* The Z-Move its held Z-Crystal turns it into; null when it turns into none. */
@@ -81,11 +86,12 @@ export type StoryOpponentMove = {
 
 /* One Pokémon on the opponent's team, by its types and moves in the Play's game. */
 export type StoryOpponentPokemon = {
+  /* The abilities it may have, by name: one, or the two the game picks between. */
+  abilities: string[];
   /* Its form's base stats in the Play's generation; null without them. */
   baseStats: BaseStats | null;
   formSlug: string;
-  /* What it holds, where the game has held items and Voydex has it. */
-  /* What it holds, with what the item does for its tip. */
+  /* What it holds, with what the item does for its tip, where the game has held items. */
   heldItem: { effect: string | null; name: string; slug: string } | null;
   imageUrl: string | null;
   key: string;
@@ -555,13 +561,35 @@ export const countOpponentsWithMoves = (their: StoryOpponentPokemon[]) =>
 type StoryBattleInput = {
   /* The Pokémon of anyone fighting beside you, read as theirs are. */
   allies?: StoryOpponentPokemon[];
+  /*
+   * The battle estimate, which plays the battle out where the game's battles
+   * can be: each duel and the verdict then come from your win chance. Null
+   * reads by levels and types alone.
+   */
+  estimate?: StoryEstimate | null;
   generationOrder: number;
   members: MainlinePlayTeamMember[];
   opponentKind?: StoryOpponentKind;
   /* "Leon", or null when the battle has more than one opponent. */
   opponentName: string | null;
   their: StoryOpponentPokemon[];
+  /* How their side picks its moves in the estimate: with thought unless they're wild. */
+  theirPicker?: MovePicker;
   types: Type[];
+};
+
+/* A win chance as Story's words: Strong at 65% or more, At risk at 35% or less. */
+const toChanceState = (chance: number): MatchupState =>
+  chance >= estimateLimits.strong
+    ? "strong"
+    : chance <= estimateLimits.challenging
+      ? "challenging"
+      : "balanced";
+
+const chanceOutcomes: Record<MatchupState, StoryDuelOutcome> = {
+  balanced: "close",
+  challenging: "loses",
+  strong: "wins",
 };
 
 /* A reading of one side, with the share of its HP the battle costs it. */
@@ -575,11 +603,13 @@ type SideReading = Omit<StoryBattleReading, "picked"> & {
  */
 const readSide = ({
   allies = [],
+  estimate = null,
   generationOrder,
   members,
   opponentKind = "trainer",
   opponentName,
   their,
+  theirPicker = "smart-trainer",
   types,
 }: StoryBattleInput): SideReading => {
   const typeBySlug = new Map(types.map((type) => [type.slug, type]));
@@ -591,168 +621,167 @@ const readSide = ({
       : 1;
 
   const aceLevel = Math.max(0, ...their.map((pokemon) => pokemon.level));
-  const theirBattlers = their.map((pokemon) =>
-    toTheirBattler(pokemon, generationOrder),
-  );
-  /* Your side: your team, then any ally's Pokémon. */
-  const sideCount = members.length + allies.length;
-  /* What beating each of theirs costs each on your side, yours first, by row. */
-  const sideCosts = [
-    ...members.map((member) =>
-      toYourBattler(member, generationOrder, aceLevel),
-    ),
-    ...allies.map((pokemon) => toTheirBattler(pokemon, generationOrder)),
-  ].map((your) =>
-    theirBattlers.map(
-      (battler) => getDuel({ generationOrder, their: battler, your }).cost,
-    ),
-  );
-  /* One you can't beat costs your whole team, or your whole side in the verdict. */
-  const costs = sideCosts
-    .slice(0, members.length)
-    .map((row) =>
-      row.map((cost) => Math.min(cost, Math.max(1, members.length))),
-    );
-  const battleCosts = sideCosts.map((row) =>
-    row.map((cost) => Math.min(cost, Math.max(1, sideCount))),
-  );
+  /* Both sides as the estimate plays them, where it does. */
+  const sides = estimate
+    ? {
+        allies: allies.map((pokemon) =>
+          estimate.theirSide(pokemon, "smart-trainer"),
+        ),
+        their: their.map((pokemon) => estimate.theirSide(pokemon, theirPicker)),
+        yours: members.map((member) => estimate.yourSide(member, aceLevel)),
+      }
+    : null;
 
-  const memberReadings = members.map((member): StoryMemberReading => {
-    const memberSlugs = toTypeSlugs(
-      [member.primaryType, member.secondaryType].filter(
-        (type): type is Type => type !== null,
-      ),
-    );
-    const stabSlugs =
-      member.tera_type_slug && isPokemonTypeSlug(member.tera_type_slug)
-        ? [...memberSlugs, member.tera_type_slug]
-        : memberSlugs;
-    const damagingMoves = member.moves.flatMap((move): NamedAttack[] => {
-      const slug = getDamagingMoveTypeSlug(move, member);
+  const memberReadings = members.map(
+    (member, memberIndex): StoryMemberReading => {
+      const memberSlugs = toTypeSlugs(
+        [member.primaryType, member.secondaryType].filter(
+          (type): type is Type => type !== null,
+        ),
+      );
+      const stabSlugs =
+        member.tera_type_slug && isPokemonTypeSlug(member.tera_type_slug)
+          ? [...memberSlugs, member.tera_type_slug]
+          : memberSlugs;
+      const damagingMoves = member.moves.flatMap((move): NamedAttack[] => {
+        const slug = getDamagingMoveTypeSlug(move, member);
 
-      return slug && isPokemonTypeSlug(slug)
-        ? [
-            {
-              isStab: stabSlugs.includes(slug),
-              name: move.name,
-              power: move.attributes?.power ?? VARYING_POWER,
-              slug,
-            },
-          ]
-        : [];
-    });
-    /* Without recorded damaging moves, it hits with its own types, as theirs do. */
-    const isByType = !damagingMoves.length;
-    const attacks: NamedAttack[] = isByType
-      ? memberSlugs.map((slug) => ({
-          isStab: true,
-          name: typeBySlug.get(slug)?.name ?? slug,
-          power: getTypicalPower(member.level ?? aceLevel),
-          slug,
-        }))
-      : damagingMoves;
+        return slug && isPokemonTypeSlug(slug)
+          ? [
+              {
+                isStab: stabSlugs.includes(slug),
+                name: move.name,
+                power: move.attributes?.power ?? VARYING_POWER,
+                slug,
+              },
+            ]
+          : [];
+      });
+      /* Without recorded damaging moves, it hits with its own types, as theirs do. */
+      const isByType = !damagingMoves.length;
+      const attacks: NamedAttack[] = isByType
+        ? memberSlugs.map((slug) => ({
+            isStab: true,
+            name: typeBySlug.get(slug)?.name ?? slug,
+            power: getTypicalPower(member.level ?? aceLevel),
+            slug,
+          }))
+        : damagingMoves;
 
-    let bestHit: StoryBestHit | null = null;
-    let bestStrength = 0;
-    const landed: Hit[] = [];
+      let bestHit: StoryBestHit | null = null;
+      let bestStrength = 0;
+      const landed: Hit[] = [];
 
-    for (const [index, pokemon] of their.entries()) {
-      for (const attack of attacks) {
-        const multiplier = hitOn(attack.slug, theirSlugs[index]);
-        const strength = getHitStrength(attack, multiplier);
+      for (const [index, pokemon] of their.entries()) {
+        for (const attack of attacks) {
+          const multiplier = hitOn(attack.slug, theirSlugs[index]);
+          const strength = getHitStrength(attack, multiplier);
 
-        if (multiplier > 1) {
-          landed.push({
-            attack: attack.slug,
-            defend: theirSlugs[index],
-            index,
-            multiplier,
-            name: attack.name,
-            strength,
-          });
-        }
+          if (multiplier > 1) {
+            landed.push({
+              attack: attack.slug,
+              defend: theirSlugs[index],
+              index,
+              multiplier,
+              name: attack.name,
+              strength,
+            });
+          }
 
-        if (multiplier > 1 && strength > bestStrength) {
-          bestStrength = strength;
-          bestHit = {
-            byType: isByType,
-            moveName: attack.name,
-            multiplier,
-            target: pokemon,
-          };
+          if (multiplier > 1 && strength > bestStrength) {
+            bestStrength = strength;
+            bestHit = {
+              byType: isByType,
+              moveName: attack.name,
+              multiplier,
+              target: pokemon,
+            };
+          }
         }
       }
-    }
 
-    const taken: Hit[] = [];
+      const taken: Hit[] = [];
 
-    if (memberSlugs.length) {
-      for (const [index, pokemon] of their.entries()) {
-        for (const attack of getAttacks(pokemon)) {
+      if (memberSlugs.length) {
+        for (const [index, pokemon] of their.entries()) {
+          for (const attack of getAttacks(pokemon)) {
+            const multiplier = getDefensiveTypeMultiplier(
+              attack.slug,
+              memberSlugs,
+              generationOrder,
+            );
+
+            if (multiplier >= 2) {
+              taken.push({
+                attack: attack.slug,
+                defend: memberSlugs,
+                index,
+                multiplier,
+                name: attack.name,
+                strength: getHitStrength(attack, multiplier),
+              });
+            }
+          }
+        }
+      }
+
+      const hitsTaken = new Map<PokemonTypeSlug, number>();
+
+      if (memberSlugs.length) {
+        for (const slug of theirAttackingSlugs) {
           const multiplier = getDefensiveTypeMultiplier(
-            attack.slug,
+            slug,
             memberSlugs,
             generationOrder,
           );
 
           if (multiplier >= 2) {
-            taken.push({
-              attack: attack.slug,
-              defend: memberSlugs,
-              index,
-              multiplier,
-              name: attack.name,
-              strength: getHitStrength(attack, multiplier),
-            });
+            hitsTaken.set(slug, multiplier);
           }
         }
       }
-    }
 
-    const hitsTaken = new Map<PokemonTypeSlug, number>();
+      const weakTo = [...hitsTaken]
+        .sort((left, right) => right[1] - left[1])
+        .flatMap(([slug]) => typeBySlug.get(slug) ?? []);
+      const lands = toHitDetails(
+        landed,
+        their,
+        () => isByType,
+        generationOrder,
+      );
+      const takes = toHitDetails(
+        taken,
+        their,
+        (pokemon) => !pokemon.moves.length,
+        generationOrder,
+      );
+      const duels = their.map((pokemon, index) =>
+        getDuelReading({
+          chance:
+            estimate && sides
+              ? estimate.estimator.duel(
+                  sides.yours[memberIndex],
+                  sides.their[index],
+                )
+              : null,
+          level: member.level,
+          lands: lands.find((detail) => detail.pokemon === pokemon) ?? null,
+          pokemon,
+          takes: takes.find((detail) => detail.pokemon === pokemon) ?? null,
+        }),
+      );
 
-    if (memberSlugs.length) {
-      for (const slug of theirAttackingSlugs) {
-        const multiplier = getDefensiveTypeMultiplier(
-          slug,
-          memberSlugs,
-          generationOrder,
-        );
-
-        if (multiplier >= 2) {
-          hitsTaken.set(slug, multiplier);
-        }
-      }
-    }
-
-    const weakTo = [...hitsTaken]
-      .sort((left, right) => right[1] - left[1])
-      .flatMap(([slug]) => typeBySlug.get(slug) ?? []);
-    const lands = toHitDetails(landed, their, () => isByType, generationOrder);
-    const takes = toHitDetails(
-      taken,
-      their,
-      (pokemon) => !pokemon.moves.length,
-      generationOrder,
-    );
-    const duels = their.map((pokemon) =>
-      getDuelReading({
-        level: member.level,
-        lands: lands.find((detail) => detail.pokemon === pokemon) ?? null,
-        pokemon,
-        takes: takes.find((detail) => detail.pokemon === pokemon) ?? null,
-      }),
-    );
-
-    return {
-      bestHit,
-      duels,
-      lands,
-      takes,
-      role: memberSlugs.length ? getRole(duels) : null,
-      weakTo,
-    };
-  });
+      return {
+        bestHit,
+        duels,
+        lands,
+        takes,
+        role: memberSlugs.length ? getRole(duels) : null,
+        weakTo,
+      };
+    },
+  );
 
   const recordedSlugs = new Set(
     members.flatMap((member) =>
@@ -839,30 +868,77 @@ const readSide = ({
   const exposedCount = memberReadings.filter(
     (reading) => reading.weakTo.length,
   ).length;
-  const shareAlone = getBattleShare({
-    answerCosts: their.map((_, index) =>
-      getAnswerCost(costs.map((row) => row[index])),
-    ),
-    teamCount: members.length,
-  });
-  const share = allies.length
-    ? Math.min(
-        shareAlone,
-        getBattleShare({
-          answerCosts: their.map((_, index) =>
-            getAnswerCost(battleCosts.map((row) => row[index])),
-          ),
-          teamCount: sideCount,
-        }),
-      )
-    : shareAlone;
+  /*
+   * The verdict and the share of the battle you lose: what's left of your win
+   * chance with the estimate, else what beating theirs costs your HP.
+   */
+  const getVerdict = (): { share: number; state: MatchupState } => {
+    if (estimate && sides) {
+      const chanceAlone = estimate.estimator.team(sides.yours, sides.their);
+      const chance = allies.length
+        ? Math.max(
+            chanceAlone,
+            estimate.estimator.team(
+              [...sides.yours, ...sides.allies],
+              sides.their,
+            ),
+          )
+        : chanceAlone;
+
+      return { share: 1 - chance, state: toChanceState(chance) };
+    }
+
+    const theirBattlers = their.map((pokemon) =>
+      toTheirBattler(pokemon, generationOrder),
+    );
+    /* Your side: your team, then any ally's Pokémon. */
+    const sideCount = members.length + allies.length;
+    /* What beating each of theirs costs each on your side, yours first, by row. */
+    const sideCosts = [
+      ...members.map((member) =>
+        toYourBattler(member, generationOrder, aceLevel),
+      ),
+      ...allies.map((pokemon) => toTheirBattler(pokemon, generationOrder)),
+    ].map((your) =>
+      theirBattlers.map(
+        (battler) => getDuel({ generationOrder, their: battler, your }).cost,
+      ),
+    );
+    /* One you can't beat costs your whole team, or your whole side in the verdict. */
+    const costs = sideCosts
+      .slice(0, members.length)
+      .map((row) =>
+        row.map((cost) => Math.min(cost, Math.max(1, members.length))),
+      );
+    const battleCosts = sideCosts.map((row) =>
+      row.map((cost) => Math.min(cost, Math.max(1, sideCount))),
+    );
+    const shareAlone = getBattleShare({
+      answerCosts: their.map((_, index) =>
+        getAnswerCost(costs.map((row) => row[index])),
+      ),
+      teamCount: members.length,
+    });
+    const share = allies.length
+      ? Math.min(
+          shareAlone,
+          getBattleShare({
+            answerCosts: their.map((_, index) =>
+              getAnswerCost(battleCosts.map((row) => row[index])),
+            ),
+            teamCount: sideCount,
+          }),
+        )
+      : shareAlone;
+
+    return { share, state: toBattleState(share) };
+  };
 
   return {
+    ...getVerdict(),
     levels,
     members: memberReadings,
     missing,
-    share,
-    state: toBattleState(share),
     summary: getSummary({
       answeredCount,
       exposedCount,
@@ -879,18 +955,23 @@ const readSide = ({
 };
 
 /*
- * How one of yours fares against one of theirs, as the battle verdict weighs
- * it: levels first, then types. It wins 3 or more levels up with no 2× hit
- * against it, or with a 2× hit of its own while they aren't 3 or more levels
- * up; it loses 3 or more levels down, or to a 2× hit while it isn't 3 or
- * more levels up; anything else (both hitting 2× at close levels) is close.
+ * How one of yours fares against one of theirs. With the battle estimate's
+ * win chance, it wins at 65% or more, loses at 35% or less and is close
+ * between, and the 2× hit on the winning side says why. Without it, levels
+ * first, then types: it wins 3 or more levels up with no 2× hit against it,
+ * or with a 2× hit of its own while they aren't 3 or more levels up; it
+ * loses 3 or more levels down, or to a 2× hit while it isn't 3 or more
+ * levels up; anything else (both hitting 2× at close levels) is close.
  */
 const getDuelReading = ({
+  chance,
   lands,
   level,
   pokemon,
   takes,
 }: {
+  /* Your win chance from the battle estimate; null without it. */
+  chance: number | null;
   lands: StoryHitDetail | null;
   level: number | null;
   pokemon: StoryOpponentPokemon;
@@ -904,17 +985,29 @@ const getDuelReading = ({
   const wins = (above && !theirs) || (Boolean(yours) && !below);
   const loses = below || (Boolean(theirs) && !above);
   const outcome: StoryDuelOutcome =
-    wins && !loses ? "wins" : loses && !wins ? "loses" : "close";
+    chance !== null
+      ? chanceOutcomes[toChanceState(chance)]
+      : wins && !loses
+        ? "wins"
+        : loses && !wins
+          ? "loses"
+          : "close";
   const hit =
-    outcome === "wins"
-      ? above && !theirs
-        ? null
-        : yours
-      : outcome === "loses"
-        ? below
+    chance !== null
+      ? outcome === "wins"
+        ? yours
+        : outcome === "loses"
+          ? theirs
+          : (theirs ?? yours)
+      : outcome === "wins"
+        ? above && !theirs
           ? null
-          : theirs
-        : (theirs ?? yours);
+          : yours
+        : outcome === "loses"
+          ? below
+            ? null
+            : theirs
+          : (theirs ?? yours);
 
   return {
     gap,
@@ -1012,7 +1105,13 @@ export const readStoryBattle = ({
     share: number;
   } | null = null;
 
-  if (teamSizeLimit !== null && members.length > teamSizeLimit) {
+  if (
+    teamSizeLimit !== null &&
+    members.length > teamSizeLimit &&
+    input.estimate
+  ) {
+    best = pickByEstimate(input, input.estimate, teamSizeLimit);
+  } else if (teamSizeLimit !== null && members.length > teamSizeLimit) {
     /* What their team would cost each of yours alone, to break a tie. */
     const aloneShares = members.map(
       (member) =>
@@ -1056,6 +1155,63 @@ export const readStoryBattle = ({
     uncoveredTypes,
     weaknesses: whole.weaknesses,
   };
+};
+
+/*
+ * The pick of yours with the battle estimate: the one whose best duel
+ * against each of theirs is strongest on average (on a tie, the one that
+ * fares best across all its duels, then the earlier), played out as a team.
+ */
+const pickByEstimate = (
+  input: StoryBattleInput,
+  estimate: StoryEstimate,
+  size: number,
+) => {
+  const { members, their, theirPicker = "smart-trainer" } = input;
+  const aceLevel = Math.max(0, ...their.map((pokemon) => pokemon.level));
+  const theirSides = their.map((pokemon) =>
+    estimate.theirSide(pokemon, theirPicker),
+  );
+  const chances = members.map((member) => {
+    const side = estimate.yourSide(member, aceLevel);
+
+    return theirSides.map((theirSide) =>
+      estimate.estimator.duel(side, theirSide),
+    );
+  });
+  let best: { alone: number; cover: number; indexes: number[] } | null = null;
+
+  for (const indexes of getPicks(members.length, size)) {
+    const cover = theirSides.reduce(
+      (sum, _, index) =>
+        sum + Math.max(...indexes.map((member) => chances[member][index])),
+      0,
+    );
+    const alone = indexes.reduce(
+      (sum, member) =>
+        sum + chances[member].reduce((total, chance) => total + chance, 0),
+      0,
+    );
+
+    if (
+      !best ||
+      cover > best.cover + shareTolerance ||
+      (cover >= best.cover - shareTolerance &&
+        alone > best.alone + shareTolerance)
+    ) {
+      best = { alone, cover, indexes };
+    }
+  }
+
+  const indexes = best?.indexes ?? [];
+  const reading = readSide({
+    ...input,
+    members: indexes.map((index) => members[index]),
+  });
+
+  return reading.share === null
+    ? null
+    : { alone: 0, indexes, reading, share: reading.share };
 };
 
 /* Shares this close are a tie. */
