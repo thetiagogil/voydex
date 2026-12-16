@@ -50,7 +50,9 @@ export const getStageMultiplier = (stat: BattleStat, stage: number) => {
   return stage >= 0 ? (base + stage) / base : base / (base - stage);
 };
 
-export const clampStage = (stage: number) => Math.max(-6, Math.min(6, stage));
+/* A stat stage, kept within ±6, or within ±1 in a game with one step (Legends: Arceus). */
+export const clampStage = (stage: number, maxStage = 6) =>
+  Math.max(-maxStage, Math.min(maxStage, stage));
 
 /* Paralysis: the share of turns it can't move, and what it does to Speed. */
 export const getParalysis = (generation: number) => ({

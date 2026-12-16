@@ -1,3 +1,4 @@
+import type { MoveStyleSlug } from "../types";
 import {
   clampStage,
   curingBerries,
@@ -27,11 +28,8 @@ import {
 } from "./battle-fighter";
 import { pickOne, roll, type Random } from "./battle-random";
 import { pickMove } from "./move-choice";
-import {
-  getMoveEffect,
-  type BattleStat,
-  type StatBoosts,
-} from "./move-effects";
+import type { BattleStat, StatBoosts, StatusSlug } from "./move-effects";
+import { getMoveUse, getUseWaits, type MoveUse } from "./move-styles";
 
 /*
  * The main-series turn loop: both sides pick a move, the faster (or the
@@ -54,6 +52,8 @@ export type BattleEvent =
       missed: boolean;
       move: string;
       side: Fighter["side"];
+      /* Its style, in a game with move styles. */
+      style: MoveStyleSlug | null;
     }
   | { kind: "faint"; side: Fighter["side"] }
   | {
@@ -70,6 +70,13 @@ export type BattleEvent =
     }
   | { kind: "turn"; number: number; theirHp: number; yourHp: number };
 
+/* The move a side picks: which of its moves, as a Z-Move or not, and in which style. */
+export type MoveChoice = {
+  index: number;
+  style: MoveStyleSlug | null;
+  useZ: boolean;
+};
+
 type Context = {
   field: BattleField;
   log: BattleEvent[] | null;
@@ -84,7 +91,15 @@ const statusOptions = (context: Context) => ({
   sleepTurns: getSleepTurns,
 });
 
-const applyBoosts = (target: Fighter, boosts: StatBoosts) => {
+/*
+ * Stat changes, held for `turns` of the target's own turns in a game where
+ * they wear off, and no further than the game's stages go.
+ */
+const applyBoosts = (
+  target: Fighter,
+  boosts: StatBoosts,
+  { maxStage, turns }: { maxStage?: number; turns?: number } = {},
+) => {
   for (const [stat, change] of Object.entries(boosts)) {
     const key = stat as BattleStat;
     const blocked =
@@ -96,8 +111,47 @@ const applyBoosts = (target: Fighter, boosts: StatBoosts) => {
         (key === "accuracy" && target.ability === "Keen Eye"));
 
     if (!blocked) {
-      target.boosts[key] = clampStage(target.boosts[key] + change);
+      target.boosts[key] = clampStage(target.boosts[key] + change, maxStage);
+
+      if (turns && target.boosts[key] !== 0) {
+        target.boostTurns[key] = turns;
+      } else {
+        delete target.boostTurns[key];
+      }
     }
+  }
+};
+
+/*
+ * The user's own stat changes: its turn ends right after, so that turn
+ * doesn't count toward how long they last.
+ */
+const applySelfBoosts = (
+  attacker: Fighter,
+  boosts: StatBoosts,
+  { maxStage, turns }: { maxStage?: number; turns?: number },
+) =>
+  applyBoosts(attacker, boosts, {
+    maxStage,
+    turns: turns ? turns + 1 : undefined,
+  });
+
+/*
+ * A status from a move, held for `turns` of the target's own turns in a
+ * game where it wears off. Sleep keeps its own count.
+ */
+const inflictMoveStatus = (
+  target: Fighter,
+  status: StatusSlug,
+  turns: number | undefined,
+  context: Context,
+) => {
+  if (
+    inflictStatus(target, status, statusOptions(context)) &&
+    target.status === status &&
+    status !== "slp"
+  ) {
+    target.statusTurns = turns ?? 0;
   }
 };
 
@@ -283,18 +337,23 @@ const getHitChance = (
 const contactAbilityChance = (generation: number) =>
   generation <= 4 ? 1 / 3 : 0.3;
 
-/* One Pokémon uses its move on the other. */
+/*
+ * One Pokémon uses its move on the other, in its style where the game has
+ * them. Returns how it was used, or null while it charges up.
+ */
 const playMove = (
   attacker: Fighter,
   defender: Fighter,
-  choice: { index: number; useZ: boolean },
+  choice: MoveChoice,
   movedFirst: boolean,
   context: Context,
-) => {
-  const { generation } = context.rules.game;
-  const { random, rules } = context;
-  const move = attacker.pokemon.moves[choice.index];
-  const effect = getMoveEffect(move.slug, generation);
+): MoveUse | null => {
+  const use = getMoveUse(
+    context.rules,
+    attacker.pokemon.moves[choice.index],
+    choice.style,
+  );
+  const { effect, move } = use;
   const event: Extract<BattleEvent, { kind: "move" }> = {
     crit: false,
     damage: 0,
@@ -302,6 +361,7 @@ const playMove = (
     missed: false,
     move: choice.useZ && move.zMoveName ? move.zMoveName : move.name,
     side: attacker.side,
+    style: use.style,
   };
 
   context.log?.push(event);
@@ -325,11 +385,35 @@ const playMove = (
     attacker.charging = choice.index;
     attacker.semiInvulnerable = Boolean(effect.semiInvulnerable);
 
-    return;
+    return null;
   }
 
   attacker.charging = null;
   attacker.semiInvulnerable = false;
+  strike(attacker, defender, use, choice, movedFirst, event, context);
+
+  /* A move that costs its user HP takes it once it's used, hit or miss. */
+  if (effect.hpCost) {
+    hurt(attacker, Math.floor(attacker.maxHp * effect.hpCost));
+  }
+
+  return use;
+};
+
+/* The move lands or misses, and does what it does. */
+const strike = (
+  attacker: Fighter,
+  defender: Fighter,
+  { effect, move }: MoveUse,
+  choice: MoveChoice,
+  movedFirst: boolean,
+  event: Extract<BattleEvent, { kind: "move" }>,
+  context: Context,
+) => {
+  const { generation } = context.rules.game;
+  const { random, rules } = context;
+
+  const boostRules = { maxStage: rules.maxStage, turns: effect.turns };
 
   if (move.category === "status") {
     if (
@@ -341,7 +425,7 @@ const playMove = (
     }
 
     if (effect.status) {
-      inflictStatus(defender, effect.status, statusOptions(context));
+      inflictMoveStatus(defender, effect.status, effect.turns, context);
     }
 
     if (effect.yawn && !defender.status && !defender.drowsy) {
@@ -357,7 +441,11 @@ const playMove = (
     }
 
     if (effect.boosts) {
-      applyBoosts(effect.boostsSelf ? attacker : defender, effect.boosts);
+      if (effect.boostsSelf) {
+        applySelfBoosts(attacker, effect.boosts, boostRules);
+      } else {
+        applyBoosts(defender, effect.boosts, boostRules);
+      }
     }
 
     if (effect.heal) {
@@ -367,6 +455,7 @@ const playMove = (
     if (effect.rest && attacker.hp < attacker.maxHp) {
       attacker.hp = attacker.maxHp;
       attacker.status = "slp";
+      attacker.statusTurns = 0;
       attacker.sleepTurns = 2;
     }
 
@@ -540,12 +629,12 @@ const playMove = (
         }
 
         if (secondary.self && secondary.boosts) {
-          applyBoosts(attacker, secondary.boosts);
+          applySelfBoosts(attacker, secondary.boosts, boostRules);
           continue;
         }
 
         if (secondary.status) {
-          inflictStatus(defender, secondary.status, statusOptions(context));
+          inflictMoveStatus(defender, secondary.status, effect.turns, context);
         }
 
         if (
@@ -565,7 +654,7 @@ const playMove = (
         }
 
         if (secondary.boosts) {
-          applyBoosts(defender, secondary.boosts);
+          applyBoosts(defender, secondary.boosts, boostRules);
         }
       }
     }
@@ -580,7 +669,7 @@ const playMove = (
     }
 
     if (effect.selfBoosts) {
-      applyBoosts(attacker, effect.selfBoosts);
+      applySelfBoosts(attacker, effect.selfBoosts, boostRules);
     }
 
     checkBerry(defender, generation);
@@ -594,6 +683,28 @@ const playMove = (
 
   if (effect.selfDestruct) {
     attacker.hp = 0;
+  }
+};
+
+/* A status condition and stat changes that last a few turns count one of them down. */
+const wearOff = (fighter: Fighter) => {
+  if (fighter.statusTurns > 0) {
+    fighter.statusTurns -= 1;
+
+    if (fighter.statusTurns === 0) {
+      fighter.status = null;
+    }
+  }
+
+  for (const [stat, turns] of Object.entries(fighter.boostTurns)) {
+    const key = stat as BattleStat;
+
+    if (turns <= 1) {
+      fighter.boosts[key] = 0;
+      delete fighter.boostTurns[key];
+    } else {
+      fighter.boostTurns[key] = turns - 1;
+    }
   }
 };
 
@@ -698,6 +809,8 @@ const endTurn = (fighters: Fighter[], context: Context) => {
       }
     }
 
+    wearOff(fighter);
+
     fighter.flinched = false;
     fighter.turnsOut += 1;
   }
@@ -749,9 +862,13 @@ const getOrder = (
   return context.random() < 0.5 ? [your, their] : [their, your];
 };
 
-const chooseMove = (attacker: Fighter, defender: Fighter, context: Context) =>
+const chooseMove = (
+  attacker: Fighter,
+  defender: Fighter,
+  context: Context,
+): MoveChoice =>
   attacker.charging !== null
-    ? { index: attacker.charging, useZ: false }
+    ? { index: attacker.charging, style: null, useZ: false }
     : pickMove({
         attacker,
         defender,
@@ -771,7 +888,9 @@ const logFaints = (fighters: Fighter[], context: Context) => {
 /*
  * Legends: Arceus's turns: each side waits its own time, by its Speed, and
  * whoever's wait ends first moves, so a much faster Pokémon can move twice
- * before the other moves once. Its status hurts at the end of its own turn.
+ * before the other moves once. The move's style adds to the waits: a strong
+ * move puts the user's next turn back, an agile one brings it sooner or
+ * pushes the target's back. Its status hurts at the end of its own turn.
  */
 const playTimeline = (
   your: Fighter,
@@ -809,9 +928,17 @@ const playTimeline = (
             : their;
     const defender = attacker === your ? their : your;
     const choice = chooseMove(attacker, defender, context);
+    const use =
+      canAct(attacker, context) && attacker.hp > 0
+        ? playMove(attacker, defender, choice, true, context)
+        : null;
+    const waits = use
+      ? getUseWaits(attacker.agileStreak, use)
+      : { target: 0, user: 0 };
 
-    if (canAct(attacker, context) && attacker.hp > 0) {
-      playMove(attacker, defender, choice, true, context);
+    if (use) {
+      attacker.agileStreak =
+        use.style === "agile" ? attacker.agileStreak + 1 : 0;
     }
 
     if (your.hp > 0 && their.hp > 0) {
@@ -819,7 +946,11 @@ const playTimeline = (
     }
 
     attacker.flinched = false;
-    next.set(attacker, (next.get(attacker) ?? 0) + getActionTime(attacker));
+    next.set(
+      attacker,
+      (next.get(attacker) ?? 0) + getActionTime(attacker) + waits.user,
+    );
+    next.set(defender, (next.get(defender) ?? 0) + waits.target);
     logFaints([your, their], context);
 
     if (your.hp <= 0 || their.hp <= 0) {
