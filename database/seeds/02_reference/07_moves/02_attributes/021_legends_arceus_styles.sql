@@ -12,7 +12,9 @@
 -- ============================================================================
 -- Legends: Arceus move numbers in each style: standard, agile and strong.
 -- Teleport, Mimic, Splash and Struggle can never be mastered, so they have
--- only their standard row.
+-- only their standard row. Bulbapedia's Move mastery table leaves out the
+-- added effects of ten moves (Ancient Power, Close Combat, Rest and others):
+-- their chance and turns are the game's alone.
 -- Table: reference.move_style_attributes
 -- ============================================================================
 
@@ -265,11 +267,11 @@ VALUES
   -- Acid Armor, strong style, in Legends: Arceus
   (151, 22, 'strong', NULL, NULL, 5, 0, NULL, 7, 0, NULL, NULL),
   -- Rest, standard style, in Legends: Arceus
-  (156, 22, 'standard', NULL, NULL, 0, 0, NULL, NULL, 0, NULL, 75),
+  (156, 22, 'standard', NULL, NULL, 0, 0, NULL, 4, 0, NULL, 75),
   -- Rest, agile style, in Legends: Arceus
-  (156, 22, 'agile', NULL, NULL, -3, 0, NULL, NULL, 0, NULL, 50),
+  (156, 22, 'agile', NULL, NULL, -3, 0, NULL, 4, 0, NULL, 50),
   -- Rest, strong style, in Legends: Arceus
-  (156, 22, 'strong', NULL, NULL, 5, 0, NULL, NULL, 0, NULL, 100),
+  (156, 22, 'strong', NULL, NULL, 5, 0, NULL, 4, 0, NULL, 100),
   -- Rock Slide, standard style, in Legends: Arceus
   (157, 22, 'standard', 75, 90, 0, 3, NULL, NULL, 0, NULL, NULL),
   -- Rock Slide, agile style, in Legends: Arceus
@@ -393,11 +395,11 @@ VALUES
   -- Crunch, strong style, in Legends: Arceus
   (242, 22, 'strong', 100, 100, 5, 0, 40, 4, 0, NULL, NULL),
   -- Ancient Power, standard style, in Legends: Arceus
-  (246, 22, 'standard', 60, 100, 0, 0, NULL, NULL, 0, NULL, NULL),
+  (246, 22, 'standard', 60, 100, 0, 0, 20, 3, 0, NULL, NULL),
   -- Ancient Power, agile style, in Legends: Arceus
-  (246, 22, 'agile', 45, 100, 0, 3, NULL, NULL, 0, NULL, NULL),
+  (246, 22, 'agile', 45, 100, 0, 3, 20, 2, 0, NULL, NULL),
   -- Ancient Power, strong style, in Legends: Arceus
-  (246, 22, 'strong', 75, 100, 5, 0, NULL, NULL, 0, NULL, NULL),
+  (246, 22, 'strong', 75, 100, 5, 0, 40, 4, 0, NULL, NULL),
   -- Shadow Ball, standard style, in Legends: Arceus
   (247, 22, 'standard', 80, 100, 0, 0, 20, 3, 0, NULL, NULL),
   -- Shadow Ball, agile style, in Legends: Arceus
@@ -429,17 +431,17 @@ VALUES
   -- Air Cutter, strong style, in Legends: Arceus
   (314, 22, 'strong', 75, 100, 5, 0, NULL, NULL, 2, NULL, NULL),
   -- Overheat, standard style, in Legends: Arceus
-  (315, 22, 'standard', 110, 90, 0, 0, NULL, NULL, 0, NULL, NULL),
+  (315, 22, 'standard', 110, 90, 0, 0, 100, 3, 0, NULL, NULL),
   -- Overheat, agile style, in Legends: Arceus
-  (315, 22, 'agile', 90, 90, 0, 3, NULL, NULL, 0, NULL, NULL),
+  (315, 22, 'agile', 90, 90, 0, 3, 100, 3, 0, NULL, NULL),
   -- Overheat, strong style, in Legends: Arceus
-  (315, 22, 'strong', 130, 100, 5, 0, NULL, NULL, 0, NULL, NULL),
+  (315, 22, 'strong', 130, 100, 5, 0, 100, 3, 0, NULL, NULL),
   -- Silver Wind, standard style, in Legends: Arceus
-  (318, 22, 'standard', 60, 100, 0, 0, NULL, NULL, 0, NULL, NULL),
+  (318, 22, 'standard', 60, 100, 0, 0, 20, 3, 0, NULL, NULL),
   -- Silver Wind, agile style, in Legends: Arceus
-  (318, 22, 'agile', 45, 100, 0, 3, NULL, NULL, 0, NULL, NULL),
+  (318, 22, 'agile', 45, 100, 0, 3, 20, 2, 0, NULL, NULL),
   -- Silver Wind, strong style, in Legends: Arceus
-  (318, 22, 'strong', 75, 100, 5, 0, NULL, NULL, 0, NULL, NULL),
+  (318, 22, 'strong', 75, 100, 5, 0, 40, 4, 0, NULL, NULL),
   -- Extrasensory, standard style, in Legends: Arceus
   (326, 22, 'standard', 70, 100, 0, 3, NULL, NULL, 0, NULL, NULL),
   -- Extrasensory, agile style, in Legends: Arceus
@@ -507,11 +509,11 @@ VALUES
   -- Roost, strong style, in Legends: Arceus
   (355, 22, 'strong', NULL, NULL, 5, 0, NULL, NULL, 0, NULL, 70),
   -- Close Combat, standard style, in Legends: Arceus
-  (370, 22, 'standard', 100, 100, 0, 0, NULL, NULL, 0, NULL, NULL),
+  (370, 22, 'standard', 100, 100, 0, 0, 100, 3, 0, NULL, NULL),
   -- Close Combat, agile style, in Legends: Arceus
-  (370, 22, 'agile', 80, 100, 0, 3, NULL, NULL, 0, NULL, NULL),
+  (370, 22, 'agile', 80, 100, 0, 3, 100, 3, 0, NULL, NULL),
   -- Close Combat, strong style, in Legends: Arceus
-  (370, 22, 'strong', 120, 100, 5, 0, NULL, NULL, 0, NULL, NULL),
+  (370, 22, 'strong', 120, 100, 5, 0, 100, 3, 0, NULL, NULL),
   -- Flare Blitz, standard style, in Legends: Arceus
   (394, 22, 'standard', 100, 100, 0, 0, 20, 3, 0, -33, NULL),
   -- Flare Blitz, agile style, in Legends: Arceus
@@ -681,17 +683,17 @@ VALUES
   -- Flash Cannon, strong style, in Legends: Arceus
   (430, 22, 'strong', 100, 100, 5, 0, 40, 4, 0, NULL, NULL),
   -- Draco Meteor, standard style, in Legends: Arceus
-  (434, 22, 'standard', 110, 90, 0, 0, NULL, NULL, 0, NULL, NULL),
+  (434, 22, 'standard', 110, 90, 0, 0, 100, 3, 0, NULL, NULL),
   -- Draco Meteor, agile style, in Legends: Arceus
-  (434, 22, 'agile', 90, 90, 0, 3, NULL, NULL, 0, NULL, NULL),
+  (434, 22, 'agile', 90, 90, 0, 3, 100, 3, 0, NULL, NULL),
   -- Draco Meteor, strong style, in Legends: Arceus
-  (434, 22, 'strong', 130, 100, 5, 0, NULL, NULL, 0, NULL, NULL),
+  (434, 22, 'strong', 130, 100, 5, 0, 100, 3, 0, NULL, NULL),
   -- Leaf Storm, standard style, in Legends: Arceus
-  (437, 22, 'standard', 110, 90, 0, 0, NULL, NULL, 0, NULL, NULL),
+  (437, 22, 'standard', 110, 90, 0, 0, 100, 3, 0, NULL, NULL),
   -- Leaf Storm, agile style, in Legends: Arceus
-  (437, 22, 'agile', 90, 90, 0, 3, NULL, NULL, 0, NULL, NULL),
+  (437, 22, 'agile', 90, 90, 0, 3, 100, 3, 0, NULL, NULL),
   -- Leaf Storm, strong style, in Legends: Arceus
-  (437, 22, 'strong', 130, 100, 5, 0, NULL, NULL, 0, NULL, NULL),
+  (437, 22, 'strong', 130, 100, 5, 0, 100, 3, 0, NULL, NULL),
   -- Cross Poison, standard style, in Legends: Arceus
   (440, 22, 'standard', 70, 100, 0, 0, 20, 3, 1, NULL, NULL),
   -- Cross Poison, agile style, in Legends: Arceus
@@ -789,11 +791,11 @@ VALUES
   -- Seed Flare, strong style, in Legends: Arceus
   (465, 22, 'strong', 120, 100, 5, 0, 40, 4, 0, NULL, NULL),
   -- Ominous Wind, standard style, in Legends: Arceus
-  (466, 22, 'standard', 60, 100, 0, 0, NULL, NULL, 0, NULL, NULL),
+  (466, 22, 'standard', 60, 100, 0, 0, 20, 3, 0, NULL, NULL),
   -- Ominous Wind, agile style, in Legends: Arceus
-  (466, 22, 'agile', 45, 100, 0, 3, NULL, NULL, 0, NULL, NULL),
+  (466, 22, 'agile', 45, 100, 0, 3, 20, 2, 0, NULL, NULL),
   -- Ominous Wind, strong style, in Legends: Arceus
-  (466, 22, 'strong', 75, 100, 5, 0, NULL, NULL, 0, NULL, NULL),
+  (466, 22, 'strong', 75, 100, 5, 0, 40, 4, 0, NULL, NULL),
   -- Shadow Force, standard style, in Legends: Arceus
   (467, 22, 'standard', 100, 100, 3, 0, NULL, 3, 0, NULL, NULL),
   -- Shadow Force, agile style, in Legends: Arceus
@@ -945,11 +947,11 @@ VALUES
   -- Stone Axe, strong style, in Legends: Arceus
   (830, 22, 'strong', 80, 100, 5, 0, 100, 4, 2, NULL, NULL),
   -- Springtide Storm, standard style, in Legends: Arceus
-  (831, 22, 'standard', 95, 80, 0, 0, NULL, NULL, 0, NULL, NULL),
+  (831, 22, 'standard', 95, 80, 0, 0, 30, 3, 0, NULL, NULL),
   -- Springtide Storm, agile style, in Legends: Arceus
-  (831, 22, 'agile', 75, 80, 0, 3, NULL, NULL, 0, NULL, NULL),
+  (831, 22, 'agile', 75, 80, 0, 3, 30, 2, 0, NULL, NULL),
   -- Springtide Storm, strong style, in Legends: Arceus
-  (831, 22, 'strong', 115, 90, 5, 0, NULL, NULL, 0, NULL, NULL),
+  (831, 22, 'strong', 115, 90, 5, 0, 50, 4, 0, NULL, NULL),
   -- Mystical Power, standard style, in Legends: Arceus
   (832, 22, 'standard', 70, 90, 0, 0, 100, 3, 0, NULL, NULL),
   -- Mystical Power, agile style, in Legends: Arceus
@@ -987,11 +989,11 @@ VALUES
   -- Victory Dance, strong style, in Legends: Arceus
   (837, 22, 'strong', NULL, NULL, 5, 0, NULL, 5, 0, NULL, NULL),
   -- Headlong Rush, standard style, in Legends: Arceus
-  (838, 22, 'standard', 100, 100, 0, 0, NULL, NULL, 0, NULL, NULL),
+  (838, 22, 'standard', 100, 100, 0, 0, 100, 3, 0, NULL, NULL),
   -- Headlong Rush, agile style, in Legends: Arceus
-  (838, 22, 'agile', 80, 100, 0, 3, NULL, NULL, 0, NULL, NULL),
+  (838, 22, 'agile', 80, 100, 0, 3, 100, 3, 0, NULL, NULL),
   -- Headlong Rush, strong style, in Legends: Arceus
-  (838, 22, 'strong', 120, 100, 5, 0, NULL, NULL, 0, NULL, NULL),
+  (838, 22, 'strong', 120, 100, 5, 0, 100, 3, 0, NULL, NULL),
   -- Barb Barrage, standard style, in Legends: Arceus
   (839, 22, 'standard', 60, 100, 0, 0, 30, 3, 0, NULL, NULL),
   -- Barb Barrage, agile style, in Legends: Arceus
