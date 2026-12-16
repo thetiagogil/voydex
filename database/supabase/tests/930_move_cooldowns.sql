@@ -1,12 +1,14 @@
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
 -- Legends: Z-A moves have a cooldown instead of PP, a wind-up and an
--- execution, and their own power where the game changed it (#532). The
--- battle estimate plays the game's battles as a race of cooldowns.
+-- execution, and their own power where the game changed it (#532). Bosses
+-- (rogue Megas) use their own versions of moves and are many times stronger
+-- than their plain selves. The battle estimate plays the game's battles as a
+-- race of cooldowns.
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (7);
+    plan (11);
 SELECT
     IS ((
             SELECT
@@ -101,6 +103,55 @@ SELECT
                         AND move_availability.version_group_id = 26)),
                 0,
                 'Legends: Z-A only changes moves you can use in it');
+SELECT
+    results_eq ($$
+        SELECT
+            moves.slug::text, power, cooldown_seconds, wind_up_frames, execution_frames, hits FROM reference.move_boss_attributes
+            JOIN reference.moves ON moves.id = move_boss_attributes.move_id
+            WHERE
+                version_group_id = 26
+                AND moves.slug IN ('outrage', 'water-pulse', 'air-slash')
+            ORDER BY moves.slug $$, $$
+            VALUES ('air-slash'::text, 25, 7, 30, 10, 1), ('outrage', 17, NULL::integer, 30, 30, 1), ('water-pulse', 7, NULL::integer, 30, 40, 6) $$, 'Sample boss versions of moves from the game');
+SELECT
+    IS ((
+            SELECT
+                count(*)::integer
+            FROM
+                tracking.mainline_opponent_boss_strengths
+                JOIN tracking.mainline_opponent_team_members AS members ON members.id = mainline_opponent_boss_strengths.team_member_id
+            WHERE
+                members.version_group_id IN (26, 27)),
+            41,
+            'Every rogue Mega battle in Legends: Z-A and Mega Dimension, and the final Zygarde, has its boss strength');
+SELECT
+    IS ((
+            SELECT
+                count(*)::integer
+            FROM
+                tracking.mainline_opponent_boss_strengths
+                JOIN tracking.mainline_opponent_team_members AS members ON members.id = mainline_opponent_boss_strengths.team_member_id
+            WHERE
+                members.ally_opponent_id IS NOT NULL
+                OR EXISTS (
+                    SELECT
+                    FROM
+                        tracking.mainline_opponent_team_members AS others
+                    WHERE
+                        others.battle_id = members.battle_id
+                        AND others.ally_opponent_id IS NULL
+                        AND others.id <> members.id)),
+                0,
+                'A boss is the only Pokémon its side has in its battle');
+SELECT
+    results_eq ($$
+        SELECT
+            members.battle_id, hp_multiplier, special_attack_multiplier, cuts_non_plus_damage, cuts_super_effective_damage FROM tracking.mainline_opponent_boss_strengths
+            JOIN tracking.mainline_opponent_team_members AS members ON members.id = mainline_opponent_boss_strengths.team_member_id
+            WHERE
+                members.battle_id IN (26009, 26020, 26049, 26066)
+            ORDER BY members.battle_id $$, $$
+            VALUES (26009, 22.0, 1.0, TRUE, TRUE), (26020, 13.0, 1.3, TRUE, TRUE), (26049, 12.0, 1.0, FALSE, FALSE), (26066, 34.0, 2.0, FALSE, TRUE) $$, 'Rogue Mega Absol has 22 times its HP, Hawlucha more Sp. Atk, the endgame Megas no damage cut and Zygarde its phases added up');
 SELECT
     *
 FROM

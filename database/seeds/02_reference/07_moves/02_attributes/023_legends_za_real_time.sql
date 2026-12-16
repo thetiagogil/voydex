@@ -11,8 +11,8 @@
 -- ============================================================================
 -- Every move Pokemon can use in Legends: Z-A and Mega Dimension: its base
 -- cooldown in seconds, its wind-up and execution in frames (30 a second), how
--- many times it hits and how long its timed effect lasts. Plus Moves and the
--- moves rogue Mega Evolutions use instead are left out.
+-- many times it hits and how long its timed effect lasts. Plus Moves are left
+-- out, and the boss versions rogue Megas use are in 024_legends_za_boss.sql.
 -- Table: reference.move_real_time_attributes
 -- ============================================================================
 
