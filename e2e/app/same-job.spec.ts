@@ -58,6 +58,8 @@ const heights: Record<string, Record<string, number[]>> = {
   "tag-label": { lg: [36], md: [28] },
   "text-link": { inline: [], standalone: [36] },
 };
+/* A joined button's part found off its group's top or bottom: never right. */
+const notLevel = "button-group-part";
 /* A segment switch is measured as its track; every other set by its options. */
 const segmentTrack: Record<string, number[]> = { md: [48], sm: [36] };
 
@@ -81,13 +83,32 @@ const readControls = (page: Page) =>
           Number(style.opacity) > 0
         );
       };
+      /*
+       * The height a button's one line of words asks for: the line, the
+       * padding and its 1.5px outline at top and bottom (every button
+       * has it). Chrome rounds both the line and the outline down, so a
+       * button that asks for 36.75px draws at 36px there and sticks out
+       * in Safari (#544).
+       */
+      const asked = (element: Element, slot: string) => {
+        const style = getComputedStyle(element);
+        const line = parseFloat(style.lineHeight);
+        if (slot !== "button" || !element.textContent?.trim()) return 0;
+        if (Number.isNaN(line)) return 0;
+        return (
+          line +
+          parseFloat(style.paddingTop) +
+          parseFloat(style.paddingBottom) +
+          3
+        );
+      };
       const measure = (element: Element, slot: string) => {
         const box = element.getBoundingClientRect();
         const radius = parseFloat(
           getComputedStyle(element).borderTopLeftRadius,
         );
         found.push({
-          height: round(box.height),
+          height: round(Math.max(box.height, asked(element, slot))),
           name: nameOf(element),
           pill: radius >= box.height / 2 - 0.5,
           size: element.getAttribute("data-size") ?? "",
@@ -131,6 +152,32 @@ const readControls = (page: Page) =>
         }
       }
 
+      /* The parts of a joined button stand level: same top, same bottom. */
+      for (const group of document.querySelectorAll(
+        '[data-slot="button-group"]',
+      )) {
+        if (!shows(group)) continue;
+        const outer = group.getBoundingClientRect();
+        for (const part of group.querySelectorAll(
+          ":scope > button, :scope > a",
+        )) {
+          const box = part.getBoundingClientRect();
+          if (
+            Math.abs(box.top - outer.top) > 0.5 ||
+            Math.abs(box.bottom - outer.bottom) > 0.5
+          ) {
+            found.push({
+              height: round(box.height),
+              name: nameOf(part),
+              pill: true,
+              size: "",
+              slot: "button-group-part",
+              variant: `group ${round(outer.height)}px`,
+            });
+          }
+        }
+      }
+
       return found;
     },
     { slots: Object.keys(heights) },
@@ -141,6 +188,7 @@ const expectedFor = (control: Measured) => {
     return segmentTrack[control.size] ?? [];
   }
   if (control.slot === "segmented-option") return [36];
+  if (control.slot === notLevel) return [];
   const bySize = heights[control.slot] ?? {};
   return bySize[control.size] ?? bySize[""] ?? [];
 };
