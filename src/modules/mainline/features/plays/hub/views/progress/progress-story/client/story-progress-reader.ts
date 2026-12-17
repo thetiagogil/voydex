@@ -9,7 +9,7 @@ import { getPlayTeamSnapshotFormIds } from "@/modules/mainline/features/plays/sh
 import { readFormTypeSlugs } from "@/modules/reference/features/pokemon/server/form-type-reader";
 import { getStoryStepsForGame } from "../data/story-route-model";
 import {
-  getRuledOutDecisionFormIds,
+  getStoryDecisionFormIds,
   groupStoryPlacePokemon,
   type StoryPlaceEncounterRow,
 } from "../data/story-place-pokemon";
@@ -40,7 +40,7 @@ type PlaceEncounterRow = {
  * place, read with the Story so a place opens with them at once: the Play's
  * own game only (a Red Play never lists Blue's), grouped by how you meet
  * them, levels included, and who hands over the ones handed over (#322).
- * A one-off Pokémon the Play's recorded choices ruled out is left off.
+ * A one-off Pokémon a Story choice offers is left off: its choice shows it.
  */
 const readStoryPlacePokemon = async (
   supabase: ServerSupabaseClient,
@@ -48,7 +48,7 @@ const readStoryPlacePokemon = async (
   generationId: number | null,
   versionGroupIds: number[],
   locationIds: number[],
-  ruledOutFormIds: ReadonlyMap<number, ReadonlySet<number>>,
+  decisionFormIds: ReadonlyMap<number, ReadonlySet<number>>,
 ): Promise<StoryPlacePokemonSource[]> => {
   if (!locationIds.length || !versionGroupIds.length) {
     return [];
@@ -129,7 +129,7 @@ const readStoryPlacePokemon = async (
   return [...byPlace.values()].map((place) => ({
     groups: groupStoryPlacePokemon(
       place.rows,
-      ruledOutFormIds.get(place.versionGroup),
+      decisionFormIds.get(place.versionGroup),
     ),
     location_id: place.location,
     version_group_id: place.versionGroup,
@@ -289,7 +289,7 @@ export const readMainlinePlayStoryProgress = async (
       generationId,
       versionGroupIds,
       pokemonLocationIds,
-      getRuledOutDecisionFormIds(milestones),
+      getStoryDecisionFormIds(milestones),
     ),
     readMainlinePlayMilestoneSubjects(supabase, {
       generationId,

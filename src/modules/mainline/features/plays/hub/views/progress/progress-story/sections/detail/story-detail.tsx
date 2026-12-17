@@ -10,10 +10,7 @@ import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";
-import {
-  getStoryChoiceFormIds,
-  getStoryHandoverGroups,
-} from "../../data/story-place-pokemon";
+import { isStoryHandoverGroup } from "../../data/story-place-pokemon";
 import type { StoryMilestone, StoryPlace, StoryScope } from "../../types";
 import { StoryBattleReport } from "../battles/story-battle-report";
 import {
@@ -28,7 +25,7 @@ import {
 } from "./story-milestone-battles";
 import { StoryMilestoneDetail } from "./story-milestone-detail";
 import { StoryPlaceDetail } from "./story-place-detail";
-import { StoryPokemonRows } from "./story-place-pokemon-list";
+import { StoryPokemonByWay } from "./story-place-pokemon-list";
 
 /* What the detail shows: a milestone, or a place on the way to one. */
 export type StoryDetailTarget =
@@ -136,13 +133,10 @@ export const StoryDetail = ({
   }
 
   const milestone = target.kind === "milestone" ? target.milestone : null;
-  /* What's handed over where it happens, less what a choice offers. */
+  /* What's handed over where it happens (a choice's Pokémon are its own). */
   const handedOver = milestone?.place
-    ? getStoryHandoverGroups(
-        scope.placePokemon.get(milestone.place.id) ?? [],
-        getStoryChoiceFormIds(
-          scope.sections.flatMap((section) => section.milestones),
-        ),
+    ? (scope.placePokemon.get(milestone.place.id) ?? []).filter(
+        isStoryHandoverGroup,
       )
     : [];
   const name =
@@ -224,7 +218,7 @@ export const StoryDetail = ({
           heading={layout === "panel" ? "label" : "title"}
           title="Pokémon handed over here"
         >
-          <StoryPokemonRows groups={handedOver} />
+          <StoryPokemonByWay groups={handedOver} />
         </SheetSection>
       ) : null}
     </>

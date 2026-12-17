@@ -2,7 +2,6 @@ import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/dat
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
 
 import type {
   StoryHandover,
@@ -10,6 +9,11 @@ import type {
   StoryPlacePokemonGroup,
   StoryPlacePokemonWays,
 } from "../../data/story-place-pokemon";
+import {
+  AppIcon,
+  appIcons,
+  type AppIconComponent,
+} from "@/shared/components/app-icon";
 import { FactRow } from "@/shared/components/fact-row";
 
 const imageOf = (pokemon: { name: string; slug: string }) =>
@@ -46,6 +50,11 @@ export const getStoryHandoverSource = (
   return `From ${afterVerb(giver)}`;
 };
 
+/* A way's icon; a place's pin for a way without one of its own. */
+const getWayIcon = (waySlug: string) =>
+  (appIcons.ways as Record<string, AppIconComponent>)[waySlug] ??
+  appIcons.product.location;
+
 /* Its levels, nickname, held item and price, in one quiet line. */
 const getStoryPokemonFacts = (pokemon: StoryPlacePokemon) =>
   [
@@ -55,69 +64,103 @@ const getStoryPokemonFacts = (pokemon: StoryPlacePokemon) =>
     pokemon.handover?.price,
   ].filter((fact) => Boolean(fact));
 
+/* Pokémon of one way that share who hands them over and when. */
+type StoryPokemonSet = {
+  /* "From Primo. Tell him the right password"; null in the wild. */
+  caption: string | null;
+  pokemon: StoryPlacePokemon[];
+};
+
 /*
- * Each way's Pokémon as one line apiece: name and levels, and for one
- * handed over (#322), who gives it and when, a trade's ask beside it.
+ * A way's Pokémon in sets that share one line of words (#538): who hands
+ * them over and when, said once for the three starters Birch offers
+ * together. A way met in the wild is one set without words.
  */
-export const StoryPokemonRows = ({
+export const getStoryPokemonSets = (
+  group: StoryPlacePokemonGroup,
+): StoryPokemonSet[] => {
+  const sets = new Map<string, StoryPokemonSet>();
+
+  for (const pokemon of group.pokemon) {
+    const source = pokemon.handover
+      ? getStoryHandoverSource(group.waySlug, pokemon.handover)
+      : null;
+    const condition = pokemon.handover?.condition ?? null;
+    const caption =
+      source && condition ? `${source}. ${condition}` : (source ?? condition);
+    const key = caption ?? "";
+    const set =
+      sets.get(key) ?? sets.set(key, { caption, pokemon: [] }).get(key)!;
+
+    set.pokemon.push(pokemon);
+  }
+
+  return [...sets.values()];
+};
+
+/*
+ * One Pokémon at a place, the one look for every way: its name, its
+ * types as icons and facts on three lines beside a bigger picture, so a
+ * place's types read at a glance and two still fit side by side on a phone.
+ */
+const StoryPokemonLine = ({ pokemon }: { pokemon: StoryPlacePokemon }) => (
+  <li className="flex min-w-0 items-center gap-3">
+    <PokemonAvatar
+      className="size-14 shrink-0"
+      decorative
+      imageUrl={imageOf(pokemon)}
+      name={pokemon.name}
+      typeSlugs={pokemon.typeSlugs}
+    />
+    <span className="grid min-w-0 gap-0.5">
+      <b className="text-ink copy-strong truncate">{pokemon.name}</b>
+      <span className="flex gap-1">
+        {pokemon.typeSlugs.filter(isPokemonTypeSlug).map((slug) => (
+          <PokemonTypeBadge key={slug} type={slug} display="icon" size="sm" />
+        ))}
+      </span>
+      <FactRow
+        className="text-ink-3 copy-meta"
+        facts={getStoryPokemonFacts(pokemon)}
+      />
+    </span>
+  </li>
+);
+
+/*
+ * A place's Pokémon in full (#538), a part per way in the ways' order: its
+ * icon and name, then its Pokémon two across, one look for all. A Pokémon
+ * met several ways is in each. A gift or a trade sits under one line
+ * saying who and when, said once for the ones that share it.
+ */
+export const StoryPokemonByWay = ({
   groups,
 }: {
   groups: StoryPlacePokemonGroup[];
 }) => (
-  <div className="grid gap-4">
+  <div className="grid gap-6">
     {groups.map((group) => (
-      <section key={group.way} aria-label={group.way} className="grid gap-2">
-        <h4 className="text-ink-2 copy-label">{group.way}</h4>
-        <ul className="grid gap-2">
-          {group.pokemon.map((pokemon) => {
-            const facts = getStoryPokemonFacts(pokemon);
-            const source = pokemon.handover
-              ? getStoryHandoverSource(group.waySlug, pokemon.handover)
-              : null;
-            const tradeFor = pokemon.handover?.tradeFor ?? null;
-
-            return (
-              <li
-                key={pokemon.formId}
-                className="tile flex min-h-14 items-center gap-3"
-              >
-                {tradeFor ? (
-                  <span className="text-ink-3 flex shrink-0 items-center gap-1">
-                    <PokemonAvatar
-                      className="size-8"
-                      decorative
-                      imageUrl={imageOf(tradeFor)}
-                      name={tradeFor.name}
-                      typeSlugs={tradeFor.typeSlugs}
-                    />
-                    <AppIcon icon={appIcons.product.trade} size="sm" />
-                  </span>
-                ) : null}
-                <PokemonAvatar
-                  className="size-10 shrink-0"
-                  decorative
-                  imageUrl={imageOf(pokemon)}
-                  name={pokemon.name}
-                  typeSlugs={pokemon.typeSlugs}
-                />
-                <span className="grid min-w-0">
-                  <b className="text-ink copy-strong truncate">
-                    {pokemon.name}
-                  </b>
-                  <FactRow className="text-ink-3 copy-meta" facts={facts} />
-                  {source ? (
-                    <span className="text-ink-2 copy-meta">{source}</span>
-                  ) : null}
-                  {pokemon.handover?.condition ? (
-                    <span className="text-ink-3 copy-meta">
-                      {pokemon.handover.condition}
-                    </span>
-                  ) : null}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+      <section key={group.way} aria-label={group.way} className="grid gap-3">
+        <h4 className="text-ink copy-label flex items-center gap-2">
+          <AppIcon
+            className="text-ink-2"
+            icon={getWayIcon(group.waySlug)}
+            size="sm"
+          />
+          {group.way}
+        </h4>
+        {getStoryPokemonSets(group).map((set) => (
+          <div key={set.caption ?? ""} className="grid gap-2">
+            {set.caption ? (
+              <p className="text-ink-2 copy-meta">{set.caption}</p>
+            ) : null}
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
+              {set.pokemon.map((pokemon) => (
+                <StoryPokemonLine key={pokemon.formId} pokemon={pokemon} />
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
     ))}
   </div>
@@ -128,8 +171,9 @@ const toTipRows = (pokemon: StoryPlacePokemonWays) =>
   pokemon.ways.map((way) => ({ chip: way.levels, name: way.way }));
 
 /*
- * A place's Pokémon as one row of small round pictures, each once, to read
- * at a glance. Each opens its tip with every way you meet it there and at
+ * A place's Pokémon as one line of small round pictures, each once, every
+ * way together (gifts, trades and Eggs too), to read at a glance in little
+ * room (#538). Each opens its tip with every way you meet it there and at
  * what levels.
  */
 export const StoryPokemonFaces = ({
@@ -147,60 +191,6 @@ export const StoryPokemonFaces = ({
           tipRows={toTipRows(entry)}
           typeSlugs={entry.typeSlugs}
         />
-      </li>
-    ))}
-  </ul>
-);
-
-/*
- * A place's Pokémon in full, one line each: its picture, name and types,
- * then each way you meet it with its levels at the end.
- */
-export const StoryPokemonList = ({
-  pokemon,
-}: {
-  pokemon: StoryPlacePokemonWays[];
-}) => (
-  <ul className="divide-line grid divide-y">
-    {pokemon.map((entry) => (
-      <li
-        key={entry.formId}
-        className="flex items-start gap-3 py-3 first:pt-0 last:pb-0"
-      >
-        <PokemonAvatar
-          className="size-12 shrink-0"
-          decorative
-          imageUrl={imageOf(entry)}
-          name={entry.name}
-          noTip="shown"
-          typeSlugs={entry.typeSlugs}
-        />
-        <div className="grid min-w-0 flex-1 gap-1.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <b className="text-ink copy-strong">{entry.name}</b>
-            <span className="flex flex-wrap items-center gap-1">
-              {entry.typeSlugs.filter(isPokemonTypeSlug).map((slug) => (
-                <PokemonTypeBadge
-                  key={slug}
-                  type={slug}
-                  display="icon-label"
-                  size="sm"
-                />
-              ))}
-            </span>
-          </div>
-          <dl className="grid gap-0.5">
-            {entry.ways.map((way) => (
-              <div
-                key={way.way}
-                className="copy-meta flex justify-between gap-3"
-              >
-                <dt className="text-ink-2">{way.way}</dt>
-                <dd className="text-ink-3 tabular-nums">{way.levels}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
       </li>
     ))}
   </ul>

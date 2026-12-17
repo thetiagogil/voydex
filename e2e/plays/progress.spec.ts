@@ -209,7 +209,7 @@ test.describe("Progress", () => {
     await expect(
       routeDetail.getByRole("button", { name: /^Blue/ }),
     ).toBeVisible();
-    /* Its Pokémon, each once as a small picture, their ways and levels a sheet away. */
+    /* Its Pokémon, each once as a small picture in one line, by way a sheet away. */
     await expect(routeDetail.getByRole("img", { name: "Spearow" })).toBeVisible(
       forTheAnswer,
     );
@@ -218,13 +218,19 @@ test.describe("Progress", () => {
     );
     await routeDetail.getByRole("button", { name: "See details" }).click();
     const details = page.getByRole("dialog", { name: "Pokémon at Route 22" });
-    /* Each Pokémon once, with each rod it bites on: Magikarp the Old Rod, Poliwag the Good Rod. */
+    /* A part per way, each with what bites there: Magikarp on the Old Rod, Poliwag on the Good Rod. */
     await expect(
-      details.getByRole("listitem").filter({ hasText: "Magikarp" }),
-    ).toContainText("Old Rod");
+      details
+        .getByRole("region", { name: "Old Rod" })
+        .getByRole("listitem")
+        .filter({ hasText: "Magikarp" }),
+    ).toBeVisible();
     await expect(
-      details.getByRole("listitem").filter({ hasText: "Poliwag" }),
-    ).toContainText("Good Rod");
+      details
+        .getByRole("region", { name: "Good Rod" })
+        .getByRole("listitem")
+        .filter({ hasText: "Poliwag" }),
+    ).toBeVisible();
     await expect(details.getByText(/rod not recorded/)).toHaveCount(0);
     await page.keyboard.press("Escape");
     await expect(details).toBeHidden();

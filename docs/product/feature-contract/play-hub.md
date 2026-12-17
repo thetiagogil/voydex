@@ -242,7 +242,12 @@ chapter open: it scrolls only when the objective is off the first screen,
 then brings it up under the title bar with the stop before it. It folds the places where nothing happens (a place
 with a battle, a gift or a trade stays) and shows nothing over the
 route: the objective's sheet records it, and so does the red + from any
-page. Which story (where the game has DLC) and every place on the way
+page. A place's Pokémon beside the route are one line of small pictures,
+each once with gifts, trades and Eggs among them, and See details lists
+them by way, two across, name and level, a gift's giver and when said
+once for the ones that share them. A Pokémon a Story choice offers (a
+starter, a fossil, the Dojo's pair) is never listed as a place's gift:
+its choice shows it. Which story (where the game has DLC) and every place on the way
 are its options, behind one button at the end of the Story, Pokédex,
 Collectibles row. On a phone that row is quiet words on a pale-blue band
 under the title bar, and a page's one row of controls (the Pokédex's
