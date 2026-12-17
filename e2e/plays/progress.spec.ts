@@ -31,7 +31,7 @@ test.describe("Progress", () => {
     await expect(page.getByText("1 of 19 milestones")).toBeVisible();
     await expectAccessible(page);
 
-    /* The next objective's stop opens beside the route, with the main button at its foot. */
+    /* The next objective's stop opens beside the route, its main button across from its name. */
     await page.getByRole("button", { name: /^Receive Pokédex/ }).click();
     const sheet = storyDetail(page, "Receive Pokédex");
     await expect(sheet).toContainText("Next objective");
@@ -141,6 +141,58 @@ test.describe("Progress", () => {
     await expect(page.getByText("1 of 19 milestones")).toBeVisible();
   });
 
+  test("hides a chapter's recorded milestones, and remembers it", async ({
+    page,
+  }) => {
+    await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    const route = page.getByRole("region", { name: "Main game route" });
+    const mainStory = route.getByRole("region", { name: "Main Story" });
+
+    await route.getByRole("button", { name: /^Receive Pokédex/ }).click();
+    const panel = storyDetail(page, "Receive Pokédex");
+    const record = panel.getByRole("group", { name: "Record Receive Pokédex" });
+    /* Beside the route, Record stands in the panel's head, level with the name. */
+    const [groupBox, titleBox] = await Promise.all([
+      record.boundingBox(),
+      panel.getByRole("heading", { name: "Receive Pokédex" }).boundingBox(),
+    ]);
+    expect(
+      Math.abs(
+        groupBox!.y +
+          groupBox!.height / 2 -
+          (titleBox!.y + titleBox!.height / 2),
+      ),
+    ).toBeLessThan(4);
+    const saved = waitForAction(page);
+    await record
+      .getByRole("button", { name: "Record Receive Pokédex" })
+      .click();
+    await saved;
+
+    /* Another stop open, so the recorded one isn't the one shown. */
+    await route.getByRole("button", { name: /^Boulder Badge/ }).click();
+    const hide = mainStory.getByRole("switch", { name: "Hide recorded" });
+    await hide.click();
+    await expect(
+      route.getByRole("button", { name: /^Receive Pokédex/ }),
+    ).toHaveCount(0);
+    await expect(
+      route.getByRole("button", { name: /^Boulder Badge/ }),
+    ).toBeVisible();
+
+    await page.reload();
+    await expect(hide).toBeChecked(forTheAnswer);
+    await expect(
+      route.getByRole("button", { name: /^Receive Pokédex/ }),
+    ).toHaveCount(0);
+    await hide.click();
+    await expect(
+      route.getByRole("button", { name: /^Receive Pokédex/ }),
+    ).toBeVisible();
+  });
+
   test("opens a milestone from its stamp", async ({ page }) => {
     /* Wait for the page to finish loading, so the first tap is heard. */
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
@@ -208,12 +260,10 @@ test.describe("Progress", () => {
     await expect(route.getByRole("button", { name: /^Route 2\b/ })).toHaveCount(
       0,
     );
-    /* Collapsed, its milestones are a strip of medallions that still open. */
-    await route
-      .getByRole("list", { name: "Main Story milestones" })
-      .getByRole("button", { name: /^Boulder Badge/ })
-      .click();
-    await expect(storyDetail(page, "Boulder Badge")).toBeVisible();
+    /* Folded, a bar says how far along it is. */
+    await expect(
+      route.getByRole("progressbar", { name: "Main Story progress" }),
+    ).toBeVisible();
     await mainStory.click();
     await route22.first().click();
     const routeDetail = storyDetail(page, "Route 22");

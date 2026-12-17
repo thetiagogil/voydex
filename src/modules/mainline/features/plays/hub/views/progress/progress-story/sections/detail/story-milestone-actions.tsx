@@ -26,18 +26,21 @@ import {
  * size for every milestone. In a linear story it also records the required
  * milestones before it still open; the round arrow beside it offers "Record
  * with your team" and, when there are some, "Record only this one".
- * A recorded one keeps its extras behind one quiet Edit menu, hugging its
- * words beside the route like the Record button, full width in the sheet a
- * phone or tablet opens: the note, the team snapshot, the decision, and marking it
- * incomplete. Adding wears a plus, updating the
- * pencil.
+ * A recorded one keeps its extras behind one quiet Edit menu: the note,
+ * the team snapshot, the decision, and marking it incomplete. Adding wears
+ * a plus, updating the pencil. Beside the route they sit in the panel's
+ * head, across from the milestone's name, so Record says just "Record"
+ * there (#547); in the sheet a phone or tablet opens they fill its foot.
  */
 export const StoryMilestoneActions = ({
   className,
+  inHead = false,
   milestone,
   onAction,
 }: {
   className?: string;
+  /* In the panel's head, beside the milestone's name. */
+  inHead?: boolean;
   milestone: StoryMilestone;
   onAction: (choice: StoryMilestoneChoice) => void;
 }) => {
@@ -46,21 +49,22 @@ export const StoryMilestoneActions = ({
     const earlierCount = milestone.earlierToRecord.length;
 
     /*
-     * The panel's main button. It hugs its words like every button, and
-     * only fills the row in the sheet a phone or tablet opens. Where there
-     * is another way to record it, its arrow offers them (as the Planner's
-     * Random team offers its other ways).
+     * The main button. It hugs its words in the panel's head, and fills the
+     * row in the sheet a phone or tablet opens. Where there is another way
+     * to record it, its arrow offers them (as the Planner's Random team
+     * offers its other ways).
      */
     return (
       <ButtonGroup
         aria-label={`Record ${milestone.name}`}
-        className={cn("w-full min-w-0 lg:w-fit lg:max-w-full", className)}
+        className={cn(inHead ? "shrink-0" : "w-full min-w-0", className)}
       >
         <RecordMilestoneButton
           disabled={!milestone.isAvailable}
           onClick={() => onAction("complete")}
-          label={`Record ${milestone.name}`}
-          className="min-w-0 flex-1 sm:whitespace-normal"
+          label={inHead ? "Record" : `Record ${milestone.name}`}
+          aria-label={inHead ? `Record ${milestone.name}` : undefined}
+          className={inHead ? undefined : "min-w-0 flex-1 sm:whitespace-normal"}
         />
         {keepsTeam || earlierCount ? (
           <DropdownMenu>
@@ -113,7 +117,7 @@ export const StoryMilestoneActions = ({
           <Button
             type="button"
             variant="secondary"
-            className={cn("w-full lg:w-fit", className)}
+            className={cn(inHead ? "shrink-0" : "w-full", className)}
           />
         }
       >
@@ -121,7 +125,10 @@ export const StoryMilestoneActions = ({
         Edit
         <AppIcon icon={appIcons.actions.expand} inline="end" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-auto min-w-56">
+      <DropdownMenuContent
+        align={inHead ? "end" : "start"}
+        className="w-auto min-w-56"
+      >
         <DropdownMenuItem onClick={() => onAction("note")}>
           <AppIcon
             icon={hasNote ? appIcons.actions.edit : appIcons.actions.create}

@@ -101,6 +101,16 @@ const buttonStyles = cva(
         className: "text-15 [&_svg:not([class*='size-'])]:size-4",
       },
       /*
+       * A label that wraps keeps tight lines, so one line with its padding
+       * and outline still fits the 36px every button stands at (#544).
+       * Here, after the text size, because a text size drops an earlier
+       * line height when the classes merge.
+       */
+      {
+        wrap: true,
+        className: "leading-tight",
+      },
+      /*
        * The trail's own size: its words, no height of its own. On phones
        * its tap reaches 12px past its words above and below, a whole 44px.
        */
