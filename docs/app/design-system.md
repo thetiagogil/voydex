@@ -839,10 +839,12 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   (`StoryChapterCard`) with its milestones as stops down one vertical line
   (solid in the progress tint behind you, dashed ahead, dotted to an
   optional stop) and the places on the way between them as small quiet
-  dots. Every chapter folds from its head (Expand / Collapse); only the one
-  you're in starts open, with no outline round it (an accent outline reads
-  as an error), and a folded one shows its milestones as a strip of small
-  medallions. A stop is its `MilestoneMarker`
+  dots. Every chapter folds from its whole head (Expand / Collapse), marked
+  by the accordion's quiet grey arrow; only the one you're in starts open,
+  with no outline round it (an accent outline reads as an error), and a
+  folded one shows a thin `Progress` bar with its percent, the same count
+  as its head, and a line for its optional milestones. A chapter with
+  optional milestones has a small Hide recorded `Switch` in its head. A stop is its `MilestoneMarker`
   (`lg`) with its name and one quiet line beside it (its place, then where
   it stands); a recorded one is a row of its own, loud where you remember:
   flat, in a soft tint of its badge's type with a thin line a step deeper,
@@ -854,7 +856,8 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   (the Pokémon you chose, the team then); stops still ahead sink back (a grey
   ring on `bg-surface-2`, a quieter name that keeps 4.5:1), and the one open
   wears a `ring-select-ink` ring. From 1024px the open stop or place shows
-  in a sticky panel beside the route (`ListWithPanel`, as Team's roster)
+  in a sticky panel beside the route (`ListWithPanel`, as Team's roster),
+  its Record or Edit in the panel's head across from its name
   and a battle opens in a sheet over it; below, everything opens in an
   `OverlaySheet`.
 - Keep `src/app` routes thin; real UI lives in `src/modules`, `src/features`

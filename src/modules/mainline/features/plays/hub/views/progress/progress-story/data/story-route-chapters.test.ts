@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { StoryMilestone, StoryScope, StorySection } from "../types";
 import {
+  countStoryChapter,
   findStopChapterKey,
   getCurrentChapterKey,
   splitStoryRouteChapters,
@@ -50,7 +51,6 @@ describe("getCurrentChapterKey", () => {
 
 describe("splitStoryRouteChapters", () => {
   const sign = (sectionId: number): StoryRouteEntry => ({
-    count: "1 of 1",
     key: `sign-${sectionId}`,
     kind: "sign",
     name: `Chapter ${sectionId}`,
@@ -125,5 +125,35 @@ describe("splitStoryRouteChapters", () => {
     expect(findStopChapterKey(blocks, 31)).toBe("sign-3");
     expect(findStopChapterKey(blocks, 99)).toBeNull();
     expect(findStopChapterKey(blocks, null)).toBeNull();
+  });
+});
+
+describe("countStoryChapter", () => {
+  const stop = (isCompleted: boolean, optional: boolean) => ({
+    milestone: { isCompleted } as StoryMilestone,
+    optional,
+  });
+
+  it("counts the required milestones, the optional ones apart", () => {
+    expect(
+      countStoryChapter([
+        stop(true, false),
+        stop(false, false),
+        stop(true, true),
+        stop(false, true),
+        stop(false, true),
+      ]),
+    ).toEqual({ done: 1, optionalDone: 1, optionalTotal: 3, total: 2 });
+  });
+
+  /* Post Game in Omega Ruby once said "1 of 1" beside 21 milestones. */
+  it("counts every milestone where none is required", () => {
+    expect(
+      countStoryChapter([
+        stop(true, true),
+        stop(true, true),
+        stop(false, true),
+      ]),
+    ).toEqual({ done: 2, optionalDone: 0, optionalTotal: 0, total: 3 });
   });
 });

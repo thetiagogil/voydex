@@ -1,4 +1,4 @@
-import type { StoryScope } from "../types";
+import type { StoryMilestone, StoryScope } from "../types";
 import type { StoryRouteBlock, StoryRouteEntry } from "./story-route-model";
 
 type StoryRouteSignEntry = Extract<StoryRouteEntry, { kind: "sign" }>;
@@ -86,4 +86,29 @@ export const findStopChapterKey = (
   }
 
   return null;
+};
+
+/* A chapter's milestone and whether the Story needs it. */
+export type StoryChapterStop = {
+  milestone: StoryMilestone;
+  optional: boolean;
+};
+
+/*
+ * How far through a chapter you are: its required milestones, or every one
+ * where none is required (side content), and its optional ones apart.
+ */
+export const countStoryChapter = (stops: StoryChapterStop[]) => {
+  const required = stops.filter((stop) => !stop.optional);
+  const counted = required.length ? required : stops;
+  const optional = required.length ? stops.filter((stop) => stop.optional) : [];
+  const recorded = (list: StoryChapterStop[]) =>
+    list.filter((stop) => stop.milestone.isCompleted).length;
+
+  return {
+    done: recorded(counted),
+    optionalDone: recorded(optional),
+    optionalTotal: optional.length,
+    total: counted.length,
+  };
 };

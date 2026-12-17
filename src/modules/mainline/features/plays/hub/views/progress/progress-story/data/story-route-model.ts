@@ -27,7 +27,6 @@ import type {
 
 export type StoryRouteEntry =
   | {
-      count: string;
       key: string;
       kind: "sign";
       name: string;
@@ -121,15 +120,6 @@ export const getStoryStepsForGame = <
     });
 };
 
-export const formatStoryCount = (sections: StorySection[]) => {
-  const total = sections.reduce((sum, section) => sum + section.totalCount, 0);
-  const milestones = sections.flatMap((section) => section.milestones);
-
-  return total
-    ? `${sections.reduce((sum, section) => sum + section.completedCount, 0)} of ${total}`
-    : `${milestones.filter((milestone) => milestone.isCompleted).length} of ${milestones.length}`;
-};
-
 /* Every required milestone recorded, or every milestone where none is required. */
 export const isStoryFinished = (milestones: StoryMilestone[]) => {
   const required = milestones.filter(
@@ -155,7 +145,6 @@ const stop = (milestone: StoryMilestone, optional: boolean) => ({
 });
 
 const sign = (section: StorySection, reached: boolean): StoryRouteEntry => ({
-  count: formatStoryCount([section]),
   key: `sign-${section.id}`,
   kind: "sign",
   name: section.name,
@@ -173,7 +162,6 @@ const anyTimeEntries = (
   milestones.length
     ? [
         {
-          count: `${milestones.filter((milestone) => milestone.isCompleted).length} of ${milestones.length}`,
           key: `sign-any-time`,
           kind: "sign",
           name,

@@ -42,12 +42,15 @@ the route follows it: the places the story passes sit between the milestones
 as quiet stops (Route 1, Viridian City, back to Pallet Town for the Pokédex),
 a place coming back as often as the story returns to it, and side content
 where the walkthrough meets it. Each chapter is its own card that folds; only
-the one you're in starts open, and a folded one shows its milestones as a
-strip. The line is solid behind you and dashed ahead; stops still
+the one you're in starts open, and a folded one shows how far along it is as
+a bar, with a line for its optional milestones. A chapter with optional
+milestones has a Hide recorded switch in its head, kept on the device, that
+takes its recorded milestones and the places before them off the route. The line is solid behind you and dashed ahead; stops still
 ahead are quieter, so how far you've come reads at a glance. The page head shows normalized Story
 completion, and a game with DLC switches journeys there. A stop or place
 opens beside the route from 1024px (your next objective until you pick
-another) and in a bottom sheet below: a milestone with its battles inside,
+another), with Record or Edit across from its name, and in a bottom sheet
+below, with them at its foot: a milestone with its battles inside,
 one line per battle with its verdict, and the battle's full report in the
 same place with a way back; a place with its full note, the battles fought
 there and the Pokémon found there (read with the Story, so a place opens with
