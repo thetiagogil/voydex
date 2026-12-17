@@ -24,6 +24,7 @@ import {
 import { countStoryPlaceHandovers } from "../../data/story-place-pokemon";
 import type { StoryMilestone, StoryScope } from "../../types";
 import { StoryChapterCard } from "./story-chapter-card";
+import { useStoryHiddenRecorded } from "./use-story-hidden-recorded";
 import { StoryMilestoneMemento } from "./story-milestone-memento";
 import { StoryRoute } from "./story-route";
 import {
@@ -51,7 +52,7 @@ const getStoryMilestoneState = (
  * (`StoryChapterCard`) with its route down one line, the places on the way
  * to each milestone between them and side content as optional stops where
  * it sits (`buildStoryRoute`). Every chapter folds; only the one you're in
- * starts open, and a folded one shows its milestones as a strip. Chapters
+ * starts open, and a folded one shows how far along it is. Chapters
  * played in any order sit together under one label. Milestones recorded
  * together cascade: each stop waits as it was, then its marker stamps down,
  * one after another in Story order; one un-recorded pops back to its number.
@@ -149,6 +150,9 @@ export const StoryRoadmap = ({
   const currentChapterKey = arrival.chapterKey;
   const isChapterOpen = (signKey: string) =>
     chapterOpen.get(signKey) ?? signKey === currentChapterKey;
+
+  /* Chapters whose recorded milestones you hid, kept on this device. */
+  const hiddenRecorded = useStoryHiddenRecorded();
 
   const toggleChapter = (signKey: string) =>
     setChapterOpen((current) =>
@@ -280,42 +284,66 @@ export const StoryRoadmap = ({
   };
 
   const chapterCard = (chapter: StoryRouteChapter, label: string) => {
-    const entries = showPlaces
-      ? chapter.entries
-      : chapter.entries.filter(
-          (entry) => entry.kind === "stop" || hasSomethingThere(entry),
-        );
     const stops = chapter.entries.flatMap((entry) =>
-      entry.kind === "stop" ? [entry.milestone] : [],
+      entry.kind === "stop"
+        ? [
+            {
+              milestone: entry.milestone,
+              /* As its Optional badge and the head's count read it. */
+              optional: entry.milestone.sequence === null,
+            },
+          ]
+        : [],
+    );
+    const hasOptional = stops.some((stop) => stop.optional);
+    /*
+     * Hidden, a recorded milestone leaves the route with the places on the
+     * way to it; the one open in the detail stays until you move on.
+     */
+    const hidesRecorded = hasOptional && hiddenRecorded.has(chapter.key);
+    const entries = chapter.entries.filter(
+      (entry) =>
+        (showPlaces || entry.kind === "stop" || hasSomethingThere(entry)) &&
+        !(
+          hidesRecorded &&
+          isStoryRouteEntryDone(entry) &&
+          entry.key !== selectedKey
+        ),
     );
 
     return (
       <StoryChapterCard
         key={chapter.key}
-        count={chapter.sign.count}
-        milestones={stops}
-        name={chapter.sign.name}
-        nextMilestoneId={nextMilestoneId}
-        onMilestoneSelect={onMilestoneSelect}
-        onToggle={() => toggleChapter(chapter.key)}
-        open={isChapterOpen(chapter.key)}
-        opensSheet={opensSheet}
-        selectedMilestoneId={
-          selectedKey?.startsWith("stop-")
-            ? Number(selectedKey.slice("stop-".length))
+        hideRecorded={
+          hasOptional
+            ? {
+                checked: hidesRecorded,
+                onCheckedChange: (checked) =>
+                  hiddenRecorded.set(chapter.key, checked),
+              }
             : null
         }
+        name={chapter.sign.name}
+        onToggle={() => toggleChapter(chapter.key)}
+        open={isChapterOpen(chapter.key)}
+        stops={stops}
       >
-        <StoryRoute
-          label={label}
-          items={entries}
-          getKey={(item) => item.key}
-          isQuiet={(item) => item.optional}
-          isTravelled={(item, next) =>
-            isStoryRouteEntryDone(item) && isStoryRouteEntryDone(next)
-          }
-          renderStop={renderEntry}
-        />
+        {entries.length ? (
+          <StoryRoute
+            label={label}
+            items={entries}
+            getKey={(item) => item.key}
+            isQuiet={(item) => item.optional}
+            isTravelled={(item, next) =>
+              isStoryRouteEntryDone(item) && isStoryRouteEntryDone(next)
+            }
+            renderStop={renderEntry}
+          />
+        ) : (
+          <p className="text-ink-3 copy-meta">
+            Every milestone here is recorded.
+          </p>
+        )}
       </StoryChapterCard>
     );
   };
