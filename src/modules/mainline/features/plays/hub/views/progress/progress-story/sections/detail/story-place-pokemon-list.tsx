@@ -66,7 +66,7 @@ const getStoryPokemonFacts = (pokemon: StoryPlacePokemon) =>
 
 /* Pokémon of one way that share who hands them over and when. */
 type StoryPokemonSet = {
-  /* "From Primo. Tell him the right password"; null in the wild. */
+  /* "From Cynthia. After you beat Jupiter"; null in the wild. */
   caption: string | null;
   pokemon: StoryPlacePokemon[];
 };

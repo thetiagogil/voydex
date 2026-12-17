@@ -92,6 +92,8 @@ INSERT INTO tracking.mainline_milestones (
   (70018, 7, NULL, 703, 12, 1, NULL, 'lati-choice', 'Roaming Latias or Latios', 'After the Hall of Fame, watch the news on the TV at home in Littleroot Town and tell your mom the colour you saw. Red makes Latias roam Hoenn and blue makes Latios. Track it down and catch or defeat it.', NULL, 1, false, 158),
   -- Steven (Meteor Falls)
   (70019, 7, NULL, 703, 6, 3, NULL, 'steven', 'Steven', 'Steven has left Mossdeep City to train. Find him in the last room of Meteor Falls, which needs Surf and Waterfall, and beat him.', NULL, 2, false, 160),
+  -- Choose Johto Starter (Professor Birch's Laboratory)
+  (70038, 7, NULL, 703, 12, 1, NULL, 'choose-johto-starter', 'Choose Johto Starter', 'Complete the Hoenn Pokédex and go back to Professor Birch''s lab in Littleroot Town. He lets you pick Chikorita, Cyndaquil or Totodile.', NULL, 3, false, 833),
   -- Choose Fossil (Mirage Tower)
   (70006, 7, NULL, 704, 12, 1, NULL, 'choose-fossil', 'Choose Fossil', 'Climb Mirage Tower in the desert on Route 111 with the Mach Bike and Rock Smash and take the Root Fossil or the Claw Fossil. The tower then sinks into the sand with the one you left. Devon Corporation in Rustboro City can revive yours.', NULL, 1, false, 194),
   -- Rayquaza (Sky Pillar)

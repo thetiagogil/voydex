@@ -67,6 +67,8 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (70018, 70016, 7, 1, 1, NULL),
   -- Steven <- Roaming Latias or Latios
   (70019, 70018, 7, 1, 1, NULL),
+  -- Choose Johto Starter <- Pokémon League
+  (70038, 70016, 7, 1, 1, 'Complete the Hoenn Pokédex first.'),
   -- Choose Fossil opens after Heat Badge
   (70006, 70007, 7, 4, 1, 'The Go-Goggles you get after the Heat Badge let you into the desert.'),
   -- Rayquaza opens after Sky Pillar

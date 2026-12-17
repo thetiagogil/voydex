@@ -276,47 +276,53 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (14, 122, 150, NULL, 'Past Victory Road, a stone walkway leads to the Pokémon League. Stock up at its Poké Mart. Once you face the Elite Four, there''s no way out until you win or lose.', NULL, NULL),
   -- 123: Pokémon League (milestone)
   (14, 123, NULL, 140016, NULL, NULL, NULL),
-  -- 124: Delta Episode (milestone)
-  (14, 124, NULL, 140018, NULL, NULL, NULL),
-  -- 125: Heatran (milestone)
-  (14, 125, NULL, 140022, NULL, NULL, NULL),
-  -- 126: Ho-Oh or Lugia (milestone)
-  (14, 126, NULL, 140023, NULL, NULL, NULL),
-  -- 127: Cresselia (milestone)
-  (14, 127, NULL, 140024, NULL, NULL, NULL),
-  -- 128: Tornadus or Thundurus (milestone)
-  (14, 128, NULL, 140045, NULL, NULL, NULL),
-  -- 129: Landorus (milestone)
-  (14, 129, NULL, 140046, NULL, NULL, NULL),
-  -- 130: Regigigas (milestone)
-  (14, 130, NULL, 140026, NULL, NULL, NULL),
-  -- 131: Raikou (milestone)
-  (14, 131, NULL, 140047, NULL, NULL, NULL),
-  -- 132: Entei (milestone)
-  (14, 132, NULL, 140048, NULL, NULL, NULL),
-  -- 133: Suicune (milestone)
-  (14, 133, NULL, 140049, NULL, NULL, NULL),
-  -- 134: Uxie (milestone)
-  (14, 134, NULL, 140050, NULL, NULL, NULL),
-  -- 135: Mesprit (milestone)
-  (14, 135, NULL, 140051, NULL, NULL, NULL),
-  -- 136: Azelf (milestone)
-  (14, 136, NULL, 140052, NULL, NULL, NULL),
-  -- 137: Palkia or Dialga (milestone)
-  (14, 137, NULL, 140053, NULL, NULL, NULL),
-  -- 138: Giratina (milestone)
-  (14, 138, NULL, 140054, NULL, NULL, NULL),
-  -- 139: Cobalion (milestone)
-  (14, 139, NULL, 140055, NULL, NULL, NULL),
-  -- 140: Terrakion (milestone)
-  (14, 140, NULL, 140056, NULL, NULL, NULL),
-  -- 141: Virizion (milestone)
-  (14, 141, NULL, 140057, NULL, NULL, NULL),
-  -- 142: Reshiram or Zekrom (milestone)
-  (14, 142, NULL, 140031, NULL, NULL, NULL),
-  -- 143: Kyurem (milestone)
-  (14, 143, NULL, 140032, NULL, NULL, NULL),
-  -- 144: Mirage Spots (milestone)
-  (14, 144, NULL, 140041, NULL, NULL, NULL),
-  -- 145: Battle Resort
-  (14, 145, 144, NULL, 'Take the ferry from Slateport City or Lilycove City to this island of battle facilities. Wally waits here, and the Battle Maison holds its toughest challenges.', NULL, NULL);
+  -- 124: Choose Johto Starter (milestone)
+  (14, 124, NULL, 140058, NULL, NULL, NULL),
+  -- 125: Delta Episode (milestone)
+  (14, 125, NULL, 140018, NULL, NULL, NULL),
+  -- 126: Choose Unova Starter (milestone)
+  (14, 126, NULL, 140059, NULL, NULL, NULL),
+  -- 127: Choose Sinnoh Starter (milestone)
+  (14, 127, NULL, 140060, NULL, NULL, NULL),
+  -- 128: Heatran (milestone)
+  (14, 128, NULL, 140022, NULL, NULL, NULL),
+  -- 129: Ho-Oh or Lugia (milestone)
+  (14, 129, NULL, 140023, NULL, NULL, NULL),
+  -- 130: Cresselia (milestone)
+  (14, 130, NULL, 140024, NULL, NULL, NULL),
+  -- 131: Tornadus or Thundurus (milestone)
+  (14, 131, NULL, 140045, NULL, NULL, NULL),
+  -- 132: Landorus (milestone)
+  (14, 132, NULL, 140046, NULL, NULL, NULL),
+  -- 133: Regigigas (milestone)
+  (14, 133, NULL, 140026, NULL, NULL, NULL),
+  -- 134: Raikou (milestone)
+  (14, 134, NULL, 140047, NULL, NULL, NULL),
+  -- 135: Entei (milestone)
+  (14, 135, NULL, 140048, NULL, NULL, NULL),
+  -- 136: Suicune (milestone)
+  (14, 136, NULL, 140049, NULL, NULL, NULL),
+  -- 137: Uxie (milestone)
+  (14, 137, NULL, 140050, NULL, NULL, NULL),
+  -- 138: Mesprit (milestone)
+  (14, 138, NULL, 140051, NULL, NULL, NULL),
+  -- 139: Azelf (milestone)
+  (14, 139, NULL, 140052, NULL, NULL, NULL),
+  -- 140: Palkia or Dialga (milestone)
+  (14, 140, NULL, 140053, NULL, NULL, NULL),
+  -- 141: Giratina (milestone)
+  (14, 141, NULL, 140054, NULL, NULL, NULL),
+  -- 142: Cobalion (milestone)
+  (14, 142, NULL, 140055, NULL, NULL, NULL),
+  -- 143: Terrakion (milestone)
+  (14, 143, NULL, 140056, NULL, NULL, NULL),
+  -- 144: Virizion (milestone)
+  (14, 144, NULL, 140057, NULL, NULL, NULL),
+  -- 145: Reshiram or Zekrom (milestone)
+  (14, 145, NULL, 140031, NULL, NULL, NULL),
+  -- 146: Kyurem (milestone)
+  (14, 146, NULL, 140032, NULL, NULL, NULL),
+  -- 147: Mirage Spots (milestone)
+  (14, 147, NULL, 140041, NULL, NULL, NULL),
+  -- 148: Battle Resort
+  (14, 148, 144, NULL, 'Take the ferry from Slateport City or Lilycove City to this island of battle facilities. Wally waits here, and the Battle Maison holds its toughest challenges.', NULL, NULL);

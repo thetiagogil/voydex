@@ -61,8 +61,16 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (140011, 140033, 14, 1, 1, NULL),
   -- Pokémon League <- Rain Badge
   (140016, 140011, 14, 1, 1, NULL),
+  -- Choose Johto Starter <- Pokémon League
+  (140058, 140016, 14, 1, 1, NULL),
   -- Delta Episode <- Pokémon League
   (140018, 140016, 14, 1, 1, NULL),
+  -- Choose Unova Starter <- Delta Episode
+  (140059, 140018, 14, 1, 1, NULL),
+  -- Choose Unova Starter <- Choose Johto Starter
+  (140059, 140058, 14, 1, 2, NULL),
+  -- Choose Sinnoh Starter <- Choose Unova Starter
+  (140060, 140059, 14, 1, 1, 'Enter the Hall of Fame a second time first.'),
   -- Choose Fossil opens after Heat Badge
   (140006, 140007, 14, 4, 1, 'The Go-Goggles you get after the Heat Badge let you into the desert.'),
   -- Sealed Chamber opens after Mind Badge
