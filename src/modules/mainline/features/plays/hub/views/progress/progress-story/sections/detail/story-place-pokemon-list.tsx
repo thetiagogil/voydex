@@ -1,5 +1,7 @@
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
+import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
+import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 
 import type {
   StoryHandover,
@@ -97,21 +99,26 @@ export const getStoryPokemonSets = (
 };
 
 /*
- * One Pokémon at a place, the one look for every way: its picture, name
- * and facts. Its types are in its picture's tip, so two fit side by side
- * even on a phone.
+ * One Pokémon at a place, the one look for every way: its name, its
+ * types as icons and facts on three lines beside a bigger picture, so a
+ * place's types read at a glance and two still fit side by side on a phone.
  */
 const StoryPokemonLine = ({ pokemon }: { pokemon: StoryPlacePokemon }) => (
-  <li className="flex min-h-12 min-w-0 items-center gap-3">
+  <li className="flex min-w-0 items-center gap-3">
     <PokemonAvatar
-      className="size-10 shrink-0"
+      className="size-14 shrink-0"
       decorative
       imageUrl={imageOf(pokemon)}
       name={pokemon.name}
       typeSlugs={pokemon.typeSlugs}
     />
-    <span className="grid min-w-0">
+    <span className="grid min-w-0 gap-0.5">
       <b className="text-ink copy-strong truncate">{pokemon.name}</b>
+      <span className="flex gap-1">
+        {pokemon.typeSlugs.filter(isPokemonTypeSlug).map((slug) => (
+          <PokemonTypeBadge key={slug} type={slug} display="icon" size="sm" />
+        ))}
+      </span>
       <FactRow
         className="text-ink-3 copy-meta"
         facts={getStoryPokemonFacts(pokemon)}
