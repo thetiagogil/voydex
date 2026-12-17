@@ -299,7 +299,8 @@ test.describe("Progress", () => {
     }
     /* Only the chapter you're in starts open; the Post Game opens from its head. */
     const postGame = route.getByRole("button", {
-      name: /^(Expand|Collapse) Post Game$/,
+      exact: true,
+      name: "Post Game",
     });
     await expect(postGame).toHaveAttribute("aria-expanded", "false");
     await postGame.click();
@@ -307,7 +308,8 @@ test.describe("Progress", () => {
     await expect(route.getByRole("button", { name: /^Mewtwo/ })).toBeVisible();
     /* The chapter you're in folds too. */
     const mainStory = route.getByRole("button", {
-      name: /^(Expand|Collapse) Main Story$/,
+      exact: true,
+      name: "Main Story",
     });
     await mainStory.click();
     await expect(route.getByRole("button", { name: /^Route 2\b/ })).toHaveCount(
