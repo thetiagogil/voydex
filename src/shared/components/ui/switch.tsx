@@ -13,6 +13,8 @@ const Switch = ({
   /*
    * Drawn 24px tall; on phones its tap reaches 12px past it above and
    * below, counted from inside its 1px border, so the reach is over 44px.
+   * The knob keeps the same gap on every side, at both ends: 1px inside
+   * the border, so it travels the track's inner width less its own and 2px.
    */
   return (
     <SwitchPrimitive.Root
@@ -26,7 +28,7 @@ const Switch = ({
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="pointer-events-none block rounded-full bg-white shadow-[0_1px_2px_rgb(var(--shade)/0.25)] ring-0 transition-transform group-data-[size=default]/switch:size-5 group-data-[size=sm]/switch:size-3.5 group-data-[size=default]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=sm]/switch:data-checked:translate-x-[calc(100%-2px)] group-data-[size=default]/switch:data-unchecked:translate-x-0 group-data-[size=sm]/switch:data-unchecked:translate-x-0"
+        className="pointer-events-none block rounded-full bg-white shadow-[0_1px_2px_rgb(var(--shade)/0.25)] ring-0 transition-transform group-data-[size=default]/switch:size-5 group-data-[size=sm]/switch:size-3.5 group-data-[size=default]/switch:data-checked:translate-x-4.25 group-data-[size=sm]/switch:data-checked:translate-x-3.75 data-unchecked:translate-x-px"
       />
     </SwitchPrimitive.Root>
   );

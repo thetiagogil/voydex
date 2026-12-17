@@ -43,9 +43,14 @@ as quiet stops (Route 1, Viridian City, back to Pallet Town for the Pokédex),
 a place coming back as often as the story returns to it, and side content
 where the walkthrough meets it. Each chapter is its own card that folds; only
 the one you're in starts open, and a folded one shows how far along it is as
-a bar, with a line for its optional milestones. A chapter with optional
-milestones has a Hide recorded switch in its head, kept on the device, that
-takes its recorded milestones and the places before them off the route. The line is solid behind you and dashed ahead; stops still
+a bar, with a line for its optional milestones. One Hide recorded switch for
+the whole Story (beside its count on a computer, in Story options on a
+phone), kept on the device, takes recorded milestones and the places before
+them off every chapter's route: a chapter's head then says how many are
+left ("2 optional left" when only optional ones are) and its folded card
+drops its optional recorded line, a chapter with nothing left leaves the page, and a Story with nothing
+left says so with a Show recorded button. One just recorded leaves once its
+stamp lands. The line is solid behind you and dashed ahead; stops still
 ahead are quieter, so how far you've come reads at a glance. The page head shows normalized Story
 completion, and a game with DLC switches journeys there. A stop or place
 opens beside the route from 1024px (your next objective until you pick
