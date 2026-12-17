@@ -6,11 +6,7 @@ import type {
   StoryScope,
   StorySection,
 } from "../types";
-import {
-  buildStoryRoute,
-  formatStoryCount,
-  getStoryStepsForGame,
-} from "./story-route-model";
+import { buildStoryRoute, getStoryStepsForGame } from "./story-route-model";
 
 const milestone = (
   id: number,
@@ -456,28 +452,6 @@ describe("buildStoryRoute from a roadmap", () => {
     ).toEqual([
       [["main-story", "11", "main-story", "12", "side-content?", "41?"]],
     ]);
-  });
-});
-
-describe("formatStoryCount", () => {
-  it("counts required milestones, or every milestone where none is required", () => {
-    expect(
-      formatStoryCount([
-        section(1, "main-story", [
-          milestone(11, { isCompleted: true }),
-          milestone(12),
-          optional(13, { isCompleted: true }),
-        ]),
-      ]),
-    ).toBe("1 of 2");
-    expect(
-      formatStoryCount([
-        section(4, "side-content", [
-          optional(41, { isCompleted: true }),
-          optional(42),
-        ]),
-      ]),
-    ).toBe("1 of 2");
   });
 });
 
