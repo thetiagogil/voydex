@@ -79,9 +79,9 @@ INSERT INTO tracking.mainline_battles (
   -- Legend Badge: Drayden / Iris
   (11026, 11, 11008, 110010, 1, 'own-team', NULL, NULL),
   -- Roaming Tornadus or Thundurus: Tornadus
-  (11027, 11, 11023, 110020, 1, 'own-team', NULL, 'Roams Unova''s routes (Black). You can skip this battle.'),
+  (11027, 11, 11023, 110020, 1, 'own-team', NULL, 'Roams Unova''s routes. You can skip this battle.'),
   -- Roaming Tornadus or Thundurus: Thundurus
-  (11028, 11, 11024, 110020, 2, 'own-team', NULL, 'Roams Unova''s routes (White). You can skip this battle.'),
+  (11028, 11, 11024, 110020, 2, 'own-team', NULL, 'Roams Unova''s routes. You can skip this battle.'),
   -- Route 10, on the way: Cheren
   (11029, 11, 11017, NULL, NULL, 'own-team', NULL, 'Before the badge gates.'),
   -- Pokémon League: Shauntal
@@ -93,9 +93,9 @@ INSERT INTO tracking.mainline_battles (
   -- Pokémon League: Marshal
   (11033, 11, 11012, 110016, 4, 'own-team', NULL, NULL),
   -- Pokémon League: Reshiram
-  (11034, 11, 11018, 110016, 5, 'own-team', NULL, 'N''s Castle, throne room (Black). You have to catch it.'),
+  (11034, 11, 11018, 110016, 5, 'own-team', NULL, 'N''s Castle, throne room. You have to catch it.'),
   -- Pokémon League: Zekrom
-  (11035, 11, 11019, 110016, 6, 'own-team', NULL, 'N''s Castle, throne room (White). You have to catch it.'),
+  (11035, 11, 11019, 110016, 6, 'own-team', NULL, 'N''s Castle, throne room. You have to catch it.'),
   -- Pokémon League: N
   (11036, 11, 11013, 110016, 7, 'own-team', NULL, 'N''s Castle, throne room'),
   -- Pokémon League: Ghetsis

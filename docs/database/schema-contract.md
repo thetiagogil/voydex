@@ -79,6 +79,18 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   step of the other game (Ho-Oh at the Bell Tower in HeartGold). Signed-in
   read only, like the other Story tables. Battles and opponent teams are
   readable signed out too, for the Codex game page's leaders.
+- A Play is one game, so its Story never names the other game of its pair
+  (#542). A milestone or place step both games share keeps one row and one
+  ID, and where its words differ between the two games each game gets its
+  own: `tracking.mainline_milestone_game_texts` (name, description, history
+  title, by milestone and game) and `tracking.mainline_roadmap_step_game_notes`
+  (a place step's note, by `version_group_id`, `sort_order` and game).
+  `views.mainline_play_milestone_detail` (with `history_title`),
+  `views.mainline_play_timeline_detail`, a recorded moment's title and the
+  Story roadmap read the Play's game's words. A shared row has them for every
+  game of its version group or for none, and a battle's note never tags its
+  game, since a Play only shows its own game's battles.
+  `876_story_text_per_game.sql` holds all of it.
 - An opponent's team in a Story battle and the team of an ally fighting
   beside the player there share `tracking.mainline_opponent_team_members`,
   keyed on the battle (`battle_id`):

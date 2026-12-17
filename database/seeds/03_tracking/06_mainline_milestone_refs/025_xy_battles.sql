@@ -81,9 +81,9 @@ INSERT INTO tracking.mainline_battles (
   -- Team Flare Secret HQ: Lysandre
   (13025, 13, 13019, 130022, 1, 'own-team', NULL, 'By the ultimate weapon'),
   -- Team Flare Secret HQ: Xerneas
-  (13026, 13, 13021, 130022, 2, 'own-team', NULL, 'In the deepest room (X). You have to catch it.'),
+  (13026, 13, 13021, 130022, 2, 'own-team', NULL, 'In the deepest room. You have to catch it.'),
   -- Team Flare Secret HQ: Yveltal
-  (13027, 13, 13022, 130022, 3, 'own-team', NULL, 'In the deepest room (Y). You have to catch it.'),
+  (13027, 13, 13022, 130022, 3, 'own-team', NULL, 'In the deepest room. You have to catch it.'),
   -- Team Flare Secret HQ: Lysandre
   (13028, 13, 13019, 130022, 4, 'own-team', NULL, 'Right after, with his Mega Gyarados'),
   -- Route 19, on the way: Shauna
