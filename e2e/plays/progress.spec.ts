@@ -590,6 +590,22 @@ test.describe("Progress", () => {
       /* A phone keeps Mark all behind More, the computer beside it. */
       if (isMobile) {
         await more.click();
+
+        /* Words alone, both starting on one line: no icon repeats them. */
+        const items = page.getByRole("menuitem");
+
+        await expect(items).toHaveText(["Mark all caught", "Unmark all"]);
+        await expect(items.locator("svg")).toHaveCount(0);
+        const starts = await items.evaluateAll((elements) =>
+          elements.map((element) => {
+            const words = document.createRange();
+
+            words.selectNodeContents(element);
+            return words.getBoundingClientRect().left;
+          }),
+        );
+
+        expect(Math.abs(starts[0] - starts[1])).toBeLessThan(0.5);
         await page.getByRole("menuitem", { name: "Mark all caught" }).click();
       } else {
         await range.getByRole("button", { name: /^Mark all caught/ }).click();
