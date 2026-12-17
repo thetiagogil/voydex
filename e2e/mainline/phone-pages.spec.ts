@@ -2,6 +2,7 @@ import { expect, test, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
 import { forTheAnswer, waitForAction } from "../support/actions";
+import { openFilters } from "../support/filters";
 import { startPlay, uniquePlayName } from "../support/plays";
 import { findSidewaysScrollers } from "../support/sideways";
 import { findSmallTaps } from "../support/taps";
@@ -217,6 +218,41 @@ test.describe("Pages outside a Play on a phone", () => {
         );
 
       expect(lines, `at ${width}px`).toEqual([1, 1]);
+    }
+  });
+
+  test("the Filters sheet's Show switch keeps every word whole @phone", async ({
+    page,
+  }) => {
+    await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Phone filters"),
+      partner: "Bulbasaur",
+    });
+
+    for (const width of [390, 360, 320]) {
+      await page.setViewportSize({ width, height: 664 });
+      await page.goto("/app/collection", { waitUntil: "networkidle" });
+      const { close, filters } = await openFilters(page);
+      const show = filters.getByRole("group", { name: "Show" });
+
+      await expect(show.getByRole("button", { name: /Shiny/ })).toBeAttached();
+      // Each option is as wide as its words, and the next starts after it.
+      const clashes = await show.evaluate((track) =>
+        [...track.querySelectorAll("button")].flatMap((option, index, all) => {
+          const next = all[index + 1];
+          const squeezed = option.scrollWidth > option.clientWidth + 1;
+          const overlaps =
+            next !== undefined &&
+            option.getBoundingClientRect().right >
+              next.getBoundingClientRect().left + 0.5;
+
+          return squeezed || overlaps ? [option.textContent ?? ""] : [];
+        }),
+      );
+
+      expect(clashes, `at ${width}px`).toEqual([]);
+      await close();
     }
   });
 });

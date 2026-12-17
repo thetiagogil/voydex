@@ -225,6 +225,12 @@ export const SegmentedControl = <TValue extends string>({
           variant === "segment" &&
             size === "sm" &&
             "relative h-7 max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-2 max-md:after:content-['']",
+          /*
+           * A segment keeps its words whole: a track too narrow for them
+           * scrolls, and its options never squeeze over each other (a small
+           * one's 36px minimum width would let them).
+           */
+          variant === "segment" && !fullWidth && !phoneFit && "shrink-0",
           iconOnly && "px-3.5 sm:px-3",
           evenWidth && "w-12 justify-center px-0",
           fullWidth && "flex-1 justify-center",
