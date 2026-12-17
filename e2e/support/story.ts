@@ -11,10 +11,9 @@ export const storyDetail = (page: Page, name: string) =>
 
 /* Opens every folded chapter on the Story route, so any stop can be reached. */
 export const openAllChapters = async (page: Page) => {
-  const folded = page.getByRole("button", {
-    expanded: false,
-    name: /^Expand /,
-  });
+  const folded = page.locator(
+    '[data-slot="chapter-toggle"][aria-expanded="false"]',
+  );
 
   while ((await folded.count()) > 0) {
     await folded.first().click();

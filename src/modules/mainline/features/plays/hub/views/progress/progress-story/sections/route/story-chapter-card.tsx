@@ -67,8 +67,8 @@ export const StoryChapterCard = ({
               type="button"
               data-slot="chapter-toggle"
               aria-controls={bodyId}
+              /* Named for its chapter alone, so the heading reads as it shows. */
               aria-expanded={open}
-              aria-label={`${open ? "Collapse" : "Expand"} ${name}`}
               onClick={onToggle}
               className="cursor-pointer text-left outline-none after:absolute after:inset-0 after:content-['']"
             >
