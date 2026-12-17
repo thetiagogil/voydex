@@ -25,6 +25,11 @@ const ButtonGroup = ({ className, ...props }: ComponentProps<"div">) => (
        */
       "[&>button:not(:first-of-type)]:rounded-l-none [&>button:not(:first-of-type)]:border-l-0 [&>button:not(:last-of-type)]:rounded-r-none",
       "[&>.bg-action:not(:first-of-type)]:border-l-[1.5px] [&>.bg-action:not(:first-of-type)]:border-l-white/40",
+      /*
+       * An icon part (the menu's arrow) takes the group's height, so it
+       * stays level with a label that wraps onto a second line.
+       */
+      "*:data-[size=icon]:h-auto *:data-[size=icon]:min-h-9",
       className,
     )}
     {...props}
