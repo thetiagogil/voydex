@@ -29,6 +29,11 @@ import { buttonVariants } from "@/shared/components/ui/button";
 import { FactRow } from "@/shared/components/fact-row";
 
 type TrainerSpeciesSheetProps = {
+  /*
+   * Where "Open in Codex" leads, such as a hearted form's own entry. The
+   * species' entry without it.
+   */
+  codexHref?: string;
   /* Outside the Collection: where "See in Collection" leads. */
   collectionHref?: string;
   /* The species to show; null closes the sheet. */
@@ -62,7 +67,8 @@ const toTypeSlug = (slug: string | null | undefined): PokemonTypeSlug | null =>
  * One species in your Collection (v3 `colSheet`): its art, the Plays it is
  * on now and the ones it was in before (left the roster, or has evolved),
  * each row its Play's cover and name, and the rest of its family that has
- * joined you.
+ * joined you. A favourite never on a team opens it too, with "No Plays
+ * yet" where the Plays would be.
  * The Collection and Statistics both open it in place.
  * It stays mounted so it slides in and out, showing the last species while
  * it closes.
@@ -74,6 +80,7 @@ const firstJoinedFormat = new Intl.DateTimeFormat("en", {
 });
 
 export const TrainerSpeciesSheet = ({
+  codexHref,
   collectionHref,
   entry: openEntry,
   family = [],
@@ -113,6 +120,8 @@ export const TrainerSpeciesSheet = ({
   });
   const nowPlayCount = new Set(now.map((member) => member.play.id)).size;
   const relatives = showsFamily ? species : family;
+  /* A favourite that has never joined a team: it is not in your Collection. */
+  const hasPlays = entry.playIds.length > 0;
 
   return (
     <OverlaySheet
@@ -132,7 +141,7 @@ export const TrainerSpeciesSheet = ({
                 ? ["Old friend", `${species.length} species`]
                 : [
                     formatNationalNumber(entry.nationalNumber),
-                    "In your Collection",
+                    hasPlays ? "In your Collection" : null,
                   ]
             }
           />
@@ -159,7 +168,7 @@ export const TrainerSpeciesSheet = ({
         type: primaryType,
         actions: (
           <div className="flex flex-wrap gap-2">
-            {collectionHref ? (
+            {collectionHref && hasPlays ? (
               <Link
                 href={collectionHref}
                 className={buttonVariants({
@@ -174,7 +183,9 @@ export const TrainerSpeciesSheet = ({
               </Link>
             ) : null}
             <Link
-              href={appRoutes.codexPokemonSpecies(entry.speciesSlug)}
+              href={
+                codexHref ?? appRoutes.codexPokemonSpecies(entry.speciesSlug)
+              }
               className={buttonVariants({ variant: "secondary" })}
             >
               <AppIcon icon={appIcons.modules.codex} inline="start" />
@@ -184,7 +195,7 @@ export const TrainerSpeciesSheet = ({
         ),
       })}
     >
-      {showsFamily ? null : (
+      {showsFamily || !hasPlays ? null : (
         /* The card's facts, as figures: how far this Pokémon goes back with you. */
         <div className="grid grid-cols-3 gap-2">
           <StatTile label="Plays" value={entry.playIds.length} />
@@ -202,7 +213,7 @@ export const TrainerSpeciesSheet = ({
 
       <SheetSection
         className="gap-3"
-        title="With you now"
+        title={hasPlays ? "With you now" : "Plays"}
         aside={nowPlayCount ? formatPlayCount(nowPlayCount) : undefined}
       >
         {now.length ? (
@@ -245,7 +256,9 @@ export const TrainerSpeciesSheet = ({
           </ul>
         ) : (
           <p className="text-ink-2 copy-note">
-            Not on any team or in reserve right now.
+            {hasPlays
+              ? "Not on any team or in reserve right now."
+              : "No Plays yet."}
           </p>
         )}
       </SheetSection>
