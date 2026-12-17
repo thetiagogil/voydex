@@ -232,22 +232,25 @@ export const StoryDetail = ({
       pokemon={scope.placePokemon.get(target.place.id) ?? []}
     />
   ) : null;
-  const footer = milestone ? (
-    <StoryMilestoneActions
-      milestone={milestone}
-      onAction={(choice) => onAction(milestone, choice)}
-    />
-  ) : undefined;
+  const actions = (inHead: boolean) =>
+    milestone ? (
+      <StoryMilestoneActions
+        inHead={inHead}
+        milestone={milestone}
+        onAction={(choice) => onAction(milestone, choice)}
+      />
+    ) : undefined;
 
   if (layout === "panel") {
     return (
       <Card data-story-panel role="region" aria-label={name} className="gap-0">
+        {/* Its actions across from its name, first to hand (#547). */}
         <div className="flex items-center gap-4">
           {marker}
-          <h2 className="title-card text-ink min-w-0">{name}</h2>
+          <h2 className="title-card text-ink min-w-0 flex-1">{name}</h2>
+          {actions(true)}
         </div>
         <div className="mt-5 grid content-start gap-6">{body}</div>
-        {footer ? <div className="mt-6">{footer}</div> : null}
         <OverlaySheet
           open={Boolean(openBattle)}
           onOpenChange={(isOpen) => {
@@ -306,7 +309,7 @@ export const StoryDetail = ({
           </div>
         )
       }
-      footer={footer}
+      footer={actions(false)}
     >
       {body}
     </OverlaySheet>
