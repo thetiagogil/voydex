@@ -7,7 +7,7 @@ import { findSmallTaps, measureTapArea } from "../support/taps";
  * A thumb's 44px on every screen of a Play (#417): every control takes a
  * tap at least 44px across and down, by what the browser hits, from the
  * smallest phone up. A new Play shows its first steps, an open team place,
- * the stamp card and Story's folded chapters; a rule puts a × in Settings.
+ * the stamp card and Story's folded chapter heads; a rule puts a × in Settings.
  */
 test.describe("Taps on a Play's phone screens", () => {
   test.beforeEach(({ isMobile }) => {
@@ -60,13 +60,10 @@ test.describe("Taps on a Play's phone screens", () => {
           )
           .toEqual([]);
 
-        /* The small ones by name: a folded chapter's marks, a rule's ×. */
+        /* The small ones by name: a folded chapter's head, a rule's ×. */
         const small =
           view === "/progress/story"
-            ? page
-                .getByRole("list", { name: / milestones$/ })
-                .first()
-                .getByRole("button")
+            ? page.getByRole("button", { exact: true, name: "Post Game" })
             : view === "/settings?section=rules"
               ? page.getByRole("button", { name: "Remove Level caps" })
               : null;

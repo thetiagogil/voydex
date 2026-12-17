@@ -15,13 +15,14 @@ const Switch = ({
    * below, counted from inside its 1px border, so the reach is over 44px.
    * The knob keeps the same gap on every side, at both ends: 1px inside
    * the border, so it travels the track's inner width less its own and 2px.
+   * The small one, 18px, reaches 16px past it for the same.
    */
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
       data-size={size}
       className={cn(
-        "peer group/switch aria-invalid:border-danger data-checked:bg-calm data-unchecked:bg-mute focus-ring relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-6 data-[size=default]:w-10 data-[size=sm]:h-4.5 data-[size=sm]:w-8 max-md:after:-inset-y-3",
+        "peer group/switch aria-invalid:border-danger data-checked:bg-calm data-unchecked:bg-mute focus-ring relative inline-flex shrink-0 items-center rounded-full border border-transparent transition-all after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-6 data-[size=default]:w-10 data-[size=sm]:h-4.5 data-[size=sm]:w-8 max-md:after:-inset-y-3 max-md:data-[size=sm]:after:-inset-y-4",
         className,
       )}
       {...props}
