@@ -451,3 +451,33 @@ export const measureSwitchKnob = (switchControl: Locator) =>
       top: inner.top - outer.top,
     };
   });
+
+export type PlayRowBox = {
+  /* The row's height. */
+  height: number;
+  /* From the row's left edge to its first line of words. */
+  wordsLeft: number;
+  /* From the row's right edge to its arrow. */
+  arrowRight: number;
+};
+
+/*
+ * Measures every row of a list of Plays (`PlayRow`, and the `PlayRowMore`
+ * that ends a short list): rows of one list line up when each has the same
+ * height and its words and arrow sit at the same distances from its edges.
+ */
+export const measurePlayRows = (list: Locator) =>
+  list.evaluate((element): PlayRowBox[] =>
+    [...element.querySelectorAll(":scope > li > :is(a, button)")].map((row) => {
+      const box = row.getBoundingClientRect();
+      const words = row.querySelector(".copy-strong")!.getBoundingClientRect();
+      const arrows = row.querySelectorAll(":scope > svg");
+      const arrow = arrows[arrows.length - 1]!.getBoundingClientRect();
+
+      return {
+        arrowRight: box.right - arrow.right,
+        height: box.height,
+        wordsLeft: words.left - box.left,
+      };
+    }),
+  );
