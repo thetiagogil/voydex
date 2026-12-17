@@ -104,11 +104,13 @@ const buttonStyles = cva(
        * A label that wraps keeps tight lines, so one line with its padding
        * and outline still fits the 36px every button stands at (#544).
        * Here, after the text size, because a text size drops an earlier
-       * line height when the classes merge.
+       * line height when the classes merge. A tight line puts the words
+       * lower in it than an open one does, so its icon lifts less to sit
+       * on their capitals (#552).
        */
       {
         wrap: true,
-        className: "leading-tight",
+        className: "leading-tight [&_svg]:[translate:0_-0.025em]",
       },
       /*
        * The trail's own size: its words, no height of its own. On phones
