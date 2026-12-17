@@ -18,7 +18,7 @@ VALUES
   -- Silk Trap Generation IX
   (852, 9, 12, NULL, NULL, 10, 4, 'status', 'Blocks moves this turn and lowers a contact attacker''s Speed by one stage.'),
   -- Axe Kick Generation IX
-  (853, 9, 7, 120, 90, 10, 0, 'physical', 'May confuse the target (30% chance); if it misses, the user loses half of its max HP.'),
+  (853, 9, 7, 120, 90, 10, 0, 'physical', 'May confuse the target (30% chance). If it misses, the user loses half of its max HP.'),
   -- Last Respects Generation IX
   (854, 9, 14, 50, 100, 10, 0, 'physical', 'Gains 50 power for each party member that has fainted.'),
   -- Lumina Crash Generation IX
@@ -58,7 +58,7 @@ VALUES
   -- Aqua Step Generation IX
   (872, 9, 3, 80, 100, 10, 0, 'physical', 'Raises the user''s Speed by one stage.'),
   -- Raging Bull Generation IX
-  (873, 9, 1, 90, 100, 10, 0, 'physical', 'Breaks screens on the target''s side; its type follows Tauros''s form.'),
+  (873, 9, 1, 90, 100, 10, 0, 'physical', 'Breaks screens on the target''s side. Its type follows Tauros''s form.'),
   -- Make It Rain Generation IX
   (874, 9, 17, 120, 100, 5, 0, 'special', 'Lowers the user''s Sp. Atk by one stage.'),
   -- Psyblade Generation IX
@@ -96,7 +96,7 @@ VALUES
   -- Bitter Blade Generation IX
   (891, 9, 2, 90, 100, 10, 0, 'physical', 'Restores the user''s HP by half of the damage dealt.'),
   -- Double Shock Generation IX
-  (892, 9, 4, 120, 100, 5, 0, 'physical', 'Removes the user''s Electric type; only an Electric-type user can use it.'),
+  (892, 9, 4, 120, 100, 5, 0, 'physical', 'Removes the user''s Electric type. Only an Electric-type user can use it.'),
   -- Gigaton Hammer Generation IX
   (893, 9, 17, 160, 100, 5, 0, 'physical', 'Cannot be used twice in a row.'),
   -- Comeuppance Generation IX
@@ -116,11 +116,11 @@ VALUES
   -- Blood Moon Generation IX
   (901, 9, 1, 140, 100, 5, 0, 'special', 'Cannot be used twice in a row.'),
   -- Matcha Gotcha Generation IX
-  (902, 9, 5, 80, 90, 15, 0, 'special', 'Restores the user''s HP by half of the damage dealt; may burn the target (20% chance).'),
+  (902, 9, 5, 80, 90, 15, 0, 'special', 'Restores the user''s HP by half of the damage dealt. May burn the target (20% chance).'),
   -- Syrup Bomb Generation IX
   (903, 9, 5, 60, 85, 10, 0, 'special', 'Lowers the target''s Speed by one stage at the end of each turn for three turns.'),
   -- Ivy Cudgel Generation IX
-  (904, 9, 5, 100, 100, 10, 0, 'physical', 'Has a high critical-hit ratio; its type follows Ogerpon''s mask.'),
+  (904, 9, 5, 100, 100, 10, 0, 'physical', 'Has a high critical-hit ratio. Its type follows Ogerpon''s mask.'),
   -- Electro Shot Generation IX
   (905, 9, 4, 130, 100, 10, 0, 'special', 'Raises the user''s Sp. Atk by one stage, then strikes on the next turn, or at once in rain.'),
   -- Tera Starstorm Generation IX

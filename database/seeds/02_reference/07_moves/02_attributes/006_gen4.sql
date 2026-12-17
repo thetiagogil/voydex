@@ -52,7 +52,7 @@ VALUES
   -- Embargo Generation IV
   (373, 4, 16, NULL, 100, 15, 0, 'status', 'Stops the target from using its held item for five turns.'),
   -- Fling Generation IV
-  (374, 4, 16, NULL, 100, 10, 0, 'physical', 'Throws the user''s held item; power and effect depend on the item.'),
+  (374, 4, 16, NULL, 100, 10, 0, 'physical', 'Throws the user''s held item. Power and effect depend on the item.'),
   -- Psycho Shift Generation IV
   (375, 4, 11, NULL, 90, 10, 0, 'status', 'Passes the user''s status condition to the target.'),
   -- Trump Card Generation IV
@@ -84,7 +84,7 @@ VALUES
   -- Sucker Punch Generation IV
   (389, 4, 16, 80, 100, 5, 1, 'physical', 'Strikes first (+1 priority), but only if the target is about to attack.'),
   -- Toxic Spikes Generation IV
-  (390, 4, 8, NULL, NULL, 20, 0, 'status', 'Lays poison spikes that poison foes switching in; two layers badly poison.'),
+  (390, 4, 8, NULL, NULL, 20, 0, 'status', 'Lays poison spikes that poison foes switching in. Two layers badly poison.'),
   -- Heart Swap Generation IV
   (391, 4, 11, NULL, NULL, 10, 0, 'status', 'Swaps all stat changes with the target.'),
   -- Aqua Ring Generation IV
@@ -92,7 +92,7 @@ VALUES
   -- Magnet Rise Generation IV
   (393, 4, 4, NULL, NULL, 10, 0, 'status', 'Lifts the user off the ground for five turns, avoiding Ground moves.'),
   -- Flare Blitz Generation IV
-  (394, 4, 2, 120, 100, 15, 0, 'physical', 'May burn the target (10% chance); the user takes 1/3 of the damage dealt as recoil.'),
+  (394, 4, 2, 120, 100, 15, 0, 'physical', 'May burn the target (10% chance). The user takes 1/3 of the damage dealt as recoil.'),
   -- Force Palm Generation IV
   (395, 4, 7, 60, 100, 10, 0, 'physical', 'May paralyze the target (30% chance).'),
   -- Aura Sphere Generation IV
@@ -142,7 +142,7 @@ VALUES
   -- Bullet Punch Generation IV
   (418, 4, 17, 40, 100, 30, 1, 'physical', 'Always strikes first (+1 priority).'),
   -- Avalanche Generation IV
-  (419, 4, 6, 60, 100, 10, -4, 'physical', 'Moves last; doubles in power if the target hurt the user this turn.'),
+  (419, 4, 6, 60, 100, 10, -4, 'physical', 'Moves last. Doubles in power if the target hurt the user this turn.'),
   -- Ice Shard Generation IV
   (420, 4, 6, 40, 100, 30, 1, 'physical', 'Always strikes first (+1 priority).'),
   -- Shadow Claw Generation IV
@@ -184,7 +184,7 @@ VALUES
   -- Rock Wrecker Generation IV
   (439, 4, 13, 150, 90, 5, 0, 'physical', 'The user must recharge on the next turn.'),
   -- Cross Poison Generation IV
-  (440, 4, 8, 70, 100, 20, 0, 'physical', 'May poison the target (10% chance); has a high critical-hit ratio.'),
+  (440, 4, 8, 70, 100, 20, 0, 'physical', 'May poison the target (10% chance). Has a high critical-hit ratio.'),
   -- Gunk Shot Generation IV
   (441, 4, 8, 120, 70, 5, 0, 'physical', 'May poison the target (30% chance).'),
   -- Iron Head Generation IV
@@ -200,7 +200,7 @@ VALUES
   -- Grass Knot Generation IV
   (447, 4, 5, NULL, 100, 20, 0, 'special', 'Stronger against heavier targets (20 to 120 power).'),
   -- Chatter Generation IV
-  (448, 4, 10, 60, 100, 20, 0, 'special', 'May confuse the target; in Gen 4-5 the chance depends on the cry Chatot recorded.'),
+  (448, 4, 10, 60, 100, 20, 0, 'special', 'May confuse the target. In Gen 4-5 the chance depends on the cry Chatot recorded.'),
   -- Judgment Generation IV
   (449, 4, 1, 100, 100, 10, 0, 'special', 'Its type matches the Plate the user holds.'),
   -- Bug Bite Generation IV

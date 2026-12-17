@@ -10,7 +10,7 @@ npm run verify
 ```
 
 The command runs documentation validation, the retired-design guard, the
-component list check, formatting, lint, type-checking, architecture boundaries, the game data files
+component list check, the semicolon check, formatting, lint, type-checking, architecture boundaries, the game data files
 with their release checks and the Codex's pre-built files (which run every
 Codex reader against the seeds), Knip, Vitest, and the production build. `design:check` fails on any reference to the journal design
 that Soft Clay replaced; see [Design System](./design-system.md). It also
@@ -21,6 +21,8 @@ offenders, each with the slice of #516 that removes it). The browser test
 `e2e/app/same-job.spec.ts` measures the same controls on screen, desktop and
 phone; run it before merging a UI change
 (`npx playwright test e2e/app/same-job.spec.ts`).
+`copy:check` fails on a semicolon in app text or in the text a seed gives
+the app.
 `components:check` fails when a shared component is missing from the
 `voydex-components` skill's list, or the list names one that is gone. `knip` fails
 on a file, export, type or package nothing uses; its settings are in
@@ -38,6 +40,7 @@ Individual commands remain available:
 npm run docs:check
 npm run design:check
 npm run components:check
+npm run copy:check
 npm run format:check
 npm run lint
 npm run typecheck

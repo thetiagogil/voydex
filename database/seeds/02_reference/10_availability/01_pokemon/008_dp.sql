@@ -14,35 +14,35 @@
 INSERT INTO reference.pokemon_availability (species_id, form_id, version_group_id, game_id, availability_method_id, notes)
 VALUES
   -- #0001 Bulbasaur - External Trade
-  (1, 100, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (1, 100, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0002 Ivysaur - External Trade
-  (2, 200, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (2, 200, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0003 Venusaur - External Trade
-  (3, 300, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (3, 300, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0004 Charmander - External Trade
-  (4, 400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (4, 400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0005 Charmeleon - External Trade
-  (5, 500, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (5, 500, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0006 Charizard - External Trade
-  (6, 600, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (6, 600, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0007 Squirtle - External Trade
-  (7, 700, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (7, 700, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0008 Wartortle - External Trade
-  (8, 800, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (8, 800, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0009 Blastoise - External Trade
-  (9, 900, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (9, 900, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0010 Caterpie - Raid or Special Encounter
-  (10, 1000, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (10, 1000, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0011 Metapod - Raid or Special Encounter
-  (11, 1100, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (11, 1100, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0012 Butterfree - Evolution
-  (12, 1200, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (12, 1200, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0013 Weedle - Raid or Special Encounter
-  (13, 1300, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (13, 1300, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0014 Kakuna - Raid or Special Encounter
-  (14, 1400, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (14, 1400, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0015 Beedrill - Evolution
-  (15, 1500, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (15, 1500, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0016 Pidgey - Raid or Special Encounter
   (16, 1600, 8, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0017 Pidgeotto - Evolution
@@ -58,17 +58,17 @@ VALUES
   -- #0022 Fearow - Native Encounter
   (22, 2200, 8, NULL, 1, NULL),
   -- #0023 Ekans - Raid or Special Encounter
-  (23, 2300, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (23, 2300, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0024 Arbok - Raid or Special Encounter
-  (24, 2400, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (24, 2400, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0025 Pikachu - Native Encounter
   (25, 2500, 8, NULL, 1, NULL),
   -- #0026 Raichu - Evolution
   (26, 2600, 8, NULL, 7, NULL),
   -- #0027 Sandshrew - Raid or Special Encounter
-  (27, 2700, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (27, 2700, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0028 Sandslash - Raid or Special Encounter
-  (28, 2800, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (28, 2800, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0029 Nidoran F - Native Encounter
   (29, 2900, 8, NULL, 1, NULL),
   -- #0030 Nidorina - Native Encounter
@@ -86,9 +86,9 @@ VALUES
   -- #0036 Clefable - Evolution
   (36, 3600, 8, NULL, 7, NULL),
   -- #0037 Vulpix - Raid or Special Encounter
-  (37, 3700, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (37, 3700, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0038 Ninetales - Evolution
-  (38, 3800, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (38, 3800, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0039 Jigglypuff - Raid or Special Encounter
   (39, 3900, 8, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0040 Wigglytuff - Evolution
@@ -128,9 +128,9 @@ VALUES
   -- #0057 Primeape - Native Encounter
   (57, 5700, 8, NULL, 1, NULL),
   -- #0058 Growlithe - Raid or Special Encounter
-  (58, 5800, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (58, 5800, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0059 Arcanine - Evolution
-  (59, 5900, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (59, 5900, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0060 Poliwag - Native Encounter
   (60, 6000, 8, NULL, 1, NULL),
   -- #0061 Poliwhirl - Native Encounter
@@ -170,11 +170,11 @@ VALUES
   -- #0078 Rapidash - Evolution
   (78, 7800, 8, NULL, 7, NULL),
   -- #0079 Slowpoke - Diamond - External Trade
-  (79, 7900, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (79, 7900, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0079 Slowpoke - Pearl - Native Encounter
   (79, 7900, 8, 13, 1, NULL),
   -- #0080 Slowbro - Diamond - External Trade
-  (80, 8000, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (80, 8000, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0080 Slowbro - Pearl - Evolution
   (80, 8000, 8, 13, 7, NULL),
   -- #0081 Magnemite - Raid or Special Encounter
@@ -190,11 +190,11 @@ VALUES
   -- #0086 Seel - Diamond - Native Encounter
   (86, 8600, 8, 12, 1, NULL),
   -- #0086 Seel - Pearl - External Trade
-  (86, 8600, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (86, 8600, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0087 Dewgong - Diamond - Native Encounter
   (87, 8700, 8, 12, 1, NULL),
   -- #0087 Dewgong - Pearl - External Trade
-  (87, 8700, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (87, 8700, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0088 Grimer - Native Encounter
   (88, 8800, 8, NULL, 1, NULL),
   -- #0089 Muk - Evolution
@@ -208,7 +208,7 @@ VALUES
   -- #0093 Haunter - Native Encounter
   (93, 9300, 8, NULL, 1, NULL),
   -- #0094 Gengar - Raid or Special Encounter
-  (94, 9400, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (94, 9400, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0095 Onix - Native Encounter
   (95, 9500, 8, NULL, 1, NULL),
   -- #0096 Drowzee - Raid or Special Encounter
@@ -248,7 +248,7 @@ VALUES
   -- #0113 Chansey - Native Encounter
   (113, 11300, 8, NULL, 1, NULL),
   -- #0114 Tangela - External Trade
-  (114, 11400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (114, 11400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0115 Kangaskhan - Raid or Special Encounter
   (115, 11500, 8, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0116 Horsea - Native Encounter
@@ -270,15 +270,15 @@ VALUES
   -- #0123 Scyther - Diamond - Native Encounter
   (123, 12300, 8, 12, 1, NULL),
   -- #0123 Scyther - Pearl - External Trade
-  (123, 12300, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (123, 12300, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0124 Jynx - Evolution
   (124, 12400, 8, NULL, 7, NULL),
   -- #0125 Electabuzz - Evolution
-  (125, 12500, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (125, 12500, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0126 Magmar - Evolution
-  (126, 12600, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (126, 12600, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0127 Pinsir - Diamond - External Trade
-  (127, 12700, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (127, 12700, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0127 Pinsir - Pearl - Native Encounter
   (127, 12700, 8, 13, 1, NULL),
   -- #0128 Tauros - Native Encounter
@@ -314,11 +314,11 @@ VALUES
   -- #0143 Snorlax - Evolution
   (143, 14300, 8, NULL, 7, NULL),
   -- #0144 Articuno - External Trade
-  (144, 14400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (144, 14400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0145 Zapdos - External Trade
-  (145, 14500, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (145, 14500, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0146 Moltres - External Trade
-  (146, 14600, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (146, 14600, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0147 Dratini - Native Encounter
   (147, 14700, 8, NULL, 1, NULL),
   -- #0148 Dragonair - Native Encounter
@@ -326,27 +326,27 @@ VALUES
   -- #0149 Dragonite - Evolution
   (149, 14900, 8, NULL, 7, NULL),
   -- #0150 Mewtwo - External Trade
-  (150, 15000, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (150, 15000, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0151 Mew - Event
-  (151, 15100, 8, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal Diamond/Pearl gameplay.'),
+  (151, 15100, 8, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal Diamond/Pearl gameplay.'),
   -- #0152 Chikorita - External Trade
-  (152, 15200, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (152, 15200, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0153 Bayleef - External Trade
-  (153, 15300, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (153, 15300, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0154 Meganium - External Trade
-  (154, 15400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (154, 15400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0155 Cyndaquil - External Trade
-  (155, 15500, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (155, 15500, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0156 Quilava - External Trade
-  (156, 15600, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (156, 15600, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0157 Typhlosion - External Trade
-  (157, 15700, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (157, 15700, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0158 Totodile - External Trade
-  (158, 15800, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (158, 15800, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0159 Croconaw - External Trade
-  (159, 15900, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (159, 15900, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0160 Feraligatr - External Trade
-  (160, 16000, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (160, 16000, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0161 Sentret - Native Encounter
   (161, 16100, 8, NULL, 1, NULL),
   -- #0162 Furret - Evolution
@@ -426,13 +426,13 @@ VALUES
   -- #0198 Murkrow - Diamond - Native Encounter
   (198, 19800, 8, 12, 1, NULL),
   -- #0198 Murkrow - Pearl - External Trade
-  (198, 19800, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (198, 19800, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0199 Slowking - Diamond - External Trade
-  (199, 19900, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (199, 19900, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0199 Slowking - Pearl - Evolution
   (199, 19900, 8, 13, 7, 'Trade evolution from an available source Pokémon in Diamond/Pearl.'),
   -- #0200 Misdreavus - Diamond - External Trade
-  (200, 20000, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (200, 20000, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0200 Misdreavus - Pearl - Native Encounter
   (200, 20000, 8, 13, 1, NULL),
   -- #0201 Unown - Native Encounter
@@ -442,13 +442,13 @@ VALUES
   -- #0203 Girafarig - Native Encounter
   (203, 20300, 8, NULL, 1, NULL),
   -- #0204 Pineco - Raid or Special Encounter
-  (204, 20400, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (204, 20400, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0205 Forretress - Evolution
-  (205, 20500, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (205, 20500, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0206 Dunsparce - Raid or Special Encounter
   (206, 20600, 8, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0207 Gligar - Raid or Special Encounter
-  (207, 20700, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (207, 20700, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0208 Steelix - Native Encounter
   (208, 20800, 8, NULL, 1, NULL),
   -- #0209 Snubbull - Raid or Special Encounter
@@ -460,17 +460,17 @@ VALUES
   -- #0212 Scizor - Diamond - Evolution
   (212, 21200, 8, 12, 7, 'Trade evolution from an available source Pokémon in Diamond/Pearl.'),
   -- #0212 Scizor - Pearl - External Trade
-  (212, 21200, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (212, 21200, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0213 Shuckle - Raid or Special Encounter
-  (213, 21300, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (213, 21300, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0214 Heracross - Native Encounter
   (214, 21400, 8, NULL, 1, NULL),
   -- #0215 Sneasel - Native Encounter
   (215, 21500, 8, NULL, 1, NULL),
   -- #0216 Teddiursa - Raid or Special Encounter
-  (216, 21600, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (216, 21600, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0217 Ursaring - Raid or Special Encounter
-  (217, 21700, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (217, 21700, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0218 Slugma - Native Encounter
   (218, 21800, 8, NULL, 1, NULL),
   -- #0219 Magcargo - Native Encounter
@@ -492,11 +492,11 @@ VALUES
   -- #0227 Skarmory - Native Encounter
   (227, 22700, 8, NULL, 1, NULL),
   -- #0228 Houndour - Diamond - External Trade
-  (228, 22800, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (228, 22800, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0228 Houndour - Pearl - Breeding
   (228, 22800, 8, 13, 8, NULL),
   -- #0229 Houndoom - Diamond - External Trade
-  (229, 22900, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (229, 22900, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0229 Houndoom - Pearl - Native Encounter
   (229, 22900, 8, 13, 1, NULL),
   -- #0230 Kingdra - Evolution
@@ -508,7 +508,7 @@ VALUES
   -- #0233 Porygon2 - Evolution
   (233, 23300, 8, NULL, 7, 'Trade evolution from an available source Pokémon in Diamond/Pearl.'),
   -- #0234 Stantler - Diamond - External Trade
-  (234, 23400, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (234, 23400, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0234 Stantler - Pearl - Native Encounter
   (234, 23400, 8, 13, 1, NULL),
   -- #0235 Smeargle - Native Encounter
@@ -520,63 +520,63 @@ VALUES
   -- #0238 Smoochum - Raid or Special Encounter
   (238, 23800, 8, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0239 Elekid - Raid or Special Encounter
-  (239, 23900, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (239, 23900, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0240 Magby - Raid or Special Encounter
-  (240, 24000, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (240, 24000, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0241 Miltank - Native Encounter
   (241, 24100, 8, NULL, 1, NULL),
   -- #0242 Blissey - Evolution
   (242, 24200, 8, NULL, 7, NULL),
   -- #0243 Raikou - External Trade
-  (243, 24300, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (243, 24300, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0244 Entei - External Trade
-  (244, 24400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (244, 24400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0245 Suicune - External Trade
-  (245, 24500, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (245, 24500, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0246 Larvitar - Diamond - Native Encounter
   (246, 24600, 8, 12, 1, NULL),
   -- #0246 Larvitar - Pearl - External Trade
-  (246, 24600, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (246, 24600, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0247 Pupitar - Diamond - Evolution
   (247, 24700, 8, 12, 7, NULL),
   -- #0247 Pupitar - Pearl - External Trade
-  (247, 24700, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (247, 24700, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0248 Tyranitar - Diamond - Evolution
   (248, 24800, 8, 12, 7, NULL),
   -- #0248 Tyranitar - Pearl - External Trade
-  (248, 24800, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (248, 24800, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0249 Lugia - External Trade
-  (249, 24900, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (249, 24900, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0250 Ho-Oh - External Trade
-  (250, 25000, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (250, 25000, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0251 Celebi - Event
-  (251, 25100, 8, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal Diamond/Pearl gameplay.'),
+  (251, 25100, 8, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal Diamond/Pearl gameplay.'),
   -- #0252 Treecko - External Trade
-  (252, 25200, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (252, 25200, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0253 Grovyle - External Trade
-  (253, 25300, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (253, 25300, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0254 Sceptile - External Trade
-  (254, 25400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (254, 25400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0255 Torchic - External Trade
-  (255, 25500, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (255, 25500, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0256 Combusken - External Trade
-  (256, 25600, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (256, 25600, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0257 Blaziken - External Trade
-  (257, 25700, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (257, 25700, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0258 Mudkip - External Trade
-  (258, 25800, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (258, 25800, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0259 Marshtomp - External Trade
-  (259, 25900, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (259, 25900, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0260 Swampert - External Trade
-  (260, 26000, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (260, 26000, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0261 Poochyena - Diamond - Breeding
   (261, 26100, 8, 12, 8, NULL),
   -- #0261 Poochyena - Pearl - External Trade
-  (261, 26100, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (261, 26100, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0262 Mightyena - Diamond - Native Encounter
   (262, 26200, 8, 12, 1, NULL),
   -- #0262 Mightyena - Pearl - External Trade
-  (262, 26200, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (262, 26200, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0263 Zigzagoon - Raid or Special Encounter
   (263, 26300, 8, NULL, 10, 'Special availability such as swarm, Trophy Garden, Great Marsh, Poke Radar, or daily/conditional source.'),
   -- #0264 Linoone - Evolution
@@ -598,17 +598,17 @@ VALUES
   -- #0269 Dustox - Pearl - Native Encounter
   (269, 26900, 8, 13, 1, NULL),
   -- #0270 Lotad - Raid or Special Encounter
-  (270, 27000, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (270, 27000, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0271 Lombre - Raid or Special Encounter
-  (271, 27100, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (271, 27100, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0272 Ludicolo - Evolution
-  (272, 27200, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (272, 27200, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0273 Seedot - Raid or Special Encounter
-  (273, 27300, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (273, 27300, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0274 Nuzleaf - Raid or Special Encounter
-  (274, 27400, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (274, 27400, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0275 Shiftry - Evolution
-  (275, 27500, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (275, 27500, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0276 Taillow - Breeding
   (276, 27600, 8, NULL, 8, NULL),
   -- #0277 Swellow - Native Encounter
@@ -662,21 +662,21 @@ VALUES
   -- #0301 Delcatty - Evolution
   (301, 30100, 8, NULL, 7, NULL),
   -- #0302 Sableye - Raid or Special Encounter
-  (302, 30200, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (302, 30200, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0303 Mawile - Raid or Special Encounter
-  (303, 30300, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (303, 30300, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0304 Aron - Diamond - Native Encounter
   (304, 30400, 8, 12, 1, NULL),
   -- #0304 Aron - Pearl - External Trade
-  (304, 30400, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (304, 30400, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0305 Lairon - Diamond - Evolution
   (305, 30500, 8, 12, 7, NULL),
   -- #0305 Lairon - Pearl - External Trade
-  (305, 30500, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (305, 30500, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0306 Aggron - Diamond - Evolution
   (306, 30600, 8, 12, 7, NULL),
   -- #0306 Aggron - Pearl - External Trade
-  (306, 30600, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (306, 30600, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0307 Meditite - Native Encounter
   (307, 30700, 8, NULL, 1, NULL),
   -- #0308 Medicham - Native Encounter
@@ -734,13 +734,13 @@ VALUES
   -- #0334 Altaria - Evolution
   (334, 33400, 8, NULL, 7, NULL),
   -- #0335 Zangoose - Raid or Special Encounter
-  (335, 33500, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (335, 33500, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0336 Seviper - Raid or Special Encounter
-  (336, 33600, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (336, 33600, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0337 Lunatone - Raid or Special Encounter
-  (337, 33700, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (337, 33700, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0338 Solrock - Raid or Special Encounter
-  (338, 33800, 8, NULL, 10, 'Dual-slot encounter; requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
+  (338, 33800, 8, NULL, 10, 'Dual-slot encounter. Requires National Dex and a compatible Game Boy Advance cartridge inserted.'),
   -- #0339 Barboach - Native Encounter
   (339, 33900, 8, NULL, 1, NULL),
   -- #0340 Whiscash - Native Encounter
@@ -770,7 +770,7 @@ VALUES
   -- #0352 Kecleon - Diamond - Native Encounter
   (352, 35200, 8, 12, 1, NULL),
   -- #0352 Kecleon - Pearl - External Trade
-  (352, 35200, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (352, 35200, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0353 Shuppet - Breeding
   (353, 35300, 8, NULL, 8, NULL),
   -- #0354 Banette - Native Encounter
@@ -780,7 +780,7 @@ VALUES
   -- #0356 Dusclops - Native Encounter
   (356, 35600, 8, NULL, 1, NULL),
   -- #0357 Tropius - External Trade
-  (357, 35700, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (357, 35700, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0358 Chimecho - Native Encounter
   (358, 35800, 8, NULL, 1, NULL),
   -- #0359 Absol - Raid or Special Encounter
@@ -792,15 +792,15 @@ VALUES
   -- #0362 Glalie - Evolution
   (362, 36200, 8, NULL, 7, NULL),
   -- #0363 Spheal - Diamond - External Trade
-  (363, 36300, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (363, 36300, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0363 Spheal - Pearl - Native Encounter
   (363, 36300, 8, 13, 1, NULL),
   -- #0364 Sealeo - Diamond - External Trade
-  (364, 36400, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (364, 36400, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0364 Sealeo - Pearl - Native Encounter
   (364, 36400, 8, 13, 1, NULL),
   -- #0365 Walrein - Diamond - External Trade
-  (365, 36500, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (365, 36500, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0365 Walrein - Pearl - Evolution
   (365, 36500, 8, 13, 7, NULL),
   -- #0366 Clamperl - Native Encounter
@@ -814,15 +814,15 @@ VALUES
   -- #0370 Luvdisc - Native Encounter
   (370, 37000, 8, NULL, 1, NULL),
   -- #0371 Bagon - Diamond - External Trade
-  (371, 37100, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (371, 37100, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0371 Bagon - Pearl - Native Encounter
   (371, 37100, 8, 13, 1, NULL),
   -- #0372 Shelgon - Diamond - External Trade
-  (372, 37200, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (372, 37200, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0372 Shelgon - Pearl - Evolution
   (372, 37200, 8, 13, 7, NULL),
   -- #0373 Salamence - Diamond - External Trade
-  (373, 37300, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (373, 37300, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0373 Salamence - Pearl - Evolution
   (373, 37300, 8, 13, 7, NULL),
   -- #0374 Beldum - Raid or Special Encounter
@@ -832,31 +832,31 @@ VALUES
   -- #0376 Metagross - Evolution
   (376, 37600, 8, NULL, 7, NULL),
   -- #0377 Regirock - External Trade
-  (377, 37700, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (377, 37700, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0378 Regice - External Trade
-  (378, 37800, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (378, 37800, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0379 Registeel - External Trade
-  (379, 37900, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (379, 37900, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0380 Latias - External Trade
-  (380, 38000, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (380, 38000, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0381 Latios - External Trade
-  (381, 38100, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (381, 38100, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0382 Kyogre - External Trade
-  (382, 38200, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (382, 38200, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0383 Groudon - External Trade
-  (383, 38300, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible Generation IV trade or Pal Park transfer.'),
+  (383, 38300, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible Generation IV trade or Pal Park transfer.'),
   -- #0384 Rayquaza - External Trade
-  (384, 38400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay; requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
+  (384, 38400, 8, NULL, 12, 'Not obtainable through normal Diamond/Pearl gameplay. Requires compatible external source, Pal Park transfer, trade, or historical official distribution.'),
   -- #0385 Jirachi - Event
-  (385, 38500, 8, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal Diamond/Pearl gameplay.'),
+  (385, 38500, 8, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal Diamond/Pearl gameplay.'),
   -- #0386 Deoxys - Event
-  (386, 38600, 8, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal Diamond/Pearl gameplay.'),
+  (386, 38600, 8, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal Diamond/Pearl gameplay.'),
   -- #0386 Deoxys (Attack) - Event
-  (386, 38601, 8, NULL, 11, 'Requires event/distribution Deoxys; form can be changed with Veilstone meteorites in Diamond/Pearl.'),
+  (386, 38601, 8, NULL, 11, 'Requires event/distribution Deoxys. Form can be changed with Veilstone meteorites in Diamond/Pearl.'),
   -- #0386 Deoxys (Defense) - Event
-  (386, 38602, 8, NULL, 11, 'Requires event/distribution Deoxys; form can be changed with Veilstone meteorites in Diamond/Pearl.'),
+  (386, 38602, 8, NULL, 11, 'Requires event/distribution Deoxys. Form can be changed with Veilstone meteorites in Diamond/Pearl.'),
   -- #0386 Deoxys (Speed) - Event
-  (386, 38603, 8, NULL, 11, 'Requires event/distribution Deoxys; form can be changed with Veilstone meteorites in Diamond/Pearl.'),
+  (386, 38603, 8, NULL, 11, 'Requires event/distribution Deoxys. Form can be changed with Veilstone meteorites in Diamond/Pearl.'),
   -- #0387 Turtwig - Starter
   (387, 38700, 8, NULL, 3, NULL),
   -- #0388 Grotle - Evolution
@@ -902,25 +902,25 @@ VALUES
   -- #0408 Cranidos - Diamond - Fossil Restoration
   (408, 40800, 8, 12, 6, 'Fossil restored from Underground fossil item.'),
   -- #0408 Cranidos - Pearl - External Trade
-  (408, 40800, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (408, 40800, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0409 Rampardos - Diamond - Evolution
   (409, 40900, 8, 12, 7, 'Evolves from a fossil-restored source Pokémon.'),
   -- #0409 Rampardos - Pearl - External Trade
-  (409, 40900, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (409, 40900, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0410 Shieldon - Diamond - External Trade
-  (410, 41000, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (410, 41000, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0410 Shieldon - Pearl - Fossil Restoration
   (410, 41000, 8, 13, 6, 'Fossil restored from Underground fossil item.'),
   -- #0411 Bastiodon - Diamond - External Trade
-  (411, 41100, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (411, 41100, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0411 Bastiodon - Pearl - Evolution
   (411, 41100, 8, 13, 7, 'Evolves from a fossil-restored source Pokémon.'),
   -- #0412 Burmy - Native Encounter
   (412, 41200, 8, NULL, 1, NULL),
   -- #0412 Burmy (Sandy Cloak) - Native Encounter
-  (412, 41201, 8, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain; all cloaks are persistent team-selectable forms.'),
+  (412, 41201, 8, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain. All cloaks are persistent team-selectable forms.'),
   -- #0412 Burmy (Trash Cloak) - Native Encounter
-  (412, 41202, 8, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain; all cloaks are persistent team-selectable forms.'),
+  (412, 41202, 8, NULL, 1, 'Burmy cloak form can be changed through battles in matching terrain. All cloaks are persistent team-selectable forms.'),
   -- #0413 Wormadam - Evolution
   (413, 41300, 8, NULL, 7, NULL),
   -- #0413 Wormadam (Sandy Cloak) - Evolution
@@ -958,19 +958,19 @@ VALUES
   -- #0428 Lopunny - Evolution
   (428, 42800, 8, NULL, 7, NULL),
   -- #0429 Mismagius - Diamond - External Trade
-  (429, 42900, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (429, 42900, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0429 Mismagius - Pearl - Evolution
   (429, 42900, 8, 13, 7, NULL),
   -- #0430 Honchkrow - Diamond - Evolution
   (430, 43000, 8, 12, 7, NULL),
   -- #0430 Honchkrow - Pearl - External Trade
-  (430, 43000, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (430, 43000, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0431 Glameow - Diamond - External Trade
-  (431, 43100, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (431, 43100, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0431 Glameow - Pearl - Native Encounter
   (431, 43100, 8, 13, 1, NULL),
   -- #0432 Purugly - Diamond - External Trade
-  (432, 43200, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (432, 43200, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0432 Purugly - Pearl - Native Encounter
   (432, 43200, 8, 13, 1, NULL),
   -- #0433 Chingling - Native Encounter
@@ -978,11 +978,11 @@ VALUES
   -- #0434 Stunky - Diamond - Native Encounter
   (434, 43400, 8, 12, 1, NULL),
   -- #0434 Stunky - Pearl - External Trade
-  (434, 43400, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (434, 43400, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0435 Skuntank - Diamond - Native Encounter
   (435, 43500, 8, 12, 1, NULL),
   -- #0435 Skuntank - Pearl - External Trade
-  (435, 43500, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (435, 43500, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0436 Bronzor - Native Encounter
   (436, 43600, 8, NULL, 1, NULL),
   -- #0437 Bronzong - Native Encounter
@@ -1048,9 +1048,9 @@ VALUES
   -- #0465 Tangrowth - Evolution
   (465, 46500, 8, NULL, 7, 'Requires transferring Tangela through Pal Park or compatible trade source, then evolving in Diamond/Pearl.'),
   -- #0466 Electivire - Evolution
-  (466, 46600, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon by trade; National Dex and compatible Game Boy Advance cartridge required.'),
+  (466, 46600, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon by trade. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0467 Magmortar - Evolution
-  (467, 46700, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon by trade; National Dex and compatible Game Boy Advance cartridge required.'),
+  (467, 46700, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon by trade. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0468 Togekiss - Evolution
   (468, 46800, 8, NULL, 7, NULL),
   -- #0469 Yanmega - Evolution
@@ -1060,7 +1060,7 @@ VALUES
   -- #0471 Glaceon - Evolution
   (471, 47100, 8, NULL, 7, NULL),
   -- #0472 Gliscor - Evolution
-  (472, 47200, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon; National Dex and compatible Game Boy Advance cartridge required.'),
+  (472, 47200, 8, NULL, 7, 'Requires evolving a dual-slot source Pokémon. National Dex and compatible Game Boy Advance cartridge required.'),
   -- #0473 Mamoswine - Evolution
   (473, 47300, 8, NULL, 7, NULL),
   -- #0474 Porygon-Z - Evolution
@@ -1084,9 +1084,9 @@ VALUES
   -- #0483 Dialga - Diamond - Static Encounter
   (483, 48300, 8, 12, 2, 'Spear Pillar static encounter in Diamond.'),
   -- #0483 Dialga - Pearl - External Trade
-  (483, 48300, 8, 13, 12, 'Version source is Diamond; available in Pearl by trade or compatible external transfer.'),
+  (483, 48300, 8, 13, 12, 'Version source is Diamond. Available in Pearl by trade or compatible external transfer.'),
   -- #0484 Palkia - Diamond - External Trade
-  (484, 48400, 8, 12, 12, 'Version source is Pearl; available in Diamond by trade or compatible external transfer.'),
+  (484, 48400, 8, 12, 12, 'Version source is Pearl. Available in Diamond by trade or compatible external transfer.'),
   -- #0484 Palkia - Pearl - Static Encounter
   (484, 48400, 8, 13, 2, 'Spear Pillar static encounter in Pearl.'),
   -- #0485 Heatran - Static Encounter
@@ -1098,15 +1098,15 @@ VALUES
   -- #0488 Cresselia - Roaming Encounter
   (488, 48800, 8, NULL, 9, 'Roaming encounter after the Fullmoon Island event.'),
   -- #0489 Phione - Breeding
-  (489, 48900, 8, NULL, 8, 'Breed Manaphy with Ditto; requires Manaphy from Pokémon Ranger Egg or official distribution source.'),
+  (489, 48900, 8, NULL, 8, 'Breed Manaphy with Ditto. Requires Manaphy from Pokémon Ranger Egg or official distribution source.'),
   -- #0490 Manaphy - Event
-  (490, 49000, 8, NULL, 11, 'Pokémon Ranger Egg or official distribution source; not obtainable through normal Diamond/Pearl gameplay.'),
+  (490, 49000, 8, NULL, 11, 'Pokémon Ranger Egg or official distribution source. Not obtainable through normal Diamond/Pearl gameplay.'),
   -- #0491 Darkrai - Event
-  (491, 49100, 8, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal Diamond/Pearl gameplay.'),
+  (491, 49100, 8, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal Diamond/Pearl gameplay.'),
   -- #0492 Shaymin - Event
-  (492, 49200, 8, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal Diamond/Pearl gameplay.'),
+  (492, 49200, 8, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal Diamond/Pearl gameplay.'),
   -- #0493 Arceus - Event
-  (493, 49300, 8, NULL, 11, 'Event/distribution-only in Generation IV; not obtainable through normal Diamond/Pearl gameplay.'),
+  (493, 49300, 8, NULL, 11, 'Event/distribution-only in Generation IV. Not obtainable through normal Diamond/Pearl gameplay.'),
   -- #0493 Arceus (Fighting) - Event
   (493, 49301, 8, NULL, 11, 'Requires event/distribution Arceus and Plate item access in Diamond/Pearl.'),
   -- #0493 Arceus (Flying) - Event

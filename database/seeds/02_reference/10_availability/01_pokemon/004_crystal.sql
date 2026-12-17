@@ -14,23 +14,23 @@
 INSERT INTO reference.pokemon_availability (species_id, form_id, version_group_id, game_id, availability_method_id, notes)
 VALUES
   -- #0001 Bulbasaur - External Trade
-  (1, 100, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (1, 100, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0002 Ivysaur - External Trade
-  (2, 200, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (2, 200, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0003 Venusaur - External Trade
-  (3, 300, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (3, 300, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0004 Charmander - External Trade
-  (4, 400, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (4, 400, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0005 Charmeleon - External Trade
-  (5, 500, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (5, 500, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0006 Charizard - External Trade
-  (6, 600, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (6, 600, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0007 Squirtle - External Trade
-  (7, 700, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (7, 700, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0008 Wartortle - External Trade
-  (8, 800, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (8, 800, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0009 Blastoise - External Trade
-  (9, 900, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (9, 900, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0010 Caterpie - Native Encounter
   (10, 1000, 4, NULL, 1, NULL),
   -- #0011 Metapod - Evolution
@@ -86,9 +86,9 @@ VALUES
   -- #0036 Clefable - Evolution
   (36, 3600, 4, NULL, 7, NULL),
   -- #0037 Vulpix - External Trade
-  (37, 3700, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available by trading from a compatible Gold/Silver or Generation I game.'),
+  (37, 3700, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available by trading from a compatible Gold/Silver or Generation I game.'),
   -- #0038 Ninetales - External Trade
-  (38, 3800, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available by trading from a compatible Gold/Silver or Generation I game.'),
+  (38, 3800, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available by trading from a compatible Gold/Silver or Generation I game.'),
   -- #0039 Jigglypuff - Native Encounter
   (39, 3900, 4, NULL, 1, NULL),
   -- #0040 Wigglytuff - Evolution
@@ -124,9 +124,9 @@ VALUES
   -- #0055 Golduck - Evolution
   (55, 5500, 4, NULL, 7, NULL),
   -- #0056 Mankey - External Trade
-  (56, 5600, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available by trading from a compatible Gold/Silver or Generation I game.'),
+  (56, 5600, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available by trading from a compatible Gold/Silver or Generation I game.'),
   -- #0057 Primeape - External Trade
-  (57, 5700, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available by trading from a compatible Gold/Silver or Generation I game.'),
+  (57, 5700, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available by trading from a compatible Gold/Silver or Generation I game.'),
   -- #0058 Growlithe - Native Encounter
   (58, 5800, 4, NULL, 1, NULL),
   -- #0059 Arcanine - Evolution
@@ -142,13 +142,13 @@ VALUES
   -- #0064 Kadabra - Evolution
   (64, 6400, 4, NULL, 7, NULL),
   -- #0065 Alakazam - Evolution
-  (65, 6500, 4, NULL, 7, 'Requires a link trade evolution in Generation II; not obtainable by single-cartridge play alone.'),
+  (65, 6500, 4, NULL, 7, 'Requires a link trade evolution in Generation II. Not obtainable by single-cartridge play alone.'),
   -- #0066 Machop - Native Encounter
   (66, 6600, 4, NULL, 1, NULL),
   -- #0067 Machoke - Evolution
   (67, 6700, 4, NULL, 7, NULL),
   -- #0068 Machamp - Evolution
-  (68, 6800, 4, NULL, 7, 'Requires a link trade evolution in Generation II; not obtainable by single-cartridge play alone.'),
+  (68, 6800, 4, NULL, 7, 'Requires a link trade evolution in Generation II. Not obtainable by single-cartridge play alone.'),
   -- #0069 Bellsprout - Native Encounter
   (69, 6900, 4, NULL, 1, NULL),
   -- #0070 Weepinbell - Evolution
@@ -164,7 +164,7 @@ VALUES
   -- #0075 Graveler - Evolution
   (75, 7500, 4, NULL, 7, NULL),
   -- #0076 Golem - Evolution
-  (76, 7600, 4, NULL, 7, 'Requires a link trade evolution in Generation II; not obtainable by single-cartridge play alone.'),
+  (76, 7600, 4, NULL, 7, 'Requires a link trade evolution in Generation II. Not obtainable by single-cartridge play alone.'),
   -- #0077 Ponyta - Native Encounter
   (77, 7700, 4, NULL, 1, NULL),
   -- #0078 Rapidash - Evolution
@@ -200,7 +200,7 @@ VALUES
   -- #0093 Haunter - Evolution
   (93, 9300, 4, NULL, 7, NULL),
   -- #0094 Gengar - Evolution
-  (94, 9400, 4, NULL, 7, 'Requires a link trade evolution in Generation II; not obtainable by single-cartridge play alone.'),
+  (94, 9400, 4, NULL, 7, 'Requires a link trade evolution in Generation II. Not obtainable by single-cartridge play alone.'),
   -- #0095 Onix - Native Encounter
   (95, 9500, 4, NULL, 1, NULL),
   -- #0096 Drowzee - Native Encounter
@@ -288,23 +288,23 @@ VALUES
   -- #0137 Porygon - Gift
   (137, 13700, 4, NULL, 4, NULL),
   -- #0138 Omanyte - External Trade
-  (138, 13800, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (138, 13800, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0139 Omastar - External Trade
-  (139, 13900, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (139, 13900, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0140 Kabuto - External Trade
-  (140, 14000, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (140, 14000, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0141 Kabutops - External Trade
-  (141, 14100, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (141, 14100, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0142 Aerodactyl - External Trade
-  (142, 14200, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (142, 14200, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0143 Snorlax - Static Encounter
   (143, 14300, 4, NULL, 2, NULL),
   -- #0144 Articuno - External Trade
-  (144, 14400, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (144, 14400, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0145 Zapdos - External Trade
-  (145, 14500, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (145, 14500, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0146 Moltres - External Trade
-  (146, 14600, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (146, 14600, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0147 Dratini - Native Encounter
   (147, 14700, 4, NULL, 1, NULL),
   -- #0148 Dragonair - Evolution
@@ -312,9 +312,9 @@ VALUES
   -- #0149 Dragonite - Evolution
   (149, 14900, 4, NULL, 7, NULL),
   -- #0150 Mewtwo - External Trade
-  (150, 15000, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by Time Capsule trade from a compatible Generation I game.'),
+  (150, 15000, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by Time Capsule trade from a compatible Generation I game.'),
   -- #0151 Mew - Event
-  (151, 15100, 4, NULL, 11, 'Event-exclusive in Generation II; no normal Crystal encounter. A legitimate Generation I event origin can be brought forward by Time Capsule.'),
+  (151, 15100, 4, NULL, 11, 'Event-exclusive in Generation II. No normal Crystal encounter. A legitimate Generation I event origin can be brought forward by Time Capsule.'),
   -- #0152 Chikorita - Starter
   (152, 15200, 4, NULL, 3, NULL),
   -- #0153 Bayleef - Evolution
@@ -356,11 +356,11 @@ VALUES
   -- #0171 Lanturn - Evolution
   (171, 17100, 4, NULL, 7, NULL),
   -- #0172 Pichu - Gift
-  (172, 17200, 4, NULL, 4, 'Can hatch from Crystal''s one-time Odd Egg; also breedable when a compatible parent is available.'),
+  (172, 17200, 4, NULL, 4, 'Can hatch from Crystal''s one-time Odd Egg. Also breedable when a compatible parent is available.'),
   -- #0173 Cleffa - Gift
-  (173, 17300, 4, NULL, 4, 'Can hatch from Crystal''s one-time Odd Egg; also breedable when a compatible parent is available.'),
+  (173, 17300, 4, NULL, 4, 'Can hatch from Crystal''s one-time Odd Egg. Also breedable when a compatible parent is available.'),
   -- #0174 Igglybuff - Gift
-  (174, 17400, 4, NULL, 4, 'Can hatch from Crystal''s one-time Odd Egg; also breedable when a compatible parent is available.'),
+  (174, 17400, 4, NULL, 4, 'Can hatch from Crystal''s one-time Odd Egg. Also breedable when a compatible parent is available.'),
   -- #0175 Togepi - Gift
   (175, 17500, 4, NULL, 4, 'Egg gift from Mr. Pokémon during the story.'),
   -- #0176 Togetic - Evolution
@@ -370,11 +370,11 @@ VALUES
   -- #0178 Xatu - Evolution
   (178, 17800, 4, NULL, 7, NULL),
   -- #0179 Mareep - External Trade
-  (179, 17900, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by trading from a compatible Gold/Silver game.'),
+  (179, 17900, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by trading from a compatible Gold/Silver game.'),
   -- #0180 Flaaffy - External Trade
-  (180, 18000, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by trading from a compatible Gold/Silver game.'),
+  (180, 18000, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by trading from a compatible Gold/Silver game.'),
   -- #0181 Ampharos - External Trade
-  (181, 18100, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by trading from a compatible Gold/Silver game.'),
+  (181, 18100, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by trading from a compatible Gold/Silver game.'),
   -- #0182 Bellossom - Evolution
   (182, 18200, 4, NULL, 7, NULL),
   -- #0183 Marill - Native Encounter
@@ -384,7 +384,7 @@ VALUES
   -- #0185 Sudowoodo - Static Encounter
   (185, 18500, 4, NULL, 2, NULL),
   -- #0186 Politoed - Evolution
-  (186, 18600, 4, NULL, 7, 'Requires a link trade evolution in Generation II; not obtainable by single-cartridge play alone.'),
+  (186, 18600, 4, NULL, 7, 'Requires a link trade evolution in Generation II. Not obtainable by single-cartridge play alone.'),
   -- #0187 Hoppip - Native Encounter
   (187, 18700, 4, NULL, 1, NULL),
   -- #0188 Skiploom - Evolution
@@ -410,15 +410,15 @@ VALUES
   -- #0198 Murkrow - Native Encounter
   (198, 19800, 4, NULL, 1, NULL),
   -- #0199 Slowking - Evolution
-  (199, 19900, 4, NULL, 7, 'Requires a link trade evolution in Generation II; not obtainable by single-cartridge play alone.'),
+  (199, 19900, 4, NULL, 7, 'Requires a link trade evolution in Generation II. Not obtainable by single-cartridge play alone.'),
   -- #0200 Misdreavus - Native Encounter
   (200, 20000, 4, NULL, 1, NULL),
   -- #0201 Unown - Native Encounter
-  (201, 20100, 4, NULL, 1, 'Current reference scope tracks Unown default form only; letter forms are excluded by the cosmetic-form policy.'),
+  (201, 20100, 4, NULL, 1, 'Current reference scope tracks Unown default form only. Letter forms are excluded by the cosmetic-form policy.'),
   -- #0202 Wobbuffet - Native Encounter
   (202, 20200, 4, NULL, 1, NULL),
   -- #0203 Girafarig - External Trade
-  (203, 20300, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by trading from a compatible Gold/Silver game.'),
+  (203, 20300, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by trading from a compatible Gold/Silver game.'),
   -- #0204 Pineco - Native Encounter
   (204, 20400, 4, NULL, 1, NULL),
   -- #0205 Forretress - Evolution
@@ -428,7 +428,7 @@ VALUES
   -- #0207 Gligar - Native Encounter
   (207, 20700, 4, NULL, 1, NULL),
   -- #0208 Steelix - Evolution
-  (208, 20800, 4, NULL, 7, 'Requires a link trade evolution in Generation II; not obtainable by single-cartridge play alone.'),
+  (208, 20800, 4, NULL, 7, 'Requires a link trade evolution in Generation II. Not obtainable by single-cartridge play alone.'),
   -- #0209 Snubbull - Native Encounter
   (209, 20900, 4, NULL, 1, NULL),
   -- #0210 Granbull - Evolution
@@ -436,7 +436,7 @@ VALUES
   -- #0211 Qwilfish - Native Encounter
   (211, 21100, 4, NULL, 1, NULL),
   -- #0212 Scizor - Evolution
-  (212, 21200, 4, NULL, 7, 'Requires a link trade evolution in Generation II; not obtainable by single-cartridge play alone.'),
+  (212, 21200, 4, NULL, 7, 'Requires a link trade evolution in Generation II. Not obtainable by single-cartridge play alone.'),
   -- #0213 Shuckle - Gift
   (213, 21300, 4, NULL, 4, NULL),
   -- #0214 Heracross - Native Encounter
@@ -458,9 +458,9 @@ VALUES
   -- #0222 Corsola - Native Encounter
   (222, 22200, 4, NULL, 1, NULL),
   -- #0223 Remoraid - External Trade
-  (223, 22300, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by trading from a compatible Gold/Silver game.'),
+  (223, 22300, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by trading from a compatible Gold/Silver game.'),
   -- #0224 Octillery - External Trade
-  (224, 22400, 4, NULL, 12, 'Unavailable through normal Crystal gameplay; available only by trading from a compatible Gold/Silver game.'),
+  (224, 22400, 4, NULL, 12, 'Unavailable through normal Crystal gameplay. Available only by trading from a compatible Gold/Silver game.'),
   -- #0225 Delibird - Native Encounter
   (225, 22500, 4, NULL, 1, NULL),
   -- #0226 Mantine - Native Encounter
@@ -468,31 +468,31 @@ VALUES
   -- #0227 Skarmory - Native Encounter
   (227, 22700, 4, NULL, 1, NULL),
   -- #0228 Houndour - Native Encounter
-  (228, 22800, 4, NULL, 1, 'Kanto postgame night encounter; not available during the Johto badge journey.'),
+  (228, 22800, 4, NULL, 1, 'Kanto postgame night encounter. Not available during the Johto badge journey.'),
   -- #0229 Houndoom - Evolution
   (229, 22900, 4, NULL, 7, NULL),
   -- #0230 Kingdra - Evolution
-  (230, 23000, 4, NULL, 7, 'Requires a link trade evolution in Generation II; not obtainable by single-cartridge play alone.'),
+  (230, 23000, 4, NULL, 7, 'Requires a link trade evolution in Generation II. Not obtainable by single-cartridge play alone.'),
   -- #0231 Phanpy - Native Encounter
   (231, 23100, 4, NULL, 1, NULL),
   -- #0232 Donphan - Evolution
   (232, 23200, 4, NULL, 7, NULL),
   -- #0233 Porygon2 - Evolution
-  (233, 23300, 4, NULL, 7, 'Requires a link trade evolution in Generation II; not obtainable by single-cartridge play alone.'),
+  (233, 23300, 4, NULL, 7, 'Requires a link trade evolution in Generation II. Not obtainable by single-cartridge play alone.'),
   -- #0234 Stantler - Native Encounter
   (234, 23400, 4, NULL, 1, NULL),
   -- #0235 Smeargle - Native Encounter
   (235, 23500, 4, NULL, 1, NULL),
   -- #0236 Tyrogue - Gift
-  (236, 23600, 4, NULL, 4, 'Gift from the Karate King in Mt. Mortar; can also hatch from Crystal''s one-time Odd Egg.'),
+  (236, 23600, 4, NULL, 4, 'Gift from the Karate King in Mt. Mortar. Can also hatch from Crystal''s one-time Odd Egg.'),
   -- #0237 Hitmontop - Evolution
   (237, 23700, 4, NULL, 7, NULL),
   -- #0238 Smoochum - Gift
-  (238, 23800, 4, NULL, 4, 'Can hatch from Crystal''s one-time Odd Egg; also breedable when a compatible parent is available.'),
+  (238, 23800, 4, NULL, 4, 'Can hatch from Crystal''s one-time Odd Egg. Also breedable when a compatible parent is available.'),
   -- #0239 Elekid - Gift
-  (239, 23900, 4, NULL, 4, 'Can hatch from Crystal''s one-time Odd Egg; also breedable when a compatible parent is available.'),
+  (239, 23900, 4, NULL, 4, 'Can hatch from Crystal''s one-time Odd Egg. Also breedable when a compatible parent is available.'),
   -- #0240 Magby - Gift
-  (240, 24000, 4, NULL, 4, 'Can hatch from Crystal''s one-time Odd Egg; also breedable when a compatible parent is available.'),
+  (240, 24000, 4, NULL, 4, 'Can hatch from Crystal''s one-time Odd Egg. Also breedable when a compatible parent is available.'),
   -- #0241 Miltank - Native Encounter
   (241, 24100, 4, NULL, 1, NULL),
   -- #0242 Blissey - Evolution
@@ -504,7 +504,7 @@ VALUES
   -- #0245 Suicune - Static Encounter
   (245, 24500, 4, NULL, 2, 'Crystal storyline static encounter in Tin Tower after receiving the Clear Bell.'),
   -- #0246 Larvitar - Native Encounter
-  (246, 24600, 4, NULL, 1, 'Postgame Mt. Silver availability; not available during the Johto badge journey.'),
+  (246, 24600, 4, NULL, 1, 'Postgame Mt. Silver availability. Not available during the Johto badge journey.'),
   -- #0247 Pupitar - Evolution
   (247, 24700, 4, NULL, 7, NULL),
   -- #0248 Tyranitar - Evolution

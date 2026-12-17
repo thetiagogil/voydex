@@ -288,21 +288,21 @@ VALUES
   -- #0137 Porygon - Native Encounter
   (137, 13700, 14, NULL, 1, NULL),
   -- #0138 Omanyte - Omega Ruby - External Trade
-  (138, 13800, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (138, 13800, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0138 Omanyte - Alpha Sapphire - Fossil Restoration
   (138, 13800, 14, 24, 6, 'Available by restoring a fossil obtainable in ORAS.'),
   -- #0139 Omastar - Omega Ruby - External Trade
-  (139, 13900, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (139, 13900, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0139 Omastar - Alpha Sapphire - Evolution
   (139, 13900, 14, 24, 7, NULL),
   -- #0140 Kabuto - Omega Ruby - Fossil Restoration
   (140, 14000, 14, 23, 6, 'Available by restoring a fossil obtainable in ORAS.'),
   -- #0140 Kabuto - Alpha Sapphire - External Trade
-  (140, 14000, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (140, 14000, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0141 Kabutops - Omega Ruby - Evolution
   (141, 14100, 14, 23, 7, NULL),
   -- #0141 Kabutops - Alpha Sapphire - External Trade
-  (141, 14100, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (141, 14100, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0142 Aerodactyl - Fossil Restoration
   (142, 14200, 14, NULL, 6, 'Available by restoring a fossil obtainable in ORAS.'),
   -- #0143 Snorlax - External Trade
@@ -518,13 +518,13 @@ VALUES
   -- #0248 Tyranitar - Event
   (248, 24800, 14, NULL, 11, 'Official ORAS event or distribution source.'),
   -- #0249 Lugia - Omega Ruby - External Trade
-  (249, 24900, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (249, 24900, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0249 Lugia - Alpha Sapphire - Static Encounter
   (249, 24900, 14, 24, 2, 'Sea Mauville static encounter in Alpha Sapphire after obtaining the Tidal Bell.'),
   -- #0250 Ho-Oh - Omega Ruby - Static Encounter
   (250, 25000, 14, 23, 2, 'Sea Mauville static encounter in Omega Ruby after obtaining the Clear Bell.'),
   -- #0250 Ho-Oh - Alpha Sapphire - External Trade
-  (250, 25000, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (250, 25000, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0251 Celebi - Event
   (251, 25100, 14, NULL, 11, 'Official ORAS event or distribution source.'),
   -- #0252 Treecko - Starter
@@ -564,29 +564,29 @@ VALUES
   -- #0269 Dustox - Evolution
   (269, 26900, 14, NULL, 7, NULL),
   -- #0270 Lotad - Omega Ruby - External Trade
-  (270, 27000, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (270, 27000, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0270 Lotad - Alpha Sapphire - Native Encounter
   (270, 27000, 14, 24, 1, NULL),
   -- #0271 Lombre - Omega Ruby - External Trade
-  (271, 27100, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (271, 27100, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0271 Lombre - Alpha Sapphire - Native Encounter
   (271, 27100, 14, 24, 1, NULL),
   -- #0272 Ludicolo - Omega Ruby - External Trade
-  (272, 27200, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (272, 27200, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0272 Ludicolo - Alpha Sapphire - Evolution
   (272, 27200, 14, 24, 7, NULL),
   -- #0273 Seedot - Omega Ruby - Native Encounter
   (273, 27300, 14, 23, 1, NULL),
   -- #0273 Seedot - Alpha Sapphire - External Trade
-  (273, 27300, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (273, 27300, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0274 Nuzleaf - Omega Ruby - Native Encounter
   (274, 27400, 14, 23, 1, NULL),
   -- #0274 Nuzleaf - Alpha Sapphire - External Trade
-  (274, 27400, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (274, 27400, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0275 Shiftry - Omega Ruby - Evolution
   (275, 27500, 14, 23, 7, NULL),
   -- #0275 Shiftry - Alpha Sapphire - External Trade
-  (275, 27500, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (275, 27500, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0276 Taillow - Native Encounter
   (276, 27600, 14, NULL, 1, NULL),
   -- #0277 Swellow - Evolution
@@ -640,13 +640,13 @@ VALUES
   -- #0301 Delcatty - Evolution
   (301, 30100, 14, NULL, 7, NULL),
   -- #0302 Sableye - Omega Ruby - External Trade
-  (302, 30200, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (302, 30200, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0302 Sableye - Alpha Sapphire - Native Encounter
   (302, 30200, 14, 24, 1, NULL),
   -- #0303 Mawile - Omega Ruby - Native Encounter
   (303, 30300, 14, 23, 1, NULL),
   -- #0303 Mawile - Alpha Sapphire - External Trade
-  (303, 30300, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (303, 30300, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0304 Aron - Native Encounter
   (304, 30400, 14, NULL, 1, NULL),
   -- #0305 Lairon - Native Encounter
@@ -712,19 +712,19 @@ VALUES
   -- #0335 Zangoose - Omega Ruby - Native Encounter
   (335, 33500, 14, 23, 1, NULL),
   -- #0335 Zangoose - Alpha Sapphire - External Trade
-  (335, 33500, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (335, 33500, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0336 Seviper - Omega Ruby - External Trade
-  (336, 33600, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (336, 33600, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0336 Seviper - Alpha Sapphire - Native Encounter
   (336, 33600, 14, 24, 1, NULL),
   -- #0337 Lunatone - Omega Ruby - External Trade
-  (337, 33700, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (337, 33700, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0337 Lunatone - Alpha Sapphire - Native Encounter
   (337, 33700, 14, 24, 1, NULL),
   -- #0338 Solrock - Omega Ruby - Native Encounter
   (338, 33800, 14, 23, 1, NULL),
   -- #0338 Solrock - Alpha Sapphire - External Trade
-  (338, 33800, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (338, 33800, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0339 Barboach - Native Encounter
   (339, 33900, 14, NULL, 1, NULL),
   -- #0340 Whiscash - Native Encounter
@@ -816,13 +816,13 @@ VALUES
   -- #0381 Latios - Alpha Sapphire - Event
   (381, 38100, 14, 24, 11, 'Eon Ticket event-unlocked Southern Island encounter in ORAS.'),
   -- #0382 Kyogre - Omega Ruby - External Trade
-  (382, 38200, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (382, 38200, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0382 Kyogre - Alpha Sapphire - Static Encounter
   (382, 38200, 14, 24, 2, 'Cave of Origin static encounter in Alpha Sapphire.'),
   -- #0383 Groudon - Omega Ruby - Static Encounter
   (383, 38300, 14, 23, 2, 'Cave of Origin static encounter in Omega Ruby.'),
   -- #0383 Groudon - Alpha Sapphire - External Trade
-  (383, 38300, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (383, 38300, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0384 Rayquaza - Static Encounter
   (384, 38400, 14, NULL, 2, 'Sky Pillar static encounter during the Delta Episode in ORAS.'),
   -- #0385 Jirachi - Event
@@ -878,21 +878,21 @@ VALUES
   -- #0407 Roserade - Evolution
   (407, 40700, 14, NULL, 7, NULL),
   -- #0408 Cranidos - Omega Ruby - External Trade
-  (408, 40800, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (408, 40800, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0408 Cranidos - Alpha Sapphire - Fossil Restoration
   (408, 40800, 14, 24, 6, 'Available by restoring a fossil obtainable in ORAS.'),
   -- #0409 Rampardos - Omega Ruby - External Trade
-  (409, 40900, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (409, 40900, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0409 Rampardos - Alpha Sapphire - Evolution
   (409, 40900, 14, 24, 7, NULL),
   -- #0410 Shieldon - Omega Ruby - Fossil Restoration
   (410, 41000, 14, 23, 6, 'Available by restoring a fossil obtainable in ORAS.'),
   -- #0410 Shieldon - Alpha Sapphire - External Trade
-  (410, 41000, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (410, 41000, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0411 Bastiodon - Omega Ruby - Evolution
   (411, 41100, 14, 23, 7, NULL),
   -- #0411 Bastiodon - Alpha Sapphire - External Trade
-  (411, 41100, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (411, 41100, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0412 Burmy - External Trade
   (412, 41200, 14, NULL, 12, 'Available in ORAS by trade from Pokémon X/Y or another compatible Generation VI source.'),
   -- #0413 Wormadam - External Trade
@@ -1046,13 +1046,13 @@ VALUES
   -- #0482 Azelf - Raid or Special Encounter
   (482, 48200, 14, NULL, 10, 'Nameless Cavern Mirage spot encounter in ORAS.'),
   -- #0483 Dialga - Omega Ruby - External Trade
-  (483, 48300, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (483, 48300, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0483 Dialga - Alpha Sapphire - Raid or Special Encounter
   (483, 48300, 14, 24, 10, 'Dimensional Rift soaring encounter in Alpha Sapphire.'),
   -- #0484 Palkia - Omega Ruby - Raid or Special Encounter
   (484, 48400, 14, 23, 10, 'Dimensional Rift soaring encounter in Omega Ruby.'),
   -- #0484 Palkia - Alpha Sapphire - External Trade
-  (484, 48400, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (484, 48400, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0485 Heatran - Static Encounter
   (485, 48500, 14, NULL, 2, 'Scorched Slab static encounter in ORAS.'),
   -- #0486 Regigigas - Static Encounter
@@ -1200,9 +1200,9 @@ VALUES
   -- #0538 Throh - Omega Ruby - Native Encounter
   (538, 53800, 14, 23, 1, NULL),
   -- #0538 Throh - Alpha Sapphire - External Trade
-  (538, 53800, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (538, 53800, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0539 Sawk - Omega Ruby - External Trade
-  (539, 53900, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (539, 53900, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0539 Sawk - Alpha Sapphire - Native Encounter
   (539, 53900, 14, 24, 1, NULL),
   -- #0540 Sewaddle - Native Encounter
@@ -1256,21 +1256,21 @@ VALUES
   -- #0563 Cofagrigus - Native Encounter
   (563, 56300, 14, NULL, 1, NULL),
   -- #0564 Tirtouga - Omega Ruby - External Trade
-  (564, 56400, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (564, 56400, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0564 Tirtouga - Alpha Sapphire - Fossil Restoration
   (564, 56400, 14, 24, 6, 'Available by restoring a fossil obtainable in ORAS.'),
   -- #0565 Carracosta - Omega Ruby - External Trade
-  (565, 56500, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (565, 56500, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0565 Carracosta - Alpha Sapphire - Evolution
   (565, 56500, 14, 24, 7, NULL),
   -- #0566 Archen - Omega Ruby - Fossil Restoration
   (566, 56600, 14, 23, 6, 'Available by restoring a fossil obtainable in ORAS.'),
   -- #0566 Archen - Alpha Sapphire - External Trade
-  (566, 56600, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (566, 56600, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0567 Archeops - Omega Ruby - Evolution
   (567, 56700, 14, 23, 7, NULL),
   -- #0567 Archeops - Alpha Sapphire - External Trade
-  (567, 56700, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (567, 56700, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0568 Trubbish - Native Encounter
   (568, 56800, 14, NULL, 1, NULL),
   -- #0569 Garbodor - Evolution
@@ -1420,25 +1420,25 @@ VALUES
   -- #0641 Tornadus - Omega Ruby - Raid or Special Encounter
   (641, 64100, 14, 23, 10, 'Storm Cloud soaring encounter in Omega Ruby.'),
   -- #0641 Tornadus - Alpha Sapphire - External Trade
-  (641, 64100, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (641, 64100, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0641 Tornadus (Therian) - Omega Ruby - Raid or Special Encounter
   (641, 64101, 14, 23, 10, 'Requires Omega Ruby Tornadus and Reveal Glass form access in ORAS.'),
   -- #0641 Tornadus (Therian) - Alpha Sapphire - External Trade
-  (641, 64101, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (641, 64101, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0642 Thundurus - Omega Ruby - External Trade
-  (642, 64200, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (642, 64200, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0642 Thundurus - Alpha Sapphire - Raid or Special Encounter
   (642, 64200, 14, 24, 10, 'Storm Cloud soaring encounter in Alpha Sapphire.'),
   -- #0642 Thundurus (Therian) - Omega Ruby - External Trade
-  (642, 64201, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (642, 64201, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0642 Thundurus (Therian) - Alpha Sapphire - Raid or Special Encounter
   (642, 64201, 14, 24, 10, 'Requires Alpha Sapphire Thundurus and Reveal Glass form access in ORAS.'),
   -- #0643 Reshiram - Omega Ruby - Raid or Special Encounter
   (643, 64300, 14, 23, 10, 'Fabled Cave Mirage spot encounter in Omega Ruby.'),
   -- #0643 Reshiram - Alpha Sapphire - External Trade
-  (643, 64300, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (643, 64300, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0644 Zekrom - Omega Ruby - External Trade
-  (644, 64400, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (644, 64400, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0644 Zekrom - Alpha Sapphire - Raid or Special Encounter
   (644, 64400, 14, 24, 10, 'Fabled Cave Mirage spot encounter in Alpha Sapphire.'),
   -- #0645 Landorus - Raid or Special Encounter
@@ -1558,17 +1558,17 @@ VALUES
   -- #0690 Skrelp - Omega Ruby - Native Encounter
   (690, 69000, 14, 23, 1, NULL),
   -- #0690 Skrelp - Alpha Sapphire - External Trade
-  (690, 69000, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (690, 69000, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0691 Dragalge - Omega Ruby - Evolution
   (691, 69100, 14, 23, 7, NULL),
   -- #0691 Dragalge - Alpha Sapphire - External Trade
-  (691, 69100, 14, 24, 12, 'Version source is Pokémon Omega Ruby; available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
+  (691, 69100, 14, 24, 12, 'Version source is Pokémon Omega Ruby. Available in Pokémon Alpha Sapphire by trade from the paired version or compatible external source.'),
   -- #0692 Clauncher - Omega Ruby - External Trade
-  (692, 69200, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (692, 69200, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0692 Clauncher - Alpha Sapphire - Native Encounter
   (692, 69200, 14, 24, 1, NULL),
   -- #0693 Clawitzer - Omega Ruby - External Trade
-  (693, 69300, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire; available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
+  (693, 69300, 14, 23, 12, 'Version source is Pokémon Alpha Sapphire. Available in Pokémon Omega Ruby by trade from the paired version or compatible external source.'),
   -- #0693 Clawitzer - Alpha Sapphire - Evolution
   (693, 69300, 14, 24, 7, NULL),
   -- #0694 Helioptile - External Trade

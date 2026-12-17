@@ -164,7 +164,7 @@ SELECT
                 e.version_group_id = 7
                 AND e.form_id IN (15200, 15500, 15800)
             ORDER BY e.form_id $$, $$
-            VALUES ('Professor Birch''s Laboratory'::text, 'After you complete the Hoenn Pokédex; pick one'::text), ('Professor Birch''s Laboratory', 'After you complete the Hoenn Pokédex; pick one'), ('Professor Birch''s Laboratory', 'After you complete the Hoenn Pokédex; pick one') $$, 'Emerald''s Johto partners come from Birch''s lab once the Hoenn Pokédex is complete');
+            VALUES ('Professor Birch''s Laboratory'::text, 'After you complete the Hoenn Pokédex, pick one'::text), ('Professor Birch''s Laboratory', 'After you complete the Hoenn Pokédex, pick one'), ('Professor Birch''s Laboratory', 'After you complete the Hoenn Pokédex, pick one') $$, 'Emerald''s Johto partners come from Birch''s lab once the Hoenn Pokédex is complete');
 SELECT
     results_eq ($$
         SELECT
@@ -209,7 +209,7 @@ SELECT
                 e.version_group_id = 10
                 AND e.form_id = 20800
                 AND e.giver IS NOT NULL ORDER BY 1 $$, $$
-            VALUES ('Jasmine'::text, 'Early afternoons after a rematch; takes any Pokémon of yours'::text) $$, 'Jasmine''s Steelix trade takes any Pokémon');
+            VALUES ('Jasmine'::text, 'Early afternoons after a rematch. Takes any Pokémon of yours'::text) $$, 'Jasmine''s Steelix trade takes any Pokémon');
 SELECT
     is_empty ($$
         SELECT

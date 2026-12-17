@@ -18,13 +18,13 @@ VALUES
   -- Cleanse Tag
   (448, 'cleanse-tag', 'Cleanse Tag', 18, 2, 201, 448, 'Makes wild encounters less likely while the lead Pokémon holds it.'),
   -- Everstone
-  (449, 'everstone', 'Everstone', 18, 2, 206, 449, 'Stops the holder from evolving; a parent holding it passes on its nature.'),
+  (449, 'everstone', 'Everstone', 18, 2, 206, 449, 'Stops the holder from evolving. A parent holding it passes on its nature.'),
   -- Soothe Bell
   (450, 'soothe-bell', 'Soothe Bell', 18, 3, 195, 450, 'Makes the holder''s friendship grow faster.'),
   -- Smoke Ball
   (451, 'smoke-ball', 'Smoke Ball', 18, 2, 205, 451, 'Lets the holder always flee from a wild battle.'),
   -- Destiny Knot
-  (452, 'destiny-knot', 'Destiny Knot', 18, 4, 257, 452, 'If the holder becomes infatuated, the Pokémon that caused it is infatuated too; a parent holding it passes on five IVs.'),
+  (452, 'destiny-knot', 'Destiny Knot', 18, 4, 257, 452, 'If the holder becomes infatuated, the Pokémon that caused it is infatuated too. A parent holding it passes on five IVs.'),
   -- Blue Scarf
   (453, 'blue-scarf', 'Blue Scarf', 18, 3, 238, 453, 'Raises the holder''s Beauty condition in Contests.'),
   -- Green Scarf

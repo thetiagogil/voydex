@@ -82,29 +82,29 @@ VALUES
   -- #0068 Machamp - Native Encounter
   (68, 6800, 18, NULL, 1, NULL),
   -- #0077 Ponyta - Sword - External Trade
-  (77, 7700, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (77, 7700, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0077 Ponyta - Shield - Raid or Special Encounter
   (77, 7700, 18, 32, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0077 Galarian Ponyta - Sword - External Trade
-  (77, 7701, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (77, 7701, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0077 Galarian Ponyta - Shield - Native Encounter
   (77, 7701, 18, 32, 1, NULL),
   -- #0078 Rapidash - Sword - External Trade
-  (78, 7800, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (78, 7800, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0078 Rapidash - Shield - Raid or Special Encounter
   (78, 7800, 18, 32, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0078 Galarian Rapidash - Sword - External Trade
-  (78, 7801, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (78, 7801, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0078 Galarian Rapidash - Shield - Raid or Special Encounter
   (78, 7801, 18, 32, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0083 Farfetch'd - Sword - Raid or Special Encounter
   (83, 8300, 18, 31, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0083 Farfetch'd - Shield - External Trade
-  (83, 8300, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (83, 8300, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0083 Galarian Farfetch'd - Sword - Native Encounter
   (83, 8301, 18, 31, 1, NULL),
   -- #0083 Galarian Farfetch'd - Shield - External Trade
-  (83, 8301, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (83, 8301, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0090 Shellder - Native Encounter
   (90, 9000, 18, NULL, 1, NULL),
   -- #0091 Cloyster - Native Encounter
@@ -212,11 +212,11 @@ VALUES
   -- #0221 Piloswine - Native Encounter
   (221, 22100, 18, NULL, 1, NULL),
   -- #0222 Corsola - Sword - External Trade
-  (222, 22200, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (222, 22200, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0222 Corsola - Shield - Raid or Special Encounter
   (222, 22200, 18, 32, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0222 Galarian Corsola - Sword - External Trade
-  (222, 22201, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (222, 22201, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0222 Galarian Corsola - Shield - Native Encounter
   (222, 22201, 18, 32, 1, NULL),
   -- #0223 Remoraid - Native Encounter
@@ -252,29 +252,29 @@ VALUES
   -- #0264 Galarian Linoone - Native Encounter
   (264, 26401, 18, NULL, 1, NULL),
   -- #0270 Lotad - Sword - External Trade
-  (270, 27000, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (270, 27000, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0270 Lotad - Shield - Native Encounter
   (270, 27000, 18, 32, 1, NULL),
   -- #0271 Lombre - Sword - External Trade
-  (271, 27100, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (271, 27100, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0271 Lombre - Shield - Native Encounter
   (271, 27100, 18, 32, 1, NULL),
   -- #0272 Ludicolo - Sword - External Trade
-  (272, 27200, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (272, 27200, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0272 Ludicolo - Shield - Native Encounter
   (272, 27200, 18, 32, 1, NULL),
   -- #0273 Seedot - Sword - Native Encounter
   (273, 27300, 18, 31, 1, NULL),
   -- #0273 Seedot - Shield - External Trade
-  (273, 27300, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (273, 27300, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0274 Nuzleaf - Sword - Native Encounter
   (274, 27400, 18, 31, 1, NULL),
   -- #0274 Nuzleaf - Shield - External Trade
-  (274, 27400, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (274, 27400, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0275 Shiftry - Sword - Native Encounter
   (275, 27500, 18, 31, 1, NULL),
   -- #0275 Shiftry - Shield - External Trade
-  (275, 27500, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (275, 27500, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0278 Wingull - Native Encounter
   (278, 27800, 18, NULL, 1, NULL),
   -- #0279 Pelipper - Native Encounter
@@ -292,13 +292,13 @@ VALUES
   -- #0292 Shedinja - Raid or Special Encounter
   (292, 29200, 18, NULL, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0302 Sableye - Sword - External Trade
-  (302, 30200, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (302, 30200, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0302 Sableye - Shield - Native Encounter
   (302, 30200, 18, 32, 1, NULL),
   -- #0303 Mawile - Sword - Native Encounter
   (303, 30300, 18, 31, 1, NULL),
   -- #0303 Mawile - Shield - External Trade
-  (303, 30300, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (303, 30300, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0309 Electrike - Native Encounter
   (309, 30900, 18, NULL, 1, NULL),
   -- #0310 Manectric - Native Encounter
@@ -318,13 +318,13 @@ VALUES
   -- #0330 Flygon - Native Encounter
   (330, 33000, 18, NULL, 1, NULL),
   -- #0337 Lunatone - Sword - External Trade
-  (337, 33700, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (337, 33700, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0337 Lunatone - Shield - Native Encounter
   (337, 33700, 18, 32, 1, NULL),
   -- #0338 Solrock - Sword - Native Encounter
   (338, 33800, 18, 31, 1, NULL),
   -- #0338 Solrock - Shield - External Trade
-  (338, 33800, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (338, 33800, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0339 Barboach - Native Encounter
   (339, 33900, 18, NULL, 1, NULL),
   -- #0340 Whiscash - Native Encounter
@@ -366,11 +366,11 @@ VALUES
   -- #0422 Shellos - Native Encounter
   (422, 42200, 18, NULL, 1, NULL),
   -- #0422 Shellos - Transfer Only
-  (422, 42200, 18, NULL, 13, 'Not obtainable through normal Sword/Shield base gameplay; requires Pokémon HOME transfer or compatible import source.'),
+  (422, 42200, 18, NULL, 13, 'Not obtainable through normal Sword/Shield base gameplay. Requires Pokémon HOME transfer or compatible import source.'),
   -- #0423 Gastrodon - Native Encounter
   (423, 42300, 18, NULL, 1, NULL),
   -- #0423 Gastrodon - Transfer Only
-  (423, 42300, 18, NULL, 13, 'Not obtainable through normal Sword/Shield base gameplay; requires Pokémon HOME transfer or compatible import source.'),
+  (423, 42300, 18, NULL, 13, 'Not obtainable through normal Sword/Shield base gameplay. Requires Pokémon HOME transfer or compatible import source.'),
   -- #0425 Drifloon - Native Encounter
   (425, 42500, 18, NULL, 1, NULL),
   -- #0426 Drifblim - Native Encounter
@@ -402,11 +402,11 @@ VALUES
   -- #0452 Drapion - Native Encounter
   (452, 45200, 18, NULL, 1, NULL),
   -- #0453 Croagunk - Sword - External Trade
-  (453, 45300, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (453, 45300, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0453 Croagunk - Shield - Native Encounter
   (453, 45300, 18, 32, 1, NULL),
   -- #0454 Toxicroak - Sword - External Trade
-  (454, 45400, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (454, 45400, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0454 Toxicroak - Shield - Native Encounter
   (454, 45400, 18, 32, 1, NULL),
   -- #0458 Mantyke - Native Encounter
@@ -490,27 +490,27 @@ VALUES
   -- #0550 Basculin - Sword - Native Encounter
   (550, 55000, 18, 31, 1, NULL),
   -- #0550 Basculin - Sword - External Trade
-  (550, 55000, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (550, 55000, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0550 Basculin - Shield - Native Encounter
   (550, 55000, 18, 32, 1, NULL),
   -- #0550 Basculin - Shield - External Trade
-  (550, 55000, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (550, 55000, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0554 Darumaka - Sword - Raid or Special Encounter
   (554, 55400, 18, 31, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0554 Darumaka - Shield - External Trade
-  (554, 55400, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (554, 55400, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0554 Galarian Darumaka - Sword - Native Encounter
   (554, 55401, 18, 31, 1, NULL),
   -- #0554 Galarian Darumaka - Shield - External Trade
-  (554, 55401, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (554, 55401, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0555 Darmanitan - Sword - Raid or Special Encounter
   (555, 55500, 18, 31, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0555 Darmanitan - Shield - External Trade
-  (555, 55500, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (555, 55500, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0555 Galarian Darmanitan - Sword - Raid or Special Encounter
   (555, 55502, 18, 31, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0555 Galarian Darmanitan - Shield - External Trade
-  (555, 55502, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (555, 55502, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0556 Maractus - Native Encounter
   (556, 55600, 18, NULL, 1, NULL),
   -- #0557 Dwebble - Native Encounter
@@ -520,11 +520,11 @@ VALUES
   -- #0559 Scraggy - Sword - Native Encounter
   (559, 55900, 18, 31, 1, NULL),
   -- #0559 Scraggy - Shield - External Trade
-  (559, 55900, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (559, 55900, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0560 Scrafty - Sword - Raid or Special Encounter
   (560, 56000, 18, 31, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0560 Scrafty - Shield - External Trade
-  (560, 56000, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (560, 56000, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0561 Sigilyph - Native Encounter
   (561, 56100, 18, NULL, 1, NULL),
   -- #0562 Yamask - In-Game Trade
@@ -544,25 +544,25 @@ VALUES
   -- #0574 Gothita - Sword - Native Encounter
   (574, 57400, 18, 31, 1, NULL),
   -- #0574 Gothita - Shield - External Trade
-  (574, 57400, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (574, 57400, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0575 Gothorita - Sword - Native Encounter
   (575, 57500, 18, 31, 1, NULL),
   -- #0575 Gothorita - Shield - External Trade
-  (575, 57500, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (575, 57500, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0576 Gothitelle - Sword - Native Encounter
   (576, 57600, 18, 31, 1, NULL),
   -- #0576 Gothitelle - Shield - External Trade
-  (576, 57600, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (576, 57600, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0577 Solosis - Sword - External Trade
-  (577, 57700, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (577, 57700, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0577 Solosis - Shield - Native Encounter
   (577, 57700, 18, 32, 1, NULL),
   -- #0578 Duosion - Sword - External Trade
-  (578, 57800, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (578, 57800, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0578 Duosion - Shield - Native Encounter
   (578, 57800, 18, 32, 1, NULL),
   -- #0579 Reuniclus - Sword - External Trade
-  (579, 57900, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (579, 57900, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0579 Reuniclus - Shield - Native Encounter
   (579, 57900, 18, 32, 1, NULL),
   -- #0582 Vanillite - Native Encounter
@@ -636,17 +636,17 @@ VALUES
   -- #0627 Rufflet - Sword - Native Encounter
   (627, 62700, 18, 31, 1, NULL),
   -- #0627 Rufflet - Shield - External Trade
-  (627, 62700, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (627, 62700, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0628 Braviary - Sword - Native Encounter
   (628, 62800, 18, 31, 1, NULL),
   -- #0628 Braviary - Shield - External Trade
-  (628, 62800, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (628, 62800, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0629 Vullaby - Sword - External Trade
-  (629, 62900, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (629, 62900, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0629 Vullaby - Shield - Native Encounter
   (629, 62900, 18, 32, 1, NULL),
   -- #0630 Mandibuzz - Sword - External Trade
-  (630, 63000, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (630, 63000, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0630 Mandibuzz - Shield - Native Encounter
   (630, 63000, 18, 32, 1, NULL),
   -- #0631 Heatmor - Native Encounter
@@ -656,15 +656,15 @@ VALUES
   -- #0633 Deino - Sword - Native Encounter
   (633, 63300, 18, 31, 1, NULL),
   -- #0633 Deino - Shield - External Trade
-  (633, 63300, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (633, 63300, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0634 Zweilous - Sword - Native Encounter
   (634, 63400, 18, 31, 1, NULL),
   -- #0634 Zweilous - Shield - External Trade
-  (634, 63400, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (634, 63400, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0635 Hydreigon - Sword - Raid or Special Encounter
   (635, 63500, 18, 31, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0635 Hydreigon - Shield - External Trade
-  (635, 63500, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (635, 63500, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0659 Bunnelby - Native Encounter
   (659, 65900, 18, NULL, 1, NULL),
   -- #0660 Diggersby - Native Encounter
@@ -690,21 +690,21 @@ VALUES
   -- #0681 Aegislash - Native Encounter
   (681, 68100, 18, NULL, 1, NULL),
   -- #0682 Spritzee - Sword - External Trade
-  (682, 68200, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (682, 68200, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0682 Spritzee - Shield - Native Encounter
   (682, 68200, 18, 32, 1, NULL),
   -- #0683 Aromatisse - Sword - External Trade
-  (683, 68300, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (683, 68300, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0683 Aromatisse - Shield - Raid or Special Encounter
   (683, 68300, 18, 32, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0684 Swirlix - Sword - Native Encounter
   (684, 68400, 18, 31, 1, NULL),
   -- #0684 Swirlix - Shield - External Trade
-  (684, 68400, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (684, 68400, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0685 Slurpuff - Sword - Raid or Special Encounter
   (685, 68500, 18, 31, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0685 Slurpuff - Shield - External Trade
-  (685, 68500, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (685, 68500, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0686 Inkay - Native Encounter
   (686, 68600, 18, NULL, 1, NULL),
   -- #0687 Malamar - Raid or Special Encounter
@@ -722,15 +722,15 @@ VALUES
   -- #0701 Hawlucha - Native Encounter
   (701, 70100, 18, NULL, 1, NULL),
   -- #0704 Goomy - Sword - External Trade
-  (704, 70400, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (704, 70400, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0704 Goomy - Shield - Native Encounter
   (704, 70400, 18, 32, 1, NULL),
   -- #0705 Sliggoo - Sword - External Trade
-  (705, 70500, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (705, 70500, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0705 Sliggoo - Shield - Native Encounter
   (705, 70500, 18, 32, 1, NULL),
   -- #0706 Goodra - Sword - External Trade
-  (706, 70600, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (706, 70600, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0706 Goodra - Shield - Raid or Special Encounter
   (706, 70600, 18, 32, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0708 Phantump - Native Encounter
@@ -846,13 +846,13 @@ VALUES
   -- #0776 Turtonator - Sword - Native Encounter
   (776, 77600, 18, 31, 1, NULL),
   -- #0776 Turtonator - Shield - External Trade
-  (776, 77600, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (776, 77600, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0777 Togedemaru - Native Encounter
   (777, 77700, 18, NULL, 1, NULL),
   -- #0778 Mimikyu - Native Encounter
   (778, 77800, 18, NULL, 1, NULL),
   -- #0780 Drampa - Sword - External Trade
-  (780, 78000, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (780, 78000, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0780 Drampa - Shield - Native Encounter
   (780, 78000, 18, 32, 1, NULL),
   -- #0781 Dhelmise - Native Encounter
@@ -934,9 +934,9 @@ VALUES
   -- #0841 Flapple - Sword - Raid or Special Encounter
   (841, 84100, 18, 31, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0841 Flapple - Shield - External Trade
-  (841, 84100, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (841, 84100, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0842 Appletun - Sword - External Trade
-  (842, 84200, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (842, 84200, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0842 Appletun - Shield - Raid or Special Encounter
   (842, 84200, 18, 32, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0843 Silicobra - Native Encounter
@@ -986,13 +986,13 @@ VALUES
   -- #0863 Perrserker - Native Encounter
   (863, 86300, 18, NULL, 1, NULL),
   -- #0864 Cursola - Sword - External Trade
-  (864, 86400, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (864, 86400, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0864 Cursola - Shield - Raid or Special Encounter
   (864, 86400, 18, 32, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0865 Sirfetch'd - Sword - Raid or Special Encounter
   (865, 86500, 18, 31, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0865 Sirfetch'd - Shield - External Trade
-  (865, 86500, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (865, 86500, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0866 Mr. Rime - Raid or Special Encounter
   (866, 86600, 18, NULL, 10, 'Max Raid Battle or special den source in Sword/Shield.'),
   -- #0867 Runerigus - Raid or Special Encounter
@@ -1012,9 +1012,9 @@ VALUES
   -- #0874 Stonjourner - Sword - Native Encounter
   (874, 87400, 18, 31, 1, NULL),
   -- #0874 Stonjourner - Shield - External Trade
-  (874, 87400, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (874, 87400, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0875 Eiscue - Sword - External Trade
-  (875, 87500, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (875, 87500, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0875 Eiscue - Shield - Native Encounter
   (875, 87500, 18, 32, 1, NULL),
   -- #0876 Indeedee - Sword - Native Encounter
@@ -1050,9 +1050,9 @@ VALUES
   -- #0888 Zacian - Sword - Static Encounter
   (888, 88800, 18, 31, 2, 'Sword version legendary encounter in Sword/Shield.'),
   -- #0888 Zacian - Shield - External Trade
-  (888, 88800, 18, 32, 12, 'Version source is Pokémon Sword; available in Pokémon Shield by trade from the paired version or compatible external source.'),
+  (888, 88800, 18, 32, 12, 'Version source is Pokémon Sword. Available in Pokémon Shield by trade from the paired version or compatible external source.'),
   -- #0889 Zamazenta - Sword - External Trade
-  (889, 88900, 18, 31, 12, 'Version source is Pokémon Shield; available in Pokémon Sword by trade from the paired version or compatible external source.'),
+  (889, 88900, 18, 31, 12, 'Version source is Pokémon Shield. Available in Pokémon Sword by trade from the paired version or compatible external source.'),
   -- #0889 Zamazenta - Shield - Static Encounter
   (889, 88900, 18, 32, 2, 'Shield version legendary encounter in Sword/Shield.'),
   -- #0890 Eternatus - Static Encounter

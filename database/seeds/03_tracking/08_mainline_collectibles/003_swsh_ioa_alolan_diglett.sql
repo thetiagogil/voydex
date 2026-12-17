@@ -27,4 +27,4 @@ INSERT INTO tracking.mainline_collectibles (
 )
 VALUES
   -- Alolan Diglett
-  (19001, 19, NULL, 3, 'alolan-diglett', 'Alolan Diglett', 150, 'alolan-diglett', 'Gifts at milestones, mostly Pokémon from Alola; finding all 150 earns an Alolan Diglett of your own.', 1, true);
+  (19001, 19, NULL, 3, 'alolan-diglett', 'Alolan Diglett', 150, 'alolan-diglett', 'Gifts at milestones, mostly Pokémon from Alola. Finding all 150 earns an Alolan Diglett of your own.', 1, true);

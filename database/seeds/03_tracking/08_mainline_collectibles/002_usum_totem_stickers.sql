@@ -27,4 +27,4 @@ INSERT INTO tracking.mainline_collectibles (
 )
 VALUES
   -- Totem Stickers
-  (16001, 16, NULL, 2, 'totem-stickers', 'Totem Stickers', 100, 'totem-sticker', 'Samson Oak gives a Totem-size Pokémon at 20, 40, 50, 70 and 80 stickers; all 100 earn a Totem-size Ribombee in Ultra Sun or Kommo-o in Ultra Moon.', 1, true);
+  (16001, 16, NULL, 2, 'totem-stickers', 'Totem Stickers', 100, 'totem-sticker', 'Samson Oak gives a Totem-size Pokémon at 20, 40, 50, 70 and 80 stickers. All 100 earn a Totem-size Ribombee in Ultra Sun or Kommo-o in Ultra Moon.', 1, true);
