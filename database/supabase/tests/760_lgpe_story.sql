@@ -37,7 +37,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 17
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'blue'::text, 'Viridian Gym'::text), ('post-game', 'green', 'Cerulean Cave'), ('post-game', 'red', 'Indigo Plateau'), ('side-content', 'zapdos', 'Power Plant'), ('side-content', 'articuno', 'Seafoam Islands'), ('side-content', 'moltres', 'Victory Road'), ('side-content', 'mewtwo', 'Cerulean Cave') $$, 'Let''s Go''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'blue'::text, 'Viridian Gym'::text), ('post-game', 'green', 'Cerulean Cave'), ('post-game', 'red', 'Indigo Plateau'), ('side-content', 'choose-dojo-pokemon', 'Fighting Dojo'), ('side-content', 'zapdos', 'Power Plant'), ('side-content', 'articuno', 'Seafoam Islands'), ('side-content', 'moltres', 'Victory Road'), ('side-content', 'mewtwo', 'Cerulean Cave') $$, 'Let''s Go''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT
@@ -70,7 +70,7 @@ SELECT
             COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 17 $$, $$
-            VALUES (88, 63, 25, 6) $$, 'Let''s Go''s roadmap has 88 steps: 63 places and its 25 milestones, and 6 battles on the way on steps of their own');
+            VALUES (88, 62, 26, 6) $$, 'Let''s Go''s roadmap has 88 steps: 62 places and its 26 milestones, and 6 battles on the way on steps of their own');
 SELECT
     *
 FROM
