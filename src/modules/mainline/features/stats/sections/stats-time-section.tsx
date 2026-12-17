@@ -4,14 +4,16 @@ import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { useRef, useState, type CSSProperties } from "react";
 
 import { appRoutes } from "@/config/routes";
-import { PlayRow } from "@/modules/mainline/shared/components/play-row";
+import {
+  PlayRow,
+  PlayRowMore,
+} from "@/modules/mainline/shared/components/play-row";
 import type { StatsModel } from "@/modules/mainline/shared/data/stats-model";
 import {
   formatWholeHours,
   joinStatsList,
 } from "@/modules/mainline/shared/utils/stats-format";
 import { getGameColourStyle } from "@/modules/reference/features/games/utils/game-color-styles";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { SectionHead } from "@/shared/components/section-head";
 import { Card } from "@/shared/components/ui/card";
 import { OverlaySheet } from "@/shared/components/overlay-sheet";
@@ -21,7 +23,6 @@ import {
   getHoverFocusClassName,
   isOutsideKeyFocus,
 } from "@/shared/utils/hover-focus";
-import { FactRow } from "@/shared/components/fact-row";
 
 type StatsTimeSectionProps = {
   stats: StatsModel;
@@ -198,7 +199,7 @@ const TimeDonut = ({
  * Where your time went: one ring with a slice per Play (the five with the
  * most time, three on a phone, then the rest together) beside a card for each, picked out
  * together on hover; a card opens its Play, and See all opens every Play's
- * card in a dialog. Plays without playtime are named under it,
+ * card in a sheet. Plays without playtime are named under it,
  * not counted.
  */
 export const StatsTimeSection = ({ stats }: StatsTimeSectionProps) => {
@@ -211,7 +212,7 @@ export const StatsTimeSection = ({ stats }: StatsTimeSectionProps) => {
     scopeProps,
   } = useHoverFocus<string>();
   const otherFocusProps = getFocusProps("other");
-  /* Set briefly while the closed dialog returns focus to See all. */
+  /* Set briefly while the closed sheet returns focus to See all. */
   const returningFocus = useRef(false);
   const colours = getRowColours(stats.time);
   const shown = useIsMobile() ? shownOnPhones : shownByDefault;
@@ -253,55 +254,36 @@ export const StatsTimeSection = ({ stats }: StatsTimeSectionProps) => {
                 />
               ))}
               {hidden.length ? (
-                <li className="flex min-w-0">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      clear();
-                      setIsAllOpen(true);
-                    }}
-                    {...otherFocusProps}
-                    onFocus={(event) => {
-                      /* Not when the closing dialog hands focus back. */
-                      if (!returningFocus.current) {
-                        otherFocusProps.onFocus(event);
-                      }
-                    }}
-                    className={cn(
-                      "tile-link focus-ring flex w-full min-w-0 items-center gap-3 text-left",
-                      getHoverFocusClassName(
-                        isOutsideKeyFocus(activeKey, "other"),
-                      ),
-                    )}
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="text-link copy-strong block truncate">
-                        See all {stats.time.length} Plays
-                      </span>
-                      <FactRow
-                        className="text-ink-2 copy-meta tabular-nums"
-                        facts={[
-                          <span
-                            key="more"
-                            className="inline-flex items-center gap-1.5"
-                          >
-                            <span
-                              aria-hidden
-                              className="bg-mute size-2.5 shrink-0 rounded-full"
-                            />
-                            {hidden.length} more
-                          </span>,
-                          formatWholeHours(otherMinutes),
-                        ]}
+                <PlayRowMore
+                  {...otherFocusProps}
+                  onClick={() => {
+                    clear();
+                    setIsAllOpen(true);
+                  }}
+                  onFocus={(event) => {
+                    /* Not when the closing sheet hands focus back. */
+                    if (!returningFocus.current) {
+                      otherFocusProps.onFocus(event);
+                    }
+                  }}
+                  className={getHoverFocusClassName(
+                    isOutsideKeyFocus(activeKey, "other"),
+                  )}
+                  title={`See all ${stats.time.length} Plays`}
+                  detail={[
+                    <span
+                      key="more"
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <span
+                        aria-hidden
+                        className="bg-mute size-2.5 shrink-0 rounded-full"
                       />
-                    </span>
-                    <AppIcon
-                      icon={appIcons.actions.next}
-                      size="md"
-                      className="text-ink-3"
-                    />
-                  </button>
-                </li>
+                      {hidden.length} more
+                    </span>,
+                    formatWholeHours(otherMinutes),
+                  ]}
+                />
               ) : null}
             </ul>
           </div>

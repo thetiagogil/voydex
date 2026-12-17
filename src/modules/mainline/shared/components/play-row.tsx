@@ -1,4 +1,9 @@
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import type {
+  ComponentProps,
+  ComponentPropsWithoutRef,
+  CSSProperties,
+  ReactNode,
+} from "react";
 
 import { Link } from "@/shared/components/link";
 
@@ -12,6 +17,7 @@ import {
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { IconDisc } from "@/shared/components/icon-disc";
 import { StatusBadge } from "@/shared/components/status-badge";
 import { rowInteractionVariants } from "@/shared/components/ui/row-interaction";
 import { cn } from "@/shared/utils/cn";
@@ -150,5 +156,54 @@ export const PlayRow = ({
         <span />
       )}
     </PlayRowFrame>
+  </li>
+);
+
+/*
+ * The last row of a short list of Plays, which opens the whole list (such as
+ * Statistics' See all): laid out like `PlayRow`, a round mark in the cover's
+ * slot, so its words and arrow line up with the Plays above it. Render
+ * inside the same `ul`.
+ */
+export const PlayRowMore = ({
+  className,
+  detail,
+  title,
+  ...buttonProps
+}: Omit<ComponentPropsWithoutRef<"button">, "children" | "title"> & {
+  /* What the rest is: one fact, or several set apart by space. */
+  detail: ReactNode | readonly ReactNode[];
+  title: ReactNode;
+}) => (
+  <li className="flex min-w-0">
+    <button
+      type="button"
+      {...buttonProps}
+      className={cn(
+        rowInteractionVariants({ interaction: "action" }),
+        "tile-link text-left",
+        rowLayoutClassName,
+        className,
+      )}
+    >
+      <span className="flex w-12 shrink-0 justify-center">
+        <IconDisc size="md">
+          <AppIcon icon={appIcons.views.mainline.plays} size="md" />
+        </IconDisc>
+      </span>
+      <span className="min-w-0">
+        <span className="text-link copy-strong block truncate">{title}</span>
+        <FactRow
+          wrap={false}
+          className="text-ink-2 copy-meta tabular-nums"
+          facts={Array.isArray(detail) ? detail : [detail]}
+        />
+      </span>
+      <AppIcon
+        icon={appIcons.actions.continue}
+        size="md"
+        className="text-ink-3"
+      />
+    </button>
   </li>
 );
