@@ -3,9 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   getStoryPlacePokemonByForm,
   countStoryPlaceHandovers,
-  getRuledOutDecisionFormIds,
-  getStoryChoiceFormIds,
-  getStoryHandoverGroups,
+  getStoryDecisionFormIds,
   groupStoryPlacePokemon,
   type StoryHandover,
   type StoryPlaceEncounterRow,
@@ -158,41 +156,9 @@ describe("hand-overs (#322)", () => {
       ),
     ).toEqual({ gifts: 3, trades: 1 });
   });
-
-  it("collects the Pokémon every choice offers", () => {
-    expect([
-      ...getStoryChoiceFormIds([
-        { decisionOptions: [{ formId: 100 }, { formId: 400 }] },
-        { decisionOptions: [{ formId: null }] },
-        { decisionOptions: [] },
-      ]),
-    ]).toEqual([100, 400]);
-  });
-
-  it("gives a milestone's place its hand-overs, without a choice's", () => {
-    const groups = groupStoryPlacePokemon([
-      row({}),
-      gift(100, "Bulbasaur"),
-      gift(400, "Charmander"),
-      gift(12900, "Magikarp", "bought"),
-    ]);
-
-    expect(
-      getStoryHandoverGroups(groups, new Set([100])).map((group) => [
-        group.waySlug,
-        group.pokemon.map((pokemon) => pokemon.name),
-      ]),
-    ).toEqual([
-      ["gift", ["Charmander"]],
-      ["bought", ["Magikarp"]],
-    ]);
-    expect(getStoryHandoverGroups(groups, new Set([100, 400, 12900]))).toEqual(
-      [],
-    );
-  });
 });
 
-describe("getRuledOutDecisionFormIds", () => {
+describe("getStoryDecisionFormIds", () => {
   const steedChoice = (selected: number | null) => ({
     decision_options: [
       { decision_option_id: 1, pokemon_form_id: 89600 },
@@ -217,45 +183,68 @@ describe("getRuledOutDecisionFormIds", () => {
       waySortOrder: 28,
     }),
   ];
-  const names = (ruledOut?: ReadonlySet<number>) =>
-    groupStoryPlacePokemon(freezington, ruledOut).flatMap((group) =>
+  const names = (
+    rows: StoryPlaceEncounterRow[],
+    formIds?: ReadonlySet<number>,
+  ) =>
+    groupStoryPlacePokemon(rows, formIds).flatMap((group) =>
       group.pokemon.map((pokemon) => pokemon.name),
     );
 
-  it("leaves off the one-off Pokémon a recorded choice ruled out", () => {
-    const ruledOut = getRuledOutDecisionFormIds([steedChoice(2)]);
+  it("leaves off every one-off Pokémon a choice offers, picked or not", () => {
+    for (const selected of [null, 1, 2]) {
+      const offered = getStoryDecisionFormIds([steedChoice(selected)]);
 
-    expect(names(ruledOut.get(20))).toEqual(["Spectrier"]);
+      expect(names(freezington, offered.get(20))).toEqual([]);
+    }
   });
 
-  it("shows every option while the choice isn't recorded", () => {
-    const ruledOut = getRuledOutDecisionFormIds([steedChoice(null)]);
-
-    expect(names(ruledOut.get(20))).toEqual(["Glastrier", "Spectrier"]);
-  });
-
-  it("keeps a ruled-out Pokémon where it is met in the wild", () => {
-    const ruledOut = getRuledOutDecisionFormIds([steedChoice(2)]);
-
-    expect(
-      groupStoryPlacePokemon(
-        [row({ formId: 89600, formName: "Glastrier" })],
-        ruledOut.get(20),
-      ).flatMap((group) => group.pokemon.map((pokemon) => pokemon.name)),
-    ).toEqual(["Glastrier"]);
-  });
-
-  it("never rules out a Pokémon another recorded choice picked", () => {
-    const ruledOut = getRuledOutDecisionFormIds([
-      steedChoice(2),
+  /* #538: Route 101 listed the picked starter alone, as "From Professor Birch, pick one". */
+  it("never lists the starter you picked as a gift where you chose it", () => {
+    const offered = getStoryDecisionFormIds([
       {
-        decision_options: [{ decision_option_id: 3, pokemon_form_id: 89600 }],
-        selected_decision_option_id: 3,
-        version_group_id: 20,
+        decision_options: [
+          { decision_option_id: 1, pokemon_form_id: 25200 },
+          { decision_option_id: 2, pokemon_form_id: 25500 },
+          { decision_option_id: 3, pokemon_form_id: 25800 },
+        ],
+        version_group_id: 16,
       },
     ]);
 
-    expect(names(ruledOut.get(20))).toEqual(["Glastrier", "Spectrier"]);
+    expect(
+      names(
+        [
+          gift(25200, "Treecko"),
+          gift(15200, "Chikorita"),
+          row({ formId: 26100, formName: "Poochyena" }),
+        ],
+        offered.get(16),
+      ),
+    ).toEqual(["Poochyena", "Chikorita"]);
+  });
+
+  it("keeps a choice's Pokémon where it is met in the wild", () => {
+    const offered = getStoryDecisionFormIds([steedChoice(2)]);
+
+    expect(
+      names([row({ formId: 89600, formName: "Glastrier" })], offered.get(20)),
+    ).toEqual(["Glastrier"]);
+  });
+
+  it("reads choices by version group, and skips options without a Pokémon", () => {
+    const offered = getStoryDecisionFormIds([
+      steedChoice(null),
+      {
+        decision_options: [{ decision_option_id: 4, pokemon_form_id: null }],
+        version_group_id: 21,
+      },
+      { decision_options: null, version_group_id: null },
+    ]);
+
+    expect([...offered.entries()].map(([id, set]) => [id, [...set]])).toEqual([
+      [20, [89600, 89700]],
+    ]);
   });
 });
 
