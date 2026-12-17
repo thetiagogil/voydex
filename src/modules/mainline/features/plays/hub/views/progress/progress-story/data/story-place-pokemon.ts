@@ -65,10 +65,6 @@ const handoverWaySlugs = new Set([...giftWaySlugs, "bought", "prize", "trade"]);
 export const isStoryHandoverGroup = (group: StoryPlacePokemonGroup) =>
   handoverWaySlugs.has(group.waySlug);
 
-/* A gift (fossils and Eggs too) or a trade: what a place's line counts. */
-export const isStoryGiftOrTradeGroup = (group: StoryPlacePokemonGroup) =>
-  giftWaySlugs.has(group.waySlug) || group.waySlug === "trade";
-
 /*
  * How many Pokémon a place hands over as gifts and as trades, for its line
  * on the route. Prizes and bought ones aren't counted: you pay for those.
@@ -127,40 +123,6 @@ export const getStoryPlacePokemonByForm = (
   return [...byForm.values()];
 };
 
-/*
- * The Pokémon a Story's choices offer (the starters, the Fighting Dojo's
- * pair), which their own milestone already shows.
- */
-export const getStoryChoiceFormIds = (
-  milestones: readonly { decisionOptions: { formId: number | null }[] }[],
-): Set<number> =>
-  new Set(
-    milestones.flatMap((milestone) =>
-      milestone.decisionOptions.flatMap((option) =>
-        option.formId === null ? [] : [option.formId],
-      ),
-    ),
-  );
-
-/*
- * The Pokémon handed over at a milestone's place, for its detail: the
- * hand-over ways only, without the ones a choice already offers (the
- * starters at Oak's lab, the Fighting Dojo's pair).
- */
-export const getStoryHandoverGroups = (
-  groups: readonly StoryPlacePokemonGroup[],
-  offeredFormIds: ReadonlySet<number> = new Set(),
-): StoryPlacePokemonGroup[] =>
-  groups.flatMap((group) => {
-    if (!isStoryHandoverGroup(group)) return [];
-
-    const pokemon = group.pokemon.filter(
-      (entry) => !offeredFormIds.has(entry.formId),
-    );
-
-    return pokemon.length ? [{ ...group, pokemon }] : [];
-  });
-
 const formatLevels = (min: number | null, max: number | null) =>
   min === null || max === null
     ? null
@@ -171,36 +133,30 @@ const formatLevels = (min: number | null, max: number | null) =>
 /*
  * The ways a Pokémon is handed over or met once. Only these can be one side
  * of a choice (a starter, a fossil, a steed): the same Pokémon in the tall
- * grass is there whatever you chose.
+ * grass is there whatever you choose.
  */
 const oneOffWaySlugs = new Set(["fossil", "gift", "special", "starter"]);
 
 /* A milestone's choice, as far as a place's Pokémon need it. */
 export type StoryPlaceDecision = {
   decision_options: Json | null;
-  selected_decision_option_id: number | null;
   version_group_id: number | null;
 };
 
 /*
- * The Pokémon a Play's recorded choices ruled out (#314), by version group:
- * every option of a recorded decision that wasn't picked (Glastrier once
- * Spectrier is chosen). A Pokémon picked in any recorded decision is never
- * ruled out, and a decision the Play hasn't recorded rules out nothing.
+ * Every Pokémon a Story's choices offer, by version group, picked or not
+ * (#538): the starters, the fossils, the Dojo's pair, the steeds. Each
+ * belongs to its choice's milestone, which shows them, never to a place's
+ * gifts, so a place never lists the starter you picked as one handed over.
  */
-export const getRuledOutDecisionFormIds = (
-  milestones: StoryPlaceDecision[],
+export const getStoryDecisionFormIds = (
+  milestones: readonly StoryPlaceDecision[],
 ): Map<number, Set<number>> => {
-  const picked = new Map<number, Set<number>>();
-  const passedOver = new Map<number, Set<number>>();
-  const formIdsOf = (map: Map<number, Set<number>>, versionGroupId: number) =>
-    map.get(versionGroupId) ??
-    map.set(versionGroupId, new Set()).get(versionGroupId)!;
+  const offered = new Map<number, Set<number>>();
 
   for (const milestone of milestones) {
     if (
       milestone.version_group_id === null ||
-      milestone.selected_decision_option_id === null ||
       !Array.isArray(milestone.decision_options)
     ) {
       continue;
@@ -216,37 +172,32 @@ export const getRuledOutDecisionFormIds = (
         continue;
       }
 
-      formIdsOf(
-        option.decision_option_id === milestone.selected_decision_option_id
-          ? picked
-          : passedOver,
-        milestone.version_group_id,
-      ).add(option.pokemon_form_id);
+      const formIds =
+        offered.get(milestone.version_group_id) ??
+        offered
+          .set(milestone.version_group_id, new Set())
+          .get(milestone.version_group_id)!;
+
+      formIds.add(option.pokemon_form_id);
     }
   }
 
-  for (const [versionGroupId, formIds] of passedOver) {
-    for (const formId of picked.get(versionGroupId) ?? []) {
-      formIds.delete(formId);
-    }
-  }
-
-  return passedOver;
+  return offered;
 };
 
 /*
  * The Pokémon found at a place (#199), grouped by how you meet them in the
  * ways' order: one line each in a group, however many rows it has there,
- * with its whole level range for that way. A one-off Pokémon the Play's
- * choices ruled out is left off.
+ * with its whole level range for that way. A one-off Pokémon a Story
+ * choice offers is left off: it is its choice's (#538).
  */
 export const groupStoryPlacePokemon = (
   allRows: StoryPlaceEncounterRow[],
-  ruledOutFormIds: ReadonlySet<number> = new Set(),
+  decisionFormIds: ReadonlySet<number> = new Set(),
 ): StoryPlacePokemonGroup[] => {
   const rows = allRows.filter(
     (row) =>
-      !(oneOffWaySlugs.has(row.waySlug) && ruledOutFormIds.has(row.formId)),
+      !(oneOffWaySlugs.has(row.waySlug) && decisionFormIds.has(row.formId)),
   );
   const groups = new Map<
     string,

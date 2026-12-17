@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import type { StoryHandover } from "../../data/story-place-pokemon";
 import {
   getStoryHandoverSource,
-  StoryPokemonRows,
+  getStoryPokemonSets,
+  StoryPokemonByWay,
 } from "./story-place-pokemon-list";
 
 const handover = (overrides: Partial<StoryHandover>): StoryHandover => ({
@@ -56,10 +57,63 @@ describe("getStoryHandoverSource", () => {
   });
 });
 
-describe("StoryPokemonRows", () => {
+const pokemon = (
+  formId: number,
+  name: string,
+  overrides: Partial<StoryHandover> | null = null,
+) => ({
+  formId,
+  handover: overrides ? handover(overrides) : null,
+  levels: "Lv. 5",
+  name,
+  slug: name.toLowerCase(),
+  typeSlugs: ["grass"],
+});
+
+describe("getStoryPokemonSets", () => {
+  it("says who and when once for the Pokémon that share them", () => {
+    const zinnia = {
+      condition: "After you enter the Hall of Fame and meet Zinnia, pick one",
+      giver: "Professor Birch",
+    };
+
+    expect(
+      getStoryPokemonSets({
+        pokemon: [
+          pokemon(152, "Chikorita", zinnia),
+          pokemon(155, "Cyndaquil", zinnia),
+          pokemon(387, "Turtwig", {
+            condition: "After the Delta Episode, pick one",
+            giver: "Professor Birch",
+          }),
+        ],
+        way: "Gift",
+        waySlug: "gift",
+      }).map((set) => [set.caption, set.pokemon.map((entry) => entry.name)]),
+    ).toEqual([
+      [
+        "From Professor Birch. After you enter the Hall of Fame and meet Zinnia, pick one",
+        ["Chikorita", "Cyndaquil"],
+      ],
+      ["From Professor Birch. After the Delta Episode, pick one", ["Turtwig"]],
+    ]);
+  });
+
+  it("keeps a way met in the wild as one set without words", () => {
+    expect(
+      getStoryPokemonSets({
+        pokemon: [pokemon(261, "Poochyena"), pokemon(263, "Zigzagoon")],
+        way: "Tall grass",
+        waySlug: "tall-grass",
+      }).map((set) => [set.caption, set.pokemon.length]),
+    ).toEqual([[null, 2]]);
+  });
+});
+
+describe("StoryPokemonByWay", () => {
   it("shows a trade's nickname, held item, trader and when it's offered", () => {
     const html = renderToStaticMarkup(
-      <StoryPokemonRows
+      <StoryPokemonByWay
         groups={[
           {
             pokemon: [
@@ -90,11 +144,11 @@ describe("StoryPokemonRows", () => {
     );
 
     for (const text of [
+      "In-game trade",
       "Magneton",
       "“MAGGIE”",
       "Holds Metal Coat",
-      "Trade your Dugtrio with Forest",
-      "After you beat Team Rocket",
+      "Trade your Dugtrio with Forest. After you beat Team Rocket",
     ]) {
       expect(html).toContain(`>${text}<`);
     }
