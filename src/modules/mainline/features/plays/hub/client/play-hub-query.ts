@@ -224,7 +224,7 @@ export const getMainlinePlayOverviewData = async (
         context.play.generation_id,
       ),
       readMainlinePlayOverviewMilestoneRows(context.supabase, playId),
-      readMainlinePlayTimelinePreview(context.supabase, playId),
+      readMainlinePlayTimelinePreview(context.supabase, playId, 8),
       readMainlinePlayLatestCatchRows(context.supabase, playId),
     ]);
 
