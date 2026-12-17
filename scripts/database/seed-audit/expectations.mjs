@@ -354,6 +354,8 @@ export const snakeSlugTables = new Set([
 
 export const scopedSortTables = new Set([
   "reference.location_version_groups",
+  // sort_order names the roadmap step a game's note belongs to (#542).
+  "tracking.mainline_roadmap_step_game_notes",
   "reference.version_groups",
   "reference.games",
   "reference.game_content_scopes",

@@ -80,7 +80,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   -- 26: Route 4
   (16, 26, 554, NULL, 'North to Paniola Town.', NULL, NULL),
   -- 27: Pikachu Valley
-  (16, 27, 534, NULL, 'A side trip to a small fenced valley off Route 4, watched over by two Trial Guides. It is found only in Ultra Sun and Ultra Moon. The trailer in the middle gives you a Pikachu wearing a cap.', NULL, NULL),
+  (16, 27, 534, NULL, 'A side trip to a small fenced valley off Route 4, watched over by two Trial Guides. The trailer in the middle gives you a Pikachu wearing a cap.', NULL, NULL),
   -- 28: Paniola Town
   (16, 28, 533, NULL, 'A ranch town. Hau battles you on your way through.', NULL, NULL),
   -- 29: Hau (battle)
@@ -252,7 +252,7 @@ INSERT INTO tracking.mainline_roadmap_steps (
   -- 112: Melemele Sea
   (16, 112, 528, NULL, 'Fly to Melemele Island and ride Lapras or Sharpedo along its southeast coast. Sharpedo reaches a cave on the southwest side of Ten Carat Hill.', NULL, NULL),
   -- 113: Sandy Cave
-  (16, 113, 561, NULL, 'A mostly flooded cave off Big Wave Beach on Melemele Island, found only in Ultra Sun and Ultra Moon.', NULL, NULL),
+  (16, 113, 561, NULL, 'A mostly flooded cave off Big Wave Beach on Melemele Island.', NULL, NULL),
   -- 114: Lake of the Sunne
   (16, 114, 523, NULL, 'After the League, take the Ultra Wormhole at the altar above Vast Poni Canyon with your legendary partner. In that reverse world, this lake stands in place of the one you know. Go there with your partner and you can get a Cosmog.', 27, NULL),
   -- 115: Lake of the Moone

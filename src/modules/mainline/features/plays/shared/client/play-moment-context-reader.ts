@@ -72,11 +72,13 @@ const readMomentMilestoneSources = async (
       .from("mainline_play_milestone_decisions")
       .select("milestone_id, decision_option_id")
       .eq("play_id", playId),
+    /* As the Play's game words it, where the two games of a pair differ. */
     supabase
-      .schema("tracking")
-      .from("mainline_milestones")
-      .select("id, history_title")
-      .in("id", milestoneIds.length ? milestoneIds : [-1]),
+      .schema("views")
+      .from("mainline_play_milestone_detail")
+      .select("milestone_id, history_title")
+      .eq("play_id", playId)
+      .in("milestone_id", milestoneIds.length ? milestoneIds : [-1]),
   ]);
   const teamRows = (teamResult.data ?? []) as MomentOpponentTeamRow[];
   const decisions = decisionsResult.data ?? [];
@@ -106,8 +108,8 @@ const readMomentMilestoneSources = async (
     gameId: playResult.data?.game_id ?? null,
     historyTitleByMilestoneId: new Map(
       (titlesResult.data ?? []).flatMap((milestone) =>
-        milestone.history_title
-          ? [[milestone.id, milestone.history_title] as const]
+        milestone.milestone_id !== null && milestone.history_title
+          ? [[milestone.milestone_id, milestone.history_title] as const]
           : [],
       ),
     ),

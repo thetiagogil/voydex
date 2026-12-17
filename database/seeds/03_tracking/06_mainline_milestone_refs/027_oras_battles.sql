@@ -44,53 +44,53 @@ INSERT INTO tracking.mainline_battles (
   -- Dynamo Badge: Wattson
   (14006, 14, 14003, 140005, 1, 'own-team', NULL, NULL),
   -- Meteor Falls: Tabitha & Grunt
-  (14007, 14, 14051, 140036, 1, 'own-team', NULL, 'A Multi Battle with your rival at your side (Omega Ruby)'),
+  (14007, 14, 14051, 140036, 1, 'own-team', NULL, 'A Multi Battle with your rival at your side'),
   -- Meteor Falls: Shelly & Grunt
-  (14008, 14, 14056, 140036, 2, 'own-team', NULL, 'A Multi Battle with your rival at your side (Alpha Sapphire)'),
+  (14008, 14, 14056, 140036, 2, 'own-team', NULL, 'A Multi Battle with your rival at your side'),
   -- Mt. Chimney: Tabitha
-  (14009, 14, 14052, 140019, 1, 'own-team', NULL, 'On the glass bridge, before Maxie (Omega Ruby)'),
+  (14009, 14, 14052, 140019, 1, 'own-team', NULL, 'On the glass bridge, before Maxie'),
   -- Mt. Chimney: Maxie
-  (14010, 14, 14017, 140019, 2, 'own-team', NULL, 'At the crater (Omega Ruby)'),
+  (14010, 14, 14017, 140019, 2, 'own-team', NULL, 'At the crater'),
   -- Mt. Chimney: Shelly
-  (14011, 14, 14057, 140019, 3, 'own-team', NULL, 'On the glass bridge, before Archie (Alpha Sapphire)'),
+  (14011, 14, 14057, 140019, 3, 'own-team', NULL, 'On the glass bridge, before Archie'),
   -- Mt. Chimney: Archie
-  (14012, 14, 14018, 140019, 4, 'own-team', NULL, 'At the crater (Alpha Sapphire)'),
+  (14012, 14, 14018, 140019, 4, 'own-team', NULL, 'At the crater'),
   -- Heat Badge: Flannery
   (14013, 14, 14004, 140007, 1, 'own-team', NULL, NULL),
   -- Balance Badge: Norman
   (14014, 14, 14005, 140008, 1, 'own-team', NULL, NULL),
   -- Southern Island: Courtney & Grunt
-  (14015, 14, 14053, 140037, 1, 'own-team', NULL, 'A Multi Battle with Steven at your side (Omega Ruby)'),
+  (14015, 14, 14053, 140037, 1, 'own-team', NULL, 'A Multi Battle with Steven at your side'),
   -- Southern Island: Matt & Grunt
-  (14016, 14, 14058, 140037, 2, 'own-team', NULL, 'A Multi Battle with Steven at your side (Alpha Sapphire)'),
+  (14016, 14, 14058, 140037, 2, 'own-team', NULL, 'A Multi Battle with Steven at your side'),
   -- Weather Institute: Tabitha
-  (14017, 14, 14052, 140038, 1, 'own-team', NULL, 'Weather Institute 2F (Omega Ruby)'),
+  (14017, 14, 14052, 140038, 1, 'own-team', NULL, 'Weather Institute 2F'),
   -- Weather Institute: Shelly
-  (14018, 14, 14057, 140038, 2, 'own-team', NULL, 'Weather Institute 2F (Alpha Sapphire)'),
+  (14018, 14, 14057, 140038, 2, 'own-team', NULL, 'Weather Institute 2F'),
   -- Route 119, on the way: May / Brendan
   (14019, 14, 14015, NULL, NULL, 'own-team', NULL, 'Past the Weather Institute. Your rival gives you HM02 Fly afterward.'),
   -- Feather Badge: Winona
   (14020, 14, 14006, 140009, 1, 'own-team', NULL, NULL),
   -- Mt. Pyre: Courtney
-  (14021, 14, 14054, 140039, 1, 'own-team', NULL, 'At the summit, after Maxie leaves with the orb (Omega Ruby)'),
+  (14021, 14, 14054, 140039, 1, 'own-team', NULL, 'At the summit, after Maxie leaves with the orb'),
   -- Mt. Pyre: Matt
-  (14022, 14, 14059, 140039, 2, 'own-team', NULL, 'At the summit, after Archie leaves with the orb (Alpha Sapphire)'),
+  (14022, 14, 14059, 140039, 2, 'own-team', NULL, 'At the summit, after Archie leaves with the orb'),
   -- Team Magma or Aqua Hideout: May / Brendan
   (14023, 14, 14015, 140040, 1, 'own-team', NULL, 'In front of the Lilycove Department Store. You can skip this battle.'),
   -- Team Magma or Aqua Hideout: Courtney
-  (14024, 14, 14054, 140040, 2, 'own-team', NULL, 'Team Magma Hideout, by the submarine (Omega Ruby)'),
+  (14024, 14, 14054, 140040, 2, 'own-team', NULL, 'Team Magma Hideout, by the submarine'),
   -- Team Magma or Aqua Hideout: Matt
-  (14025, 14, 14059, 140040, 3, 'own-team', NULL, 'Team Aqua Hideout, by the submarine (Alpha Sapphire)'),
+  (14025, 14, 14059, 140040, 3, 'own-team', NULL, 'Team Aqua Hideout, by the submarine'),
   -- Mind Badge: Tate & Liza
   (14026, 14, 14007, 140010, 1, 'own-team', NULL, NULL),
   -- Seafloor Cavern: Maxie
-  (14027, 14, 14017, 140020, 1, 'own-team', NULL, 'Deepest chamber (Omega Ruby)'),
+  (14027, 14, 14017, 140020, 1, 'own-team', NULL, 'Deepest chamber'),
   -- Seafloor Cavern: Archie
-  (14028, 14, 14018, 140020, 2, 'own-team', NULL, 'Deepest chamber (Alpha Sapphire)'),
+  (14028, 14, 14018, 140020, 2, 'own-team', NULL, 'Deepest chamber'),
   -- Cave of Origin: Groudon
-  (14029, 14, 14019, 140033, 1, 'own-team', NULL, 'Primal Groudon (Omega Ruby)'),
+  (14029, 14, 14019, 140033, 1, 'own-team', NULL, 'Primal Groudon'),
   -- Cave of Origin: Kyogre
-  (14030, 14, 14020, 140033, 2, 'own-team', NULL, 'Primal Kyogre (Alpha Sapphire)'),
+  (14030, 14, 14020, 140033, 2, 'own-team', NULL, 'Primal Kyogre'),
   -- Rain Badge: Wallace
   (14031, 14, 14008, 140011, 1, 'own-team', NULL, NULL),
   -- Regirock: Regirock
@@ -112,15 +112,15 @@ INSERT INTO tracking.mainline_battles (
   -- Pokémon League: Steven
   (14040, 14, 14013, 140016, 5, 'own-team', NULL, NULL),
   -- Delta Episode: Courtney
-  (14041, 14, 14054, 140018, 1, 'own-team', NULL, 'In front of Wally''s house in Petalburg City (Omega Ruby)'),
+  (14041, 14, 14054, 140018, 1, 'own-team', NULL, 'In front of Wally''s house in Petalburg City'),
   -- Delta Episode: Matt
-  (14042, 14, 14059, 140018, 2, 'own-team', NULL, 'In front of Wally''s house in Petalburg City (Alpha Sapphire)'),
+  (14042, 14, 14059, 140018, 2, 'own-team', NULL, 'In front of Wally''s house in Petalburg City'),
   -- Delta Episode: Zinnia
   (14043, 14, 14014, 140018, 3, 'own-team', NULL, 'Granite Cave, by the wall painting'),
   -- Delta Episode: Courtney & Grunt
-  (14044, 14, 14053, 140018, 4, 'own-team', NULL, 'Mossdeep Space Center, a Multi Battle with Steven at your side (Omega Ruby)'),
+  (14044, 14, 14053, 140018, 4, 'own-team', NULL, 'Mossdeep Space Center, a Multi Battle with Steven at your side'),
   -- Delta Episode: Matt & Grunt
-  (14045, 14, 14058, 140018, 5, 'own-team', NULL, 'Mossdeep Space Center, a Multi Battle with Steven at your side (Alpha Sapphire)'),
+  (14045, 14, 14058, 140018, 5, 'own-team', NULL, 'Mossdeep Space Center, a Multi Battle with Steven at your side'),
   -- Delta Episode: Wallace
   (14046, 14, 14008, 140018, 6, 'own-team', NULL, 'Route 131, at the foot of the Sky Pillar'),
   -- Delta Episode: Rayquaza
@@ -134,15 +134,15 @@ INSERT INTO tracking.mainline_battles (
   -- Heatran: Heatran
   (14051, 14, 14026, 140022, 1, 'own-team', NULL, 'You can skip this battle.'),
   -- Ho-Oh or Lugia: Ho-Oh
-  (14052, 14, 14027, 140023, 1, 'own-team', NULL, 'At the end of the upper beam (Omega Ruby). You can skip this battle.'),
+  (14052, 14, 14027, 140023, 1, 'own-team', NULL, 'At the end of the upper beam. You can skip this battle.'),
   -- Ho-Oh or Lugia: Lugia
-  (14053, 14, 14028, 140023, 2, 'own-team', NULL, 'In the underwater control room (Alpha Sapphire). You can skip this battle.'),
+  (14053, 14, 14028, 140023, 2, 'own-team', NULL, 'In the underwater control room. You can skip this battle.'),
   -- Cresselia: Cresselia
   (14054, 14, 14029, 140024, 1, 'own-team', NULL, 'You can skip this battle.'),
   -- Tornadus or Thundurus: Tornadus
-  (14055, 14, 14030, 140045, 1, 'own-team', NULL, 'With a Castform (Omega Ruby). You can skip this battle.'),
+  (14055, 14, 14030, 140045, 1, 'own-team', NULL, 'With a Castform. You can skip this battle.'),
   -- Tornadus or Thundurus: Thundurus
-  (14056, 14, 14031, 140045, 2, 'own-team', NULL, 'With a Castform (Alpha Sapphire). You can skip this battle.'),
+  (14056, 14, 14031, 140045, 2, 'own-team', NULL, 'With a Castform. You can skip this battle.'),
   -- Landorus: Landorus
   (14057, 14, 14032, 140046, 1, 'own-team', NULL, 'With Tornadus and Thundurus. You can skip this battle.'),
   -- Regigigas: Regigigas
@@ -160,9 +160,9 @@ INSERT INTO tracking.mainline_battles (
   -- Azelf: Azelf
   (14064, 14, 14039, 140052, 1, 'own-team', NULL, 'You can skip this battle.'),
   -- Palkia or Dialga: Palkia
-  (14065, 14, 14040, 140053, 1, 'own-team', NULL, 'With the lake trio (Omega Ruby). You can skip this battle.'),
+  (14065, 14, 14040, 140053, 1, 'own-team', NULL, 'With the lake trio. You can skip this battle.'),
   -- Palkia or Dialga: Dialga
-  (14066, 14, 14041, 140053, 2, 'own-team', NULL, 'With the lake trio (Alpha Sapphire). You can skip this battle.'),
+  (14066, 14, 14041, 140053, 2, 'own-team', NULL, 'With the lake trio. You can skip this battle.'),
   -- Giratina: Giratina
   (14067, 14, 14042, 140054, 1, 'own-team', NULL, 'With Dialga and Palkia. You can skip this battle.'),
   -- Cobalion: Cobalion
@@ -172,8 +172,8 @@ INSERT INTO tracking.mainline_battles (
   -- Virizion: Virizion
   (14070, 14, 14045, 140057, 1, 'own-team', NULL, 'You can skip this battle.'),
   -- Reshiram or Zekrom: Reshiram
-  (14071, 14, 14046, 140031, 1, 'own-team', NULL, '(Omega Ruby) You can skip this battle.'),
+  (14071, 14, 14046, 140031, 1, 'own-team', NULL, 'You can skip this battle.'),
   -- Reshiram or Zekrom: Zekrom
-  (14072, 14, 14047, 140031, 2, 'own-team', NULL, '(Alpha Sapphire) You can skip this battle.'),
+  (14072, 14, 14047, 140031, 2, 'own-team', NULL, 'You can skip this battle.'),
   -- Kyurem: Kyurem
   (14073, 14, 14048, 140032, 1, 'own-team', NULL, 'You can skip this battle.');

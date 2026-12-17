@@ -4206,6 +4206,62 @@ COMMENT ON COLUMN tracking.mainline_opponent_boss_strengths.cuts_non_plus_damage
 COMMENT ON COLUMN tracking.mainline_opponent_boss_strengths.cuts_super_effective_damage IS 'It takes a further 0.63× damage from moves that hit it for 4× or more.';
 
 -- ============================================================================
+-- Source: database/schema/03_tracking/01_tables/021_mainline_milestone_game_texts.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: tracking.mainline_milestone_game_texts
+-- A shared milestone's words for one game of its version group.
+-- ============================================================================
+CREATE TABLE tracking.mainline_milestone_game_texts (
+    milestone_id integer NOT NULL,
+    version_group_id integer NOT NULL,
+    game_id integer NOT NULL,
+    name text NOT NULL,
+    description text,
+    history_title text,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT mainline_milestone_game_texts_pkey PRIMARY KEY (milestone_id, game_id),
+    CONSTRAINT mainline_milestone_game_texts_milestone_version_group_fkey FOREIGN KEY (milestone_id, version_group_id) REFERENCES tracking.mainline_milestones (id, version_group_id) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT mainline_milestone_game_texts_game_scope_fkey FOREIGN KEY (game_id, version_group_id) REFERENCES reference.game_content_scopes (game_id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT mainline_milestone_game_texts_name_length_check CHECK (CHAR_LENGTH(BTRIM(name)) BETWEEN 1 AND 200),
+    CONSTRAINT mainline_milestone_game_texts_description_length_check CHECK (description IS NULL OR CHAR_LENGTH(BTRIM(description)) BETWEEN 1 AND 2000),
+    CONSTRAINT mainline_milestone_game_texts_history_title_length_check CHECK (history_title IS NULL OR CHAR_LENGTH(BTRIM(history_title)) BETWEEN 1 AND 60)
+);
+
+CREATE INDEX mainline_milestone_game_texts_version_group_idx ON tracking.mainline_milestone_game_texts (version_group_id, game_id);
+
+COMMENT ON TABLE tracking.mainline_milestone_game_texts IS 'A shared milestone''s words in one game of its version group, where the two games differ (Reshiram in Omega Ruby, Zekrom in Alpha Sapphire). A Play of that game reads these in place of the milestone''s own name, description and history title, so it never names the other game. The milestone keeps one ID for both games.';
+
+COMMENT ON COLUMN tracking.mainline_milestone_game_texts.name IS 'The milestone''s name in this game.';
+
+COMMENT ON COLUMN tracking.mainline_milestone_game_texts.description IS 'The milestone''s description in this game.';
+
+COMMENT ON COLUMN tracking.mainline_milestone_game_texts.history_title IS 'What History says in this game once the milestone is recorded. NULL where a rule writes it, as on the milestone.';
+
+-- ============================================================================
+-- Source: database/schema/03_tracking/01_tables/022_mainline_roadmap_step_game_notes.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: tracking.mainline_roadmap_step_game_notes
+-- A shared roadmap step's note for one game of its version group.
+-- ============================================================================
+CREATE TABLE tracking.mainline_roadmap_step_game_notes (
+    version_group_id integer NOT NULL,
+    sort_order integer NOT NULL,
+    game_id integer NOT NULL,
+    note text NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT mainline_roadmap_step_game_notes_pkey PRIMARY KEY (version_group_id, sort_order, game_id),
+    CONSTRAINT mainline_roadmap_step_game_notes_step_fkey FOREIGN KEY (version_group_id, sort_order) REFERENCES tracking.mainline_roadmap_steps (version_group_id, sort_order) ON UPDATE CASCADE ON DELETE CASCADE,
+    CONSTRAINT mainline_roadmap_step_game_notes_game_scope_fkey FOREIGN KEY (game_id, version_group_id) REFERENCES reference.game_content_scopes (game_id, version_group_id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT mainline_roadmap_step_game_notes_note_length_check CHECK (CHAR_LENGTH(BTRIM(note)) BETWEEN 1 AND 300)
+);
+
+COMMENT ON TABLE tracking.mainline_roadmap_step_game_notes IS 'A shared place step''s note in one game of its version group, where the two games differ (Latias flies down in Omega Ruby, Latios in Alpha Sapphire). A Play of that game reads it in place of the step''s own note, so it never names the other game.';
+
+COMMENT ON COLUMN tracking.mainline_roadmap_step_game_notes.sort_order IS 'The step it is for, by its place on the version group''s roadmap.';
+
+-- ============================================================================
 -- Source: database/schema/03_tracking/02_policies/001_read_policies.sql
 -- ============================================================================
 -- ============================================================================
@@ -4251,6 +4307,10 @@ ALTER TABLE tracking.mainline_opponent_boss_strengths ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE tracking.mainline_roadmap_steps ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE tracking.mainline_milestone_game_texts ENABLE ROW LEVEL SECURITY;
+
+ALTER TABLE tracking.mainline_roadmap_step_game_notes ENABLE ROW LEVEL SECURITY;
+
 REVOKE ALL ON TABLE tracking.mainline_snapshot_policies FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_categories FROM anon, authenticated;
@@ -4290,6 +4350,10 @@ REVOKE ALL ON TABLE tracking.mainline_opponent_team_member_moves FROM anon, auth
 REVOKE ALL ON TABLE tracking.mainline_opponent_boss_strengths FROM anon, authenticated;
 
 REVOKE ALL ON TABLE tracking.mainline_roadmap_steps FROM anon, authenticated;
+
+REVOKE ALL ON TABLE tracking.mainline_milestone_game_texts FROM anon, authenticated;
+
+REVOKE ALL ON TABLE tracking.mainline_roadmap_step_game_notes FROM anon, authenticated;
 
 GRANT SELECT ON TABLE tracking.mainline_snapshot_policies TO authenticated;
 
@@ -4331,6 +4395,10 @@ GRANT SELECT ON TABLE tracking.mainline_opponent_boss_strengths TO authenticated
 
 GRANT SELECT ON TABLE tracking.mainline_roadmap_steps TO authenticated;
 
+GRANT SELECT ON TABLE tracking.mainline_milestone_game_texts TO authenticated;
+
+GRANT SELECT ON TABLE tracking.mainline_roadmap_step_game_notes TO authenticated;
+
 GRANT ALL ON TABLE tracking.mainline_snapshot_policies TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_categories TO service_role;
@@ -4370,6 +4438,10 @@ GRANT ALL ON TABLE tracking.mainline_opponent_team_member_moves TO service_role;
 GRANT ALL ON TABLE tracking.mainline_opponent_boss_strengths TO service_role;
 
 GRANT ALL ON TABLE tracking.mainline_roadmap_steps TO service_role;
+
+GRANT ALL ON TABLE tracking.mainline_milestone_game_texts TO service_role;
+
+GRANT ALL ON TABLE tracking.mainline_roadmap_step_game_notes TO service_role;
 
 CREATE POLICY mainline_snapshot_policies_read_all ON tracking.mainline_snapshot_policies
     FOR SELECT TO authenticated
@@ -4448,6 +4520,14 @@ CREATE POLICY mainline_opponent_boss_strengths_read_all ON tracking.mainline_opp
     USING (TRUE);
 
 CREATE POLICY mainline_roadmap_steps_read_all ON tracking.mainline_roadmap_steps
+    FOR SELECT TO authenticated
+    USING (TRUE);
+
+CREATE POLICY mainline_milestone_game_texts_read_all ON tracking.mainline_milestone_game_texts
+    FOR SELECT TO authenticated
+    USING (TRUE);
+
+CREATE POLICY mainline_roadmap_step_game_notes_read_all ON tracking.mainline_roadmap_step_game_notes
     FOR SELECT TO authenticated
     USING (TRUE);
 
@@ -6147,7 +6227,13 @@ ON CONFLICT ON CONSTRAINT play_milestone_progress_primary_key
                 updated_at = NOW();
     END IF;
     IF p_create_event THEN
-        v_event_title := COALESCE(NULLIF (BTRIM(p_event_title), ''), v_target_milestone.name);
+        v_event_title := COALESCE(NULLIF (BTRIM(p_event_title), ''), (
+                SELECT
+                    mainline_milestone_game_texts.name
+                FROM tracking.mainline_milestone_game_texts
+                WHERE
+                    mainline_milestone_game_texts.milestone_id = v_target_milestone.id
+                    AND mainline_milestone_game_texts.game_id = v_play_game_id), v_target_milestone.name);
         v_event_type_id := CASE WHEN v_target_milestone.milestone_type_id = 13 THEN
             7
         ELSE
@@ -9824,8 +9910,19 @@ SELECT
     mainline_snapshot_policies.name AS snapshot_policy_name,
     mainline_milestones.parent_milestone_id,
     mainline_milestones.slug AS milestone_slug,
-    mainline_milestones.name AS milestone_name,
-    mainline_milestones.description,
+    COALESCE(
+        milestone_game_texts.name, mainline_milestones.name
+) AS milestone_name,
+    CASE WHEN milestone_game_texts.milestone_id IS NULL THEN
+        mainline_milestones.description
+    ELSE
+        milestone_game_texts.description
+    END AS description,
+    CASE WHEN milestone_game_texts.milestone_id IS NULL THEN
+        mainline_milestones.history_title
+    ELSE
+        milestone_game_texts.history_title
+    END AS history_title,
     mainline_milestones.sort_order,
     mainline_milestones.is_required_for_completion,
     mainline_milestones.location_id,
@@ -9869,6 +9966,8 @@ FROM
     AND (mainline_milestones.game_id IS NULL
         OR mainline_milestones.game_id = mainline_plays.game_id)
     JOIN reference.version_groups ON version_groups.id = mainline_milestones.version_group_id
+    LEFT JOIN tracking.mainline_milestone_game_texts AS milestone_game_texts ON milestone_game_texts.milestone_id = mainline_milestones.id
+        AND milestone_game_texts.game_id = mainline_plays.game_id
     LEFT JOIN reference.games ON games.id = mainline_milestones.game_id
     LEFT JOIN reference.locations AS milestone_locations ON milestone_locations.id = mainline_milestones.location_id
     JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
@@ -9892,13 +9991,15 @@ FROM
             mainline_play_event_team_snapshots.event_id = completion_events.id) AS completion_event_snapshots ON TRUE
     LEFT JOIN LATERAL (
         SELECT
-            jsonb_agg(jsonb_build_object('prerequisite_milestone_id', prerequisite_milestones.id, 'prerequisite_milestone_slug', prerequisite_milestones.slug, 'prerequisite_milestone_name', prerequisite_milestones.name, 'prerequisite_category_id', prerequisite_milestones.category_id, 'prerequisite_kind_id', mainline_milestone_prerequisite_kinds.id, 'prerequisite_kind_slug', mainline_milestone_prerequisite_kinds.slug, 'prerequisite_kind_name', mainline_milestone_prerequisite_kinds.name, 'notes', mainline_milestone_prerequisites.notes, 'sort_order', mainline_milestone_prerequisites.sort_order)
+            jsonb_agg(jsonb_build_object('prerequisite_milestone_id', prerequisite_milestones.id, 'prerequisite_milestone_slug', prerequisite_milestones.slug, 'prerequisite_milestone_name', COALESCE(prerequisite_game_texts.name, prerequisite_milestones.name), 'prerequisite_category_id', prerequisite_milestones.category_id, 'prerequisite_kind_id', mainline_milestone_prerequisite_kinds.id, 'prerequisite_kind_slug', mainline_milestone_prerequisite_kinds.slug, 'prerequisite_kind_name', mainline_milestone_prerequisite_kinds.name, 'notes', mainline_milestone_prerequisites.notes, 'sort_order', mainline_milestone_prerequisites.sort_order)
             ORDER BY mainline_milestone_prerequisites.sort_order) AS prerequisites
         FROM
             tracking.mainline_milestone_prerequisites
             JOIN tracking.mainline_milestones AS prerequisite_milestones ON prerequisite_milestones.id = mainline_milestone_prerequisites.prerequisite_milestone_id
                 AND prerequisite_milestones.version_group_id = mainline_milestone_prerequisites.version_group_id
             JOIN tracking.mainline_milestone_prerequisite_kinds ON mainline_milestone_prerequisite_kinds.id = mainline_milestone_prerequisites.prerequisite_kind_id
+            LEFT JOIN tracking.mainline_milestone_game_texts AS prerequisite_game_texts ON prerequisite_game_texts.milestone_id = prerequisite_milestones.id
+                AND prerequisite_game_texts.game_id = mainline_plays.game_id
         WHERE
             mainline_milestone_prerequisites.milestone_id = mainline_milestones.id
             AND (prerequisite_milestones.game_id IS NULL
@@ -10070,8 +10171,14 @@ SELECT
     mainline_play_events.timeline_order,
     mainline_play_events.milestone_id,
     mainline_milestones.slug AS milestone_slug,
-    mainline_milestones.name AS milestone_name,
-    mainline_milestones.description AS milestone_description,
+    COALESCE(
+        milestone_game_texts.name, mainline_milestones.name
+) AS milestone_name,
+    CASE WHEN milestone_game_texts.milestone_id IS NULL THEN
+        mainline_milestones.description
+    ELSE
+        milestone_game_texts.description
+    END AS milestone_description,
     mainline_play_events.is_pinned,
     mainline_play_events.created_at,
     mainline_play_events.updated_at,
@@ -10085,7 +10192,10 @@ FROM
     gameplay.mainline_play_events
     JOIN gameplay.mainline_play_event_types AS event_types ON event_types.id = mainline_play_events.event_type_id
     JOIN gameplay.mainline_play_event_origins AS event_origins ON event_origins.id = mainline_play_events.event_origin_id
+    JOIN gameplay.mainline_plays ON mainline_plays.id = mainline_play_events.play_id
     LEFT JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_play_events.milestone_id
+    LEFT JOIN tracking.mainline_milestone_game_texts AS milestone_game_texts ON milestone_game_texts.milestone_id = mainline_milestones.id
+        AND milestone_game_texts.game_id = mainline_plays.game_id
     LEFT JOIN LATERAL (
         SELECT
             jsonb_agg(

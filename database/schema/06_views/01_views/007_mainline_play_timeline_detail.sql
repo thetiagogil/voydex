@@ -19,8 +19,14 @@ SELECT
     mainline_play_events.timeline_order,
     mainline_play_events.milestone_id,
     mainline_milestones.slug AS milestone_slug,
-    mainline_milestones.name AS milestone_name,
-    mainline_milestones.description AS milestone_description,
+    COALESCE(
+        milestone_game_texts.name, mainline_milestones.name
+) AS milestone_name,
+    CASE WHEN milestone_game_texts.milestone_id IS NULL THEN
+        mainline_milestones.description
+    ELSE
+        milestone_game_texts.description
+    END AS milestone_description,
     mainline_play_events.is_pinned,
     mainline_play_events.created_at,
     mainline_play_events.updated_at,
@@ -34,7 +40,10 @@ FROM
     gameplay.mainline_play_events
     JOIN gameplay.mainline_play_event_types AS event_types ON event_types.id = mainline_play_events.event_type_id
     JOIN gameplay.mainline_play_event_origins AS event_origins ON event_origins.id = mainline_play_events.event_origin_id
+    JOIN gameplay.mainline_plays ON mainline_plays.id = mainline_play_events.play_id
     LEFT JOIN tracking.mainline_milestones ON mainline_milestones.id = mainline_play_events.milestone_id
+    LEFT JOIN tracking.mainline_milestone_game_texts AS milestone_game_texts ON milestone_game_texts.milestone_id = mainline_milestones.id
+        AND milestone_game_texts.game_id = mainline_plays.game_id
     LEFT JOIN LATERAL (
         SELECT
             jsonb_agg(

@@ -87,9 +87,9 @@ INSERT INTO tracking.mainline_battles (
   -- Champion Cup: Nessa
   (18030, 18, 18002, 180015, 5, 'own-team', NULL, 'Final'),
   -- Champion Cup: Bea
-  (18031, 18, 18004, 180015, 6, 'own-team', NULL, 'Final (Sword)'),
+  (18031, 18, 18004, 180015, 6, 'own-team', NULL, 'Final'),
   -- Champion Cup: Allister
-  (18032, 18, 18005, 180015, 7, 'own-team', NULL, 'Final (Shield)'),
+  (18032, 18, 18005, 180015, 7, 'own-team', NULL, 'Final'),
   -- Champion Cup: Raihan
   (18033, 18, 18010, 180015, 8, 'own-team', NULL, 'Final'),
   -- Eternatus: Rose
@@ -101,24 +101,24 @@ INSERT INTO tracking.mainline_battles (
   -- Post-Game Episode: Hop
   (18037, 18, 18013, 180014, 1, 'own-team', NULL, 'When you go back to the altar'),
   -- Post-Game Episode: Sordward
-  (18038, 18, 18022, 180014, 2, 'own-team', NULL, 'At the altar (Sword)'),
+  (18038, 18, 18022, 180014, 2, 'own-team', NULL, 'At the altar'),
   -- Post-Game Episode: Shielbert
-  (18039, 18, 18023, 180014, 3, 'own-team', NULL, 'At the altar (Shield)'),
+  (18039, 18, 18023, 180014, 3, 'own-team', NULL, 'At the altar'),
   -- Post-Game Episode: Bede
   (18040, 18, 18014, 180014, 4, 'own-team', NULL, 'Ballonlea Stadium'),
   -- Post-Game Episode: Sordward & Shielbert
   (18041, 18, 18024, 180014, 5, 'own-team', NULL, 'Hammerlocke Stadium, a Multi Battle with Hop at your side'),
   -- Post-Game Episode: Sordward
-  (18042, 18, 18022, 180014, 6, 'own-team', NULL, 'Energy Plant (Sword)'),
+  (18042, 18, 18022, 180014, 6, 'own-team', NULL, 'Energy Plant'),
   -- Post-Game Episode: Shielbert
-  (18043, 18, 18023, 180014, 7, 'own-team', NULL, 'Energy Plant (Shield)'),
+  (18043, 18, 18023, 180014, 7, 'own-team', NULL, 'Energy Plant'),
   -- Post-Game Episode: Zamazenta
-  (18044, 18, 18017, 180014, 8, 'own-team', NULL, 'On the tower''s roof (Sword)'),
+  (18044, 18, 18017, 180014, 8, 'own-team', NULL, 'On the tower''s roof'),
   -- Post-Game Episode: Zacian
-  (18045, 18, 18018, 180014, 9, 'own-team', NULL, 'On the tower''s roof (Shield)'),
+  (18045, 18, 18018, 180014, 9, 'own-team', NULL, 'On the tower''s roof'),
   -- Post-Game Episode: Zacian
-  (18046, 18, 18019, 180014, 10, 'own-team', NULL, 'Back at the altar (Sword). You catch it.'),
+  (18046, 18, 18019, 180014, 10, 'own-team', NULL, 'Back at the altar. You catch it.'),
   -- Post-Game Episode: Zamazenta
-  (18047, 18, 18020, 180014, 11, 'own-team', NULL, 'Back at the altar (Shield). You catch it.'),
+  (18047, 18, 18020, 180014, 11, 'own-team', NULL, 'Back at the altar. You catch it.'),
   -- Post-Game Episode: Hop
   (18048, 18, 18013, 180014, 12, 'own-team', NULL, 'At the altar, the last battle with Hop');

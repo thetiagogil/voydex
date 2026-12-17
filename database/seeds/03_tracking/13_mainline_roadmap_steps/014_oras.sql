@@ -18,7 +18,8 @@
 -- League.
 -- A place step carries a note on what happens there. It shows in the place's
 -- detail only, and never lists the Pokémon found there, which the detail
--- already shows. Where the two versions differ, the note names both.
+-- already shows. Where the two versions differ, each game gets its own note
+-- in 16_mainline_roadmap_step_game_notes.
 -- ============================================================================
 INSERT INTO tracking.mainline_roadmap_steps (
   version_group_id,

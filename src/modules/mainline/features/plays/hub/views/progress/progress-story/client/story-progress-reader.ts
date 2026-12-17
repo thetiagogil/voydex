@@ -216,44 +216,57 @@ export const readMainlinePlayStoryProgress = async (
       getMilestoneBadgeTypeId(milestone.badge_refs),
     ),
   );
-  const [decisionFormsResult, badgeTypesResult, stepsResult, formTypeSlugs] =
-    await Promise.all([
-      decisionFormIds.length
-        ? supabase
-            .schema("reference")
-            .from("pokemon_forms")
-            .select("id, slug")
-            .in("id", decisionFormIds)
-        : { data: [], error: null },
-      badgeTypeIds.length
-        ? supabase
-            .schema("reference")
-            .from("types")
-            .select("id, slug")
-            .in("id", badgeTypeIds)
-        : { data: [], error: null },
-      versionGroupIds.length
-        ? supabase
-            .schema("tracking")
-            .from("mainline_roadmap_steps")
-            .select(
-              "battle_id, game_id, id, location_id, milestone_id, note, sort_order, version_group_id",
-            )
-            .in("version_group_id", versionGroupIds)
-            .order("sort_order", { ascending: true })
-        : { data: [], error: null },
-      /* The snapshots' and the choices' Pokémon, as the Play's game has them. */
-      readFormTypeSlugs(
-        supabase,
-        [
-          ...snapshotEvents.flatMap((event) =>
-            getPlayTeamSnapshotFormIds(event.team_snapshots),
-          ),
-          ...decisionFormIds,
-        ],
-        generationId,
-      ),
-    ]);
+  const [
+    decisionFormsResult,
+    badgeTypesResult,
+    stepsResult,
+    stepNotesResult,
+    formTypeSlugs,
+  ] = await Promise.all([
+    decisionFormIds.length
+      ? supabase
+          .schema("reference")
+          .from("pokemon_forms")
+          .select("id, slug")
+          .in("id", decisionFormIds)
+      : { data: [], error: null },
+    badgeTypeIds.length
+      ? supabase
+          .schema("reference")
+          .from("types")
+          .select("id, slug")
+          .in("id", badgeTypeIds)
+      : { data: [], error: null },
+    versionGroupIds.length
+      ? supabase
+          .schema("tracking")
+          .from("mainline_roadmap_steps")
+          .select(
+            "battle_id, game_id, id, location_id, milestone_id, note, sort_order, version_group_id",
+          )
+          .in("version_group_id", versionGroupIds)
+          .order("sort_order", { ascending: true })
+      : { data: [], error: null },
+    /* Shared steps' notes as each game has them, where the games differ. */
+    versionGroupIds.length
+      ? supabase
+          .schema("tracking")
+          .from("mainline_roadmap_step_game_notes")
+          .select("game_id, note, sort_order, version_group_id")
+          .in("version_group_id", versionGroupIds)
+      : { data: [], error: null },
+    /* The snapshots' and the choices' Pokémon, as the Play's game has them. */
+    readFormTypeSlugs(
+      supabase,
+      [
+        ...snapshotEvents.flatMap((event) =>
+          getPlayTeamSnapshotFormIds(event.team_snapshots),
+        ),
+        ...decisionFormIds,
+      ],
+      generationId,
+    ),
+  ]);
 
   if (decisionFormsResult.error) {
     throw new Error("Unable to load Mainline Story decision images.");
@@ -263,12 +276,16 @@ export const readMainlinePlayStoryProgress = async (
     throw new Error("Unable to load Mainline Story badge types.");
   }
 
-  if (stepsResult.error) {
+  if (stepsResult.error || stepNotesResult.error) {
     throw new Error("Unable to load Mainline Story roadmap.");
   }
 
   const gameId = playResult.data?.game_id ?? null;
-  const steps = getStoryStepsForGame(stepsResult.data ?? [], gameId);
+  const steps = getStoryStepsForGame(
+    stepsResult.data ?? [],
+    gameId,
+    stepNotesResult.data ?? [],
+  );
   const locationIds = uniqueNumberIds(steps.map((step) => step.location_id));
   /* A milestone's place too, for the Pokémon handed over there. */
   const pokemonLocationIds = uniqueNumberIds([

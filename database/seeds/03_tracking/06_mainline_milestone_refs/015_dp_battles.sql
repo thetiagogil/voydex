@@ -69,9 +69,9 @@ INSERT INTO tracking.mainline_battles (
   -- Spear Pillar: Cyrus
   (8019, 8, 8015, 80018, 2, 'own-team', NULL, 'After Mars and Jupiter. Barry heals your team first.'),
   -- Spear Pillar: Dialga
-  (8020, 8, 8016, 80018, 3, 'own-team', NULL, 'After Cyrus (Diamond)'),
+  (8020, 8, 8016, 80018, 3, 'own-team', NULL, 'After Cyrus'),
   -- Spear Pillar: Palkia
-  (8021, 8, 8017, 80018, 4, 'own-team', NULL, 'After Cyrus (Pearl)'),
+  (8021, 8, 8017, 80018, 4, 'own-team', NULL, 'After Cyrus'),
   -- Beacon Badge: Volkner
   (8022, 8, 8008, 80010, 1, 'own-team', NULL, NULL),
   -- Pokémon League: Barry

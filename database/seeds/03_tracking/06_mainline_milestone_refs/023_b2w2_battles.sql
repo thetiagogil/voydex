@@ -103,9 +103,9 @@ INSERT INTO tracking.mainline_battles (
   -- Undella Town: Hugh
   (12035, 12, 12016, 120028, 1, 'own-team', NULL, NULL),
   -- Latios or Latias: Latios
-  (12036, 12, 12021, 120020, 1, 'own-team', NULL, 'After the chase (Black 2). You can skip this battle.'),
+  (12036, 12, 12021, 120020, 1, 'own-team', NULL, 'After the chase. You can skip this battle.'),
   -- Latios or Latias: Latias
-  (12037, 12, 12022, 120020, 2, 'own-team', NULL, 'After the chase (White 2). You can skip this battle.'),
+  (12037, 12, 12022, 120020, 2, 'own-team', NULL, 'After the chase. You can skip this battle.'),
   -- Uxie: Uxie
   (12038, 12, 12023, 120035, 1, 'own-team', NULL, 'Outside Nacrene Museum. You can skip this battle.'),
   -- Mesprit: Mesprit
@@ -115,9 +115,9 @@ INSERT INTO tracking.mainline_battles (
   -- Zekrom or Reshiram: N
   (12041, 12, 12039, 120022, 1, 'own-team', NULL, 'N''s Castle, past Victory Road'),
   -- Zekrom or Reshiram: Zekrom
-  (12042, 12, 12026, 120022, 2, 'own-team', NULL, 'At the top, with the Dark Stone (Black 2). You can skip this battle.'),
+  (12042, 12, 12026, 120022, 2, 'own-team', NULL, 'At the top, with the Dark Stone. You can skip this battle.'),
   -- Zekrom or Reshiram: Reshiram
-  (12043, 12, 12027, 120022, 3, 'own-team', NULL, 'At the top, with the Light Stone (White 2). You can skip this battle.'),
+  (12043, 12, 12027, 120022, 3, 'own-team', NULL, 'At the top, with the Light Stone. You can skip this battle.'),
   -- Kyurem: Kyurem
   (12044, 12, 12017, 120023, 1, 'own-team', NULL, 'You can skip this battle.'),
   -- Regirock: Regirock

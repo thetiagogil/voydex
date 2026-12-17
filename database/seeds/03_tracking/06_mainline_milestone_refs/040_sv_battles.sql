@@ -105,12 +105,12 @@ INSERT INTO tracking.mainline_battles (
   -- AI Professor: AI Professor
   (23038, 23, 23028, 230031, 1, 'own-team', NULL, NULL),
   -- AI Professor: Koraidon
-  (23039, 23, 23030, 230031, 2, 'one-own-pokemon', NULL, 'The Paradise Protection Protocol, with only your own Koraidon (Scarlet)'),
+  (23039, 23, 23030, 230031, 2, 'one-own-pokemon', NULL, 'The Paradise Protection Protocol, with only your own Koraidon'),
   -- AI Professor: Miraidon
-  (23040, 23, 23031, 230031, 3, 'one-own-pokemon', NULL, 'The Paradise Protection Protocol, with only your own Miraidon (Violet)'),
+  (23040, 23, 23031, 230031, 3, 'one-own-pokemon', NULL, 'The Paradise Protection Protocol, with only your own Miraidon'),
   -- Academy Ace Tournament: Arven
   (23041, 23, 23027, 230032, 1, 'own-team', NULL, 'First round of your first tournament. You can skip this battle.'),
   -- Koraidon or Miraidon: Koraidon
-  (23042, 23, 23030, 230037, 1, 'own-team', NULL, '(Scarlet) You can skip this battle.'),
+  (23042, 23, 23030, 230037, 1, 'own-team', NULL, 'You can skip this battle.'),
   -- Koraidon or Miraidon: Miraidon
-  (23043, 23, 23031, 230037, 2, 'own-team', NULL, '(Violet) You can skip this battle.');
+  (23043, 23, 23031, 230037, 2, 'own-team', NULL, 'You can skip this battle.');

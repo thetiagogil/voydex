@@ -35,9 +35,9 @@ INSERT INTO tracking.mainline_battles (
   -- Hau'oli City, on the way: Ilima
   (15003, 15, 15001, NULL, NULL, 'own-team', NULL, 'At the marina, to see if you are ready for his trial.'),
   -- Ilima's Trial: Totem Gumshoos
-  (15004, 15, 15036, 150003, 1, 'own-team', NULL, 'Totem''s Den (Sun)'),
+  (15004, 15, 15036, 150003, 1, 'own-team', NULL, 'Totem''s Den'),
   -- Ilima's Trial: Totem Raticate
-  (15005, 15, 15037, 150003, 2, 'own-team', NULL, 'Totem''s Den (Moon)'),
+  (15005, 15, 15037, 150003, 2, 'own-team', NULL, 'Totem''s Den'),
   -- Route 3, on the way: Hau
   (15006, 15, 15016, NULL, NULL, 'own-team', NULL, 'Once you have found Nebby in Melemele Meadow.'),
   -- Hala's Grand Trial: Hala
@@ -93,9 +93,9 @@ INSERT INTO tracking.mainline_battles (
   -- Ultra Space: Lusamine
   (15032, 15, 15020, 150022, 1, 'own-team', NULL, 'In Ultra Space, merged with a Nihilego'),
   -- Ultra Space: Solgaleo
-  (15033, 15, 15022, 150022, 2, 'own-team', NULL, 'At the Altar of the Sunne (Sun). You have to catch it.'),
+  (15033, 15, 15022, 150022, 2, 'own-team', NULL, 'At the Altar of the Sunne. You have to catch it.'),
   -- Ultra Space: Lunala
-  (15034, 15, 15023, 150022, 3, 'own-team', NULL, 'At the Altar of the Moone (Moon). You have to catch it.'),
+  (15034, 15, 15023, 150022, 3, 'own-team', NULL, 'At the Altar of the Moone. You have to catch it.'),
   -- Mount Lanakila, on the way: Gladion
   (15035, 15, 15017, NULL, NULL, 'own-team', NULL, 'At the foot of the mountain.'),
   -- Mount Lanakila, on the way: Hau
@@ -115,15 +115,15 @@ INSERT INTO tracking.mainline_battles (
   -- Ultra Beast Missions: Nihilego
   (15043, 15, 15021, 150020, 1, 'own-team', NULL, 'Diglett''s Tunnel or Wela Volcano Park. You can skip this battle.'),
   -- Ultra Beast Missions: Buzzwole
-  (15044, 15, 15025, 150020, 2, 'own-team', NULL, 'Melemele Meadow (Sun). You can skip this battle.'),
+  (15044, 15, 15025, 150020, 2, 'own-team', NULL, 'Melemele Meadow. You can skip this battle.'),
   -- Ultra Beast Missions: Pheromosa
-  (15045, 15, 15026, 150020, 3, 'own-team', NULL, 'Verdant Cavern (Moon). You can skip this battle.'),
+  (15045, 15, 15026, 150020, 3, 'own-team', NULL, 'Verdant Cavern. You can skip this battle.'),
   -- Ultra Beast Missions: Xurkitree
   (15046, 15, 15027, 150020, 4, 'own-team', NULL, 'Lush Jungle or Memorial Hill. You can skip this battle.'),
   -- Ultra Beast Missions: Kartana
-  (15047, 15, 15028, 150020, 5, 'own-team', NULL, 'Route 17 or Malie Garden (Sun). You can skip this battle.'),
+  (15047, 15, 15028, 150020, 5, 'own-team', NULL, 'Route 17 or Malie Garden. You can skip this battle.'),
   -- Ultra Beast Missions: Celesteela
-  (15048, 15, 15029, 150020, 6, 'own-team', NULL, 'Haina Desert or Malie Garden (Moon). You can skip this battle.'),
+  (15048, 15, 15029, 150020, 6, 'own-team', NULL, 'Haina Desert or Malie Garden. You can skip this battle.'),
   -- Ultra Beast Missions: Guzzlord
   (15049, 15, 15030, 150020, 7, 'own-team', NULL, 'Resolution Cave. You can skip this battle.'),
   -- Tapu Lele: Tapu Lele

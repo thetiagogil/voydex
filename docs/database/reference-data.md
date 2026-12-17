@@ -448,6 +448,12 @@ sources remain authoritative for game-specific mechanics and availability.
     forces the fight (Sprout Tower's Elder, the Kimono Girls), and so does a
     blocker you can catch, beat or run from (a Snorlax, Sudowoodo, the red
     Gyarados). Teams and moves come from the game's own data.
+  - A Play is one game, so nothing in its Story names the other game of
+    its pair (#542, `876_story_text_per_game.sql`). Where a shared
+    milestone's or place step's words differ between the two games, each
+    game gets its own (`15_mainline_milestone_game_texts`,
+    `16_mainline_roadmap_step_game_notes`), split from the shared text with
+    nothing added. A battle's note never tags its game.
   - A description says what to do, then what you get or unlock, and a badge
     names what it does outside battle. A place step's note says who gives you
     what, what a path needs, what blocks the way and the Gym's type, up to
@@ -459,7 +465,8 @@ sources remain authoritative for game-specific mechanics and availability.
   - A milestone's name says what it is, the same way in every game
     (`875_milestone_names.sql`): its prize for a badge ("Boulder Badge");
     who you face when it is one fight, a Pokémon ("Mewtwo", "Roaming
-    Raikou", "Kyogre or Groudon" where the version decides) or a person
+    Raikou", or in each game its own where the version decides: "Kyogre" in
+    HeartGold, "Groudon" in SoulSilver) or a person
     ("Red", "Champion Alder", "Commander Kamado"); whose it is for a trial
     ("Ilima's Trial", "Hala's Grand Trial", "Lord Kleavor"); its place when
     it is a story beat with more to do than one fight ("Silph Co.", "Spear
@@ -472,9 +479,9 @@ sources remain authoritative for game-specific mechanics and availability.
     Acuity and Azelf at Lake Valor, never one "Lake Guardians". What opens
     a set is its own story beat when there is one (the Sealed Chamber before
     Regirock, Regice and Registeel), and the three open after it. A
-    Pokémon only one version has is one milestone named for both, or one
-    for each game where they wait in different places (HeartGold's Lugia,
-    SoulSilver's Ho-Oh). A legendary the story makes you face at its climax
+    Pokémon only one version has is one milestone with each game's own name
+    and words, or one for each game where they wait in different places
+    (HeartGold's Lugia, SoulSilver's Ho-Oh). A legendary the story makes you face at its climax
     stays a Boss on that beat (Cave of Origin, Eternatus). Only a feature
     that hands out many is one milestone (Ramanas Park, the Ultra Beast
     missions, Snacksworth's treats, the Special Scans, Perrin's photos), and

@@ -482,11 +482,14 @@ describe("formatStoryCount", () => {
 });
 
 describe("getStoryStepsForGame", () => {
-  const steps = [
-    { game_id: null, id: 1 },
-    { game_id: 7, id: 2 },
-    { game_id: 8, id: 3 },
-  ];
+  const step = (id: number, gameId: number | null, note: string | null) => ({
+    game_id: gameId,
+    id,
+    note,
+    sort_order: id,
+    version_group_id: 5,
+  });
+  const steps = [step(1, null, null), step(2, 7, null), step(3, 8, null)];
 
   it("keeps the shared steps and the Play's own game's steps", () => {
     expect(getStoryStepsForGame(steps, 7).map((step) => step.id)).toEqual([
@@ -498,5 +501,30 @@ describe("getStoryStepsForGame", () => {
     expect(getStoryStepsForGame(steps, null).map((step) => step.id)).toEqual([
       1,
     ]);
+  });
+
+  it("gives a shared step its note in the Play's own game", () => {
+    const shared = [
+      step(1, null, "Maxie in Ruby or Archie in Sapphire takes his submarine."),
+      step(2, null, "A port town."),
+    ];
+    const gameNotes = [
+      {
+        game_id: 7,
+        note: "Maxie takes his submarine.",
+        sort_order: 1,
+        version_group_id: 5,
+      },
+      {
+        game_id: 8,
+        note: "Archie takes his submarine.",
+        sort_order: 1,
+        version_group_id: 5,
+      },
+    ];
+
+    expect(
+      getStoryStepsForGame(shared, 8, gameNotes).map((each) => each.note),
+    ).toEqual(["Archie takes his submarine.", "A port town."]);
   });
 });

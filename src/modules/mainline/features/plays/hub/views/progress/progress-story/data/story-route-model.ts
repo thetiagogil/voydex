@@ -75,15 +75,51 @@ const isSideContent = (section: StorySection) =>
   section.chapterKind === "side-content";
 
 /* Required milestones recorded, or all of them where none is required. */
+/* A shared step's note as one game of its version group has it. */
+export type StoryStepGameNote = {
+  game_id: number;
+  note: string;
+  sort_order: number;
+  version_group_id: number;
+};
+
 /*
  * The roadmap steps a Play walks: every shared step, plus the steps of a place
  * found only in the Play's own game (Ruby's Team Magma Hideout, not
- * Sapphire's Team Aqua Hideout).
+ * Sapphire's Team Aqua Hideout). A shared step takes its note in the Play's
+ * game where the two games differ, so it never names the other game (#542).
  */
-export const getStoryStepsForGame = <Step extends { game_id: number | null }>(
+export const getStoryStepsForGame = <
+  Step extends {
+    game_id: number | null;
+    note: string | null;
+    sort_order: number;
+    version_group_id: number;
+  },
+>(
   steps: Step[],
   gameId: number | null,
-) => steps.filter((step) => step.game_id === null || step.game_id === gameId);
+  gameNotes: readonly StoryStepGameNote[] = [],
+) => {
+  const noteByStep = new Map(
+    gameNotes
+      .filter((gameNote) => gameNote.game_id === gameId)
+      .map((gameNote) => [
+        `${gameNote.version_group_id}/${gameNote.sort_order}`,
+        gameNote.note,
+      ]),
+  );
+
+  return steps
+    .filter((step) => step.game_id === null || step.game_id === gameId)
+    .map((step) => {
+      const note = noteByStep.get(
+        `${step.version_group_id}/${step.sort_order}`,
+      );
+
+      return note === undefined ? step : { ...step, note };
+    });
+};
 
 export const formatStoryCount = (sections: StorySection[]) => {
   const total = sections.reduce((sum, section) => sum + section.totalCount, 0);

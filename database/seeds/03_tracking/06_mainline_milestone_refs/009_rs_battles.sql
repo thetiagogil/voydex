@@ -47,11 +47,11 @@ INSERT INTO tracking.mainline_battles (
   -- Dynamo Badge: Wattson
   (5006, 5, 5003, 50005, 1, 'own-team', NULL, NULL),
   -- Mt. Chimney: Tabitha
-  (5007, 5, 5026, 50018, 1, 'own-team', NULL, 'Mt. Chimney summit, before Maxie (Ruby)'),
+  (5007, 5, 5026, 50018, 1, 'own-team', NULL, 'Mt. Chimney summit, before Maxie'),
   -- Mt. Chimney: Maxie
   (5008, 5, 5016, 50018, 2, 'own-team', NULL, 'Mt. Chimney crater'),
   -- Mt. Chimney: Matt
-  (5009, 5, 5028, 50018, 3, 'own-team', NULL, 'Mt. Chimney summit, before Archie (Sapphire)'),
+  (5009, 5, 5028, 50018, 3, 'own-team', NULL, 'Mt. Chimney summit, before Archie'),
   -- Mt. Chimney: Archie
   (5010, 5, 5017, 50018, 4, 'own-team', NULL, 'Mt. Chimney crater'),
   -- Heat Badge: Flannery
@@ -59,9 +59,9 @@ INSERT INTO tracking.mainline_battles (
   -- Balance Badge: Norman
   (5012, 5, 5005, 50008, 1, 'own-team', NULL, NULL),
   -- Weather Institute: Courtney
-  (5013, 5, 5027, 50027, 1, 'own-team', NULL, 'Weather Institute 2F (Ruby)'),
+  (5013, 5, 5027, 50027, 1, 'own-team', NULL, 'Weather Institute 2F'),
   -- Weather Institute: Shelly
-  (5014, 5, 5029, 50027, 2, 'own-team', NULL, 'Weather Institute 2F (Sapphire)'),
+  (5014, 5, 5029, 50027, 2, 'own-team', NULL, 'Weather Institute 2F'),
   -- Route 119, on the way: May / Brendan
   (5015, 5, 5014, NULL, NULL, 'own-team', NULL, 'Past the Weather Institute. Your rival gives you HM02 Fly afterward.'),
   -- Feather Badge: Winona
@@ -69,17 +69,17 @@ INSERT INTO tracking.mainline_battles (
   -- Team Magma or Aqua Hideout: May / Brendan
   (5017, 5, 5014, 50029, 1, 'own-team', NULL, 'In front of the Lilycove Department Store. You can skip this battle.'),
   -- Team Magma or Aqua Hideout: Tabitha
-  (5018, 5, 5026, 50029, 2, 'own-team', NULL, 'Team Magma Hideout, by the submarine (Ruby)'),
+  (5018, 5, 5026, 50029, 2, 'own-team', NULL, 'Team Magma Hideout, by the submarine'),
   -- Team Magma or Aqua Hideout: Matt
-  (5019, 5, 5028, 50029, 3, 'own-team', NULL, 'Team Aqua Hideout, by the submarine (Sapphire)'),
+  (5019, 5, 5028, 50029, 3, 'own-team', NULL, 'Team Aqua Hideout, by the submarine'),
   -- Mind Badge: Tate & Liza
   (5020, 5, 5007, 50010, 1, 'own-team', NULL, NULL),
   -- Seafloor Cavern: Courtney
-  (5021, 5, 5027, 50019, 1, 'own-team', NULL, 'Seafloor Cavern, before Maxie (Ruby)'),
+  (5021, 5, 5027, 50019, 1, 'own-team', NULL, 'Seafloor Cavern, before Maxie'),
   -- Seafloor Cavern: Maxie
   (5022, 5, 5016, 50019, 2, 'own-team', NULL, 'Seafloor Cavern, deepest chamber'),
   -- Seafloor Cavern: Shelly
-  (5023, 5, 5029, 50019, 3, 'own-team', NULL, 'Seafloor Cavern, before Archie (Sapphire)'),
+  (5023, 5, 5029, 50019, 3, 'own-team', NULL, 'Seafloor Cavern, before Archie'),
   -- Seafloor Cavern: Archie
   (5024, 5, 5017, 50019, 4, 'own-team', NULL, 'Seafloor Cavern, deepest chamber'),
   -- Cave of Origin: Groudon
