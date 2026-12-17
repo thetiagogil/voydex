@@ -240,6 +240,11 @@ export const PokedexProgressBrowserSection = ({
         /* v3: the marking mode at the line's end, said as "Tap marks as". */
         if (!tracksSeen) return null;
 
+        /*
+         * It sets what a tap does, so on a tablet it stays on the line
+         * (`pinned`), outside Filters. A phone's pinned bar is the search
+         * and Filters alone, so there it waits in the sheet.
+         */
         return placement === "line" ? (
           <div className="flex items-center gap-2">
             <span className="text-ink-2 copy-label whitespace-nowrap">
@@ -247,10 +252,18 @@ export const PokedexProgressBrowserSection = ({
             </span>
             {mode}
           </div>
-        ) : (
+        ) : phone ? (
           <FilterSheetRow label="Tap marks as">{mode}</FilterSheetRow>
-        );
+        ) : null;
       }}
+      pinned={
+        tracksSeen && !phone ? (
+          <PokedexMarkModeControl
+            onValueChange={setUpdateMode}
+            value={updateMode}
+          />
+        ) : null
+      }
       filters={(placement) => {
         const progress = (
           <SegmentedControl
