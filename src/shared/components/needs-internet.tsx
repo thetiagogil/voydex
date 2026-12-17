@@ -76,7 +76,7 @@ export const InternetNote = ({
       <AppIcon
         icon={online ? appIcons.status.later : appIcons.status.offline}
         size="md"
-        className="mt-0.5"
+        className="icon-first-line"
       />
       {online ? onlineText : offline}
     </p>

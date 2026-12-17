@@ -210,7 +210,7 @@ export const PlannerDockSection = ({
                     <AppIcon
                       icon={appIcons.status.info}
                       size="sm"
-                      className="mt-0.5 shrink-0"
+                      className="icon-first-line shrink-0"
                     />
                     Never repeats a Pokémon or its evolution line.
                   </p>

@@ -112,6 +112,26 @@
     letter-spacing: 0;
   }
 
+  /*
+   * An icon beside words sits on the middle of their capitals and digits,
+   * not of their line. Nunito keeps room for accents above its capitals,
+   * so its line's middle is about 1px below theirs, and an icon centred on
+   * the line looks low (a "2 gifts" mark, a button's +). The lift is in
+   * the words' own size (0.075em is 1px beside 13px text). An icon
+   * standing alone, centred in its own box (an icon button, a disc, a
+   * marker on the route), keeps its place: see `button.tsx`, `AppIcon`'s
+   * 20 and 24 sizes and the disc rule below. `e2e/support/icon-centres.ts`
+   * measures it (#552).
+   */
+  svg:is(.lucide, [data-drawn-icon]) {
+    translate: 0 -0.075em;
+  }
+
+  /* A disc or box that centres one icon in itself (`place-items-center`). */
+  .place-items-center > svg:is(.lucide, [data-drawn-icon]) {
+    translate: none;
+  }
+
   :focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 2px;

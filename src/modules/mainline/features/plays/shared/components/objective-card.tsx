@@ -40,13 +40,16 @@ export const ObjectiveEyebrow = ({
   </p>
 );
 
-/* v3 `.cont-where`: where the objective happens, in two lines at most. */
+/*
+ * v3 `.cont-where`: where the objective happens, in two lines at most, its
+ * pin on the first line.
+ */
 export const ObjectiveWhere = ({ children }: { children: ReactNode }) => (
   <p className="text-ink-2 flex items-start gap-1.5 font-semibold">
     <AppIcon
       icon={appIcons.product.location}
       size="md"
-      className="mt-0.5 shrink-0"
+      className="icon-first-line shrink-0"
     />
     <span className="line-clamp-2">{children}</span>
   </p>

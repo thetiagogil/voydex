@@ -12,13 +12,15 @@ export {
  * Four icon sizes, matched to the text beside them: 14 beside small text
  * (13), 16 beside text you read and press (15), 20 standing alone in a
  * control or a card, 24 on a figure. Emblems above 24 are drawn by their
- * own component.
+ * own component. A 20 or 24 stands alone, centred in its own box, so it
+ * keeps its place where a 14 or 16 lifts onto its words' capitals
+ * (`app-base.css`).
  */
 const iconSizeClassNames = {
-  sm: "size-3.5",
-  md: "size-4",
-  lg: "size-5",
-  xl: "size-6",
+  sm: "size-3.5 [--icon-size:0.875rem]",
+  md: "size-4 [--icon-size:1rem]",
+  lg: "size-5 translate-none",
+  xl: "size-6 translate-none",
 } as const;
 
 export type AppIconSize = keyof typeof iconSizeClassNames;

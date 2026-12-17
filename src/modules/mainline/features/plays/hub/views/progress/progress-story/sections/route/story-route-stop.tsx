@@ -141,7 +141,11 @@ export const StoryRouteStop = ({
   </button>
 );
 
-/* One count on a place's line: its icon and number, its word from 640px. */
+/*
+ * One count on a place's line: its icon and number, its word from 640px.
+ * The number and word sit on the place name's baseline and the icon
+ * centres on them, so the mark's line is the name's line (#552).
+ */
 const PlaceMark = ({
   count,
   icon,
@@ -153,8 +157,8 @@ const PlaceMark = ({
   many: string;
   one: string;
 }) => (
-  <span className="inline-flex items-center gap-1">
-    <AppIcon icon={icon} size="sm" />
+  <span className="inline-flex items-baseline gap-1">
+    <AppIcon icon={icon} size="sm" className="self-center" />
     {count}
     <span className="max-sm:sr-only">&nbsp;{count === 1 ? one : many}</span>
   </span>
