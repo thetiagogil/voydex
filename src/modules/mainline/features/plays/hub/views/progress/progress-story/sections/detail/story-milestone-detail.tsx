@@ -119,7 +119,7 @@ export const StoryMilestoneDetail = ({
           <AppIcon
             icon={appIcons.status.locked}
             size="sm"
-            className="mt-0.5 shrink-0"
+            className="icon-first-line shrink-0"
           />
           <span>
             Record{" "}

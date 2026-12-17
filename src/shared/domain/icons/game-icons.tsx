@@ -34,17 +34,17 @@ export const BattleIcon = drawnIcon(
   </>,
 );
 
-/* A Pokémon or item someone hands you: a box with a big bow. */
+/* A Pokémon or item someone hands you: a box with a big bow, bow and box centred in the square together. */
 export const GiftIcon = drawnIcon(
   "GiftIcon",
   "0 0 24 24",
   <>
-    <rect x="3.5" y="11" width="17" height="10.5" rx="1.6" />
-    <rect x="2.2" y="8" width="19.6" height="4.2" rx="1.3" />
-    <path d="M12 8C10.2 3.8 5.6 3 5.4 5.6 5.2 7.6 8.6 8 12 8Zm0 0c1.8-4.2 6.4-5 6.6-2.4.2 2-3.2 2.4-6.6 2.4Z" />
+    <rect x="3.5" y="10.2" width="17" height="10.5" rx="1.6" />
+    <rect x="2.2" y="7.2" width="19.6" height="4.2" rx="1.3" />
+    <path d="M12 7.2C10.2 3 5.6 2.2 5.4 4.8 5.2 6.8 8.6 7.2 12 7.2Zm0 0c1.8-4.2 6.4-5 6.6-2.4.2 2-3.2 2.4-6.6 2.4Z" />
   </>,
   <>
-    <path fill="none" strokeWidth={1.8} d="M12 8v13.5M2.6 12.2h18.8" />
+    <path fill="none" strokeWidth={1.8} d="M12 7.2v13.5M2.6 11.4h18.8" />
   </>,
 );
 
