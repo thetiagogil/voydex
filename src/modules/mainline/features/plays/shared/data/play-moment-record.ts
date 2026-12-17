@@ -281,7 +281,13 @@ export const getPlayMomentRecord = (
           isTrophy:
             event.milestone_id !== null &&
             Boolean(context.trophyMilestoneIds?.has(event.milestone_id)),
-          subject: getMomentMilestoneSubject(milestone ?? undefined),
+          /*
+           * The moment is what happened: "Totodile chose you" shows
+           * Totodile, where Story keeps the choice's own mark beside it.
+           */
+          subject: milestone?.choice?.pokemon
+            ? { kind: "pokemon", pokemon: milestone.choice.pokemon }
+            : getMomentMilestoneSubject(milestone ?? undefined),
         })
       : { icon: kind.icon, kind: kind.medallion };
 

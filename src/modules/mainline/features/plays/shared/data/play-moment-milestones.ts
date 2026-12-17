@@ -444,12 +444,14 @@ const namesOpponent = (milestoneName: string, opponent: MomentOpponent) =>
     .some((name) => saysWords(milestoneName, name));
 
 /*
- * What a milestone's picture shows, where it has no badge: the Pokémon you
- * chose; else whoever the milestone is named for ("Red", "Mewtwo", Ogerpon
- * though Carmine comes after it); else the place or thing it is about (the
- * haunted Pokémon Tower, not the Marowak you meet there, and not Blue at
- * the Pokémon League). A trainer with no portrait, or a place with no mark
- * of its own, leaves the milestone's type icon.
+ * What a milestone's picture shows, where it has no badge: whoever the
+ * milestone is named for ("Red", "Mewtwo", Ogerpon though Carmine comes
+ * after it); else the place or thing it is about (the haunted Pokémon
+ * Tower, not the Marowak you meet there, and not Blue at the Pokémon
+ * League). A trainer with no portrait, or a place with no mark of its own,
+ * leaves the milestone's type icon. A choice keeps its own mark before and
+ * after you pick (Choose Starter's partner, Choose Fossil's fossil): the
+ * Pokémon you chose shows beside it, never in its place.
  */
 export type MomentMilestoneSubject =
   | { kind: "place"; icon: AppIconComponent }
@@ -461,10 +463,6 @@ export const getMomentMilestoneSubject = (
 ): MomentMilestoneSubject | null => {
   if (!milestone) {
     return null;
-  }
-
-  if (milestone.choice?.pokemon) {
-    return { kind: "pokemon", pokemon: milestone.choice.pokemon };
   }
 
   const named = milestone.opponents.findLast(

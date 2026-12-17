@@ -380,18 +380,32 @@ describe("getMomentMilestoneSubject", () => {
     portraitUrl: null,
   });
 
-  it("shows the Pokémon you chose", () => {
+  it("keeps a choice's own mark, not the Pokémon you chose", () => {
     const torchic = {
       imageUrl: "/torchic.webp",
       name: "Torchic",
       typeSlugs: [],
     };
+    const chooseStarter = {
+      name: "Choose Starter",
+      opponents: [],
+      slug: "choose-starter",
+      typeSlug: "decision",
+    };
+    const undecided = getMomentMilestoneSubject(milestone(chooseStarter));
 
+    expect(undecided).toEqual({
+      icon: appIcons.places.partner,
+      kind: "place",
+    });
     expect(
       getMomentMilestoneSubject(
-        milestone({ choice: { label: "Torchic", pokemon: torchic } }),
+        milestone({
+          ...chooseStarter,
+          choice: { label: "Torchic", pokemon: torchic },
+        }),
       ),
-    ).toEqual({ kind: "pokemon", pokemon: torchic });
+    ).toEqual(undecided);
   });
 
   it("shows the place a milestone is about, not who you battled there", () => {

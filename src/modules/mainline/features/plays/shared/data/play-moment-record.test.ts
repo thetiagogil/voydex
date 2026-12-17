@@ -245,6 +245,46 @@ describe("getPlayMomentRecord for other moments", () => {
     ).toEqual([{ text: "Bulbasaur chose you" }]);
   });
 
+  it("shows the Pokémon you chose on a choice's moment", () => {
+    const totodile = {
+      imageUrl: "https://assets.test/pokemon/totodile.webp",
+      name: "Totodile",
+      typeSlugs: ["water" as const],
+    };
+    const record = getPlayMomentRecord(
+      event({
+        event_type_slug: "story_milestone",
+        milestone_id: 3,
+        title: "Totodile chose you",
+      }),
+      {
+        milestoneById: new Map([
+          [
+            3,
+            {
+              badgeName: null,
+              choice: { label: "Totodile", pokemon: totodile },
+              historyTitle: null,
+              kind: "Decision",
+              name: "Choose Starter",
+              opponents: [],
+              place: "Professor Elm's Laboratory",
+              slug: "choose-starter",
+              typeSlug: "decision",
+            },
+          ],
+        ]),
+      },
+    );
+
+    expect(record.medallion).toEqual({
+      imageUrl: totodile.imageUrl,
+      kind: "pokemon",
+      name: "Totodile",
+      typeSlugs: ["water"],
+    });
+  });
+
   it("gives every milestone its facts, and no other moment", () => {
     expect(
       getPlayMomentRecord(event({ event_type_slug: "story_milestone" }))
