@@ -7,6 +7,7 @@ import { GalleryCards } from "./gallery-cards";
 import { GalleryChoices } from "./gallery-choices";
 import { GalleryFields } from "./gallery-fields";
 import { GalleryFoundations } from "./gallery-foundations";
+import { GalleryIcons } from "./gallery-icons";
 import { GalleryMarks } from "./gallery-marks";
 import { GalleryOverlays } from "./gallery-overlays";
 
@@ -19,6 +20,7 @@ const families = [
   { id: "switches", label: "Switches and tabs" },
   { id: "chips", label: "Chips and choices" },
   { id: "labels", label: "Labels and marks" },
+  { id: "icons", label: "Icons" },
   { id: "feedback", label: "Progress and messages" },
   { id: "heads", label: "Section heads" },
   { id: "cards", label: "Cards" },
@@ -58,6 +60,7 @@ export const ComponentGallery = () => (
         <GalleryActions />
         <GalleryChoices />
         <GalleryMarks />
+        <GalleryIcons />
         <GalleryCards />
         <GalleryFields />
         <GalleryOverlays />

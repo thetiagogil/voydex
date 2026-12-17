@@ -887,10 +887,29 @@ No skeletons.
 entries through `AppIcon`. Add a semantic entry before using a new icon.
 `appIcons.actions.close` closes a menu or panel; `actions.clear` empties a
 field or filter. Milestone medallion icons live under `appIcons.milestones`;
-the mark of each place a milestone is about lives under `appIcons.places` (library
-icons standing in until Voydex draws its own set, so a drawn icon replaces one
-entry there). Type icons are
-`public/icons/types/*.svg`, drawn white on type colour.
+the mark of each place a milestone is about lives under `appIcons.places`.
+Type icons are `public/icons/types/*.svg`, drawn white on type colour.
+
+**Voydex's own icons (#537).** One game idea, one shape, drawn by Voydex in
+`src/shared/domain/icons/game-icons.tsx` (solid shapes on the 24px grid, the
+details cut out so any background shows through, all readable at 14px).
+Generic icons (arrows, check, plus, close, search) stay the library's.
+
+- Marks: Evolution, Battle (the VS plate), Gift, Location, Item (a bag,
+  only while an item has no picture) and Shiny (three stars, as the games
+  mark one).
+- Move kinds: Physical, Special and Status in the games' shapes and the
+  colours players know (`--move-physical`, `--move-special`,
+  `--move-status`), wide like the games' pictures, through
+  `MoveCategoryIcon`. The assets site's pictures are no longer used.
+- A level stays the words "Lv." before its number. A drawn Lv plate was
+  tried and dropped: the plate and the number read as two things.
+- Milestone places keep their library stand-ins for now. Drawn places wait
+  for the milestone pictures work, so places get one look.
+- No icon beside a field that already has a label (Nature, Ability, Held
+  item), and never an icon, a label, a picture and a name stacked together.
+- `game-icons.test.tsx` fails when a stock icon comes back for one of these
+  ideas. The dev gallery's Icons family shows them all.
 
 ## Copy
 

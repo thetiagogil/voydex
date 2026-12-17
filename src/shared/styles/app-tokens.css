@@ -79,6 +79,10 @@
   --calm: #2a6fd6;
   --calm-ink: #1d4f9c;
   --calm-soft: #e1ecfb;
+  /* A move's kind in the colours players know from the games. */
+  --move-physical: #e4572e;
+  --move-special: #3a86dc;
+  --move-status: #808897;
   /*
    * Progress (bars, rings, charts of how far you are) is the Poké Mart blue,
    * like the games' EXP bar; green stays for done ("Completed", "Found").
@@ -269,6 +273,9 @@
   --color-calm: var(--calm);
   --color-calm-ink: var(--calm-ink);
   --color-calm-soft: var(--calm-soft);
+  --color-move-physical: var(--move-physical);
+  --color-move-special: var(--move-special);
+  --color-move-status: var(--move-status);
   --color-progress: var(--progress);
   --color-female: var(--female);
   --color-ball: var(--ball);

@@ -1,16 +1,24 @@
 "use client";
 
-import { useState } from "react";
-
+import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { IconTip } from "@/shared/components/icon-tip";
-import { getMoveCategoryImageUrl } from "@/modules/reference/features/moves/data/move-category-images";
-import { getMoveCategory } from "@/modules/reference/features/moves/domain/move-categories";
+import {
+  getMoveCategory,
+  type MoveCategorySlug,
+} from "@/modules/reference/features/moves/domain/move-categories";
 import { cn } from "@/shared/utils/cn";
 
+/* Each kind in the colour players know from the games. */
+const moveCategoryClassNames: Record<MoveCategorySlug, string> = {
+  physical: "text-move-physical",
+  special: "text-move-special",
+  status: "text-move-status",
+};
+
 /*
- * A move's category (Physical, Special, Status) as the games draw it: its
- * icon, named for screen readers and in a tip on hover. Without the icon (no
- * assets site, or it fails to load) it's the word.
+ * A move's category (Physical, Special, Status) as Voydex draws it: the
+ * games' shapes and colours, wide like their pictures, named for screen
+ * readers and in a tip on hover.
  */
 export const MoveCategoryIcon = ({
   className,
@@ -22,37 +30,23 @@ export const MoveCategoryIcon = ({
   /* Off inside a field that already has its own hover tip. */
   tip?: boolean;
 }) => {
-  const [failed, setFailed] = useState(false);
   const category = getMoveCategory(damageClass);
 
   if (!category) {
     return null;
   }
 
-  const src = getMoveCategoryImageUrl(category.slug);
-
-  if (!src || failed) {
-    return (
-      <span className={cn("text-ink-3 copy-mark shrink-0", className)}>
-        {category.label}
-      </span>
-    );
-  }
-
   const icon = (
-    // A tiny icon from the assets site: no optimisation to gain.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
-      alt={category.label}
-      onError={() => setFailed(true)}
-      // An icon that failed before React hydrated never fires onError.
-      ref={(image) => {
-        if (image?.complete && !image.naturalWidth) {
-          setFailed(true);
-        }
-      }}
-      className={cn("h-5 w-6.5 shrink-0 object-contain", className)}
+    <AppIcon
+      icon={appIcons.moves[category.slug]}
+      aria-hidden={false}
+      aria-label={category.label}
+      role="img"
+      className={cn(
+        "h-5 w-6.5 shrink-0",
+        moveCategoryClassNames[category.slug],
+        className,
+      )}
     />
   );
 

@@ -27,7 +27,6 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ChevronsUp,
   Circle,
   CircleCheck,
   CircleDot,
@@ -65,7 +64,6 @@ import {
   Gauge,
   Gem,
   Ghost,
-  Gift,
   Grid2X2,
   GripVertical,
   Heart,
@@ -88,7 +86,6 @@ import {
   LogOut,
   Mail,
   Map,
-  MapPin,
   Mars,
   Medal,
   Megaphone,
@@ -156,6 +153,17 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import {
+  BattleIcon,
+  EvolutionIcon,
+  GiftIcon,
+  ItemBagIcon,
+  LocationIcon,
+  PhysicalMoveIcon,
+  ShinyIcon,
+  SpecialMoveIcon,
+  StatusMoveIcon,
+} from "@/shared/domain/icons/game-icons";
 import { PokeballIcon } from "@/shared/domain/icons/pokeball-icon";
 
 export type AppIconComponent = LucideIcon;
@@ -225,7 +233,7 @@ export const appIcons = {
    * icon library until Voydex draws its own.
    */
   places: {
-    arrival: MapPin,
+    arrival: LocationIcon,
     /* A cave or a mountain: the same mark as an evolution's landmark. */
     cave: Mountain,
     /* The same marks as a recorded decision and a Pokédex. */
@@ -271,6 +279,12 @@ export const appIcons = {
     well: Droplets,
     wind: Wind,
   },
+  /* A move's kind, in the colours players know (`MoveCategoryIcon`). */
+  moves: {
+    physical: PhysicalMoveIcon,
+    special: SpecialMoveIcon,
+    status: StatusMoveIcon,
+  },
   modules: {
     codex: BookOpen,
     mainline: Map,
@@ -278,7 +292,7 @@ export const appIcons = {
   product: {
     activity: Sparkles,
     archived: Archive,
-    battle: Shield,
+    battle: BattleIcon,
     caught: PokeballIcon,
     collected: CheckCircle2,
     collectible: Gem,
@@ -287,7 +301,7 @@ export const appIcons = {
     /* A milestone where a choice was recorded (first partner, fossil). */
     decision: Signpost,
     details: ClipboardList,
-    evolved: ChevronsUp,
+    evolved: EvolutionIcon,
     favourite: Heart,
     family: Dna,
     event: Circle,
@@ -298,16 +312,16 @@ export const appIcons = {
     genderless: CircleOff,
     genderMale: Mars,
     /* A Pokémon someone hands you: a gift, a fossil revived, an Egg. */
-    gift: Gift,
+    gift: GiftIcon,
     health: HeartPulse,
     /* A held item's stand-in until it has its own sprite. */
-    heldItem: Package,
+    heldItem: ItemBagIcon,
     journey: Compass,
     /* A place an evolution happens: a mountain, a cave, a forest. */
     landmark: Mountain,
     /* An evolution by levelling up, whatever else it takes. */
     levelUp: ArrowBigUp,
-    location: MapPin,
+    location: LocationIcon,
     milestone: ListChecks,
     optionalEntries: ShieldCheck,
     play: Backpack,
@@ -320,7 +334,7 @@ export const appIcons = {
     roster: ShieldAlert,
     rule: ScrollText,
     seen: Eye,
-    shiny: Sparkles,
+    shiny: ShinyIcon,
     /* A special way to evolve, one no other mark stands for (a spin). */
     special: Puzzle,
     stats: BarChart3,
@@ -378,7 +392,7 @@ export const appIcons = {
     egg: Egg,
     "fishing-rod": Fish,
     fossil: Bone,
-    gift: Gift,
+    gift: GiftIcon,
     "good-rod": Fish,
     ground: Footprints,
     headbutt: TreeDeciduous,
@@ -396,7 +410,7 @@ export const appIcons = {
     shaking: Wind,
     sky: Cloud,
     special: Star,
-    starter: Gift,
+    starter: GiftIcon,
     "super-rod": Fish,
     surfing: Waves,
     swarm: Megaphone,
@@ -415,6 +429,8 @@ export const appIcons = {
       list: List,
     },
     mainline: {
+      /* Team analysis: how the team holds up. */
+      analysis: Shield,
       collectibles: Gem,
       collection: Library,
       dashboard: LayoutDashboard,
