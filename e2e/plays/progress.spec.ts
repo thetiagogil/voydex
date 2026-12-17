@@ -9,6 +9,7 @@ import {
 } from "../support/plays";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import { measureCollectorTopLine, measureToastButton } from "../support/boxes";
+import { findOffCentreIcons, measureBaselines } from "../support/icon-centres";
 import { showEveryPlace, storyDetail } from "../support/story";
 
 test.describe("Progress", () => {
@@ -178,6 +179,19 @@ test.describe("Progress", () => {
       name: /^Route 22 1 battle\b/,
     });
     await expect(route22).toHaveCount(2);
+    /*
+     * Its marks (VS, gift, trade) sit on the middle of their numbers, and
+     * the numbers on the place name's line (#552).
+     */
+    expect(await findOffCentreIcons(route)).toEqual([]);
+    const [placeName, ...counts] = await measureBaselines(route22.first());
+
+    for (const count of counts) {
+      expect(
+        Math.abs(count.baseline - placeName!.baseline),
+        `"${count.text}" on the line of "${placeName!.text}"`,
+      ).toBeLessThanOrEqual(0.5);
+    }
     /* Only the chapter you're in starts open; the Post Game opens from its head. */
     const postGame = route.getByRole("button", {
       name: /^(Expand|Collapse) Post Game$/,
@@ -209,6 +223,7 @@ test.describe("Progress", () => {
     await expect(
       routeDetail.getByRole("button", { name: /^Blue/ }),
     ).toBeVisible();
+    expect(await findOffCentreIcons(routeDetail)).toEqual([]);
     /* Its Pokémon, each once as a small picture in one line, by way a sheet away. */
     await expect(routeDetail.getByRole("img", { name: "Spearow" })).toBeVisible(
       forTheAnswer,

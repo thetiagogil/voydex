@@ -66,18 +66,19 @@ const buttonStyles = cva(
         default:
           "h-9 gap-1.5 px-3 text-13 max-md:after:absolute max-md:after:inset-x-0 max-md:after:-inset-y-1.5 max-md:after:content-[''] has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5 [&_svg:not([class*='size-'])]:size-3.5",
         lg: "h-12 gap-2 px-4.5 text-15 has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4",
-        icon: "size-9 max-md:after:absolute max-md:after:-inset-1.5 max-md:after:content-['']",
+        icon: "size-9 [&_svg]:translate-none max-md:after:absolute max-md:after:-inset-1.5 max-md:after:content-['']",
         /*
          * Drawn at 28px; on phones its tap reaches 44px round it (8px past
          * the button, counted from inside its 1.5px outline).
          */
         "icon-xs":
-          "size-7 [&_svg:not([class*='size-'])]:size-3.5 max-md:after:absolute max-md:after:inset-[-9.5px] max-md:after:content-['']",
+          "size-7 [&_svg]:translate-none [&_svg:not([class*='size-'])]:size-3.5 max-md:after:absolute max-md:after:inset-[-9.5px] max-md:after:content-['']",
         /*
          * 48px, only for the one action in the phone's bottom bar (a Play's
          * red +), level with the bar's 48px tabs.
          */
-        "icon-lg": "size-12 [&_svg:not([class*='size-'])]:size-6",
+        "icon-lg":
+          "size-12 [&_svg]:translate-none [&_svg:not([class*='size-'])]:size-6",
       },
       /*
        * A long label (a milestone's name) wraps onto a second line on
