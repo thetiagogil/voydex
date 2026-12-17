@@ -192,4 +192,41 @@ test.describe("Challenge rules", () => {
     await page.keyboard.press("Escape");
     await expect(details).toBeHidden();
   });
+
+  test("a rule's corner × never reaches the next rule @phone", async ({
+    isMobile,
+    page,
+  }) => {
+    test.skip(!isMobile, "On touch screens every × always shows.");
+
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Rule gaps run"),
+      partner: "Bulbasaur",
+      rules: [{ name: "Level caps" }, { name: "Set battle mode" }],
+    });
+
+    await page.setViewportSize({ height: 800, width: 360 });
+    await page.goto(`/app/plays/play/settings?id=${playId}&section=rules`, {
+      waitUntil: "networkidle",
+    });
+    const rules = page.getByRole("group", { name: "Challenge rules" });
+    const first = rules.getByRole("button", { name: "Remove Level caps" });
+
+    await expect(first).toBeVisible();
+    const [cross, next] = await Promise.all([
+      first.boundingBox(),
+      rules
+        .getByRole("button", { name: "Remove Set battle mode" })
+        .evaluate((button) => {
+          const box = button.parentElement!.getBoundingClientRect();
+
+          return { left: box.left, top: box.top };
+        }),
+    ]);
+
+    /* On one line, the first rule's × ends before the next rule starts. */
+    expect(Math.abs(next.top - (cross!.y + 10))).toBeLessThan(1);
+    expect(cross!.x + cross!.width).toBeLessThan(next.left);
+  });
 });
