@@ -1,3 +1,12 @@
+/*
+ * An icon at the start of words that may wrap (a row with `items-start`):
+ * centred on their first line, then lifted onto its capitals like any icon
+ * beside words (app-base.css, #552). `AppIcon` sets `--icon-size`.
+ */
+@utility icon-first-line {
+  margin-top: calc((1lh - var(--icon-size, 1rem)) / 2);
+}
+
 /* A Pokémon's type colour as a pale tint, for tiles and art circles. Set --t. */
 @utility type-tint {
   background-color: color-mix(in oklab, var(--t) 16%, var(--surface));

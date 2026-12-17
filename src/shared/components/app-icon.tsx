@@ -17,8 +17,8 @@ export {
  * (`app-base.css`).
  */
 const iconSizeClassNames = {
-  sm: "size-3.5",
-  md: "size-4",
+  sm: "size-3.5 [--icon-size:0.875rem]",
+  md: "size-4 [--icon-size:1rem]",
   lg: "size-5 translate-none",
   xl: "size-6 translate-none",
 } as const;
