@@ -302,15 +302,17 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (7, 134, NULL, 70025, NULL, NULL, NULL),
   -- 135: Kyogre (milestone)
   (7, 135, NULL, 70026, NULL, NULL, NULL),
-  -- 136: Altering Cave
-  (7, 136, 1, NULL, 'Back on Route 103, a cave has opened on the east bank of the river that divides the route. Only one kind of wild Pokémon lives inside.', NULL, NULL),
-  -- 137: Desert Underpass
-  (7, 137, 147, NULL, 'Fly to Fallarbor Town and visit the Fossil Maniac''s house on Route 114. His digging has opened a sandy tunnel east under the mountains. At its end lies the fossil you left in the desert.', NULL, NULL),
-  -- 138: Battle Frontier (Generation III)
-  (7, 138, 142, NULL, 'Take the S.S. Tidal from Slateport City or Lilycove City. The island holds seven battle facilities for trainers who have beaten the League.', NULL, NULL),
-  -- 139: Battle Pike
-  (7, 139, 143, NULL, 'One of the seven facilities. Its 21 rooms come in sets of three, and each room holds a battle or a surprise.', NULL, NULL),
-  -- 140: Artisan Cave
-  (7, 140, 141, NULL, 'Tunnels across the Battle Frontier''s island, reached by water from its south side. The exit comes out just east of the Battle Tower.', NULL, NULL),
-  -- 141: Southern Island
-  (7, 141, 247, NULL, 'Sail from Lilycove City with the Eon Ticket, an event item, to this island far to the south. A Pokémon of legend waits there.', NULL, NULL);
+  -- 136: Choose Johto Starter (milestone)
+  (7, 136, NULL, 70038, NULL, NULL, NULL),
+  -- 137: Altering Cave
+  (7, 137, 1, NULL, 'Back on Route 103, a cave has opened on the east bank of the river that divides the route. Only one kind of wild Pokémon lives inside.', NULL, NULL),
+  -- 138: Desert Underpass
+  (7, 138, 147, NULL, 'Fly to Fallarbor Town and visit the Fossil Maniac''s house on Route 114. His digging has opened a sandy tunnel east under the mountains. At its end lies the fossil you left in the desert.', NULL, NULL),
+  -- 139: Battle Frontier (Generation III)
+  (7, 139, 142, NULL, 'Take the S.S. Tidal from Slateport City or Lilycove City. The island holds seven battle facilities for trainers who have beaten the League.', NULL, NULL),
+  -- 140: Battle Pike
+  (7, 140, 143, NULL, 'One of the seven facilities. Its 21 rooms come in sets of three, and each room holds a battle or a surprise.', NULL, NULL),
+  -- 141: Artisan Cave
+  (7, 141, 141, NULL, 'Tunnels across the Battle Frontier''s island, reached by water from its south side. The exit comes out just east of the Battle Tower.', NULL, NULL),
+  -- 142: Southern Island
+  (7, 142, 247, NULL, 'Sail from Lilycove City with the Eon Ticket, an event item, to this island far to the south. A Pokémon of legend waits there.', NULL, NULL);

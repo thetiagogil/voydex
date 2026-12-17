@@ -43,6 +43,18 @@ const toStringValue = (value: unknown) => {
   return typeof value === "string" && value.trim() ? value : null;
 };
 
+/* The forms a milestone's own beat hands over, from its Pokémon refs (#548). */
+const parseHandoverFormIds = (value: unknown): number[] =>
+  Array.isArray(value)
+    ? value.flatMap((ref) =>
+        isRecord(ref) &&
+        ref.relation_kind === "handover" &&
+        typeof ref.form_id === "number"
+          ? [ref.form_id]
+          : [],
+      )
+    : [];
+
 const parseDecisionOptions = (
   value: unknown,
   formSlugByFormId: Map<number, string | null>,
@@ -362,6 +374,7 @@ export const buildStoryProgressModel = ({
             ),
             description: milestone.description,
             earlierToRecord: [],
+            handoverFormIds: parseHandoverFormIds(milestone.pokemon_refs),
             hasHistoryEvent: Boolean(milestone.completion_event_id),
             id: toFiniteNumber(milestone.milestone_id),
             incompletionImpact: emptyIncompletionImpact(),

@@ -132,8 +132,8 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (17, 52, 61, NULL, 'West to Saffron City''s gate. The guard lets you through for the Tea.', NULL, NULL),
   -- 53: Saffron City
   (17, 53, 133, NULL, 'Give the Tea to a guard and the gates open. Team Rocket holds the city and Silph Co., where Blue and Trace meet you and a worker on 7F gives you a Lapras. Once Giovanni is beaten, a Silph worker in town gives you a Porygon.', NULL, NULL),
-  -- 54: Fighting Dojo
-  (17, 54, 14, NULL, 'A side trip to the dojo next to Saffron Gym. Beat its master and he gives you a Hitmonlee or a Hitmonchan.', NULL, NULL),
+  -- 54: Choose Dojo Pokémon (milestone)
+  (17, 54, NULL, 170031, NULL, NULL, NULL),
   -- 55: Silph Co. (milestone)
   (17, 55, NULL, 170022, NULL, NULL, NULL),
   -- 56: Marsh Badge (milestone)

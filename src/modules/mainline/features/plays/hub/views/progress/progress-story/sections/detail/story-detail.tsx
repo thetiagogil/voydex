@@ -10,7 +10,7 @@ import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";
-import { isStoryHandoverGroup } from "../../data/story-place-pokemon";
+import { getStoryMilestoneHandovers } from "../../data/story-place-pokemon";
 import type { StoryMilestone, StoryPlace, StoryScope } from "../../types";
 import { StoryBattleReport } from "../battles/story-battle-report";
 import {
@@ -133,10 +133,11 @@ export const StoryDetail = ({
   }
 
   const milestone = target.kind === "milestone" ? target.milestone : null;
-  /* What's handed over where it happens (a choice's Pokémon are its own). */
+  /* What its own beat hands over (a choice's Pokémon are the choice's). */
   const handedOver = milestone?.place
-    ? (scope.placePokemon.get(milestone.place.id) ?? []).filter(
-        isStoryHandoverGroup,
+    ? getStoryMilestoneHandovers(
+        scope.placePokemon.get(milestone.place.id) ?? [],
+        milestone.handoverFormIds,
       )
     : [];
   const name =

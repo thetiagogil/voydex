@@ -372,6 +372,17 @@ sources remain authoritative for game-specific mechanics and availability.
   condition. Held items outside the item catalogue (Mail, X Attack,
   Stardust, Tiny Mushroom, Berry Juice, Heart Scale, Max Elixir, Yellow
   Shard, Balm Mushroom, Upgrade) stay empty until it holds them (#317).
+  A set you pick one Pokémon from is a Story choice (a decision milestone
+  where the game opens it), never only gifts at a place, so a later set
+  never lists under an earlier beat at the same place (#548). A milestone
+  shows only what its own beat hands over: its `handover` Pokémon refs
+  (`06_mainline_milestone_refs/048_handover_refs.sql`), each a gift or trade
+  at its own place. A place lists every gift and trade found there. A
+  decision option's ID comes from insert order and a Play's saved choice
+  points at it, so a new option goes in
+  `07_mainline_decision_options/090_added_options.sql`, which loads last. An Egg
+  says what hatches from it and whether that is at random. pgTAP 880 holds
+  these.
 - Story places: each Red / Blue milestone names the place it happens at
   (`location_id`), a badge its Gym, and a battle fought elsewhere sits on
   its own roadmap step after that place (Blue on Route 22 before the Boulder
@@ -585,7 +596,8 @@ sources remain authoritative for game-specific mechanics and availability.
   three Pokémon), the Seafloor Cavern and waking Rayquaza on the Sky Pillar,
   then Juan's Rain Badge and the League with Champion Wallace. The rival
   battles five times (Rustboro City and Lilycove City can be skipped). Post
-  Game is the roaming Latias or Latios and Steven in Meteor Falls. Side
+  Game is the roaming Latias or Latios, Steven in Meteor Falls and Birch's
+  Johto starters in his lab once the Hoenn Pokédex is complete. Side
   Content is the fossil in Mirage Tower, Rayquaza back on the Sky Pillar, the
   Sealed Chamber, Terra Cave and Marine Cave. The Battle Frontier's symbols
   are won in battle facilities, not found, so Emerald has no collectible set.
@@ -686,7 +698,9 @@ sources remain authoritative for game-specific mechanics and availability.
   Cavern and the Cave of Origin (the Primal Pokémon). Team Magma's battles
   are Omega Ruby's and Team Aqua's are Alpha Sapphire's. The Delta Episode is
   Post Game, one milestone placed at the Sky Pillar with its ten battles in
-  order. Side Content is the fossil, the Sealed Chamber and the legendary
+  order. Birch's later starters are three Post Game choices on Route 101, in
+  the order they open: Johto after the League, Unova after the Delta
+  Episode, Sinnoh after the second Hall of Fame. Side Content is the fossil, the Sealed Chamber and the legendary
   Pokémon, each Mirage spot at its own place and the two sky encounters at
   Soaring in the sky. New Mauville and the Safari Zone's old rules are gone
   from the notes. Omega Ruby / Alpha Sapphire has no collectible set.
@@ -725,8 +739,9 @@ sources remain authoritative for game-specific mechanics and availability.
   leads to the Rainbow Badge. Jessie and James on Route 17 lead to the Soul
   Badge. The Marsh Badge follows Silph Co., as the walkthrough plays it. The
   Pokémon League is one milestone: Trace on Route 22, the Elite Four, then
-  Champion Trace. Post Game is Blue, Green and Red. Side Content is the three
-  birds and Mewtwo. The fossil in Mt. Moon is a note, since these seeds have
+  Champion Trace. Post Game is Blue, Green and Red. Side Content is the
+  Fighting Dojo's Hitmonlee or Hitmonchan, the three birds and Mewtwo. The
+  fossil in Mt. Moon is a note, since these seeds have
   no choice for it. Let's Go has no collectible set.
 - Sword / Shield in the pattern (`770_swsh_story.sql`; from Bulbapedia's
   walkthrough): Main Story follows the walkthrough through Galar. A badge is
@@ -813,7 +828,9 @@ sources remain authoritative for game-specific mechanics and availability.
   against named characters on the way (Emma, Naveen, Lida, Tarragon, Gwynn,
   Philippe, Lebanne and Griselle) sit on the Story point they lead to, with
   teams from each character's Bulbapedia page (one source). Lida and Naveen
-  are rivals, since they battle you and fight beside you.
+  are rivals, since they battle you and fight beside you. Mable's Kanto
+  starters (side mission 22) are a Side Content choice at the Pokémon
+  Research Lab, opened after Rank V.
 - Mega Dimension in the pattern (`860_za_md_story.sql`; from Bulbapedia's
   story page and its Hyperspace and side mission pages): the route follows
   the story from Coulant Waterway through the arenas of Hyperspace Lumiose,

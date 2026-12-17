@@ -6,6 +6,7 @@ import { getStoryMilestoneChoiceStep } from "./story-milestone-choice";
 const milestone = (overrides: Partial<StoryMilestone>) =>
   ({
     decisionOptions: [],
+    handoverFormIds: [],
     earlierToRecord: [],
     id: 1,
     isRequired: true,
