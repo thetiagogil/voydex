@@ -43,7 +43,7 @@ type ViewDetails = { description: string; icon: AppIconComponent };
 const teamViewDetails: Record<MainlinePlayTeamView, ViewDetails> = {
   analysis: {
     description: "Review type coverage and team composition.",
-    icon: appIcons.product.battle,
+    icon: appIcons.views.mainline.analysis,
   },
   plan: {
     description: "Compare the recorded team with its linked plan.",
