@@ -27,8 +27,19 @@ SELECT
     mainline_snapshot_policies.name AS snapshot_policy_name,
     mainline_milestones.parent_milestone_id,
     mainline_milestones.slug AS milestone_slug,
-    mainline_milestones.name AS milestone_name,
-    mainline_milestones.description,
+    COALESCE(
+        milestone_game_texts.name, mainline_milestones.name
+) AS milestone_name,
+    CASE WHEN milestone_game_texts.milestone_id IS NULL THEN
+        mainline_milestones.description
+    ELSE
+        milestone_game_texts.description
+    END AS description,
+    CASE WHEN milestone_game_texts.milestone_id IS NULL THEN
+        mainline_milestones.history_title
+    ELSE
+        milestone_game_texts.history_title
+    END AS history_title,
     mainline_milestones.sort_order,
     mainline_milestones.is_required_for_completion,
     mainline_milestones.location_id,
@@ -72,6 +83,8 @@ FROM
     AND (mainline_milestones.game_id IS NULL
         OR mainline_milestones.game_id = mainline_plays.game_id)
     JOIN reference.version_groups ON version_groups.id = mainline_milestones.version_group_id
+    LEFT JOIN tracking.mainline_milestone_game_texts AS milestone_game_texts ON milestone_game_texts.milestone_id = mainline_milestones.id
+        AND milestone_game_texts.game_id = mainline_plays.game_id
     LEFT JOIN reference.games ON games.id = mainline_milestones.game_id
     LEFT JOIN reference.locations AS milestone_locations ON milestone_locations.id = mainline_milestones.location_id
     JOIN tracking.mainline_categories ON mainline_categories.id = mainline_milestones.category_id
@@ -95,13 +108,15 @@ FROM
             mainline_play_event_team_snapshots.event_id = completion_events.id) AS completion_event_snapshots ON TRUE
     LEFT JOIN LATERAL (
         SELECT
-            jsonb_agg(jsonb_build_object('prerequisite_milestone_id', prerequisite_milestones.id, 'prerequisite_milestone_slug', prerequisite_milestones.slug, 'prerequisite_milestone_name', prerequisite_milestones.name, 'prerequisite_category_id', prerequisite_milestones.category_id, 'prerequisite_kind_id', mainline_milestone_prerequisite_kinds.id, 'prerequisite_kind_slug', mainline_milestone_prerequisite_kinds.slug, 'prerequisite_kind_name', mainline_milestone_prerequisite_kinds.name, 'notes', mainline_milestone_prerequisites.notes, 'sort_order', mainline_milestone_prerequisites.sort_order)
+            jsonb_agg(jsonb_build_object('prerequisite_milestone_id', prerequisite_milestones.id, 'prerequisite_milestone_slug', prerequisite_milestones.slug, 'prerequisite_milestone_name', COALESCE(prerequisite_game_texts.name, prerequisite_milestones.name), 'prerequisite_category_id', prerequisite_milestones.category_id, 'prerequisite_kind_id', mainline_milestone_prerequisite_kinds.id, 'prerequisite_kind_slug', mainline_milestone_prerequisite_kinds.slug, 'prerequisite_kind_name', mainline_milestone_prerequisite_kinds.name, 'notes', mainline_milestone_prerequisites.notes, 'sort_order', mainline_milestone_prerequisites.sort_order)
             ORDER BY mainline_milestone_prerequisites.sort_order) AS prerequisites
         FROM
             tracking.mainline_milestone_prerequisites
             JOIN tracking.mainline_milestones AS prerequisite_milestones ON prerequisite_milestones.id = mainline_milestone_prerequisites.prerequisite_milestone_id
                 AND prerequisite_milestones.version_group_id = mainline_milestone_prerequisites.version_group_id
             JOIN tracking.mainline_milestone_prerequisite_kinds ON mainline_milestone_prerequisite_kinds.id = mainline_milestone_prerequisites.prerequisite_kind_id
+            LEFT JOIN tracking.mainline_milestone_game_texts AS prerequisite_game_texts ON prerequisite_game_texts.milestone_id = prerequisite_milestones.id
+                AND prerequisite_game_texts.game_id = mainline_plays.game_id
         WHERE
             mainline_milestone_prerequisites.milestone_id = mainline_milestones.id
             AND (prerequisite_milestones.game_id IS NULL

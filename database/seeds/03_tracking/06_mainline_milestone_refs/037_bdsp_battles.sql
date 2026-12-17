@@ -65,9 +65,9 @@ INSERT INTO tracking.mainline_battles (
   -- Spear Pillar: Cyrus
   (21019, 21, 21015, 210019, 2, 'own-team', NULL, 'After Mars and Jupiter. Barry heals your team first.'),
   -- Spear Pillar: Dialga
-  (21020, 21, 21016, 210019, 3, 'own-team', NULL, 'After Cyrus (Brilliant Diamond)'),
+  (21020, 21, 21016, 210019, 3, 'own-team', NULL, 'After Cyrus'),
   -- Spear Pillar: Palkia
-  (21021, 21, 21017, 210019, 4, 'own-team', NULL, 'After Cyrus (Shining Pearl)'),
+  (21021, 21, 21017, 210019, 4, 'own-team', NULL, 'After Cyrus'),
   -- Beacon Badge: Volkner
   (21022, 21, 21008, 210010, 1, 'own-team', NULL, NULL),
   -- Pokémon League: Barry
@@ -93,25 +93,25 @@ INSERT INTO tracking.mainline_battles (
   -- Ramanas Park: Registeel
   (21033, 21, 21027, 210017, 3, 'own-team', NULL, 'Discovery Room. You can skip this battle.'),
   -- Ramanas Park: Raikou
-  (21034, 21, 21028, 210017, 4, 'own-team', NULL, 'Johto Room (Brilliant Diamond). You can skip this battle.'),
+  (21034, 21, 21028, 210017, 4, 'own-team', NULL, 'Johto Room. You can skip this battle.'),
   -- Ramanas Park: Entei
-  (21035, 21, 21029, 210017, 5, 'own-team', NULL, 'Johto Room (Brilliant Diamond). You can skip this battle.'),
+  (21035, 21, 21029, 210017, 5, 'own-team', NULL, 'Johto Room. You can skip this battle.'),
   -- Ramanas Park: Suicune
-  (21036, 21, 21030, 210017, 6, 'own-team', NULL, 'Johto Room (Brilliant Diamond). You can skip this battle.'),
+  (21036, 21, 21030, 210017, 6, 'own-team', NULL, 'Johto Room. You can skip this battle.'),
   -- Ramanas Park: Articuno
-  (21037, 21, 21031, 210017, 7, 'own-team', NULL, 'Kanto Room (Shining Pearl). You can skip this battle.'),
+  (21037, 21, 21031, 210017, 7, 'own-team', NULL, 'Kanto Room. You can skip this battle.'),
   -- Ramanas Park: Zapdos
-  (21038, 21, 21032, 210017, 8, 'own-team', NULL, 'Kanto Room (Shining Pearl). You can skip this battle.'),
+  (21038, 21, 21032, 210017, 8, 'own-team', NULL, 'Kanto Room. You can skip this battle.'),
   -- Ramanas Park: Moltres
-  (21039, 21, 21033, 210017, 9, 'own-team', NULL, 'Kanto Room (Shining Pearl). You can skip this battle.'),
+  (21039, 21, 21033, 210017, 9, 'own-team', NULL, 'Kanto Room. You can skip this battle.'),
   -- Ramanas Park: Latias
   (21040, 21, 21034, 210017, 10, 'own-team', NULL, 'Soul Room. You can skip this battle.'),
   -- Ramanas Park: Latios
   (21041, 21, 21035, 210017, 11, 'own-team', NULL, 'Soul Room. You can skip this battle.'),
   -- Ramanas Park: Ho-Oh
-  (21042, 21, 21036, 210017, 12, 'own-team', NULL, 'Rainbow Room (Brilliant Diamond). You can skip this battle.'),
+  (21042, 21, 21036, 210017, 12, 'own-team', NULL, 'Rainbow Room. You can skip this battle.'),
   -- Ramanas Park: Lugia
-  (21043, 21, 21037, 210017, 13, 'own-team', NULL, 'Squall Room (Shining Pearl). You can skip this battle.'),
+  (21043, 21, 21037, 210017, 13, 'own-team', NULL, 'Squall Room. You can skip this battle.'),
   -- Ramanas Park: Kyogre
   (21044, 21, 21038, 210017, 14, 'own-team', NULL, 'Oceanic Room. You can skip this battle.'),
   -- Ramanas Park: Groudon

@@ -266,7 +266,13 @@ ON CONFLICT ON CONSTRAINT play_milestone_progress_primary_key
                 updated_at = NOW();
     END IF;
     IF p_create_event THEN
-        v_event_title := COALESCE(NULLIF (BTRIM(p_event_title), ''), v_target_milestone.name);
+        v_event_title := COALESCE(NULLIF (BTRIM(p_event_title), ''), (
+                SELECT
+                    mainline_milestone_game_texts.name
+                FROM tracking.mainline_milestone_game_texts
+                WHERE
+                    mainline_milestone_game_texts.milestone_id = v_target_milestone.id
+                    AND mainline_milestone_game_texts.game_id = v_play_game_id), v_target_milestone.name);
         v_event_type_id := CASE WHEN v_target_milestone.milestone_type_id = 13 THEN
             7
         ELSE

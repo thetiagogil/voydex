@@ -5155,6 +5155,45 @@ export type Database = {
           },
         ];
       };
+      mainline_milestone_game_texts: {
+        Row: {
+          created_at: string;
+          description: string | null;
+          game_id: number;
+          history_title: string | null;
+          milestone_id: number;
+          name: string;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          description?: string | null;
+          game_id: number;
+          history_title?: string | null;
+          milestone_id: number;
+          name: string;
+          version_group_id: number;
+        };
+        Update: {
+          created_at?: string;
+          description?: string | null;
+          game_id?: number;
+          history_title?: string | null;
+          milestone_id?: number;
+          name?: string;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "mainline_milestone_game_texts_milestone_version_group_fkey";
+            columns: ["milestone_id", "version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "mainline_milestones";
+            referencedColumns: ["id", "version_group_id"];
+          },
+        ];
+      };
       mainline_milestone_pokemon_refs: {
         Row: {
           created_at: string;
@@ -5597,6 +5636,39 @@ export type Database = {
         };
         Relationships: [];
       };
+      mainline_roadmap_step_game_notes: {
+        Row: {
+          created_at: string;
+          game_id: number;
+          note: string;
+          sort_order: number;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          game_id: number;
+          note: string;
+          sort_order: number;
+          version_group_id: number;
+        };
+        Update: {
+          created_at?: string;
+          game_id?: number;
+          note?: string;
+          sort_order?: number;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "mainline_roadmap_step_game_notes_step_fkey";
+            columns: ["version_group_id", "sort_order"];
+            isOneToOne: false;
+            referencedRelation: "mainline_roadmap_steps";
+            referencedColumns: ["version_group_id", "sort_order"];
+          },
+        ];
+      };
       mainline_roadmap_steps: {
         Row: {
           battle_id: number | null;
@@ -5897,6 +5969,7 @@ export type Database = {
           decision_options: Json | null;
           description: string | null;
           game_id: number | null;
+          history_title: string | null;
           is_completed: boolean | null;
           is_included_in_completion: boolean | null;
           is_required_for_completion: boolean;
@@ -5905,7 +5978,7 @@ export type Database = {
           milestone_game_name: string | null;
           milestone_game_slug: string | null;
           milestone_id: number;
-          milestone_name: string;
+          milestone_name: string | null;
           milestone_slug: string;
           milestone_type_id: number;
           milestone_type_name: string;

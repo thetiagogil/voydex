@@ -87,9 +87,9 @@ INSERT INTO tracking.mainline_battles (
   -- Kimono Girls: Kimono Girls
   (10023, 10, 10047, 100030, 1, 'own-team', NULL, 'Five battles in a row: Zuki, Naoko, Miki, Sayo and Kuni, one Pokémon each'),
   -- Bell Tower, on the way: Ho-Oh
-  (10024, 10, 10024, NULL, NULL, 'own-team', NULL, 'On the roof of the Bell Tower, once the Kimono Girls have danced (HeartGold)'),
+  (10024, 10, 10024, NULL, NULL, 'own-team', NULL, 'On the roof of the Bell Tower, once the Kimono Girls have danced'),
   -- Whirl Islands, on the way: Lugia
-  (10025, 10, 10025, NULL, NULL, 'own-team', NULL, 'In the deepest chamber of the Whirl Islands, once the Kimono Girls have danced (SoulSilver)'),
+  (10025, 10, 10025, NULL, NULL, 'own-team', NULL, 'In the deepest chamber of the Whirl Islands, once the Kimono Girls have danced'),
   -- Victory Road, on the way: Silver
   (10026, 10, 10023, NULL, NULL, 'own-team', NULL, NULL),
   -- Pokémon League: Will
