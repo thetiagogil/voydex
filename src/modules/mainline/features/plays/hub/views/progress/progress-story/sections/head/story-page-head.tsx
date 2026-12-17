@@ -13,6 +13,7 @@ import { Button } from "@/shared/components/ui/button";
 import { Switch } from "@/shared/components/ui/switch";
 
 import type { StoryScope } from "../../types";
+import { useStoryHidesRecorded } from "../route/use-story-hides-recorded";
 import { FactRow } from "@/shared/components/fact-row";
 
 const getPercent = (scope: StoryScope) =>
@@ -31,8 +32,9 @@ type StoryPageHeadProps = {
 
 /*
  * A phone's Story options, behind one button at the end of the views' row
- * so the route gets the screen: which story when the game has DLC, and
- * whether the places with nothing to do there show.
+ * so the route gets the screen: which story when the game has DLC,
+ * whether recorded milestones hide, and whether the places with nothing
+ * to do there show.
  */
 const StoryPhoneOptions = ({
   onScopeChange,
@@ -42,6 +44,7 @@ const StoryPhoneOptions = ({
   showsPlaces = false,
 }: StoryPageHeadProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [hidesRecorded, setHidesRecorded] = useStoryHidesRecorded();
 
   return (
     <>
@@ -90,6 +93,13 @@ const StoryPhoneOptions = ({
                 />
               </FilterSheetRow>
             ) : null}
+            <FilterSheetRow label="Hide recorded">
+              <Switch
+                aria-label="Hide recorded"
+                checked={hidesRecorded}
+                onCheckedChange={setHidesRecorded}
+              />
+            </FilterSheetRow>
             <FilterSheetRow label="Show every place on the way">
               <Switch
                 aria-label="Show every place on the way"
@@ -115,6 +125,7 @@ const StoryPhoneOptions = ({
  */
 export const StoryPageHead = (props: StoryPageHeadProps) => {
   const { onScopeChange, phone = false, scope, scopes } = props;
+  const [hidesRecorded, setHidesRecorded] = useStoryHidesRecorded();
 
   if (phone) {
     return <StoryPhoneOptions {...props} />;
@@ -141,21 +152,30 @@ export const StoryPageHead = (props: StoryPageHeadProps) => {
         />
       }
       action={
-        scopes.length > 1 ? (
-          <SegmentedControl
-            ariaLabel="Story scope"
-            selectedTone="strong"
-            phoneScroll
-            className="sm:ml-auto"
-            onValueChange={(value) => onScopeChange(Number(value))}
-            options={scopes.map((candidate) => ({
-              count: `${candidate.completedCount}/${candidate.totalCount}`,
-              label: candidate.label,
-              value: String(candidate.id),
-            }))}
-            value={String(scope.id)}
-          />
-        ) : null
+        <div className="flex flex-wrap items-center gap-4 sm:ml-auto">
+          <label className="text-ink-2 copy-meta flex shrink-0 cursor-pointer items-center gap-2">
+            <Switch
+              size="sm"
+              checked={hidesRecorded}
+              onCheckedChange={setHidesRecorded}
+            />
+            Hide recorded
+          </label>
+          {scopes.length > 1 ? (
+            <SegmentedControl
+              ariaLabel="Story scope"
+              selectedTone="strong"
+              phoneScroll
+              onValueChange={(value) => onScopeChange(Number(value))}
+              options={scopes.map((candidate) => ({
+                count: `${candidate.completedCount}/${candidate.totalCount}`,
+                label: candidate.label,
+                value: String(candidate.id),
+              }))}
+              value={String(scope.id)}
+            />
+          ) : null}
+        </div>
       }
     />
   );
