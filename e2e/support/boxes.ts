@@ -428,3 +428,26 @@ export const measureSheetControls = (sheet: Locator) =>
       ];
     });
   });
+
+/*
+ * A switch's knob against its track: the gap on each side, in pixels, so a
+ * test can hold the knob to the same gap all round, on and off (#556).
+ */
+export const measureSwitchKnob = (switchControl: Locator) =>
+  switchControl.evaluate((track) => {
+    const knob = track.querySelector('[data-slot="switch-thumb"]');
+
+    if (!knob) {
+      throw new Error("The switch has no knob");
+    }
+
+    const outer = track.getBoundingClientRect();
+    const inner = knob.getBoundingClientRect();
+
+    return {
+      bottom: outer.bottom - inner.bottom,
+      left: inner.left - outer.left,
+      right: outer.right - inner.right,
+      top: inner.top - outer.top,
+    };
+  });

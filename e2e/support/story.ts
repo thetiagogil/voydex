@@ -35,3 +35,32 @@ export const showEveryPlace = async (page: Page) => {
   await options.getByRole("button", { name: "Done" }).click();
   await options.waitFor({ state: "hidden" });
 };
+
+/*
+ * Story's one Hide recorded switch: beside the Story's count on a computer,
+ * in Story options on a phone. Returns the switch, still on screen on a
+ * computer and inside the open options on a phone.
+ */
+export const openHideRecorded = async (page: Page, phone: boolean) => {
+  if (!phone) {
+    return page.getByRole("switch", { name: "Hide recorded" });
+  }
+
+  await page.getByRole("button", { name: "Story options" }).click();
+
+  return page
+    .getByRole("dialog", { name: "Story options" })
+    .getByRole("switch", { name: "Hide recorded" });
+};
+
+/* Closes Story options on a phone; nothing to close on a computer. */
+export const closeStoryOptions = async (page: Page, phone: boolean) => {
+  if (!phone) {
+    return;
+  }
+
+  const options = page.getByRole("dialog", { name: "Story options" });
+
+  await options.getByRole("button", { name: "Done" }).click();
+  await options.waitFor({ state: "hidden" });
+};

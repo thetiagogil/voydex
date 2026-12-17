@@ -3,7 +3,6 @@ import { useId, type ReactNode } from "react";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Card } from "@/shared/components/ui/card";
 import { Progress } from "@/shared/components/ui/progress";
-import { Switch } from "@/shared/components/ui/switch";
 import { cn } from "@/shared/utils/cn";
 
 import {
@@ -17,12 +16,12 @@ import {
  * of side content counts what it shows), with a quiet arrow that folds or opens
  * it, and the whole head as its button. Folded, a bar says how far along
  * it is, with a line for its optional milestones; open, its route of
- * milestones and places. A chapter with optional milestones can hide the
- * ones recorded from its head (#547).
+ * milestones and places. While Story hides what you've recorded (#556),
+ * its head counts what is left.
  */
 export const StoryChapterCard = ({
   children,
-  hideRecorded,
+  hidesRecorded,
   name,
   onToggle,
   open,
@@ -30,11 +29,8 @@ export const StoryChapterCard = ({
 }: {
   /* Its route, shown while it's open. */
   children: ReactNode;
-  /* The Hide recorded switch, for a chapter with optional milestones. */
-  hideRecorded: {
-    checked: boolean;
-    onCheckedChange: (checked: boolean) => void;
-  } | null;
+  /* Story's Hide recorded is on: the head counts what is left. */
+  hidesRecorded: boolean;
   name: string;
   onToggle: () => void;
   open: boolean;
@@ -43,6 +39,15 @@ export const StoryChapterCard = ({
   const bodyId = useId();
   const { done, optionalDone, optionalTotal, total } = countStoryChapter(stops);
   const percent = total ? Math.round((done / total) * 100) : 0;
+  const leftStops = stops.filter((stop) => !stop.milestone.isCompleted);
+  /*
+   * Only optional ones left beside a full bar: said so, so the head and the
+   * bar under it agree.
+   */
+  const leftWord =
+    optionalTotal && leftStops.every((stop) => stop.optional)
+      ? "optional left"
+      : "left";
 
   return (
     <Card
@@ -53,8 +58,7 @@ export const StoryChapterCard = ({
     >
       {/*
        * The whole head opens and folds the chapter: its button reaches over
-       * it, and the ring shows round the head. The switch sits above that
-       * reach, so it toggles only itself.
+       * it, and the ring shows round the head.
        */}
       <div className="relative -m-2 flex min-h-13 items-center gap-3 rounded-lg p-2 has-[[data-slot=chapter-toggle]:focus-visible]:outline-3 has-[[data-slot=chapter-toggle]:focus-visible]:outline-(--focus)">
         <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
@@ -71,27 +75,20 @@ export const StoryChapterCard = ({
               {name}
             </button>
           </h3>
-          {total ? (
+          {hidesRecorded ? (
+            <span className="text-ink-3 copy-meta">
+              {leftStops.length} {leftWord}
+            </span>
+          ) : total ? (
             <span className="text-ink-3 copy-meta">
               {done} of {total}
             </span>
           ) : null}
         </span>
-        {hideRecorded ? (
-          <label className="text-ink-2 copy-meta relative z-10 ml-auto flex shrink-0 cursor-pointer items-center gap-2">
-            <Switch
-              size="sm"
-              checked={hideRecorded.checked}
-              onCheckedChange={hideRecorded.onCheckedChange}
-            />
-            Hide recorded
-          </label>
-        ) : null}
         <AppIcon
           icon={appIcons.actions.expand}
           className={cn(
-            "text-ink-3 pointer-events-none size-4 shrink-0 transition-transform duration-200",
-            !hideRecorded && "ml-auto",
+            "text-ink-3 pointer-events-none ml-auto size-4 shrink-0 transition-transform duration-200",
             open && "rotate-180",
           )}
         />
@@ -117,7 +114,8 @@ export const StoryChapterCard = ({
                 {percent}%
               </span>
             </div>
-            {optionalTotal ? (
+            {/* Hiding what's recorded, the head says what's left instead. */}
+            {optionalTotal && !hidesRecorded ? (
               <p className="text-ink-3 copy-meta">
                 {optionalDone} of {optionalTotal} optional recorded
               </p>

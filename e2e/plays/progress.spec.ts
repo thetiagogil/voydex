@@ -8,9 +8,18 @@ import {
   uniquePlayName,
 } from "../support/plays";
 import { forTheAnswer, waitForAction } from "../support/actions";
-import { measureCollectorTopLine, measureToastButton } from "../support/boxes";
+import {
+  measureCollectorTopLine,
+  measureSwitchKnob,
+  measureToastButton,
+} from "../support/boxes";
 import { findOffCentreIcons, measureBaselines } from "../support/icon-centres";
-import { showEveryPlace, storyDetail } from "../support/story";
+import {
+  closeStoryOptions,
+  openHideRecorded,
+  showEveryPlace,
+  storyDetail,
+} from "../support/story";
 
 test.describe("Progress", () => {
   let playId: string;
@@ -141,56 +150,100 @@ test.describe("Progress", () => {
     await expect(page.getByText("1 of 19 milestones")).toBeVisible();
   });
 
-  test("hides a chapter's recorded milestones, and remembers it", async ({
+  test("hides recorded milestones across the Story, and remembers it @phone", async ({
     page,
-  }) => {
+  }, testInfo) => {
+    const phone = testInfo.project.name === "phone";
+
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {
       waitUntil: "networkidle",
     });
     const route = page.getByRole("region", { name: "Main game route" });
     const mainStory = route.getByRole("region", { name: "Main Story" });
+    const pokedex = route.getByRole("button", { name: /^Receive Pokédex/ });
 
-    await route.getByRole("button", { name: /^Receive Pokédex/ }).click();
+    await pokedex.click();
     const panel = storyDetail(page, "Receive Pokédex");
     const record = panel.getByRole("group", { name: "Record Receive Pokédex" });
-    /* Beside the route, Record stands in the panel's head, level with the name. */
-    const [groupBox, titleBox] = await Promise.all([
-      record.boundingBox(),
-      panel.getByRole("heading", { name: "Receive Pokédex" }).boundingBox(),
-    ]);
-    expect(
-      Math.abs(
-        groupBox!.y +
-          groupBox!.height / 2 -
-          (titleBox!.y + titleBox!.height / 2),
-      ),
-    ).toBeLessThan(4);
+
+    if (!phone) {
+      /* Beside the route, Record stands in the panel's head, level with the name. */
+      const [groupBox, titleBox] = await Promise.all([
+        record.boundingBox(),
+        panel.getByRole("heading", { name: "Receive Pokédex" }).boundingBox(),
+      ]);
+      expect(
+        Math.abs(
+          groupBox!.y +
+            groupBox!.height / 2 -
+            (titleBox!.y + titleBox!.height / 2),
+        ),
+      ).toBeLessThan(4);
+    }
+
     const saved = waitForAction(page);
     await record
       .getByRole("button", { name: "Record Receive Pokédex" })
       .click();
     await saved;
 
-    /* Another stop open, so the recorded one isn't the one shown. */
-    await route.getByRole("button", { name: /^Boulder Badge/ }).click();
-    const hide = mainStory.getByRole("switch", { name: "Hide recorded" });
+    /* On a phone, recording closes the sheet. */
+    if (phone) {
+      await expect(panel).toBeHidden();
+    }
+
+    const count = mainStory.getByText(/^\d+ of \d+$/);
+    await expect(count).toBeVisible();
+    const recordedCount = mainStory.getByText(await count.innerText(), {
+      exact: true,
+    });
+
+    /*
+     * The knob sits 2px in from the track's top, bottom and the end it's
+     * at: the left off, the right on.
+     */
+    const hide = await openHideRecorded(page, phone);
+    const reachesEnd = (end: "left" | "right") =>
+      /* Polled, as the knob slides over to its end. */
+      expect(async () => {
+        const gap = await measureSwitchKnob(hide);
+
+        for (const side of [gap.top, gap.bottom, gap[end]]) {
+          expect(Math.abs(side - 2)).toBeLessThan(0.5);
+        }
+      }).toPass();
+
+    await reachesEnd("left");
     await hide.click();
-    await expect(
-      route.getByRole("button", { name: /^Receive Pokédex/ }),
-    ).toHaveCount(0);
+    await expect(hide).toBeChecked();
+    await reachesEnd("right");
+    await closeStoryOptions(page, phone);
+
+    /*
+     * Hidden even while it's the one open in the detail, and the head counts
+     * what's left, not what's recorded.
+     */
+    await expect(pokedex).toHaveCount(0, forTheAnswer);
+    const leftCount = mainStory.getByText(/^\d+ left$/);
+    await expect(leftCount).toBeVisible();
+    /* As many left as the stops still on the route. */
+    expect(Number.parseInt(await leftCount.innerText(), 10)).toBe(
+      await mainStory.locator('[id^="story-stop-"]').count(),
+    );
     await expect(
       route.getByRole("button", { name: /^Boulder Badge/ }),
     ).toBeVisible();
 
     await page.reload();
-    await expect(hide).toBeChecked(forTheAnswer);
-    await expect(
-      route.getByRole("button", { name: /^Receive Pokédex/ }),
-    ).toHaveCount(0);
-    await hide.click();
-    await expect(
-      route.getByRole("button", { name: /^Receive Pokédex/ }),
-    ).toBeVisible();
+    await expect(mainStory).toBeVisible(forTheAnswer);
+    await expect(pokedex).toHaveCount(0);
+
+    const shown = await openHideRecorded(page, phone);
+    await expect(shown).toBeChecked();
+    await shown.click();
+    await closeStoryOptions(page, phone);
+    await expect(pokedex).toBeVisible();
+    await expect(recordedCount).toBeVisible();
   });
 
   test("opens a milestone from its stamp", async ({ page }) => {

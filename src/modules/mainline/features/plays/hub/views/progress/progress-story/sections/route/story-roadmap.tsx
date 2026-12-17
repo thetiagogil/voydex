@@ -1,7 +1,7 @@
 "use client";
 
 import { StatusBadge } from "@/shared/components/status-badge";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { MilestoneMarker } from "@/modules/mainline/features/plays/shared/components/milestone-marker";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
@@ -9,6 +9,8 @@ import type { StampOrder } from "@/modules/mainline/features/plays/shared/data/p
 import type { PlayMilestoneState } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { EmptyState } from "@/shared/components/empty-state";
+import { Button } from "@/shared/components/ui/button";
 
 import {
   findStopChapterKey,
@@ -24,7 +26,7 @@ import {
 import { countStoryPlaceHandovers } from "../../data/story-place-pokemon";
 import type { StoryMilestone, StoryScope } from "../../types";
 import { StoryChapterCard } from "./story-chapter-card";
-import { useStoryHiddenRecorded } from "./use-story-hidden-recorded";
+import { useStoryHidesRecorded } from "./use-story-hides-recorded";
 import { StoryMilestoneMemento } from "./story-milestone-memento";
 import { StoryRoute } from "./story-route";
 import {
@@ -151,8 +153,26 @@ export const StoryRoadmap = ({
   const isChapterOpen = (signKey: string) =>
     chapterOpen.get(signKey) ?? signKey === currentChapterKey;
 
-  /* Chapters whose recorded milestones you hid, kept on this device. */
-  const hiddenRecorded = useStoryHiddenRecorded();
+  /* Story's Hide recorded, kept on this device. */
+  const [hidesRecorded, setHidesRecorded] = useStoryHidesRecorded();
+  /*
+   * A focused stop that leaves once its stamp lands hands focus to the next
+   * objective, or to Show recorded when nothing is left.
+   */
+  const focusesOn = useRef(false);
+  const showRecordedRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!focusesOn.current) {
+      return;
+    }
+
+    focusesOn.current = false;
+    (nextMilestoneId === null
+      ? null
+      : document.getElementById(getStoryRouteStopId(nextMilestoneId))
+    )?.focus() ?? showRecordedRef.current?.focus();
+  });
 
   const toggleChapter = (signKey: string) =>
     setChapterOpen((current) =>
@@ -236,6 +256,15 @@ export const StoryRoadmap = ({
             (event.animationName === "slap" ||
               event.animationName === "marker-in")
           ) {
+            /* Hidden once its stamp lands: focus goes on, not to the page. */
+            if (
+              hidesRecorded &&
+              milestone.isCompleted &&
+              event.currentTarget.contains(document.activeElement)
+            ) {
+              focusesOn.current = true;
+            }
+
             onMotionEnd(milestone.id);
           }
         }}
@@ -295,37 +324,39 @@ export const StoryRoadmap = ({
           ]
         : [],
     );
-    const hasOptional = stops.some((stop) => stop.optional);
     /*
      * Hidden, a recorded milestone leaves the route with the places on the
-     * way to it; the one open in the detail stays until you move on.
+     * way to it. One recorded a moment ago stays until its stamp has landed,
+     * in an open chapter only: a folded one never draws the stamp.
      */
-    const hidesRecorded = hasOptional && hiddenRecorded.has(chapter.key);
+    const isOpen = isChapterOpen(chapter.key);
+    const isHidden = (entry: StoryRouteItem) =>
+      hidesRecorded &&
+      isStoryRouteEntryDone(entry) &&
+      !(
+        isOpen &&
+        entry.kind === "stop" &&
+        (stampOrder.has(entry.milestone.id) ||
+          waitingMilestoneIds.has(entry.milestone.id))
+      );
     const entries = chapter.entries.filter(
       (entry) =>
         (showPlaces || entry.kind === "stop" || hasSomethingThere(entry)) &&
-        !(
-          hidesRecorded &&
-          isStoryRouteEntryDone(entry) &&
-          entry.key !== selectedKey
-        ),
+        !isHidden(entry),
     );
+
+    /* A chapter with nothing left leaves the page. */
+    if (hidesRecorded && !entries.some((entry) => entry.kind === "stop")) {
+      return null;
+    }
 
     return (
       <StoryChapterCard
         key={chapter.key}
-        hideRecorded={
-          hasOptional
-            ? {
-                checked: hidesRecorded,
-                onCheckedChange: (checked) =>
-                  hiddenRecorded.set(chapter.key, checked),
-              }
-            : null
-        }
+        hidesRecorded={hidesRecorded}
         name={chapter.sign.name}
         onToggle={() => toggleChapter(chapter.key)}
-        open={isChapterOpen(chapter.key)}
+        open={isOpen}
         stops={stops}
       >
         {entries.length ? (
@@ -339,27 +370,28 @@ export const StoryRoadmap = ({
             }
             renderStop={renderEntry}
           />
-        ) : (
-          <p className="text-ink-3 copy-meta">
-            Every milestone here is recorded.
-          </p>
-        )}
+        ) : null}
       </StoryChapterCard>
     );
   };
 
-  return (
-    <div
-      role="region"
-      aria-label={`${scope.label} route`}
-      className="grid content-start gap-4"
-    >
-      {blocks.map((block) =>
-        block.kind === "route" ? (
-          splitStoryRouteChapters(block.entries).map((chapter) =>
-            chapterCard(chapter, `${chapter.sign.name} route`),
-          )
-        ) : (
+  const cards = blocks.flatMap((block) => {
+    if (block.kind === "route") {
+      return splitStoryRouteChapters(block.entries).map((chapter) =>
+        chapterCard(chapter, `${chapter.sign.name} route`),
+      );
+    }
+
+    const anyOrder = block.routes
+      .flatMap((entries) =>
+        splitStoryRouteChapters(entries).map((chapter) =>
+          chapterCard(chapter, `${chapter.sign.name} route`),
+        ),
+      )
+      .filter(Boolean);
+
+    return anyOrder.length
+      ? [
           <section
             key={block.key}
             aria-label="Chapters in any order"
@@ -369,13 +401,37 @@ export const StoryRoadmap = ({
               <AppIcon icon={appIcons.product.journey} size="sm" />
               In any order
             </p>
-            {block.routes.flatMap((entries) =>
-              splitStoryRouteChapters(entries).map((chapter) =>
-                chapterCard(chapter, `${chapter.sign.name} route`),
-              ),
-            )}
-          </section>
-        ),
+            {anyOrder}
+          </section>,
+        ]
+      : [];
+  });
+  /* Everything hidden: one card says so, with the way back. */
+  const hasCards = cards.some(Boolean);
+
+  return (
+    <div
+      role="region"
+      aria-label={`${scope.label} route`}
+      className="grid content-start gap-4"
+    >
+      {hasCards ? (
+        cards
+      ) : (
+        <EmptyState
+          title="Everything is recorded"
+          description="Every milestone in this story is recorded. Show them again to look back."
+          action={
+            <Button
+              ref={showRecordedRef}
+              type="button"
+              variant="secondary"
+              onClick={() => setHidesRecorded(false)}
+            >
+              Show recorded
+            </Button>
+          }
+        />
       )}
     </div>
   );

@@ -843,8 +843,9 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   by the accordion's quiet grey arrow; only the one you're in starts open,
   with no outline round it (an accent outline reads as an error), and a
   folded one shows a thin `Progress` bar with its percent, the same count
-  as its head, and a line for its optional milestones. A chapter with
-  optional milestones has a small Hide recorded `Switch` in its head. A stop is its `MilestoneMarker`
+  as its head, and a line for its optional milestones. The head only
+  folds: Story's one small Hide recorded `Switch` sits beside the Story's
+  count (in Story options on a phone). A stop is its `MilestoneMarker`
   (`lg`) with its name and one quiet line beside it (its place, then where
   it stands); a recorded one is a row of its own, loud where you remember:
   flat, in a soft tint of its badge's type with a thin line a step deeper,
