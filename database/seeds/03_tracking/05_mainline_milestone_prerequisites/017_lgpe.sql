@@ -61,6 +61,8 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (170019, 170018, 17, 1, 1, NULL),
   -- Red <- Green
   (170027, 170019, 17, 1, 1, NULL),
+  -- Choose Dojo Pokémon opens after Pokémon Tower
+  (170031, 170028, 17, 4, 1, NULL),
   -- Zapdos opens after Soul Badge
   (170023, 170008, 17, 4, 1, 'Needs Sea Skim, which you learn in Fuchsia City.'),
   -- Articuno opens after Soul Badge

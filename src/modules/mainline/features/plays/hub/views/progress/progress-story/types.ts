@@ -33,6 +33,7 @@ export type StoryMilestoneSource = Pick<
   | "milestone_name"
   | "milestone_type_name"
   | "milestone_type_slug"
+  | "pokemon_refs"
   | "prerequisites"
   | "progress_notes"
   | "selected_decision_option_id"
@@ -150,6 +151,11 @@ export type StoryMilestone = {
    * can also record ("the N before it"). Empty in an open-world story.
    */
   earlierToRecord: StoryMilestoneRef[];
+  /*
+   * The Pokémon its own beat hands you (#548), which its detail lists: a
+   * place's other gifts belong to the place, or to a later beat there.
+   */
+  handoverFormIds: number[];
   hasHistoryEvent: boolean;
   id: number;
   incompletionImpact: StoryMilestoneIncompletionImpact;

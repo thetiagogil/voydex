@@ -66,6 +66,26 @@ export const isStoryHandoverGroup = (group: StoryPlacePokemonGroup) =>
   handoverWaySlugs.has(group.waySlug);
 
 /*
+ * The Pokémon a milestone's own beat hands over (#548), out of its place's
+ * groups: a place's other gifts come at another time (Birch's later starters
+ * on Route 101 are not Choose Starter's), so they stay on the place.
+ */
+export const getStoryMilestoneHandovers = (
+  groups: readonly StoryPlacePokemonGroup[],
+  formIds: readonly number[],
+): StoryPlacePokemonGroup[] => {
+  const own = new Set(formIds);
+
+  return groups.flatMap((group) => {
+    const pokemon = isStoryHandoverGroup(group)
+      ? group.pokemon.filter((entry) => own.has(entry.formId))
+      : [];
+
+    return pokemon.length ? [{ ...group, pokemon }] : [];
+  });
+};
+
+/*
  * How many Pokémon a place hands over as gifts and as trades, for its line
  * on the route. Prizes and bought ones aren't counted: you pay for those.
  */

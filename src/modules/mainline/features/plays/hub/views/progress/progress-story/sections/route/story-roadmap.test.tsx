@@ -27,6 +27,7 @@ const milestone = (
   milestone_name: "Boulder Badge",
   milestone_type_name: "Gym",
   milestone_type_slug: "gym",
+  pokemon_refs: [],
   prerequisites: [],
   progress_notes: null,
   selected_decision_option_id: null,

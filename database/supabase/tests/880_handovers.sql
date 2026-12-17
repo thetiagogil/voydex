@@ -5,7 +5,7 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (21);
+    plan (25);
 SELECT
     is_empty ($$
         SELECT
@@ -219,6 +219,64 @@ SELECT
                 e.version_group_id = 13
                 AND l.name IN ('South Boulevard', 'Glittering Cave')
                 AND e.encounter_way_id IN (27, 28, 29, 30) $$, 'X and Y''s Kanto partners, Ralts and fossils are handed over once, at the lab, the café and Ambrette');
+-- A set you pick one from is a Story choice (#548), so its Pokémon belong to
+-- the choice's milestone and never show as plain gifts at a place.
+SELECT
+    is_empty ($$
+        SELECT
+            vg.slug, l.name, f.name FROM reference.pokemon_encounters e
+            JOIN reference.version_groups vg ON vg.id = e.version_group_id
+            JOIN reference.locations l ON l.id = e.location_id
+            JOIN reference.pokemon_forms f ON f.id = e.form_id
+            WHERE
+                e.condition ILIKE '%pick one%'
+                AND NOT EXISTS (
+                    SELECT
+                        1
+                    FROM tracking.mainline_milestone_decision_options o
+                    JOIN tracking.mainline_milestones m ON m.id = o.milestone_id
+                    WHERE
+                        m.version_group_id = e.version_group_id
+                        AND o.pokemon_form_id = e.form_id) $$, 'every Pokémon you pick one of is a Story choice');
+-- Omega Ruby and Alpha Sapphire: Birch's later sets are three Post Game
+-- choices on Route 101, in the order the game opens them.
+SELECT
+    results_eq ($$
+        SELECT
+            m.slug, c.slug, l.name FROM tracking.mainline_milestones m
+            JOIN tracking.mainline_categories c ON c.id = m.category_id
+            JOIN reference.locations l ON l.id = m.location_id
+            WHERE
+                m.id IN (140058, 140059, 140060)
+            ORDER BY m.sort_order $$, $$
+            VALUES ('choose-johto-starter'::text, 'post-game'::text, 'Route 101'::text), ('choose-unova-starter', 'post-game', 'Route 101'), ('choose-sinnoh-starter', 'post-game', 'Route 101') $$, 'Birch''s later starters are Post Game choices in the order they open');
+-- A milestone lists only what its own beat hands over: each hand-over ref
+-- is a gift or trade at the milestone's own place in its game.
+SELECT
+    is_empty ($$
+        SELECT
+            r.milestone_id, r.form_id FROM tracking.mainline_milestone_pokemon_refs r
+            JOIN tracking.mainline_milestones m ON m.id = r.milestone_id
+            WHERE
+                r.relation_kind = 'handover'
+                AND NOT EXISTS (
+                    SELECT
+                        1
+                    FROM reference.pokemon_encounters e
+                    JOIN reference.encounter_ways w ON w.id = e.encounter_way_id
+                    WHERE
+                        e.version_group_id = m.version_group_id
+                        AND e.location_id = m.location_id
+                        AND e.form_id = r.form_id
+                        AND w.slug IN ('gift', 'egg', 'fossil', 'trade')) $$, 'a milestone''s hand-over is a gift or trade at its own place');
+SELECT
+    results_eq ($$
+        SELECT
+            count(*)::integer FROM tracking.mainline_milestone_pokemon_refs r
+            JOIN tracking.mainline_milestones m ON m.id = r.milestone_id
+            WHERE
+                m.id = 140001 $$, $$
+            VALUES (0) $$, 'Choose Starter in Omega Ruby and Alpha Sapphire hands over none of Route 101''s later gifts');
 SELECT
     *
 FROM

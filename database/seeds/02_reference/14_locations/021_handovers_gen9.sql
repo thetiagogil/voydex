@@ -53,11 +53,11 @@ VALUES
   (58, 5801, 765, 24, NULL, 27, 15, 15, 'After the Bloodmoon Beast story', 'Perrin', NULL, NULL, NULL, NULL, NULL),
   -- Reveler's Road in sv-tm
   -- Turtwig (egg)
-  (387, 38700, 777, 24, NULL, 30, 1, 1, 'One Egg that hatches into one of these', 'Jacq', NULL, NULL, NULL, NULL, NULL),
+  (387, 38700, 777, 24, NULL, 30, 1, 1, 'One Egg, which hatches into one of these at random', 'Jacq', NULL, NULL, NULL, NULL, NULL),
   -- Chimchar (egg)
-  (390, 39000, 777, 24, NULL, 30, 1, 1, 'One Egg that hatches into one of these', 'Jacq', NULL, NULL, NULL, NULL, NULL),
+  (390, 39000, 777, 24, NULL, 30, 1, 1, 'One Egg, which hatches into one of these at random', 'Jacq', NULL, NULL, NULL, NULL, NULL),
   -- Piplup (egg)
-  (393, 39300, 777, 24, NULL, 30, 1, 1, 'One Egg that hatches into one of these', 'Jacq', NULL, NULL, NULL, NULL, NULL),
+  (393, 39300, 777, 24, NULL, 30, 1, 1, 'One Egg, which hatches into one of these at random', 'Jacq', NULL, NULL, NULL, NULL, NULL),
   -- Kitakami Hall in sv-tm
   -- Munchlax (gift)
   (446, 44600, 760, 24, NULL, 27, 1, 1, 'For clearing Ogre Oustin'' on Hard', NULL, NULL, NULL, NULL, NULL, NULL),

@@ -4,6 +4,7 @@ import {
   getStoryPlacePokemonByForm,
   countStoryPlaceHandovers,
   getStoryDecisionFormIds,
+  getStoryMilestoneHandovers,
   groupStoryPlacePokemon,
   type StoryHandover,
   type StoryPlaceEncounterRow,
@@ -155,6 +156,31 @@ describe("hand-overs (#322)", () => {
         ]),
       ),
     ).toEqual({ gifts: 3, trades: 1 });
+  });
+});
+
+describe("getStoryMilestoneHandovers (#548)", () => {
+  /* Route 101 in Omega Ruby: Birch's later starters are gifts there too. */
+  const route101 = groupStoryPlacePokemon([
+    row({ formId: 26300, formName: "Zigzagoon" }),
+    gift(15200, "Chikorita"),
+    gift(49500, "Snivy"),
+    trade,
+  ]);
+
+  it("lists none of a place's gifts on a milestone whose beat hands none over", () => {
+    expect(getStoryMilestoneHandovers(route101, [])).toEqual([]);
+  });
+
+  it("lists only the gifts its own beat hands over, never the wild ones", () => {
+    const groups = getStoryMilestoneHandovers(route101, [15200, 26300]);
+
+    expect(
+      groups.map((group) => [
+        group.waySlug,
+        group.pokemon.map((pokemon) => pokemon.name),
+      ]),
+    ).toEqual([["gift", ["Chikorita"]]]);
   });
 });
 

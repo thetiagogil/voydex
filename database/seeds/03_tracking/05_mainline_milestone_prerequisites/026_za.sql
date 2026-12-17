@@ -75,6 +75,8 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   (260021, 260036, 26, 1, 1, NULL),
   -- Stop the Ange Crisis <- Reach Rank A
   (260008, 260021, 26, 1, 1, NULL),
+  -- Choose Kanto Starter opens after Reach Rank V
+  (260037, 260016, 26, 4, 1, 'Heal at a Pokémon Center after your battle with Lida.'),
   -- Xerneas opens after Stop the Ange Crisis
   (260010, 260008, 26, 4, 1, NULL),
   -- Yveltal opens after Stop the Ange Crisis

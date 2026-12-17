@@ -25,7 +25,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 26
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order, mainline_milestones.id $$, $$
-            VALUES ('post-game'::text, 'infinite-za-royale'::text, 'Centrico Plaza'::text), ('side-content', 'xerneas', 'Wild Zone 11'), ('side-content', 'yveltal', 'Rouge Sector 2'), ('side-content', 'zygarde', 'Wild Zone 20') $$, 'Legends: Z-A''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'infinite-za-royale'::text, 'Centrico Plaza'::text), ('side-content', 'choose-kanto-starter', 'Pokémon Research Lab'), ('side-content', 'xerneas', 'Wild Zone 11'), ('side-content', 'yveltal', 'Rouge Sector 2'), ('side-content', 'zygarde', 'Wild Zone 20') $$, 'Legends: Z-A''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT
@@ -43,7 +43,7 @@ SELECT
             COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 26 $$, $$
-            VALUES (95, 62, 33, 11) $$, 'Legends: Z-A''s roadmap has 95 steps: 62 places and its 33 milestones, and 11 battles on the way on steps of their own');
+            VALUES (96, 62, 34, 11) $$, 'Legends: Z-A''s roadmap has 96 steps: 62 places and its 34 milestones, and 11 battles on the way on steps of their own');
 SELECT
     *
 FROM

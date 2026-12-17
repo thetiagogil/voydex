@@ -90,19 +90,19 @@ VALUES
   (95, 9500, 138, 4, NULL, 28, NULL, NULL, NULL, 'Kyle', 69, 6900, 'ROCKY', 175, NULL),
   -- Route 34 in crystal
   -- Pichu (egg)
-  (172, 17200, 115, 4, NULL, 30, 5, 5, 'The Odd Egg hatches into one of these', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
+  (172, 17200, 115, 4, NULL, 30, 5, 5, 'One Odd Egg, which hatches into one of these at random', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
   -- Cleffa (egg)
-  (173, 17300, 115, 4, NULL, 30, 5, 5, 'The Odd Egg hatches into one of these', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
+  (173, 17300, 115, 4, NULL, 30, 5, 5, 'One Odd Egg, which hatches into one of these at random', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
   -- Igglybuff (egg)
-  (174, 17400, 115, 4, NULL, 30, 5, 5, 'The Odd Egg hatches into one of these', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
+  (174, 17400, 115, 4, NULL, 30, 5, 5, 'One Odd Egg, which hatches into one of these at random', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
   -- Tyrogue (egg)
-  (236, 23600, 115, 4, NULL, 30, 5, 5, 'The Odd Egg hatches into one of these', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
+  (236, 23600, 115, 4, NULL, 30, 5, 5, 'One Odd Egg, which hatches into one of these at random', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
   -- Smoochum (egg)
-  (238, 23800, 115, 4, NULL, 30, 5, 5, 'The Odd Egg hatches into one of these', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
+  (238, 23800, 115, 4, NULL, 30, 5, 5, 'One Odd Egg, which hatches into one of these at random', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
   -- Elekid (egg)
-  (239, 23900, 115, 4, NULL, 30, 5, 5, 'The Odd Egg hatches into one of these', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
+  (239, 23900, 115, 4, NULL, 30, 5, 5, 'One Odd Egg, which hatches into one of these at random', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
   -- Magby (egg)
-  (240, 24000, 115, 4, NULL, 30, 5, 5, 'The Odd Egg hatches into one of these', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
+  (240, 24000, 115, 4, NULL, 30, 5, 5, 'One Odd Egg, which hatches into one of these at random', 'The Day-Care Man', NULL, NULL, NULL, NULL, NULL),
   -- Goldenrod City in crystal
   -- Eevee (gift)
   (133, 13300, 91, 4, NULL, 27, 20, 20, 'After you meet Bill in Ecruteak City', 'Bill', NULL, NULL, NULL, NULL, NULL),

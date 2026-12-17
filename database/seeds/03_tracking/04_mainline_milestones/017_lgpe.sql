@@ -81,11 +81,13 @@ INSERT INTO tracking.mainline_milestones (
   (170019, 17, NULL, 1703, 6, 2, NULL, 'green', 'Green', 'Once you have caught Mewtwo, Green turns up at the mouth of Cerulean Cave and battles you for it.', NULL, 2, false, 8),
   -- Red (Indigo Plateau)
   (170027, 17, NULL, 1703, 6, 2, NULL, 'red', 'Red', 'Beat six Master Trainers, and Red waits in front of the Pokémon League at the Indigo Plateau. Battle him with a full party of six and no Bag items.', NULL, 3, false, 21),
+  -- Choose Dojo Pokémon (Fighting Dojo)
+  (170031, 17, NULL, 1704, 12, 1, NULL, 'choose-dojo-pokemon', 'Choose Dojo Pokémon', 'Beat the Karate Master at the Fighting Dojo next to Saffron Gym and choose Hitmonlee or Hitmonchan.', NULL, 1, false, 14),
   -- Zapdos (Power Plant)
-  (170023, 17, NULL, 1704, 15, 2, NULL, 'zapdos', 'Zapdos', 'Zapdos waits at the back of the Power Plant on Route 10, which you reach with Sea Skim. Catch or defeat it.', NULL, 1, false, 34),
+  (170023, 17, NULL, 1704, 15, 2, NULL, 'zapdos', 'Zapdos', 'Zapdos waits at the back of the Power Plant on Route 10, which you reach with Sea Skim. Catch or defeat it.', NULL, 2, false, 34),
   -- Articuno (Seafoam Islands)
-  (170024, 17, NULL, 1704, 15, 2, NULL, 'articuno', 'Articuno', 'Articuno waits on the lowest floor of the Seafoam Islands. Catch or defeat it.', NULL, 2, false, 65),
+  (170024, 17, NULL, 1704, 15, 2, NULL, 'articuno', 'Articuno', 'Articuno waits on the lowest floor of the Seafoam Islands. Catch or defeat it.', NULL, 3, false, 65),
   -- Moltres (Victory Road)
-  (170025, 17, NULL, 1704, 15, 2, NULL, 'moltres', 'Moltres', 'Moltres waits inside Victory Road, on the way to the Pokémon League. Catch or defeat it.', NULL, 3, false, 75),
+  (170025, 17, NULL, 1704, 15, 2, NULL, 'moltres', 'Moltres', 'Moltres waits inside Victory Road, on the way to the Pokémon League. Catch or defeat it.', NULL, 4, false, 75),
   -- Mewtwo (Cerulean Cave)
-  (170026, 17, NULL, 1704, 15, 2, NULL, 'mewtwo', 'Mewtwo', 'After the Hall of Fame, Cerulean Cave opens. Mewtwo waits in its deepest room. Catch or defeat it.', NULL, 4, false, 8);
+  (170026, 17, NULL, 1704, 15, 2, NULL, 'mewtwo', 'Mewtwo', 'After the Hall of Fame, Cerulean Cave opens. Mewtwo waits in its deepest room. Catch or defeat it.', NULL, 5, false, 8);

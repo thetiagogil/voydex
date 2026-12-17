@@ -120,11 +120,11 @@ VALUES
   -- Togepi (egg)
   (175, 17500, 138, 10, NULL, 30, 1, 1, 'After you get the Zephyr Badge', 'Elm''s aide', NULL, NULL, NULL, NULL, NULL),
   -- Mareep (egg)
-  (179, 17900, 138, 10, NULL, 30, 1, 1, 'Tell him the right password', 'Primo', NULL, NULL, NULL, NULL, NULL),
+  (179, 17900, 138, 10, NULL, 30, 1, 1, 'Tell him a secret phrase made from your Trainer ID. Each Egg has its own phrase', 'Primo', NULL, NULL, NULL, NULL, NULL),
   -- Wooper (egg)
-  (194, 19400, 138, 10, NULL, 30, 1, 1, 'Tell him the right password', 'Primo', NULL, NULL, NULL, NULL, NULL),
+  (194, 19400, 138, 10, NULL, 30, 1, 1, 'Tell him a secret phrase made from your Trainer ID. Each Egg has its own phrase', 'Primo', NULL, NULL, NULL, NULL, NULL),
   -- Slugma (egg)
-  (218, 21800, 138, 10, NULL, 30, 1, 1, 'Tell him the right password', 'Primo', NULL, NULL, NULL, NULL, NULL),
+  (218, 21800, 138, 10, NULL, 30, 1, 1, 'Tell him a secret phrase made from your Trainer ID. Each Egg has its own phrase', 'Primo', NULL, NULL, NULL, NULL, NULL),
   -- Onix for Bellsprout, holds Persim Berry
   (95, 9500, 138, 10, NULL, 28, NULL, NULL, NULL, 'Rudy', 69, 6900, 'Rocky', 185, NULL),
   -- Goldenrod City in hgss

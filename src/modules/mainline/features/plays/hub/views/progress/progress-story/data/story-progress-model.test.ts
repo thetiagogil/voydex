@@ -45,6 +45,7 @@ const milestone = (
   milestone_name: "Choose Starter",
   milestone_type_name: "Decision",
   milestone_type_slug: "decision",
+  pokemon_refs: [],
   prerequisites: [],
   progress_notes: null,
   selected_decision_option_id: null,
@@ -319,6 +320,32 @@ describe("buildStoryProgressModel", () => {
     });
 
     expect(model.nextMilestone?.name).toBe("Missing unlock");
+  });
+
+  it("keeps only the Pokémon its own beat hands over (#548)", () => {
+    const model = buildStoryProgressModel({
+      categories: [category()],
+      badgeTypes: [],
+      placePokemon: [],
+      steps: [],
+      decisionForms: [],
+      formTypeSlugs: {},
+      milestones: [
+        milestone({
+          pokemon_refs: [
+            { form_id: 35100, relation_kind: "handover" },
+            { form_id: 38000, relation_kind: "featured" },
+            { form_id: null, relation_kind: "handover" },
+          ],
+        }),
+      ],
+      subjects: [],
+      snapshotEvents: [],
+    });
+
+    expect(
+      model.scopes[0]?.sections[0]?.milestones[0]?.handoverFormIds,
+    ).toEqual([35100]);
   });
 
   it("hydrates decision, prerequisite, and snapshot evidence with every type", () => {

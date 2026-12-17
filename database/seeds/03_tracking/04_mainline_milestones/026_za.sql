@@ -88,9 +88,11 @@ INSERT INTO tracking.mainline_milestones (
   (260008, 26, NULL, 2601, 6, 3, NULL, 'stop-ange-crisis', 'Stop the Ange Crisis', 'Prism Tower goes rogue. Beat Taunie or Urbain at Centrico Plaza to decide who climbs it. Then cross the city to Zygarde, calming the Rogue Mega Evolutions in your way with the help of Lumiose''s teams, and stop Ange with Zygarde before it fires on the city.', 'Stopped the Ange crisis', 29, true, 984),
   -- Infinite Z-A Royale (Centrico Plaza)
   (260009, 26, NULL, 2605, 1, 1, NULL, 'infinite-za-royale', 'Infinite Z-A Royale', 'After the credits, tell Vinnie your wish at Centrico Plaza. The Z-A Royale opens again with no last rank.', 'Opened the Infinite Z-A Royale', 1, false, 984),
+  -- Choose Kanto Starter (Pokémon Research Lab)
+  (260037, 26, NULL, 2606, 12, 1, NULL, 'choose-kanto-starter', 'Choose Kanto Starter', 'In the side mission A Call from Mable, go to her office at the Pokémon Research Lab. She lets you pick Bulbasaur, Charmander or Squirtle.', NULL, 1, false, 445),
   -- Xerneas (Wild Zone 11)
-  (260010, 26, NULL, 2606, 15, 2, NULL, 'xerneas', 'Xerneas', 'In the side mission The One That Gives, calm the anomalous Alphas for Mable, then catch Xerneas in Wild Zone 11.', NULL, 1, false, 486),
+  (260010, 26, NULL, 2606, 15, 2, NULL, 'xerneas', 'Xerneas', 'In the side mission The One That Gives, calm the anomalous Alphas for Mable, then catch Xerneas in Wild Zone 11.', NULL, 2, false, 486),
   -- Yveltal (Rouge Sector 2)
-  (260011, 26, NULL, 2606, 15, 2, NULL, 'yveltal', 'Yveltal', 'In the side mission The One That Takes, clear Vinnie''s Rogue Mega simulator, then catch Yveltal on the Galerie de la Lune roof.', NULL, 2, false, 1000),
+  (260011, 26, NULL, 2606, 15, 2, NULL, 'yveltal', 'Yveltal', 'In the side mission The One That Takes, clear Vinnie''s Rogue Mega simulator, then catch Yveltal on the Galerie de la Lune roof.', NULL, 3, false, 1000),
   -- Zygarde (Wild Zone 20)
-  (260012, 26, NULL, 2606, 15, 2, NULL, 'zygarde', 'Zygarde', 'In the side mission To Keep the World in Balance, beat L at Hotel Z, then battle and catch Zygarde beneath Prism Tower.', NULL, 3, false, 496);
+  (260012, 26, NULL, 2606, 15, 2, NULL, 'zygarde', 'Zygarde', 'In the side mission To Keep the World in Balance, beat L at Hotel Z, then battle and catch Zygarde beneath Prism Tower.', NULL, 4, false, 496);

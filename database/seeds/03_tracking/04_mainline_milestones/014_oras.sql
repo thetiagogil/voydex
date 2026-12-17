@@ -82,8 +82,14 @@ INSERT INTO tracking.mainline_milestones (
   (140011, 14, NULL, 1401, 2, 2, NULL, 'rain-badge', 'Rain Badge', 'Crack every ice tile to reach Wallace in Sootopolis Gym and beat his Water types. The Rain Badge makes every Pokémon obey you, and Wallace gives you HM05 Waterfall.', NULL, 20, true, 846),
   -- Pokémon League (Ever Grande City)
   (140016, 14, NULL, 1401, 8, 3, NULL, 'pokemon-league', 'Pokémon League', 'Beat the Elite Four and Champion Steven back to back at the Pokémon League in Ever Grande City. Your team enters the Hall of Fame.', NULL, 21, true, 150),
+  -- Choose Johto Starter (Route 101)
+  (140058, 14, NULL, 1403, 12, 1, NULL, 'choose-johto-starter', 'Choose Johto Starter', 'After the Hall of Fame and your first talk with Zinnia, find Professor Birch on Route 101. He lets you pick Chikorita, Cyndaquil or Totodile.', NULL, 1, false, 201),
   -- Delta Episode (Sky Pillar)
-  (140018, 14, NULL, 1403, 6, 3, NULL, 'delta-episode', 'Delta Episode', 'A meteoroid is heading for Hoenn. Follow Zinnia from Petalburg City to Granite Cave and the Mossdeep Space Center, then up the Sky Pillar. Catch Rayquaza, beat Zinnia, and ride Mega Rayquaza into space to break the meteoroid and meet Deoxys.', 'Saved Hoenn from the meteoroid', 1, false, 243),
+  (140018, 14, NULL, 1403, 6, 3, NULL, 'delta-episode', 'Delta Episode', 'A meteoroid is heading for Hoenn. Follow Zinnia from Petalburg City to Granite Cave and the Mossdeep Space Center, then up the Sky Pillar. Catch Rayquaza, beat Zinnia, and ride Mega Rayquaza into space to break the meteoroid and meet Deoxys.', 'Saved Hoenn from the meteoroid', 2, false, 243),
+  -- Choose Unova Starter (Route 101)
+  (140059, 14, NULL, 1403, 12, 1, NULL, 'choose-unova-starter', 'Choose Unova Starter', 'After the Delta Episode and your Johto pick, find Professor Birch on Route 101 again. He lets you pick Snivy, Tepig or Oshawott.', NULL, 3, false, 201),
+  -- Choose Sinnoh Starter (Route 101)
+  (140060, 14, NULL, 1403, 12, 1, NULL, 'choose-sinnoh-starter', 'Choose Sinnoh Starter', 'Enter the Hall of Fame a second time after your Unova pick, then find Professor Birch on Route 101. He lets you pick Turtwig, Chimchar or Piplup.', NULL, 4, false, 201),
   -- Choose Fossil (Route 111)
   (140006, 14, NULL, 1404, 12, 1, NULL, 'choose-fossil', 'Choose Fossil', 'Take the Root Fossil or the Claw Fossil from the desert on Route 111, and the one you leave sinks into the sand. Devon Corporation in Rustboro City can revive it.', NULL, 1, false, 211),
   -- Sealed Chamber (Sealed Chamber)
