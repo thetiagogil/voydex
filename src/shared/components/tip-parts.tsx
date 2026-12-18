@@ -181,7 +181,9 @@ export const TipScroll = ({
 );
 
 /* A hairline between two parts of one tip. */
-export const TipRule = () => <div aria-hidden className="bg-line h-px" />;
+export const TipRule = () => (
+  <div aria-hidden data-slot="tip-rule" className="bg-line h-px" />
+);
 
 /* A chip beside its fact on one line: "Earned" and a date. */
 export const TipLine = ({ children }: { children: ReactNode }) => (
@@ -292,7 +294,9 @@ export const TipFigures = ({
  * line, then the grades as the steps of one scale (`GradePart`), weakest
  * first, each with its name and where it starts. The steps are lit up to
  * the grade this card got, all in that grade's colour, so the tip draws the
- * same scale the card does and no other grade's colour shows.
+ * same scale the card does and no other grade's colour shows. The line
+ * above it only parts it from what comes before, so it hides when the
+ * rating is the first thing in the tip.
  */
 export const TipRating = ({
   current,
@@ -311,7 +315,7 @@ export const TipRating = ({
   const tone = scale[litCount - 1]?.tone ?? "ok";
 
   return (
-    <div className="grid gap-2">
+    <div className="grid gap-2 first:*:data-[slot=tip-rule]:hidden">
       <TipRule />
       <TipTitle>{title}</TipTitle>
       {rule ? <TipNote>{rule}</TipNote> : null}
