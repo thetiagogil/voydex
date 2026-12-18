@@ -16,8 +16,7 @@ Codex reader against the seeds), Knip, Vitest, and the production build. `design
 that Soft Clay replaced; see [Design System](./design-system.md). It also
 fails when a screen sets a shared control's corner, height, padding, edge,
 fill or text, draws a raw button or link as a control, or exports a look for
-others to wear (`scripts/design/control-looks-allow.json` holds today's
-offenders, each with the slice of #516 that removes it). The browser test
+others to wear, with no allow list. The browser test
 `e2e/app/same-job.spec.ts` measures the same controls on screen, desktop and
 phone; run it before merging a UI change
 (`npx playwright test e2e/app/same-job.spec.ts`).

@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it } from "vitest";
 /*
  * The control look check run on a small made-up project, so each rule is
  * seen to fail on a look set outside its component and to let layout
- * through, and the allow list is seen to hold counts exactly.
+ * through.
  */
 const scriptPath = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -24,13 +24,9 @@ const write = (file, text) => {
   fs.writeFileSync(target, text);
 };
 
-const run = (files, allow = []) => {
+const run = (files) => {
   projectDir = fs.mkdtempSync(path.join(os.tmpdir(), "control-looks-"));
   for (const [file, text] of Object.entries(files)) write(file, text);
-  write(
-    "scripts/design/control-looks-allow.json",
-    JSON.stringify({ entries: allow }),
-  );
   return spawnSync(process.execPath, [scriptPath, projectDir], {
     encoding: "utf8",
   });
@@ -83,7 +79,9 @@ describe("control look check", () => {
     });
 
     expect(result.status).toBe(1);
-    expect(result.stderr).toContain("screen.tsx:1  <button>");
+    expect(result.stderr).toContain(
+      "screen.tsx:1  hand-drawn control: <button>",
+    );
     expect(result.stderr).not.toContain("chip.tsx");
     expect(result.stderr).not.toContain("plain.tsx");
   });
@@ -100,16 +98,5 @@ describe("control look check", () => {
     expect(result.stderr).toContain("rowClassName");
     expect(result.stderr).not.toContain("gridClassName");
     expect(result.stderr).not.toContain("buttonClassName");
-  });
-
-  it("holds the allow list to its exact count", () => {
-    const files = { [screen]: '<Button className="h-12" />' };
-    const entry = { file: screen, rule: "layout only", removedBy: "slice 4" };
-
-    expect(run(files, [{ ...entry, count: 1 }]).status).toBe(0);
-
-    const tooMany = run(files, [{ ...entry, count: 2 }]);
-    expect(tooMany.status).toBe(1);
-    expect(tooMany.stderr).toContain("2 allowed, 1 left");
   });
 });

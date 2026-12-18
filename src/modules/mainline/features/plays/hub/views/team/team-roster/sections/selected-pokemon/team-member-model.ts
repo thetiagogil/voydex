@@ -13,7 +13,7 @@ import type {
   MemberBattleMove,
 } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 
-import type { MoveRowMove } from "@/modules/mainline/features/plays/hub/components/move-rows";
+import type { MoveRowMove } from "@/modules/reference/features/moves/components/move-rows";
 
 import { getTeamMemberIdentity } from "../../utils/team-member-display";
 

@@ -113,12 +113,12 @@ export const StoryMilestoneEditorFields = ({
           <Field>
             <FieldLabel htmlFor="story-milestone-note">Note</FieldLabel>
             <Textarea
-              className="min-h-28"
               defaultValue={milestone.notes ?? ""}
               id="story-milestone-note"
               maxLength={4000}
               name="notes"
               placeholder="Add useful context for this Play..."
+              size="lg"
             />
             <FieldDescription>
               Keep this concise and specific to what happened in this Play.

@@ -17,9 +17,7 @@
  *   `fooClassName`) hands a component's look to raw elements. It becomes a
  *   component, or stays inside the one component that wears it.
  *
- * Today's offenders sit in `control-looks-allow.json`, each with the slice
- * of #516 that removes it. A file's count must match exactly: a new
- * offender fails, and so does a fixed one until its entry is lowered.
+ * Any finding fails: there is no list of known ones (#516 emptied it).
  */
 
 import fs from "node:fs";
@@ -31,12 +29,6 @@ const rootArgument = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
 const rootDir = rootArgument
   ? path.resolve(rootArgument)
   : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const allowPath = path.join(
-  rootDir,
-  "scripts",
-  "design",
-  "control-looks-allow.json",
-);
 
 const primitivesDir = path.join("src", "shared", "components", "ui");
 /* Dev-only specimens draw mock-ups on purpose. */
@@ -289,54 +281,19 @@ for (const file of listSourceFiles("src")) {
   scanFile(file);
 }
 
-const allowed = fs.existsSync(allowPath)
-  ? JSON.parse(fs.readFileSync(allowPath, "utf8")).entries
-  : [];
-const keyOf = ({ file, rule }) => `${file.split(path.sep).join("/")}  ${rule}`;
-
-const counts = new Map();
-for (const finding of findings) {
-  const key = keyOf(finding);
-  counts.set(key, [...(counts.get(key) ?? []), finding]);
-}
-
-const problems = [];
-const allowKeys = new Set();
-for (const entry of allowed) {
-  const key = keyOf(entry);
-  allowKeys.add(key);
-  const found = counts.get(key)?.length ?? 0;
-  if (found < entry.count) {
-    problems.push(
-      `  ${key}: ${entry.count} allowed, ${found} left. Lower or remove its entry in control-looks-allow.json.`,
-    );
-  }
-}
-for (const [key, list] of counts) {
-  const entry = allowed.find((item) => keyOf(item) === key);
-  if (entry && list.length <= entry.count) continue;
-  const over = entry ? list.length - entry.count : list.length;
-  problems.push(
-    `  ${key}: ${over} new${entry ? ` (beyond the ${entry.count} allowed)` : ""}`,
-    ...list.map(
-      (finding) => `      ${finding.file}:${finding.line}  ${finding.detail}`,
-    ),
-  );
-}
-
-if (process.argv.includes("--list")) {
-  for (const [key, list] of counts) console.log(`${list.length}\t${key}`);
-  process.exit(0);
-}
-
-if (problems.length) {
+if (findings.length) {
   console.error(
     "A control's look set outside its component (see the voydex-components skill):\n",
   );
-  console.error(problems.join("\n"));
+  console.error(
+    findings
+      .map(
+        (finding) =>
+          `  ${finding.file.split(path.sep).join("/")}:${finding.line}  ${finding.rule}: ${finding.detail}`,
+      )
+      .join("\n"),
+  );
   process.exit(1);
 }
 
-console.log(
-  `Control looks: none set outside their components (${findings.length} allowed while #516 removes them).`,
-);
+console.log("Control looks: none set outside their components.");
