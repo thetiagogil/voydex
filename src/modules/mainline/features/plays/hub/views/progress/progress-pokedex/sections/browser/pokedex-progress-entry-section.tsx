@@ -21,7 +21,8 @@ import { FactRow } from "@/shared/components/fact-row";
  * One range of 60: its count, Mark all and Unmark all for what the filters
  * show, then its cards. Unmark all waits behind a small More button, never
  * beside Mark all. On a phone (`bulkInMenu`) Mark all joins it there, so the
- * heading stays one line.
+ * heading stays one line. The menu's items are their words alone: "Mark all
+ * caught" already says what a caught mark would, and both start on one line.
  */
 export const PokedexProgressEntrySection = ({
   bulkInMenu = false,
@@ -127,13 +128,6 @@ export const PokedexProgressEntrySection = ({
                     disabled={everyEntryIsMarked}
                     onClick={markAll}
                   >
-                    <AppIcon
-                      icon={
-                        updateMode === "caught"
-                          ? appIcons.product.caught
-                          : appIcons.product.seen
-                      }
-                    />
                     Mark all {updateMode}
                   </DropdownMenuItem>
                 ) : null}
@@ -143,7 +137,6 @@ export const PokedexProgressEntrySection = ({
                     onBulkStateChange(speciesIds, "missing", section.label)
                   }
                 >
-                  <AppIcon icon={appIcons.actions.clear} />
                   Unmark all
                 </DropdownMenuItem>
               </DropdownMenuContent>

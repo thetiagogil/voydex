@@ -50,3 +50,27 @@ export const openFilters = async (
     filters: sheet,
   };
 };
+
+/*
+ * Picks what a tap on a Pokédex card marks, Caught or Seen: on the
+ * toolbar's line from a tablet up, in Filters on a phone.
+ */
+export const pickMarkingMode = async (page: Page, mode: "Caught" | "Seen") => {
+  await openSearchBar(page);
+  const onLine = page
+    .getByRole("group", { name: "Marking mode" })
+    .filter({ visible: true });
+
+  if (await onLine.count()) {
+    await onLine.getByRole("button", { exact: true, name: mode }).click();
+    return;
+  }
+
+  const sheet = await openFilters(page);
+
+  await sheet.filters
+    .getByRole("group", { name: "Marking mode" })
+    .getByRole("button", { exact: true, name: mode })
+    .click();
+  await sheet.close();
+};

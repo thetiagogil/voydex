@@ -37,6 +37,13 @@ type FilterToolbarProps = {
   controls?: (placement: FilterToolbarPlacement) => ReactNode;
   /* The filters, on the line after the search from 1280px. */
   filters?: (placement: FilterToolbarPlacement) => ReactNode;
+  /*
+   * A control that stays on the line below 1280px too, after the search
+   * and the Filters button, never in the sheet: one that sets what a tap
+   * does, not what shows (the Pokédex's Caught or Seen). From 1280px give
+   * it to `controls` instead, at the line's end.
+   */
+  pinned?: ReactNode;
   /* Wraps the toolbar, such as `<form />`. */
   render?: ComponentProps<typeof Toolbar>["render"];
   /* The sheet's button, such as "Show 43 Plays"; "Show results" by default. */
@@ -73,6 +80,7 @@ export const FilterToolbar = ({
   className,
   controls,
   filters,
+  pinned,
   render,
   resultLabel = "Show results",
   row,
@@ -141,6 +149,9 @@ export const FilterToolbar = ({
                   {controls?.("sheet")}
                 </div>
               </OverlaySheet>
+            ) : null}
+            {pinned ? (
+              <div className="flex shrink-0 xl:hidden">{pinned}</div>
             ) : null}
           </div>
         }
