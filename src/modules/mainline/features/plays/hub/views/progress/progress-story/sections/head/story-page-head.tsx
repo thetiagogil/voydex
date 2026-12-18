@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { PlayViewTool } from "@/modules/mainline/features/plays/hub/shell/phone/play-view-switch";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
@@ -28,6 +28,11 @@ type StoryPageHeadProps = {
   scope: StoryScope;
   scopes: StoryScope[];
   showsPlaces?: boolean;
+  /*
+   * The stamp card, beside Hide recorded from 1024px up. The line never wraps
+   * there: a long row of stamps scrolls inside its card instead.
+   */
+  stamps?: ReactNode;
 };
 
 /*
@@ -152,7 +157,8 @@ export const StoryPageHead = (props: StoryPageHeadProps) => {
         />
       }
       action={
-        <div className="flex flex-wrap items-center gap-4 sm:ml-auto">
+        <div className="flex min-w-0 flex-wrap items-center gap-6 sm:ml-auto lg:flex-nowrap">
+          {props.stamps}
           <label className="text-ink-2 copy-meta flex shrink-0 cursor-pointer items-center gap-2">
             <Switch
               size="sm"

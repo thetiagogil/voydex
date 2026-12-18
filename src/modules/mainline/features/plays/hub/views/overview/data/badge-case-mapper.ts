@@ -1,7 +1,6 @@
 import type { OverviewMilestone } from "@/modules/mainline/features/plays/hub/views/overview/data/overview-milestones-mapper";
 import {
   getMilestoneBadge,
-  getPlayStampLabel,
   getPlayStampStates,
   getTypedStampKind,
   inBadgeOrder,
@@ -109,7 +108,6 @@ export const buildMainlinePlayBadgeCase = (
       completedAt: milestone.completed_at,
       description: milestone.description,
       kind,
-      label: getPlayStampLabel(kind, name),
       milestoneId,
       milestoneTypeSlug: milestone.milestone_type_slug,
       name,

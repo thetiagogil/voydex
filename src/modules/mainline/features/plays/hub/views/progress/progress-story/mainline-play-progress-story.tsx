@@ -487,10 +487,21 @@ export const MainlinePlayProgressStory = ({
         scope={activeScope}
         scopes={model.scopes}
         showsPlaces={showsPlaces}
+        stamps={
+          activeScope.stamps && !isPhone ? (
+            <StoryStampCardSection
+              className="max-lg:hidden"
+              onStampSelect={openStampMilestone}
+              stamps={activeScope.stamps}
+            />
+          ) : null
+        }
       />
 
+      {/* Below 1024px the head has no room beside Hide recorded, so the stamps take their own line. */}
       {activeScope.stamps ? (
         <StoryStampCardSection
+          className="lg:hidden"
           onStampSelect={openStampMilestone}
           stamps={activeScope.stamps}
         />

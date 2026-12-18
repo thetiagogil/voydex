@@ -22,17 +22,10 @@ import { cn } from "@/shared/utils/cn";
  */
 const PickableStamp = ({
   children,
-  compact,
   label,
   onSelect,
 }: {
   children: ReactNode;
-  /*
-   * A badge case's stamp: drawn a little inside its tap, so rims never
-   * touch. Each is a whole tap: on a phone it reaches 3px round it, into the
-   * gap, so six across a 320px phone still take 44px.
-   */
-  compact: boolean;
   label: string;
   /* Called with the stamp's button, where focus returns from what it opens. */
   onSelect: (button: HTMLButtonElement) => void;
@@ -51,9 +44,12 @@ const PickableStamp = ({
       className={cn(
         /* A stamp keeps its size where its column is wider than it. */
         "focus-ring ease-hop flex w-full flex-col transition-transform duration-200 hover:-translate-y-1",
-        compact
-          ? "relative max-w-11 rounded-full p-0.75 max-md:after:absolute max-md:after:-inset-0.75 max-md:after:content-['']"
-          : "max-w-14 rounded-lg sm:max-w-16",
+        /*
+         * Drawn a little inside its tap, so rims never touch. Each is a whole
+         * tap: on a phone it reaches 3px round it, into the gap, so six across
+         * a 320px phone still take 44px.
+         */
+        "relative max-w-11 rounded-full p-0.75 max-md:after:absolute max-md:after:-inset-0.75 max-md:after:content-['']",
         isPopping && "animate-pop",
       )}
     >
@@ -88,9 +84,11 @@ export const getBadgeStampState = (stamp: PlayStamp): BadgeStampState => {
 };
 
 /*
- * A Play's stamps, tilted like stamps, each with its label: Story's stamp
- * card. Each stamp opens its milestone: it lifts under the pointer and pops
- * when picked.
+ * A Play's stamps as a badge case: small stamps tilted like stamps, with no
+ * words under them (each still says its name to a pointer, the keyboard
+ * and a screen reader), so a game with seventeen fits where another has
+ * eight. Story's stamp card and Overview's both use it. Each stamp opens its
+ * milestone: it lifts under the pointer and pops when picked.
  * In Story recording never moves it: the row you see in the list slaps
  * instead. Overview has no such row, so there the stamp recorded a moment
  * ago slaps down in the grid (`slapMilestoneId`). A client part so the day
@@ -98,7 +96,6 @@ export const getBadgeStampState = (stamp: PlayStamp): BadgeStampState => {
  */
 export const StampGrid = ({
   className,
-  compact = false,
   earnedMilestoneId = null,
   label: listLabel,
   onSlapEnd,
@@ -109,15 +106,6 @@ export const StampGrid = ({
 }: {
   /* The grid's columns and gaps. */
   className?: string;
-  /*
-   * A badge case: small stamps with no words under them (each still says
-   * its name to a pointer, the keyboard and a screen reader), so a game with
-   * seventeen fits where another has eight. Each is a whole 44px tap, drawn
-   * a little inside it so neighbours' rims stay apart. Without it the row
-   * is small marks that keep their count on one line (Story's stamp card),
-   * so a stamp may be under a phone's 44px tap.
-   */
-  compact?: boolean;
   /* Names the list where it doesn't scroll. */
   label?: string;
   /* Recorded a moment ago: shown earned at once, before the save comes back. */
@@ -148,7 +136,6 @@ export const StampGrid = ({
     <ul
       ref={listRef}
       aria-label={scrollLabel ?? listLabel}
-      data-small-marks={!compact || undefined}
       tabIndex={scrollLabel ? 0 : undefined}
       className={cn(
         "grid",
@@ -167,7 +154,6 @@ export const StampGrid = ({
         return (
           <li key={stamp.milestoneId} className="flex flex-col items-center">
             <PickableStamp
-              compact={compact}
               label={label}
               onSelect={(button) => onStampSelect(stamp.milestoneId, button)}
             >
@@ -184,14 +170,6 @@ export const StampGrid = ({
                 state={getBadgeStampState(stamp)}
                 tilt={stampTilts[index % stampTilts.length]}
               />
-              {compact ? null : (
-                <span
-                  aria-hidden
-                  className="text-ink-3 copy-mark mt-4 text-center leading-tight"
-                >
-                  {stamp.label}
-                </span>
-              )}
             </PickableStamp>
           </li>
         );
