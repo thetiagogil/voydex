@@ -70,4 +70,22 @@ describe("StoryMilestoneBattles", () => {
     expect(html).not.toContain(" to ");
     expect(html).toContain("Strong");
   });
+
+  it("beside the route keeps even one battle a short card: who, their kind and the verdict", () => {
+    const html = renderToStaticMarkup(
+      <StoryMilestoneBattles
+        battles={[battle([version("squirtle", "strong")])]}
+        inCard
+        onSelect={() => {}}
+      />,
+    );
+
+    /* Two across where there is room, so one battle never spans the panel. */
+    expect(html).toContain("grid-cols-[repeat(auto-fill,minmax(15rem,1fr))]");
+    expect(html).toContain("Blue");
+    expect(html).toContain("Rival");
+    expect(html).toContain("Strong");
+    /* Their levels wait in the tip with their team. */
+    expect(html).not.toContain("Lv. 5");
+  });
 });

@@ -212,7 +212,6 @@ export const OverviewStampCard = ({
   const count = `${earnedCount} of ${stamps.length}`;
   const grid = (className: string) => (
     <StampGrid
-      compact
       className={className}
       earnedMilestoneId={isJustRecorded ? shownId : null}
       onSlapEnd={() => afterAnimation("slap")}
