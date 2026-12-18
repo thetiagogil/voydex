@@ -590,6 +590,18 @@
   animation: appear-late 0s linear 200ms both;
 }
 
+/*
+ * A card of a long list that scrolls into view fades in, nothing moves,
+ * once (`useScrollReveal`). Motion None and reduced motion never set it.
+ */
+[data-reveal="waiting"] {
+  opacity: 0;
+}
+
+[data-reveal="in"] {
+  transition: opacity 180ms ease-out var(--reveal-delay, 0ms);
+}
+
 /* A card or token unmarked a moment ago settles softly into its new state. */
 @keyframes settle {
   from {

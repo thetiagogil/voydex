@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollReveal } from "@/shared/components/scroll-reveal";
 import { useMemo, useState, type ReactNode } from "react";
 
 import { CollectionFilterBand } from "@/modules/mainline/features/collection/components/collection-filter-band";
@@ -117,7 +118,7 @@ export const CollectionFavourites = ({
 
       <section aria-label="Your favourites" className="flex flex-col gap-4">
         {shown.length ? (
-          <ul className={collectorCardGridClassName}>
+          <ScrollReveal as="ul" className={collectorCardGridClassName}>
             {shown.map((favourite) => (
               <li key={favourite.formId} className="min-w-0">
                 <FavouritePokemonCard
@@ -132,7 +133,7 @@ export const CollectionFavourites = ({
                 />
               </li>
             ))}
-          </ul>
+          </ScrollReveal>
         ) : (
           <EmptyState
             variant="bare"
