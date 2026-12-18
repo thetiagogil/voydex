@@ -200,7 +200,15 @@ const sourceRules = [
     pattern:
       /<Spinner\s+data-icon=|\?\s*"(?:Saving|Deleting|Importing|Restoring|Backing up|Sending|Logging in|Recording|Updating|Adding)(?:\.\.\.|…)"/,
     skipTests: true,
-    allow: [path.join("src", "shared", "components", "ui", "button.tsx")],
+    allow: [
+      path.join(
+        "src",
+        "shared",
+        "components",
+        "ui",
+        "button-pending-spinner.tsx",
+      ),
+    ],
   },
   {
     label: "a press that moves (buttons settle onto what they sit on)",

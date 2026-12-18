@@ -1,7 +1,4 @@
-"use client";
-
-import { Spinner } from "@/shared/components/ui/spinner";
-import { useLateFlag } from "@/shared/hooks/use-late-flag";
+import { ButtonPendingSpinner } from "@/shared/components/ui/button-pending-spinner";
 import { cn } from "@/shared/utils/cn";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -37,7 +34,7 @@ import { cva, type VariantProps } from "class-variance-authority";
  * button never swaps its words for "Saving…".
  */
 const buttonStyles = cva(
-  "group/button relative inline-flex shrink-0 items-center justify-center rounded-full bg-clip-padding border-[1.5px] border-transparent font-sans whitespace-nowrap transition-[background-color,color,box-shadow] duration-120 ease-out select-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-busy:cursor-wait data-pending:opacity-50 data-pending:shadow-none data-pending:[&>svg:not([data-slot=spinner])]:hidden aria-invalid:border-danger [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus-ring",
+  "group/button relative inline-flex shrink-0 items-center justify-center rounded-full bg-clip-padding border-[1.5px] border-transparent font-sans whitespace-nowrap transition-[background-color,color,box-shadow] duration-120 ease-out select-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-busy:cursor-wait has-[>[data-slot=spinner]]:opacity-50 has-[>[data-slot=spinner]]:shadow-none has-[>[data-slot=spinner]]:[&>svg:not([data-slot=spinner])]:hidden aria-invalid:border-danger [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus-ring",
   {
     variants: {
       variant: {
@@ -166,20 +163,18 @@ const Button = ({
     /* The action this button started is running. */
     pending?: boolean;
   }) => {
-  const showPending = useLateFlag(pending);
   return (
     <ButtonPrimitive
       data-slot="button"
       data-control="button"
       data-variant={variant}
       data-size={size}
-      data-pending={showPending ? "" : undefined}
       className={cn(buttonVariants({ variant, size, wrap, className }))}
       onClick={pending ? ignorePress : onClick}
       {...props}
       aria-busy={pending || undefined}
     >
-      {showPending ? <Spinner data-icon="inline-start" aria-hidden /> : null}
+      {pending ? <ButtonPendingSpinner /> : null}
       {children}
     </ButtonPrimitive>
   );
