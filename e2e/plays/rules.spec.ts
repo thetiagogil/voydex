@@ -73,7 +73,18 @@ test.describe("Challenge rules", () => {
 
     await openPlayHead(page);
     await page.getByRole("button", { name: "Play details" }).click();
-    const kept = page.getByRole("list", { name: "Rules" });
+    const details = page.getByRole("dialog", { name: "Play details" });
+    const kept = details.getByRole("list", { name: "Rules" });
+
+    /* When it started, as a figure. The head above already says its playtime. */
+    const started = details.locator(".tile");
+
+    await expect(started).toHaveCount(1);
+    await expect(
+      started.getByText("Started on", { exact: true }),
+    ).toBeVisible();
+    await expect(started.getByText(/^Last updated/)).toBeVisible();
+    await expect(details.getByText("Playtime")).toHaveCount(0);
 
     await expect(kept.getByText("Monotype: Water")).toBeVisible();
     await expect(

@@ -65,5 +65,10 @@ export const MainlinePlayTopSection = ({
     </section>
   );
 
-  return <PageBand className="pt-4 pb-5 sm:pt-6 sm:pb-6">{head}</PageBand>;
+  /*
+   * On phones the band's top room for the logo's step sits under the Play's
+   * own title bar, which has no step, so the head adds none of its own there:
+   * its room above and below is the same.
+   */
+  return <PageBand className="pt-0 pb-6 md:pt-6">{head}</PageBand>;
 };

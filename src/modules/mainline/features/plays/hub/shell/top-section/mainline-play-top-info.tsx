@@ -57,7 +57,7 @@ export const MainlinePlayTopInfo = ({
       <h1 id={titleId} className="title-hero mt-1 mb-2.5 max-md:hidden">
         {getPlayTitle(data)}
       </h1>
-      <dl className="text-ink-tint copy-meta flex flex-wrap items-center gap-x-4 gap-y-2">
+      <dl className="text-ink-tint copy-meta flex flex-wrap items-center gap-x-4 gap-y-0.5 max-md:mt-1 md:gap-y-2">
         <div className="contents">
           <dt className="sr-only">Status</dt>
           <dd>
@@ -83,6 +83,8 @@ export const MainlinePlayTopInfo = ({
             </dd>
           </div>
         ) : null}
+        {/* On phones the trainer and playtime share a line of their own. */}
+        <div aria-hidden className="basis-full md:hidden" />
         {editing && playId ? (
           <div className="contents">
             <dt className="sr-only">Trainer</dt>

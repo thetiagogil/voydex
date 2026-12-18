@@ -10,6 +10,8 @@ import { cn } from "@/shared/utils/cn";
  * its plain label under it, then an optional line saying what it means. On
  * a card it sits on the inset fill; on a page's band (`ground="band"`) it is
  * white. `size="lg"` is a page's headline figures, which may carry an icon.
+ * `labelFirst` puts the label above the figure, for a figure that reads as an
+ * answer to it ("Started on", then the date).
  */
 export const StatTile = ({
   align = "start",
@@ -18,6 +20,7 @@ export const StatTile = ({
   ground = "card",
   icon,
   label,
+  labelFirst = false,
   size = "md",
   style,
   value,
@@ -28,44 +31,50 @@ export const StatTile = ({
   ground?: "band" | "card";
   icon?: AppIconComponent;
   label: ReactNode;
+  labelFirst?: boolean;
   size?: "lg" | "md";
   style?: CSSProperties;
   value: ReactNode;
-}) => (
-  <div
-    style={style}
-    className={cn(
-      "tile flex min-w-0 items-center gap-3",
-      /* Sized by its grid, so a narrow one can let its icon go. */
-      icon && "@container/stat",
-      ground === "band" && "bg-surface",
-      className,
-    )}
-  >
+}) => {
+  const labelLine = <p className="text-ink-2 copy-note">{label}</p>;
+
+  return (
     <div
+      style={style}
       className={cn(
-        "flex min-w-0 flex-1 flex-col gap-1",
-        align === "center" && "text-center",
+        "tile flex min-w-0 items-center gap-3",
+        /* Sized by its grid, so a narrow one can let its icon go. */
+        icon && "@container/stat",
+        ground === "band" && "bg-surface",
+        className,
       )}
     >
-      <p
+      <div
         className={cn(
-          "text-select-ink tabular-nums",
-          size === "lg"
-            ? "figure"
-            : "font-display text-24 leading-none font-semibold",
+          "flex min-w-0 flex-1 flex-col gap-1",
+          align === "center" && "text-center",
         )}
       >
-        {value}
-      </p>
-      <p className="text-ink-2 copy-note">{label}</p>
-      {children ? <p className="text-ink-2 copy-note">{children}</p> : null}
+        {labelFirst ? labelLine : null}
+        <p
+          className={cn(
+            "text-select-ink tabular-nums",
+            size === "lg"
+              ? "figure"
+              : "font-display text-24 leading-none font-semibold",
+          )}
+        >
+          {value}
+        </p>
+        {labelFirst ? null : labelLine}
+        {children ? <p className="text-ink-2 copy-note">{children}</p> : null}
+      </div>
+      {icon ? (
+        /* A narrow tile (two across on a small phone) keeps its words whole instead. */
+        <IconDisc size="xl" tone="count" className="@max-[9rem]/stat:hidden">
+          <AppIcon icon={icon} size="xl" />
+        </IconDisc>
+      ) : null}
     </div>
-    {icon ? (
-      /* A narrow tile (two across on a small phone) keeps its words whole instead. */
-      <IconDisc size="xl" tone="count" className="@max-[9rem]/stat:hidden">
-        <AppIcon icon={icon} size="xl" />
-      </IconDisc>
-    ) : null}
-  </div>
-);
+  );
+};

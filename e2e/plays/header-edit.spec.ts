@@ -170,6 +170,43 @@ test.describe("Play header edits", () => {
     ).not.toHaveAccessibleName(/Abandoned/);
   });
 
+  test("lays out the phone head as game, status, then trainer with playtime, with even room @phone", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const { head } = await startBluePlay(page, "Header layout");
+
+    const layout = await head.evaluate((section) => {
+      const box = (element: Element | null) => {
+        if (!element) throw new Error("A part of the head is missing.");
+        return element.getBoundingClientRect();
+      };
+      const [status, trainer, playtime] = [
+        ...section.querySelectorAll("dd"),
+      ].map(box);
+      const bar = box(document.querySelector("[data-phone-title-bar]"));
+      const band = box(section.closest(".page-band"));
+      const own = box(section);
+
+      return {
+        above: own.top - bar.bottom,
+        below: band.bottom - own.bottom,
+        game: box(section.querySelector("p")),
+        playtime,
+        status,
+        trainer,
+      };
+    });
+
+    /* The game, then the status, then the trainer and playtime on one line. */
+    expect(layout.status.top).toBeGreaterThanOrEqual(layout.game.bottom);
+    expect(layout.trainer.top).toBeGreaterThanOrEqual(layout.status.bottom);
+    expect(layout.playtime.top).toBe(layout.trainer.top);
+    expect(layout.playtime.left).toBeGreaterThan(layout.trainer.right);
+    /* As much room above the head, under the title bar, as below it. */
+    expect(Math.abs(layout.above - layout.below)).toBeLessThanOrEqual(1);
+  });
+
   test("edits playtime from the phone sheet @phone", async ({ page }) => {
     const { head } = await startBluePlay(page, "Header phone");
 
