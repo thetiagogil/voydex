@@ -12,7 +12,6 @@ import { LocalDbError } from "@/platform/local-db/local-db";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
 import { NeedsInternet } from "@/shared/components/needs-internet";
 import { Button } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 type Pending = "keep" | "use" | null;
 
@@ -71,12 +70,9 @@ export const AccountNewerDialog = () => {
                 type="button"
                 variant="secondary"
                 disabled={pending !== null || offline}
-                aria-busy={pending === "use"}
+                pending={pending === "use"}
                 onClick={() => void choose("use")}
               >
-                {pending === "use" ? (
-                  <Spinner data-icon="inline-start" />
-                ) : null}
                 {status.device.name
                   ? `Use ${status.device.name}'s`
                   : "Use the newer Plays"}
@@ -88,12 +84,9 @@ export const AccountNewerDialog = () => {
               <Button
                 type="button"
                 disabled={pending !== null || offline}
-                aria-busy={pending === "keep"}
+                pending={pending === "keep"}
                 onClick={() => void choose("keep")}
               >
-                {pending === "keep" ? (
-                  <Spinner data-icon="inline-start" />
-                ) : null}
                 Keep this device&apos;s
               </Button>
             )}

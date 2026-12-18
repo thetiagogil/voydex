@@ -77,8 +77,11 @@ export const SectionHead = ({
     <div
       data-slot="section-head"
       className={cn(
-        /* Actions too wide to share the title's line drop under it. */
-        "flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2",
+        /*
+         * Actions too wide to share the title's line drop under it. A
+         * section's title sits on the wall, so its tools hover to white.
+         */
+        "pale-ground flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2",
         className,
       )}
     >

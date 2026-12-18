@@ -15,7 +15,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 
 import { followMainlinePlayPlanAction } from "../../client/follow-plan-action";
@@ -75,11 +74,11 @@ export const TeamPlanFollowMenu = ({
           <Button
             type="button"
             variant="secondary"
+            pending={isPending}
             className={cn(picker && "min-w-0 flex-1 shrink justify-start")}
           />
         }
       >
-        {isPending ? <Spinner data-icon="inline-start" /> : null}
         <span className={cn(picker && "min-w-0 truncate")}>{label}</span>
         <AppIcon
           icon={appIcons.actions.expand}

@@ -50,10 +50,10 @@ export const UnsavedChangesFooter = ({
     </Button>
     <Button
       type={onSave ? "button" : "submit"}
-      disabled={isSaving}
+      pending={isSaving}
       onClick={onSave}
     >
-      {isSaving ? "Saving…" : saveLabel}
+      {saveLabel}
     </Button>
   </div>
 );

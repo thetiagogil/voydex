@@ -243,11 +243,9 @@ export const PlanActionsMenu = ({
             <Button
               type="button"
               variant="destructive"
-              disabled={isWorking}
-              aria-busy={isWorking}
+              pending={isWorking}
               onClick={deletePlan}
             >
-              {isWorking ? <Spinner data-icon="inline-start" /> : null}
               Delete Plan
             </Button>
           </AlertDialogFooter>

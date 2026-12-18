@@ -1,4 +1,5 @@
 import { Link } from "@/shared/components/link";
+import { ScrollReveal } from "@/shared/components/scroll-reveal";
 import type { CSSProperties, ReactNode } from "react";
 
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
@@ -243,7 +244,8 @@ export const GameShelfCard = (props: GameShelfCardProps) => {
 /*
  * Two covers across on phones; on wider screens as many 150px columns as
  * fit. `collection` lays played games out as the Collection's Pokémon are
- * (`collectorCardGridClassName`), so the two views keep one grid.
+ * (`collectorCardGridClassName`), so the two views keep one grid. Covers
+ * fade in as they scroll into view (`ScrollReveal`).
  */
 export const GameShelfGrid = ({
   children,
@@ -255,7 +257,7 @@ export const GameShelfGrid = ({
   layout?: "collection" | "shelf";
 }) => {
   return (
-    <div
+    <ScrollReveal
       className={cn(
         layout === "collection"
           ? collectorCardGridClassName
@@ -264,6 +266,6 @@ export const GameShelfGrid = ({
       )}
     >
       {children}
-    </div>
+    </ScrollReveal>
   );
 };

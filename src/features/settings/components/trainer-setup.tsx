@@ -18,7 +18,6 @@ import { appRoutes } from "@/config/routes";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { BackLink } from "@/shared/components/back-link";
 import { Button } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 type TrainerSetupProps = {
   choices: readonly ProfileIconChoice[];
@@ -125,13 +124,7 @@ export const TrainerSetup = ({
               size="lg"
               className="max-sm:w-full"
             />
-            <Button
-              type="submit"
-              size="lg"
-              disabled={isSaving}
-              aria-busy={isSaving}
-            >
-              {isSaving ? <Spinner data-icon="inline-start" /> : null}
+            <Button type="submit" size="lg" pending={isSaving}>
               Continue
               {isSaving ? null : (
                 <AppIcon icon={appIcons.actions.continue} inline="end" />

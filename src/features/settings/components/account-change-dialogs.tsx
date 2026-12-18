@@ -22,7 +22,6 @@ export const ChangeEmailDialog = () => (
     description="We'll send a link to confirm it. Your email changes once you open it."
     triggerLabel="Change email"
     submitLabel="Send the link"
-    pendingLabel="Sending..."
     field={(error) => (
       <Field data-invalid={error ? true : undefined}>
         <FieldLabel htmlFor="new-email">New email</FieldLabel>
@@ -50,7 +49,6 @@ export const ChangePasswordDialog = () => (
     description="You'll stay logged in on this device."
     triggerLabel="Change password"
     submitLabel="Save password"
-    pendingLabel="Saving..."
     field={(error) => (
       <Field data-invalid={error ? true : undefined}>
         <FieldLabel htmlFor="new-password">New password</FieldLabel>

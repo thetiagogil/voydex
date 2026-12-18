@@ -22,7 +22,6 @@ import {
 } from "@/platform/local-db/startup-steps";
 import { LoadingSteps } from "@/shared/components/brand/loading-steps";
 import { Button } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 type AccountGateProps = {
   children: ReactNode;
@@ -106,11 +105,9 @@ const OpenStep = ({ onLogOut }: { onLogOut: () => Promise<void> }) => {
             <Button
               type="button"
               variant="secondary"
-              disabled={leaving}
-              aria-busy={leaving}
+              pending={leaving}
               onClick={() => void logOut()}
             >
-              {leaving ? <Spinner data-icon="inline-start" /> : null}
               Log out
             </Button>
             <Button

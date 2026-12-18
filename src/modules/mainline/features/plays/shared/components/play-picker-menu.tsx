@@ -19,7 +19,6 @@ import {
   ComboboxList,
   ComboboxTrigger,
 } from "@/shared/components/ui/combobox";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { FactRow } from "@/shared/components/fact-row";
 
 export type PlayPickerMenuItem = {
@@ -145,15 +144,11 @@ export const PlayPickerMenu = ({
         aria-label={triggerLabel}
         showChevron={false}
         render={
-          <Button type="button" variant={triggerVariant} aria-busy={pending} />
+          <Button type="button" variant={triggerVariant} pending={pending} />
         }
       >
         {triggerLabel}
-        {pending ? (
-          <Spinner data-icon="inline-end" />
-        ) : (
-          <AppIcon icon={appIcons.actions.expand} inline="end" />
-        )}
+        <AppIcon icon={appIcons.actions.expand} inline="end" />
       </ComboboxTrigger>
       <ComboboxContent
         align="end"

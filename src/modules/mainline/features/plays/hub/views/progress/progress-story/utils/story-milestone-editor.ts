@@ -9,7 +9,6 @@ import {
 export type StoryMilestoneEditorCopy = {
   description: string;
   submitLabel: string;
-  submittingLabel: string;
   title: string;
 };
 
@@ -18,33 +17,28 @@ const editorCopyByIntent = {
     description:
       "Mark this milestone as done. It becomes a moment in History. Add any details from this Play.",
     submitLabel: "Record milestone",
-    submittingLabel: "Recording...",
     title: "Record milestone",
   },
   decision: {
     description: "Update the decision recorded for this completed milestone.",
     submitLabel: "Save decision",
-    submittingLabel: "Saving...",
     title: "Update decision",
   },
   note: {
     description: "Add context that should remain attached to this milestone.",
     submitLabel: "Save note",
-    submittingLabel: "Saving...",
     title: "Update note",
   },
   incomplete: {
     description:
       "Remove this milestone from completed Story progress so it can be recorded again.",
     submitLabel: "Mark incomplete",
-    submittingLabel: "Updating...",
     title: "Mark milestone incomplete",
   },
   "story-moment": {
     description:
       "Save the current Active Team as this milestone's snapshot in History. Your live team doesn't change.",
     submitLabel: "Record snapshot",
-    submittingLabel: "Recording...",
     title: "Record team snapshot",
   },
 } satisfies Record<StoryMilestoneActionIntent, StoryMilestoneEditorCopy>;
@@ -78,7 +72,6 @@ export const getStoryMilestoneEditorCopy = (
         affectedCount > 1
           ? `Mark ${affectedCount} milestones incomplete`
           : "Mark incomplete",
-      submittingLabel: "Updating...",
       title:
         affectedCount > 1
           ? "Mark milestones incomplete"
@@ -94,7 +87,6 @@ export const getStoryMilestoneEditorCopy = (
       description:
         "Replace the recorded snapshot with the current Active Team. The existing History event remains in place.",
       submitLabel: "Update snapshot",
-      submittingLabel: "Updating...",
       title: "Update team snapshot",
     };
   }
@@ -103,7 +95,6 @@ export const getStoryMilestoneEditorCopy = (
     return {
       description: "Record the decision made for this completed milestone.",
       submitLabel: "Add decision",
-      submittingLabel: "Adding...",
       title: "Add decision",
     };
   }
@@ -112,7 +103,6 @@ export const getStoryMilestoneEditorCopy = (
     return {
       description: "Add context that should remain attached to this milestone.",
       submitLabel: "Add note",
-      submittingLabel: "Adding...",
       title: "Add note",
     };
   }

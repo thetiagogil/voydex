@@ -20,7 +20,6 @@ import { SheetSection } from "@/shared/components/sheet-section";
 import { Button } from "@/shared/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { Textarea } from "@/shared/components/ui/textarea";
 
 export type LibraryPresetDraft = {
@@ -104,10 +103,9 @@ export const LibraryPresetDetails = ({
             <Button
               type="submit"
               form={`${id}-form`}
-              disabled={isSaving || !canSave}
-              aria-busy={isSaving}
+              disabled={!canSave}
+              pending={isSaving}
             >
-              {isSaving ? <Spinner data-icon="inline-start" /> : null}
               {preset ? "Save" : "Add preset"}
             </Button>
           </>

@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollReveal } from "@/shared/components/scroll-reveal";
 import { formatPlayCount } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
 import { useMemo, useState, type ReactNode } from "react";
 
@@ -113,7 +114,7 @@ export const CollectionBrowser = ({
 
       <section aria-label="Your Pokémon" className="flex flex-col gap-4">
         {shown.length ? (
-          <ul className={collectorCardGridClassName}>
+          <ScrollReveal as="ul" className={collectorCardGridClassName}>
             {shown.map((entry) => (
               <li key={entry.speciesId} className="min-w-0">
                 <PokemonCollectorCard
@@ -129,7 +130,7 @@ export const CollectionBrowser = ({
                 />
               </li>
             ))}
-          </ul>
+          </ScrollReveal>
         ) : (
           <EmptyState
             variant="bare"

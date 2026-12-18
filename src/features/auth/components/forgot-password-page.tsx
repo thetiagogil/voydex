@@ -88,7 +88,7 @@ export const ForgotPasswordPage = () => {
             required
           />
         </Field>
-        <AuthSubmitButton label="Send the link" pendingLabel="Sending..." />
+        <AuthSubmitButton label="Send the link" />
       </form>
       <p className="copy-meta text-ink-2 mt-4.5 text-center">
         <TextLink href={logInHref}>Back to Log in</TextLink>

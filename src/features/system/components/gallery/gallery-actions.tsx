@@ -7,7 +7,6 @@ import { Link } from "@/shared/components/link";
 import { TextLink } from "@/shared/components/text-link";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 import { GalleryGroup, GallerySection, Specimen } from "./gallery-parts";
 
@@ -109,14 +108,16 @@ export const GalleryActions = () => {
               <AppIcon icon={appIcons.actions.continue} inline="end" />
             </Button>
           </Specimen>
-          <Specimen label="Busy" note="A spinner leads and the button waits">
-            <Button disabled aria-busy>
-              <Spinner data-icon="inline-start" />
-              Saving...
+          <Specimen
+            label="pending"
+            note="After 200ms the spinner takes the icon's place, the words stay"
+          >
+            <Button pending>
+              <AppIcon icon={appIcons.actions.create} inline="start" />
+              Save
             </Button>
-            <Button variant="destructive" disabled aria-busy>
-              <Spinner data-icon="inline-start" />
-              Deleting...
+            <Button variant="destructive" pending>
+              Delete Play
             </Button>
           </Specimen>
           <Specimen

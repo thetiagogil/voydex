@@ -19,7 +19,6 @@ import {
 } from "@/shared/components/ui/alert-dialog";
 import { Button } from "@/shared/components/ui/button";
 import { SettingsRow } from "@/shared/components/settings-row";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 import { deletePlayAction } from "../../client/play-settings-actions";
 
@@ -103,11 +102,9 @@ export const PlaySettingsDangerSection = ({
           <Button
             type="button"
             variant="secondary"
-            disabled={isArchiving}
-            aria-busy={isArchiving}
+            pending={isArchiving}
             onClick={archive}
           >
-            {isArchiving ? <Spinner data-icon="inline-start" /> : null}
             Archive
           </Button>
         </SettingsRow>
@@ -154,12 +151,10 @@ export const PlaySettingsDangerSection = ({
             <Button
               type="button"
               variant="destructive"
-              disabled={isDeleting}
-              aria-busy={isDeleting}
+              pending={isDeleting}
               onClick={remove}
             >
-              {isDeleting ? <Spinner data-icon="inline-start" /> : null}
-              {isDeleting ? "Deleting…" : "Delete Play"}
+              Delete Play
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

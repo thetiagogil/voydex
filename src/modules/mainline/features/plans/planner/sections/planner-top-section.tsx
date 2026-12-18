@@ -25,7 +25,6 @@ import {
 } from "@/shared/components/phone-title-bar";
 import { SelectControl } from "@/shared/components/select-control";
 import { Button } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 
 type PlannerTopSectionProps = {
@@ -211,10 +210,10 @@ export const PlannerTopSection = ({
                 {(offline) => (
                   <Button
                     type="button"
-                    disabled={!canSave || isSaving || offline}
+                    disabled={!canSave || offline}
                     onClick={onSave}
+                    pending={isSaving}
                   >
-                    {isSaving ? <Spinner data-icon="inline-start" /> : null}
                     {saveLabel}
                   </Button>
                 )}

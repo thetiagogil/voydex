@@ -6,7 +6,6 @@ import { Button } from "@/shared/components/ui/button";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 /*
  * A Plan's or a Play's name, in one dialog: Save Plan asks for it on a new
@@ -81,12 +80,7 @@ export const NameDialog = ({
           >
             Cancel
           </Button>
-          <Button
-            type="submit"
-            disabled={isSaving || !name.trim()}
-            aria-busy={isSaving}
-          >
-            {isSaving ? <Spinner data-icon="inline-start" /> : null}
+          <Button type="submit" disabled={!name.trim()} pending={isSaving}>
             {submitLabel}
           </Button>
         </>

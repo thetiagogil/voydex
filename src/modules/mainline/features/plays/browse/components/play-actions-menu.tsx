@@ -100,10 +100,9 @@ const PlayStatusDialog = ({
           </Button>
           <Button
             type="submit"
-            disabled={isSaving || value === play.statusId}
-            aria-busy={isSaving}
+            disabled={value === play.statusId}
+            pending={isSaving}
           >
-            {isSaving ? <Spinner data-icon="inline-start" /> : null}
             Save
           </Button>
         </>

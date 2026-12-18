@@ -203,8 +203,8 @@ and calm meanings (settled 2026-10-19).
   field, a calendar, a menu's row, a breadcrumb's picker, the more-actions
   dots in a card's corner. A button that stands on its own on a page is
   never `ghost`. A sheet's Save button says just "Save", with no icon and
-  never a name typed in the form (2026-10-22); a spinner takes the icon's
-  place while it saves.
+  never a name typed in the form (2026-10-22); while it saves it is
+  `pending` (see Loading).
 - **Pickers are one family (2026-10-17)**: every select, dropdown menu,
   bar menu and searchable list opens the same white panel
   (`menuPanelClassName` in `ui/menu-surface.ts`, a hairline on the float
@@ -394,7 +394,13 @@ once-per-visit reveals on Statistics: its title rises in, its covers fade
 up and a title's Pokémon pop in (`animate-pop-in`), once per browser tab. A reveal takes its name from
 `useFirstVisit` as `data-first-visit`, and `FirstVisitGuard` in the root
 layout keeps one the tab has seen still from first paint, so a reload never
-starts it. Controls don't bounce, and nothing loops but two quiet
+starts it. Long lists of cards (the Codex's Pokémon and games, the
+Collection) fade in as you scroll, nothing moving: `PokemonCardGrid`,
+`GameShelfGrid` and `ScrollReveal` hold each card below the window unseen
+until it comes into view, then fade it in (180ms, a 30ms step between cards
+of one row), once each, a new batch included. What is in view when a page
+opens or a filter changes never fades, and Motion None or reduced motion
+shows everything at once (`useScrollReveal`, #35). Controls don't bounce, and nothing loops but two quiet
 exceptions: the front page's shelf of covers drifting by
 (`animate-shelf-drift`) and a Team Planner slot wiggling while it waits to
 be swapped (`animate-wiggle`); both keep still under reduced motion. `app-base.css` honours
@@ -821,6 +827,14 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   after an action is a toast, not an inline banner.
 - Use the shared row-interaction variants for repeated data rows. Static
   timelines and prose lists don't get hover styling.
+- **One hover rule (#35, 2026-12-18)**: what you can press changes clearly
+  under the pointer, and it is one look everywhere: a blue fill
+  (`bg-hover`), no outline. On white (a card, a sheet, a white button) it is
+  the pale blue `hover`. On a pale ground (the wall beside a section's title,
+  the band, a switch's grey track, a list down a page's side: `pale-ground`)
+  that blue barely shows, so the same fill is a step deeper there
+  (`hover-deep`); a white control on a pale ground keeps the pale blue. A
+  type-tinted card (a move) deepens its own tint. Phones have no hover.
 - Tables and charts share one hover focus (`useHoverFocus` with
   `getHoverFocusClassName` from `src/shared/utils/hover-focus.ts`): hovering a
   part, or reaching it by keyboard, keeps it as it is and fades the rest to
@@ -881,8 +895,13 @@ Three waits, one look each:
   only when the wait is long enough to notice (`appear-late`, 200ms), so a
   page read in milliseconds never flashes it.
 - **Work in place** (a save, a restore, a download): what is on the page
-  stays, and the control responsible shows the wait, a `Spinner` in its
-  icon's place.
+  stays, and the control responsible shows the wait. A button is
+  `pending`: it ignores presses at once and keeps its focus and its words
+  (never "Saving…"), and once the wait passes 200ms it turns pale and a
+  `Spinner` takes its icon's place, before the words when it has none, so
+  a save on the device that takes milliseconds never flashes it.
+  `design:check` fails on a spinner or a "Saving…" put in a button by
+  hand.
 
 No skeletons.
 

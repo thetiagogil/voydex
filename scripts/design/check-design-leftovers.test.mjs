@@ -53,6 +53,23 @@ const cases = [
     null,
   ],
 
+  /* A button's wait is its pending look, never drawn by hand. */
+  [
+    "src/modules/mainline/hand-spinner.tsx",
+    '<Button>{saving ? <Spinner data-icon="inline-start" /> : null}Save</Button>',
+    "a button's wait drawn by hand",
+  ],
+  [
+    "src/modules/mainline/hand-words.tsx",
+    '<Button>{saving ? "Saving…" : "Save"}</Button>',
+    "a button's wait drawn by hand",
+  ],
+  [
+    "src/modules/mainline/pending-button.tsx",
+    "<Button pending={saving}>Save</Button>",
+    null,
+  ],
+
   /* Facts sit apart by space or a thin line, never on middle dots. */
   [
     "src/modules/mainline/dotted-facts.tsx",

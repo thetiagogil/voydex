@@ -10,7 +10,6 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 /*
  * A tag in full, opened from its pill: its name open to change, the Plays
@@ -57,10 +56,9 @@ export const LibraryTagDetails = ({
           <Button
             type="submit"
             form={`${id}-form`}
-            disabled={isSaving || !canSave}
-            aria-busy={isSaving}
+            disabled={!canSave}
+            pending={isSaving}
           >
-            {isSaving ? <Spinner data-icon="inline-start" /> : null}
             Save
           </Button>
         </>

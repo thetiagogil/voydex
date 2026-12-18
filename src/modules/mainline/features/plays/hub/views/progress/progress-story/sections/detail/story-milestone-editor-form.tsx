@@ -13,7 +13,6 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/shared/components/ui/field";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { Textarea } from "@/shared/components/ui/textarea";
 
 import type {
@@ -51,11 +50,9 @@ export const StoryMilestoneSubmitButton = ({
     <Button
       type="submit"
       variant={intent === "incomplete" ? "destructive" : "default"}
-      disabled={pending}
-      aria-busy={pending}
+      pending={pending}
     >
-      {pending ? <Spinner data-icon="inline-start" /> : null}
-      {pending ? copy.submittingLabel : copy.submitLabel}
+      {copy.submitLabel}
     </Button>
   );
 };

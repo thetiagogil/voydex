@@ -127,12 +127,11 @@ export const SettingsAccountRestoreDialog = ({
               <Button
                 type="button"
                 variant="destructive"
-                disabled={restoring || offline || !picked}
-                aria-busy={restoring}
+                disabled={offline || !picked}
+                pending={restoring}
                 onClick={() => void restore()}
               >
-                {restoring ? <Spinner data-icon="inline-start" /> : null}
-                {restoring ? "Restoring..." : "Replace with this backup"}
+                Replace with this backup
               </Button>
             )}
           </NeedsInternet>

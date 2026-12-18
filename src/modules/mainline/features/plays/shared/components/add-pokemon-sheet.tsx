@@ -32,7 +32,6 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { SearchControl } from "@/shared/components/search-control";
 import { appRoutes } from "@/config/routes";
 import { Button } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 import { addMainlinePlayPokemonAction } from "@/modules/mainline/features/plays/shared/client/add-team-member-action";
@@ -661,14 +660,10 @@ export const AddPokemonSheet = ({
             type="submit"
             form={`${id}-form`}
             className="ml-auto"
-            disabled={isSaving || rosterIsFull}
-            aria-busy={isSaving}
+            disabled={rosterIsFull}
+            pending={isSaving}
           >
-            {isSaving ? (
-              <Spinner data-icon="inline-start" />
-            ) : (
-              <AppIcon icon={appIcons.actions.create} inline="start" />
-            )}
+            <AppIcon icon={appIcons.actions.create} inline="start" />
             {isReplace
               ? `Replace with ${picked?.speciesName ?? ""}`
               : `Add ${picked?.speciesName ?? ""}`}

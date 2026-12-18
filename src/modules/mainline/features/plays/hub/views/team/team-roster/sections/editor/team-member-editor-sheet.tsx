@@ -15,7 +15,6 @@ import { PokemonTypeList } from "@/modules/reference/features/pokemon/components
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { Button } from "@/shared/components/ui/button";
 import { FieldError } from "@/shared/components/ui/field";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 import { useTeamMemberEditorOptions } from "../../client/use-team-member-editor-options";
 import { updateMainlinePlayPokemonAction } from "../../client/team-member-mutation-actions";
@@ -289,10 +288,9 @@ export const TeamMemberEditorSheet = ({
           <Button
             type="submit"
             form={`${id}-form`}
-            disabled={isSaving || !changes.length}
-            aria-busy={isSaving}
+            disabled={!changes.length}
+            pending={isSaving}
           >
-            {isSaving ? <Spinner data-icon="inline-start" /> : null}
             Save
           </Button>
         </>

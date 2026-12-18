@@ -3,7 +3,6 @@ import type { ComponentProps } from "react";
 
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 
 type RecordMilestoneButtonProps = Omit<
@@ -40,11 +39,7 @@ export const RecordMilestoneButton = ({
 }: RecordMilestoneButtonProps) => {
   const content = (
     <>
-      {pending ? (
-        <Spinner data-icon="inline-start" />
-      ) : (
-        <AppIcon icon={appIcons.status.active} />
-      )}
+      <AppIcon icon={appIcons.status.active} />
       {phoneLabel ? (
         <>
           <span aria-hidden className="md:hidden">
@@ -72,7 +67,7 @@ export const RecordMilestoneButton = ({
   return (
     <Button
       type="button"
-      aria-busy={pending || undefined}
+      pending={pending}
       wrap
       className={className}
       {...props}
