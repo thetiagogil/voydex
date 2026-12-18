@@ -6,10 +6,7 @@ import { Link } from "@/shared/components/link";
 import { appRoutes } from "@/config/routes";
 import type { MainlinePlayShellData } from "@/modules/mainline/features/plays/hub/types";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
-import {
-  formatPlayDate,
-  formatPlayMinutes,
-} from "@/modules/mainline/features/plays/shared/utils/play-formatters";
+import { formatPlayDate } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { OverlaySheet } from "@/shared/components/overlay-sheet";
 import { TagLabel } from "@/shared/components/tag-label";
@@ -22,15 +19,9 @@ import {
   PopoverTrigger,
 } from "@/shared/components/ui/popover";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
+import { SheetSection } from "@/shared/components/sheet-section";
+import { StatTile } from "@/shared/components/stat-tile";
 import { TipNamed } from "@/shared/components/tip-parts";
-
-type PlayDetailRow = {
-  key: string;
-  label: string;
-  /* A list (rules, tags) wraps under its label instead of beside it. */
-  stacked?: boolean;
-  value: ReactNode;
-};
 
 /*
  * Rules and tags as small chips, so a long list wraps instead of piling up.
@@ -64,99 +55,51 @@ const PlayDetailChips = ({
 );
 
 /*
- * What a Play records but its header has no room for. A category with
- * nothing recorded is left out.
+ * What a Play records but its head has no room for: when it started (and
+ * when it last changed, under it) as a figure, then its rules and tags. The
+ * head already says its playtime, status and trainer. A list with nothing in
+ * it is left out.
  */
-const getPlayDetailRows = (data: MainlinePlayShellData): PlayDetailRow[] => {
-  const { play } = data;
-  const rows: (PlayDetailRow | null)[] = [
-    {
-      key: "started",
-      label: "Started",
-      value: formatPlayDate(play.started_on, "Not recorded"),
-    },
-    {
-      key: "updated",
-      label: "Last updated",
-      value: (
-        <PlayMomentTime
-          value={play.updated_at}
-          format="date"
-          fallback="Not recorded"
+const PlayDetailsBody = ({ data }: { data: MainlinePlayShellData }) => (
+  <div className="grid gap-4">
+    <StatTile
+      label="Started"
+      value={formatPlayDate(data.play.started_on, "Not recorded")}
+    >
+      Last updated{" "}
+      <PlayMomentTime
+        value={data.play.updated_at}
+        format="date"
+        fallback="not recorded"
+      />
+    </StatTile>
+    {data.rules.length ? (
+      <SheetSection heading="label" title="Rules">
+        <PlayDetailChips
+          label="Rules"
+          items={data.rules.map((rule) => ({
+            id: rule.id,
+            name: rule.label,
+            tip: data.ruleNotes[rule.id] ?? rule.description,
+          }))}
         />
-      ),
-    },
-    play.playtime_minutes
-      ? {
-          key: "playtime",
-          label: "Playtime",
-          value: (
-            <span className="tabular-nums">
-              {formatPlayMinutes(play.playtime_minutes)}
-            </span>
-          ),
-        }
-      : null,
-    data.rules.length
-      ? {
-          key: "rules",
-          label: "Rules",
-          stacked: true,
-          value: (
-            <PlayDetailChips
-              label="Rules"
-              items={data.rules.map((rule) => ({
-                id: rule.id,
-                name: rule.label,
-                tip: data.ruleNotes[rule.id] ?? rule.description,
-              }))}
-            />
-          ),
-        }
-      : null,
-    data.tags?.length
-      ? {
-          key: "tags",
-          label: "Tags",
-          stacked: true,
-          value: (
-            <PlayDetailChips
-              label="Tags"
-              items={data.tags.map((tag, index) => ({
-                id: `${index}:${tag}`,
-                name: tag,
-              }))}
-            />
-          ),
-        }
-      : null,
-  ];
-
-  return rows.filter((row) => row !== null);
-};
-
-/* v3 `.pd-rows`: one fact per row. */
-const PlayDetailRows = ({ rows }: { rows: PlayDetailRow[] }) => (
-  <dl className="grid">
-    {rows.map((row) =>
-      row.stacked ? (
-        <div key={row.key} className="grid gap-2 px-0.5 py-2.5">
-          <dt className="text-ink-2 copy-label">{row.label}</dt>
-          <dd className="min-w-0">{row.value}</dd>
-        </div>
-      ) : (
-        <div key={row.key} className="flex justify-between gap-4 px-0.5 py-2.5">
-          <dt className="text-ink-2 copy-label shrink-0">{row.label}</dt>
-          <dd className="text-ink copy-strong min-w-0 text-right">
-            {row.value}
-          </dd>
-        </div>
-      ),
-    )}
-  </dl>
+      </SheetSection>
+    ) : null}
+    {data.tags?.length ? (
+      <SheetSection heading="label" title="Tags">
+        <PlayDetailChips
+          label="Tags"
+          items={data.tags.map((tag, index) => ({
+            id: `${index}:${tag}`,
+            name: tag,
+          }))}
+        />
+      </SheetSection>
+    ) : null}
+  </div>
 );
 
-/* v3 `.pd-acts`: the way on to the Play's settings, under its facts. */
+/* The way on to the Play's settings, the width of the facts above it. */
 const PlaySettingsLink = ({
   onNavigate,
   playId,
@@ -164,9 +107,10 @@ const PlaySettingsLink = ({
   onNavigate: () => void;
   playId: string;
 }) => (
-  <div className="mt-1 pt-3">
+  <div className="mt-4">
     <Button
       variant="secondary"
+      className="w-full"
       nativeButton={false}
       render={
         <Link
@@ -193,7 +137,6 @@ export const MainlinePlayDetails = ({
 }) => {
   const isMobile = useIsMobile();
   const [isOpen, setIsOpen] = useState(false);
-  const rows = getPlayDetailRows(data);
   const settingsLink = data.play.play_id ? (
     <PlaySettingsLink
       onNavigate={() => setIsOpen(false)}
@@ -226,7 +169,7 @@ export const MainlinePlayDetails = ({
         title="Play details"
         trigger={trigger}
       >
-        <PlayDetailRows rows={rows} />
+        <PlayDetailsBody data={data} />
         {settingsLink}
       </OverlaySheet>
     );
@@ -235,9 +178,9 @@ export const MainlinePlayDetails = ({
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger render={trigger} />
-      <PopoverContent align="end" sideOffset={8} className="w-80 px-4 py-3.5">
+      <PopoverContent align="end" sideOffset={8} className="w-80 p-4">
         <PopoverTitle className="sr-only">Play details</PopoverTitle>
-        <PlayDetailRows rows={rows} />
+        <PlayDetailsBody data={data} />
         {settingsLink}
       </PopoverContent>
     </Popover>
