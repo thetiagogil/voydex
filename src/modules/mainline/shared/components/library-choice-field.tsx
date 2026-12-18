@@ -326,10 +326,11 @@ export const LibraryChoiceField = ({
     });
 
   return (
+    /* 12px apart: each tag's corner × reaches 10px past its edge. */
     <div
       role="group"
       aria-label={label}
-      className="flex flex-wrap items-center gap-2"
+      className="flex flex-wrap items-center gap-3"
     >
       {selected.map((choice) => {
         const chipLabel = formatRuleLabel(choice.name, choice.detail ?? null);

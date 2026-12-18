@@ -236,8 +236,11 @@ export const PlannerDockSection = ({
         </div>
       )}
 
-      {/* Three across on a phone, so the team takes half the screen, not all of it. */}
-      <ol className="grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-6">
+      {/*
+       * Three across on a phone, so the team takes half the screen, not all
+       * of it, 12px apart: a slot's corner × reaches 10px past its edge.
+       */}
+      <ol className="grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
         {slots.map((member, index) => {
           const pokemon = member ? byId.get(member.formId) : undefined;
           const worst = member ? getWorstIssueFor(member.formId, issues) : null;
