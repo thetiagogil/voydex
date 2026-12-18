@@ -155,6 +155,15 @@ describe("tip parts", () => {
     expect(markup).toContain("with effort");
   });
 
+  it("hides the line above a rating that opens the tip", () => {
+    const markup = renderToStaticMarkup(
+      <TipRating scale={[{ chip: "all", label: "Strong", tone: "ok" }]} />,
+    );
+
+    expect(markup).toContain('data-slot="tip-rule"');
+    expect(markup).toContain("first:*:data-[slot=tip-rule]:hidden");
+  });
+
   it("lights no step when no card is being rated", () => {
     const markup = renderToStaticMarkup(
       <TipRating
