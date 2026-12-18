@@ -172,6 +172,32 @@ test.describe("New Play", () => {
     }
   });
 
+  test("keeps the cover shelf, the standing partners and the step names on a computer", async ({
+    page,
+  }) => {
+    await page.goto("/app?new=1");
+    const dialog = page.getByRole("dialog", { name: "New Play" });
+    const steps = dialog.getByRole("list", { name: "Steps" });
+
+    await expect(steps.getByText("Game", { exact: true })).toBeVisible();
+    await expect(
+      dialog.getByRole("group", { name: "Jump to a generation" }),
+    ).toBeVisible();
+    await expect(
+      dialog.getByRole("searchbox", { name: "Search games" }),
+    ).toBeHidden();
+
+    await dialog.getByRole("option", { name: "Pokémon Scarlet, 2022" }).click();
+    await dialog.getByRole("button", { name: "Next" }).click();
+    await expect(steps.getByText("Partner", { exact: true })).toBeVisible();
+    /* The partners stand in the band, each with its name on a pill. */
+    const sprigatito = dialog.getByRole("button", {
+      name: "Sprigatito is my partner",
+    });
+    await expect(sprigatito).toHaveCount(1);
+    await expect(sprigatito).not.toHaveClass(/tile-link/);
+  });
+
   test("keeps Next off until a game is picked", async ({ page }) => {
     await page.goto("/app?new=1");
     const dialog = page.getByRole("dialog", { name: "New Play" });

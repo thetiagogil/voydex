@@ -32,6 +32,15 @@ export const PickCardBody = ({ children }: { children: ReactNode }) => (
   <div className={pickCardBodyClassName}>{children}</div>
 );
 
+/*
+ * What stays at the top while the body scrolls (New Play's steps), on the
+ * band's colour so it reads as the band's first line. Room on the right for
+ * the close button.
+ */
+export const PickCardHead = ({ children }: { children: ReactNode }) => (
+  <div className="bg-band shrink-0 px-14 pt-4 pb-1">{children}</div>
+);
+
 export const PickCardFoot = ({ children }: { children: ReactNode }) => (
   <div className={pickCardFootClassName}>{children}</div>
 );
