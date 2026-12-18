@@ -901,6 +901,29 @@
 }
 
 /*
+ * A pale ground: the wall beside a section's title, the page band, a
+ * switch's grey track, a list down a page's side. On white the hover fill
+ * (`bg-hover`) is the pale blue, but on a pale ground the same blue barely
+ * shows, so here a control with no fill of its own turns white under the
+ * pointer instead, with the thin outline where it has none (#35). A white
+ * control on it (a secondary button, a card) keeps the pale blue hover, and
+ * so does everything inside that white.
+ */
+@utility pale-ground {
+  --hover-on: var(--surface);
+  --hover-ring: inset 0 0 0 1.5px var(--lip);
+
+  & :where(.bg-surface) {
+    --hover-on: initial;
+    --hover-ring: 0 0 #0000;
+  }
+
+  & :where(.border-lip) {
+    --hover-ring: 0 0 #0000;
+  }
+}
+
+/*
  * The one keyboard focus ring: 3px of the focus colour, 2px out. Only the
  * keyboard shows it (`focus-visible`). `focus-ring-inset` draws it inside
  * the element, for anything a track or a neighbour would cut (segments,

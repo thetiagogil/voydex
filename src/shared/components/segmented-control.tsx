@@ -180,7 +180,7 @@ export const SegmentedControl = <TValue extends string>({
                  * The track is a light ink wash, not a surface colour, so it shows
                  * the same on the page ground, a band and a white card.
                  */
-                "bg-ink/6 no-scrollbar scroll-fade gap-0.5 overflow-x-auto rounded-full p-1",
+                "pale-ground bg-ink/6 no-scrollbar scroll-fade gap-0.5 overflow-x-auto rounded-full p-1",
         phoneScroll &&
           "no-scrollbar max-sm:scroll-fade -mx-(--page-gutter) w-[calc(100%+2*var(--page-gutter))] max-w-none flex-nowrap overflow-x-auto px-(--page-gutter) py-1.5 sm:mx-0 sm:w-auto sm:max-w-full sm:flex-wrap sm:overflow-visible sm:px-0 sm:py-0",
         phoneFit &&
@@ -248,7 +248,7 @@ export const SegmentedControl = <TValue extends string>({
           variant !== "tabs" &&
             !isActive &&
             !isDisabled &&
-            "hover:text-ink hover:bg-hover",
+            "hover:text-ink hover:bg-hover hover:shadow-(--hover-ring)",
           /*
            * Inside a scrolling track the ring is drawn within the option, so
            * the track's edge never cuts it.

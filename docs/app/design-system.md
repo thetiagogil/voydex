@@ -821,6 +821,16 @@ text-select-ink` (a mode switch or scope picker takes `bg-calm`); tips that expl
   after an action is a toast, not an inline banner.
 - Use the shared row-interaction variants for repeated data rows. Static
   timelines and prose lists don't get hover styling.
+- **One hover rule (#35, 2026-12-18)**: what you can press changes clearly
+  under the pointer, apart from its own fill and what it sits on. On white
+  (a card, a sheet, a white button) the fill is the pale blue `hover`. On a
+  pale ground (the wall beside a section's title, the band, a switch's grey
+  track, a list down a page's side: `pale-ground`) that blue barely shows,
+  so a control there with no fill of its own turns white, and one with no
+  outline of its own takes the thin `lip` outline with it
+  (`hover:shadow-(--hover-ring)`); a white control on a pale ground keeps
+  the pale blue. A type-tinted card (a move) deepens its tint and takes an
+  outline in its type's colour. Phones have no hover.
 - Tables and charts share one hover focus (`useHoverFocus` with
   `getHoverFocusClassName` from `src/shared/utils/hover-focus.ts`): hovering a
   part, or reaching it by keyboard, keeps it as it is and fades the rest to

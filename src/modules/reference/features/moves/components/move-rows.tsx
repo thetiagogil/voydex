@@ -72,7 +72,7 @@ const MoveRow = ({ move }: { move: MoveRowMove }) => {
               type="button"
               className={cn(
                 rowClassName,
-                "focus-ring w-full cursor-help rounded-sm text-left hover:bg-[color-mix(in_oklab,var(--t)_8%,transparent)]",
+                "focus-ring w-full cursor-help rounded-sm text-left hover:bg-[color-mix(in_oklab,var(--t)_8%,transparent)] hover:shadow-[inset_0_0_0_1.5px_color-mix(in_oklab,var(--t)_45%,transparent)]",
               )}
             />
           }

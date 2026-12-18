@@ -27,6 +27,11 @@
   --surface: #ffffff;
   --surface-2: #edf2fa;
   --hover: #e0e8f5;
+  /*
+   * The outline a control with none of its own takes under the pointer on a
+   * pale ground (`pale-ground`); nothing anywhere else.
+   */
+  --hover-ring: 0 0 #0000;
   /* Ink is a deep navy, not a grey: it sits with the blue ground. */
   --ink: #1f2c49;
   --ink-2: #45536e;
@@ -235,7 +240,8 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
-  --color-hover: var(--hover);
+  /* The pale blue, or white on a pale ground (`pale-ground`). */
+  --color-hover: var(--hover-on, var(--hover));
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);

@@ -51,7 +51,7 @@ const buttonStyles = cva(
         inverse:
           "bg-surface bg-clip-border font-extrabold text-action-ink shadow-button hover:bg-action-soft active:shadow-button-pressed",
         ghost:
-          "font-bold text-ink-2 hover:bg-hover hover:text-ink aria-expanded:bg-hover aria-expanded:text-ink aria-pressed:bg-select-soft aria-pressed:text-select-ink",
+          "font-bold text-ink-2 hover:bg-hover hover:shadow-(--hover-ring) hover:text-ink aria-expanded:bg-hover aria-expanded:text-ink aria-pressed:bg-select-soft aria-pressed:text-select-ink",
         bar: "text-white hover:bg-(--bar-hover) active:bg-(--bar-hover) aria-expanded:bg-(--bar-hover) [&_svg:not([class*='size-'])]:size-5",
         /*
          * A picker at the end of a page trail (a Codex entry's Pokémon):
