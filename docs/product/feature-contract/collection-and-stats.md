@@ -28,7 +28,8 @@ on its Codex entry, newest heart first, one per form (Arcanine and Hisuian
 Arcanine are separate favourites). One whose species has joined your teams is
 yours, so it is a collector card with its Play count and opens its sheet; one
 that hasn't yet is the same collector card in white at "0 Plays" (the colour
-is for what is yours), opening its Codex entry. Home draws favourites with
+is for what is yours), opening the same sheet with "No Plays yet" where the
+Plays would be. Home draws favourites with
 the same card (`FavouritePokemonCard`). The heart saves straight away with Undo in the toast; signed out, it
 asks you to sign in and comes back to the entry. Before any heart the view is
 the empty state with Browse the Codex. Favourites are only what you picked:

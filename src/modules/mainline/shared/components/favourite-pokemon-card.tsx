@@ -1,5 +1,8 @@
 import { formatPlayCount } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
-import type { FavouritePokemon } from "@/modules/mainline/shared/data/favourite-pokemon-model";
+import {
+  getFavouriteSheetEntry,
+  type FavouritePokemon,
+} from "@/modules/mainline/shared/data/favourite-pokemon-model";
 import type { TrainerPokemonEntry } from "@/modules/mainline/shared/data/trainer-pokemon-model";
 import { formatNationalNumber } from "@/modules/mainline/shared/utils/trainer-pokemon-display";
 import {
@@ -10,11 +13,11 @@ import {
 type FavouritePokemonCardProps = {
   favourite: FavouritePokemon;
   /*
-   * Opens one of yours in place: its sheet, with its Plays, on every page
-   * that shows it. One that was never on a team has no Plays to show and
-   * leads to the Codex instead.
+   * Opens it in place: its sheet, with its Plays, on every page that shows
+   * it. One never on a team opens the same sheet, saying it has no Plays
+   * yet.
    */
-  onOpen: (owned: TrainerPokemonEntry) => void;
+  onOpen: (entry: TrainerPokemonEntry) => void;
   selected?: boolean;
   size?: PokemonCollectorCardSize;
 };
@@ -24,8 +27,7 @@ type FavouritePokemonCardProps = {
  * Collection): the collector card, in its type's colour with its Plays once
  * it has been on a team of yours, and the same card in white while it never
  * has, since the colour is for what is yours. Its click is the card's, so
- * it is the same on every page: one of yours opens its sheet, one never on
- * a team its Codex page.
+ * it is the same on every page and for every favourite: it opens its sheet.
  */
 export const FavouritePokemonCard = ({
   favourite,
@@ -39,8 +41,7 @@ export const FavouritePokemonCard = ({
     <PokemonCollectorCard
       absent={owned ? undefined : "unowned"}
       count={formatPlayCount(owned?.playIds.length ?? 0)}
-      detail={owned ? "See its Plays" : "open in the Codex"}
-      href={owned ? undefined : favourite.codexHref}
+      detail={owned ? "See its Plays" : "See details"}
       imageUrl={favourite.imageUrl}
       name={favourite.name}
       /* A small card's top line has room for one fact: its Plays. */
@@ -49,7 +50,7 @@ export const FavouritePokemonCard = ({
           ? undefined
           : formatNationalNumber(favourite.nationalNumber)
       }
-      onClick={owned ? () => onOpen(owned) : undefined}
+      onClick={() => onOpen(getFavouriteSheetEntry(favourite))}
       selected={selected}
       size={size}
       /* Only a card of yours tilts toward the pointer. */

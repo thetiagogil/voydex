@@ -15,6 +15,7 @@ const favourite = (
   given: Partial<FavouritePokemon> = {},
 ): FavouritePokemon => ({
   codexHref: "/app/codex/pokemon/garchomp",
+  evolutionFamilyId: 340,
   favouritedAt: "2026-11-01T00:00:00Z",
   formId: 445,
   imageUrl: null,
@@ -22,6 +23,7 @@ const favourite = (
   nationalNumber: 445,
   owned: null,
   speciesId: 445,
+  speciesSlug: "garchomp",
   types: [{ name: "Dragon", slug: "dragon" }],
   ...given,
 });
@@ -43,17 +45,31 @@ describe("FavouritePokemonCard", () => {
     expect(markup).toMatch(/^<button/);
   });
 
-  it("is the same card in white while it was never on a team, and leads to the Codex", () => {
-    const markup = renderToStaticMarkup(
-      <FavouritePokemonCard favourite={favourite()} onOpen={() => undefined} />,
-    );
+  it("is the same card in white while it was never on a team, opening the same sheet", () => {
+    let opened: TrainerPokemonEntry | null = null;
+    const element = FavouritePokemonCard({
+      favourite: favourite(),
+      onOpen: (entry) => {
+        opened = entry;
+      },
+    });
+    const markup = renderToStaticMarkup(element);
 
     expect(markup).toContain("plain-card");
     expect(markup).not.toContain("card-frame");
     expect(markup).toContain("0 Plays");
-    expect(markup).toContain('href="/app/codex/pokemon/garchomp"');
+    /* One kind of card does one thing: it opens its sheet, never the Codex. */
+    expect(markup).toMatch(/^<button/);
+    expect(markup).not.toContain("href=");
     /* Only a card of yours tilts toward the pointer. */
     expect(markup).not.toContain("card-tilt");
+
+    element.props.onClick();
+    expect(opened).toMatchObject({
+      name: "Garchomp",
+      playIds: [],
+      speciesSlug: "garchomp",
+    });
   });
 
   it("opens its sheet on every page, the small card on Home too", () => {

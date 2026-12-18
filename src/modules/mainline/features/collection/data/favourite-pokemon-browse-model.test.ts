@@ -40,6 +40,7 @@ const favourite = (
   type = "normal",
 ): FavouritePokemon => ({
   codexHref: `/app/codex/pokemon/${name.toLowerCase()}`,
+  evolutionFamilyId: null,
   favouritedAt,
   formId: nationalNumber * 100,
   imageUrl: null,
@@ -52,6 +53,7 @@ const favourite = (
       } as unknown as TrainerPokemonEntry)
     : null,
   speciesId: nationalNumber,
+  speciesSlug: name.toLowerCase(),
   types: [{ name: type, slug: type }],
 });
 
