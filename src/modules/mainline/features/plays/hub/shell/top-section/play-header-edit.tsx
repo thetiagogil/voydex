@@ -26,7 +26,6 @@ import {
   FieldSet,
 } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 type PlayHeaderEditProps = {
   data: MainlinePlayShellData;
@@ -102,10 +101,9 @@ const HeaderEditDialog = ({
           <Button
             type="submit"
             form={formId}
-            disabled={isSaving || !canSave}
-            aria-busy={isSaving}
+            disabled={!canSave}
+            pending={isSaving}
           >
-            {isSaving ? <Spinner data-icon="inline-start" /> : null}
             Save
           </Button>
         </>

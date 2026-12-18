@@ -18,7 +18,6 @@ import {
 import { toPokemonFormOption } from "@/modules/reference/features/pokemon/components/pokemon-form-menu";
 import { SelectControl } from "@/shared/components/select-control";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 import type {
   EditorFormOption,
@@ -252,8 +251,7 @@ export const useTeamMemberActions = ({
           <Button
             type="button"
             variant={confirm === "delete" ? "destructive" : "default"}
-            disabled={isPending}
-            aria-busy={isPending}
+            pending={isPending}
             onClick={() =>
               confirm === "delete"
                 ? run(
@@ -279,7 +277,6 @@ export const useTeamMemberActions = ({
                   )
             }
           >
-            {isPending ? <Spinner data-icon="inline-start" /> : null}
             {confirm === "delete" ? "Delete record" : `Retire ${name}`}
           </Button>
         </AlertDialogFooter>

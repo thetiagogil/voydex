@@ -35,7 +35,6 @@ export const EmailSentActions = ({
             size="default"
             variant="secondary"
             label="Send it again"
-            pendingLabel="Sending..."
           />
         </form>
         {alternative}

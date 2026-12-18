@@ -9,7 +9,6 @@ import { NeedsInternet } from "@/shared/components/needs-internet";
 import { Button } from "@/shared/components/ui/button";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
 import { DialogClose } from "@/shared/components/ui/dialog";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 type AccountFormDialogProps = {
   action: (
@@ -19,7 +18,6 @@ type AccountFormDialogProps = {
   description: ReactNode;
   /* The one field, given the error to show under it and whether it is invalid. */
   field: (error: string | null) => ReactNode;
-  pendingLabel: string;
   submitLabel: string;
   title: string;
   triggerLabel: string;
@@ -39,7 +37,6 @@ export const AccountFormDialog = ({
   action,
   description,
   field,
-  pendingLabel,
   submitLabel,
   title,
   triggerLabel,
@@ -100,13 +97,8 @@ export const AccountFormDialog = ({
             </DialogClose>
             <NeedsInternet>
               {(offline) => (
-                <Button
-                  type="submit"
-                  disabled={isPending || offline}
-                  aria-busy={isPending}
-                >
-                  {isPending ? <Spinner data-icon="inline-start" /> : null}
-                  {isPending ? pendingLabel : submitLabel}
+                <Button type="submit" disabled={offline} pending={isPending}>
+                  {submitLabel}
                 </Button>
               )}
             </NeedsInternet>

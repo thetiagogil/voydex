@@ -15,7 +15,6 @@ import {
   FieldError,
   FieldLabel,
 } from "@/shared/components/ui/field";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { Textarea } from "@/shared/components/ui/textarea";
 
 type AddNoteDialogProps = {
@@ -127,11 +126,10 @@ export const AddNoteDialog = ({
             <Button
               type="submit"
               form={`${fieldId}-form`}
-              disabled={isPending || !text.trim()}
-              aria-busy={isPending}
+              disabled={!text.trim()}
+              pending={isPending}
             >
-              {isPending ? <Spinner data-icon="inline-start" /> : null}
-              {isPending ? "Saving…" : "Save note"}
+              Save note
             </Button>
           </>
         }

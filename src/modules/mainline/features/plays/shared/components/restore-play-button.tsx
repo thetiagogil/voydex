@@ -8,7 +8,6 @@ import { localUserId } from "@/platform/local-db/device-schema";
 import { useLocalDb } from "@/platform/local-db/local-db-context";
 import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Button } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 type RestorePlayButtonProps = {
   playId: string;
@@ -31,8 +30,7 @@ export const RestorePlayButton = ({
     <Button
       type="button"
       variant="secondary"
-      disabled={isRestoring}
-      aria-busy={isRestoring}
+      pending={isRestoring}
       aria-label={`Restore ${playName}`}
       onClick={() => {
         startRestoring(async () => {
@@ -53,11 +51,7 @@ export const RestorePlayButton = ({
         });
       }}
     >
-      {isRestoring ? (
-        <Spinner data-icon="inline-start" />
-      ) : (
-        <AppIcon icon={appIcons.actions.restore} inline="start" />
-      )}
+      <AppIcon icon={appIcons.actions.restore} inline="start" />
       Restore
     </Button>
   );

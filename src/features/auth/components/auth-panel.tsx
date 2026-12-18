@@ -72,7 +72,7 @@ export const AuthPanel = ({
       {error ? (
         <AuthErrorAlert error={error} resetHref={forgotPasswordHref} />
       ) : null}
-      <AuthSubmitButton label="Log in" pendingLabel="Logging in..." />
+      <AuthSubmitButton label="Log in" />
     </form>
   );
 };

@@ -18,7 +18,6 @@ import { SelectControl } from "@/shared/components/select-control";
 import { Button } from "@/shared/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { FactRow } from "@/shared/components/fact-row";
 
@@ -105,10 +104,9 @@ export const LibraryRuleDetails = ({
             <Button
               type="submit"
               form={`${id}-form`}
-              disabled={isSaving || !isDirty || !draft.name.trim()}
-              aria-busy={isSaving}
+              disabled={!isDirty || !draft.name.trim()}
+              pending={isSaving}
             >
-              {isSaving ? <Spinner data-icon="inline-start" /> : null}
               Save
             </Button>
           </>

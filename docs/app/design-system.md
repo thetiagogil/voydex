@@ -203,8 +203,8 @@ and calm meanings (settled 2026-10-19).
   field, a calendar, a menu's row, a breadcrumb's picker, the more-actions
   dots in a card's corner. A button that stands on its own on a page is
   never `ghost`. A sheet's Save button says just "Save", with no icon and
-  never a name typed in the form (2026-10-22); a spinner takes the icon's
-  place while it saves.
+  never a name typed in the form (2026-10-22); while it saves it is
+  `pending` (see Loading).
 - **Pickers are one family (2026-10-17)**: every select, dropdown menu,
   bar menu and searchable list opens the same white panel
   (`menuPanelClassName` in `ui/menu-surface.ts`, a hairline on the float
@@ -881,8 +881,13 @@ Three waits, one look each:
   only when the wait is long enough to notice (`appear-late`, 200ms), so a
   page read in milliseconds never flashes it.
 - **Work in place** (a save, a restore, a download): what is on the page
-  stays, and the control responsible shows the wait, a `Spinner` in its
-  icon's place.
+  stays, and the control responsible shows the wait. A button is
+  `pending`: it ignores presses at once and keeps its focus and its words
+  (never "Saving…"), and once the wait passes 200ms it turns pale and a
+  `Spinner` takes its icon's place, before the words when it has none, so
+  a save on the device that takes milliseconds never flashes it.
+  `design:check` fails on a spinner or a "Saving…" put in a button by
+  hand.
 
 No skeletons.
 

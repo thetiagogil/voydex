@@ -1,6 +1,7 @@
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { buttonVariants } from "./button";
+import { Button, buttonVariants } from "./button";
 
 const classes = (variant: Parameters<typeof buttonVariants>[0]) =>
   buttonVariants(variant).split(" ");
@@ -103,6 +104,39 @@ describe("buttonVariants", () => {
   it("lets a variant's outline win over the base border", () => {
     expect(classes({ variant: "secondary" })).not.toContain(
       "border-transparent",
+    );
+  });
+});
+
+describe("Button pending", () => {
+  it("is busy at once but shows no spinner and keeps its words", () => {
+    const html = renderToStaticMarkup(
+      <Button pending>
+        <svg data-icon="inline-start" />
+        Save
+      </Button>,
+    );
+
+    expect(html).toContain('aria-busy="true"');
+    expect(html).toContain(">Save<");
+    /* The spinner and the pale look wait 200ms, so a quick save never flashes. */
+    expect(html).not.toContain('data-slot="spinner"');
+    expect(html).not.toContain(" data-pending=");
+    expect(html).not.toContain(" disabled=");
+  });
+
+  it("is not busy when nothing runs", () => {
+    expect(renderToStaticMarkup(<Button>Save</Button>)).not.toContain(
+      " aria-busy=",
+    );
+  });
+
+  it("hides its own icon and turns pale once the spinner shows", () => {
+    const base = classes({});
+
+    expect(base).toContain("data-pending:opacity-50");
+    expect(base).toContain(
+      "data-pending:[&>svg:not([data-slot=spinner])]:hidden",
     );
   });
 });

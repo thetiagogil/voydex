@@ -1,3 +1,7 @@
+"use client";
+
+import { Spinner } from "@/shared/components/ui/spinner";
+import { useLateFlag } from "@/shared/hooks/use-late-flag";
 import { cn } from "@/shared/utils/cn";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -25,9 +29,15 @@ import { cva, type VariantProps } from "class-variance-authority";
  * `TextLink`, not a button. A switched-off button keeps its own colour, paler
  * and without its shadow, whether it is `disabled` or only `aria-disabled`
  * (one that keeps focus).
+ *
+ * `pending` is the one look of a button whose action is running (a save, a
+ * restore, a log in): it ignores presses at once, keeps its focus and its
+ * words, and once the wait passes 200ms it turns pale as if switched off and
+ * a `Spinner` takes its icon's place (before the words when it has none). A
+ * button never swaps its words for "Saving…".
  */
 const buttonStyles = cva(
-  "group/button relative inline-flex shrink-0 items-center justify-center rounded-full bg-clip-padding border-[1.5px] border-transparent font-sans whitespace-nowrap transition-[background-color,color,box-shadow] duration-120 ease-out select-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-invalid:border-danger [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus-ring",
+  "group/button relative inline-flex shrink-0 items-center justify-center rounded-full bg-clip-padding border-[1.5px] border-transparent font-sans whitespace-nowrap transition-[background-color,color,box-shadow] duration-120 ease-out select-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-busy:cursor-wait data-pending:opacity-50 data-pending:shadow-none data-pending:[&>svg:not([data-slot=spinner])]:hidden aria-invalid:border-danger [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 focus-ring",
   {
     variants: {
       variant: {
@@ -138,22 +148,40 @@ const buttonStyles = cva(
 const buttonVariants = (options?: Parameters<typeof buttonStyles>[0]) =>
   cn(buttonStyles(options));
 
+const ignorePress = (event: { preventDefault: () => void }) => {
+  event.preventDefault();
+};
+
 const Button = ({
   className,
   variant = "default",
   size = "default",
   wrap,
+  pending = false,
+  onClick,
+  children,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonStyles>) => {
+}: ButtonPrimitive.Props &
+  VariantProps<typeof buttonStyles> & {
+    /* The action this button started is running. */
+    pending?: boolean;
+  }) => {
+  const showPending = useLateFlag(pending);
   return (
     <ButtonPrimitive
       data-slot="button"
       data-control="button"
       data-variant={variant}
       data-size={size}
+      data-pending={showPending ? "" : undefined}
       className={cn(buttonVariants({ variant, size, wrap, className }))}
+      onClick={pending ? ignorePress : onClick}
       {...props}
-    />
+      aria-busy={pending || undefined}
+    >
+      {showPending ? <Spinner data-icon="inline-start" aria-hidden /> : null}
+      {children}
+    </ButtonPrimitive>
   );
 };
 

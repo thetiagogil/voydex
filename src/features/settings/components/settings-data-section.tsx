@@ -39,7 +39,6 @@ import { DetailSectionCard } from "@/shared/components/detail-section-card";
 import { NeedsInternet } from "@/shared/components/needs-internet";
 import { SettingsRow } from "@/shared/components/settings-row";
 import { Button } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 const keptLine =
   "It backs up by itself after each change, and your account keeps the last 3.";
@@ -83,16 +82,12 @@ const AccountBackupRow = () => {
               type="button"
               variant="secondary"
               className={SETTINGS_ACTION_CLASS_NAME}
-              disabled={saving || offline || status.status === "off"}
-              aria-busy={saving}
+              disabled={offline || status.status === "off"}
+              pending={saving}
               onClick={() => void backUpNow()}
             >
-              {saving ? (
-                <Spinner data-icon="inline-start" />
-              ) : (
-                <AppIcon icon={appIcons.devices.account} inline="start" />
-              )}
-              {saving ? "Backing up..." : "Back up now"}
+              <AppIcon icon={appIcons.devices.account} inline="start" />
+              Back up now
             </Button>
           )}
         </NeedsInternet>
@@ -224,15 +219,10 @@ export const SettingsDataSection = ({ signedIn }: { signedIn: boolean }) => {
           type="button"
           variant="secondary"
           className={SETTINGS_ACTION_CLASS_NAME}
-          disabled={saving}
-          aria-busy={saving}
+          pending={saving}
           onClick={() => void save()}
         >
-          {saving ? (
-            <Spinner data-icon="inline-start" />
-          ) : (
-            <AppIcon icon={appIcons.actions.download} inline="start" />
-          )}
+          <AppIcon icon={appIcons.actions.download} inline="start" />
           Export
         </Button>
       </SettingsRow>
