@@ -1,5 +1,3 @@
-import fs from "node:fs";
-
 import { expect, test, type Page } from "../support/test";
 
 import { forTheAnswer } from "../support/actions";
@@ -13,10 +11,8 @@ import { startPlay, uniquePlayName } from "../support/plays";
  * size, chips and fields 36 or 48px, tags 28 or 36px, badges 24 or 28px,
  * a link on its own line 36px;
  * the same on a phone, where a tap reaches past what is drawn. The
- * voydex-components skill lists the sizes. Today's known misses are in
- * `scripts/design/control-looks-allow.json` (`measured`), each with what
- * removes it; a miss there that no longer shows fails too, so the list
- * only shrinks.
+ * voydex-components skill lists the sizes. Any miss fails: there is no
+ * list of known ones.
  */
 
 type Measured = {
@@ -27,20 +23,6 @@ type Measured = {
   slot: string;
   variant: string;
 };
-
-type AllowedMeasure = {
-  height: number;
-  removedBy: string;
-  size: string;
-  slot: string;
-  /* The miss is a corner that is not round, at a right height or not. */
-  notPill?: boolean;
-  viewport: "desktop" | "phone";
-};
-
-const allowList = JSON.parse(
-  fs.readFileSync("scripts/design/control-looks-allow.json", "utf8"),
-) as { measured?: AllowedMeasure[] };
 
 /* What each slot may measure, by its `data-size`. */
 const heights: Record<string, Record<string, number[]>> = {
@@ -193,14 +175,7 @@ const expectedFor = (control: Measured) => {
   return bySize[control.size] ?? bySize[""] ?? [];
 };
 
-const allowKey = (entry: AllowedMeasure) =>
-  `${entry.slot} ${entry.size || "-"} ${entry.height}px${entry.notPill ? " not a pill" : ""}`;
-
-const checkPages = async (
-  page: Page,
-  viewport: "desktop" | "phone",
-  paths: readonly string[],
-) => {
+const checkPages = async (page: Page, paths: readonly string[]) => {
   const misses = new Map<string, string[]>();
 
   for (const path of paths) {
@@ -228,20 +203,12 @@ const checkPages = async (
     }
   }
 
-  const allowed = (allowList.measured ?? []).filter(
-    (entry) => entry.viewport === viewport,
-  );
-  const allowedKeys = new Set(allowed.map(allowKey));
-  const unexpected = [...misses].filter(([key]) => !allowedKeys.has(key));
-
   expect(
-    unexpected.map(
+    [...misses].map(
       ([key, where]) => `${key}: ${[...new Set(where)].join(", ")}`,
     ),
     "controls off their size (see the voydex-components skill)",
   ).toEqual([]);
-
-  return [...misses.keys()];
 };
 
 /* The app's own pages, without a Play and with one. */
@@ -284,25 +251,15 @@ test("every shared control stands at its size on every page @phone", async ({
 }) => {
   test.setTimeout(300_000);
 
-  const viewport =
-    (page.viewportSize()?.width ?? 0) < 768 ? "phone" : "desktop";
   const playId = await startPlay(page, {
     game: "Pokémon Red, 1996",
     name: uniquePlayName("Same job"),
     partner: "Squirtle",
   });
 
-  const seen = await checkPages(page, viewport, [
+  await checkPages(page, [
     "/login",
     ...appPages,
     ...playViews.map((view) => `/app/plays/play${view}?id=${playId}`),
   ]);
-
-  /* A known miss that no longer shows comes off the list. */
-  const stale = (allowList.measured ?? [])
-    .filter((entry) => entry.viewport === viewport)
-    .map(allowKey)
-    .filter((key) => !seen.includes(key));
-
-  expect(stale, "allowed misses that no longer show").toEqual([]);
 });

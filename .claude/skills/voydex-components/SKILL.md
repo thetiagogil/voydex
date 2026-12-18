@@ -88,11 +88,9 @@ component and its row.
   look rules (`scripts/design/check-control-looks.mjs`) fail when a screen
   sets anything but layout on a shared control, draws a raw button or link
   as a control, or exports a look in a `…ClassName` for others to wear.
-  Today's offenders are in `scripts/design/control-looks-allow.json`, each
-  with what removes it; the counts must match exactly, so the list only
-  shrinks.
+  There is no allow list: every finding fails.
 - `e2e/app/same-job.spec.ts` (a browser test, run on the Mac before a UI
   pull request merges): measures every shared control and label on every
   page, desktop and phone, by its `data-control` and `data-size`, and fails
-  on one off its height or not a pill. Its known misses are the allow
-  list's `measured` part. A new shared control gets `data-control`.
+  on one off its height or not a pill, with no known misses allowed. A new
+  shared control gets `data-control`.
