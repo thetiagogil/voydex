@@ -56,14 +56,15 @@ const PlayDetailChips = ({
 
 /*
  * What a Play records but its head has no room for: when it started (and
- * when it last changed, under it) as a figure, then its rules and tags. The
+ * when it last changed, under it) as a figure under its label, then its rules and tags. The
  * head already says its playtime, status and trainer. A list with nothing in
  * it is left out.
  */
 const PlayDetailsBody = ({ data }: { data: MainlinePlayShellData }) => (
   <div className="grid gap-4">
     <StatTile
-      label="Started"
+      label="Started on"
+      labelFirst
       value={formatPlayDate(data.play.started_on, "Not recorded")}
     >
       Last updated{" "}

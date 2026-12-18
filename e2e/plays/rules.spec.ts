@@ -80,7 +80,9 @@ test.describe("Challenge rules", () => {
     const started = details.locator(".tile");
 
     await expect(started).toHaveCount(1);
-    await expect(started.getByText("Started", { exact: true })).toBeVisible();
+    await expect(
+      started.getByText("Started on", { exact: true }),
+    ).toBeVisible();
     await expect(started.getByText(/^Last updated/)).toBeVisible();
     await expect(details.getByText("Playtime")).toHaveCount(0);
 
