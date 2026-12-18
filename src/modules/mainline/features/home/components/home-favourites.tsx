@@ -24,6 +24,8 @@ export const HomeFavourites = ({
   favourites: FavouritePokemon[];
 }) => {
   const [open, setOpen] = useState<{
+    /* The hearted form's Codex entry; a relative opens on its species. */
+    codexHref?: string;
     entry: TrainerPokemonEntry;
     formId: number | null;
   } | null>(null);
@@ -42,13 +44,20 @@ export const HomeFavourites = ({
               favourite={favourite}
               selected={open?.formId === favourite.formId}
               size="sm"
-              onOpen={(entry) => setOpen({ entry, formId: favourite.formId })}
+              onOpen={(entry) =>
+                setOpen({
+                  codexHref: favourite.codexHref,
+                  entry,
+                  formId: favourite.formId,
+                })
+              }
             />
           </li>
         ))}
       </ul>
 
       <TrainerSpeciesSheet
+        codexHref={open?.codexHref}
         collectionHref={
           openEntry
             ? appRoutes.mainlineCollectionSpecies(openEntry.speciesSlug)

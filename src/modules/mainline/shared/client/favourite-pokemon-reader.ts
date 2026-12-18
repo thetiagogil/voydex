@@ -21,7 +21,10 @@ export type FavouritePokemonRows = {
     PokemonForm,
     "id" | "is_default" | "name" | "slug" | "species_id"
   >[];
-  species: Pick<PokemonSpecies, "id" | "name" | "national_number" | "slug">[];
+  species: Pick<
+    PokemonSpecies,
+    "evolution_family_id" | "id" | "name" | "national_number" | "slug"
+  >[];
 };
 
 export const readFavouritePokemonRows = async (
@@ -80,7 +83,7 @@ export const readFavouritePokemonRows = async (
         supabase
           .schema("reference")
           .from("pokemon_species")
-          .select("id, name, national_number, slug")
+          .select("evolution_family_id, id, name, national_number, slug")
           .in("id", ids)
           .order("id", { ascending: true })
           .range(from, to),

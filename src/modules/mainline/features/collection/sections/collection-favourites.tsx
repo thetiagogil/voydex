@@ -15,7 +15,11 @@ import {
   type FavouriteKind,
   type FavouriteSort,
 } from "@/modules/mainline/features/collection/data/favourite-pokemon-browse-model";
-import type { FavouritePokemon } from "@/modules/mainline/shared/data/favourite-pokemon-model";
+import {
+  findOpenFavourite,
+  getFavouriteSheetEntry,
+  type FavouritePokemon,
+} from "@/modules/mainline/shared/data/favourite-pokemon-model";
 import {
   getTrainerFamilyEntries,
   type TrainerPokemonEntry,
@@ -46,9 +50,9 @@ const sortOrder: FavouriteSort[] = ["recent", "dex", "used"];
 
 /*
  * Collection's Favourites: every Pokémon you hearted in the Codex, newest
- * first, under the same toolbar as the Pokémon view. One that has joined
- * your teams opens its sheet; one that hasn't yet is the same card in its
- * type's colour at "0 Plays", opening its Codex entry.
+ * first, under the same toolbar as the Pokémon view. Every one opens its
+ * sheet: one that has joined your teams with its Plays, one that hasn't yet
+ * (the same card in white, at "0 Plays") saying it has no Plays yet.
  */
 export const CollectionFavourites = ({
   entries,
@@ -74,8 +78,10 @@ export const CollectionFavourites = ({
     () => filterAndSortFavourites(favourites, filters, generations),
     [favourites, filters, generations],
   );
+  const openFavourite = findOpenFavourite(favourites, open);
   const openEntry =
-    entries.find((entry) => entry.speciesId === open?.speciesId) ?? null;
+    entries.find((entry) => entry.speciesId === open?.speciesId) ??
+    (openFavourite ? getFavouriteSheetEntry(openFavourite) : null);
   const resetList = () => {
     setFilters(defaultFavouriteFilters);
   };
@@ -117,10 +123,10 @@ export const CollectionFavourites = ({
                 <FavouritePokemonCard
                   favourite={favourite}
                   selected={open?.formId === favourite.formId}
-                  onOpen={(owned) =>
+                  onOpen={(entry) =>
                     setOpen({
                       formId: favourite.formId,
-                      speciesId: owned.speciesId,
+                      speciesId: entry.speciesId,
                     })
                   }
                 />
@@ -136,6 +142,11 @@ export const CollectionFavourites = ({
         )}
 
         <TrainerSpeciesSheet
+          codexHref={
+            open?.formId === openFavourite?.formId
+              ? openFavourite?.codexHref
+              : undefined
+          }
           entry={openEntry}
           family={openEntry ? getTrainerFamilyEntries(entries, openEntry) : []}
           onOpenSpecies={(relative) =>

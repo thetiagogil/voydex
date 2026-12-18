@@ -10,8 +10,13 @@ import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/dat
 
 /* One hearted form, as the Collection's Favourites draws it. */
 export type FavouritePokemon = {
-  /* Its Codex entry on the hearted form, opening where that form is found. */
+  /*
+   * Its Codex entry on the hearted form, opening where that form is found:
+   * where its sheet's "Open in Codex" leads.
+   */
   codexHref: string;
+  /* Its species' evolution family, for the sheet's family with you. */
+  evolutionFamilyId: number | null;
   /* When it was hearted, for Newest heart. */
   favouritedAt: string;
   formId: number;
@@ -25,13 +30,56 @@ export type FavouritePokemon = {
    */
   owned: TrainerPokemonEntry | null;
   speciesId: number;
+  speciesSlug: string;
   types: TrainerPokemonType[];
 };
 
 /*
- * Every favourite, newest heart first, each with its Codex entry and, when
- * the species has joined your teams, its Collection entry. A form the
- * reference no longer has is left out.
+ * What a favourite's sheet shows: its Collection entry once it has joined
+ * one of your teams, and until then the same Pokémon with no Plays, so
+ * every favourite opens the same sheet ("No Plays yet").
+ */
+export const getFavouriteSheetEntry = (
+  favourite: FavouritePokemon,
+): TrainerPokemonEntry =>
+  favourite.owned ?? {
+    evolutionFamilyId: favourite.evolutionFamilyId,
+    firstUsedAt: null,
+    gameNames: [],
+    imageUrl: favourite.imageUrl,
+    lastUsedAt: null,
+    members: [],
+    momentIdByPlayId: {},
+    name: favourite.name,
+    nationalNumber: favourite.nationalNumber,
+    onTeamNow: false,
+    playIds: [],
+    plays: [],
+    shiny: false,
+    speciesId: favourite.speciesId,
+    speciesSlug: favourite.speciesSlug,
+    types: favourite.types,
+  };
+
+/*
+ * The favourite whose sheet is open: the hearted form that opened it, or,
+ * for a species opened from its family, that species' newest heart. Two
+ * forms of one species are two favourites, so the form decides first.
+ */
+export const findOpenFavourite = (
+  favourites: readonly FavouritePokemon[],
+  open: { formId: number | null; speciesId: number } | null,
+) =>
+  open
+    ? (favourites.find((favourite) => favourite.formId === open.formId) ??
+      favourites.find((favourite) => favourite.speciesId === open.speciesId) ??
+      null)
+    : null;
+
+/*
+ * Every favourite, newest heart first, each with its Collection entry when
+ * the species has joined your teams. A form the reference no longer has is
+ * left out.
  */
 export const buildFavouritePokemon = (
   rows: FavouritePokemonRows,
@@ -65,6 +113,7 @@ export const buildFavouritePokemon = (
         codexHref: form.is_default
           ? speciesHref
           : `${speciesHref}?${new URLSearchParams({ form: form.slug })}`,
+        evolutionFamilyId: species.evolution_family_id,
         favouritedAt: favourite.created_at,
         formId: form.id,
         imageUrl: getPokemonFormImageUrl(form),
@@ -72,6 +121,7 @@ export const buildFavouritePokemon = (
         nationalNumber: species.national_number,
         owned: entryBySpeciesId.get(species.id) ?? null,
         speciesId: species.id,
+        speciesSlug: species.slug,
         types: getTypes(form.id),
       },
     ];

@@ -82,7 +82,7 @@ test.describe("Codex: favourites", () => {
     await page.reload({ waitUntil: "networkidle" });
     await expect(heart(page)).toHaveAttribute("aria-pressed", "false");
 
-    /* Hearted again, it waits in Collection's Favourites, opening its entry. */
+    /* Hearted again, it waits in Collection's Favourites, opening its sheet. */
     await setHeart(page, true);
     await page.reload({ waitUntil: "networkidle" });
     await expect(heart(page)).toHaveAttribute("aria-pressed", "true");
@@ -106,12 +106,25 @@ test.describe("Codex: favourites", () => {
     }
     const card = page
       .getByRole("region", { name: "Your favourites" })
-      .getByRole("link", {
+      .getByRole("button", {
         name: new RegExp(`^${subject.name} ${subject.number} 0 Plays`),
       });
 
-    await expect(card).toHaveAttribute("href", subject.codexHref);
     await expectAccessible(page);
+
+    /* Never on a team, it opens the same sheet as any of yours: no Plays yet. */
+    await card.click();
+    const sheet = page.getByRole("dialog", { name: subject.name });
+
+    await expect(sheet.getByRole("heading", { name: "Plays" })).toBeVisible();
+    await expect(sheet.getByText("No Plays yet.")).toBeVisible();
+    await expect(sheet.getByText("In your Collection")).toHaveCount(0);
+    await expect(
+      sheet.getByRole("link", { name: "Open in Codex" }),
+    ).toHaveAttribute("href", subject.codexHref);
+    await expectAccessible(page);
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeHidden();
 
     /* The Pokémon view's toolbar: Show splits used from not yet. */
     const { close, filters } = await openFilters(page);
