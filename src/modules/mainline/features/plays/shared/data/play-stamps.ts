@@ -57,11 +57,6 @@ export type PlayStamp = {
   /* What earns it, in a line, for its tip: who you beat and where. */
   description?: string | null;
   kind: PlayStampKind;
-  /*
-   * What the stamp card prints under it: "Grass" for the Grass Badge, "Lana"
-   * for Lana's trial, "Hala" for his Grand Trial.
-   */
-  label: string;
   milestoneId: number;
   /* The milestone type, which picks a League stamp's icon. */
   milestoneTypeSlug: string | null;
@@ -155,25 +150,6 @@ export const getMilestoneBadge = ({
     ...(ref.order === null ? {} : { order: ref.order }),
     type,
   };
-};
-
-/*
- * What the stamp card prints under a stamp: a badge without its "Badge", a
- * trial by its captain (or place) and a Grand Trial by its kahuna: "Lana"
- * for Lana's Trial, "Hala" for Hala's Grand Trial.
- */
-export const getPlayStampLabel = (kind: PlayStamp["kind"], name: string) => {
-  if (kind === "gym") {
-    return name.replace(/ Badge$/, "");
-  }
-
-  if (kind === "trial") {
-    return name.replace(/(['’]s)? Trial$/, "");
-  }
-
-  return kind === "grand-trial"
-    ? name.replace(/(['’]s)? Grand Trial$/, "")
-    : name;
 };
 
 /* The first stamp not yet earned is the next one. */

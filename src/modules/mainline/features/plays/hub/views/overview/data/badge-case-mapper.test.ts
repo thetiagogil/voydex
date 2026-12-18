@@ -114,14 +114,14 @@ describe("buildMainlinePlayBadgeCase", () => {
 
     expect(
       badgeCase?.stamps.map((stamp) => [
-        stamp.label,
+        stamp.name,
         stamp.kind,
         stamp.state,
         stamp.badge,
       ]),
     ).toEqual([
       [
-        "Ilima",
+        "Ilima's Trial",
         "trial",
         "earned",
         {
@@ -131,7 +131,7 @@ describe("buildMainlinePlayBadgeCase", () => {
         },
       ],
       [
-        "Hala",
+        "Hala's Grand Trial",
         "grand-trial",
         "next",
         { imageUrl: null, isWide: true, type: "fighting" },

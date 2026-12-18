@@ -5,7 +5,6 @@ import {
   describePlayStamp,
   getMilestoneBadge,
   getMilestoneBadgeTypeId,
-  getPlayStampLabel,
   getPlayStampStates,
   getTypedStampKind,
   inBadgeOrder,
@@ -90,19 +89,6 @@ describe("play stamps", () => {
     expect(
       getPlayStampStates([true, false, true, false], (earned) => earned),
     ).toEqual(["earned", "next", "earned", "todo"]);
-  });
-
-  it("prints a badge without its Badge and the League by name", () => {
-    expect(getPlayStampLabel("gym", "Grass Badge")).toBe("Grass");
-    expect(getPlayStampLabel("league", "Champion Leon")).toBe("Champion Leon");
-  });
-
-  it("prints a trial by its captain and a Grand Trial by its kahuna", () => {
-    expect(getPlayStampLabel("trial", "Lana's Trial")).toBe("Lana");
-    expect(getPlayStampLabel("trial", "Vast Poni Canyon Trial")).toBe(
-      "Vast Poni Canyon",
-    );
-    expect(getPlayStampLabel("grand-trial", "Hala's Grand Trial")).toBe("Hala");
   });
 
   it("stamps gyms, and the trials that hand out a Z-Crystal", () => {

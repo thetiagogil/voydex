@@ -250,6 +250,40 @@ test.describe("Progress", () => {
     await expect(recordedCount).toBeVisible();
   });
 
+  test("keeps the stamp card a small row beside Hide recorded", async ({
+    page,
+  }) => {
+    /* Red's nine stamps at 1280, and Ultra Sun's thirteen at 1024, where they scroll. */
+    const ultraSunId = await startPlay(page, {
+      game: "Pokémon Ultra Sun, 2017",
+      name: uniquePlayName("Stamp row"),
+      partner: null,
+    });
+
+    for (const [id, width] of [
+      [playId, 1280],
+      [ultraSunId, 1024],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/app/plays/play/progress/story?id=${id}`, {
+        waitUntil: "networkidle",
+      });
+      const stamps = page.getByRole("region", { name: /^Stamp card/ });
+      const hide = page.getByRole("switch", { name: "Hide recorded" });
+
+      await expect(stamps).toBeVisible();
+      const stampsBox = await stamps.boundingBox();
+      const hideBox = await hide.boundingBox();
+      if (!stampsBox || !hideBox) throw new Error("No stamp card or switch.");
+
+      /* One small line, before the switch on the same line, not a band of its own. */
+      expect(stampsBox.height).toBeLessThanOrEqual(64);
+      expect(stampsBox.x + stampsBox.width).toBeLessThan(hideBox.x);
+      expect(stampsBox.y).toBeLessThan(hideBox.y + hideBox.height);
+      expect(stampsBox.y + stampsBox.height).toBeGreaterThan(hideBox.y);
+    }
+  });
+
   test("opens a milestone from its stamp", async ({ page }) => {
     /* Wait for the page to finish loading, so the first tap is heard. */
     await page.goto(`/app/plays/play/progress/story?id=${playId}`, {

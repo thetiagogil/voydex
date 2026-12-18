@@ -1,5 +1,4 @@
 import {
-  getPlayStampLabel,
   getPlayStampStates,
   getTypedStampKind,
   inBadgeOrder,
@@ -64,7 +63,6 @@ export const buildStoryStamps = (
       completedAt: milestone.completedAt,
       description: milestone.description,
       kind,
-      label: getPlayStampLabel(kind, milestone.name),
       milestoneId: milestone.id,
       milestoneTypeSlug: milestone.typeSlug,
       name: milestone.name,

@@ -213,9 +213,9 @@ const BattleTip = ({ battle }: { battle: StoryMatchupBattle }) => {
 
 /*
  * One battle's button: a line with who you face, their kind and levels and
- * where it stands, or beside the route among others a short card, two
- * across, its verdict and levels at its end. Beside the route their team
- * waits in its tip.
+ * where it stands, or beside the route a short card with only who you face,
+ * their kind and its verdict, so it takes little room. Beside the route
+ * their team and levels wait in its tip.
  */
 const BattleButton = ({
   battle,
@@ -233,27 +233,27 @@ const BattleButton = ({
       id={getStoryBattleRowId(battle.id)}
       type="button"
       onClick={() => onSelect(battle)}
-      className="focus-ring tile-link flex w-full items-center gap-4 text-left"
+      className={cn(
+        "focus-ring tile-link flex w-full items-center text-left",
+        short ? "gap-3" : "gap-4",
+      )}
     >
-      <BattleFace battle={battle} className="size-10" markClassName="size-5" />
+      <BattleFace
+        battle={battle}
+        className={short ? "size-9" : "size-10"}
+        markClassName={short ? "size-4" : "size-5"}
+      />
       {short ? (
         <>
-          <span className="grid min-w-0 flex-1 justify-items-start gap-0.5">
-            <b className="text-ink copy-strong max-w-full truncate">
-              {battle.name}
-            </b>
+          <span className="grid min-w-0 flex-1">
+            <b className="text-ink copy-strong truncate">{battle.name}</b>
             {battle.kind ? (
-              <StatusBadge dot={false} className="max-w-full shrink-0">
+              <span className="text-ink-3 copy-meta truncate">
                 {battle.kind}
-              </StatusBadge>
+              </span>
             ) : null}
           </span>
-          <span className="grid shrink-0 justify-items-end gap-0.5">
-            <BattleState battle={battle} />
-            <span className="text-ink-3 copy-meta tabular-nums">
-              {battle.partyLevels}
-            </span>
-          </span>
+          <BattleState battle={battle} />
         </>
       ) : (
         <>
@@ -296,8 +296,8 @@ const BattleButton = ({
 
 /*
  * The battles at a milestone: in its sheet one line each, and beside the
- * route, where there are several, short cards two across. Each opens its
- * report, where their team and how yours reads against it live.
+ * route short cards, two across where there is room. Each opens its report,
+ * where their team and how yours reads against it live.
  */
 export const StoryMilestoneBattles = ({
   battles,
@@ -309,8 +309,6 @@ export const StoryMilestoneBattles = ({
   inCard?: boolean;
   onSelect: (battle: StoryMatchupBattle) => void;
 }) => {
-  const short = inCard && battles.length > 1;
-
   return battles.length ? (
     <SheetSection
       heading={inCard ? "label" : "title"}
@@ -319,7 +317,7 @@ export const StoryMilestoneBattles = ({
       <ul
         className={cn(
           "grid gap-2",
-          short && "grid-cols-[repeat(auto-fill,minmax(15rem,1fr))]",
+          inCard && "grid-cols-[repeat(auto-fill,minmax(15rem,1fr))]",
         )}
       >
         {battles.map((battle) => (
@@ -327,7 +325,7 @@ export const StoryMilestoneBattles = ({
             <BattleButton
               battle={battle}
               onSelect={onSelect}
-              short={short}
+              short={inCard}
               withTip={inCard}
             />
           </li>

@@ -699,14 +699,14 @@ describe("buildStoryProgressModel", () => {
 
     expect(
       model.scopes[0]?.stamps?.map((stamp) => [
-        stamp.label,
+        stamp.name,
         stamp.kind,
         stamp.state,
         stamp.badge,
       ]),
     ).toEqual([
       [
-        "Grass",
+        "Grass Badge",
         "gym",
         "earned",
         {
@@ -714,7 +714,7 @@ describe("buildStoryProgressModel", () => {
           type: "grass",
         },
       ],
-      ["Water", "gym", "next", { imageUrl: null, type: "water" }],
+      ["Water Badge", "gym", "next", { imageUrl: null, type: "water" }],
       ["Champion Leon", "league", "todo", null],
       ["Elite Four", "league", "todo", null],
     ]);
@@ -775,14 +775,14 @@ describe("buildStoryProgressModel", () => {
 
     expect(
       model.scopes[0]?.stamps?.map((stamp) => [
-        stamp.label,
+        stamp.name,
         stamp.kind,
         stamp.state,
         stamp.badge,
       ]),
     ).toEqual([
       [
-        "Ilima",
+        "Ilima's Trial",
         "trial",
         "earned",
         {
@@ -792,7 +792,7 @@ describe("buildStoryProgressModel", () => {
         },
       ],
       [
-        "Hala",
+        "Hala's Grand Trial",
         "grand-trial",
         "next",
         { imageUrl: null, isWide: true, type: "fighting" },

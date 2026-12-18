@@ -15,8 +15,8 @@ import type { Locator, Page } from "@playwright/test";
  * its line's height. A control the page keeps under something else (a
  * pinned bar) is measured by its box and its reach.
  *
- * Either way a row of small marks (`data-small-marks`: Story's stamp
- * card, the activity squares) keeps its marks small.
+ * Either way a row of small marks (`data-small-marks`: the activity
+ * squares) keeps its marks small.
  */
 export const findSmallTaps = (
   page: Page,
