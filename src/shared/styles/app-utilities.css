@@ -914,24 +914,17 @@
 
 /*
  * A pale ground: the wall beside a section's title, the page band, a
- * switch's grey track, a list down a page's side. On white the hover fill
- * (`bg-hover`) is the pale blue, but on a pale ground the same blue barely
- * shows, so here a control with no fill of its own turns white under the
- * pointer instead, with the thin outline where it has none (#35). A white
- * control on it (a secondary button, a card) keeps the pale blue hover, and
+ * switch's grey track, a list down a page's side. The hover fill
+ * (`bg-hover`) is one blue everywhere, but the pale blue that shows on white
+ * barely shows here, so here it is a step deeper (`--hover-deep`, #35). A
+ * white control on it (a secondary button, a card) keeps the pale blue, and
  * so does everything inside that white.
  */
 @utility pale-ground {
-  --hover-on: var(--surface);
-  --hover-ring: inset 0 0 0 1.5px var(--lip);
+  --hover-on: var(--hover-deep);
 
   & :where(.bg-surface) {
     --hover-on: initial;
-    --hover-ring: 0 0 #0000;
-  }
-
-  & :where(.border-lip) {
-    --hover-ring: 0 0 #0000;
   }
 }
 

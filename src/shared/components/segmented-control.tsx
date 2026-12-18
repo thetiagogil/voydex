@@ -248,7 +248,7 @@ export const SegmentedControl = <TValue extends string>({
           variant !== "tabs" &&
             !isActive &&
             !isDisabled &&
-            "hover:text-ink hover:bg-hover hover:shadow-(--hover-ring)",
+            "hover:text-ink hover:bg-hover",
           /*
            * Inside a scrolling track the ring is drawn within the option, so
            * the track's edge never cuts it.
