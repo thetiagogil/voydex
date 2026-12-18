@@ -29,6 +29,7 @@ import {
   SelectValue,
 } from "@/shared/components/ui/select";
 import { cn } from "@/shared/utils/cn";
+import { toSearchText } from "@/shared/utils/search-text";
 import { TipNamed } from "@/shared/components/tip-parts";
 
 const EMPTY_SELECT_VALUE = "";
@@ -141,12 +142,6 @@ export const groupSelectOptions = (
  * Searching ignores case and accents, so "pokedex" finds "Pokédex", and it
  * reads the group too, so "berries" lists every berry.
  */
-const toSearchText = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLowerCase();
-
 export const matchesSelectQuery = (
   option: SelectControlOption,
   query: string,

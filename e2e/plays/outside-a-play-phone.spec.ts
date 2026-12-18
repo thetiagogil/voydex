@@ -374,4 +374,131 @@ test.describe("Outside a Play on a phone", () => {
     await page.waitForURL(/\/app\/plays\/play\?id=[0-9a-f-]{36}$/);
     await expect(titleBar(page)).toContainText("Sword Journey");
   });
+
+  test("New Play's steps are lists that fit every phone width @phone", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+
+    for (const [width, height] of [
+      [320, 568],
+      [360, 740],
+      [390, 844],
+    ] as const) {
+      const at = (what: string) => `${what} at ${width}`;
+
+      await page.setViewportSize({ width, height });
+      await page.goto("/app?new=1", { waitUntil: "networkidle" });
+      const dialog = page.getByRole("dialog", { name: "New Play" });
+      const steps = dialog.getByRole("list", { name: "Steps" });
+      const games = dialog.getByRole("listbox", { name: "Games" });
+
+      /* The steps are their marks alone: 1, 2, 3. */
+      await expect(steps).toBeVisible();
+      for (const word of ["Game", "Partner", "Name"]) {
+        const label = steps.getByText(word, { exact: true });
+        expect
+          .soft((await label.boundingBox())?.width ?? 0, at(word))
+          .toBeLessThanOrEqual(1);
+      }
+
+      /* One: a search over the games, newest generation first. */
+      await expect(
+        dialog.getByRole("group", { name: "Jump to a generation" }),
+      ).toBeHidden();
+      await expect(games.getByRole("group").first()).toHaveAttribute(
+        "aria-label",
+        "Generation IX",
+      );
+      const search = dialog.getByRole("searchbox", { name: "Search games" });
+      /* No case or accents: "pokemon" finds "Pokémon". */
+      await search.fill("pokemon sun");
+      await expect(games.getByRole("option")).toHaveText([
+        /Pokémon Ultra Sun/,
+        /Pokémon Sun/,
+      ]);
+      await search.fill("");
+
+      const scarlet = games.getByRole("option", {
+        name: "Pokémon Scarlet, 2022",
+      });
+      await scarlet.click();
+      await expect(scarlet).toHaveAttribute("aria-selected", "true");
+      const check = (await scarlet.locator("svg").last().boundingBox())!;
+      expect.soft(check.width, at("game check")).toBe(16);
+      expect.soft(await overflow(page), at("game step")).toBe(0);
+      await dialog.getByRole("button", { name: "Next" }).click();
+
+      /* Two: one row per partner, whole names, the types still when picked. */
+      const partners = dialog.getByRole("group", { name: "First partners" });
+      const sprigatito = partners.getByRole("button", {
+        name: "Sprigatito is my partner",
+      });
+      const fuecoco = partners.getByRole("button", {
+        name: "Fuecoco is my partner",
+      });
+      const typesRight = async (tile: typeof sprigatito) =>
+        (await tile
+          .getByRole("img", { name: /^(Grass|Fire)$/ })
+          .boundingBox())!;
+
+      await expect(partners.getByRole("button")).toHaveCount(3);
+      const typesBefore = await typesRight(sprigatito);
+      await sprigatito.click();
+      await expect(sprigatito).toHaveAttribute("aria-pressed", "true");
+      const typesAfter = await typesRight(sprigatito);
+      const typesOther = await typesRight(fuecoco);
+
+      expect.soft(typesAfter.x, at("picked types")).toBe(typesBefore.x);
+      expect.soft(typesAfter.x, at("types line up")).toBe(typesOther.x);
+      expect
+        .soft(
+          (await sprigatito.locator("svg").last().boundingBox())!.width,
+          at("partner check"),
+        )
+        .toBe(16);
+      for (const name of ["Sprigatito", "Fuecoco", "Quaxly"]) {
+        const cut = await partners
+          .getByText(name, { exact: true })
+          .evaluate((label) => label.scrollWidth > label.clientWidth);
+        expect.soft(cut, at(`${name} whole`)).toBe(false);
+      }
+      await dialog.getByRole("button", { name: "Next" }).click();
+
+      /* Three: the cover and the partner, then the name in view. */
+      await expect(
+        dialog.getByRole("img", { name: "Pokémon Scarlet" }),
+      ).toBeInViewport();
+      /* The partner's art is decorative: it stands over its name. */
+      await expect(
+        dialog.getByText("Sprigatito", { exact: true }),
+      ).toBeInViewport();
+      await expect(
+        dialog.getByRole("textbox", { name: "Play name" }),
+      ).toBeInViewport();
+
+      /* The steps and the close stay on top while the fields scroll under them. */
+      const close = dialog.getByRole("button", { name: "Close New Play" });
+      await dialog.getByRole("button", { name: "More options" }).click();
+      await dialog
+        .getByRole("group", { name: "Challenge rules" })
+        .scrollIntoViewIfNeeded();
+      await expect(steps).toBeInViewport({ ratio: 1 });
+      await expect(close).toBeInViewport({ ratio: 1 });
+      const closeBox = (await close.boundingBox())!;
+      const covered = await page.evaluate(
+        ({ x, y }) =>
+          document
+            .elementFromPoint(x, y)
+            ?.closest("button")
+            ?.getAttribute("aria-label"),
+        {
+          x: closeBox.x + closeBox.width / 2,
+          y: closeBox.y + closeBox.height / 2,
+        },
+      );
+      expect.soft(covered, at("close on top")).toBe("Close New Play");
+      expect.soft(await overflow(page), at("name step")).toBe(0);
+    }
+  });
 });

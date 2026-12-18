@@ -98,4 +98,43 @@ describe("GameShelfPicker", () => {
     expect(markup.match(/>I<\/button>/g)).toHaveLength(1);
     expect(markup).toContain(">VIII</button>");
   });
+
+  describe("as a phone's list", () => {
+    const list = (props: Partial<Parameters<typeof GameShelfPicker>[0]>) =>
+      render({ layout: "list", ...props });
+    const order = (markup: string) =>
+      [...markup.matchAll(/role="option" data-game-slug="([^"]+)"/g)].map(
+        (match) => match[1],
+      );
+    const listTabStops = (markup: string) =>
+      [
+        ...markup.matchAll(
+          /data-game-slug="([^"]+)"[^>]*aria-selected="(?:true|false)"[^>]*tabindex="0"/g,
+        ),
+      ].map((match) => match[1]);
+
+    it("searches, then lists every game newest generation first", () => {
+      const markup = list({});
+
+      expect(markup).toContain('aria-label="Search games"');
+      expect(markup).not.toContain("Jump to a generation");
+      expect(markup.indexOf("Generation VIII")).toBeLessThan(
+        markup.indexOf("Generation I<"),
+      );
+      expect(order(markup)).toEqual(["sword", "blue", "red"]);
+    });
+
+    it("is one tab stop: the picked game, else the newest", () => {
+      expect(listTabStops(list({ value: "blue" }))).toEqual(["blue"]);
+      expect(listTabStops(list({}))).toEqual(["sword"]);
+    });
+
+    it("marks only the picked game, with a 16px check", () => {
+      const markup = list({ value: "red" });
+
+      expect(markup.match(/aria-selected="true"/g)).toHaveLength(1);
+      expect(markup).toMatch(/data-game-slug="red"[^>]*aria-selected="true"/);
+      expect(markup.match(/<svg[^>]*size-4 /g)).toHaveLength(1);
+    });
+  });
 });

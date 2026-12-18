@@ -5,8 +5,7 @@ import { cn } from "@/shared/utils/cn";
 /*
  * Where you are in a few steps (New Play): the step you're on is the blue
  * disc, a step ahead stays quiet, and a finished step is a tick that takes
- * you back. On a phone a step shows its mark alone, the one you're on keeps
- * its word.
+ * you back. On a phone every step shows its mark alone: 1, 2, 3.
  */
 export const StepTrail = ({
   className,
@@ -60,9 +59,7 @@ export const StepTrail = ({
               )}
             >
               <StepNumber number={number} quiet={!isCurrent} />
-              <span className={isCurrent ? undefined : "max-sm:sr-only"}>
-                {label}
-              </span>
+              <span className="max-sm:sr-only">{label}</span>
             </span>
           )}
         </li>

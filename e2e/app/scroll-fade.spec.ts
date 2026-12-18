@@ -254,12 +254,14 @@ test.describe("Rows that scroll sideways", () => {
     expect(await duration(row)).toBeLessThan(0.001);
   });
 
-  test("fade on New Play's game picker and its generation marks @phone", async ({
+  test("fade on New Plan's game picker and its generation marks @phone", async ({
     page,
   }) => {
+    /* New Plan keeps the cover shelf on a phone (New Play has a list there). */
     await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto("/app?new=1");
-    const dialog = page.getByRole("dialog", { name: "New Play" });
+    await page.goto("/app/plans", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "New Plan" }).first().click();
+    const dialog = page.getByRole("dialog", { name: "New Plan" });
     const covers = dialog.getByRole("listbox", { name: "Games" });
     const marks = dialog
       .getByRole("group", { name: "Jump to a generation" })
