@@ -8,7 +8,6 @@ import { AppIcon, appIcons } from "@/shared/components/app-icon";
 import { Link } from "@/shared/components/link";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 import { MainlinePlannerPage } from "../mainline-planner-page";
@@ -97,14 +96,10 @@ export const CodexPlanTeam = ({
         type="button"
         variant="secondary"
         aria-haspopup="dialog"
-        aria-busy={isOpening}
+        pending={isOpening}
         onClick={open}
       >
-        {isOpening ? (
-          <Spinner data-icon="inline-start" />
-        ) : (
-          <AppIcon icon={appIcons.product.team} inline="start" />
-        )}
+        <AppIcon icon={appIcons.product.team} inline="start" />
         Plan a team
       </Button>
       <OverlayDialog

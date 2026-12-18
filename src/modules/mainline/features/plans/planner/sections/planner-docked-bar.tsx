@@ -17,7 +17,6 @@ import {
 } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { DockedBar } from "@/shared/components/docked-bar";
 import { Button } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 type PlannerDockedBarProps = {
   byId: Map<number, PlannerPokemon>;
@@ -121,10 +120,10 @@ export const PlannerDockedBar = ({
               {(offline) => (
                 <Button
                   type="button"
-                  disabled={!canSave || isSaving || offline}
+                  disabled={!canSave || offline}
                   onClick={onSave}
+                  pending={isSaving}
                 >
-                  {isSaving ? <Spinner data-icon="inline-start" /> : null}
                   Save
                 </Button>
               )}

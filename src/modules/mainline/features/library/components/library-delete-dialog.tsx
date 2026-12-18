@@ -15,7 +15,6 @@ import {
 } from "@/shared/components/ui/alert-dialog";
 import { Button } from "@/shared/components/ui/button";
 import { FieldError } from "@/shared/components/ui/field";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 /*
  * Deleting a rule or tag for good: it says how many Plays let it go,
@@ -77,11 +76,9 @@ export const LibraryDeleteDialog = ({
           <Button
             type="button"
             variant="destructive"
-            disabled={isDeleting}
-            aria-busy={isDeleting}
+            pending={isDeleting}
             onClick={confirm}
           >
-            {isDeleting ? <Spinner data-icon="inline-start" /> : null}
             Delete {noun}
           </Button>
         </AlertDialogFooter>

@@ -5,7 +5,6 @@ import { useFormStatus } from "react-dom";
 
 import { NeedsInternet } from "@/shared/components/needs-internet";
 import { Button } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 
 type AuthSubmitButtonProps = {
@@ -13,14 +12,13 @@ type AuthSubmitButtonProps = {
   /* An icon before the label, such as the mail on "Send the link". */
   icon?: ReactNode;
   label: string;
-  pendingLabel: string;
   /* `lg` (as tall as the fields) under a form's fields, the default. */
   size?: "default" | "lg";
   variant?: "default" | "secondary";
 };
 
 /*
- * A sign-in form's button: it says what it's doing while the form sends.
+ * A sign-in form's button: it shows the wait while the form sends.
  * Every one of them talks to the account, so offline it is switched off
  * and says why.
  */
@@ -28,7 +26,6 @@ export const AuthSubmitButton = ({
   className,
   icon,
   label,
-  pendingLabel,
   size = "lg",
   variant = "default",
 }: AuthSubmitButtonProps) => {
@@ -47,11 +44,11 @@ export const AuthSubmitButton = ({
             wide && "w-full",
             className,
           )}
-          disabled={pending || offline}
-          aria-busy={pending}
+          disabled={offline}
+          pending={pending}
         >
-          {pending ? <Spinner data-icon="inline-start" /> : icon}
-          {pending ? pendingLabel : label}
+          {icon}
+          {label}
         </Button>
       )}
     </NeedsInternet>

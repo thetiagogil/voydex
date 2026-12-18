@@ -12,7 +12,6 @@ import {
   FieldLabel,
 } from "@/shared/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 const savedOnFormat = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -127,16 +126,10 @@ export const SettingsImportDialog = ({
           <Button
             type="button"
             variant={mode === "replace" ? "destructive" : "default"}
-            disabled={importing}
-            aria-busy={importing}
+            pending={importing}
             onClick={() => void run()}
           >
-            {importing ? <Spinner data-icon="inline-start" /> : null}
-            {importing
-              ? "Importing..."
-              : mode === "replace"
-                ? "Replace everything"
-                : "Add them"}
+            {mode === "replace" ? "Replace everything" : "Add them"}
           </Button>
         </div>
       }

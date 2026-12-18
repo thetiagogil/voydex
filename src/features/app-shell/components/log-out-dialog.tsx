@@ -15,7 +15,6 @@ import { backUpNow, hasOwnDataAside } from "@/platform/local-db/account-runner";
 import { LocalDbError } from "@/platform/local-db/local-db";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
 import { Button } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 
 type Pending = "anyway" | "clean" | null;
@@ -168,12 +167,9 @@ export const LogOutDialog = () => {
                 type="button"
                 variant="destructive"
                 disabled={pending !== null}
-                aria-busy={pending === "anyway"}
+                pending={pending === "anyway"}
                 onClick={() => void logOutAnyway()}
               >
-                {pending === "anyway" ? (
-                  <Spinner data-icon="inline-start" />
-                ) : null}
                 Log out anyway
               </Button>
               <Button
@@ -198,13 +194,10 @@ export const LogOutDialog = () => {
                 type="button"
                 variant="destructive"
                 disabled={pending !== null}
-                aria-busy={pending === "clean"}
+                pending={pending === "clean"}
                 onClick={() => void logOut()}
               >
-                {pending === "clean" ? (
-                  <Spinner data-icon="inline-start" />
-                ) : null}
-                {pending === "clean" ? "Backing up..." : "Log out"}
+                Log out
               </Button>
             </>
           )}

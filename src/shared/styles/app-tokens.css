@@ -27,6 +27,12 @@
   --surface: #ffffff;
   --surface-2: #edf2fa;
   --hover: #e0e8f5;
+  /*
+   * The same hover a step deeper, for a pale ground (`pale-ground`), where
+   * the pale blue would barely show: 1.24:1 on the wall, as the pale blue
+   * is on white, and ink holds 10:1 on it.
+   */
+  --hover-deep: #d0dcf0;
   /* Ink is a deep navy, not a grey: it sits with the blue ground. */
   --ink: #1f2c49;
   --ink-2: #45536e;
@@ -235,7 +241,8 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
-  --color-hover: var(--hover);
+  /* The pale blue, a step deeper on a pale ground (`pale-ground`). */
+  --color-hover: var(--hover-on, var(--hover));
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);

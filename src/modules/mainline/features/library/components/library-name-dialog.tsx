@@ -8,7 +8,6 @@ import { Button } from "@/shared/components/ui/button";
 import { OverlayDialog } from "@/shared/components/overlay-dialog";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
-import { Spinner } from "@/shared/components/ui/spinner";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { ruleDescriptionMaxLength } from "@/modules/mainline/shared/utils/library-names";
 
@@ -98,12 +97,7 @@ export const LibraryNameDialog = ({
           >
             Cancel
           </Button>
-          <Button
-            type="submit"
-            disabled={isSaving || !canSave}
-            aria-busy={isSaving}
-          >
-            {isSaving ? <Spinner data-icon="inline-start" /> : null}
+          <Button type="submit" disabled={!canSave} pending={isSaving}>
             {submitLabel}
           </Button>
         </>

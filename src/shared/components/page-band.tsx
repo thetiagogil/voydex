@@ -42,7 +42,7 @@ export const PageBand = ({
 }: PageBandProps) => (
   <div
     className={cn(
-      "page-band full-bleed bg-band relative isolate",
+      "page-band pale-ground full-bleed bg-band relative isolate",
       !pinnedBarBelow && "rounded-b-2xl",
       fill && "flex flex-1 flex-col",
     )}

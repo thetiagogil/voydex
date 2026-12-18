@@ -96,7 +96,7 @@ export const ResetPasswordPage = () => {
             At least 6 characters
           </FieldDescription>
         </Field>
-        <AuthSubmitButton label="Save and log in" pendingLabel="Saving..." />
+        <AuthSubmitButton label="Save and log in" />
       </form>
     </AuthFrame>
   );
