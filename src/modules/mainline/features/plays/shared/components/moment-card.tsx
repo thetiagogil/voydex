@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode, Ref } from "react";
 
 import { ExplanatoryTip, TipWords } from "@/shared/components/explanatory-tip";
 import { FactRow } from "@/shared/components/fact-row";
@@ -160,12 +160,19 @@ export const MomentList = ({
   children,
   className,
   labelledBy,
+  ref,
+  style,
 }: {
   children: ReactNode;
   className?: string;
   labelledBy?: string;
+  ref?: Ref<HTMLUListElement>;
+  /* Layout only: the space between moments where a screen fits them. */
+  style?: CSSProperties;
 }) => (
   <ul
+    ref={ref}
+    style={style}
     aria-labelledby={labelledBy}
     className={cn("grid min-w-0 gap-3", className)}
   >

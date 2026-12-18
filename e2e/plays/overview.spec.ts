@@ -130,6 +130,76 @@ test.describe("Overview", () => {
     await expect(pokedex.getByRole("img", { name: "Pidgey" })).toBeVisible();
     await expectAccessible(page);
   });
+
+  test("Latest moments ends on the Pokédex card's line, showing only whole moments", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ height: 900, width: 1280 });
+    const playId = await startPlay(page, {
+      game: "Pokémon Red, 1996",
+      name: uniquePlayName("Moments fit run"),
+      partner: "Bulbasaur",
+    });
+
+    /* More moments than fit beside the card (the third asks for a fossil). */
+    for (let step = 0; step < 2; step += 1) {
+      await recordShownObjective(page);
+    }
+    await page.goto(`/app/plays/play?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+
+    const moments = page.getByRole("region", { name: "Latest moments" });
+
+    await expect(moments.getByRole("listitem").first()).toBeVisible(
+      forTheAnswer,
+    );
+
+    const measured = await page.evaluate(() => {
+      const section = [...document.querySelectorAll("section")].find(
+        (element) =>
+          element.querySelector("h2, h3")?.textContent?.trim() ===
+          "Latest moments",
+      );
+      const pokedexCard =
+        section?.parentElement?.children[1]?.querySelector("[data-slot=card]");
+      const items = [...(section?.querySelectorAll("li") ?? [])];
+      const shown = items.filter(
+        (item) => getComputedStyle(item).visibility === "visible",
+      );
+      const boxes = shown.map((item) => item.getBoundingClientRect());
+      const main = document.querySelector("main")?.getBoundingClientRect();
+
+      return {
+        cardBottom: pokedexCard?.getBoundingClientRect().bottom ?? 0,
+        gaps: boxes.slice(1).map((box, index) => box.top - boxes[index].bottom),
+        heights: boxes.map((box) => box.height),
+        hidden: items.length - shown.length,
+        lastBottom: boxes.at(-1)?.bottom ?? 0,
+        pageLonger:
+          document.documentElement.scrollHeight -
+          ((main?.bottom ?? 0) + window.scrollY),
+      };
+    });
+
+    /* Some are left out, and the ones shown keep their own height. */
+    expect(measured.hidden).toBeGreaterThan(0);
+    expect(measured.heights.every((height) => height < 140)).toBe(true);
+    /* Never past the card's line; level with it unless the gaps hit 28px. */
+    expect(measured.lastBottom).toBeLessThanOrEqual(measured.cardBottom + 1);
+    if (measured.gaps.every((gap) => gap < 27.5)) {
+      expect(
+        Math.abs(measured.lastBottom - measured.cardBottom),
+      ).toBeLessThanOrEqual(1);
+    }
+    /* Each gap is between 8px and 28px. */
+    for (const gap of measured.gaps) {
+      expect(gap).toBeGreaterThanOrEqual(7.5);
+      expect(gap).toBeLessThanOrEqual(28.5);
+    }
+    /* The moments left out never make the page longer. */
+    expect(measured.pageLonger).toBeLessThanOrEqual(1);
+  });
 });
 
 test("a milestone cleared in Story records again from Overview", async ({
