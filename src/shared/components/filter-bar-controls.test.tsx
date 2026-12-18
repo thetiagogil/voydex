@@ -160,4 +160,26 @@ describe("FilterBarControls", () => {
     expect(classesOf(filters)).toContain("h-9");
     expect(classesOf(filters)).not.toContain("h-12");
   });
+
+  it("keeps a pinned control on the line below 1280px, after the Filters button", () => {
+    const markup = renderToStaticMarkup(
+      <FilterToolbar
+        activeCount={0}
+        ariaLabel="Filter Pokémon"
+        filters={() => <span>Generation</span>}
+        pinned={<span id="marks">Caught or Seen</span>}
+        search={<SearchControl ariaLabel="Search Pokémon" />}
+      />,
+    );
+    const tags = parse(markup);
+    const pinned = tags.findIndex((tag) => tag.attributes.id === "marks");
+    const filters = tags.findIndex(
+      (tag) => tag.attributes["aria-haspopup"] === "dialog",
+    );
+
+    expect(pinned).toBeGreaterThan(filters);
+    /* Its own box hides from 1280px, where `controls` puts it at the end. */
+    expect(classesOf(tags[pinned - 1])).toContain("xl:hidden");
+    expect(markup.match(/Caught or Seen/g)).toHaveLength(1);
+  });
 });

@@ -1,7 +1,11 @@
 import { expect, test } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
-import { openFilters } from "../support/filters";
+import {
+  openFilters,
+  openSearchBar,
+  pickMarkingMode,
+} from "../support/filters";
 import {
   recordShownObjective,
   startPlay,
@@ -532,13 +536,7 @@ test.describe("Progress", () => {
       .getByRole("button", { name: "Mark Bulbasaur as Caught" })
       .click();
     await saved;
-    const sheet = await openFilters(page);
-
-    await sheet.filters
-      .getByRole("button", { name: "Seen", exact: true })
-      .first()
-      .click();
-    await sheet.close();
+    await pickMarkingMode(page, "Seen");
     saved = waitForAction(page);
     await page.getByRole("button", { name: "Mark Ivysaur as Seen" }).click();
     await saved;
@@ -577,6 +575,39 @@ test.describe("Progress", () => {
     }
   });
 
+  test("keeps what a tap marks outside Filters on a tablet", async ({
+    isMobile,
+    page,
+  }) => {
+    test.skip(isMobile, "A phone's pinned bar is the search and Filters.");
+
+    await page.setViewportSize({ height: 800, width: 1024 });
+    await page.goto(`/app/plays/play/progress/pokedex?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await openSearchBar(page);
+
+    /* On the line beside the search, and only there. */
+    await expect(
+      page.getByRole("group", { name: "Marking mode" }).filter({
+        visible: true,
+      }),
+    ).toHaveCount(1);
+    const { close, filters } = await openFilters(page);
+
+    await expect(
+      filters.getByRole("group", { name: "Marking mode" }),
+    ).toHaveCount(0);
+    await close();
+
+    /* It still sets what a tap marks. */
+    await pickMarkingMode(page, "Seen");
+    const saved = waitForAction(page);
+
+    await page.getByRole("button", { name: "Mark Pidgey as Seen" }).click();
+    await saved;
+  });
+
   test("marks and unmarks a whole range, each with Undo @phone", async ({
     page,
     isMobile,
@@ -590,6 +621,22 @@ test.describe("Progress", () => {
       /* A phone keeps Mark all behind More, the computer beside it. */
       if (isMobile) {
         await more.click();
+
+        /* Words alone, both starting on one line: no icon repeats them. */
+        const items = page.getByRole("menuitem");
+
+        await expect(items).toHaveText(["Mark all caught", "Unmark all"]);
+        await expect(items.locator("svg")).toHaveCount(0);
+        const starts = await items.evaluateAll((elements) =>
+          elements.map((element) => {
+            const words = document.createRange();
+
+            words.selectNodeContents(element);
+            return words.getBoundingClientRect().left;
+          }),
+        );
+
+        expect(Math.abs(starts[0] - starts[1])).toBeLessThan(0.5);
         await page.getByRole("menuitem", { name: "Mark all caught" }).click();
       } else {
         await range.getByRole("button", { name: /^Mark all caught/ }).click();
