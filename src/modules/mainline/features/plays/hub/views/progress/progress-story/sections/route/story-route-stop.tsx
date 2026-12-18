@@ -201,9 +201,13 @@ export const StoryRoutePlace = ({
     aria-haspopup={opensSheet ? "dialog" : undefined}
     aria-current={selected ? "true" : undefined}
     onClick={onSelect}
-    className="focus-ring group flex min-h-10 w-full items-center gap-3 rounded-lg pr-2 pl-1.5 text-left max-md:min-h-11"
+    className="focus-ring group flex w-full items-center gap-3 rounded-lg pr-2 pl-1.5 text-left"
   >
-    <span data-route-node className="grid w-14 shrink-0 place-items-center">
+    {/* Its dot sets the line's step, 40px and 44px on phones, as a milestone's marker does. */}
+    <span
+      data-route-node
+      className="grid min-h-10 w-14 shrink-0 place-items-center max-md:min-h-11"
+    >
       <span
         className={cn(
           /* A light hover: the dot grows a little and the name comes forward. */

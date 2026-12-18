@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-import { MoveRows } from "@/modules/mainline/features/plays/hub/components/move-rows";
+import { MoveRows } from "@/modules/reference/features/moves/components/move-rows";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";

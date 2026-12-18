@@ -1,4 +1,3 @@
-import type { MainlinePlayTeamMove } from "@/modules/mainline/features/plays/shared/types";
 import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
 import { cn } from "@/shared/utils/cn";
 import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/move-category-icon";
@@ -21,7 +20,7 @@ export type MoveRowMove = {
   effect: string | null;
   name: string;
   position: number;
-  type: Pick<NonNullable<MainlinePlayTeamMove["type"]>, "name" | "slug"> | null;
+  type: { name: string; slug: string } | null;
 };
 
 const rowClassName = "flex min-h-13 min-w-0 items-center gap-2 px-3 py-2.5";

@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-import { MoveRows } from "@/modules/mainline/features/plays/hub/components/move-rows";
+import { MoveRows } from "@/modules/reference/features/moves/components/move-rows";
 
 import type { TeamMove } from "./team-member-model";
 import { TeamMemberSectionLabel } from "./team-member-section-label";
