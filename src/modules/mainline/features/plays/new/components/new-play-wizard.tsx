@@ -25,6 +25,7 @@ import {
   PickCardBody,
   PickCardClose,
   PickCardFoot,
+  PickCardHead,
   PickCardStage,
   pickCardFootButtonClassName,
 } from "@/modules/mainline/shared/components/pick-card";
@@ -53,6 +54,7 @@ import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 import { getScrollBehavior } from "@/shared/utils/motion";
 import { FactRow } from "@/shared/components/fact-row";
+import { PartnerTile } from "@/modules/mainline/features/plays/shared/components/partner-tile";
 
 type NewPlayWizardProps = {
   data: NewPlayWizardData;
@@ -73,7 +75,6 @@ const NewPlaySteps = ({
   step: Step;
 }) => (
   <StepTrail
-    className="relative z-7 px-14 pt-4"
     current={step}
     labels={stepLabels}
     onStepChange={(number) => onStepChange(number as Step)}
@@ -84,7 +85,8 @@ const NewPlaySteps = ({
  * New Play, in three short steps: the game on its cover shelf, the partner
  * standing with the other first partners (or later), then the
  * Play's name, trainer name and what it tracks. Start writes the Play and
- * opens it.
+ * opens it. On a phone the game is a searchable list and the partners are
+ * rows under the question, and the steps stay pinned with the close.
  */
 export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
   const initialStarters = data.initial.gameSlug
@@ -235,13 +237,15 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
   return (
     <PickCard aria-labelledby={titleId}>
       <PickCardClose label="Close New Play" onClose={onClose} />
+      <PickCardHead>
+        <NewPlaySteps step={step} onStepChange={setStep} />
+      </PickCardHead>
       <PickCardBody>
         <PickCardStage
-          fill={step !== 3}
           castClassName={cn(
             step === 1 && "min-h-6",
-            /* On a phone the partners stand at the band's foot, by the thumb. */
-            step === 2 && "min-h-56 max-sm:grow sm:min-h-72",
+            /* On a phone the partners leave the band: rows below. */
+            step === 2 && "min-h-72 max-sm:hidden",
             step === 3 && "min-h-44 sm:min-h-52",
           )}
           cast={
@@ -277,8 +281,7 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
             ) : null
           }
         >
-          <NewPlaySteps step={step} onStepChange={setStep} />
-          <div className="px-6 pt-5 text-center sm:px-10">
+          <div className="px-6 pt-4 text-center sm:px-10">
             <h1
               id={titleId}
               ref={titleRef}
@@ -300,11 +303,55 @@ export const NewPlayWizard = ({ data, onClose }: NewPlayWizardProps) => {
               games={data.games}
               value={gameSlug}
               onValueChange={pickGame}
-              /* On a phone the shelf stands in the middle of its band. */
-              className="mt-2 max-sm:my-auto"
+              className="mt-2 max-sm:hidden"
             />
-          ) : null}
+          ) : (
+            <div className="h-4 sm:hidden" />
+          )}
         </PickCardStage>
+
+        {step === 1 ? (
+          <GameShelfPicker
+            ariaLabel="Games"
+            layout="list"
+            games={data.games}
+            value={gameSlug}
+            onValueChange={pickGame}
+            className="sm:hidden"
+          />
+        ) : null}
+
+        {step === 2 && starters.length ? (
+          <div
+            role={isSolo ? undefined : "group"}
+            aria-label={isSolo ? undefined : "First partners"}
+            className="flex flex-col gap-2 px-5 pt-5 sm:hidden"
+          >
+            {starters.map((starter) => {
+              const isPicked = partner?.speciesId === starter.speciesId;
+
+              return (
+                <PartnerTile
+                  key={starter.speciesId}
+                  layout="row"
+                  picked={isPicked}
+                  imageUrl={starter.imageUrl}
+                  name={starter.name}
+                  primaryType={starter.typePair.primaryType}
+                  secondaryType={starter.typePair.secondaryType}
+                  /* A game that gives you your partner: it only stands there. */
+                  {...(isSolo
+                    ? {}
+                    : {
+                        "aria-label": `${starter.name} is my partner`,
+                        onClick: () =>
+                          setPartnerId(isPicked ? null : starter.speciesId),
+                      })}
+                />
+              );
+            })}
+          </div>
+        ) : null}
 
         {step === 3 && game ? (
           <div className="flex flex-col gap-4 px-5 pt-6 pb-2 sm:px-8">
@@ -502,10 +549,12 @@ export const NewPlayUnavailable = ({ onClose }: { onClose: () => void }) => {
   return (
     <PickCard aria-labelledby={titleId}>
       <PickCardClose label="Close New Play" onClose={onClose} />
+      <PickCardHead>
+        <NewPlaySteps step={1} onStepChange={() => undefined} />
+      </PickCardHead>
       <PickCardBody>
         <PickCardStage fill castClassName="min-h-6">
-          <NewPlaySteps step={1} onStepChange={() => undefined} />
-          <div className="px-6 pt-5 text-center sm:px-10">
+          <div className="px-6 pt-4 text-center sm:px-10">
             <h1 id={titleId} className="title-section">
               Which game are you playing?
             </h1>

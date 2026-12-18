@@ -17,9 +17,20 @@ import { Carousel } from "@/shared/components/carousel";
 import { ScrollRow } from "@/shared/components/scroll-row";
 import { SegmentedControl } from "@/shared/components/segmented-control";
 import { cn } from "@/shared/utils/cn";
+import { toSearchText } from "@/shared/utils/search-text";
 import { IconTip } from "@/shared/components/icon-tip";
 import { scrollIntoRowView } from "@/shared/hooks/use-scroll-fade";
 import { getScrollBehavior } from "@/shared/utils/motion";
+import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
+import { SearchControl } from "@/shared/components/search-control";
+import { FactRow } from "@/shared/components/fact-row";
+import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import {
+  menuCheckClassName,
+  menuGroupLabelClassName,
+  menuOptionClassName,
+  menuOptionSelectedClassName,
+} from "@/shared/components/ui/menu-surface";
 
 type GameShelfPickerProps = {
   /* Names the shelf for assistive tech. */
@@ -27,6 +38,11 @@ type GameShelfPickerProps = {
   className?: string;
   /* `md` is Start a Play's 118px cover; `lg` is New Play's 150px one. */
   coverSize?: "lg" | "md";
+  /*
+   * `list`: a phone's game list (a search, then every game as a row,
+   * newest generation first) instead of the cover shelf.
+   */
+  layout?: "list" | "shelf";
   games: GameShelfGame[];
   /*
    * Opens the shelf at this generation's first game when no game is picked,
@@ -66,7 +82,183 @@ const EAGER_COVER_REACH = 14;
  * move between covers, Enter or Space picks. The shelf owns no background;
  * the page or dialog behind it does.
  */
-export const GameShelfPicker = ({
+export const GameShelfPicker = (props: GameShelfPickerProps) =>
+  props.layout === "list" ? (
+    <GameListPicker {...props} />
+  ) : (
+    <GameCoverShelf {...props} />
+  );
+
+/*
+ * The phone's list: find a game by typing, or scroll the generations, newest
+ * first. A vertical listbox like the shelf: one tab stop, the arrow keys (and
+ * Home, End) move between games, Enter or Space picks.
+ */
+const GameListPicker = ({
+  ariaLabel = "Games",
+  className,
+  games,
+  onValueChange,
+  value,
+}: GameShelfPickerProps) => {
+  const [query, setQuery] = useState("");
+  const [focusedSlug, setFocusedSlug] = useState<string | null>(null);
+  const optionRefs = useRef(new Map<string, HTMLDivElement>());
+  /*
+   * No case or accents, like every list's search, and word by word: "pokemon
+   * sun" finds Ultra Sun too. The generation counts, so "generation iv" works.
+   */
+  const words = toSearchText(query).split(/\s+/).filter(Boolean);
+  const shown = games.filter((game) => {
+    const text = toSearchText(
+      [
+        game.name,
+        game.regionName ?? "",
+        String(game.releaseYear),
+        game.generation.name,
+      ].join(" "),
+    );
+
+    return words.every((word) => text.includes(word));
+  });
+  const generations = new Map<
+    number,
+    { name: string; games: GameShelfGame[] }
+  >();
+
+  for (const game of [...shown].reverse()) {
+    const group = generations.get(game.generation.number) ?? {
+      games: [],
+      name: game.generation.name,
+    };
+    group.games.push(game);
+    generations.set(game.generation.number, group);
+  }
+
+  const order = Array.from(generations.values()).flatMap((group) =>
+    group.games.map((game) => game.slug),
+  );
+  const tabStop =
+    [focusedSlug, value].find((slug) => slug && order.includes(slug)) ??
+    order[0];
+  const pick = (slug: string) => onValueChange(slug === value ? null : slug);
+
+  /* Back on this step, the picked game is in view, as the shelf opens on it. */
+  const openedOn = useRef(value);
+  useEffect(() => {
+    if (openedOn.current) {
+      optionRefs.current
+        .get(openedOn.current)
+        ?.scrollIntoView({ block: "center" });
+    }
+  }, []);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const index = order.indexOf(tabStop ?? "");
+    const next =
+      event.key === "ArrowDown"
+        ? Math.min(index + 1, order.length - 1)
+        : event.key === "ArrowUp"
+          ? Math.max(index - 1, 0)
+          : event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? order.length - 1
+              : null;
+
+    if (next === null || !order.length) {
+      return;
+    }
+
+    event.preventDefault();
+    optionRefs.current.get(order[next])?.focus();
+  };
+
+  return (
+    <div
+      data-slot="game-shelf-picker"
+      className={cn("flex flex-col", className)}
+    >
+      <div className="bg-surface sticky top-0 z-6 px-5 pt-4 pb-2">
+        <SearchControl
+          ariaLabel="Search games"
+          placeholder="Search games"
+          value={query}
+          onValueChange={setQuery}
+        />
+      </div>
+      <div
+        role="listbox"
+        aria-label={ariaLabel}
+        onKeyDown={onKeyDown}
+        className="flex flex-col px-3 pb-4"
+      >
+        {Array.from(generations.values()).map((group) => (
+          <div key={group.name} role="group" aria-label={group.name}>
+            <p aria-hidden className={menuGroupLabelClassName}>
+              {group.name}
+            </p>
+            {group.games.map((game) => (
+              <div
+                key={game.slug}
+                role="option"
+                data-game-slug={game.slug}
+                aria-label={`${game.name}, ${game.releaseYear}`}
+                aria-selected={game.slug === value}
+                data-selected={game.slug === value ? "" : undefined}
+                tabIndex={game.slug === tabStop ? 0 : -1}
+                ref={(node) => {
+                  if (node) optionRefs.current.set(game.slug, node);
+                  else optionRefs.current.delete(game.slug);
+                }}
+                onFocus={() => setFocusedSlug(game.slug)}
+                onClick={() => pick(game.slug)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    pick(game.slug);
+                  }
+                }}
+                className={cn(
+                  menuOptionClassName,
+                  menuOptionSelectedClassName,
+                  /* Clear of the search pinned over the list. */
+                  "focus-ring cursor-pointer max-md:scroll-mt-24",
+                )}
+              >
+                <GameOptionCover gameName={game.name} gameSlug={game.slug} />
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate">{game.name}</span>
+                  <FactRow
+                    className="text-ink-2 copy-note font-normal"
+                    facts={[game.regionName, game.releaseYear]}
+                  />
+                </span>
+                {game.slug === value ? (
+                  <span className={menuCheckClassName}>
+                    <AppIcon
+                      icon={appIcons.status.active}
+                      size="md"
+                      strokeWidth={3}
+                    />
+                  </span>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p
+        role="status"
+        className="text-ink-2 copy-body px-5 pb-6 text-center empty:hidden"
+      >
+        {shown.length ? null : `No game matches “${query.trim()}”`}
+      </p>
+    </div>
+  );
+};
+
+const GameCoverShelf = ({
   ariaLabel = "Games",
   className,
   coverSize = "md",

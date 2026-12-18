@@ -8,14 +8,12 @@ import {
   choosePlayPartnerAction,
   undoPlayPartnerAction,
 } from "@/modules/mainline/features/plays/shared/client/play-partner-action";
-import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
+import { PartnerTile } from "@/modules/mainline/features/plays/shared/components/partner-tile";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
-import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 
 /*
  * The partners to choose from, in the next objective's card: three equal
- * tiles, each its round picture, its name and its types as icons (a tile
- * is too narrow on a phone for two written types). One tap records the
+ * `PartnerTile`s, stacked on a phone. One tap records the
  * partner, who joins an empty team, and the toast offers Undo. A tile opens
  * the Pokémon's tip, which names its types.
  */
@@ -88,33 +86,15 @@ export const PartnerPicks = ({
               typeSlugs,
             }}
             trigger={
-              <button
-                type="button"
+              <PartnerTile
                 aria-label={`${option.name} is my partner`}
                 aria-disabled={isPending}
+                imageUrl={option.imageUrl}
+                name={option.name}
+                primaryType={option.primaryType}
+                secondaryType={option.secondaryType}
                 onClick={() => record(option)}
-                /* Stacked on a phone, where three share its width. */
-                className="tile-link focus-ring flex min-w-0 flex-col items-center gap-1.5 text-center aria-disabled:cursor-wait max-sm:px-1.5 sm:flex-row sm:gap-3 sm:text-left"
-              >
-                <PokemonAvatar
-                  decorative
-                  noTip="covered"
-                  className="w-12 shrink-0"
-                  imageUrl={option.imageUrl}
-                  name={option.name}
-                  typeSlugs={typeSlugs}
-                />
-                <b className="text-ink max-sm:copy-label sm:copy-strong max-w-full min-w-0 truncate">
-                  {option.name}
-                </b>
-                <PokemonTypeList
-                  badgeDisplay="icon"
-                  badgeSize="sm"
-                  className="shrink-0 sm:ml-auto"
-                  primaryType={option.primaryType}
-                  secondaryType={option.secondaryType}
-                />
-              </button>
+              />
             }
           />
         );
