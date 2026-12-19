@@ -4400,6 +4400,8 @@ INSERT INTO reference.pokemon_learnsets (
   (443, 44300, 37, 21, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Gible - Twister - Egg
   (443, 44300, 239, 21, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  -- Gible - Draco Meteor - Tutor
+  (443, 44300, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 55),
   -- Gabite - Dual Chop - Starting Move
   (444, 44400, 530, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Gabite - Sand Tomb - Starting Move
@@ -4510,6 +4512,8 @@ INSERT INTO reference.pokemon_learnsets (
   (444, 44400, 37, 21, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Gabite - Twister - Egg
   (444, 44400, 239, 21, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  -- Gabite - Draco Meteor - Tutor
+  (444, 44400, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 56),
   -- Garchomp - Crunch - Starting Move
   (445, 44500, 242, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Garchomp - Dual Chop - Starting Move
@@ -4640,6 +4644,8 @@ INSERT INTO reference.pokemon_learnsets (
   (445, 44500, 37, 21, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Garchomp - Twister - Egg
   (445, 44500, 239, 21, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  -- Garchomp - Draco Meteor - Tutor
+  (445, 44500, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 66),
   -- Munchlax - Lick - Starting Move
   (446, 44600, 122, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Munchlax - Tackle - Starting Move

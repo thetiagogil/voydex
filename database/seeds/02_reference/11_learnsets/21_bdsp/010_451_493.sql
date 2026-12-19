@@ -4054,6 +4054,8 @@ INSERT INTO reference.pokemon_learnsets (
   (483, 48300, 70, 21, NULL, 2, NULL, NULL, 21002096, NULL, 56),
   -- Dialga - Rock Smash - TM98
   (483, 48300, 249, 21, NULL, 2, NULL, NULL, 21002098, NULL, 57),
+  -- Dialga - Draco Meteor - Tutor
+  (483, 48300, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 58),
   -- Palkia - Scary Face - Starting Move
   (484, 48400, 184, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Palkia - Water Pulse - Starting Move
@@ -4174,6 +4176,8 @@ INSERT INTO reference.pokemon_learnsets (
   (484, 48400, 70, 21, NULL, 2, NULL, NULL, 21002096, NULL, 59),
   -- Palkia - Rock Smash - TM98
   (484, 48400, 249, 21, NULL, 2, NULL, NULL, 21002098, NULL, 60),
+  -- Palkia - Draco Meteor - Tutor
+  (484, 48400, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 61),
   -- Heatran - Fire Spin - Starting Move
   (485, 48500, 83, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Heatran - Leer - Starting Move
@@ -4486,6 +4490,8 @@ INSERT INTO reference.pokemon_learnsets (
   (487, 48700, 249, 21, NULL, 2, NULL, NULL, 21002098, NULL, 56),
   -- Giratina - Rock Climb - TM100
   (487, 48700, 431, 21, NULL, 2, NULL, NULL, 21002100, NULL, 57),
+  -- Giratina - Draco Meteor - Tutor
+  (487, 48700, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 58),
   -- Cresselia - Confusion - Starting Move
   (488, 48800, 93, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Cresselia - Double Team - Starting Move
@@ -5165,4 +5171,6 @@ INSERT INTO reference.pokemon_learnsets (
   -- Arceus - Waterfall - TM99
   (493, 49300, 127, 21, NULL, 2, NULL, NULL, 21002099, NULL, 86),
   -- Arceus - Rock Climb - TM100
-  (493, 49300, 431, 21, NULL, 2, NULL, NULL, 21002100, NULL, 87);
+  (493, 49300, 431, 21, NULL, 2, NULL, NULL, 21002100, NULL, 87),
+  -- Arceus - Draco Meteor - Tutor
+  (493, 49300, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 88);

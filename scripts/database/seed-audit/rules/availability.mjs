@@ -2502,33 +2502,33 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     [
       6,
       {
-        count: 16325,
+        count: 16292,
         sha256:
-          "1db8b1ea341a4c6a9e706bfe89bc209cff88ad0eae3ea346b57047fdc67e5ad8",
+          "2bd7cf2da44a4e1671b8a19cfdfc7a44679fd8f4fc46e8a9bc428047f08d348a",
       },
     ],
     [
       7,
       {
-        count: 19195,
+        count: 19162,
         sha256:
-          "0ba78fa0019196e022ccfd4a41f0f4f23fbe577b089ddf8a4fb7af8ba97a2872",
+          "a4359d86b76f5d40d1ca51a51a0733647c09442029a2b88b3ba04cde80a7df75",
       },
     ],
     [
       8,
       {
-        count: 26304,
+        count: 26200,
         sha256:
-          "b58a94a1124241699f3bb998fcdaf3aa7ee15122793c7f7a75b099b071df8e5d",
+          "4e89f1d498d6585e3b44a922b6836a4fb3fedb218964ee4072539feb9ea5f357",
       },
     ],
     [
       9,
       {
-        count: 30851,
+        count: 30747,
         sha256:
-          "02b75299244e2c35b1248893d8ff28139d617f389688832da7dae42679a53a74",
+          "a1585d5ae611a6d64713c78aa58c52c01ffc92cb60bd010e5684be839f8f99b7",
       },
     ],
     [
@@ -2574,9 +2574,9 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     [
       15,
       {
-        count: 44347,
+        count: 44232,
         sha256:
-          "7418166a37881c7e1fe3468f22453c1812210ab4f1b8fb730546d3cd2eb1065e",
+          "b15f63f32d1069c2ccd3fdccce53b6e67c0ba2849632a115fb111e6064a3cc20",
       },
     ],
     [
@@ -2614,9 +2614,9 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     [
       21,
       {
-        count: 27326,
+        count: 27358,
         sha256:
-          "66833b969a3ec98c2d0dac48fbc60ddeea82bf879f569aad01e457cb4fbe929c",
+          "d9b76beef39304f85a362851e1cdbfbb401f1ba159e7d1c80a83172b9800185b",
       },
     ],
     [
