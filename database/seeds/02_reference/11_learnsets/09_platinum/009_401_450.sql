@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Platinum
 -- Pokémon: #401-#450
--- Rows: 2845
+-- Rows: 2841
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Platinum seed.
@@ -1883,20 +1883,18 @@ VALUES
   (419, 41900, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 53),
   -- Floatzel - Ice Punch - Tutor
   (419, 41900, 8, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 54),
-  -- Floatzel - Headbutt - Tutor
-  (419, 41900, 29, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 55),
   -- Floatzel - Swift - Tutor
-  (419, 41900, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 56),
+  (419, 41900, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 55),
   -- Floatzel - Snore - Tutor
-  (419, 41900, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
+  (419, 41900, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 56),
   -- Floatzel - Mud-Slap - Tutor
-  (419, 41900, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
+  (419, 41900, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
   -- Floatzel - Icy Wind - Tutor
-  (419, 41900, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
+  (419, 41900, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
   -- Floatzel - Dive - Tutor
-  (419, 41900, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
+  (419, 41900, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
   -- Floatzel - Aqua Tail - Tutor
-  (419, 41900, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
+  (419, 41900, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
   -- Cherubi - Tackle - Level 1
   (420, 42000, 33, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Cherubi - Growth - Level 7
@@ -4807,26 +4805,24 @@ VALUES
   (443, 44300, 328, 9, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Gible - Iron Head - Egg
   (443, 44300, 442, 9, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Gible - Headbutt - Tutor
-  (443, 44300, 29, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
   -- Gible - Swift - Tutor
-  (443, 44300, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
+  (443, 44300, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
   -- Gible - Snore - Tutor
-  (443, 44300, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
+  (443, 44300, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
   -- Gible - Mud-Slap - Tutor
-  (443, 44300, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
+  (443, 44300, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
   -- Gible - Outrage - Tutor
-  (443, 44300, 200, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
+  (443, 44300, 200, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
   -- Gible - Fury Cutter - Tutor
-  (443, 44300, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
+  (443, 44300, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
   -- Gible - Twister - Tutor
-  (443, 44300, 239, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
+  (443, 44300, 239, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
   -- Gible - Earth Power - Tutor
-  (443, 44300, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
+  (443, 44300, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
   -- Gible - Draco Meteor - Tutor
-  (443, 44300, 434, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
+  (443, 44300, 434, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
   -- Gible - Iron Head - Tutor
-  (443, 44300, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
+  (443, 44300, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
   -- Gabite - Sand Attack - Level 1
   (444, 44400, 28, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gabite - Tackle - Level 1
@@ -4923,26 +4919,24 @@ VALUES
   (444, 44400, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 47),
   -- Gabite - Rock Climb - HM08
   (444, 44400, 431, 9, NULL, 3, NULL, NULL, 9003008, NULL, 48),
-  -- Gabite - Headbutt - Tutor
-  (444, 44400, 29, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
   -- Gabite - Swift - Tutor
-  (444, 44400, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 50),
+  (444, 44400, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
   -- Gabite - Snore - Tutor
-  (444, 44400, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 51),
+  (444, 44400, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 50),
   -- Gabite - Mud-Slap - Tutor
-  (444, 44400, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 52),
+  (444, 44400, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 51),
   -- Gabite - Outrage - Tutor
-  (444, 44400, 200, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 53),
+  (444, 44400, 200, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 52),
   -- Gabite - Fury Cutter - Tutor
-  (444, 44400, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 54),
+  (444, 44400, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 53),
   -- Gabite - Twister - Tutor
-  (444, 44400, 239, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 55),
+  (444, 44400, 239, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 54),
   -- Gabite - Earth Power - Tutor
-  (444, 44400, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 56),
+  (444, 44400, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 55),
   -- Gabite - Draco Meteor - Tutor
-  (444, 44400, 434, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
+  (444, 44400, 434, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 56),
   -- Gabite - Iron Head - Tutor
-  (444, 44400, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
+  (444, 44400, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
   -- Garchomp - Sand Attack - Level 1
   (445, 44500, 28, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Garchomp - Tackle - Level 1
@@ -5063,28 +5057,26 @@ VALUES
   (445, 44500, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 59),
   -- Garchomp - Rock Climb - HM08
   (445, 44500, 431, 9, NULL, 3, NULL, NULL, 9003008, NULL, 60),
-  -- Garchomp - Headbutt - Tutor
-  (445, 44500, 29, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
   -- Garchomp - Swift - Tutor
-  (445, 44500, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
+  (445, 44500, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
   -- Garchomp - Snore - Tutor
-  (445, 44500, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
+  (445, 44500, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
   -- Garchomp - Mud-Slap - Tutor
-  (445, 44500, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
+  (445, 44500, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
   -- Garchomp - Outrage - Tutor
-  (445, 44500, 200, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
+  (445, 44500, 200, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
   -- Garchomp - Fury Cutter - Tutor
-  (445, 44500, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
+  (445, 44500, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
   -- Garchomp - Twister - Tutor
-  (445, 44500, 239, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
+  (445, 44500, 239, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
   -- Garchomp - Aqua Tail - Tutor
-  (445, 44500, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
+  (445, 44500, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
   -- Garchomp - Earth Power - Tutor
-  (445, 44500, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
+  (445, 44500, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
   -- Garchomp - Draco Meteor - Tutor
-  (445, 44500, 434, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 70),
+  (445, 44500, 434, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
   -- Garchomp - Iron Head - Tutor
-  (445, 44500, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 71),
+  (445, 44500, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 70),
   -- Munchlax - Tackle - Level 1
   (446, 44600, 33, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Munchlax - Metronome - Level 1

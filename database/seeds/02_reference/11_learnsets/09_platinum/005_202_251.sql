@@ -14,7 +14,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Platinum
 -- Pokémon: #202-#251
--- Rows: 3166
+-- Rows: 3165
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Platinum seed.
@@ -3199,36 +3199,34 @@ VALUES
   (226, 22600, 243, 9, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Mantine - Mud Sport - Egg
   (226, 22600, 300, 9, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Mantine - Signal Beam - Egg
-  (226, 22600, 324, 9, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Mantine - Water Sport - Egg
-  (226, 22600, 346, 9, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (226, 22600, 346, 9, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Mantine - Swift - Tutor
-  (226, 22600, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
+  (226, 22600, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
   -- Mantine - Snore - Tutor
-  (226, 22600, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
+  (226, 22600, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
   -- Mantine - Mud-Slap - Tutor
-  (226, 22600, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
+  (226, 22600, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
   -- Mantine - Icy Wind - Tutor
-  (226, 22600, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
+  (226, 22600, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
   -- Mantine - Helping Hand - Tutor
-  (226, 22600, 270, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
+  (226, 22600, 270, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
   -- Mantine - Dive - Tutor
-  (226, 22600, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
+  (226, 22600, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
   -- Mantine - Air Cutter - Tutor
-  (226, 22600, 314, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
+  (226, 22600, 314, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
   -- Mantine - Signal Beam - Tutor
-  (226, 22600, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
+  (226, 22600, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
   -- Mantine - Bounce - Tutor
-  (226, 22600, 340, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
+  (226, 22600, 340, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
   -- Mantine - Aqua Tail - Tutor
-  (226, 22600, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 70),
+  (226, 22600, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
   -- Mantine - Seed Bomb - Tutor
-  (226, 22600, 402, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 71),
+  (226, 22600, 402, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 70),
   -- Mantine - Gunk Shot - Tutor
-  (226, 22600, 441, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 72),
+  (226, 22600, 441, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 71),
   -- Mantine - Iron Head - Tutor
-  (226, 22600, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 73),
+  (226, 22600, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 72),
   -- Skarmory - Leer - Level 1
   (227, 22700, 43, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Skarmory - Peck - Level 1

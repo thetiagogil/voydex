@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Platinum
 -- Pokémon: #301-#350
--- Rows: 3180
+-- Rows: 3179
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Platinum seed.
@@ -2027,22 +2027,20 @@ VALUES
   (315, 31500, 191, 9, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Roselia - Synthesis - Egg
   (315, 31500, 235, 9, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Roselia - Extrasensory - Egg
-  (315, 31500, 326, 9, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Roselia - Leaf Storm - Egg
-  (315, 31500, 437, 9, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (315, 31500, 437, 9, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Roselia - Swift - Tutor
-  (315, 31500, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 56),
+  (315, 31500, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 55),
   -- Roselia - Snore - Tutor
-  (315, 31500, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
+  (315, 31500, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 56),
   -- Roselia - Mud-Slap - Tutor
-  (315, 31500, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
+  (315, 31500, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
   -- Roselia - Fury Cutter - Tutor
-  (315, 31500, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
+  (315, 31500, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
   -- Roselia - Synthesis - Tutor
-  (315, 31500, 235, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
+  (315, 31500, 235, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
   -- Roselia - Seed Bomb - Tutor
-  (315, 31500, 402, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
+  (315, 31500, 402, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
   -- Gulpin - Pound - Level 1
   (316, 31600, 1, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gulpin - Yawn - Level 6

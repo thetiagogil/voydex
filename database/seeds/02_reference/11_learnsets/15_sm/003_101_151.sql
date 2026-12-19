@@ -1552,10 +1552,8 @@ INSERT INTO reference.pokemon_learnsets (
   (113, 11300, 356, 15, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Chansey - Natural Gift - Egg
   (113, 11300, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 75),
-  -- Chansey - Last Resort - Egg
-  (113, 11300, 387, 15, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Chansey - Mud Bomb - Egg
-  (113, 11300, 426, 15, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (113, 11300, 426, 15, NULL, 5, NULL, NULL, NULL, NULL, 76),
 
   -- Tangela - Constrict - Level 1
   (114, 11400, 132, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2505,26 +2503,22 @@ INSERT INTO reference.pokemon_learnsets (
   (122, 12200, 109, 15, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Mr. Mime - Icy Wind - Egg
   (122, 12200, 196, 15, NULL, 5, NULL, NULL, NULL, NULL, 73),
-  -- Mr. Mime - Charm - Egg
-  (122, 12200, 204, 15, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Mr. Mime - Future Sight - Egg
-  (122, 12200, 248, 15, NULL, 5, NULL, NULL, NULL, NULL, 75),
+  (122, 12200, 248, 15, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Mr. Mime - Fake Out - Egg
-  (122, 12200, 252, 15, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (122, 12200, 252, 15, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mr. Mime - Trick - Egg
-  (122, 12200, 271, 15, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (122, 12200, 271, 15, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Mr. Mime - Teeter Dance - Egg
-  (122, 12200, 298, 15, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  (122, 12200, 298, 15, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Mr. Mime - Wake-Up Slap - Egg
-  (122, 12200, 358, 15, NULL, 5, NULL, NULL, NULL, NULL, 79),
-  -- Mr. Mime - Healing Wish - Egg
-  (122, 12200, 361, 15, NULL, 5, NULL, NULL, NULL, NULL, 80),
+  (122, 12200, 358, 15, NULL, 5, NULL, NULL, NULL, NULL, 78),
   -- Mr. Mime - Nasty Plot - Egg
-  (122, 12200, 417, 15, NULL, 5, NULL, NULL, NULL, NULL, 81),
+  (122, 12200, 417, 15, NULL, 5, NULL, NULL, NULL, NULL, 79),
   -- Mr. Mime - Power Split - Egg
-  (122, 12200, 471, 15, NULL, 5, NULL, NULL, NULL, NULL, 82),
+  (122, 12200, 471, 15, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Mr. Mime - Magic Room - Egg
-  (122, 12200, 478, 15, NULL, 5, NULL, NULL, NULL, NULL, 83),
+  (122, 12200, 478, 15, NULL, 5, NULL, NULL, NULL, NULL, 81),
 
   -- Scyther - Leer - Level 1
   (123, 12300, 43, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4552,24 +4546,20 @@ INSERT INTO reference.pokemon_learnsets (
   (143, 14300, 68, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Snorlax - Fissure - Egg
   (143, 14300, 90, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Snorlax - Self-Destruct - Egg
-  (143, 14300, 120, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Snorlax - Lick - Egg
-  (143, 14300, 122, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (143, 14300, 122, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Snorlax - Curse - Egg
-  (143, 14300, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (143, 14300, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Snorlax - Charm - Egg
-  (143, 14300, 204, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (143, 14300, 204, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Snorlax - Pursuit - Egg
-  (143, 14300, 228, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (143, 14300, 228, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Snorlax - Natural Gift - Egg
-  (143, 14300, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Snorlax - Zen Headbutt - Egg
-  (143, 14300, 428, 15, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (143, 14300, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Snorlax - After You - Egg
-  (143, 14300, 495, 15, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (143, 14300, 495, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Snorlax - Belch - Egg
-  (143, 14300, 562, 15, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (143, 14300, 562, 15, NULL, 5, NULL, NULL, NULL, NULL, 67),
 
   -- Articuno - Gust - Level 1
   (144, 14400, 16, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

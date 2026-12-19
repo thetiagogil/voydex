@@ -4169,72 +4169,58 @@ INSERT INTO reference.pokemon_learnsets (
   (183, 18300, 127, 16, NULL, 2, NULL, NULL, 16002098, NULL, 41),
   -- Marill - Confide - TM100
   (183, 18300, 590, 16, NULL, 2, NULL, NULL, 16002100, NULL, 42),
-  -- Marill - Slam - Egg
-  (183, 18300, 21, 16, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Marill - Body Slam - Egg
-  (183, 18300, 34, 16, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Marill - Sing - Egg
-  (183, 18300, 47, 16, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (183, 18300, 34, 16, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Marill - Supersonic - Egg
-  (183, 18300, 48, 16, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (183, 18300, 48, 16, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Marill - Amnesia - Egg
-  (183, 18300, 133, 16, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (183, 18300, 133, 16, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Marill - Belly Drum - Egg
-  (183, 18300, 187, 16, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (183, 18300, 187, 16, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Marill - Perish Song - Egg
-  (183, 18300, 195, 16, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (183, 18300, 195, 16, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Marill - Present - Egg
-  (183, 18300, 217, 16, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Marill - Encore - Egg
-  (183, 18300, 227, 16, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (183, 18300, 217, 16, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Marill - Future Sight - Egg
-  (183, 18300, 248, 16, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (183, 18300, 248, 16, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Marill - Superpower - Egg
-  (183, 18300, 276, 16, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (183, 18300, 276, 16, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Marill - Refresh - Egg
-  (183, 18300, 287, 16, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (183, 18300, 287, 16, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Marill - Camouflage - Egg
-  (183, 18300, 293, 16, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Marill - Fake Tears - Egg
-  (183, 18300, 313, 16, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Marill - Tickle - Egg
-  (183, 18300, 321, 16, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (183, 18300, 293, 16, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Marill - Muddy Water - Egg
-  (183, 18300, 330, 16, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (183, 18300, 330, 16, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Marill - Water Sport - Egg
-  (183, 18300, 346, 16, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Marill - Copycat - Egg
-  (183, 18300, 383, 16, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (183, 18300, 346, 16, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Marill - Aqua Jet - Egg
-  (183, 18300, 453, 16, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Marill - Soak - Egg
-  (183, 18300, 487, 16, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (183, 18300, 453, 16, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Marill - Ice Punch - Tutor
-  (183, 18300, 8, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 63),
+  (183, 18300, 8, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 56),
   -- Marill - Snore - Tutor
-  (183, 18300, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 64),
+  (183, 18300, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 57),
   -- Marill - Icy Wind - Tutor
-  (183, 18300, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 65),
+  (183, 18300, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 58),
   -- Marill - Iron Tail - Tutor
-  (183, 18300, 231, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 66),
+  (183, 18300, 231, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 59),
   -- Marill - Focus Punch - Tutor
-  (183, 18300, 264, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 67),
+  (183, 18300, 264, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 60),
   -- Marill - Helping Hand - Tutor
-  (183, 18300, 270, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 68),
+  (183, 18300, 270, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 61),
   -- Marill - Superpower - Tutor
-  (183, 18300, 276, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 69),
+  (183, 18300, 276, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 62),
   -- Marill - Knock Off - Tutor
-  (183, 18300, 282, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 70),
+  (183, 18300, 282, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 63),
   -- Marill - Hyper Voice - Tutor
-  (183, 18300, 304, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 71),
+  (183, 18300, 304, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 64),
   -- Marill - Bounce - Tutor
-  (183, 18300, 340, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 72),
+  (183, 18300, 340, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 65),
   -- Marill - Covet - Tutor
-  (183, 18300, 343, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 73),
+  (183, 18300, 343, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 66),
   -- Marill - Water Pulse - Tutor
-  (183, 18300, 352, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 74),
+  (183, 18300, 352, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 67),
   -- Marill - Aqua Tail - Tutor
-  (183, 18300, 401, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 75),
+  (183, 18300, 401, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 68),
 
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 16, NULL, 1, 1, NULL, NULL, NULL, 1),

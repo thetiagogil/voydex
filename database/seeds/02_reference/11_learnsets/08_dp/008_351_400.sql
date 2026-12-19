@@ -14,7 +14,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 351-400
--- Rows: 2681
+-- Rows: 2680
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -1003,16 +1003,14 @@ VALUES
   (358, 35800, 50, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Chimecho - Hypnosis - Egg
   (358, 35800, 95, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Chimecho - Recover - Egg
-  (358, 35800, 105, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Chimecho - Dream Eater - Egg
-  (358, 35800, 138, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (358, 35800, 138, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Chimecho - Curse - Egg
-  (358, 35800, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (358, 35800, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Chimecho - Future Sight - Egg
-  (358, 35800, 248, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (358, 35800, 248, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Chimecho - Wish - Egg
-  (358, 35800, 273, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (358, 35800, 273, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Absol - Scratch - Level 1
   (359, 35900, 10, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Absol - Leer - Level 4

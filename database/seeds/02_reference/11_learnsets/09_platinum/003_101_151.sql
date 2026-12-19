@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Platinum
 -- Pokémon: #101-#151
--- Rows: 3254
+-- Rows: 3250
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Platinum seed.
@@ -1753,30 +1753,28 @@ VALUES
   (113, 11300, 312, 9, NULL, 5, NULL, NULL, NULL, NULL, 78),
   -- Chansey - Gravity - Egg
   (113, 11300, 356, 9, NULL, 5, NULL, NULL, NULL, NULL, 79),
-  -- Chansey - Last Resort - Egg
-  (113, 11300, 387, 9, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Chansey - Fire Punch - Tutor
-  (113, 11300, 7, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 81),
+  (113, 11300, 7, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 80),
   -- Chansey - Ice Punch - Tutor
-  (113, 11300, 8, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 82),
+  (113, 11300, 8, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 81),
   -- Chansey - Thunder Punch - Tutor
-  (113, 11300, 9, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 83),
+  (113, 11300, 9, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 82),
   -- Chansey - Snore - Tutor
-  (113, 11300, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 84),
+  (113, 11300, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 83),
   -- Chansey - Mud-Slap - Tutor
-  (113, 11300, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 85),
+  (113, 11300, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 84),
   -- Chansey - Icy Wind - Tutor
-  (113, 11300, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 86),
+  (113, 11300, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 85),
   -- Chansey - Rollout - Tutor
-  (113, 11300, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 87),
+  (113, 11300, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 86),
   -- Chansey - Helping Hand - Tutor
-  (113, 11300, 270, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 88),
+  (113, 11300, 270, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 87),
   -- Chansey - Endeavor - Tutor
-  (113, 11300, 283, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 89),
+  (113, 11300, 283, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 88),
   -- Chansey - Last Resort - Tutor
-  (113, 11300, 387, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 90),
+  (113, 11300, 387, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 89),
   -- Chansey - Zen Headbutt - Tutor
-  (113, 11300, 428, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 91),
+  (113, 11300, 428, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 90),
   -- Tangela - Constrict - Level 1
   (114, 11400, 132, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tangela - Ingrain - Level 1
@@ -2865,42 +2863,38 @@ VALUES
   (122, 12200, 102, 9, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Mr. Mime - Confuse Ray - Egg
   (122, 12200, 109, 9, NULL, 5, NULL, NULL, NULL, NULL, 74),
-  -- Mr. Mime - Charm - Egg
-  (122, 12200, 204, 9, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mr. Mime - Psych Up - Egg
-  (122, 12200, 244, 9, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (122, 12200, 244, 9, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mr. Mime - Future Sight - Egg
-  (122, 12200, 248, 9, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (122, 12200, 248, 9, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Mr. Mime - Fake Out - Egg
-  (122, 12200, 252, 9, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  (122, 12200, 252, 9, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Mr. Mime - Trick - Egg
-  (122, 12200, 271, 9, NULL, 5, NULL, NULL, NULL, NULL, 79),
+  (122, 12200, 271, 9, NULL, 5, NULL, NULL, NULL, NULL, 78),
   -- Mr. Mime - Teeter Dance - Egg
-  (122, 12200, 298, 9, NULL, 5, NULL, NULL, NULL, NULL, 80),
+  (122, 12200, 298, 9, NULL, 5, NULL, NULL, NULL, NULL, 79),
   -- Mr. Mime - Wake-Up Slap - Egg
-  (122, 12200, 358, 9, NULL, 5, NULL, NULL, NULL, NULL, 81),
-  -- Mr. Mime - Healing Wish - Egg
-  (122, 12200, 361, 9, NULL, 5, NULL, NULL, NULL, NULL, 82),
+  (122, 12200, 358, 9, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Mr. Mime - Fire Punch - Tutor
-  (122, 12200, 7, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 83),
+  (122, 12200, 7, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 81),
   -- Mr. Mime - Ice Punch - Tutor
-  (122, 12200, 8, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 84),
+  (122, 12200, 8, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 82),
   -- Mr. Mime - Thunder Punch - Tutor
-  (122, 12200, 9, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 85),
+  (122, 12200, 9, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 83),
   -- Mr. Mime - Snore - Tutor
-  (122, 12200, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 86),
+  (122, 12200, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 84),
   -- Mr. Mime - Mud-Slap - Tutor
-  (122, 12200, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 87),
+  (122, 12200, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 85),
   -- Mr. Mime - Helping Hand - Tutor
-  (122, 12200, 270, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 88),
+  (122, 12200, 270, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 86),
   -- Mr. Mime - Trick - Tutor
-  (122, 12200, 271, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 89),
+  (122, 12200, 271, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 87),
   -- Mr. Mime - Signal Beam - Tutor
-  (122, 12200, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 90),
+  (122, 12200, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 88),
   -- Mr. Mime - Iron Defense - Tutor
-  (122, 12200, 334, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 91),
+  (122, 12200, 334, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 89),
   -- Mr. Mime - Zen Headbutt - Tutor
-  (122, 12200, 428, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 92),
+  (122, 12200, 428, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 90),
   -- Scyther - Leer - Level 1
   (123, 12300, 43, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Scyther - Quick Attack - Level 1
@@ -5261,36 +5255,34 @@ VALUES
   (143, 14300, 204, 9, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Snorlax - Pursuit - Egg
   (143, 14300, 228, 9, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Snorlax - Zen Headbutt - Egg
-  (143, 14300, 428, 9, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Snorlax - Fire Punch - Tutor
-  (143, 14300, 7, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
+  (143, 14300, 7, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
   -- Snorlax - Ice Punch - Tutor
-  (143, 14300, 8, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
+  (143, 14300, 8, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
   -- Snorlax - Thunder Punch - Tutor
-  (143, 14300, 9, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 70),
+  (143, 14300, 9, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
   -- Snorlax - Snore - Tutor
-  (143, 14300, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 71),
+  (143, 14300, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 70),
   -- Snorlax - Mud-Slap - Tutor
-  (143, 14300, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 72),
+  (143, 14300, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 71),
   -- Snorlax - Icy Wind - Tutor
-  (143, 14300, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 73),
+  (143, 14300, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 72),
   -- Snorlax - Outrage - Tutor
-  (143, 14300, 200, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 74),
+  (143, 14300, 200, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 73),
   -- Snorlax - Rollout - Tutor
-  (143, 14300, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 75),
+  (143, 14300, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 74),
   -- Snorlax - Superpower - Tutor
-  (143, 14300, 276, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 76),
+  (143, 14300, 276, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 75),
   -- Snorlax - Last Resort - Tutor
-  (143, 14300, 387, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 77),
+  (143, 14300, 387, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 76),
   -- Snorlax - Seed Bomb - Tutor
-  (143, 14300, 402, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 78),
+  (143, 14300, 402, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 77),
   -- Snorlax - Zen Headbutt - Tutor
-  (143, 14300, 428, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 79),
+  (143, 14300, 428, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 78),
   -- Snorlax - Gunk Shot - Tutor
-  (143, 14300, 441, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 80),
+  (143, 14300, 441, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 79),
   -- Snorlax - Iron Head - Tutor
-  (143, 14300, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 81),
+  (143, 14300, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 80),
   -- Articuno - Gust - Level 1
   (144, 14400, 16, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Articuno - Powder Snow - Level 1

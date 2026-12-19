@@ -2938,14 +2938,10 @@ INSERT INTO reference.pokemon_learnsets (
   (226, 22600, 243, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Mantine - Mud Sport - Egg
   (226, 22600, 300, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Mantine - Signal Beam - Egg
-  (226, 22600, 324, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Mantine - Water Sport - Egg
-  (226, 22600, 346, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Mantine - Tailwind - Egg
-  (226, 22600, 366, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (226, 22600, 346, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Mantine - Wide Guard - Egg
-  (226, 22600, 469, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (226, 22600, 469, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
 
   -- Skarmory - Leer - Level 1
   (227, 22700, 43, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

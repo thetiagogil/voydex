@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black / White
 -- Pokémon: #202-#251
--- Rows: 2689
+-- Rows: 2688
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black / White seed.
@@ -2808,18 +2808,16 @@ VALUES
   (226, 22600, 243, 11, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Mantine - Mud Sport - Egg Move
   (226, 22600, 300, 11, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Mantine - Signal Beam - Egg Move
-  (226, 22600, 324, 11, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Mantine - Slam - Egg Move
-  (226, 22600, 21, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (226, 22600, 21, 11, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Mantine - Splash - Egg Move
-  (226, 22600, 150, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (226, 22600, 150, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Mantine - Twister - Egg Move
-  (226, 22600, 239, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (226, 22600, 239, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Mantine - Water Sport - Egg Move
-  (226, 22600, 346, 11, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (226, 22600, 346, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Mantine - Wide Guard - Egg Move
-  (226, 22600, 469, 11, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (226, 22600, 469, 11, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Skarmory - Leer - Level 1
   (227, 22700, 43, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Skarmory - Peck - Level 1

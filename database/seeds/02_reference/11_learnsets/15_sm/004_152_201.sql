@@ -3447,46 +3447,32 @@ INSERT INTO reference.pokemon_learnsets (
   (183, 18300, 127, 15, NULL, 2, NULL, NULL, 15002098, NULL, 41),
   -- Marill - Confide - TM100
   (183, 18300, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 42),
-  -- Marill - Slam - Egg
-  (183, 18300, 21, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Marill - Body Slam - Egg
-  (183, 18300, 34, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Marill - Sing - Egg
-  (183, 18300, 47, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (183, 18300, 34, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Marill - Supersonic - Egg
-  (183, 18300, 48, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (183, 18300, 48, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Marill - Amnesia - Egg
-  (183, 18300, 133, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (183, 18300, 133, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Marill - Belly Drum - Egg
-  (183, 18300, 187, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (183, 18300, 187, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Marill - Perish Song - Egg
-  (183, 18300, 195, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (183, 18300, 195, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Marill - Present - Egg
-  (183, 18300, 217, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Marill - Encore - Egg
-  (183, 18300, 227, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (183, 18300, 217, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Marill - Future Sight - Egg
-  (183, 18300, 248, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (183, 18300, 248, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Marill - Superpower - Egg
-  (183, 18300, 276, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (183, 18300, 276, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Marill - Refresh - Egg
-  (183, 18300, 287, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (183, 18300, 287, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Marill - Camouflage - Egg
-  (183, 18300, 293, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Marill - Fake Tears - Egg
-  (183, 18300, 313, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Marill - Tickle - Egg
-  (183, 18300, 321, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (183, 18300, 293, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Marill - Muddy Water - Egg
-  (183, 18300, 330, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (183, 18300, 330, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Marill - Water Sport - Egg
-  (183, 18300, 346, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Marill - Copycat - Egg
-  (183, 18300, 383, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (183, 18300, 346, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Marill - Aqua Jet - Egg
-  (183, 18300, 453, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Marill - Soak - Egg
-  (183, 18300, 487, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (183, 18300, 453, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
 
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

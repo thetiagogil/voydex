@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Platinum
 -- Pokémon: #051-#100
--- Rows: 3032
+-- Rows: 3031
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Platinum seed.
@@ -831,28 +831,26 @@ VALUES
   (56, 5600, 8, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
   -- Mankey - Thunder Punch - Tutor
   (56, 5600, 9, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
-  -- Mankey - Headbutt - Tutor
-  (56, 5600, 29, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
   -- Mankey - Swift - Tutor
-  (56, 5600, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
+  (56, 5600, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
   -- Mankey - Spite - Tutor
-  (56, 5600, 180, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 70),
+  (56, 5600, 180, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
   -- Mankey - Mud-Slap - Tutor
-  (56, 5600, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 71),
+  (56, 5600, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 70),
   -- Mankey - Outrage - Tutor
-  (56, 5600, 200, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 72),
+  (56, 5600, 200, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 71),
   -- Mankey - Uproar - Tutor
-  (56, 5600, 253, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 73),
+  (56, 5600, 253, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 72),
   -- Mankey - Helping Hand - Tutor
-  (56, 5600, 270, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 74),
+  (56, 5600, 270, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 73),
   -- Mankey - Endeavor - Tutor
-  (56, 5600, 283, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 75),
+  (56, 5600, 283, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 74),
   -- Mankey - Seed Bomb - Tutor
-  (56, 5600, 402, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 76),
+  (56, 5600, 402, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 75),
   -- Mankey - Vacuum Wave - Tutor
-  (56, 5600, 410, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 77),
+  (56, 5600, 410, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 76),
   -- Mankey - Gunk Shot - Tutor
-  (56, 5600, 441, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 78),
+  (56, 5600, 441, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 77),
   -- Primeape - Scratch - Level 1
   (57, 5700, 10, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Primeape - Leer - Level 1

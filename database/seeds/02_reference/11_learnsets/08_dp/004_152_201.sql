@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 152-201
--- Rows: 2581
+-- Rows: 2576
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -3361,38 +3361,28 @@ VALUES
   (183, 18300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 41),
   -- Marill - Waterfall - HM07
   (183, 18300, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 42),
-  -- Marill - Slam - Egg
-  (183, 18300, 21, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
-  -- Marill - Sing - Egg
-  (183, 18300, 47, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Marill - Supersonic - Egg
-  (183, 18300, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (183, 18300, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Marill - Light Screen - Egg
-  (183, 18300, 113, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (183, 18300, 113, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Marill - Amnesia - Egg
-  (183, 18300, 133, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (183, 18300, 133, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Marill - Substitute - Egg
-  (183, 18300, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (183, 18300, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Marill - Belly Drum - Egg
-  (183, 18300, 187, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (183, 18300, 187, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Marill - Perish Song - Egg
-  (183, 18300, 195, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (183, 18300, 195, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Marill - Present - Egg
-  (183, 18300, 217, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Marill - Encore - Egg
-  (183, 18300, 227, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (183, 18300, 217, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Marill - Future Sight - Egg
-  (183, 18300, 248, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (183, 18300, 248, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Marill - Superpower - Egg
-  (183, 18300, 276, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (183, 18300, 276, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Marill - Refresh - Egg
-  (183, 18300, 287, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Marill - Fake Tears - Egg
-  (183, 18300, 313, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Marill - Tickle - Egg
-  (183, 18300, 321, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (183, 18300, 287, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Marill - Aqua Jet - Egg
-  (183, 18300, 453, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (183, 18300, 453, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Azumarill - Tail Whip - Level 1

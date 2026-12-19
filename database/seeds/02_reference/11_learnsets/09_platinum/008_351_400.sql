@@ -14,7 +14,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Platinum
 -- Pokémon: #351-#400
--- Rows: 3120
+-- Rows: 3119
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Platinum seed.
@@ -1119,36 +1119,34 @@ VALUES
   (358, 35800, 50, 9, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Chimecho - Hypnosis - Egg
   (358, 35800, 95, 9, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Chimecho - Recover - Egg
-  (358, 35800, 105, 9, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Chimecho - Dream Eater - Egg
-  (358, 35800, 138, 9, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (358, 35800, 138, 9, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Chimecho - Curse - Egg
-  (358, 35800, 174, 9, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (358, 35800, 174, 9, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Chimecho - Future Sight - Egg
-  (358, 35800, 248, 9, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (358, 35800, 248, 9, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Chimecho - Wish - Egg
-  (358, 35800, 273, 9, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (358, 35800, 273, 9, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Chimecho - Snore - Tutor
-  (358, 35800, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
+  (358, 35800, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
   -- Chimecho - Icy Wind - Tutor
-  (358, 35800, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
+  (358, 35800, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
   -- Chimecho - Rollout - Tutor
-  (358, 35800, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
+  (358, 35800, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
   -- Chimecho - Uproar - Tutor
-  (358, 35800, 253, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
+  (358, 35800, 253, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
   -- Chimecho - Helping Hand - Tutor
-  (358, 35800, 270, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
+  (358, 35800, 270, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
   -- Chimecho - Trick - Tutor
-  (358, 35800, 271, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
+  (358, 35800, 271, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
   -- Chimecho - Knock Off - Tutor
-  (358, 35800, 282, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
+  (358, 35800, 282, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
   -- Chimecho - Signal Beam - Tutor
-  (358, 35800, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
+  (358, 35800, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
   -- Chimecho - Last Resort - Tutor
-  (358, 35800, 387, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
+  (358, 35800, 387, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
   -- Chimecho - Zen Headbutt - Tutor
-  (358, 35800, 428, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
+  (358, 35800, 428, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
   -- Absol - Scratch - Level 1
   (359, 35900, 10, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Absol - Feint - Level 1

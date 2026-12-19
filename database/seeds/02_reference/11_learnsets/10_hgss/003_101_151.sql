@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: HeartGold / SoulSilver
 -- Pokémon: #101-#151
--- Rows: 3394
+-- Rows: 3390
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this HeartGold / SoulSilver seed.
@@ -1813,38 +1813,36 @@ VALUES
   (113, 11300, 312, 10, NULL, 5, NULL, NULL, NULL, NULL, 78),
   -- Chansey - Gravity - Egg
   (113, 11300, 356, 10, NULL, 5, NULL, NULL, NULL, NULL, 79),
-  -- Chansey - Last Resort - Egg
-  (113, 11300, 387, 10, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Chansey - Mud Bomb - Egg
-  (113, 11300, 426, 10, NULL, 5, NULL, NULL, NULL, NULL, 81),
+  (113, 11300, 426, 10, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Chansey - Fire Punch - Tutor
-  (113, 11300, 7, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 82),
+  (113, 11300, 7, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 81),
   -- Chansey - Ice Punch - Tutor
-  (113, 11300, 8, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 83),
+  (113, 11300, 8, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 82),
   -- Chansey - Thunder Punch - Tutor
-  (113, 11300, 9, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 84),
+  (113, 11300, 9, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 83),
   -- Chansey - Headbutt - Tutor
-  (113, 11300, 29, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 85),
+  (113, 11300, 29, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 84),
   -- Chansey - Snore - Tutor
-  (113, 11300, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 86),
+  (113, 11300, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 85),
   -- Chansey - Mud-Slap - Tutor
-  (113, 11300, 189, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 87),
+  (113, 11300, 189, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 86),
   -- Chansey - Icy Wind - Tutor
-  (113, 11300, 196, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 88),
+  (113, 11300, 196, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 87),
   -- Chansey - Rollout - Tutor
-  (113, 11300, 205, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 89),
+  (113, 11300, 205, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 88),
   -- Chansey - Heal Bell - Tutor
-  (113, 11300, 215, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 90),
+  (113, 11300, 215, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 89),
   -- Chansey - Helping Hand - Tutor
-  (113, 11300, 270, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 91),
+  (113, 11300, 270, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 90),
   -- Chansey - Endeavor - Tutor
-  (113, 11300, 283, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 92),
+  (113, 11300, 283, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 91),
   -- Chansey - Gravity - Tutor
-  (113, 11300, 356, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 93),
+  (113, 11300, 356, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 92),
   -- Chansey - Last Resort - Tutor
-  (113, 11300, 387, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 94),
+  (113, 11300, 387, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 93),
   -- Chansey - Zen Headbutt - Tutor
-  (113, 11300, 428, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 95),
+  (113, 11300, 428, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 94),
   -- Tangela - Constrict - Level 1
   (114, 11400, 132, 10, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tangela - Ingrain - Level 1
@@ -2981,50 +2979,46 @@ VALUES
   (122, 12200, 102, 10, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Mr. Mime - Confuse Ray - Egg
   (122, 12200, 109, 10, NULL, 5, NULL, NULL, NULL, NULL, 74),
-  -- Mr. Mime - Charm - Egg
-  (122, 12200, 204, 10, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mr. Mime - Psych Up - Egg
-  (122, 12200, 244, 10, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (122, 12200, 244, 10, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mr. Mime - Future Sight - Egg
-  (122, 12200, 248, 10, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (122, 12200, 248, 10, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Mr. Mime - Fake Out - Egg
-  (122, 12200, 252, 10, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  (122, 12200, 252, 10, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Mr. Mime - Trick - Egg
-  (122, 12200, 271, 10, NULL, 5, NULL, NULL, NULL, NULL, 79),
+  (122, 12200, 271, 10, NULL, 5, NULL, NULL, NULL, NULL, 78),
   -- Mr. Mime - Teeter Dance - Egg
-  (122, 12200, 298, 10, NULL, 5, NULL, NULL, NULL, NULL, 80),
+  (122, 12200, 298, 10, NULL, 5, NULL, NULL, NULL, NULL, 79),
   -- Mr. Mime - Wake-Up Slap - Egg
-  (122, 12200, 358, 10, NULL, 5, NULL, NULL, NULL, NULL, 81),
-  -- Mr. Mime - Healing Wish - Egg
-  (122, 12200, 361, 10, NULL, 5, NULL, NULL, NULL, NULL, 82),
+  (122, 12200, 358, 10, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Mr. Mime - Nasty Plot - Egg
-  (122, 12200, 417, 10, NULL, 5, NULL, NULL, NULL, NULL, 83),
+  (122, 12200, 417, 10, NULL, 5, NULL, NULL, NULL, NULL, 81),
   -- Mr. Mime - Fire Punch - Tutor
-  (122, 12200, 7, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 84),
+  (122, 12200, 7, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 82),
   -- Mr. Mime - Ice Punch - Tutor
-  (122, 12200, 8, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 85),
+  (122, 12200, 8, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 83),
   -- Mr. Mime - Thunder Punch - Tutor
-  (122, 12200, 9, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 86),
+  (122, 12200, 9, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 84),
   -- Mr. Mime - Headbutt - Tutor
-  (122, 12200, 29, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 87),
+  (122, 12200, 29, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 85),
   -- Mr. Mime - Snore - Tutor
-  (122, 12200, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 88),
+  (122, 12200, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 86),
   -- Mr. Mime - Mud-Slap - Tutor
-  (122, 12200, 189, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 89),
+  (122, 12200, 189, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 87),
   -- Mr. Mime - Helping Hand - Tutor
-  (122, 12200, 270, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 90),
+  (122, 12200, 270, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 88),
   -- Mr. Mime - Trick - Tutor
-  (122, 12200, 271, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 91),
+  (122, 12200, 271, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 89),
   -- Mr. Mime - Role Play - Tutor
-  (122, 12200, 272, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 92),
+  (122, 12200, 272, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 90),
   -- Mr. Mime - Magic Coat - Tutor
-  (122, 12200, 277, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 93),
+  (122, 12200, 277, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 91),
   -- Mr. Mime - Signal Beam - Tutor
-  (122, 12200, 324, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 94),
+  (122, 12200, 324, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 92),
   -- Mr. Mime - Iron Defense - Tutor
-  (122, 12200, 334, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 95),
+  (122, 12200, 334, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 93),
   -- Mr. Mime - Zen Headbutt - Tutor
-  (122, 12200, 428, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 96),
+  (122, 12200, 428, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 94),
   -- Scyther - Leer - Level 1
   (123, 12300, 43, 10, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Scyther - Quick Attack - Level 1
@@ -5479,40 +5473,38 @@ VALUES
   (143, 14300, 204, 10, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Snorlax - Pursuit - Egg
   (143, 14300, 228, 10, NULL, 5, NULL, NULL, NULL, NULL, 68),
-  -- Snorlax - Zen Headbutt - Egg
-  (143, 14300, 428, 10, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Snorlax - Fire Punch - Tutor
-  (143, 14300, 7, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 70),
+  (143, 14300, 7, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 69),
   -- Snorlax - Ice Punch - Tutor
-  (143, 14300, 8, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 71),
+  (143, 14300, 8, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 70),
   -- Snorlax - Thunder Punch - Tutor
-  (143, 14300, 9, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 72),
+  (143, 14300, 9, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 71),
   -- Snorlax - Headbutt - Tutor
-  (143, 14300, 29, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 73),
+  (143, 14300, 29, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 72),
   -- Snorlax - Snore - Tutor
-  (143, 14300, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 74),
+  (143, 14300, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 73),
   -- Snorlax - Mud-Slap - Tutor
-  (143, 14300, 189, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 75),
+  (143, 14300, 189, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 74),
   -- Snorlax - Icy Wind - Tutor
-  (143, 14300, 196, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 76),
+  (143, 14300, 196, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 75),
   -- Snorlax - Outrage - Tutor
-  (143, 14300, 200, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 77),
+  (143, 14300, 200, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 76),
   -- Snorlax - Rollout - Tutor
-  (143, 14300, 205, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 78),
+  (143, 14300, 205, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 77),
   -- Snorlax - Superpower - Tutor
-  (143, 14300, 276, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 79),
+  (143, 14300, 276, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 78),
   -- Snorlax - Block - Tutor
-  (143, 14300, 335, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 80),
+  (143, 14300, 335, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 79),
   -- Snorlax - Last Resort - Tutor
-  (143, 14300, 387, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 81),
+  (143, 14300, 387, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 80),
   -- Snorlax - Seed Bomb - Tutor
-  (143, 14300, 402, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 82),
+  (143, 14300, 402, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 81),
   -- Snorlax - Zen Headbutt - Tutor
-  (143, 14300, 428, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 83),
+  (143, 14300, 428, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 82),
   -- Snorlax - Gunk Shot - Tutor
-  (143, 14300, 441, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 84),
+  (143, 14300, 441, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 83),
   -- Snorlax - Iron Head - Tutor
-  (143, 14300, 442, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 85),
+  (143, 14300, 442, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 84),
   -- Articuno - Gust - Level 1
   (144, 14400, 16, 10, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Articuno - Powder Snow - Level 1

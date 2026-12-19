@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 101-151
--- Rows: 2794
+-- Rows: 2790
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -1547,8 +1547,6 @@ VALUES
   (113, 11300, 312, 8, NULL, 5, NULL, NULL, NULL, NULL, 78),
   -- Chansey - Gravity - Egg
   (113, 11300, 356, 8, NULL, 5, NULL, NULL, NULL, NULL, 79),
-  -- Chansey - Last Resort - Egg
-  (113, 11300, 387, 8, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Tangela - Constrict - Level 1
   (114, 11400, 132, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tangela - Ingrain - Level 1
@@ -2501,22 +2499,18 @@ VALUES
   (122, 12200, 102, 8, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Mr. Mime - Confuse Ray - Egg
   (122, 12200, 109, 8, NULL, 5, NULL, NULL, NULL, NULL, 74),
-  -- Mr. Mime - Charm - Egg
-  (122, 12200, 204, 8, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mr. Mime - Psych Up - Egg
-  (122, 12200, 244, 8, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (122, 12200, 244, 8, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mr. Mime - Future Sight - Egg
-  (122, 12200, 248, 8, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (122, 12200, 248, 8, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Mr. Mime - Fake Out - Egg
-  (122, 12200, 252, 8, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  (122, 12200, 252, 8, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Mr. Mime - Trick - Egg
-  (122, 12200, 271, 8, NULL, 5, NULL, NULL, NULL, NULL, 79),
+  (122, 12200, 271, 8, NULL, 5, NULL, NULL, NULL, NULL, 78),
   -- Mr. Mime - Teeter Dance - Egg
-  (122, 12200, 298, 8, NULL, 5, NULL, NULL, NULL, NULL, 80),
+  (122, 12200, 298, 8, NULL, 5, NULL, NULL, NULL, NULL, 79),
   -- Mr. Mime - Wake-Up Slap - Egg
-  (122, 12200, 358, 8, NULL, 5, NULL, NULL, NULL, NULL, 81),
-  -- Mr. Mime - Healing Wish - Egg
-  (122, 12200, 361, 8, NULL, 5, NULL, NULL, NULL, NULL, 82),
+  (122, 12200, 358, 8, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Scyther - Leer - Level 1
   (123, 12300, 43, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Scyther - Quick Attack - Level 1
@@ -4577,8 +4571,6 @@ VALUES
   (143, 14300, 204, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Snorlax - Pursuit - Egg
   (143, 14300, 228, 8, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Snorlax - Zen Headbutt - Egg
-  (143, 14300, 428, 8, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Articuno - Gust - Level 1
   (144, 14400, 16, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Articuno - Powder Snow - Level 1

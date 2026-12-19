@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Emerald
 -- Pokémon: #152-#201
--- Rows: 2430
+-- Rows: 2425
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Emerald seed.
@@ -3153,64 +3153,54 @@ VALUES
   (183, 18300, 133, 7, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Marill - Belly Drum - Egg Move
   (183, 18300, 187, 7, NULL, 5, NULL, NULL, NULL, NULL, 35),
-  -- Marill - Encore - Egg Move
-  (183, 18300, 227, 7, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Marill - Future Sight - Egg Move
-  (183, 18300, 248, 7, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (183, 18300, 248, 7, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Marill - Light Screen - Egg Move
-  (183, 18300, 113, 7, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (183, 18300, 113, 7, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Marill - Perish Song - Egg Move
-  (183, 18300, 195, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (183, 18300, 195, 7, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Marill - Present - Egg Move
-  (183, 18300, 217, 7, NULL, 5, NULL, NULL, NULL, NULL, 40),
-  -- Marill - Refresh - Egg Move
-  (183, 18300, 287, 7, NULL, 5, NULL, NULL, NULL, NULL, 41),
-  -- Marill - Sing - Egg Move
-  (183, 18300, 47, 7, NULL, 5, NULL, NULL, NULL, NULL, 42),
-  -- Marill - Slam - Egg Move
-  (183, 18300, 21, 7, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (183, 18300, 217, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Marill - Substitute - Egg Move
-  (183, 18300, 164, 7, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (183, 18300, 164, 7, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Marill - Supersonic - Egg Move
-  (183, 18300, 48, 7, NULL, 5, NULL, NULL, NULL, NULL, 45),
-  -- Marill - Tickle - Egg Move
-  (183, 18300, 321, 7, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (183, 18300, 48, 7, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Marill - Body Slam - Move Tutor
-  (183, 18300, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (183, 18300, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Marill - Defense Curl - Move Tutor
-  (183, 18300, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (183, 18300, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Marill - Double-Edge - Move Tutor
-  (183, 18300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (183, 18300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Marill - Dynamic Punch - Move Tutor
-  (183, 18300, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (183, 18300, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Marill - Endure - Move Tutor
-  (183, 18300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (183, 18300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Marill - Ice Punch - Move Tutor
-  (183, 18300, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (183, 18300, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Marill - Icy Wind - Move Tutor
-  (183, 18300, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (183, 18300, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Marill - Mega Kick - Move Tutor
-  (183, 18300, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (183, 18300, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Marill - Mega Punch - Move Tutor
-  (183, 18300, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (183, 18300, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Marill - Mimic - Move Tutor
-  (183, 18300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (183, 18300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Marill - Mud-Slap - Move Tutor
-  (183, 18300, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (183, 18300, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Marill - Rollout - Move Tutor
-  (183, 18300, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (183, 18300, 205, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Marill - Seismic Toss - Move Tutor
-  (183, 18300, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (183, 18300, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Marill - Sleep Talk - Move Tutor
-  (183, 18300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (183, 18300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Marill - Snore - Move Tutor
-  (183, 18300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (183, 18300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Marill - Substitute - Move Tutor
-  (183, 18300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (183, 18300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Marill - Swagger - Move Tutor
-  (183, 18300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (183, 18300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Marill - Swift - Move Tutor
-  (183, 18300, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (183, 18300, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Azumarill - Defense Curl - Level 1

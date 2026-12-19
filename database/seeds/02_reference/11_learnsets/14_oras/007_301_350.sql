@@ -2231,28 +2231,26 @@ INSERT INTO reference.pokemon_learnsets (
   (315, 31500, 235, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Roselia - Grass Whistle - Egg
   (315, 31500, 320, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Roselia - Extrasensory - Egg
-  (315, 31500, 326, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Roselia - Bullet Seed - Egg
-  (315, 31500, 331, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (315, 31500, 331, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Roselia - Natural Gift - Egg
-  (315, 31500, 363, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (315, 31500, 363, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Roselia - Seed Bomb - Egg
-  (315, 31500, 402, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (315, 31500, 402, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Roselia - Leaf Storm - Egg
-  (315, 31500, 437, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (315, 31500, 437, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Roselia - Snore - Tutor
-  (315, 31500, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 62),
+  (315, 31500, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 61),
   -- Roselia - Giga Drain - Tutor
-  (315, 31500, 202, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
+  (315, 31500, 202, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 62),
   -- Roselia - Synthesis - Tutor
-  (315, 31500, 235, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
+  (315, 31500, 235, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
   -- Roselia - Covet - Tutor
-  (315, 31500, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
+  (315, 31500, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
   -- Roselia - Worry Seed - Tutor
-  (315, 31500, 388, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (315, 31500, 388, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
   -- Roselia - Seed Bomb - Tutor
-  (315, 31500, 402, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (315, 31500, 402, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
   -- Gulpin - Pound - Level 1
   (316, 31600, 1, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gulpin - Yawn - Level 5

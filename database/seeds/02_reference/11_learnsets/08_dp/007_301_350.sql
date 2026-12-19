@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 301-350
--- Rows: 2732
+-- Rows: 2731
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -1727,10 +1727,8 @@ VALUES
   (315, 31500, 191, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Roselia - Synthesis - Egg
   (315, 31500, 235, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Roselia - Extrasensory - Egg
-  (315, 31500, 326, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Roselia - Leaf Storm - Egg
-  (315, 31500, 437, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (315, 31500, 437, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Gulpin - Pound - Level 1
   (316, 31600, 1, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gulpin - Yawn - Level 6

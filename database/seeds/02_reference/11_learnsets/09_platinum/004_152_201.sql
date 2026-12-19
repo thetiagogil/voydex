@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Platinum
 -- Pokémon: #152-#201
--- Rows: 2993
+-- Rows: 2988
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Platinum seed.
@@ -3879,60 +3879,50 @@ VALUES
   (183, 18300, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 41),
   -- Marill - Waterfall - HM07
   (183, 18300, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 42),
-  -- Marill - Slam - Egg
-  (183, 18300, 21, 9, NULL, 5, NULL, NULL, NULL, NULL, 43),
-  -- Marill - Sing - Egg
-  (183, 18300, 47, 9, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Marill - Supersonic - Egg
-  (183, 18300, 48, 9, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (183, 18300, 48, 9, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Marill - Light Screen - Egg
-  (183, 18300, 113, 9, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (183, 18300, 113, 9, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Marill - Amnesia - Egg
-  (183, 18300, 133, 9, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (183, 18300, 133, 9, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Marill - Substitute - Egg
-  (183, 18300, 164, 9, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (183, 18300, 164, 9, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Marill - Belly Drum - Egg
-  (183, 18300, 187, 9, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (183, 18300, 187, 9, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Marill - Perish Song - Egg
-  (183, 18300, 195, 9, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (183, 18300, 195, 9, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Marill - Present - Egg
-  (183, 18300, 217, 9, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Marill - Encore - Egg
-  (183, 18300, 227, 9, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (183, 18300, 217, 9, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Marill - Future Sight - Egg
-  (183, 18300, 248, 9, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (183, 18300, 248, 9, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Marill - Superpower - Egg
-  (183, 18300, 276, 9, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (183, 18300, 276, 9, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Marill - Refresh - Egg
-  (183, 18300, 287, 9, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Marill - Fake Tears - Egg
-  (183, 18300, 313, 9, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Marill - Tickle - Egg
-  (183, 18300, 321, 9, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (183, 18300, 287, 9, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Marill - Aqua Jet - Egg
-  (183, 18300, 453, 9, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (183, 18300, 453, 9, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Marill - Ice Punch - Tutor
-  (183, 18300, 8, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
+  (183, 18300, 8, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 54),
   -- Marill - Swift - Tutor
-  (183, 18300, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
+  (183, 18300, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 55),
   -- Marill - Snore - Tutor
-  (183, 18300, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
+  (183, 18300, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 56),
   -- Marill - Mud-Slap - Tutor
-  (183, 18300, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
+  (183, 18300, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
   -- Marill - Icy Wind - Tutor
-  (183, 18300, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
+  (183, 18300, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
   -- Marill - Rollout - Tutor
-  (183, 18300, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
+  (183, 18300, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
   -- Marill - Helping Hand - Tutor
-  (183, 18300, 270, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
+  (183, 18300, 270, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
   -- Marill - Superpower - Tutor
-  (183, 18300, 276, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
+  (183, 18300, 276, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
   -- Marill - Knock Off - Tutor
-  (183, 18300, 282, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
+  (183, 18300, 282, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
   -- Marill - Dive - Tutor
-  (183, 18300, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
+  (183, 18300, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
   -- Marill - Aqua Tail - Tutor
-  (183, 18300, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
+  (183, 18300, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Azumarill - Tail Whip - Level 1

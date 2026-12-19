@@ -1746,16 +1746,14 @@ INSERT INTO reference.pokemon_learnsets (
   (315, 31500, 235, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Roselia - Grass Whistle - Egg
   (315, 31500, 320, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Roselia - Extrasensory - Egg
-  (315, 31500, 326, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Roselia - Bullet Seed - Egg
-  (315, 31500, 331, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (315, 31500, 331, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Roselia - Natural Gift - Egg
-  (315, 31500, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (315, 31500, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Roselia - Seed Bomb - Egg
-  (315, 31500, 402, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (315, 31500, 402, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Roselia - Leaf Storm - Egg
-  (315, 31500, 437, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (315, 31500, 437, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
 
   -- Gulpin - Pound - Level 1
   (316, 31600, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

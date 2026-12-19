@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black / White
 -- Pokémon: #152-#201
--- Rows: 2497
+-- Rows: 2491
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black / White seed.
@@ -3256,34 +3256,22 @@ VALUES
   (183, 18300, 187, 11, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Marill - Body Slam - Egg Move
   (183, 18300, 34, 11, NULL, 5, NULL, NULL, NULL, NULL, 43),
-  -- Marill - Encore - Egg Move
-  (183, 18300, 227, 11, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Marill - Fake Tears - Egg Move
-  (183, 18300, 313, 11, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Marill - Future Sight - Egg Move
-  (183, 18300, 248, 11, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (183, 18300, 248, 11, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Marill - Muddy Water - Egg Move
-  (183, 18300, 330, 11, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (183, 18300, 330, 11, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Marill - Perish Song - Egg Move
-  (183, 18300, 195, 11, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (183, 18300, 195, 11, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Marill - Present - Egg Move
-  (183, 18300, 217, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (183, 18300, 217, 11, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Marill - Refresh - Egg Move
-  (183, 18300, 287, 11, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Marill - Sing - Egg Move
-  (183, 18300, 47, 11, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Marill - Slam - Egg Move
-  (183, 18300, 21, 11, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Marill - Soak - Egg Move
-  (183, 18300, 487, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (183, 18300, 287, 11, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Marill - Superpower - Egg Move
-  (183, 18300, 276, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (183, 18300, 276, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Marill - Supersonic - Egg Move
-  (183, 18300, 48, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Marill - Tickle - Egg Move
-  (183, 18300, 321, 11, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (183, 18300, 48, 11, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Marill - Water Sport - Egg Move
-  (183, 18300, 346, 11, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (183, 18300, 346, 11, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Azumarill - Tail Whip - Level 1

@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black 2 / White 2
 -- Pokémon: #301-#350
--- Rows: 3239
+-- Rows: 3238
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black 2 / White 2 seed.
@@ -2010,44 +2010,42 @@ VALUES
   (315, 31500, 15, 12, NULL, 3, NULL, NULL, 12003001, NULL, 41),
   -- Roselia - Cotton Spore - Egg Move
   (315, 31500, 178, 12, NULL, 5, NULL, NULL, NULL, NULL, 42),
-  -- Roselia - Extrasensory - Egg Move
-  (315, 31500, 326, 12, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Roselia - Giga Drain - Egg Move
-  (315, 31500, 202, 12, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (315, 31500, 202, 12, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Roselia - Grass Whistle - Egg Move
-  (315, 31500, 320, 12, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (315, 31500, 320, 12, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Roselia - Leaf Storm - Egg Move
-  (315, 31500, 437, 12, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (315, 31500, 437, 12, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Roselia - Mind Reader - Egg Move
-  (315, 31500, 170, 12, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (315, 31500, 170, 12, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Roselia - Natural Gift - Egg Move
-  (315, 31500, 363, 12, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (315, 31500, 363, 12, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Roselia - Pin Missile - Egg Move
-  (315, 31500, 42, 12, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (315, 31500, 42, 12, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Roselia - Razor Leaf - Egg Move
-  (315, 31500, 75, 12, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (315, 31500, 75, 12, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Roselia - Seed Bomb - Egg Move
-  (315, 31500, 402, 12, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (315, 31500, 402, 12, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Roselia - Sleep Powder - Egg Move
-  (315, 31500, 79, 12, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (315, 31500, 79, 12, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Roselia - Spikes - Egg Move
-  (315, 31500, 191, 12, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (315, 31500, 191, 12, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Roselia - Synthesis - Egg Move
-  (315, 31500, 235, 12, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (315, 31500, 235, 12, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Roselia - Covet - Move Tutor
-  (315, 31500, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 55),
+  (315, 31500, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 54),
   -- Roselia - Giga Drain - Move Tutor
-  (315, 31500, 202, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 56),
+  (315, 31500, 202, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 55),
   -- Roselia - Seed Bomb - Move Tutor
-  (315, 31500, 402, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 57),
+  (315, 31500, 402, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 56),
   -- Roselia - Sleep Talk - Move Tutor
-  (315, 31500, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 58),
+  (315, 31500, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 57),
   -- Roselia - Snore - Move Tutor
-  (315, 31500, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
+  (315, 31500, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 58),
   -- Roselia - Synthesis - Move Tutor
-  (315, 31500, 235, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
+  (315, 31500, 235, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
   -- Roselia - Worry Seed - Move Tutor
-  (315, 31500, 388, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 61),
+  (315, 31500, 388, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
   -- Gulpin - Pound - Level 1
   (316, 31600, 1, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gulpin - Yawn - Level 6

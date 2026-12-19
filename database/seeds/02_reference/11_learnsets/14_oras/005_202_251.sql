@@ -3537,36 +3537,32 @@ INSERT INTO reference.pokemon_learnsets (
   (226, 22600, 243, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Mantine - Mud Sport - Egg
   (226, 22600, 300, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Mantine - Signal Beam - Egg
-  (226, 22600, 324, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Mantine - Water Sport - Egg
-  (226, 22600, 346, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Mantine - Tailwind - Egg
-  (226, 22600, 366, 14, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (226, 22600, 346, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Mantine - Wide Guard - Egg
-  (226, 22600, 469, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (226, 22600, 469, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Mantine - Snore - Tutor
-  (226, 22600, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
+  (226, 22600, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 62),
   -- Mantine - Icy Wind - Tutor
-  (226, 22600, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
+  (226, 22600, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
   -- Mantine - Helping Hand - Tutor
-  (226, 22600, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (226, 22600, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
   -- Mantine - Signal Beam - Tutor
-  (226, 22600, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (226, 22600, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
   -- Mantine - Bounce - Tutor
-  (226, 22600, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (226, 22600, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
   -- Mantine - Water Pulse - Tutor
-  (226, 22600, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (226, 22600, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
   -- Mantine - Tailwind - Tutor
-  (226, 22600, 366, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (226, 22600, 366, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
   -- Mantine - Aqua Tail - Tutor
-  (226, 22600, 401, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (226, 22600, 401, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
   -- Mantine - Seed Bomb - Tutor
-  (226, 22600, 402, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (226, 22600, 402, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
   -- Mantine - Gunk Shot - Tutor
-  (226, 22600, 441, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (226, 22600, 441, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
   -- Mantine - Iron Head - Tutor
-  (226, 22600, 442, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (226, 22600, 442, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
   -- Skarmory - Leer - Level 1
   (227, 22700, 43, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Skarmory - Peck - Level 1

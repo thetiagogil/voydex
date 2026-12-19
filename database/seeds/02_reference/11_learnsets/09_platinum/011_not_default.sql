@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Platinum
 -- Pokémon: not-default forms
--- Rows: 726
+-- Rows: 727
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Platinum seed.
@@ -611,6 +611,8 @@ VALUES
   (413, 41301, 389, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 51),
   -- Wormadam (Sandy Cloak) - Earth Power - Tutor
   (413, 41301, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 52),
+  -- Wormadam (Sandy Cloak) - Rollout - Tutor
+  (413, 41301, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 53),
   -- Wormadam (Trash Cloak) - Tackle - Level 1
   (413, 41302, 33, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Wormadam (Trash Cloak) - Protect - Level 10

@@ -14,7 +14,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 202-251
--- Rows: 2740
+-- Rows: 2739
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -2831,10 +2831,8 @@ VALUES
   (226, 22600, 243, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Mantine - Mud Sport - Egg
   (226, 22600, 300, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Mantine - Signal Beam - Egg
-  (226, 22600, 324, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Mantine - Water Sport - Egg
-  (226, 22600, 346, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (226, 22600, 346, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Skarmory - Leer - Level 1
   (227, 22700, 43, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Skarmory - Peck - Level 1
