@@ -5,7 +5,7 @@
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Mega Dimension rows include numeric level-up, evolution-learned, and TM001-TM160 rows for Pokémon/forms first available in the optional Mega Dimension scope, plus TM108-TM160 rows for base ZA Pokémon/forms.
 -- Delta note: Rows exclude Pokémon/forms already seeded in base ZA; base ZA TM machine rows are inherited through the parent content scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -631,70 +631,72 @@ INSERT INTO reference.pokemon_learnsets (
   (823, 82300, 211, 27, NULL, 7, NULL, NULL, NULL, NULL, 16),
   -- Corviknight - Metal Sound - Evolution
   (823, 82300, 319, 27, NULL, 7, NULL, NULL, NULL, NULL, 17),
+  -- Corviknight - Metal Claw - Reminder
+  (823, 82300, 232, 27, NULL, 9, NULL, NULL, NULL, NULL, 18),
   -- Corviknight - Rock Smash - TM004
-  (823, 82300, 249, 27, NULL, 2, NULL, NULL, 26002004, NULL, 18),
+  (823, 82300, 249, 27, NULL, 2, NULL, NULL, 26002004, NULL, 19),
   -- Corviknight - Bulk Up - TM011
-  (823, 82300, 339, 27, NULL, 2, NULL, NULL, 26002011, NULL, 19),
+  (823, 82300, 339, 27, NULL, 2, NULL, NULL, 26002011, NULL, 20),
   -- Corviknight - Light Screen - TM016
-  (823, 82300, 113, 27, NULL, 2, NULL, NULL, 26002016, NULL, 20),
+  (823, 82300, 113, 27, NULL, 2, NULL, NULL, 26002016, NULL, 21),
   -- Corviknight - Protect - TM017
-  (823, 82300, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 21),
+  (823, 82300, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 22),
   -- Corviknight - Aerial Ace - TM022
-  (823, 82300, 332, 27, NULL, 2, NULL, NULL, 26002022, NULL, 22),
+  (823, 82300, 332, 27, NULL, 2, NULL, NULL, 26002022, NULL, 23),
   -- Corviknight - Swift - TM027
-  (823, 82300, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 23),
+  (823, 82300, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 24),
   -- Corviknight - Reflect - TM031
-  (823, 82300, 115, 27, NULL, 2, NULL, NULL, 26002031, NULL, 24),
+  (823, 82300, 115, 27, NULL, 2, NULL, NULL, 26002031, NULL, 25),
   -- Corviknight - Body Slam - TM033
-  (823, 82300, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 25),
+  (823, 82300, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 26),
   -- Corviknight - Endure - TM035
-  (823, 82300, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 26),
+  (823, 82300, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 27),
   -- Corviknight - Fly - TM043
-  (823, 82300, 19, 27, NULL, 2, NULL, NULL, 26002043, NULL, 27),
+  (823, 82300, 19, 27, NULL, 2, NULL, NULL, 26002043, NULL, 28),
   -- Corviknight - Hyper Beam - TM044
-  (823, 82300, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 28),
+  (823, 82300, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 29),
   -- Corviknight - Agility - TM047
-  (823, 82300, 97, 27, NULL, 2, NULL, NULL, 26002047, NULL, 29),
+  (823, 82300, 97, 27, NULL, 2, NULL, NULL, 26002047, NULL, 30),
   -- Corviknight - Giga Impact - TM055
-  (823, 82300, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 30),
+  (823, 82300, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 31),
   -- Corviknight - Double-Edge - TM056
-  (823, 82300, 38, 27, NULL, 2, NULL, NULL, 26002056, NULL, 31),
+  (823, 82300, 38, 27, NULL, 2, NULL, NULL, 26002056, NULL, 32),
   -- Corviknight - Iron Head - TM058
-  (823, 82300, 442, 27, NULL, 2, NULL, NULL, 26002058, NULL, 32),
+  (823, 82300, 442, 27, NULL, 2, NULL, NULL, 26002058, NULL, 33),
   -- Corviknight - Hurricane - TM079
-  (823, 82300, 542, 27, NULL, 2, NULL, NULL, 26002079, NULL, 33),
+  (823, 82300, 542, 27, NULL, 2, NULL, NULL, 26002079, NULL, 34),
   -- Corviknight - Iron Defense - TM080
-  (823, 82300, 334, 27, NULL, 2, NULL, NULL, 26002080, NULL, 34),
+  (823, 82300, 334, 27, NULL, 2, NULL, NULL, 26002080, NULL, 35),
   -- Corviknight - U-turn - TM082
-  (823, 82300, 369, 27, NULL, 2, NULL, NULL, 26002082, NULL, 35),
+  (823, 82300, 369, 27, NULL, 2, NULL, NULL, 26002082, NULL, 36),
   -- Corviknight - Nasty Plot - TM083
-  (823, 82300, 417, 27, NULL, 2, NULL, NULL, 26002083, NULL, 36),
+  (823, 82300, 417, 27, NULL, 2, NULL, NULL, 26002083, NULL, 37),
   -- Corviknight - Flash Cannon - TM084
-  (823, 82300, 430, 27, NULL, 2, NULL, NULL, 26002084, NULL, 37),
+  (823, 82300, 430, 27, NULL, 2, NULL, NULL, 26002084, NULL, 38),
   -- Corviknight - Substitute - TM085
-  (823, 82300, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 38),
+  (823, 82300, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 39),
   -- Corviknight - Curse - TM091
-  (823, 82300, 174, 27, NULL, 2, NULL, NULL, 26002091, NULL, 39),
+  (823, 82300, 174, 27, NULL, 2, NULL, NULL, 26002091, NULL, 40),
   -- Corviknight - Taunt - TM095
-  (823, 82300, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 40),
+  (823, 82300, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 41),
   -- Corviknight - Work Up - TM103
-  (823, 82300, 526, 27, NULL, 2, NULL, NULL, 26002103, NULL, 41),
+  (823, 82300, 526, 27, NULL, 2, NULL, NULL, 26002103, NULL, 42),
   -- Corviknight - Facade - TM109
-  (823, 82300, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 42),
+  (823, 82300, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 43),
   -- Corviknight - Ominous Wind - TM119
-  (823, 82300, 466, 27, NULL, 2, NULL, NULL, 27002119, NULL, 43),
+  (823, 82300, 466, 27, NULL, 2, NULL, NULL, 27002119, NULL, 44),
   -- Corviknight - Magnet Bomb - TM126
-  (823, 82300, 443, 27, NULL, 2, NULL, NULL, 27002126, NULL, 44),
+  (823, 82300, 443, 27, NULL, 2, NULL, NULL, 27002126, NULL, 45),
   -- Corviknight - Dual Wingbeat - TM134
-  (823, 82300, 814, 27, NULL, 2, NULL, NULL, 27002134, NULL, 45),
+  (823, 82300, 814, 27, NULL, 2, NULL, NULL, 27002134, NULL, 46),
   -- Corviknight - Swagger - TM139
-  (823, 82300, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 46),
+  (823, 82300, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 47),
   -- Corviknight - Razor Wind - TM145
-  (823, 82300, 13, 27, NULL, 2, NULL, NULL, 27002145, NULL, 47),
+  (823, 82300, 13, 27, NULL, 2, NULL, NULL, 27002145, NULL, 48),
   -- Corviknight - Sky Attack - TM153
-  (823, 82300, 143, 27, NULL, 2, NULL, NULL, 27002153, NULL, 48),
+  (823, 82300, 143, 27, NULL, 2, NULL, NULL, 27002153, NULL, 49),
   -- Corviknight - Steel Beam - TM157
-  (823, 82300, 796, 27, NULL, 2, NULL, NULL, 27002157, NULL, 49),
+  (823, 82300, 796, 27, NULL, 2, NULL, NULL, 27002157, NULL, 50),
   -- Nickit - Tail Whip - Level 1
   (827, 82700, 39, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Nickit - Quick Attack - Level 1
@@ -907,73 +909,75 @@ INSERT INTO reference.pokemon_learnsets (
   (849, 84900, 586, 27, NULL, 1, 48, NULL, NULL, NULL, 15),
   -- Toxtricity - Zap Cannon - Level 50
   (849, 84900, 192, 27, NULL, 1, 50, NULL, NULL, NULL, 16),
-  -- Toxtricity - Parabolic Charge - Level 50
-  (849, 84900, 570, 27, NULL, 1, 50, NULL, NULL, NULL, 17),
   -- Toxtricity - Spark - Evolution
-  (849, 84900, 209, 27, NULL, 7, NULL, NULL, NULL, NULL, 18),
+  (849, 84900, 209, 27, NULL, 7, NULL, NULL, NULL, NULL, 17),
   -- Toxtricity - Sludge Wave - Evolution
-  (849, 84900, 482, 27, NULL, 7, NULL, NULL, NULL, NULL, 19),
+  (849, 84900, 482, 27, NULL, 7, NULL, NULL, NULL, NULL, 18),
+  -- Toxtricity - Metal Sound - Reminder
+  (849, 84900, 319, 27, NULL, 9, NULL, NULL, NULL, NULL, 19),
+  -- Toxtricity - Thunder Shock - Reminder
+  (849, 84900, 84, 27, NULL, 9, NULL, NULL, NULL, NULL, 20),
   -- Toxtricity - Toxic - TM007
-  (849, 84900, 92, 27, NULL, 2, NULL, NULL, 26002007, NULL, 20),
+  (849, 84900, 92, 27, NULL, 2, NULL, NULL, 26002007, NULL, 21),
   -- Toxtricity - Thunder Wave - TM008
-  (849, 84900, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 21),
+  (849, 84900, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 22),
   -- Toxtricity - Brick Break - TM010
-  (849, 84900, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 22),
+  (849, 84900, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 23),
   -- Toxtricity - Protect - TM017
-  (849, 84900, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 23),
+  (849, 84900, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 24),
   -- Toxtricity - Thunder Fang - TM021
-  (849, 84900, 422, 27, NULL, 2, NULL, NULL, 26002021, NULL, 24),
+  (849, 84900, 422, 27, NULL, 2, NULL, NULL, 26002021, NULL, 25),
   -- Toxtricity - Thunder Punch - TM023
-  (849, 84900, 9, 27, NULL, 2, NULL, NULL, 26002023, NULL, 25),
+  (849, 84900, 9, 27, NULL, 2, NULL, NULL, 26002023, NULL, 26),
   -- Toxtricity - Swift - TM027
-  (849, 84900, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 26),
+  (849, 84900, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 27),
   -- Toxtricity - Fire Punch - TM029
-  (849, 84900, 7, 27, NULL, 2, NULL, NULL, 26002029, NULL, 27),
+  (849, 84900, 7, 27, NULL, 2, NULL, NULL, 26002029, NULL, 28),
   -- Toxtricity - Endure - TM035
-  (849, 84900, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 28),
+  (849, 84900, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 29),
   -- Toxtricity - Discharge - TM039
-  (849, 84900, 435, 27, NULL, 2, NULL, NULL, 26002039, NULL, 29),
+  (849, 84900, 435, 27, NULL, 2, NULL, NULL, 26002039, NULL, 30),
   -- Toxtricity - Hyper Beam - TM044
-  (849, 84900, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 30),
+  (849, 84900, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 31),
   -- Toxtricity - Sludge Bomb - TM053
-  (849, 84900, 188, 27, NULL, 2, NULL, NULL, 26002053, NULL, 31),
+  (849, 84900, 188, 27, NULL, 2, NULL, NULL, 26002053, NULL, 32),
   -- Toxtricity - Giga Impact - TM055
-  (849, 84900, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 32),
+  (849, 84900, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 33),
   -- Toxtricity - Volt Switch - TM066
-  (849, 84900, 521, 27, NULL, 2, NULL, NULL, 26002066, NULL, 33),
+  (849, 84900, 521, 27, NULL, 2, NULL, NULL, 26002066, NULL, 34),
   -- Toxtricity - Thunderbolt - TM067
-  (849, 84900, 85, 27, NULL, 2, NULL, NULL, 26002067, NULL, 34),
+  (849, 84900, 85, 27, NULL, 2, NULL, NULL, 26002067, NULL, 35),
   -- Toxtricity - Hyper Voice - TM071
-  (849, 84900, 304, 27, NULL, 2, NULL, NULL, 26002071, NULL, 35),
+  (849, 84900, 304, 27, NULL, 2, NULL, NULL, 26002071, NULL, 36),
   -- Toxtricity - Poison Jab - TM077
-  (849, 84900, 398, 27, NULL, 2, NULL, NULL, 26002077, NULL, 36),
+  (849, 84900, 398, 27, NULL, 2, NULL, NULL, 26002077, NULL, 37),
   -- Toxtricity - Substitute - TM085
-  (849, 84900, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 37),
+  (849, 84900, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 38),
   -- Toxtricity - Wild Charge - TM086
-  (849, 84900, 528, 27, NULL, 2, NULL, NULL, 26002086, NULL, 38),
+  (849, 84900, 528, 27, NULL, 2, NULL, NULL, 26002086, NULL, 39),
   -- Toxtricity - Toxic Spikes - TM089
-  (849, 84900, 390, 27, NULL, 2, NULL, NULL, 26002089, NULL, 39),
+  (849, 84900, 390, 27, NULL, 2, NULL, NULL, 26002089, NULL, 40),
   -- Toxtricity - Taunt - TM095
-  (849, 84900, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 40),
+  (849, 84900, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 41),
   -- Toxtricity - Metronome - TM099
-  (849, 84900, 118, 27, NULL, 2, NULL, NULL, 26002099, NULL, 41),
+  (849, 84900, 118, 27, NULL, 2, NULL, NULL, 26002099, NULL, 42),
   -- Toxtricity - Gunk Shot - TM100
-  (849, 84900, 441, 27, NULL, 2, NULL, NULL, 26002100, NULL, 42),
+  (849, 84900, 441, 27, NULL, 2, NULL, NULL, 26002100, NULL, 43),
   -- Toxtricity - Electroweb - TM101
-  (849, 84900, 527, 27, NULL, 2, NULL, NULL, 26002101, NULL, 43),
+  (849, 84900, 527, 27, NULL, 2, NULL, NULL, 26002101, NULL, 44),
   -- Toxtricity - Thunder - TM106
-  (849, 84900, 87, 27, NULL, 2, NULL, NULL, 26002106, NULL, 44),
+  (849, 84900, 87, 27, NULL, 2, NULL, NULL, 26002106, NULL, 45),
   -- Toxtricity - Facade - TM109
-  (849, 84900, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 45),
+  (849, 84900, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 46),
   -- Toxtricity - Acid Spray - TM112
-  (849, 84900, 491, 27, NULL, 2, NULL, NULL, 27002112, NULL, 46),
+  (849, 84900, 491, 27, NULL, 2, NULL, NULL, 27002112, NULL, 47),
   -- Toxtricity - Trailblaze - TM115
-  (849, 84900, 885, 27, NULL, 2, NULL, NULL, 27002115, NULL, 47),
+  (849, 84900, 885, 27, NULL, 2, NULL, NULL, 27002115, NULL, 48),
   -- Toxtricity - Magnet Bomb - TM126
-  (849, 84900, 443, 27, NULL, 2, NULL, NULL, 27002126, NULL, 48),
+  (849, 84900, 443, 27, NULL, 2, NULL, NULL, 27002126, NULL, 49),
   -- Toxtricity - Charge Beam - TM130
-  (849, 84900, 451, 27, NULL, 2, NULL, NULL, 27002130, NULL, 49),
+  (849, 84900, 451, 27, NULL, 2, NULL, NULL, 27002130, NULL, 50),
   -- Toxtricity - Drain Punch - TM131
-  (849, 84900, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 50),
+  (849, 84900, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 51),
   -- Toxtricity - Swagger - TM139
-  (849, 84900, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 51);
+  (849, 84900, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 52);

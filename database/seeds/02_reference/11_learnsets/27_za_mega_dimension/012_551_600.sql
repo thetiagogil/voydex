@@ -5,7 +5,7 @@
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Mega Dimension rows include numeric level-up, evolution-learned, and TM001-TM160 rows for Pokémon/forms first available in the optional Mega Dimension scope, plus TM108-TM160 rows for base ZA Pokémon/forms.
 -- Delta note: Rows exclude Pokémon/forms already seeded in base ZA; base ZA TM machine rows are inherited through the parent content scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -407,12 +407,12 @@ INSERT INTO reference.pokemon_learnsets (
   (587, 58700, 814, 27, NULL, 2, NULL, NULL, 27002134, NULL, 3),
   -- Emolga - Razor Wind - TM145
   (587, 58700, 13, 27, NULL, 2, NULL, NULL, 27002145, NULL, 4),
-  -- Foongus - Growl - Level 1
-  (590, 59000, 45, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Foongus - Absorb - Level 1
-  (590, 59000, 71, 27, NULL, 1, 1, NULL, NULL, NULL, 2),
+  (590, 59000, 71, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Foongus - Stun Spore - Level 1
-  (590, 59000, 78, 27, NULL, 1, 1, NULL, NULL, NULL, 3),
+  (590, 59000, 78, 27, NULL, 1, 1, NULL, NULL, NULL, 2),
+  -- Foongus - Growth - Level 1
+  (590, 59000, 74, 27, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Foongus - Rollout - Level 10
   (590, 59000, 205, 27, NULL, 1, 10, NULL, NULL, NULL, 4),
   -- Foongus - Magical Leaf - Level 14
@@ -469,12 +469,12 @@ INSERT INTO reference.pokemon_learnsets (
   (590, 59000, 660, 27, NULL, 2, NULL, NULL, 27002142, NULL, 30),
   -- Foongus - Skull Bash - TM146
   (590, 59000, 130, 27, NULL, 2, NULL, NULL, 27002146, NULL, 31),
-  -- Amoonguss - Growl - Level 1
-  (591, 59100, 45, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Amoonguss - Absorb - Level 1
-  (591, 59100, 71, 27, NULL, 1, 1, NULL, NULL, NULL, 2),
+  (591, 59100, 71, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Amoonguss - Stun Spore - Level 1
-  (591, 59100, 78, 27, NULL, 1, 1, NULL, NULL, NULL, 3),
+  (591, 59100, 78, 27, NULL, 1, 1, NULL, NULL, NULL, 2),
+  -- Amoonguss - Growth - Level 1
+  (591, 59100, 74, 27, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Amoonguss - Rollout - Level 10
   (591, 59100, 205, 27, NULL, 1, 10, NULL, NULL, NULL, 4),
   -- Amoonguss - Magical Leaf - Level 14

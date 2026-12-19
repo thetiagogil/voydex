@@ -4,7 +4,7 @@
 -- Primary: Bulbapedia Pokémon Legends: Z-A Generation IX learnset raw pages.
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Base ZA rows include numeric level-up, evolution-learned, and TM001-TM107 rows for Pokémon/forms available in the base ZA scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -358,70 +358,74 @@ INSERT INTO reference.pokemon_learnsets (
   (655, 65500, 126, 26, NULL, 1, 54, NULL, NULL, NULL, 13),
   -- Delphox - Mystical Fire - Evolution
   (655, 65500, 595, 26, NULL, 7, NULL, NULL, NULL, NULL, 14),
+  -- Delphox - Future Sight - Reminder
+  (655, 65500, 248, 26, NULL, 9, NULL, NULL, NULL, NULL, 15),
+  -- Delphox - Shadow Ball - Reminder
+  (655, 65500, 247, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
   -- Delphox - Psyshock - TM003
-  (655, 65500, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 15),
+  (655, 65500, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 17),
   -- Delphox - Calm Mind - TM006
-  (655, 65500, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 16),
+  (655, 65500, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 18),
   -- Delphox - Light Screen - TM016
-  (655, 65500, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 17),
+  (655, 65500, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 19),
   -- Delphox - Protect - TM017
-  (655, 65500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 18),
+  (655, 65500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 20),
   -- Delphox - Thunder Punch - TM023
-  (655, 65500, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 19),
+  (655, 65500, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 21),
   -- Delphox - Swift - TM027
-  (655, 65500, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 20),
+  (655, 65500, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 22),
   -- Delphox - Fire Punch - TM029
-  (655, 65500, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 21),
+  (655, 65500, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 23),
   -- Delphox - Reflect - TM031
-  (655, 65500, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 22),
+  (655, 65500, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 24),
   -- Delphox - Double Team - TM032
-  (655, 65500, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 23),
+  (655, 65500, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 25),
   -- Delphox - Endure - TM035
-  (655, 65500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 24),
+  (655, 65500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 26),
   -- Delphox - Fire Blast - TM038
-  (655, 65500, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 25),
+  (655, 65500, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 27),
   -- Delphox - Hyper Beam - TM044
-  (655, 65500, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 26),
+  (655, 65500, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 28),
   -- Delphox - Agility - TM047
-  (655, 65500, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 27),
+  (655, 65500, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 29),
   -- Delphox - Overheat - TM050
-  (655, 65500, 315, 26, NULL, 2, NULL, NULL, 26002050, NULL, 28),
+  (655, 65500, 315, 26, NULL, 2, NULL, NULL, 26002050, NULL, 30),
   -- Delphox - Safeguard - TM051
-  (655, 65500, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 29),
+  (655, 65500, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 31),
   -- Delphox - Will-O-Wisp - TM057
-  (655, 65500, 261, 26, NULL, 2, NULL, NULL, 26002057, NULL, 30),
+  (655, 65500, 261, 26, NULL, 2, NULL, NULL, 26002057, NULL, 32),
   -- Delphox - Zen Headbutt - TM059
-  (655, 65500, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 31),
+  (655, 65500, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 33),
   -- Delphox - Future Sight - TM060
-  (655, 65500, 248, 26, NULL, 2, NULL, NULL, 26002060, NULL, 32),
+  (655, 65500, 248, 26, NULL, 2, NULL, NULL, 26002060, NULL, 34),
   -- Delphox - Flamethrower - TM062
-  (655, 65500, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 33),
+  (655, 65500, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 35),
   -- Delphox - Psychic - TM063
-  (655, 65500, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 34),
+  (655, 65500, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 36),
   -- Delphox - Solar Beam - TM064
-  (655, 65500, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 35),
+  (655, 65500, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 37),
   -- Delphox - Heat Wave - TM068
-  (655, 65500, 257, 26, NULL, 2, NULL, NULL, 26002068, NULL, 36),
+  (655, 65500, 257, 26, NULL, 2, NULL, NULL, 26002068, NULL, 38),
   -- Delphox - Hyper Voice - TM071
-  (655, 65500, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 37),
+  (655, 65500, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 39),
   -- Delphox - Fire Spin - TM072
-  (655, 65500, 83, 26, NULL, 2, NULL, NULL, 26002072, NULL, 38),
+  (655, 65500, 83, 26, NULL, 2, NULL, NULL, 26002072, NULL, 40),
   -- Delphox - Shadow Ball - TM074
-  (655, 65500, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 39),
+  (655, 65500, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 41),
   -- Delphox - Nasty Plot - TM083
-  (655, 65500, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 40),
+  (655, 65500, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 42),
   -- Delphox - Substitute - TM085
-  (655, 65500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 41),
+  (655, 65500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 43),
   -- Delphox - Dazzling Gleam - TM092
-  (655, 65500, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 42),
+  (655, 65500, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 44),
   -- Delphox - Heal Block - TM097
-  (655, 65500, 377, 26, NULL, 2, NULL, NULL, 26002097, NULL, 43),
+  (655, 65500, 377, 26, NULL, 2, NULL, NULL, 26002097, NULL, 45),
   -- Delphox - Metronome - TM099
-  (655, 65500, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 44),
+  (655, 65500, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 46),
   -- Delphox - Focus Blast - TM102
-  (655, 65500, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 45),
+  (655, 65500, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 47),
   -- Delphox - Flare Blitz - TM104
-  (655, 65500, 394, 26, NULL, 2, NULL, NULL, 26002104, NULL, 46),
+  (655, 65500, 394, 26, NULL, 2, NULL, NULL, 26002104, NULL, 48),
   -- Froakie - Tackle - Level 1
   (656, 65600, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Froakie - Growl - Level 1
@@ -1074,40 +1078,48 @@ INSERT INTO reference.pokemon_learnsets (
   (666, 66600, 18, 26, NULL, 1, 45, NULL, NULL, NULL, 14),
   -- Vivillon - Gust - Evolution
   (666, 66600, 16, 26, NULL, 7, NULL, NULL, NULL, NULL, 15),
+  -- Vivillon - Harden - Reminder
+  (666, 66600, 106, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
+  -- Vivillon - Protect - Reminder
+  (666, 66600, 182, 26, NULL, 9, NULL, NULL, NULL, NULL, 17),
+  -- Vivillon - String Shot - Reminder
+  (666, 66600, 81, 26, NULL, 9, NULL, NULL, NULL, NULL, 18),
+  -- Vivillon - Tackle - Reminder
+  (666, 66600, 33, 26, NULL, 9, NULL, NULL, NULL, NULL, 19),
   -- Vivillon - Light Screen - TM016
-  (666, 66600, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 16),
+  (666, 66600, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 20),
   -- Vivillon - Protect - TM017
-  (666, 66600, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 17),
+  (666, 66600, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 21),
   -- Vivillon - Energy Ball - TM026
-  (666, 66600, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 18),
+  (666, 66600, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 22),
   -- Vivillon - Swift - TM027
-  (666, 66600, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 19),
+  (666, 66600, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 23),
   -- Vivillon - Endure - TM035
-  (666, 66600, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 20),
+  (666, 66600, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 24),
   -- Vivillon - Giga Drain - TM042
-  (666, 66600, 202, 26, NULL, 2, NULL, NULL, 26002042, NULL, 21),
+  (666, 66600, 202, 26, NULL, 2, NULL, NULL, 26002042, NULL, 25),
   -- Vivillon - Hyper Beam - TM044
-  (666, 66600, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 22),
+  (666, 66600, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 26),
   -- Vivillon - Safeguard - TM051
-  (666, 66600, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 23),
+  (666, 66600, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 27),
   -- Vivillon - Giga Impact - TM055
-  (666, 66600, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 24),
+  (666, 66600, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 28),
   -- Vivillon - Psychic - TM063
-  (666, 66600, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 25),
+  (666, 66600, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 29),
   -- Vivillon - Solar Beam - TM064
-  (666, 66600, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 26),
+  (666, 66600, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 30),
   -- Vivillon - Hurricane - TM079
-  (666, 66600, 542, 26, NULL, 2, NULL, NULL, 26002079, NULL, 27),
+  (666, 66600, 542, 26, NULL, 2, NULL, NULL, 26002079, NULL, 31),
   -- Vivillon - Iron Defense - TM080
-  (666, 66600, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 28),
+  (666, 66600, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 32),
   -- Vivillon - U-turn - TM082
-  (666, 66600, 369, 26, NULL, 2, NULL, NULL, 26002082, NULL, 29),
+  (666, 66600, 369, 26, NULL, 2, NULL, NULL, 26002082, NULL, 33),
   -- Vivillon - Substitute - TM085
-  (666, 66600, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 30),
+  (666, 66600, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 34),
   -- Vivillon - Dazzling Gleam - TM092
-  (666, 66600, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 31),
+  (666, 66600, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 35),
   -- Vivillon - Whirlwind - TM094
-  (666, 66600, 18, 26, NULL, 2, NULL, NULL, 26002094, NULL, 32),
+  (666, 66600, 18, 26, NULL, 2, NULL, NULL, 26002094, NULL, 36),
   -- Litleo - Tackle - Level 1
   (667, 66700, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Litleo - Leer - Level 1
@@ -1212,62 +1224,64 @@ INSERT INTO reference.pokemon_learnsets (
   (668, 66800, 304, 26, NULL, 1, 42, NULL, NULL, NULL, 13),
   -- Pyroar - Overheat - Evolution
   (668, 66800, 315, 26, NULL, 7, NULL, NULL, NULL, NULL, 14),
+  -- Pyroar - Hyper Beam - Reminder
+  (668, 66800, 63, 26, NULL, 9, NULL, NULL, NULL, NULL, 15),
   -- Pyroar - Headbutt - TM001
-  (668, 66800, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 15),
+  (668, 66800, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 16),
   -- Pyroar - Roar - TM005
-  (668, 66800, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 16),
+  (668, 66800, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 17),
   -- Pyroar - Fire Fang - TM014
-  (668, 66800, 424, 26, NULL, 2, NULL, NULL, 26002014, NULL, 17),
+  (668, 66800, 424, 26, NULL, 2, NULL, NULL, 26002014, NULL, 18),
   -- Pyroar - Protect - TM017
-  (668, 66800, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 18),
+  (668, 66800, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 19),
   -- Pyroar - Thunder Fang - TM021
-  (668, 66800, 422, 26, NULL, 2, NULL, NULL, 26002021, NULL, 19),
+  (668, 66800, 422, 26, NULL, 2, NULL, NULL, 26002021, NULL, 20),
   -- Pyroar - Crunch - TM025
-  (668, 66800, 242, 26, NULL, 2, NULL, NULL, 26002025, NULL, 20),
+  (668, 66800, 242, 26, NULL, 2, NULL, NULL, 26002025, NULL, 21),
   -- Pyroar - Swift - TM027
-  (668, 66800, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 21),
+  (668, 66800, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 22),
   -- Pyroar - Dig - TM028
-  (668, 66800, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 22),
+  (668, 66800, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 23),
   -- Pyroar - Body Slam - TM033
-  (668, 66800, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 23),
+  (668, 66800, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 24),
   -- Pyroar - Endure - TM035
-  (668, 66800, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 24),
+  (668, 66800, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 25),
   -- Pyroar - Fire Blast - TM038
-  (668, 66800, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 25),
+  (668, 66800, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 26),
   -- Pyroar - Hyper Beam - TM044
-  (668, 66800, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 26),
+  (668, 66800, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 27),
   -- Pyroar - Overheat - TM050
-  (668, 66800, 315, 26, NULL, 2, NULL, NULL, 26002050, NULL, 27),
+  (668, 66800, 315, 26, NULL, 2, NULL, NULL, 26002050, NULL, 28),
   -- Pyroar - Earth Power - TM052
-  (668, 66800, 414, 26, NULL, 2, NULL, NULL, 26002052, NULL, 28),
+  (668, 66800, 414, 26, NULL, 2, NULL, NULL, 26002052, NULL, 29),
   -- Pyroar - Giga Impact - TM055
-  (668, 66800, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 29),
+  (668, 66800, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 30),
   -- Pyroar - Double-Edge - TM056
-  (668, 66800, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 30),
+  (668, 66800, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 31),
   -- Pyroar - Will-O-Wisp - TM057
-  (668, 66800, 261, 26, NULL, 2, NULL, NULL, 26002057, NULL, 31),
+  (668, 66800, 261, 26, NULL, 2, NULL, NULL, 26002057, NULL, 32),
   -- Pyroar - Flamethrower - TM062
-  (668, 66800, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 32),
+  (668, 66800, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 33),
   -- Pyroar - Solar Beam - TM064
-  (668, 66800, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 33),
+  (668, 66800, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 34),
   -- Pyroar - Heat Wave - TM068
-  (668, 66800, 257, 26, NULL, 2, NULL, NULL, 26002068, NULL, 34),
+  (668, 66800, 257, 26, NULL, 2, NULL, NULL, 26002068, NULL, 35),
   -- Pyroar - Hyper Voice - TM071
-  (668, 66800, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 35),
+  (668, 66800, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 36),
   -- Pyroar - Fire Spin - TM072
-  (668, 66800, 83, 26, NULL, 2, NULL, NULL, 26002072, NULL, 36),
+  (668, 66800, 83, 26, NULL, 2, NULL, NULL, 26002072, NULL, 37),
   -- Pyroar - Substitute - TM085
-  (668, 66800, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 37),
+  (668, 66800, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 38),
   -- Pyroar - Wild Charge - TM086
-  (668, 66800, 528, 26, NULL, 2, NULL, NULL, 26002086, NULL, 38),
+  (668, 66800, 528, 26, NULL, 2, NULL, NULL, 26002086, NULL, 39),
   -- Pyroar - Dark Pulse - TM090
-  (668, 66800, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 39),
+  (668, 66800, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 40),
   -- Pyroar - Taunt - TM095
-  (668, 66800, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 40),
+  (668, 66800, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 41),
   -- Pyroar - Work Up - TM103
-  (668, 66800, 526, 26, NULL, 2, NULL, NULL, 26002103, NULL, 41),
+  (668, 66800, 526, 26, NULL, 2, NULL, NULL, 26002103, NULL, 42),
   -- Pyroar - Flare Blitz - TM104
-  (668, 66800, 394, 26, NULL, 2, NULL, NULL, 26002104, NULL, 42),
+  (668, 66800, 394, 26, NULL, 2, NULL, NULL, 26002104, NULL, 43),
   -- Flabebe - Vine Whip - Level 1
   (669, 66900, 22, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Flabebe - Tackle - Level 1
@@ -1340,42 +1354,96 @@ INSERT INTO reference.pokemon_learnsets (
   (670, 67000, 235, 26, NULL, 1, 33, NULL, NULL, NULL, 10),
   -- Floette - Energy Ball - Level 40
   (670, 67000, 412, 26, NULL, 1, 40, NULL, NULL, NULL, 11),
-  -- Floette - Light of Ruin - Level 50
-  (670, 67000, 617, 26, NULL, 1, 50, NULL, NULL, NULL, 12),
   -- Floette - Solar Beam - Level 54
-  (670, 67000, 76, 26, NULL, 1, 54, NULL, NULL, NULL, 13),
+  (670, 67000, 76, 26, NULL, 1, 54, NULL, NULL, NULL, 12),
   -- Floette - Moonblast - Evolution
-  (670, 67000, 585, 26, NULL, 7, NULL, NULL, NULL, NULL, 14),
+  (670, 67000, 585, 26, NULL, 7, NULL, NULL, NULL, NULL, 13),
   -- Floette - Calm Mind - TM006
-  (670, 67000, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 15),
+  (670, 67000, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 14),
   -- Floette - Light Screen - TM016
-  (670, 67000, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 16),
+  (670, 67000, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 15),
   -- Floette - Protect - TM017
-  (670, 67000, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 17),
+  (670, 67000, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 16),
   -- Floette - Energy Ball - TM026
-  (670, 67000, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 18),
+  (670, 67000, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 17),
   -- Floette - Swift - TM027
-  (670, 67000, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 19),
+  (670, 67000, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 18),
   -- Floette - Double Team - TM032
-  (670, 67000, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 20),
+  (670, 67000, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 19),
   -- Floette - Endure - TM035
-  (670, 67000, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 21),
+  (670, 67000, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 20),
   -- Floette - Giga Drain - TM042
-  (670, 67000, 202, 26, NULL, 2, NULL, NULL, 26002042, NULL, 22),
-  -- Floette - Hyper Beam - TM044
-  (670, 67000, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 23),
+  (670, 67000, 202, 26, NULL, 2, NULL, NULL, 26002042, NULL, 21),
   -- Floette - Safeguard - TM051
-  (670, 67000, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 24),
+  (670, 67000, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 22),
   -- Floette - Psychic - TM063
-  (670, 67000, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 25),
+  (670, 67000, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 23),
   -- Floette - Solar Beam - TM064
-  (670, 67000, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 26),
+  (670, 67000, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 24),
   -- Floette - Substitute - TM085
-  (670, 67000, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 27),
+  (670, 67000, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 25),
   -- Floette - Dazzling Gleam - TM092
-  (670, 67000, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 28),
+  (670, 67000, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 26),
   -- Floette - Metronome - TM099
-  (670, 67000, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 29),
+  (670, 67000, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 27),
+  -- Floette (Eternal Flower) - Vine Whip - Level 1
+  (670, 67002, 22, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
+  -- Floette (Eternal Flower) - Tackle - Level 1
+  (670, 67002, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
+  -- Floette (Eternal Flower) - Fairy Wind - Level 1
+  (670, 67002, 584, 26, NULL, 1, 1, NULL, NULL, NULL, 3),
+  -- Floette (Eternal Flower) - Safeguard - Level 10
+  (670, 67002, 219, 26, NULL, 1, 10, NULL, NULL, NULL, 4),
+  -- Floette (Eternal Flower) - Razor Leaf - Level 15
+  (670, 67002, 75, 26, NULL, 1, 15, NULL, NULL, NULL, 5),
+  -- Floette (Eternal Flower) - Draining Kiss - Level 18
+  (670, 67002, 577, 26, NULL, 1, 18, NULL, NULL, NULL, 6),
+  -- Floette (Eternal Flower) - Wish - Level 20
+  (670, 67002, 273, 26, NULL, 1, 20, NULL, NULL, NULL, 7),
+  -- Floette (Eternal Flower) - Magical Leaf - Level 22
+  (670, 67002, 345, 26, NULL, 1, 22, NULL, NULL, NULL, 8),
+  -- Floette (Eternal Flower) - Charm - Level 26
+  (670, 67002, 204, 26, NULL, 1, 26, NULL, NULL, NULL, 9),
+  -- Floette (Eternal Flower) - Synthesis - Level 33
+  (670, 67002, 235, 26, NULL, 1, 33, NULL, NULL, NULL, 10),
+  -- Floette (Eternal Flower) - Energy Ball - Level 40
+  (670, 67002, 412, 26, NULL, 1, 40, NULL, NULL, NULL, 11),
+  -- Floette (Eternal Flower) - Light of Ruin - Level 50
+  (670, 67002, 617, 26, NULL, 1, 50, NULL, NULL, NULL, 12),
+  -- Floette (Eternal Flower) - Solar Beam - Level 54
+  (670, 67002, 76, 26, NULL, 1, 54, NULL, NULL, NULL, 13),
+  -- Floette (Eternal Flower) - Moonblast - Reminder
+  (670, 67002, 585, 26, NULL, 9, NULL, NULL, NULL, NULL, 14),
+  -- Floette (Eternal Flower) - Calm Mind - TM006
+  (670, 67002, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 15),
+  -- Floette (Eternal Flower) - Light Screen - TM016
+  (670, 67002, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 16),
+  -- Floette (Eternal Flower) - Protect - TM017
+  (670, 67002, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 17),
+  -- Floette (Eternal Flower) - Energy Ball - TM026
+  (670, 67002, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 18),
+  -- Floette (Eternal Flower) - Swift - TM027
+  (670, 67002, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 19),
+  -- Floette (Eternal Flower) - Double Team - TM032
+  (670, 67002, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 20),
+  -- Floette (Eternal Flower) - Endure - TM035
+  (670, 67002, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 21),
+  -- Floette (Eternal Flower) - Giga Drain - TM042
+  (670, 67002, 202, 26, NULL, 2, NULL, NULL, 26002042, NULL, 22),
+  -- Floette (Eternal Flower) - Hyper Beam - TM044
+  (670, 67002, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 23),
+  -- Floette (Eternal Flower) - Safeguard - TM051
+  (670, 67002, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 24),
+  -- Floette (Eternal Flower) - Psychic - TM063
+  (670, 67002, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 25),
+  -- Floette (Eternal Flower) - Solar Beam - TM064
+  (670, 67002, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 26),
+  -- Floette (Eternal Flower) - Substitute - TM085
+  (670, 67002, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 27),
+  -- Floette (Eternal Flower) - Dazzling Gleam - TM092
+  (670, 67002, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 28),
+  -- Floette (Eternal Flower) - Metronome - TM099
+  (670, 67002, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 29),
   -- Florges - Vine Whip - Level 1
   (671, 67100, 22, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Florges - Tackle - Level 1
@@ -1402,36 +1470,38 @@ INSERT INTO reference.pokemon_learnsets (
   (671, 67100, 412, 26, NULL, 1, 40, NULL, NULL, NULL, 12),
   -- Florges - Solar Beam - Level 54
   (671, 67100, 76, 26, NULL, 1, 54, NULL, NULL, NULL, 13),
+  -- Florges - Disarming Voice - Reminder
+  (671, 67100, 574, 26, NULL, 9, NULL, NULL, NULL, NULL, 14),
   -- Florges - Calm Mind - TM006
-  (671, 67100, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 14),
+  (671, 67100, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 15),
   -- Florges - Light Screen - TM016
-  (671, 67100, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 15),
+  (671, 67100, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 16),
   -- Florges - Protect - TM017
-  (671, 67100, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 16),
+  (671, 67100, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 17),
   -- Florges - Energy Ball - TM026
-  (671, 67100, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 17),
+  (671, 67100, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 18),
   -- Florges - Swift - TM027
-  (671, 67100, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 18),
+  (671, 67100, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 19),
   -- Florges - Double Team - TM032
-  (671, 67100, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 19),
+  (671, 67100, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 20),
   -- Florges - Endure - TM035
-  (671, 67100, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 20),
+  (671, 67100, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 21),
   -- Florges - Giga Drain - TM042
-  (671, 67100, 202, 26, NULL, 2, NULL, NULL, 26002042, NULL, 21),
+  (671, 67100, 202, 26, NULL, 2, NULL, NULL, 26002042, NULL, 22),
   -- Florges - Hyper Beam - TM044
-  (671, 67100, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 22),
+  (671, 67100, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 23),
   -- Florges - Safeguard - TM051
-  (671, 67100, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 23),
+  (671, 67100, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 24),
   -- Florges - Psychic - TM063
-  (671, 67100, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 24),
+  (671, 67100, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 25),
   -- Florges - Solar Beam - TM064
-  (671, 67100, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 25),
+  (671, 67100, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 26),
   -- Florges - Substitute - TM085
-  (671, 67100, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 26),
+  (671, 67100, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 27),
   -- Florges - Dazzling Gleam - TM092
-  (671, 67100, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 27),
+  (671, 67100, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 28),
   -- Florges - Metronome - TM099
-  (671, 67100, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 28),
+  (671, 67100, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 29),
   -- Skiddo - Tackle - Level 1
   (672, 67200, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Skiddo - Growth - Level 1
@@ -1898,102 +1968,172 @@ INSERT INTO reference.pokemon_learnsets (
   (678, 67800, 43, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Meowstic - Teleport - Level 1
   (678, 67800, 100, 26, NULL, 1, 1, NULL, NULL, 'Version 2.0.0 onwards.', 3),
-  -- Meowstic - Magical Leaf - Level 1
-  (678, 67800, 345, 26, NULL, 1, 1, NULL, NULL, NULL, 4),
-  -- Meowstic - Disarming Voice - Level 1
-  (678, 67800, 574, 26, NULL, 1, 1, NULL, NULL, NULL, 5),
   -- Meowstic - Disarming Voice - Level 6
-  (678, 67800, 574, 26, NULL, 1, 6, NULL, NULL, NULL, 6),
+  (678, 67800, 574, 26, NULL, 1, 6, NULL, NULL, NULL, 4),
   -- Meowstic - Confusion - Level 9
-  (678, 67800, 93, 26, NULL, 1, 9, NULL, NULL, NULL, 7),
+  (678, 67800, 93, 26, NULL, 1, 9, NULL, NULL, NULL, 5),
   -- Meowstic - Fake Tears - Level 13
-  (678, 67800, 313, 26, NULL, 1, 13, NULL, NULL, NULL, 8),
+  (678, 67800, 313, 26, NULL, 1, 13, NULL, NULL, NULL, 6),
   -- Meowstic - Swift - Level 15
-  (678, 67800, 129, 26, NULL, 1, 15, NULL, NULL, NULL, 9),
+  (678, 67800, 129, 26, NULL, 1, 15, NULL, NULL, NULL, 7),
   -- Meowstic - Charm - Level 18
-  (678, 67800, 204, 26, NULL, 1, 18, NULL, NULL, NULL, 10),
+  (678, 67800, 204, 26, NULL, 1, 18, NULL, NULL, NULL, 8),
   -- Meowstic - Psybeam - Level 21
-  (678, 67800, 60, 26, NULL, 1, 21, NULL, NULL, NULL, 11),
-  -- Meowstic - Dark Pulse - Level 24
-  (678, 67800, 399, 26, NULL, 1, 24, NULL, NULL, NULL, 12),
+  (678, 67800, 60, 26, NULL, 1, 21, NULL, NULL, NULL, 9),
   -- Meowstic - Light Screen - Level 30
-  (678, 67800, 113, 26, NULL, 1, 30, NULL, NULL, NULL, 13),
+  (678, 67800, 113, 26, NULL, 1, 30, NULL, NULL, NULL, 10),
   -- Meowstic - Reflect - Level 30
-  (678, 67800, 115, 26, NULL, 1, 30, NULL, NULL, NULL, 14),
+  (678, 67800, 115, 26, NULL, 1, 30, NULL, NULL, NULL, 11),
   -- Meowstic - Psyshock - Level 36
-  (678, 67800, 473, 26, NULL, 1, 36, NULL, NULL, NULL, 15),
-  -- Meowstic - Shadow Ball - Level 40
-  (678, 67800, 247, 26, NULL, 1, 40, NULL, NULL, NULL, 16),
+  (678, 67800, 473, 26, NULL, 1, 36, NULL, NULL, NULL, 12),
   -- Meowstic - Psychic - Level 44
-  (678, 67800, 94, 26, NULL, 1, 44, NULL, NULL, NULL, 17),
+  (678, 67800, 94, 26, NULL, 1, 44, NULL, NULL, NULL, 13),
   -- Meowstic - Heal Block - Level 46
-  (678, 67800, 377, 26, NULL, 1, 46, NULL, NULL, NULL, 18),
-  -- Meowstic - Future Sight - Level 50
-  (678, 67800, 248, 26, NULL, 1, 50, NULL, NULL, NULL, 19),
+  (678, 67800, 377, 26, NULL, 1, 46, NULL, NULL, NULL, 14),
   -- Meowstic - Wish - Level 50
-  (678, 67800, 273, 26, NULL, 1, 50, NULL, NULL, NULL, 20),
+  (678, 67800, 273, 26, NULL, 1, 50, NULL, NULL, NULL, 15),
+  -- Meowstic - Moonblast - Reminder
+  (678, 67800, 585, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 16),
   -- Meowstic - Psyshock - TM003
-  (678, 67800, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 21),
+  (678, 67800, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 17),
   -- Meowstic - Calm Mind - TM006
-  (678, 67800, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 22),
+  (678, 67800, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 18),
   -- Meowstic - Thunder Wave - TM008
-  (678, 67800, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 23),
+  (678, 67800, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 19),
   -- Meowstic - Light Screen - TM016
-  (678, 67800, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 24),
+  (678, 67800, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 20),
   -- Meowstic - Protect - TM017
-  (678, 67800, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 25),
+  (678, 67800, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 21),
   -- Meowstic - Play Rough - TM020
-  (678, 67800, 583, 26, NULL, 2, NULL, NULL, 26002020, NULL, 26),
+  (678, 67800, 583, 26, NULL, 2, NULL, NULL, 26002020, NULL, 22),
   -- Meowstic - Energy Ball - TM026
-  (678, 67800, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 27),
+  (678, 67800, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 23),
   -- Meowstic - Swift - TM027
-  (678, 67800, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 28),
+  (678, 67800, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 24),
   -- Meowstic - Dig - TM028
-  (678, 67800, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 29),
+  (678, 67800, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 25),
   -- Meowstic - Reflect - TM031
-  (678, 67800, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 30),
+  (678, 67800, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 26),
   -- Meowstic - Double Team - TM032
-  (678, 67800, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 31),
+  (678, 67800, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 27),
   -- Meowstic - Endure - TM035
-  (678, 67800, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 32),
+  (678, 67800, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 28),
   -- Meowstic - Stealth Rock - TM037
-  (678, 67800, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 33),
-  -- Meowstic - Water Pulse - TM041
-  (678, 67800, 352, 26, NULL, 2, NULL, NULL, 26002041, NULL, 34),
+  (678, 67800, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 29),
   -- Meowstic - Hyper Beam - TM044
-  (678, 67800, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 35),
+  (678, 67800, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 30),
   -- Meowstic - Safeguard - TM051
-  (678, 67800, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 36),
-  -- Meowstic - Earth Power - TM052
-  (678, 67800, 414, 26, NULL, 2, NULL, NULL, 26002052, NULL, 37),
+  (678, 67800, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 31),
   -- Meowstic - Giga Impact - TM055
-  (678, 67800, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 38),
+  (678, 67800, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 32),
   -- Meowstic - Zen Headbutt - TM059
-  (678, 67800, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 39),
-  -- Meowstic - Future Sight - TM060
-  (678, 67800, 248, 26, NULL, 2, NULL, NULL, 26002060, NULL, 40),
+  (678, 67800, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 33),
   -- Meowstic - Psychic - TM063
-  (678, 67800, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 41),
+  (678, 67800, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 34),
   -- Meowstic - Thunderbolt - TM067
-  (678, 67800, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 42),
+  (678, 67800, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 35),
   -- Meowstic - Shadow Ball - TM074
-  (678, 67800, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 43),
+  (678, 67800, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 36),
   -- Meowstic - Nasty Plot - TM083
-  (678, 67800, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 44),
+  (678, 67800, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 37),
   -- Meowstic - Substitute - TM085
-  (678, 67800, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 45),
+  (678, 67800, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 38),
   -- Meowstic - Spikes - TM088
-  (678, 67800, 191, 26, NULL, 2, NULL, NULL, 26002088, NULL, 46),
+  (678, 67800, 191, 26, NULL, 2, NULL, NULL, 26002088, NULL, 39),
   -- Meowstic - Toxic Spikes - TM089
-  (678, 67800, 390, 26, NULL, 2, NULL, NULL, 26002089, NULL, 47),
+  (678, 67800, 390, 26, NULL, 2, NULL, NULL, 26002089, NULL, 40),
   -- Meowstic - Dark Pulse - TM090
-  (678, 67800, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 48),
+  (678, 67800, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 41),
   -- Meowstic - Taunt - TM095
-  (678, 67800, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 49),
+  (678, 67800, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 42),
   -- Meowstic - Heal Block - TM097
-  (678, 67800, 377, 26, NULL, 2, NULL, NULL, 26002097, NULL, 50),
+  (678, 67800, 377, 26, NULL, 2, NULL, NULL, 26002097, NULL, 43),
   -- Meowstic - Work Up - TM103
-  (678, 67800, 526, 26, NULL, 2, NULL, NULL, 26002103, NULL, 51),
+  (678, 67800, 526, 26, NULL, 2, NULL, NULL, 26002103, NULL, 44),
+  -- Meowstic (Female) - Tackle - Level 1
+  (678, 67801, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
+  -- Meowstic (Female) - Leer - Level 1
+  (678, 67801, 43, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
+  -- Meowstic (Female) - Magical Leaf - Level 1
+  (678, 67801, 345, 26, NULL, 1, 1, NULL, NULL, NULL, 3),
+  -- Meowstic (Female) - Disarming Voice - Level 1
+  (678, 67801, 574, 26, NULL, 1, 1, NULL, NULL, NULL, 4),
+  -- Meowstic (Female) - Confusion - Level 9
+  (678, 67801, 93, 26, NULL, 1, 9, NULL, NULL, NULL, 5),
+  -- Meowstic (Female) - Fake Tears - Level 13
+  (678, 67801, 313, 26, NULL, 1, 13, NULL, NULL, NULL, 6),
+  -- Meowstic (Female) - Swift - Level 15
+  (678, 67801, 129, 26, NULL, 1, 15, NULL, NULL, NULL, 7),
+  -- Meowstic (Female) - Psybeam - Level 21
+  (678, 67801, 60, 26, NULL, 1, 21, NULL, NULL, NULL, 8),
+  -- Meowstic (Female) - Dark Pulse - Level 24
+  (678, 67801, 399, 26, NULL, 1, 24, NULL, NULL, NULL, 9),
+  -- Meowstic (Female) - Light Screen - Level 30
+  (678, 67801, 113, 26, NULL, 1, 30, NULL, NULL, NULL, 10),
+  -- Meowstic (Female) - Reflect - Level 30
+  (678, 67801, 115, 26, NULL, 1, 30, NULL, NULL, NULL, 11),
+  -- Meowstic (Female) - Psyshock - Level 36
+  (678, 67801, 473, 26, NULL, 1, 36, NULL, NULL, NULL, 12),
+  -- Meowstic (Female) - Shadow Ball - Level 40
+  (678, 67801, 247, 26, NULL, 1, 40, NULL, NULL, NULL, 13),
+  -- Meowstic (Female) - Psychic - Level 44
+  (678, 67801, 94, 26, NULL, 1, 44, NULL, NULL, NULL, 14),
+  -- Meowstic (Female) - Future Sight - Level 50
+  (678, 67801, 248, 26, NULL, 1, 50, NULL, NULL, NULL, 15),
+  -- Meowstic (Female) - Moonblast - Reminder
+  (678, 67801, 585, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 16),
+  -- Meowstic (Female) - Teleport - Reminder
+  (678, 67801, 100, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 17),
+  -- Meowstic (Female) - Psyshock - TM003
+  (678, 67801, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 18),
+  -- Meowstic (Female) - Calm Mind - TM006
+  (678, 67801, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 19),
+  -- Meowstic (Female) - Thunder Wave - TM008
+  (678, 67801, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 20),
+  -- Meowstic (Female) - Light Screen - TM016
+  (678, 67801, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 21),
+  -- Meowstic (Female) - Protect - TM017
+  (678, 67801, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 22),
+  -- Meowstic (Female) - Play Rough - TM020
+  (678, 67801, 583, 26, NULL, 2, NULL, NULL, 26002020, NULL, 23),
+  -- Meowstic (Female) - Energy Ball - TM026
+  (678, 67801, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 24),
+  -- Meowstic (Female) - Swift - TM027
+  (678, 67801, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 25),
+  -- Meowstic (Female) - Dig - TM028
+  (678, 67801, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 26),
+  -- Meowstic (Female) - Reflect - TM031
+  (678, 67801, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 27),
+  -- Meowstic (Female) - Endure - TM035
+  (678, 67801, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 28),
+  -- Meowstic (Female) - Water Pulse - TM041
+  (678, 67801, 352, 26, NULL, 2, NULL, NULL, 26002041, NULL, 29),
+  -- Meowstic (Female) - Hyper Beam - TM044
+  (678, 67801, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 30),
+  -- Meowstic (Female) - Safeguard - TM051
+  (678, 67801, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 31),
+  -- Meowstic (Female) - Earth Power - TM052
+  (678, 67801, 414, 26, NULL, 2, NULL, NULL, 26002052, NULL, 32),
+  -- Meowstic (Female) - Giga Impact - TM055
+  (678, 67801, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 33),
+  -- Meowstic (Female) - Zen Headbutt - TM059
+  (678, 67801, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 34),
+  -- Meowstic (Female) - Future Sight - TM060
+  (678, 67801, 248, 26, NULL, 2, NULL, NULL, 26002060, NULL, 35),
+  -- Meowstic (Female) - Psychic - TM063
+  (678, 67801, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 36),
+  -- Meowstic (Female) - Thunderbolt - TM067
+  (678, 67801, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 37),
+  -- Meowstic (Female) - Shadow Ball - TM074
+  (678, 67801, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 38),
+  -- Meowstic (Female) - Nasty Plot - TM083
+  (678, 67801, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 39),
+  -- Meowstic (Female) - Substitute - TM085
+  (678, 67801, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 40),
+  -- Meowstic (Female) - Dark Pulse - TM090
+  (678, 67801, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 41),
+  -- Meowstic (Female) - Work Up - TM103
+  (678, 67801, 526, 26, NULL, 2, NULL, NULL, 26002103, NULL, 42),
   -- Honedge - Tackle - Level 1
   (679, 67900, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Honedge - Screech - Level 1
@@ -2016,34 +2156,36 @@ INSERT INTO reference.pokemon_learnsets (
   (679, 67900, 442, 26, NULL, 1, 38, NULL, NULL, NULL, 10),
   -- Honedge - Swords Dance - Level 44
   (679, 67900, 14, 26, NULL, 1, 44, NULL, NULL, NULL, 11),
+  -- Honedge - Sacred Sword - Reminder
+  (679, 67900, 533, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 12),
   -- Honedge - Headbutt - TM001
-  (679, 67900, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 12),
+  (679, 67900, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 13),
   -- Honedge - Brick Break - TM010
-  (679, 67900, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 13),
+  (679, 67900, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 14),
   -- Honedge - Rock Slide - TM012
-  (679, 67900, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 14),
+  (679, 67900, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 15),
   -- Honedge - Protect - TM017
-  (679, 67900, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 15),
+  (679, 67900, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 16),
   -- Honedge - Aerial Ace - TM022
-  (679, 67900, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 16),
+  (679, 67900, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 17),
   -- Honedge - Swords Dance - TM030
-  (679, 67900, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 17),
+  (679, 67900, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 18),
   -- Honedge - Reflect - TM031
-  (679, 67900, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 18),
+  (679, 67900, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 19),
   -- Honedge - Night Slash - TM034
-  (679, 67900, 400, 26, NULL, 2, NULL, NULL, 26002034, NULL, 19),
+  (679, 67900, 400, 26, NULL, 2, NULL, NULL, 26002034, NULL, 20),
   -- Honedge - Iron Head - TM058
-  (679, 67900, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 20),
+  (679, 67900, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 21),
   -- Honedge - Shadow Claw - TM061
-  (679, 67900, 421, 26, NULL, 2, NULL, NULL, 26002061, NULL, 21),
+  (679, 67900, 421, 26, NULL, 2, NULL, NULL, 26002061, NULL, 22),
   -- Honedge - Iron Defense - TM080
-  (679, 67900, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 22),
+  (679, 67900, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 23),
   -- Honedge - Flash Cannon - TM084
-  (679, 67900, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 23),
+  (679, 67900, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 24),
   -- Honedge - Substitute - TM085
-  (679, 67900, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 24),
+  (679, 67900, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 25),
   -- Honedge - Close Combat - TM107
-  (679, 67900, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 25),
+  (679, 67900, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 26),
   -- Doublade - Tackle - Level 1
   (680, 68000, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Doublade - Screech - Level 1
@@ -2066,38 +2208,40 @@ INSERT INTO reference.pokemon_learnsets (
   (680, 68000, 442, 26, NULL, 1, 38, NULL, NULL, NULL, 10),
   -- Doublade - Swords Dance - Level 44
   (680, 68000, 14, 26, NULL, 1, 44, NULL, NULL, NULL, 11),
+  -- Doublade - Sacred Sword - Reminder
+  (680, 68000, 533, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 12),
   -- Doublade - Headbutt - TM001
-  (680, 68000, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 12),
+  (680, 68000, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 13),
   -- Doublade - Brick Break - TM010
-  (680, 68000, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 13),
+  (680, 68000, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 14),
   -- Doublade - Rock Slide - TM012
-  (680, 68000, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 14),
+  (680, 68000, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 15),
   -- Doublade - Protect - TM017
-  (680, 68000, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 15),
+  (680, 68000, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 16),
   -- Doublade - Aerial Ace - TM022
-  (680, 68000, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 16),
+  (680, 68000, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 17),
   -- Doublade - Swords Dance - TM030
-  (680, 68000, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 17),
+  (680, 68000, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 18),
   -- Doublade - Reflect - TM031
-  (680, 68000, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 18),
+  (680, 68000, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 19),
   -- Doublade - Night Slash - TM034
-  (680, 68000, 400, 26, NULL, 2, NULL, NULL, 26002034, NULL, 19),
+  (680, 68000, 400, 26, NULL, 2, NULL, NULL, 26002034, NULL, 20),
   -- Doublade - Endure - TM035
-  (680, 68000, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 20),
+  (680, 68000, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 21),
   -- Doublade - Iron Head - TM058
-  (680, 68000, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 21),
+  (680, 68000, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 22),
   -- Doublade - Zen Headbutt - TM059
-  (680, 68000, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 22),
+  (680, 68000, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 23),
   -- Doublade - Shadow Claw - TM061
-  (680, 68000, 421, 26, NULL, 2, NULL, NULL, 26002061, NULL, 23),
+  (680, 68000, 421, 26, NULL, 2, NULL, NULL, 26002061, NULL, 24),
   -- Doublade - Iron Defense - TM080
-  (680, 68000, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 24),
+  (680, 68000, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 25),
   -- Doublade - Flash Cannon - TM084
-  (680, 68000, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 25),
+  (680, 68000, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 26),
   -- Doublade - Substitute - TM085
-  (680, 68000, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 26),
+  (680, 68000, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 27),
   -- Doublade - Close Combat - TM107
-  (680, 68000, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 27),
+  (680, 68000, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 28),
   -- Aegislash - Tackle - Level 1
   (681, 68100, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Aegislash - Screech - Level 1
@@ -2124,44 +2268,46 @@ INSERT INTO reference.pokemon_learnsets (
   (681, 68100, 457, 26, NULL, 1, 50, NULL, NULL, NULL, 12),
   -- Aegislash - King's Shield - Evolution
   (681, 68100, 588, 26, NULL, 7, NULL, NULL, NULL, NULL, 13),
+  -- Aegislash - Sacred Sword - Reminder
+  (681, 68100, 533, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 14),
   -- Aegislash - Headbutt - TM001
-  (681, 68100, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 14),
+  (681, 68100, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 15),
   -- Aegislash - Brick Break - TM010
-  (681, 68100, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 15),
+  (681, 68100, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 16),
   -- Aegislash - Rock Slide - TM012
-  (681, 68100, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 16),
+  (681, 68100, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 17),
   -- Aegislash - Protect - TM017
-  (681, 68100, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 17),
+  (681, 68100, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 18),
   -- Aegislash - Aerial Ace - TM022
-  (681, 68100, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 18),
+  (681, 68100, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 19),
   -- Aegislash - Swords Dance - TM030
-  (681, 68100, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 19),
+  (681, 68100, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 20),
   -- Aegislash - Reflect - TM031
-  (681, 68100, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 20),
+  (681, 68100, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 21),
   -- Aegislash - Night Slash - TM034
-  (681, 68100, 400, 26, NULL, 2, NULL, NULL, 26002034, NULL, 21),
+  (681, 68100, 400, 26, NULL, 2, NULL, NULL, 26002034, NULL, 22),
   -- Aegislash - Endure - TM035
-  (681, 68100, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 22),
+  (681, 68100, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 23),
   -- Aegislash - Hyper Beam - TM044
-  (681, 68100, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 23),
+  (681, 68100, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 24),
   -- Aegislash - Giga Impact - TM055
-  (681, 68100, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 24),
+  (681, 68100, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 25),
   -- Aegislash - Iron Head - TM058
-  (681, 68100, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 25),
+  (681, 68100, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 26),
   -- Aegislash - Zen Headbutt - TM059
-  (681, 68100, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 26),
+  (681, 68100, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 27),
   -- Aegislash - Shadow Claw - TM061
-  (681, 68100, 421, 26, NULL, 2, NULL, NULL, 26002061, NULL, 27),
+  (681, 68100, 421, 26, NULL, 2, NULL, NULL, 26002061, NULL, 28),
   -- Aegislash - Shadow Ball - TM074
-  (681, 68100, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 28),
+  (681, 68100, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 29),
   -- Aegislash - Iron Defense - TM080
-  (681, 68100, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 29),
+  (681, 68100, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 30),
   -- Aegislash - Flash Cannon - TM084
-  (681, 68100, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 30),
+  (681, 68100, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 31),
   -- Aegislash - Substitute - TM085
-  (681, 68100, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 31),
+  (681, 68100, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 32),
   -- Aegislash - Close Combat - TM107
-  (681, 68100, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 32),
+  (681, 68100, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 33),
   -- Spritzee - Fairy Wind - Level 1
   (682, 68200, 584, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Spritzee - Fake Tears - Level 8
@@ -2478,62 +2624,64 @@ INSERT INTO reference.pokemon_learnsets (
   (687, 68700, 576, 26, NULL, 1, 42, NULL, NULL, NULL, 11),
   -- Malamar - Close Combat - Level 54
   (687, 68700, 370, 26, NULL, 1, 54, NULL, NULL, NULL, 12),
+  -- Malamar - Octolock - Reminder
+  (687, 68700, 753, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 13),
   -- Malamar - Headbutt - TM001
-  (687, 68700, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 13),
+  (687, 68700, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 14),
   -- Malamar - Psyshock - TM003
-  (687, 68700, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 14),
+  (687, 68700, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 15),
   -- Malamar - Calm Mind - TM006
-  (687, 68700, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 15),
+  (687, 68700, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 16),
   -- Malamar - Bulk Up - TM011
-  (687, 68700, 339, 26, NULL, 2, NULL, NULL, 26002011, NULL, 16),
+  (687, 68700, 339, 26, NULL, 2, NULL, NULL, 26002011, NULL, 17),
   -- Malamar - Rock Slide - TM012
-  (687, 68700, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 17),
+  (687, 68700, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 18),
   -- Malamar - Light Screen - TM016
-  (687, 68700, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 18),
+  (687, 68700, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 19),
   -- Malamar - Protect - TM017
-  (687, 68700, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 19),
+  (687, 68700, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 20),
   -- Malamar - Reflect - TM031
-  (687, 68700, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 20),
+  (687, 68700, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 21),
   -- Malamar - Double Team - TM032
-  (687, 68700, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 21),
+  (687, 68700, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 22),
   -- Malamar - Night Slash - TM034
-  (687, 68700, 400, 26, NULL, 2, NULL, NULL, 26002034, NULL, 22),
+  (687, 68700, 400, 26, NULL, 2, NULL, NULL, 26002034, NULL, 23),
   -- Malamar - Endure - TM035
-  (687, 68700, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 23),
+  (687, 68700, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 24),
   -- Malamar - Stealth Rock - TM037
-  (687, 68700, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 24),
+  (687, 68700, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 25),
   -- Malamar - Hyper Beam - TM044
-  (687, 68700, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 25),
+  (687, 68700, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 26),
   -- Malamar - Knock Off - TM045
-  (687, 68700, 282, 26, NULL, 2, NULL, NULL, 26002045, NULL, 26),
+  (687, 68700, 282, 26, NULL, 2, NULL, NULL, 26002045, NULL, 27),
   -- Malamar - Giga Impact - TM055
-  (687, 68700, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 27),
+  (687, 68700, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 28),
   -- Malamar - Zen Headbutt - TM059
-  (687, 68700, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 28),
+  (687, 68700, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 29),
   -- Malamar - Future Sight - TM060
-  (687, 68700, 248, 26, NULL, 2, NULL, NULL, 26002060, NULL, 29),
+  (687, 68700, 248, 26, NULL, 2, NULL, NULL, 26002060, NULL, 30),
   -- Malamar - Flamethrower - TM062
-  (687, 68700, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 30),
+  (687, 68700, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 31),
   -- Malamar - Psychic - TM063
-  (687, 68700, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 31),
+  (687, 68700, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 32),
   -- Malamar - Thunderbolt - TM067
-  (687, 68700, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 32),
+  (687, 68700, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 33),
   -- Malamar - Liquidation - TM076
-  (687, 68700, 710, 26, NULL, 2, NULL, NULL, 26002076, NULL, 33),
+  (687, 68700, 710, 26, NULL, 2, NULL, NULL, 26002076, NULL, 34),
   -- Malamar - Poison Jab - TM077
-  (687, 68700, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 34),
+  (687, 68700, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 35),
   -- Malamar - Nasty Plot - TM083
-  (687, 68700, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 35),
+  (687, 68700, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 36),
   -- Malamar - Substitute - TM085
-  (687, 68700, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 36),
+  (687, 68700, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 37),
   -- Malamar - Dark Pulse - TM090
-  (687, 68700, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 37),
+  (687, 68700, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 38),
   -- Malamar - Taunt - TM095
-  (687, 68700, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 38),
+  (687, 68700, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 39),
   -- Malamar - Heal Block - TM097
-  (687, 68700, 377, 26, NULL, 2, NULL, NULL, 26002097, NULL, 39),
+  (687, 68700, 377, 26, NULL, 2, NULL, NULL, 26002097, NULL, 40),
   -- Malamar - Close Combat - TM107
-  (687, 68700, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 40),
+  (687, 68700, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 41),
   -- Binacle - Water Gun - Level 1
   (688, 68800, 55, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Binacle - Screech - Level 1
@@ -3072,70 +3220,72 @@ INSERT INTO reference.pokemon_learnsets (
   (695, 69500, 268, 26, NULL, 1, 42, NULL, NULL, NULL, 12),
   -- Heliolisk - Thunder - Level 50
   (695, 69500, 87, 26, NULL, 1, 50, NULL, NULL, NULL, 13),
+  -- Heliolisk - Shed Tail - Reminder
+  (695, 69500, 880, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 14),
   -- Heliolisk - Thunder Wave - TM008
-  (695, 69500, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 14),
+  (695, 69500, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 15),
   -- Heliolisk - Rock Slide - TM012
-  (695, 69500, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 15),
+  (695, 69500, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 16),
   -- Heliolisk - Light Screen - TM016
-  (695, 69500, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 16),
+  (695, 69500, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 17),
   -- Heliolisk - Protect - TM017
-  (695, 69500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 17),
+  (695, 69500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 18),
   -- Heliolisk - Thunder Punch - TM023
-  (695, 69500, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 18),
+  (695, 69500, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 19),
   -- Heliolisk - Swift - TM027
-  (695, 69500, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 19),
+  (695, 69500, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 20),
   -- Heliolisk - Dig - TM028
-  (695, 69500, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 20),
+  (695, 69500, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 21),
   -- Heliolisk - Fire Punch - TM029
-  (695, 69500, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 21),
+  (695, 69500, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 22),
   -- Heliolisk - Endure - TM035
-  (695, 69500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 22),
+  (695, 69500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 23),
   -- Heliolisk - Rock Tomb - TM036
-  (695, 69500, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 23),
+  (695, 69500, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 24),
   -- Heliolisk - Discharge - TM039
-  (695, 69500, 435, 26, NULL, 2, NULL, NULL, 26002039, NULL, 24),
+  (695, 69500, 435, 26, NULL, 2, NULL, NULL, 26002039, NULL, 25),
   -- Heliolisk - Hyper Beam - TM044
-  (695, 69500, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 25),
+  (695, 69500, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 26),
   -- Heliolisk - Agility - TM047
-  (695, 69500, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 26),
+  (695, 69500, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 27),
   -- Heliolisk - Giga Impact - TM055
-  (695, 69500, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 27),
+  (695, 69500, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 28),
   -- Heliolisk - Solar Beam - TM064
-  (695, 69500, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 28),
+  (695, 69500, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 29),
   -- Heliolisk - Volt Switch - TM066
-  (695, 69500, 521, 26, NULL, 2, NULL, NULL, 26002066, NULL, 29),
+  (695, 69500, 521, 26, NULL, 2, NULL, NULL, 26002066, NULL, 30),
   -- Heliolisk - Thunderbolt - TM067
-  (695, 69500, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 30),
+  (695, 69500, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 31),
   -- Heliolisk - Hyper Voice - TM071
-  (695, 69500, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 31),
+  (695, 69500, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 32),
   -- Heliolisk - Surf - TM073
-  (695, 69500, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 32),
+  (695, 69500, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 33),
   -- Heliolisk - Dragon Pulse - TM075
-  (695, 69500, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 33),
+  (695, 69500, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 34),
   -- Heliolisk - Bulldoze - TM078
-  (695, 69500, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 34),
+  (695, 69500, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 35),
   -- Heliolisk - U-turn - TM082
-  (695, 69500, 369, 26, NULL, 2, NULL, NULL, 26002082, NULL, 35),
+  (695, 69500, 369, 26, NULL, 2, NULL, NULL, 26002082, NULL, 36),
   -- Heliolisk - Substitute - TM085
-  (695, 69500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 36),
+  (695, 69500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 37),
   -- Heliolisk - Wild Charge - TM086
-  (695, 69500, 528, 26, NULL, 2, NULL, NULL, 26002086, NULL, 37),
+  (695, 69500, 528, 26, NULL, 2, NULL, NULL, 26002086, NULL, 38),
   -- Heliolisk - Iron Tail - TM087
-  (695, 69500, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 38),
+  (695, 69500, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 39),
   -- Heliolisk - Dark Pulse - TM090
-  (695, 69500, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 39),
+  (695, 69500, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 40),
   -- Heliolisk - Electroweb - TM101
-  (695, 69500, 527, 26, NULL, 2, NULL, NULL, 26002101, NULL, 40),
+  (695, 69500, 527, 26, NULL, 2, NULL, NULL, 26002101, NULL, 41),
   -- Heliolisk - Focus Blast - TM102
-  (695, 69500, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 41),
+  (695, 69500, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 42),
   -- Heliolisk - Thunder - TM106
-  (695, 69500, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 42),
+  (695, 69500, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 43),
   -- Tyrunt - Tackle - Level 1
   (696, 69600, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tyrunt - Tail Whip - Level 1
   (696, 69600, 39, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Tyrunt - Roar - Level 7
-  (696, 69600, 46, 26, NULL, 1, 7, NULL, NULL, NULL, 3),
+  -- Tyrunt - Roar - Level 4
+  (696, 69600, 46, 26, NULL, 1, 4, NULL, NULL, NULL, 3),
   -- Tyrunt - Rock Throw - Level 8
   (696, 69600, 88, 26, NULL, 1, 8, NULL, NULL, NULL, 4),
   -- Tyrunt - Charm - Level 12
@@ -3216,8 +3366,8 @@ INSERT INTO reference.pokemon_learnsets (
   (697, 69700, 39, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Tyrantrum - Breaking Swipe - Level 1
   (697, 69700, 784, 26, NULL, 1, 1, NULL, NULL, NULL, 3),
-  -- Tyrantrum - Roar - Level 7
-  (697, 69700, 46, 26, NULL, 1, 7, NULL, NULL, NULL, 4),
+  -- Tyrantrum - Roar - Level 4
+  (697, 69700, 46, 26, NULL, 1, 4, NULL, NULL, NULL, 4),
   -- Tyrantrum - Rock Throw - Level 8
   (697, 69700, 88, 26, NULL, 1, 8, NULL, NULL, NULL, 5),
   -- Tyrantrum - Charm - Level 12
@@ -3408,70 +3558,72 @@ INSERT INTO reference.pokemon_learnsets (
   (699, 69900, 59, 26, NULL, 1, 52, NULL, NULL, NULL, 12),
   -- Aurorus - Hyper Beam - Level 56
   (699, 69900, 63, 26, NULL, 1, 56, NULL, NULL, NULL, 13),
+  -- Aurorus - Ice Hammer - Reminder
+  (699, 69900, 665, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 14),
   -- Aurorus - Calm Mind - TM006
-  (699, 69900, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 14),
+  (699, 69900, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 15),
   -- Aurorus - Thunder Wave - TM008
-  (699, 69900, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 15),
+  (699, 69900, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 16),
   -- Aurorus - Rock Slide - TM012
-  (699, 69900, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 16),
+  (699, 69900, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 17),
   -- Aurorus - Ice Beam - TM013
-  (699, 69900, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 17),
+  (699, 69900, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 18),
   -- Aurorus - Light Screen - TM016
-  (699, 69900, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 18),
+  (699, 69900, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 19),
   -- Aurorus - Protect - TM017
-  (699, 69900, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 19),
+  (699, 69900, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 20),
   -- Aurorus - Reflect - TM031
-  (699, 69900, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 20),
+  (699, 69900, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 21),
   -- Aurorus - Body Slam - TM033
-  (699, 69900, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 21),
+  (699, 69900, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 22),
   -- Aurorus - Endure - TM035
-  (699, 69900, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 22),
+  (699, 69900, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 23),
   -- Aurorus - Rock Tomb - TM036
-  (699, 69900, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 23),
+  (699, 69900, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 24),
   -- Aurorus - Stealth Rock - TM037
-  (699, 69900, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 24),
+  (699, 69900, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 25),
   -- Aurorus - Hyper Beam - TM044
-  (699, 69900, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 25),
+  (699, 69900, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 26),
   -- Aurorus - Icy Wind - TM049
-  (699, 69900, 196, 26, NULL, 2, NULL, NULL, 26002049, NULL, 26),
+  (699, 69900, 196, 26, NULL, 2, NULL, NULL, 26002049, NULL, 27),
   -- Aurorus - Safeguard - TM051
-  (699, 69900, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 27),
+  (699, 69900, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 28),
   -- Aurorus - Earth Power - TM052
-  (699, 69900, 414, 26, NULL, 2, NULL, NULL, 26002052, NULL, 28),
+  (699, 69900, 414, 26, NULL, 2, NULL, NULL, 26002052, NULL, 29),
   -- Aurorus - Giga Impact - TM055
-  (699, 69900, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 29),
+  (699, 69900, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 30),
   -- Aurorus - Iron Head - TM058
-  (699, 69900, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 30),
+  (699, 69900, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 31),
   -- Aurorus - Zen Headbutt - TM059
-  (699, 69900, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 31),
+  (699, 69900, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 32),
   -- Aurorus - Psychic - TM063
-  (699, 69900, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 32),
+  (699, 69900, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 33),
   -- Aurorus - Stone Edge - TM065
-  (699, 69900, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 33),
+  (699, 69900, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 34),
   -- Aurorus - Thunderbolt - TM067
-  (699, 69900, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 34),
+  (699, 69900, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 35),
   -- Aurorus - Earthquake - TM069
-  (699, 69900, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 35),
+  (699, 69900, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 36),
   -- Aurorus - Hyper Voice - TM071
-  (699, 69900, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 36),
+  (699, 69900, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 37),
   -- Aurorus - Bulldoze - TM078
-  (699, 69900, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 37),
+  (699, 69900, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 38),
   -- Aurorus - Iron Defense - TM080
-  (699, 69900, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 38),
+  (699, 69900, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 39),
   -- Aurorus - Flash Cannon - TM084
-  (699, 69900, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 39),
+  (699, 69900, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 40),
   -- Aurorus - Substitute - TM085
-  (699, 69900, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 40),
+  (699, 69900, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 41),
   -- Aurorus - Iron Tail - TM087
-  (699, 69900, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 41),
+  (699, 69900, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 42),
   -- Aurorus - Dark Pulse - TM090
-  (699, 69900, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 42),
+  (699, 69900, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 43),
   -- Aurorus - Outrage - TM093
-  (699, 69900, 200, 26, NULL, 2, NULL, NULL, 26002093, NULL, 43),
+  (699, 69900, 200, 26, NULL, 2, NULL, NULL, 26002093, NULL, 44),
   -- Aurorus - Blizzard - TM105
-  (699, 69900, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 44),
+  (699, 69900, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 45),
   -- Aurorus - Thunder - TM106
-  (699, 69900, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 45),
+  (699, 69900, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 46),
   -- Sylveon - Tackle - Level 1
   (700, 70000, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Sylveon - Tail Whip - Level 1
@@ -3496,45 +3648,55 @@ INSERT INTO reference.pokemon_learnsets (
   (700, 70000, 313, 26, NULL, 1, 45, NULL, NULL, NULL, 11),
   -- Sylveon - Moonblast - Level 50
   (700, 70000, 585, 26, NULL, 1, 50, NULL, NULL, NULL, 12),
+  -- Sylveon - Charm - Reminder
+  (700, 70000, 204, 26, NULL, 9, NULL, NULL, NULL, NULL, 13),
+  -- Sylveon - Double-Edge - Reminder
+  (700, 70000, 38, 26, NULL, 9, NULL, NULL, NULL, NULL, 14),
+  -- Sylveon - Swift - Reminder
+  (700, 70000, 129, 26, NULL, 9, NULL, NULL, NULL, NULL, 15),
+  -- Sylveon - Take Down - Reminder
+  (700, 70000, 36, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
+  -- Sylveon - Wish - Reminder
+  (700, 70000, 273, 26, NULL, 9, NULL, NULL, NULL, NULL, 17),
   -- Sylveon - Psyshock - TM003
-  (700, 70000, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 13),
+  (700, 70000, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 18),
   -- Sylveon - Roar - TM005
-  (700, 70000, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 14),
+  (700, 70000, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 19),
   -- Sylveon - Calm Mind - TM006
-  (700, 70000, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 15),
+  (700, 70000, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 20),
   -- Sylveon - Light Screen - TM016
-  (700, 70000, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 16),
+  (700, 70000, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 21),
   -- Sylveon - Protect - TM017
-  (700, 70000, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 17),
+  (700, 70000, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 22),
   -- Sylveon - Swift - TM027
-  (700, 70000, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 18),
+  (700, 70000, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 23),
   -- Sylveon - Dig - TM028
-  (700, 70000, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 19),
+  (700, 70000, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 24),
   -- Sylveon - Reflect - TM031
-  (700, 70000, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 20),
+  (700, 70000, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 25),
   -- Sylveon - Body Slam - TM033
-  (700, 70000, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 21),
+  (700, 70000, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 26),
   -- Sylveon - Endure - TM035
-  (700, 70000, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 22),
+  (700, 70000, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 27),
   -- Sylveon - Hyper Beam - TM044
-  (700, 70000, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 23),
+  (700, 70000, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 28),
   -- Sylveon - Giga Impact - TM055
-  (700, 70000, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 24),
+  (700, 70000, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 29),
   -- Sylveon - Double-Edge - TM056
-  (700, 70000, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 25),
+  (700, 70000, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 30),
   -- Sylveon - Psychic - TM063
-  (700, 70000, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 26),
+  (700, 70000, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 31),
   -- Sylveon - Hyper Voice - TM071
-  (700, 70000, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 27),
+  (700, 70000, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 32),
   -- Sylveon - Shadow Ball - TM074
-  (700, 70000, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 28),
+  (700, 70000, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 33),
   -- Sylveon - Substitute - TM085
-  (700, 70000, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 29),
+  (700, 70000, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 34),
   -- Sylveon - Iron Tail - TM087
-  (700, 70000, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 30),
+  (700, 70000, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 35),
   -- Sylveon - Curse - TM091
-  (700, 70000, 174, 26, NULL, 2, NULL, NULL, 26002091, NULL, 31),
+  (700, 70000, 174, 26, NULL, 2, NULL, NULL, 26002091, NULL, 36),
   -- Sylveon - Dazzling Gleam - TM092
-  (700, 70000, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 32),
+  (700, 70000, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 37),
   -- Sylveon - Taunt - TM095
-  (700, 70000, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 33);
+  (700, 70000, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 38);

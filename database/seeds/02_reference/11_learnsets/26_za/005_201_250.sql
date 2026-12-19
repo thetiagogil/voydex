@@ -4,7 +4,7 @@
 -- Primary: Bulbapedia Pokémon Legends: Z-A Generation IX learnset raw pages.
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Base ZA rows include numeric level-up, evolution-learned, and TM001-TM107 rows for Pokémon/forms available in the base ZA scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -58,60 +58,62 @@ INSERT INTO reference.pokemon_learnsets (
   (208, 20800, 457, 26, NULL, 1, 62, NULL, NULL, NULL, 16),
   -- Steelix - Iron Tail - Evolution
   (208, 20800, 231, 26, NULL, 7, NULL, NULL, NULL, NULL, 17),
+  -- Steelix - Rock Blast - Reminder
+  (208, 20800, 350, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 18),
   -- Steelix - Rock Slide - TM012
-  (208, 20800, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 18),
+  (208, 20800, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 19),
   -- Steelix - Fire Fang - TM014
-  (208, 20800, 424, 26, NULL, 2, NULL, NULL, 26002014, NULL, 19),
+  (208, 20800, 424, 26, NULL, 2, NULL, NULL, 26002014, NULL, 20),
   -- Steelix - Ice Fang - TM015
-  (208, 20800, 423, 26, NULL, 2, NULL, NULL, 26002015, NULL, 20),
+  (208, 20800, 423, 26, NULL, 2, NULL, NULL, 26002015, NULL, 21),
   -- Steelix - Protect - TM017
-  (208, 20800, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 21),
+  (208, 20800, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 22),
   -- Steelix - Thunder Fang - TM021
-  (208, 20800, 422, 26, NULL, 2, NULL, NULL, 26002021, NULL, 22),
+  (208, 20800, 422, 26, NULL, 2, NULL, NULL, 26002021, NULL, 23),
   -- Steelix - Crunch - TM025
-  (208, 20800, 242, 26, NULL, 2, NULL, NULL, 26002025, NULL, 23),
+  (208, 20800, 242, 26, NULL, 2, NULL, NULL, 26002025, NULL, 24),
   -- Steelix - Dig - TM028
-  (208, 20800, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 24),
+  (208, 20800, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 25),
   -- Steelix - Body Slam - TM033
-  (208, 20800, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 25),
+  (208, 20800, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 26),
   -- Steelix - Endure - TM035
-  (208, 20800, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 26),
+  (208, 20800, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 27),
   -- Steelix - Rock Tomb - TM036
-  (208, 20800, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 27),
+  (208, 20800, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 28),
   -- Steelix - Stealth Rock - TM037
-  (208, 20800, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 28),
+  (208, 20800, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 29),
   -- Steelix - Hyper Beam - TM044
-  (208, 20800, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 29),
+  (208, 20800, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 30),
   -- Steelix - Self-Destruct - TM048
-  (208, 20800, 120, 26, NULL, 2, NULL, NULL, 26002048, NULL, 30),
+  (208, 20800, 120, 26, NULL, 2, NULL, NULL, 26002048, NULL, 31),
   -- Steelix - Earth Power - TM052
-  (208, 20800, 414, 26, NULL, 2, NULL, NULL, 26002052, NULL, 31),
+  (208, 20800, 414, 26, NULL, 2, NULL, NULL, 26002052, NULL, 32),
   -- Steelix - Giga Impact - TM055
-  (208, 20800, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 32),
+  (208, 20800, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 33),
   -- Steelix - Double-Edge - TM056
-  (208, 20800, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 33),
+  (208, 20800, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 34),
   -- Steelix - Iron Head - TM058
-  (208, 20800, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 34),
+  (208, 20800, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 35),
   -- Steelix - Stone Edge - TM065
-  (208, 20800, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 35),
+  (208, 20800, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 36),
   -- Steelix - Earthquake - TM069
-  (208, 20800, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 36),
+  (208, 20800, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 37),
   -- Steelix - Dragon Pulse - TM075
-  (208, 20800, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 37),
+  (208, 20800, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 38),
   -- Steelix - Iron Defense - TM080
-  (208, 20800, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 38),
+  (208, 20800, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 39),
   -- Steelix - Flash Cannon - TM084
-  (208, 20800, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 39),
+  (208, 20800, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 40),
   -- Steelix - Substitute - TM085
-  (208, 20800, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 40),
+  (208, 20800, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 41),
   -- Steelix - Iron Tail - TM087
-  (208, 20800, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 41),
+  (208, 20800, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 42),
   -- Steelix - Dark Pulse - TM090
-  (208, 20800, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 42),
+  (208, 20800, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 43),
   -- Steelix - Curse - TM091
-  (208, 20800, 174, 26, NULL, 2, NULL, NULL, 26002091, NULL, 43),
+  (208, 20800, 174, 26, NULL, 2, NULL, NULL, 26002091, NULL, 44),
   -- Steelix - Taunt - TM095
-  (208, 20800, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 44),
+  (208, 20800, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 45),
   -- Scizor - Leer - Level 1
   (212, 21200, 43, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Scizor - Quick Attack - Level 1
@@ -358,58 +360,60 @@ INSERT INTO reference.pokemon_learnsets (
   (227, 22700, 334, 26, NULL, 1, 50, NULL, NULL, NULL, 12),
   -- Skarmory - Brave Bird - Level 56
   (227, 22700, 413, 26, NULL, 1, 56, NULL, NULL, NULL, 13),
+  -- Skarmory - Air Slash - Reminder
+  (227, 22700, 403, 26, NULL, 9, NULL, NULL, NULL, NULL, 14),
   -- Skarmory - Roar - TM005
-  (227, 22700, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 14),
+  (227, 22700, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 15),
   -- Skarmory - Rock Slide - TM012
-  (227, 22700, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 15),
+  (227, 22700, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 16),
   -- Skarmory - Protect - TM017
-  (227, 22700, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 16),
+  (227, 22700, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 17),
   -- Skarmory - Aerial Ace - TM022
-  (227, 22700, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 17),
+  (227, 22700, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 18),
   -- Skarmory - Swift - TM027
-  (227, 22700, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 18),
+  (227, 22700, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 19),
   -- Skarmory - Swords Dance - TM030
-  (227, 22700, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 19),
+  (227, 22700, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 20),
   -- Skarmory - Double Team - TM032
-  (227, 22700, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 20),
+  (227, 22700, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 21),
   -- Skarmory - Night Slash - TM034
-  (227, 22700, 400, 26, NULL, 2, NULL, NULL, 26002034, NULL, 21),
+  (227, 22700, 400, 26, NULL, 2, NULL, NULL, 26002034, NULL, 22),
   -- Skarmory - Endure - TM035
-  (227, 22700, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 22),
+  (227, 22700, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 23),
   -- Skarmory - Rock Tomb - TM036
-  (227, 22700, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 23),
+  (227, 22700, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 24),
   -- Skarmory - Stealth Rock - TM037
-  (227, 22700, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 24),
+  (227, 22700, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 25),
   -- Skarmory - Fly - TM043
-  (227, 22700, 19, 26, NULL, 2, NULL, NULL, 26002043, NULL, 25),
+  (227, 22700, 19, 26, NULL, 2, NULL, NULL, 26002043, NULL, 26),
   -- Skarmory - Hyper Beam - TM044
-  (227, 22700, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 26),
+  (227, 22700, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 27),
   -- Skarmory - Agility - TM047
-  (227, 22700, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 27),
+  (227, 22700, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 28),
   -- Skarmory - Giga Impact - TM055
-  (227, 22700, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 28),
+  (227, 22700, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 29),
   -- Skarmory - Iron Head - TM058
-  (227, 22700, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 29),
+  (227, 22700, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 30),
   -- Skarmory - Hurricane - TM079
-  (227, 22700, 542, 26, NULL, 2, NULL, NULL, 26002079, NULL, 30),
+  (227, 22700, 542, 26, NULL, 2, NULL, NULL, 26002079, NULL, 31),
   -- Skarmory - Iron Defense - TM080
-  (227, 22700, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 31),
+  (227, 22700, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 32),
   -- Skarmory - X-Scissor - TM081
-  (227, 22700, 404, 26, NULL, 2, NULL, NULL, 26002081, NULL, 32),
+  (227, 22700, 404, 26, NULL, 2, NULL, NULL, 26002081, NULL, 33),
   -- Skarmory - Flash Cannon - TM084
-  (227, 22700, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 33),
+  (227, 22700, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 34),
   -- Skarmory - Substitute - TM085
-  (227, 22700, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 34),
+  (227, 22700, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 35),
   -- Skarmory - Spikes - TM088
-  (227, 22700, 191, 26, NULL, 2, NULL, NULL, 26002088, NULL, 35),
+  (227, 22700, 191, 26, NULL, 2, NULL, NULL, 26002088, NULL, 36),
   -- Skarmory - Dark Pulse - TM090
-  (227, 22700, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 36),
+  (227, 22700, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 37),
   -- Skarmory - Curse - TM091
-  (227, 22700, 174, 26, NULL, 2, NULL, NULL, 26002091, NULL, 37),
+  (227, 22700, 174, 26, NULL, 2, NULL, NULL, 26002091, NULL, 38),
   -- Skarmory - Whirlwind - TM094
-  (227, 22700, 18, 26, NULL, 2, NULL, NULL, 26002094, NULL, 38),
+  (227, 22700, 18, 26, NULL, 2, NULL, NULL, 26002094, NULL, 39),
   -- Skarmory - Taunt - TM095
-  (227, 22700, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 39),
+  (227, 22700, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 40),
   -- Houndour - Leer - Level 1
   (228, 22800, 43, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Houndour - Ember - Level 1
@@ -740,95 +744,99 @@ INSERT INTO reference.pokemon_learnsets (
   (248, 24800, 484, 26, NULL, 1, 53, NULL, NULL, NULL, 13),
   -- Tyranitar - Giga Impact - Level 56
   (248, 24800, 416, 26, NULL, 1, 56, NULL, NULL, NULL, 14),
+  -- Tyranitar - Dark Pulse - Reminder
+  (248, 24800, 399, 26, NULL, 9, NULL, NULL, NULL, NULL, 15),
+  -- Tyranitar - Iron Defense - Reminder
+  (248, 24800, 334, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
   -- Tyranitar - Headbutt - TM001
-  (248, 24800, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 15),
+  (248, 24800, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 17),
   -- Tyranitar - Dragon Claw - TM002
-  (248, 24800, 337, 26, NULL, 2, NULL, NULL, 26002002, NULL, 16),
+  (248, 24800, 337, 26, NULL, 2, NULL, NULL, 26002002, NULL, 18),
   -- Tyranitar - Roar - TM005
-  (248, 24800, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 17),
+  (248, 24800, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 19),
   -- Tyranitar - Thunder Wave - TM008
-  (248, 24800, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 18),
+  (248, 24800, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 20),
   -- Tyranitar - Brick Break - TM010
-  (248, 24800, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 19),
+  (248, 24800, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 21),
   -- Tyranitar - Rock Slide - TM012
-  (248, 24800, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 20),
+  (248, 24800, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 22),
   -- Tyranitar - Ice Beam - TM013
-  (248, 24800, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 21),
+  (248, 24800, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 23),
   -- Tyranitar - Fire Fang - TM014
-  (248, 24800, 424, 26, NULL, 2, NULL, NULL, 26002014, NULL, 22),
+  (248, 24800, 424, 26, NULL, 2, NULL, NULL, 26002014, NULL, 24),
   -- Tyranitar - Ice Fang - TM015
-  (248, 24800, 423, 26, NULL, 2, NULL, NULL, 26002015, NULL, 23),
+  (248, 24800, 423, 26, NULL, 2, NULL, NULL, 26002015, NULL, 25),
   -- Tyranitar - Protect - TM017
-  (248, 24800, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 24),
+  (248, 24800, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 26),
   -- Tyranitar - Power Gem - TM019
-  (248, 24800, 408, 26, NULL, 2, NULL, NULL, 26002019, NULL, 25),
+  (248, 24800, 408, 26, NULL, 2, NULL, NULL, 26002019, NULL, 27),
   -- Tyranitar - Thunder Fang - TM021
-  (248, 24800, 422, 26, NULL, 2, NULL, NULL, 26002021, NULL, 26),
+  (248, 24800, 422, 26, NULL, 2, NULL, NULL, 26002021, NULL, 28),
   -- Tyranitar - Aerial Ace - TM022
-  (248, 24800, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 27),
+  (248, 24800, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 29),
   -- Tyranitar - Thunder Punch - TM023
-  (248, 24800, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 28),
+  (248, 24800, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 30),
   -- Tyranitar - Ice Punch - TM024
-  (248, 24800, 8, 26, NULL, 2, NULL, NULL, 26002024, NULL, 29),
+  (248, 24800, 8, 26, NULL, 2, NULL, NULL, 26002024, NULL, 31),
   -- Tyranitar - Crunch - TM025
-  (248, 24800, 242, 26, NULL, 2, NULL, NULL, 26002025, NULL, 30),
+  (248, 24800, 242, 26, NULL, 2, NULL, NULL, 26002025, NULL, 32),
   -- Tyranitar - Dig - TM028
-  (248, 24800, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 31),
+  (248, 24800, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 33),
   -- Tyranitar - Fire Punch - TM029
-  (248, 24800, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 32),
+  (248, 24800, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 34),
   -- Tyranitar - Body Slam - TM033
-  (248, 24800, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 33),
+  (248, 24800, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 35),
   -- Tyranitar - Endure - TM035
-  (248, 24800, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 34),
+  (248, 24800, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 36),
   -- Tyranitar - Rock Tomb - TM036
-  (248, 24800, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 35),
+  (248, 24800, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 37),
   -- Tyranitar - Stealth Rock - TM037
-  (248, 24800, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 36),
+  (248, 24800, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 38),
   -- Tyranitar - Fire Blast - TM038
-  (248, 24800, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 37),
+  (248, 24800, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 39),
   -- Tyranitar - Hyper Beam - TM044
-  (248, 24800, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 38),
+  (248, 24800, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 40),
   -- Tyranitar - Knock Off - TM045
-  (248, 24800, 282, 26, NULL, 2, NULL, NULL, 26002045, NULL, 39),
+  (248, 24800, 282, 26, NULL, 2, NULL, NULL, 26002045, NULL, 41),
   -- Tyranitar - Mud Shot - TM046
-  (248, 24800, 341, 26, NULL, 2, NULL, NULL, 26002046, NULL, 40),
+  (248, 24800, 341, 26, NULL, 2, NULL, NULL, 26002046, NULL, 42),
   -- Tyranitar - Earth Power - TM052
-  (248, 24800, 414, 26, NULL, 2, NULL, NULL, 26002052, NULL, 41),
+  (248, 24800, 414, 26, NULL, 2, NULL, NULL, 26002052, NULL, 43),
   -- Tyranitar - Giga Impact - TM055
-  (248, 24800, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 42),
+  (248, 24800, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 44),
   -- Tyranitar - Double-Edge - TM056
-  (248, 24800, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 43),
+  (248, 24800, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 45),
   -- Tyranitar - Iron Head - TM058
-  (248, 24800, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 44),
+  (248, 24800, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 46),
   -- Tyranitar - Shadow Claw - TM061
-  (248, 24800, 421, 26, NULL, 2, NULL, NULL, 26002061, NULL, 45),
+  (248, 24800, 421, 26, NULL, 2, NULL, NULL, 26002061, NULL, 47),
   -- Tyranitar - Flamethrower - TM062
-  (248, 24800, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 46),
+  (248, 24800, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 48),
   -- Tyranitar - Stone Edge - TM065
-  (248, 24800, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 47),
+  (248, 24800, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 49),
   -- Tyranitar - Thunderbolt - TM067
-  (248, 24800, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 48),
+  (248, 24800, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 50),
   -- Tyranitar - Earthquake - TM069
-  (248, 24800, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 49),
+  (248, 24800, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 51),
   -- Tyranitar - Dragon Pulse - TM075
-  (248, 24800, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 50),
+  (248, 24800, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 52),
   -- Tyranitar - Bulldoze - TM078
-  (248, 24800, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 51),
+  (248, 24800, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 53),
   -- Tyranitar - Iron Defense - TM080
-  (248, 24800, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 52),
+  (248, 24800, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 54),
   -- Tyranitar - Substitute - TM085
-  (248, 24800, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 53),
+  (248, 24800, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 55),
   -- Tyranitar - Dark Pulse - TM090
-  (248, 24800, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 54),
+  (248, 24800, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 56),
   -- Tyranitar - Curse - TM091
-  (248, 24800, 174, 26, NULL, 2, NULL, NULL, 26002091, NULL, 55),
+  (248, 24800, 174, 26, NULL, 2, NULL, NULL, 26002091, NULL, 57),
   -- Tyranitar - Outrage - TM093
-  (248, 24800, 200, 26, NULL, 2, NULL, NULL, 26002093, NULL, 56),
+  (248, 24800, 200, 26, NULL, 2, NULL, NULL, 26002093, NULL, 58),
   -- Tyranitar - Taunt - TM095
-  (248, 24800, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 57),
+  (248, 24800, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 59),
   -- Tyranitar - Hydro Pump - TM096
-  (248, 24800, 56, 26, NULL, 2, NULL, NULL, 26002096, NULL, 58),
+  (248, 24800, 56, 26, NULL, 2, NULL, NULL, 26002096, NULL, 60),
   -- Tyranitar - Blizzard - TM105
-  (248, 24800, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 59),
+  (248, 24800, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 61),
   -- Tyranitar - Thunder - TM106
-  (248, 24800, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 60);
+  (248, 24800, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 62);

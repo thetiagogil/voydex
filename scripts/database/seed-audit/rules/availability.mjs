@@ -2654,17 +2654,17 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     [
       26,
       {
-        count: 8916,
+        count: 9085,
         sha256:
-          "1cbecc99ba27ad0aaa0e6753e59f528541a2ad88d35840a575b7a706643e7931",
+          "b2a6e266c641e1bb7914b42bd76b814fd2994026aea108ced8326e27f25cceae",
       },
     ],
     [
       27,
       {
-        count: 8439,
+        count: 8524,
         sha256:
-          "c91dd6ac75ab9de8f9bacdc6dbdf6cf895878dd20083a127109ef2fe3174792e",
+          "46135364e82032f5988c798775af70f42a086902ae668887c03360e425d95879",
       },
     ],
   ]);

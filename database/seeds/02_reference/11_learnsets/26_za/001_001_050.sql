@@ -4,7 +4,7 @@
 -- Primary: Bulbapedia Pokémon Legends: Z-A Generation IX learnset raw pages.
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Base ZA rows include numeric level-up, evolution-learned, and TM001-TM107 rows for Pokémon/forms available in the base ZA scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -966,8 +966,8 @@ INSERT INTO reference.pokemon_learnsets (
   (23, 2300, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Ekans - Leer - Level 1
   (23, 2300, 43, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Ekans - Poison Sting - Level 7
-  (23, 2300, 40, 26, NULL, 1, 7, NULL, NULL, NULL, 3),
+  -- Ekans - Poison Sting - Level 4
+  (23, 2300, 40, 26, NULL, 1, 4, NULL, NULL, NULL, 3),
   -- Ekans - Bite - Level 9
   (23, 2300, 44, 26, NULL, 1, 9, NULL, NULL, NULL, 4),
   -- Ekans - Glare - Level 12
@@ -1032,8 +1032,8 @@ INSERT INTO reference.pokemon_learnsets (
   (24, 2400, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Arbok - Leer - Level 1
   (24, 2400, 43, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Arbok - Poison Sting - Level 7
-  (24, 2400, 40, 26, NULL, 1, 7, NULL, NULL, NULL, 3),
+  -- Arbok - Poison Sting - Level 4
+  (24, 2400, 40, 26, NULL, 1, 4, NULL, NULL, NULL, 3),
   -- Arbok - Bite - Level 9
   (24, 2400, 44, 26, NULL, 1, 9, NULL, NULL, NULL, 4),
   -- Arbok - Glare - Level 12
@@ -1112,8 +1112,8 @@ INSERT INTO reference.pokemon_learnsets (
   (25, 2500, 84, 26, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Pikachu - Quick Attack - Level 1
   (25, 2500, 98, 26, NULL, 1, 1, NULL, NULL, NULL, 4),
-  -- Pikachu - Thunder Wave - Level 7
-  (25, 2500, 86, 26, NULL, 1, 7, NULL, NULL, NULL, 5),
+  -- Pikachu - Thunder Wave - Level 4
+  (25, 2500, 86, 26, NULL, 1, 4, NULL, NULL, NULL, 5),
   -- Pikachu - Nuzzle - Level 12
   (25, 2500, 609, 26, NULL, 1, 12, NULL, NULL, NULL, 6),
   -- Pikachu - Spark - Level 16
@@ -1130,52 +1130,54 @@ INSERT INTO reference.pokemon_learnsets (
   (25, 2500, 87, 26, NULL, 1, 40, NULL, NULL, NULL, 12),
   -- Pikachu - Volt Tackle - Level 99
   (25, 2500, 344, 26, NULL, 1, 99, NULL, NULL, NULL, 13),
+  -- Pikachu - Draining Kiss - Reminder
+  (25, 2500, 577, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 14),
   -- Pikachu - Thunder Wave - TM008
-  (25, 2500, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 14),
+  (25, 2500, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 15),
   -- Pikachu - Brick Break - TM010
-  (25, 2500, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 15),
+  (25, 2500, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 16),
   -- Pikachu - Light Screen - TM016
-  (25, 2500, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 16),
+  (25, 2500, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 17),
   -- Pikachu - Protect - TM017
-  (25, 2500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 17),
+  (25, 2500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 18),
   -- Pikachu - Play Rough - TM020
-  (25, 2500, 583, 26, NULL, 2, NULL, NULL, 26002020, NULL, 18),
+  (25, 2500, 583, 26, NULL, 2, NULL, NULL, 26002020, NULL, 19),
   -- Pikachu - Thunder Punch - TM023
-  (25, 2500, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 19),
+  (25, 2500, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 20),
   -- Pikachu - Swift - TM027
-  (25, 2500, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 20),
+  (25, 2500, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 21),
   -- Pikachu - Dig - TM028
-  (25, 2500, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 21),
+  (25, 2500, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 22),
   -- Pikachu - Reflect - TM031
-  (25, 2500, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 22),
+  (25, 2500, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 23),
   -- Pikachu - Double Team - TM032
-  (25, 2500, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 23),
+  (25, 2500, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 24),
   -- Pikachu - Body Slam - TM033
-  (25, 2500, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 24),
+  (25, 2500, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 25),
   -- Pikachu - Endure - TM035
-  (25, 2500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 25),
+  (25, 2500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 26),
   -- Pikachu - Discharge - TM039
-  (25, 2500, 435, 26, NULL, 2, NULL, NULL, 26002039, NULL, 26),
+  (25, 2500, 435, 26, NULL, 2, NULL, NULL, 26002039, NULL, 27),
   -- Pikachu - Agility - TM047
-  (25, 2500, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 27),
+  (25, 2500, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 28),
   -- Pikachu - Volt Switch - TM066
-  (25, 2500, 521, 26, NULL, 2, NULL, NULL, 26002066, NULL, 28),
+  (25, 2500, 521, 26, NULL, 2, NULL, NULL, 26002066, NULL, 29),
   -- Pikachu - Thunderbolt - TM067
-  (25, 2500, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 29),
+  (25, 2500, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 30),
   -- Pikachu - Surf - TM073
-  (25, 2500, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 30),
+  (25, 2500, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 31),
   -- Pikachu - Nasty Plot - TM083
-  (25, 2500, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 31),
+  (25, 2500, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 32),
   -- Pikachu - Substitute - TM085
-  (25, 2500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 32),
+  (25, 2500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 33),
   -- Pikachu - Wild Charge - TM086
-  (25, 2500, 528, 26, NULL, 2, NULL, NULL, 26002086, NULL, 33),
+  (25, 2500, 528, 26, NULL, 2, NULL, NULL, 26002086, NULL, 34),
   -- Pikachu - Iron Tail - TM087
-  (25, 2500, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 34),
+  (25, 2500, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 35),
   -- Pikachu - Electroweb - TM101
-  (25, 2500, 527, 26, NULL, 2, NULL, NULL, 26002101, NULL, 35),
+  (25, 2500, 527, 26, NULL, 2, NULL, NULL, 26002101, NULL, 36),
   -- Pikachu - Thunder - TM106
-  (25, 2500, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 36),
+  (25, 2500, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 37),
   -- Raichu - Tail Whip - Level 1
   (26, 2600, 39, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Raichu - Growl - Level 1
@@ -1204,60 +1206,64 @@ INSERT INTO reference.pokemon_learnsets (
   (26, 2600, 344, 26, NULL, 1, 99, NULL, NULL, NULL, 13),
   -- Raichu - Thunder Punch - Evolution
   (26, 2600, 9, 26, NULL, 7, NULL, NULL, NULL, NULL, 14),
+  -- Raichu - Draining Kiss - Reminder
+  (26, 2600, 577, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 15),
+  -- Raichu - Eerie Impulse - Reminder
+  (26, 2600, 598, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
   -- Raichu - Thunder Wave - TM008
-  (26, 2600, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 15),
+  (26, 2600, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 17),
   -- Raichu - Brick Break - TM010
-  (26, 2600, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 16),
+  (26, 2600, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 18),
   -- Raichu - Light Screen - TM016
-  (26, 2600, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 17),
+  (26, 2600, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 19),
   -- Raichu - Protect - TM017
-  (26, 2600, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 18),
+  (26, 2600, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 20),
   -- Raichu - Play Rough - TM020
-  (26, 2600, 583, 26, NULL, 2, NULL, NULL, 26002020, NULL, 19),
+  (26, 2600, 583, 26, NULL, 2, NULL, NULL, 26002020, NULL, 21),
   -- Raichu - Thunder Punch - TM023
-  (26, 2600, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 20),
+  (26, 2600, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 22),
   -- Raichu - Swift - TM027
-  (26, 2600, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 21),
+  (26, 2600, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 23),
   -- Raichu - Dig - TM028
-  (26, 2600, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 22),
+  (26, 2600, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 24),
   -- Raichu - Reflect - TM031
-  (26, 2600, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 23),
+  (26, 2600, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 25),
   -- Raichu - Double Team - TM032
-  (26, 2600, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 24),
+  (26, 2600, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 26),
   -- Raichu - Body Slam - TM033
-  (26, 2600, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 25),
+  (26, 2600, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 27),
   -- Raichu - Endure - TM035
-  (26, 2600, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 26),
+  (26, 2600, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 28),
   -- Raichu - Discharge - TM039
-  (26, 2600, 435, 26, NULL, 2, NULL, NULL, 26002039, NULL, 27),
+  (26, 2600, 435, 26, NULL, 2, NULL, NULL, 26002039, NULL, 29),
   -- Raichu - Hyper Beam - TM044
-  (26, 2600, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 28),
+  (26, 2600, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 30),
   -- Raichu - Agility - TM047
-  (26, 2600, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 29),
+  (26, 2600, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 31),
   -- Raichu - Giga Impact - TM055
-  (26, 2600, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 30),
+  (26, 2600, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 32),
   -- Raichu - Volt Switch - TM066
-  (26, 2600, 521, 26, NULL, 2, NULL, NULL, 26002066, NULL, 31),
+  (26, 2600, 521, 26, NULL, 2, NULL, NULL, 26002066, NULL, 33),
   -- Raichu - Thunderbolt - TM067
-  (26, 2600, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 32),
+  (26, 2600, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 34),
   -- Raichu - Surf - TM073
-  (26, 2600, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 33),
+  (26, 2600, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 35),
   -- Raichu - Nasty Plot - TM083
-  (26, 2600, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 34),
+  (26, 2600, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 36),
   -- Raichu - Substitute - TM085
-  (26, 2600, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 35),
+  (26, 2600, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 37),
   -- Raichu - Wild Charge - TM086
-  (26, 2600, 528, 26, NULL, 2, NULL, NULL, 26002086, NULL, 36),
+  (26, 2600, 528, 26, NULL, 2, NULL, NULL, 26002086, NULL, 38),
   -- Raichu - Iron Tail - TM087
-  (26, 2600, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 37),
+  (26, 2600, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 39),
   -- Raichu - Dazzling Gleam - TM092
-  (26, 2600, 605, 26, NULL, 2, NULL, NULL, 26002092, 'Version 2.0.0 onwards.', 38),
+  (26, 2600, 605, 26, NULL, 2, NULL, NULL, 26002092, 'Version 2.0.0 onwards.', 40),
   -- Raichu - Electroweb - TM101
-  (26, 2600, 527, 26, NULL, 2, NULL, NULL, 26002101, NULL, 39),
+  (26, 2600, 527, 26, NULL, 2, NULL, NULL, 26002101, NULL, 41),
   -- Raichu - Focus Blast - TM102
-  (26, 2600, 411, 26, NULL, 2, NULL, NULL, 26002102, 'Version 2.0.0 onwards.', 40),
+  (26, 2600, 411, 26, NULL, 2, NULL, NULL, 26002102, 'Version 2.0.0 onwards.', 42),
   -- Raichu - Thunder - TM106
-  (26, 2600, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 41),
+  (26, 2600, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 43),
   -- Alolan Raichu - Tail Whip - Level 1
   (26, 2601, 39, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Alolan Raichu - Growl - Level 1
@@ -1286,66 +1292,70 @@ INSERT INTO reference.pokemon_learnsets (
   (26, 2601, 344, 26, NULL, 1, 99, NULL, NULL, NULL, 13),
   -- Alolan Raichu - Psychic - Evolution
   (26, 2601, 94, 26, NULL, 7, NULL, NULL, NULL, NULL, 14),
+  -- Alolan Raichu - Draining Kiss - Reminder
+  (26, 2601, 577, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 15),
+  -- Alolan Raichu - Eerie Impulse - Reminder
+  (26, 2601, 598, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
   -- Alolan Raichu - Psyshock - TM003
-  (26, 2601, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 15),
+  (26, 2601, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 17),
   -- Alolan Raichu - Calm Mind - TM006
-  (26, 2601, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 16),
+  (26, 2601, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 18),
   -- Alolan Raichu - Thunder Wave - TM008
-  (26, 2601, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 17),
+  (26, 2601, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 19),
   -- Alolan Raichu - Brick Break - TM010
-  (26, 2601, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 18),
+  (26, 2601, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 20),
   -- Alolan Raichu - Light Screen - TM016
-  (26, 2601, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 19),
+  (26, 2601, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 21),
   -- Alolan Raichu - Protect - TM017
-  (26, 2601, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 20),
+  (26, 2601, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 22),
   -- Alolan Raichu - Play Rough - TM020
-  (26, 2601, 583, 26, NULL, 2, NULL, NULL, 26002020, NULL, 21),
+  (26, 2601, 583, 26, NULL, 2, NULL, NULL, 26002020, NULL, 23),
   -- Alolan Raichu - Thunder Punch - TM023
-  (26, 2601, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 22),
+  (26, 2601, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 24),
   -- Alolan Raichu - Swift - TM027
-  (26, 2601, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 23),
+  (26, 2601, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 25),
   -- Alolan Raichu - Dig - TM028
-  (26, 2601, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 24),
+  (26, 2601, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 26),
   -- Alolan Raichu - Reflect - TM031
-  (26, 2601, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 25),
+  (26, 2601, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 27),
   -- Alolan Raichu - Double Team - TM032
-  (26, 2601, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 26),
+  (26, 2601, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 28),
   -- Alolan Raichu - Body Slam - TM033
-  (26, 2601, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 27),
+  (26, 2601, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 29),
   -- Alolan Raichu - Endure - TM035
-  (26, 2601, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 28),
+  (26, 2601, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 30),
   -- Alolan Raichu - Discharge - TM039
-  (26, 2601, 435, 26, NULL, 2, NULL, NULL, 26002039, NULL, 29),
+  (26, 2601, 435, 26, NULL, 2, NULL, NULL, 26002039, NULL, 31),
   -- Alolan Raichu - Hyper Beam - TM044
-  (26, 2601, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 30),
+  (26, 2601, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 32),
   -- Alolan Raichu - Agility - TM047
-  (26, 2601, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 31),
+  (26, 2601, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 33),
   -- Alolan Raichu - Giga Impact - TM055
-  (26, 2601, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 32),
+  (26, 2601, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 34),
   -- Alolan Raichu - Psychic - TM063
-  (26, 2601, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 33),
+  (26, 2601, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 35),
   -- Alolan Raichu - Volt Switch - TM066
-  (26, 2601, 521, 26, NULL, 2, NULL, NULL, 26002066, NULL, 34),
+  (26, 2601, 521, 26, NULL, 2, NULL, NULL, 26002066, NULL, 36),
   -- Alolan Raichu - Thunderbolt - TM067
-  (26, 2601, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 35),
+  (26, 2601, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 37),
   -- Alolan Raichu - Surf - TM073
-  (26, 2601, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 36),
+  (26, 2601, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 38),
   -- Alolan Raichu - Nasty Plot - TM083
-  (26, 2601, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 37),
+  (26, 2601, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 39),
   -- Alolan Raichu - Substitute - TM085
-  (26, 2601, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 38),
+  (26, 2601, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 40),
   -- Alolan Raichu - Wild Charge - TM086
-  (26, 2601, 528, 26, NULL, 2, NULL, NULL, 26002086, NULL, 39),
+  (26, 2601, 528, 26, NULL, 2, NULL, NULL, 26002086, NULL, 41),
   -- Alolan Raichu - Iron Tail - TM087
-  (26, 2601, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 40),
+  (26, 2601, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 42),
   -- Alolan Raichu - Dazzling Gleam - TM092
-  (26, 2601, 605, 26, NULL, 2, NULL, NULL, 26002092, 'Version 2.0.0 onwards.', 41),
+  (26, 2601, 605, 26, NULL, 2, NULL, NULL, 26002092, 'Version 2.0.0 onwards.', 43),
   -- Alolan Raichu - Electroweb - TM101
-  (26, 2601, 527, 26, NULL, 2, NULL, NULL, 26002101, NULL, 42),
+  (26, 2601, 527, 26, NULL, 2, NULL, NULL, 26002101, NULL, 44),
   -- Alolan Raichu - Focus Blast - TM102
-  (26, 2601, 411, 26, NULL, 2, NULL, NULL, 26002102, 'Version 2.0.0 onwards.', 43),
+  (26, 2601, 411, 26, NULL, 2, NULL, NULL, 26002102, 'Version 2.0.0 onwards.', 45),
   -- Alolan Raichu - Thunder - TM106
-  (26, 2601, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 44),
+  (26, 2601, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 46),
   -- Clefairy - Tackle - Level 1
   (35, 3500, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Clefairy - Splash - Level 1

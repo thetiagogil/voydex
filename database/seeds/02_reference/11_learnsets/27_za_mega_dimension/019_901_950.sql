@@ -5,7 +5,7 @@
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Mega Dimension rows include numeric level-up, evolution-learned, and TM001-TM160 rows for Pokémon/forms first available in the optional Mega Dimension scope, plus TM108-TM160 rows for base ZA Pokémon/forms.
 -- Delta note: Rows exclude Pokémon/forms already seeded in base ZA; base ZA TM machine rows are inherited through the parent content scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -553,70 +553,74 @@ INSERT INTO reference.pokemon_learnsets (
   (934, 93400, 153, 27, NULL, 1, 60, NULL, NULL, NULL, 15),
   -- Garganacl - Dynamic Punch - Evolution
   (934, 93400, 223, 27, NULL, 7, NULL, NULL, NULL, NULL, 16),
+  -- Garganacl - Rock Blast - Reminder
+  (934, 93400, 350, 27, NULL, 9, NULL, NULL, NULL, NULL, 17),
+  -- Garganacl - Salt Cure - Reminder
+  (934, 93400, 864, 27, NULL, 9, NULL, NULL, NULL, NULL, 18),
   -- Garganacl - Headbutt - TM001
-  (934, 93400, 29, 27, NULL, 2, NULL, NULL, 26002001, NULL, 17),
+  (934, 93400, 29, 27, NULL, 2, NULL, NULL, 26002001, NULL, 19),
   -- Garganacl - Brick Break - TM010
-  (934, 93400, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 18),
+  (934, 93400, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 20),
   -- Garganacl - Rock Slide - TM012
-  (934, 93400, 157, 27, NULL, 2, NULL, NULL, 26002012, NULL, 19),
+  (934, 93400, 157, 27, NULL, 2, NULL, NULL, 26002012, NULL, 21),
   -- Garganacl - Protect - TM017
-  (934, 93400, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 20),
+  (934, 93400, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 22),
   -- Garganacl - Power Gem - TM019
-  (934, 93400, 408, 27, NULL, 2, NULL, NULL, 26002019, NULL, 21),
+  (934, 93400, 408, 27, NULL, 2, NULL, NULL, 26002019, NULL, 23),
   -- Garganacl - Thunder Punch - TM023
-  (934, 93400, 9, 27, NULL, 2, NULL, NULL, 26002023, NULL, 22),
+  (934, 93400, 9, 27, NULL, 2, NULL, NULL, 26002023, NULL, 24),
   -- Garganacl - Ice Punch - TM024
-  (934, 93400, 8, 27, NULL, 2, NULL, NULL, 26002024, NULL, 23),
+  (934, 93400, 8, 27, NULL, 2, NULL, NULL, 26002024, NULL, 25),
   -- Garganacl - Dig - TM028
-  (934, 93400, 91, 27, NULL, 2, NULL, NULL, 26002028, NULL, 24),
+  (934, 93400, 91, 27, NULL, 2, NULL, NULL, 26002028, NULL, 26),
   -- Garganacl - Fire Punch - TM029
-  (934, 93400, 7, 27, NULL, 2, NULL, NULL, 26002029, NULL, 25),
+  (934, 93400, 7, 27, NULL, 2, NULL, NULL, 26002029, NULL, 27),
   -- Garganacl - Body Slam - TM033
-  (934, 93400, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 26),
+  (934, 93400, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 28),
   -- Garganacl - Endure - TM035
-  (934, 93400, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 27),
+  (934, 93400, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 29),
   -- Garganacl - Rock Tomb - TM036
-  (934, 93400, 317, 27, NULL, 2, NULL, NULL, 26002036, NULL, 28),
+  (934, 93400, 317, 27, NULL, 2, NULL, NULL, 26002036, NULL, 30),
   -- Garganacl - Stealth Rock - TM037
-  (934, 93400, 446, 27, NULL, 2, NULL, NULL, 26002037, NULL, 29),
+  (934, 93400, 446, 27, NULL, 2, NULL, NULL, 26002037, NULL, 31),
   -- Garganacl - Hyper Beam - TM044
-  (934, 93400, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 30),
+  (934, 93400, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 32),
   -- Garganacl - Mud Shot - TM046
-  (934, 93400, 341, 27, NULL, 2, NULL, NULL, 26002046, NULL, 31),
+  (934, 93400, 341, 27, NULL, 2, NULL, NULL, 26002046, NULL, 33),
   -- Garganacl - Earth Power - TM052
-  (934, 93400, 414, 27, NULL, 2, NULL, NULL, 26002052, NULL, 32),
+  (934, 93400, 414, 27, NULL, 2, NULL, NULL, 26002052, NULL, 34),
   -- Garganacl - Giga Impact - TM055
-  (934, 93400, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 33),
+  (934, 93400, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 35),
   -- Garganacl - Double-Edge - TM056
-  (934, 93400, 38, 27, NULL, 2, NULL, NULL, 26002056, NULL, 34),
+  (934, 93400, 38, 27, NULL, 2, NULL, NULL, 26002056, NULL, 36),
   -- Garganacl - Iron Head - TM058
-  (934, 93400, 442, 27, NULL, 2, NULL, NULL, 26002058, NULL, 35),
+  (934, 93400, 442, 27, NULL, 2, NULL, NULL, 26002058, NULL, 37),
   -- Garganacl - Zen Headbutt - TM059
-  (934, 93400, 428, 27, NULL, 2, NULL, NULL, 26002059, NULL, 36),
+  (934, 93400, 428, 27, NULL, 2, NULL, NULL, 26002059, NULL, 38),
   -- Garganacl - Stone Edge - TM065
-  (934, 93400, 444, 27, NULL, 2, NULL, NULL, 26002065, NULL, 37),
+  (934, 93400, 444, 27, NULL, 2, NULL, NULL, 26002065, NULL, 39),
   -- Garganacl - Earthquake - TM069
-  (934, 93400, 89, 27, NULL, 2, NULL, NULL, 26002069, NULL, 38),
+  (934, 93400, 89, 27, NULL, 2, NULL, NULL, 26002069, NULL, 40),
   -- Garganacl - Bulldoze - TM078
-  (934, 93400, 523, 27, NULL, 2, NULL, NULL, 26002078, NULL, 39),
+  (934, 93400, 523, 27, NULL, 2, NULL, NULL, 26002078, NULL, 41),
   -- Garganacl - Iron Defense - TM080
-  (934, 93400, 334, 27, NULL, 2, NULL, NULL, 26002080, NULL, 40),
+  (934, 93400, 334, 27, NULL, 2, NULL, NULL, 26002080, NULL, 42),
   -- Garganacl - Flash Cannon - TM084
-  (934, 93400, 430, 27, NULL, 2, NULL, NULL, 26002084, NULL, 41),
+  (934, 93400, 430, 27, NULL, 2, NULL, NULL, 26002084, NULL, 43),
   -- Garganacl - Substitute - TM085
-  (934, 93400, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 42),
+  (934, 93400, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 44),
   -- Garganacl - Curse - TM091
-  (934, 93400, 174, 27, NULL, 2, NULL, NULL, 26002091, NULL, 43),
+  (934, 93400, 174, 27, NULL, 2, NULL, NULL, 26002091, NULL, 45),
   -- Garganacl - Facade - TM109
-  (934, 93400, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 44),
+  (934, 93400, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 46),
   -- Garganacl - Ancient Power - TM120
-  (934, 93400, 246, 27, NULL, 2, NULL, NULL, 27002120, NULL, 45),
+  (934, 93400, 246, 27, NULL, 2, NULL, NULL, 27002120, NULL, 47),
   -- Garganacl - Skull Bash - TM146
-  (934, 93400, 130, 27, NULL, 2, NULL, NULL, 27002146, NULL, 46),
+  (934, 93400, 130, 27, NULL, 2, NULL, NULL, 27002146, NULL, 48),
   -- Garganacl - Fissure - TM154
-  (934, 93400, 90, 27, NULL, 2, NULL, NULL, 27002154, NULL, 47),
+  (934, 93400, 90, 27, NULL, 2, NULL, NULL, 27002154, NULL, 49),
   -- Garganacl - Meteor Beam - TM156
-  (934, 93400, 800, 27, NULL, 2, NULL, NULL, 27002156, NULL, 48),
+  (934, 93400, 800, 27, NULL, 2, NULL, NULL, 27002156, NULL, 50),
   -- Charcadet - Leer - Level 1
   (935, 93500, 43, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Charcadet - Ember - Level 1

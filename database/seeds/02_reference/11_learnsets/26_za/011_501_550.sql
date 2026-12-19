@@ -4,7 +4,7 @@
 -- Primary: Bulbapedia Pokémon Legends: Z-A Generation IX learnset raw pages.
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Base ZA rows include numeric level-up, evolution-learned, and TM001-TM107 rows for Pokémon/forms available in the base ZA scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -738,60 +738,62 @@ INSERT INTO reference.pokemon_learnsets (
   (530, 53000, 89, 26, NULL, 1, 46, NULL, NULL, NULL, 14),
   -- Excadrill - Megahorn - Level 50
   (530, 53000, 224, 26, NULL, 1, 50, NULL, NULL, NULL, 15),
+  -- Excadrill - Metal Sound - Reminder
+  (530, 53000, 319, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
   -- Excadrill - Rock Smash - TM004
-  (530, 53000, 249, 26, NULL, 2, NULL, NULL, 26002004, NULL, 16),
+  (530, 53000, 249, 26, NULL, 2, NULL, NULL, 26002004, NULL, 17),
   -- Excadrill - Brick Break - TM010
-  (530, 53000, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 17),
+  (530, 53000, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 18),
   -- Excadrill - Rock Slide - TM012
-  (530, 53000, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 18),
+  (530, 53000, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 19),
   -- Excadrill - Protect - TM017
-  (530, 53000, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 19),
+  (530, 53000, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 20),
   -- Excadrill - Dig - TM028
-  (530, 53000, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 20),
+  (530, 53000, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 21),
   -- Excadrill - Swords Dance - TM030
-  (530, 53000, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 21),
+  (530, 53000, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 22),
   -- Excadrill - Endure - TM035
-  (530, 53000, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 22),
+  (530, 53000, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 23),
   -- Excadrill - Rock Tomb - TM036
-  (530, 53000, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 23),
+  (530, 53000, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 24),
   -- Excadrill - Stealth Rock - TM037
-  (530, 53000, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 24),
+  (530, 53000, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 25),
   -- Excadrill - Hyper Beam - TM044
-  (530, 53000, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 25),
+  (530, 53000, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 26),
   -- Excadrill - Mud Shot - TM046
-  (530, 53000, 341, 26, NULL, 2, NULL, NULL, 26002046, NULL, 26),
+  (530, 53000, 341, 26, NULL, 2, NULL, NULL, 26002046, NULL, 27),
   -- Excadrill - Agility - TM047
-  (530, 53000, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 27),
+  (530, 53000, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 28),
   -- Excadrill - Earth Power - TM052
-  (530, 53000, 414, 26, NULL, 2, NULL, NULL, 26002052, NULL, 28),
+  (530, 53000, 414, 26, NULL, 2, NULL, NULL, 26002052, NULL, 29),
   -- Excadrill - Sludge Bomb - TM053
-  (530, 53000, 188, 26, NULL, 2, NULL, NULL, 26002053, NULL, 29),
+  (530, 53000, 188, 26, NULL, 2, NULL, NULL, 26002053, NULL, 30),
   -- Excadrill - Giga Impact - TM055
-  (530, 53000, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 30),
+  (530, 53000, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 31),
   -- Excadrill - Double-Edge - TM056
-  (530, 53000, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 31),
+  (530, 53000, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 32),
   -- Excadrill - Iron Head - TM058
-  (530, 53000, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 32),
+  (530, 53000, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 33),
   -- Excadrill - Earthquake - TM069
-  (530, 53000, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 33),
+  (530, 53000, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 34),
   -- Excadrill - Poison Jab - TM077
-  (530, 53000, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 34),
+  (530, 53000, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 35),
   -- Excadrill - Bulldoze - TM078
-  (530, 53000, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 35),
+  (530, 53000, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 36),
   -- Excadrill - Iron Defense - TM080
-  (530, 53000, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 36),
+  (530, 53000, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 37),
   -- Excadrill - X-Scissor - TM081
-  (530, 53000, 404, 26, NULL, 2, NULL, NULL, 26002081, NULL, 37),
+  (530, 53000, 404, 26, NULL, 2, NULL, NULL, 26002081, NULL, 38),
   -- Excadrill - Substitute - TM085
-  (530, 53000, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 38),
+  (530, 53000, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 39),
   -- Excadrill - Focus Blast - TM102
-  (530, 53000, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 39),
+  (530, 53000, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 40),
   -- Audino - Tackle - Level 1
   (531, 53100, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Audino - Growl - Level 1
   (531, 53100, 45, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Audino - Disarming Voice - Level 7
-  (531, 53100, 574, 26, NULL, 1, 7, NULL, NULL, NULL, 3),
+  -- Audino - Disarming Voice - Level 4
+  (531, 53100, 574, 26, NULL, 1, 4, NULL, NULL, NULL, 3),
   -- Audino - Icy Wind - Level 8
   (531, 53100, 196, 26, NULL, 1, 8, NULL, NULL, NULL, 4),
   -- Audino - Draining Kiss - Level 16
@@ -952,32 +954,34 @@ INSERT INTO reference.pokemon_learnsets (
   (544, 54400, 97, 26, NULL, 1, 48, NULL, NULL, NULL, 11),
   -- Whirlipede - Double-Edge - Level 52
   (544, 54400, 38, 26, NULL, 1, 52, NULL, NULL, NULL, 12),
+  -- Whirlipede - Mortal Spin - Reminder
+  (544, 54400, 866, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 13),
   -- Whirlipede - Toxic - TM007
-  (544, 54400, 92, 26, NULL, 2, NULL, NULL, 26002007, NULL, 13),
+  (544, 54400, 92, 26, NULL, 2, NULL, NULL, 26002007, NULL, 14),
   -- Whirlipede - Protect - TM017
-  (544, 54400, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 14),
+  (544, 54400, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 15),
   -- Whirlipede - Endure - TM035
-  (544, 54400, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 15),
+  (544, 54400, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 16),
   -- Whirlipede - Rock Tomb - TM036
-  (544, 54400, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 16),
+  (544, 54400, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 17),
   -- Whirlipede - Agility - TM047
-  (544, 54400, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 17),
+  (544, 54400, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 18),
   -- Whirlipede - Sludge Bomb - TM053
-  (544, 54400, 188, 26, NULL, 2, NULL, NULL, 26002053, NULL, 18),
+  (544, 54400, 188, 26, NULL, 2, NULL, NULL, 26002053, NULL, 19),
   -- Whirlipede - Double-Edge - TM056
-  (544, 54400, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 19),
+  (544, 54400, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 20),
   -- Whirlipede - Solar Beam - TM064
-  (544, 54400, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 20),
+  (544, 54400, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 21),
   -- Whirlipede - Poison Jab - TM077
-  (544, 54400, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 21),
+  (544, 54400, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 22),
   -- Whirlipede - Iron Defense - TM080
-  (544, 54400, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 22),
+  (544, 54400, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 23),
   -- Whirlipede - Substitute - TM085
-  (544, 54400, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 23),
+  (544, 54400, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 24),
   -- Whirlipede - Spikes - TM088
-  (544, 54400, 191, 26, NULL, 2, NULL, NULL, 26002088, NULL, 24),
+  (544, 54400, 191, 26, NULL, 2, NULL, NULL, 26002088, NULL, 25),
   -- Whirlipede - Toxic Spikes - TM089
-  (544, 54400, 390, 26, NULL, 2, NULL, NULL, 26002089, NULL, 25),
+  (544, 54400, 390, 26, NULL, 2, NULL, NULL, 26002089, NULL, 26),
   -- Scolipede - Poison Sting - Level 1
   (545, 54500, 40, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Scolipede - Leer - Level 1
@@ -1010,49 +1014,51 @@ INSERT INTO reference.pokemon_learnsets (
   (545, 54500, 38, 26, NULL, 1, 52, NULL, NULL, NULL, 15),
   -- Scolipede - Megahorn - Level 56
   (545, 54500, 224, 26, NULL, 1, 56, NULL, NULL, NULL, 16),
+  -- Scolipede - Mortal Spin - Reminder
+  (545, 54500, 866, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 17),
   -- Scolipede - Toxic - TM007
-  (545, 54500, 92, 26, NULL, 2, NULL, NULL, 26002007, NULL, 17),
+  (545, 54500, 92, 26, NULL, 2, NULL, NULL, 26002007, NULL, 18),
   -- Scolipede - Rock Slide - TM012
-  (545, 54500, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 18),
+  (545, 54500, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 19),
   -- Scolipede - Protect - TM017
-  (545, 54500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 19),
+  (545, 54500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 20),
   -- Scolipede - Dig - TM028
-  (545, 54500, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 20),
+  (545, 54500, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 21),
   -- Scolipede - Swords Dance - TM030
-  (545, 54500, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 21),
+  (545, 54500, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 22),
   -- Scolipede - Endure - TM035
-  (545, 54500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 22),
+  (545, 54500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 23),
   -- Scolipede - Rock Tomb - TM036
-  (545, 54500, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 23),
+  (545, 54500, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 24),
   -- Scolipede - Hyper Beam - TM044
-  (545, 54500, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 24),
+  (545, 54500, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 25),
   -- Scolipede - Agility - TM047
-  (545, 54500, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 25),
+  (545, 54500, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 26),
   -- Scolipede - Sludge Bomb - TM053
-  (545, 54500, 188, 26, NULL, 2, NULL, NULL, 26002053, NULL, 26),
+  (545, 54500, 188, 26, NULL, 2, NULL, NULL, 26002053, NULL, 27),
   -- Scolipede - Giga Impact - TM055
-  (545, 54500, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 27),
+  (545, 54500, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 28),
   -- Scolipede - Double-Edge - TM056
-  (545, 54500, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 28),
+  (545, 54500, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 29),
   -- Scolipede - Solar Beam - TM064
-  (545, 54500, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 29),
+  (545, 54500, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 30),
   -- Scolipede - Earthquake - TM069
-  (545, 54500, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 30),
+  (545, 54500, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 31),
   -- Scolipede - Poison Jab - TM077
-  (545, 54500, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 31),
+  (545, 54500, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 32),
   -- Scolipede - Iron Defense - TM080
-  (545, 54500, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 32),
+  (545, 54500, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 33),
   -- Scolipede - X-Scissor - TM081
-  (545, 54500, 404, 26, NULL, 2, NULL, NULL, 26002081, NULL, 33),
+  (545, 54500, 404, 26, NULL, 2, NULL, NULL, 26002081, NULL, 34),
   -- Scolipede - U-turn - TM082
-  (545, 54500, 369, 26, NULL, 2, NULL, NULL, 26002082, NULL, 34),
+  (545, 54500, 369, 26, NULL, 2, NULL, NULL, 26002082, NULL, 35),
   -- Scolipede - Substitute - TM085
-  (545, 54500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 35),
+  (545, 54500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 36),
   -- Scolipede - Iron Tail - TM087
-  (545, 54500, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 36),
+  (545, 54500, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 37),
   -- Scolipede - Spikes - TM088
-  (545, 54500, 191, 26, NULL, 2, NULL, NULL, 26002088, NULL, 37),
+  (545, 54500, 191, 26, NULL, 2, NULL, NULL, 26002088, NULL, 38),
   -- Scolipede - Toxic Spikes - TM089
-  (545, 54500, 390, 26, NULL, 2, NULL, NULL, 26002089, NULL, 38),
+  (545, 54500, 390, 26, NULL, 2, NULL, NULL, 26002089, NULL, 39),
   -- Scolipede - Gunk Shot - TM100
-  (545, 54500, 441, 26, NULL, 2, NULL, NULL, 26002100, NULL, 39);
+  (545, 54500, 441, 26, NULL, 2, NULL, NULL, 26002100, NULL, 40);
