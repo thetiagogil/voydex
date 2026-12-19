@@ -18,7 +18,7 @@ VALUES
   -- #0020 Raticate - Alolan Raticate
   (20, 2001, 7, 16, 1, 82, 55, 47, 7, NULL, 75, 71, 70, 40, 80, 77),
   -- #0025 Pikachu - Pikachu (Partner)
-  (25, 2501, 7, 4, NULL, 9, NULL, 31, 7, 8, 45, 80, 50, 75, 60, 120),
+  (25, 2501, 7, 4, NULL, 9, NULL, 31, 15, NULL, 45, 80, 50, 75, 60, 120),
   -- #0026 Raichu - Alolan Raichu
   (26, 2601, 7, 4, 11, 207, NULL, NULL, 7, 8, 60, 85, 50, 95, 85, 110),
   -- #0027 Sandshrew - Alolan Sandshrew
@@ -52,7 +52,7 @@ VALUES
   -- #0105 Marowak - Alolan Marowak
   (105, 10501, 7, 2, 14, 130, 31, 69, 1, NULL, 60, 80, 110, 50, 80, 45),
   -- #0133 Eevee - Eevee (Partner)
-  (133, 13301, 7, 1, NULL, 50, 91, 107, 7, NULL, 65, 75, 70, 65, 85, 75),
+  (133, 13301, 7, 1, NULL, 50, 91, 107, 15, NULL, 65, 75, 70, 65, 85, 75),
   -- #0718 Zygarde - Zygarde (10% Forme)
   (718, 71801, 7, 15, 9, 188, 211, NULL, 15, NULL, 54, 100, 71, 61, 85, 115),
   -- #0741 Oricorio - Oricorio (Pom-Pom)

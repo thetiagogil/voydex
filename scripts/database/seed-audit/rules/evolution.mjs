@@ -646,9 +646,9 @@ export function assertPokemonEvolutionEdgeRows(context, tableRows) {
       }
     }
   }
-  if (edgeRows.length !== 636) {
+  if (edgeRows.length !== 637) {
     context.errors.push(
-      `reference.pokemon_evolution_edges: expected 636 curated evolution edge rows, got ${edgeRows.length}.`,
+      `reference.pokemon_evolution_edges: expected 637 curated evolution edge rows, got ${edgeRows.length}.`,
     );
   }
   assertContiguousSortOrder(
@@ -2820,6 +2820,13 @@ export function assertPokemonEvolutionEdgeRows(context, tableRows) {
       toForm: "alolan-persian",
       methodSlug: "level-up",
       minimumLevel: 28,
+      versionGroupSlug: "lgpe",
+    },
+    {
+      fromForm: "alolan-rattata",
+      toForm: "alolan-raticate",
+      methodSlug: "level-up",
+      minimumLevel: 20,
       versionGroupSlug: "lgpe",
     },
     {
