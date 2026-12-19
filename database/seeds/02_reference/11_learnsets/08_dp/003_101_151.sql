@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 101-151
--- Rows: 2814
+-- Rows: 2794
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -885,32 +885,30 @@ VALUES
   (108, 10800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 59),
   -- Lickitung - Strength - HM04
   (108, 10800, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 60),
-  -- Lickitung - Defog - HM05
-  (108, 10800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 61),
   -- Lickitung - Rock Smash - HM06
-  (108, 10800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 62),
+  (108, 10800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 61),
   -- Lickitung - Rock Climb - HM08
-  (108, 10800, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 63),
+  (108, 10800, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 62),
   -- Lickitung - Body Slam - Egg
-  (108, 10800, 34, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (108, 10800, 34, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Lickitung - Amnesia - Egg
-  (108, 10800, 133, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (108, 10800, 133, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Lickitung - Substitute - Egg
-  (108, 10800, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (108, 10800, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Lickitung - Snore - Egg
-  (108, 10800, 173, 8, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (108, 10800, 173, 8, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Lickitung - Curse - Egg
-  (108, 10800, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (108, 10800, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Lickitung - Belly Drum - Egg
-  (108, 10800, 187, 8, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (108, 10800, 187, 8, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Lickitung - Sleep Talk - Egg
-  (108, 10800, 214, 8, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  (108, 10800, 214, 8, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Lickitung - Magnitude - Egg
-  (108, 10800, 222, 8, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  (108, 10800, 222, 8, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Lickitung - Smelling Salts - Egg
-  (108, 10800, 265, 8, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  (108, 10800, 265, 8, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Lickitung - Hammer Arm - Egg
-  (108, 10800, 359, 8, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  (108, 10800, 359, 8, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Koffing - Tackle - Level 1
   (109, 10900, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Koffing - Poison Gas - Level 1
@@ -1387,12 +1385,10 @@ VALUES
   (112, 11200, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 64),
   -- Rhydon - Strength - HM04
   (112, 11200, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 65),
-  -- Rhydon - Defog - HM05
-  (112, 11200, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 66),
   -- Rhydon - Rock Smash - HM06
-  (112, 11200, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 67),
+  (112, 11200, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 66),
   -- Rhydon - Rock Climb - HM08
-  (112, 11200, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 68),
+  (112, 11200, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 67),
   -- Chansey - Pound - Level 1
   (113, 11300, 1, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Chansey - Growl - Level 1
@@ -1799,34 +1795,32 @@ VALUES
   (115, 11500, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 63),
   -- Kangaskhan - Strength - HM04
   (115, 11500, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 64),
-  -- Kangaskhan - Defog - HM05
-  (115, 11500, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 65),
   -- Kangaskhan - Rock Smash - HM06
-  (115, 11500, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 66),
+  (115, 11500, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 65),
   -- Kangaskhan - Rock Climb - HM08
-  (115, 11500, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 67),
+  (115, 11500, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 66),
   -- Kangaskhan - Stomp - Egg
-  (115, 11500, 23, 8, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (115, 11500, 23, 8, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Kangaskhan - Double-Edge - Egg
-  (115, 11500, 38, 8, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (115, 11500, 38, 8, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Kangaskhan - Disable - Egg
-  (115, 11500, 50, 8, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  (115, 11500, 50, 8, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Kangaskhan - Counter - Egg
-  (115, 11500, 68, 8, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  (115, 11500, 68, 8, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Kangaskhan - Focus Energy - Egg
-  (115, 11500, 116, 8, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  (115, 11500, 116, 8, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Kangaskhan - Substitute - Egg
-  (115, 11500, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  (115, 11500, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Kangaskhan - Foresight - Egg
-  (115, 11500, 193, 8, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  (115, 11500, 193, 8, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Kangaskhan - Safeguard - Egg
-  (115, 11500, 219, 8, NULL, 5, NULL, NULL, NULL, NULL, 75),
+  (115, 11500, 219, 8, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Kangaskhan - Endeavor - Egg
-  (115, 11500, 283, 8, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (115, 11500, 283, 8, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Kangaskhan - Crush Claw - Egg
-  (115, 11500, 306, 8, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (115, 11500, 306, 8, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Kangaskhan - Hammer Arm - Egg
-  (115, 11500, 359, 8, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  (115, 11500, 359, 8, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Horsea - Bubble - Level 1
   (116, 11600, 145, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Horsea - Smokescreen - Level 4
@@ -1901,26 +1895,24 @@ VALUES
   (116, 11600, 430, 8, NULL, 2, NULL, NULL, 8002091, NULL, 36),
   -- Horsea - Surf - HM03
   (116, 11600, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 37),
-  -- Horsea - Defog - HM05
-  (116, 11600, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 38),
   -- Horsea - Waterfall - HM07
-  (116, 11600, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 39),
+  (116, 11600, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 38),
   -- Horsea - Disable - Egg
-  (116, 11600, 50, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (116, 11600, 50, 8, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Horsea - Aurora Beam - Egg
-  (116, 11600, 62, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (116, 11600, 62, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Horsea - Dragon Rage - Egg
-  (116, 11600, 82, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (116, 11600, 82, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Horsea - Splash - Egg
-  (116, 11600, 150, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (116, 11600, 150, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Horsea - Flail - Egg
-  (116, 11600, 175, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (116, 11600, 175, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Horsea - Octazooka - Egg
-  (116, 11600, 190, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (116, 11600, 190, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Horsea - Dragon Breath - Egg
-  (116, 11600, 225, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (116, 11600, 225, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Horsea - Signal Beam - Egg
-  (116, 11600, 324, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (116, 11600, 324, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Seadra - Leer - Level 1
   (117, 11700, 43, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Seadra - Water Gun - Level 1
@@ -2005,10 +1997,8 @@ VALUES
   (117, 11700, 430, 8, NULL, 2, NULL, NULL, 8002091, NULL, 41),
   -- Seadra - Surf - HM03
   (117, 11700, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 42),
-  -- Seadra - Defog - HM05
-  (117, 11700, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 43),
   -- Seadra - Waterfall - HM07
-  (117, 11700, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 44),
+  (117, 11700, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 43),
   -- Goldeen - Tail Whip - Level 1
   (118, 11800, 39, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Goldeen - Peck - Level 1
@@ -2081,24 +2071,22 @@ VALUES
   (118, 11800, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 35),
   -- Goldeen - Surf - HM03
   (118, 11800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 36),
-  -- Goldeen - Defog - HM05
-  (118, 11800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 37),
   -- Goldeen - Waterfall - HM07
-  (118, 11800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 38),
+  (118, 11800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 37),
   -- Goldeen - Hydro Pump - Egg
-  (118, 11800, 56, 8, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (118, 11800, 56, 8, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Goldeen - Psybeam - Egg
-  (118, 11800, 60, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (118, 11800, 60, 8, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Goldeen - Haze - Egg
-  (118, 11800, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (118, 11800, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Goldeen - Mud-Slap - Egg
-  (118, 11800, 189, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (118, 11800, 189, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Goldeen - Sleep Talk - Egg
-  (118, 11800, 214, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (118, 11800, 214, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Goldeen - Mud Sport - Egg
-  (118, 11800, 300, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (118, 11800, 300, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Goldeen - Aqua Tail - Egg
-  (118, 11800, 401, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (118, 11800, 401, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Seaking - Tail Whip - Level 1
   (119, 11900, 39, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Seaking - Supersonic - Level 1
@@ -2179,10 +2167,8 @@ VALUES
   (119, 11900, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 39),
   -- Seaking - Surf - HM03
   (119, 11900, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 40),
-  -- Seaking - Defog - HM05
-  (119, 11900, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 41),
   -- Seaking - Waterfall - HM07
-  (119, 11900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 42),
+  (119, 11900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 41),
   -- Staryu - Tackle - Level 1
   (120, 12000, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Staryu - Harden - Level 1
@@ -2275,10 +2261,8 @@ VALUES
   (120, 12000, 430, 8, NULL, 2, NULL, NULL, 8002091, NULL, 45),
   -- Staryu - Surf - HM03
   (120, 12000, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 46),
-  -- Staryu - Defog - HM05
-  (120, 12000, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 47),
   -- Staryu - Waterfall - HM07
-  (120, 12000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 48),
+  (120, 12000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 47),
   -- Starmie - Water Gun - Level 1
   (121, 12100, 55, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Starmie - Recover - Level 1
@@ -2367,10 +2351,8 @@ VALUES
   (121, 12100, 433, 8, NULL, 2, NULL, NULL, 8002092, NULL, 43),
   -- Starmie - Surf - HM03
   (121, 12100, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 44),
-  -- Starmie - Defog - HM05
-  (121, 12100, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 45),
   -- Starmie - Waterfall - HM07
-  (121, 12100, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 46),
+  (121, 12100, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 45),
   -- Mr. Mime - Confusion - Level 1
   (122, 12200, 93, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Mr. Mime - Barrier - Level 1
@@ -3191,12 +3173,10 @@ VALUES
   (128, 12800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 50),
   -- Tauros - Strength - HM04
   (128, 12800, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 51),
-  -- Tauros - Defog - HM05
-  (128, 12800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 52),
   -- Tauros - Rock Smash - HM06
-  (128, 12800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 53),
+  (128, 12800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 52),
   -- Tauros - Rock Climb - HM08
-  (128, 12800, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 54),
+  (128, 12800, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 53),
   -- Magikarp - Splash - Level 1
   (129, 12900, 150, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Magikarp - Tackle - Level 15
@@ -3307,12 +3287,10 @@ VALUES
   (130, 13000, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 51),
   -- Gyarados - Strength - HM04
   (130, 13000, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 52),
-  -- Gyarados - Defog - HM05
-  (130, 13000, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 53),
   -- Gyarados - Rock Smash - HM06
-  (130, 13000, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 54),
+  (130, 13000, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 53),
   -- Gyarados - Waterfall - HM07
-  (130, 13000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 55),
+  (130, 13000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 54),
   -- Lapras - Growl - Level 1
   (131, 13100, 45, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Lapras - Sing - Level 1
@@ -3415,34 +3393,32 @@ VALUES
   (131, 13100, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 50),
   -- Lapras - Strength - HM04
   (131, 13100, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 51),
-  -- Lapras - Defog - HM05
-  (131, 13100, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 52),
   -- Lapras - Rock Smash - HM06
-  (131, 13100, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 53),
+  (131, 13100, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 52),
   -- Lapras - Waterfall - HM07
-  (131, 13100, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 54),
+  (131, 13100, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 53),
   -- Lapras - Horn Drill - Egg
-  (131, 13100, 32, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (131, 13100, 32, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Lapras - Fissure - Egg
-  (131, 13100, 90, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (131, 13100, 90, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Lapras - Substitute - Egg
-  (131, 13100, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (131, 13100, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Lapras - Curse - Egg
-  (131, 13100, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (131, 13100, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Lapras - Foresight - Egg
-  (131, 13100, 193, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (131, 13100, 193, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Lapras - Sleep Talk - Egg
-  (131, 13100, 214, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (131, 13100, 214, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Lapras - Ancient Power - Egg
-  (131, 13100, 246, 8, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (131, 13100, 246, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Lapras - Whirlpool - Egg
-  (131, 13100, 250, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (131, 13100, 250, 8, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Lapras - Refresh - Egg
-  (131, 13100, 287, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (131, 13100, 287, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Lapras - Tickle - Egg
-  (131, 13100, 321, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (131, 13100, 321, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Lapras - Dragon Dance - Egg
-  (131, 13100, 349, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (131, 13100, 349, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Ditto - Transform - Level 1
   (132, 13200, 144, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Eevee - Tackle - Level 1
@@ -3615,12 +3591,10 @@ VALUES
   (134, 13400, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 43),
   -- Vaporeon - Strength - HM04
   (134, 13400, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 44),
-  -- Vaporeon - Defog - HM05
-  (134, 13400, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 45),
   -- Vaporeon - Rock Smash - HM06
-  (134, 13400, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 46),
+  (134, 13400, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 45),
   -- Vaporeon - Waterfall - HM07
-  (134, 13400, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 47),
+  (134, 13400, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 46),
   -- Jolteon - Tackle - Level 1
   (135, 13500, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Jolteon - Tail Whip - Level 1
@@ -3987,32 +3961,30 @@ VALUES
   (138, 13800, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 42),
   -- Omanyte - Surf - HM03
   (138, 13800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 43),
-  -- Omanyte - Defog - HM05
-  (138, 13800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 44),
   -- Omanyte - Rock Smash - HM06
-  (138, 13800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 45),
+  (138, 13800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 44),
   -- Omanyte - Waterfall - HM07
-  (138, 13800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 46),
+  (138, 13800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 45),
   -- Omanyte - Slam - Egg
-  (138, 13800, 21, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (138, 13800, 21, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Omanyte - Supersonic - Egg
-  (138, 13800, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (138, 13800, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Omanyte - Bubble Beam - Egg
-  (138, 13800, 61, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (138, 13800, 61, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Omanyte - Aurora Beam - Egg
-  (138, 13800, 62, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (138, 13800, 62, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Omanyte - Haze - Egg
-  (138, 13800, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (138, 13800, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Omanyte - Rock Slide - Egg
-  (138, 13800, 157, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (138, 13800, 157, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Omanyte - Spikes - Egg
-  (138, 13800, 191, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (138, 13800, 191, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Omanyte - Knock Off - Egg
-  (138, 13800, 282, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (138, 13800, 282, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Omanyte - Wring Out - Egg
-  (138, 13800, 378, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (138, 13800, 378, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Omanyte - Toxic Spikes - Egg
-  (138, 13800, 390, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (138, 13800, 390, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Omastar - Bite - Level 1
   (139, 13900, 44, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Omastar - Withdraw - Level 1
@@ -4109,14 +4081,12 @@ VALUES
   (139, 13900, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 47),
   -- Omastar - Surf - HM03
   (139, 13900, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 48),
-  -- Omastar - Defog - HM05
-  (139, 13900, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 49),
   -- Omastar - Rock Smash - HM06
-  (139, 13900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 50),
+  (139, 13900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 49),
   -- Omastar - Waterfall - HM07
-  (139, 13900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 51),
+  (139, 13900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 50),
   -- Omastar - Rock Climb - HM08
-  (139, 13900, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 52),
+  (139, 13900, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 51),
   -- Kabuto - Scratch - Level 1
   (140, 14000, 10, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Kabuto - Harden - Level 1
@@ -4203,32 +4173,30 @@ VALUES
   (140, 14000, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 42),
   -- Kabuto - Surf - HM03
   (140, 14000, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 43),
-  -- Kabuto - Defog - HM05
-  (140, 14000, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 44),
   -- Kabuto - Rock Smash - HM06
-  (140, 14000, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 45),
+  (140, 14000, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 44),
   -- Kabuto - Waterfall - HM07
-  (140, 14000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 46),
+  (140, 14000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 45),
   -- Kabuto - Bubble Beam - Egg
-  (140, 14000, 61, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (140, 14000, 61, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Kabuto - Aurora Beam - Egg
-  (140, 14000, 62, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (140, 14000, 62, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Kabuto - Dig - Egg
-  (140, 14000, 91, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (140, 14000, 91, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Kabuto - Screech - Egg
-  (140, 14000, 103, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (140, 14000, 103, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Kabuto - Confuse Ray - Egg
-  (140, 14000, 109, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (140, 14000, 109, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Kabuto - Flail - Egg
-  (140, 14000, 175, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (140, 14000, 175, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Kabuto - Icy Wind - Egg
-  (140, 14000, 196, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (140, 14000, 196, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Kabuto - Rapid Spin - Egg
-  (140, 14000, 229, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (140, 14000, 229, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Kabuto - Knock Off - Egg
-  (140, 14000, 282, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (140, 14000, 282, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Kabuto - Mud Shot - Egg
-  (140, 14000, 341, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (140, 14000, 341, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Kabutops - Scratch - Level 1
   (141, 14100, 10, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Kabutops - Absorb - Level 1
@@ -4337,14 +4305,12 @@ VALUES
   (141, 14100, 15, 8, NULL, 3, NULL, NULL, 8003001, NULL, 53),
   -- Kabutops - Surf - HM03
   (141, 14100, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 54),
-  -- Kabutops - Defog - HM05
-  (141, 14100, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 55),
   -- Kabutops - Rock Smash - HM06
-  (141, 14100, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 56),
+  (141, 14100, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 55),
   -- Kabutops - Waterfall - HM07
-  (141, 14100, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 57),
+  (141, 14100, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 56),
   -- Kabutops - Rock Climb - HM08
-  (141, 14100, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 58),
+  (141, 14100, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 57),
   -- Aerodactyl - Wing Attack - Level 1
   (142, 14200, 17, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Aerodactyl - Bite - Level 1
@@ -4591,30 +4557,28 @@ VALUES
   (143, 14300, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 55),
   -- Snorlax - Strength - HM04
   (143, 14300, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 56),
-  -- Snorlax - Defog - HM05
-  (143, 14300, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 57),
   -- Snorlax - Rock Smash - HM06
-  (143, 14300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 58),
+  (143, 14300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 57),
   -- Snorlax - Rock Climb - HM08
-  (143, 14300, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 59),
+  (143, 14300, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 58),
   -- Snorlax - Whirlwind - Egg
-  (143, 14300, 18, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (143, 14300, 18, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Snorlax - Double-Edge - Egg
-  (143, 14300, 38, 8, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (143, 14300, 38, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Snorlax - Fissure - Egg
-  (143, 14300, 90, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (143, 14300, 90, 8, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Snorlax - Lick - Egg
-  (143, 14300, 122, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (143, 14300, 122, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Snorlax - Substitute - Egg
-  (143, 14300, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (143, 14300, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Snorlax - Curse - Egg
-  (143, 14300, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (143, 14300, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Snorlax - Charm - Egg
-  (143, 14300, 204, 8, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (143, 14300, 204, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Snorlax - Pursuit - Egg
-  (143, 14300, 228, 8, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (143, 14300, 228, 8, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Snorlax - Zen Headbutt - Egg
-  (143, 14300, 428, 8, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (143, 14300, 428, 8, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Articuno - Gust - Level 1
   (144, 14400, 16, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Articuno - Powder Snow - Level 1
@@ -4997,26 +4961,24 @@ VALUES
   (147, 14700, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 45),
   -- Dratini - Surf - HM03
   (147, 14700, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 46),
-  -- Dratini - Defog - HM05
-  (147, 14700, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 47),
   -- Dratini - Waterfall - HM07
-  (147, 14700, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 48),
+  (147, 14700, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 47),
   -- Dratini - Supersonic - Egg
-  (147, 14700, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (147, 14700, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Dratini - Mist - Egg
-  (147, 14700, 54, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (147, 14700, 54, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Dratini - Light Screen - Egg
-  (147, 14700, 113, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (147, 14700, 113, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Dratini - Haze - Egg
-  (147, 14700, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (147, 14700, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Dratini - Dragon Breath - Egg
-  (147, 14700, 225, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (147, 14700, 225, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Dratini - Dragon Dance - Egg
-  (147, 14700, 349, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (147, 14700, 349, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Dratini - Dragon Rush - Egg
-  (147, 14700, 407, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (147, 14700, 407, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Dratini - Draco Meteor - Tutor
-  (147, 14700, 434, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 56),
+  (147, 14700, 434, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 55),
   -- Dragonair - Wrap - Level 1
   (148, 14800, 35, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Dragonair - Leer - Level 1
@@ -5113,12 +5075,10 @@ VALUES
   (148, 14800, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 47),
   -- Dragonair - Surf - HM03
   (148, 14800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 48),
-  -- Dragonair - Defog - HM05
-  (148, 14800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 49),
   -- Dragonair - Waterfall - HM07
-  (148, 14800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 50),
+  (148, 14800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 49),
   -- Dragonair - Draco Meteor - Tutor
-  (148, 14800, 434, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 51),
+  (148, 14800, 434, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 50),
   -- Dragonite - Fire Punch - Level 1
   (149, 14900, 7, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Dragonite - Thunder Punch - Level 1

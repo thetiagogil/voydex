@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 401-450
--- Rows: 2475
+-- Rows: 2468
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -801,12 +801,10 @@ VALUES
   (409, 40900, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 60),
   -- Rampardos - Strength - HM04
   (409, 40900, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 61),
-  -- Rampardos - Defog - HM05
-  (409, 40900, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 62),
   -- Rampardos - Rock Smash - HM06
-  (409, 40900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 63),
+  (409, 40900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 62),
   -- Rampardos - Rock Climb - HM08
-  (409, 40900, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 64),
+  (409, 40900, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 63),
   -- Shieldon - Tackle - Level 1
   (410, 41000, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Shieldon - Protect - Level 1
@@ -1523,28 +1521,26 @@ VALUES
   (418, 41800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 40),
   -- Buizel - Strength - HM04
   (418, 41800, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 41),
-  -- Buizel - Defog - HM05
-  (418, 41800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 42),
   -- Buizel - Rock Smash - HM06
-  (418, 41800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 43),
+  (418, 41800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 42),
   -- Buizel - Waterfall - HM07
-  (418, 41800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 44),
+  (418, 41800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 43),
   -- Buizel - Double Slap - Egg
-  (418, 41800, 3, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (418, 41800, 3, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Buizel - Headbutt - Egg
-  (418, 41800, 29, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (418, 41800, 29, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Buizel - Fury Swipes - Egg
-  (418, 41800, 154, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (418, 41800, 154, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Buizel - Slash - Egg
-  (418, 41800, 163, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (418, 41800, 163, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Buizel - Mud-Slap - Egg
-  (418, 41800, 189, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (418, 41800, 189, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Buizel - Fury Cutter - Egg
-  (418, 41800, 210, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (418, 41800, 210, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Buizel - Baton Pass - Egg
-  (418, 41800, 226, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (418, 41800, 226, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Buizel - Odor Sleuth - Egg
-  (418, 41800, 316, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (418, 41800, 316, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Floatzel - Growl - Level 1
   (419, 41900, 45, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Floatzel - Sonic Boom - Level 1
@@ -1647,12 +1643,10 @@ VALUES
   (419, 41900, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 50),
   -- Floatzel - Strength - HM04
   (419, 41900, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 51),
-  -- Floatzel - Defog - HM05
-  (419, 41900, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 52),
   -- Floatzel - Rock Smash - HM06
-  (419, 41900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 53),
+  (419, 41900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 52),
   -- Floatzel - Waterfall - HM07
-  (419, 41900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 54),
+  (419, 41900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 53),
   -- Cherubi - Tackle - Level 1
   (420, 42000, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Cherubi - Growth - Level 7
@@ -1879,28 +1873,26 @@ VALUES
   (422, 42200, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 32),
   -- Shellos - Surf - HM03
   (422, 42200, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 33),
-  -- Shellos - Defog - HM05
-  (422, 42200, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 34),
   -- Shellos - Counter - Egg
-  (422, 42200, 68, 8, NULL, 5, NULL, NULL, NULL, NULL, 35),
+  (422, 42200, 68, 8, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Shellos - Fissure - Egg
-  (422, 42200, 90, 8, NULL, 5, NULL, NULL, NULL, NULL, 36),
+  (422, 42200, 90, 8, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Shellos - Amnesia - Egg
-  (422, 42200, 133, 8, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (422, 42200, 133, 8, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Shellos - Curse - Egg
-  (422, 42200, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (422, 42200, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Shellos - Mirror Coat - Egg
-  (422, 42200, 243, 8, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (422, 42200, 243, 8, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Shellos - Stockpile - Egg
-  (422, 42200, 254, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (422, 42200, 254, 8, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Shellos - Spit Up - Egg
-  (422, 42200, 255, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (422, 42200, 255, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Shellos - Swallow - Egg
-  (422, 42200, 256, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (422, 42200, 256, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Shellos - Memento - Egg
-  (422, 42200, 262, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (422, 42200, 262, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Shellos - Yawn - Egg
-  (422, 42200, 281, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (422, 42200, 281, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Gastrodon - Harden - Level 1
   (423, 42300, 106, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gastrodon - Mud-Slap - Level 1
@@ -1995,12 +1987,10 @@ VALUES
   (423, 42300, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 46),
   -- Gastrodon - Strength - HM04
   (423, 42300, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 47),
-  -- Gastrodon - Defog - HM05
-  (423, 42300, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 48),
   -- Gastrodon - Rock Smash - HM06
-  (423, 42300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 49),
+  (423, 42300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 48),
   -- Gastrodon - Waterfall - HM07
-  (423, 42300, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 50),
+  (423, 42300, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 49),
   -- Ambipom - Scratch - Level 1
   (424, 42400, 10, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Ambipom - Sand Attack - Level 1
@@ -4419,14 +4409,12 @@ VALUES
   (445, 44500, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 57),
   -- Garchomp - Strength - HM04
   (445, 44500, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 58),
-  -- Garchomp - Defog - HM05
-  (445, 44500, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 59),
   -- Garchomp - Rock Smash - HM06
-  (445, 44500, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 60),
+  (445, 44500, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 59),
   -- Garchomp - Rock Climb - HM08
-  (445, 44500, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 61),
+  (445, 44500, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 60),
   -- Garchomp - Draco Meteor - Tutor
-  (445, 44500, 434, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 62),
+  (445, 44500, 434, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 61),
   -- Munchlax - Tackle - Level 1
   (446, 44600, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Munchlax - Metronome - Level 1
@@ -4535,28 +4523,26 @@ VALUES
   (446, 44600, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 53),
   -- Munchlax - Strength - HM04
   (446, 44600, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 54),
-  -- Munchlax - Defog - HM05
-  (446, 44600, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 55),
   -- Munchlax - Rock Smash - HM06
-  (446, 44600, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 56),
+  (446, 44600, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 55),
   -- Munchlax - Rock Climb - HM08
-  (446, 44600, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 57),
+  (446, 44600, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 56),
   -- Munchlax - Whirlwind - Egg
-  (446, 44600, 18, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (446, 44600, 18, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Munchlax - Double-Edge - Egg
-  (446, 44600, 38, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (446, 44600, 38, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Munchlax - Lick - Egg
-  (446, 44600, 122, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (446, 44600, 122, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Munchlax - Substitute - Egg
-  (446, 44600, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (446, 44600, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Munchlax - Curse - Egg
-  (446, 44600, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (446, 44600, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Munchlax - Charm - Egg
-  (446, 44600, 204, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (446, 44600, 204, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Munchlax - Pursuit - Egg
-  (446, 44600, 228, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (446, 44600, 228, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Munchlax - Zen Headbutt - Egg
-  (446, 44600, 428, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (446, 44600, 428, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Riolu - Quick Attack - Level 1
   (447, 44700, 98, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Riolu - Foresight - Level 1

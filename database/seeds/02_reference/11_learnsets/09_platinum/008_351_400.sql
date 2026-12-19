@@ -14,7 +14,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Platinum
 -- Pokémon: #351-#400
--- Rows: 3129
+-- Rows: 3120
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Platinum seed.
@@ -1645,44 +1645,42 @@ VALUES
   (363, 36300, 57, 9, NULL, 3, NULL, NULL, 9003003, NULL, 40),
   -- Spheal - Strength - HM04
   (363, 36300, 70, 9, NULL, 3, NULL, NULL, 9003004, NULL, 41),
-  -- Spheal - Defog - HM05
-  (363, 36300, 432, 9, NULL, 3, NULL, NULL, 9003005, NULL, 42),
   -- Spheal - Rock Smash - HM06
-  (363, 36300, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 43),
+  (363, 36300, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 42),
   -- Spheal - Waterfall - HM07
-  (363, 36300, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 44),
+  (363, 36300, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 43),
   -- Spheal - Fissure - Egg
-  (363, 36300, 90, 9, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (363, 36300, 90, 9, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Spheal - Rock Slide - Egg
-  (363, 36300, 157, 9, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (363, 36300, 157, 9, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Spheal - Curse - Egg
-  (363, 36300, 174, 9, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (363, 36300, 174, 9, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Spheal - Stockpile - Egg
-  (363, 36300, 254, 9, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (363, 36300, 254, 9, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Spheal - Spit Up - Egg
-  (363, 36300, 255, 9, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (363, 36300, 255, 9, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Spheal - Swallow - Egg
-  (363, 36300, 256, 9, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (363, 36300, 256, 9, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Spheal - Yawn - Egg
-  (363, 36300, 281, 9, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (363, 36300, 281, 9, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Spheal - Signal Beam - Egg
-  (363, 36300, 324, 9, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (363, 36300, 324, 9, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Spheal - Water Sport - Egg
-  (363, 36300, 346, 9, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (363, 36300, 346, 9, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Spheal - Snore - Tutor
-  (363, 36300, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 54),
+  (363, 36300, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 53),
   -- Spheal - Mud-Slap - Tutor
-  (363, 36300, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 55),
+  (363, 36300, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 54),
   -- Spheal - Icy Wind - Tutor
-  (363, 36300, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 56),
+  (363, 36300, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 55),
   -- Spheal - Rollout - Tutor
-  (363, 36300, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
+  (363, 36300, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 56),
   -- Spheal - Dive - Tutor
-  (363, 36300, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
+  (363, 36300, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
   -- Spheal - Signal Beam - Tutor
-  (363, 36300, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
+  (363, 36300, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
   -- Spheal - Aqua Tail - Tutor
-  (363, 36300, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
+  (363, 36300, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
   -- Sealeo - Growl - Level 1
   (364, 36400, 45, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Sealeo - Water Gun - Level 1
@@ -1769,26 +1767,24 @@ VALUES
   (364, 36400, 57, 9, NULL, 3, NULL, NULL, 9003003, NULL, 42),
   -- Sealeo - Strength - HM04
   (364, 36400, 70, 9, NULL, 3, NULL, NULL, 9003004, NULL, 43),
-  -- Sealeo - Defog - HM05
-  (364, 36400, 432, 9, NULL, 3, NULL, NULL, 9003005, NULL, 44),
   -- Sealeo - Rock Smash - HM06
-  (364, 36400, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 45),
+  (364, 36400, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 44),
   -- Sealeo - Waterfall - HM07
-  (364, 36400, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 46),
+  (364, 36400, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 45),
   -- Sealeo - Snore - Tutor
-  (364, 36400, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
+  (364, 36400, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 46),
   -- Sealeo - Mud-Slap - Tutor
-  (364, 36400, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
+  (364, 36400, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
   -- Sealeo - Icy Wind - Tutor
-  (364, 36400, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
+  (364, 36400, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
   -- Sealeo - Rollout - Tutor
-  (364, 36400, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 50),
+  (364, 36400, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
   -- Sealeo - Dive - Tutor
-  (364, 36400, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 51),
+  (364, 36400, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 50),
   -- Sealeo - Signal Beam - Tutor
-  (364, 36400, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 52),
+  (364, 36400, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 51),
   -- Sealeo - Aqua Tail - Tutor
-  (364, 36400, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 53),
+  (364, 36400, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 52),
   -- Walrein - Growl - Level 1
   (365, 36500, 45, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Walrein - Water Gun - Level 1
@@ -1885,30 +1881,28 @@ VALUES
   (365, 36500, 57, 9, NULL, 3, NULL, NULL, 9003003, NULL, 47),
   -- Walrein - Strength - HM04
   (365, 36500, 70, 9, NULL, 3, NULL, NULL, 9003004, NULL, 48),
-  -- Walrein - Defog - HM05
-  (365, 36500, 432, 9, NULL, 3, NULL, NULL, 9003005, NULL, 49),
   -- Walrein - Rock Smash - HM06
-  (365, 36500, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 50),
+  (365, 36500, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 49),
   -- Walrein - Waterfall - HM07
-  (365, 36500, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 51),
+  (365, 36500, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 50),
   -- Walrein - Snore - Tutor
-  (365, 36500, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 52),
+  (365, 36500, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 51),
   -- Walrein - Mud-Slap - Tutor
-  (365, 36500, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 53),
+  (365, 36500, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 52),
   -- Walrein - Icy Wind - Tutor
-  (365, 36500, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 54),
+  (365, 36500, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 53),
   -- Walrein - Rollout - Tutor
-  (365, 36500, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 55),
+  (365, 36500, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 54),
   -- Walrein - Fury Cutter - Tutor
-  (365, 36500, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 56),
+  (365, 36500, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 55),
   -- Walrein - Dive - Tutor
-  (365, 36500, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
+  (365, 36500, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 56),
   -- Walrein - Signal Beam - Tutor
-  (365, 36500, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
+  (365, 36500, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 57),
   -- Walrein - Aqua Tail - Tutor
-  (365, 36500, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
+  (365, 36500, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 58),
   -- Walrein - Iron Head - Tutor
-  (365, 36500, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
+  (365, 36500, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
   -- Clamperl - Water Gun - Level 1
   (366, 36600, 55, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Clamperl - Clamp - Level 1
@@ -1963,32 +1957,30 @@ VALUES
   (366, 36600, 164, 9, NULL, 2, NULL, NULL, 9002090, NULL, 26),
   -- Clamperl - Surf - HM03
   (366, 36600, 57, 9, NULL, 3, NULL, NULL, 9003003, NULL, 27),
-  -- Clamperl - Defog - HM05
-  (366, 36600, 432, 9, NULL, 3, NULL, NULL, 9003005, NULL, 28),
   -- Clamperl - Waterfall - HM07
-  (366, 36600, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 29),
+  (366, 36600, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 28),
   -- Clamperl - Body Slam - Egg
-  (366, 36600, 34, 9, NULL, 5, NULL, NULL, NULL, NULL, 30),
+  (366, 36600, 34, 9, NULL, 5, NULL, NULL, NULL, NULL, 29),
   -- Clamperl - Supersonic - Egg
-  (366, 36600, 48, 9, NULL, 5, NULL, NULL, NULL, NULL, 31),
+  (366, 36600, 48, 9, NULL, 5, NULL, NULL, NULL, NULL, 30),
   -- Clamperl - Confuse Ray - Egg
-  (366, 36600, 109, 9, NULL, 5, NULL, NULL, NULL, NULL, 32),
+  (366, 36600, 109, 9, NULL, 5, NULL, NULL, NULL, NULL, 31),
   -- Clamperl - Barrier - Egg
-  (366, 36600, 112, 9, NULL, 5, NULL, NULL, NULL, NULL, 33),
+  (366, 36600, 112, 9, NULL, 5, NULL, NULL, NULL, NULL, 32),
   -- Clamperl - Refresh - Egg
-  (366, 36600, 287, 9, NULL, 5, NULL, NULL, NULL, NULL, 34),
+  (366, 36600, 287, 9, NULL, 5, NULL, NULL, NULL, NULL, 33),
   -- Clamperl - Mud Sport - Egg
-  (366, 36600, 300, 9, NULL, 5, NULL, NULL, NULL, NULL, 35),
+  (366, 36600, 300, 9, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Clamperl - Aqua Ring - Egg
-  (366, 36600, 392, 9, NULL, 5, NULL, NULL, NULL, NULL, 36),
+  (366, 36600, 392, 9, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Clamperl - Snore - Tutor
-  (366, 36600, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 37),
+  (366, 36600, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 36),
   -- Clamperl - Icy Wind - Tutor
-  (366, 36600, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 38),
+  (366, 36600, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 37),
   -- Clamperl - Dive - Tutor
-  (366, 36600, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 39),
+  (366, 36600, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 38),
   -- Clamperl - Iron Defense - Tutor
-  (366, 36600, 334, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 40),
+  (366, 36600, 334, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 39),
   -- Huntail - Whirlpool - Level 1
   (367, 36700, 250, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Huntail - Bite - Level 6
@@ -2067,26 +2059,24 @@ VALUES
   (367, 36700, 164, 9, NULL, 2, NULL, NULL, 9002090, NULL, 38),
   -- Huntail - Surf - HM03
   (367, 36700, 57, 9, NULL, 3, NULL, NULL, 9003003, NULL, 39),
-  -- Huntail - Defog - HM05
-  (367, 36700, 432, 9, NULL, 3, NULL, NULL, 9003005, NULL, 40),
   -- Huntail - Waterfall - HM07
-  (367, 36700, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 41),
+  (367, 36700, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 40),
   -- Huntail - Swift - Tutor
-  (367, 36700, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 42),
+  (367, 36700, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 41),
   -- Huntail - Snore - Tutor
-  (367, 36700, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 43),
+  (367, 36700, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 42),
   -- Huntail - Mud-Slap - Tutor
-  (367, 36700, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 44),
+  (367, 36700, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 43),
   -- Huntail - Icy Wind - Tutor
-  (367, 36700, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 45),
+  (367, 36700, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 44),
   -- Huntail - Dive - Tutor
-  (367, 36700, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 46),
+  (367, 36700, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 45),
   -- Huntail - Bounce - Tutor
-  (367, 36700, 340, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
+  (367, 36700, 340, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 46),
   -- Huntail - Sucker Punch - Tutor
-  (367, 36700, 389, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
+  (367, 36700, 389, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
   -- Huntail - Aqua Tail - Tutor
-  (367, 36700, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
+  (367, 36700, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
   -- Gorebyss - Whirlpool - Level 1
   (368, 36800, 250, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gorebyss - Confusion - Level 6
@@ -2169,26 +2159,24 @@ VALUES
   (368, 36800, 164, 9, NULL, 2, NULL, NULL, 9002090, NULL, 40),
   -- Gorebyss - Surf - HM03
   (368, 36800, 57, 9, NULL, 3, NULL, NULL, 9003003, NULL, 41),
-  -- Gorebyss - Defog - HM05
-  (368, 36800, 432, 9, NULL, 3, NULL, NULL, 9003005, NULL, 42),
   -- Gorebyss - Waterfall - HM07
-  (368, 36800, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 43),
+  (368, 36800, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 42),
   -- Gorebyss - Swift - Tutor
-  (368, 36800, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 44),
+  (368, 36800, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 43),
   -- Gorebyss - Snore - Tutor
-  (368, 36800, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 45),
+  (368, 36800, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 44),
   -- Gorebyss - Mud-Slap - Tutor
-  (368, 36800, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 46),
+  (368, 36800, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 45),
   -- Gorebyss - Icy Wind - Tutor
-  (368, 36800, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
+  (368, 36800, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 46),
   -- Gorebyss - Dive - Tutor
-  (368, 36800, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
+  (368, 36800, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
   -- Gorebyss - Signal Beam - Tutor
-  (368, 36800, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
+  (368, 36800, 324, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
   -- Gorebyss - Bounce - Tutor
-  (368, 36800, 340, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 50),
+  (368, 36800, 340, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
   -- Gorebyss - Aqua Tail - Tutor
-  (368, 36800, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 51),
+  (368, 36800, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 50),
   -- Relicanth - Tackle - Level 1
   (369, 36900, 33, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Relicanth - Harden - Level 1
@@ -2285,46 +2273,44 @@ VALUES
   (369, 36900, 164, 9, NULL, 2, NULL, NULL, 9002090, NULL, 47),
   -- Relicanth - Surf - HM03
   (369, 36900, 57, 9, NULL, 3, NULL, NULL, 9003003, NULL, 48),
-  -- Relicanth - Defog - HM05
-  (369, 36900, 432, 9, NULL, 3, NULL, NULL, 9003005, NULL, 49),
   -- Relicanth - Rock Smash - HM06
-  (369, 36900, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 50),
+  (369, 36900, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 49),
   -- Relicanth - Waterfall - HM07
-  (369, 36900, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 51),
+  (369, 36900, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 50),
   -- Relicanth - Skull Bash - Egg
-  (369, 36900, 130, 9, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (369, 36900, 130, 9, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Relicanth - Amnesia - Egg
-  (369, 36900, 133, 9, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (369, 36900, 133, 9, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Relicanth - Rock Slide - Egg
-  (369, 36900, 157, 9, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (369, 36900, 157, 9, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Relicanth - Snore - Egg
-  (369, 36900, 173, 9, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (369, 36900, 173, 9, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Relicanth - Mud-Slap - Egg
-  (369, 36900, 189, 9, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (369, 36900, 189, 9, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Relicanth - Sleep Talk - Egg
-  (369, 36900, 214, 9, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (369, 36900, 214, 9, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Relicanth - Magnitude - Egg
-  (369, 36900, 222, 9, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (369, 36900, 222, 9, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Relicanth - Water Sport - Egg
-  (369, 36900, 346, 9, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (369, 36900, 346, 9, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Relicanth - Aqua Tail - Egg
-  (369, 36900, 401, 9, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (369, 36900, 401, 9, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Relicanth - Snore - Tutor
-  (369, 36900, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
+  (369, 36900, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
   -- Relicanth - Mud-Slap - Tutor
-  (369, 36900, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
+  (369, 36900, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
   -- Relicanth - Icy Wind - Tutor
-  (369, 36900, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
+  (369, 36900, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
   -- Relicanth - Ancient Power - Tutor
-  (369, 36900, 246, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
+  (369, 36900, 246, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
   -- Relicanth - Dive - Tutor
-  (369, 36900, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
+  (369, 36900, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
   -- Relicanth - Bounce - Tutor
-  (369, 36900, 340, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
+  (369, 36900, 340, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
   -- Relicanth - Aqua Tail - Tutor
-  (369, 36900, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
+  (369, 36900, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
   -- Relicanth - Earth Power - Tutor
-  (369, 36900, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
+  (369, 36900, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
   -- Luvdisc - Tackle - Level 1
   (370, 37000, 33, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Luvdisc - Charm - Level 4
@@ -2401,32 +2387,30 @@ VALUES
   (370, 37000, 164, 9, NULL, 2, NULL, NULL, 9002090, NULL, 37),
   -- Luvdisc - Surf - HM03
   (370, 37000, 57, 9, NULL, 3, NULL, NULL, 9003003, NULL, 38),
-  -- Luvdisc - Defog - HM05
-  (370, 37000, 432, 9, NULL, 3, NULL, NULL, 9003005, NULL, 39),
   -- Luvdisc - Waterfall - HM07
-  (370, 37000, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 40),
+  (370, 37000, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 39),
   -- Luvdisc - Supersonic - Egg
-  (370, 37000, 48, 9, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (370, 37000, 48, 9, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Luvdisc - Splash - Egg
-  (370, 37000, 150, 9, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (370, 37000, 150, 9, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Luvdisc - Mud Sport - Egg
-  (370, 37000, 300, 9, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (370, 37000, 300, 9, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Luvdisc - Water Sport - Egg
-  (370, 37000, 346, 9, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (370, 37000, 346, 9, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Luvdisc - Aqua Ring - Egg
-  (370, 37000, 392, 9, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (370, 37000, 392, 9, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Luvdisc - Captivate - Egg
-  (370, 37000, 445, 9, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (370, 37000, 445, 9, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Luvdisc - Swift - Tutor
-  (370, 37000, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
+  (370, 37000, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 46),
   -- Luvdisc - Snore - Tutor
-  (370, 37000, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
+  (370, 37000, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
   -- Luvdisc - Icy Wind - Tutor
-  (370, 37000, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
+  (370, 37000, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
   -- Luvdisc - Dive - Tutor
-  (370, 37000, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 50),
+  (370, 37000, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
   -- Luvdisc - Bounce - Tutor
-  (370, 37000, 340, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 51),
+  (370, 37000, 340, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 50),
   -- Bagon - Rage - Level 1
   (371, 37100, 99, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Bagon - Bite - Level 5
@@ -6263,31 +6247,29 @@ VALUES
   (400, 40000, 57, 9, NULL, 3, NULL, NULL, 9003003, NULL, 54),
   -- Bibarel - Strength - HM04
   (400, 40000, 70, 9, NULL, 3, NULL, NULL, 9003004, NULL, 55),
-  -- Bibarel - Defog - HM05
-  (400, 40000, 432, 9, NULL, 3, NULL, NULL, 9003005, NULL, 56),
   -- Bibarel - Rock Smash - HM06
-  (400, 40000, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 57),
+  (400, 40000, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 56),
   -- Bibarel - Waterfall - HM07
-  (400, 40000, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 58),
+  (400, 40000, 127, 9, NULL, 3, NULL, NULL, 9003007, NULL, 57),
   -- Bibarel - Rock Climb - HM08
-  (400, 40000, 431, 9, NULL, 3, NULL, NULL, 9003008, NULL, 59),
+  (400, 40000, 431, 9, NULL, 3, NULL, NULL, 9003008, NULL, 58),
   -- Bibarel - Swift - Tutor
-  (400, 40000, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
+  (400, 40000, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 59),
   -- Bibarel - Snore - Tutor
-  (400, 40000, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
+  (400, 40000, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
   -- Bibarel - Mud-Slap - Tutor
-  (400, 40000, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
+  (400, 40000, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
   -- Bibarel - Icy Wind - Tutor
-  (400, 40000, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
+  (400, 40000, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
   -- Bibarel - Rollout - Tutor
-  (400, 40000, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
+  (400, 40000, 205, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
   -- Bibarel - Fury Cutter - Tutor
-  (400, 40000, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
+  (400, 40000, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
   -- Bibarel - Superpower - Tutor
-  (400, 40000, 276, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
+  (400, 40000, 276, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
   -- Bibarel - Dive - Tutor
-  (400, 40000, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
+  (400, 40000, 291, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
   -- Bibarel - Last Resort - Tutor
-  (400, 40000, 387, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
+  (400, 40000, 387, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
   -- Bibarel - Aqua Tail - Tutor
-  (400, 40000, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69);
+  (400, 40000, 401, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68);

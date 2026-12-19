@@ -14,7 +14,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 351-400
--- Rows: 2690
+-- Rows: 2681
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -1465,30 +1465,28 @@ VALUES
   (363, 36300, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 40),
   -- Spheal - Strength - HM04
   (363, 36300, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 41),
-  -- Spheal - Defog - HM05
-  (363, 36300, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 42),
   -- Spheal - Rock Smash - HM06
-  (363, 36300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 43),
+  (363, 36300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 42),
   -- Spheal - Waterfall - HM07
-  (363, 36300, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 44),
+  (363, 36300, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 43),
   -- Spheal - Fissure - Egg
-  (363, 36300, 90, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (363, 36300, 90, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Spheal - Rock Slide - Egg
-  (363, 36300, 157, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (363, 36300, 157, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Spheal - Curse - Egg
-  (363, 36300, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (363, 36300, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Spheal - Stockpile - Egg
-  (363, 36300, 254, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (363, 36300, 254, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Spheal - Spit Up - Egg
-  (363, 36300, 255, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (363, 36300, 255, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Spheal - Swallow - Egg
-  (363, 36300, 256, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (363, 36300, 256, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Spheal - Yawn - Egg
-  (363, 36300, 281, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (363, 36300, 281, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Spheal - Signal Beam - Egg
-  (363, 36300, 324, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (363, 36300, 324, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Spheal - Water Sport - Egg
-  (363, 36300, 346, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (363, 36300, 346, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Sealeo - Growl - Level 1
   (364, 36400, 45, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Sealeo - Water Gun - Level 1
@@ -1575,12 +1573,10 @@ VALUES
   (364, 36400, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 42),
   -- Sealeo - Strength - HM04
   (364, 36400, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 43),
-  -- Sealeo - Defog - HM05
-  (364, 36400, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 44),
   -- Sealeo - Rock Smash - HM06
-  (364, 36400, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 45),
+  (364, 36400, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 44),
   -- Sealeo - Waterfall - HM07
-  (364, 36400, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 46),
+  (364, 36400, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 45),
   -- Walrein - Growl - Level 1
   (365, 36500, 45, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Walrein - Water Gun - Level 1
@@ -1677,12 +1673,10 @@ VALUES
   (365, 36500, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 47),
   -- Walrein - Strength - HM04
   (365, 36500, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 48),
-  -- Walrein - Defog - HM05
-  (365, 36500, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 49),
   -- Walrein - Rock Smash - HM06
-  (365, 36500, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 50),
+  (365, 36500, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 49),
   -- Walrein - Waterfall - HM07
-  (365, 36500, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 51),
+  (365, 36500, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 50),
   -- Clamperl - Water Gun - Level 1
   (366, 36600, 55, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Clamperl - Clamp - Level 1
@@ -1737,24 +1731,22 @@ VALUES
   (366, 36600, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 26),
   -- Clamperl - Surf - HM03
   (366, 36600, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 27),
-  -- Clamperl - Defog - HM05
-  (366, 36600, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 28),
   -- Clamperl - Waterfall - HM07
-  (366, 36600, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 29),
+  (366, 36600, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 28),
   -- Clamperl - Body Slam - Egg
-  (366, 36600, 34, 8, NULL, 5, NULL, NULL, NULL, NULL, 30),
+  (366, 36600, 34, 8, NULL, 5, NULL, NULL, NULL, NULL, 29),
   -- Clamperl - Supersonic - Egg
-  (366, 36600, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 31),
+  (366, 36600, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 30),
   -- Clamperl - Confuse Ray - Egg
-  (366, 36600, 109, 8, NULL, 5, NULL, NULL, NULL, NULL, 32),
+  (366, 36600, 109, 8, NULL, 5, NULL, NULL, NULL, NULL, 31),
   -- Clamperl - Barrier - Egg
-  (366, 36600, 112, 8, NULL, 5, NULL, NULL, NULL, NULL, 33),
+  (366, 36600, 112, 8, NULL, 5, NULL, NULL, NULL, NULL, 32),
   -- Clamperl - Refresh - Egg
-  (366, 36600, 287, 8, NULL, 5, NULL, NULL, NULL, NULL, 34),
+  (366, 36600, 287, 8, NULL, 5, NULL, NULL, NULL, NULL, 33),
   -- Clamperl - Mud Sport - Egg
-  (366, 36600, 300, 8, NULL, 5, NULL, NULL, NULL, NULL, 35),
+  (366, 36600, 300, 8, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Clamperl - Aqua Ring - Egg
-  (366, 36600, 392, 8, NULL, 5, NULL, NULL, NULL, NULL, 36),
+  (366, 36600, 392, 8, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Huntail - Whirlpool - Level 1
   (367, 36700, 250, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Huntail - Bite - Level 6
@@ -1833,10 +1825,8 @@ VALUES
   (367, 36700, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 38),
   -- Huntail - Surf - HM03
   (367, 36700, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 39),
-  -- Huntail - Defog - HM05
-  (367, 36700, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 40),
   -- Huntail - Waterfall - HM07
-  (367, 36700, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 41),
+  (367, 36700, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 40),
   -- Gorebyss - Whirlpool - Level 1
   (368, 36800, 250, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gorebyss - Confusion - Level 6
@@ -1919,10 +1909,8 @@ VALUES
   (368, 36800, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 40),
   -- Gorebyss - Surf - HM03
   (368, 36800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 41),
-  -- Gorebyss - Defog - HM05
-  (368, 36800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 42),
   -- Gorebyss - Waterfall - HM07
-  (368, 36800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 43),
+  (368, 36800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 42),
   -- Relicanth - Tackle - Level 1
   (369, 36900, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Relicanth - Harden - Level 1
@@ -2019,30 +2007,28 @@ VALUES
   (369, 36900, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 47),
   -- Relicanth - Surf - HM03
   (369, 36900, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 48),
-  -- Relicanth - Defog - HM05
-  (369, 36900, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 49),
   -- Relicanth - Rock Smash - HM06
-  (369, 36900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 50),
+  (369, 36900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 49),
   -- Relicanth - Waterfall - HM07
-  (369, 36900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 51),
+  (369, 36900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 50),
   -- Relicanth - Skull Bash - Egg
-  (369, 36900, 130, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (369, 36900, 130, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Relicanth - Amnesia - Egg
-  (369, 36900, 133, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (369, 36900, 133, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Relicanth - Rock Slide - Egg
-  (369, 36900, 157, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (369, 36900, 157, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Relicanth - Snore - Egg
-  (369, 36900, 173, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (369, 36900, 173, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Relicanth - Mud-Slap - Egg
-  (369, 36900, 189, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (369, 36900, 189, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Relicanth - Sleep Talk - Egg
-  (369, 36900, 214, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (369, 36900, 214, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Relicanth - Magnitude - Egg
-  (369, 36900, 222, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (369, 36900, 222, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Relicanth - Water Sport - Egg
-  (369, 36900, 346, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (369, 36900, 346, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Relicanth - Aqua Tail - Egg
-  (369, 36900, 401, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (369, 36900, 401, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Luvdisc - Tackle - Level 1
   (370, 37000, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Luvdisc - Charm - Level 4
@@ -2119,22 +2105,20 @@ VALUES
   (370, 37000, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 37),
   -- Luvdisc - Surf - HM03
   (370, 37000, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 38),
-  -- Luvdisc - Defog - HM05
-  (370, 37000, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 39),
   -- Luvdisc - Waterfall - HM07
-  (370, 37000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 40),
+  (370, 37000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 39),
   -- Luvdisc - Supersonic - Egg
-  (370, 37000, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (370, 37000, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Luvdisc - Splash - Egg
-  (370, 37000, 150, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (370, 37000, 150, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Luvdisc - Mud Sport - Egg
-  (370, 37000, 300, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (370, 37000, 300, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Luvdisc - Water Sport - Egg
-  (370, 37000, 346, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (370, 37000, 346, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Luvdisc - Aqua Ring - Egg
-  (370, 37000, 392, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (370, 37000, 392, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Luvdisc - Captivate - Egg
-  (370, 37000, 445, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (370, 37000, 445, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Bagon - Rage - Level 1
   (371, 37100, 99, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Bagon - Bite - Level 5
@@ -5405,11 +5389,9 @@ VALUES
   (400, 40000, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 53),
   -- Bibarel - Strength - HM04
   (400, 40000, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 54),
-  -- Bibarel - Defog - HM05
-  (400, 40000, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 55),
   -- Bibarel - Rock Smash - HM06
-  (400, 40000, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 56),
+  (400, 40000, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 55),
   -- Bibarel - Waterfall - HM07
-  (400, 40000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 57),
+  (400, 40000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 56),
   -- Bibarel - Rock Climb - HM08
-  (400, 40000, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 58);
+  (400, 40000, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 57);
