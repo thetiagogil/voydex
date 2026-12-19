@@ -22,9 +22,9 @@ VALUES
   -- Spider Web Generation II
   (169, 2, 12, NULL, NULL, 10, 0, 'status', 'Stops the target from fleeing or switching out.'),
   -- Mind Reader Generation II
-  (170, 2, 1, NULL, NULL, 40, 0, 'status', 'Makes the user''s next move certain to hit the target.'),
+  (170, 2, 1, NULL, 100, 5, 0, 'status', 'Makes the user''s next move certain to hit the target.'),
   -- Nightmare Generation II
-  (171, 2, 14, NULL, 100, 15, 0, 'status', 'A sleeping target loses 1/4 of its max HP each turn.'),
+  (171, 2, 14, NULL, NULL, 15, 0, 'status', 'A sleeping target loses 1/4 of its max HP each turn.'),
   -- Flame Wheel Generation II
   (172, 2, 2, 60, 100, 25, 0, 'special', 'May burn the target (10% chance). Thaws the user if frozen.'),
   -- Snore Generation II
@@ -68,7 +68,7 @@ VALUES
   -- Zap Cannon Generation II
   (192, 2, 4, 100, 50, 5, 0, 'special', 'Paralyzes the target if it hits.'),
   -- Foresight Generation II
-  (193, 2, 1, NULL, NULL, 40, 0, 'status', 'Lets Normal and Fighting moves hit a Ghost target and ignores its evasion.'),
+  (193, 2, 1, NULL, 100, 40, 0, 'status', 'Lets Normal and Fighting moves hit a Ghost target and ignores its evasion.'),
   -- Destiny Bond Generation II
   (194, 2, 14, NULL, NULL, 5, 0, 'status', 'If the user faints before its next move, the attacker faints too.'),
   -- Perish Song Generation II
@@ -80,7 +80,7 @@ VALUES
   -- Bone Rush Generation II
   (198, 2, 9, 25, 80, 10, 0, 'physical', 'Hits two to five times in a row.'),
   -- Lock-On Generation II
-  (199, 2, 1, NULL, NULL, 5, 0, 'status', 'Makes the user''s next move certain to hit the target.'),
+  (199, 2, 1, NULL, 100, 5, 0, 'status', 'Makes the user''s next move certain to hit the target.'),
   -- Outrage Generation II
   (200, 2, 15, 90, 100, 15, 0, 'special', 'Attacks for two to three turns in a row, then confuses the user.'),
   -- Sandstorm Generation II
@@ -88,7 +88,7 @@ VALUES
   -- Giga Drain Generation II
   (202, 2, 5, 60, 100, 5, 0, 'special', 'Restores the user''s HP by half of the damage dealt.'),
   -- Endure Generation II
-  (203, 2, 1, NULL, NULL, 10, 3, 'status', 'Leaves the user with at least 1 HP this turn. Fails more often when used in a row.'),
+  (203, 2, 1, NULL, NULL, 10, 2, 'status', 'Leaves the user with at least 1 HP this turn. Fails more often when used in a row.'),
   -- Charm Generation II
   (204, 2, 1, NULL, 100, 20, 0, 'status', 'Lowers the target''s Attack by two stages.'),
   -- Rollout Generation II
@@ -98,7 +98,7 @@ VALUES
   -- Swagger Generation II
   (207, 2, 1, NULL, 90, 15, 0, 'status', 'Confuses the target but raises its Attack by two stages.'),
   -- Milk Drink Generation II
-  (208, 2, 1, NULL, NULL, 5, 0, 'status', 'Restores half of the user''s max HP.'),
+  (208, 2, 1, NULL, NULL, 10, 0, 'status', 'Restores half of the user''s max HP.'),
   -- Spark Generation II
   (209, 2, 4, 65, 100, 20, 0, 'special', 'May paralyze the target (30% chance).'),
   -- Fury Cutter Generation II
@@ -122,7 +122,7 @@ VALUES
   -- Safeguard Generation II
   (219, 2, 1, NULL, NULL, 25, 0, 'status', 'Protects the user''s side from status conditions for five turns.'),
   -- Pain Split Generation II
-  (220, 2, 1, NULL, NULL, 20, 0, 'status', 'Shares out the combined HP of the user and the target evenly.'),
+  (220, 2, 1, NULL, 100, 20, 0, 'status', 'Shares out the combined HP of the user and the target evenly.'),
   -- Sacred Fire Generation II
   (221, 2, 2, 100, 95, 5, 0, 'special', 'May burn the target (50% chance). Thaws the user if frozen.'),
   -- Magnitude Generation II

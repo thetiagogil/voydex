@@ -8,7 +8,7 @@
 -- File Scope
 -- ============================================================================
 -- Version-group move attribute overrides.
--- Let's Go doubles the draining and two-turn moves; Diamond/Pearl raises Hypnosis to 70%.
+-- Let's Go doubles the draining and two-turn moves and makes Teleport move last; Diamond/Pearl raises Hypnosis to 70%.
 -- Table: reference.move_version_group_attributes
 -- ============================================================================
 
@@ -22,5 +22,7 @@ VALUES
   (76, 17, 5, 200, 100, 10, 0, 'special'),
   -- Hypnosis in Diamond / Pearl
   (95, 8, 11, NULL, 70, 20, 0, 'status'),
+  -- Teleport in Let's Go Pikachu / Let's Go Eevee
+  (100, 17, 11, NULL, NULL, 20, -6, 'status'),
   -- Sky Attack in Let's Go Pikachu / Let's Go Eevee
   (143, 17, 10, 200, 90, 5, 0, 'physical');

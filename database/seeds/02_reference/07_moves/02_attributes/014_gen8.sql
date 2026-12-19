@@ -134,7 +134,7 @@ VALUES
   -- Misty Explosion Generation VIII
   (802, 8, 18, 100, 100, 5, 0, 'special', 'The user faints after attacking. Stronger on Misty Terrain.'),
   -- Grassy Glide Generation VIII
-  (803, 8, 5, 55, 100, 20, 0, 'physical', 'Strikes first (+1 priority) on Grassy Terrain.'),
+  (803, 8, 5, 70, 100, 20, 0, 'physical', 'Strikes first (+1 priority) on Grassy Terrain.'),
   -- Rising Voltage Generation VIII
   (804, 8, 4, 70, 100, 20, 0, 'special', 'Doubles in power against a target on Electric Terrain.'),
   -- Terrain Pulse Generation VIII
@@ -162,7 +162,7 @@ VALUES
   -- Jungle Healing Generation VIII
   (816, 8, 5, NULL, NULL, 10, 0, 'status', 'Restores 1/4 of the max HP of the user and its ally and cures their status.'),
   -- Wicked Blow Generation VIII
-  (817, 8, 16, 75, 100, 5, 0, 'physical', 'Always lands a critical hit.'),
+  (817, 8, 16, 80, 100, 5, 0, 'physical', 'Always lands a critical hit.'),
   -- Surging Strikes Generation VIII
   (818, 8, 3, 25, 100, 5, 0, 'physical', 'Hits three times in a row, each one a critical hit.'),
   -- Thunder Cage Generation VIII
@@ -176,7 +176,7 @@ VALUES
   -- Thunderous Kick Generation VIII
   (823, 8, 7, 90, 100, 10, 0, 'physical', 'Lowers the target''s Defense by one stage.'),
   -- Glacial Lance Generation VIII
-  (824, 8, 6, 120, 100, 5, 0, 'physical', 'A plain attack with no added effect.'),
+  (824, 8, 6, 130, 100, 5, 0, 'physical', 'A plain attack with no added effect.'),
   -- Astral Barrage Generation VIII
   (825, 8, 14, 120, 100, 5, 0, 'special', 'A plain attack with no added effect.'),
   -- Eerie Spell Generation VIII

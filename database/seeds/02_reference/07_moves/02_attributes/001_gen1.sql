@@ -148,7 +148,7 @@ VALUES
   -- Low Kick Generation I
   (67, 1, 7, 50, 90, 20, 0, 'physical', 'May make the target flinch (30% chance).'),
   -- Counter Generation I
-  (68, 1, 7, NULL, 100, 20, -5, 'physical', 'Moves last and hits back for double the physical damage taken that turn. In Gen 1 it only countered Normal and Fighting moves.'),
+  (68, 1, 7, NULL, 100, 20, -1, 'physical', 'Moves last and hits back for double the physical damage taken that turn. In Gen 1 it only countered Normal and Fighting moves.'),
   -- Seismic Toss Generation I
   (69, 1, 7, NULL, 100, 20, 0, 'physical', 'Deals damage equal to the user''s level.'),
   -- Strength Generation I
@@ -212,11 +212,11 @@ VALUES
   -- Rage Generation I
   (99, 1, 1, 20, 100, 20, 0, 'physical', 'The user''s Attack rises each time it is hit until it uses a different move. In Gen 1 the user was locked into Rage.'),
   -- Teleport Generation I
-  (100, 1, 11, NULL, NULL, 20, -6, 'status', 'Flees from a wild battle. From Gen 8 it instead switches the user out, moving last.'),
+  (100, 1, 11, NULL, NULL, 20, 0, 'status', 'Flees from a wild battle. From Gen 8 it instead switches the user out, moving last.'),
   -- Night Shade Generation I
   (101, 1, 14, NULL, 100, 15, 0, 'physical', 'Deals damage equal to the user''s level.'),
   -- Mimic Generation I
-  (102, 1, 1, NULL, NULL, 10, 0, 'status', 'Replaces Mimic with the target''s last move until the user switches out. In Gen 1 the user picked any of its moves.'),
+  (102, 1, 1, NULL, 100, 10, 0, 'status', 'Replaces Mimic with the target''s last move until the user switches out. In Gen 1 the user picked any of its moves.'),
   -- Screech Generation I
   (103, 1, 1, NULL, 85, 40, 0, 'status', 'Lowers the target''s Defense by two stages.'),
   -- Double Team Generation I
@@ -246,7 +246,7 @@ VALUES
   -- Focus Energy Generation I
   (116, 1, 1, NULL, NULL, 30, 0, 'status', 'Raises the user''s critical-hit ratio. In Gen 1 a bug lowered it instead.'),
   -- Bide Generation I
-  (117, 1, 1, NULL, NULL, 10, 1, 'physical', 'Endures attacks for two turns, then hits back for double the damage taken.'),
+  (117, 1, 1, NULL, NULL, 10, 0, 'physical', 'Endures attacks for two turns, then hits back for double the damage taken.'),
   -- Metronome Generation I
   (118, 1, 1, NULL, NULL, 10, 0, 'status', 'Uses a move picked at random.'),
   -- Mirror Move Generation I
@@ -282,7 +282,7 @@ VALUES
   -- Kinesis Generation I
   (134, 1, 11, NULL, 80, 15, 0, 'status', 'Lowers the target''s accuracy by one stage.'),
   -- Soft-Boiled Generation I
-  (135, 1, 1, NULL, NULL, 5, 0, 'status', 'Restores half of the user''s max HP.'),
+  (135, 1, 1, NULL, NULL, 10, 0, 'status', 'Restores half of the user''s max HP.'),
   -- High Jump Kick Generation I
   (136, 1, 7, 85, 90, 20, 0, 'physical', 'If it misses, the user takes 1/8 of the damage it would have dealt. In Gen 1 a miss cost 1 HP.'),
   -- Glare Generation I
@@ -324,7 +324,7 @@ VALUES
   -- Bonemerang Generation I
   (155, 1, 9, 50, 90, 10, 0, 'physical', 'Hits twice in a row.'),
   -- Rest Generation I
-  (156, 1, 11, NULL, NULL, 5, 0, 'status', 'Fully restores HP and cures status, then the user sleeps for two turns.'),
+  (156, 1, 11, NULL, NULL, 10, 0, 'status', 'Fully restores HP and cures status, then the user sleeps for two turns.'),
   -- Rock Slide Generation I
   (157, 1, 13, 75, 90, 10, 0, 'physical', 'May make the target flinch (30% chance). In Gen 1 it had no added effect.'),
   -- Hyper Fang Generation I
@@ -342,4 +342,4 @@ VALUES
   -- Substitute Generation I
   (164, 1, 1, NULL, NULL, 10, 0, 'status', 'Spends 1/4 of the user''s max HP to make a decoy that takes hits for it.'),
   -- Struggle Generation I
-  (165, 1, 1, 50, NULL, 1, 0, 'physical', 'Used only when no move has PP left. The user loses 1/4 of its max HP. In Gen 1-3 the recoil came from damage dealt.');
+  (165, 1, 1, 50, 100, 10, 0, 'physical', 'Used only when no move has PP left. The user loses 1/4 of its max HP. In Gen 1-3 the recoil came from damage dealt.');

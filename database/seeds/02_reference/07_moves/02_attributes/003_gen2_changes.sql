@@ -16,7 +16,7 @@ VALUES
   -- Karate Chop Generation II
   (2, 2, 7, 50, 100, 25, 0, 'physical', 'Has a high critical-hit ratio.'),
   -- Razor Wind Generation II
-  (13, 2, 1, 80, 100, 10, 0, 'physical', 'Charges on the first turn and strikes on the second. Has a high critical-hit ratio.'),
+  (13, 2, 1, 80, 75, 10, 0, 'physical', 'Charges on the first turn and strikes on the second. Has a high critical-hit ratio.'),
   -- Gust Generation II
   (16, 2, 10, 40, 100, 35, 0, 'physical', 'Doubles in power against a target in the air from Fly or Bounce.'),
   -- Wing Attack Generation II
@@ -37,7 +37,11 @@ VALUES
   (88, 2, 13, 50, 90, 15, 0, 'physical', 'A plain attack with no added effect.'),
   -- Dig Generation II
   (91, 2, 9, 60, 100, 10, 0, 'physical', 'Digs underground on the first turn, avoiding most attacks, and strikes on the second.'),
+  -- Bide Generation II
+  (117, 2, 1, NULL, 100, 10, 0, 'physical', 'Endures attacks for two turns, then hits back for double the damage taken.'),
   -- Self-Destruct Generation II
   (120, 2, 1, 200, 100, 5, 0, 'physical', 'The user faints after attacking.'),
   -- Explosion Generation II
-  (153, 2, 1, 250, 100, 5, 0, 'physical', 'The user faints after attacking.');
+  (153, 2, 1, 250, 100, 5, 0, 'physical', 'The user faints after attacking.'),
+  -- Struggle Generation II
+  (165, 2, 1, 50, 100, 1, 0, 'physical', 'Used only when no move has PP left. The user loses 1/4 of its max HP. In Gen 1-3 the recoil came from damage dealt.');
