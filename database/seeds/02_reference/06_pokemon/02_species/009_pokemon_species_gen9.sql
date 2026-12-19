@@ -226,17 +226,17 @@ VALUES
   -- Dipplin
   (1011, 1011, 'dipplin', 'Dipplin', 9, 840, 'green', 'Candy Apple', 4, 20, FALSE, FALSE, FALSE),
   -- Poltchageist
-  (1012, 1012, 'poltchageist', 'Poltchageist', 9, 1012, 'green', 'Matcha', NULL, 50, FALSE, FALSE, FALSE),
+  (1012, 1012, 'poltchageist', 'Poltchageist', 9, 1012, 'green', 'Matcha', NULL, 20, FALSE, FALSE, FALSE),
   -- Sinistcha
-  (1013, 1013, 'sinistcha', 'Sinistcha', 9, 1012, 'green', 'Matcha', NULL, 50, FALSE, FALSE, FALSE),
+  (1013, 1013, 'sinistcha', 'Sinistcha', 9, 1012, 'green', 'Matcha', NULL, 20, FALSE, FALSE, FALSE),
   -- Okidogi
-  (1014, 1014, 'okidogi', 'Okidogi', 9, 1014, 'black', 'Retainer', 0, 50, FALSE, TRUE, FALSE),
+  (1014, 1014, 'okidogi', 'Okidogi', 9, 1014, 'black', 'Retainer', 0, 120, FALSE, TRUE, FALSE),
   -- Munkidori
-  (1015, 1015, 'munkidori', 'Munkidori', 9, 1015, 'pink', 'Retainer', 0, 50, FALSE, TRUE, FALSE),
+  (1015, 1015, 'munkidori', 'Munkidori', 9, 1015, 'pink', 'Retainer', 0, 120, FALSE, TRUE, FALSE),
   -- Fezandipiti
-  (1016, 1016, 'fezandipiti', 'Fezandipiti', 9, 1016, 'pink', 'Retainer', 0, 50, FALSE, TRUE, FALSE),
+  (1016, 1016, 'fezandipiti', 'Fezandipiti', 9, 1016, 'pink', 'Retainer', 0, 120, FALSE, TRUE, FALSE),
   -- Ogerpon
-  (1017, 1017, 'ogerpon', 'Ogerpon', 9, 1017, 'green', 'Mask', 8, 50, FALSE, TRUE, FALSE),
+  (1017, 1017, 'ogerpon', 'Ogerpon', 9, 1017, 'green', 'Mask', 8, 10, FALSE, TRUE, FALSE),
   -- Archaludon
   (1018, 1018, 'archaludon', 'Archaludon', 9, 884, 'gray', 'Alloy', 4, 30, FALSE, FALSE, FALSE),
   -- Hydrapple

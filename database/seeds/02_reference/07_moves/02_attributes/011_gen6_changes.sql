@@ -87,6 +87,8 @@ VALUES
   (261, 6, 2, NULL, 85, 15, 0, 'status', 'Burns the target.'),
   -- Smelling Salts Generation VI
   (265, 6, 1, 70, 100, 10, 0, 'physical', 'Doubles in power against a paralyzed target, then cures its paralysis.'),
+  -- Follow Me Generation VI
+  (266, 6, 1, NULL, NULL, 20, 2, 'status', 'Draws the foes'' attacks to the user this turn.'),
   -- Knock Off Generation VI
   (282, 6, 16, 65, 100, 20, 0, 'physical', 'Knocks off the target''s held item, dealing 50% more damage when it has one.'),
   -- Meteor Mash Generation VI
@@ -131,6 +133,12 @@ VALUES
   (448, 6, 10, 65, 100, 20, 0, 'special', 'Confuses the target if it hits.'),
   -- Magma Storm Generation VI
   (463, 6, 2, 100, 75, 5, 0, 'special', 'Traps the target for four to five turns, dealing 1/8 of its max HP each turn.'),
+  -- Wonder Room Generation VI
+  (472, 6, 11, NULL, NULL, 10, 0, 'status', 'Swaps every Pokémon''s Defense and Sp. Def for five turns.'),
+  -- Rage Powder Generation VI
+  (476, 6, 12, NULL, NULL, 20, 2, 'status', 'Draws the foes'' attacks to the user this turn.'),
+  -- Magic Room Generation VI
+  (478, 6, 11, NULL, NULL, 10, 0, 'status', 'Stops every Pokémon''s held item from working for five turns.'),
   -- Storm Throw Generation VI
   (480, 6, 7, 60, 100, 10, 0, 'physical', 'Always lands a critical hit.'),
   -- Synchronoise Generation VI

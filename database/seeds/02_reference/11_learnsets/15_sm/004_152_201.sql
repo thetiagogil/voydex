@@ -1103,8 +1103,6 @@ INSERT INTO reference.pokemon_learnsets (
   (161, 16100, 387, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Sentret - Captivate - Egg
   (161, 16100, 445, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Sentret - Baby-Doll Eyes - Egg
-  (161, 16100, 608, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
 
   -- Furret - Scratch - Level 1
   (162, 16200, 10, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1327,14 +1325,10 @@ INSERT INTO reference.pokemon_learnsets (
   (163, 16300, 143, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Hoothoot - Feint Attack - Egg
   (163, 16300, 185, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Hoothoot - Mean Look - Egg
-  (163, 16300, 212, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Hoothoot - Feather Dance - Egg
-  (163, 16300, 297, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (163, 16300, 297, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Hoothoot - Defog - Egg
-  (163, 16300, 432, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Hoothoot - Hurricane - Egg
-  (163, 16300, 542, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (163, 16300, 432, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
 
   -- Noctowl - Tackle - Level 1
   (164, 16400, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1525,32 +1519,28 @@ INSERT INTO reference.pokemon_learnsets (
   (165, 16500, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 42),
   -- Ledyba - Psybeam - Egg
   (165, 16500, 60, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
-  -- Ledyba - Counter - Egg
-  (165, 16500, 68, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Ledyba - Screech - Egg
-  (165, 16500, 103, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (165, 16500, 103, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Ledyba - Bide - Egg
-  (165, 16500, 117, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (165, 16500, 117, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Ledyba - Dizzy Punch - Egg
-  (165, 16500, 146, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Ledyba - Endure - Egg
-  (165, 16500, 203, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (165, 16500, 146, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Ledyba - Encore - Egg
-  (165, 16500, 227, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (165, 16500, 227, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Ledyba - Focus Punch - Egg
-  (165, 16500, 264, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (165, 16500, 264, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Ledyba - Knock Off - Egg
-  (165, 16500, 282, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (165, 16500, 282, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Ledyba - Silver Wind - Egg
-  (165, 16500, 318, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (165, 16500, 318, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Ledyba - Tailwind - Egg
-  (165, 16500, 366, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (165, 16500, 366, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Ledyba - Bug Buzz - Egg
-  (165, 16500, 405, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (165, 16500, 405, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Ledyba - Drain Punch - Egg
-  (165, 16500, 409, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (165, 16500, 409, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Ledyba - Bug Bite - Egg
-  (165, 16500, 450, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (165, 16500, 450, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
 
   -- Ledian - Tackle - Level 1
   (166, 16600, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1755,8 +1745,6 @@ INSERT INTO reference.pokemon_learnsets (
   (167, 16700, 476, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Spinarak - Electroweb - Egg
   (167, 16700, 527, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Spinarak - Lunge - Egg
-  (167, 16700, 679, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
 
   -- Ariados - Swords Dance - Level 1
   (168, 16800, 14, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3459,46 +3447,32 @@ INSERT INTO reference.pokemon_learnsets (
   (183, 18300, 127, 15, NULL, 2, NULL, NULL, 15002098, NULL, 41),
   -- Marill - Confide - TM100
   (183, 18300, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 42),
-  -- Marill - Slam - Egg
-  (183, 18300, 21, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Marill - Body Slam - Egg
-  (183, 18300, 34, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Marill - Sing - Egg
-  (183, 18300, 47, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (183, 18300, 34, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Marill - Supersonic - Egg
-  (183, 18300, 48, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (183, 18300, 48, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Marill - Amnesia - Egg
-  (183, 18300, 133, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (183, 18300, 133, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Marill - Belly Drum - Egg
-  (183, 18300, 187, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (183, 18300, 187, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Marill - Perish Song - Egg
-  (183, 18300, 195, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (183, 18300, 195, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Marill - Present - Egg
-  (183, 18300, 217, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Marill - Encore - Egg
-  (183, 18300, 227, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (183, 18300, 217, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Marill - Future Sight - Egg
-  (183, 18300, 248, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (183, 18300, 248, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Marill - Superpower - Egg
-  (183, 18300, 276, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (183, 18300, 276, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Marill - Refresh - Egg
-  (183, 18300, 287, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (183, 18300, 287, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Marill - Camouflage - Egg
-  (183, 18300, 293, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Marill - Fake Tears - Egg
-  (183, 18300, 313, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Marill - Tickle - Egg
-  (183, 18300, 321, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (183, 18300, 293, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Marill - Muddy Water - Egg
-  (183, 18300, 330, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (183, 18300, 330, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Marill - Water Sport - Egg
-  (183, 18300, 346, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Marill - Copycat - Egg
-  (183, 18300, 383, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (183, 18300, 346, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Marill - Aqua Jet - Egg
-  (183, 18300, 453, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Marill - Soak - Egg
-  (183, 18300, 487, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (183, 18300, 453, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
 
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3915,8 +3889,6 @@ INSERT INTO reference.pokemon_learnsets (
   (187, 18700, 538, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Hoppip - Grassy Terrain - Egg
   (187, 18700, 580, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Hoppip - Strength Sap - Egg
-  (187, 18700, 668, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
 
   -- Skiploom - Tackle - Level 1
   (188, 18800, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4240,8 +4212,6 @@ INSERT INTO reference.pokemon_learnsets (
   (190, 19000, 415, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Aipom - Quick Guard - Egg
   (190, 19000, 501, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Aipom - Tail Slap - Egg
-  (190, 19000, 541, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
 
   -- Sunkern - Absorb - Level 1
   (191, 19100, 71, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4652,8 +4622,6 @@ INSERT INTO reference.pokemon_learnsets (
   (194, 19400, 495, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Wooper - Eerie Impulse - Egg
   (194, 19400, 598, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Wooper - Power-Up Punch - Egg
-  (194, 19400, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
 
   -- Quagsire - Tail Whip - Level 1
   (195, 19500, 39, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -5070,10 +5038,8 @@ INSERT INTO reference.pokemon_learnsets (
   (198, 19800, 372, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Murkrow - Psycho Shift - Egg
   (198, 19800, 375, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Murkrow - Punishment - Egg
-  (198, 19800, 386, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Murkrow - Brave Bird - Egg
-  (198, 19800, 413, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (198, 19800, 413, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
 
   -- Slowking - Tackle - Level 1
   (199, 19900, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

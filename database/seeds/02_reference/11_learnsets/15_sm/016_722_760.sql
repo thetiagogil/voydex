@@ -433,10 +433,8 @@ INSERT INTO reference.pokemon_learnsets (
   (725, 72500, 279, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Litten - Nasty Plot - Egg
   (725, 72500, 417, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Litten - Power Trip - Egg
-  (725, 72500, 681, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Litten - Fire Pledge - Tutor
-  (725, 72500, 519, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 53),
+  (725, 72500, 519, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 52),
 
   -- Torracat - Scratch - Level 1
   (726, 72600, 10, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1310,12 +1308,6 @@ INSERT INTO reference.pokemon_learnsets (
   (734, 73400, 279, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Yungoos - Last Resort - Egg
   (734, 73400, 387, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
-  -- Yungoos - Thunder Fang - Egg
-  (734, 73400, 422, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
-  -- Yungoos - Ice Fang - Egg
-  (734, 73400, 423, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Yungoos - Fire Fang - Egg
-  (734, 73400, 424, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
 
   -- Gumshoos - Sand Attack - Level 1
   (735, 73500, 28, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2064,14 +2056,10 @@ INSERT INTO reference.pokemon_learnsets (
   (742, 74200, 285, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Cutiefly - Bestow - Egg
   (742, 74200, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
-  -- Cutiefly - Sticky Web - Egg
-  (742, 74200, 564, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Cutiefly - Moonblast - Egg
-  (742, 74200, 585, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Cutiefly - Powder - Egg
-  (742, 74200, 600, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (742, 74200, 585, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Cutiefly - Speed Swap - Egg
-  (742, 74200, 683, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (742, 74200, 683, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
 
   -- Ribombee - Absorb - Level 1
   (743, 74300, 71, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2428,14 +2416,12 @@ INSERT INTO reference.pokemon_learnsets (
   (746, 74600, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 38),
   -- Wishiwashi - Mist - Egg
   (746, 74600, 54, 15, NULL, 5, NULL, NULL, NULL, NULL, 39),
-  -- Wishiwashi - Whirlpool - Egg
-  (746, 74600, 250, 15, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Wishiwashi - Muddy Water - Egg
-  (746, 74600, 330, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (746, 74600, 330, 15, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Wishiwashi - Water Sport - Egg
-  (746, 74600, 346, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (746, 74600, 346, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Wishiwashi - Water Pulse - Egg
-  (746, 74600, 352, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (746, 74600, 352, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
 
   -- Mareanie - Poison Sting - Level 1
   (747, 74700, 40, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2877,8 +2863,6 @@ INSERT INTO reference.pokemon_learnsets (
   (751, 75100, 255, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Dewpider - Power Split - Egg
   (751, 75100, 471, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
-  -- Dewpider - Sticky Web - Egg
-  (751, 75100, 564, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
 
   -- Araquanid - Bubble - Level 1
   (752, 75200, 145, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3282,54 +3266,52 @@ INSERT INTO reference.pokemon_learnsets (
   (756, 75600, 92, 15, NULL, 2, NULL, NULL, 15002006, NULL, 18),
   -- Shiinotic - Hidden Power - TM10
   (756, 75600, 237, 15, NULL, 2, NULL, NULL, 15002010, NULL, 19),
-  -- Shiinotic - Sunny Day - TM11
-  (756, 75600, 241, 15, NULL, 2, NULL, NULL, 15002011, NULL, 20),
   -- Shiinotic - Light Screen - TM16
-  (756, 75600, 113, 15, NULL, 2, NULL, NULL, 15002016, NULL, 21),
+  (756, 75600, 113, 15, NULL, 2, NULL, NULL, 15002016, NULL, 20),
   -- Shiinotic - Protect - TM17
-  (756, 75600, 182, 15, NULL, 2, NULL, NULL, 15002017, NULL, 22),
+  (756, 75600, 182, 15, NULL, 2, NULL, NULL, 15002017, NULL, 21),
   -- Shiinotic - Safeguard - TM20
-  (756, 75600, 219, 15, NULL, 2, NULL, NULL, 15002020, NULL, 23),
+  (756, 75600, 219, 15, NULL, 2, NULL, NULL, 15002020, NULL, 22),
   -- Shiinotic - Frustration - TM21
-  (756, 75600, 218, 15, NULL, 2, NULL, NULL, 15002021, NULL, 24),
+  (756, 75600, 218, 15, NULL, 2, NULL, NULL, 15002021, NULL, 23),
   -- Shiinotic - Solar Beam - TM22
-  (756, 75600, 76, 15, NULL, 2, NULL, NULL, 15002022, NULL, 25),
+  (756, 75600, 76, 15, NULL, 2, NULL, NULL, 15002022, NULL, 24),
   -- Shiinotic - Return - TM27
-  (756, 75600, 216, 15, NULL, 2, NULL, NULL, 15002027, NULL, 26),
+  (756, 75600, 216, 15, NULL, 2, NULL, NULL, 15002027, NULL, 25),
   -- Shiinotic - Double Team - TM32
-  (756, 75600, 104, 15, NULL, 2, NULL, NULL, 15002032, NULL, 27),
+  (756, 75600, 104, 15, NULL, 2, NULL, NULL, 15002032, NULL, 26),
   -- Shiinotic - Sludge Bomb - TM36
-  (756, 75600, 188, 15, NULL, 2, NULL, NULL, 15002036, NULL, 28),
+  (756, 75600, 188, 15, NULL, 2, NULL, NULL, 15002036, NULL, 27),
   -- Shiinotic - Rest - TM44
-  (756, 75600, 156, 15, NULL, 2, NULL, NULL, 15002044, NULL, 29),
+  (756, 75600, 156, 15, NULL, 2, NULL, NULL, 15002044, NULL, 28),
   -- Shiinotic - Attract - TM45
-  (756, 75600, 213, 15, NULL, 2, NULL, NULL, 15002045, NULL, 30),
+  (756, 75600, 213, 15, NULL, 2, NULL, NULL, 15002045, NULL, 29),
   -- Shiinotic - Round - TM48
-  (756, 75600, 496, 15, NULL, 2, NULL, NULL, 15002048, NULL, 31),
+  (756, 75600, 496, 15, NULL, 2, NULL, NULL, 15002048, NULL, 30),
   -- Shiinotic - Energy Ball - TM53
-  (756, 75600, 412, 15, NULL, 2, NULL, NULL, 15002053, NULL, 32),
+  (756, 75600, 412, 15, NULL, 2, NULL, NULL, 15002053, NULL, 31),
   -- Shiinotic - Charge Beam - TM57
-  (756, 75600, 451, 15, NULL, 2, NULL, NULL, 15002057, NULL, 33),
+  (756, 75600, 451, 15, NULL, 2, NULL, NULL, 15002057, NULL, 32),
   -- Shiinotic - Giga Impact - TM68
-  (756, 75600, 416, 15, NULL, 2, NULL, NULL, 15002068, NULL, 34),
+  (756, 75600, 416, 15, NULL, 2, NULL, NULL, 15002068, NULL, 33),
   -- Shiinotic - Thunder Wave - TM73
-  (756, 75600, 86, 15, NULL, 2, NULL, NULL, 15002073, NULL, 35),
+  (756, 75600, 86, 15, NULL, 2, NULL, NULL, 15002073, NULL, 34),
   -- Shiinotic - Dream Eater - TM85
-  (756, 75600, 138, 15, NULL, 2, NULL, NULL, 15002085, NULL, 36),
+  (756, 75600, 138, 15, NULL, 2, NULL, NULL, 15002085, NULL, 35),
   -- Shiinotic - Grass Knot - TM86
-  (756, 75600, 447, 15, NULL, 2, NULL, NULL, 15002086, NULL, 37),
+  (756, 75600, 447, 15, NULL, 2, NULL, NULL, 15002086, NULL, 36),
   -- Shiinotic - Swagger - TM87
-  (756, 75600, 207, 15, NULL, 2, NULL, NULL, 15002087, NULL, 38),
+  (756, 75600, 207, 15, NULL, 2, NULL, NULL, 15002087, NULL, 37),
   -- Shiinotic - Sleep Talk - TM88
-  (756, 75600, 214, 15, NULL, 2, NULL, NULL, 15002088, NULL, 39),
+  (756, 75600, 214, 15, NULL, 2, NULL, NULL, 15002088, NULL, 38),
   -- Shiinotic - Substitute - TM90
-  (756, 75600, 164, 15, NULL, 2, NULL, NULL, 15002090, NULL, 40),
+  (756, 75600, 164, 15, NULL, 2, NULL, NULL, 15002090, NULL, 39),
   -- Shiinotic - Nature Power - TM96
-  (756, 75600, 267, 15, NULL, 2, NULL, NULL, 15002096, NULL, 41),
+  (756, 75600, 267, 15, NULL, 2, NULL, NULL, 15002096, NULL, 40),
   -- Shiinotic - Dazzling Gleam - TM99
-  (756, 75600, 605, 15, NULL, 2, NULL, NULL, 15002099, NULL, 42),
+  (756, 75600, 605, 15, NULL, 2, NULL, NULL, 15002099, NULL, 41),
   -- Shiinotic - Confide - TM100
-  (756, 75600, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 43),
+  (756, 75600, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 42),
 
   -- Salandit - Scratch - Level 1
   (757, 75700, 10, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

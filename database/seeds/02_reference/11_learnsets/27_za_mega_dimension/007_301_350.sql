@@ -5,7 +5,7 @@
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Mega Dimension rows include numeric level-up, evolution-learned, and TM001-TM160 rows for Pokémon/forms first available in the optional Mega Dimension scope, plus TM108-TM160 rows for base ZA Pokémon/forms.
 -- Delta note: Rows exclude Pokémon/forms already seeded in base ZA; base ZA TM machine rows are inherited through the parent content scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -915,71 +915,75 @@ INSERT INTO reference.pokemon_learnsets (
   (350, 35000, 56, 27, NULL, 1, 52, NULL, NULL, NULL, 14),
   -- Milotic - Water Pulse - Evolution
   (350, 35000, 352, 27, NULL, 7, NULL, NULL, NULL, NULL, 15),
+  -- Milotic - Haze - Reminder
+  (350, 35000, 114, 27, NULL, 9, NULL, NULL, NULL, NULL, 16),
+  -- Milotic - Mist - Reminder
+  (350, 35000, 54, 27, NULL, 9, NULL, NULL, NULL, NULL, 17),
   -- Milotic - Calm Mind - TM006
-  (350, 35000, 347, 27, NULL, 2, NULL, NULL, 26002006, NULL, 16),
+  (350, 35000, 347, 27, NULL, 2, NULL, NULL, 26002006, NULL, 18),
   -- Milotic - Flip Turn - TM009
-  (350, 35000, 812, 27, NULL, 2, NULL, NULL, 26002009, NULL, 17),
+  (350, 35000, 812, 27, NULL, 2, NULL, NULL, 26002009, NULL, 19),
   -- Milotic - Ice Beam - TM013
-  (350, 35000, 58, 27, NULL, 2, NULL, NULL, 26002013, NULL, 18),
+  (350, 35000, 58, 27, NULL, 2, NULL, NULL, 26002013, NULL, 20),
   -- Milotic - Light Screen - TM016
-  (350, 35000, 113, 27, NULL, 2, NULL, NULL, 26002016, NULL, 19),
+  (350, 35000, 113, 27, NULL, 2, NULL, NULL, 26002016, NULL, 21),
   -- Milotic - Protect - TM017
-  (350, 35000, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 20),
+  (350, 35000, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 22),
   -- Milotic - Swift - TM027
-  (350, 35000, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 21),
+  (350, 35000, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 23),
   -- Milotic - Body Slam - TM033
-  (350, 35000, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 22),
+  (350, 35000, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 24),
   -- Milotic - Endure - TM035
-  (350, 35000, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 23),
+  (350, 35000, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 25),
   -- Milotic - Water Pulse - TM041
-  (350, 35000, 352, 27, NULL, 2, NULL, NULL, 26002041, NULL, 24),
+  (350, 35000, 352, 27, NULL, 2, NULL, NULL, 26002041, NULL, 26),
   -- Milotic - Hyper Beam - TM044
-  (350, 35000, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 25),
+  (350, 35000, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 27),
   -- Milotic - Mud Shot - TM046
-  (350, 35000, 341, 27, NULL, 2, NULL, NULL, 26002046, NULL, 26),
+  (350, 35000, 341, 27, NULL, 2, NULL, NULL, 26002046, NULL, 28),
   -- Milotic - Icy Wind - TM049
-  (350, 35000, 196, 27, NULL, 2, NULL, NULL, 26002049, NULL, 27),
+  (350, 35000, 196, 27, NULL, 2, NULL, NULL, 26002049, NULL, 29),
   -- Milotic - Safeguard - TM051
-  (350, 35000, 219, 27, NULL, 2, NULL, NULL, 26002051, NULL, 28),
+  (350, 35000, 219, 27, NULL, 2, NULL, NULL, 26002051, NULL, 30),
   -- Milotic - Giga Impact - TM055
-  (350, 35000, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 29),
+  (350, 35000, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 31),
   -- Milotic - Double-Edge - TM056
-  (350, 35000, 38, 27, NULL, 2, NULL, NULL, 26002056, NULL, 30),
+  (350, 35000, 38, 27, NULL, 2, NULL, NULL, 26002056, NULL, 32),
   -- Milotic - Iron Head - TM058
-  (350, 35000, 442, 27, NULL, 2, NULL, NULL, 26002058, NULL, 31),
+  (350, 35000, 442, 27, NULL, 2, NULL, NULL, 26002058, NULL, 33),
   -- Milotic - Whirlpool - TM070
-  (350, 35000, 250, 27, NULL, 2, NULL, NULL, 26002070, NULL, 32),
+  (350, 35000, 250, 27, NULL, 2, NULL, NULL, 26002070, NULL, 34),
   -- Milotic - Surf - TM073
-  (350, 35000, 57, 27, NULL, 2, NULL, NULL, 26002073, NULL, 33),
+  (350, 35000, 57, 27, NULL, 2, NULL, NULL, 26002073, NULL, 35),
   -- Milotic - Dragon Pulse - TM075
-  (350, 35000, 406, 27, NULL, 2, NULL, NULL, 26002075, NULL, 34),
+  (350, 35000, 406, 27, NULL, 2, NULL, NULL, 26002075, NULL, 36),
   -- Milotic - Liquidation - TM076
-  (350, 35000, 710, 27, NULL, 2, NULL, NULL, 26002076, NULL, 35),
+  (350, 35000, 710, 27, NULL, 2, NULL, NULL, 26002076, NULL, 37),
   -- Milotic - Bulldoze - TM078
-  (350, 35000, 523, 27, NULL, 2, NULL, NULL, 26002078, NULL, 36),
+  (350, 35000, 523, 27, NULL, 2, NULL, NULL, 26002078, NULL, 38),
   -- Milotic - Substitute - TM085
-  (350, 35000, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 37),
+  (350, 35000, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 39),
   -- Milotic - Iron Tail - TM087
-  (350, 35000, 231, 27, NULL, 2, NULL, NULL, 26002087, NULL, 38),
+  (350, 35000, 231, 27, NULL, 2, NULL, NULL, 26002087, NULL, 40),
   -- Milotic - Dazzling Gleam - TM092
-  (350, 35000, 605, 27, NULL, 2, NULL, NULL, 26002092, NULL, 39),
+  (350, 35000, 605, 27, NULL, 2, NULL, NULL, 26002092, NULL, 41),
   -- Milotic - Hydro Pump - TM096
-  (350, 35000, 56, 27, NULL, 2, NULL, NULL, 26002096, NULL, 40),
+  (350, 35000, 56, 27, NULL, 2, NULL, NULL, 26002096, NULL, 42),
   -- Milotic - Waterfall - TM098
-  (350, 35000, 127, 27, NULL, 2, NULL, NULL, 26002098, NULL, 41),
+  (350, 35000, 127, 27, NULL, 2, NULL, NULL, 26002098, NULL, 43),
   -- Milotic - Blizzard - TM105
-  (350, 35000, 59, 27, NULL, 2, NULL, NULL, 26002105, NULL, 42),
+  (350, 35000, 59, 27, NULL, 2, NULL, NULL, 26002105, NULL, 44),
   -- Milotic - Facade - TM109
-  (350, 35000, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 43),
+  (350, 35000, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 45),
   -- Milotic - Chilling Water - TM110
-  (350, 35000, 886, 27, NULL, 2, NULL, NULL, 27002110, NULL, 44),
+  (350, 35000, 886, 27, NULL, 2, NULL, NULL, 27002110, NULL, 46),
   -- Milotic - Mimic - TM125
-  (350, 35000, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 45),
+  (350, 35000, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 47),
   -- Milotic - Muddy Water - TM140
-  (350, 35000, 330, 27, NULL, 2, NULL, NULL, 27002140, NULL, 46),
+  (350, 35000, 330, 27, NULL, 2, NULL, NULL, 27002140, NULL, 48),
   -- Milotic - Scale Shot - TM143
-  (350, 35000, 799, 27, NULL, 2, NULL, NULL, 27002143, NULL, 47),
+  (350, 35000, 799, 27, NULL, 2, NULL, NULL, 27002143, NULL, 49),
   -- Milotic - Triple Axel - TM144
-  (350, 35000, 813, 27, NULL, 2, NULL, NULL, 27002144, NULL, 48),
+  (350, 35000, 813, 27, NULL, 2, NULL, NULL, 27002144, NULL, 50),
   -- Milotic - Scald - TM148
-  (350, 35000, 503, 27, NULL, 2, NULL, NULL, 27002148, NULL, 49);
+  (350, 35000, 503, 27, NULL, 2, NULL, NULL, 27002148, NULL, 51);

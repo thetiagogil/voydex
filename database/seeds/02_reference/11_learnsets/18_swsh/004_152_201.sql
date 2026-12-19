@@ -2849,28 +2849,24 @@ INSERT INTO reference.pokemon_learnsets (
   (182, 18200, 495, 18, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Bellossom - Strength Sap - Egg
   (182, 18200, 668, 18, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Marill - Splash - Level 1
-  (183, 18300, 150, 18, NULL, 1, 1, NULL, NULL, NULL, 75),
-  -- Azumarill - Splash - Level 1
-  (184, 18400, 150, 18, NULL, 1, 1, NULL, NULL, NULL, 71),
   -- Azumarill - Sing - Egg
-  (184, 18400, 47, 18, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  (184, 18400, 47, 18, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Azumarill - Supersonic - Egg
-  (184, 18400, 48, 18, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  (184, 18400, 48, 18, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Azumarill - Belly Drum - Egg
-  (184, 18400, 187, 18, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  (184, 18400, 187, 18, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Azumarill - Perish Song - Egg
-  (184, 18400, 195, 18, NULL, 5, NULL, NULL, NULL, NULL, 75),
+  (184, 18400, 195, 18, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Azumarill - Present - Egg
-  (184, 18400, 217, 18, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (184, 18400, 217, 18, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Azumarill - Tickle - Egg
-  (184, 18400, 321, 18, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (184, 18400, 321, 18, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Azumarill - Copycat - Egg
-  (184, 18400, 383, 18, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  (184, 18400, 383, 18, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Azumarill - Aqua Jet - Egg
-  (184, 18400, 453, 18, NULL, 5, NULL, NULL, NULL, NULL, 79),
+  (184, 18400, 453, 18, NULL, 5, NULL, NULL, NULL, NULL, 78),
   -- Azumarill - Soak - Egg
-  (184, 18400, 487, 18, NULL, 5, NULL, NULL, NULL, NULL, 80),
+  (184, 18400, 487, 18, NULL, 5, NULL, NULL, NULL, NULL, 79),
   -- Politoed - Mist - Egg
   (186, 18600, 54, 18, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Politoed - Haze - Egg
@@ -2921,24 +2917,22 @@ INSERT INTO reference.pokemon_learnsets (
   (196, 19600, 281, 18, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Espeon - Tickle - Egg
   (196, 19600, 321, 18, NULL, 5, NULL, NULL, NULL, NULL, 77),
-  -- Umbreon - Foul Play - Level 1
-  (197, 19700, 492, 18, NULL, 1, 1, NULL, NULL, NULL, 68),
   -- Umbreon - Double Kick - Egg
-  (197, 19700, 24, 18, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (197, 19700, 24, 18, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Umbreon - Curse - Egg
-  (197, 19700, 174, 18, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  (197, 19700, 174, 18, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Umbreon - Flail - Egg
-  (197, 19700, 175, 18, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  (197, 19700, 175, 18, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Umbreon - Mud-Slap - Egg
-  (197, 19700, 189, 18, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  (197, 19700, 189, 18, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Umbreon - Detect - Egg
-  (197, 19700, 197, 18, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  (197, 19700, 197, 18, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Umbreon - Wish - Egg
-  (197, 19700, 273, 18, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  (197, 19700, 273, 18, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Umbreon - Yawn - Egg
-  (197, 19700, 281, 18, NULL, 5, NULL, NULL, NULL, NULL, 75),
+  (197, 19700, 281, 18, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Umbreon - Tickle - Egg
-  (197, 19700, 321, 18, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (197, 19700, 321, 18, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Slowking - Stomp - Egg
   (199, 19900, 23, 18, NULL, 5, NULL, NULL, NULL, NULL, 89),
   -- Slowking - Belly Drum - Egg

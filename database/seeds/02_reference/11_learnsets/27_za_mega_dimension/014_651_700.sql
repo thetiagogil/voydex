@@ -5,7 +5,7 @@
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Mega Dimension rows include numeric level-up, evolution-learned, and TM001-TM160 rows for Pokémon/forms first available in the optional Mega Dimension scope, plus TM108-TM160 rows for base ZA Pokémon/forms.
 -- Delta note: Rows exclude Pokémon/forms already seeded in base ZA; base ZA TM machine rows are inherited through the parent content scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -127,10 +127,12 @@ INSERT INTO reference.pokemon_learnsets (
   (660, 66000, 130, 27, NULL, 2, NULL, NULL, 27002146, NULL, 6),
   -- Diggersby - Fissure - TM154
   (660, 66000, 90, 27, NULL, 2, NULL, NULL, 27002154, NULL, 7),
+  -- Fletchling - Facade - TM109
+  (661, 66100, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 1),
   -- Fletchling - Flame Charge - TM114
-  (661, 66100, 488, 27, NULL, 2, NULL, NULL, 27002114, NULL, 1),
+  (661, 66100, 488, 27, NULL, 2, NULL, NULL, 27002114, NULL, 2),
   -- Fletchling - Dual Wingbeat - TM134
-  (661, 66100, 814, 27, NULL, 2, NULL, NULL, 27002134, NULL, 2),
+  (661, 66100, 814, 27, NULL, 2, NULL, NULL, 27002134, NULL, 3),
   -- Fletchinder - Facade - TM109
   (662, 66200, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 1),
   -- Fletchinder - Flame Charge - TM114
@@ -207,6 +209,22 @@ INSERT INTO reference.pokemon_learnsets (
   (670, 67000, 80, 27, NULL, 2, NULL, NULL, 27002151, NULL, 7),
   -- Floette - Solar Blade - TM152
   (670, 67000, 669, 27, NULL, 2, NULL, NULL, 27002152, NULL, 8),
+  -- Floette (Eternal Flower) - Facade - TM109
+  (670, 67002, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 1),
+  -- Floette (Eternal Flower) - Chilling Water - TM110
+  (670, 67002, 886, 27, NULL, 2, NULL, NULL, 27002110, NULL, 2),
+  -- Floette (Eternal Flower) - Trailblaze - TM115
+  (670, 67002, 885, 27, NULL, 2, NULL, NULL, 27002115, NULL, 3),
+  -- Floette (Eternal Flower) - Silver Wind - TM117
+  (670, 67002, 318, 27, NULL, 2, NULL, NULL, 27002117, NULL, 4),
+  -- Floette (Eternal Flower) - Ominous Wind - TM119
+  (670, 67002, 466, 27, NULL, 2, NULL, NULL, 27002119, NULL, 5),
+  -- Floette (Eternal Flower) - Seed Bomb - TM128
+  (670, 67002, 402, 27, NULL, 2, NULL, NULL, 27002128, NULL, 6),
+  -- Floette (Eternal Flower) - Petal Dance - TM151
+  (670, 67002, 80, 27, NULL, 2, NULL, NULL, 27002151, NULL, 7),
+  -- Floette (Eternal Flower) - Solar Blade - TM152
+  (670, 67002, 669, 27, NULL, 2, NULL, NULL, 27002152, NULL, 8),
   -- Florges - Facade - TM109
   (671, 67100, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 1),
   -- Florges - Chilling Water - TM110
@@ -303,6 +321,20 @@ INSERT INTO reference.pokemon_learnsets (
   (678, 67800, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 6),
   -- Meowstic - Tri Attack - TM147
   (678, 67800, 161, 27, NULL, 2, NULL, NULL, 27002147, NULL, 7),
+  -- Meowstic (Female) - Facade - TM109
+  (678, 67801, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 1),
+  -- Meowstic (Female) - Trailblaze - TM115
+  (678, 67801, 885, 27, NULL, 2, NULL, NULL, 27002115, NULL, 2),
+  -- Meowstic (Female) - Pay Day - TM116
+  (678, 67801, 6, 27, NULL, 2, NULL, NULL, 27002116, NULL, 3),
+  -- Meowstic (Female) - Ominous Wind - TM119
+  (678, 67801, 466, 27, NULL, 2, NULL, NULL, 27002119, NULL, 4),
+  -- Meowstic (Female) - Charge Beam - TM130
+  (678, 67801, 451, 27, NULL, 2, NULL, NULL, 27002130, NULL, 5),
+  -- Meowstic (Female) - Fake Out - TM141
+  (678, 67801, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 6),
+  -- Meowstic (Female) - Tri Attack - TM147
+  (678, 67801, 161, 27, NULL, 2, NULL, NULL, 27002147, NULL, 7),
   -- Honedge - Facade - TM109
   (679, 67900, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 1),
   -- Honedge - False Swipe - TM122

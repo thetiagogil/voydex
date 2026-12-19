@@ -5,7 +5,7 @@
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Mega Dimension rows include numeric level-up, evolution-learned, and TM001-TM160 rows for Pokémon/forms first available in the optional Mega Dimension scope, plus TM108-TM160 rows for base ZA Pokémon/forms.
 -- Delta note: Rows exclude Pokémon/forms already seeded in base ZA; base ZA TM machine rows are inherited through the parent content scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -249,98 +249,100 @@ INSERT INTO reference.pokemon_learnsets (
   (254, 25400, 235, 27, NULL, 1, 50, NULL, NULL, NULL, 17),
   -- Sceptile - Leaf Storm - Level 55
   (254, 25400, 437, 27, NULL, 1, 55, NULL, NULL, NULL, 18),
+  -- Sceptile - Shed Tail - Reminder
+  (254, 25400, 880, 27, NULL, 9, NULL, NULL, NULL, NULL, 19),
   -- Sceptile - Dragon Claw - TM002
-  (254, 25400, 337, 27, NULL, 2, NULL, NULL, 26002002, NULL, 19),
+  (254, 25400, 337, 27, NULL, 2, NULL, NULL, 26002002, NULL, 20),
   -- Sceptile - Roar - TM005
-  (254, 25400, 46, 27, NULL, 2, NULL, NULL, 26002005, NULL, 20),
+  (254, 25400, 46, 27, NULL, 2, NULL, NULL, 26002005, NULL, 21),
   -- Sceptile - Brick Break - TM010
-  (254, 25400, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 21),
+  (254, 25400, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 22),
   -- Sceptile - Rock Slide - TM012
-  (254, 25400, 157, 27, NULL, 2, NULL, NULL, 26002012, NULL, 22),
+  (254, 25400, 157, 27, NULL, 2, NULL, NULL, 26002012, NULL, 23),
   -- Sceptile - Protect - TM017
-  (254, 25400, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 23),
+  (254, 25400, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 24),
   -- Sceptile - Aerial Ace - TM022
-  (254, 25400, 332, 27, NULL, 2, NULL, NULL, 26002022, NULL, 24),
+  (254, 25400, 332, 27, NULL, 2, NULL, NULL, 26002022, NULL, 25),
   -- Sceptile - Thunder Punch - TM023
-  (254, 25400, 9, 27, NULL, 2, NULL, NULL, 26002023, NULL, 25),
+  (254, 25400, 9, 27, NULL, 2, NULL, NULL, 26002023, NULL, 26),
   -- Sceptile - Crunch - TM025
-  (254, 25400, 242, 27, NULL, 2, NULL, NULL, 26002025, NULL, 26),
+  (254, 25400, 242, 27, NULL, 2, NULL, NULL, 26002025, NULL, 27),
   -- Sceptile - Energy Ball - TM026
-  (254, 25400, 412, 27, NULL, 2, NULL, NULL, 26002026, NULL, 27),
+  (254, 25400, 412, 27, NULL, 2, NULL, NULL, 26002026, NULL, 28),
   -- Sceptile - Swift - TM027
-  (254, 25400, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 28),
+  (254, 25400, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 29),
   -- Sceptile - Dig - TM028
-  (254, 25400, 91, 27, NULL, 2, NULL, NULL, 26002028, NULL, 29),
+  (254, 25400, 91, 27, NULL, 2, NULL, NULL, 26002028, NULL, 30),
   -- Sceptile - Swords Dance - TM030
-  (254, 25400, 14, 27, NULL, 2, NULL, NULL, 26002030, NULL, 30),
+  (254, 25400, 14, 27, NULL, 2, NULL, NULL, 26002030, NULL, 31),
   -- Sceptile - Double Team - TM032
-  (254, 25400, 104, 27, NULL, 2, NULL, NULL, 26002032, NULL, 31),
+  (254, 25400, 104, 27, NULL, 2, NULL, NULL, 26002032, NULL, 32),
   -- Sceptile - Body Slam - TM033
-  (254, 25400, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 32),
+  (254, 25400, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 33),
   -- Sceptile - Night Slash - TM034
-  (254, 25400, 400, 27, NULL, 2, NULL, NULL, 26002034, NULL, 33),
+  (254, 25400, 400, 27, NULL, 2, NULL, NULL, 26002034, NULL, 34),
   -- Sceptile - Endure - TM035
-  (254, 25400, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 34),
+  (254, 25400, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 35),
   -- Sceptile - Rock Tomb - TM036
-  (254, 25400, 317, 27, NULL, 2, NULL, NULL, 26002036, NULL, 35),
+  (254, 25400, 317, 27, NULL, 2, NULL, NULL, 26002036, NULL, 36),
   -- Sceptile - Bullet Seed - TM040
-  (254, 25400, 331, 27, NULL, 2, NULL, NULL, 26002040, NULL, 36),
+  (254, 25400, 331, 27, NULL, 2, NULL, NULL, 26002040, NULL, 37),
   -- Sceptile - Giga Drain - TM042
-  (254, 25400, 202, 27, NULL, 2, NULL, NULL, 26002042, NULL, 37),
+  (254, 25400, 202, 27, NULL, 2, NULL, NULL, 26002042, NULL, 38),
   -- Sceptile - Hyper Beam - TM044
-  (254, 25400, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 38),
+  (254, 25400, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 39),
   -- Sceptile - Agility - TM047
-  (254, 25400, 97, 27, NULL, 2, NULL, NULL, 26002047, NULL, 39),
+  (254, 25400, 97, 27, NULL, 2, NULL, NULL, 26002047, NULL, 40),
   -- Sceptile - Safeguard - TM051
-  (254, 25400, 219, 27, NULL, 2, NULL, NULL, 26002051, NULL, 40),
+  (254, 25400, 219, 27, NULL, 2, NULL, NULL, 26002051, NULL, 41),
   -- Sceptile - Giga Impact - TM055
-  (254, 25400, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 41),
+  (254, 25400, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 42),
   -- Sceptile - Double-Edge - TM056
-  (254, 25400, 38, 27, NULL, 2, NULL, NULL, 26002056, NULL, 42),
+  (254, 25400, 38, 27, NULL, 2, NULL, NULL, 26002056, NULL, 43),
   -- Sceptile - Solar Beam - TM064
-  (254, 25400, 76, 27, NULL, 2, NULL, NULL, 26002064, NULL, 43),
+  (254, 25400, 76, 27, NULL, 2, NULL, NULL, 26002064, NULL, 44),
   -- Sceptile - Earthquake - TM069
-  (254, 25400, 89, 27, NULL, 2, NULL, NULL, 26002069, NULL, 44),
+  (254, 25400, 89, 27, NULL, 2, NULL, NULL, 26002069, NULL, 45),
   -- Sceptile - Dragon Pulse - TM075
-  (254, 25400, 406, 27, NULL, 2, NULL, NULL, 26002075, NULL, 45),
+  (254, 25400, 406, 27, NULL, 2, NULL, NULL, 26002075, NULL, 46),
   -- Sceptile - Bulldoze - TM078
-  (254, 25400, 523, 27, NULL, 2, NULL, NULL, 26002078, NULL, 46),
+  (254, 25400, 523, 27, NULL, 2, NULL, NULL, 26002078, NULL, 47),
   -- Sceptile - X-Scissor - TM081
-  (254, 25400, 404, 27, NULL, 2, NULL, NULL, 26002081, NULL, 47),
+  (254, 25400, 404, 27, NULL, 2, NULL, NULL, 26002081, NULL, 48),
   -- Sceptile - Substitute - TM085
-  (254, 25400, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 48),
+  (254, 25400, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 49),
   -- Sceptile - Iron Tail - TM087
-  (254, 25400, 231, 27, NULL, 2, NULL, NULL, 26002087, NULL, 49),
+  (254, 25400, 231, 27, NULL, 2, NULL, NULL, 26002087, NULL, 50),
   -- Sceptile - Outrage - TM093
-  (254, 25400, 200, 27, NULL, 2, NULL, NULL, 26002093, NULL, 50),
+  (254, 25400, 200, 27, NULL, 2, NULL, NULL, 26002093, NULL, 51),
   -- Sceptile - Focus Blast - TM102
-  (254, 25400, 411, 27, NULL, 2, NULL, NULL, 26002102, NULL, 51),
+  (254, 25400, 411, 27, NULL, 2, NULL, NULL, 26002102, NULL, 52),
   -- Sceptile - Work Up - TM103
-  (254, 25400, 526, 27, NULL, 2, NULL, NULL, 26002103, NULL, 52),
+  (254, 25400, 526, 27, NULL, 2, NULL, NULL, 26002103, NULL, 53),
   -- Sceptile - Facade - TM109
-  (254, 25400, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 53),
+  (254, 25400, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 54),
   -- Sceptile - Low Sweep - TM113
-  (254, 25400, 490, 27, NULL, 2, NULL, NULL, 27002113, NULL, 54),
+  (254, 25400, 490, 27, NULL, 2, NULL, NULL, 27002113, NULL, 55),
   -- Sceptile - Trailblaze - TM115
-  (254, 25400, 885, 27, NULL, 2, NULL, NULL, 27002115, NULL, 55),
+  (254, 25400, 885, 27, NULL, 2, NULL, NULL, 27002115, NULL, 56),
   -- Sceptile - False Swipe - TM122
-  (254, 25400, 206, 27, NULL, 2, NULL, NULL, 27002122, NULL, 56),
+  (254, 25400, 206, 27, NULL, 2, NULL, NULL, 27002122, NULL, 57),
   -- Sceptile - Seed Bomb - TM128
-  (254, 25400, 402, 27, NULL, 2, NULL, NULL, 27002128, NULL, 57),
+  (254, 25400, 402, 27, NULL, 2, NULL, NULL, 27002128, NULL, 58),
   -- Sceptile - Drain Punch - TM131
-  (254, 25400, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 58),
+  (254, 25400, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 59),
   -- Sceptile - Dual Chop - TM135
-  (254, 25400, 530, 27, NULL, 2, NULL, NULL, 27002135, NULL, 59),
+  (254, 25400, 530, 27, NULL, 2, NULL, NULL, 27002135, NULL, 60),
   -- Sceptile - Scale Shot - TM143
-  (254, 25400, 799, 27, NULL, 2, NULL, NULL, 27002143, NULL, 60),
+  (254, 25400, 799, 27, NULL, 2, NULL, NULL, 27002143, NULL, 61),
   -- Sceptile - Razor Wind - TM145
-  (254, 25400, 13, 27, NULL, 2, NULL, NULL, 27002145, NULL, 61),
+  (254, 25400, 13, 27, NULL, 2, NULL, NULL, 27002145, NULL, 62),
   -- Sceptile - Vacuum Wave - TM150
-  (254, 25400, 410, 27, NULL, 2, NULL, NULL, 27002150, NULL, 62),
+  (254, 25400, 410, 27, NULL, 2, NULL, NULL, 27002150, NULL, 63),
   -- Sceptile - Solar Blade - TM152
-  (254, 25400, 669, 27, NULL, 2, NULL, NULL, 27002152, NULL, 63),
+  (254, 25400, 669, 27, NULL, 2, NULL, NULL, 27002152, NULL, 64),
   -- Sceptile - Frenzy Plant - TM160
-  (254, 25400, 338, 27, NULL, 2, NULL, NULL, 27002160, NULL, 64),
+  (254, 25400, 338, 27, NULL, 2, NULL, NULL, 27002160, NULL, 65),
   -- Torchic - Growl - Level 1
   (255, 25500, 45, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Torchic - Peck - Level 1
@@ -793,76 +795,78 @@ INSERT INTO reference.pokemon_learnsets (
   (259, 25900, 89, 27, NULL, 1, 50, NULL, NULL, NULL, 19),
   -- Marshtomp - Hydro Pump - Level 55
   (259, 25900, 56, 27, NULL, 1, 55, NULL, NULL, NULL, 20),
+  -- Marshtomp - Sand Tomb - Reminder
+  (259, 25900, 328, 27, NULL, 9, NULL, NULL, NULL, NULL, 21),
   -- Marshtomp - Rock Smash - TM004
-  (259, 25900, 249, 27, NULL, 2, NULL, NULL, 26002004, NULL, 21),
+  (259, 25900, 249, 27, NULL, 2, NULL, NULL, 26002004, NULL, 22),
   -- Marshtomp - Roar - TM005
-  (259, 25900, 46, 27, NULL, 2, NULL, NULL, 26002005, NULL, 22),
+  (259, 25900, 46, 27, NULL, 2, NULL, NULL, 26002005, NULL, 23),
   -- Marshtomp - Brick Break - TM010
-  (259, 25900, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 23),
+  (259, 25900, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 24),
   -- Marshtomp - Rock Slide - TM012
-  (259, 25900, 157, 27, NULL, 2, NULL, NULL, 26002012, NULL, 24),
+  (259, 25900, 157, 27, NULL, 2, NULL, NULL, 26002012, NULL, 25),
   -- Marshtomp - Ice Beam - TM013
-  (259, 25900, 58, 27, NULL, 2, NULL, NULL, 26002013, NULL, 25),
+  (259, 25900, 58, 27, NULL, 2, NULL, NULL, 26002013, NULL, 26),
   -- Marshtomp - Protect - TM017
-  (259, 25900, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 26),
+  (259, 25900, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 27),
   -- Marshtomp - Ice Punch - TM024
-  (259, 25900, 8, 27, NULL, 2, NULL, NULL, 26002024, NULL, 27),
+  (259, 25900, 8, 27, NULL, 2, NULL, NULL, 26002024, NULL, 28),
   -- Marshtomp - Dig - TM028
-  (259, 25900, 91, 27, NULL, 2, NULL, NULL, 26002028, NULL, 28),
+  (259, 25900, 91, 27, NULL, 2, NULL, NULL, 26002028, NULL, 29),
   -- Marshtomp - Body Slam - TM033
-  (259, 25900, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 29),
+  (259, 25900, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 30),
   -- Marshtomp - Endure - TM035
-  (259, 25900, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 30),
+  (259, 25900, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 31),
   -- Marshtomp - Rock Tomb - TM036
-  (259, 25900, 317, 27, NULL, 2, NULL, NULL, 26002036, NULL, 31),
+  (259, 25900, 317, 27, NULL, 2, NULL, NULL, 26002036, NULL, 32),
   -- Marshtomp - Stealth Rock - TM037
-  (259, 25900, 446, 27, NULL, 2, NULL, NULL, 26002037, NULL, 32),
+  (259, 25900, 446, 27, NULL, 2, NULL, NULL, 26002037, NULL, 33),
   -- Marshtomp - Water Pulse - TM041
-  (259, 25900, 352, 27, NULL, 2, NULL, NULL, 26002041, NULL, 33),
+  (259, 25900, 352, 27, NULL, 2, NULL, NULL, 26002041, NULL, 34),
   -- Marshtomp - Mud Shot - TM046
-  (259, 25900, 341, 27, NULL, 2, NULL, NULL, 26002046, NULL, 34),
+  (259, 25900, 341, 27, NULL, 2, NULL, NULL, 26002046, NULL, 35),
   -- Marshtomp - Icy Wind - TM049
-  (259, 25900, 196, 27, NULL, 2, NULL, NULL, 26002049, NULL, 35),
+  (259, 25900, 196, 27, NULL, 2, NULL, NULL, 26002049, NULL, 36),
   -- Marshtomp - Earth Power - TM052
-  (259, 25900, 414, 27, NULL, 2, NULL, NULL, 26002052, NULL, 36),
+  (259, 25900, 414, 27, NULL, 2, NULL, NULL, 26002052, NULL, 37),
   -- Marshtomp - Sludge Bomb - TM053
-  (259, 25900, 188, 27, NULL, 2, NULL, NULL, 26002053, NULL, 37),
+  (259, 25900, 188, 27, NULL, 2, NULL, NULL, 26002053, NULL, 38),
   -- Marshtomp - Double-Edge - TM056
-  (259, 25900, 38, 27, NULL, 2, NULL, NULL, 26002056, NULL, 38),
+  (259, 25900, 38, 27, NULL, 2, NULL, NULL, 26002056, NULL, 39),
   -- Marshtomp - Earthquake - TM069
-  (259, 25900, 89, 27, NULL, 2, NULL, NULL, 26002069, NULL, 39),
+  (259, 25900, 89, 27, NULL, 2, NULL, NULL, 26002069, NULL, 40),
   -- Marshtomp - Whirlpool - TM070
-  (259, 25900, 250, 27, NULL, 2, NULL, NULL, 26002070, NULL, 40),
+  (259, 25900, 250, 27, NULL, 2, NULL, NULL, 26002070, NULL, 41),
   -- Marshtomp - Surf - TM073
-  (259, 25900, 57, 27, NULL, 2, NULL, NULL, 26002073, NULL, 41),
+  (259, 25900, 57, 27, NULL, 2, NULL, NULL, 26002073, NULL, 42),
   -- Marshtomp - Liquidation - TM076
-  (259, 25900, 710, 27, NULL, 2, NULL, NULL, 26002076, NULL, 42),
+  (259, 25900, 710, 27, NULL, 2, NULL, NULL, 26002076, NULL, 43),
   -- Marshtomp - Bulldoze - TM078
-  (259, 25900, 523, 27, NULL, 2, NULL, NULL, 26002078, NULL, 43),
+  (259, 25900, 523, 27, NULL, 2, NULL, NULL, 26002078, NULL, 44),
   -- Marshtomp - Substitute - TM085
-  (259, 25900, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 44),
+  (259, 25900, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 45),
   -- Marshtomp - Iron Tail - TM087
-  (259, 25900, 231, 27, NULL, 2, NULL, NULL, 26002087, NULL, 45),
+  (259, 25900, 231, 27, NULL, 2, NULL, NULL, 26002087, NULL, 46),
   -- Marshtomp - Curse - TM091
-  (259, 25900, 174, 27, NULL, 2, NULL, NULL, 26002091, NULL, 46),
+  (259, 25900, 174, 27, NULL, 2, NULL, NULL, 26002091, NULL, 47),
   -- Marshtomp - Hydro Pump - TM096
-  (259, 25900, 56, 27, NULL, 2, NULL, NULL, 26002096, NULL, 47),
+  (259, 25900, 56, 27, NULL, 2, NULL, NULL, 26002096, NULL, 48),
   -- Marshtomp - Waterfall - TM098
-  (259, 25900, 127, 27, NULL, 2, NULL, NULL, 26002098, NULL, 48),
+  (259, 25900, 127, 27, NULL, 2, NULL, NULL, 26002098, NULL, 49),
   -- Marshtomp - Work Up - TM103
-  (259, 25900, 526, 27, NULL, 2, NULL, NULL, 26002103, NULL, 49),
+  (259, 25900, 526, 27, NULL, 2, NULL, NULL, 26002103, NULL, 50),
   -- Marshtomp - Blizzard - TM105
-  (259, 25900, 59, 27, NULL, 2, NULL, NULL, 26002105, NULL, 50),
+  (259, 25900, 59, 27, NULL, 2, NULL, NULL, 26002105, NULL, 51),
   -- Marshtomp - Facade - TM109
-  (259, 25900, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 51),
+  (259, 25900, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 52),
   -- Marshtomp - Chilling Water - TM110
-  (259, 25900, 886, 27, NULL, 2, NULL, NULL, 27002110, NULL, 52),
+  (259, 25900, 886, 27, NULL, 2, NULL, NULL, 27002110, NULL, 53),
   -- Marshtomp - Ancient Power - TM120
-  (259, 25900, 246, 27, NULL, 2, NULL, NULL, 27002120, NULL, 53),
+  (259, 25900, 246, 27, NULL, 2, NULL, NULL, 27002120, NULL, 54),
   -- Marshtomp - Muddy Water - TM140
-  (259, 25900, 330, 27, NULL, 2, NULL, NULL, 27002140, NULL, 54),
+  (259, 25900, 330, 27, NULL, 2, NULL, NULL, 27002140, NULL, 55),
   -- Marshtomp - Scald - TM148
-  (259, 25900, 503, 27, NULL, 2, NULL, NULL, 27002148, NULL, 55),
+  (259, 25900, 503, 27, NULL, 2, NULL, NULL, 27002148, NULL, 56),
   -- Swampert - Tackle - Level 1
   (260, 26000, 33, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Swampert - Bite - Level 1

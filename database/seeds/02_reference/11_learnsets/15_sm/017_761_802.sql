@@ -902,18 +902,16 @@ INSERT INTO reference.pokemon_learnsets (
   (769, 76900, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 39),
   -- Sandygast - Amnesia - Egg
   (769, 76900, 133, 15, NULL, 5, NULL, NULL, NULL, NULL, 40),
-  -- Sandygast - Curse - Egg
-  (769, 76900, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Sandygast - Destiny Bond - Egg
-  (769, 76900, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (769, 76900, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Sandygast - Ancient Power - Egg
-  (769, 76900, 246, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (769, 76900, 246, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Sandygast - Stockpile - Egg
-  (769, 76900, 254, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (769, 76900, 254, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Sandygast - Spit Up - Egg
-  (769, 76900, 255, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (769, 76900, 255, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Sandygast - Swallow - Egg
-  (769, 76900, 256, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (769, 76900, 256, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
 
   -- Palossand - Sand Attack - Level 1
   (770, 77000, 28, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1076,16 +1074,14 @@ INSERT INTO reference.pokemon_learnsets (
   (771, 77100, 164, 15, NULL, 2, NULL, NULL, 15002090, NULL, 33),
   -- Pyukumuku - Confide - TM100
   (771, 77100, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 34),
-  -- Pyukumuku - Spite - Egg
-  (771, 77100, 180, 15, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Pyukumuku - Endure - Egg
-  (771, 77100, 203, 15, NULL, 5, NULL, NULL, NULL, NULL, 36),
+  (771, 77100, 203, 15, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Pyukumuku - Tickle - Egg
-  (771, 77100, 321, 15, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (771, 77100, 321, 15, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Pyukumuku - Bestow - Egg
-  (771, 77100, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (771, 77100, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Pyukumuku - Venom Drench - Egg
-  (771, 77100, 599, 15, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (771, 77100, 599, 15, NULL, 5, NULL, NULL, NULL, NULL, 38),
 
   -- Type: Null - Tackle - Level 1
   (772, 77200, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1859,22 +1855,20 @@ INSERT INTO reference.pokemon_learnsets (
   (778, 77800, 164, 15, NULL, 2, NULL, NULL, 15002090, NULL, 53),
   -- Mimikyu - Trick Room - TM92
   (778, 77800, 433, 15, NULL, 2, NULL, NULL, 15002092, NULL, 54),
-  -- Mimikyu - Surf - TM94
-  (778, 77800, 57, 15, NULL, 2, NULL, NULL, 15002094, NULL, 55),
   -- Mimikyu - Dark Pulse - TM97
-  (778, 77800, 399, 15, NULL, 2, NULL, NULL, 15002097, NULL, 56),
+  (778, 77800, 399, 15, NULL, 2, NULL, NULL, 15002097, NULL, 55),
   -- Mimikyu - Dazzling Gleam - TM99
-  (778, 77800, 605, 15, NULL, 2, NULL, NULL, 15002099, NULL, 57),
+  (778, 77800, 605, 15, NULL, 2, NULL, NULL, 15002099, NULL, 56),
   -- Mimikyu - Confide - TM100
-  (778, 77800, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 58),
+  (778, 77800, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 57),
   -- Mimikyu - Nightmare - Egg
-  (778, 77800, 171, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (778, 77800, 171, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Mimikyu - Curse - Egg
-  (778, 77800, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (778, 77800, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Mimikyu - Destiny Bond - Egg
-  (778, 77800, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (778, 77800, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Mimikyu - Grudge - Egg
-  (778, 77800, 288, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (778, 77800, 288, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
 
   -- Bruxish - Water Gun - Level 1
   (779, 77900, 55, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

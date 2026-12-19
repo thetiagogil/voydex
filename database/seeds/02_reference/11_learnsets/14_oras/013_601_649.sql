@@ -4797,20 +4797,22 @@ INSERT INTO reference.pokemon_learnsets (
   (636, 63600, 393, 14, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Larvesta - Zen Headbutt - Egg
   (636, 63600, 428, 14, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  -- Larvesta - String Shot - Egg
+  (636, 63600, 81, 14, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Larvesta - Snore - Tutor
-  (636, 63600, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 49),
+  (636, 63600, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 50),
   -- Larvesta - Giga Drain - Tutor
-  (636, 63600, 202, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 50),
+  (636, 63600, 202, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
   -- Larvesta - Heat Wave - Tutor
-  (636, 63600, 257, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
+  (636, 63600, 257, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
   -- Larvesta - Signal Beam - Tutor
-  (636, 63600, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
+  (636, 63600, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 53),
   -- Larvesta - Magnet Rise - Tutor
-  (636, 63600, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 53),
+  (636, 63600, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 54),
   -- Larvesta - Zen Headbutt - Tutor
-  (636, 63600, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 54),
+  (636, 63600, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
   -- Larvesta - Bug Bite - Tutor
-  (636, 63600, 450, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
+  (636, 63600, 450, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
   -- Volcarona - Gust - Level 1
   (637, 63700, 16, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Volcarona - Thrash - Level 1

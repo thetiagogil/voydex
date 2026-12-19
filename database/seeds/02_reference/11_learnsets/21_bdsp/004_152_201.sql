@@ -352,6 +352,8 @@ INSERT INTO reference.pokemon_learnsets (
   (154, 15400, 267, 21, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Meganium - Vine Whip - Egg
   (154, 15400, 22, 21, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  -- Meganium - Frenzy Plant - Tutor
+  (154, 15400, 338, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 63),
   -- Cyndaquil - Tackle - Starting Move
   (155, 15500, 33, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Cyndaquil - Leer - Starting Move
@@ -684,6 +686,8 @@ INSERT INTO reference.pokemon_learnsets (
   (157, 15700, 179, 21, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Typhlosion - Thrash - Egg
   (157, 15700, 37, 21, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  -- Typhlosion - Blast Burn - Tutor
+  (157, 15700, 307, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 69),
   -- Totodile - Scratch - Starting Move
   (158, 15800, 10, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Totodile - Leer - Starting Move
@@ -1062,6 +1066,8 @@ INSERT INTO reference.pokemon_learnsets (
   (160, 16000, 232, 21, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Feraligatr - Thrash - Egg
   (160, 16000, 37, 21, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  -- Feraligatr - Hydro Cannon - Tutor
+  (160, 16000, 308, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 72),
   -- Sentret - Scratch - Starting Move
   (161, 16100, 10, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Sentret - Growl - Starting Move

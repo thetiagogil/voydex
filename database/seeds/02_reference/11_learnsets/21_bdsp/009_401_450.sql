@@ -4,7 +4,7 @@
 -- Primary: Bulbapedia Generation VIII raw Pokémon learnset pages for Brilliant Diamond / Shining Pearl.
 -- Cross-check: Serebii BDSP game learnset pages and PokemonDB generation learnset pages where useful.
 -- Machine normalization: Bulbapedia BDSP TM catalog data.
--- Product scope: default-form BDSP direct acquisition rows only; alternate/regional form sections are excluded until separately seeded.
+-- Product scope: default-form BDSP direct acquisition rows only; alternate/regional form sections are excluded until separately seeded, except Sandy and Trash Cloak Wormadam, seeded from the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -1222,6 +1222,200 @@ INSERT INTO reference.pokemon_learnsets (
   (413, 41300, 207, 21, NULL, 2, NULL, NULL, 21002087, NULL, 46),
   -- Wormadam - Substitute - TM90
   (413, 41300, 164, 21, NULL, 2, NULL, NULL, 21002090, NULL, 47),
+  -- Wormadam (Sandy Cloak) - Quiver Dance - Starting Move
+  (413, 41301, 483, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
+  -- Wormadam (Sandy Cloak) - Sucker Punch - Starting Move
+  (413, 41301, 389, 21, NULL, 8, NULL, NULL, NULL, NULL, 2),
+  -- Wormadam (Sandy Cloak) - Tackle - Starting Move
+  (413, 41301, 33, 21, NULL, 8, NULL, NULL, NULL, NULL, 3),
+  -- Wormadam (Sandy Cloak) - Protect - Starting Move
+  (413, 41301, 182, 21, NULL, 8, NULL, NULL, NULL, NULL, 4),
+  -- Wormadam (Sandy Cloak) - Bug Bite - Starting Move
+  (413, 41301, 450, 21, NULL, 8, NULL, NULL, NULL, NULL, 5),
+  -- Wormadam (Sandy Cloak) - Quiver Dance - Evolution
+  (413, 41301, 483, 21, NULL, 7, NULL, NULL, NULL, NULL, 6),
+  -- Wormadam (Sandy Cloak) - Protect - Level 10
+  (413, 41301, 182, 21, NULL, 1, 10, NULL, NULL, NULL, 7),
+  -- Wormadam (Sandy Cloak) - Bug Bite - Level 15
+  (413, 41301, 450, 21, NULL, 1, 15, NULL, NULL, NULL, 8),
+  -- Wormadam (Sandy Cloak) - String Shot - Level 20
+  (413, 41301, 81, 21, NULL, 1, 20, NULL, NULL, NULL, 9),
+  -- Wormadam (Sandy Cloak) - Confusion - Level 23
+  (413, 41301, 93, 21, NULL, 1, 23, NULL, NULL, NULL, 10),
+  -- Wormadam (Sandy Cloak) - Rock Blast - Level 26
+  (413, 41301, 350, 21, NULL, 1, 26, NULL, NULL, NULL, 11),
+  -- Wormadam (Sandy Cloak) - Harden - Level 29
+  (413, 41301, 106, 21, NULL, 1, 29, NULL, NULL, NULL, 12),
+  -- Wormadam (Sandy Cloak) - Psybeam - Level 32
+  (413, 41301, 60, 21, NULL, 1, 32, NULL, NULL, NULL, 13),
+  -- Wormadam (Sandy Cloak) - Infestation - Level 35
+  (413, 41301, 611, 21, NULL, 1, 35, NULL, NULL, NULL, 14),
+  -- Wormadam (Sandy Cloak) - Flail - Level 38
+  (413, 41301, 175, 21, NULL, 1, 38, NULL, NULL, NULL, 15),
+  -- Wormadam (Sandy Cloak) - Attract - Level 41
+  (413, 41301, 213, 21, NULL, 1, 41, NULL, NULL, NULL, 16),
+  -- Wormadam (Sandy Cloak) - Psychic - Level 44
+  (413, 41301, 94, 21, NULL, 1, 44, NULL, NULL, NULL, 17),
+  -- Wormadam (Sandy Cloak) - Fissure - Level 47
+  (413, 41301, 90, 21, NULL, 1, 47, NULL, NULL, NULL, 18),
+  -- Wormadam (Sandy Cloak) - Bug Buzz - Level 50
+  (413, 41301, 405, 21, NULL, 1, 50, NULL, NULL, NULL, 19),
+  -- Wormadam (Sandy Cloak) - Sunny Day - TM11
+  (413, 41301, 241, 21, NULL, 2, NULL, NULL, 21002011, NULL, 20),
+  -- Wormadam (Sandy Cloak) - Hyper Beam - TM15
+  (413, 41301, 63, 21, NULL, 2, NULL, NULL, 21002015, NULL, 21),
+  -- Wormadam (Sandy Cloak) - Protect - TM17
+  (413, 41301, 182, 21, NULL, 2, NULL, NULL, 21002017, NULL, 22),
+  -- Wormadam (Sandy Cloak) - Rain Dance - TM18
+  (413, 41301, 240, 21, NULL, 2, NULL, NULL, 21002018, NULL, 23),
+  -- Wormadam (Sandy Cloak) - Giga Drain - TM19
+  (413, 41301, 202, 21, NULL, 2, NULL, NULL, 21002019, NULL, 24),
+  -- Wormadam (Sandy Cloak) - Safeguard - TM20
+  (413, 41301, 219, 21, NULL, 2, NULL, NULL, 21002020, NULL, 25),
+  -- Wormadam (Sandy Cloak) - Solar Beam - TM22
+  (413, 41301, 76, 21, NULL, 2, NULL, NULL, 21002022, NULL, 26),
+  -- Wormadam (Sandy Cloak) - Earthquake - TM26
+  (413, 41301, 89, 21, NULL, 2, NULL, NULL, 21002026, NULL, 27),
+  -- Wormadam (Sandy Cloak) - Dig - TM28
+  (413, 41301, 91, 21, NULL, 2, NULL, NULL, 21002028, NULL, 28),
+  -- Wormadam (Sandy Cloak) - Psychic - TM29
+  (413, 41301, 94, 21, NULL, 2, NULL, NULL, 21002029, NULL, 29),
+  -- Wormadam (Sandy Cloak) - Shadow Ball - TM30
+  (413, 41301, 247, 21, NULL, 2, NULL, NULL, 21002030, NULL, 30),
+  -- Wormadam (Sandy Cloak) - Double Team - TM32
+  (413, 41301, 104, 21, NULL, 2, NULL, NULL, 21002032, NULL, 31),
+  -- Wormadam (Sandy Cloak) - Sandstorm - TM37
+  (413, 41301, 201, 21, NULL, 2, NULL, NULL, 21002037, NULL, 32),
+  -- Wormadam (Sandy Cloak) - Rock Tomb - TM39
+  (413, 41301, 317, 21, NULL, 2, NULL, NULL, 21002039, NULL, 33),
+  -- Wormadam (Sandy Cloak) - Facade - TM42
+  (413, 41301, 263, 21, NULL, 2, NULL, NULL, 21002042, NULL, 34),
+  -- Wormadam (Sandy Cloak) - Rest - TM44
+  (413, 41301, 156, 21, NULL, 2, NULL, NULL, 21002044, NULL, 35),
+  -- Wormadam (Sandy Cloak) - Attract - TM45
+  (413, 41301, 213, 21, NULL, 2, NULL, NULL, 21002045, NULL, 36),
+  -- Wormadam (Sandy Cloak) - Thief - TM46
+  (413, 41301, 168, 21, NULL, 2, NULL, NULL, 21002046, NULL, 37),
+  -- Wormadam (Sandy Cloak) - Skill Swap - TM48
+  (413, 41301, 285, 21, NULL, 2, NULL, NULL, 21002048, NULL, 38),
+  -- Wormadam (Sandy Cloak) - Endure - TM58
+  (413, 41301, 203, 21, NULL, 2, NULL, NULL, 21002058, NULL, 39),
+  -- Wormadam (Sandy Cloak) - Bug Buzz - TM62
+  (413, 41301, 405, 21, NULL, 2, NULL, NULL, 21002062, NULL, 40),
+  -- Wormadam (Sandy Cloak) - Giga Impact - TM68
+  (413, 41301, 416, 21, NULL, 2, NULL, NULL, 21002068, NULL, 41),
+  -- Wormadam (Sandy Cloak) - Flash - TM70
+  (413, 41301, 148, 21, NULL, 2, NULL, NULL, 21002070, NULL, 42),
+  -- Wormadam (Sandy Cloak) - Stealth Rock - TM76
+  (413, 41301, 446, 21, NULL, 2, NULL, NULL, 21002076, NULL, 43),
+  -- Wormadam (Sandy Cloak) - Psych Up - TM77
+  (413, 41301, 244, 21, NULL, 2, NULL, NULL, 21002077, NULL, 44),
+  -- Wormadam (Sandy Cloak) - Sleep Talk - TM82
+  (413, 41301, 214, 21, NULL, 2, NULL, NULL, 21002082, NULL, 45),
+  -- Wormadam (Sandy Cloak) - Bulldoze - TM83
+  (413, 41301, 523, 21, NULL, 2, NULL, NULL, 21002083, NULL, 46),
+  -- Wormadam (Sandy Cloak) - Dream Eater - TM85
+  (413, 41301, 138, 21, NULL, 2, NULL, NULL, 21002085, NULL, 47),
+  -- Wormadam (Sandy Cloak) - Swagger - TM87
+  (413, 41301, 207, 21, NULL, 2, NULL, NULL, 21002087, NULL, 48),
+  -- Wormadam (Sandy Cloak) - Substitute - TM90
+  (413, 41301, 164, 21, NULL, 2, NULL, NULL, 21002090, NULL, 49),
+  -- Wormadam (Trash Cloak) - Quiver Dance - Starting Move
+  (413, 41302, 483, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
+  -- Wormadam (Trash Cloak) - Metal Burst - Starting Move
+  (413, 41302, 368, 21, NULL, 8, NULL, NULL, NULL, NULL, 2),
+  -- Wormadam (Trash Cloak) - Sucker Punch - Starting Move
+  (413, 41302, 389, 21, NULL, 8, NULL, NULL, NULL, NULL, 3),
+  -- Wormadam (Trash Cloak) - Tackle - Starting Move
+  (413, 41302, 33, 21, NULL, 8, NULL, NULL, NULL, NULL, 4),
+  -- Wormadam (Trash Cloak) - Protect - Starting Move
+  (413, 41302, 182, 21, NULL, 8, NULL, NULL, NULL, NULL, 5),
+  -- Wormadam (Trash Cloak) - Bug Bite - Starting Move
+  (413, 41302, 450, 21, NULL, 8, NULL, NULL, NULL, NULL, 6),
+  -- Wormadam (Trash Cloak) - Quiver Dance - Evolution
+  (413, 41302, 483, 21, NULL, 7, NULL, NULL, NULL, NULL, 7),
+  -- Wormadam (Trash Cloak) - Protect - Level 10
+  (413, 41302, 182, 21, NULL, 1, 10, NULL, NULL, NULL, 8),
+  -- Wormadam (Trash Cloak) - Bug Bite - Level 15
+  (413, 41302, 450, 21, NULL, 1, 15, NULL, NULL, NULL, 9),
+  -- Wormadam (Trash Cloak) - String Shot - Level 20
+  (413, 41302, 81, 21, NULL, 1, 20, NULL, NULL, NULL, 10),
+  -- Wormadam (Trash Cloak) - Confusion - Level 23
+  (413, 41302, 93, 21, NULL, 1, 23, NULL, NULL, NULL, 11),
+  -- Wormadam (Trash Cloak) - Metal Burst - Level 26
+  (413, 41302, 368, 21, NULL, 1, 26, NULL, NULL, NULL, 12),
+  -- Wormadam (Trash Cloak) - Metal Sound - Level 29
+  (413, 41302, 319, 21, NULL, 1, 29, NULL, NULL, NULL, 13),
+  -- Wormadam (Trash Cloak) - Psybeam - Level 32
+  (413, 41302, 60, 21, NULL, 1, 32, NULL, NULL, NULL, 14),
+  -- Wormadam (Trash Cloak) - Infestation - Level 35
+  (413, 41302, 611, 21, NULL, 1, 35, NULL, NULL, NULL, 15),
+  -- Wormadam (Trash Cloak) - Flail - Level 38
+  (413, 41302, 175, 21, NULL, 1, 38, NULL, NULL, NULL, 16),
+  -- Wormadam (Trash Cloak) - Attract - Level 41
+  (413, 41302, 213, 21, NULL, 1, 41, NULL, NULL, NULL, 17),
+  -- Wormadam (Trash Cloak) - Psychic - Level 44
+  (413, 41302, 94, 21, NULL, 1, 44, NULL, NULL, NULL, 18),
+  -- Wormadam (Trash Cloak) - Iron Head - Level 47
+  (413, 41302, 442, 21, NULL, 1, 47, NULL, NULL, NULL, 19),
+  -- Wormadam (Trash Cloak) - Bug Buzz - Level 50
+  (413, 41302, 405, 21, NULL, 1, 50, NULL, NULL, NULL, 20),
+  -- Wormadam (Trash Cloak) - Sunny Day - TM11
+  (413, 41302, 241, 21, NULL, 2, NULL, NULL, 21002011, NULL, 21),
+  -- Wormadam (Trash Cloak) - Hyper Beam - TM15
+  (413, 41302, 63, 21, NULL, 2, NULL, NULL, 21002015, NULL, 22),
+  -- Wormadam (Trash Cloak) - Protect - TM17
+  (413, 41302, 182, 21, NULL, 2, NULL, NULL, 21002017, NULL, 23),
+  -- Wormadam (Trash Cloak) - Rain Dance - TM18
+  (413, 41302, 240, 21, NULL, 2, NULL, NULL, 21002018, NULL, 24),
+  -- Wormadam (Trash Cloak) - Giga Drain - TM19
+  (413, 41302, 202, 21, NULL, 2, NULL, NULL, 21002019, NULL, 25),
+  -- Wormadam (Trash Cloak) - Safeguard - TM20
+  (413, 41302, 219, 21, NULL, 2, NULL, NULL, 21002020, NULL, 26),
+  -- Wormadam (Trash Cloak) - Solar Beam - TM22
+  (413, 41302, 76, 21, NULL, 2, NULL, NULL, 21002022, NULL, 27),
+  -- Wormadam (Trash Cloak) - Dig - TM28
+  (413, 41302, 91, 21, NULL, 2, NULL, NULL, 21002028, NULL, 28),
+  -- Wormadam (Trash Cloak) - Psychic - TM29
+  (413, 41302, 94, 21, NULL, 2, NULL, NULL, 21002029, NULL, 29),
+  -- Wormadam (Trash Cloak) - Shadow Ball - TM30
+  (413, 41302, 247, 21, NULL, 2, NULL, NULL, 21002030, NULL, 30),
+  -- Wormadam (Trash Cloak) - Double Team - TM32
+  (413, 41302, 104, 21, NULL, 2, NULL, NULL, 21002032, NULL, 31),
+  -- Wormadam (Trash Cloak) - Facade - TM42
+  (413, 41302, 263, 21, NULL, 2, NULL, NULL, 21002042, NULL, 32),
+  -- Wormadam (Trash Cloak) - Rest - TM44
+  (413, 41302, 156, 21, NULL, 2, NULL, NULL, 21002044, NULL, 33),
+  -- Wormadam (Trash Cloak) - Attract - TM45
+  (413, 41302, 213, 21, NULL, 2, NULL, NULL, 21002045, NULL, 34),
+  -- Wormadam (Trash Cloak) - Thief - TM46
+  (413, 41302, 168, 21, NULL, 2, NULL, NULL, 21002046, NULL, 35),
+  -- Wormadam (Trash Cloak) - Skill Swap - TM48
+  (413, 41302, 285, 21, NULL, 2, NULL, NULL, 21002048, NULL, 36),
+  -- Wormadam (Trash Cloak) - Endure - TM58
+  (413, 41302, 203, 21, NULL, 2, NULL, NULL, 21002058, NULL, 37),
+  -- Wormadam (Trash Cloak) - Bug Buzz - TM62
+  (413, 41302, 405, 21, NULL, 2, NULL, NULL, 21002062, NULL, 38),
+  -- Wormadam (Trash Cloak) - Giga Impact - TM68
+  (413, 41302, 416, 21, NULL, 2, NULL, NULL, 21002068, NULL, 39),
+  -- Wormadam (Trash Cloak) - Flash - TM70
+  (413, 41302, 148, 21, NULL, 2, NULL, NULL, 21002070, NULL, 40),
+  -- Wormadam (Trash Cloak) - Gyro Ball - TM74
+  (413, 41302, 360, 21, NULL, 2, NULL, NULL, 21002074, NULL, 41),
+  -- Wormadam (Trash Cloak) - Stealth Rock - TM76
+  (413, 41302, 446, 21, NULL, 2, NULL, NULL, 21002076, NULL, 42),
+  -- Wormadam (Trash Cloak) - Psych Up - TM77
+  (413, 41302, 244, 21, NULL, 2, NULL, NULL, 21002077, NULL, 43),
+  -- Wormadam (Trash Cloak) - Sleep Talk - TM82
+  (413, 41302, 214, 21, NULL, 2, NULL, NULL, 21002082, NULL, 44),
+  -- Wormadam (Trash Cloak) - Dream Eater - TM85
+  (413, 41302, 138, 21, NULL, 2, NULL, NULL, 21002085, NULL, 45),
+  -- Wormadam (Trash Cloak) - Swagger - TM87
+  (413, 41302, 207, 21, NULL, 2, NULL, NULL, 21002087, NULL, 46),
+  -- Wormadam (Trash Cloak) - Substitute - TM90
+  (413, 41302, 164, 21, NULL, 2, NULL, NULL, 21002090, NULL, 47),
+  -- Wormadam (Trash Cloak) - Flash Cannon - TM91
+  (413, 41302, 430, 21, NULL, 2, NULL, NULL, 21002091, NULL, 48),
   -- Mothim - Quiver Dance - Starting Move
   (414, 41400, 483, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Mothim - Tackle - Starting Move
@@ -4400,6 +4594,8 @@ INSERT INTO reference.pokemon_learnsets (
   (443, 44300, 37, 21, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Gible - Twister - Egg
   (443, 44300, 239, 21, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  -- Gible - Draco Meteor - Tutor
+  (443, 44300, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 55),
   -- Gabite - Dual Chop - Starting Move
   (444, 44400, 530, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Gabite - Sand Tomb - Starting Move
@@ -4510,6 +4706,8 @@ INSERT INTO reference.pokemon_learnsets (
   (444, 44400, 37, 21, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Gabite - Twister - Egg
   (444, 44400, 239, 21, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  -- Gabite - Draco Meteor - Tutor
+  (444, 44400, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 56),
   -- Garchomp - Crunch - Starting Move
   (445, 44500, 242, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Garchomp - Dual Chop - Starting Move
@@ -4640,6 +4838,8 @@ INSERT INTO reference.pokemon_learnsets (
   (445, 44500, 37, 21, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Garchomp - Twister - Egg
   (445, 44500, 239, 21, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  -- Garchomp - Draco Meteor - Tutor
+  (445, 44500, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 66),
   -- Munchlax - Lick - Starting Move
   (446, 44600, 122, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Munchlax - Tackle - Starting Move

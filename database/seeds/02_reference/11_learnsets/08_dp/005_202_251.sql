@@ -14,7 +14,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 202-251
--- Rows: 2748
+-- Rows: 2739
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -1163,24 +1163,22 @@ VALUES
   (211, 21100, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 49),
   -- Qwilfish - Surf - HM03
   (211, 21100, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 50),
-  -- Qwilfish - Defog - HM05
-  (211, 21100, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 51),
   -- Qwilfish - Waterfall - HM07
-  (211, 21100, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 52),
+  (211, 21100, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 51),
   -- Qwilfish - Supersonic - Egg
-  (211, 21100, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (211, 21100, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Qwilfish - Bubble Beam - Egg
-  (211, 21100, 61, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (211, 21100, 61, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Qwilfish - Haze - Egg
-  (211, 21100, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (211, 21100, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Qwilfish - Flail - Egg
-  (211, 21100, 175, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (211, 21100, 175, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Qwilfish - Astonish - Egg
-  (211, 21100, 310, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (211, 21100, 310, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Qwilfish - Signal Beam - Egg
-  (211, 21100, 324, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (211, 21100, 324, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Qwilfish - Poison Jab - Egg
-  (211, 21100, 398, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (211, 21100, 398, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Scizor - Leer - Level 1
   (212, 21200, 43, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Scizor - Quick Attack - Level 1
@@ -1615,34 +1613,32 @@ VALUES
   (215, 21500, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 59),
   -- Sneasel - Strength - HM04
   (215, 21500, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 60),
-  -- Sneasel - Defog - HM05
-  (215, 21500, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 61),
   -- Sneasel - Rock Smash - HM06
-  (215, 21500, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 62),
+  (215, 21500, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 61),
   -- Sneasel - Ice Punch - Egg
-  (215, 21500, 8, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (215, 21500, 8, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Sneasel - Bite - Egg
-  (215, 21500, 44, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (215, 21500, 44, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Sneasel - Counter - Egg
-  (215, 21500, 68, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (215, 21500, 68, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Sneasel - Reflect - Egg
-  (215, 21500, 115, 8, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (215, 21500, 115, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Sneasel - Spite - Egg
-  (215, 21500, 180, 8, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (215, 21500, 180, 8, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Sneasel - Foresight - Egg
-  (215, 21500, 193, 8, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (215, 21500, 193, 8, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Sneasel - Pursuit - Egg
-  (215, 21500, 228, 8, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (215, 21500, 228, 8, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Sneasel - Fake Out - Egg
-  (215, 21500, 252, 8, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  (215, 21500, 252, 8, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Sneasel - Crush Claw - Egg
-  (215, 21500, 306, 8, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  (215, 21500, 306, 8, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Sneasel - Punishment - Egg
-  (215, 21500, 386, 8, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  (215, 21500, 386, 8, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Sneasel - Ice Shard - Egg
-  (215, 21500, 420, 8, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  (215, 21500, 420, 8, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Sneasel - Double Hit - Egg
-  (215, 21500, 458, 8, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  (215, 21500, 458, 8, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Teddiursa - Scratch - Level 1
   (216, 21600, 10, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Teddiursa - Leer - Level 1
@@ -2405,30 +2401,28 @@ VALUES
   (222, 22200, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 53),
   -- Corsola - Strength - HM04
   (222, 22200, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 54),
-  -- Corsola - Defog - HM05
-  (222, 22200, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 55),
   -- Corsola - Rock Smash - HM06
-  (222, 22200, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 56),
+  (222, 22200, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 55),
   -- Corsola - Mist - Egg
-  (222, 22200, 54, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (222, 22200, 54, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Corsola - Screech - Egg
-  (222, 22200, 103, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (222, 22200, 103, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Corsola - Confuse Ray - Egg
-  (222, 22200, 109, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (222, 22200, 109, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Corsola - Barrier - Egg
-  (222, 22200, 112, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (222, 22200, 112, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Corsola - Amnesia - Egg
-  (222, 22200, 133, 8, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (222, 22200, 133, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Corsola - Rock Slide - Egg
-  (222, 22200, 157, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (222, 22200, 157, 8, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Corsola - Nature Power - Egg
-  (222, 22200, 267, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (222, 22200, 267, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Corsola - Ingrain - Egg
-  (222, 22200, 275, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (222, 22200, 275, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Corsola - Icicle Spear - Egg
-  (222, 22200, 333, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (222, 22200, 333, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Corsola - Aqua Ring - Egg
-  (222, 22200, 392, 8, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (222, 22200, 392, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Remoraid - Water Gun - Level 1
   (223, 22300, 55, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Remoraid - Lock-On - Level 6
@@ -2513,28 +2507,26 @@ VALUES
   (223, 22300, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 41),
   -- Remoraid - Surf - HM03
   (223, 22300, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 42),
-  -- Remoraid - Defog - HM05
-  (223, 22300, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 43),
   -- Remoraid - Waterfall - HM07
-  (223, 22300, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 44),
+  (223, 22300, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 43),
   -- Remoraid - Supersonic - Egg
-  (223, 22300, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (223, 22300, 48, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Remoraid - Aurora Beam - Egg
-  (223, 22300, 62, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (223, 22300, 62, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Remoraid - Thunder Wave - Egg
-  (223, 22300, 86, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (223, 22300, 86, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Remoraid - Screech - Egg
-  (223, 22300, 103, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (223, 22300, 103, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Remoraid - Haze - Egg
-  (223, 22300, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (223, 22300, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Remoraid - Snore - Egg
-  (223, 22300, 173, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (223, 22300, 173, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Remoraid - Flail - Egg
-  (223, 22300, 175, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (223, 22300, 175, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Remoraid - Octazooka - Egg
-  (223, 22300, 190, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (223, 22300, 190, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Remoraid - Rock Blast - Egg
-  (223, 22300, 350, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (223, 22300, 350, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Octillery - Water Gun - Level 1
   (224, 22400, 55, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Octillery - Psybeam - Level 1
@@ -2641,10 +2633,8 @@ VALUES
   (224, 22400, 430, 8, NULL, 2, NULL, NULL, 8002091, NULL, 52),
   -- Octillery - Surf - HM03
   (224, 22400, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 53),
-  -- Octillery - Defog - HM05
-  (224, 22400, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 54),
   -- Octillery - Waterfall - HM07
-  (224, 22400, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 55),
+  (224, 22400, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 54),
   -- Delibird - Present - Level 1
   (225, 22500, 217, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Delibird - Focus Punch - TM01
@@ -2841,10 +2831,8 @@ VALUES
   (226, 22600, 243, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Mantine - Mud Sport - Egg
   (226, 22600, 300, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Mantine - Signal Beam - Egg
-  (226, 22600, 324, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Mantine - Water Sport - Egg
-  (226, 22600, 346, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (226, 22600, 346, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Skarmory - Leer - Level 1
   (227, 22700, 43, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Skarmory - Peck - Level 1
@@ -3281,12 +3269,10 @@ VALUES
   (230, 23000, 430, 8, NULL, 2, NULL, NULL, 8002091, NULL, 42),
   -- Kingdra - Surf - HM03
   (230, 23000, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 43),
-  -- Kingdra - Defog - HM05
-  (230, 23000, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 44),
   -- Kingdra - Waterfall - HM07
-  (230, 23000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 45),
+  (230, 23000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 44),
   -- Kingdra - Draco Meteor - Tutor
-  (230, 23000, 434, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 46),
+  (230, 23000, 434, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 45),
   -- Phanpy - Tackle - Level 1
   (231, 23100, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Phanpy - Growl - Level 1
@@ -4311,34 +4297,32 @@ VALUES
   (241, 24100, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 55),
   -- Miltank - Strength - HM04
   (241, 24100, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 56),
-  -- Miltank - Defog - HM05
-  (241, 24100, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 57),
   -- Miltank - Rock Smash - HM06
-  (241, 24100, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 58),
+  (241, 24100, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 57),
   -- Miltank - Double-Edge - Egg
-  (241, 24100, 38, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (241, 24100, 38, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Miltank - Seismic Toss - Egg
-  (241, 24100, 69, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (241, 24100, 69, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Miltank - Dizzy Punch - Egg
-  (241, 24100, 146, 8, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (241, 24100, 146, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Miltank - Curse - Egg
-  (241, 24100, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (241, 24100, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Miltank - Reversal - Egg
-  (241, 24100, 179, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (241, 24100, 179, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Miltank - Endure - Egg
-  (241, 24100, 203, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (241, 24100, 203, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Miltank - Sleep Talk - Egg
-  (241, 24100, 214, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (241, 24100, 214, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Miltank - Present - Egg
-  (241, 24100, 217, 8, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (241, 24100, 217, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Miltank - Psych Up - Egg
-  (241, 24100, 244, 8, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (241, 24100, 244, 8, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Miltank - Helping Hand - Egg
-  (241, 24100, 270, 8, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (241, 24100, 270, 8, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Miltank - Hammer Arm - Egg
-  (241, 24100, 359, 8, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (241, 24100, 359, 8, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Miltank - Punishment - Egg
-  (241, 24100, 386, 8, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  (241, 24100, 386, 8, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Blissey - Pound - Level 1
   (242, 24200, 1, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Blissey - Growl - Level 1
@@ -5139,12 +5123,10 @@ VALUES
   (248, 24800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 72),
   -- Tyranitar - Strength - HM04
   (248, 24800, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 73),
-  -- Tyranitar - Defog - HM05
-  (248, 24800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 74),
   -- Tyranitar - Rock Smash - HM06
-  (248, 24800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 75),
+  (248, 24800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 74),
   -- Tyranitar - Rock Climb - HM08
-  (248, 24800, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 76),
+  (248, 24800, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 75),
   -- Lugia - Whirlwind - Level 1
   (249, 24900, 18, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Lugia - Safeguard - Level 9

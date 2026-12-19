@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black 2 / White 2
 -- Pokémon: #351-#400
--- Rows: 3081
+-- Rows: 3080
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black 2 / White 2 seed.
@@ -1132,50 +1132,48 @@ VALUES
   (358, 35800, 248, 12, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Chimecho - Hypnosis - Egg Move
   (358, 35800, 95, 12, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Chimecho - Recover - Egg Move
-  (358, 35800, 105, 12, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Chimecho - Skill Swap - Egg Move
-  (358, 35800, 285, 12, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (358, 35800, 285, 12, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Chimecho - Stored Power - Egg Move
-  (358, 35800, 500, 12, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (358, 35800, 500, 12, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Chimecho - Wish - Egg Move
-  (358, 35800, 273, 12, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (358, 35800, 273, 12, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Chimecho - Bind - Move Tutor
-  (358, 35800, 20, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 57),
+  (358, 35800, 20, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 56),
   -- Chimecho - Gravity - Move Tutor
-  (358, 35800, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 58),
+  (358, 35800, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 57),
   -- Chimecho - Heal Bell - Move Tutor
-  (358, 35800, 215, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
+  (358, 35800, 215, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 58),
   -- Chimecho - Helping Hand - Move Tutor
-  (358, 35800, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
+  (358, 35800, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
   -- Chimecho - Hyper Voice - Move Tutor
-  (358, 35800, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 61),
+  (358, 35800, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
   -- Chimecho - Icy Wind - Move Tutor
-  (358, 35800, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 62),
+  (358, 35800, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 61),
   -- Chimecho - Knock Off - Move Tutor
-  (358, 35800, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 63),
+  (358, 35800, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 62),
   -- Chimecho - Last Resort - Move Tutor
-  (358, 35800, 387, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 64),
+  (358, 35800, 387, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 63),
   -- Chimecho - Magic Coat - Move Tutor
-  (358, 35800, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
+  (358, 35800, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 64),
   -- Chimecho - Recycle - Move Tutor
-  (358, 35800, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
+  (358, 35800, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
   -- Chimecho - Signal Beam - Move Tutor
-  (358, 35800, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
+  (358, 35800, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
   -- Chimecho - Skill Swap - Move Tutor
-  (358, 35800, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
+  (358, 35800, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
   -- Chimecho - Sleep Talk - Move Tutor
-  (358, 35800, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
+  (358, 35800, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
   -- Chimecho - Snatch - Move Tutor
-  (358, 35800, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
+  (358, 35800, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
   -- Chimecho - Snore - Move Tutor
-  (358, 35800, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
+  (358, 35800, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
   -- Chimecho - Trick - Move Tutor
-  (358, 35800, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
+  (358, 35800, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
   -- Chimecho - Uproar - Move Tutor
-  (358, 35800, 253, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
+  (358, 35800, 253, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
   -- Chimecho - Zen Headbutt - Move Tutor
-  (358, 35800, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
+  (358, 35800, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
   -- Absol - Scratch - Level 1
   (359, 35900, 10, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Absol - Feint - Level 1

@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: HeartGold / SoulSilver
 -- Pokémon: #152-#201
--- Rows: 3125
+-- Rows: 3120
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this HeartGold / SoulSilver seed.
@@ -4051,64 +4051,54 @@ VALUES
   (183, 18300, 249, 10, NULL, 3, NULL, NULL, 10003006, NULL, 42),
   -- Marill - Waterfall - HM07
   (183, 18300, 127, 10, NULL, 3, NULL, NULL, 10003007, NULL, 43),
-  -- Marill - Slam - Egg
-  (183, 18300, 21, 10, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Marill - Body Slam - Egg
-  (183, 18300, 34, 10, NULL, 5, NULL, NULL, NULL, NULL, 45),
-  -- Marill - Sing - Egg
-  (183, 18300, 47, 10, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (183, 18300, 34, 10, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Marill - Supersonic - Egg
-  (183, 18300, 48, 10, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (183, 18300, 48, 10, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Marill - Light Screen - Egg
-  (183, 18300, 113, 10, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (183, 18300, 113, 10, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Marill - Amnesia - Egg
-  (183, 18300, 133, 10, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (183, 18300, 133, 10, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Marill - Substitute - Egg
-  (183, 18300, 164, 10, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (183, 18300, 164, 10, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Marill - Belly Drum - Egg
-  (183, 18300, 187, 10, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (183, 18300, 187, 10, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Marill - Perish Song - Egg
-  (183, 18300, 195, 10, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (183, 18300, 195, 10, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Marill - Present - Egg
-  (183, 18300, 217, 10, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Marill - Encore - Egg
-  (183, 18300, 227, 10, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (183, 18300, 217, 10, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Marill - Future Sight - Egg
-  (183, 18300, 248, 10, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (183, 18300, 248, 10, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Marill - Superpower - Egg
-  (183, 18300, 276, 10, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (183, 18300, 276, 10, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Marill - Refresh - Egg
-  (183, 18300, 287, 10, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Marill - Fake Tears - Egg
-  (183, 18300, 313, 10, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Marill - Tickle - Egg
-  (183, 18300, 321, 10, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (183, 18300, 287, 10, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Marill - Aqua Jet - Egg
-  (183, 18300, 453, 10, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (183, 18300, 453, 10, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Marill - Ice Punch - Tutor
-  (183, 18300, 8, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 61),
+  (183, 18300, 8, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 56),
   -- Marill - Headbutt - Tutor
-  (183, 18300, 29, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 62),
+  (183, 18300, 29, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 57),
   -- Marill - Swift - Tutor
-  (183, 18300, 129, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 63),
+  (183, 18300, 129, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 58),
   -- Marill - Snore - Tutor
-  (183, 18300, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 64),
+  (183, 18300, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 59),
   -- Marill - Mud-Slap - Tutor
-  (183, 18300, 189, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 65),
+  (183, 18300, 189, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 60),
   -- Marill - Icy Wind - Tutor
-  (183, 18300, 196, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 66),
+  (183, 18300, 196, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 61),
   -- Marill - Rollout - Tutor
-  (183, 18300, 205, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 67),
+  (183, 18300, 205, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 62),
   -- Marill - Helping Hand - Tutor
-  (183, 18300, 270, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 68),
+  (183, 18300, 270, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 63),
   -- Marill - Superpower - Tutor
-  (183, 18300, 276, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 69),
+  (183, 18300, 276, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 64),
   -- Marill - Knock Off - Tutor
-  (183, 18300, 282, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 70),
+  (183, 18300, 282, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 65),
   -- Marill - Dive - Tutor
-  (183, 18300, 291, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 71),
+  (183, 18300, 291, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 66),
   -- Marill - Aqua Tail - Tutor
-  (183, 18300, 401, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 72),
+  (183, 18300, 401, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 67),
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 10, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Azumarill - Tail Whip - Level 1

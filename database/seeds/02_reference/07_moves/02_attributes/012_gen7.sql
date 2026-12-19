@@ -52,7 +52,7 @@ VALUES
   -- Catastropika Generation VII
   (658, 7, 4, 210, NULL, 1, 0, 'physical', 'Pikachu''s own Z-Move. A plain attack with no added effect.'),
   -- Shore Up Generation VII
-  (659, 7, 9, NULL, NULL, 5, 0, 'status', 'Restores half of the user''s max HP, or more in a sandstorm.'),
+  (659, 7, 9, NULL, NULL, 10, 0, 'status', 'Restores half of the user''s max HP, or more in a sandstorm.'),
   -- First Impression Generation VII
   (660, 7, 12, 90, 100, 10, 2, 'physical', 'Strikes first (+2 priority). Works only on the user''s first turn out.'),
   -- Baneful Bunker Generation VII

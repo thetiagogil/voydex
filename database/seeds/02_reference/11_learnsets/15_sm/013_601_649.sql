@@ -1617,10 +1617,8 @@ INSERT INTO reference.pokemon_learnsets (
   (616, 61600, 228, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Shelmet - Feint - Egg
   (616, 61600, 364, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Shelmet - Toxic Spikes - Egg
-  (616, 61600, 390, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Shelmet - Guard Split - Egg
-  (616, 61600, 470, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (616, 61600, 470, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
 
   -- Accelgor - Absorb - Level 1
   (617, 61700, 71, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2781,10 +2779,8 @@ INSERT INTO reference.pokemon_learnsets (
   (626, 62600, 431, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Bouffalant - Iron Head - Egg
   (626, 62600, 442, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Bouffalant - Cotton Guard - Egg
-  (626, 62600, 538, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Bouffalant - Belch - Egg
-  (626, 62600, 562, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (626, 62600, 562, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
 
   -- Rufflet - Leer - Level 1
   (627, 62700, 43, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3522,10 +3518,8 @@ INSERT INTO reference.pokemon_learnsets (
   (633, 63300, 457, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Deino - Double Hit - Egg
   (633, 63300, 458, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Deino - Belch - Egg
-  (633, 63300, 562, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Deino - Draco Meteor - Tutor
-  (633, 63300, 434, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 53),
+  (633, 63300, 434, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 52),
 
   -- Zweilous - Bite - Level 1
   (634, 63400, 44, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

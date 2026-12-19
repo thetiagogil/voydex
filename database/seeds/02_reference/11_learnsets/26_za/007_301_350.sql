@@ -4,7 +4,7 @@
 -- Primary: Bulbapedia Pokémon Legends: Z-A Generation IX learnset raw pages.
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Base ZA rows include numeric level-up, evolution-learned, and TM001-TM107 rows for Pokémon/forms available in the base ZA scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -238,8 +238,8 @@ INSERT INTO reference.pokemon_learnsets (
   (304, 30400, 103, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Aron - Harden - Level 1
   (304, 30400, 106, 26, NULL, 1, 1, NULL, NULL, NULL, 3),
-  -- Aron - Metal Claw - Level 7
-  (304, 30400, 232, 26, NULL, 1, 7, NULL, NULL, NULL, 4),
+  -- Aron - Metal Claw - Level 4
+  (304, 30400, 232, 26, NULL, 1, 4, NULL, NULL, NULL, 4),
   -- Aron - Rock Tomb - Level 8
   (304, 30400, 317, 26, NULL, 1, 8, NULL, NULL, NULL, 5),
   -- Aron - Roar - Level 12
@@ -310,8 +310,8 @@ INSERT INTO reference.pokemon_learnsets (
   (305, 30500, 103, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Lairon - Harden - Level 1
   (305, 30500, 106, 26, NULL, 1, 1, NULL, NULL, NULL, 3),
-  -- Lairon - Metal Claw - Level 7
-  (305, 30500, 232, 26, NULL, 1, 7, NULL, NULL, NULL, 4),
+  -- Lairon - Metal Claw - Level 4
+  (305, 30500, 232, 26, NULL, 1, 4, NULL, NULL, NULL, 4),
   -- Lairon - Rock Tomb - Level 8
   (305, 30500, 317, 26, NULL, 1, 8, NULL, NULL, NULL, 5),
   -- Lairon - Roar - Level 12
@@ -384,8 +384,8 @@ INSERT INTO reference.pokemon_learnsets (
   (306, 30600, 103, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Aggron - Harden - Level 1
   (306, 30600, 106, 26, NULL, 1, 1, NULL, NULL, NULL, 3),
-  -- Aggron - Metal Claw - Level 7
-  (306, 30600, 232, 26, NULL, 1, 7, NULL, NULL, NULL, 4),
+  -- Aggron - Metal Claw - Level 4
+  (306, 30600, 232, 26, NULL, 1, 4, NULL, NULL, NULL, 4),
   -- Aggron - Rock Tomb - Level 8
   (306, 30600, 317, 26, NULL, 1, 8, NULL, NULL, NULL, 5),
   -- Aggron - Roar - Level 12
@@ -606,68 +606,74 @@ INSERT INTO reference.pokemon_learnsets (
   (308, 30800, 105, 26, NULL, 1, 41, NULL, NULL, NULL, 12),
   -- Medicham - Dynamic Punch - Level 52
   (308, 30800, 223, 26, NULL, 1, 52, NULL, NULL, NULL, 13),
+  -- Medicham - Fire Punch - Reminder
+  (308, 30800, 7, 26, NULL, 9, NULL, NULL, NULL, NULL, 14),
+  -- Medicham - Ice Punch - Reminder
+  (308, 30800, 8, 26, NULL, 9, NULL, NULL, NULL, NULL, 15),
+  -- Medicham - Thunder Punch - Reminder
+  (308, 30800, 9, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
   -- Medicham - Psyshock - TM003
-  (308, 30800, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 14),
+  (308, 30800, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 17),
   -- Medicham - Rock Smash - TM004
-  (308, 30800, 249, 26, NULL, 2, NULL, NULL, 26002004, NULL, 15),
+  (308, 30800, 249, 26, NULL, 2, NULL, NULL, 26002004, NULL, 18),
   -- Medicham - Calm Mind - TM006
-  (308, 30800, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 16),
+  (308, 30800, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 19),
   -- Medicham - Brick Break - TM010
-  (308, 30800, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 17),
+  (308, 30800, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 20),
   -- Medicham - Bulk Up - TM011
-  (308, 30800, 339, 26, NULL, 2, NULL, NULL, 26002011, NULL, 18),
+  (308, 30800, 339, 26, NULL, 2, NULL, NULL, 26002011, NULL, 21),
   -- Medicham - Rock Slide - TM012
-  (308, 30800, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 19),
+  (308, 30800, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 22),
   -- Medicham - Light Screen - TM016
-  (308, 30800, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 20),
+  (308, 30800, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 23),
   -- Medicham - Protect - TM017
-  (308, 30800, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 21),
+  (308, 30800, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 24),
   -- Medicham - Power-Up Punch - TM018
-  (308, 30800, 612, 26, NULL, 2, NULL, NULL, 26002018, NULL, 22),
+  (308, 30800, 612, 26, NULL, 2, NULL, NULL, 26002018, NULL, 25),
   -- Medicham - Aerial Ace - TM022
-  (308, 30800, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 23),
+  (308, 30800, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 26),
   -- Medicham - Thunder Punch - TM023
-  (308, 30800, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 24),
+  (308, 30800, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 27),
   -- Medicham - Ice Punch - TM024
-  (308, 30800, 8, 26, NULL, 2, NULL, NULL, 26002024, NULL, 25),
+  (308, 30800, 8, 26, NULL, 2, NULL, NULL, 26002024, NULL, 28),
   -- Medicham - Swift - TM027
-  (308, 30800, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 26),
+  (308, 30800, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 29),
   -- Medicham - Fire Punch - TM029
-  (308, 30800, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 27),
+  (308, 30800, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 30),
   -- Medicham - Reflect - TM031
-  (308, 30800, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 28),
+  (308, 30800, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 31),
   -- Medicham - Body Slam - TM033
-  (308, 30800, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 29),
+  (308, 30800, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 32),
   -- Medicham - Endure - TM035
-  (308, 30800, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 30),
+  (308, 30800, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 33),
   -- Medicham - Rock Tomb - TM036
-  (308, 30800, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 31),
+  (308, 30800, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 34),
   -- Medicham - Hyper Beam - TM044
-  (308, 30800, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 32),
+  (308, 30800, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 35),
   -- Medicham - Agility - TM047
-  (308, 30800, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 33),
+  (308, 30800, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 36),
   -- Medicham - Giga Impact - TM055
-  (308, 30800, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 34),
+  (308, 30800, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 37),
   -- Medicham - Zen Headbutt - TM059
-  (308, 30800, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 35),
+  (308, 30800, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 38),
   -- Medicham - Psychic - TM063
-  (308, 30800, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 36),
+  (308, 30800, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 39),
   -- Medicham - Shadow Ball - TM074
-  (308, 30800, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 37),
+  (308, 30800, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 40),
   -- Medicham - Poison Jab - TM077
-  (308, 30800, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 38),
+  (308, 30800, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 41),
   -- Medicham - Substitute - TM085
-  (308, 30800, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 39),
+  (308, 30800, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 42),
   -- Medicham - Taunt - TM095
-  (308, 30800, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 40),
+  (308, 30800, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 43),
   -- Medicham - Metronome - TM099
-  (308, 30800, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 41),
+  (308, 30800, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 44),
   -- Medicham - Focus Blast - TM102
-  (308, 30800, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 42),
+  (308, 30800, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 45),
   -- Medicham - Work Up - TM103
-  (308, 30800, 526, 26, NULL, 2, NULL, NULL, 26002103, NULL, 43),
+  (308, 30800, 526, 26, NULL, 2, NULL, NULL, 26002103, NULL, 46),
   -- Medicham - Close Combat - TM107
-  (308, 30800, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 44),
+  (308, 30800, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 47),
   -- Electrike - Tackle - Level 1
   (309, 30900, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Electrike - Leer - Level 1
@@ -1206,8 +1212,8 @@ INSERT INTO reference.pokemon_learnsets (
   (333, 33300, 45, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Swablu - Peck - Level 1
   (333, 33300, 64, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Swablu - Disarming Voice - Level 7
-  (333, 33300, 574, 26, NULL, 1, 7, NULL, NULL, NULL, 3),
+  -- Swablu - Disarming Voice - Level 4
+  (333, 33300, 574, 26, NULL, 1, 4, NULL, NULL, NULL, 3),
   -- Swablu - Mist - Level 8
   (333, 33300, 54, 26, NULL, 1, 8, NULL, NULL, NULL, 4),
   -- Swablu - Dragon Breath - Level 20
@@ -1270,8 +1276,8 @@ INSERT INTO reference.pokemon_learnsets (
   (334, 33400, 45, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Altaria - Peck - Level 1
   (334, 33400, 64, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Altaria - Disarming Voice - Level 7
-  (334, 33400, 574, 26, NULL, 1, 7, NULL, NULL, NULL, 3),
+  -- Altaria - Disarming Voice - Level 4
+  (334, 33400, 574, 26, NULL, 1, 4, NULL, NULL, NULL, 3),
   -- Altaria - Mist - Level 8
   (334, 33400, 54, 26, NULL, 1, 8, NULL, NULL, NULL, 4),
   -- Altaria - Dragon Breath - Level 20

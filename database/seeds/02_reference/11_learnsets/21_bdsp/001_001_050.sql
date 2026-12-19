@@ -2056,6 +2056,8 @@ INSERT INTO reference.pokemon_learnsets (
   (3, 300, 130, 21, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Venusaur - Sludge - Egg
   (3, 300, 124, 21, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  -- Venusaur - Frenzy Plant - Tutor
+  (3, 300, 338, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 63),
   -- Nidorina - Growl - Starting Move
   (30, 3000, 45, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Nidorina - Poison Sting - Starting Move
@@ -4890,6 +4892,8 @@ INSERT INTO reference.pokemon_learnsets (
   (6, 600, 200, 21, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Charizard - Wing Attack - Egg
   (6, 600, 17, 21, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  -- Charizard - Blast Burn - Tutor
+  (6, 600, 307, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 72),
   -- Squirtle - Tackle - Starting Move
   (7, 700, 33, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Squirtle - Tail Whip - Starting Move
@@ -5251,4 +5255,6 @@ INSERT INTO reference.pokemon_learnsets (
   -- Blastoise - Water Spout - Egg
   (9, 900, 323, 21, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Blastoise - Yawn - Egg
-  (9, 900, 281, 21, NULL, 5, NULL, NULL, NULL, NULL, 69);
+  (9, 900, 281, 21, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  -- Blastoise - Hydro Cannon - Tutor
+  (9, 900, 308, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 70);

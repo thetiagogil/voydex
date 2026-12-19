@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black / White
 -- Pokémon: #551-#600
--- Rows: 2568
+-- Rows: 2565
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black / White seed.
@@ -2532,32 +2532,30 @@ VALUES
   (573, 57300, 156, 11, NULL, 2, NULL, NULL, 11002044, NULL, 23),
   -- Cinccino - Attract - TM45
   (573, 57300, 213, 11, NULL, 2, NULL, NULL, 11002045, NULL, 24),
-  -- Cinccino - Thief - TM46
-  (573, 57300, 168, 11, NULL, 2, NULL, NULL, 11002046, NULL, 25),
   -- Cinccino - Round - TM48
-  (573, 57300, 496, 11, NULL, 2, NULL, NULL, 11002048, NULL, 26),
+  (573, 57300, 496, 11, NULL, 2, NULL, NULL, 11002048, NULL, 25),
   -- Cinccino - Echoed Voice - TM49
-  (573, 57300, 497, 11, NULL, 2, NULL, NULL, 11002049, NULL, 27),
+  (573, 57300, 497, 11, NULL, 2, NULL, NULL, 11002049, NULL, 26),
   -- Cinccino - Focus Blast - TM52
-  (573, 57300, 411, 11, NULL, 2, NULL, NULL, 11002052, NULL, 28),
+  (573, 57300, 411, 11, NULL, 2, NULL, NULL, 11002052, NULL, 27),
   -- Cinccino - Fling - TM56
-  (573, 57300, 374, 11, NULL, 2, NULL, NULL, 11002056, NULL, 29),
+  (573, 57300, 374, 11, NULL, 2, NULL, NULL, 11002056, NULL, 28),
   -- Cinccino - Retaliate - TM67
-  (573, 57300, 514, 11, NULL, 2, NULL, NULL, 11002067, NULL, 30),
+  (573, 57300, 514, 11, NULL, 2, NULL, NULL, 11002067, NULL, 29),
   -- Cinccino - Giga Impact - TM68
-  (573, 57300, 416, 11, NULL, 2, NULL, NULL, 11002068, NULL, 31),
+  (573, 57300, 416, 11, NULL, 2, NULL, NULL, 11002068, NULL, 30),
   -- Cinccino - Thunder Wave - TM73
-  (573, 57300, 86, 11, NULL, 2, NULL, NULL, 11002073, NULL, 32),
+  (573, 57300, 86, 11, NULL, 2, NULL, NULL, 11002073, NULL, 31),
   -- Cinccino - Work Up - TM83
-  (573, 57300, 526, 11, NULL, 2, NULL, NULL, 11002083, NULL, 33),
+  (573, 57300, 526, 11, NULL, 2, NULL, NULL, 11002083, NULL, 32),
   -- Cinccino - Grass Knot - TM86
-  (573, 57300, 447, 11, NULL, 2, NULL, NULL, 11002086, NULL, 34),
+  (573, 57300, 447, 11, NULL, 2, NULL, NULL, 11002086, NULL, 33),
   -- Cinccino - Swagger - TM87
-  (573, 57300, 207, 11, NULL, 2, NULL, NULL, 11002087, NULL, 35),
+  (573, 57300, 207, 11, NULL, 2, NULL, NULL, 11002087, NULL, 34),
   -- Cinccino - U-turn - TM89
-  (573, 57300, 369, 11, NULL, 2, NULL, NULL, 11002089, NULL, 36),
+  (573, 57300, 369, 11, NULL, 2, NULL, NULL, 11002089, NULL, 35),
   -- Cinccino - Substitute - TM90
-  (573, 57300, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 37),
+  (573, 57300, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 36),
   -- Gothita - Pound - Level 1
   (574, 57400, 1, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gothita - Confusion - Level 3
@@ -5086,10 +5084,8 @@ VALUES
   (599, 59900, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 33),
   -- Klink - Flash Cannon - TM91
   (599, 59900, 430, 11, NULL, 2, NULL, NULL, 11002091, NULL, 34),
-  -- Klink - Wild Charge - TM93
-  (599, 59900, 528, 11, NULL, 2, NULL, NULL, 11002093, NULL, 35),
   -- Klink - Rock Smash - TM94
-  (599, 59900, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 36),
+  (599, 59900, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 35),
   -- Klang - Vise Grip - Level 1
   (600, 60000, 11, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Klang - Charge - Level 1
@@ -5164,7 +5160,5 @@ VALUES
   (600, 60000, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 36),
   -- Klang - Flash Cannon - TM91
   (600, 60000, 430, 11, NULL, 2, NULL, NULL, 11002091, NULL, 37),
-  -- Klang - Wild Charge - TM93
-  (600, 60000, 528, 11, NULL, 2, NULL, NULL, 11002093, NULL, 38),
   -- Klang - Rock Smash - TM94
-  (600, 60000, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 39);
+  (600, 60000, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 38);

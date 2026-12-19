@@ -4,7 +4,7 @@
 -- Primary: Bulbapedia Pokémon Legends: Z-A Generation IX learnset raw pages.
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Base ZA rows include numeric level-up, evolution-learned, and TM001-TM107 rows for Pokémon/forms available in the base ZA scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -160,66 +160,68 @@ INSERT INTO reference.pokemon_learnsets (
   (65, 6500, 248, 26, NULL, 1, 45, NULL, NULL, NULL, 9),
   -- Alakazam - Calm Mind - Level 50
   (65, 6500, 347, 26, NULL, 1, 50, NULL, NULL, NULL, 10),
+  -- Alakazam - Confusion - Reminder
+  (65, 6500, 93, 26, NULL, 9, NULL, NULL, NULL, NULL, 11),
   -- Alakazam - Psyshock - TM003
-  (65, 6500, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 11),
+  (65, 6500, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 12),
   -- Alakazam - Calm Mind - TM006
-  (65, 6500, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 12),
+  (65, 6500, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 13),
   -- Alakazam - Thunder Wave - TM008
-  (65, 6500, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 13),
+  (65, 6500, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 14),
   -- Alakazam - Light Screen - TM016
-  (65, 6500, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 14),
+  (65, 6500, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 15),
   -- Alakazam - Protect - TM017
-  (65, 6500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 15),
+  (65, 6500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 16),
   -- Alakazam - Thunder Punch - TM023
-  (65, 6500, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 16),
+  (65, 6500, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 17),
   -- Alakazam - Ice Punch - TM024
-  (65, 6500, 8, 26, NULL, 2, NULL, NULL, 26002024, NULL, 17),
+  (65, 6500, 8, 26, NULL, 2, NULL, NULL, 26002024, NULL, 18),
   -- Alakazam - Energy Ball - TM026
-  (65, 6500, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 18),
+  (65, 6500, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 19),
   -- Alakazam - Swift - TM027
-  (65, 6500, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 19),
+  (65, 6500, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 20),
   -- Alakazam - Fire Punch - TM029
-  (65, 6500, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 20),
+  (65, 6500, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 21),
   -- Alakazam - Reflect - TM031
-  (65, 6500, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 21),
+  (65, 6500, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 22),
   -- Alakazam - Double Team - TM032
-  (65, 6500, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 22),
+  (65, 6500, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 23),
   -- Alakazam - Body Slam - TM033
-  (65, 6500, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 23),
+  (65, 6500, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 24),
   -- Alakazam - Endure - TM035
-  (65, 6500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 24),
+  (65, 6500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 25),
   -- Alakazam - Hyper Beam - TM044
-  (65, 6500, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 25),
+  (65, 6500, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 26),
   -- Alakazam - Safeguard - TM051
-  (65, 6500, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 26),
+  (65, 6500, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 27),
   -- Alakazam - Zen Headbutt - TM059
-  (65, 6500, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 27),
+  (65, 6500, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 28),
   -- Alakazam - Future Sight - TM060
-  (65, 6500, 248, 26, NULL, 2, NULL, NULL, 26002060, NULL, 28),
+  (65, 6500, 248, 26, NULL, 2, NULL, NULL, 26002060, NULL, 29),
   -- Alakazam - Psychic - TM063
-  (65, 6500, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 29),
+  (65, 6500, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 30),
   -- Alakazam - Shadow Ball - TM074
-  (65, 6500, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 30),
+  (65, 6500, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 31),
   -- Alakazam - Nasty Plot - TM083
-  (65, 6500, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 31),
+  (65, 6500, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 32),
   -- Alakazam - Substitute - TM085
-  (65, 6500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 32),
+  (65, 6500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 33),
   -- Alakazam - Iron Tail - TM087
-  (65, 6500, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 33),
+  (65, 6500, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 34),
   -- Alakazam - Dazzling Gleam - TM092
-  (65, 6500, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 34),
+  (65, 6500, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 35),
   -- Alakazam - Taunt - TM095
-  (65, 6500, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 35),
+  (65, 6500, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 36),
   -- Alakazam - Metronome - TM099
-  (65, 6500, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 36),
+  (65, 6500, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 37),
   -- Alakazam - Focus Blast - TM102
-  (65, 6500, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 37),
+  (65, 6500, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 38),
   -- Machop - Leer - Level 1
   (66, 6600, 43, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Machop - Rock Smash - Level 1
   (66, 6600, 249, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Machop - Focus Energy - Level 7
-  (66, 6600, 116, 26, NULL, 1, 7, NULL, NULL, NULL, 3),
+  -- Machop - Focus Energy - Level 4
+  (66, 6600, 116, 26, NULL, 1, 4, NULL, NULL, NULL, 3),
   -- Machop - Power-Up Punch - Level 12
   (66, 6600, 612, 26, NULL, 1, 12, NULL, NULL, NULL, 4),
   -- Machop - Brutal Swing - Level 14
@@ -296,8 +298,8 @@ INSERT INTO reference.pokemon_learnsets (
   (67, 6700, 43, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Machoke - Rock Smash - Level 1
   (67, 6700, 249, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Machoke - Focus Energy - Level 7
-  (67, 6700, 116, 26, NULL, 1, 7, NULL, NULL, NULL, 3),
+  -- Machoke - Focus Energy - Level 4
+  (67, 6700, 116, 26, NULL, 1, 4, NULL, NULL, NULL, 3),
   -- Machoke - Power-Up Punch - Level 12
   (67, 6700, 612, 26, NULL, 1, 12, NULL, NULL, NULL, 4),
   -- Machoke - Brutal Swing - Level 14
@@ -374,8 +376,8 @@ INSERT INTO reference.pokemon_learnsets (
   (68, 6800, 43, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Machamp - Rock Smash - Level 1
   (68, 6800, 249, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Machamp - Focus Energy - Level 7
-  (68, 6800, 116, 26, NULL, 1, 7, NULL, NULL, NULL, 3),
+  -- Machamp - Focus Energy - Level 4
+  (68, 6800, 116, 26, NULL, 1, 4, NULL, NULL, NULL, 3),
   -- Machamp - Power-Up Punch - Level 12
   (68, 6800, 612, 26, NULL, 1, 12, NULL, NULL, NULL, 4),
   -- Machamp - Brutal Swing - Level 14
@@ -542,32 +544,34 @@ INSERT INTO reference.pokemon_learnsets (
   (70, 7000, 438, 26, NULL, 1, 44, NULL, NULL, NULL, 14),
   -- Weepinbell - Leaf Storm - Level 48
   (70, 7000, 437, 26, NULL, 1, 48, NULL, NULL, NULL, 15),
+  -- Weepinbell - Lunge - Reminder
+  (70, 7000, 679, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
   -- Weepinbell - Toxic - TM007
-  (70, 7000, 92, 26, NULL, 2, NULL, NULL, 26002007, NULL, 16),
+  (70, 7000, 92, 26, NULL, 2, NULL, NULL, 26002007, NULL, 17),
   -- Weepinbell - Protect - TM017
-  (70, 7000, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 17),
+  (70, 7000, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 18),
   -- Weepinbell - Energy Ball - TM026
-  (70, 7000, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 18),
+  (70, 7000, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 19),
   -- Weepinbell - Swords Dance - TM030
-  (70, 7000, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 19),
+  (70, 7000, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 20),
   -- Weepinbell - Reflect - TM031
-  (70, 7000, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 20),
+  (70, 7000, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 21),
   -- Weepinbell - Endure - TM035
-  (70, 7000, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 21),
+  (70, 7000, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 22),
   -- Weepinbell - Bullet Seed - TM040
-  (70, 7000, 331, 26, NULL, 2, NULL, NULL, 26002040, NULL, 22),
+  (70, 7000, 331, 26, NULL, 2, NULL, NULL, 26002040, NULL, 23),
   -- Weepinbell - Giga Drain - TM042
-  (70, 7000, 202, 26, NULL, 2, NULL, NULL, 26002042, NULL, 23),
+  (70, 7000, 202, 26, NULL, 2, NULL, NULL, 26002042, NULL, 24),
   -- Weepinbell - Knock Off - TM045
-  (70, 7000, 282, 26, NULL, 2, NULL, NULL, 26002045, NULL, 24),
+  (70, 7000, 282, 26, NULL, 2, NULL, NULL, 26002045, NULL, 25),
   -- Weepinbell - Solar Beam - TM064
-  (70, 7000, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 25),
+  (70, 7000, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 26),
   -- Weepinbell - Poison Jab - TM077
-  (70, 7000, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 26),
+  (70, 7000, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 27),
   -- Weepinbell - Substitute - TM085
-  (70, 7000, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 27),
+  (70, 7000, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 28),
   -- Weepinbell - Toxic Spikes - TM089
-  (70, 7000, 390, 26, NULL, 2, NULL, NULL, 26002089, NULL, 28),
+  (70, 7000, 390, 26, NULL, 2, NULL, NULL, 26002089, NULL, 29),
   -- Victreebel - Vine Whip - Level 1
   (71, 7100, 22, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Victreebel - Growth - Level 1
@@ -1292,35 +1296,37 @@ INSERT INTO reference.pokemon_learnsets (
   (95, 9500, 38, 26, NULL, 1, 56, NULL, NULL, NULL, 14),
   -- Onix - Head Smash - Level 62
   (95, 9500, 457, 26, NULL, 1, 62, NULL, NULL, NULL, 15),
+  -- Onix - Rock Blast - Reminder
+  (95, 9500, 350, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 16),
   -- Onix - Rock Slide - TM012
-  (95, 9500, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 16),
+  (95, 9500, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 17),
   -- Onix - Protect - TM017
-  (95, 9500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 17),
+  (95, 9500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 18),
   -- Onix - Dig - TM028
-  (95, 9500, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 18),
+  (95, 9500, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 19),
   -- Onix - Endure - TM035
-  (95, 9500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 19),
+  (95, 9500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 20),
   -- Onix - Rock Tomb - TM036
-  (95, 9500, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 20),
+  (95, 9500, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 21),
   -- Onix - Stealth Rock - TM037
-  (95, 9500, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 21),
+  (95, 9500, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 22),
   -- Onix - Self-Destruct - TM048
-  (95, 9500, 120, 26, NULL, 2, NULL, NULL, 26002048, NULL, 22),
+  (95, 9500, 120, 26, NULL, 2, NULL, NULL, 26002048, NULL, 23),
   -- Onix - Double-Edge - TM056
-  (95, 9500, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 23),
+  (95, 9500, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 24),
   -- Onix - Iron Head - TM058
-  (95, 9500, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 24),
+  (95, 9500, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 25),
   -- Onix - Stone Edge - TM065
-  (95, 9500, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 25),
+  (95, 9500, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 26),
   -- Onix - Earthquake - TM069
-  (95, 9500, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 26),
+  (95, 9500, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 27),
   -- Onix - Dragon Pulse - TM075
-  (95, 9500, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 27),
+  (95, 9500, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 28),
   -- Onix - Substitute - TM085
-  (95, 9500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 28),
+  (95, 9500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 29),
   -- Onix - Iron Tail - TM087
-  (95, 9500, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 29),
+  (95, 9500, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 30),
   -- Onix - Curse - TM091
-  (95, 9500, 174, 26, NULL, 2, NULL, NULL, 26002091, NULL, 30),
+  (95, 9500, 174, 26, NULL, 2, NULL, NULL, 26002091, NULL, 31),
   -- Onix - Taunt - TM095
-  (95, 9500, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 31);
+  (95, 9500, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 32);

@@ -13,6 +13,8 @@
 
 INSERT INTO reference.move_attributes (move_id, generation_start_id, type_id, power, accuracy, pp, priority, damage_class, effect_summary)
 VALUES
+  -- Teleport Generation VIII
+  (100, 8, 11, NULL, NULL, 20, -6, 'status', 'Flees from a wild battle. From Gen 8 it instead switches the user out, moving last.'),
   -- Rapid Spin Generation VIII
   (229, 8, 1, 50, 100, 40, 0, 'physical', 'Raises the user''s Speed by one stage and clears Leech Seed, binding moves and hazards on its side.'),
   -- Multi-Attack Generation VIII

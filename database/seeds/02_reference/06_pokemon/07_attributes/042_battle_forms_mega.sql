@@ -8,6 +8,8 @@
 -- Scope note: a Mega keeps its Pokémon's egg groups and has one ability; the
 -- Megas new to Legends: Z-A have none, because that game has no abilities.
 -- Mega Starmie's Attack is 140 in Legends: Z-A.
+-- Legends: Z-A has no abilities, so it raises the Attack of the two Megas that
+-- leaned on Huge Power and Pure Power: Mega Mawile to 147 and Mega Medicham to 140.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -71,10 +73,14 @@ VALUES
   (302, 30201, 6, 16, 14, 156, NULL, NULL, 10, NULL, 50, 85, 125, 85, 115, 20),
   -- #0303 Mawile - Mega Mawile
   (303, 30301, 6, 17, 18, 37, NULL, NULL, 7, 8, 50, 105, 125, 55, 95, 50),
+  -- #0303 Mawile - Mega Mawile (Attack 147 in Legends: Z-A)
+  (303, 30301, 9, 17, 18, 37, NULL, NULL, 7, 8, 50, 147, 125, 55, 95, 50),
   -- #0306 Aggron - Mega Aggron
   (306, 30601, 6, 17, NULL, 111, NULL, NULL, 1, NULL, 70, 140, 230, 60, 80, 50),
   -- #0308 Medicham - Mega Medicham
   (308, 30801, 6, 7, 11, 74, NULL, NULL, 10, NULL, 60, 100, 85, 80, 85, 100),
+  -- #0308 Medicham - Mega Medicham (Attack 140 in Legends: Z-A)
+  (308, 30801, 9, 7, 11, 74, NULL, NULL, 10, NULL, 60, 140, 85, 80, 85, 100),
   -- #0310 Manectric - Mega Manectric
   (310, 31001, 6, 4, NULL, 22, NULL, NULL, 7, NULL, 70, 75, 80, 135, 80, 135),
   -- #0319 Sharpedo - Mega Sharpedo

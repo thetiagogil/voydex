@@ -3436,40 +3436,36 @@ INSERT INTO reference.pokemon_learnsets (
   (226, 22600, 243, 16, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Mantine - Mud Sport - Egg
   (226, 22600, 300, 16, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Mantine - Signal Beam - Egg
-  (226, 22600, 324, 16, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Mantine - Water Sport - Egg
-  (226, 22600, 346, 16, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Mantine - Tailwind - Egg
-  (226, 22600, 366, 16, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (226, 22600, 346, 16, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Mantine - Wide Guard - Egg
-  (226, 22600, 469, 16, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (226, 22600, 469, 16, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Mantine - Snore - Tutor
-  (226, 22600, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 64),
+  (226, 22600, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 62),
   -- Mantine - Icy Wind - Tutor
-  (226, 22600, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 65),
+  (226, 22600, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 63),
   -- Mantine - Helping Hand - Tutor
-  (226, 22600, 270, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 66),
+  (226, 22600, 270, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 64),
   -- Mantine - Signal Beam - Tutor
-  (226, 22600, 324, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 67),
+  (226, 22600, 324, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 65),
   -- Mantine - Bounce - Tutor
-  (226, 22600, 340, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 68),
+  (226, 22600, 340, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 66),
   -- Mantine - Water Pulse - Tutor
-  (226, 22600, 352, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 69),
+  (226, 22600, 352, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 67),
   -- Mantine - Tailwind - Tutor
-  (226, 22600, 366, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 70),
+  (226, 22600, 366, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 68),
   -- Mantine - Aqua Tail - Tutor
-  (226, 22600, 401, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 71),
+  (226, 22600, 401, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 69),
   -- Mantine - Seed Bomb - Tutor
-  (226, 22600, 402, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 72),
+  (226, 22600, 402, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 70),
   -- Mantine - Defog - Tutor
-  (226, 22600, 432, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 73),
+  (226, 22600, 432, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 71),
   -- Mantine - Gunk Shot - Tutor
-  (226, 22600, 441, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 74),
+  (226, 22600, 441, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 72),
   -- Mantine - Iron Head - Tutor
-  (226, 22600, 442, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 75),
+  (226, 22600, 442, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 73),
   -- Mantine - Liquidation - Tutor
-  (226, 22600, 710, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 76),
+  (226, 22600, 710, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 74),
 
   -- Skarmory - Leer - Level 1
   (227, 22700, 43, 16, NULL, 1, 1, NULL, NULL, NULL, 1),

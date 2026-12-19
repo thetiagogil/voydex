@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 401-450
--- Rows: 2475
+-- Rows: 2448
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -35,14 +35,6 @@ VALUES
   (401, 40100, 45, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Kricketot - Bide - Level 1
   (401, 40100, 117, 8, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Kricketot - Snore - Tutor
-  (401, 40100, 173, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 3),
-  -- Kricketot - Mud-Slap - Tutor
-  (401, 40100, 189, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 4),
-  -- Kricketot - Uproar - Tutor
-  (401, 40100, 253, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 5),
-  -- Kricketot - Endeavor - Tutor
-  (401, 40100, 283, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 6),
   -- Kricketune - Growl - Level 1
   (402, 40200, 45, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Kricketune - Bide - Level 1
@@ -69,74 +61,60 @@ VALUES
   (402, 40200, 237, 8, NULL, 2, NULL, NULL, 8002010, NULL, 12),
   -- Kricketune - Sunny Day - TM11
   (402, 40200, 241, 8, NULL, 2, NULL, NULL, 8002011, NULL, 13),
-  -- Kricketune - Taunt - TM12
-  (402, 40200, 269, 8, NULL, 2, NULL, NULL, 8002012, NULL, 14),
   -- Kricketune - Hyper Beam - TM15
-  (402, 40200, 63, 8, NULL, 2, NULL, NULL, 8002015, NULL, 15),
+  (402, 40200, 63, 8, NULL, 2, NULL, NULL, 8002015, NULL, 14),
   -- Kricketune - Protect - TM17
-  (402, 40200, 182, 8, NULL, 2, NULL, NULL, 8002017, NULL, 16),
+  (402, 40200, 182, 8, NULL, 2, NULL, NULL, 8002017, NULL, 15),
   -- Kricketune - Rain Dance - TM18
-  (402, 40200, 240, 8, NULL, 2, NULL, NULL, 8002018, NULL, 17),
+  (402, 40200, 240, 8, NULL, 2, NULL, NULL, 8002018, NULL, 16),
   -- Kricketune - Frustration - TM21
-  (402, 40200, 218, 8, NULL, 2, NULL, NULL, 8002021, NULL, 18),
+  (402, 40200, 218, 8, NULL, 2, NULL, NULL, 8002021, NULL, 17),
   -- Kricketune - Return - TM27
-  (402, 40200, 216, 8, NULL, 2, NULL, NULL, 8002027, NULL, 19),
+  (402, 40200, 216, 8, NULL, 2, NULL, NULL, 8002027, NULL, 18),
   -- Kricketune - Brick Break - TM31
-  (402, 40200, 280, 8, NULL, 2, NULL, NULL, 8002031, NULL, 20),
+  (402, 40200, 280, 8, NULL, 2, NULL, NULL, 8002031, NULL, 19),
   -- Kricketune - Double Team - TM32
-  (402, 40200, 104, 8, NULL, 2, NULL, NULL, 8002032, NULL, 21),
+  (402, 40200, 104, 8, NULL, 2, NULL, NULL, 8002032, NULL, 20),
   -- Kricketune - Aerial Ace - TM40
-  (402, 40200, 332, 8, NULL, 2, NULL, NULL, 8002040, NULL, 22),
+  (402, 40200, 332, 8, NULL, 2, NULL, NULL, 8002040, NULL, 21),
   -- Kricketune - Facade - TM42
-  (402, 40200, 263, 8, NULL, 2, NULL, NULL, 8002042, NULL, 23),
+  (402, 40200, 263, 8, NULL, 2, NULL, NULL, 8002042, NULL, 22),
   -- Kricketune - Secret Power - TM43
-  (402, 40200, 290, 8, NULL, 2, NULL, NULL, 8002043, NULL, 24),
+  (402, 40200, 290, 8, NULL, 2, NULL, NULL, 8002043, NULL, 23),
   -- Kricketune - Rest - TM44
-  (402, 40200, 156, 8, NULL, 2, NULL, NULL, 8002044, NULL, 25),
+  (402, 40200, 156, 8, NULL, 2, NULL, NULL, 8002044, NULL, 24),
   -- Kricketune - Attract - TM45
-  (402, 40200, 213, 8, NULL, 2, NULL, NULL, 8002045, NULL, 26),
+  (402, 40200, 213, 8, NULL, 2, NULL, NULL, 8002045, NULL, 25),
   -- Kricketune - False Swipe - TM54
-  (402, 40200, 206, 8, NULL, 2, NULL, NULL, 8002054, NULL, 27),
+  (402, 40200, 206, 8, NULL, 2, NULL, NULL, 8002054, NULL, 26),
   -- Kricketune - Endure - TM58
-  (402, 40200, 203, 8, NULL, 2, NULL, NULL, 8002058, NULL, 28),
+  (402, 40200, 203, 8, NULL, 2, NULL, NULL, 8002058, NULL, 27),
   -- Kricketune - Silver Wind - TM62
-  (402, 40200, 318, 8, NULL, 2, NULL, NULL, 8002062, NULL, 29),
+  (402, 40200, 318, 8, NULL, 2, NULL, NULL, 8002062, NULL, 28),
   -- Kricketune - Giga Impact - TM68
-  (402, 40200, 416, 8, NULL, 2, NULL, NULL, 8002068, NULL, 30),
+  (402, 40200, 416, 8, NULL, 2, NULL, NULL, 8002068, NULL, 29),
   -- Kricketune - Flash - TM70
-  (402, 40200, 148, 8, NULL, 2, NULL, NULL, 8002070, NULL, 31),
+  (402, 40200, 148, 8, NULL, 2, NULL, NULL, 8002070, NULL, 30),
   -- Kricketune - Swords Dance - TM75
-  (402, 40200, 14, 8, NULL, 2, NULL, NULL, 8002075, NULL, 32),
+  (402, 40200, 14, 8, NULL, 2, NULL, NULL, 8002075, NULL, 31),
   -- Kricketune - Captivate - TM78
-  (402, 40200, 445, 8, NULL, 2, NULL, NULL, 8002078, NULL, 33),
+  (402, 40200, 445, 8, NULL, 2, NULL, NULL, 8002078, NULL, 32),
   -- Kricketune - X-Scissor - TM81
-  (402, 40200, 404, 8, NULL, 2, NULL, NULL, 8002081, NULL, 34),
+  (402, 40200, 404, 8, NULL, 2, NULL, NULL, 8002081, NULL, 33),
   -- Kricketune - Sleep Talk - TM82
-  (402, 40200, 214, 8, NULL, 2, NULL, NULL, 8002082, NULL, 35),
+  (402, 40200, 214, 8, NULL, 2, NULL, NULL, 8002082, NULL, 34),
   -- Kricketune - Natural Gift - TM83
-  (402, 40200, 363, 8, NULL, 2, NULL, NULL, 8002083, NULL, 36),
+  (402, 40200, 363, 8, NULL, 2, NULL, NULL, 8002083, NULL, 35),
   -- Kricketune - Swagger - TM87
-  (402, 40200, 207, 8, NULL, 2, NULL, NULL, 8002087, NULL, 37),
+  (402, 40200, 207, 8, NULL, 2, NULL, NULL, 8002087, NULL, 36),
   -- Kricketune - Substitute - TM90
-  (402, 40200, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 38),
+  (402, 40200, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 37),
   -- Kricketune - Cut - HM01
-  (402, 40200, 15, 8, NULL, 3, NULL, NULL, 8003001, NULL, 39),
+  (402, 40200, 15, 8, NULL, 3, NULL, NULL, 8003001, NULL, 38),
   -- Kricketune - Strength - HM04
-  (402, 40200, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 40),
+  (402, 40200, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 39),
   -- Kricketune - Rock Smash - HM06
-  (402, 40200, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 41),
-  -- Kricketune - Snore - Tutor
-  (402, 40200, 173, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 42),
-  -- Kricketune - Mud-Slap - Tutor
-  (402, 40200, 189, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 43),
-  -- Kricketune - Fury Cutter - Tutor
-  (402, 40200, 210, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 44),
-  -- Kricketune - Uproar - Tutor
-  (402, 40200, 253, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 45),
-  -- Kricketune - Knock Off - Tutor
-  (402, 40200, 282, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 46),
-  -- Kricketune - Endeavor - Tutor
-  (402, 40200, 283, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 47),
+  (402, 40200, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 40),
   -- Shinx - Tackle - Level 1
   (403, 40300, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Shinx - Leer - Level 5
@@ -801,12 +779,10 @@ VALUES
   (409, 40900, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 60),
   -- Rampardos - Strength - HM04
   (409, 40900, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 61),
-  -- Rampardos - Defog - HM05
-  (409, 40900, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 62),
   -- Rampardos - Rock Smash - HM06
-  (409, 40900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 63),
+  (409, 40900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 62),
   -- Rampardos - Rock Climb - HM08
-  (409, 40900, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 64),
+  (409, 40900, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 63),
   -- Shieldon - Tackle - Level 1
   (410, 41000, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Shieldon - Protect - Level 1
@@ -1093,64 +1069,50 @@ VALUES
   (413, 41300, 218, 8, NULL, 2, NULL, NULL, 8002021, NULL, 22),
   -- Wormadam - Solar Beam - TM22
   (413, 41300, 76, 8, NULL, 2, NULL, NULL, 8002022, NULL, 23),
-  -- Wormadam - Earthquake - TM26
-  (413, 41300, 89, 8, NULL, 2, NULL, NULL, 8002026, NULL, 24),
   -- Wormadam - Return - TM27
-  (413, 41300, 216, 8, NULL, 2, NULL, NULL, 8002027, NULL, 25),
-  -- Wormadam - Dig - TM28
-  (413, 41300, 91, 8, NULL, 2, NULL, NULL, 8002028, NULL, 26),
+  (413, 41300, 216, 8, NULL, 2, NULL, NULL, 8002027, NULL, 24),
   -- Wormadam - Psychic - TM29
-  (413, 41300, 94, 8, NULL, 2, NULL, NULL, 8002029, NULL, 27),
+  (413, 41300, 94, 8, NULL, 2, NULL, NULL, 8002029, NULL, 25),
   -- Wormadam - Shadow Ball - TM30
-  (413, 41300, 247, 8, NULL, 2, NULL, NULL, 8002030, NULL, 28),
+  (413, 41300, 247, 8, NULL, 2, NULL, NULL, 8002030, NULL, 26),
   -- Wormadam - Double Team - TM32
-  (413, 41300, 104, 8, NULL, 2, NULL, NULL, 8002032, NULL, 29),
-  -- Wormadam - Sandstorm - TM37
-  (413, 41300, 201, 8, NULL, 2, NULL, NULL, 8002037, NULL, 30),
-  -- Wormadam - Rock Tomb - TM39
-  (413, 41300, 317, 8, NULL, 2, NULL, NULL, 8002039, NULL, 31),
+  (413, 41300, 104, 8, NULL, 2, NULL, NULL, 8002032, NULL, 27),
   -- Wormadam - Facade - TM42
-  (413, 41300, 263, 8, NULL, 2, NULL, NULL, 8002042, NULL, 32),
+  (413, 41300, 263, 8, NULL, 2, NULL, NULL, 8002042, NULL, 28),
   -- Wormadam - Secret Power - TM43
-  (413, 41300, 290, 8, NULL, 2, NULL, NULL, 8002043, NULL, 33),
+  (413, 41300, 290, 8, NULL, 2, NULL, NULL, 8002043, NULL, 29),
   -- Wormadam - Rest - TM44
-  (413, 41300, 156, 8, NULL, 2, NULL, NULL, 8002044, NULL, 34),
+  (413, 41300, 156, 8, NULL, 2, NULL, NULL, 8002044, NULL, 30),
   -- Wormadam - Attract - TM45
-  (413, 41300, 213, 8, NULL, 2, NULL, NULL, 8002045, NULL, 35),
+  (413, 41300, 213, 8, NULL, 2, NULL, NULL, 8002045, NULL, 31),
   -- Wormadam - Thief - TM46
-  (413, 41300, 168, 8, NULL, 2, NULL, NULL, 8002046, NULL, 36),
+  (413, 41300, 168, 8, NULL, 2, NULL, NULL, 8002046, NULL, 32),
   -- Wormadam - Skill Swap - TM48
-  (413, 41300, 285, 8, NULL, 2, NULL, NULL, 8002048, NULL, 37),
+  (413, 41300, 285, 8, NULL, 2, NULL, NULL, 8002048, NULL, 33),
   -- Wormadam - Energy Ball - TM53
-  (413, 41300, 412, 8, NULL, 2, NULL, NULL, 8002053, NULL, 38),
+  (413, 41300, 412, 8, NULL, 2, NULL, NULL, 8002053, NULL, 34),
   -- Wormadam - Endure - TM58
-  (413, 41300, 203, 8, NULL, 2, NULL, NULL, 8002058, NULL, 39),
+  (413, 41300, 203, 8, NULL, 2, NULL, NULL, 8002058, NULL, 35),
   -- Wormadam - Giga Impact - TM68
-  (413, 41300, 416, 8, NULL, 2, NULL, NULL, 8002068, NULL, 40),
+  (413, 41300, 416, 8, NULL, 2, NULL, NULL, 8002068, NULL, 36),
   -- Wormadam - Flash - TM70
-  (413, 41300, 148, 8, NULL, 2, NULL, NULL, 8002070, NULL, 41),
-  -- Wormadam - Gyro Ball - TM74
-  (413, 41300, 360, 8, NULL, 2, NULL, NULL, 8002074, NULL, 42),
-  -- Wormadam - Stealth Rock - TM76
-  (413, 41300, 446, 8, NULL, 2, NULL, NULL, 8002076, NULL, 43),
+  (413, 41300, 148, 8, NULL, 2, NULL, NULL, 8002070, NULL, 37),
   -- Wormadam - Psych Up - TM77
-  (413, 41300, 244, 8, NULL, 2, NULL, NULL, 8002077, NULL, 44),
+  (413, 41300, 244, 8, NULL, 2, NULL, NULL, 8002077, NULL, 38),
   -- Wormadam - Captivate - TM78
-  (413, 41300, 445, 8, NULL, 2, NULL, NULL, 8002078, NULL, 45),
+  (413, 41300, 445, 8, NULL, 2, NULL, NULL, 8002078, NULL, 39),
   -- Wormadam - Sleep Talk - TM82
-  (413, 41300, 214, 8, NULL, 2, NULL, NULL, 8002082, NULL, 46),
+  (413, 41300, 214, 8, NULL, 2, NULL, NULL, 8002082, NULL, 40),
   -- Wormadam - Natural Gift - TM83
-  (413, 41300, 363, 8, NULL, 2, NULL, NULL, 8002083, NULL, 47),
+  (413, 41300, 363, 8, NULL, 2, NULL, NULL, 8002083, NULL, 41),
   -- Wormadam - Dream Eater - TM85
-  (413, 41300, 138, 8, NULL, 2, NULL, NULL, 8002085, NULL, 48),
+  (413, 41300, 138, 8, NULL, 2, NULL, NULL, 8002085, NULL, 42),
   -- Wormadam - Grass Knot - TM86
-  (413, 41300, 447, 8, NULL, 2, NULL, NULL, 8002086, NULL, 49),
+  (413, 41300, 447, 8, NULL, 2, NULL, NULL, 8002086, NULL, 43),
   -- Wormadam - Swagger - TM87
-  (413, 41300, 207, 8, NULL, 2, NULL, NULL, 8002087, NULL, 50),
+  (413, 41300, 207, 8, NULL, 2, NULL, NULL, 8002087, NULL, 44),
   -- Wormadam - Substitute - TM90
-  (413, 41300, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 51),
-  -- Wormadam - Flash Cannon - TM91
-  (413, 41300, 430, 8, NULL, 2, NULL, NULL, 8002091, NULL, 52),
+  (413, 41300, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 45),
   -- Mothim - Tackle - Level 1
   (414, 41400, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Mothim - Protect - Level 10
@@ -1523,28 +1485,26 @@ VALUES
   (418, 41800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 40),
   -- Buizel - Strength - HM04
   (418, 41800, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 41),
-  -- Buizel - Defog - HM05
-  (418, 41800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 42),
   -- Buizel - Rock Smash - HM06
-  (418, 41800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 43),
+  (418, 41800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 42),
   -- Buizel - Waterfall - HM07
-  (418, 41800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 44),
+  (418, 41800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 43),
   -- Buizel - Double Slap - Egg
-  (418, 41800, 3, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (418, 41800, 3, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Buizel - Headbutt - Egg
-  (418, 41800, 29, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (418, 41800, 29, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Buizel - Fury Swipes - Egg
-  (418, 41800, 154, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (418, 41800, 154, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Buizel - Slash - Egg
-  (418, 41800, 163, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (418, 41800, 163, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Buizel - Mud-Slap - Egg
-  (418, 41800, 189, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (418, 41800, 189, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Buizel - Fury Cutter - Egg
-  (418, 41800, 210, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (418, 41800, 210, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Buizel - Baton Pass - Egg
-  (418, 41800, 226, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (418, 41800, 226, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Buizel - Odor Sleuth - Egg
-  (418, 41800, 316, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (418, 41800, 316, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Floatzel - Growl - Level 1
   (419, 41900, 45, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Floatzel - Sonic Boom - Level 1
@@ -1647,12 +1607,10 @@ VALUES
   (419, 41900, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 50),
   -- Floatzel - Strength - HM04
   (419, 41900, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 51),
-  -- Floatzel - Defog - HM05
-  (419, 41900, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 52),
   -- Floatzel - Rock Smash - HM06
-  (419, 41900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 53),
+  (419, 41900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 52),
   -- Floatzel - Waterfall - HM07
-  (419, 41900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 54),
+  (419, 41900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 53),
   -- Cherubi - Tackle - Level 1
   (420, 42000, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Cherubi - Growth - Level 7
@@ -1879,28 +1837,26 @@ VALUES
   (422, 42200, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 32),
   -- Shellos - Surf - HM03
   (422, 42200, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 33),
-  -- Shellos - Defog - HM05
-  (422, 42200, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 34),
   -- Shellos - Counter - Egg
-  (422, 42200, 68, 8, NULL, 5, NULL, NULL, NULL, NULL, 35),
+  (422, 42200, 68, 8, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Shellos - Fissure - Egg
-  (422, 42200, 90, 8, NULL, 5, NULL, NULL, NULL, NULL, 36),
+  (422, 42200, 90, 8, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Shellos - Amnesia - Egg
-  (422, 42200, 133, 8, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (422, 42200, 133, 8, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Shellos - Curse - Egg
-  (422, 42200, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (422, 42200, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Shellos - Mirror Coat - Egg
-  (422, 42200, 243, 8, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (422, 42200, 243, 8, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Shellos - Stockpile - Egg
-  (422, 42200, 254, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (422, 42200, 254, 8, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Shellos - Spit Up - Egg
-  (422, 42200, 255, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (422, 42200, 255, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Shellos - Swallow - Egg
-  (422, 42200, 256, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (422, 42200, 256, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Shellos - Memento - Egg
-  (422, 42200, 262, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (422, 42200, 262, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Shellos - Yawn - Egg
-  (422, 42200, 281, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (422, 42200, 281, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Gastrodon - Harden - Level 1
   (423, 42300, 106, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gastrodon - Mud-Slap - Level 1
@@ -1995,12 +1951,10 @@ VALUES
   (423, 42300, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 46),
   -- Gastrodon - Strength - HM04
   (423, 42300, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 47),
-  -- Gastrodon - Defog - HM05
-  (423, 42300, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 48),
   -- Gastrodon - Rock Smash - HM06
-  (423, 42300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 49),
+  (423, 42300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 48),
   -- Gastrodon - Waterfall - HM07
-  (423, 42300, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 50),
+  (423, 42300, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 49),
   -- Ambipom - Scratch - Level 1
   (424, 42400, 10, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Ambipom - Sand Attack - Level 1
@@ -4419,14 +4373,12 @@ VALUES
   (445, 44500, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 57),
   -- Garchomp - Strength - HM04
   (445, 44500, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 58),
-  -- Garchomp - Defog - HM05
-  (445, 44500, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 59),
   -- Garchomp - Rock Smash - HM06
-  (445, 44500, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 60),
+  (445, 44500, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 59),
   -- Garchomp - Rock Climb - HM08
-  (445, 44500, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 61),
+  (445, 44500, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 60),
   -- Garchomp - Draco Meteor - Tutor
-  (445, 44500, 434, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 62),
+  (445, 44500, 434, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 61),
   -- Munchlax - Tackle - Level 1
   (446, 44600, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Munchlax - Metronome - Level 1
@@ -4535,28 +4487,26 @@ VALUES
   (446, 44600, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 53),
   -- Munchlax - Strength - HM04
   (446, 44600, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 54),
-  -- Munchlax - Defog - HM05
-  (446, 44600, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 55),
   -- Munchlax - Rock Smash - HM06
-  (446, 44600, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 56),
+  (446, 44600, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 55),
   -- Munchlax - Rock Climb - HM08
-  (446, 44600, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 57),
+  (446, 44600, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 56),
   -- Munchlax - Whirlwind - Egg
-  (446, 44600, 18, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (446, 44600, 18, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Munchlax - Double-Edge - Egg
-  (446, 44600, 38, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (446, 44600, 38, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Munchlax - Lick - Egg
-  (446, 44600, 122, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (446, 44600, 122, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Munchlax - Substitute - Egg
-  (446, 44600, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (446, 44600, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Munchlax - Curse - Egg
-  (446, 44600, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (446, 44600, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Munchlax - Charm - Egg
-  (446, 44600, 204, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (446, 44600, 204, 8, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Munchlax - Pursuit - Egg
-  (446, 44600, 228, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (446, 44600, 228, 8, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Munchlax - Zen Headbutt - Egg
-  (446, 44600, 428, 8, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (446, 44600, 428, 8, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Riolu - Quick Attack - Level 1
   (447, 44700, 98, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Riolu - Foresight - Level 1
@@ -4839,56 +4789,54 @@ VALUES
   (449, 44900, 89, 8, NULL, 2, NULL, NULL, 8002026, NULL, 19),
   -- Hippopotas - Return - TM27
   (449, 44900, 216, 8, NULL, 2, NULL, NULL, 8002027, NULL, 20),
-  -- Hippopotas - Dig - TM28
-  (449, 44900, 91, 8, NULL, 2, NULL, NULL, 8002028, NULL, 21),
   -- Hippopotas - Double Team - TM32
-  (449, 44900, 104, 8, NULL, 2, NULL, NULL, 8002032, NULL, 22),
+  (449, 44900, 104, 8, NULL, 2, NULL, NULL, 8002032, NULL, 21),
   -- Hippopotas - Sandstorm - TM37
-  (449, 44900, 201, 8, NULL, 2, NULL, NULL, 8002037, NULL, 23),
+  (449, 44900, 201, 8, NULL, 2, NULL, NULL, 8002037, NULL, 22),
   -- Hippopotas - Rock Tomb - TM39
-  (449, 44900, 317, 8, NULL, 2, NULL, NULL, 8002039, NULL, 24),
+  (449, 44900, 317, 8, NULL, 2, NULL, NULL, 8002039, NULL, 23),
   -- Hippopotas - Facade - TM42
-  (449, 44900, 263, 8, NULL, 2, NULL, NULL, 8002042, NULL, 25),
+  (449, 44900, 263, 8, NULL, 2, NULL, NULL, 8002042, NULL, 24),
   -- Hippopotas - Secret Power - TM43
-  (449, 44900, 290, 8, NULL, 2, NULL, NULL, 8002043, NULL, 26),
+  (449, 44900, 290, 8, NULL, 2, NULL, NULL, 8002043, NULL, 25),
   -- Hippopotas - Rest - TM44
-  (449, 44900, 156, 8, NULL, 2, NULL, NULL, 8002044, NULL, 27),
+  (449, 44900, 156, 8, NULL, 2, NULL, NULL, 8002044, NULL, 26),
   -- Hippopotas - Attract - TM45
-  (449, 44900, 213, 8, NULL, 2, NULL, NULL, 8002045, NULL, 28),
+  (449, 44900, 213, 8, NULL, 2, NULL, NULL, 8002045, NULL, 27),
   -- Hippopotas - Endure - TM58
-  (449, 44900, 203, 8, NULL, 2, NULL, NULL, 8002058, NULL, 29),
+  (449, 44900, 203, 8, NULL, 2, NULL, NULL, 8002058, NULL, 28),
   -- Hippopotas - Stealth Rock - TM76
-  (449, 44900, 446, 8, NULL, 2, NULL, NULL, 8002076, NULL, 30),
+  (449, 44900, 446, 8, NULL, 2, NULL, NULL, 8002076, NULL, 29),
   -- Hippopotas - Captivate - TM78
-  (449, 44900, 445, 8, NULL, 2, NULL, NULL, 8002078, NULL, 31),
+  (449, 44900, 445, 8, NULL, 2, NULL, NULL, 8002078, NULL, 30),
   -- Hippopotas - Rock Slide - TM80
-  (449, 44900, 157, 8, NULL, 2, NULL, NULL, 8002080, NULL, 32),
+  (449, 44900, 157, 8, NULL, 2, NULL, NULL, 8002080, NULL, 31),
   -- Hippopotas - Sleep Talk - TM82
-  (449, 44900, 214, 8, NULL, 2, NULL, NULL, 8002082, NULL, 33),
+  (449, 44900, 214, 8, NULL, 2, NULL, NULL, 8002082, NULL, 32),
   -- Hippopotas - Natural Gift - TM83
-  (449, 44900, 363, 8, NULL, 2, NULL, NULL, 8002083, NULL, 34),
+  (449, 44900, 363, 8, NULL, 2, NULL, NULL, 8002083, NULL, 33),
   -- Hippopotas - Swagger - TM87
-  (449, 44900, 207, 8, NULL, 2, NULL, NULL, 8002087, NULL, 35),
+  (449, 44900, 207, 8, NULL, 2, NULL, NULL, 8002087, NULL, 34),
   -- Hippopotas - Substitute - TM90
-  (449, 44900, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 36),
+  (449, 44900, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 35),
   -- Hippopotas - Strength - HM04
-  (449, 44900, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 37),
+  (449, 44900, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 36),
   -- Hippopotas - Rock Smash - HM06
-  (449, 44900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 38),
+  (449, 44900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 37),
   -- Hippopotas - Body Slam - Egg
-  (449, 44900, 34, 8, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (449, 44900, 34, 8, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Hippopotas - Curse - Egg
-  (449, 44900, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (449, 44900, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Hippopotas - Stockpile - Egg
-  (449, 44900, 254, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (449, 44900, 254, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Hippopotas - Spit Up - Egg
-  (449, 44900, 255, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (449, 44900, 255, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Hippopotas - Swallow - Egg
-  (449, 44900, 256, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (449, 44900, 256, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Hippopotas - Slack Off - Egg
-  (449, 44900, 303, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (449, 44900, 303, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Hippopotas - Sand Tomb - Egg
-  (449, 44900, 328, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (449, 44900, 328, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Hippowdon - Sand Attack - Level 1
   (450, 45000, 28, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Hippowdon - Tackle - Level 1
@@ -4941,43 +4889,41 @@ VALUES
   (450, 45000, 89, 8, NULL, 2, NULL, NULL, 8002026, NULL, 25),
   -- Hippowdon - Return - TM27
   (450, 45000, 216, 8, NULL, 2, NULL, NULL, 8002027, NULL, 26),
-  -- Hippowdon - Dig - TM28
-  (450, 45000, 91, 8, NULL, 2, NULL, NULL, 8002028, NULL, 27),
   -- Hippowdon - Double Team - TM32
-  (450, 45000, 104, 8, NULL, 2, NULL, NULL, 8002032, NULL, 28),
+  (450, 45000, 104, 8, NULL, 2, NULL, NULL, 8002032, NULL, 27),
   -- Hippowdon - Sandstorm - TM37
-  (450, 45000, 201, 8, NULL, 2, NULL, NULL, 8002037, NULL, 29),
+  (450, 45000, 201, 8, NULL, 2, NULL, NULL, 8002037, NULL, 28),
   -- Hippowdon - Rock Tomb - TM39
-  (450, 45000, 317, 8, NULL, 2, NULL, NULL, 8002039, NULL, 30),
+  (450, 45000, 317, 8, NULL, 2, NULL, NULL, 8002039, NULL, 29),
   -- Hippowdon - Facade - TM42
-  (450, 45000, 263, 8, NULL, 2, NULL, NULL, 8002042, NULL, 31),
+  (450, 45000, 263, 8, NULL, 2, NULL, NULL, 8002042, NULL, 30),
   -- Hippowdon - Secret Power - TM43
-  (450, 45000, 290, 8, NULL, 2, NULL, NULL, 8002043, NULL, 32),
+  (450, 45000, 290, 8, NULL, 2, NULL, NULL, 8002043, NULL, 31),
   -- Hippowdon - Rest - TM44
-  (450, 45000, 156, 8, NULL, 2, NULL, NULL, 8002044, NULL, 33),
+  (450, 45000, 156, 8, NULL, 2, NULL, NULL, 8002044, NULL, 32),
   -- Hippowdon - Attract - TM45
-  (450, 45000, 213, 8, NULL, 2, NULL, NULL, 8002045, NULL, 34),
+  (450, 45000, 213, 8, NULL, 2, NULL, NULL, 8002045, NULL, 33),
   -- Hippowdon - Endure - TM58
-  (450, 45000, 203, 8, NULL, 2, NULL, NULL, 8002058, NULL, 35),
+  (450, 45000, 203, 8, NULL, 2, NULL, NULL, 8002058, NULL, 34),
   -- Hippowdon - Giga Impact - TM68
-  (450, 45000, 416, 8, NULL, 2, NULL, NULL, 8002068, NULL, 36),
+  (450, 45000, 416, 8, NULL, 2, NULL, NULL, 8002068, NULL, 35),
   -- Hippowdon - Stone Edge - TM71
-  (450, 45000, 444, 8, NULL, 2, NULL, NULL, 8002071, NULL, 37),
+  (450, 45000, 444, 8, NULL, 2, NULL, NULL, 8002071, NULL, 36),
   -- Hippowdon - Stealth Rock - TM76
-  (450, 45000, 446, 8, NULL, 2, NULL, NULL, 8002076, NULL, 38),
+  (450, 45000, 446, 8, NULL, 2, NULL, NULL, 8002076, NULL, 37),
   -- Hippowdon - Captivate - TM78
-  (450, 45000, 445, 8, NULL, 2, NULL, NULL, 8002078, NULL, 39),
+  (450, 45000, 445, 8, NULL, 2, NULL, NULL, 8002078, NULL, 38),
   -- Hippowdon - Rock Slide - TM80
-  (450, 45000, 157, 8, NULL, 2, NULL, NULL, 8002080, NULL, 40),
+  (450, 45000, 157, 8, NULL, 2, NULL, NULL, 8002080, NULL, 39),
   -- Hippowdon - Sleep Talk - TM82
-  (450, 45000, 214, 8, NULL, 2, NULL, NULL, 8002082, NULL, 41),
+  (450, 45000, 214, 8, NULL, 2, NULL, NULL, 8002082, NULL, 40),
   -- Hippowdon - Natural Gift - TM83
-  (450, 45000, 363, 8, NULL, 2, NULL, NULL, 8002083, NULL, 42),
+  (450, 45000, 363, 8, NULL, 2, NULL, NULL, 8002083, NULL, 41),
   -- Hippowdon - Swagger - TM87
-  (450, 45000, 207, 8, NULL, 2, NULL, NULL, 8002087, NULL, 43),
+  (450, 45000, 207, 8, NULL, 2, NULL, NULL, 8002087, NULL, 42),
   -- Hippowdon - Substitute - TM90
-  (450, 45000, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 44),
+  (450, 45000, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 43),
   -- Hippowdon - Strength - HM04
-  (450, 45000, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 45),
+  (450, 45000, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 44),
   -- Hippowdon - Rock Smash - HM06
-  (450, 45000, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 46);
+  (450, 45000, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 45);

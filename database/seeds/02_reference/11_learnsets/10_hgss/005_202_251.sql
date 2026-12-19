@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: HeartGold / SoulSilver
 -- Pokémon: #202-#251
--- Rows: 3301
+-- Rows: 3300
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this HeartGold / SoulSilver seed.
@@ -3331,42 +3331,40 @@ VALUES
   (226, 22600, 243, 10, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Mantine - Mud Sport - Egg
   (226, 22600, 300, 10, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Mantine - Signal Beam - Egg
-  (226, 22600, 324, 10, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Mantine - Water Sport - Egg
-  (226, 22600, 346, 10, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (226, 22600, 346, 10, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Mantine - Headbutt - Tutor
-  (226, 22600, 29, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 61),
+  (226, 22600, 29, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 60),
   -- Mantine - String Shot - Tutor
-  (226, 22600, 81, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 62),
+  (226, 22600, 81, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 61),
   -- Mantine - Swift - Tutor
-  (226, 22600, 129, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 63),
+  (226, 22600, 129, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 62),
   -- Mantine - Snore - Tutor
-  (226, 22600, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 64),
+  (226, 22600, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 63),
   -- Mantine - Mud-Slap - Tutor
-  (226, 22600, 189, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 65),
+  (226, 22600, 189, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 64),
   -- Mantine - Icy Wind - Tutor
-  (226, 22600, 196, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 66),
+  (226, 22600, 196, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 65),
   -- Mantine - Helping Hand - Tutor
-  (226, 22600, 270, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 67),
+  (226, 22600, 270, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 66),
   -- Mantine - Dive - Tutor
-  (226, 22600, 291, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 68),
+  (226, 22600, 291, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 67),
   -- Mantine - Air Cutter - Tutor
-  (226, 22600, 314, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 69),
+  (226, 22600, 314, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 68),
   -- Mantine - Signal Beam - Tutor
-  (226, 22600, 324, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 70),
+  (226, 22600, 324, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 69),
   -- Mantine - Bounce - Tutor
-  (226, 22600, 340, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 71),
+  (226, 22600, 340, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 70),
   -- Mantine - Tailwind - Tutor
-  (226, 22600, 366, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 72),
+  (226, 22600, 366, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 71),
   -- Mantine - Aqua Tail - Tutor
-  (226, 22600, 401, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 73),
+  (226, 22600, 401, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 72),
   -- Mantine - Seed Bomb - Tutor
-  (226, 22600, 402, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 74),
+  (226, 22600, 402, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 73),
   -- Mantine - Gunk Shot - Tutor
-  (226, 22600, 441, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 75),
+  (226, 22600, 441, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 74),
   -- Mantine - Iron Head - Tutor
-  (226, 22600, 442, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 76),
+  (226, 22600, 442, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 75),
   -- Skarmory - Leer - Level 1
   (227, 22700, 43, 10, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Skarmory - Peck - Level 1

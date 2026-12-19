@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Ruby / Sapphire
 -- Pokémon: #152-#201
--- Rows: 1744
+-- Rows: 1739
 -- Scope: level-up, TM, HM, and egg move acquisition rows. FireRed / LeafGreen,
 -- Emerald, tutor, event, transfer, impossible breeding, and prior-evolution
 -- sections are intentionally excluded from this Ruby / Sapphire seed.
@@ -2281,28 +2281,18 @@ VALUES
   (183, 18300, 133, 5, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Marill - Belly Drum - Egg Move
   (183, 18300, 187, 5, NULL, 5, NULL, NULL, NULL, NULL, 35),
-  -- Marill - Encore - Egg Move
-  (183, 18300, 227, 5, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Marill - Future Sight - Egg Move
-  (183, 18300, 248, 5, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (183, 18300, 248, 5, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Marill - Light Screen - Egg Move
-  (183, 18300, 113, 5, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (183, 18300, 113, 5, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Marill - Perish Song - Egg Move
-  (183, 18300, 195, 5, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (183, 18300, 195, 5, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Marill - Present - Egg Move
-  (183, 18300, 217, 5, NULL, 5, NULL, NULL, NULL, NULL, 40),
-  -- Marill - Refresh - Egg Move
-  (183, 18300, 287, 5, NULL, 5, NULL, NULL, NULL, NULL, 41),
-  -- Marill - Sing - Egg Move
-  (183, 18300, 47, 5, NULL, 5, NULL, NULL, NULL, NULL, 42),
-  -- Marill - Slam - Egg Move
-  (183, 18300, 21, 5, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (183, 18300, 217, 5, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Marill - Substitute - Egg Move
-  (183, 18300, 164, 5, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (183, 18300, 164, 5, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Marill - Supersonic - Egg Move
-  (183, 18300, 48, 5, NULL, 5, NULL, NULL, NULL, NULL, 45),
-  -- Marill - Tickle - Egg Move
-  (183, 18300, 321, 5, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (183, 18300, 48, 5, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 5, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Azumarill - Defense Curl - Level 1

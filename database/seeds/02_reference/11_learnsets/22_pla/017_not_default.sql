@@ -24,126 +24,88 @@ INSERT INTO reference.pokemon_learnsets (
   condition_summary,
   sort_order
 ) VALUES
-  -- Vulpix (Alolan Vulpix) - Ember - Level 1
-  (37, 3701, 52, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Vulpix (Alolan Vulpix) - Powder Snow - Level 1
-  (37, 3701, 181, 22, NULL, 1, 1, NULL, NULL, NULL, 2),
+  (37, 3701, 181, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Vulpix (Alolan Vulpix) - Quick Attack - Level 5
-  (37, 3701, 98, 22, NULL, 1, 5, NULL, NULL, NULL, 3),
+  (37, 3701, 98, 22, NULL, 1, 5, NULL, NULL, NULL, 2),
   -- Vulpix (Alolan Vulpix) - Nasty Plot - Level 9
-  (37, 3701, 417, 22, NULL, 1, 9, NULL, NULL, NULL, 4),
-  -- Vulpix (Alolan Vulpix) - Flame Wheel - Level 15
-  (37, 3701, 172, 22, NULL, 1, 15, NULL, NULL, NULL, 5),
+  (37, 3701, 417, 22, NULL, 1, 9, NULL, NULL, NULL, 3),
   -- Vulpix (Alolan Vulpix) - Draining Kiss - Level 15
-  (37, 3701, 577, 22, NULL, 1, 15, NULL, NULL, NULL, 6),
+  (37, 3701, 577, 22, NULL, 1, 15, NULL, NULL, NULL, 4),
   -- Vulpix (Alolan Vulpix) - Ice Fang - Level 21
-  (37, 3701, 423, 22, NULL, 1, 21, NULL, NULL, NULL, 7),
-  -- Vulpix (Alolan Vulpix) - Hex - Level 21
-  (37, 3701, 506, 22, NULL, 1, 21, NULL, NULL, NULL, 8),
-  -- Vulpix (Alolan Vulpix) - Extrasensory - Level 29
-  (37, 3701, 326, 22, NULL, 1, 29, NULL, NULL, NULL, 9),
+  (37, 3701, 423, 22, NULL, 1, 21, NULL, NULL, NULL, 5),
   -- Vulpix (Alolan Vulpix) - Dazzling Gleam - Level 29
-  (37, 3701, 605, 22, NULL, 1, 29, NULL, NULL, NULL, 10),
-  -- Vulpix (Alolan Vulpix) - Flamethrower - Level 37
-  (37, 3701, 53, 22, NULL, 1, 37, NULL, NULL, NULL, 11),
+  (37, 3701, 605, 22, NULL, 1, 29, NULL, NULL, NULL, 6),
   -- Vulpix (Alolan Vulpix) - Ice Beam - Level 37
-  (37, 3701, 58, 22, NULL, 1, 37, NULL, NULL, NULL, 12),
+  (37, 3701, 58, 22, NULL, 1, 37, NULL, NULL, NULL, 7),
   -- Vulpix (Alolan Vulpix) - Blizzard - Level 47
-  (37, 3701, 59, 22, NULL, 1, 47, NULL, NULL, NULL, 13),
-  -- Vulpix (Alolan Vulpix) - Fire Blast - Level 47
-  (37, 3701, 126, 22, NULL, 1, 47, NULL, NULL, NULL, 14),
-  -- Vulpix (Alolan Vulpix) - Flamethrower - Tutor
-  (37, 3701, 53, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
+  (37, 3701, 59, 22, NULL, 1, 47, NULL, NULL, NULL, 8),
   -- Vulpix (Alolan Vulpix) - Ice Beam - Tutor
-  (37, 3701, 58, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
+  (37, 3701, 58, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 9),
   -- Vulpix (Alolan Vulpix) - Swift - Tutor
-  (37, 3701, 129, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
+  (37, 3701, 129, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
   -- Vulpix (Alolan Vulpix) - Rest - Tutor
-  (37, 3701, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 18),
+  (37, 3701, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
   -- Vulpix (Alolan Vulpix) - Icy Wind - Tutor
-  (37, 3701, 196, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 19),
+  (37, 3701, 196, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
   -- Vulpix (Alolan Vulpix) - Iron Tail - Tutor
-  (37, 3701, 231, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 20),
+  (37, 3701, 231, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
   -- Vulpix (Alolan Vulpix) - Dark Pulse - Tutor
-  (37, 3701, 399, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 21),
+  (37, 3701, 399, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
   -- Vulpix (Alolan Vulpix) - Energy Ball - Tutor
-  (37, 3701, 412, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 22),
+  (37, 3701, 412, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
   -- Vulpix (Alolan Vulpix) - Ice Fang - Tutor
-  (37, 3701, 423, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 23),
+  (37, 3701, 423, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
   -- Vulpix (Alolan Vulpix) - Zen Headbutt - Tutor
-  (37, 3701, 428, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 24),
-  -- Vulpix (Alolan Vulpix) - Ominous Wind - Tutor
-  (37, 3701, 466, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 25),
-  -- Vulpix (Alolan Vulpix) - Mystical Fire - Tutor
-  (37, 3701, 595, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 26),
+  (37, 3701, 428, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
   -- Vulpix (Alolan Vulpix) - Dazzling Gleam - Tutor
-  (37, 3701, 605, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 27),
+  (37, 3701, 605, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 18),
   -- Vulpix (Alolan Vulpix) - Baby-Doll Eyes - Tutor
-  (37, 3701, 608, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 28),
-  -- Ninetales (Alolan Ninetales) - Ember - Level 1
-  (38, 3801, 52, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
+  (37, 3701, 608, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 19),
   -- Ninetales (Alolan Ninetales) - Powder Snow - Level 1
-  (38, 3801, 181, 22, NULL, 1, 1, NULL, NULL, NULL, 2),
+  (38, 3801, 181, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Ninetales (Alolan Ninetales) - Quick Attack - Level 5
-  (38, 3801, 98, 22, NULL, 1, 5, NULL, NULL, NULL, 3),
+  (38, 3801, 98, 22, NULL, 1, 5, NULL, NULL, NULL, 2),
   -- Ninetales (Alolan Ninetales) - Nasty Plot - Level 9
-  (38, 3801, 417, 22, NULL, 1, 9, NULL, NULL, NULL, 4),
-  -- Ninetales (Alolan Ninetales) - Flame Wheel - Level 15
-  (38, 3801, 172, 22, NULL, 1, 15, NULL, NULL, NULL, 5),
+  (38, 3801, 417, 22, NULL, 1, 9, NULL, NULL, NULL, 3),
   -- Ninetales (Alolan Ninetales) - Draining Kiss - Level 15
-  (38, 3801, 577, 22, NULL, 1, 15, NULL, NULL, NULL, 6),
+  (38, 3801, 577, 22, NULL, 1, 15, NULL, NULL, NULL, 4),
   -- Ninetales (Alolan Ninetales) - Ice Fang - Level 21
-  (38, 3801, 423, 22, NULL, 1, 21, NULL, NULL, NULL, 7),
-  -- Ninetales (Alolan Ninetales) - Hex - Level 21
-  (38, 3801, 506, 22, NULL, 1, 21, NULL, NULL, NULL, 8),
-  -- Ninetales (Alolan Ninetales) - Extrasensory - Level 29
-  (38, 3801, 326, 22, NULL, 1, 29, NULL, NULL, NULL, 9),
+  (38, 3801, 423, 22, NULL, 1, 21, NULL, NULL, NULL, 5),
   -- Ninetales (Alolan Ninetales) - Dazzling Gleam - Level 29
-  (38, 3801, 605, 22, NULL, 1, 29, NULL, NULL, NULL, 10),
-  -- Ninetales (Alolan Ninetales) - Flamethrower - Level 37
-  (38, 3801, 53, 22, NULL, 1, 37, NULL, NULL, NULL, 11),
+  (38, 3801, 605, 22, NULL, 1, 29, NULL, NULL, NULL, 6),
   -- Ninetales (Alolan Ninetales) - Ice Beam - Level 37
-  (38, 3801, 58, 22, NULL, 1, 37, NULL, NULL, NULL, 12),
+  (38, 3801, 58, 22, NULL, 1, 37, NULL, NULL, NULL, 7),
   -- Ninetales (Alolan Ninetales) - Blizzard - Level 47
-  (38, 3801, 59, 22, NULL, 1, 47, NULL, NULL, NULL, 13),
-  -- Ninetales (Alolan Ninetales) - Fire Blast - Level 47
-  (38, 3801, 126, 22, NULL, 1, 47, NULL, NULL, NULL, 14),
-  -- Ninetales (Alolan Ninetales) - Flamethrower - Tutor
-  (38, 3801, 53, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
+  (38, 3801, 59, 22, NULL, 1, 47, NULL, NULL, NULL, 8),
   -- Ninetales (Alolan Ninetales) - Ice Beam - Tutor
-  (38, 3801, 58, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
+  (38, 3801, 58, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 9),
   -- Ninetales (Alolan Ninetales) - Hyper Beam - Tutor
-  (38, 3801, 63, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
+  (38, 3801, 63, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
   -- Ninetales (Alolan Ninetales) - Swift - Tutor
-  (38, 3801, 129, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 18),
+  (38, 3801, 129, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
   -- Ninetales (Alolan Ninetales) - Rest - Tutor
-  (38, 3801, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 19),
+  (38, 3801, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
   -- Ninetales (Alolan Ninetales) - Icy Wind - Tutor
-  (38, 3801, 196, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 20),
+  (38, 3801, 196, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
   -- Ninetales (Alolan Ninetales) - Iron Tail - Tutor
-  (38, 3801, 231, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 21),
-  -- Ninetales (Alolan Ninetales) - Shadow Ball - Tutor
-  (38, 3801, 247, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 22),
+  (38, 3801, 231, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
   -- Ninetales (Alolan Ninetales) - Calm Mind - Tutor
-  (38, 3801, 347, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 23),
+  (38, 3801, 347, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
   -- Ninetales (Alolan Ninetales) - Dark Pulse - Tutor
-  (38, 3801, 399, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 24),
+  (38, 3801, 399, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
   -- Ninetales (Alolan Ninetales) - Energy Ball - Tutor
-  (38, 3801, 412, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 25),
+  (38, 3801, 412, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
   -- Ninetales (Alolan Ninetales) - Giga Impact - Tutor
-  (38, 3801, 416, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 26),
+  (38, 3801, 416, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 18),
   -- Ninetales (Alolan Ninetales) - Ice Fang - Tutor
-  (38, 3801, 423, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 27),
+  (38, 3801, 423, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 19),
   -- Ninetales (Alolan Ninetales) - Zen Headbutt - Tutor
-  (38, 3801, 428, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 28),
-  -- Ninetales (Alolan Ninetales) - Ominous Wind - Tutor
-  (38, 3801, 466, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 29),
-  -- Ninetales (Alolan Ninetales) - Mystical Fire - Tutor
-  (38, 3801, 595, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 30),
+  (38, 3801, 428, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 20),
   -- Ninetales (Alolan Ninetales) - Dazzling Gleam - Tutor
-  (38, 3801, 605, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 31),
+  (38, 3801, 605, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 21),
   -- Ninetales (Alolan Ninetales) - Baby-Doll Eyes - Tutor
-  (38, 3801, 608, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 32),
+  (38, 3801, 608, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 22),
   -- Growlithe (Hisuian Growlithe) - Tackle - Level 1
   (58, 5801, 33, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Growlithe (Hisuian Growlithe) - Ember - Level 5
@@ -414,60 +376,46 @@ INSERT INTO reference.pokemon_learnsets (
   (215, 21501, 98, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Sneasel (Hisuian Sneasel) - Rock Smash - Level 6
   (215, 21501, 249, 22, NULL, 1, 6, NULL, NULL, NULL, 2),
-  -- Sneasel (Hisuian Sneasel) - Ice Shard - Level 6
-  (215, 21501, 420, 22, NULL, 1, 6, NULL, NULL, NULL, 3),
   -- Sneasel (Hisuian Sneasel) - Swift - Level 11
-  (215, 21501, 129, 22, NULL, 1, 11, NULL, NULL, NULL, 4),
+  (215, 21501, 129, 22, NULL, 1, 11, NULL, NULL, NULL, 3),
   -- Sneasel (Hisuian Sneasel) - Slash - Level 18
-  (215, 21501, 163, 22, NULL, 1, 18, NULL, NULL, NULL, 5),
+  (215, 21501, 163, 22, NULL, 1, 18, NULL, NULL, NULL, 4),
   -- Sneasel (Hisuian Sneasel) - Poison Jab - Level 25
-  (215, 21501, 398, 22, NULL, 1, 25, NULL, NULL, NULL, 6),
+  (215, 21501, 398, 22, NULL, 1, 25, NULL, NULL, NULL, 5),
   -- Sneasel (Hisuian Sneasel) - Swords Dance - Level 34
-  (215, 21501, 14, 22, NULL, 1, 34, NULL, NULL, NULL, 7),
-  -- Sneasel (Hisuian Sneasel) - Blizzard - Level 43
-  (215, 21501, 59, 22, NULL, 1, 43, NULL, NULL, NULL, 8),
+  (215, 21501, 14, 22, NULL, 1, 34, NULL, NULL, NULL, 6),
   -- Sneasel (Hisuian Sneasel) - Close Combat - Level 43
-  (215, 21501, 370, 22, NULL, 1, 43, NULL, NULL, NULL, 9),
-  -- Sneasel (Hisuian Sneasel) - Ice Punch - Tutor
-  (215, 21501, 8, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
-  -- Sneasel (Hisuian Sneasel) - Ice Beam - Tutor
-  (215, 21501, 58, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
+  (215, 21501, 370, 22, NULL, 1, 43, NULL, NULL, NULL, 7),
   -- Sneasel (Hisuian Sneasel) - Focus Energy - Tutor
-  (215, 21501, 116, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
+  (215, 21501, 116, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 8),
   -- Sneasel (Hisuian Sneasel) - Swift - Tutor
-  (215, 21501, 129, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
+  (215, 21501, 129, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 9),
   -- Sneasel (Hisuian Sneasel) - Rest - Tutor
-  (215, 21501, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
-  -- Sneasel (Hisuian Sneasel) - Icy Wind - Tutor
-  (215, 21501, 196, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
+  (215, 21501, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
   -- Sneasel (Hisuian Sneasel) - False Swipe - Tutor
-  (215, 21501, 206, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
+  (215, 21501, 206, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
   -- Sneasel (Hisuian Sneasel) - Iron Tail - Tutor
-  (215, 21501, 231, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
+  (215, 21501, 231, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
   -- Sneasel (Hisuian Sneasel) - Shadow Ball - Tutor
-  (215, 21501, 247, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 18),
+  (215, 21501, 247, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
   -- Sneasel (Hisuian Sneasel) - Rock Smash - Tutor
-  (215, 21501, 249, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 19),
+  (215, 21501, 249, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
   -- Sneasel (Hisuian Sneasel) - Aerial Ace - Tutor
-  (215, 21501, 332, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 20),
+  (215, 21501, 332, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
   -- Sneasel (Hisuian Sneasel) - Bulk Up - Tutor
-  (215, 21501, 339, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 21),
+  (215, 21501, 339, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
   -- Sneasel (Hisuian Sneasel) - Calm Mind - Tutor
-  (215, 21501, 347, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 22),
+  (215, 21501, 347, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
   -- Sneasel (Hisuian Sneasel) - Poison Jab - Tutor
-  (215, 21501, 398, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 23),
-  -- Sneasel (Hisuian Sneasel) - Dark Pulse - Tutor
-  (215, 21501, 399, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 24),
+  (215, 21501, 398, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 18),
   -- Sneasel (Hisuian Sneasel) - X-Scissor - Tutor
-  (215, 21501, 404, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 25),
+  (215, 21501, 404, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 19),
   -- Sneasel (Hisuian Sneasel) - Drain Punch - Tutor
-  (215, 21501, 409, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 26),
+  (215, 21501, 409, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 20),
   -- Sneasel (Hisuian Sneasel) - Shadow Claw - Tutor
-  (215, 21501, 421, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 27),
-  -- Sneasel (Hisuian Sneasel) - Psycho Cut - Tutor
-  (215, 21501, 427, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 28),
+  (215, 21501, 421, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 21),
   -- Sneasel (Hisuian Sneasel) - Snarl - Tutor
-  (215, 21501, 555, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 29),
+  (215, 21501, 555, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 22),
   -- Burmy (Sandy Cloak) - Struggle Bug - Level 1
   (412, 41201, 522, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Burmy (Trash Cloak) - Struggle Bug - Level 1
@@ -480,32 +428,28 @@ INSERT INTO reference.pokemon_learnsets (
   (413, 41301, 93, 22, NULL, 1, 11, NULL, NULL, NULL, 3),
   -- Wormadam (Sandy Cloak) - Silver Wind - Level 18
   (413, 41301, 318, 22, NULL, 1, 18, NULL, NULL, NULL, 4),
-  -- Wormadam (Sandy Cloak) - Energy Ball - Level 25
-  (413, 41301, 412, 22, NULL, 1, 25, NULL, NULL, NULL, 5),
   -- Wormadam (Sandy Cloak) - Earth Power - Level 25
-  (413, 41301, 414, 22, NULL, 1, 25, NULL, NULL, NULL, 6),
-  -- Wormadam (Sandy Cloak) - Iron Head - Level 25
-  (413, 41301, 442, 22, NULL, 1, 25, NULL, NULL, NULL, 7),
+  (413, 41301, 414, 22, NULL, 1, 25, NULL, NULL, NULL, 5),
   -- Wormadam (Sandy Cloak) - Psychic - Level 34
-  (413, 41301, 94, 22, NULL, 1, 34, NULL, NULL, NULL, 8),
+  (413, 41301, 94, 22, NULL, 1, 34, NULL, NULL, NULL, 6),
   -- Wormadam (Sandy Cloak) - Bug Buzz - Level 43
-  (413, 41301, 405, 22, NULL, 1, 43, NULL, NULL, NULL, 9),
+  (413, 41301, 405, 22, NULL, 1, 43, NULL, NULL, NULL, 7),
   -- Wormadam (Sandy Cloak) - Hyper Beam - Tutor
-  (413, 41301, 63, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
+  (413, 41301, 63, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 8),
   -- Wormadam (Sandy Cloak) - Psychic - Tutor
-  (413, 41301, 94, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
+  (413, 41301, 94, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 9),
   -- Wormadam (Sandy Cloak) - Rest - Tutor
-  (413, 41301, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
+  (413, 41301, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
   -- Wormadam (Sandy Cloak) - Shadow Ball - Tutor
-  (413, 41301, 247, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
+  (413, 41301, 247, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
   -- Wormadam (Sandy Cloak) - Earth Power - Tutor
-  (413, 41301, 414, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
+  (413, 41301, 414, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
   -- Wormadam (Sandy Cloak) - Giga Impact - Tutor
-  (413, 41301, 416, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
+  (413, 41301, 416, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
   -- Wormadam (Sandy Cloak) - Stealth Rock - Tutor
-  (413, 41301, 446, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
+  (413, 41301, 446, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
   -- Wormadam (Sandy Cloak) - Bulldoze - Tutor
-  (413, 41301, 523, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
+  (413, 41301, 523, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
   -- Wormadam (Trash Cloak) - Struggle Bug - Level 1
   (413, 41302, 522, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Wormadam (Trash Cloak) - Gust - Level 6
@@ -514,34 +458,30 @@ INSERT INTO reference.pokemon_learnsets (
   (413, 41302, 93, 22, NULL, 1, 11, NULL, NULL, NULL, 3),
   -- Wormadam (Trash Cloak) - Silver Wind - Level 18
   (413, 41302, 318, 22, NULL, 1, 18, NULL, NULL, NULL, 4),
-  -- Wormadam (Trash Cloak) - Energy Ball - Level 25
-  (413, 41302, 412, 22, NULL, 1, 25, NULL, NULL, NULL, 5),
-  -- Wormadam (Trash Cloak) - Earth Power - Level 25
-  (413, 41302, 414, 22, NULL, 1, 25, NULL, NULL, NULL, 6),
   -- Wormadam (Trash Cloak) - Iron Head - Level 25
-  (413, 41302, 442, 22, NULL, 1, 25, NULL, NULL, NULL, 7),
+  (413, 41302, 442, 22, NULL, 1, 25, NULL, NULL, NULL, 5),
   -- Wormadam (Trash Cloak) - Psychic - Level 34
-  (413, 41302, 94, 22, NULL, 1, 34, NULL, NULL, NULL, 8),
+  (413, 41302, 94, 22, NULL, 1, 34, NULL, NULL, NULL, 6),
   -- Wormadam (Trash Cloak) - Bug Buzz - Level 43
-  (413, 41302, 405, 22, NULL, 1, 43, NULL, NULL, NULL, 9),
+  (413, 41302, 405, 22, NULL, 1, 43, NULL, NULL, NULL, 7),
   -- Wormadam (Trash Cloak) - Hyper Beam - Tutor
-  (413, 41302, 63, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
+  (413, 41302, 63, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 8),
   -- Wormadam (Trash Cloak) - Psychic - Tutor
-  (413, 41302, 94, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
+  (413, 41302, 94, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 9),
   -- Wormadam (Trash Cloak) - Rest - Tutor
-  (413, 41302, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
+  (413, 41302, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
   -- Wormadam (Trash Cloak) - Shadow Ball - Tutor
-  (413, 41302, 247, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
+  (413, 41302, 247, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
   -- Wormadam (Trash Cloak) - Giga Impact - Tutor
-  (413, 41302, 416, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
+  (413, 41302, 416, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
   -- Wormadam (Trash Cloak) - Flash Cannon - Tutor
-  (413, 41302, 430, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
+  (413, 41302, 430, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
   -- Wormadam (Trash Cloak) - Iron Head - Tutor
-  (413, 41302, 442, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
+  (413, 41302, 442, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
   -- Wormadam (Trash Cloak) - Stealth Rock - Tutor
-  (413, 41302, 446, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
+  (413, 41302, 446, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
   -- Wormadam (Trash Cloak) - Steel Beam - Tutor
-  (413, 41302, 796, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 18),
+  (413, 41302, 796, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
   -- Rotom (Heat) - Thunder Shock - Level 1
   (479, 47901, 84, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Rotom (Heat) - Charge Beam - Level 6

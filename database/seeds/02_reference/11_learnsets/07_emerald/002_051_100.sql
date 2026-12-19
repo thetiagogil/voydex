@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Emerald
 -- Pokémon: #051-#100
--- Rows: 2499
+-- Rows: 2483
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Emerald seed.
@@ -45,296 +45,290 @@ VALUES
   (51, 5100, 222, 7, NULL, 1, 9, NULL, NULL, NULL, 6),
   -- Dugtrio - Dig - Level 17
   (51, 5100, 91, 7, NULL, 1, 17, NULL, NULL, NULL, 7),
-  -- Dugtrio - Fury Swipes - Level 21
-  (51, 5100, 154, 7, NULL, 1, 21, NULL, NULL, NULL, 8),
   -- Dugtrio - Mud-Slap - Level 25
-  (51, 5100, 189, 7, NULL, 1, 25, NULL, NULL, NULL, 9),
+  (51, 5100, 189, 7, NULL, 1, 25, NULL, NULL, NULL, 8),
   -- Dugtrio - Sand Tomb - Level 26
-  (51, 5100, 328, 7, NULL, 1, 26, NULL, NULL, NULL, 10),
+  (51, 5100, 328, 7, NULL, 1, 26, NULL, NULL, NULL, 9),
   -- Dugtrio - Slash - Level 38
-  (51, 5100, 163, 7, NULL, 1, 38, NULL, NULL, NULL, 11),
+  (51, 5100, 163, 7, NULL, 1, 38, NULL, NULL, NULL, 10),
   -- Dugtrio - Earthquake - Level 51
-  (51, 5100, 89, 7, NULL, 1, 51, NULL, NULL, NULL, 12),
+  (51, 5100, 89, 7, NULL, 1, 51, NULL, NULL, NULL, 11),
   -- Dugtrio - Fissure - Level 64
-  (51, 5100, 90, 7, NULL, 1, 64, NULL, NULL, NULL, 13),
+  (51, 5100, 90, 7, NULL, 1, 64, NULL, NULL, NULL, 12),
   -- Dugtrio - Toxic - TM06
-  (51, 5100, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 14),
+  (51, 5100, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 13),
   -- Dugtrio - Hidden Power - TM10
-  (51, 5100, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 15),
+  (51, 5100, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 14),
   -- Dugtrio - Sunny Day - TM11
-  (51, 5100, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 16),
+  (51, 5100, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 15),
   -- Dugtrio - Hyper Beam - TM15
-  (51, 5100, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 17),
+  (51, 5100, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 16),
   -- Dugtrio - Protect - TM17
-  (51, 5100, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 18),
+  (51, 5100, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 17),
   -- Dugtrio - Frustration - TM21
-  (51, 5100, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 19),
+  (51, 5100, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 18),
   -- Dugtrio - Earthquake - TM26
-  (51, 5100, 89, 7, NULL, 2, NULL, NULL, 7002026, NULL, 20),
+  (51, 5100, 89, 7, NULL, 2, NULL, NULL, 7002026, NULL, 19),
   -- Dugtrio - Return - TM27
-  (51, 5100, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 21),
+  (51, 5100, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 20),
   -- Dugtrio - Dig - TM28
-  (51, 5100, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 22),
+  (51, 5100, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 21),
   -- Dugtrio - Double Team - TM32
-  (51, 5100, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 23),
+  (51, 5100, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 22),
   -- Dugtrio - Sludge Bomb - TM36
-  (51, 5100, 188, 7, NULL, 2, NULL, NULL, 7002036, NULL, 24),
+  (51, 5100, 188, 7, NULL, 2, NULL, NULL, 7002036, NULL, 23),
   -- Dugtrio - Rock Tomb - TM39
-  (51, 5100, 317, 7, NULL, 2, NULL, NULL, 7002039, NULL, 25),
+  (51, 5100, 317, 7, NULL, 2, NULL, NULL, 7002039, NULL, 24),
   -- Dugtrio - Aerial Ace - TM40
-  (51, 5100, 332, 7, NULL, 2, NULL, NULL, 7002040, NULL, 26),
+  (51, 5100, 332, 7, NULL, 2, NULL, NULL, 7002040, NULL, 25),
   -- Dugtrio - Facade - TM42
-  (51, 5100, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 27),
+  (51, 5100, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 26),
   -- Dugtrio - Secret Power - TM43
-  (51, 5100, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 28),
+  (51, 5100, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 27),
   -- Dugtrio - Rest - TM44
-  (51, 5100, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 29),
+  (51, 5100, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 28),
   -- Dugtrio - Attract - TM45
-  (51, 5100, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 30),
+  (51, 5100, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 29),
   -- Dugtrio - Thief - TM46
-  (51, 5100, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 31),
+  (51, 5100, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 30),
   -- Dugtrio - Cut - HM01
-  (51, 5100, 15, 7, NULL, 3, NULL, NULL, 7003001, NULL, 32),
+  (51, 5100, 15, 7, NULL, 3, NULL, NULL, 7003001, NULL, 31),
   -- Dugtrio - Rock Smash - HM06
-  (51, 5100, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 33),
+  (51, 5100, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 32),
   -- Dugtrio - Body Slam - Move Tutor
-  (51, 5100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (51, 5100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Dugtrio - Double-Edge - Move Tutor
-  (51, 5100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (51, 5100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Dugtrio - Endure - Move Tutor
-  (51, 5100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (51, 5100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Dugtrio - Mimic - Move Tutor
-  (51, 5100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (51, 5100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Dugtrio - Mud-Slap - Move Tutor
-  (51, 5100, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (51, 5100, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Dugtrio - Rock Slide - Move Tutor
-  (51, 5100, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (51, 5100, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Dugtrio - Sleep Talk - Move Tutor
-  (51, 5100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (51, 5100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Dugtrio - Snore - Move Tutor
-  (51, 5100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (51, 5100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Dugtrio - Substitute - Move Tutor
-  (51, 5100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (51, 5100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Dugtrio - Swagger - Move Tutor
-  (51, 5100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (51, 5100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Meowth - Scratch - Level 1
   (52, 5200, 10, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Meowth - Growl - Level 1
   (52, 5200, 45, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Meowth - Bite - Level 10
-  (52, 5200, 44, 7, NULL, 1, 10, NULL, NULL, NULL, 3),
-  -- Meowth - Pay Day - Level 18
-  (52, 5200, 6, 7, NULL, 1, 18, NULL, NULL, NULL, 4),
-  -- Meowth - Feint Attack - Level 25
-  (52, 5200, 185, 7, NULL, 1, 25, NULL, NULL, NULL, 5),
-  -- Meowth - Screech - Level 31
-  (52, 5200, 103, 7, NULL, 1, 31, NULL, NULL, NULL, 6),
-  -- Meowth - Fury Swipes - Level 36
-  (52, 5200, 154, 7, NULL, 1, 36, NULL, NULL, NULL, 7),
-  -- Meowth - Slash - Level 40
-  (52, 5200, 163, 7, NULL, 1, 40, NULL, NULL, NULL, 8),
-  -- Meowth - Fake Out - Level 43
-  (52, 5200, 252, 7, NULL, 1, 43, NULL, NULL, NULL, 9),
-  -- Meowth - Swagger - Level 45
-  (52, 5200, 207, 7, NULL, 1, 45, NULL, NULL, NULL, 10),
+  -- Meowth - Bite - Level 11
+  (52, 5200, 44, 7, NULL, 1, 11, NULL, NULL, NULL, 3),
+  -- Meowth - Pay Day - Level 20
+  (52, 5200, 6, 7, NULL, 1, 20, NULL, NULL, NULL, 4),
+  -- Meowth - Feint Attack - Level 28
+  (52, 5200, 185, 7, NULL, 1, 28, NULL, NULL, NULL, 5),
+  -- Meowth - Screech - Level 35
+  (52, 5200, 103, 7, NULL, 1, 35, NULL, NULL, NULL, 6),
+  -- Meowth - Fury Swipes - Level 41
+  (52, 5200, 154, 7, NULL, 1, 41, NULL, NULL, NULL, 7),
+  -- Meowth - Slash - Level 46
+  (52, 5200, 163, 7, NULL, 1, 46, NULL, NULL, NULL, 8),
+  -- Meowth - Fake Out - Level 50
+  (52, 5200, 252, 7, NULL, 1, 50, NULL, NULL, NULL, 9),
   -- Meowth - Water Pulse - TM03
-  (52, 5200, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 11),
+  (52, 5200, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 10),
   -- Meowth - Toxic - TM06
-  (52, 5200, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 12),
+  (52, 5200, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 11),
   -- Meowth - Hidden Power - TM10
-  (52, 5200, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 13),
+  (52, 5200, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 12),
   -- Meowth - Sunny Day - TM11
-  (52, 5200, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 14),
+  (52, 5200, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 13),
   -- Meowth - Taunt - TM12
-  (52, 5200, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 15),
+  (52, 5200, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 14),
   -- Meowth - Protect - TM17
-  (52, 5200, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 16),
+  (52, 5200, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 15),
   -- Meowth - Rain Dance - TM18
-  (52, 5200, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 17),
+  (52, 5200, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 16),
   -- Meowth - Frustration - TM21
-  (52, 5200, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 18),
+  (52, 5200, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 17),
   -- Meowth - Iron Tail - TM23
-  (52, 5200, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 19),
+  (52, 5200, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 18),
   -- Meowth - Thunderbolt - TM24
-  (52, 5200, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 20),
+  (52, 5200, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 19),
   -- Meowth - Thunder - TM25
-  (52, 5200, 87, 7, NULL, 2, NULL, NULL, 7002025, NULL, 21),
+  (52, 5200, 87, 7, NULL, 2, NULL, NULL, 7002025, NULL, 20),
   -- Meowth - Return - TM27
-  (52, 5200, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 22),
+  (52, 5200, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 21),
   -- Meowth - Dig - TM28
-  (52, 5200, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 23),
+  (52, 5200, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 22),
   -- Meowth - Shadow Ball - TM30
-  (52, 5200, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 24),
+  (52, 5200, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 23),
   -- Meowth - Double Team - TM32
-  (52, 5200, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 25),
+  (52, 5200, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 24),
   -- Meowth - Shock Wave - TM34
-  (52, 5200, 351, 7, NULL, 2, NULL, NULL, 7002034, NULL, 26),
+  (52, 5200, 351, 7, NULL, 2, NULL, NULL, 7002034, NULL, 25),
   -- Meowth - Aerial Ace - TM40
-  (52, 5200, 332, 7, NULL, 2, NULL, NULL, 7002040, NULL, 27),
+  (52, 5200, 332, 7, NULL, 2, NULL, NULL, 7002040, NULL, 26),
   -- Meowth - Torment - TM41
-  (52, 5200, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 28),
+  (52, 5200, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 27),
   -- Meowth - Facade - TM42
-  (52, 5200, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 29),
+  (52, 5200, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 28),
   -- Meowth - Secret Power - TM43
-  (52, 5200, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 30),
+  (52, 5200, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 29),
   -- Meowth - Rest - TM44
-  (52, 5200, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 31),
+  (52, 5200, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 30),
   -- Meowth - Attract - TM45
-  (52, 5200, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 32),
+  (52, 5200, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 31),
   -- Meowth - Thief - TM46
-  (52, 5200, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 33),
+  (52, 5200, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 32),
   -- Meowth - Snatch - TM49
-  (52, 5200, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 34),
+  (52, 5200, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 33),
   -- Meowth - Cut - HM01
-  (52, 5200, 15, 7, NULL, 3, NULL, NULL, 7003001, NULL, 35),
+  (52, 5200, 15, 7, NULL, 3, NULL, NULL, 7003001, NULL, 34),
   -- Meowth - Flash - HM05
-  (52, 5200, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 36),
+  (52, 5200, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 35),
   -- Meowth - Amnesia - Egg Move
-  (52, 5200, 133, 7, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (52, 5200, 133, 7, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Meowth - Assist - Egg Move
-  (52, 5200, 274, 7, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (52, 5200, 274, 7, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Meowth - Charm - Egg Move
-  (52, 5200, 204, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (52, 5200, 204, 7, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Meowth - Hypnosis - Egg Move
-  (52, 5200, 95, 7, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (52, 5200, 95, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Meowth - Psych Up - Egg Move
-  (52, 5200, 244, 7, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (52, 5200, 244, 7, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Meowth - Spite - Egg Move
-  (52, 5200, 180, 7, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (52, 5200, 180, 7, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Meowth - Body Slam - Move Tutor
-  (52, 5200, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (52, 5200, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Meowth - Defense Curl - Move Tutor
-  (52, 5200, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (52, 5200, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Meowth - Double-Edge - Move Tutor
-  (52, 5200, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (52, 5200, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Meowth - Dream Eater - Move Tutor
-  (52, 5200, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (52, 5200, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Meowth - Endure - Move Tutor
-  (52, 5200, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (52, 5200, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Meowth - Icy Wind - Move Tutor
-  (52, 5200, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (52, 5200, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Meowth - Mimic - Move Tutor
-  (52, 5200, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (52, 5200, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Meowth - Mud-Slap - Move Tutor
-  (52, 5200, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (52, 5200, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Meowth - Psych Up - Move Tutor
-  (52, 5200, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (52, 5200, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Meowth - Sleep Talk - Move Tutor
-  (52, 5200, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (52, 5200, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Meowth - Snore - Move Tutor
-  (52, 5200, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (52, 5200, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Meowth - Substitute - Move Tutor
-  (52, 5200, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (52, 5200, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Meowth - Swagger - Move Tutor
-  (52, 5200, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (52, 5200, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Meowth - Swift - Move Tutor
-  (52, 5200, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (52, 5200, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Persian - Scratch - Level 1
   (53, 5300, 10, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Persian - Growl - Level 1
   (53, 5300, 45, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Persian - Bite - Level 1
   (53, 5300, 44, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
-  -- Persian - Bite - Level 10
-  (53, 5300, 44, 7, NULL, 1, 10, NULL, NULL, NULL, 4),
-  -- Persian - Pay Day - Level 18
-  (53, 5300, 6, 7, NULL, 1, 18, NULL, NULL, NULL, 5),
-  -- Persian - Feint Attack - Level 25
-  (53, 5300, 185, 7, NULL, 1, 25, NULL, NULL, NULL, 6),
-  -- Persian - Screech - Level 34
-  (53, 5300, 103, 7, NULL, 1, 34, NULL, NULL, NULL, 7),
-  -- Persian - Fury Swipes - Level 42
-  (53, 5300, 154, 7, NULL, 1, 42, NULL, NULL, NULL, 8),
-  -- Persian - Slash - Level 49
-  (53, 5300, 163, 7, NULL, 1, 49, NULL, NULL, NULL, 9),
-  -- Persian - Fake Out - Level 55
-  (53, 5300, 252, 7, NULL, 1, 55, NULL, NULL, NULL, 10),
-  -- Persian - Swagger - Level 61
-  (53, 5300, 207, 7, NULL, 1, 61, NULL, NULL, NULL, 11),
+  -- Persian - Bite - Level 11
+  (53, 5300, 44, 7, NULL, 1, 11, NULL, NULL, NULL, 4),
+  -- Persian - Pay Day - Level 20
+  (53, 5300, 6, 7, NULL, 1, 20, NULL, NULL, NULL, 5),
+  -- Persian - Feint Attack - Level 29
+  (53, 5300, 185, 7, NULL, 1, 29, NULL, NULL, NULL, 6),
+  -- Persian - Screech - Level 38
+  (53, 5300, 103, 7, NULL, 1, 38, NULL, NULL, NULL, 7),
+  -- Persian - Fury Swipes - Level 46
+  (53, 5300, 154, 7, NULL, 1, 46, NULL, NULL, NULL, 8),
+  -- Persian - Slash - Level 53
+  (53, 5300, 163, 7, NULL, 1, 53, NULL, NULL, NULL, 9),
+  -- Persian - Fake Out - Level 59
+  (53, 5300, 252, 7, NULL, 1, 59, NULL, NULL, NULL, 10),
   -- Persian - Water Pulse - TM03
-  (53, 5300, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 12),
+  (53, 5300, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 11),
   -- Persian - Roar - TM05
-  (53, 5300, 46, 7, NULL, 2, NULL, NULL, 7002005, NULL, 13),
+  (53, 5300, 46, 7, NULL, 2, NULL, NULL, 7002005, NULL, 12),
   -- Persian - Toxic - TM06
-  (53, 5300, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 14),
+  (53, 5300, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 13),
   -- Persian - Hidden Power - TM10
-  (53, 5300, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 15),
+  (53, 5300, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 14),
   -- Persian - Sunny Day - TM11
-  (53, 5300, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 16),
+  (53, 5300, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 15),
   -- Persian - Taunt - TM12
-  (53, 5300, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 17),
+  (53, 5300, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 16),
   -- Persian - Hyper Beam - TM15
-  (53, 5300, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 18),
+  (53, 5300, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 17),
   -- Persian - Protect - TM17
-  (53, 5300, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 19),
+  (53, 5300, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 18),
   -- Persian - Rain Dance - TM18
-  (53, 5300, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 20),
+  (53, 5300, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 19),
   -- Persian - Frustration - TM21
-  (53, 5300, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 21),
+  (53, 5300, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 20),
   -- Persian - Iron Tail - TM23
-  (53, 5300, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 22),
+  (53, 5300, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 21),
   -- Persian - Thunderbolt - TM24
-  (53, 5300, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 23),
+  (53, 5300, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 22),
   -- Persian - Thunder - TM25
-  (53, 5300, 87, 7, NULL, 2, NULL, NULL, 7002025, NULL, 24),
+  (53, 5300, 87, 7, NULL, 2, NULL, NULL, 7002025, NULL, 23),
   -- Persian - Return - TM27
-  (53, 5300, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 25),
+  (53, 5300, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 24),
   -- Persian - Dig - TM28
-  (53, 5300, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 26),
+  (53, 5300, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 25),
   -- Persian - Shadow Ball - TM30
-  (53, 5300, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 27),
+  (53, 5300, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 26),
   -- Persian - Double Team - TM32
-  (53, 5300, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 28),
+  (53, 5300, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 27),
   -- Persian - Shock Wave - TM34
-  (53, 5300, 351, 7, NULL, 2, NULL, NULL, 7002034, NULL, 29),
+  (53, 5300, 351, 7, NULL, 2, NULL, NULL, 7002034, NULL, 28),
   -- Persian - Aerial Ace - TM40
-  (53, 5300, 332, 7, NULL, 2, NULL, NULL, 7002040, NULL, 30),
+  (53, 5300, 332, 7, NULL, 2, NULL, NULL, 7002040, NULL, 29),
   -- Persian - Torment - TM41
-  (53, 5300, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 31),
+  (53, 5300, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 30),
   -- Persian - Facade - TM42
-  (53, 5300, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 32),
+  (53, 5300, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 31),
   -- Persian - Secret Power - TM43
-  (53, 5300, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 33),
+  (53, 5300, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 32),
   -- Persian - Rest - TM44
-  (53, 5300, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 34),
+  (53, 5300, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 33),
   -- Persian - Attract - TM45
-  (53, 5300, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 35),
+  (53, 5300, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 34),
   -- Persian - Thief - TM46
-  (53, 5300, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 36),
+  (53, 5300, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 35),
   -- Persian - Snatch - TM49
-  (53, 5300, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 37),
+  (53, 5300, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 36),
   -- Persian - Cut - HM01
-  (53, 5300, 15, 7, NULL, 3, NULL, NULL, 7003001, NULL, 38),
+  (53, 5300, 15, 7, NULL, 3, NULL, NULL, 7003001, NULL, 37),
   -- Persian - Flash - HM05
-  (53, 5300, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 39),
+  (53, 5300, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 38),
   -- Persian - Body Slam - Move Tutor
-  (53, 5300, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (53, 5300, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Persian - Defense Curl - Move Tutor
-  (53, 5300, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (53, 5300, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Persian - Double-Edge - Move Tutor
-  (53, 5300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (53, 5300, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Persian - Dream Eater - Move Tutor
-  (53, 5300, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (53, 5300, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Persian - Endure - Move Tutor
-  (53, 5300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (53, 5300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Persian - Icy Wind - Move Tutor
-  (53, 5300, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (53, 5300, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Persian - Mimic - Move Tutor
-  (53, 5300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (53, 5300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Persian - Mud-Slap - Move Tutor
-  (53, 5300, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (53, 5300, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Persian - Psych Up - Move Tutor
-  (53, 5300, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (53, 5300, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Persian - Sleep Talk - Move Tutor
-  (53, 5300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (53, 5300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Persian - Snore - Move Tutor
-  (53, 5300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (53, 5300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Persian - Substitute - Move Tutor
-  (53, 5300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (53, 5300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Persian - Swagger - Move Tutor
-  (53, 5300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (53, 5300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Persian - Swift - Move Tutor
-  (53, 5300, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (53, 5300, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Psyduck - Scratch - Level 1
   (54, 5400, 10, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Psyduck - Water Sport - Level 1
@@ -579,138 +573,136 @@ VALUES
   (56, 5600, 10, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Mankey - Leer - Level 1
   (56, 5600, 43, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Mankey - Low Kick - Level 6
-  (56, 5600, 67, 7, NULL, 1, 6, NULL, NULL, NULL, 3),
-  -- Mankey - Karate Chop - Level 11
-  (56, 5600, 2, 7, NULL, 1, 11, NULL, NULL, NULL, 4),
-  -- Mankey - Fury Swipes - Level 16
-  (56, 5600, 154, 7, NULL, 1, 16, NULL, NULL, NULL, 5),
-  -- Mankey - Focus Energy - Level 21
-  (56, 5600, 116, 7, NULL, 1, 21, NULL, NULL, NULL, 6),
-  -- Mankey - Seismic Toss - Level 26
-  (56, 5600, 69, 7, NULL, 1, 26, NULL, NULL, NULL, 7),
-  -- Mankey - Cross Chop - Level 31
-  (56, 5600, 238, 7, NULL, 1, 31, NULL, NULL, NULL, 8),
-  -- Mankey - Swagger - Level 36
-  (56, 5600, 207, 7, NULL, 1, 36, NULL, NULL, NULL, 9),
-  -- Mankey - Screech - Level 41
-  (56, 5600, 103, 7, NULL, 1, 41, NULL, NULL, NULL, 10),
-  -- Mankey - Thrash - Level 46
-  (56, 5600, 37, 7, NULL, 1, 46, NULL, NULL, NULL, 11),
+  -- Mankey - Low Kick - Level 9
+  (56, 5600, 67, 7, NULL, 1, 9, NULL, NULL, NULL, 3),
+  -- Mankey - Karate Chop - Level 15
+  (56, 5600, 2, 7, NULL, 1, 15, NULL, NULL, NULL, 4),
+  -- Mankey - Fury Swipes - Level 21
+  (56, 5600, 154, 7, NULL, 1, 21, NULL, NULL, NULL, 5),
+  -- Mankey - Focus Energy - Level 27
+  (56, 5600, 116, 7, NULL, 1, 27, NULL, NULL, NULL, 6),
+  -- Mankey - Seismic Toss - Level 33
+  (56, 5600, 69, 7, NULL, 1, 33, NULL, NULL, NULL, 7),
+  -- Mankey - Cross Chop - Level 39
+  (56, 5600, 238, 7, NULL, 1, 39, NULL, NULL, NULL, 8),
+  -- Mankey - Screech - Level 45
+  (56, 5600, 103, 7, NULL, 1, 45, NULL, NULL, NULL, 9),
+  -- Mankey - Thrash - Level 51
+  (56, 5600, 37, 7, NULL, 1, 51, NULL, NULL, NULL, 10),
   -- Mankey - Focus Punch - TM01
-  (56, 5600, 264, 7, NULL, 2, NULL, NULL, 7002001, NULL, 12),
+  (56, 5600, 264, 7, NULL, 2, NULL, NULL, 7002001, NULL, 11),
   -- Mankey - Toxic - TM06
-  (56, 5600, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 13),
+  (56, 5600, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 12),
   -- Mankey - Bulk Up - TM08
-  (56, 5600, 339, 7, NULL, 2, NULL, NULL, 7002008, NULL, 14),
+  (56, 5600, 339, 7, NULL, 2, NULL, NULL, 7002008, NULL, 13),
   -- Mankey - Hidden Power - TM10
-  (56, 5600, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 15),
+  (56, 5600, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 14),
   -- Mankey - Sunny Day - TM11
-  (56, 5600, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 16),
+  (56, 5600, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 15),
   -- Mankey - Taunt - TM12
-  (56, 5600, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 17),
+  (56, 5600, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 16),
   -- Mankey - Protect - TM17
-  (56, 5600, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 18),
+  (56, 5600, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 17),
   -- Mankey - Rain Dance - TM18
-  (56, 5600, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 19),
+  (56, 5600, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 18),
   -- Mankey - Frustration - TM21
-  (56, 5600, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 20),
+  (56, 5600, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 19),
   -- Mankey - Iron Tail - TM23
-  (56, 5600, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 21),
+  (56, 5600, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 20),
   -- Mankey - Thunderbolt - TM24
-  (56, 5600, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 22),
+  (56, 5600, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 21),
   -- Mankey - Thunder - TM25
-  (56, 5600, 87, 7, NULL, 2, NULL, NULL, 7002025, NULL, 23),
+  (56, 5600, 87, 7, NULL, 2, NULL, NULL, 7002025, NULL, 22),
   -- Mankey - Earthquake - TM26
-  (56, 5600, 89, 7, NULL, 2, NULL, NULL, 7002026, NULL, 24),
+  (56, 5600, 89, 7, NULL, 2, NULL, NULL, 7002026, NULL, 23),
   -- Mankey - Return - TM27
-  (56, 5600, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 25),
+  (56, 5600, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 24),
   -- Mankey - Dig - TM28
-  (56, 5600, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 26),
+  (56, 5600, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 25),
   -- Mankey - Brick Break - TM31
-  (56, 5600, 280, 7, NULL, 2, NULL, NULL, 7002031, NULL, 27),
+  (56, 5600, 280, 7, NULL, 2, NULL, NULL, 7002031, NULL, 26),
   -- Mankey - Double Team - TM32
-  (56, 5600, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 28),
+  (56, 5600, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 27),
   -- Mankey - Rock Tomb - TM39
-  (56, 5600, 317, 7, NULL, 2, NULL, NULL, 7002039, NULL, 29),
+  (56, 5600, 317, 7, NULL, 2, NULL, NULL, 7002039, NULL, 28),
   -- Mankey - Aerial Ace - TM40
-  (56, 5600, 332, 7, NULL, 2, NULL, NULL, 7002040, NULL, 30),
+  (56, 5600, 332, 7, NULL, 2, NULL, NULL, 7002040, NULL, 29),
   -- Mankey - Facade - TM42
-  (56, 5600, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 31),
+  (56, 5600, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 30),
   -- Mankey - Secret Power - TM43
-  (56, 5600, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 32),
+  (56, 5600, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 31),
   -- Mankey - Rest - TM44
-  (56, 5600, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 33),
+  (56, 5600, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 32),
   -- Mankey - Attract - TM45
-  (56, 5600, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 34),
+  (56, 5600, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 33),
   -- Mankey - Thief - TM46
-  (56, 5600, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 35),
+  (56, 5600, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 34),
   -- Mankey - Overheat - TM50
-  (56, 5600, 315, 7, NULL, 2, NULL, NULL, 7002050, NULL, 36),
+  (56, 5600, 315, 7, NULL, 2, NULL, NULL, 7002050, NULL, 35),
   -- Mankey - Strength - HM04
-  (56, 5600, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 37),
+  (56, 5600, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 36),
   -- Mankey - Rock Smash - HM06
-  (56, 5600, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 38),
+  (56, 5600, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 37),
   -- Mankey - Beat Up - Egg Move
-  (56, 5600, 251, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (56, 5600, 251, 7, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Mankey - Counter - Egg Move
-  (56, 5600, 68, 7, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (56, 5600, 68, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Mankey - Foresight - Egg Move
-  (56, 5600, 193, 7, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (56, 5600, 193, 7, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Mankey - Meditate - Egg Move
-  (56, 5600, 96, 7, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (56, 5600, 96, 7, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Mankey - Revenge - Egg Move
-  (56, 5600, 279, 7, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (56, 5600, 279, 7, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Mankey - Reversal - Egg Move
-  (56, 5600, 179, 7, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (56, 5600, 179, 7, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Mankey - Rock Slide - Egg Move
-  (56, 5600, 157, 7, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (56, 5600, 157, 7, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Mankey - Smelling Salts - Egg Move
-  (56, 5600, 265, 7, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (56, 5600, 265, 7, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Mankey - Body Slam - Move Tutor
-  (56, 5600, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (56, 5600, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Mankey - Counter - Move Tutor
-  (56, 5600, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (56, 5600, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Mankey - Defense Curl - Move Tutor
-  (56, 5600, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (56, 5600, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Mankey - Double-Edge - Move Tutor
-  (56, 5600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (56, 5600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Mankey - Dynamic Punch - Move Tutor
-  (56, 5600, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (56, 5600, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Mankey - Endure - Move Tutor
-  (56, 5600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (56, 5600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Mankey - Fire Punch - Move Tutor
-  (56, 5600, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (56, 5600, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Mankey - Ice Punch - Move Tutor
-  (56, 5600, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (56, 5600, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Mankey - Mega Kick - Move Tutor
-  (56, 5600, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (56, 5600, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Mankey - Mega Punch - Move Tutor
-  (56, 5600, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (56, 5600, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Mankey - Metronome - Move Tutor
-  (56, 5600, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (56, 5600, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Mankey - Mimic - Move Tutor
-  (56, 5600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (56, 5600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Mankey - Mud-Slap - Move Tutor
-  (56, 5600, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (56, 5600, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Mankey - Psych Up - Move Tutor
-  (56, 5600, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (56, 5600, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Mankey - Rock Slide - Move Tutor
-  (56, 5600, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (56, 5600, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Mankey - Seismic Toss - Move Tutor
-  (56, 5600, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (56, 5600, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Mankey - Sleep Talk - Move Tutor
-  (56, 5600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (56, 5600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Mankey - Snore - Move Tutor
-  (56, 5600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (56, 5600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
   -- Mankey - Substitute - Move Tutor
-  (56, 5600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
+  (56, 5600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
   -- Mankey - Swagger - Move Tutor
-  (56, 5600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
+  (56, 5600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
   -- Mankey - Swift - Move Tutor
-  (56, 5600, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
+  (56, 5600, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
   -- Mankey - Thunder Punch - Move Tutor
-  (56, 5600, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
+  (56, 5600, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
   -- Primeape - Scratch - Level 1
   (57, 5700, 10, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Primeape - Leer - Level 1
@@ -719,126 +711,124 @@ VALUES
   (57, 5700, 67, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Primeape - Rage - Level 1
   (57, 5700, 99, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
-  -- Primeape - Low Kick - Level 6
-  (57, 5700, 67, 7, NULL, 1, 6, NULL, NULL, NULL, 5),
-  -- Primeape - Karate Chop - Level 11
-  (57, 5700, 2, 7, NULL, 1, 11, NULL, NULL, NULL, 6),
-  -- Primeape - Fury Swipes - Level 16
-  (57, 5700, 154, 7, NULL, 1, 16, NULL, NULL, NULL, 7),
-  -- Primeape - Focus Energy - Level 21
-  (57, 5700, 116, 7, NULL, 1, 21, NULL, NULL, NULL, 8),
+  -- Primeape - Low Kick - Level 9
+  (57, 5700, 67, 7, NULL, 1, 9, NULL, NULL, NULL, 5),
+  -- Primeape - Karate Chop - Level 15
+  (57, 5700, 2, 7, NULL, 1, 15, NULL, NULL, NULL, 6),
+  -- Primeape - Fury Swipes - Level 21
+  (57, 5700, 154, 7, NULL, 1, 21, NULL, NULL, NULL, 7),
+  -- Primeape - Focus Energy - Level 27
+  (57, 5700, 116, 7, NULL, 1, 27, NULL, NULL, NULL, 8),
   -- Primeape - Rage - Level 28
   (57, 5700, 99, 7, NULL, 1, 28, NULL, NULL, NULL, 9),
-  -- Primeape - Seismic Toss - Level 26
-  (57, 5700, 69, 7, NULL, 1, 26, NULL, NULL, NULL, 10),
-  -- Primeape - Cross Chop - Level 35
-  (57, 5700, 238, 7, NULL, 1, 35, NULL, NULL, NULL, 11),
-  -- Primeape - Swagger - Level 44
-  (57, 5700, 207, 7, NULL, 1, 44, NULL, NULL, NULL, 12),
-  -- Primeape - Screech - Level 53
-  (57, 5700, 103, 7, NULL, 1, 53, NULL, NULL, NULL, 13),
-  -- Primeape - Thrash - Level 62
-  (57, 5700, 37, 7, NULL, 1, 62, NULL, NULL, NULL, 14),
+  -- Primeape - Seismic Toss - Level 36
+  (57, 5700, 69, 7, NULL, 1, 36, NULL, NULL, NULL, 10),
+  -- Primeape - Cross Chop - Level 45
+  (57, 5700, 238, 7, NULL, 1, 45, NULL, NULL, NULL, 11),
+  -- Primeape - Screech - Level 54
+  (57, 5700, 103, 7, NULL, 1, 54, NULL, NULL, NULL, 12),
+  -- Primeape - Thrash - Level 63
+  (57, 5700, 37, 7, NULL, 1, 63, NULL, NULL, NULL, 13),
   -- Primeape - Focus Punch - TM01
-  (57, 5700, 264, 7, NULL, 2, NULL, NULL, 7002001, NULL, 15),
+  (57, 5700, 264, 7, NULL, 2, NULL, NULL, 7002001, NULL, 14),
   -- Primeape - Toxic - TM06
-  (57, 5700, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 16),
+  (57, 5700, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 15),
   -- Primeape - Bulk Up - TM08
-  (57, 5700, 339, 7, NULL, 2, NULL, NULL, 7002008, NULL, 17),
+  (57, 5700, 339, 7, NULL, 2, NULL, NULL, 7002008, NULL, 16),
   -- Primeape - Hidden Power - TM10
-  (57, 5700, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 18),
+  (57, 5700, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 17),
   -- Primeape - Sunny Day - TM11
-  (57, 5700, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 19),
+  (57, 5700, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 18),
   -- Primeape - Taunt - TM12
-  (57, 5700, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 20),
+  (57, 5700, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 19),
   -- Primeape - Hyper Beam - TM15
-  (57, 5700, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 21),
+  (57, 5700, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 20),
   -- Primeape - Protect - TM17
-  (57, 5700, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 22),
+  (57, 5700, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 21),
   -- Primeape - Rain Dance - TM18
-  (57, 5700, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 23),
+  (57, 5700, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 22),
   -- Primeape - Frustration - TM21
-  (57, 5700, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 24),
+  (57, 5700, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 23),
   -- Primeape - Iron Tail - TM23
-  (57, 5700, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 25),
+  (57, 5700, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 24),
   -- Primeape - Thunderbolt - TM24
-  (57, 5700, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 26),
+  (57, 5700, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 25),
   -- Primeape - Thunder - TM25
-  (57, 5700, 87, 7, NULL, 2, NULL, NULL, 7002025, NULL, 27),
+  (57, 5700, 87, 7, NULL, 2, NULL, NULL, 7002025, NULL, 26),
   -- Primeape - Earthquake - TM26
-  (57, 5700, 89, 7, NULL, 2, NULL, NULL, 7002026, NULL, 28),
+  (57, 5700, 89, 7, NULL, 2, NULL, NULL, 7002026, NULL, 27),
   -- Primeape - Return - TM27
-  (57, 5700, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 29),
+  (57, 5700, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 28),
   -- Primeape - Dig - TM28
-  (57, 5700, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 30),
+  (57, 5700, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 29),
   -- Primeape - Brick Break - TM31
-  (57, 5700, 280, 7, NULL, 2, NULL, NULL, 7002031, NULL, 31),
+  (57, 5700, 280, 7, NULL, 2, NULL, NULL, 7002031, NULL, 30),
   -- Primeape - Double Team - TM32
-  (57, 5700, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 32),
+  (57, 5700, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 31),
   -- Primeape - Rock Tomb - TM39
-  (57, 5700, 317, 7, NULL, 2, NULL, NULL, 7002039, NULL, 33),
+  (57, 5700, 317, 7, NULL, 2, NULL, NULL, 7002039, NULL, 32),
   -- Primeape - Aerial Ace - TM40
-  (57, 5700, 332, 7, NULL, 2, NULL, NULL, 7002040, NULL, 34),
+  (57, 5700, 332, 7, NULL, 2, NULL, NULL, 7002040, NULL, 33),
   -- Primeape - Facade - TM42
-  (57, 5700, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 35),
+  (57, 5700, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 34),
   -- Primeape - Secret Power - TM43
-  (57, 5700, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 36),
+  (57, 5700, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 35),
   -- Primeape - Rest - TM44
-  (57, 5700, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 37),
+  (57, 5700, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 36),
   -- Primeape - Attract - TM45
-  (57, 5700, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 38),
+  (57, 5700, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 37),
   -- Primeape - Thief - TM46
-  (57, 5700, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 39),
+  (57, 5700, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 38),
   -- Primeape - Overheat - TM50
-  (57, 5700, 315, 7, NULL, 2, NULL, NULL, 7002050, NULL, 40),
+  (57, 5700, 315, 7, NULL, 2, NULL, NULL, 7002050, NULL, 39),
   -- Primeape - Strength - HM04
-  (57, 5700, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 41),
+  (57, 5700, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 40),
   -- Primeape - Rock Smash - HM06
-  (57, 5700, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 42),
+  (57, 5700, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 41),
   -- Primeape - Body Slam - Move Tutor
-  (57, 5700, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (57, 5700, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Primeape - Counter - Move Tutor
-  (57, 5700, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (57, 5700, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Primeape - Defense Curl - Move Tutor
-  (57, 5700, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (57, 5700, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Primeape - Double-Edge - Move Tutor
-  (57, 5700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (57, 5700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Primeape - Dynamic Punch - Move Tutor
-  (57, 5700, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (57, 5700, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Primeape - Endure - Move Tutor
-  (57, 5700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (57, 5700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Primeape - Fire Punch - Move Tutor
-  (57, 5700, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (57, 5700, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Primeape - Ice Punch - Move Tutor
-  (57, 5700, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (57, 5700, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Primeape - Mega Kick - Move Tutor
-  (57, 5700, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (57, 5700, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Primeape - Mega Punch - Move Tutor
-  (57, 5700, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (57, 5700, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Primeape - Metronome - Move Tutor
-  (57, 5700, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (57, 5700, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Primeape - Mimic - Move Tutor
-  (57, 5700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (57, 5700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Primeape - Mud-Slap - Move Tutor
-  (57, 5700, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (57, 5700, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Primeape - Psych Up - Move Tutor
-  (57, 5700, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (57, 5700, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Primeape - Rock Slide - Move Tutor
-  (57, 5700, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (57, 5700, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Primeape - Seismic Toss - Move Tutor
-  (57, 5700, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (57, 5700, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Primeape - Sleep Talk - Move Tutor
-  (57, 5700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (57, 5700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Primeape - Snore - Move Tutor
-  (57, 5700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (57, 5700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Primeape - Substitute - Move Tutor
-  (57, 5700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (57, 5700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Primeape - Swagger - Move Tutor
-  (57, 5700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (57, 5700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Primeape - Swift - Move Tutor
-  (57, 5700, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (57, 5700, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Primeape - Thunder Punch - Move Tutor
-  (57, 5700, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (57, 5700, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
   -- Growlithe - Bite - Level 1
   (58, 5800, 44, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Growlithe - Roar - Level 1
@@ -2161,76 +2151,70 @@ VALUES
   (70, 7000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Weepinbell - Swords Dance - Move Tutor
   (70, 7000, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
-  -- Victreebel - Stockpile - Level 1
-  (71, 7100, 254, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
-  -- Victreebel - Swallow - Level 1
-  (71, 7100, 256, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Victreebel - Spit Up - Level 1
-  (71, 7100, 255, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Victreebel - Vine Whip - Level 1
-  (71, 7100, 22, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
+  (71, 7100, 22, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Victreebel - Sweet Scent - Level 1
-  (71, 7100, 230, 7, NULL, 1, 1, NULL, NULL, NULL, 5),
+  (71, 7100, 230, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Victreebel - Razor Leaf - Level 1
-  (71, 7100, 75, 7, NULL, 1, 1, NULL, NULL, NULL, 6),
+  (71, 7100, 75, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Victreebel - Sleep Powder - Level 1
-  (71, 7100, 79, 7, NULL, 1, 1, NULL, NULL, NULL, 7),
+  (71, 7100, 79, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Victreebel - Toxic - TM06
-  (71, 7100, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 8),
+  (71, 7100, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 5),
   -- Victreebel - Bullet Seed - TM09
-  (71, 7100, 331, 7, NULL, 2, NULL, NULL, 7002009, NULL, 9),
+  (71, 7100, 331, 7, NULL, 2, NULL, NULL, 7002009, NULL, 6),
   -- Victreebel - Hidden Power - TM10
-  (71, 7100, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 10),
+  (71, 7100, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 7),
   -- Victreebel - Sunny Day - TM11
-  (71, 7100, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 11),
+  (71, 7100, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 8),
   -- Victreebel - Hyper Beam - TM15
-  (71, 7100, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 12),
+  (71, 7100, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 9),
   -- Victreebel - Protect - TM17
-  (71, 7100, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 13),
+  (71, 7100, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 10),
   -- Victreebel - Giga Drain - TM19
-  (71, 7100, 202, 7, NULL, 2, NULL, NULL, 7002019, NULL, 14),
+  (71, 7100, 202, 7, NULL, 2, NULL, NULL, 7002019, NULL, 11),
   -- Victreebel - Frustration - TM21
-  (71, 7100, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 15),
+  (71, 7100, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 12),
   -- Victreebel - Solar Beam - TM22
-  (71, 7100, 76, 7, NULL, 2, NULL, NULL, 7002022, NULL, 16),
+  (71, 7100, 76, 7, NULL, 2, NULL, NULL, 7002022, NULL, 13),
   -- Victreebel - Return - TM27
-  (71, 7100, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 17),
+  (71, 7100, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 14),
   -- Victreebel - Double Team - TM32
-  (71, 7100, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 18),
+  (71, 7100, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 15),
   -- Victreebel - Sludge Bomb - TM36
-  (71, 7100, 188, 7, NULL, 2, NULL, NULL, 7002036, NULL, 19),
+  (71, 7100, 188, 7, NULL, 2, NULL, NULL, 7002036, NULL, 16),
   -- Victreebel - Facade - TM42
-  (71, 7100, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 20),
+  (71, 7100, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 17),
   -- Victreebel - Secret Power - TM43
-  (71, 7100, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 21),
+  (71, 7100, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 18),
   -- Victreebel - Rest - TM44
-  (71, 7100, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 22),
+  (71, 7100, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 19),
   -- Victreebel - Attract - TM45
-  (71, 7100, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 23),
+  (71, 7100, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 20),
   -- Victreebel - Thief - TM46
-  (71, 7100, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 24),
+  (71, 7100, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 21),
   -- Victreebel - Cut - HM01
-  (71, 7100, 15, 7, NULL, 3, NULL, NULL, 7003001, NULL, 25),
+  (71, 7100, 15, 7, NULL, 3, NULL, NULL, 7003001, NULL, 22),
   -- Victreebel - Flash - HM05
-  (71, 7100, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 26),
+  (71, 7100, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 23),
   -- Victreebel - Body Slam - Move Tutor
-  (71, 7100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 27),
+  (71, 7100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 24),
   -- Victreebel - Double-Edge - Move Tutor
-  (71, 7100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 28),
+  (71, 7100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 25),
   -- Victreebel - Endure - Move Tutor
-  (71, 7100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 29),
+  (71, 7100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 26),
   -- Victreebel - Mimic - Move Tutor
-  (71, 7100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 30),
+  (71, 7100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 27),
   -- Victreebel - Sleep Talk - Move Tutor
-  (71, 7100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 31),
+  (71, 7100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 28),
   -- Victreebel - Snore - Move Tutor
-  (71, 7100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
+  (71, 7100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 29),
   -- Victreebel - Substitute - Move Tutor
-  (71, 7100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (71, 7100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 30),
   -- Victreebel - Swagger - Move Tutor
-  (71, 7100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (71, 7100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 31),
   -- Victreebel - Swords Dance - Move Tutor
-  (71, 7100, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (71, 7100, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
   -- Tentacool - Poison Sting - Level 1
   (72, 7200, 40, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tentacool - Supersonic - Level 6
@@ -2737,8 +2721,8 @@ VALUES
   (76, 7600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Golem - Swagger - Move Tutor
   (76, 7600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
-  -- Ponyta - Quick Attack - Level 1
-  (77, 7700, 98, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
+  -- Ponyta - Tackle - Level 1
+  (77, 7700, 33, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Ponyta - Growl - Level 5
   (77, 7700, 45, 7, NULL, 1, 5, NULL, NULL, NULL, 2),
   -- Ponyta - Tail Whip - Level 9
@@ -2821,14 +2805,14 @@ VALUES
   (77, 7700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Ponyta - Swift - Move Tutor
   (77, 7700, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
-  -- Rapidash - Quick Attack - Level 1
-  (78, 7800, 98, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Rapidash - Growl - Level 1
-  (78, 7800, 45, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
+  (78, 7800, 45, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Rapidash - Tail Whip - Level 1
-  (78, 7800, 39, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
+  (78, 7800, 39, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Rapidash - Ember - Level 1
-  (78, 7800, 52, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
+  (78, 7800, 52, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
+  -- Rapidash - Tackle - Level 1
+  (78, 7800, 33, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Rapidash - Growl - Level 5
   (78, 7800, 45, 7, NULL, 1, 5, NULL, NULL, NULL, 5),
   -- Rapidash - Tail Whip - Level 9
@@ -2911,122 +2895,120 @@ VALUES
   (79, 7900, 281, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Slowpoke - Growl - Level 6
   (79, 7900, 45, 7, NULL, 1, 6, NULL, NULL, NULL, 4),
-  -- Slowpoke - Water Gun - Level 13
-  (79, 7900, 55, 7, NULL, 1, 13, NULL, NULL, NULL, 5),
-  -- Slowpoke - Confusion - Level 17
-  (79, 7900, 93, 7, NULL, 1, 17, NULL, NULL, NULL, 6),
-  -- Slowpoke - Disable - Level 24
-  (79, 7900, 50, 7, NULL, 1, 24, NULL, NULL, NULL, 7),
-  -- Slowpoke - Headbutt - Level 29
-  (79, 7900, 29, 7, NULL, 1, 29, NULL, NULL, NULL, 8),
-  -- Slowpoke - Amnesia - Level 36
-  (79, 7900, 133, 7, NULL, 1, 36, NULL, NULL, NULL, 9),
-  -- Slowpoke - Psychic - Level 40
-  (79, 7900, 94, 7, NULL, 1, 40, NULL, NULL, NULL, 10),
-  -- Slowpoke - Psych Up - Level 47
-  (79, 7900, 244, 7, NULL, 1, 47, NULL, NULL, NULL, 11),
+  -- Slowpoke - Water Gun - Level 15
+  (79, 7900, 55, 7, NULL, 1, 15, NULL, NULL, NULL, 5),
+  -- Slowpoke - Confusion - Level 20
+  (79, 7900, 93, 7, NULL, 1, 20, NULL, NULL, NULL, 6),
+  -- Slowpoke - Disable - Level 29
+  (79, 7900, 50, 7, NULL, 1, 29, NULL, NULL, NULL, 7),
+  -- Slowpoke - Headbutt - Level 34
+  (79, 7900, 29, 7, NULL, 1, 34, NULL, NULL, NULL, 8),
+  -- Slowpoke - Amnesia - Level 43
+  (79, 7900, 133, 7, NULL, 1, 43, NULL, NULL, NULL, 9),
+  -- Slowpoke - Psychic - Level 48
+  (79, 7900, 94, 7, NULL, 1, 48, NULL, NULL, NULL, 10),
   -- Slowpoke - Water Pulse - TM03
-  (79, 7900, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 12),
+  (79, 7900, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 11),
   -- Slowpoke - Calm Mind - TM04
-  (79, 7900, 347, 7, NULL, 2, NULL, NULL, 7002004, NULL, 13),
+  (79, 7900, 347, 7, NULL, 2, NULL, NULL, 7002004, NULL, 12),
   -- Slowpoke - Toxic - TM06
-  (79, 7900, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 14),
+  (79, 7900, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 13),
   -- Slowpoke - Hail - TM07
-  (79, 7900, 258, 7, NULL, 2, NULL, NULL, 7002007, NULL, 15),
+  (79, 7900, 258, 7, NULL, 2, NULL, NULL, 7002007, NULL, 14),
   -- Slowpoke - Hidden Power - TM10
-  (79, 7900, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 16),
+  (79, 7900, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 15),
   -- Slowpoke - Sunny Day - TM11
-  (79, 7900, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 17),
+  (79, 7900, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 16),
   -- Slowpoke - Ice Beam - TM13
-  (79, 7900, 58, 7, NULL, 2, NULL, NULL, 7002013, NULL, 18),
+  (79, 7900, 58, 7, NULL, 2, NULL, NULL, 7002013, NULL, 17),
   -- Slowpoke - Blizzard - TM14
-  (79, 7900, 59, 7, NULL, 2, NULL, NULL, 7002014, NULL, 19),
+  (79, 7900, 59, 7, NULL, 2, NULL, NULL, 7002014, NULL, 18),
   -- Slowpoke - Protect - TM17
-  (79, 7900, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 20),
+  (79, 7900, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 19),
   -- Slowpoke - Rain Dance - TM18
-  (79, 7900, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 21),
+  (79, 7900, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 20),
   -- Slowpoke - Safeguard - TM20
-  (79, 7900, 219, 7, NULL, 2, NULL, NULL, 7002020, NULL, 22),
+  (79, 7900, 219, 7, NULL, 2, NULL, NULL, 7002020, NULL, 21),
   -- Slowpoke - Frustration - TM21
-  (79, 7900, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 23),
+  (79, 7900, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 22),
   -- Slowpoke - Iron Tail - TM23
-  (79, 7900, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 24),
+  (79, 7900, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 23),
   -- Slowpoke - Earthquake - TM26
-  (79, 7900, 89, 7, NULL, 2, NULL, NULL, 7002026, NULL, 25),
+  (79, 7900, 89, 7, NULL, 2, NULL, NULL, 7002026, NULL, 24),
   -- Slowpoke - Return - TM27
-  (79, 7900, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 26),
+  (79, 7900, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 25),
   -- Slowpoke - Dig - TM28
-  (79, 7900, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 27),
+  (79, 7900, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 26),
   -- Slowpoke - Psychic - TM29
-  (79, 7900, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 28),
+  (79, 7900, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 27),
   -- Slowpoke - Shadow Ball - TM30
-  (79, 7900, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 29),
+  (79, 7900, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 28),
   -- Slowpoke - Double Team - TM32
-  (79, 7900, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 30),
+  (79, 7900, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 29),
   -- Slowpoke - Flamethrower - TM35
-  (79, 7900, 53, 7, NULL, 2, NULL, NULL, 7002035, NULL, 31),
+  (79, 7900, 53, 7, NULL, 2, NULL, NULL, 7002035, NULL, 30),
   -- Slowpoke - Fire Blast - TM38
-  (79, 7900, 126, 7, NULL, 2, NULL, NULL, 7002038, NULL, 32),
+  (79, 7900, 126, 7, NULL, 2, NULL, NULL, 7002038, NULL, 31),
   -- Slowpoke - Facade - TM42
-  (79, 7900, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 33),
+  (79, 7900, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 32),
   -- Slowpoke - Secret Power - TM43
-  (79, 7900, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 34),
+  (79, 7900, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 33),
   -- Slowpoke - Rest - TM44
-  (79, 7900, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 35),
+  (79, 7900, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 34),
   -- Slowpoke - Attract - TM45
-  (79, 7900, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 36),
+  (79, 7900, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 35),
   -- Slowpoke - Skill Swap - TM48
-  (79, 7900, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 37),
+  (79, 7900, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 36),
   -- Slowpoke - Surf - HM03
-  (79, 7900, 57, 7, NULL, 3, NULL, NULL, 7003003, NULL, 38),
+  (79, 7900, 57, 7, NULL, 3, NULL, NULL, 7003003, NULL, 37),
   -- Slowpoke - Strength - HM04
-  (79, 7900, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 39),
+  (79, 7900, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 38),
   -- Slowpoke - Flash - HM05
-  (79, 7900, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 40),
+  (79, 7900, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 39),
   -- Slowpoke - Dive - HM08
-  (79, 7900, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 41),
+  (79, 7900, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 40),
   -- Slowpoke - Belly Drum - Egg Move
-  (79, 7900, 187, 7, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (79, 7900, 187, 7, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Slowpoke - Future Sight - Egg Move
-  (79, 7900, 248, 7, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (79, 7900, 248, 7, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Slowpoke - Mud Sport - Egg Move
-  (79, 7900, 300, 7, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (79, 7900, 300, 7, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Slowpoke - Safeguard - Egg Move
-  (79, 7900, 219, 7, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (79, 7900, 219, 7, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Slowpoke - Sleep Talk - Egg Move
-  (79, 7900, 214, 7, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (79, 7900, 214, 7, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Slowpoke - Snore - Egg Move
-  (79, 7900, 173, 7, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (79, 7900, 173, 7, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Slowpoke - Stomp - Egg Move
-  (79, 7900, 23, 7, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (79, 7900, 23, 7, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Slowpoke - Body Slam - Move Tutor
-  (79, 7900, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (79, 7900, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Slowpoke - Double-Edge - Move Tutor
-  (79, 7900, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (79, 7900, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Slowpoke - Dream Eater - Move Tutor
-  (79, 7900, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (79, 7900, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Slowpoke - Endure - Move Tutor
-  (79, 7900, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (79, 7900, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Slowpoke - Icy Wind - Move Tutor
-  (79, 7900, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (79, 7900, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Slowpoke - Mimic - Move Tutor
-  (79, 7900, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (79, 7900, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Slowpoke - Mud-Slap - Move Tutor
-  (79, 7900, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (79, 7900, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Slowpoke - Psych Up - Move Tutor
-  (79, 7900, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (79, 7900, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Slowpoke - Sleep Talk - Move Tutor
-  (79, 7900, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (79, 7900, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Slowpoke - Snore - Move Tutor
-  (79, 7900, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (79, 7900, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Slowpoke - Substitute - Move Tutor
-  (79, 7900, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (79, 7900, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Slowpoke - Swagger - Move Tutor
-  (79, 7900, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (79, 7900, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Slowpoke - Swift - Move Tutor
-  (79, 7900, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (79, 7900, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Slowpoke - Thunder Wave - Move Tutor
-  (79, 7900, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (79, 7900, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Slowbro - Curse - Level 1
   (80, 8000, 174, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Slowbro - Tackle - Level 1
@@ -3037,132 +3019,130 @@ VALUES
   (80, 8000, 45, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Slowbro - Growl - Level 6
   (80, 8000, 45, 7, NULL, 1, 6, NULL, NULL, NULL, 5),
-  -- Slowbro - Water Gun - Level 13
-  (80, 8000, 55, 7, NULL, 1, 13, NULL, NULL, NULL, 6),
-  -- Slowbro - Confusion - Level 17
-  (80, 8000, 93, 7, NULL, 1, 17, NULL, NULL, NULL, 7),
-  -- Slowbro - Disable - Level 24
-  (80, 8000, 50, 7, NULL, 1, 24, NULL, NULL, NULL, 8),
-  -- Slowbro - Headbutt - Level 29
-  (80, 8000, 29, 7, NULL, 1, 29, NULL, NULL, NULL, 9),
+  -- Slowbro - Water Gun - Level 15
+  (80, 8000, 55, 7, NULL, 1, 15, NULL, NULL, NULL, 6),
+  -- Slowbro - Confusion - Level 20
+  (80, 8000, 93, 7, NULL, 1, 20, NULL, NULL, NULL, 7),
+  -- Slowbro - Disable - Level 29
+  (80, 8000, 50, 7, NULL, 1, 29, NULL, NULL, NULL, 8),
+  -- Slowbro - Headbutt - Level 34
+  (80, 8000, 29, 7, NULL, 1, 34, NULL, NULL, NULL, 9),
   -- Slowbro - Withdraw - Level 37
   (80, 8000, 110, 7, NULL, 1, 37, NULL, NULL, NULL, 10),
-  -- Slowbro - Amnesia - Level 36
-  (80, 8000, 133, 7, NULL, 1, 36, NULL, NULL, NULL, 11),
-  -- Slowbro - Psychic - Level 44
-  (80, 8000, 94, 7, NULL, 1, 44, NULL, NULL, NULL, 12),
-  -- Slowbro - Psych Up - Level 55
-  (80, 8000, 244, 7, NULL, 1, 55, NULL, NULL, NULL, 13),
+  -- Slowbro - Amnesia - Level 46
+  (80, 8000, 133, 7, NULL, 1, 46, NULL, NULL, NULL, 11),
+  -- Slowbro - Psychic - Level 54
+  (80, 8000, 94, 7, NULL, 1, 54, NULL, NULL, NULL, 12),
   -- Slowbro - Focus Punch - TM01
-  (80, 8000, 264, 7, NULL, 2, NULL, NULL, 7002001, NULL, 14),
+  (80, 8000, 264, 7, NULL, 2, NULL, NULL, 7002001, NULL, 13),
   -- Slowbro - Water Pulse - TM03
-  (80, 8000, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 15),
+  (80, 8000, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 14),
   -- Slowbro - Calm Mind - TM04
-  (80, 8000, 347, 7, NULL, 2, NULL, NULL, 7002004, NULL, 16),
+  (80, 8000, 347, 7, NULL, 2, NULL, NULL, 7002004, NULL, 15),
   -- Slowbro - Toxic - TM06
-  (80, 8000, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 17),
+  (80, 8000, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 16),
   -- Slowbro - Hail - TM07
-  (80, 8000, 258, 7, NULL, 2, NULL, NULL, 7002007, NULL, 18),
+  (80, 8000, 258, 7, NULL, 2, NULL, NULL, 7002007, NULL, 17),
   -- Slowbro - Hidden Power - TM10
-  (80, 8000, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 19),
+  (80, 8000, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 18),
   -- Slowbro - Sunny Day - TM11
-  (80, 8000, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 20),
+  (80, 8000, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 19),
   -- Slowbro - Ice Beam - TM13
-  (80, 8000, 58, 7, NULL, 2, NULL, NULL, 7002013, NULL, 21),
+  (80, 8000, 58, 7, NULL, 2, NULL, NULL, 7002013, NULL, 20),
   -- Slowbro - Blizzard - TM14
-  (80, 8000, 59, 7, NULL, 2, NULL, NULL, 7002014, NULL, 22),
+  (80, 8000, 59, 7, NULL, 2, NULL, NULL, 7002014, NULL, 21),
   -- Slowbro - Hyper Beam - TM15
-  (80, 8000, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 23),
+  (80, 8000, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 22),
   -- Slowbro - Protect - TM17
-  (80, 8000, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 24),
+  (80, 8000, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 23),
   -- Slowbro - Rain Dance - TM18
-  (80, 8000, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 25),
+  (80, 8000, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 24),
   -- Slowbro - Safeguard - TM20
-  (80, 8000, 219, 7, NULL, 2, NULL, NULL, 7002020, NULL, 26),
+  (80, 8000, 219, 7, NULL, 2, NULL, NULL, 7002020, NULL, 25),
   -- Slowbro - Frustration - TM21
-  (80, 8000, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 27),
+  (80, 8000, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 26),
   -- Slowbro - Iron Tail - TM23
-  (80, 8000, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 28),
+  (80, 8000, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 27),
   -- Slowbro - Earthquake - TM26
-  (80, 8000, 89, 7, NULL, 2, NULL, NULL, 7002026, NULL, 29),
+  (80, 8000, 89, 7, NULL, 2, NULL, NULL, 7002026, NULL, 28),
   -- Slowbro - Return - TM27
-  (80, 8000, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 30),
+  (80, 8000, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 29),
   -- Slowbro - Dig - TM28
-  (80, 8000, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 31),
+  (80, 8000, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 30),
   -- Slowbro - Psychic - TM29
-  (80, 8000, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 32),
+  (80, 8000, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 31),
   -- Slowbro - Shadow Ball - TM30
-  (80, 8000, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 33),
+  (80, 8000, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 32),
   -- Slowbro - Brick Break - TM31
-  (80, 8000, 280, 7, NULL, 2, NULL, NULL, 7002031, NULL, 34),
+  (80, 8000, 280, 7, NULL, 2, NULL, NULL, 7002031, NULL, 33),
   -- Slowbro - Double Team - TM32
-  (80, 8000, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 35),
+  (80, 8000, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 34),
   -- Slowbro - Flamethrower - TM35
-  (80, 8000, 53, 7, NULL, 2, NULL, NULL, 7002035, NULL, 36),
+  (80, 8000, 53, 7, NULL, 2, NULL, NULL, 7002035, NULL, 35),
   -- Slowbro - Fire Blast - TM38
-  (80, 8000, 126, 7, NULL, 2, NULL, NULL, 7002038, NULL, 37),
+  (80, 8000, 126, 7, NULL, 2, NULL, NULL, 7002038, NULL, 36),
   -- Slowbro - Facade - TM42
-  (80, 8000, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 38),
+  (80, 8000, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 37),
   -- Slowbro - Secret Power - TM43
-  (80, 8000, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 39),
+  (80, 8000, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 38),
   -- Slowbro - Rest - TM44
-  (80, 8000, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 40),
+  (80, 8000, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 39),
   -- Slowbro - Attract - TM45
-  (80, 8000, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 41),
+  (80, 8000, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 40),
   -- Slowbro - Skill Swap - TM48
-  (80, 8000, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 42),
+  (80, 8000, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 41),
   -- Slowbro - Surf - HM03
-  (80, 8000, 57, 7, NULL, 3, NULL, NULL, 7003003, NULL, 43),
+  (80, 8000, 57, 7, NULL, 3, NULL, NULL, 7003003, NULL, 42),
   -- Slowbro - Strength - HM04
-  (80, 8000, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 44),
+  (80, 8000, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 43),
   -- Slowbro - Flash - HM05
-  (80, 8000, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 45),
+  (80, 8000, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 44),
   -- Slowbro - Rock Smash - HM06
-  (80, 8000, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 46),
+  (80, 8000, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 45),
   -- Slowbro - Dive - HM08
-  (80, 8000, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 47),
+  (80, 8000, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 46),
   -- Slowbro - Body Slam - Move Tutor
-  (80, 8000, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (80, 8000, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Slowbro - Counter - Move Tutor
-  (80, 8000, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (80, 8000, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Slowbro - Double-Edge - Move Tutor
-  (80, 8000, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (80, 8000, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Slowbro - Dream Eater - Move Tutor
-  (80, 8000, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (80, 8000, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Slowbro - Dynamic Punch - Move Tutor
-  (80, 8000, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (80, 8000, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Slowbro - Endure - Move Tutor
-  (80, 8000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (80, 8000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Slowbro - Fury Cutter - Move Tutor
-  (80, 8000, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (80, 8000, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Slowbro - Ice Punch - Move Tutor
-  (80, 8000, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (80, 8000, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Slowbro - Icy Wind - Move Tutor
-  (80, 8000, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (80, 8000, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Slowbro - Mega Kick - Move Tutor
-  (80, 8000, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (80, 8000, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Slowbro - Mega Punch - Move Tutor
-  (80, 8000, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (80, 8000, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Slowbro - Mimic - Move Tutor
-  (80, 8000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (80, 8000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Slowbro - Mud-Slap - Move Tutor
-  (80, 8000, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (80, 8000, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Slowbro - Psych Up - Move Tutor
-  (80, 8000, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (80, 8000, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Slowbro - Seismic Toss - Move Tutor
-  (80, 8000, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (80, 8000, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Slowbro - Sleep Talk - Move Tutor
-  (80, 8000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
+  (80, 8000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Slowbro - Snore - Move Tutor
-  (80, 8000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
+  (80, 8000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
   -- Slowbro - Substitute - Move Tutor
-  (80, 8000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
+  (80, 8000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 64),
   -- Slowbro - Swagger - Move Tutor
-  (80, 8000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
+  (80, 8000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 65),
   -- Slowbro - Swift - Move Tutor
-  (80, 8000, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
+  (80, 8000, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 66),
   -- Slowbro - Thunder Wave - Move Tutor
-  (80, 8000, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 68),
+  (80, 8000, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 67),
   -- Magnemite - Metal Sound - Level 1
   (81, 8100, 319, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Magnemite - Tackle - Level 1
@@ -3475,12 +3455,22 @@ VALUES
   (84, 8400, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 31),
   -- Doduo - Double-Edge - Move Tutor
   (84, 8400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
+  -- Doduo - Endure - Move Tutor
+  (84, 8400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Doduo - Mimic - Move Tutor
-  (84, 8400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (84, 8400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  -- Doduo - Mud-Slap - Move Tutor
+  (84, 8400, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  -- Doduo - Sleep Talk - Move Tutor
+  (84, 8400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  -- Doduo - Snore - Move Tutor
+  (84, 8400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Doduo - Substitute - Move Tutor
-  (84, 8400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (84, 8400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Doduo - Swagger - Move Tutor
-  (84, 8400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (84, 8400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  -- Doduo - Swift - Move Tutor
+  (84, 8400, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Dodrio - Peck - Level 1
   (85, 8500, 64, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Dodrio - Growl - Level 1
@@ -3543,12 +3533,22 @@ VALUES
   (85, 8500, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 30),
   -- Dodrio - Double-Edge - Move Tutor
   (85, 8500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 31),
+  -- Dodrio - Endure - Move Tutor
+  (85, 8500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
   -- Dodrio - Mimic - Move Tutor
-  (85, 8500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
+  (85, 8500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  -- Dodrio - Mud-Slap - Move Tutor
+  (85, 8500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  -- Dodrio - Sleep Talk - Move Tutor
+  (85, 8500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  -- Dodrio - Snore - Move Tutor
+  (85, 8500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Dodrio - Substitute - Move Tutor
-  (85, 8500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (85, 8500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Dodrio - Swagger - Move Tutor
-  (85, 8500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (85, 8500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  -- Dodrio - Swift - Move Tutor
+  (85, 8500, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Seel - Headbutt - Level 1
   (86, 8600, 29, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Seel - Growl - Level 9
@@ -3639,92 +3639,90 @@ VALUES
   (86, 8600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Seel - Swagger - Move Tutor
   (86, 8600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
-  -- Dewgong - Signal Beam - Level 1
-  (87, 8700, 324, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Dewgong - Headbutt - Level 1
-  (87, 8700, 29, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
+  (87, 8700, 29, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Dewgong - Growl - Level 1
-  (87, 8700, 45, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
+  (87, 8700, 45, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Dewgong - Icy Wind - Level 1
-  (87, 8700, 196, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
+  (87, 8700, 196, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Dewgong - Aurora Beam - Level 1
-  (87, 8700, 62, 7, NULL, 1, 1, NULL, NULL, NULL, 5),
+  (87, 8700, 62, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Dewgong - Growl - Level 9
-  (87, 8700, 45, 7, NULL, 1, 9, NULL, NULL, NULL, 6),
+  (87, 8700, 45, 7, NULL, 1, 9, NULL, NULL, NULL, 5),
   -- Dewgong - Icy Wind - Level 17
-  (87, 8700, 196, 7, NULL, 1, 17, NULL, NULL, NULL, 7),
+  (87, 8700, 196, 7, NULL, 1, 17, NULL, NULL, NULL, 6),
   -- Dewgong - Aurora Beam - Level 21
-  (87, 8700, 62, 7, NULL, 1, 21, NULL, NULL, NULL, 8),
+  (87, 8700, 62, 7, NULL, 1, 21, NULL, NULL, NULL, 7),
   -- Dewgong - Rest - Level 29
-  (87, 8700, 156, 7, NULL, 1, 29, NULL, NULL, NULL, 9),
+  (87, 8700, 156, 7, NULL, 1, 29, NULL, NULL, NULL, 8),
   -- Dewgong - Sheer Cold - Level 34
-  (87, 8700, 329, 7, NULL, 1, 34, NULL, NULL, NULL, 10),
+  (87, 8700, 329, 7, NULL, 1, 34, NULL, NULL, NULL, 9),
   -- Dewgong - Take Down - Level 42
-  (87, 8700, 36, 7, NULL, 1, 42, NULL, NULL, NULL, 11),
+  (87, 8700, 36, 7, NULL, 1, 42, NULL, NULL, NULL, 10),
   -- Dewgong - Ice Beam - Level 51
-  (87, 8700, 58, 7, NULL, 1, 51, NULL, NULL, NULL, 12),
+  (87, 8700, 58, 7, NULL, 1, 51, NULL, NULL, NULL, 11),
   -- Dewgong - Safeguard - Level 64
-  (87, 8700, 219, 7, NULL, 1, 64, NULL, NULL, NULL, 13),
+  (87, 8700, 219, 7, NULL, 1, 64, NULL, NULL, NULL, 12),
   -- Dewgong - Water Pulse - TM03
-  (87, 8700, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 14),
+  (87, 8700, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 13),
   -- Dewgong - Toxic - TM06
-  (87, 8700, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 15),
+  (87, 8700, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 14),
   -- Dewgong - Hail - TM07
-  (87, 8700, 258, 7, NULL, 2, NULL, NULL, 7002007, NULL, 16),
+  (87, 8700, 258, 7, NULL, 2, NULL, NULL, 7002007, NULL, 15),
   -- Dewgong - Hidden Power - TM10
-  (87, 8700, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 17),
+  (87, 8700, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 16),
   -- Dewgong - Ice Beam - TM13
-  (87, 8700, 58, 7, NULL, 2, NULL, NULL, 7002013, NULL, 18),
+  (87, 8700, 58, 7, NULL, 2, NULL, NULL, 7002013, NULL, 17),
   -- Dewgong - Blizzard - TM14
-  (87, 8700, 59, 7, NULL, 2, NULL, NULL, 7002014, NULL, 19),
+  (87, 8700, 59, 7, NULL, 2, NULL, NULL, 7002014, NULL, 18),
   -- Dewgong - Hyper Beam - TM15
-  (87, 8700, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 20),
+  (87, 8700, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 19),
   -- Dewgong - Protect - TM17
-  (87, 8700, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 21),
+  (87, 8700, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 20),
   -- Dewgong - Rain Dance - TM18
-  (87, 8700, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 22),
+  (87, 8700, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 21),
   -- Dewgong - Safeguard - TM20
-  (87, 8700, 219, 7, NULL, 2, NULL, NULL, 7002020, NULL, 23),
+  (87, 8700, 219, 7, NULL, 2, NULL, NULL, 7002020, NULL, 22),
   -- Dewgong - Frustration - TM21
-  (87, 8700, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 24),
+  (87, 8700, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 23),
   -- Dewgong - Return - TM27
-  (87, 8700, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 25),
+  (87, 8700, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 24),
   -- Dewgong - Double Team - TM32
-  (87, 8700, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 26),
+  (87, 8700, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 25),
   -- Dewgong - Facade - TM42
-  (87, 8700, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 27),
+  (87, 8700, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 26),
   -- Dewgong - Secret Power - TM43
-  (87, 8700, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 28),
+  (87, 8700, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 27),
   -- Dewgong - Rest - TM44
-  (87, 8700, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 29),
+  (87, 8700, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 28),
   -- Dewgong - Attract - TM45
-  (87, 8700, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 30),
+  (87, 8700, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 29),
   -- Dewgong - Thief - TM46
-  (87, 8700, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 31),
+  (87, 8700, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 30),
   -- Dewgong - Surf - HM03
-  (87, 8700, 57, 7, NULL, 3, NULL, NULL, 7003003, NULL, 32),
+  (87, 8700, 57, 7, NULL, 3, NULL, NULL, 7003003, NULL, 31),
   -- Dewgong - Waterfall - HM07
-  (87, 8700, 127, 7, NULL, 3, NULL, NULL, 7003007, NULL, 33),
+  (87, 8700, 127, 7, NULL, 3, NULL, NULL, 7003007, NULL, 32),
   -- Dewgong - Dive - HM08
-  (87, 8700, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 34),
+  (87, 8700, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 33),
   -- Dewgong - Body Slam - Move Tutor
-  (87, 8700, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (87, 8700, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Dewgong - Double-Edge - Move Tutor
-  (87, 8700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (87, 8700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Dewgong - Endure - Move Tutor
-  (87, 8700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (87, 8700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Dewgong - Icy Wind - Move Tutor
-  (87, 8700, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (87, 8700, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Dewgong - Mimic - Move Tutor
-  (87, 8700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (87, 8700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Dewgong - Sleep Talk - Move Tutor
-  (87, 8700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (87, 8700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Dewgong - Snore - Move Tutor
-  (87, 8700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (87, 8700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Dewgong - Substitute - Move Tutor
-  (87, 8700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (87, 8700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Dewgong - Swagger - Move Tutor
-  (87, 8700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (87, 8700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Grimer - Poison Gas - Level 1
   (88, 8800, 139, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Grimer - Pound - Level 1
@@ -3943,86 +3941,84 @@ VALUES
   (90, 9000, 33, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Shellder - Withdraw - Level 1
   (90, 9000, 110, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Shellder - Icicle Spear - Level 8
-  (90, 9000, 333, 7, NULL, 1, 8, NULL, NULL, NULL, 3),
-  -- Shellder - Supersonic - Level 15
-  (90, 9000, 48, 7, NULL, 1, 15, NULL, NULL, NULL, 4),
-  -- Shellder - Aurora Beam - Level 22
-  (90, 9000, 62, 7, NULL, 1, 22, NULL, NULL, NULL, 5),
-  -- Shellder - Protect - Level 29
-  (90, 9000, 182, 7, NULL, 1, 29, NULL, NULL, NULL, 6),
-  -- Shellder - Leer - Level 36
-  (90, 9000, 43, 7, NULL, 1, 36, NULL, NULL, NULL, 7),
-  -- Shellder - Clamp - Level 43
-  (90, 9000, 128, 7, NULL, 1, 43, NULL, NULL, NULL, 8),
-  -- Shellder - Ice Beam - Level 50
-  (90, 9000, 58, 7, NULL, 1, 50, NULL, NULL, NULL, 9),
+  -- Shellder - Supersonic - Level 9
+  (90, 9000, 48, 7, NULL, 1, 9, NULL, NULL, NULL, 3),
+  -- Shellder - Aurora Beam - Level 17
+  (90, 9000, 62, 7, NULL, 1, 17, NULL, NULL, NULL, 4),
+  -- Shellder - Protect - Level 25
+  (90, 9000, 182, 7, NULL, 1, 25, NULL, NULL, NULL, 5),
+  -- Shellder - Leer - Level 33
+  (90, 9000, 43, 7, NULL, 1, 33, NULL, NULL, NULL, 6),
+  -- Shellder - Clamp - Level 41
+  (90, 9000, 128, 7, NULL, 1, 41, NULL, NULL, NULL, 7),
+  -- Shellder - Ice Beam - Level 49
+  (90, 9000, 58, 7, NULL, 1, 49, NULL, NULL, NULL, 8),
   -- Shellder - Water Pulse - TM03
-  (90, 9000, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 10),
+  (90, 9000, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 9),
   -- Shellder - Toxic - TM06
-  (90, 9000, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 11),
+  (90, 9000, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 10),
   -- Shellder - Hail - TM07
-  (90, 9000, 258, 7, NULL, 2, NULL, NULL, 7002007, NULL, 12),
+  (90, 9000, 258, 7, NULL, 2, NULL, NULL, 7002007, NULL, 11),
   -- Shellder - Hidden Power - TM10
-  (90, 9000, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 13),
+  (90, 9000, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 12),
   -- Shellder - Ice Beam - TM13
-  (90, 9000, 58, 7, NULL, 2, NULL, NULL, 7002013, NULL, 14),
+  (90, 9000, 58, 7, NULL, 2, NULL, NULL, 7002013, NULL, 13),
   -- Shellder - Blizzard - TM14
-  (90, 9000, 59, 7, NULL, 2, NULL, NULL, 7002014, NULL, 15),
+  (90, 9000, 59, 7, NULL, 2, NULL, NULL, 7002014, NULL, 14),
   -- Shellder - Protect - TM17
-  (90, 9000, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 16),
+  (90, 9000, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 15),
   -- Shellder - Rain Dance - TM18
-  (90, 9000, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 17),
+  (90, 9000, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 16),
   -- Shellder - Frustration - TM21
-  (90, 9000, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 18),
+  (90, 9000, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 17),
   -- Shellder - Return - TM27
-  (90, 9000, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 19),
+  (90, 9000, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 18),
   -- Shellder - Double Team - TM32
-  (90, 9000, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 20),
+  (90, 9000, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 19),
   -- Shellder - Facade - TM42
-  (90, 9000, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 21),
+  (90, 9000, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 20),
   -- Shellder - Secret Power - TM43
-  (90, 9000, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 22),
+  (90, 9000, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 21),
   -- Shellder - Rest - TM44
-  (90, 9000, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 23),
+  (90, 9000, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 22),
   -- Shellder - Attract - TM45
-  (90, 9000, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 24),
+  (90, 9000, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 23),
   -- Shellder - Surf - HM03
-  (90, 9000, 57, 7, NULL, 3, NULL, NULL, 7003003, NULL, 25),
+  (90, 9000, 57, 7, NULL, 3, NULL, NULL, 7003003, NULL, 24),
   -- Shellder - Dive - HM08
-  (90, 9000, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 26),
+  (90, 9000, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 25),
   -- Shellder - Barrier - Egg Move
-  (90, 9000, 112, 7, NULL, 5, NULL, NULL, NULL, NULL, 27),
+  (90, 9000, 112, 7, NULL, 5, NULL, NULL, NULL, NULL, 26),
   -- Shellder - Bubble Beam - Egg Move
-  (90, 9000, 61, 7, NULL, 5, NULL, NULL, NULL, NULL, 28),
+  (90, 9000, 61, 7, NULL, 5, NULL, NULL, NULL, NULL, 27),
   -- Shellder - Icicle Spear - Egg Move
-  (90, 9000, 333, 7, NULL, 5, NULL, NULL, NULL, NULL, 29),
+  (90, 9000, 333, 7, NULL, 5, NULL, NULL, NULL, NULL, 28),
   -- Shellder - Rapid Spin - Egg Move
-  (90, 9000, 229, 7, NULL, 5, NULL, NULL, NULL, NULL, 30),
+  (90, 9000, 229, 7, NULL, 5, NULL, NULL, NULL, NULL, 29),
   -- Shellder - Screech - Egg Move
-  (90, 9000, 103, 7, NULL, 5, NULL, NULL, NULL, NULL, 31),
+  (90, 9000, 103, 7, NULL, 5, NULL, NULL, NULL, NULL, 30),
   -- Shellder - Take Down - Egg Move
-  (90, 9000, 36, 7, NULL, 5, NULL, NULL, NULL, NULL, 32),
+  (90, 9000, 36, 7, NULL, 5, NULL, NULL, NULL, NULL, 31),
   -- Shellder - Double-Edge - Move Tutor
-  (90, 9000, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
+  (90, 9000, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 32),
   -- Shellder - Endure - Move Tutor
-  (90, 9000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
+  (90, 9000, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 33),
   -- Shellder - Explosion - Move Tutor
-  (90, 9000, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
+  (90, 9000, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Shellder - Icy Wind - Move Tutor
-  (90, 9000, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (90, 9000, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Shellder - Mimic - Move Tutor
-  (90, 9000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (90, 9000, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Shellder - Sleep Talk - Move Tutor
-  (90, 9000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (90, 9000, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Shellder - Snore - Move Tutor
-  (90, 9000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (90, 9000, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Shellder - Substitute - Move Tutor
-  (90, 9000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (90, 9000, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Shellder - Swagger - Move Tutor
-  (90, 9000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (90, 9000, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Shellder - Swift - Move Tutor
-  (90, 9000, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (90, 9000, 129, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Cloyster - Withdraw - Level 1
   (91, 9100, 110, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Cloyster - Supersonic - Level 1
@@ -4031,10 +4027,10 @@ VALUES
   (91, 9100, 62, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Cloyster - Protect - Level 1
   (91, 9100, 182, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
-  -- Cloyster - Spikes - Level 36
-  (91, 9100, 191, 7, NULL, 1, 36, NULL, NULL, NULL, 5),
-  -- Cloyster - Spike Cannon - Level 43
-  (91, 9100, 131, 7, NULL, 1, 43, NULL, NULL, NULL, 6),
+  -- Cloyster - Spikes - Level 33
+  (91, 9100, 191, 7, NULL, 1, 33, NULL, NULL, NULL, 5),
+  -- Cloyster - Spike Cannon - Level 41
+  (91, 9100, 131, 7, NULL, 1, 41, NULL, NULL, NULL, 6),
   -- Cloyster - Water Pulse - TM03
   (91, 9100, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 7),
   -- Cloyster - Toxic - TM06
@@ -4099,98 +4095,94 @@ VALUES
   (92, 9200, 122, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Gastly - Spite - Level 8
   (92, 9200, 180, 7, NULL, 1, 8, NULL, NULL, NULL, 3),
-  -- Gastly - Mean Look - Level 48
-  (92, 9200, 212, 7, NULL, 1, 48, NULL, NULL, NULL, 4),
-  -- Gastly - Curse - Level 13
-  (92, 9200, 174, 7, NULL, 1, 13, NULL, NULL, NULL, 5),
-  -- Gastly - Night Shade - Level 16
-  (92, 9200, 101, 7, NULL, 1, 16, NULL, NULL, NULL, 6),
-  -- Gastly - Confuse Ray - Level 21
-  (92, 9200, 109, 7, NULL, 1, 21, NULL, NULL, NULL, 7),
-  -- Gastly - Dream Eater - Level 28
-  (92, 9200, 138, 7, NULL, 1, 28, NULL, NULL, NULL, 8),
-  -- Gastly - Destiny Bond - Level 33
-  (92, 9200, 194, 7, NULL, 1, 33, NULL, NULL, NULL, 9),
-  -- Gastly - Shadow Ball - Level 36
-  (92, 9200, 247, 7, NULL, 1, 36, NULL, NULL, NULL, 10),
-  -- Gastly - Nightmare - Level 41
-  (92, 9200, 171, 7, NULL, 1, 41, NULL, NULL, NULL, 11),
+  -- Gastly - Mean Look - Level 13
+  (92, 9200, 212, 7, NULL, 1, 13, NULL, NULL, NULL, 4),
+  -- Gastly - Curse - Level 16
+  (92, 9200, 174, 7, NULL, 1, 16, NULL, NULL, NULL, 5),
+  -- Gastly - Night Shade - Level 21
+  (92, 9200, 101, 7, NULL, 1, 21, NULL, NULL, NULL, 6),
+  -- Gastly - Confuse Ray - Level 28
+  (92, 9200, 109, 7, NULL, 1, 28, NULL, NULL, NULL, 7),
+  -- Gastly - Dream Eater - Level 33
+  (92, 9200, 138, 7, NULL, 1, 33, NULL, NULL, NULL, 8),
+  -- Gastly - Destiny Bond - Level 36
+  (92, 9200, 194, 7, NULL, 1, 36, NULL, NULL, NULL, 9),
   -- Gastly - Toxic - TM06
-  (92, 9200, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 12),
+  (92, 9200, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 10),
   -- Gastly - Hidden Power - TM10
-  (92, 9200, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 13),
+  (92, 9200, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 11),
   -- Gastly - Sunny Day - TM11
-  (92, 9200, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 14),
+  (92, 9200, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 12),
   -- Gastly - Taunt - TM12
-  (92, 9200, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 15),
+  (92, 9200, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 13),
   -- Gastly - Protect - TM17
-  (92, 9200, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 16),
+  (92, 9200, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 14),
   -- Gastly - Rain Dance - TM18
-  (92, 9200, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 17),
+  (92, 9200, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 15),
   -- Gastly - Giga Drain - TM19
-  (92, 9200, 202, 7, NULL, 2, NULL, NULL, 7002019, NULL, 18),
+  (92, 9200, 202, 7, NULL, 2, NULL, NULL, 7002019, NULL, 16),
   -- Gastly - Frustration - TM21
-  (92, 9200, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 19),
+  (92, 9200, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 17),
   -- Gastly - Thunderbolt - TM24
-  (92, 9200, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 20),
+  (92, 9200, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 18),
   -- Gastly - Return - TM27
-  (92, 9200, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 21),
+  (92, 9200, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 19),
   -- Gastly - Psychic - TM29
-  (92, 9200, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 22),
+  (92, 9200, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 20),
   -- Gastly - Shadow Ball - TM30
-  (92, 9200, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 23),
+  (92, 9200, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 21),
   -- Gastly - Double Team - TM32
-  (92, 9200, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 24),
+  (92, 9200, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 22),
   -- Gastly - Sludge Bomb - TM36
-  (92, 9200, 188, 7, NULL, 2, NULL, NULL, 7002036, NULL, 25),
+  (92, 9200, 188, 7, NULL, 2, NULL, NULL, 7002036, NULL, 23),
   -- Gastly - Torment - TM41
-  (92, 9200, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 26),
+  (92, 9200, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 24),
   -- Gastly - Facade - TM42
-  (92, 9200, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 27),
+  (92, 9200, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 25),
   -- Gastly - Secret Power - TM43
-  (92, 9200, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 28),
+  (92, 9200, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 26),
   -- Gastly - Rest - TM44
-  (92, 9200, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 29),
+  (92, 9200, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 27),
   -- Gastly - Attract - TM45
-  (92, 9200, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 30),
+  (92, 9200, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 28),
   -- Gastly - Thief - TM46
-  (92, 9200, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 31),
+  (92, 9200, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 29),
   -- Gastly - Skill Swap - TM48
-  (92, 9200, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 32),
+  (92, 9200, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 30),
   -- Gastly - Snatch - TM49
-  (92, 9200, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 33),
+  (92, 9200, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 31),
   -- Gastly - Astonish - Egg Move
-  (92, 9200, 310, 7, NULL, 5, NULL, NULL, NULL, NULL, 34),
+  (92, 9200, 310, 7, NULL, 5, NULL, NULL, NULL, NULL, 32),
   -- Gastly - Explosion - Egg Move
-  (92, 9200, 153, 7, NULL, 5, NULL, NULL, NULL, NULL, 35),
+  (92, 9200, 153, 7, NULL, 5, NULL, NULL, NULL, NULL, 33),
   -- Gastly - Grudge - Egg Move
-  (92, 9200, 288, 7, NULL, 5, NULL, NULL, NULL, NULL, 36),
+  (92, 9200, 288, 7, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Gastly - Haze - Egg Move
-  (92, 9200, 114, 7, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (92, 9200, 114, 7, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Gastly - Perish Song - Egg Move
-  (92, 9200, 195, 7, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (92, 9200, 195, 7, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Gastly - Psywave - Egg Move
-  (92, 9200, 149, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (92, 9200, 149, 7, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Gastly - Will-O-Wisp - Egg Move
-  (92, 9200, 261, 7, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (92, 9200, 261, 7, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Gastly - Dream Eater - Move Tutor
-  (92, 9200, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (92, 9200, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Gastly - Endure - Move Tutor
-  (92, 9200, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (92, 9200, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Gastly - Explosion - Move Tutor
-  (92, 9200, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (92, 9200, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Gastly - Mimic - Move Tutor
-  (92, 9200, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (92, 9200, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Gastly - Psych Up - Move Tutor
-  (92, 9200, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (92, 9200, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Gastly - Sleep Talk - Move Tutor
-  (92, 9200, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (92, 9200, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Gastly - Snore - Move Tutor
-  (92, 9200, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (92, 9200, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Gastly - Substitute - Move Tutor
-  (92, 9200, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (92, 9200, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Gastly - Swagger - Move Tutor
-  (92, 9200, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (92, 9200, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Haunter - Hypnosis - Level 1
   (93, 9300, 95, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Haunter - Lick - Level 1
@@ -4199,86 +4191,82 @@ VALUES
   (93, 9300, 180, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Haunter - Spite - Level 8
   (93, 9300, 180, 7, NULL, 1, 8, NULL, NULL, NULL, 4),
-  -- Haunter - Mean Look - Level 64
-  (93, 9300, 212, 7, NULL, 1, 64, NULL, NULL, NULL, 5),
-  -- Haunter - Curse - Level 13
-  (93, 9300, 174, 7, NULL, 1, 13, NULL, NULL, NULL, 6),
-  -- Haunter - Night Shade - Level 16
-  (93, 9300, 101, 7, NULL, 1, 16, NULL, NULL, NULL, 7),
+  -- Haunter - Mean Look - Level 13
+  (93, 9300, 212, 7, NULL, 1, 13, NULL, NULL, NULL, 5),
+  -- Haunter - Curse - Level 16
+  (93, 9300, 174, 7, NULL, 1, 16, NULL, NULL, NULL, 6),
+  -- Haunter - Night Shade - Level 21
+  (93, 9300, 101, 7, NULL, 1, 21, NULL, NULL, NULL, 7),
   -- Haunter - Shadow Punch - Level 25
   (93, 9300, 325, 7, NULL, 1, 25, NULL, NULL, NULL, 8),
-  -- Haunter - Confuse Ray - Level 21
-  (93, 9300, 109, 7, NULL, 1, 21, NULL, NULL, NULL, 9),
-  -- Haunter - Dream Eater - Level 31
-  (93, 9300, 138, 7, NULL, 1, 31, NULL, NULL, NULL, 10),
-  -- Haunter - Destiny Bond - Level 39
-  (93, 9300, 194, 7, NULL, 1, 39, NULL, NULL, NULL, 11),
-  -- Haunter - Shadow Ball - Level 45
-  (93, 9300, 247, 7, NULL, 1, 45, NULL, NULL, NULL, 12),
-  -- Haunter - Nightmare - Level 53
-  (93, 9300, 171, 7, NULL, 1, 53, NULL, NULL, NULL, 13),
+  -- Haunter - Confuse Ray - Level 31
+  (93, 9300, 109, 7, NULL, 1, 31, NULL, NULL, NULL, 9),
+  -- Haunter - Dream Eater - Level 39
+  (93, 9300, 138, 7, NULL, 1, 39, NULL, NULL, NULL, 10),
+  -- Haunter - Destiny Bond - Level 48
+  (93, 9300, 194, 7, NULL, 1, 48, NULL, NULL, NULL, 11),
   -- Haunter - Toxic - TM06
-  (93, 9300, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 14),
+  (93, 9300, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 12),
   -- Haunter - Hidden Power - TM10
-  (93, 9300, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 15),
+  (93, 9300, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 13),
   -- Haunter - Sunny Day - TM11
-  (93, 9300, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 16),
+  (93, 9300, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 14),
   -- Haunter - Taunt - TM12
-  (93, 9300, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 17),
+  (93, 9300, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 15),
   -- Haunter - Protect - TM17
-  (93, 9300, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 18),
+  (93, 9300, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 16),
   -- Haunter - Rain Dance - TM18
-  (93, 9300, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 19),
+  (93, 9300, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 17),
   -- Haunter - Giga Drain - TM19
-  (93, 9300, 202, 7, NULL, 2, NULL, NULL, 7002019, NULL, 20),
+  (93, 9300, 202, 7, NULL, 2, NULL, NULL, 7002019, NULL, 18),
   -- Haunter - Frustration - TM21
-  (93, 9300, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 21),
+  (93, 9300, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 19),
   -- Haunter - Thunderbolt - TM24
-  (93, 9300, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 22),
+  (93, 9300, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 20),
   -- Haunter - Return - TM27
-  (93, 9300, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 23),
+  (93, 9300, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 21),
   -- Haunter - Psychic - TM29
-  (93, 9300, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 24),
+  (93, 9300, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 22),
   -- Haunter - Shadow Ball - TM30
-  (93, 9300, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 25),
+  (93, 9300, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 23),
   -- Haunter - Double Team - TM32
-  (93, 9300, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 26),
+  (93, 9300, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 24),
   -- Haunter - Sludge Bomb - TM36
-  (93, 9300, 188, 7, NULL, 2, NULL, NULL, 7002036, NULL, 27),
+  (93, 9300, 188, 7, NULL, 2, NULL, NULL, 7002036, NULL, 25),
   -- Haunter - Torment - TM41
-  (93, 9300, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 28),
+  (93, 9300, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 26),
   -- Haunter - Facade - TM42
-  (93, 9300, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 29),
+  (93, 9300, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 27),
   -- Haunter - Secret Power - TM43
-  (93, 9300, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 30),
+  (93, 9300, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 28),
   -- Haunter - Rest - TM44
-  (93, 9300, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 31),
+  (93, 9300, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 29),
   -- Haunter - Attract - TM45
-  (93, 9300, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 32),
+  (93, 9300, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 30),
   -- Haunter - Thief - TM46
-  (93, 9300, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 33),
+  (93, 9300, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 31),
   -- Haunter - Skill Swap - TM48
-  (93, 9300, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 34),
+  (93, 9300, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 32),
   -- Haunter - Snatch - TM49
-  (93, 9300, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 35),
+  (93, 9300, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 33),
   -- Haunter - Dream Eater - Move Tutor
-  (93, 9300, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
+  (93, 9300, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 34),
   -- Haunter - Endure - Move Tutor
-  (93, 9300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
+  (93, 9300, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 35),
   -- Haunter - Explosion - Move Tutor
-  (93, 9300, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (93, 9300, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Haunter - Mimic - Move Tutor
-  (93, 9300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (93, 9300, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Haunter - Psych Up - Move Tutor
-  (93, 9300, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (93, 9300, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Haunter - Sleep Talk - Move Tutor
-  (93, 9300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (93, 9300, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Haunter - Snore - Move Tutor
-  (93, 9300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (93, 9300, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Haunter - Substitute - Move Tutor
-  (93, 9300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (93, 9300, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Haunter - Swagger - Move Tutor
-  (93, 9300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (93, 9300, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Gengar - Hypnosis - Level 1
   (94, 9400, 95, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gengar - Lick - Level 1
@@ -4287,466 +4275,454 @@ VALUES
   (94, 9400, 180, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Gengar - Spite - Level 8
   (94, 9400, 180, 7, NULL, 1, 8, NULL, NULL, NULL, 4),
-  -- Gengar - Mean Look - Level 64
-  (94, 9400, 212, 7, NULL, 1, 64, NULL, NULL, NULL, 5),
-  -- Gengar - Curse - Level 13
-  (94, 9400, 174, 7, NULL, 1, 13, NULL, NULL, NULL, 6),
-  -- Gengar - Night Shade - Level 16
-  (94, 9400, 101, 7, NULL, 1, 16, NULL, NULL, NULL, 7),
+  -- Gengar - Mean Look - Level 13
+  (94, 9400, 212, 7, NULL, 1, 13, NULL, NULL, NULL, 5),
+  -- Gengar - Curse - Level 16
+  (94, 9400, 174, 7, NULL, 1, 16, NULL, NULL, NULL, 6),
+  -- Gengar - Night Shade - Level 21
+  (94, 9400, 101, 7, NULL, 1, 21, NULL, NULL, NULL, 7),
   -- Gengar - Shadow Punch - Level 25
   (94, 9400, 325, 7, NULL, 1, 25, NULL, NULL, NULL, 8),
-  -- Gengar - Confuse Ray - Level 21
-  (94, 9400, 109, 7, NULL, 1, 21, NULL, NULL, NULL, 9),
-  -- Gengar - Dream Eater - Level 31
-  (94, 9400, 138, 7, NULL, 1, 31, NULL, NULL, NULL, 10),
-  -- Gengar - Destiny Bond - Level 39
-  (94, 9400, 194, 7, NULL, 1, 39, NULL, NULL, NULL, 11),
-  -- Gengar - Shadow Ball - Level 45
-  (94, 9400, 247, 7, NULL, 1, 45, NULL, NULL, NULL, 12),
-  -- Gengar - Nightmare - Level 53
-  (94, 9400, 171, 7, NULL, 1, 53, NULL, NULL, NULL, 13),
+  -- Gengar - Confuse Ray - Level 31
+  (94, 9400, 109, 7, NULL, 1, 31, NULL, NULL, NULL, 9),
+  -- Gengar - Dream Eater - Level 39
+  (94, 9400, 138, 7, NULL, 1, 39, NULL, NULL, NULL, 10),
+  -- Gengar - Destiny Bond - Level 48
+  (94, 9400, 194, 7, NULL, 1, 48, NULL, NULL, NULL, 11),
   -- Gengar - Focus Punch - TM01
-  (94, 9400, 264, 7, NULL, 2, NULL, NULL, 7002001, NULL, 14),
+  (94, 9400, 264, 7, NULL, 2, NULL, NULL, 7002001, NULL, 12),
   -- Gengar - Toxic - TM06
-  (94, 9400, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 15),
+  (94, 9400, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 13),
   -- Gengar - Hidden Power - TM10
-  (94, 9400, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 16),
+  (94, 9400, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 14),
   -- Gengar - Sunny Day - TM11
-  (94, 9400, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 17),
+  (94, 9400, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 15),
   -- Gengar - Taunt - TM12
-  (94, 9400, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 18),
+  (94, 9400, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 16),
   -- Gengar - Hyper Beam - TM15
-  (94, 9400, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 19),
+  (94, 9400, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 17),
   -- Gengar - Protect - TM17
-  (94, 9400, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 20),
+  (94, 9400, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 18),
   -- Gengar - Rain Dance - TM18
-  (94, 9400, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 21),
+  (94, 9400, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 19),
   -- Gengar - Giga Drain - TM19
-  (94, 9400, 202, 7, NULL, 2, NULL, NULL, 7002019, NULL, 22),
+  (94, 9400, 202, 7, NULL, 2, NULL, NULL, 7002019, NULL, 20),
   -- Gengar - Frustration - TM21
-  (94, 9400, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 23),
+  (94, 9400, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 21),
   -- Gengar - Thunderbolt - TM24
-  (94, 9400, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 24),
+  (94, 9400, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 22),
   -- Gengar - Thunder - TM25
-  (94, 9400, 87, 7, NULL, 2, NULL, NULL, 7002025, NULL, 25),
+  (94, 9400, 87, 7, NULL, 2, NULL, NULL, 7002025, NULL, 23),
   -- Gengar - Return - TM27
-  (94, 9400, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 26),
+  (94, 9400, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 24),
   -- Gengar - Psychic - TM29
-  (94, 9400, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 27),
+  (94, 9400, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 25),
   -- Gengar - Shadow Ball - TM30
-  (94, 9400, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 28),
+  (94, 9400, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 26),
   -- Gengar - Brick Break - TM31
-  (94, 9400, 280, 7, NULL, 2, NULL, NULL, 7002031, NULL, 29),
+  (94, 9400, 280, 7, NULL, 2, NULL, NULL, 7002031, NULL, 27),
   -- Gengar - Double Team - TM32
-  (94, 9400, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 30),
+  (94, 9400, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 28),
   -- Gengar - Sludge Bomb - TM36
-  (94, 9400, 188, 7, NULL, 2, NULL, NULL, 7002036, NULL, 31),
+  (94, 9400, 188, 7, NULL, 2, NULL, NULL, 7002036, NULL, 29),
   -- Gengar - Torment - TM41
-  (94, 9400, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 32),
+  (94, 9400, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 30),
   -- Gengar - Facade - TM42
-  (94, 9400, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 33),
+  (94, 9400, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 31),
   -- Gengar - Secret Power - TM43
-  (94, 9400, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 34),
+  (94, 9400, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 32),
   -- Gengar - Rest - TM44
-  (94, 9400, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 35),
+  (94, 9400, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 33),
   -- Gengar - Attract - TM45
-  (94, 9400, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 36),
+  (94, 9400, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 34),
   -- Gengar - Thief - TM46
-  (94, 9400, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 37),
+  (94, 9400, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 35),
   -- Gengar - Skill Swap - TM48
-  (94, 9400, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 38),
+  (94, 9400, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 36),
   -- Gengar - Snatch - TM49
-  (94, 9400, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 39),
+  (94, 9400, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 37),
   -- Gengar - Strength - HM04
-  (94, 9400, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 40),
+  (94, 9400, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 38),
   -- Gengar - Rock Smash - HM06
-  (94, 9400, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 41),
+  (94, 9400, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 39),
   -- Gengar - Body Slam - Move Tutor
-  (94, 9400, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (94, 9400, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Gengar - Counter - Move Tutor
-  (94, 9400, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (94, 9400, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Gengar - Double-Edge - Move Tutor
-  (94, 9400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (94, 9400, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Gengar - Dream Eater - Move Tutor
-  (94, 9400, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (94, 9400, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Gengar - Dynamic Punch - Move Tutor
-  (94, 9400, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (94, 9400, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Gengar - Endure - Move Tutor
-  (94, 9400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (94, 9400, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Gengar - Explosion - Move Tutor
-  (94, 9400, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (94, 9400, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Gengar - Fire Punch - Move Tutor
-  (94, 9400, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (94, 9400, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Gengar - Ice Punch - Move Tutor
-  (94, 9400, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (94, 9400, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Gengar - Mega Kick - Move Tutor
-  (94, 9400, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (94, 9400, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Gengar - Mega Punch - Move Tutor
-  (94, 9400, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (94, 9400, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Gengar - Metronome - Move Tutor
-  (94, 9400, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (94, 9400, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Gengar - Mimic - Move Tutor
-  (94, 9400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (94, 9400, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Gengar - Psych Up - Move Tutor
-  (94, 9400, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (94, 9400, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Gengar - Seismic Toss - Move Tutor
-  (94, 9400, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (94, 9400, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Gengar - Sleep Talk - Move Tutor
-  (94, 9400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (94, 9400, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Gengar - Snore - Move Tutor
-  (94, 9400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (94, 9400, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Gengar - Substitute - Move Tutor
-  (94, 9400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (94, 9400, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Gengar - Swagger - Move Tutor
-  (94, 9400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (94, 9400, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Gengar - Thunder Punch - Move Tutor
-  (94, 9400, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (94, 9400, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Onix - Tackle - Level 1
   (95, 9500, 33, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Onix - Screech - Level 1
   (95, 9500, 103, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Onix - Bind - Level 8
-  (95, 9500, 20, 7, NULL, 1, 8, NULL, NULL, NULL, 3),
-  -- Onix - Rock Throw - Level 12
-  (95, 9500, 88, 7, NULL, 1, 12, NULL, NULL, NULL, 4),
-  -- Onix - Harden - Level 19
-  (95, 9500, 106, 7, NULL, 1, 19, NULL, NULL, NULL, 5),
-  -- Onix - Rage - Level 23
-  (95, 9500, 99, 7, NULL, 1, 23, NULL, NULL, NULL, 6),
-  -- Onix - Dragon Breath - Level 30
-  (95, 9500, 225, 7, NULL, 1, 30, NULL, NULL, NULL, 7),
-  -- Onix - Sandstorm - Level 34
-  (95, 9500, 201, 7, NULL, 1, 34, NULL, NULL, NULL, 8),
-  -- Onix - Slam - Level 41
-  (95, 9500, 21, 7, NULL, 1, 41, NULL, NULL, NULL, 9),
+  -- Onix - Bind - Level 9
+  (95, 9500, 20, 7, NULL, 1, 9, NULL, NULL, NULL, 3),
+  -- Onix - Rock Throw - Level 13
+  (95, 9500, 88, 7, NULL, 1, 13, NULL, NULL, NULL, 4),
+  -- Onix - Harden - Level 21
+  (95, 9500, 106, 7, NULL, 1, 21, NULL, NULL, NULL, 5),
+  -- Onix - Rage - Level 25
+  (95, 9500, 99, 7, NULL, 1, 25, NULL, NULL, NULL, 6),
+  -- Onix - Sandstorm - Level 33
+  (95, 9500, 201, 7, NULL, 1, 33, NULL, NULL, NULL, 7),
+  -- Onix - Slam - Level 37
+  (95, 9500, 21, 7, NULL, 1, 37, NULL, NULL, NULL, 8),
   -- Onix - Iron Tail - Level 45
-  (95, 9500, 231, 7, NULL, 1, 45, NULL, NULL, NULL, 10),
-  -- Onix - Sand Tomb - Level 52
-  (95, 9500, 328, 7, NULL, 1, 52, NULL, NULL, NULL, 11),
-  -- Onix - Double-Edge - Level 56
-  (95, 9500, 38, 7, NULL, 1, 56, NULL, NULL, NULL, 12),
+  (95, 9500, 231, 7, NULL, 1, 45, NULL, NULL, NULL, 9),
+  -- Onix - Sand Tomb - Level 49
+  (95, 9500, 328, 7, NULL, 1, 49, NULL, NULL, NULL, 10),
+  -- Onix - Double-Edge - Level 57
+  (95, 9500, 38, 7, NULL, 1, 57, NULL, NULL, NULL, 11),
   -- Onix - Roar - TM05
-  (95, 9500, 46, 7, NULL, 2, NULL, NULL, 7002005, NULL, 13),
+  (95, 9500, 46, 7, NULL, 2, NULL, NULL, 7002005, NULL, 12),
   -- Onix - Toxic - TM06
-  (95, 9500, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 14),
+  (95, 9500, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 13),
   -- Onix - Hidden Power - TM10
-  (95, 9500, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 15),
+  (95, 9500, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 14),
   -- Onix - Sunny Day - TM11
-  (95, 9500, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 16),
+  (95, 9500, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 15),
   -- Onix - Taunt - TM12
-  (95, 9500, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 17),
+  (95, 9500, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 16),
   -- Onix - Protect - TM17
-  (95, 9500, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 18),
+  (95, 9500, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 17),
   -- Onix - Frustration - TM21
-  (95, 9500, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 19),
+  (95, 9500, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 18),
   -- Onix - Iron Tail - TM23
-  (95, 9500, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 20),
+  (95, 9500, 231, 7, NULL, 2, NULL, NULL, 7002023, NULL, 19),
   -- Onix - Earthquake - TM26
-  (95, 9500, 89, 7, NULL, 2, NULL, NULL, 7002026, NULL, 21),
+  (95, 9500, 89, 7, NULL, 2, NULL, NULL, 7002026, NULL, 20),
   -- Onix - Return - TM27
-  (95, 9500, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 22),
+  (95, 9500, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 21),
   -- Onix - Dig - TM28
-  (95, 9500, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 23),
+  (95, 9500, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 22),
   -- Onix - Double Team - TM32
-  (95, 9500, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 24),
+  (95, 9500, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 23),
   -- Onix - Sandstorm - TM37
-  (95, 9500, 201, 7, NULL, 2, NULL, NULL, 7002037, NULL, 25),
+  (95, 9500, 201, 7, NULL, 2, NULL, NULL, 7002037, NULL, 24),
   -- Onix - Rock Tomb - TM39
-  (95, 9500, 317, 7, NULL, 2, NULL, NULL, 7002039, NULL, 26),
+  (95, 9500, 317, 7, NULL, 2, NULL, NULL, 7002039, NULL, 25),
   -- Onix - Torment - TM41
-  (95, 9500, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 27),
+  (95, 9500, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 26),
   -- Onix - Facade - TM42
-  (95, 9500, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 28),
+  (95, 9500, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 27),
   -- Onix - Secret Power - TM43
-  (95, 9500, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 29),
+  (95, 9500, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 28),
   -- Onix - Rest - TM44
-  (95, 9500, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 30),
+  (95, 9500, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 29),
   -- Onix - Attract - TM45
-  (95, 9500, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 31),
+  (95, 9500, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 30),
   -- Onix - Strength - HM04
-  (95, 9500, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 32),
+  (95, 9500, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 31),
   -- Onix - Rock Smash - HM06
-  (95, 9500, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 33),
+  (95, 9500, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 32),
   -- Onix - Block - Egg Move
-  (95, 9500, 335, 7, NULL, 5, NULL, NULL, NULL, NULL, 34),
+  (95, 9500, 335, 7, NULL, 5, NULL, NULL, NULL, NULL, 33),
   -- Onix - Explosion - Egg Move
-  (95, 9500, 153, 7, NULL, 5, NULL, NULL, NULL, NULL, 35),
+  (95, 9500, 153, 7, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Onix - Flail - Egg Move
-  (95, 9500, 175, 7, NULL, 5, NULL, NULL, NULL, NULL, 36),
+  (95, 9500, 175, 7, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Onix - Rock Slide - Egg Move
-  (95, 9500, 157, 7, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (95, 9500, 157, 7, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Onix - Body Slam - Move Tutor
-  (95, 9500, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
+  (95, 9500, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Onix - Double-Edge - Move Tutor
-  (95, 9500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (95, 9500, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Onix - Endure - Move Tutor
-  (95, 9500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (95, 9500, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Onix - Explosion - Move Tutor
-  (95, 9500, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (95, 9500, 153, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Onix - Mimic - Move Tutor
-  (95, 9500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (95, 9500, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Onix - Mud-Slap - Move Tutor
-  (95, 9500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (95, 9500, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Onix - Psych Up - Move Tutor
-  (95, 9500, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (95, 9500, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Onix - Rock Slide - Move Tutor
-  (95, 9500, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (95, 9500, 157, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Onix - Sleep Talk - Move Tutor
-  (95, 9500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (95, 9500, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Onix - Snore - Move Tutor
-  (95, 9500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (95, 9500, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Onix - Substitute - Move Tutor
-  (95, 9500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (95, 9500, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Onix - Swagger - Move Tutor
-  (95, 9500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (95, 9500, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Drowzee - Pound - Level 1
   (96, 9600, 1, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Drowzee - Hypnosis - Level 1
   (96, 9600, 95, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Drowzee - Disable - Level 7
-  (96, 9600, 50, 7, NULL, 1, 7, NULL, NULL, NULL, 3),
-  -- Drowzee - Confusion - Level 11
-  (96, 9600, 93, 7, NULL, 1, 11, NULL, NULL, NULL, 4),
-  -- Drowzee - Headbutt - Level 17
-  (96, 9600, 29, 7, NULL, 1, 17, NULL, NULL, NULL, 5),
-  -- Drowzee - Poison Gas - Level 21
-  (96, 9600, 139, 7, NULL, 1, 21, NULL, NULL, NULL, 6),
-  -- Drowzee - Meditate - Level 27
-  (96, 9600, 96, 7, NULL, 1, 27, NULL, NULL, NULL, 7),
-  -- Drowzee - Psychic - Level 31
-  (96, 9600, 94, 7, NULL, 1, 31, NULL, NULL, NULL, 8),
-  -- Drowzee - Psych Up - Level 37
-  (96, 9600, 244, 7, NULL, 1, 37, NULL, NULL, NULL, 9),
-  -- Drowzee - Swagger - Level 41
-  (96, 9600, 207, 7, NULL, 1, 41, NULL, NULL, NULL, 10),
-  -- Drowzee - Future Sight - Level 47
-  (96, 9600, 248, 7, NULL, 1, 47, NULL, NULL, NULL, 11),
+  -- Drowzee - Disable - Level 10
+  (96, 9600, 50, 7, NULL, 1, 10, NULL, NULL, NULL, 3),
+  -- Drowzee - Confusion - Level 18
+  (96, 9600, 93, 7, NULL, 1, 18, NULL, NULL, NULL, 4),
+  -- Drowzee - Headbutt - Level 25
+  (96, 9600, 29, 7, NULL, 1, 25, NULL, NULL, NULL, 5),
+  -- Drowzee - Poison Gas - Level 31
+  (96, 9600, 139, 7, NULL, 1, 31, NULL, NULL, NULL, 6),
+  -- Drowzee - Meditate - Level 36
+  (96, 9600, 96, 7, NULL, 1, 36, NULL, NULL, NULL, 7),
+  -- Drowzee - Psychic - Level 40
+  (96, 9600, 94, 7, NULL, 1, 40, NULL, NULL, NULL, 8),
+  -- Drowzee - Psych Up - Level 43
+  (96, 9600, 244, 7, NULL, 1, 43, NULL, NULL, NULL, 9),
+  -- Drowzee - Future Sight - Level 45
+  (96, 9600, 248, 7, NULL, 1, 45, NULL, NULL, NULL, 10),
   -- Drowzee - Focus Punch - TM01
-  (96, 9600, 264, 7, NULL, 2, NULL, NULL, 7002001, NULL, 12),
+  (96, 9600, 264, 7, NULL, 2, NULL, NULL, 7002001, NULL, 11),
   -- Drowzee - Calm Mind - TM04
-  (96, 9600, 347, 7, NULL, 2, NULL, NULL, 7002004, NULL, 13),
+  (96, 9600, 347, 7, NULL, 2, NULL, NULL, 7002004, NULL, 12),
   -- Drowzee - Toxic - TM06
-  (96, 9600, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 14),
+  (96, 9600, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 13),
   -- Drowzee - Hidden Power - TM10
-  (96, 9600, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 15),
+  (96, 9600, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 14),
   -- Drowzee - Sunny Day - TM11
-  (96, 9600, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 16),
+  (96, 9600, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 15),
   -- Drowzee - Taunt - TM12
-  (96, 9600, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 17),
+  (96, 9600, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 16),
   -- Drowzee - Light Screen - TM16
-  (96, 9600, 113, 7, NULL, 2, NULL, NULL, 7002016, NULL, 18),
+  (96, 9600, 113, 7, NULL, 2, NULL, NULL, 7002016, NULL, 17),
   -- Drowzee - Protect - TM17
-  (96, 9600, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 19),
+  (96, 9600, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 18),
   -- Drowzee - Rain Dance - TM18
-  (96, 9600, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 20),
+  (96, 9600, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 19),
   -- Drowzee - Safeguard - TM20
-  (96, 9600, 219, 7, NULL, 2, NULL, NULL, 7002020, NULL, 21),
+  (96, 9600, 219, 7, NULL, 2, NULL, NULL, 7002020, NULL, 20),
   -- Drowzee - Frustration - TM21
-  (96, 9600, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 22),
+  (96, 9600, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 21),
   -- Drowzee - Return - TM27
-  (96, 9600, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 23),
+  (96, 9600, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 22),
   -- Drowzee - Psychic - TM29
-  (96, 9600, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 24),
+  (96, 9600, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 23),
   -- Drowzee - Shadow Ball - TM30
-  (96, 9600, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 25),
+  (96, 9600, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 24),
   -- Drowzee - Brick Break - TM31
-  (96, 9600, 280, 7, NULL, 2, NULL, NULL, 7002031, NULL, 26),
+  (96, 9600, 280, 7, NULL, 2, NULL, NULL, 7002031, NULL, 25),
   -- Drowzee - Double Team - TM32
-  (96, 9600, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 27),
+  (96, 9600, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 26),
   -- Drowzee - Reflect - TM33
-  (96, 9600, 115, 7, NULL, 2, NULL, NULL, 7002033, NULL, 28),
+  (96, 9600, 115, 7, NULL, 2, NULL, NULL, 7002033, NULL, 27),
   -- Drowzee - Torment - TM41
-  (96, 9600, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 29),
+  (96, 9600, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 28),
   -- Drowzee - Facade - TM42
-  (96, 9600, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 30),
+  (96, 9600, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 29),
   -- Drowzee - Secret Power - TM43
-  (96, 9600, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 31),
+  (96, 9600, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 30),
   -- Drowzee - Rest - TM44
-  (96, 9600, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 32),
+  (96, 9600, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 31),
   -- Drowzee - Attract - TM45
-  (96, 9600, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 33),
+  (96, 9600, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 32),
   -- Drowzee - Thief - TM46
-  (96, 9600, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 34),
+  (96, 9600, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 33),
   -- Drowzee - Skill Swap - TM48
-  (96, 9600, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 35),
+  (96, 9600, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 34),
   -- Drowzee - Snatch - TM49
-  (96, 9600, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 36),
+  (96, 9600, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 35),
   -- Drowzee - Flash - HM05
-  (96, 9600, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 37),
+  (96, 9600, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 36),
   -- Drowzee - Assist - Egg Move
-  (96, 9600, 274, 7, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (96, 9600, 274, 7, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Drowzee - Barrier - Egg Move
-  (96, 9600, 112, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (96, 9600, 112, 7, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Drowzee - Fire Punch - Egg Move
-  (96, 9600, 7, 7, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (96, 9600, 7, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Drowzee - Ice Punch - Egg Move
-  (96, 9600, 8, 7, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (96, 9600, 8, 7, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Drowzee - Role Play - Egg Move
-  (96, 9600, 272, 7, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (96, 9600, 272, 7, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Drowzee - Thunder Punch - Egg Move
-  (96, 9600, 9, 7, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (96, 9600, 9, 7, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Drowzee - Body Slam - Move Tutor
-  (96, 9600, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (96, 9600, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Drowzee - Counter - Move Tutor
-  (96, 9600, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (96, 9600, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Drowzee - Double-Edge - Move Tutor
-  (96, 9600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (96, 9600, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Drowzee - Dream Eater - Move Tutor
-  (96, 9600, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (96, 9600, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Drowzee - Dynamic Punch - Move Tutor
-  (96, 9600, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (96, 9600, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Drowzee - Endure - Move Tutor
-  (96, 9600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (96, 9600, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Drowzee - Fire Punch - Move Tutor
-  (96, 9600, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (96, 9600, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Drowzee - Ice Punch - Move Tutor
-  (96, 9600, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (96, 9600, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Drowzee - Mega Kick - Move Tutor
-  (96, 9600, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (96, 9600, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Drowzee - Mega Punch - Move Tutor
-  (96, 9600, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (96, 9600, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Drowzee - Metronome - Move Tutor
-  (96, 9600, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (96, 9600, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Drowzee - Mimic - Move Tutor
-  (96, 9600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (96, 9600, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Drowzee - Psych Up - Move Tutor
-  (96, 9600, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (96, 9600, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Drowzee - Seismic Toss - Move Tutor
-  (96, 9600, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (96, 9600, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Drowzee - Sleep Talk - Move Tutor
-  (96, 9600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (96, 9600, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Drowzee - Snore - Move Tutor
-  (96, 9600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (96, 9600, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Drowzee - Substitute - Move Tutor
-  (96, 9600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (96, 9600, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Drowzee - Swagger - Move Tutor
-  (96, 9600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (96, 9600, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
   -- Drowzee - Thunder Punch - Move Tutor
-  (96, 9600, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
+  (96, 9600, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
   -- Drowzee - Thunder Wave - Move Tutor
-  (96, 9600, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 63),
-  -- Hypno - Nightmare - Level 1
-  (97, 9700, 171, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
+  (96, 9600, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 62),
   -- Hypno - Pound - Level 1
-  (97, 9700, 1, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
+  (97, 9700, 1, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Hypno - Hypnosis - Level 1
-  (97, 9700, 95, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
+  (97, 9700, 95, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Hypno - Disable - Level 1
-  (97, 9700, 50, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
+  (97, 9700, 50, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Hypno - Confusion - Level 1
-  (97, 9700, 93, 7, NULL, 1, 1, NULL, NULL, NULL, 5),
-  -- Hypno - Disable - Level 7
-  (97, 9700, 50, 7, NULL, 1, 7, NULL, NULL, NULL, 6),
-  -- Hypno - Confusion - Level 11
-  (97, 9700, 93, 7, NULL, 1, 11, NULL, NULL, NULL, 7),
-  -- Hypno - Headbutt - Level 17
-  (97, 9700, 29, 7, NULL, 1, 17, NULL, NULL, NULL, 8),
-  -- Hypno - Poison Gas - Level 21
-  (97, 9700, 139, 7, NULL, 1, 21, NULL, NULL, NULL, 9),
-  -- Hypno - Meditate - Level 29
-  (97, 9700, 96, 7, NULL, 1, 29, NULL, NULL, NULL, 10),
-  -- Hypno - Psychic - Level 35
-  (97, 9700, 94, 7, NULL, 1, 35, NULL, NULL, NULL, 11),
-  -- Hypno - Psych Up - Level 43
-  (97, 9700, 244, 7, NULL, 1, 43, NULL, NULL, NULL, 12),
-  -- Hypno - Swagger - Level 49
-  (97, 9700, 207, 7, NULL, 1, 49, NULL, NULL, NULL, 13),
-  -- Hypno - Future Sight - Level 57
-  (97, 9700, 248, 7, NULL, 1, 57, NULL, NULL, NULL, 14),
+  (97, 9700, 93, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
+  -- Hypno - Disable - Level 10
+  (97, 9700, 50, 7, NULL, 1, 10, NULL, NULL, NULL, 5),
+  -- Hypno - Confusion - Level 18
+  (97, 9700, 93, 7, NULL, 1, 18, NULL, NULL, NULL, 6),
+  -- Hypno - Headbutt - Level 25
+  (97, 9700, 29, 7, NULL, 1, 25, NULL, NULL, NULL, 7),
+  -- Hypno - Poison Gas - Level 33
+  (97, 9700, 139, 7, NULL, 1, 33, NULL, NULL, NULL, 8),
+  -- Hypno - Meditate - Level 40
+  (97, 9700, 96, 7, NULL, 1, 40, NULL, NULL, NULL, 9),
+  -- Hypno - Psychic - Level 49
+  (97, 9700, 94, 7, NULL, 1, 49, NULL, NULL, NULL, 10),
+  -- Hypno - Psych Up - Level 55
+  (97, 9700, 244, 7, NULL, 1, 55, NULL, NULL, NULL, 11),
+  -- Hypno - Future Sight - Level 60
+  (97, 9700, 248, 7, NULL, 1, 60, NULL, NULL, NULL, 12),
   -- Hypno - Focus Punch - TM01
-  (97, 9700, 264, 7, NULL, 2, NULL, NULL, 7002001, NULL, 15),
+  (97, 9700, 264, 7, NULL, 2, NULL, NULL, 7002001, NULL, 13),
   -- Hypno - Calm Mind - TM04
-  (97, 9700, 347, 7, NULL, 2, NULL, NULL, 7002004, NULL, 16),
+  (97, 9700, 347, 7, NULL, 2, NULL, NULL, 7002004, NULL, 14),
   -- Hypno - Toxic - TM06
-  (97, 9700, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 17),
+  (97, 9700, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 15),
   -- Hypno - Hidden Power - TM10
-  (97, 9700, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 18),
+  (97, 9700, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 16),
   -- Hypno - Sunny Day - TM11
-  (97, 9700, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 19),
+  (97, 9700, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 17),
   -- Hypno - Taunt - TM12
-  (97, 9700, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 20),
+  (97, 9700, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 18),
   -- Hypno - Hyper Beam - TM15
-  (97, 9700, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 21),
+  (97, 9700, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 19),
   -- Hypno - Light Screen - TM16
-  (97, 9700, 113, 7, NULL, 2, NULL, NULL, 7002016, NULL, 22),
+  (97, 9700, 113, 7, NULL, 2, NULL, NULL, 7002016, NULL, 20),
   -- Hypno - Protect - TM17
-  (97, 9700, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 23),
+  (97, 9700, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 21),
   -- Hypno - Rain Dance - TM18
-  (97, 9700, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 24),
+  (97, 9700, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 22),
   -- Hypno - Safeguard - TM20
-  (97, 9700, 219, 7, NULL, 2, NULL, NULL, 7002020, NULL, 25),
+  (97, 9700, 219, 7, NULL, 2, NULL, NULL, 7002020, NULL, 23),
   -- Hypno - Frustration - TM21
-  (97, 9700, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 26),
+  (97, 9700, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 24),
   -- Hypno - Return - TM27
-  (97, 9700, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 27),
+  (97, 9700, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 25),
   -- Hypno - Psychic - TM29
-  (97, 9700, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 28),
+  (97, 9700, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 26),
   -- Hypno - Shadow Ball - TM30
-  (97, 9700, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 29),
+  (97, 9700, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 27),
   -- Hypno - Brick Break - TM31
-  (97, 9700, 280, 7, NULL, 2, NULL, NULL, 7002031, NULL, 30),
+  (97, 9700, 280, 7, NULL, 2, NULL, NULL, 7002031, NULL, 28),
   -- Hypno - Double Team - TM32
-  (97, 9700, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 31),
+  (97, 9700, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 29),
   -- Hypno - Reflect - TM33
-  (97, 9700, 115, 7, NULL, 2, NULL, NULL, 7002033, NULL, 32),
+  (97, 9700, 115, 7, NULL, 2, NULL, NULL, 7002033, NULL, 30),
   -- Hypno - Torment - TM41
-  (97, 9700, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 33),
+  (97, 9700, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 31),
   -- Hypno - Facade - TM42
-  (97, 9700, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 34),
+  (97, 9700, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 32),
   -- Hypno - Secret Power - TM43
-  (97, 9700, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 35),
+  (97, 9700, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 33),
   -- Hypno - Rest - TM44
-  (97, 9700, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 36),
+  (97, 9700, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 34),
   -- Hypno - Attract - TM45
-  (97, 9700, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 37),
+  (97, 9700, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 35),
   -- Hypno - Thief - TM46
-  (97, 9700, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 38),
+  (97, 9700, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 36),
   -- Hypno - Skill Swap - TM48
-  (97, 9700, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 39),
+  (97, 9700, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 37),
   -- Hypno - Snatch - TM49
-  (97, 9700, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 40),
+  (97, 9700, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 38),
   -- Hypno - Flash - HM05
-  (97, 9700, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 41),
+  (97, 9700, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 39),
   -- Hypno - Body Slam - Move Tutor
-  (97, 9700, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (97, 9700, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Hypno - Counter - Move Tutor
-  (97, 9700, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (97, 9700, 68, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Hypno - Double-Edge - Move Tutor
-  (97, 9700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (97, 9700, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Hypno - Dream Eater - Move Tutor
-  (97, 9700, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (97, 9700, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Hypno - Dynamic Punch - Move Tutor
-  (97, 9700, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (97, 9700, 223, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Hypno - Endure - Move Tutor
-  (97, 9700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (97, 9700, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Hypno - Fire Punch - Move Tutor
-  (97, 9700, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (97, 9700, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Hypno - Ice Punch - Move Tutor
-  (97, 9700, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (97, 9700, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Hypno - Mega Kick - Move Tutor
-  (97, 9700, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (97, 9700, 25, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Hypno - Mega Punch - Move Tutor
-  (97, 9700, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (97, 9700, 5, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Hypno - Metronome - Move Tutor
-  (97, 9700, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (97, 9700, 118, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Hypno - Mimic - Move Tutor
-  (97, 9700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (97, 9700, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Hypno - Psych Up - Move Tutor
-  (97, 9700, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (97, 9700, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Hypno - Seismic Toss - Move Tutor
-  (97, 9700, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (97, 9700, 69, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Hypno - Sleep Talk - Move Tutor
-  (97, 9700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (97, 9700, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Hypno - Snore - Move Tutor
-  (97, 9700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (97, 9700, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Hypno - Substitute - Move Tutor
-  (97, 9700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
+  (97, 9700, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Hypno - Swagger - Move Tutor
-  (97, 9700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
+  (97, 9700, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Hypno - Thunder Punch - Move Tutor
-  (97, 9700, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 60),
+  (97, 9700, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
   -- Hypno - Thunder Wave - Move Tutor
-  (97, 9700, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 61),
+  (97, 9700, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 59),
   -- Krabby - Bubble - Level 1
   (98, 9800, 145, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Krabby - Leer - Level 5
@@ -4761,196 +4737,188 @@ VALUES
   (98, 9800, 23, 7, NULL, 1, 27, NULL, NULL, NULL, 6),
   -- Krabby - Guillotine - Level 34
   (98, 9800, 12, 7, NULL, 1, 34, NULL, NULL, NULL, 7),
-  -- Krabby - Protect - Level 38
-  (98, 9800, 182, 7, NULL, 1, 38, NULL, NULL, NULL, 8),
+  -- Krabby - Protect - Level 41
+  (98, 9800, 182, 7, NULL, 1, 41, NULL, NULL, NULL, 8),
   -- Krabby - Crabhammer - Level 45
   (98, 9800, 152, 7, NULL, 1, 45, NULL, NULL, NULL, 9),
-  -- Krabby - Flail - Level 49
-  (98, 9800, 175, 7, NULL, 1, 49, NULL, NULL, NULL, 10),
   -- Krabby - Water Pulse - TM03
-  (98, 9800, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 11),
+  (98, 9800, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 10),
   -- Krabby - Toxic - TM06
-  (98, 9800, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 12),
+  (98, 9800, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 11),
   -- Krabby - Hail - TM07
-  (98, 9800, 258, 7, NULL, 2, NULL, NULL, 7002007, NULL, 13),
+  (98, 9800, 258, 7, NULL, 2, NULL, NULL, 7002007, NULL, 12),
   -- Krabby - Hidden Power - TM10
-  (98, 9800, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 14),
+  (98, 9800, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 13),
   -- Krabby - Ice Beam - TM13
-  (98, 9800, 58, 7, NULL, 2, NULL, NULL, 7002013, NULL, 15),
+  (98, 9800, 58, 7, NULL, 2, NULL, NULL, 7002013, NULL, 14),
   -- Krabby - Blizzard - TM14
-  (98, 9800, 59, 7, NULL, 2, NULL, NULL, 7002014, NULL, 16),
+  (98, 9800, 59, 7, NULL, 2, NULL, NULL, 7002014, NULL, 15),
   -- Krabby - Protect - TM17
-  (98, 9800, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 17),
+  (98, 9800, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 16),
   -- Krabby - Rain Dance - TM18
-  (98, 9800, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 18),
+  (98, 9800, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 17),
   -- Krabby - Frustration - TM21
-  (98, 9800, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 19),
+  (98, 9800, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 18),
   -- Krabby - Return - TM27
-  (98, 9800, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 20),
+  (98, 9800, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 19),
   -- Krabby - Dig - TM28
-  (98, 9800, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 21),
+  (98, 9800, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 20),
   -- Krabby - Double Team - TM32
-  (98, 9800, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 22),
+  (98, 9800, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 21),
   -- Krabby - Rock Tomb - TM39
-  (98, 9800, 317, 7, NULL, 2, NULL, NULL, 7002039, NULL, 23),
+  (98, 9800, 317, 7, NULL, 2, NULL, NULL, 7002039, NULL, 22),
   -- Krabby - Facade - TM42
-  (98, 9800, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 24),
+  (98, 9800, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 23),
   -- Krabby - Secret Power - TM43
-  (98, 9800, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 25),
+  (98, 9800, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 24),
   -- Krabby - Rest - TM44
-  (98, 9800, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 26),
+  (98, 9800, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 25),
   -- Krabby - Attract - TM45
-  (98, 9800, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 27),
+  (98, 9800, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 26),
   -- Krabby - Thief - TM46
-  (98, 9800, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 28),
+  (98, 9800, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 27),
   -- Krabby - Cut - HM01
-  (98, 9800, 15, 7, NULL, 3, NULL, NULL, 7003001, NULL, 29),
+  (98, 9800, 15, 7, NULL, 3, NULL, NULL, 7003001, NULL, 28),
   -- Krabby - Surf - HM03
-  (98, 9800, 57, 7, NULL, 3, NULL, NULL, 7003003, NULL, 30),
+  (98, 9800, 57, 7, NULL, 3, NULL, NULL, 7003003, NULL, 29),
   -- Krabby - Strength - HM04
-  (98, 9800, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 31),
+  (98, 9800, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 30),
   -- Krabby - Rock Smash - HM06
-  (98, 9800, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 32),
+  (98, 9800, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 31),
   -- Krabby - Dive - HM08
-  (98, 9800, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 33),
+  (98, 9800, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 32),
   -- Krabby - Amnesia - Egg Move
-  (98, 9800, 133, 7, NULL, 5, NULL, NULL, NULL, NULL, 34),
+  (98, 9800, 133, 7, NULL, 5, NULL, NULL, NULL, NULL, 33),
   -- Krabby - Dig - Egg Move
-  (98, 9800, 91, 7, NULL, 5, NULL, NULL, NULL, NULL, 35),
+  (98, 9800, 91, 7, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Krabby - Flail - Egg Move
-  (98, 9800, 175, 7, NULL, 5, NULL, NULL, NULL, NULL, 36),
+  (98, 9800, 175, 7, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Krabby - Haze - Egg Move
-  (98, 9800, 114, 7, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (98, 9800, 114, 7, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Krabby - Knock Off - Egg Move
-  (98, 9800, 282, 7, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (98, 9800, 282, 7, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Krabby - Slam - Egg Move
-  (98, 9800, 21, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (98, 9800, 21, 7, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Krabby - Swords Dance - Egg Move
-  (98, 9800, 14, 7, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (98, 9800, 14, 7, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Krabby - Body Slam - Move Tutor
-  (98, 9800, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (98, 9800, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Krabby - Double-Edge - Move Tutor
-  (98, 9800, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (98, 9800, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Krabby - Endure - Move Tutor
-  (98, 9800, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (98, 9800, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Krabby - Fury Cutter - Move Tutor
-  (98, 9800, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (98, 9800, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Krabby - Icy Wind - Move Tutor
-  (98, 9800, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (98, 9800, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Krabby - Mimic - Move Tutor
-  (98, 9800, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (98, 9800, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Krabby - Mud-Slap - Move Tutor
-  (98, 9800, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (98, 9800, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Krabby - Sleep Talk - Move Tutor
-  (98, 9800, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (98, 9800, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Krabby - Snore - Move Tutor
-  (98, 9800, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (98, 9800, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Krabby - Substitute - Move Tutor
-  (98, 9800, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (98, 9800, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Krabby - Swagger - Move Tutor
-  (98, 9800, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (98, 9800, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Krabby - Swords Dance - Move Tutor
-  (98, 9800, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
-  -- Kingler - Metal Claw - Level 1
-  (99, 9900, 232, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
+  (98, 9800, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Kingler - Bubble - Level 1
-  (99, 9900, 145, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
+  (99, 9900, 145, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Kingler - Leer - Level 1
-  (99, 9900, 43, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
+  (99, 9900, 43, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Kingler - Vise Grip - Level 1
-  (99, 9900, 11, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
-  -- Kingler - Harden - Level 1
-  (99, 9900, 106, 7, NULL, 1, 1, NULL, NULL, NULL, 5),
+  (99, 9900, 11, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Kingler - Leer - Level 5
-  (99, 9900, 43, 7, NULL, 1, 5, NULL, NULL, NULL, 6),
+  (99, 9900, 43, 7, NULL, 1, 5, NULL, NULL, NULL, 4),
   -- Kingler - Vise Grip - Level 12
-  (99, 9900, 11, 7, NULL, 1, 12, NULL, NULL, NULL, 7),
+  (99, 9900, 11, 7, NULL, 1, 12, NULL, NULL, NULL, 5),
   -- Kingler - Harden - Level 16
-  (99, 9900, 106, 7, NULL, 1, 16, NULL, NULL, NULL, 8),
+  (99, 9900, 106, 7, NULL, 1, 16, NULL, NULL, NULL, 6),
   -- Kingler - Mud Shot - Level 23
-  (99, 9900, 341, 7, NULL, 1, 23, NULL, NULL, NULL, 9),
+  (99, 9900, 341, 7, NULL, 1, 23, NULL, NULL, NULL, 7),
   -- Kingler - Stomp - Level 27
-  (99, 9900, 23, 7, NULL, 1, 27, NULL, NULL, NULL, 10),
+  (99, 9900, 23, 7, NULL, 1, 27, NULL, NULL, NULL, 8),
   -- Kingler - Guillotine - Level 38
-  (99, 9900, 12, 7, NULL, 1, 38, NULL, NULL, NULL, 11),
-  -- Kingler - Protect - Level 42
-  (99, 9900, 182, 7, NULL, 1, 42, NULL, NULL, NULL, 12),
+  (99, 9900, 12, 7, NULL, 1, 38, NULL, NULL, NULL, 9),
+  -- Kingler - Protect - Level 49
+  (99, 9900, 182, 7, NULL, 1, 49, NULL, NULL, NULL, 10),
   -- Kingler - Crabhammer - Level 57
-  (99, 9900, 152, 7, NULL, 1, 57, NULL, NULL, NULL, 13),
-  -- Kingler - Flail - Level 65
-  (99, 9900, 175, 7, NULL, 1, 65, NULL, NULL, NULL, 14),
+  (99, 9900, 152, 7, NULL, 1, 57, NULL, NULL, NULL, 11),
   -- Kingler - Water Pulse - TM03
-  (99, 9900, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 15),
+  (99, 9900, 352, 7, NULL, 2, NULL, NULL, 7002003, NULL, 12),
   -- Kingler - Toxic - TM06
-  (99, 9900, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 16),
+  (99, 9900, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 13),
   -- Kingler - Hail - TM07
-  (99, 9900, 258, 7, NULL, 2, NULL, NULL, 7002007, NULL, 17),
+  (99, 9900, 258, 7, NULL, 2, NULL, NULL, 7002007, NULL, 14),
   -- Kingler - Hidden Power - TM10
-  (99, 9900, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 18),
+  (99, 9900, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 15),
   -- Kingler - Ice Beam - TM13
-  (99, 9900, 58, 7, NULL, 2, NULL, NULL, 7002013, NULL, 19),
+  (99, 9900, 58, 7, NULL, 2, NULL, NULL, 7002013, NULL, 16),
   -- Kingler - Blizzard - TM14
-  (99, 9900, 59, 7, NULL, 2, NULL, NULL, 7002014, NULL, 20),
+  (99, 9900, 59, 7, NULL, 2, NULL, NULL, 7002014, NULL, 17),
   -- Kingler - Hyper Beam - TM15
-  (99, 9900, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 21),
+  (99, 9900, 63, 7, NULL, 2, NULL, NULL, 7002015, NULL, 18),
   -- Kingler - Protect - TM17
-  (99, 9900, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 22),
+  (99, 9900, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 19),
   -- Kingler - Rain Dance - TM18
-  (99, 9900, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 23),
+  (99, 9900, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 20),
   -- Kingler - Frustration - TM21
-  (99, 9900, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 24),
+  (99, 9900, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 21),
   -- Kingler - Return - TM27
-  (99, 9900, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 25),
+  (99, 9900, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 22),
   -- Kingler - Dig - TM28
-  (99, 9900, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 26),
+  (99, 9900, 91, 7, NULL, 2, NULL, NULL, 7002028, NULL, 23),
   -- Kingler - Double Team - TM32
-  (99, 9900, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 27),
+  (99, 9900, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 24),
   -- Kingler - Rock Tomb - TM39
-  (99, 9900, 317, 7, NULL, 2, NULL, NULL, 7002039, NULL, 28),
+  (99, 9900, 317, 7, NULL, 2, NULL, NULL, 7002039, NULL, 25),
   -- Kingler - Facade - TM42
-  (99, 9900, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 29),
+  (99, 9900, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 26),
   -- Kingler - Secret Power - TM43
-  (99, 9900, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 30),
+  (99, 9900, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 27),
   -- Kingler - Rest - TM44
-  (99, 9900, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 31),
+  (99, 9900, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 28),
   -- Kingler - Attract - TM45
-  (99, 9900, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 32),
+  (99, 9900, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 29),
   -- Kingler - Thief - TM46
-  (99, 9900, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 33),
+  (99, 9900, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 30),
   -- Kingler - Cut - HM01
-  (99, 9900, 15, 7, NULL, 3, NULL, NULL, 7003001, NULL, 34),
+  (99, 9900, 15, 7, NULL, 3, NULL, NULL, 7003001, NULL, 31),
   -- Kingler - Surf - HM03
-  (99, 9900, 57, 7, NULL, 3, NULL, NULL, 7003003, NULL, 35),
+  (99, 9900, 57, 7, NULL, 3, NULL, NULL, 7003003, NULL, 32),
   -- Kingler - Strength - HM04
-  (99, 9900, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 36),
+  (99, 9900, 70, 7, NULL, 3, NULL, NULL, 7003004, NULL, 33),
   -- Kingler - Rock Smash - HM06
-  (99, 9900, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 37),
+  (99, 9900, 249, 7, NULL, 3, NULL, NULL, 7003006, NULL, 34),
   -- Kingler - Dive - HM08
-  (99, 9900, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 38),
+  (99, 9900, 291, 7, NULL, 3, NULL, NULL, 7003008, NULL, 35),
   -- Kingler - Body Slam - Move Tutor
-  (99, 9900, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
+  (99, 9900, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 36),
   -- Kingler - Double-Edge - Move Tutor
-  (99, 9900, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
+  (99, 9900, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 37),
   -- Kingler - Endure - Move Tutor
-  (99, 9900, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (99, 9900, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 38),
   -- Kingler - Fury Cutter - Move Tutor
-  (99, 9900, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (99, 9900, 210, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 39),
   -- Kingler - Icy Wind - Move Tutor
-  (99, 9900, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (99, 9900, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Kingler - Mimic - Move Tutor
-  (99, 9900, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (99, 9900, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Kingler - Mud-Slap - Move Tutor
-  (99, 9900, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (99, 9900, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Kingler - Sleep Talk - Move Tutor
-  (99, 9900, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (99, 9900, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Kingler - Snore - Move Tutor
-  (99, 9900, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (99, 9900, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Kingler - Substitute - Move Tutor
-  (99, 9900, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (99, 9900, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Kingler - Swagger - Move Tutor
-  (99, 9900, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (99, 9900, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Kingler - Swords Dance - Move Tutor
-  (99, 9900, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (99, 9900, 14, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Voltorb - Charge - Level 1
   (100, 10000, 268, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Voltorb - Tackle - Level 1

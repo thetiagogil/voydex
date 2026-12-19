@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black 2 / White 2
 -- Pokémon: #494-#550
--- Rows: 3415
+-- Rows: 3416
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black 2 / White 2 seed.
@@ -5254,26 +5254,28 @@ VALUES
   (535, 53500, 300, 12, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Tympole - Refresh - Egg Move
   (535, 53500, 287, 12, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  -- Tympole - Sleep Talk - Egg Move
+  (535, 53500, 214, 12, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Tympole - Snore - Egg Move
-  (535, 53500, 173, 12, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (535, 53500, 173, 12, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Tympole - Water Pulse - Egg Move
-  (535, 53500, 352, 12, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (535, 53500, 352, 12, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Tympole - Bounce - Move Tutor
-  (535, 53500, 340, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 41),
+  (535, 53500, 340, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 42),
   -- Tympole - Earth Power - Move Tutor
-  (535, 53500, 414, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 42),
+  (535, 53500, 414, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 43),
   -- Tympole - Endeavor - Move Tutor
-  (535, 53500, 283, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 43),
+  (535, 53500, 283, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 44),
   -- Tympole - Hyper Voice - Move Tutor
-  (535, 53500, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 44),
+  (535, 53500, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 45),
   -- Tympole - Icy Wind - Move Tutor
-  (535, 53500, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 45),
+  (535, 53500, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 46),
   -- Tympole - Sleep Talk - Move Tutor
-  (535, 53500, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 46),
+  (535, 53500, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 47),
   -- Tympole - Snore - Move Tutor
-  (535, 53500, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 47),
+  (535, 53500, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 48),
   -- Tympole - Uproar - Move Tutor
-  (535, 53500, 253, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 48),
+  (535, 53500, 253, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 49),
   -- Palpitoad - Bubble - Level 1
   (536, 53600, 145, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Palpitoad - Growl - Level 1
