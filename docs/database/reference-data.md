@@ -56,16 +56,24 @@ sources remain authoritative for game-specific mechanics and availability.
   Two exceptions match the game: Alolan Vulpix has no Isle of Armor tutor and
   female Indeedee no Teal Mask TM.
 - Every game's learnsets, move numbers by generation, Pokémon details and
-  evolutions were compared with that game's own data (PKHeX's tables and the
-  pret disassemblies), with Bulbapedia as the second reading (#533, held by
-  pgTAP 940). What follows from it: Emerald has its own level-up and tutor
+  evolutions were compared with that game's own data (the pret disassemblies
+  for Red / Blue to Emerald, Platinum and HeartGold / SoulSilver, PKHeX's
+  tables for the rest), with Serebii as the second reading and Bulbapedia as
+  the third (#533, held by pgTAP 940). What follows from it: Emerald has its own level-up and tutor
   rows and does not share FireRed / LeafGreen's. Sun / Moon list no egg move
   that only Ultra Sun / Ultra Moon have. In Legends: Z-A a move only the Move
   Reminder teaches is a `reminder` row, and female Meowstic and Eternal Flower
   Floette have their own lists (Light of Ruin is Eternal Flower Floette's
-  only). Kept on purpose where the game file says otherwise: an evolved
-  Pokémon lists its baby's egg moves, FireRed / LeafGreen have no Dive, and a
-  signature move a tutor teaches stays a tutor row.
+  only). Through Ultra Sun / Ultra Moon an egg move sits only on the Pokémon
+  that hatches with it, so Marill does not list Azurill's. From Sword / Shield
+  on an evolved Pokémon lists its earlier stage's egg moves, Snorlax
+  Munchlax's included. Headbutt is a tutor move in HeartGold / SoulSilver
+  only, a form has only its own tutor moves in Black 2 / White 2, and Sandy
+  and Trash Wormadam have their own lists in Brilliant Diamond / Shining
+  Pearl. Kept on purpose where the game file says otherwise: FireRed /
+  LeafGreen have no Dive, a signature move a tutor teaches stays a tutor row,
+  Pichu's Volt Tackle is an egg move, and a form you only see in battle reads
+  the form it comes from.
 - Forms used by teams require a valid species/form pair and game-era support.
 - Pokédex entries (`reference.pokemon_pokedex_texts`) are each game's own
   words about a form, verbatim and keyed by version (Sword and Shield never

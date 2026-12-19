@@ -5,7 +5,7 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (22);
+    plan (31);
 CREATE TEMP VIEW learn AS
 SELECT
     pokemon_forms.slug AS form,
@@ -248,6 +248,116 @@ SELECT
                 AND MOVE IN ('ice-shard', 'zap-cannon', 'parabolic-charge')
             ORDER BY form $$, $$
             VALUES ('galarian-mr-mime', 'ice-shard', 1), ('toxtricity', 'zap-cannon', 50), ('toxtricity-low-key', 'parabolic-charge', 50) $$, 'Galarian Mr. Mime and Low Key Toxtricity have their own lists in Legends: Z-A');
+-- Second pass: what still differed from the games' own data.
+SELECT
+    results_eq ($$ SELECT DISTINCT
+            game::text FROM learn
+            WHERE
+                method = 'tutor'
+                AND MOVE = 'headbutt' ORDER BY game $$, $$
+            VALUES ('hgss') $$, 'Headbutt is a tutor move in HeartGold / SoulSilver only');
+SELECT
+    results_eq ($$
+        SELECT
+            form::text, game::text FROM learn
+            WHERE
+                method = 'tutor'
+                AND ((form LIKE 'wormadam%'
+                    AND MOVE = 'rollout')
+                OR (form LIKE 'meowstic%'
+                    AND MOVE = 'helping-hand'))
+        ORDER BY form, game $$, $$
+        VALUES ('meowstic', 'oras'), ('meowstic', 'usum'), ('meowstic-female', 'usum'), ('wormadam-sandy', 'hgss'), ('wormadam-sandy', 'platinum') $$, 'Sandy Wormadam learns Rollout from the Platinum tutor, and female Meowstic gets Helping Hand only in Ultra Sun / Ultra Moon');
+SELECT
+    results_eq ($$
+        SELECT
+            form::text, MOVE::text FROM learn
+            WHERE
+                game = 'b2w2'
+                AND method = 'tutor'
+                AND ((form LIKE 'deoxys%'
+                    AND MOVE IN ('fire-punch', 'ice-punch', 'thunder-punch', 'icy-wind', 'knock-off'))
+                OR (form LIKE 'giratina%'
+                    AND MOVE = 'pain-split')
+                OR (form LIKE 'shaymin%'
+                    AND MOVE IN ('endeavor', 'earth-power')))
+        ORDER BY form, MOVE $$, $$
+        VALUES ('deoxys', 'fire-punch'), ('deoxys', 'ice-punch'), ('deoxys', 'icy-wind'), ('deoxys', 'knock-off'), ('deoxys', 'thunder-punch'), ('deoxys-defense', 'knock-off'), ('deoxys-speed', 'fire-punch'), ('deoxys-speed', 'ice-punch'), ('deoxys-speed', 'knock-off'), ('deoxys-speed', 'thunder-punch'), ('giratina', 'pain-split'), ('shaymin', 'earth-power'), ('shaymin', 'endeavor') $$, 'A form has only its own tutor moves in Black 2 / White 2');
+SELECT
+    results_eq ($$
+        SELECT
+            form::text, game::text FROM learn
+            WHERE
+                method = 'egg'
+                AND MOVE = 'power-up-punch'
+                AND form IN ('munchlax', 'snorlax')
+            ORDER BY form, game $$, $$
+            VALUES ('snorlax', 'bdsp'), ('snorlax', 'usum') $$, 'Power-Up Punch is Snorlax''s egg move, not Munchlax''s');
+SELECT
+    is_empty ($$
+        SELECT
+            form, MOVE FROM learn
+            WHERE
+                method = 'egg'
+                AND game = 'platinum'
+                AND (form, MOVE) IN (('marill', 'encore'), ('marill', 'fake-tears'), ('marill', 'sing'), ('marill', 'slam'), ('marill', 'tickle'), ('chansey', 'last-resort'), ('chimecho', 'recover'), ('mantine', 'signal-beam'), ('mr-mime', 'charm'), ('mr-mime', 'healing-wish'), ('roselia', 'extrasensory'), ('snorlax', 'zen-headbutt')) $$, 'Through Ultra Sun / Ultra Moon an incense baby''s egg moves sit on the baby, not on its parent');
+SELECT
+    results_eq ($$
+        SELECT
+            game::text, count(*)::int FROM learn
+            WHERE
+                method = 'egg'
+                AND form = 'marill'
+                AND game IN ('rs', 'platinum', 'usum')
+            GROUP BY game ORDER BY game $$, $$
+            VALUES ('platinum', 11), ('rs', 8), ('usum', 13) $$, 'Marill keeps its own egg moves');
+SELECT
+    results_eq ($$
+        SELECT
+            form::text, MOVE::text, method::text, level FROM learn
+            WHERE
+                game = 'bdsp'
+                AND form LIKE 'wormadam-%'
+                AND MOVE IN ('rock-blast', 'fissure', 'razor-leaf', 'metal-burst', 'iron-head', 'earthquake', 'flash-cannon', 'bullet-seed')
+            ORDER BY form, MOVE, method $$, $$
+            VALUES ('wormadam-sandy', 'earthquake', 'tm', NULL), ('wormadam-sandy', 'fissure', 'level_up', 47), ('wormadam-sandy', 'rock-blast', 'level_up', 26), ('wormadam-trash', 'flash-cannon', 'tm', NULL), ('wormadam-trash', 'iron-head', 'level_up', 47), ('wormadam-trash', 'metal-burst', 'level_up', 26), ('wormadam-trash', 'metal-burst', 'starting_move', NULL) $$, 'Sandy and Trash Wormadam have their own lists in Brilliant Diamond / Shining Pearl');
+SELECT
+    is_empty ($$
+        SELECT
+            pokemon_forms.slug FROM reference.pokemon_training_attributes
+            JOIN reference.pokemon_forms ON pokemon_forms.id = pokemon_training_attributes.form_id
+            WHERE
+                pokemon_forms.species_id = 774
+                AND pokemon_forms.slug <> 'minior'
+                AND (catch_rate <> 255
+                    OR base_experience <> 175
+                    OR ev_attack <> 1
+                    OR ev_defense <> 0) $$, 'Every Minior core has the core''s catch rate, experience and EVs');
+SELECT
+    is_empty ($$
+        SELECT
+            earlier.form, earlier.move, earlier.game FROM learn AS earlier
+            JOIN reference.pokemon_forms AS from_form ON from_form.slug = earlier.form
+            JOIN reference.pokemon_evolution_edges ON pokemon_evolution_edges.from_form_id = from_form.id
+            JOIN reference.pokemon_forms AS to_form ON to_form.id = pokemon_evolution_edges.to_form_id
+            WHERE
+                earlier.method = 'egg'
+                AND earlier.game IN ('swsh', 'bdsp', 'sv')
+                AND EXISTS (
+                    SELECT
+                    FROM learn
+                    WHERE
+                        learn.form = to_form.slug
+                        AND learn.game = earlier.game
+                        AND learn.method = 'egg')
+                AND NOT EXISTS (
+                    SELECT
+                    FROM learn
+                    WHERE
+                        learn.form = to_form.slug
+                        AND learn.game = earlier.game
+                        AND learn.method = 'egg'
+                        AND learn.move = earlier.move) $$, 'From Sword / Shield on an evolved Pokemon lists its earlier stage''s egg moves');
 SELECT
     *
 FROM
