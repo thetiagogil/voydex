@@ -5,7 +5,7 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (21);
+    plan (22);
 CREATE TEMP VIEW learn AS
 SELECT
     pokemon_forms.slug AS form,
@@ -185,7 +185,7 @@ SELECT
                 method = 'reminder'
                 AND game IN ('za', 'za-md')
             GROUP BY game ORDER BY game $$, $$
-            VALUES ('za', 111), ('za-md', 22) $$, 'Legends: Z-A has its Move Reminder moves');
+            VALUES ('za', 111), ('za-md', 27) $$, 'Legends: Z-A has its Move Reminder moves');
 SELECT
     is_empty ($$
         SELECT
@@ -237,6 +237,17 @@ SELECT
                     AND MOVE = 'parabolic-charge')
                 OR (form = 'floette'
                     AND MOVE = 'hyper-beam')) $$, 'No Pokemon keeps another form''s moves in Legends: Z-A');
+SELECT
+    results_eq ($$
+        SELECT
+            form::text, MOVE::text, level FROM learn
+            WHERE
+                game = 'za-md'
+                AND method = 'level_up'
+                AND form IN ('mr-mime', 'galarian-mr-mime', 'toxtricity', 'toxtricity-low-key')
+                AND MOVE IN ('ice-shard', 'zap-cannon', 'parabolic-charge')
+            ORDER BY form $$, $$
+            VALUES ('galarian-mr-mime', 'ice-shard', 1), ('toxtricity', 'zap-cannon', 50), ('toxtricity-low-key', 'parabolic-charge', 50) $$, 'Galarian Mr. Mime and Low Key Toxtricity have their own lists in Legends: Z-A');
 SELECT
     *
 FROM

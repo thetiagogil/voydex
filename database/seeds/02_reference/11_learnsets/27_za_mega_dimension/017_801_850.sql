@@ -980,4 +980,108 @@ INSERT INTO reference.pokemon_learnsets (
   -- Toxtricity - Drain Punch - TM131
   (849, 84900, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 51),
   -- Toxtricity - Swagger - TM139
-  (849, 84900, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 52);
+  (849, 84900, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 52),
+  -- Toxtricity (Low Key) - Leer - Level 1
+  (849, 84901, 43, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
+  -- Toxtricity (Low Key) - Growl - Level 1
+  (849, 84901, 45, 27, NULL, 1, 1, NULL, NULL, NULL, 2),
+  -- Toxtricity (Low Key) - Nuzzle - Level 1
+  (849, 84901, 609, 27, NULL, 1, 1, NULL, NULL, NULL, 3),
+  -- Toxtricity (Low Key) - Charge - Level 4
+  (849, 84901, 268, 27, NULL, 1, 4, NULL, NULL, NULL, 4),
+  -- Toxtricity (Low Key) - Snarl - Level 8
+  (849, 84901, 555, 27, NULL, 1, 8, NULL, NULL, NULL, 5),
+  -- Toxtricity (Low Key) - Acid Spray - Level 10
+  (849, 84901, 491, 27, NULL, 1, 10, NULL, NULL, NULL, 6),
+  -- Toxtricity (Low Key) - Taunt - Level 16
+  (849, 84901, 269, 27, NULL, 1, 16, NULL, NULL, NULL, 7),
+  -- Toxtricity (Low Key) - Screech - Level 24
+  (849, 84901, 103, 27, NULL, 1, 24, NULL, NULL, NULL, 8),
+  -- Toxtricity (Low Key) - Swagger - Level 28
+  (849, 84901, 207, 27, NULL, 1, 28, NULL, NULL, NULL, 9),
+  -- Toxtricity (Low Key) - Discharge - Level 30
+  (849, 84901, 435, 27, NULL, 1, 30, NULL, NULL, NULL, 10),
+  -- Toxtricity (Low Key) - Toxic - Level 32
+  (849, 84901, 92, 27, NULL, 1, 32, NULL, NULL, NULL, 11),
+  -- Toxtricity (Low Key) - Eerie Impulse - Level 36
+  (849, 84901, 598, 27, NULL, 1, 36, NULL, NULL, NULL, 12),
+  -- Toxtricity (Low Key) - Poison Jab - Level 40
+  (849, 84901, 398, 27, NULL, 1, 40, NULL, NULL, NULL, 13),
+  -- Toxtricity (Low Key) - Overdrive - Level 44
+  (849, 84901, 786, 27, NULL, 1, 44, NULL, NULL, NULL, 14),
+  -- Toxtricity (Low Key) - Boomburst - Level 48
+  (849, 84901, 586, 27, NULL, 1, 48, NULL, NULL, NULL, 15),
+  -- Toxtricity (Low Key) - Parabolic Charge - Level 50
+  (849, 84901, 570, 27, NULL, 1, 50, NULL, NULL, NULL, 16),
+  -- Toxtricity (Low Key) - Sludge Wave - Evolution
+  (849, 84901, 482, 27, NULL, 7, NULL, NULL, NULL, NULL, 17),
+  -- Toxtricity (Low Key) - Spark - Evolution
+  (849, 84901, 209, 27, NULL, 7, NULL, NULL, NULL, NULL, 18),
+  -- Toxtricity (Low Key) - Metal Sound - Reminder
+  (849, 84901, 319, 27, NULL, 9, NULL, NULL, NULL, NULL, 19),
+  -- Toxtricity (Low Key) - Thunder Shock - Reminder
+  (849, 84901, 84, 27, NULL, 9, NULL, NULL, NULL, NULL, 20),
+  -- Toxtricity (Low Key) - Toxic - TM007
+  (849, 84901, 92, 27, NULL, 2, NULL, NULL, 26002007, NULL, 21),
+  -- Toxtricity (Low Key) - Thunder Wave - TM008
+  (849, 84901, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 22),
+  -- Toxtricity (Low Key) - Brick Break - TM010
+  (849, 84901, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 23),
+  -- Toxtricity (Low Key) - Protect - TM017
+  (849, 84901, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 24),
+  -- Toxtricity (Low Key) - Thunder Fang - TM021
+  (849, 84901, 422, 27, NULL, 2, NULL, NULL, 26002021, NULL, 25),
+  -- Toxtricity (Low Key) - Thunder Punch - TM023
+  (849, 84901, 9, 27, NULL, 2, NULL, NULL, 26002023, NULL, 26),
+  -- Toxtricity (Low Key) - Swift - TM027
+  (849, 84901, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 27),
+  -- Toxtricity (Low Key) - Fire Punch - TM029
+  (849, 84901, 7, 27, NULL, 2, NULL, NULL, 26002029, NULL, 28),
+  -- Toxtricity (Low Key) - Endure - TM035
+  (849, 84901, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 29),
+  -- Toxtricity (Low Key) - Discharge - TM039
+  (849, 84901, 435, 27, NULL, 2, NULL, NULL, 26002039, NULL, 30),
+  -- Toxtricity (Low Key) - Hyper Beam - TM044
+  (849, 84901, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 31),
+  -- Toxtricity (Low Key) - Sludge Bomb - TM053
+  (849, 84901, 188, 27, NULL, 2, NULL, NULL, 26002053, NULL, 32),
+  -- Toxtricity (Low Key) - Giga Impact - TM055
+  (849, 84901, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 33),
+  -- Toxtricity (Low Key) - Volt Switch - TM066
+  (849, 84901, 521, 27, NULL, 2, NULL, NULL, 26002066, NULL, 34),
+  -- Toxtricity (Low Key) - Thunderbolt - TM067
+  (849, 84901, 85, 27, NULL, 2, NULL, NULL, 26002067, NULL, 35),
+  -- Toxtricity (Low Key) - Hyper Voice - TM071
+  (849, 84901, 304, 27, NULL, 2, NULL, NULL, 26002071, NULL, 36),
+  -- Toxtricity (Low Key) - Poison Jab - TM077
+  (849, 84901, 398, 27, NULL, 2, NULL, NULL, 26002077, NULL, 37),
+  -- Toxtricity (Low Key) - Substitute - TM085
+  (849, 84901, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 38),
+  -- Toxtricity (Low Key) - Wild Charge - TM086
+  (849, 84901, 528, 27, NULL, 2, NULL, NULL, 26002086, NULL, 39),
+  -- Toxtricity (Low Key) - Toxic Spikes - TM089
+  (849, 84901, 390, 27, NULL, 2, NULL, NULL, 26002089, NULL, 40),
+  -- Toxtricity (Low Key) - Taunt - TM095
+  (849, 84901, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 41),
+  -- Toxtricity (Low Key) - Metronome - TM099
+  (849, 84901, 118, 27, NULL, 2, NULL, NULL, 26002099, NULL, 42),
+  -- Toxtricity (Low Key) - Gunk Shot - TM100
+  (849, 84901, 441, 27, NULL, 2, NULL, NULL, 26002100, NULL, 43),
+  -- Toxtricity (Low Key) - Electroweb - TM101
+  (849, 84901, 527, 27, NULL, 2, NULL, NULL, 26002101, NULL, 44),
+  -- Toxtricity (Low Key) - Thunder - TM106
+  (849, 84901, 87, 27, NULL, 2, NULL, NULL, 26002106, NULL, 45),
+  -- Toxtricity (Low Key) - Facade - TM109
+  (849, 84901, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 46),
+  -- Toxtricity (Low Key) - Acid Spray - TM112
+  (849, 84901, 491, 27, NULL, 2, NULL, NULL, 27002112, NULL, 47),
+  -- Toxtricity (Low Key) - Trailblaze - TM115
+  (849, 84901, 885, 27, NULL, 2, NULL, NULL, 27002115, NULL, 48),
+  -- Toxtricity (Low Key) - Magnet Bomb - TM126
+  (849, 84901, 443, 27, NULL, 2, NULL, NULL, 27002126, NULL, 49),
+  -- Toxtricity (Low Key) - Charge Beam - TM130
+  (849, 84901, 451, 27, NULL, 2, NULL, NULL, 27002130, NULL, 50),
+  -- Toxtricity (Low Key) - Drain Punch - TM131
+  (849, 84901, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 51),
+  -- Toxtricity (Low Key) - Swagger - TM139
+  (849, 84901, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 52);
