@@ -394,8 +394,6 @@ INSERT INTO reference.pokemon_learnsets (
   (303, 30300, 445, 15, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mawile - Misty Terrain - Egg
   (303, 30300, 581, 15, NULL, 5, NULL, NULL, NULL, NULL, 76),
-  -- Mawile - Power-Up Punch - Egg
-  (303, 30300, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 77),
 
   -- Aron - Tackle - Level 1
   (304, 30400, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1306,8 +1304,6 @@ INSERT INTO reference.pokemon_learnsets (
   (311, 31100, 381, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Plusle - Discharge - Egg
   (311, 31100, 435, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Plusle - Tearful Look - Egg
-  (311, 31100, 715, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
 
   -- Minun - Growl - Level 1
   (312, 31200, 45, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1415,8 +1411,6 @@ INSERT INTO reference.pokemon_learnsets (
   (312, 31200, 381, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Minun - Discharge - Egg
   (312, 31200, 435, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Minun - Tearful Look - Egg
-  (312, 31200, 715, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
 
   -- Volbeat - Tackle - Level 1
   (313, 31300, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1530,8 +1524,6 @@ INSERT INTO reference.pokemon_learnsets (
   (313, 31300, 318, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Volbeat - Bug Buzz - Egg
   (313, 31300, 405, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Volbeat - Lunge - Egg
-  (313, 31300, 679, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
 
   -- Illumise - Tackle - Level 1
   (314, 31400, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1639,16 +1631,14 @@ INSERT INTO reference.pokemon_learnsets (
   (314, 31400, 226, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Illumise - Encore - Egg
   (314, 31400, 227, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Illumise - Aromatherapy - Egg
-  (314, 31400, 312, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Illumise - Fake Tears - Egg
-  (314, 31400, 313, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (314, 31400, 313, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Illumise - Silver Wind - Egg
-  (314, 31400, 318, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (314, 31400, 318, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Illumise - Bug Buzz - Egg
-  (314, 31400, 405, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (314, 31400, 405, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Illumise - Captivate - Egg
-  (314, 31400, 445, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (314, 31400, 445, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
 
   -- Roselia - Absorb - Level 1
   (315, 31500, 71, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1766,8 +1756,6 @@ INSERT INTO reference.pokemon_learnsets (
   (315, 31500, 402, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Roselia - Leaf Storm - Egg
   (315, 31500, 437, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Roselia - Power Whip - Egg
-  (315, 31500, 438, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
 
   -- Gulpin - Pound - Level 1
   (316, 31600, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2515,8 +2503,6 @@ INSERT INTO reference.pokemon_learnsets (
   (322, 32200, 426, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Numel - Iron Head - Egg
   (322, 32200, 442, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Numel - Heavy Slam - Egg
-  (322, 32200, 484, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
 
   -- Camerupt - Tackle - Level 1
   (323, 32300, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3536,8 +3522,6 @@ INSERT INTO reference.pokemon_learnsets (
   (331, 33100, 563, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Cacnea - Fell Stinger - Egg
   (331, 33100, 565, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Cacnea - Power-Up Punch - Egg
-  (331, 33100, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
 
   -- Cacturne - Poison Sting - Level 1
   (332, 33200, 40, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3758,8 +3742,6 @@ INSERT INTO reference.pokemon_learnsets (
   (333, 33300, 384, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Swablu - Dragon Rush - Egg
   (333, 33300, 407, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Swablu - Play Rough - Egg
-  (333, 33300, 583, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
 
   -- Altaria - Growl - Level 1
   (334, 33400, 45, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4012,22 +3994,20 @@ INSERT INTO reference.pokemon_learnsets (
   (335, 33500, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Zangoose - Flail - Egg
   (335, 33500, 175, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Zangoose - Belly Drum - Egg
-  (335, 33500, 187, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Zangoose - Iron Tail - Egg
-  (335, 33500, 231, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (335, 33500, 231, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Zangoose - Metal Claw - Egg
-  (335, 33500, 232, 15, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (335, 33500, 232, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Zangoose - Feint - Egg
-  (335, 33500, 364, 15, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (335, 33500, 364, 15, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Zangoose - Night Slash - Egg
-  (335, 33500, 400, 15, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (335, 33500, 400, 15, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Zangoose - Double Hit - Egg
-  (335, 33500, 458, 15, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  (335, 33500, 458, 15, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Zangoose - Quick Guard - Egg
-  (335, 33500, 501, 15, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  (335, 33500, 501, 15, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Zangoose - Final Gambit - Egg
-  (335, 33500, 515, 15, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  (335, 33500, 515, 15, NULL, 5, NULL, NULL, NULL, NULL, 71),
 
   -- Seviper - Wrap - Level 1
   (336, 33600, 35, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

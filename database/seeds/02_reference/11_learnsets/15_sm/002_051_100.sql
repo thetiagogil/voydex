@@ -1416,8 +1416,6 @@ INSERT INTO reference.pokemon_learnsets (
   (63, 6300, 470, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Abra - Ally Switch - Egg
   (63, 6300, 502, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Abra - Psychic Terrain - Egg
-  (63, 6300, 678, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
 
   -- Kadabra - Confusion - Level 1
   (64, 6400, 93, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2102,8 +2100,6 @@ INSERT INTO reference.pokemon_learnsets (
   (69, 6900, 499, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Bellsprout - Belch - Egg
   (69, 6900, 562, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Bellsprout - Strength Sap - Egg
-  (69, 6900, 668, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
 
   -- Weepinbell - Vine Whip - Level 1
   (70, 7000, 22, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2914,8 +2910,6 @@ INSERT INTO reference.pokemon_learnsets (
   (77, 7700, 445, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Ponyta - Ally Switch - Egg
   (77, 7700, 502, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Ponyta - High Horsepower - Egg
-  (77, 7700, 667, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
 
   -- Rapidash - Fury Attack - Level 1
   (78, 7800, 31, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3592,10 +3586,6 @@ INSERT INTO reference.pokemon_learnsets (
   (83, 8300, 400, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Farfetch'd - Simple Beam - Egg
   (83, 8300, 493, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Farfetch'd - Final Gambit - Egg
-  (83, 8300, 515, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Farfetch'd - First Impression - Egg
-  (83, 8300, 660, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
 
   -- Doduo - Growl - Level 1
   (84, 8400, 45, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4137,8 +4127,6 @@ INSERT INTO reference.pokemon_learnsets (
   (88, 8800, 425, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Grimer - Acid Spray - Egg
   (88, 8800, 491, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Grimer - Power-Up Punch - Egg
-  (88, 8800, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
 
   -- Muk - Pound - Level 1
   (89, 8900, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4924,12 +4912,10 @@ INSERT INTO reference.pokemon_learnsets (
   (95, 9500, 431, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Onix - Stealth Rock - Egg
   (95, 9500, 446, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Onix - Wide Guard - Egg
-  (95, 9500, 469, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Onix - Heavy Slam - Egg
-  (95, 9500, 484, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (95, 9500, 484, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Onix - Rototiller - Egg
-  (95, 9500, 563, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (95, 9500, 563, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
 
   -- Drowzee - Pound - Level 1
   (96, 9600, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -5059,10 +5045,6 @@ INSERT INTO reference.pokemon_learnsets (
   (96, 9600, 417, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Drowzee - Psycho Cut - Egg
   (96, 9600, 427, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Drowzee - Power Split - Egg
-  (96, 9600, 471, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
-  -- Drowzee - Psychic Terrain - Egg
-  (96, 9600, 678, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
 
   -- Hypno - Pound - Level 1
   (97, 9700, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

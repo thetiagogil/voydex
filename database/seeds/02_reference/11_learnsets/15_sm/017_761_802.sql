@@ -902,18 +902,16 @@ INSERT INTO reference.pokemon_learnsets (
   (769, 76900, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 39),
   -- Sandygast - Amnesia - Egg
   (769, 76900, 133, 15, NULL, 5, NULL, NULL, NULL, NULL, 40),
-  -- Sandygast - Curse - Egg
-  (769, 76900, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Sandygast - Destiny Bond - Egg
-  (769, 76900, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (769, 76900, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Sandygast - Ancient Power - Egg
-  (769, 76900, 246, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (769, 76900, 246, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Sandygast - Stockpile - Egg
-  (769, 76900, 254, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (769, 76900, 254, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Sandygast - Spit Up - Egg
-  (769, 76900, 255, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (769, 76900, 255, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Sandygast - Swallow - Egg
-  (769, 76900, 256, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (769, 76900, 256, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
 
   -- Palossand - Sand Attack - Level 1
   (770, 77000, 28, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1076,16 +1074,14 @@ INSERT INTO reference.pokemon_learnsets (
   (771, 77100, 164, 15, NULL, 2, NULL, NULL, 15002090, NULL, 33),
   -- Pyukumuku - Confide - TM100
   (771, 77100, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 34),
-  -- Pyukumuku - Spite - Egg
-  (771, 77100, 180, 15, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Pyukumuku - Endure - Egg
-  (771, 77100, 203, 15, NULL, 5, NULL, NULL, NULL, NULL, 36),
+  (771, 77100, 203, 15, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Pyukumuku - Tickle - Egg
-  (771, 77100, 321, 15, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (771, 77100, 321, 15, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Pyukumuku - Bestow - Egg
-  (771, 77100, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (771, 77100, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Pyukumuku - Venom Drench - Egg
-  (771, 77100, 599, 15, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (771, 77100, 599, 15, NULL, 5, NULL, NULL, NULL, NULL, 38),
 
   -- Type: Null - Tackle - Level 1
   (772, 77200, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

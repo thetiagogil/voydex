@@ -2370,12 +2370,10 @@ INSERT INTO reference.pokemon_learnsets (
   (27, 2700, 400, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Sandshrew - Rock Climb - Egg
   (27, 2700, 431, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Sandshrew - Hone Claws - Egg
-  (27, 2700, 468, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Sandshrew - Chip Away - Egg
-  (27, 2700, 498, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (27, 2700, 498, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Sandshrew - Rototiller - Egg
-  (27, 2700, 563, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (27, 2700, 563, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
 
   -- Sandslash - Scratch - Level 1
   (28, 2800, 10, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4066,8 +4064,6 @@ INSERT INTO reference.pokemon_learnsets (
   (43, 4300, 321, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Oddish - After You - Egg
   (43, 4300, 495, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Oddish - Strength Sap - Egg
-  (43, 4300, 668, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
 
   -- Gloom - Acid - Level 1
   (44, 4400, 51, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4341,8 +4337,6 @@ INSERT INTO reference.pokemon_learnsets (
   (46, 4600, 563, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Paras - Fell Stinger - Egg
   (46, 4600, 565, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Paras - Grassy Terrain - Egg
-  (46, 4600, 580, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
 
   -- Parasect - Scratch - Level 1
   (47, 4700, 10, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

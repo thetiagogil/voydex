@@ -568,10 +568,8 @@ INSERT INTO reference.pokemon_learnsets (
   (498, 49800, 389, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Tepig - Heavy Slam - Egg
   (498, 49800, 484, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Tepig - Burn Up - Egg
-  (498, 49800, 682, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Tepig - Fire Pledge - Tutor
-  (498, 49800, 519, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 57),
+  (498, 49800, 519, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 56),
 
   -- Pignite - Tackle - Level 1
   (499, 49900, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -925,10 +923,8 @@ INSERT INTO reference.pokemon_learnsets (
   (501, 50100, 400, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Oshawott - Air Slash - Egg
   (501, 50100, 403, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Oshawott - Sacred Sword - Egg
-  (501, 50100, 533, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Oshawott - Water Pledge - Tutor
-  (501, 50100, 518, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 54),
+  (501, 50100, 518, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 53),
 
   -- Dewott - Tackle - Level 1
   (502, 50200, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1230,12 +1226,8 @@ INSERT INTO reference.pokemon_learnsets (
   (504, 50400, 231, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Patrat - Revenge - Egg
   (504, 50400, 279, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
-  -- Patrat - Bullet Seed - Egg
-  (504, 50400, 331, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Patrat - Assurance - Egg
-  (504, 50400, 372, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Patrat - Tearful Look - Egg
-  (504, 50400, 715, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (504, 50400, 372, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
 
   -- Watchog - Tackle - Level 1
   (505, 50500, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1981,10 +1973,8 @@ INSERT INTO reference.pokemon_learnsets (
   (511, 51100, 437, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Pansage - Disarming Voice - Egg
   (511, 51100, 574, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Pansage - Spiky Shield - Egg
-  (511, 51100, 596, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Pansage - Grass Pledge - Tutor
-  (511, 51100, 520, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 58),
+  (511, 51100, 520, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 57),
 
   -- Simisage - Leer - Level 1
   (512, 51200, 43, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2179,16 +2169,12 @@ INSERT INTO reference.pokemon_learnsets (
   (513, 51300, 321, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Pansear - Covet - Egg
   (513, 51300, 343, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Pansear - Flare Blitz - Egg
-  (513, 51300, 394, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Pansear - Nasty Plot - Egg
-  (513, 51300, 417, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Pansear - Belch - Egg
-  (513, 51300, 562, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (513, 51300, 417, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Pansear - Disarming Voice - Egg
-  (513, 51300, 574, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (513, 51300, 574, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Pansear - Fire Pledge - Tutor
-  (513, 51300, 519, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 62),
+  (513, 51300, 519, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 60),
 
   -- Simisear - Leer - Level 1
   (514, 51400, 43, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3044,10 +3030,8 @@ INSERT INTO reference.pokemon_learnsets (
   (522, 52200, 289, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Blitzle - Shock Wave - Egg
   (522, 52200, 351, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
-  -- Blitzle - Feint - Egg
-  (522, 52200, 364, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Blitzle - Me First - Egg
-  (522, 52200, 382, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (522, 52200, 382, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
 
   -- Zebstrika - Tail Whip - Level 1
   (523, 52300, 39, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4132,8 +4116,6 @@ INSERT INTO reference.pokemon_learnsets (
   (532, 53200, 409, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Timburr - Wide Guard - Egg
   (532, 53200, 469, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Timburr - Power-Up Punch - Egg
-  (532, 53200, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
 
   -- Gurdurr - Pound - Level 1
   (533, 53300, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4431,8 +4413,6 @@ INSERT INTO reference.pokemon_learnsets (
   (535, 53500, 426, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Tympole - After You - Egg
   (535, 53500, 495, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
-  -- Tympole - Venom Drench - Egg
-  (535, 53500, 599, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
 
   -- Palpitoad - Growl - Level 1
   (536, 53600, 45, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4898,8 +4878,6 @@ INSERT INTO reference.pokemon_learnsets (
   (540, 54000, 382, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Sewaddle - Air Slash - Egg
   (540, 54000, 403, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
-  -- Sewaddle - Grassy Terrain - Egg
-  (540, 54000, 580, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
 
   -- Swadloon - Tackle - Level 1
   (541, 54100, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -5444,8 +5422,6 @@ INSERT INTO reference.pokemon_learnsets (
   (546, 54600, 415, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Cottonee - Captivate - Egg
   (546, 54600, 445, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Cottonee - Misty Terrain - Egg
-  (546, 54600, 581, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
 
   -- Whimsicott - Mega Drain - Level 1
   (547, 54700, 72, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -5608,20 +5584,18 @@ INSERT INTO reference.pokemon_learnsets (
   (548, 54800, 203, 15, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Petilil - Charm - Egg
   (548, 54800, 204, 15, NULL, 5, NULL, NULL, NULL, NULL, 40),
-  -- Petilil - Encore - Egg
-  (548, 54800, 227, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Petilil - Sweet Scent - Egg
-  (548, 54800, 230, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (548, 54800, 230, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Petilil - Ingrain - Egg
-  (548, 54800, 275, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (548, 54800, 275, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Petilil - Grass Whistle - Egg
-  (548, 54800, 320, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (548, 54800, 320, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Petilil - Healing Wish - Egg
-  (548, 54800, 361, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (548, 54800, 361, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Petilil - Natural Gift - Egg
-  (548, 54800, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (548, 54800, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Petilil - Worry Seed - Egg
-  (548, 54800, 388, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (548, 54800, 388, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
 
   -- Lilligant - Mega Drain - Level 1
   (549, 54900, 72, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -5785,6 +5759,4 @@ INSERT INTO reference.pokemon_learnsets (
   -- Basculin - Mud Shot - Egg
   (550, 55000, 341, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Basculin - Brine - Egg
-  (550, 55000, 362, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Basculin - Head Smash - Egg
-  (550, 55000, 457, 15, NULL, 5, NULL, NULL, NULL, NULL, 49);
+  (550, 55000, 362, 15, NULL, 5, NULL, NULL, NULL, NULL, 48);

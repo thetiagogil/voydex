@@ -431,22 +431,20 @@ INSERT INTO reference.pokemon_learnsets (
   (104, 10400, 103, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Cubone - Skull Bash - Egg
   (104, 10400, 130, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Cubone - Curse - Egg
-  (104, 10400, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Cubone - Belly Drum - Egg
-  (104, 10400, 187, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (104, 10400, 187, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Cubone - Perish Song - Egg
-  (104, 10400, 195, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (104, 10400, 195, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Cubone - Detect - Egg
-  (104, 10400, 197, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (104, 10400, 197, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Cubone - Endure - Egg
-  (104, 10400, 203, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (104, 10400, 203, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Cubone - Ancient Power - Egg
-  (104, 10400, 246, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (104, 10400, 246, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Cubone - Iron Head - Egg
-  (104, 10400, 442, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (104, 10400, 442, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Cubone - Chip Away - Egg
-  (104, 10400, 498, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (104, 10400, 498, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
 
   -- Marowak - Headbutt - Level 1
   (105, 10500, 29, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -889,30 +887,28 @@ INSERT INTO reference.pokemon_learnsets (
   (108, 10800, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 56),
   -- Lickitung - Body Slam - Egg
   (108, 10800, 34, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Lickitung - Thrash - Egg
-  (108, 10800, 37, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Lickitung - Amnesia - Egg
-  (108, 10800, 133, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (108, 10800, 133, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Lickitung - Snore - Egg
-  (108, 10800, 173, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (108, 10800, 173, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Lickitung - Curse - Egg
-  (108, 10800, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (108, 10800, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Lickitung - Belly Drum - Egg
-  (108, 10800, 187, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (108, 10800, 187, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Lickitung - Sleep Talk - Egg
-  (108, 10800, 214, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (108, 10800, 214, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Lickitung - Magnitude - Egg
-  (108, 10800, 222, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (108, 10800, 222, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Lickitung - Smelling Salts - Egg
-  (108, 10800, 265, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (108, 10800, 265, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Lickitung - Muddy Water - Egg
-  (108, 10800, 330, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (108, 10800, 330, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Lickitung - Hammer Arm - Egg
-  (108, 10800, 359, 15, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (108, 10800, 359, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Lickitung - Zen Headbutt - Egg
-  (108, 10800, 428, 15, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (108, 10800, 428, 15, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Lickitung - Belch - Egg
-  (108, 10800, 562, 15, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (108, 10800, 562, 15, NULL, 5, NULL, NULL, NULL, NULL, 68),
 
   -- Koffing - Tackle - Level 1
   (109, 10900, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1032,8 +1028,6 @@ INSERT INTO reference.pokemon_learnsets (
   (109, 10900, 288, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Koffing - Toxic Spikes - Egg
   (109, 10900, 390, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Koffing - Venom Drench - Egg
-  (109, 10900, 599, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
 
   -- Weezing - Tackle - Level 1
   (110, 11000, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1675,16 +1669,14 @@ INSERT INTO reference.pokemon_learnsets (
   (114, 11400, 267, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Tangela - Endeavor - Egg
   (114, 11400, 283, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Tangela - Wake-Up Slap - Egg
-  (114, 11400, 358, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Tangela - Natural Gift - Egg
-  (114, 11400, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (114, 11400, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Tangela - Power Swap - Egg
-  (114, 11400, 384, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (114, 11400, 384, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Tangela - Leaf Storm - Egg
-  (114, 11400, 437, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (114, 11400, 437, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Tangela - Rage Powder - Egg
-  (114, 11400, 476, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (114, 11400, 476, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
 
   -- Kangaskhan - Comet Punch - Level 1
   (115, 11500, 4, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2537,8 +2529,6 @@ INSERT INTO reference.pokemon_learnsets (
   (122, 12200, 471, 15, NULL, 5, NULL, NULL, NULL, NULL, 82),
   -- Mr. Mime - Magic Room - Egg
   (122, 12200, 478, 15, NULL, 5, NULL, NULL, NULL, NULL, 83),
-  -- Mr. Mime - Psychic Terrain - Egg
-  (122, 12200, 678, 15, NULL, 5, NULL, NULL, NULL, NULL, 84),
 
   -- Scyther - Leer - Level 1
   (123, 12300, 43, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4584,8 +4574,6 @@ INSERT INTO reference.pokemon_learnsets (
   (143, 14300, 495, 15, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Snorlax - Belch - Egg
   (143, 14300, 562, 15, NULL, 5, NULL, NULL, NULL, NULL, 69),
-  -- Snorlax - Power-Up Punch - Egg
-  (143, 14300, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 70),
 
   -- Articuno - Gust - Level 1
   (144, 14400, 16, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

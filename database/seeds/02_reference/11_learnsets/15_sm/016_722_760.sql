@@ -433,10 +433,8 @@ INSERT INTO reference.pokemon_learnsets (
   (725, 72500, 279, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Litten - Nasty Plot - Egg
   (725, 72500, 417, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Litten - Power Trip - Egg
-  (725, 72500, 681, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Litten - Fire Pledge - Tutor
-  (725, 72500, 519, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 53),
+  (725, 72500, 519, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 52),
 
   -- Torracat - Scratch - Level 1
   (726, 72600, 10, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1310,12 +1308,6 @@ INSERT INTO reference.pokemon_learnsets (
   (734, 73400, 279, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Yungoos - Last Resort - Egg
   (734, 73400, 387, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
-  -- Yungoos - Thunder Fang - Egg
-  (734, 73400, 422, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
-  -- Yungoos - Ice Fang - Egg
-  (734, 73400, 423, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Yungoos - Fire Fang - Egg
-  (734, 73400, 424, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
 
   -- Gumshoos - Sand Attack - Level 1
   (735, 73500, 28, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2064,14 +2056,10 @@ INSERT INTO reference.pokemon_learnsets (
   (742, 74200, 285, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Cutiefly - Bestow - Egg
   (742, 74200, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
-  -- Cutiefly - Sticky Web - Egg
-  (742, 74200, 564, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Cutiefly - Moonblast - Egg
-  (742, 74200, 585, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Cutiefly - Powder - Egg
-  (742, 74200, 600, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (742, 74200, 585, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Cutiefly - Speed Swap - Egg
-  (742, 74200, 683, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (742, 74200, 683, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
 
   -- Ribombee - Absorb - Level 1
   (743, 74300, 71, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2428,14 +2416,12 @@ INSERT INTO reference.pokemon_learnsets (
   (746, 74600, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 38),
   -- Wishiwashi - Mist - Egg
   (746, 74600, 54, 15, NULL, 5, NULL, NULL, NULL, NULL, 39),
-  -- Wishiwashi - Whirlpool - Egg
-  (746, 74600, 250, 15, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Wishiwashi - Muddy Water - Egg
-  (746, 74600, 330, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (746, 74600, 330, 15, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Wishiwashi - Water Sport - Egg
-  (746, 74600, 346, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (746, 74600, 346, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Wishiwashi - Water Pulse - Egg
-  (746, 74600, 352, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (746, 74600, 352, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
 
   -- Mareanie - Poison Sting - Level 1
   (747, 74700, 40, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2877,8 +2863,6 @@ INSERT INTO reference.pokemon_learnsets (
   (751, 75100, 255, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Dewpider - Power Split - Egg
   (751, 75100, 471, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
-  -- Dewpider - Sticky Web - Egg
-  (751, 75100, 564, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
 
   -- Araquanid - Bubble - Level 1
   (752, 75200, 145, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

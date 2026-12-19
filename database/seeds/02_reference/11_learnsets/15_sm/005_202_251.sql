@@ -169,10 +169,6 @@ INSERT INTO reference.pokemon_learnsets (
   (203, 20300, 285, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Girafarig - Secret Power - Egg
   (203, 20300, 290, 15, NULL, 5, NULL, NULL, NULL, NULL, 67),
-  -- Girafarig - Psychic Terrain - Egg
-  (203, 20300, 678, 15, NULL, 5, NULL, NULL, NULL, NULL, 68),
-  -- Girafarig - Psychic Fangs - Egg
-  (203, 20300, 706, 15, NULL, 5, NULL, NULL, NULL, NULL, 69),
 
   -- Pineco - Tackle - Level 1
   (204, 20400, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2799,32 +2795,30 @@ INSERT INTO reference.pokemon_learnsets (
   (225, 22500, 8, 15, NULL, 5, NULL, NULL, NULL, NULL, 29),
   -- Delibird - Aurora Beam - Egg
   (225, 22500, 62, 15, NULL, 5, NULL, NULL, NULL, NULL, 30),
-  -- Delibird - Counter - Egg
-  (225, 22500, 68, 15, NULL, 5, NULL, NULL, NULL, NULL, 31),
   -- Delibird - Quick Attack - Egg
-  (225, 22500, 98, 15, NULL, 5, NULL, NULL, NULL, NULL, 32),
+  (225, 22500, 98, 15, NULL, 5, NULL, NULL, NULL, NULL, 31),
   -- Delibird - Splash - Egg
-  (225, 22500, 150, 15, NULL, 5, NULL, NULL, NULL, NULL, 33),
+  (225, 22500, 150, 15, NULL, 5, NULL, NULL, NULL, NULL, 32),
   -- Delibird - Spikes - Egg
-  (225, 22500, 191, 15, NULL, 5, NULL, NULL, NULL, NULL, 34),
+  (225, 22500, 191, 15, NULL, 5, NULL, NULL, NULL, NULL, 33),
   -- Delibird - Destiny Bond - Egg
-  (225, 22500, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 35),
+  (225, 22500, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Delibird - Icy Wind - Egg
-  (225, 22500, 196, 15, NULL, 5, NULL, NULL, NULL, NULL, 36),
+  (225, 22500, 196, 15, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Delibird - Rapid Spin - Egg
-  (225, 22500, 229, 15, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (225, 22500, 229, 15, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Delibird - Future Sight - Egg
-  (225, 22500, 248, 15, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (225, 22500, 248, 15, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Delibird - Fake Out - Egg
-  (225, 22500, 252, 15, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (225, 22500, 252, 15, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Delibird - Ice Ball - Egg
-  (225, 22500, 301, 15, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (225, 22500, 301, 15, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Delibird - Ice Shard - Egg
-  (225, 22500, 420, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (225, 22500, 420, 15, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Delibird - Bestow - Egg
-  (225, 22500, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (225, 22500, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Delibird - Freeze-Dry - Egg
-  (225, 22500, 573, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (225, 22500, 573, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
 
   -- Mantine - Tackle - Level 1
   (226, 22600, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3487,8 +3481,6 @@ INSERT INTO reference.pokemon_learnsets (
   (231, 23100, 484, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Phanpy - Play Rough - Egg
   (231, 23100, 583, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Phanpy - High Horsepower - Egg
-  (231, 23100, 667, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
 
   -- Donphan - Horn Attack - Level 1
   (232, 23200, 30, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

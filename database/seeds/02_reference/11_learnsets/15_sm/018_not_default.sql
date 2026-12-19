@@ -451,12 +451,10 @@ INSERT INTO reference.pokemon_learnsets (
   (27, 2701, 333, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Alolan Sandshrew - Night Slash - Egg
   (27, 2701, 400, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Alolan Sandshrew - Hone Claws - Egg
-  (27, 2701, 468, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Alolan Sandshrew - Chip Away - Egg
-  (27, 2701, 498, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (27, 2701, 498, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Alolan Sandshrew - Icicle Crash - Egg
-  (27, 2701, 556, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (27, 2701, 556, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
 
   -- Alolan Sandslash - Defense Curl - Level 1
   (28, 2801, 111, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1684,8 +1682,6 @@ INSERT INTO reference.pokemon_learnsets (
   (88, 8801, 425, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Alolan Grimer - Clear Smog - Egg
   (88, 8801, 499, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Alolan Grimer - Power-Up Punch - Egg
-  (88, 8801, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 67),
 
   -- Alolan Muk - Pound - Level 1
   (89, 8901, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3350,8 +3346,6 @@ INSERT INTO reference.pokemon_learnsets (
   (550, 55001, 341, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Basculin (Blue-Striped) - Brine - Egg
   (550, 55001, 362, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Basculin (Blue-Striped) - Head Smash - Egg
-  (550, 55001, 457, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
 
   -- Tornadus (Therian) - Gust - Level 1
   (641, 64101, 16, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4167,12 +4161,10 @@ INSERT INTO reference.pokemon_learnsets (
   (710, 71001, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 51),
   -- Pumpkaboo (Small) - Disable - Egg
   (710, 71001, 50, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pumpkaboo (Small) - Curse - Egg
-  (710, 71001, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Pumpkaboo (Small) - Destiny Bond - Egg
-  (710, 71001, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (710, 71001, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Pumpkaboo (Small) - Bestow - Egg
-  (710, 71001, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (710, 71001, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
 
   -- Pumpkaboo (Large) - Confuse Ray - Level 1
   (710, 71002, 109, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4278,12 +4270,10 @@ INSERT INTO reference.pokemon_learnsets (
   (710, 71002, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 51),
   -- Pumpkaboo (Large) - Disable - Egg
   (710, 71002, 50, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pumpkaboo (Large) - Curse - Egg
-  (710, 71002, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Pumpkaboo (Large) - Destiny Bond - Egg
-  (710, 71002, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (710, 71002, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Pumpkaboo (Large) - Bestow - Egg
-  (710, 71002, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (710, 71002, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
 
   -- Pumpkaboo (Super) - Confuse Ray - Level 1
   (710, 71003, 109, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4389,12 +4379,10 @@ INSERT INTO reference.pokemon_learnsets (
   (710, 71003, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 51),
   -- Pumpkaboo (Super) - Disable - Egg
   (710, 71003, 50, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pumpkaboo (Super) - Curse - Egg
-  (710, 71003, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Pumpkaboo (Super) - Destiny Bond - Egg
-  (710, 71003, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (710, 71003, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Pumpkaboo (Super) - Bestow - Egg
-  (710, 71003, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (710, 71003, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
 
   -- Gourgeist (Small) - Confuse Ray - Level 1
   (711, 71101, 109, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

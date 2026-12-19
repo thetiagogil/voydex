@@ -144,10 +144,8 @@ INSERT INTO reference.pokemon_learnsets (
   (650, 65000, 235, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Chespin - Quick Guard - Egg
   (650, 65000, 501, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Chespin - Power-Up Punch - Egg
-  (650, 65000, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Chespin - Grass Pledge - Tutor
-  (650, 65000, 520, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 62),
+  (650, 65000, 520, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 61),
 
   -- Quilladin - Vine Whip - Level 1
   (651, 65100, 22, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -509,10 +507,8 @@ INSERT INTO reference.pokemon_learnsets (
   (653, 65300, 273, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Fennekin - Magic Coat - Egg
   (653, 65300, 277, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Fennekin - Psychic Terrain - Egg
-  (653, 65300, 678, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Fennekin - Fire Pledge - Tutor
-  (653, 65300, 519, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 55),
+  (653, 65300, 519, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 54),
 
   -- Braixen - Scratch - Level 1
   (654, 65400, 10, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -854,10 +850,8 @@ INSERT INTO reference.pokemon_learnsets (
   (656, 65600, 390, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Froakie - Bestow - Egg
   (656, 65600, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Froakie - Power-Up Punch - Egg
-  (656, 65600, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Froakie - Water Pledge - Tutor
-  (656, 65600, 518, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 54),
+  (656, 65600, 518, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 53),
 
   -- Frogadier - Pound - Level 1
   (657, 65700, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2019,8 +2013,6 @@ INSERT INTO reference.pokemon_learnsets (
   (669, 66900, 383, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Flabebe - Captivate - Egg
   (669, 66900, 445, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
-  -- Flabebe - Tearful Look - Egg
-  (669, 66900, 715, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
 
   -- Floette - Vine Whip - Level 1
   (670, 67000, 22, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2280,8 +2272,6 @@ INSERT INTO reference.pokemon_learnsets (
   (672, 67200, 205, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Skiddo - Milk Drink - Egg
   (672, 67200, 208, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Skiddo - Grassy Terrain - Egg
-  (672, 67200, 580, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
 
   -- Gogoat - Vine Whip - Level 1
   (673, 67300, 22, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3320,10 +3310,8 @@ INSERT INTO reference.pokemon_learnsets (
   (682, 68200, 273, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Spritzee - Refresh - Egg
   (682, 68200, 287, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Spritzee - Nasty Plot - Egg
-  (682, 68200, 417, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Spritzee - Captivate - Egg
-  (682, 68200, 445, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (682, 68200, 445, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
 
   -- Aromatisse - Sweet Kiss - Level 1
   (683, 68300, 186, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3536,8 +3524,6 @@ INSERT INTO reference.pokemon_learnsets (
   (684, 68400, 383, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Swirlix - After You - Egg
   (684, 68400, 495, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Swirlix - Sticky Web - Egg
-  (684, 68400, 564, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
 
   -- Slurpuff - Tackle - Level 1
   (685, 68500, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3744,12 +3730,10 @@ INSERT INTO reference.pokemon_learnsets (
   (686, 68600, 260, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Inkay - Camouflage - Egg
   (686, 68600, 293, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Inkay - Guard Swap - Egg
-  (686, 68600, 385, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Inkay - Power Split - Egg
-  (686, 68600, 471, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (686, 68600, 471, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Inkay - Simple Beam - Egg
-  (686, 68600, 493, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (686, 68600, 493, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
 
   -- Malamar - Tackle - Level 1
   (687, 68700, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
