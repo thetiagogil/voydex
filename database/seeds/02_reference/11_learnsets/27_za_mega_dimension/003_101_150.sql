@@ -5,7 +5,7 @@
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Mega Dimension rows include numeric level-up, evolution-learned, and TM001-TM160 rows for Pokémon/forms first available in the optional Mega Dimension scope, plus TM108-TM160 rows for base ZA Pokémon/forms.
 -- Delta note: Rows exclude Pokémon/forms already seeded in base ZA; base ZA TM machine rows are inherited through the parent content scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -399,50 +399,50 @@ INSERT INTO reference.pokemon_learnsets (
   (122, 12200, 95, 27, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Mr. Mime - Confuse Ray - Level 1
   (122, 12200, 109, 27, NULL, 1, 1, NULL, NULL, NULL, 3),
-  -- Mr. Mime - Ice Shard - Level 1
-  (122, 12200, 420, 27, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Mr. Mime - Charm - Level 8
-  (122, 12200, 204, 27, NULL, 1, 8, NULL, NULL, NULL, 5),
+  (122, 12200, 204, 27, NULL, 1, 8, NULL, NULL, NULL, 4),
   -- Mr. Mime - Confusion - Level 12
-  (122, 12200, 93, 27, NULL, 1, 12, NULL, NULL, NULL, 6),
+  (122, 12200, 93, 27, NULL, 1, 12, NULL, NULL, NULL, 5),
   -- Mr. Mime - Dream Eater - Level 15
-  (122, 12200, 138, 27, NULL, 1, 15, NULL, NULL, NULL, 7),
+  (122, 12200, 138, 27, NULL, 1, 15, NULL, NULL, NULL, 6),
   -- Mr. Mime - Infestation - Level 17
-  (122, 12200, 611, 27, NULL, 1, 17, NULL, NULL, NULL, 8),
+  (122, 12200, 611, 27, NULL, 1, 17, NULL, NULL, NULL, 7),
   -- Mr. Mime - Protect - Level 20
-  (122, 12200, 182, 27, NULL, 1, 20, NULL, NULL, NULL, 9),
+  (122, 12200, 182, 27, NULL, 1, 20, NULL, NULL, NULL, 8),
   -- Mr. Mime - Stealth Rock - Level 24
-  (122, 12200, 446, 27, NULL, 1, 24, NULL, NULL, NULL, 10),
+  (122, 12200, 446, 27, NULL, 1, 24, NULL, NULL, NULL, 9),
   -- Mr. Mime - Psybeam - Level 28
-  (122, 12200, 60, 27, NULL, 1, 28, NULL, NULL, NULL, 11),
+  (122, 12200, 60, 27, NULL, 1, 28, NULL, NULL, NULL, 10),
   -- Mr. Mime - Mimic - Level 32
-  (122, 12200, 102, 27, NULL, 1, 32, NULL, NULL, NULL, 12),
+  (122, 12200, 102, 27, NULL, 1, 32, NULL, NULL, NULL, 11),
   -- Mr. Mime - Light Screen - Level 36
-  (122, 12200, 113, 27, NULL, 1, 36, NULL, NULL, NULL, 13),
+  (122, 12200, 113, 27, NULL, 1, 36, NULL, NULL, NULL, 12),
   -- Mr. Mime - Reflect - Level 36
-  (122, 12200, 115, 27, NULL, 1, 36, NULL, NULL, NULL, 14),
+  (122, 12200, 115, 27, NULL, 1, 36, NULL, NULL, NULL, 13),
   -- Mr. Mime - Safeguard - Level 36
-  (122, 12200, 219, 27, NULL, 1, 36, NULL, NULL, NULL, 15),
-  -- Mr. Mime - Freeze-Dry - Level 40
-  (122, 12200, 573, 27, NULL, 1, 40, NULL, NULL, NULL, 16),
+  (122, 12200, 219, 27, NULL, 1, 36, NULL, NULL, NULL, 14),
   -- Mr. Mime - Mystical Fire - Level 40
-  (122, 12200, 595, 27, NULL, 1, 40, NULL, NULL, NULL, 17),
+  (122, 12200, 595, 27, NULL, 1, 40, NULL, NULL, NULL, 15),
   -- Mr. Mime - Dazzling Gleam - Level 44
-  (122, 12200, 605, 27, NULL, 1, 44, NULL, NULL, NULL, 18),
+  (122, 12200, 605, 27, NULL, 1, 44, NULL, NULL, NULL, 16),
   -- Mr. Mime - Psychic - Level 48
-  (122, 12200, 94, 27, NULL, 1, 48, NULL, NULL, NULL, 19),
+  (122, 12200, 94, 27, NULL, 1, 48, NULL, NULL, NULL, 17),
+  -- Mr. Mime - Haze - Reminder
+  (122, 12200, 114, 27, NULL, 9, NULL, NULL, NULL, NULL, 18),
+  -- Mr. Mime - Mist - Reminder
+  (122, 12200, 54, 27, NULL, 9, NULL, NULL, NULL, NULL, 19),
+  -- Mr. Mime - Smokescreen - Reminder
+  (122, 12200, 108, 27, NULL, 9, NULL, NULL, NULL, NULL, 20),
   -- Mr. Mime - Headbutt - TM001
-  (122, 12200, 29, 27, NULL, 2, NULL, NULL, 26002001, NULL, 20),
+  (122, 12200, 29, 27, NULL, 2, NULL, NULL, 26002001, NULL, 21),
   -- Mr. Mime - Psyshock - TM003
-  (122, 12200, 473, 27, NULL, 2, NULL, NULL, 26002003, NULL, 21),
+  (122, 12200, 473, 27, NULL, 2, NULL, NULL, 26002003, NULL, 22),
   -- Mr. Mime - Calm Mind - TM006
-  (122, 12200, 347, 27, NULL, 2, NULL, NULL, 26002006, NULL, 22),
+  (122, 12200, 347, 27, NULL, 2, NULL, NULL, 26002006, NULL, 23),
   -- Mr. Mime - Thunder Wave - TM008
-  (122, 12200, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 23),
+  (122, 12200, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 24),
   -- Mr. Mime - Brick Break - TM010
-  (122, 12200, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 24),
-  -- Mr. Mime - Ice Beam - TM013
-  (122, 12200, 58, 27, NULL, 2, NULL, NULL, 26002013, NULL, 25),
+  (122, 12200, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 25),
   -- Mr. Mime - Light Screen - TM016
   (122, 12200, 113, 27, NULL, 2, NULL, NULL, 26002016, NULL, 26),
   -- Mr. Mime - Protect - TM017
@@ -501,42 +501,176 @@ INSERT INTO reference.pokemon_learnsets (
   (122, 12200, 118, 27, NULL, 2, NULL, NULL, 26002099, NULL, 53),
   -- Mr. Mime - Focus Blast - TM102
   (122, 12200, 411, 27, NULL, 2, NULL, NULL, 26002102, NULL, 54),
-  -- Mr. Mime - Blizzard - TM105
-  (122, 12200, 59, 27, NULL, 2, NULL, NULL, 26002105, NULL, 55),
   -- Mr. Mime - Thunder - TM106
-  (122, 12200, 87, 27, NULL, 2, NULL, NULL, 26002106, NULL, 56),
+  (122, 12200, 87, 27, NULL, 2, NULL, NULL, 26002106, NULL, 55),
   -- Mr. Mime - Comet Punch - TM108
-  (122, 12200, 4, 27, NULL, 2, NULL, NULL, 27002108, NULL, 57),
+  (122, 12200, 4, 27, NULL, 2, NULL, NULL, 27002108, NULL, 56),
   -- Mr. Mime - Facade - TM109
-  (122, 12200, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 58),
-  -- Mr. Mime - Chilling Water - TM110
-  (122, 12200, 886, 27, NULL, 2, NULL, NULL, 27002110, NULL, 59),
+  (122, 12200, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 57),
   -- Mr. Mime - Torment - TM121
-  (122, 12200, 259, 27, NULL, 2, NULL, NULL, 27002121, NULL, 60),
+  (122, 12200, 259, 27, NULL, 2, NULL, NULL, 27002121, NULL, 58),
   -- Mr. Mime - Mimic - TM125
-  (122, 12200, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 61),
+  (122, 12200, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 59),
   -- Mr. Mime - Magnet Bomb - TM126
-  (122, 12200, 443, 27, NULL, 2, NULL, NULL, 27002126, NULL, 62),
+  (122, 12200, 443, 27, NULL, 2, NULL, NULL, 27002126, NULL, 60),
   -- Mr. Mime - Dream Eater - TM127
-  (122, 12200, 138, 27, NULL, 2, NULL, NULL, 27002127, NULL, 63),
+  (122, 12200, 138, 27, NULL, 2, NULL, NULL, 27002127, NULL, 61),
   -- Mr. Mime - Charge Beam - TM130
-  (122, 12200, 451, 27, NULL, 2, NULL, NULL, 27002130, NULL, 64),
+  (122, 12200, 451, 27, NULL, 2, NULL, NULL, 27002130, NULL, 62),
   -- Mr. Mime - Drain Punch - TM131
-  (122, 12200, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 65),
-  -- Mr. Mime - Frost Breath - TM138
-  (122, 12200, 524, 27, NULL, 2, NULL, NULL, 27002138, NULL, 66),
+  (122, 12200, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 63),
   -- Mr. Mime - Swagger - TM139
-  (122, 12200, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 67),
+  (122, 12200, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 64),
   -- Mr. Mime - Fake Out - TM141
-  (122, 12200, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 68),
+  (122, 12200, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 65),
   -- Mr. Mime - First Impression - TM142
-  (122, 12200, 660, 27, NULL, 2, NULL, NULL, 27002142, NULL, 69),
+  (122, 12200, 660, 27, NULL, 2, NULL, NULL, 27002142, NULL, 66),
   -- Mr. Mime - Triple Axel - TM144
-  (122, 12200, 813, 27, NULL, 2, NULL, NULL, 27002144, NULL, 70),
-  -- Mr. Mime - Icicle Spear - TM149
-  (122, 12200, 333, 27, NULL, 2, NULL, NULL, 27002149, NULL, 71),
-  -- Mr. Mime - Sheer Cold - TM155
-  (122, 12200, 329, 27, NULL, 2, NULL, NULL, 27002155, NULL, 72),
+  (122, 12200, 813, 27, NULL, 2, NULL, NULL, 27002144, NULL, 67),
+  -- Galarian Mr. Mime - Tackle - Level 1
+  (122, 12201, 33, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
+  -- Galarian Mr. Mime - Hypnosis - Level 1
+  (122, 12201, 95, 27, NULL, 1, 1, NULL, NULL, NULL, 2),
+  -- Galarian Mr. Mime - Confuse Ray - Level 1
+  (122, 12201, 109, 27, NULL, 1, 1, NULL, NULL, NULL, 3),
+  -- Galarian Mr. Mime - Ice Shard - Level 1
+  (122, 12201, 420, 27, NULL, 1, 1, NULL, NULL, NULL, 4),
+  -- Galarian Mr. Mime - Charm - Level 8
+  (122, 12201, 204, 27, NULL, 1, 8, NULL, NULL, NULL, 5),
+  -- Galarian Mr. Mime - Confusion - Level 12
+  (122, 12201, 93, 27, NULL, 1, 12, NULL, NULL, NULL, 6),
+  -- Galarian Mr. Mime - Dream Eater - Level 15
+  (122, 12201, 138, 27, NULL, 1, 15, NULL, NULL, NULL, 7),
+  -- Galarian Mr. Mime - Infestation - Level 17
+  (122, 12201, 611, 27, NULL, 1, 17, NULL, NULL, NULL, 8),
+  -- Galarian Mr. Mime - Protect - Level 20
+  (122, 12201, 182, 27, NULL, 1, 20, NULL, NULL, NULL, 9),
+  -- Galarian Mr. Mime - Stealth Rock - Level 24
+  (122, 12201, 446, 27, NULL, 1, 24, NULL, NULL, NULL, 10),
+  -- Galarian Mr. Mime - Psybeam - Level 28
+  (122, 12201, 60, 27, NULL, 1, 28, NULL, NULL, NULL, 11),
+  -- Galarian Mr. Mime - Mimic - Level 32
+  (122, 12201, 102, 27, NULL, 1, 32, NULL, NULL, NULL, 12),
+  -- Galarian Mr. Mime - Light Screen - Level 36
+  (122, 12201, 113, 27, NULL, 1, 36, NULL, NULL, NULL, 13),
+  -- Galarian Mr. Mime - Reflect - Level 36
+  (122, 12201, 115, 27, NULL, 1, 36, NULL, NULL, NULL, 14),
+  -- Galarian Mr. Mime - Safeguard - Level 36
+  (122, 12201, 219, 27, NULL, 1, 36, NULL, NULL, NULL, 15),
+  -- Galarian Mr. Mime - Freeze-Dry - Level 40
+  (122, 12201, 573, 27, NULL, 1, 40, NULL, NULL, NULL, 16),
+  -- Galarian Mr. Mime - Dazzling Gleam - Level 44
+  (122, 12201, 605, 27, NULL, 1, 44, NULL, NULL, NULL, 17),
+  -- Galarian Mr. Mime - Psychic - Level 48
+  (122, 12201, 94, 27, NULL, 1, 48, NULL, NULL, NULL, 18),
+  -- Galarian Mr. Mime - Haze - Reminder
+  (122, 12201, 114, 27, NULL, 9, NULL, NULL, NULL, NULL, 19),
+  -- Galarian Mr. Mime - Mist - Reminder
+  (122, 12201, 54, 27, NULL, 9, NULL, NULL, NULL, NULL, 20),
+  -- Galarian Mr. Mime - Smokescreen - Reminder
+  (122, 12201, 108, 27, NULL, 9, NULL, NULL, NULL, NULL, 21),
+  -- Galarian Mr. Mime - Headbutt - TM001
+  (122, 12201, 29, 27, NULL, 2, NULL, NULL, 26002001, NULL, 22),
+  -- Galarian Mr. Mime - Psyshock - TM003
+  (122, 12201, 473, 27, NULL, 2, NULL, NULL, 26002003, NULL, 23),
+  -- Galarian Mr. Mime - Calm Mind - TM006
+  (122, 12201, 347, 27, NULL, 2, NULL, NULL, 26002006, NULL, 24),
+  -- Galarian Mr. Mime - Thunder Wave - TM008
+  (122, 12201, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 25),
+  -- Galarian Mr. Mime - Brick Break - TM010
+  (122, 12201, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 26),
+  -- Galarian Mr. Mime - Ice Beam - TM013
+  (122, 12201, 58, 27, NULL, 2, NULL, NULL, 26002013, NULL, 27),
+  -- Galarian Mr. Mime - Light Screen - TM016
+  (122, 12201, 113, 27, NULL, 2, NULL, NULL, 26002016, NULL, 28),
+  -- Galarian Mr. Mime - Protect - TM017
+  (122, 12201, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 29),
+  -- Galarian Mr. Mime - Thunder Punch - TM023
+  (122, 12201, 9, 27, NULL, 2, NULL, NULL, 26002023, NULL, 30),
+  -- Galarian Mr. Mime - Ice Punch - TM024
+  (122, 12201, 8, 27, NULL, 2, NULL, NULL, 26002024, NULL, 31),
+  -- Galarian Mr. Mime - Energy Ball - TM026
+  (122, 12201, 412, 27, NULL, 2, NULL, NULL, 26002026, NULL, 32),
+  -- Galarian Mr. Mime - Reflect - TM031
+  (122, 12201, 115, 27, NULL, 2, NULL, NULL, 26002031, NULL, 33),
+  -- Galarian Mr. Mime - Body Slam - TM033
+  (122, 12201, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 34),
+  -- Galarian Mr. Mime - Endure - TM035
+  (122, 12201, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 35),
+  -- Galarian Mr. Mime - Stealth Rock - TM037
+  (122, 12201, 446, 27, NULL, 2, NULL, NULL, 26002037, NULL, 36),
+  -- Galarian Mr. Mime - Hyper Beam - TM044
+  (122, 12201, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 37),
+  -- Galarian Mr. Mime - Icy Wind - TM049
+  (122, 12201, 196, 27, NULL, 2, NULL, NULL, 26002049, NULL, 38),
+  -- Galarian Mr. Mime - Safeguard - TM051
+  (122, 12201, 219, 27, NULL, 2, NULL, NULL, 26002051, NULL, 39),
+  -- Galarian Mr. Mime - Giga Impact - TM055
+  (122, 12201, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 40),
+  -- Galarian Mr. Mime - Zen Headbutt - TM059
+  (122, 12201, 428, 27, NULL, 2, NULL, NULL, 26002059, NULL, 41),
+  -- Galarian Mr. Mime - Future Sight - TM060
+  (122, 12201, 248, 27, NULL, 2, NULL, NULL, 26002060, NULL, 42),
+  -- Galarian Mr. Mime - Psychic - TM063
+  (122, 12201, 94, 27, NULL, 2, NULL, NULL, 26002063, NULL, 43),
+  -- Galarian Mr. Mime - Solar Beam - TM064
+  (122, 12201, 76, 27, NULL, 2, NULL, NULL, 26002064, NULL, 44),
+  -- Galarian Mr. Mime - Thunderbolt - TM067
+  (122, 12201, 85, 27, NULL, 2, NULL, NULL, 26002067, NULL, 45),
+  -- Galarian Mr. Mime - Shadow Ball - TM074
+  (122, 12201, 247, 27, NULL, 2, NULL, NULL, 26002074, NULL, 46),
+  -- Galarian Mr. Mime - Iron Defense - TM080
+  (122, 12201, 334, 27, NULL, 2, NULL, NULL, 26002080, NULL, 47),
+  -- Galarian Mr. Mime - Nasty Plot - TM083
+  (122, 12201, 417, 27, NULL, 2, NULL, NULL, 26002083, NULL, 48),
+  -- Galarian Mr. Mime - Substitute - TM085
+  (122, 12201, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 49),
+  -- Galarian Mr. Mime - Dazzling Gleam - TM092
+  (122, 12201, 605, 27, NULL, 2, NULL, NULL, 26002092, NULL, 50),
+  -- Galarian Mr. Mime - Taunt - TM095
+  (122, 12201, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 51),
+  -- Galarian Mr. Mime - Heal Block - TM097
+  (122, 12201, 377, 27, NULL, 2, NULL, NULL, 26002097, NULL, 52),
+  -- Galarian Mr. Mime - Metronome - TM099
+  (122, 12201, 118, 27, NULL, 2, NULL, NULL, 26002099, NULL, 53),
+  -- Galarian Mr. Mime - Focus Blast - TM102
+  (122, 12201, 411, 27, NULL, 2, NULL, NULL, 26002102, NULL, 54),
+  -- Galarian Mr. Mime - Blizzard - TM105
+  (122, 12201, 59, 27, NULL, 2, NULL, NULL, 26002105, NULL, 55),
+  -- Galarian Mr. Mime - Thunder - TM106
+  (122, 12201, 87, 27, NULL, 2, NULL, NULL, 26002106, NULL, 56),
+  -- Galarian Mr. Mime - Comet Punch - TM108
+  (122, 12201, 4, 27, NULL, 2, NULL, NULL, 27002108, NULL, 57),
+  -- Galarian Mr. Mime - Facade - TM109
+  (122, 12201, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 58),
+  -- Galarian Mr. Mime - Chilling Water - TM110
+  (122, 12201, 886, 27, NULL, 2, NULL, NULL, 27002110, NULL, 59),
+  -- Galarian Mr. Mime - Torment - TM121
+  (122, 12201, 259, 27, NULL, 2, NULL, NULL, 27002121, NULL, 60),
+  -- Galarian Mr. Mime - Mimic - TM125
+  (122, 12201, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 61),
+  -- Galarian Mr. Mime - Magnet Bomb - TM126
+  (122, 12201, 443, 27, NULL, 2, NULL, NULL, 27002126, NULL, 62),
+  -- Galarian Mr. Mime - Dream Eater - TM127
+  (122, 12201, 138, 27, NULL, 2, NULL, NULL, 27002127, NULL, 63),
+  -- Galarian Mr. Mime - Charge Beam - TM130
+  (122, 12201, 451, 27, NULL, 2, NULL, NULL, 27002130, NULL, 64),
+  -- Galarian Mr. Mime - Drain Punch - TM131
+  (122, 12201, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 65),
+  -- Galarian Mr. Mime - Frost Breath - TM138
+  (122, 12201, 524, 27, NULL, 2, NULL, NULL, 27002138, NULL, 66),
+  -- Galarian Mr. Mime - Swagger - TM139
+  (122, 12201, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 67),
+  -- Galarian Mr. Mime - Fake Out - TM141
+  (122, 12201, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 68),
+  -- Galarian Mr. Mime - First Impression - TM142
+  (122, 12201, 660, 27, NULL, 2, NULL, NULL, 27002142, NULL, 69),
+  -- Galarian Mr. Mime - Triple Axel - TM144
+  (122, 12201, 813, 27, NULL, 2, NULL, NULL, 27002144, NULL, 70),
+  -- Galarian Mr. Mime - Icicle Spear - TM149
+  (122, 12201, 333, 27, NULL, 2, NULL, NULL, 27002149, NULL, 71),
+  -- Galarian Mr. Mime - Sheer Cold - TM155
+  (122, 12201, 329, 27, NULL, 2, NULL, NULL, 27002155, NULL, 72),
   -- Scyther - Facade - TM109
   (123, 12300, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 1),
   -- Scyther - Trailblaze - TM115

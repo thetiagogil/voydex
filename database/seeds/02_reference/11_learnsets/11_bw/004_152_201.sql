@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black / White
 -- Pokémon: #152-#201
--- Rows: 2499
+-- Rows: 2491
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black / White seed.
@@ -1668,36 +1668,34 @@ VALUES
   (167, 16700, 148, 11, NULL, 2, NULL, NULL, 11002070, NULL, 34),
   -- Spinarak - Struggle Bug - TM76
   (167, 16700, 522, 11, NULL, 2, NULL, NULL, 11002076, NULL, 35),
-  -- Spinarak - X-Scissor - TM81
-  (167, 16700, 404, 11, NULL, 2, NULL, NULL, 11002081, NULL, 36),
   -- Spinarak - Poison Jab - TM84
-  (167, 16700, 398, 11, NULL, 2, NULL, NULL, 11002084, NULL, 37),
+  (167, 16700, 398, 11, NULL, 2, NULL, NULL, 11002084, NULL, 36),
   -- Spinarak - Swagger - TM87
-  (167, 16700, 207, 11, NULL, 2, NULL, NULL, 11002087, NULL, 38),
+  (167, 16700, 207, 11, NULL, 2, NULL, NULL, 11002087, NULL, 37),
   -- Spinarak - Substitute - TM90
-  (167, 16700, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 39),
+  (167, 16700, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 38),
   -- Spinarak - Baton Pass - Egg Move
-  (167, 16700, 226, 11, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (167, 16700, 226, 11, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Spinarak - Disable - Egg Move
-  (167, 16700, 50, 11, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (167, 16700, 50, 11, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Spinarak - Electroweb - Egg Move
-  (167, 16700, 527, 11, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (167, 16700, 527, 11, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Spinarak - Night Slash - Egg Move
-  (167, 16700, 400, 11, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (167, 16700, 400, 11, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Spinarak - Psybeam - Egg Move
-  (167, 16700, 60, 11, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (167, 16700, 60, 11, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Spinarak - Pursuit - Egg Move
-  (167, 16700, 228, 11, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (167, 16700, 228, 11, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Spinarak - Rage Powder - Egg Move
-  (167, 16700, 476, 11, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (167, 16700, 476, 11, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Spinarak - Signal Beam - Egg Move
-  (167, 16700, 324, 11, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (167, 16700, 324, 11, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Spinarak - Sonic Boom - Egg Move
-  (167, 16700, 49, 11, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (167, 16700, 49, 11, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Spinarak - Toxic Spikes - Egg Move
-  (167, 16700, 390, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (167, 16700, 390, 11, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Spinarak - Twineedle - Egg Move
-  (167, 16700, 41, 11, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (167, 16700, 41, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Ariados - Bug Bite - Level 1
   (168, 16800, 450, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Ariados - Poison Sting - Level 1
@@ -1778,14 +1776,12 @@ VALUES
   (168, 16800, 148, 11, NULL, 2, NULL, NULL, 11002070, NULL, 39),
   -- Ariados - Struggle Bug - TM76
   (168, 16800, 522, 11, NULL, 2, NULL, NULL, 11002076, NULL, 40),
-  -- Ariados - X-Scissor - TM81
-  (168, 16800, 404, 11, NULL, 2, NULL, NULL, 11002081, NULL, 41),
   -- Ariados - Poison Jab - TM84
-  (168, 16800, 398, 11, NULL, 2, NULL, NULL, 11002084, NULL, 42),
+  (168, 16800, 398, 11, NULL, 2, NULL, NULL, 11002084, NULL, 41),
   -- Ariados - Swagger - TM87
-  (168, 16800, 207, 11, NULL, 2, NULL, NULL, 11002087, NULL, 43),
+  (168, 16800, 207, 11, NULL, 2, NULL, NULL, 11002087, NULL, 42),
   -- Ariados - Substitute - TM90
-  (168, 16800, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 44),
+  (168, 16800, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 43),
   -- Crobat - Cross Poison - Level 1
   (169, 16900, 440, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Crobat - Screech - Level 1
@@ -3260,34 +3256,22 @@ VALUES
   (183, 18300, 187, 11, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Marill - Body Slam - Egg Move
   (183, 18300, 34, 11, NULL, 5, NULL, NULL, NULL, NULL, 43),
-  -- Marill - Encore - Egg Move
-  (183, 18300, 227, 11, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Marill - Fake Tears - Egg Move
-  (183, 18300, 313, 11, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Marill - Future Sight - Egg Move
-  (183, 18300, 248, 11, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (183, 18300, 248, 11, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Marill - Muddy Water - Egg Move
-  (183, 18300, 330, 11, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (183, 18300, 330, 11, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Marill - Perish Song - Egg Move
-  (183, 18300, 195, 11, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (183, 18300, 195, 11, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Marill - Present - Egg Move
-  (183, 18300, 217, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (183, 18300, 217, 11, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Marill - Refresh - Egg Move
-  (183, 18300, 287, 11, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Marill - Sing - Egg Move
-  (183, 18300, 47, 11, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Marill - Slam - Egg Move
-  (183, 18300, 21, 11, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Marill - Soak - Egg Move
-  (183, 18300, 487, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (183, 18300, 287, 11, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Marill - Superpower - Egg Move
-  (183, 18300, 276, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (183, 18300, 276, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Marill - Supersonic - Egg Move
-  (183, 18300, 48, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Marill - Tickle - Egg Move
-  (183, 18300, 321, 11, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (183, 18300, 48, 11, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Marill - Water Sport - Egg Move
-  (183, 18300, 346, 11, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (183, 18300, 346, 11, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Azumarill - Tail Whip - Level 1

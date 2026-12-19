@@ -15,7 +15,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black 2 / White 2
 -- Pokémon: not-default forms
--- Rows: 1130
+-- Rows: 1117
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black 2 / White 2 seed.
@@ -166,46 +166,36 @@ VALUES
   (386, 38601, 20, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
   -- Deoxys (Attack) - Drain Punch - Move Tutor
   (386, 38601, 409, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
-  -- Deoxys (Attack) - Fire Punch - Move Tutor
-  (386, 38601, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
   -- Deoxys (Attack) - Gravity - Move Tutor
-  (386, 38601, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
-  -- Deoxys (Attack) - Ice Punch - Move Tutor
-  (386, 38601, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
-  -- Deoxys (Attack) - Icy Wind - Move Tutor
-  (386, 38601, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
-  -- Deoxys (Attack) - Knock Off - Move Tutor
-  (386, 38601, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
+  (386, 38601, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
   -- Deoxys (Attack) - Low Kick - Move Tutor
-  (386, 38601, 67, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
+  (386, 38601, 67, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
   -- Deoxys (Attack) - Magic Coat - Move Tutor
-  (386, 38601, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
+  (386, 38601, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
   -- Deoxys (Attack) - Recycle - Move Tutor
-  (386, 38601, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
+  (386, 38601, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
   -- Deoxys (Attack) - Role Play - Move Tutor
-  (386, 38601, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
+  (386, 38601, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
   -- Deoxys (Attack) - Signal Beam - Move Tutor
-  (386, 38601, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 76),
+  (386, 38601, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
   -- Deoxys (Attack) - Skill Swap - Move Tutor
-  (386, 38601, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
+  (386, 38601, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
   -- Deoxys (Attack) - Sleep Talk - Move Tutor
-  (386, 38601, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
+  (386, 38601, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
   -- Deoxys (Attack) - Snatch - Move Tutor
-  (386, 38601, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
+  (386, 38601, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
   -- Deoxys (Attack) - Snore - Move Tutor
-  (386, 38601, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
+  (386, 38601, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 76),
   -- Deoxys (Attack) - Stealth Rock - Move Tutor
-  (386, 38601, 446, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
-  -- Deoxys (Attack) - Thunder Punch - Move Tutor
-  (386, 38601, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
+  (386, 38601, 446, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
   -- Deoxys (Attack) - Trick - Move Tutor
-  (386, 38601, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
+  (386, 38601, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
   -- Deoxys (Attack) - Wonder Room - Move Tutor
-  (386, 38601, 472, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
+  (386, 38601, 472, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
   -- Deoxys (Attack) - Zen Headbutt - Move Tutor
-  (386, 38601, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 85),
+  (386, 38601, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
   -- Deoxys (Attack) - Superpower - Move Tutor
-  (386, 38601, 276, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 86),
+  (386, 38601, 276, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
   -- Deoxys (Defense) - Leer - Level 1
   (386, 38602, 43, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Deoxys (Defense) - Wrap - Level 1
@@ -342,46 +332,38 @@ VALUES
   (386, 38602, 20, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
   -- Deoxys (Defense) - Drain Punch - Move Tutor
   (386, 38602, 409, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
-  -- Deoxys (Defense) - Fire Punch - Move Tutor
-  (386, 38602, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
   -- Deoxys (Defense) - Gravity - Move Tutor
-  (386, 38602, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
-  -- Deoxys (Defense) - Ice Punch - Move Tutor
-  (386, 38602, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
-  -- Deoxys (Defense) - Icy Wind - Move Tutor
-  (386, 38602, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
+  (386, 38602, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
   -- Deoxys (Defense) - Knock Off - Move Tutor
-  (386, 38602, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
+  (386, 38602, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
   -- Deoxys (Defense) - Low Kick - Move Tutor
-  (386, 38602, 67, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
+  (386, 38602, 67, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
   -- Deoxys (Defense) - Magic Coat - Move Tutor
-  (386, 38602, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
+  (386, 38602, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
   -- Deoxys (Defense) - Recycle - Move Tutor
-  (386, 38602, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 76),
+  (386, 38602, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
   -- Deoxys (Defense) - Role Play - Move Tutor
-  (386, 38602, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
+  (386, 38602, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
   -- Deoxys (Defense) - Signal Beam - Move Tutor
-  (386, 38602, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
+  (386, 38602, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
   -- Deoxys (Defense) - Skill Swap - Move Tutor
-  (386, 38602, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
+  (386, 38602, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 76),
   -- Deoxys (Defense) - Sleep Talk - Move Tutor
-  (386, 38602, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
+  (386, 38602, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
   -- Deoxys (Defense) - Snatch - Move Tutor
-  (386, 38602, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
+  (386, 38602, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
   -- Deoxys (Defense) - Snore - Move Tutor
-  (386, 38602, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
+  (386, 38602, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
   -- Deoxys (Defense) - Stealth Rock - Move Tutor
-  (386, 38602, 446, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
-  -- Deoxys (Defense) - Thunder Punch - Move Tutor
-  (386, 38602, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
+  (386, 38602, 446, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
   -- Deoxys (Defense) - Trick - Move Tutor
-  (386, 38602, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 85),
+  (386, 38602, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
   -- Deoxys (Defense) - Wonder Room - Move Tutor
-  (386, 38602, 472, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 86),
+  (386, 38602, 472, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
   -- Deoxys (Defense) - Zen Headbutt - Move Tutor
-  (386, 38602, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 87),
+  (386, 38602, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
   -- Deoxys (Defense) - Iron Defense - Move Tutor
-  (386, 38602, 334, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 88),
+  (386, 38602, 334, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
   -- Deoxys (Speed) - Leer - Level 1
   (386, 38603, 43, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Deoxys (Speed) - Wrap - Level 1
@@ -520,38 +502,36 @@ VALUES
   (386, 38603, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
   -- Deoxys (Speed) - Ice Punch - Move Tutor
   (386, 38603, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
-  -- Deoxys (Speed) - Icy Wind - Move Tutor
-  (386, 38603, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
   -- Deoxys (Speed) - Knock Off - Move Tutor
-  (386, 38603, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
+  (386, 38603, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
   -- Deoxys (Speed) - Low Kick - Move Tutor
-  (386, 38603, 67, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
+  (386, 38603, 67, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
   -- Deoxys (Speed) - Magic Coat - Move Tutor
-  (386, 38603, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
+  (386, 38603, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
   -- Deoxys (Speed) - Recycle - Move Tutor
-  (386, 38603, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
+  (386, 38603, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
   -- Deoxys (Speed) - Role Play - Move Tutor
-  (386, 38603, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
+  (386, 38603, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
   -- Deoxys (Speed) - Signal Beam - Move Tutor
-  (386, 38603, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 76),
+  (386, 38603, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
   -- Deoxys (Speed) - Skill Swap - Move Tutor
-  (386, 38603, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
+  (386, 38603, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 76),
   -- Deoxys (Speed) - Sleep Talk - Move Tutor
-  (386, 38603, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
+  (386, 38603, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
   -- Deoxys (Speed) - Snatch - Move Tutor
-  (386, 38603, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
+  (386, 38603, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
   -- Deoxys (Speed) - Snore - Move Tutor
-  (386, 38603, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
+  (386, 38603, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
   -- Deoxys (Speed) - Stealth Rock - Move Tutor
-  (386, 38603, 446, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
+  (386, 38603, 446, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
   -- Deoxys (Speed) - Thunder Punch - Move Tutor
-  (386, 38603, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
+  (386, 38603, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
   -- Deoxys (Speed) - Trick - Move Tutor
-  (386, 38603, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
+  (386, 38603, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
   -- Deoxys (Speed) - Wonder Room - Move Tutor
-  (386, 38603, 472, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
+  (386, 38603, 472, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
   -- Deoxys (Speed) - Zen Headbutt - Move Tutor
-  (386, 38603, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 85),
+  (386, 38603, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
   -- Wormadam (Sandy Cloak) - Tackle - Level 1
   (413, 41301, 33, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Wormadam (Sandy Cloak) - Protect - Level 10
@@ -1408,18 +1388,16 @@ VALUES
   (487, 48701, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
   -- Giratina (Origin) - Outrage - Move Tutor
   (487, 48701, 200, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
-  -- Giratina (Origin) - Pain Split - Move Tutor
-  (487, 48701, 220, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
   -- Giratina (Origin) - Sleep Talk - Move Tutor
-  (487, 48701, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
+  (487, 48701, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
   -- Giratina (Origin) - Snore - Move Tutor
-  (487, 48701, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
+  (487, 48701, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
   -- Giratina (Origin) - Spite - Move Tutor
-  (487, 48701, 180, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
+  (487, 48701, 180, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
   -- Giratina (Origin) - Magic Coat - Move Tutor
-  (487, 48701, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
+  (487, 48701, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
   -- Giratina (Origin) - Tailwind - Move Tutor
-  (487, 48701, 366, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
+  (487, 48701, 366, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
   -- Shaymin (Sky) - Growth - Level 1
   (492, 49201, 74, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Shaymin (Sky) - Magical Leaf - Level 10
@@ -1490,28 +1468,24 @@ VALUES
   (492, 49201, 164, 12, NULL, 2, NULL, NULL, 12002090, NULL, 34),
   -- Shaymin (Sky) - Covet - Move Tutor
   (492, 49201, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 35),
-  -- Shaymin (Sky) - Earth Power - Move Tutor
-  (492, 49201, 414, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 36),
-  -- Shaymin (Sky) - Endeavor - Move Tutor
-  (492, 49201, 283, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 37),
   -- Shaymin (Sky) - Giga Drain - Move Tutor
-  (492, 49201, 202, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 38),
+  (492, 49201, 202, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 36),
   -- Shaymin (Sky) - Last Resort - Move Tutor
-  (492, 49201, 387, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 39),
+  (492, 49201, 387, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 37),
   -- Shaymin (Sky) - Seed Bomb - Move Tutor
-  (492, 49201, 402, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 40),
+  (492, 49201, 402, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 38),
   -- Shaymin (Sky) - Sleep Talk - Move Tutor
-  (492, 49201, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 41),
+  (492, 49201, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 39),
   -- Shaymin (Sky) - Snore - Move Tutor
-  (492, 49201, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 42),
+  (492, 49201, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 40),
   -- Shaymin (Sky) - Synthesis - Move Tutor
-  (492, 49201, 235, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 43),
+  (492, 49201, 235, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 41),
   -- Shaymin (Sky) - Worry Seed - Move Tutor
-  (492, 49201, 388, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 44),
+  (492, 49201, 388, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 42),
   -- Shaymin (Sky) - Zen Headbutt - Move Tutor
-  (492, 49201, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 45),
+  (492, 49201, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 43),
   -- Shaymin (Sky) - Tailwind - Move Tutor
-  (492, 49201, 366, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 46),
+  (492, 49201, 366, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 44),
   -- Basculin (Blue-Striped) - Tackle - Level 1
   (550, 55001, 33, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Basculin (Blue-Striped) - Water Gun - Level 1

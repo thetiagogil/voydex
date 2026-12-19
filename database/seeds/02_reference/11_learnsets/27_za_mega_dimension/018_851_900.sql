@@ -5,7 +5,7 @@
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Mega Dimension rows include numeric level-up, evolution-learned, and TM001-TM160 rows for Pokémon/forms first available in the optional Mega Dimension scope, plus TM108-TM160 rows for base ZA Pokémon/forms.
 -- Delta note: Rows exclude Pokémon/forms already seeded in base ZA; base ZA TM machine rows are inherited through the parent content scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -485,108 +485,116 @@ INSERT INTO reference.pokemon_learnsets (
   (866, 86600, 605, 27, NULL, 1, 44, NULL, NULL, NULL, 17),
   -- Mr. Rime - Psychic - Level 48
   (866, 86600, 94, 27, NULL, 1, 48, NULL, NULL, NULL, 18),
+  -- Mr. Rime - Fake Tears - Reminder
+  (866, 86600, 313, 27, NULL, 9, NULL, NULL, NULL, NULL, 19),
+  -- Mr. Rime - Haze - Reminder
+  (866, 86600, 114, 27, NULL, 9, NULL, NULL, NULL, NULL, 20),
+  -- Mr. Rime - Mist - Reminder
+  (866, 86600, 54, 27, NULL, 9, NULL, NULL, NULL, NULL, 21),
+  -- Mr. Rime - Smokescreen - Reminder
+  (866, 86600, 108, 27, NULL, 9, NULL, NULL, NULL, NULL, 22),
   -- Mr. Rime - Headbutt - TM001
-  (866, 86600, 29, 27, NULL, 2, NULL, NULL, 26002001, NULL, 19),
+  (866, 86600, 29, 27, NULL, 2, NULL, NULL, 26002001, NULL, 23),
   -- Mr. Rime - Psyshock - TM003
-  (866, 86600, 473, 27, NULL, 2, NULL, NULL, 26002003, NULL, 20),
+  (866, 86600, 473, 27, NULL, 2, NULL, NULL, 26002003, NULL, 24),
   -- Mr. Rime - Calm Mind - TM006
-  (866, 86600, 347, 27, NULL, 2, NULL, NULL, 26002006, NULL, 21),
+  (866, 86600, 347, 27, NULL, 2, NULL, NULL, 26002006, NULL, 25),
   -- Mr. Rime - Thunder Wave - TM008
-  (866, 86600, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 22),
+  (866, 86600, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 26),
   -- Mr. Rime - Brick Break - TM010
-  (866, 86600, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 23),
+  (866, 86600, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 27),
   -- Mr. Rime - Ice Beam - TM013
-  (866, 86600, 58, 27, NULL, 2, NULL, NULL, 26002013, NULL, 24),
+  (866, 86600, 58, 27, NULL, 2, NULL, NULL, 26002013, NULL, 28),
   -- Mr. Rime - Light Screen - TM016
-  (866, 86600, 113, 27, NULL, 2, NULL, NULL, 26002016, NULL, 25),
+  (866, 86600, 113, 27, NULL, 2, NULL, NULL, 26002016, NULL, 29),
   -- Mr. Rime - Protect - TM017
-  (866, 86600, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 26),
+  (866, 86600, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 30),
   -- Mr. Rime - Thunder Punch - TM023
-  (866, 86600, 9, 27, NULL, 2, NULL, NULL, 26002023, NULL, 27),
+  (866, 86600, 9, 27, NULL, 2, NULL, NULL, 26002023, NULL, 31),
   -- Mr. Rime - Ice Punch - TM024
-  (866, 86600, 8, 27, NULL, 2, NULL, NULL, 26002024, NULL, 28),
+  (866, 86600, 8, 27, NULL, 2, NULL, NULL, 26002024, NULL, 32),
   -- Mr. Rime - Energy Ball - TM026
-  (866, 86600, 412, 27, NULL, 2, NULL, NULL, 26002026, NULL, 29),
+  (866, 86600, 412, 27, NULL, 2, NULL, NULL, 26002026, NULL, 33),
   -- Mr. Rime - Reflect - TM031
-  (866, 86600, 115, 27, NULL, 2, NULL, NULL, 26002031, NULL, 30),
+  (866, 86600, 115, 27, NULL, 2, NULL, NULL, 26002031, NULL, 34),
   -- Mr. Rime - Body Slam - TM033
-  (866, 86600, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 31),
+  (866, 86600, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 35),
   -- Mr. Rime - Endure - TM035
-  (866, 86600, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 32),
+  (866, 86600, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 36),
   -- Mr. Rime - Stealth Rock - TM037
-  (866, 86600, 446, 27, NULL, 2, NULL, NULL, 26002037, NULL, 33),
+  (866, 86600, 446, 27, NULL, 2, NULL, NULL, 26002037, NULL, 37),
   -- Mr. Rime - Hyper Beam - TM044
-  (866, 86600, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 34),
+  (866, 86600, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 38),
   -- Mr. Rime - Icy Wind - TM049
-  (866, 86600, 196, 27, NULL, 2, NULL, NULL, 26002049, NULL, 35),
+  (866, 86600, 196, 27, NULL, 2, NULL, NULL, 26002049, NULL, 39),
   -- Mr. Rime - Safeguard - TM051
-  (866, 86600, 219, 27, NULL, 2, NULL, NULL, 26002051, NULL, 36),
+  (866, 86600, 219, 27, NULL, 2, NULL, NULL, 26002051, NULL, 40),
   -- Mr. Rime - Giga Impact - TM055
-  (866, 86600, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 37),
+  (866, 86600, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 41),
   -- Mr. Rime - Zen Headbutt - TM059
-  (866, 86600, 428, 27, NULL, 2, NULL, NULL, 26002059, NULL, 38),
+  (866, 86600, 428, 27, NULL, 2, NULL, NULL, 26002059, NULL, 42),
   -- Mr. Rime - Future Sight - TM060
-  (866, 86600, 248, 27, NULL, 2, NULL, NULL, 26002060, NULL, 39),
+  (866, 86600, 248, 27, NULL, 2, NULL, NULL, 26002060, NULL, 43),
   -- Mr. Rime - Psychic - TM063
-  (866, 86600, 94, 27, NULL, 2, NULL, NULL, 26002063, NULL, 40),
+  (866, 86600, 94, 27, NULL, 2, NULL, NULL, 26002063, NULL, 44),
   -- Mr. Rime - Solar Beam - TM064
-  (866, 86600, 76, 27, NULL, 2, NULL, NULL, 26002064, NULL, 41),
+  (866, 86600, 76, 27, NULL, 2, NULL, NULL, 26002064, NULL, 45),
   -- Mr. Rime - Thunderbolt - TM067
-  (866, 86600, 85, 27, NULL, 2, NULL, NULL, 26002067, NULL, 42),
+  (866, 86600, 85, 27, NULL, 2, NULL, NULL, 26002067, NULL, 46),
   -- Mr. Rime - Shadow Ball - TM074
-  (866, 86600, 247, 27, NULL, 2, NULL, NULL, 26002074, NULL, 43),
+  (866, 86600, 247, 27, NULL, 2, NULL, NULL, 26002074, NULL, 47),
   -- Mr. Rime - Iron Defense - TM080
-  (866, 86600, 334, 27, NULL, 2, NULL, NULL, 26002080, NULL, 44),
+  (866, 86600, 334, 27, NULL, 2, NULL, NULL, 26002080, NULL, 48),
   -- Mr. Rime - Nasty Plot - TM083
-  (866, 86600, 417, 27, NULL, 2, NULL, NULL, 26002083, NULL, 45),
+  (866, 86600, 417, 27, NULL, 2, NULL, NULL, 26002083, NULL, 49),
   -- Mr. Rime - Substitute - TM085
-  (866, 86600, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 46),
+  (866, 86600, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 50),
   -- Mr. Rime - Dazzling Gleam - TM092
-  (866, 86600, 605, 27, NULL, 2, NULL, NULL, 26002092, NULL, 47),
+  (866, 86600, 605, 27, NULL, 2, NULL, NULL, 26002092, NULL, 51),
   -- Mr. Rime - Taunt - TM095
-  (866, 86600, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 48),
+  (866, 86600, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 52),
   -- Mr. Rime - Heal Block - TM097
-  (866, 86600, 377, 27, NULL, 2, NULL, NULL, 26002097, NULL, 49),
+  (866, 86600, 377, 27, NULL, 2, NULL, NULL, 26002097, NULL, 53),
   -- Mr. Rime - Metronome - TM099
-  (866, 86600, 118, 27, NULL, 2, NULL, NULL, 26002099, NULL, 50),
+  (866, 86600, 118, 27, NULL, 2, NULL, NULL, 26002099, NULL, 54),
   -- Mr. Rime - Focus Blast - TM102
-  (866, 86600, 411, 27, NULL, 2, NULL, NULL, 26002102, NULL, 51),
+  (866, 86600, 411, 27, NULL, 2, NULL, NULL, 26002102, NULL, 55),
   -- Mr. Rime - Blizzard - TM105
-  (866, 86600, 59, 27, NULL, 2, NULL, NULL, 26002105, NULL, 52),
+  (866, 86600, 59, 27, NULL, 2, NULL, NULL, 26002105, NULL, 56),
   -- Mr. Rime - Thunder - TM106
-  (866, 86600, 87, 27, NULL, 2, NULL, NULL, 26002106, NULL, 53),
+  (866, 86600, 87, 27, NULL, 2, NULL, NULL, 26002106, NULL, 57),
   -- Mr. Rime - Comet Punch - TM108
-  (866, 86600, 4, 27, NULL, 2, NULL, NULL, 27002108, NULL, 54),
+  (866, 86600, 4, 27, NULL, 2, NULL, NULL, 27002108, NULL, 58),
   -- Mr. Rime - Facade - TM109
-  (866, 86600, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 55),
+  (866, 86600, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 59),
   -- Mr. Rime - Chilling Water - TM110
-  (866, 86600, 886, 27, NULL, 2, NULL, NULL, 27002110, NULL, 56),
+  (866, 86600, 886, 27, NULL, 2, NULL, NULL, 27002110, NULL, 60),
   -- Mr. Rime - Torment - TM121
-  (866, 86600, 259, 27, NULL, 2, NULL, NULL, 27002121, NULL, 57),
+  (866, 86600, 259, 27, NULL, 2, NULL, NULL, 27002121, NULL, 61),
   -- Mr. Rime - Mimic - TM125
-  (866, 86600, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 58),
+  (866, 86600, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 62),
   -- Mr. Rime - Magnet Bomb - TM126
-  (866, 86600, 443, 27, NULL, 2, NULL, NULL, 27002126, NULL, 59),
+  (866, 86600, 443, 27, NULL, 2, NULL, NULL, 27002126, NULL, 63),
   -- Mr. Rime - Dream Eater - TM127
-  (866, 86600, 138, 27, NULL, 2, NULL, NULL, 27002127, NULL, 60),
+  (866, 86600, 138, 27, NULL, 2, NULL, NULL, 27002127, NULL, 64),
   -- Mr. Rime - Charge Beam - TM130
-  (866, 86600, 451, 27, NULL, 2, NULL, NULL, 27002130, NULL, 61),
+  (866, 86600, 451, 27, NULL, 2, NULL, NULL, 27002130, NULL, 65),
   -- Mr. Rime - Drain Punch - TM131
-  (866, 86600, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 62),
+  (866, 86600, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 66),
   -- Mr. Rime - Frost Breath - TM138
-  (866, 86600, 524, 27, NULL, 2, NULL, NULL, 27002138, NULL, 63),
+  (866, 86600, 524, 27, NULL, 2, NULL, NULL, 27002138, NULL, 67),
   -- Mr. Rime - Swagger - TM139
-  (866, 86600, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 64),
+  (866, 86600, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 68),
   -- Mr. Rime - Fake Out - TM141
-  (866, 86600, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 65),
+  (866, 86600, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 69),
   -- Mr. Rime - First Impression - TM142
-  (866, 86600, 660, 27, NULL, 2, NULL, NULL, 27002142, NULL, 66),
+  (866, 86600, 660, 27, NULL, 2, NULL, NULL, 27002142, NULL, 70),
   -- Mr. Rime - Triple Axel - TM144
-  (866, 86600, 813, 27, NULL, 2, NULL, NULL, 27002144, NULL, 67),
+  (866, 86600, 813, 27, NULL, 2, NULL, NULL, 27002144, NULL, 71),
   -- Mr. Rime - Icicle Spear - TM149
-  (866, 86600, 333, 27, NULL, 2, NULL, NULL, 27002149, NULL, 68),
+  (866, 86600, 333, 27, NULL, 2, NULL, NULL, 27002149, NULL, 72),
   -- Mr. Rime - Sheer Cold - TM155
-  (866, 86600, 329, 27, NULL, 2, NULL, NULL, 27002155, NULL, 69),
+  (866, 86600, 329, 27, NULL, 2, NULL, NULL, 27002155, NULL, 73),
   -- Runerigus - Confusion - Level 1
   (867, 86700, 93, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Runerigus - Protect - Level 1
@@ -743,6 +751,62 @@ INSERT INTO reference.pokemon_learnsets (
   (876, 87600, 347, 27, NULL, 1, 42, NULL, NULL, NULL, 10),
   -- Indeedee - Moonblast - Level 52
   (876, 87600, 585, 27, NULL, 1, 52, NULL, NULL, NULL, 11),
+  -- Indeedee - Psyshock - TM003
+  (876, 87600, 473, 27, NULL, 2, NULL, NULL, 26002003, NULL, 12),
+  -- Indeedee - Calm Mind - TM006
+  (876, 87600, 347, 27, NULL, 2, NULL, NULL, 26002006, NULL, 13),
+  -- Indeedee - Protect - TM017
+  (876, 87600, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 14),
+  -- Indeedee - Play Rough - TM020
+  (876, 87600, 583, 27, NULL, 2, NULL, NULL, 26002020, NULL, 15),
+  -- Indeedee - Energy Ball - TM026
+  (876, 87600, 412, 27, NULL, 2, NULL, NULL, 26002026, NULL, 16),
+  -- Indeedee - Swift - TM027
+  (876, 87600, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 17),
+  -- Indeedee - Body Slam - TM033
+  (876, 87600, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 18),
+  -- Indeedee - Endure - TM035
+  (876, 87600, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 19),
+  -- Indeedee - Zen Headbutt - TM059
+  (876, 87600, 428, 27, NULL, 2, NULL, NULL, 26002059, NULL, 20),
+  -- Indeedee - Future Sight - TM060
+  (876, 87600, 248, 27, NULL, 2, NULL, NULL, 26002060, NULL, 21),
+  -- Indeedee - Psychic - TM063
+  (876, 87600, 94, 27, NULL, 2, NULL, NULL, 26002063, NULL, 22),
+  -- Indeedee - Heat Wave - TM068
+  (876, 87600, 257, 27, NULL, 2, NULL, NULL, 26002068, NULL, 23),
+  -- Indeedee - Hyper Voice - TM071
+  (876, 87600, 304, 27, NULL, 2, NULL, NULL, 26002071, NULL, 24),
+  -- Indeedee - Shadow Ball - TM074
+  (876, 87600, 247, 27, NULL, 2, NULL, NULL, 26002074, NULL, 25),
+  -- Indeedee - Substitute - TM085
+  (876, 87600, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 26),
+  -- Indeedee - Dazzling Gleam - TM092
+  (876, 87600, 605, 27, NULL, 2, NULL, NULL, 26002092, NULL, 27),
+  -- Indeedee - Heal Block - TM097
+  (876, 87600, 377, 27, NULL, 2, NULL, NULL, 26002097, NULL, 28),
+  -- Indeedee - Metronome - TM099
+  (876, 87600, 118, 27, NULL, 2, NULL, NULL, 26002099, NULL, 29),
+  -- Indeedee - Facade - TM109
+  (876, 87600, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 30),
+  -- Indeedee - Chilling Water - TM110
+  (876, 87600, 886, 27, NULL, 2, NULL, NULL, 27002110, NULL, 31),
+  -- Indeedee - Mimic - TM125
+  (876, 87600, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 32),
+  -- Indeedee - Dream Eater - TM127
+  (876, 87600, 138, 27, NULL, 2, NULL, NULL, 27002127, NULL, 33),
+  -- Indeedee - Charge Beam - TM130
+  (876, 87600, 451, 27, NULL, 2, NULL, NULL, 27002130, NULL, 34),
+  -- Indeedee - Drain Punch - TM131
+  (876, 87600, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 35),
+  -- Indeedee - Fake Out - TM141
+  (876, 87600, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 36),
+  -- Indeedee - Razor Wind - TM145
+  (876, 87600, 13, 27, NULL, 2, NULL, NULL, 27002145, NULL, 37),
+  -- Indeedee - Tri Attack - TM147
+  (876, 87600, 161, 27, NULL, 2, NULL, NULL, 27002147, NULL, 38),
+  -- Indeedee - Vacuum Wave - TM150
+  (876, 87600, 410, 27, NULL, 2, NULL, NULL, 27002150, NULL, 39),
   -- Indeedee (Female) - Growl - Level 1
   (876, 87601, 45, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Indeedee (Female) - Draining Kiss - Level 1
@@ -765,6 +829,62 @@ INSERT INTO reference.pokemon_learnsets (
   (876, 87601, 347, 27, NULL, 1, 42, NULL, NULL, NULL, 10),
   -- Indeedee (Female) - Moonblast - Level 52
   (876, 87601, 585, 27, NULL, 1, 52, NULL, NULL, NULL, 11),
+  -- Indeedee (Female) - Psyshock - TM003
+  (876, 87601, 473, 27, NULL, 2, NULL, NULL, 26002003, NULL, 12),
+  -- Indeedee (Female) - Calm Mind - TM006
+  (876, 87601, 347, 27, NULL, 2, NULL, NULL, 26002006, NULL, 13),
+  -- Indeedee (Female) - Light Screen - TM016
+  (876, 87601, 113, 27, NULL, 2, NULL, NULL, 26002016, NULL, 14),
+  -- Indeedee (Female) - Protect - TM017
+  (876, 87601, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 15),
+  -- Indeedee (Female) - Play Rough - TM020
+  (876, 87601, 583, 27, NULL, 2, NULL, NULL, 26002020, NULL, 16),
+  -- Indeedee (Female) - Energy Ball - TM026
+  (876, 87601, 412, 27, NULL, 2, NULL, NULL, 26002026, NULL, 17),
+  -- Indeedee (Female) - Swift - TM027
+  (876, 87601, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 18),
+  -- Indeedee (Female) - Reflect - TM031
+  (876, 87601, 115, 27, NULL, 2, NULL, NULL, 26002031, NULL, 19),
+  -- Indeedee (Female) - Double Team - TM032
+  (876, 87601, 104, 27, NULL, 2, NULL, NULL, 26002032, NULL, 20),
+  -- Indeedee (Female) - Body Slam - TM033
+  (876, 87601, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 21),
+  -- Indeedee (Female) - Endure - TM035
+  (876, 87601, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 22),
+  -- Indeedee (Female) - Safeguard - TM051
+  (876, 87601, 219, 27, NULL, 2, NULL, NULL, 26002051, NULL, 23),
+  -- Indeedee (Female) - Zen Headbutt - TM059
+  (876, 87601, 428, 27, NULL, 2, NULL, NULL, 26002059, NULL, 24),
+  -- Indeedee (Female) - Future Sight - TM060
+  (876, 87601, 248, 27, NULL, 2, NULL, NULL, 26002060, NULL, 25),
+  -- Indeedee (Female) - Psychic - TM063
+  (876, 87601, 94, 27, NULL, 2, NULL, NULL, 26002063, NULL, 26),
+  -- Indeedee (Female) - Hyper Voice - TM071
+  (876, 87601, 304, 27, NULL, 2, NULL, NULL, 26002071, NULL, 27),
+  -- Indeedee (Female) - Shadow Ball - TM074
+  (876, 87601, 247, 27, NULL, 2, NULL, NULL, 26002074, NULL, 28),
+  -- Indeedee (Female) - Substitute - TM085
+  (876, 87601, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 29),
+  -- Indeedee (Female) - Dazzling Gleam - TM092
+  (876, 87601, 605, 27, NULL, 2, NULL, NULL, 26002092, NULL, 30),
+  -- Indeedee (Female) - Heal Block - TM097
+  (876, 87601, 377, 27, NULL, 2, NULL, NULL, 26002097, NULL, 31),
+  -- Indeedee (Female) - Metronome - TM099
+  (876, 87601, 118, 27, NULL, 2, NULL, NULL, 26002099, NULL, 32),
+  -- Indeedee (Female) - Facade - TM109
+  (876, 87601, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 33),
+  -- Indeedee (Female) - Chilling Water - TM110
+  (876, 87601, 886, 27, NULL, 2, NULL, NULL, 27002110, NULL, 34),
+  -- Indeedee (Female) - Sing - TM111
+  (876, 87601, 47, 27, NULL, 2, NULL, NULL, 27002111, NULL, 35),
+  -- Indeedee (Female) - Dream Eater - TM127
+  (876, 87601, 138, 27, NULL, 2, NULL, NULL, 27002127, NULL, 36),
+  -- Indeedee (Female) - Drain Punch - TM131
+  (876, 87601, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 37),
+  -- Indeedee (Female) - Fake Out - TM141
+  (876, 87601, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 38),
+  -- Indeedee (Female) - Tri Attack - TM147
+  (876, 87601, 161, 27, NULL, 2, NULL, NULL, 27002147, NULL, 39),
   -- Morpeko - Tail Whip - Level 1
   (877, 87700, 39, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Morpeko - Thunder Shock - Level 1

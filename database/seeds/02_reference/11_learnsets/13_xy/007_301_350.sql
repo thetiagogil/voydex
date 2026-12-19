@@ -29,84 +29,86 @@ INSERT INTO reference.pokemon_learnsets (
   (301, 30100, 47, 13, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Delcatty - Fake Out - Level 1
   (301, 30100, 252, 13, NULL, 1, 1, NULL, NULL, NULL, 3),
+  -- Delcatty - Attract - Level 1
+  (301, 30100, 213, 13, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Delcatty - Calm Mind - TM04
-  (301, 30100, 347, 13, NULL, 2, NULL, NULL, 13002004, NULL, 4),
+  (301, 30100, 347, 13, NULL, 2, NULL, NULL, 13002004, NULL, 5),
   -- Delcatty - Toxic - TM06
-  (301, 30100, 92, 13, NULL, 2, NULL, NULL, 13002006, NULL, 5),
+  (301, 30100, 92, 13, NULL, 2, NULL, NULL, 13002006, NULL, 6),
   -- Delcatty - Hidden Power - TM10
-  (301, 30100, 237, 13, NULL, 2, NULL, NULL, 13002010, NULL, 6),
+  (301, 30100, 237, 13, NULL, 2, NULL, NULL, 13002010, NULL, 7),
   -- Delcatty - Sunny Day - TM11
-  (301, 30100, 241, 13, NULL, 2, NULL, NULL, 13002011, NULL, 7),
+  (301, 30100, 241, 13, NULL, 2, NULL, NULL, 13002011, NULL, 8),
   -- Delcatty - Ice Beam - TM13
-  (301, 30100, 58, 13, NULL, 2, NULL, NULL, 13002013, NULL, 8),
+  (301, 30100, 58, 13, NULL, 2, NULL, NULL, 13002013, NULL, 9),
   -- Delcatty - Blizzard - TM14
-  (301, 30100, 59, 13, NULL, 2, NULL, NULL, 13002014, NULL, 9),
+  (301, 30100, 59, 13, NULL, 2, NULL, NULL, 13002014, NULL, 10),
   -- Delcatty - Hyper Beam - TM15
-  (301, 30100, 63, 13, NULL, 2, NULL, NULL, 13002015, NULL, 10),
+  (301, 30100, 63, 13, NULL, 2, NULL, NULL, 13002015, NULL, 11),
   -- Delcatty - Protect - TM17
-  (301, 30100, 182, 13, NULL, 2, NULL, NULL, 13002017, NULL, 11),
+  (301, 30100, 182, 13, NULL, 2, NULL, NULL, 13002017, NULL, 12),
   -- Delcatty - Rain Dance - TM18
-  (301, 30100, 240, 13, NULL, 2, NULL, NULL, 13002018, NULL, 12),
+  (301, 30100, 240, 13, NULL, 2, NULL, NULL, 13002018, NULL, 13),
   -- Delcatty - Safeguard - TM20
-  (301, 30100, 219, 13, NULL, 2, NULL, NULL, 13002020, NULL, 13),
+  (301, 30100, 219, 13, NULL, 2, NULL, NULL, 13002020, NULL, 14),
   -- Delcatty - Frustration - TM21
-  (301, 30100, 218, 13, NULL, 2, NULL, NULL, 13002021, NULL, 14),
+  (301, 30100, 218, 13, NULL, 2, NULL, NULL, 13002021, NULL, 15),
   -- Delcatty - Solar Beam - TM22
-  (301, 30100, 76, 13, NULL, 2, NULL, NULL, 13002022, NULL, 15),
+  (301, 30100, 76, 13, NULL, 2, NULL, NULL, 13002022, NULL, 16),
   -- Delcatty - Thunderbolt - TM24
-  (301, 30100, 85, 13, NULL, 2, NULL, NULL, 13002024, NULL, 16),
+  (301, 30100, 85, 13, NULL, 2, NULL, NULL, 13002024, NULL, 17),
   -- Delcatty - Thunder - TM25
-  (301, 30100, 87, 13, NULL, 2, NULL, NULL, 13002025, NULL, 17),
+  (301, 30100, 87, 13, NULL, 2, NULL, NULL, 13002025, NULL, 18),
   -- Delcatty - Return - TM27
-  (301, 30100, 216, 13, NULL, 2, NULL, NULL, 13002027, NULL, 18),
+  (301, 30100, 216, 13, NULL, 2, NULL, NULL, 13002027, NULL, 19),
   -- Delcatty - Dig - TM28
-  (301, 30100, 91, 13, NULL, 2, NULL, NULL, 13002028, NULL, 19),
+  (301, 30100, 91, 13, NULL, 2, NULL, NULL, 13002028, NULL, 20),
   -- Delcatty - Shadow Ball - TM30
-  (301, 30100, 247, 13, NULL, 2, NULL, NULL, 13002030, NULL, 20),
+  (301, 30100, 247, 13, NULL, 2, NULL, NULL, 13002030, NULL, 21),
   -- Delcatty - Double Team - TM32
-  (301, 30100, 104, 13, NULL, 2, NULL, NULL, 13002032, NULL, 21),
+  (301, 30100, 104, 13, NULL, 2, NULL, NULL, 13002032, NULL, 22),
   -- Delcatty - Facade - TM42
-  (301, 30100, 263, 13, NULL, 2, NULL, NULL, 13002042, NULL, 22),
+  (301, 30100, 263, 13, NULL, 2, NULL, NULL, 13002042, NULL, 23),
   -- Delcatty - Rest - TM44
-  (301, 30100, 156, 13, NULL, 2, NULL, NULL, 13002044, NULL, 23),
+  (301, 30100, 156, 13, NULL, 2, NULL, NULL, 13002044, NULL, 24),
   -- Delcatty - Attract - TM45
-  (301, 30100, 213, 13, NULL, 2, NULL, NULL, 13002045, NULL, 24),
+  (301, 30100, 213, 13, NULL, 2, NULL, NULL, 13002045, NULL, 25),
   -- Delcatty - Round - TM48
-  (301, 30100, 496, 13, NULL, 2, NULL, NULL, 13002048, NULL, 25),
+  (301, 30100, 496, 13, NULL, 2, NULL, NULL, 13002048, NULL, 26),
   -- Delcatty - Echoed Voice - TM49
-  (301, 30100, 497, 13, NULL, 2, NULL, NULL, 13002049, NULL, 26),
+  (301, 30100, 497, 13, NULL, 2, NULL, NULL, 13002049, NULL, 27),
   -- Delcatty - Charge Beam - TM57
-  (301, 30100, 451, 13, NULL, 2, NULL, NULL, 13002057, NULL, 27),
+  (301, 30100, 451, 13, NULL, 2, NULL, NULL, 13002057, NULL, 28),
   -- Delcatty - Payback - TM66
-  (301, 30100, 371, 13, NULL, 2, NULL, NULL, 13002066, NULL, 28),
+  (301, 30100, 371, 13, NULL, 2, NULL, NULL, 13002066, NULL, 29),
   -- Delcatty - Retaliate - TM67
-  (301, 30100, 514, 13, NULL, 2, NULL, NULL, 13002067, NULL, 29),
+  (301, 30100, 514, 13, NULL, 2, NULL, NULL, 13002067, NULL, 30),
   -- Delcatty - Giga Impact - TM68
-  (301, 30100, 416, 13, NULL, 2, NULL, NULL, 13002068, NULL, 30),
+  (301, 30100, 416, 13, NULL, 2, NULL, NULL, 13002068, NULL, 31),
   -- Delcatty - Flash - TM70
-  (301, 30100, 148, 13, NULL, 2, NULL, NULL, 13002070, NULL, 31),
+  (301, 30100, 148, 13, NULL, 2, NULL, NULL, 13002070, NULL, 32),
   -- Delcatty - Thunder Wave - TM73
-  (301, 30100, 86, 13, NULL, 2, NULL, NULL, 13002073, NULL, 32),
+  (301, 30100, 86, 13, NULL, 2, NULL, NULL, 13002073, NULL, 33),
   -- Delcatty - Psych Up - TM77
-  (301, 30100, 244, 13, NULL, 2, NULL, NULL, 13002077, NULL, 33),
+  (301, 30100, 244, 13, NULL, 2, NULL, NULL, 13002077, NULL, 34),
   -- Delcatty - Dream Eater - TM85
-  (301, 30100, 138, 13, NULL, 2, NULL, NULL, 13002085, NULL, 34),
+  (301, 30100, 138, 13, NULL, 2, NULL, NULL, 13002085, NULL, 35),
   -- Delcatty - Grass Knot - TM86
-  (301, 30100, 447, 13, NULL, 2, NULL, NULL, 13002086, NULL, 35),
+  (301, 30100, 447, 13, NULL, 2, NULL, NULL, 13002086, NULL, 36),
   -- Delcatty - Swagger - TM87
-  (301, 30100, 207, 13, NULL, 2, NULL, NULL, 13002087, NULL, 36),
+  (301, 30100, 207, 13, NULL, 2, NULL, NULL, 13002087, NULL, 37),
   -- Delcatty - Sleep Talk - TM88
-  (301, 30100, 214, 13, NULL, 2, NULL, NULL, 13002088, NULL, 37),
+  (301, 30100, 214, 13, NULL, 2, NULL, NULL, 13002088, NULL, 38),
   -- Delcatty - Substitute - TM90
-  (301, 30100, 164, 13, NULL, 2, NULL, NULL, 13002090, NULL, 38),
+  (301, 30100, 164, 13, NULL, 2, NULL, NULL, 13002090, NULL, 39),
   -- Delcatty - Wild Charge - TM93
-  (301, 30100, 528, 13, NULL, 2, NULL, NULL, 13002093, NULL, 39),
+  (301, 30100, 528, 13, NULL, 2, NULL, NULL, 13002093, NULL, 40),
   -- Delcatty - Rock Smash - TM94
-  (301, 30100, 249, 13, NULL, 2, NULL, NULL, 13002094, NULL, 40),
+  (301, 30100, 249, 13, NULL, 2, NULL, NULL, 13002094, NULL, 41),
   -- Delcatty - Confide - TM100
-  (301, 30100, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 41),
+  (301, 30100, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 42),
   -- Delcatty - Strength - HM04
-  (301, 30100, 70, 13, NULL, 3, NULL, NULL, 13003004, NULL, 42),
+  (301, 30100, 70, 13, NULL, 3, NULL, NULL, 13003004, NULL, 43),
   -- Sableye - Scratch - Level 1
   (302, 30200, 10, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Sableye - Leer - Level 1
@@ -1577,114 +1579,116 @@ INSERT INTO reference.pokemon_learnsets (
   (313, 31300, 405, 13, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Illumise - Play Nice - Level 1
   (314, 31400, 589, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
+  -- Illumise - Tackle - Level 1
+  (314, 31400, 33, 13, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Illumise - Sweet Scent - Level 5
-  (314, 31400, 230, 13, NULL, 1, 5, NULL, NULL, NULL, 2),
+  (314, 31400, 230, 13, NULL, 1, 5, NULL, NULL, NULL, 3),
   -- Illumise - Charm - Level 9
-  (314, 31400, 204, 13, NULL, 1, 9, NULL, NULL, NULL, 3),
+  (314, 31400, 204, 13, NULL, 1, 9, NULL, NULL, NULL, 4),
   -- Illumise - Moonlight - Level 13
-  (314, 31400, 236, 13, NULL, 1, 13, NULL, NULL, NULL, 4),
+  (314, 31400, 236, 13, NULL, 1, 13, NULL, NULL, NULL, 5),
   -- Illumise - Quick Attack - Level 17
-  (314, 31400, 98, 13, NULL, 1, 17, NULL, NULL, NULL, 5),
+  (314, 31400, 98, 13, NULL, 1, 17, NULL, NULL, NULL, 6),
   -- Illumise - Wish - Level 21
-  (314, 31400, 273, 13, NULL, 1, 21, NULL, NULL, NULL, 6),
+  (314, 31400, 273, 13, NULL, 1, 21, NULL, NULL, NULL, 7),
   -- Illumise - Encore - Level 25
-  (314, 31400, 227, 13, NULL, 1, 25, NULL, NULL, NULL, 7),
+  (314, 31400, 227, 13, NULL, 1, 25, NULL, NULL, NULL, 8),
   -- Illumise - Flatter - Level 29
-  (314, 31400, 260, 13, NULL, 1, 29, NULL, NULL, NULL, 8),
+  (314, 31400, 260, 13, NULL, 1, 29, NULL, NULL, NULL, 9),
   -- Illumise - Helping Hand - Level 33
-  (314, 31400, 270, 13, NULL, 1, 33, NULL, NULL, NULL, 9),
+  (314, 31400, 270, 13, NULL, 1, 33, NULL, NULL, NULL, 10),
   -- Illumise - Zen Headbutt - Level 37
-  (314, 31400, 428, 13, NULL, 1, 37, NULL, NULL, NULL, 10),
+  (314, 31400, 428, 13, NULL, 1, 37, NULL, NULL, NULL, 11),
   -- Illumise - Bug Buzz - Level 41
-  (314, 31400, 405, 13, NULL, 1, 41, NULL, NULL, NULL, 11),
+  (314, 31400, 405, 13, NULL, 1, 41, NULL, NULL, NULL, 12),
   -- Illumise - Covet - Level 45
-  (314, 31400, 343, 13, NULL, 1, 45, NULL, NULL, NULL, 12),
+  (314, 31400, 343, 13, NULL, 1, 45, NULL, NULL, NULL, 13),
   -- Illumise - Toxic - TM06
-  (314, 31400, 92, 13, NULL, 2, NULL, NULL, 13002006, NULL, 13),
+  (314, 31400, 92, 13, NULL, 2, NULL, NULL, 13002006, NULL, 14),
   -- Illumise - Hidden Power - TM10
-  (314, 31400, 237, 13, NULL, 2, NULL, NULL, 13002010, NULL, 14),
+  (314, 31400, 237, 13, NULL, 2, NULL, NULL, 13002010, NULL, 15),
   -- Illumise - Sunny Day - TM11
-  (314, 31400, 241, 13, NULL, 2, NULL, NULL, 13002011, NULL, 15),
+  (314, 31400, 241, 13, NULL, 2, NULL, NULL, 13002011, NULL, 16),
   -- Illumise - Light Screen - TM16
-  (314, 31400, 113, 13, NULL, 2, NULL, NULL, 13002016, NULL, 16),
+  (314, 31400, 113, 13, NULL, 2, NULL, NULL, 13002016, NULL, 17),
   -- Illumise - Protect - TM17
-  (314, 31400, 182, 13, NULL, 2, NULL, NULL, 13002017, NULL, 17),
+  (314, 31400, 182, 13, NULL, 2, NULL, NULL, 13002017, NULL, 18),
   -- Illumise - Rain Dance - TM18
-  (314, 31400, 240, 13, NULL, 2, NULL, NULL, 13002018, NULL, 18),
+  (314, 31400, 240, 13, NULL, 2, NULL, NULL, 13002018, NULL, 19),
   -- Illumise - Roost - TM19
-  (314, 31400, 355, 13, NULL, 2, NULL, NULL, 13002019, NULL, 19),
+  (314, 31400, 355, 13, NULL, 2, NULL, NULL, 13002019, NULL, 20),
   -- Illumise - Frustration - TM21
-  (314, 31400, 218, 13, NULL, 2, NULL, NULL, 13002021, NULL, 20),
+  (314, 31400, 218, 13, NULL, 2, NULL, NULL, 13002021, NULL, 21),
   -- Illumise - Solar Beam - TM22
-  (314, 31400, 76, 13, NULL, 2, NULL, NULL, 13002022, NULL, 21),
+  (314, 31400, 76, 13, NULL, 2, NULL, NULL, 13002022, NULL, 22),
   -- Illumise - Thunderbolt - TM24
-  (314, 31400, 85, 13, NULL, 2, NULL, NULL, 13002024, NULL, 22),
+  (314, 31400, 85, 13, NULL, 2, NULL, NULL, 13002024, NULL, 23),
   -- Illumise - Thunder - TM25
-  (314, 31400, 87, 13, NULL, 2, NULL, NULL, 13002025, NULL, 23),
+  (314, 31400, 87, 13, NULL, 2, NULL, NULL, 13002025, NULL, 24),
   -- Illumise - Return - TM27
-  (314, 31400, 216, 13, NULL, 2, NULL, NULL, 13002027, NULL, 24),
+  (314, 31400, 216, 13, NULL, 2, NULL, NULL, 13002027, NULL, 25),
   -- Illumise - Shadow Ball - TM30
-  (314, 31400, 247, 13, NULL, 2, NULL, NULL, 13002030, NULL, 25),
+  (314, 31400, 247, 13, NULL, 2, NULL, NULL, 13002030, NULL, 26),
   -- Illumise - Brick Break - TM31
-  (314, 31400, 280, 13, NULL, 2, NULL, NULL, 13002031, NULL, 26),
+  (314, 31400, 280, 13, NULL, 2, NULL, NULL, 13002031, NULL, 27),
   -- Illumise - Double Team - TM32
-  (314, 31400, 104, 13, NULL, 2, NULL, NULL, 13002032, NULL, 27),
+  (314, 31400, 104, 13, NULL, 2, NULL, NULL, 13002032, NULL, 28),
   -- Illumise - Aerial Ace - TM40
-  (314, 31400, 332, 13, NULL, 2, NULL, NULL, 13002040, NULL, 28),
+  (314, 31400, 332, 13, NULL, 2, NULL, NULL, 13002040, NULL, 29),
   -- Illumise - Facade - TM42
-  (314, 31400, 263, 13, NULL, 2, NULL, NULL, 13002042, NULL, 29),
+  (314, 31400, 263, 13, NULL, 2, NULL, NULL, 13002042, NULL, 30),
   -- Illumise - Rest - TM44
-  (314, 31400, 156, 13, NULL, 2, NULL, NULL, 13002044, NULL, 30),
+  (314, 31400, 156, 13, NULL, 2, NULL, NULL, 13002044, NULL, 31),
   -- Illumise - Attract - TM45
-  (314, 31400, 213, 13, NULL, 2, NULL, NULL, 13002045, NULL, 31),
+  (314, 31400, 213, 13, NULL, 2, NULL, NULL, 13002045, NULL, 32),
   -- Illumise - Thief - TM46
-  (314, 31400, 168, 13, NULL, 2, NULL, NULL, 13002046, NULL, 32),
+  (314, 31400, 168, 13, NULL, 2, NULL, NULL, 13002046, NULL, 33),
   -- Illumise - Round - TM48
-  (314, 31400, 496, 13, NULL, 2, NULL, NULL, 13002048, NULL, 33),
+  (314, 31400, 496, 13, NULL, 2, NULL, NULL, 13002048, NULL, 34),
   -- Illumise - Fling - TM56
-  (314, 31400, 374, 13, NULL, 2, NULL, NULL, 13002056, NULL, 34),
+  (314, 31400, 374, 13, NULL, 2, NULL, NULL, 13002056, NULL, 35),
   -- Illumise - Charge Beam - TM57
-  (314, 31400, 451, 13, NULL, 2, NULL, NULL, 13002057, NULL, 35),
+  (314, 31400, 451, 13, NULL, 2, NULL, NULL, 13002057, NULL, 36),
   -- Illumise - Acrobatics - TM62
-  (314, 31400, 512, 13, NULL, 2, NULL, NULL, 13002062, NULL, 36),
+  (314, 31400, 512, 13, NULL, 2, NULL, NULL, 13002062, NULL, 37),
   -- Illumise - Flash - TM70
-  (314, 31400, 148, 13, NULL, 2, NULL, NULL, 13002070, NULL, 37),
+  (314, 31400, 148, 13, NULL, 2, NULL, NULL, 13002070, NULL, 38),
   -- Illumise - Thunder Wave - TM73
-  (314, 31400, 86, 13, NULL, 2, NULL, NULL, 13002073, NULL, 38),
+  (314, 31400, 86, 13, NULL, 2, NULL, NULL, 13002073, NULL, 39),
   -- Illumise - Struggle Bug - TM76
-  (314, 31400, 522, 13, NULL, 2, NULL, NULL, 13002076, NULL, 39),
+  (314, 31400, 522, 13, NULL, 2, NULL, NULL, 13002076, NULL, 40),
   -- Illumise - Psych Up - TM77
-  (314, 31400, 244, 13, NULL, 2, NULL, NULL, 13002077, NULL, 40),
+  (314, 31400, 244, 13, NULL, 2, NULL, NULL, 13002077, NULL, 41),
   -- Illumise - Swagger - TM87
-  (314, 31400, 207, 13, NULL, 2, NULL, NULL, 13002087, NULL, 41),
+  (314, 31400, 207, 13, NULL, 2, NULL, NULL, 13002087, NULL, 42),
   -- Illumise - Sleep Talk - TM88
-  (314, 31400, 214, 13, NULL, 2, NULL, NULL, 13002088, NULL, 42),
+  (314, 31400, 214, 13, NULL, 2, NULL, NULL, 13002088, NULL, 43),
   -- Illumise - U-turn - TM89
-  (314, 31400, 369, 13, NULL, 2, NULL, NULL, 13002089, NULL, 43),
+  (314, 31400, 369, 13, NULL, 2, NULL, NULL, 13002089, NULL, 44),
   -- Illumise - Substitute - TM90
-  (314, 31400, 164, 13, NULL, 2, NULL, NULL, 13002090, NULL, 44),
+  (314, 31400, 164, 13, NULL, 2, NULL, NULL, 13002090, NULL, 45),
   -- Illumise - Power-Up Punch - TM98
-  (314, 31400, 612, 13, NULL, 2, NULL, NULL, 13002098, NULL, 45),
+  (314, 31400, 612, 13, NULL, 2, NULL, NULL, 13002098, NULL, 46),
   -- Illumise - Dazzling Gleam - TM99
-  (314, 31400, 605, 13, NULL, 2, NULL, NULL, 13002099, NULL, 46),
+  (314, 31400, 605, 13, NULL, 2, NULL, NULL, 13002099, NULL, 47),
   -- Illumise - Confide - TM100
-  (314, 31400, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 47),
+  (314, 31400, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 48),
   -- Illumise - Growth - Egg
-  (314, 31400, 74, 13, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (314, 31400, 74, 13, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Illumise - Confuse Ray - Egg
-  (314, 31400, 109, 13, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (314, 31400, 109, 13, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Illumise - Baton Pass - Egg
-  (314, 31400, 226, 13, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (314, 31400, 226, 13, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Illumise - Encore - Egg
-  (314, 31400, 227, 13, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (314, 31400, 227, 13, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Illumise - Fake Tears - Egg
-  (314, 31400, 313, 13, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (314, 31400, 313, 13, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Illumise - Silver Wind - Egg
-  (314, 31400, 318, 13, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (314, 31400, 318, 13, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Illumise - Bug Buzz - Egg
-  (314, 31400, 405, 13, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (314, 31400, 405, 13, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Illumise - Captivate - Egg
-  (314, 31400, 445, 13, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (314, 31400, 445, 13, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Roselia - Absorb - Level 1
   (315, 31500, 71, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Roselia - Growth - Level 4
@@ -1795,16 +1799,14 @@ INSERT INTO reference.pokemon_learnsets (
   (315, 31500, 235, 13, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Roselia - Grass Whistle - Egg
   (315, 31500, 320, 13, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Roselia - Extrasensory - Egg
-  (315, 31500, 326, 13, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Roselia - Bullet Seed - Egg
-  (315, 31500, 331, 13, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (315, 31500, 331, 13, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Roselia - Natural Gift - Egg
-  (315, 31500, 363, 13, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (315, 31500, 363, 13, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Roselia - Seed Bomb - Egg
-  (315, 31500, 402, 13, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (315, 31500, 402, 13, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Roselia - Leaf Storm - Egg
-  (315, 31500, 437, 13, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (315, 31500, 437, 13, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Gulpin - Pound - Level 1
   (316, 31600, 1, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gulpin - Yawn - Level 6
@@ -3295,212 +3297,216 @@ INSERT INTO reference.pokemon_learnsets (
   (329, 32900, 185, 13, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Vibrava - Sand Tomb - Level 1
   (329, 32900, 328, 13, NULL, 1, 1, NULL, NULL, NULL, 3),
+  -- Vibrava - Sonic Boom - Level 1
+  (329, 32900, 49, 13, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Vibrava - Sand Attack - Level 4
-  (329, 32900, 28, 13, NULL, 1, 4, NULL, NULL, NULL, 4),
+  (329, 32900, 28, 13, NULL, 1, 4, NULL, NULL, NULL, 5),
   -- Vibrava - Feint Attack - Level 7
-  (329, 32900, 185, 13, NULL, 1, 7, NULL, NULL, NULL, 5),
+  (329, 32900, 185, 13, NULL, 1, 7, NULL, NULL, NULL, 6),
   -- Vibrava - Sand Tomb - Level 10
-  (329, 32900, 328, 13, NULL, 1, 10, NULL, NULL, NULL, 6),
+  (329, 32900, 328, 13, NULL, 1, 10, NULL, NULL, NULL, 7),
   -- Vibrava - Mud-Slap - Level 13
-  (329, 32900, 189, 13, NULL, 1, 13, NULL, NULL, NULL, 7),
+  (329, 32900, 189, 13, NULL, 1, 13, NULL, NULL, NULL, 8),
   -- Vibrava - Bide - Level 17
-  (329, 32900, 117, 13, NULL, 1, 17, NULL, NULL, NULL, 8),
+  (329, 32900, 117, 13, NULL, 1, 17, NULL, NULL, NULL, 9),
   -- Vibrava - Bulldoze - Level 21
-  (329, 32900, 523, 13, NULL, 1, 21, NULL, NULL, NULL, 9),
+  (329, 32900, 523, 13, NULL, 1, 21, NULL, NULL, NULL, 10),
   -- Vibrava - Rock Slide - Level 25
-  (329, 32900, 157, 13, NULL, 1, 25, NULL, NULL, NULL, 10),
+  (329, 32900, 157, 13, NULL, 1, 25, NULL, NULL, NULL, 11),
   -- Vibrava - Supersonic - Level 29
-  (329, 32900, 48, 13, NULL, 1, 29, NULL, NULL, NULL, 11),
+  (329, 32900, 48, 13, NULL, 1, 29, NULL, NULL, NULL, 12),
   -- Vibrava - Screech - Level 34
-  (329, 32900, 103, 13, NULL, 1, 34, NULL, NULL, NULL, 12),
+  (329, 32900, 103, 13, NULL, 1, 34, NULL, NULL, NULL, 13),
   -- Vibrava - Dragon Breath - Level 35
-  (329, 32900, 225, 13, NULL, 1, 35, NULL, NULL, NULL, 13),
+  (329, 32900, 225, 13, NULL, 1, 35, NULL, NULL, NULL, 14),
   -- Vibrava - Earth Power - Level 39
-  (329, 32900, 414, 13, NULL, 1, 39, NULL, NULL, NULL, 14),
+  (329, 32900, 414, 13, NULL, 1, 39, NULL, NULL, NULL, 15),
   -- Vibrava - Sandstorm - Level 44
-  (329, 32900, 201, 13, NULL, 1, 44, NULL, NULL, NULL, 15),
+  (329, 32900, 201, 13, NULL, 1, 44, NULL, NULL, NULL, 16),
   -- Vibrava - Hyper Beam - Level 49
-  (329, 32900, 63, 13, NULL, 1, 49, NULL, NULL, NULL, 16),
+  (329, 32900, 63, 13, NULL, 1, 49, NULL, NULL, NULL, 17),
   -- Vibrava - Toxic - TM06
-  (329, 32900, 92, 13, NULL, 2, NULL, NULL, 13002006, NULL, 17),
+  (329, 32900, 92, 13, NULL, 2, NULL, NULL, 13002006, NULL, 18),
   -- Vibrava - Hidden Power - TM10
-  (329, 32900, 237, 13, NULL, 2, NULL, NULL, 13002010, NULL, 18),
+  (329, 32900, 237, 13, NULL, 2, NULL, NULL, 13002010, NULL, 19),
   -- Vibrava - Sunny Day - TM11
-  (329, 32900, 241, 13, NULL, 2, NULL, NULL, 13002011, NULL, 19),
+  (329, 32900, 241, 13, NULL, 2, NULL, NULL, 13002011, NULL, 20),
   -- Vibrava - Hyper Beam - TM15
-  (329, 32900, 63, 13, NULL, 2, NULL, NULL, 13002015, NULL, 20),
+  (329, 32900, 63, 13, NULL, 2, NULL, NULL, 13002015, NULL, 21),
   -- Vibrava - Protect - TM17
-  (329, 32900, 182, 13, NULL, 2, NULL, NULL, 13002017, NULL, 21),
+  (329, 32900, 182, 13, NULL, 2, NULL, NULL, 13002017, NULL, 22),
   -- Vibrava - Roost - TM19
-  (329, 32900, 355, 13, NULL, 2, NULL, NULL, 13002019, NULL, 22),
+  (329, 32900, 355, 13, NULL, 2, NULL, NULL, 13002019, NULL, 23),
   -- Vibrava - Frustration - TM21
-  (329, 32900, 218, 13, NULL, 2, NULL, NULL, 13002021, NULL, 23),
+  (329, 32900, 218, 13, NULL, 2, NULL, NULL, 13002021, NULL, 24),
   -- Vibrava - Solar Beam - TM22
-  (329, 32900, 76, 13, NULL, 2, NULL, NULL, 13002022, NULL, 24),
+  (329, 32900, 76, 13, NULL, 2, NULL, NULL, 13002022, NULL, 25),
   -- Vibrava - Earthquake - TM26
-  (329, 32900, 89, 13, NULL, 2, NULL, NULL, 13002026, NULL, 25),
+  (329, 32900, 89, 13, NULL, 2, NULL, NULL, 13002026, NULL, 26),
   -- Vibrava - Return - TM27
-  (329, 32900, 216, 13, NULL, 2, NULL, NULL, 13002027, NULL, 26),
+  (329, 32900, 216, 13, NULL, 2, NULL, NULL, 13002027, NULL, 27),
   -- Vibrava - Dig - TM28
-  (329, 32900, 91, 13, NULL, 2, NULL, NULL, 13002028, NULL, 27),
+  (329, 32900, 91, 13, NULL, 2, NULL, NULL, 13002028, NULL, 28),
   -- Vibrava - Double Team - TM32
-  (329, 32900, 104, 13, NULL, 2, NULL, NULL, 13002032, NULL, 28),
+  (329, 32900, 104, 13, NULL, 2, NULL, NULL, 13002032, NULL, 29),
   -- Vibrava - Sandstorm - TM37
-  (329, 32900, 201, 13, NULL, 2, NULL, NULL, 13002037, NULL, 29),
+  (329, 32900, 201, 13, NULL, 2, NULL, NULL, 13002037, NULL, 30),
   -- Vibrava - Rock Tomb - TM39
-  (329, 32900, 317, 13, NULL, 2, NULL, NULL, 13002039, NULL, 30),
+  (329, 32900, 317, 13, NULL, 2, NULL, NULL, 13002039, NULL, 31),
   -- Vibrava - Facade - TM42
-  (329, 32900, 263, 13, NULL, 2, NULL, NULL, 13002042, NULL, 31),
+  (329, 32900, 263, 13, NULL, 2, NULL, NULL, 13002042, NULL, 32),
   -- Vibrava - Rest - TM44
-  (329, 32900, 156, 13, NULL, 2, NULL, NULL, 13002044, NULL, 32),
+  (329, 32900, 156, 13, NULL, 2, NULL, NULL, 13002044, NULL, 33),
   -- Vibrava - Attract - TM45
-  (329, 32900, 213, 13, NULL, 2, NULL, NULL, 13002045, NULL, 33),
+  (329, 32900, 213, 13, NULL, 2, NULL, NULL, 13002045, NULL, 34),
   -- Vibrava - Round - TM48
-  (329, 32900, 496, 13, NULL, 2, NULL, NULL, 13002048, NULL, 34),
+  (329, 32900, 496, 13, NULL, 2, NULL, NULL, 13002048, NULL, 35),
   -- Vibrava - Steel Wing - TM51
-  (329, 32900, 211, 13, NULL, 2, NULL, NULL, 13002051, NULL, 35),
+  (329, 32900, 211, 13, NULL, 2, NULL, NULL, 13002051, NULL, 36),
   -- Vibrava - Struggle Bug - TM76
-  (329, 32900, 522, 13, NULL, 2, NULL, NULL, 13002076, NULL, 36),
+  (329, 32900, 522, 13, NULL, 2, NULL, NULL, 13002076, NULL, 37),
   -- Vibrava - Bulldoze - TM78
-  (329, 32900, 523, 13, NULL, 2, NULL, NULL, 13002078, NULL, 37),
+  (329, 32900, 523, 13, NULL, 2, NULL, NULL, 13002078, NULL, 38),
   -- Vibrava - Rock Slide - TM80
-  (329, 32900, 157, 13, NULL, 2, NULL, NULL, 13002080, NULL, 38),
+  (329, 32900, 157, 13, NULL, 2, NULL, NULL, 13002080, NULL, 39),
   -- Vibrava - Swagger - TM87
-  (329, 32900, 207, 13, NULL, 2, NULL, NULL, 13002087, NULL, 39),
+  (329, 32900, 207, 13, NULL, 2, NULL, NULL, 13002087, NULL, 40),
   -- Vibrava - Sleep Talk - TM88
-  (329, 32900, 214, 13, NULL, 2, NULL, NULL, 13002088, NULL, 40),
+  (329, 32900, 214, 13, NULL, 2, NULL, NULL, 13002088, NULL, 41),
   -- Vibrava - U-turn - TM89
-  (329, 32900, 369, 13, NULL, 2, NULL, NULL, 13002089, NULL, 41),
+  (329, 32900, 369, 13, NULL, 2, NULL, NULL, 13002089, NULL, 42),
   -- Vibrava - Substitute - TM90
-  (329, 32900, 164, 13, NULL, 2, NULL, NULL, 13002090, NULL, 42),
+  (329, 32900, 164, 13, NULL, 2, NULL, NULL, 13002090, NULL, 43),
   -- Vibrava - Rock Smash - TM94
-  (329, 32900, 249, 13, NULL, 2, NULL, NULL, 13002094, NULL, 43),
+  (329, 32900, 249, 13, NULL, 2, NULL, NULL, 13002094, NULL, 44),
   -- Vibrava - Confide - TM100
-  (329, 32900, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 44),
+  (329, 32900, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 45),
   -- Vibrava - Fly - HM02
-  (329, 32900, 19, 13, NULL, 3, NULL, NULL, 13003002, NULL, 45),
+  (329, 32900, 19, 13, NULL, 3, NULL, NULL, 13003002, NULL, 46),
   -- Vibrava - Strength - HM04
-  (329, 32900, 70, 13, NULL, 3, NULL, NULL, 13003004, NULL, 46),
+  (329, 32900, 70, 13, NULL, 3, NULL, NULL, 13003004, NULL, 47),
   -- Vibrava - Draco Meteor - Tutor
-  (329, 32900, 434, 13, NULL, 6, NULL, NULL, NULL, 'X / Y Move Tutor.', 47),
+  (329, 32900, 434, 13, NULL, 6, NULL, NULL, NULL, 'X / Y Move Tutor.', 48),
   -- Flygon - Sand Attack - Level 1
   (330, 33000, 28, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Flygon - Feint Attack - Level 1
   (330, 33000, 185, 13, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Flygon - Sand Tomb - Level 1
   (330, 33000, 328, 13, NULL, 1, 1, NULL, NULL, NULL, 3),
+  -- Flygon - Sonic Boom - Level 1
+  (330, 33000, 49, 13, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Flygon - Sand Attack - Level 4
-  (330, 33000, 28, 13, NULL, 1, 4, NULL, NULL, NULL, 4),
+  (330, 33000, 28, 13, NULL, 1, 4, NULL, NULL, NULL, 5),
   -- Flygon - Feint Attack - Level 7
-  (330, 33000, 185, 13, NULL, 1, 7, NULL, NULL, NULL, 5),
+  (330, 33000, 185, 13, NULL, 1, 7, NULL, NULL, NULL, 6),
   -- Flygon - Sand Tomb - Level 10
-  (330, 33000, 328, 13, NULL, 1, 10, NULL, NULL, NULL, 6),
+  (330, 33000, 328, 13, NULL, 1, 10, NULL, NULL, NULL, 7),
   -- Flygon - Mud-Slap - Level 13
-  (330, 33000, 189, 13, NULL, 1, 13, NULL, NULL, NULL, 7),
+  (330, 33000, 189, 13, NULL, 1, 13, NULL, NULL, NULL, 8),
   -- Flygon - Bide - Level 17
-  (330, 33000, 117, 13, NULL, 1, 17, NULL, NULL, NULL, 8),
+  (330, 33000, 117, 13, NULL, 1, 17, NULL, NULL, NULL, 9),
   -- Flygon - Bulldoze - Level 21
-  (330, 33000, 523, 13, NULL, 1, 21, NULL, NULL, NULL, 9),
+  (330, 33000, 523, 13, NULL, 1, 21, NULL, NULL, NULL, 10),
   -- Flygon - Rock Slide - Level 25
-  (330, 33000, 157, 13, NULL, 1, 25, NULL, NULL, NULL, 10),
+  (330, 33000, 157, 13, NULL, 1, 25, NULL, NULL, NULL, 11),
   -- Flygon - Supersonic - Level 29
-  (330, 33000, 48, 13, NULL, 1, 29, NULL, NULL, NULL, 11),
+  (330, 33000, 48, 13, NULL, 1, 29, NULL, NULL, NULL, 12),
   -- Flygon - Screech - Level 34
-  (330, 33000, 103, 13, NULL, 1, 34, NULL, NULL, NULL, 12),
+  (330, 33000, 103, 13, NULL, 1, 34, NULL, NULL, NULL, 13),
   -- Flygon - Dragon Breath - Level 35
-  (330, 33000, 225, 13, NULL, 1, 35, NULL, NULL, NULL, 13),
+  (330, 33000, 225, 13, NULL, 1, 35, NULL, NULL, NULL, 14),
   -- Flygon - Earth Power - Level 39
-  (330, 33000, 414, 13, NULL, 1, 39, NULL, NULL, NULL, 14),
+  (330, 33000, 414, 13, NULL, 1, 39, NULL, NULL, NULL, 15),
   -- Flygon - Sandstorm - Level 44
-  (330, 33000, 201, 13, NULL, 1, 44, NULL, NULL, NULL, 15),
+  (330, 33000, 201, 13, NULL, 1, 44, NULL, NULL, NULL, 16),
   -- Flygon - Dragon Tail - Level 45
-  (330, 33000, 525, 13, NULL, 1, 45, NULL, NULL, NULL, 16),
+  (330, 33000, 525, 13, NULL, 1, 45, NULL, NULL, NULL, 17),
   -- Flygon - Hyper Beam - Level 49
-  (330, 33000, 63, 13, NULL, 1, 49, NULL, NULL, NULL, 17),
+  (330, 33000, 63, 13, NULL, 1, 49, NULL, NULL, NULL, 18),
   -- Flygon - Dragon Claw - Level 55
-  (330, 33000, 337, 13, NULL, 1, 55, NULL, NULL, NULL, 18),
+  (330, 33000, 337, 13, NULL, 1, 55, NULL, NULL, NULL, 19),
   -- Flygon - Hone Claws - TM01
-  (330, 33000, 468, 13, NULL, 2, NULL, NULL, 13002001, NULL, 19),
+  (330, 33000, 468, 13, NULL, 2, NULL, NULL, 13002001, NULL, 20),
   -- Flygon - Dragon Claw - TM02
-  (330, 33000, 337, 13, NULL, 2, NULL, NULL, 13002002, NULL, 20),
+  (330, 33000, 337, 13, NULL, 2, NULL, NULL, 13002002, NULL, 21),
   -- Flygon - Toxic - TM06
-  (330, 33000, 92, 13, NULL, 2, NULL, NULL, 13002006, NULL, 21),
+  (330, 33000, 92, 13, NULL, 2, NULL, NULL, 13002006, NULL, 22),
   -- Flygon - Hidden Power - TM10
-  (330, 33000, 237, 13, NULL, 2, NULL, NULL, 13002010, NULL, 22),
+  (330, 33000, 237, 13, NULL, 2, NULL, NULL, 13002010, NULL, 23),
   -- Flygon - Sunny Day - TM11
-  (330, 33000, 241, 13, NULL, 2, NULL, NULL, 13002011, NULL, 23),
+  (330, 33000, 241, 13, NULL, 2, NULL, NULL, 13002011, NULL, 24),
   -- Flygon - Hyper Beam - TM15
-  (330, 33000, 63, 13, NULL, 2, NULL, NULL, 13002015, NULL, 24),
+  (330, 33000, 63, 13, NULL, 2, NULL, NULL, 13002015, NULL, 25),
   -- Flygon - Protect - TM17
-  (330, 33000, 182, 13, NULL, 2, NULL, NULL, 13002017, NULL, 25),
+  (330, 33000, 182, 13, NULL, 2, NULL, NULL, 13002017, NULL, 26),
   -- Flygon - Roost - TM19
-  (330, 33000, 355, 13, NULL, 2, NULL, NULL, 13002019, NULL, 26),
+  (330, 33000, 355, 13, NULL, 2, NULL, NULL, 13002019, NULL, 27),
   -- Flygon - Frustration - TM21
-  (330, 33000, 218, 13, NULL, 2, NULL, NULL, 13002021, NULL, 27),
+  (330, 33000, 218, 13, NULL, 2, NULL, NULL, 13002021, NULL, 28),
   -- Flygon - Solar Beam - TM22
-  (330, 33000, 76, 13, NULL, 2, NULL, NULL, 13002022, NULL, 28),
+  (330, 33000, 76, 13, NULL, 2, NULL, NULL, 13002022, NULL, 29),
   -- Flygon - Earthquake - TM26
-  (330, 33000, 89, 13, NULL, 2, NULL, NULL, 13002026, NULL, 29),
+  (330, 33000, 89, 13, NULL, 2, NULL, NULL, 13002026, NULL, 30),
   -- Flygon - Return - TM27
-  (330, 33000, 216, 13, NULL, 2, NULL, NULL, 13002027, NULL, 30),
+  (330, 33000, 216, 13, NULL, 2, NULL, NULL, 13002027, NULL, 31),
   -- Flygon - Dig - TM28
-  (330, 33000, 91, 13, NULL, 2, NULL, NULL, 13002028, NULL, 31),
+  (330, 33000, 91, 13, NULL, 2, NULL, NULL, 13002028, NULL, 32),
   -- Flygon - Double Team - TM32
-  (330, 33000, 104, 13, NULL, 2, NULL, NULL, 13002032, NULL, 32),
+  (330, 33000, 104, 13, NULL, 2, NULL, NULL, 13002032, NULL, 33),
   -- Flygon - Flamethrower - TM35
-  (330, 33000, 53, 13, NULL, 2, NULL, NULL, 13002035, NULL, 33),
+  (330, 33000, 53, 13, NULL, 2, NULL, NULL, 13002035, NULL, 34),
   -- Flygon - Sandstorm - TM37
-  (330, 33000, 201, 13, NULL, 2, NULL, NULL, 13002037, NULL, 34),
+  (330, 33000, 201, 13, NULL, 2, NULL, NULL, 13002037, NULL, 35),
   -- Flygon - Fire Blast - TM38
-  (330, 33000, 126, 13, NULL, 2, NULL, NULL, 13002038, NULL, 35),
+  (330, 33000, 126, 13, NULL, 2, NULL, NULL, 13002038, NULL, 36),
   -- Flygon - Rock Tomb - TM39
-  (330, 33000, 317, 13, NULL, 2, NULL, NULL, 13002039, NULL, 36),
+  (330, 33000, 317, 13, NULL, 2, NULL, NULL, 13002039, NULL, 37),
   -- Flygon - Aerial Ace - TM40
-  (330, 33000, 332, 13, NULL, 2, NULL, NULL, 13002040, NULL, 37),
+  (330, 33000, 332, 13, NULL, 2, NULL, NULL, 13002040, NULL, 38),
   -- Flygon - Facade - TM42
-  (330, 33000, 263, 13, NULL, 2, NULL, NULL, 13002042, NULL, 38),
+  (330, 33000, 263, 13, NULL, 2, NULL, NULL, 13002042, NULL, 39),
   -- Flygon - Rest - TM44
-  (330, 33000, 156, 13, NULL, 2, NULL, NULL, 13002044, NULL, 39),
+  (330, 33000, 156, 13, NULL, 2, NULL, NULL, 13002044, NULL, 40),
   -- Flygon - Attract - TM45
-  (330, 33000, 213, 13, NULL, 2, NULL, NULL, 13002045, NULL, 40),
+  (330, 33000, 213, 13, NULL, 2, NULL, NULL, 13002045, NULL, 41),
   -- Flygon - Round - TM48
-  (330, 33000, 496, 13, NULL, 2, NULL, NULL, 13002048, NULL, 41),
+  (330, 33000, 496, 13, NULL, 2, NULL, NULL, 13002048, NULL, 42),
   -- Flygon - Steel Wing - TM51
-  (330, 33000, 211, 13, NULL, 2, NULL, NULL, 13002051, NULL, 42),
+  (330, 33000, 211, 13, NULL, 2, NULL, NULL, 13002051, NULL, 43),
   -- Flygon - Incinerate - TM59
-  (330, 33000, 510, 13, NULL, 2, NULL, NULL, 13002059, NULL, 43),
+  (330, 33000, 510, 13, NULL, 2, NULL, NULL, 13002059, NULL, 44),
   -- Flygon - Giga Impact - TM68
-  (330, 33000, 416, 13, NULL, 2, NULL, NULL, 13002068, NULL, 44),
+  (330, 33000, 416, 13, NULL, 2, NULL, NULL, 13002068, NULL, 45),
   -- Flygon - Stone Edge - TM71
-  (330, 33000, 444, 13, NULL, 2, NULL, NULL, 13002071, NULL, 45),
+  (330, 33000, 444, 13, NULL, 2, NULL, NULL, 13002071, NULL, 46),
   -- Flygon - Struggle Bug - TM76
-  (330, 33000, 522, 13, NULL, 2, NULL, NULL, 13002076, NULL, 46),
+  (330, 33000, 522, 13, NULL, 2, NULL, NULL, 13002076, NULL, 47),
   -- Flygon - Bulldoze - TM78
-  (330, 33000, 523, 13, NULL, 2, NULL, NULL, 13002078, NULL, 47),
+  (330, 33000, 523, 13, NULL, 2, NULL, NULL, 13002078, NULL, 48),
   -- Flygon - Rock Slide - TM80
-  (330, 33000, 157, 13, NULL, 2, NULL, NULL, 13002080, NULL, 48),
+  (330, 33000, 157, 13, NULL, 2, NULL, NULL, 13002080, NULL, 49),
   -- Flygon - Dragon Tail - TM82
-  (330, 33000, 525, 13, NULL, 2, NULL, NULL, 13002082, NULL, 49),
+  (330, 33000, 525, 13, NULL, 2, NULL, NULL, 13002082, NULL, 50),
   -- Flygon - Swagger - TM87
-  (330, 33000, 207, 13, NULL, 2, NULL, NULL, 13002087, NULL, 50),
+  (330, 33000, 207, 13, NULL, 2, NULL, NULL, 13002087, NULL, 51),
   -- Flygon - Sleep Talk - TM88
-  (330, 33000, 214, 13, NULL, 2, NULL, NULL, 13002088, NULL, 51),
+  (330, 33000, 214, 13, NULL, 2, NULL, NULL, 13002088, NULL, 52),
   -- Flygon - U-turn - TM89
-  (330, 33000, 369, 13, NULL, 2, NULL, NULL, 13002089, NULL, 52),
+  (330, 33000, 369, 13, NULL, 2, NULL, NULL, 13002089, NULL, 53),
   -- Flygon - Substitute - TM90
-  (330, 33000, 164, 13, NULL, 2, NULL, NULL, 13002090, NULL, 53),
+  (330, 33000, 164, 13, NULL, 2, NULL, NULL, 13002090, NULL, 54),
   -- Flygon - Rock Smash - TM94
-  (330, 33000, 249, 13, NULL, 2, NULL, NULL, 13002094, NULL, 54),
+  (330, 33000, 249, 13, NULL, 2, NULL, NULL, 13002094, NULL, 55),
   -- Flygon - Power-Up Punch - TM98
-  (330, 33000, 612, 13, NULL, 2, NULL, NULL, 13002098, NULL, 55),
+  (330, 33000, 612, 13, NULL, 2, NULL, NULL, 13002098, NULL, 56),
   -- Flygon - Confide - TM100
-  (330, 33000, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 56),
+  (330, 33000, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 57),
   -- Flygon - Fly - HM02
-  (330, 33000, 19, 13, NULL, 3, NULL, NULL, 13003002, NULL, 57),
+  (330, 33000, 19, 13, NULL, 3, NULL, NULL, 13003002, NULL, 58),
   -- Flygon - Strength - HM04
-  (330, 33000, 70, 13, NULL, 3, NULL, NULL, 13003004, NULL, 58),
+  (330, 33000, 70, 13, NULL, 3, NULL, NULL, 13003004, NULL, 59),
   -- Flygon - Draco Meteor - Tutor
-  (330, 33000, 434, 13, NULL, 6, NULL, NULL, NULL, 'X / Y Move Tutor.', 59),
+  (330, 33000, 434, 13, NULL, 6, NULL, NULL, NULL, 'X / Y Move Tutor.', 60),
   -- Cacnea - Poison Sting - Level 1
   (331, 33100, 40, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Cacnea - Leer - Level 1
@@ -5687,83 +5693,85 @@ INSERT INTO reference.pokemon_learnsets (
   (349, 34900, 445, 13, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Milotic - Water Gun - Level 1
   (350, 35000, 55, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
+  -- Milotic - Wrap - Level 1
+  (350, 35000, 35, 13, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Milotic - Water Sport - Level 5
-  (350, 35000, 346, 13, NULL, 1, 5, NULL, NULL, NULL, 2),
+  (350, 35000, 346, 13, NULL, 1, 5, NULL, NULL, NULL, 3),
   -- Milotic - Refresh - Level 9
-  (350, 35000, 287, 13, NULL, 1, 9, NULL, NULL, NULL, 3),
+  (350, 35000, 287, 13, NULL, 1, 9, NULL, NULL, NULL, 4),
   -- Milotic - Water Pulse - Level 13
-  (350, 35000, 352, 13, NULL, 1, 13, NULL, NULL, NULL, 4),
+  (350, 35000, 352, 13, NULL, 1, 13, NULL, NULL, NULL, 5),
   -- Milotic - Twister - Level 17
-  (350, 35000, 239, 13, NULL, 1, 17, NULL, NULL, NULL, 5),
+  (350, 35000, 239, 13, NULL, 1, 17, NULL, NULL, NULL, 6),
   -- Milotic - Recover - Level 21
-  (350, 35000, 105, 13, NULL, 1, 21, NULL, NULL, NULL, 6),
+  (350, 35000, 105, 13, NULL, 1, 21, NULL, NULL, NULL, 7),
   -- Milotic - Captivate - Level 25
-  (350, 35000, 445, 13, NULL, 1, 25, NULL, NULL, NULL, 7),
+  (350, 35000, 445, 13, NULL, 1, 25, NULL, NULL, NULL, 8),
   -- Milotic - Aqua Tail - Level 29
-  (350, 35000, 401, 13, NULL, 1, 29, NULL, NULL, NULL, 8),
+  (350, 35000, 401, 13, NULL, 1, 29, NULL, NULL, NULL, 9),
   -- Milotic - Rain Dance - Level 33
-  (350, 35000, 240, 13, NULL, 1, 33, NULL, NULL, NULL, 9),
+  (350, 35000, 240, 13, NULL, 1, 33, NULL, NULL, NULL, 10),
   -- Milotic - Hydro Pump - Level 37
-  (350, 35000, 56, 13, NULL, 1, 37, NULL, NULL, NULL, 10),
+  (350, 35000, 56, 13, NULL, 1, 37, NULL, NULL, NULL, 11),
   -- Milotic - Attract - Level 41
-  (350, 35000, 213, 13, NULL, 1, 41, NULL, NULL, NULL, 11),
+  (350, 35000, 213, 13, NULL, 1, 41, NULL, NULL, NULL, 12),
   -- Milotic - Safeguard - Level 45
-  (350, 35000, 219, 13, NULL, 1, 45, NULL, NULL, NULL, 12),
+  (350, 35000, 219, 13, NULL, 1, 45, NULL, NULL, NULL, 13),
   -- Milotic - Aqua Ring - Level 49
-  (350, 35000, 392, 13, NULL, 1, 49, NULL, NULL, NULL, 13),
+  (350, 35000, 392, 13, NULL, 1, 49, NULL, NULL, NULL, 14),
   -- Milotic - Toxic - TM06
-  (350, 35000, 92, 13, NULL, 2, NULL, NULL, 13002006, NULL, 14),
+  (350, 35000, 92, 13, NULL, 2, NULL, NULL, 13002006, NULL, 15),
   -- Milotic - Hail - TM07
-  (350, 35000, 258, 13, NULL, 2, NULL, NULL, 13002007, NULL, 15),
+  (350, 35000, 258, 13, NULL, 2, NULL, NULL, 13002007, NULL, 16),
   -- Milotic - Hidden Power - TM10
-  (350, 35000, 237, 13, NULL, 2, NULL, NULL, 13002010, NULL, 16),
+  (350, 35000, 237, 13, NULL, 2, NULL, NULL, 13002010, NULL, 17),
   -- Milotic - Ice Beam - TM13
-  (350, 35000, 58, 13, NULL, 2, NULL, NULL, 13002013, NULL, 17),
+  (350, 35000, 58, 13, NULL, 2, NULL, NULL, 13002013, NULL, 18),
   -- Milotic - Blizzard - TM14
-  (350, 35000, 59, 13, NULL, 2, NULL, NULL, 13002014, NULL, 18),
+  (350, 35000, 59, 13, NULL, 2, NULL, NULL, 13002014, NULL, 19),
   -- Milotic - Hyper Beam - TM15
-  (350, 35000, 63, 13, NULL, 2, NULL, NULL, 13002015, NULL, 19),
+  (350, 35000, 63, 13, NULL, 2, NULL, NULL, 13002015, NULL, 20),
   -- Milotic - Light Screen - TM16
-  (350, 35000, 113, 13, NULL, 2, NULL, NULL, 13002016, NULL, 20),
+  (350, 35000, 113, 13, NULL, 2, NULL, NULL, 13002016, NULL, 21),
   -- Milotic - Protect - TM17
-  (350, 35000, 182, 13, NULL, 2, NULL, NULL, 13002017, NULL, 21),
+  (350, 35000, 182, 13, NULL, 2, NULL, NULL, 13002017, NULL, 22),
   -- Milotic - Rain Dance - TM18
-  (350, 35000, 240, 13, NULL, 2, NULL, NULL, 13002018, NULL, 22),
+  (350, 35000, 240, 13, NULL, 2, NULL, NULL, 13002018, NULL, 23),
   -- Milotic - Safeguard - TM20
-  (350, 35000, 219, 13, NULL, 2, NULL, NULL, 13002020, NULL, 23),
+  (350, 35000, 219, 13, NULL, 2, NULL, NULL, 13002020, NULL, 24),
   -- Milotic - Frustration - TM21
-  (350, 35000, 218, 13, NULL, 2, NULL, NULL, 13002021, NULL, 24),
+  (350, 35000, 218, 13, NULL, 2, NULL, NULL, 13002021, NULL, 25),
   -- Milotic - Return - TM27
-  (350, 35000, 216, 13, NULL, 2, NULL, NULL, 13002027, NULL, 25),
+  (350, 35000, 216, 13, NULL, 2, NULL, NULL, 13002027, NULL, 26),
   -- Milotic - Double Team - TM32
-  (350, 35000, 104, 13, NULL, 2, NULL, NULL, 13002032, NULL, 26),
+  (350, 35000, 104, 13, NULL, 2, NULL, NULL, 13002032, NULL, 27),
   -- Milotic - Facade - TM42
-  (350, 35000, 263, 13, NULL, 2, NULL, NULL, 13002042, NULL, 27),
+  (350, 35000, 263, 13, NULL, 2, NULL, NULL, 13002042, NULL, 28),
   -- Milotic - Rest - TM44
-  (350, 35000, 156, 13, NULL, 2, NULL, NULL, 13002044, NULL, 28),
+  (350, 35000, 156, 13, NULL, 2, NULL, NULL, 13002044, NULL, 29),
   -- Milotic - Attract - TM45
-  (350, 35000, 213, 13, NULL, 2, NULL, NULL, 13002045, NULL, 29),
+  (350, 35000, 213, 13, NULL, 2, NULL, NULL, 13002045, NULL, 30),
   -- Milotic - Round - TM48
-  (350, 35000, 496, 13, NULL, 2, NULL, NULL, 13002048, NULL, 30),
+  (350, 35000, 496, 13, NULL, 2, NULL, NULL, 13002048, NULL, 31),
   -- Milotic - Scald - TM55
-  (350, 35000, 503, 13, NULL, 2, NULL, NULL, 13002055, NULL, 31),
+  (350, 35000, 503, 13, NULL, 2, NULL, NULL, 13002055, NULL, 32),
   -- Milotic - Giga Impact - TM68
-  (350, 35000, 416, 13, NULL, 2, NULL, NULL, 13002068, NULL, 32),
+  (350, 35000, 416, 13, NULL, 2, NULL, NULL, 13002068, NULL, 33),
   -- Milotic - Psych Up - TM77
-  (350, 35000, 244, 13, NULL, 2, NULL, NULL, 13002077, NULL, 33),
+  (350, 35000, 244, 13, NULL, 2, NULL, NULL, 13002077, NULL, 34),
   -- Milotic - Bulldoze - TM78
-  (350, 35000, 523, 13, NULL, 2, NULL, NULL, 13002078, NULL, 34),
+  (350, 35000, 523, 13, NULL, 2, NULL, NULL, 13002078, NULL, 35),
   -- Milotic - Dragon Tail - TM82
-  (350, 35000, 525, 13, NULL, 2, NULL, NULL, 13002082, NULL, 35),
+  (350, 35000, 525, 13, NULL, 2, NULL, NULL, 13002082, NULL, 36),
   -- Milotic - Swagger - TM87
-  (350, 35000, 207, 13, NULL, 2, NULL, NULL, 13002087, NULL, 36),
+  (350, 35000, 207, 13, NULL, 2, NULL, NULL, 13002087, NULL, 37),
   -- Milotic - Sleep Talk - TM88
-  (350, 35000, 214, 13, NULL, 2, NULL, NULL, 13002088, NULL, 37),
+  (350, 35000, 214, 13, NULL, 2, NULL, NULL, 13002088, NULL, 38),
   -- Milotic - Substitute - TM90
-  (350, 35000, 164, 13, NULL, 2, NULL, NULL, 13002090, NULL, 38),
+  (350, 35000, 164, 13, NULL, 2, NULL, NULL, 13002090, NULL, 39),
   -- Milotic - Confide - TM100
-  (350, 35000, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 39),
+  (350, 35000, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 40),
   -- Milotic - Surf - HM03
-  (350, 35000, 57, 13, NULL, 3, NULL, NULL, 13003003, NULL, 40),
+  (350, 35000, 57, 13, NULL, 3, NULL, NULL, 13003003, NULL, 41),
   -- Milotic - Waterfall - HM05
-  (350, 35000, 127, 13, NULL, 3, NULL, NULL, 13003005, NULL, 41);
+  (350, 35000, 127, 13, NULL, 3, NULL, NULL, 13003005, NULL, 42);

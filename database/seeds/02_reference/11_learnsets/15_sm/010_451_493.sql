@@ -638,8 +638,6 @@ INSERT INTO reference.pokemon_learnsets (
   (455, 45500, 388, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Carnivine - Rage Powder - Egg
   (455, 45500, 476, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Carnivine - Acid Spray - Egg
-  (455, 45500, 491, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
 
   -- Finneon - Pound - Level 1
   (456, 45600, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -727,24 +725,22 @@ INSERT INTO reference.pokemon_learnsets (
   (456, 45600, 62, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Finneon - Agility - Egg
   (456, 45600, 97, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
-  -- Finneon - Confuse Ray - Egg
-  (456, 45600, 109, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Finneon - Splash - Egg
-  (456, 45600, 150, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (456, 45600, 150, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Finneon - Flail - Egg
-  (456, 45600, 175, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (456, 45600, 175, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Finneon - Sweet Kiss - Egg
-  (456, 45600, 186, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (456, 45600, 186, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Finneon - Charm - Egg
-  (456, 45600, 204, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (456, 45600, 204, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Finneon - Tickle - Egg
-  (456, 45600, 321, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (456, 45600, 321, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Finneon - Signal Beam - Egg
-  (456, 45600, 324, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (456, 45600, 324, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Finneon - Brine - Egg
-  (456, 45600, 362, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (456, 45600, 362, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Finneon - Aqua Tail - Egg
-  (456, 45600, 401, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (456, 45600, 401, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
 
   -- Lumineon - Pound - Level 1
   (457, 45700, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

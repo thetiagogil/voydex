@@ -14,7 +14,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 451-493
--- Rows: 2463
+-- Rows: 2459
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -907,30 +907,28 @@ VALUES
   (458, 45800, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 36),
   -- Mantyke - Surf - HM03
   (458, 45800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 37),
-  -- Mantyke - Defog - HM05
-  (458, 45800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 38),
   -- Mantyke - Waterfall - HM07
-  (458, 45800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 39),
+  (458, 45800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 38),
   -- Mantyke - Slam - Egg
-  (458, 45800, 21, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (458, 45800, 21, 8, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Mantyke - Hydro Pump - Egg
-  (458, 45800, 56, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (458, 45800, 56, 8, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Mantyke - Haze - Egg
-  (458, 45800, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (458, 45800, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Mantyke - Splash - Egg
-  (458, 45800, 150, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (458, 45800, 150, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Mantyke - Rock Slide - Egg
-  (458, 45800, 157, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (458, 45800, 157, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Mantyke - Twister - Egg
-  (458, 45800, 239, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (458, 45800, 239, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Mantyke - Mirror Coat - Egg
-  (458, 45800, 243, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (458, 45800, 243, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Mantyke - Mud Sport - Egg
-  (458, 45800, 300, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (458, 45800, 300, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Mantyke - Signal Beam - Egg
-  (458, 45800, 324, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (458, 45800, 324, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Mantyke - Water Sport - Egg
-  (458, 45800, 346, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (458, 45800, 346, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Snover - Leer - Level 1
   (459, 45900, 43, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Snover - Powder Snow - Level 1
@@ -1289,10 +1287,8 @@ VALUES
   (461, 46100, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 66),
   -- Weavile - Strength - HM04
   (461, 46100, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 67),
-  -- Weavile - Defog - HM05
-  (461, 46100, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 68),
   -- Weavile - Rock Smash - HM06
-  (461, 46100, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 69),
+  (461, 46100, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 68),
   -- Magnezone - Tackle - Level 1
   (462, 46200, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Magnezone - Supersonic - Level 1
@@ -1521,12 +1517,10 @@ VALUES
   (463, 46300, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 63),
   -- Lickilicky - Strength - HM04
   (463, 46300, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 64),
-  -- Lickilicky - Defog - HM05
-  (463, 46300, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 65),
   -- Lickilicky - Rock Smash - HM06
-  (463, 46300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 66),
+  (463, 46300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 65),
   -- Lickilicky - Rock Climb - HM08
-  (463, 46300, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 67),
+  (463, 46300, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 66),
   -- Rhyperior - Stomp - Level 1
   (464, 46400, 23, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Rhyperior - Horn Attack - Level 1
@@ -1663,12 +1657,10 @@ VALUES
   (464, 46400, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 67),
   -- Rhyperior - Strength - HM04
   (464, 46400, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 68),
-  -- Rhyperior - Defog - HM05
-  (464, 46400, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 69),
   -- Rhyperior - Rock Smash - HM06
-  (464, 46400, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 70),
+  (464, 46400, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 69),
   -- Rhyperior - Rock Climb - HM08
-  (464, 46400, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 71),
+  (464, 46400, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 70),
   -- Tangrowth - Constrict - Level 1
   (465, 46500, 132, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tangrowth - Ingrain - Level 1

@@ -2553,32 +2553,30 @@ INSERT INTO reference.pokemon_learnsets (
   (678, 67801, 215, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
   -- Meowstic (Female) - Iron Tail - Tutor
   (678, 67801, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
-  -- Meowstic (Female) - Helping Hand - Tutor
-  (678, 67801, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
   -- Meowstic (Female) - Trick - Tutor
-  (678, 67801, 271, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (678, 67801, 271, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
   -- Meowstic (Female) - Role Play - Tutor
-  (678, 67801, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (678, 67801, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
   -- Meowstic (Female) - Magic Coat - Tutor
-  (678, 67801, 277, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (678, 67801, 277, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
   -- Meowstic (Female) - Recycle - Tutor
-  (678, 67801, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (678, 67801, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
   -- Meowstic (Female) - Snatch - Tutor
-  (678, 67801, 289, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (678, 67801, 289, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
   -- Meowstic (Female) - Signal Beam - Tutor
-  (678, 67801, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (678, 67801, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
   -- Meowstic (Female) - Covet - Tutor
-  (678, 67801, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (678, 67801, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
   -- Meowstic (Female) - Shock Wave - Tutor
-  (678, 67801, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (678, 67801, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
   -- Meowstic (Female) - Gravity - Tutor
-  (678, 67801, 356, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (678, 67801, 356, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
   -- Meowstic (Female) - Zen Headbutt - Tutor
-  (678, 67801, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (678, 67801, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
   -- Meowstic (Female) - Wonder Room - Tutor
-  (678, 67801, 472, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 77),
+  (678, 67801, 472, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
   -- Meowstic (Female) - Magic Room - Tutor
-  (678, 67801, 478, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 78),
+  (678, 67801, 478, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 77),
   -- Pumpkaboo (Small) - Confuse Ray - Level 1
   (710, 71001, 109, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pumpkaboo (Small) - Trick - Level 1

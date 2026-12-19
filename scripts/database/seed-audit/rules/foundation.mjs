@@ -331,9 +331,9 @@ export function assertCoreMechanicsRowsetFingerprints(context, tableRows) {
       ],
       sortColumns: ["move_id", "generation_start_id"],
       expected: {
-        count: 1159,
+        count: 1193,
         sha256:
-          "305bf685677567462a3bf5f3858e0a313bd85cdcb93e666101546bf1d97c4977",
+          "644b176430160b752991c94a708f6e95ae0c9563f0835b3906d32fa0ad461a39",
       },
     },
   ];

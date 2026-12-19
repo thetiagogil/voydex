@@ -25,11 +25,15 @@ VALUES
   (389, 7, 16, 70, 100, 5, 1, 'physical', 'Strikes first (+1 priority), but only if the target is about to attack.'),
   -- Dark Void Generation VII
   (464, 7, 16, NULL, 50, 10, 0, 'status', 'Puts the target to sleep.'),
+  -- Ally Switch Generation VII
+  (502, 7, 11, NULL, NULL, 15, 2, 'status', 'Swaps places with an ally.'),
   -- Flying Press Generation VII
   (560, 7, 7, 100, 95, 10, 0, 'physical', 'Counts as both Fighting and Flying type for damage.'),
   -- Fell Stinger Generation VII
   (565, 7, 12, 50, 100, 25, 0, 'physical', 'Raises the user''s Attack by three stages if it knocks out the target.'),
   -- Parabolic Charge Generation VII
   (570, 7, 4, 65, 100, 20, 0, 'special', 'Restores the user''s HP by half of the damage dealt.'),
+  -- Water Shuriken Generation VII
+  (594, 7, 3, 15, 100, 20, 1, 'special', 'Strikes first (+1 priority) and hits two to five times in a row.'),
   -- Mystical Fire Generation VII
   (595, 7, 2, 75, 100, 10, 0, 'special', 'Lowers the target''s Sp. Atk by one stage.');

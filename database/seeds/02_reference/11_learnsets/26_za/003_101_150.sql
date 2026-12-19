@@ -4,7 +4,7 @@
 -- Primary: Bulbapedia Pokémon Legends: Z-A Generation IX learnset raw pages.
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Base ZA rows include numeric level-up, evolution-learned, and TM001-TM107 rows for Pokémon/forms available in the base ZA scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -28,8 +28,8 @@ INSERT INTO reference.pokemon_learnsets (
   (115, 11500, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Kangaskhan - Tail Whip - Level 1
   (115, 11500, 39, 26, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Kangaskhan - Growl - Level 7
-  (115, 11500, 45, 26, NULL, 1, 7, NULL, NULL, NULL, 3),
+  -- Kangaskhan - Growl - Level 4
+  (115, 11500, 45, 26, NULL, 1, 4, NULL, NULL, NULL, 3),
   -- Kangaskhan - Bite - Level 12
   (115, 11500, 44, 26, NULL, 1, 12, NULL, NULL, NULL, 4),
   -- Kangaskhan - Focus Energy - Level 20
@@ -454,72 +454,76 @@ INSERT INTO reference.pokemon_learnsets (
   (130, 13000, 63, 26, NULL, 1, 55, NULL, NULL, NULL, 12),
   -- Gyarados - Bite - Evolution
   (130, 13000, 44, 26, NULL, 7, NULL, NULL, NULL, NULL, 13),
+  -- Gyarados - Water Gun - Reminder
+  (130, 13000, 55, 26, NULL, 9, NULL, NULL, NULL, NULL, 14),
+  -- Gyarados - Whirlpool - Reminder
+  (130, 13000, 250, 26, NULL, 9, NULL, NULL, NULL, NULL, 15),
   -- Gyarados - Roar - TM005
-  (130, 13000, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 14),
+  (130, 13000, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 16),
   -- Gyarados - Thunder Wave - TM008
-  (130, 13000, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 15),
+  (130, 13000, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 17),
   -- Gyarados - Ice Beam - TM013
-  (130, 13000, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 16),
+  (130, 13000, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 18),
   -- Gyarados - Ice Fang - TM015
-  (130, 13000, 423, 26, NULL, 2, NULL, NULL, 26002015, NULL, 17),
+  (130, 13000, 423, 26, NULL, 2, NULL, NULL, 26002015, NULL, 19),
   -- Gyarados - Protect - TM017
-  (130, 13000, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 18),
+  (130, 13000, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 20),
   -- Gyarados - Crunch - TM025
-  (130, 13000, 242, 26, NULL, 2, NULL, NULL, 26002025, NULL, 19),
+  (130, 13000, 242, 26, NULL, 2, NULL, NULL, 26002025, NULL, 21),
   -- Gyarados - Body Slam - TM033
-  (130, 13000, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 20),
+  (130, 13000, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 22),
   -- Gyarados - Endure - TM035
-  (130, 13000, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 21),
+  (130, 13000, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 23),
   -- Gyarados - Fire Blast - TM038
-  (130, 13000, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 22),
+  (130, 13000, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 24),
   -- Gyarados - Water Pulse - TM041
-  (130, 13000, 352, 26, NULL, 2, NULL, NULL, 26002041, NULL, 23),
+  (130, 13000, 352, 26, NULL, 2, NULL, NULL, 26002041, NULL, 25),
   -- Gyarados - Hyper Beam - TM044
-  (130, 13000, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 24),
+  (130, 13000, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 26),
   -- Gyarados - Icy Wind - TM049
-  (130, 13000, 196, 26, NULL, 2, NULL, NULL, 26002049, NULL, 25),
+  (130, 13000, 196, 26, NULL, 2, NULL, NULL, 26002049, NULL, 27),
   -- Gyarados - Giga Impact - TM055
-  (130, 13000, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 26),
+  (130, 13000, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 28),
   -- Gyarados - Double-Edge - TM056
-  (130, 13000, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 27),
+  (130, 13000, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 29),
   -- Gyarados - Iron Head - TM058
-  (130, 13000, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 28),
+  (130, 13000, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 30),
   -- Gyarados - Flamethrower - TM062
-  (130, 13000, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 29),
+  (130, 13000, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 31),
   -- Gyarados - Stone Edge - TM065
-  (130, 13000, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 30),
+  (130, 13000, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 32),
   -- Gyarados - Thunderbolt - TM067
-  (130, 13000, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 31),
+  (130, 13000, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 33),
   -- Gyarados - Earthquake - TM069
-  (130, 13000, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 32),
+  (130, 13000, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 34),
   -- Gyarados - Whirlpool - TM070
-  (130, 13000, 250, 26, NULL, 2, NULL, NULL, 26002070, NULL, 33),
+  (130, 13000, 250, 26, NULL, 2, NULL, NULL, 26002070, NULL, 35),
   -- Gyarados - Surf - TM073
-  (130, 13000, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 34),
+  (130, 13000, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 36),
   -- Gyarados - Dragon Pulse - TM075
-  (130, 13000, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 35),
+  (130, 13000, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 37),
   -- Gyarados - Bulldoze - TM078
-  (130, 13000, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 36),
+  (130, 13000, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 38),
   -- Gyarados - Hurricane - TM079
-  (130, 13000, 542, 26, NULL, 2, NULL, NULL, 26002079, NULL, 37),
+  (130, 13000, 542, 26, NULL, 2, NULL, NULL, 26002079, NULL, 39),
   -- Gyarados - Substitute - TM085
-  (130, 13000, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 38),
+  (130, 13000, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 40),
   -- Gyarados - Iron Tail - TM087
-  (130, 13000, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 39),
+  (130, 13000, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 41),
   -- Gyarados - Dark Pulse - TM090
-  (130, 13000, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 40),
+  (130, 13000, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 42),
   -- Gyarados - Outrage - TM093
-  (130, 13000, 200, 26, NULL, 2, NULL, NULL, 26002093, NULL, 41),
+  (130, 13000, 200, 26, NULL, 2, NULL, NULL, 26002093, NULL, 43),
   -- Gyarados - Taunt - TM095
-  (130, 13000, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 42),
+  (130, 13000, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 44),
   -- Gyarados - Hydro Pump - TM096
-  (130, 13000, 56, 26, NULL, 2, NULL, NULL, 26002096, NULL, 43),
+  (130, 13000, 56, 26, NULL, 2, NULL, NULL, 26002096, NULL, 45),
   -- Gyarados - Waterfall - TM098
-  (130, 13000, 127, 26, NULL, 2, NULL, NULL, 26002098, NULL, 44),
+  (130, 13000, 127, 26, NULL, 2, NULL, NULL, 26002098, NULL, 46),
   -- Gyarados - Blizzard - TM105
-  (130, 13000, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 45),
+  (130, 13000, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 47),
   -- Gyarados - Thunder - TM106
-  (130, 13000, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 46),
+  (130, 13000, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 48),
   -- Eevee - Tackle - Level 1
   (133, 13300, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Eevee - Tail Whip - Level 1
@@ -594,58 +598,68 @@ INSERT INTO reference.pokemon_learnsets (
   (134, 13400, 56, 26, NULL, 1, 50, NULL, NULL, NULL, 13),
   -- Vaporeon - Water Gun - Evolution
   (134, 13400, 55, 26, NULL, 7, NULL, NULL, NULL, NULL, 14),
+  -- Vaporeon - Charm - Reminder
+  (134, 13400, 204, 26, NULL, 9, NULL, NULL, NULL, NULL, 15),
+  -- Vaporeon - Double-Edge - Reminder
+  (134, 13400, 38, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
+  -- Vaporeon - Swift - Reminder
+  (134, 13400, 129, 26, NULL, 9, NULL, NULL, NULL, NULL, 17),
+  -- Vaporeon - Take Down - Reminder
+  (134, 13400, 36, 26, NULL, 9, NULL, NULL, NULL, NULL, 18),
+  -- Vaporeon - Wish - Reminder
+  (134, 13400, 273, 26, NULL, 9, NULL, NULL, NULL, NULL, 19),
   -- Vaporeon - Headbutt - TM001
-  (134, 13400, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 15),
+  (134, 13400, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 20),
   -- Vaporeon - Roar - TM005
-  (134, 13400, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 16),
+  (134, 13400, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 21),
   -- Vaporeon - Calm Mind - TM006
-  (134, 13400, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 17),
+  (134, 13400, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 22),
   -- Vaporeon - Flip Turn - TM009
-  (134, 13400, 812, 26, NULL, 2, NULL, NULL, 26002009, NULL, 18),
+  (134, 13400, 812, 26, NULL, 2, NULL, NULL, 26002009, NULL, 23),
   -- Vaporeon - Ice Beam - TM013
-  (134, 13400, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 19),
+  (134, 13400, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 24),
   -- Vaporeon - Protect - TM017
-  (134, 13400, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 20),
+  (134, 13400, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 25),
   -- Vaporeon - Swift - TM027
-  (134, 13400, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 21),
+  (134, 13400, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 26),
   -- Vaporeon - Dig - TM028
-  (134, 13400, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 22),
+  (134, 13400, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 27),
   -- Vaporeon - Body Slam - TM033
-  (134, 13400, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 23),
+  (134, 13400, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 28),
   -- Vaporeon - Endure - TM035
-  (134, 13400, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 24),
+  (134, 13400, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 29),
   -- Vaporeon - Water Pulse - TM041
-  (134, 13400, 352, 26, NULL, 2, NULL, NULL, 26002041, NULL, 25),
+  (134, 13400, 352, 26, NULL, 2, NULL, NULL, 26002041, NULL, 30),
   -- Vaporeon - Hyper Beam - TM044
-  (134, 13400, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 26),
+  (134, 13400, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 31),
   -- Vaporeon - Icy Wind - TM049
-  (134, 13400, 196, 26, NULL, 2, NULL, NULL, 26002049, NULL, 27),
+  (134, 13400, 196, 26, NULL, 2, NULL, NULL, 26002049, NULL, 32),
   -- Vaporeon - Giga Impact - TM055
-  (134, 13400, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 28),
+  (134, 13400, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 33),
   -- Vaporeon - Double-Edge - TM056
-  (134, 13400, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 29),
+  (134, 13400, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 34),
   -- Vaporeon - Whirlpool - TM070
-  (134, 13400, 250, 26, NULL, 2, NULL, NULL, 26002070, NULL, 30),
+  (134, 13400, 250, 26, NULL, 2, NULL, NULL, 26002070, NULL, 35),
   -- Vaporeon - Hyper Voice - TM071
-  (134, 13400, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 31),
+  (134, 13400, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 36),
   -- Vaporeon - Surf - TM073
-  (134, 13400, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 32),
+  (134, 13400, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 37),
   -- Vaporeon - Shadow Ball - TM074
-  (134, 13400, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 33),
+  (134, 13400, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 38),
   -- Vaporeon - Liquidation - TM076
-  (134, 13400, 710, 26, NULL, 2, NULL, NULL, 26002076, NULL, 34),
+  (134, 13400, 710, 26, NULL, 2, NULL, NULL, 26002076, NULL, 39),
   -- Vaporeon - Substitute - TM085
-  (134, 13400, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 35),
+  (134, 13400, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 40),
   -- Vaporeon - Iron Tail - TM087
-  (134, 13400, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 36),
+  (134, 13400, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 41),
   -- Vaporeon - Taunt - TM095
-  (134, 13400, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 37),
+  (134, 13400, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 42),
   -- Vaporeon - Hydro Pump - TM096
-  (134, 13400, 56, 26, NULL, 2, NULL, NULL, 26002096, NULL, 38),
+  (134, 13400, 56, 26, NULL, 2, NULL, NULL, 26002096, NULL, 43),
   -- Vaporeon - Waterfall - TM098
-  (134, 13400, 127, 26, NULL, 2, NULL, NULL, 26002098, NULL, 39),
+  (134, 13400, 127, 26, NULL, 2, NULL, NULL, 26002098, NULL, 44),
   -- Vaporeon - Blizzard - TM105
-  (134, 13400, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 40),
+  (134, 13400, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 45),
   -- Jolteon - Tackle - Level 1
   (135, 13500, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Jolteon - Tail Whip - Level 1
@@ -674,56 +688,68 @@ INSERT INTO reference.pokemon_learnsets (
   (135, 13500, 87, 26, NULL, 1, 50, NULL, NULL, NULL, 13),
   -- Jolteon - Thunder Shock - Evolution
   (135, 13500, 84, 26, NULL, 7, NULL, NULL, NULL, NULL, 14),
+  -- Jolteon - Charm - Reminder
+  (135, 13500, 204, 26, NULL, 9, NULL, NULL, NULL, NULL, 15),
+  -- Jolteon - Double-Edge - Reminder
+  (135, 13500, 38, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
+  -- Jolteon - Eerie Impulse - Reminder
+  (135, 13500, 598, 26, NULL, 9, NULL, NULL, NULL, NULL, 17),
+  -- Jolteon - Swift - Reminder
+  (135, 13500, 129, 26, NULL, 9, NULL, NULL, NULL, NULL, 18),
+  -- Jolteon - Take Down - Reminder
+  (135, 13500, 36, 26, NULL, 9, NULL, NULL, NULL, NULL, 19),
+  -- Jolteon - Wish - Reminder
+  (135, 13500, 273, 26, NULL, 9, NULL, NULL, NULL, NULL, 20),
   -- Jolteon - Headbutt - TM001
-  (135, 13500, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 15),
+  (135, 13500, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 21),
   -- Jolteon - Roar - TM005
-  (135, 13500, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 16),
+  (135, 13500, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 22),
   -- Jolteon - Calm Mind - TM006
-  (135, 13500, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 17),
+  (135, 13500, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 23),
   -- Jolteon - Thunder Wave - TM008
-  (135, 13500, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 18),
+  (135, 13500, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 24),
   -- Jolteon - Light Screen - TM016
-  (135, 13500, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 19),
+  (135, 13500, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 25),
   -- Jolteon - Protect - TM017
-  (135, 13500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 20),
+  (135, 13500, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 26),
   -- Jolteon - Thunder Fang - TM021
-  (135, 13500, 422, 26, NULL, 2, NULL, NULL, 26002021, NULL, 21),
+  (135, 13500, 422, 26, NULL, 2, NULL, NULL, 26002021, NULL, 27),
   -- Jolteon - Swift - TM027
-  (135, 13500, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 22),
+  (135, 13500, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 28),
   -- Jolteon - Dig - TM028
-  (135, 13500, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 23),
+  (135, 13500, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 29),
   -- Jolteon - Body Slam - TM033
-  (135, 13500, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 24),
+  (135, 13500, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 30),
   -- Jolteon - Endure - TM035
-  (135, 13500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 25),
+  (135, 13500, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 31),
   -- Jolteon - Discharge - TM039
-  (135, 13500, 435, 26, NULL, 2, NULL, NULL, 26002039, NULL, 26),
+  (135, 13500, 435, 26, NULL, 2, NULL, NULL, 26002039, NULL, 32),
   -- Jolteon - Hyper Beam - TM044
-  (135, 13500, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 27),
+  (135, 13500, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 33),
   -- Jolteon - Agility - TM047
-  (135, 13500, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 28),
+  (135, 13500, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 34),
   -- Jolteon - Giga Impact - TM055
-  (135, 13500, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 29),
+  (135, 13500, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 35),
   -- Jolteon - Double-Edge - TM056
-  (135, 13500, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 30),
+  (135, 13500, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 36),
   -- Jolteon - Volt Switch - TM066
-  (135, 13500, 521, 26, NULL, 2, NULL, NULL, 26002066, NULL, 31),
+  (135, 13500, 521, 26, NULL, 2, NULL, NULL, 26002066, NULL, 37),
   -- Jolteon - Thunderbolt - TM067
-  (135, 13500, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 32),
+  (135, 13500, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 38),
   -- Jolteon - Hyper Voice - TM071
-  (135, 13500, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 33),
+  (135, 13500, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 39),
   -- Jolteon - Shadow Ball - TM074
-  (135, 13500, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 34),
+  (135, 13500, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 40),
   -- Jolteon - Substitute - TM085
-  (135, 13500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 35),
+  (135, 13500, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 41),
   -- Jolteon - Wild Charge - TM086
-  (135, 13500, 528, 26, NULL, 2, NULL, NULL, 26002086, NULL, 36),
+  (135, 13500, 528, 26, NULL, 2, NULL, NULL, 26002086, NULL, 42),
   -- Jolteon - Iron Tail - TM087
-  (135, 13500, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 37),
+  (135, 13500, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 43),
   -- Jolteon - Electroweb - TM101
-  (135, 13500, 527, 26, NULL, 2, NULL, NULL, 26002101, NULL, 38),
+  (135, 13500, 527, 26, NULL, 2, NULL, NULL, 26002101, NULL, 44),
   -- Jolteon - Thunder - TM106
-  (135, 13500, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 39),
+  (135, 13500, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 45),
   -- Flareon - Tackle - Level 1
   (136, 13600, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Flareon - Tail Whip - Level 1
@@ -750,54 +776,64 @@ INSERT INTO reference.pokemon_learnsets (
   (136, 13600, 394, 26, NULL, 1, 50, NULL, NULL, NULL, 12),
   -- Flareon - Ember - Evolution
   (136, 13600, 52, 26, NULL, 7, NULL, NULL, NULL, NULL, 13),
+  -- Flareon - Charm - Reminder
+  (136, 13600, 204, 26, NULL, 9, NULL, NULL, NULL, NULL, 14),
+  -- Flareon - Double-Edge - Reminder
+  (136, 13600, 38, 26, NULL, 9, NULL, NULL, NULL, NULL, 15),
+  -- Flareon - Swift - Reminder
+  (136, 13600, 129, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
+  -- Flareon - Take Down - Reminder
+  (136, 13600, 36, 26, NULL, 9, NULL, NULL, NULL, NULL, 17),
+  -- Flareon - Wish - Reminder
+  (136, 13600, 273, 26, NULL, 9, NULL, NULL, NULL, NULL, 18),
   -- Flareon - Headbutt - TM001
-  (136, 13600, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 14),
+  (136, 13600, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 19),
   -- Flareon - Roar - TM005
-  (136, 13600, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 15),
+  (136, 13600, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 20),
   -- Flareon - Calm Mind - TM006
-  (136, 13600, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 16),
+  (136, 13600, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 21),
   -- Flareon - Fire Fang - TM014
-  (136, 13600, 424, 26, NULL, 2, NULL, NULL, 26002014, NULL, 17),
+  (136, 13600, 424, 26, NULL, 2, NULL, NULL, 26002014, NULL, 22),
   -- Flareon - Protect - TM017
-  (136, 13600, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 18),
+  (136, 13600, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 23),
   -- Flareon - Swift - TM027
-  (136, 13600, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 19),
+  (136, 13600, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 24),
   -- Flareon - Dig - TM028
-  (136, 13600, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 20),
+  (136, 13600, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 25),
   -- Flareon - Swords Dance - TM030
-  (136, 13600, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 21),
+  (136, 13600, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 26),
   -- Flareon - Body Slam - TM033
-  (136, 13600, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 22),
+  (136, 13600, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 27),
   -- Flareon - Endure - TM035
-  (136, 13600, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 23),
+  (136, 13600, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 28),
   -- Flareon - Fire Blast - TM038
-  (136, 13600, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 24),
+  (136, 13600, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 29),
   -- Flareon - Hyper Beam - TM044
-  (136, 13600, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 25),
+  (136, 13600, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 30),
   -- Flareon - Giga Impact - TM055
-  (136, 13600, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 26),
+  (136, 13600, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 31),
   -- Flareon - Double-Edge - TM056
-  (136, 13600, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 27),
+  (136, 13600, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 32),
   -- Flareon - Will-O-Wisp - TM057
-  (136, 13600, 261, 26, NULL, 2, NULL, NULL, 26002057, NULL, 28),
+  (136, 13600, 261, 26, NULL, 2, NULL, NULL, 26002057, NULL, 33),
   -- Flareon - Flamethrower - TM062
-  (136, 13600, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 29),
+  (136, 13600, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 34),
   -- Flareon - Heat Wave - TM068
-  (136, 13600, 257, 26, NULL, 2, NULL, NULL, 26002068, NULL, 30),
+  (136, 13600, 257, 26, NULL, 2, NULL, NULL, 26002068, NULL, 35),
   -- Flareon - Hyper Voice - TM071
-  (136, 13600, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 31),
+  (136, 13600, 304, 26, NULL, 2, NULL, NULL, 26002071, NULL, 36),
   -- Flareon - Fire Spin - TM072
-  (136, 13600, 83, 26, NULL, 2, NULL, NULL, 26002072, NULL, 32),
+  (136, 13600, 83, 26, NULL, 2, NULL, NULL, 26002072, NULL, 37),
   -- Flareon - Shadow Ball - TM074
-  (136, 13600, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 33),
+  (136, 13600, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 38),
   -- Flareon - Substitute - TM085
-  (136, 13600, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 34),
+  (136, 13600, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 39),
   -- Flareon - Iron Tail - TM087
-  (136, 13600, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 35),
+  (136, 13600, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 40),
   -- Flareon - Taunt - TM095
-  (136, 13600, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 36),
+  (136, 13600, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 41),
   -- Flareon - Flare Blitz - TM104
-  (136, 13600, 394, 26, NULL, 2, NULL, NULL, 26002104, NULL, 37),
+  (136, 13600, 394, 26, NULL, 2, NULL, NULL, 26002104, NULL, 42),
   -- Aerodactyl - Bite - Level 1
   (142, 14200, 44, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Aerodactyl - Steel Wing - Level 1
@@ -1062,92 +1098,98 @@ INSERT INTO reference.pokemon_learnsets (
   (149, 14900, 63, 26, NULL, 1, 60, NULL, NULL, NULL, 13),
   -- Dragonite - Hurricane - Evolution
   (149, 14900, 542, 26, NULL, 7, NULL, NULL, NULL, NULL, 14),
+  -- Dragonite - Fire Punch - Reminder
+  (149, 14900, 7, 26, NULL, 9, NULL, NULL, NULL, NULL, 15),
+  -- Dragonite - Thunder Punch - Reminder
+  (149, 14900, 9, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
+  -- Dragonite - Wing Attack - Reminder
+  (149, 14900, 17, 26, NULL, 9, NULL, NULL, NULL, NULL, 17),
   -- Dragonite - Dragon Claw - TM002
-  (149, 14900, 337, 26, NULL, 2, NULL, NULL, 26002002, NULL, 15),
+  (149, 14900, 337, 26, NULL, 2, NULL, NULL, 26002002, NULL, 18),
   -- Dragonite - Roar - TM005
-  (149, 14900, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 16),
+  (149, 14900, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 19),
   -- Dragonite - Thunder Wave - TM008
-  (149, 14900, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 17),
+  (149, 14900, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 20),
   -- Dragonite - Brick Break - TM010
-  (149, 14900, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 18),
+  (149, 14900, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 21),
   -- Dragonite - Rock Slide - TM012
-  (149, 14900, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 19),
+  (149, 14900, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 22),
   -- Dragonite - Ice Beam - TM013
-  (149, 14900, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 20),
+  (149, 14900, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 23),
   -- Dragonite - Light Screen - TM016
-  (149, 14900, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 21),
+  (149, 14900, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 24),
   -- Dragonite - Protect - TM017
-  (149, 14900, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 22),
+  (149, 14900, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 25),
   -- Dragonite - Aerial Ace - TM022
-  (149, 14900, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 23),
+  (149, 14900, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 26),
   -- Dragonite - Thunder Punch - TM023
-  (149, 14900, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 24),
+  (149, 14900, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 27),
   -- Dragonite - Ice Punch - TM024
-  (149, 14900, 8, 26, NULL, 2, NULL, NULL, 26002024, NULL, 25),
+  (149, 14900, 8, 26, NULL, 2, NULL, NULL, 26002024, NULL, 28),
   -- Dragonite - Swift - TM027
-  (149, 14900, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 26),
+  (149, 14900, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 29),
   -- Dragonite - Fire Punch - TM029
-  (149, 14900, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 27),
+  (149, 14900, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 30),
   -- Dragonite - Endure - TM035
-  (149, 14900, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 28),
+  (149, 14900, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 31),
   -- Dragonite - Rock Tomb - TM036
-  (149, 14900, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 29),
+  (149, 14900, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 32),
   -- Dragonite - Fire Blast - TM038
-  (149, 14900, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 30),
+  (149, 14900, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 33),
   -- Dragonite - Water Pulse - TM041
-  (149, 14900, 352, 26, NULL, 2, NULL, NULL, 26002041, NULL, 31),
+  (149, 14900, 352, 26, NULL, 2, NULL, NULL, 26002041, NULL, 34),
   -- Dragonite - Fly - TM043
-  (149, 14900, 19, 26, NULL, 2, NULL, NULL, 26002043, NULL, 32),
+  (149, 14900, 19, 26, NULL, 2, NULL, NULL, 26002043, NULL, 35),
   -- Dragonite - Hyper Beam - TM044
-  (149, 14900, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 33),
+  (149, 14900, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 36),
   -- Dragonite - Agility - TM047
-  (149, 14900, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 34),
+  (149, 14900, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 37),
   -- Dragonite - Safeguard - TM051
-  (149, 14900, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 35),
+  (149, 14900, 219, 26, NULL, 2, NULL, NULL, 26002051, NULL, 38),
   -- Dragonite - Draco Meteor - TM054
-  (149, 14900, 434, 26, NULL, 2, NULL, NULL, 26002054, NULL, 36),
+  (149, 14900, 434, 26, NULL, 2, NULL, NULL, 26002054, NULL, 39),
   -- Dragonite - Giga Impact - TM055
-  (149, 14900, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 37),
+  (149, 14900, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 40),
   -- Dragonite - Iron Head - TM058
-  (149, 14900, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 38),
+  (149, 14900, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 41),
   -- Dragonite - Flamethrower - TM062
-  (149, 14900, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 39),
+  (149, 14900, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 42),
   -- Dragonite - Stone Edge - TM065
-  (149, 14900, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 40),
+  (149, 14900, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 43),
   -- Dragonite - Thunderbolt - TM067
-  (149, 14900, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 41),
+  (149, 14900, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 44),
   -- Dragonite - Heat Wave - TM068
-  (149, 14900, 257, 26, NULL, 2, NULL, NULL, 26002068, NULL, 42),
+  (149, 14900, 257, 26, NULL, 2, NULL, NULL, 26002068, NULL, 45),
   -- Dragonite - Earthquake - TM069
-  (149, 14900, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 43),
+  (149, 14900, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 46),
   -- Dragonite - Whirlpool - TM070
-  (149, 14900, 250, 26, NULL, 2, NULL, NULL, 26002070, NULL, 44),
+  (149, 14900, 250, 26, NULL, 2, NULL, NULL, 26002070, NULL, 47),
   -- Dragonite - Fire Spin - TM072
-  (149, 14900, 83, 26, NULL, 2, NULL, NULL, 26002072, NULL, 45),
+  (149, 14900, 83, 26, NULL, 2, NULL, NULL, 26002072, NULL, 48),
   -- Dragonite - Surf - TM073
-  (149, 14900, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 46),
+  (149, 14900, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 49),
   -- Dragonite - Dragon Pulse - TM075
-  (149, 14900, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 47),
+  (149, 14900, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 50),
   -- Dragonite - Hurricane - TM079
-  (149, 14900, 542, 26, NULL, 2, NULL, NULL, 26002079, NULL, 48),
+  (149, 14900, 542, 26, NULL, 2, NULL, NULL, 26002079, NULL, 51),
   -- Dragonite - Substitute - TM085
-  (149, 14900, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 49),
+  (149, 14900, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 52),
   -- Dragonite - Outrage - TM093
-  (149, 14900, 200, 26, NULL, 2, NULL, NULL, 26002093, NULL, 50),
+  (149, 14900, 200, 26, NULL, 2, NULL, NULL, 26002093, NULL, 53),
   -- Dragonite - Whirlwind - TM094
-  (149, 14900, 18, 26, NULL, 2, NULL, NULL, 26002094, NULL, 51),
+  (149, 14900, 18, 26, NULL, 2, NULL, NULL, 26002094, NULL, 54),
   -- Dragonite - Hydro Pump - TM096
-  (149, 14900, 56, 26, NULL, 2, NULL, NULL, 26002096, NULL, 52),
+  (149, 14900, 56, 26, NULL, 2, NULL, NULL, 26002096, NULL, 55),
   -- Dragonite - Waterfall - TM098
-  (149, 14900, 127, 26, NULL, 2, NULL, NULL, 26002098, NULL, 53),
+  (149, 14900, 127, 26, NULL, 2, NULL, NULL, 26002098, NULL, 56),
   -- Dragonite - Metronome - TM099
-  (149, 14900, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 54),
+  (149, 14900, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 57),
   -- Dragonite - Focus Blast - TM102
-  (149, 14900, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 55),
+  (149, 14900, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 58),
   -- Dragonite - Blizzard - TM105
-  (149, 14900, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 56),
+  (149, 14900, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 59),
   -- Dragonite - Thunder - TM106
-  (149, 14900, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 57),
+  (149, 14900, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 60),
   -- Mewtwo - Confusion - Level 1
   (150, 15000, 93, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Mewtwo - Swift - Level 1

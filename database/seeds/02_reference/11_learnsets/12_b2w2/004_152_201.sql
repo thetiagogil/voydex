@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black 2 / White 2
 -- Pokémon: #152-#201
--- Rows: 3048
+-- Rows: 3042
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black 2 / White 2 seed.
@@ -3924,58 +3924,46 @@ VALUES
   (183, 18300, 187, 12, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Marill - Body Slam - Egg Move
   (183, 18300, 34, 12, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Marill - Encore - Egg Move
-  (183, 18300, 227, 12, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Marill - Fake Tears - Egg Move
-  (183, 18300, 313, 12, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Marill - Future Sight - Egg Move
-  (183, 18300, 248, 12, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (183, 18300, 248, 12, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Marill - Muddy Water - Egg Move
-  (183, 18300, 330, 12, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (183, 18300, 330, 12, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Marill - Perish Song - Egg Move
-  (183, 18300, 195, 12, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (183, 18300, 195, 12, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Marill - Present - Egg Move
-  (183, 18300, 217, 12, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (183, 18300, 217, 12, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Marill - Refresh - Egg Move
-  (183, 18300, 287, 12, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Marill - Sing - Egg Move
-  (183, 18300, 47, 12, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Marill - Slam - Egg Move
-  (183, 18300, 21, 12, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Marill - Soak - Egg Move
-  (183, 18300, 487, 12, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (183, 18300, 287, 12, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Marill - Superpower - Egg Move
-  (183, 18300, 276, 12, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (183, 18300, 276, 12, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Marill - Supersonic - Egg Move
-  (183, 18300, 48, 12, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Marill - Tickle - Egg Move
-  (183, 18300, 321, 12, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (183, 18300, 48, 12, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Marill - Water Sport - Egg Move
-  (183, 18300, 346, 12, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (183, 18300, 346, 12, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Marill - Aqua Tail - Move Tutor
-  (183, 18300, 401, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 62),
+  (183, 18300, 401, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 56),
   -- Marill - Bounce - Move Tutor
-  (183, 18300, 340, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 63),
+  (183, 18300, 340, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 57),
   -- Marill - Covet - Move Tutor
-  (183, 18300, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 64),
+  (183, 18300, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 58),
   -- Marill - Helping Hand - Move Tutor
-  (183, 18300, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
+  (183, 18300, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
   -- Marill - Hyper Voice - Move Tutor
-  (183, 18300, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
+  (183, 18300, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
   -- Marill - Ice Punch - Move Tutor
-  (183, 18300, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
+  (183, 18300, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 61),
   -- Marill - Icy Wind - Move Tutor
-  (183, 18300, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
+  (183, 18300, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 62),
   -- Marill - Iron Tail - Move Tutor
-  (183, 18300, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
+  (183, 18300, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 63),
   -- Marill - Knock Off - Move Tutor
-  (183, 18300, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
+  (183, 18300, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 64),
   -- Marill - Sleep Talk - Move Tutor
-  (183, 18300, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
+  (183, 18300, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
   -- Marill - Snore - Move Tutor
-  (183, 18300, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
+  (183, 18300, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
   -- Marill - Superpower - Move Tutor
-  (183, 18300, 276, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
+  (183, 18300, 276, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Azumarill - Bubble - Level 1

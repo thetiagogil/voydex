@@ -52,7 +52,9 @@ VALUES
   -- Night Shade Generation IV
   (101, 4, 14, NULL, 100, 15, 0, 'special', 'Deals damage equal to the user''s level.'),
   -- Recover Generation IV
-  (105, 4, 1, NULL, NULL, 5, 0, 'status', 'Restores half of the user''s max HP.'),
+  (105, 4, 1, NULL, NULL, 10, 0, 'status', 'Restores half of the user''s max HP.'),
+  -- Bide Generation IV
+  (117, 4, 1, NULL, NULL, 10, 1, 'physical', 'Endures attacks for two turns, then hits back for double the damage taken.'),
   -- Smog Generation IV
   (123, 4, 8, 20, 70, 20, 0, 'special', 'May poison the target (40% chance).'),
   -- Sludge Generation IV
@@ -71,8 +73,14 @@ VALUES
   (152, 4, 3, 90, 85, 10, 0, 'physical', 'Has a high critical-hit ratio.'),
   -- Tri Attack Generation IV
   (161, 4, 1, 80, 100, 10, 0, 'special', 'May burn, freeze or paralyze the target (20% chance).'),
+  -- Struggle Generation IV
+  (165, 4, 1, 50, NULL, 1, 0, 'physical', 'Used only when no move has PP left. The user loses 1/4 of its max HP. In Gen 1-3 the recoil came from damage dealt.'),
   -- Thief Generation IV
   (168, 4, 16, 40, 100, 10, 0, 'physical', 'Steals the target''s held item if the user holds none.'),
+  -- Mind Reader Generation IV
+  (170, 4, 1, NULL, NULL, 5, 0, 'status', 'Makes the user''s next move certain to hit the target.'),
+  -- Nightmare Generation IV
+  (171, 4, 14, NULL, 100, 15, 0, 'status', 'A sleeping target loses 1/4 of its max HP each turn.'),
   -- Flame Wheel Generation IV
   (172, 4, 2, 60, 100, 25, 0, 'physical', 'May burn the target (10% chance). Thaws the user if frozen.'),
   -- Snore Generation IV
@@ -87,6 +95,10 @@ VALUES
   (189, 4, 9, 20, 100, 10, 0, 'special', 'Lowers the target''s accuracy by one stage.'),
   -- Zap Cannon Generation IV
   (192, 4, 4, 120, 50, 5, 0, 'special', 'Paralyzes the target if it hits.'),
+  -- Foresight Generation IV
+  (193, 4, 1, NULL, NULL, 40, 0, 'status', 'Lets Normal and Fighting moves hit a Ghost target and ignores its evasion.'),
+  -- Lock-On Generation IV
+  (199, 4, 1, NULL, NULL, 5, 0, 'status', 'Makes the user''s next move certain to hit the target.'),
   -- Outrage Generation IV
   (200, 4, 15, 120, 100, 15, 0, 'physical', 'Attacks for two to three turns in a row, then confuses the user.'),
   -- Giga Drain Generation IV
@@ -115,6 +127,8 @@ VALUES
   (254, 4, 1, NULL, NULL, 20, 0, 'status', 'Stores power up to three times, raising Defense and Sp. Def by one stage each time.'),
   -- Spit Up Generation IV
   (255, 4, 1, NULL, 100, 10, 0, 'special', 'Releases stored power. Stronger the more times the user used Stockpile.'),
+  -- Memento Generation IV
+  (262, 4, 16, NULL, 100, 10, 0, 'status', 'The user faints to lower the target''s Attack and Sp. Atk by two stages.'),
   -- Knock Off Generation IV
   (282, 4, 16, 20, 100, 20, 0, 'physical', 'Makes the target lose its held item for the rest of the battle.'),
   -- Dive Generation IV
@@ -131,6 +145,8 @@ VALUES
   (311, 4, 1, 50, 100, 10, 0, 'special', 'Doubles in power and changes type to match the weather.'),
   -- Air Cutter Generation IV
   (314, 4, 10, 55, 95, 25, 0, 'special', 'Has a high critical-hit ratio.'),
+  -- Odor Sleuth Generation IV
+  (316, 4, 1, NULL, NULL, 40, 0, 'status', 'Lets Normal and Fighting moves hit a Ghost target and ignores its evasion.'),
   -- Silver Wind Generation IV
   (318, 4, 12, 60, 100, 5, 0, 'special', 'May raise all of the user''s stats by one stage (10% chance).'),
   -- Signal Beam Generation IV

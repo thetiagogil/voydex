@@ -60,9 +60,9 @@ VALUES
   -- Galarian Linoone
   (26401, 264, 'galarian-linoone', 'Galarian Linoone', 8, FALSE, 2, 5, 325, NULL, NULL),
   -- Dialga (Origin Forme)
-  (48301, 483, 'dialga-origin', 'Dialga (Origin Forme)', 8, FALSE, 2, 70, 8487, NULL, NULL),
+  (48301, 483, 'dialga-origin', 'Dialga (Origin Forme)', 8, FALSE, 2, 70, 8500, NULL, NULL),
   -- Palkia (Origin Forme)
-  (48401, 484, 'palkia-origin', 'Palkia (Origin Forme)', 8, FALSE, 2, 63, 6590, NULL, NULL),
+  (48401, 484, 'palkia-origin', 'Palkia (Origin Forme)', 8, FALSE, 2, 63, 6600, NULL, NULL),
   -- Hisuian Samurott
   (50301, 503, 'hisuian-samurott', 'Hisuian Samurott', 8, FALSE, 2, 15, 582, NULL, NULL),
   -- Hisuian Lilligant

@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black / White
 -- Pokémon: #101-#151
--- Rows: 2719
+-- Rows: 2714
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black / White seed.
@@ -1504,16 +1504,14 @@ VALUES
   (113, 11300, 215, 11, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Chansey - Helping Hand - Egg Move
   (113, 11300, 270, 11, NULL, 5, NULL, NULL, NULL, NULL, 72),
-  -- Chansey - Last Resort - Egg Move
-  (113, 11300, 387, 11, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Chansey - Metronome - Egg Move
-  (113, 11300, 118, 11, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  (113, 11300, 118, 11, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Chansey - Mud Bomb - Egg Move
-  (113, 11300, 426, 11, NULL, 5, NULL, NULL, NULL, NULL, 75),
+  (113, 11300, 426, 11, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Chansey - Natural Gift - Egg Move
-  (113, 11300, 363, 11, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (113, 11300, 363, 11, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Chansey - Present - Egg Move
-  (113, 11300, 217, 11, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (113, 11300, 217, 11, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Tangela - Ingrain - Level 1
   (114, 11400, 275, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tangela - Constrict - Level 1
@@ -2410,34 +2408,30 @@ VALUES
   (122, 12200, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 64),
   -- Mr. Mime - Trick Room - TM92
   (122, 12200, 433, 11, NULL, 2, NULL, NULL, 11002092, NULL, 65),
-  -- Mr. Mime - Charm - Egg Move
-  (122, 12200, 204, 11, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Mr. Mime - Confuse Ray - Egg Move
-  (122, 12200, 109, 11, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (122, 12200, 109, 11, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Mr. Mime - Fake Out - Egg Move
-  (122, 12200, 252, 11, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (122, 12200, 252, 11, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Mr. Mime - Future Sight - Egg Move
-  (122, 12200, 248, 11, NULL, 5, NULL, NULL, NULL, NULL, 69),
-  -- Mr. Mime - Healing Wish - Egg Move
-  (122, 12200, 361, 11, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  (122, 12200, 248, 11, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Mr. Mime - Hypnosis - Egg Move
-  (122, 12200, 95, 11, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  (122, 12200, 95, 11, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Mr. Mime - Icy Wind - Egg Move
-  (122, 12200, 196, 11, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  (122, 12200, 196, 11, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Mr. Mime - Magic Room - Egg Move
-  (122, 12200, 478, 11, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  (122, 12200, 478, 11, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Mr. Mime - Mimic - Egg Move
-  (122, 12200, 102, 11, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  (122, 12200, 102, 11, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Mr. Mime - Nasty Plot - Egg Move
-  (122, 12200, 417, 11, NULL, 5, NULL, NULL, NULL, NULL, 75),
+  (122, 12200, 417, 11, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Mr. Mime - Power Split - Egg Move
-  (122, 12200, 471, 11, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (122, 12200, 471, 11, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Mr. Mime - Teeter Dance - Egg Move
-  (122, 12200, 298, 11, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (122, 12200, 298, 11, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mr. Mime - Trick - Egg Move
-  (122, 12200, 271, 11, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  (122, 12200, 271, 11, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Mr. Mime - Wake-Up Slap - Egg Move
-  (122, 12200, 358, 11, NULL, 5, NULL, NULL, NULL, NULL, 79),
+  (122, 12200, 358, 11, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Scyther - Vacuum Wave - Level 1
   (123, 12300, 410, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Scyther - Quick Attack - Level 1
@@ -4474,12 +4468,8 @@ VALUES
   (143, 14300, 363, 11, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Snorlax - Pursuit - Egg Move
   (143, 14300, 228, 11, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Snorlax - Self-Destruct - Egg Move
-  (143, 14300, 120, 11, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Snorlax - Whirlwind - Egg Move
-  (143, 14300, 18, 11, NULL, 5, NULL, NULL, NULL, NULL, 68),
-  -- Snorlax - Zen Headbutt - Egg Move
-  (143, 14300, 428, 11, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (143, 14300, 18, 11, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Articuno - Gust - Level 1
   (144, 14400, 16, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Articuno - Powder Snow - Level 1

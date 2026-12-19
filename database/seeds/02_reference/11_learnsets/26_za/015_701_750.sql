@@ -4,7 +4,7 @@
 -- Primary: Bulbapedia Pokémon Legends: Z-A Generation IX learnset raw pages.
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Base ZA rows include numeric level-up, evolution-learned, and TM001-TM107 rows for Pokémon/forms available in the base ZA scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -562,74 +562,76 @@ INSERT INTO reference.pokemon_learnsets (
   (706, 70601, 57, 26, NULL, 1, 56, NULL, NULL, NULL, 17),
   -- Hisuian Goodra - Sludge Wave - Level 58
   (706, 70601, 482, 26, NULL, 1, 58, NULL, NULL, NULL, 18),
+  -- Hisuian Goodra - Breaking Swipe - Reminder
+  (706, 70601, 784, 26, NULL, 9, NULL, NULL, NULL, NULL, 19),
   -- Hisuian Goodra - Dragon Claw - TM002
-  (706, 70601, 337, 26, NULL, 2, NULL, NULL, 26002002, NULL, 19),
+  (706, 70601, 337, 26, NULL, 2, NULL, NULL, 26002002, NULL, 20),
   -- Hisuian Goodra - Toxic - TM007
-  (706, 70601, 92, 26, NULL, 2, NULL, NULL, 26002007, NULL, 20),
+  (706, 70601, 92, 26, NULL, 2, NULL, NULL, 26002007, NULL, 21),
   -- Hisuian Goodra - Rock Slide - TM012
-  (706, 70601, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 21),
+  (706, 70601, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 22),
   -- Hisuian Goodra - Ice Beam - TM013
-  (706, 70601, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 22),
+  (706, 70601, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 23),
   -- Hisuian Goodra - Protect - TM017
-  (706, 70601, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 23),
+  (706, 70601, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 24),
   -- Hisuian Goodra - Thunder Punch - TM023
-  (706, 70601, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 24),
+  (706, 70601, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 25),
   -- Hisuian Goodra - Fire Punch - TM029
-  (706, 70601, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 25),
+  (706, 70601, 7, 26, NULL, 2, NULL, NULL, 26002029, NULL, 26),
   -- Hisuian Goodra - Body Slam - TM033
-  (706, 70601, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 26),
+  (706, 70601, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 27),
   -- Hisuian Goodra - Endure - TM035
-  (706, 70601, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 27),
+  (706, 70601, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 28),
   -- Hisuian Goodra - Rock Tomb - TM036
-  (706, 70601, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 28),
+  (706, 70601, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 29),
   -- Hisuian Goodra - Fire Blast - TM038
-  (706, 70601, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 29),
+  (706, 70601, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 30),
   -- Hisuian Goodra - Water Pulse - TM041
-  (706, 70601, 352, 26, NULL, 2, NULL, NULL, 26002041, NULL, 30),
+  (706, 70601, 352, 26, NULL, 2, NULL, NULL, 26002041, NULL, 31),
   -- Hisuian Goodra - Hyper Beam - TM044
-  (706, 70601, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 31),
+  (706, 70601, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 32),
   -- Hisuian Goodra - Knock Off - TM045
-  (706, 70601, 282, 26, NULL, 2, NULL, NULL, 26002045, NULL, 32),
+  (706, 70601, 282, 26, NULL, 2, NULL, NULL, 26002045, NULL, 33),
   -- Hisuian Goodra - Mud Shot - TM046
-  (706, 70601, 341, 26, NULL, 2, NULL, NULL, 26002046, NULL, 33),
+  (706, 70601, 341, 26, NULL, 2, NULL, NULL, 26002046, NULL, 34),
   -- Hisuian Goodra - Sludge Bomb - TM053
-  (706, 70601, 188, 26, NULL, 2, NULL, NULL, 26002053, NULL, 34),
+  (706, 70601, 188, 26, NULL, 2, NULL, NULL, 26002053, NULL, 35),
   -- Hisuian Goodra - Draco Meteor - TM054
-  (706, 70601, 434, 26, NULL, 2, NULL, NULL, 26002054, NULL, 35),
+  (706, 70601, 434, 26, NULL, 2, NULL, NULL, 26002054, NULL, 36),
   -- Hisuian Goodra - Giga Impact - TM055
-  (706, 70601, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 36),
+  (706, 70601, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 37),
   -- Hisuian Goodra - Iron Head - TM058
-  (706, 70601, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 37),
+  (706, 70601, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 38),
   -- Hisuian Goodra - Flamethrower - TM062
-  (706, 70601, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 38),
+  (706, 70601, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 39),
   -- Hisuian Goodra - Thunderbolt - TM067
-  (706, 70601, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 39),
+  (706, 70601, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 40),
   -- Hisuian Goodra - Earthquake - TM069
-  (706, 70601, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 40),
+  (706, 70601, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 41),
   -- Hisuian Goodra - Surf - TM073
-  (706, 70601, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 41),
+  (706, 70601, 57, 26, NULL, 2, NULL, NULL, 26002073, NULL, 42),
   -- Hisuian Goodra - Dragon Pulse - TM075
-  (706, 70601, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 42),
+  (706, 70601, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 43),
   -- Hisuian Goodra - Bulldoze - TM078
-  (706, 70601, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 43),
+  (706, 70601, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 44),
   -- Hisuian Goodra - Iron Defense - TM080
-  (706, 70601, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 44),
+  (706, 70601, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 45),
   -- Hisuian Goodra - Flash Cannon - TM084
-  (706, 70601, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 45),
+  (706, 70601, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 46),
   -- Hisuian Goodra - Substitute - TM085
-  (706, 70601, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 46),
+  (706, 70601, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 47),
   -- Hisuian Goodra - Iron Tail - TM087
-  (706, 70601, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 47),
+  (706, 70601, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 48),
   -- Hisuian Goodra - Curse - TM091
-  (706, 70601, 174, 26, NULL, 2, NULL, NULL, 26002091, NULL, 48),
+  (706, 70601, 174, 26, NULL, 2, NULL, NULL, 26002091, NULL, 49),
   -- Hisuian Goodra - Outrage - TM093
-  (706, 70601, 200, 26, NULL, 2, NULL, NULL, 26002093, NULL, 49),
+  (706, 70601, 200, 26, NULL, 2, NULL, NULL, 26002093, NULL, 50),
   -- Hisuian Goodra - Hydro Pump - TM096
-  (706, 70601, 56, 26, NULL, 2, NULL, NULL, 26002096, NULL, 50),
+  (706, 70601, 56, 26, NULL, 2, NULL, NULL, 26002096, NULL, 51),
   -- Hisuian Goodra - Blizzard - TM105
-  (706, 70601, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 51),
+  (706, 70601, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 52),
   -- Hisuian Goodra - Thunder - TM106
-  (706, 70601, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 52),
+  (706, 70601, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 53),
   -- Klefki - Tackle - Level 1
   (707, 70700, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Klefki - Fairy Wind - Level 8

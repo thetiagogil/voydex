@@ -74,7 +74,7 @@ export function assertPokemonIdentityRows(context, tableRows) {
     {
       count: 1025,
       sha256:
-        "48ea6215d4f93155c25a9f57bb9a1b174027cb7fd79a7f0788c092f8c32ebfd6",
+        "d2f5bf38baf92bc8d58631937f0534392cbc3d40b29f90379c54a52f6a80155c",
     },
   );
   assertSourceVerifiedRowsetFingerprint(
@@ -99,7 +99,7 @@ export function assertPokemonIdentityRows(context, tableRows) {
     {
       count: 1456,
       sha256:
-        "d91f2063639ba8f7a5c7be7d175587d494d5fe4261b5af4e07edccd44c26014e",
+        "df354e18d6e97e674e4b04d19f0a49f431ea487d712d77ff76975081a2f341b6",
     },
   );
   if (familyRows.length !== 541) {
@@ -1164,14 +1164,14 @@ export function assertPokemonAttributeRows(context, tableRows) {
       a.form_id - b.form_id ||
       a.generation_start_id - b.generation_start_id,
     {
-      count: 2562,
+      count: 2564,
       sha256:
-        "f7244d1b87c23674d10f2a8fa8cc34702c2da180c91d067636e1ea3166dd9b36",
+        "808a06c5d795d7d2e33c2c2bd63b7869ed1d724e902816393b92cf6bce595678",
     },
   );
-  if (rows.length !== 2562) {
+  if (rows.length !== 2564) {
     context.errors.push(
-      `reference.pokemon_attributes: expected 2562 curated attribute rows, got ${rows.length}.`,
+      `reference.pokemon_attributes: expected 2564 curated attribute rows, got ${rows.length}.`,
     );
   }
   addCompositeDuplicateErrors(

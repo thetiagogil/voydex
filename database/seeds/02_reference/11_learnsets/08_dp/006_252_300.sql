@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 252-300
--- Rows: 2414
+-- Rows: 2402
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -797,36 +797,34 @@ VALUES
   (258, 25800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 38),
   -- Mudkip - Strength - HM04
   (258, 25800, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 39),
-  -- Mudkip - Defog - HM05
-  (258, 25800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 40),
   -- Mudkip - Rock Smash - HM06
-  (258, 25800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 41),
+  (258, 25800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 40),
   -- Mudkip - Waterfall - HM07
-  (258, 25800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 42),
+  (258, 25800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 41),
   -- Mudkip - Stomp - Egg
-  (258, 25800, 23, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (258, 25800, 23, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Mudkip - Double-Edge - Egg
-  (258, 25800, 38, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (258, 25800, 38, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Mudkip - Bite - Egg
-  (258, 25800, 44, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (258, 25800, 44, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Mudkip - Counter - Egg
-  (258, 25800, 68, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (258, 25800, 68, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Mudkip - Curse - Egg
-  (258, 25800, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (258, 25800, 174, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Mudkip - Mirror Coat - Egg
-  (258, 25800, 243, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (258, 25800, 243, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Mudkip - Ancient Power - Egg
-  (258, 25800, 246, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (258, 25800, 246, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Mudkip - Whirlpool - Egg
-  (258, 25800, 250, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (258, 25800, 250, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Mudkip - Uproar - Egg
-  (258, 25800, 253, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (258, 25800, 253, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Mudkip - Refresh - Egg
-  (258, 25800, 287, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (258, 25800, 287, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Mudkip - Ice Ball - Egg
-  (258, 25800, 301, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (258, 25800, 301, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Mudkip - Mud Bomb - Egg
-  (258, 25800, 426, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (258, 25800, 426, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Marshtomp - Tackle - Level 1
   (259, 25900, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Marshtomp - Growl - Level 1
@@ -919,12 +917,10 @@ VALUES
   (259, 25900, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 45),
   -- Marshtomp - Strength - HM04
   (259, 25900, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 46),
-  -- Marshtomp - Defog - HM05
-  (259, 25900, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 47),
   -- Marshtomp - Rock Smash - HM06
-  (259, 25900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 48),
+  (259, 25900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 47),
   -- Marshtomp - Waterfall - HM07
-  (259, 25900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 49),
+  (259, 25900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 48),
   -- Swampert - Tackle - Level 1
   (260, 26000, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Swampert - Growl - Level 1
@@ -1033,16 +1029,14 @@ VALUES
   (260, 26000, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 53),
   -- Swampert - Strength - HM04
   (260, 26000, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 54),
-  -- Swampert - Defog - HM05
-  (260, 26000, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 55),
   -- Swampert - Rock Smash - HM06
-  (260, 26000, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 56),
+  (260, 26000, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 55),
   -- Swampert - Waterfall - HM07
-  (260, 26000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 57),
+  (260, 26000, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 56),
   -- Swampert - Rock Climb - HM08
-  (260, 26000, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 58),
+  (260, 26000, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 57),
   -- Swampert - Hydro Cannon - Tutor
-  (260, 26000, 308, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 59),
+  (260, 26000, 308, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 58),
   -- Poochyena - Tackle - Level 1
   (261, 26100, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Poochyena - Howl - Level 5
@@ -1345,24 +1339,22 @@ VALUES
   (263, 26300, 15, 8, NULL, 3, NULL, NULL, 8003001, NULL, 46),
   -- Zigzagoon - Surf - HM03
   (263, 26300, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 47),
-  -- Zigzagoon - Defog - HM05
-  (263, 26300, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 48),
   -- Zigzagoon - Rock Smash - HM06
-  (263, 26300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 49),
+  (263, 26300, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 48),
   -- Zigzagoon - Substitute - Egg
-  (263, 26300, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (263, 26300, 164, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Zigzagoon - Mud-Slap - Egg
-  (263, 26300, 189, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (263, 26300, 189, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Zigzagoon - Charm - Egg
-  (263, 26300, 204, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (263, 26300, 204, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Zigzagoon - Pursuit - Egg
-  (263, 26300, 228, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (263, 26300, 228, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Zigzagoon - Helping Hand - Egg
-  (263, 26300, 270, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (263, 26300, 270, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Zigzagoon - Trick - Egg
-  (263, 26300, 271, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (263, 26300, 271, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Zigzagoon - Tickle - Egg
-  (263, 26300, 321, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (263, 26300, 321, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Linoone - Headbutt - Level 1
   (264, 26400, 29, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Linoone - Tackle - Level 1
@@ -1473,10 +1465,8 @@ VALUES
   (264, 26400, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 54),
   -- Linoone - Strength - HM04
   (264, 26400, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 55),
-  -- Linoone - Defog - HM05
-  (264, 26400, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 56),
   -- Linoone - Rock Smash - HM06
-  (264, 26400, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 57),
+  (264, 26400, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 56),
   -- Wurmple - Tackle - Level 1
   (265, 26500, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Wurmple - String Shot - Level 1
@@ -1747,22 +1737,20 @@ VALUES
   (270, 27000, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 40),
   -- Lotad - Surf - HM03
   (270, 27000, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 41),
-  -- Lotad - Defog - HM05
-  (270, 27000, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 42),
   -- Lotad - Water Gun - Egg
-  (270, 27000, 55, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (270, 27000, 55, 8, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Lotad - Leech Seed - Egg
-  (270, 27000, 73, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (270, 27000, 73, 8, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Lotad - Razor Leaf - Egg
-  (270, 27000, 75, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (270, 27000, 75, 8, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Lotad - Flail - Egg
-  (270, 27000, 175, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (270, 27000, 175, 8, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Lotad - Sweet Scent - Egg
-  (270, 27000, 230, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (270, 27000, 230, 8, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Lotad - Synthesis - Egg
-  (270, 27000, 235, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (270, 27000, 235, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Lotad - Tickle - Egg
-  (270, 27000, 321, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (270, 27000, 321, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Lombre - Astonish - Level 1
   (271, 27100, 310, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Lombre - Growl - Level 3
@@ -1853,12 +1841,10 @@ VALUES
   (271, 27100, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 44),
   -- Lombre - Strength - HM04
   (271, 27100, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 45),
-  -- Lombre - Defog - HM05
-  (271, 27100, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 46),
   -- Lombre - Rock Smash - HM06
-  (271, 27100, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 47),
+  (271, 27100, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 46),
   -- Lombre - Waterfall - HM07
-  (271, 27100, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 48),
+  (271, 27100, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 47),
   -- Ludicolo - Growl - Level 1
   (272, 27200, 45, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Ludicolo - Mega Drain - Level 1
@@ -1945,14 +1931,12 @@ VALUES
   (272, 27200, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 42),
   -- Ludicolo - Strength - HM04
   (272, 27200, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 43),
-  -- Ludicolo - Defog - HM05
-  (272, 27200, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 44),
   -- Ludicolo - Rock Smash - HM06
-  (272, 27200, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 45),
+  (272, 27200, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 44),
   -- Ludicolo - Waterfall - HM07
-  (272, 27200, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 46),
+  (272, 27200, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 45),
   -- Ludicolo - Rock Climb - HM08
-  (272, 27200, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 47),
+  (272, 27200, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 46),
   -- Seedot - Bide - Level 1
   (273, 27300, 117, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Seedot - Harden - Level 3
@@ -4315,12 +4299,10 @@ VALUES
   (295, 29500, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 60),
   -- Exploud - Strength - HM04
   (295, 29500, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 61),
-  -- Exploud - Defog - HM05
-  (295, 29500, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 62),
   -- Exploud - Rock Smash - HM06
-  (295, 29500, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 63),
+  (295, 29500, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 62),
   -- Exploud - Rock Climb - HM08
-  (295, 29500, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 64),
+  (295, 29500, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 63),
   -- Makuhita - Tackle - Level 1
   (296, 29600, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Makuhita - Focus Energy - Level 1
@@ -4413,32 +4395,30 @@ VALUES
   (296, 29600, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 45),
   -- Makuhita - Strength - HM04
   (296, 29600, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 46),
-  -- Makuhita - Defog - HM05
-  (296, 29600, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 47),
   -- Makuhita - Rock Smash - HM06
-  (296, 29600, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 48),
+  (296, 29600, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 47),
   -- Makuhita - Rock Climb - HM08
-  (296, 29600, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 49),
+  (296, 29600, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 48),
   -- Makuhita - Counter - Egg
-  (296, 29600, 68, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (296, 29600, 68, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Makuhita - Feint Attack - Egg
-  (296, 29600, 185, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (296, 29600, 185, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Makuhita - Foresight - Egg
-  (296, 29600, 193, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (296, 29600, 193, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Makuhita - Detect - Egg
-  (296, 29600, 197, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (296, 29600, 197, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Makuhita - Dynamic Punch - Egg
-  (296, 29600, 223, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (296, 29600, 223, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Makuhita - Cross Chop - Egg
-  (296, 29600, 238, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (296, 29600, 238, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Makuhita - Helping Hand - Egg
-  (296, 29600, 270, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (296, 29600, 270, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Makuhita - Revenge - Egg
-  (296, 29600, 279, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (296, 29600, 279, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Makuhita - Wake-Up Slap - Egg
-  (296, 29600, 358, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (296, 29600, 358, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Makuhita - Bullet Punch - Egg
-  (296, 29600, 418, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (296, 29600, 418, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Hariyama - Sand Attack - Level 1
   (297, 29700, 28, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Hariyama - Tackle - Level 1
@@ -4547,12 +4527,10 @@ VALUES
   (297, 29700, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 53),
   -- Hariyama - Strength - HM04
   (297, 29700, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 54),
-  -- Hariyama - Defog - HM05
-  (297, 29700, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 55),
   -- Hariyama - Rock Smash - HM06
-  (297, 29700, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 56),
+  (297, 29700, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 55),
   -- Hariyama - Rock Climb - HM08
-  (297, 29700, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 57),
+  (297, 29700, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 56),
   -- Azurill - Splash - Level 1
   (298, 29800, 150, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Azurill - Charm - Level 2
@@ -4611,22 +4589,20 @@ VALUES
   (298, 29800, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 28),
   -- Azurill - Surf - HM03
   (298, 29800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 29),
-  -- Azurill - Defog - HM05
-  (298, 29800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 30),
   -- Azurill - Waterfall - HM07
-  (298, 29800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 31),
+  (298, 29800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 30),
   -- Azurill - Slam - Egg
-  (298, 29800, 21, 8, NULL, 5, NULL, NULL, NULL, NULL, 32),
+  (298, 29800, 21, 8, NULL, 5, NULL, NULL, NULL, NULL, 31),
   -- Azurill - Sing - Egg
-  (298, 29800, 47, 8, NULL, 5, NULL, NULL, NULL, NULL, 33),
+  (298, 29800, 47, 8, NULL, 5, NULL, NULL, NULL, NULL, 32),
   -- Azurill - Encore - Egg
-  (298, 29800, 227, 8, NULL, 5, NULL, NULL, NULL, NULL, 34),
+  (298, 29800, 227, 8, NULL, 5, NULL, NULL, NULL, NULL, 33),
   -- Azurill - Refresh - Egg
-  (298, 29800, 287, 8, NULL, 5, NULL, NULL, NULL, NULL, 35),
+  (298, 29800, 287, 8, NULL, 5, NULL, NULL, NULL, NULL, 34),
   -- Azurill - Fake Tears - Egg
-  (298, 29800, 313, 8, NULL, 5, NULL, NULL, NULL, NULL, 36),
+  (298, 29800, 313, 8, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Azurill - Tickle - Egg
-  (298, 29800, 321, 8, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (298, 29800, 321, 8, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Nosepass - Tackle - Level 1
   (299, 29900, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Nosepass - Harden - Level 7

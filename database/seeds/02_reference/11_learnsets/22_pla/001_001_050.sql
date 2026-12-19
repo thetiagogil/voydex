@@ -246,124 +246,84 @@ INSERT INTO reference.pokemon_learnsets (
   (36, 3600, 608, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 35),
   -- Vulpix - Ember - Level 1
   (37, 3700, 52, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
-  -- Vulpix - Powder Snow - Level 1
-  (37, 3700, 181, 22, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Vulpix - Quick Attack - Level 5
-  (37, 3700, 98, 22, NULL, 1, 5, NULL, NULL, NULL, 3),
+  (37, 3700, 98, 22, NULL, 1, 5, NULL, NULL, NULL, 2),
   -- Vulpix - Nasty Plot - Level 9
-  (37, 3700, 417, 22, NULL, 1, 9, NULL, NULL, NULL, 4),
+  (37, 3700, 417, 22, NULL, 1, 9, NULL, NULL, NULL, 3),
   -- Vulpix - Flame Wheel - Level 15
-  (37, 3700, 172, 22, NULL, 1, 15, NULL, NULL, NULL, 5),
-  -- Vulpix - Draining Kiss - Level 15
-  (37, 3700, 577, 22, NULL, 1, 15, NULL, NULL, NULL, 6),
-  -- Vulpix - Ice Fang - Level 21
-  (37, 3700, 423, 22, NULL, 1, 21, NULL, NULL, NULL, 7),
+  (37, 3700, 172, 22, NULL, 1, 15, NULL, NULL, NULL, 4),
   -- Vulpix - Hex - Level 21
-  (37, 3700, 506, 22, NULL, 1, 21, NULL, NULL, NULL, 8),
+  (37, 3700, 506, 22, NULL, 1, 21, NULL, NULL, NULL, 5),
   -- Vulpix - Extrasensory - Level 29
-  (37, 3700, 326, 22, NULL, 1, 29, NULL, NULL, NULL, 9),
-  -- Vulpix - Dazzling Gleam - Level 29
-  (37, 3700, 605, 22, NULL, 1, 29, NULL, NULL, NULL, 10),
+  (37, 3700, 326, 22, NULL, 1, 29, NULL, NULL, NULL, 6),
   -- Vulpix - Flamethrower - Level 37
-  (37, 3700, 53, 22, NULL, 1, 37, NULL, NULL, NULL, 11),
-  -- Vulpix - Ice Beam - Level 37
-  (37, 3700, 58, 22, NULL, 1, 37, NULL, NULL, NULL, 12),
-  -- Vulpix - Blizzard - Level 47
-  (37, 3700, 59, 22, NULL, 1, 47, NULL, NULL, NULL, 13),
+  (37, 3700, 53, 22, NULL, 1, 37, NULL, NULL, NULL, 7),
   -- Vulpix - Fire Blast - Level 47
-  (37, 3700, 126, 22, NULL, 1, 47, NULL, NULL, NULL, 14),
+  (37, 3700, 126, 22, NULL, 1, 47, NULL, NULL, NULL, 8),
   -- Vulpix - Flamethrower - Tutor
-  (37, 3700, 53, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
-  -- Vulpix - Ice Beam - Tutor
-  (37, 3700, 58, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
+  (37, 3700, 53, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 9),
   -- Vulpix - Swift - Tutor
-  (37, 3700, 129, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
+  (37, 3700, 129, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
   -- Vulpix - Rest - Tutor
-  (37, 3700, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 18),
-  -- Vulpix - Icy Wind - Tutor
-  (37, 3700, 196, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 19),
+  (37, 3700, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
   -- Vulpix - Iron Tail - Tutor
-  (37, 3700, 231, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 20),
+  (37, 3700, 231, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
   -- Vulpix - Dark Pulse - Tutor
-  (37, 3700, 399, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 21),
+  (37, 3700, 399, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
   -- Vulpix - Energy Ball - Tutor
-  (37, 3700, 412, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 22),
-  -- Vulpix - Ice Fang - Tutor
-  (37, 3700, 423, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 23),
+  (37, 3700, 412, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
   -- Vulpix - Zen Headbutt - Tutor
-  (37, 3700, 428, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 24),
+  (37, 3700, 428, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
   -- Vulpix - Ominous Wind - Tutor
-  (37, 3700, 466, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 25),
+  (37, 3700, 466, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
   -- Vulpix - Mystical Fire - Tutor
-  (37, 3700, 595, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 26),
-  -- Vulpix - Dazzling Gleam - Tutor
-  (37, 3700, 605, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 27),
+  (37, 3700, 595, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
   -- Vulpix - Baby-Doll Eyes - Tutor
-  (37, 3700, 608, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 28),
+  (37, 3700, 608, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 18),
   -- Ninetales - Ember - Level 1
   (38, 3800, 52, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
-  -- Ninetales - Powder Snow - Level 1
-  (38, 3800, 181, 22, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Ninetales - Quick Attack - Level 5
-  (38, 3800, 98, 22, NULL, 1, 5, NULL, NULL, NULL, 3),
+  (38, 3800, 98, 22, NULL, 1, 5, NULL, NULL, NULL, 2),
   -- Ninetales - Nasty Plot - Level 9
-  (38, 3800, 417, 22, NULL, 1, 9, NULL, NULL, NULL, 4),
+  (38, 3800, 417, 22, NULL, 1, 9, NULL, NULL, NULL, 3),
   -- Ninetales - Flame Wheel - Level 15
-  (38, 3800, 172, 22, NULL, 1, 15, NULL, NULL, NULL, 5),
-  -- Ninetales - Draining Kiss - Level 15
-  (38, 3800, 577, 22, NULL, 1, 15, NULL, NULL, NULL, 6),
-  -- Ninetales - Ice Fang - Level 21
-  (38, 3800, 423, 22, NULL, 1, 21, NULL, NULL, NULL, 7),
+  (38, 3800, 172, 22, NULL, 1, 15, NULL, NULL, NULL, 4),
   -- Ninetales - Hex - Level 21
-  (38, 3800, 506, 22, NULL, 1, 21, NULL, NULL, NULL, 8),
+  (38, 3800, 506, 22, NULL, 1, 21, NULL, NULL, NULL, 5),
   -- Ninetales - Extrasensory - Level 29
-  (38, 3800, 326, 22, NULL, 1, 29, NULL, NULL, NULL, 9),
-  -- Ninetales - Dazzling Gleam - Level 29
-  (38, 3800, 605, 22, NULL, 1, 29, NULL, NULL, NULL, 10),
+  (38, 3800, 326, 22, NULL, 1, 29, NULL, NULL, NULL, 6),
   -- Ninetales - Flamethrower - Level 37
-  (38, 3800, 53, 22, NULL, 1, 37, NULL, NULL, NULL, 11),
-  -- Ninetales - Ice Beam - Level 37
-  (38, 3800, 58, 22, NULL, 1, 37, NULL, NULL, NULL, 12),
-  -- Ninetales - Blizzard - Level 47
-  (38, 3800, 59, 22, NULL, 1, 47, NULL, NULL, NULL, 13),
+  (38, 3800, 53, 22, NULL, 1, 37, NULL, NULL, NULL, 7),
   -- Ninetales - Fire Blast - Level 47
-  (38, 3800, 126, 22, NULL, 1, 47, NULL, NULL, NULL, 14),
+  (38, 3800, 126, 22, NULL, 1, 47, NULL, NULL, NULL, 8),
   -- Ninetales - Flamethrower - Tutor
-  (38, 3800, 53, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
-  -- Ninetales - Ice Beam - Tutor
-  (38, 3800, 58, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
+  (38, 3800, 53, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 9),
   -- Ninetales - Hyper Beam - Tutor
-  (38, 3800, 63, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
+  (38, 3800, 63, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
   -- Ninetales - Swift - Tutor
-  (38, 3800, 129, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 18),
+  (38, 3800, 129, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
   -- Ninetales - Rest - Tutor
-  (38, 3800, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 19),
-  -- Ninetales - Icy Wind - Tutor
-  (38, 3800, 196, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 20),
+  (38, 3800, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
   -- Ninetales - Iron Tail - Tutor
-  (38, 3800, 231, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 21),
+  (38, 3800, 231, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
   -- Ninetales - Shadow Ball - Tutor
-  (38, 3800, 247, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 22),
+  (38, 3800, 247, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
   -- Ninetales - Calm Mind - Tutor
-  (38, 3800, 347, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 23),
+  (38, 3800, 347, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
   -- Ninetales - Dark Pulse - Tutor
-  (38, 3800, 399, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 24),
+  (38, 3800, 399, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
   -- Ninetales - Energy Ball - Tutor
-  (38, 3800, 412, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 25),
+  (38, 3800, 412, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
   -- Ninetales - Giga Impact - Tutor
-  (38, 3800, 416, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 26),
-  -- Ninetales - Ice Fang - Tutor
-  (38, 3800, 423, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 27),
+  (38, 3800, 416, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 18),
   -- Ninetales - Zen Headbutt - Tutor
-  (38, 3800, 428, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 28),
+  (38, 3800, 428, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 19),
   -- Ninetales - Ominous Wind - Tutor
-  (38, 3800, 466, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 29),
+  (38, 3800, 466, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 20),
   -- Ninetales - Mystical Fire - Tutor
-  (38, 3800, 595, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 30),
-  -- Ninetales - Dazzling Gleam - Tutor
-  (38, 3800, 605, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 31),
+  (38, 3800, 595, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 21),
   -- Ninetales - Baby-Doll Eyes - Tutor
-  (38, 3800, 608, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 32),
+  (38, 3800, 608, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 22),
   -- Zubat - Gust - Level 1
   (41, 4100, 16, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Zubat - Hypnosis - Level 6

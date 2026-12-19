@@ -4959,26 +4959,28 @@ INSERT INTO reference.pokemon_learnsets (
   (387, 38700, 469, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Turtwig - Grassy Terrain - Egg
   (387, 38700, 580, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  -- Turtwig - Worry Seed - Egg
+  (387, 38700, 388, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Turtwig - Snore - Tutor
-  (387, 38700, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
+  (387, 38700, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
   -- Turtwig - Giga Drain - Tutor
-  (387, 38700, 202, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
+  (387, 38700, 202, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
   -- Turtwig - Iron Tail - Tutor
-  (387, 38700, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
+  (387, 38700, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
   -- Turtwig - Synthesis - Tutor
-  (387, 38700, 235, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
+  (387, 38700, 235, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
   -- Turtwig - Superpower - Tutor
-  (387, 38700, 276, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
+  (387, 38700, 276, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 61),
   -- Turtwig - Worry Seed - Tutor
-  (387, 38700, 388, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 61),
+  (387, 38700, 388, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 62),
   -- Turtwig - Seed Bomb - Tutor
-  (387, 38700, 402, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 62),
+  (387, 38700, 402, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
   -- Turtwig - Earth Power - Tutor
-  (387, 38700, 414, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
+  (387, 38700, 414, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
   -- Turtwig - Stealth Rock - Tutor
-  (387, 38700, 446, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
+  (387, 38700, 446, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
   -- Turtwig - Grass Pledge - Tutor
-  (387, 38700, 520, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
+  (387, 38700, 520, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
   -- Grotle - Tackle - Level 1
   (388, 38800, 33, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Grotle - Withdraw - Level 1

@@ -3537,36 +3537,32 @@ INSERT INTO reference.pokemon_learnsets (
   (226, 22600, 243, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Mantine - Mud Sport - Egg
   (226, 22600, 300, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Mantine - Signal Beam - Egg
-  (226, 22600, 324, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Mantine - Water Sport - Egg
-  (226, 22600, 346, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Mantine - Tailwind - Egg
-  (226, 22600, 366, 14, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (226, 22600, 346, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Mantine - Wide Guard - Egg
-  (226, 22600, 469, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (226, 22600, 469, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Mantine - Snore - Tutor
-  (226, 22600, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
+  (226, 22600, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 62),
   -- Mantine - Icy Wind - Tutor
-  (226, 22600, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
+  (226, 22600, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
   -- Mantine - Helping Hand - Tutor
-  (226, 22600, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (226, 22600, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
   -- Mantine - Signal Beam - Tutor
-  (226, 22600, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (226, 22600, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
   -- Mantine - Bounce - Tutor
-  (226, 22600, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (226, 22600, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
   -- Mantine - Water Pulse - Tutor
-  (226, 22600, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (226, 22600, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
   -- Mantine - Tailwind - Tutor
-  (226, 22600, 366, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (226, 22600, 366, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
   -- Mantine - Aqua Tail - Tutor
-  (226, 22600, 401, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (226, 22600, 401, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
   -- Mantine - Seed Bomb - Tutor
-  (226, 22600, 402, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (226, 22600, 402, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
   -- Mantine - Gunk Shot - Tutor
-  (226, 22600, 441, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (226, 22600, 441, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
   -- Mantine - Iron Head - Tutor
-  (226, 22600, 442, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (226, 22600, 442, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
   -- Skarmory - Leer - Level 1
   (227, 22700, 43, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Skarmory - Peck - Level 1
@@ -4007,100 +4003,102 @@ INSERT INTO reference.pokemon_learnsets (
   (230, 23000, 108, 14, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Kingdra - Yawn - Level 1
   (230, 23000, 281, 14, NULL, 1, 1, NULL, NULL, NULL, 5),
+  -- Kingdra - Bubble - Level 1
+  (230, 23000, 145, 14, NULL, 1, 1, NULL, NULL, NULL, 6),
   -- Kingdra - Smokescreen - Level 5
-  (230, 23000, 108, 14, NULL, 1, 5, NULL, NULL, NULL, 6),
+  (230, 23000, 108, 14, NULL, 1, 5, NULL, NULL, NULL, 7),
   -- Kingdra - Leer - Level 9
-  (230, 23000, 43, 14, NULL, 1, 9, NULL, NULL, NULL, 7),
+  (230, 23000, 43, 14, NULL, 1, 9, NULL, NULL, NULL, 8),
   -- Kingdra - Water Gun - Level 13
-  (230, 23000, 55, 14, NULL, 1, 13, NULL, NULL, NULL, 8),
+  (230, 23000, 55, 14, NULL, 1, 13, NULL, NULL, NULL, 9),
   -- Kingdra - Twister - Level 17
-  (230, 23000, 239, 14, NULL, 1, 17, NULL, NULL, NULL, 9),
+  (230, 23000, 239, 14, NULL, 1, 17, NULL, NULL, NULL, 10),
   -- Kingdra - Bubble Beam - Level 21
-  (230, 23000, 61, 14, NULL, 1, 21, NULL, NULL, NULL, 10),
+  (230, 23000, 61, 14, NULL, 1, 21, NULL, NULL, NULL, 11),
   -- Kingdra - Focus Energy - Level 26
-  (230, 23000, 116, 14, NULL, 1, 26, NULL, NULL, NULL, 11),
+  (230, 23000, 116, 14, NULL, 1, 26, NULL, NULL, NULL, 12),
   -- Kingdra - Brine - Level 31
-  (230, 23000, 362, 14, NULL, 1, 31, NULL, NULL, NULL, 12),
+  (230, 23000, 362, 14, NULL, 1, 31, NULL, NULL, NULL, 13),
   -- Kingdra - Agility - Level 38
-  (230, 23000, 97, 14, NULL, 1, 38, NULL, NULL, NULL, 13),
+  (230, 23000, 97, 14, NULL, 1, 38, NULL, NULL, NULL, 14),
   -- Kingdra - Dragon Pulse - Level 45
-  (230, 23000, 406, 14, NULL, 1, 45, NULL, NULL, NULL, 14),
+  (230, 23000, 406, 14, NULL, 1, 45, NULL, NULL, NULL, 15),
   -- Kingdra - Dragon Dance - Level 52
-  (230, 23000, 349, 14, NULL, 1, 52, NULL, NULL, NULL, 15),
+  (230, 23000, 349, 14, NULL, 1, 52, NULL, NULL, NULL, 16),
   -- Kingdra - Hydro Pump - Level 60
-  (230, 23000, 56, 14, NULL, 1, 60, NULL, NULL, NULL, 16),
+  (230, 23000, 56, 14, NULL, 1, 60, NULL, NULL, NULL, 17),
   -- Kingdra - Toxic - TM06
-  (230, 23000, 92, 14, NULL, 2, NULL, NULL, 14002006, NULL, 17),
+  (230, 23000, 92, 14, NULL, 2, NULL, NULL, 14002006, NULL, 18),
   -- Kingdra - Hail - TM07
-  (230, 23000, 258, 14, NULL, 2, NULL, NULL, 14002007, NULL, 18),
+  (230, 23000, 258, 14, NULL, 2, NULL, NULL, 14002007, NULL, 19),
   -- Kingdra - Hidden Power - TM10
-  (230, 23000, 237, 14, NULL, 2, NULL, NULL, 14002010, NULL, 19),
+  (230, 23000, 237, 14, NULL, 2, NULL, NULL, 14002010, NULL, 20),
   -- Kingdra - Ice Beam - TM13
-  (230, 23000, 58, 14, NULL, 2, NULL, NULL, 14002013, NULL, 20),
+  (230, 23000, 58, 14, NULL, 2, NULL, NULL, 14002013, NULL, 21),
   -- Kingdra - Blizzard - TM14
-  (230, 23000, 59, 14, NULL, 2, NULL, NULL, 14002014, NULL, 21),
+  (230, 23000, 59, 14, NULL, 2, NULL, NULL, 14002014, NULL, 22),
   -- Kingdra - Hyper Beam - TM15
-  (230, 23000, 63, 14, NULL, 2, NULL, NULL, 14002015, NULL, 22),
+  (230, 23000, 63, 14, NULL, 2, NULL, NULL, 14002015, NULL, 23),
   -- Kingdra - Protect - TM17
-  (230, 23000, 182, 14, NULL, 2, NULL, NULL, 14002017, NULL, 23),
+  (230, 23000, 182, 14, NULL, 2, NULL, NULL, 14002017, NULL, 24),
   -- Kingdra - Rain Dance - TM18
-  (230, 23000, 240, 14, NULL, 2, NULL, NULL, 14002018, NULL, 24),
+  (230, 23000, 240, 14, NULL, 2, NULL, NULL, 14002018, NULL, 25),
   -- Kingdra - Frustration - TM21
-  (230, 23000, 218, 14, NULL, 2, NULL, NULL, 14002021, NULL, 25),
+  (230, 23000, 218, 14, NULL, 2, NULL, NULL, 14002021, NULL, 26),
   -- Kingdra - Return - TM27
-  (230, 23000, 216, 14, NULL, 2, NULL, NULL, 14002027, NULL, 26),
+  (230, 23000, 216, 14, NULL, 2, NULL, NULL, 14002027, NULL, 27),
   -- Kingdra - Double Team - TM32
-  (230, 23000, 104, 14, NULL, 2, NULL, NULL, 14002032, NULL, 27),
+  (230, 23000, 104, 14, NULL, 2, NULL, NULL, 14002032, NULL, 28),
   -- Kingdra - Facade - TM42
-  (230, 23000, 263, 14, NULL, 2, NULL, NULL, 14002042, NULL, 28),
+  (230, 23000, 263, 14, NULL, 2, NULL, NULL, 14002042, NULL, 29),
   -- Kingdra - Rest - TM44
-  (230, 23000, 156, 14, NULL, 2, NULL, NULL, 14002044, NULL, 29),
+  (230, 23000, 156, 14, NULL, 2, NULL, NULL, 14002044, NULL, 30),
   -- Kingdra - Attract - TM45
-  (230, 23000, 213, 14, NULL, 2, NULL, NULL, 14002045, NULL, 30),
+  (230, 23000, 213, 14, NULL, 2, NULL, NULL, 14002045, NULL, 31),
   -- Kingdra - Round - TM48
-  (230, 23000, 496, 14, NULL, 2, NULL, NULL, 14002048, NULL, 31),
+  (230, 23000, 496, 14, NULL, 2, NULL, NULL, 14002048, NULL, 32),
   -- Kingdra - Scald - TM55
-  (230, 23000, 503, 14, NULL, 2, NULL, NULL, 14002055, NULL, 32),
+  (230, 23000, 503, 14, NULL, 2, NULL, NULL, 14002055, NULL, 33),
   -- Kingdra - Quash - TM60
-  (230, 23000, 511, 14, NULL, 2, NULL, NULL, 14002060, NULL, 33),
+  (230, 23000, 511, 14, NULL, 2, NULL, NULL, 14002060, NULL, 34),
   -- Kingdra - Giga Impact - TM68
-  (230, 23000, 416, 14, NULL, 2, NULL, NULL, 14002068, NULL, 34),
+  (230, 23000, 416, 14, NULL, 2, NULL, NULL, 14002068, NULL, 35),
   -- Kingdra - Swagger - TM87
-  (230, 23000, 207, 14, NULL, 2, NULL, NULL, 14002087, NULL, 35),
+  (230, 23000, 207, 14, NULL, 2, NULL, NULL, 14002087, NULL, 36),
   -- Kingdra - Sleep Talk - TM88
-  (230, 23000, 214, 14, NULL, 2, NULL, NULL, 14002088, NULL, 36),
+  (230, 23000, 214, 14, NULL, 2, NULL, NULL, 14002088, NULL, 37),
   -- Kingdra - Substitute - TM90
-  (230, 23000, 164, 14, NULL, 2, NULL, NULL, 14002090, NULL, 37),
+  (230, 23000, 164, 14, NULL, 2, NULL, NULL, 14002090, NULL, 38),
   -- Kingdra - Flash Cannon - TM91
-  (230, 23000, 430, 14, NULL, 2, NULL, NULL, 14002091, NULL, 38),
+  (230, 23000, 430, 14, NULL, 2, NULL, NULL, 14002091, NULL, 39),
   -- Kingdra - Secret Power - TM94
-  (230, 23000, 290, 14, NULL, 2, NULL, NULL, 14002094, NULL, 39),
+  (230, 23000, 290, 14, NULL, 2, NULL, NULL, 14002094, NULL, 40),
   -- Kingdra - Confide - TM100
-  (230, 23000, 590, 14, NULL, 2, NULL, NULL, 14002100, NULL, 40),
+  (230, 23000, 590, 14, NULL, 2, NULL, NULL, 14002100, NULL, 41),
   -- Kingdra - Surf - HM03
-  (230, 23000, 57, 14, NULL, 3, NULL, NULL, 14003003, NULL, 41),
+  (230, 23000, 57, 14, NULL, 3, NULL, NULL, 14003003, NULL, 42),
   -- Kingdra - Waterfall - HM05
-  (230, 23000, 127, 14, NULL, 3, NULL, NULL, 14003005, NULL, 42),
+  (230, 23000, 127, 14, NULL, 3, NULL, NULL, 14003005, NULL, 43),
   -- Kingdra - Dive - HM07
-  (230, 23000, 291, 14, NULL, 3, NULL, NULL, 14003007, NULL, 43),
+  (230, 23000, 291, 14, NULL, 3, NULL, NULL, 14003007, NULL, 44),
   -- Kingdra - Snore - Tutor
-  (230, 23000, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 44),
+  (230, 23000, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 45),
   -- Kingdra - Icy Wind - Tutor
-  (230, 23000, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 45),
+  (230, 23000, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 46),
   -- Kingdra - Outrage - Tutor
-  (230, 23000, 200, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 46),
+  (230, 23000, 200, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 47),
   -- Kingdra - Signal Beam - Tutor
-  (230, 23000, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 47),
+  (230, 23000, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 48),
   -- Kingdra - Bounce - Tutor
-  (230, 23000, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 48),
+  (230, 23000, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 49),
   -- Kingdra - Water Pulse - Tutor
-  (230, 23000, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 49),
+  (230, 23000, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 50),
   -- Kingdra - Dragon Pulse - Tutor
-  (230, 23000, 406, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 50),
+  (230, 23000, 406, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
   -- Kingdra - Draco Meteor - Tutor
-  (230, 23000, 434, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
+  (230, 23000, 434, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
   -- Kingdra - Iron Head - Tutor
-  (230, 23000, 442, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
+  (230, 23000, 442, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 53),
   -- Phanpy - Tackle - Level 1
   (231, 23100, 33, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Phanpy - Growl - Level 1

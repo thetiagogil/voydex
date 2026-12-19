@@ -566,6 +566,50 @@ INSERT INTO reference.pokemon_learnsets (
   (226, 22600, 523, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 20),
   -- Mantine - Power Shift - Tutor
   (226, 22600, 829, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 21),
+  -- Porygon2 - Tackle - Level 1
+  (233, 23300, 33, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
+  -- Porygon2 - Thunder Shock - Level 5
+  (233, 23300, 84, 22, NULL, 1, 5, NULL, NULL, NULL, 2),
+  -- Porygon2 - Thunder Wave - Level 9
+  (233, 23300, 86, 22, NULL, 1, 9, NULL, NULL, NULL, 3),
+  -- Porygon2 - Spark - Level 15
+  (233, 23300, 209, 22, NULL, 1, 15, NULL, NULL, NULL, 4),
+  -- Porygon2 - Tri Attack - Level 21
+  (233, 23300, 161, 22, NULL, 1, 21, NULL, NULL, NULL, 5),
+  -- Porygon2 - Thunderbolt - Level 29
+  (233, 23300, 85, 22, NULL, 1, 29, NULL, NULL, NULL, 6),
+  -- Porygon2 - Recover - Level 37
+  (233, 23300, 105, 22, NULL, 1, 37, NULL, NULL, NULL, 7),
+  -- Porygon2 - Hyper Beam - Level 47
+  (233, 23300, 63, 22, NULL, 1, 47, NULL, NULL, NULL, 8),
+  -- Porygon2 - Aerial Ace - Tutor
+  (233, 23300, 332, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 9),
+  -- Porygon2 - Charge Beam - Tutor
+  (233, 23300, 451, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
+  -- Porygon2 - Giga Impact - Tutor
+  (233, 23300, 416, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
+  -- Porygon2 - Hyper Beam - Tutor
+  (233, 23300, 63, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
+  -- Porygon2 - Ice Beam - Tutor
+  (233, 23300, 58, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
+  -- Porygon2 - Icy Wind - Tutor
+  (233, 23300, 196, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
+  -- Porygon2 - Iron Tail - Tutor
+  (233, 23300, 231, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
+  -- Porygon2 - Psychic - Tutor
+  (233, 23300, 94, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
+  -- Porygon2 - Rest - Tutor
+  (233, 23300, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 17),
+  -- Porygon2 - Shadow Ball - Tutor
+  (233, 23300, 247, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 18),
+  -- Porygon2 - Swift - Tutor
+  (233, 23300, 129, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 19),
+  -- Porygon2 - Thunderbolt - Tutor
+  (233, 23300, 85, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 20),
+  -- Porygon2 - Tri Attack - Tutor
+  (233, 23300, 161, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 21),
+  -- Porygon2 - Zen Headbutt - Tutor
+  (233, 23300, 428, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 22),
   -- Stantler - Tackle - Level 1
   (234, 23400, 33, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Stantler - Confusion - Level 5

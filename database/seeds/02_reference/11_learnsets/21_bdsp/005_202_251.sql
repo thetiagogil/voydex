@@ -3344,6 +3344,8 @@ INSERT INTO reference.pokemon_learnsets (
   (230, 23000, 200, 21, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Kingdra - Splash - Egg
   (230, 23000, 150, 21, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  -- Kingdra - Draco Meteor - Tutor
+  (230, 23000, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 47),
   -- Phanpy - Tackle - Starting Move
   (231, 23100, 33, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Phanpy - Growl - Starting Move

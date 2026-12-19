@@ -4065,8 +4065,10 @@ INSERT INTO reference.pokemon_learnsets (
   (387, 38700, 469, 13, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Turtwig - Grassy Terrain - Egg
   (387, 38700, 580, 13, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  -- Turtwig - Worry Seed - Egg
+  (387, 38700, 388, 13, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Turtwig - Grass Pledge - Tutor
-  (387, 38700, 520, 13, NULL, 6, NULL, NULL, NULL, 'X / Y Move Tutor.', 55),
+  (387, 38700, 520, 13, NULL, 6, NULL, NULL, NULL, 'X / Y Move Tutor.', 56),
   -- Grotle - Tackle - Level 1
   (388, 38800, 33, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Grotle - Withdraw - Level 1

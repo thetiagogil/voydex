@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Crystal
 -- Pokémon: #152-#201
--- Rows: 1860
+-- Rows: 1859
 -- Scope: level-up, TM, HM, egg move, and Crystal Move Tutor acquisition rows.
 -- Event, transfer, impossible breeding, Gold/Silver-only egg rows, and
 -- prior-evolution sections are intentionally excluded from this Crystal seed.
@@ -3257,12 +3257,10 @@ VALUES
   (194, 19400, 246, 4, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Wooper - Body Slam - Egg Move
   (194, 19400, 34, 4, NULL, 5, NULL, NULL, NULL, NULL, 39),
-  -- Wooper - Rain Dance - Egg Move
-  (194, 19400, 240, 4, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Wooper - Safeguard - Egg Move
-  (194, 19400, 219, 4, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (194, 19400, 219, 4, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Wooper - Ice Beam - Move Tutor
-  (194, 19400, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 42),
+  (194, 19400, 58, 4, NULL, 6, NULL, NULL, NULL, 'Goldenrod Game Corner Move Tutor after entering the Hall of Fame. Appears Wednesday/Saturday and charges 4000 coins.', 41),
   -- Quagsire - Water Gun - Level 1
   (195, 19500, 55, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Quagsire - Tail Whip - Level 1

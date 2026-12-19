@@ -434,6 +434,8 @@ INSERT INTO reference.pokemon_learnsets (
   (254, 25400, 235, 21, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Sceptile - Worry Seed - Egg
   (254, 25400, 388, 21, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  -- Sceptile - Frenzy Plant - Tutor
+  (254, 25400, 338, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 79),
   -- Torchic - Scratch - Starting Move
   (255, 25500, 10, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Torchic - Growl - Starting Move
@@ -806,6 +808,8 @@ INSERT INTO reference.pokemon_learnsets (
   (257, 25700, 64, 21, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Blaziken - Reversal - Egg
   (257, 25700, 179, 21, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  -- Blaziken - Blast Burn - Tutor
+  (257, 25700, 307, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 74),
   -- Mudkip - Tackle - Starting Move
   (258, 25800, 33, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Mudkip - Growl - Starting Move
@@ -1176,6 +1180,8 @@ INSERT INTO reference.pokemon_learnsets (
   (260, 26000, 469, 21, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Swampert - Yawn - Egg
   (260, 26000, 281, 21, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  -- Swampert - Hydro Cannon - Tutor
+  (260, 26000, 308, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 71),
   -- Poochyena - Tackle - Starting Move
   (261, 26100, 33, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Poochyena - Howl - Level 4

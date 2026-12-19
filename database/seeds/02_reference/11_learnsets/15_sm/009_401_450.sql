@@ -1436,8 +1436,6 @@ INSERT INTO reference.pokemon_learnsets (
   (417, 41700, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Pachirisu - Ion Deluge - Egg
   (417, 41700, 569, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Pachirisu - Baby-Doll Eyes - Egg
-  (417, 41700, 608, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
 
   -- Buizel - Sonic Boom - Level 1
   (418, 41800, 49, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1531,22 +1529,20 @@ INSERT INTO reference.pokemon_learnsets (
   (418, 41800, 210, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Buizel - Baton Pass - Egg
   (418, 41800, 226, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
-  -- Buizel - Helping Hand - Egg
-  (418, 41800, 270, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Buizel - Odor Sleuth - Egg
-  (418, 41800, 316, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (418, 41800, 316, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Buizel - Me First - Egg
-  (418, 41800, 382, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (418, 41800, 382, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Buizel - Aqua Ring - Egg
-  (418, 41800, 392, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (418, 41800, 392, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Buizel - Aqua Tail - Egg
-  (418, 41800, 401, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (418, 41800, 401, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Buizel - Switcheroo - Egg
-  (418, 41800, 415, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (418, 41800, 415, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Buizel - Soak - Egg
-  (418, 41800, 487, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (418, 41800, 487, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Buizel - Tail Slap - Egg
-  (418, 41800, 541, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (418, 41800, 541, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
 
   -- Floatzel - Growl - Level 1
   (419, 41900, 45, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1747,8 +1743,6 @@ INSERT INTO reference.pokemon_learnsets (
   (420, 42000, 505, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Cherubi - Flower Shield - Egg
   (420, 42000, 579, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Cherubi - Grassy Terrain - Egg
-  (420, 42000, 580, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
 
   -- Cherrim - Tackle - Level 1
   (421, 42100, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2468,8 +2462,6 @@ INSERT INTO reference.pokemon_learnsets (
   (427, 42700, 458, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Buneary - Circle Throw - Egg
   (427, 42700, 509, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Buneary - Power-Up Punch - Egg
-  (427, 42700, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
 
   -- Lopunny - Pound - Level 1
   (428, 42800, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3792,8 +3784,6 @@ INSERT INTO reference.pokemon_learnsets (
   (439, 43900, 471, 15, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Mime Jr. - Magic Room - Egg
   (439, 43900, 478, 15, NULL, 5, NULL, NULL, NULL, NULL, 70),
-  -- Mime Jr. - Psychic Terrain - Egg
-  (439, 43900, 678, 15, NULL, 5, NULL, NULL, NULL, NULL, 71),
 
   -- Happiny - Pound - Level 1
   (440, 44000, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4093,26 +4083,24 @@ INSERT INTO reference.pokemon_learnsets (
   (442, 44200, 399, 15, NULL, 2, NULL, NULL, 15002097, NULL, 45),
   -- Spiritomb - Confide - TM100
   (442, 44200, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 46),
-  -- Spiritomb - Disable - Egg
-  (442, 44200, 50, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Spiritomb - Smokescreen - Egg
-  (442, 44200, 108, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (442, 44200, 108, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Spiritomb - Nightmare - Egg
-  (442, 44200, 171, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (442, 44200, 171, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Spiritomb - Destiny Bond - Egg
-  (442, 44200, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (442, 44200, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Spiritomb - Pain Split - Egg
-  (442, 44200, 220, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (442, 44200, 220, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Spiritomb - Imprison - Egg
-  (442, 44200, 286, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (442, 44200, 286, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Spiritomb - Grudge - Egg
-  (442, 44200, 288, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (442, 44200, 288, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Spiritomb - Shadow Sneak - Egg
-  (442, 44200, 425, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (442, 44200, 425, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Spiritomb - Captivate - Egg
-  (442, 44200, 445, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (442, 44200, 445, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Spiritomb - Foul Play - Egg
-  (442, 44200, 492, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (442, 44200, 492, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
 
   -- Gible - Tackle - Level 1
   (443, 44300, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4551,8 +4539,6 @@ INSERT INTO reference.pokemon_learnsets (
   (446, 44600, 495, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Munchlax - Belch - Egg
   (446, 44600, 562, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Munchlax - Power-Up Punch - Egg
-  (446, 44600, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 67),
 
   -- Riolu - Quick Attack - Level 1
   (447, 44700, 98, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4658,18 +4644,16 @@ INSERT INTO reference.pokemon_learnsets (
   (447, 44700, 266, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Riolu - Blaze Kick - Egg
   (447, 44700, 299, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Riolu - Meteor Mash - Egg
-  (447, 44700, 309, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Riolu - Sky Uppercut - Egg
-  (447, 44700, 327, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (447, 44700, 327, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Riolu - Iron Defense - Egg
-  (447, 44700, 334, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (447, 44700, 334, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Riolu - Vacuum Wave - Egg
-  (447, 44700, 410, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (447, 44700, 410, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Riolu - Bullet Punch - Egg
-  (447, 44700, 418, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (447, 44700, 418, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Riolu - Circle Throw - Egg
-  (447, 44700, 509, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (447, 44700, 509, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
 
   -- Lucario - Quick Attack - Level 1
   (448, 44800, 98, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

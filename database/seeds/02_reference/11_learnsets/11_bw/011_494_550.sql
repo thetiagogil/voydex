@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black / White
 -- Pokémon: #494-#550
--- Rows: 2779
+-- Rows: 2778
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black / White seed.
@@ -1710,30 +1710,28 @@ VALUES
   (509, 50900, 447, 11, NULL, 2, NULL, NULL, 11002086, NULL, 42),
   -- Purrloin - Swagger - TM87
   (509, 50900, 207, 11, NULL, 2, NULL, NULL, 11002087, NULL, 43),
-  -- Purrloin - U-turn - TM89
-  (509, 50900, 369, 11, NULL, 2, NULL, NULL, 11002089, NULL, 44),
   -- Purrloin - Substitute - TM90
-  (509, 50900, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 45),
+  (509, 50900, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 44),
   -- Purrloin - Snarl - TM95
-  (509, 50900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 46),
+  (509, 50900, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 45),
   -- Purrloin - Cut - HM01
-  (509, 50900, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 47),
+  (509, 50900, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 46),
   -- Purrloin - Charm - Egg Move
-  (509, 50900, 204, 11, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (509, 50900, 204, 11, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Purrloin - Covet - Egg Move
-  (509, 50900, 343, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (509, 50900, 343, 11, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Purrloin - Encore - Egg Move
-  (509, 50900, 227, 11, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (509, 50900, 227, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Purrloin - Feint Attack - Egg Move
-  (509, 50900, 185, 11, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (509, 50900, 185, 11, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Purrloin - Fake Tears - Egg Move
-  (509, 50900, 313, 11, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (509, 50900, 313, 11, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Purrloin - Foul Play - Egg Move
-  (509, 50900, 492, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (509, 50900, 492, 11, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Purrloin - Pay Day - Egg Move
-  (509, 50900, 6, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (509, 50900, 6, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Purrloin - Yawn - Egg Move
-  (509, 50900, 281, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (509, 50900, 281, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Liepard - Scratch - Level 1
   (510, 51000, 10, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Liepard - Growl - Level 1
@@ -1830,16 +1828,14 @@ VALUES
   (510, 51000, 447, 11, NULL, 2, NULL, NULL, 11002086, NULL, 47),
   -- Liepard - Swagger - TM87
   (510, 51000, 207, 11, NULL, 2, NULL, NULL, 11002087, NULL, 48),
-  -- Liepard - U-turn - TM89
-  (510, 51000, 369, 11, NULL, 2, NULL, NULL, 11002089, NULL, 49),
   -- Liepard - Substitute - TM90
-  (510, 51000, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 50),
+  (510, 51000, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 49),
   -- Liepard - Rock Smash - TM94
-  (510, 51000, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 51),
+  (510, 51000, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 50),
   -- Liepard - Snarl - TM95
-  (510, 51000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 52),
+  (510, 51000, 555, 11, NULL, 2, NULL, NULL, 11002095, 'TM95 Snarl requires the unreleased Lock Capsule in Black / White. It can''t normally be obtained.', 51),
   -- Liepard - Cut - HM01
-  (510, 51000, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 53),
+  (510, 51000, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 52),
   -- Pansage - Scratch - Level 1
   (511, 51100, 10, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pansage - Leer - Level 4
@@ -4304,10 +4300,12 @@ VALUES
   (535, 53500, 300, 11, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Tympole - Refresh - Egg Move
   (535, 53500, 287, 11, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  -- Tympole - Sleep Talk - Egg Move
+  (535, 53500, 214, 11, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Tympole - Snore - Egg Move
-  (535, 53500, 173, 11, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (535, 53500, 173, 11, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Tympole - Water Pulse - Egg Move
-  (535, 53500, 352, 11, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (535, 53500, 352, 11, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Palpitoad - Bubble - Level 1
   (536, 53600, 145, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Palpitoad - Growl - Level 1

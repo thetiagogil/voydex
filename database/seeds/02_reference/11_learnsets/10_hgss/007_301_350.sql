@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: HeartGold / SoulSilver
 -- Pokémon: #301-#350
--- Rows: 3325
+-- Rows: 3324
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this HeartGold / SoulSilver seed.
@@ -2117,24 +2117,22 @@ VALUES
   (315, 31500, 191, 10, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Roselia - Synthesis - Egg
   (315, 31500, 235, 10, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Roselia - Extrasensory - Egg
-  (315, 31500, 326, 10, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Roselia - Leaf Storm - Egg
-  (315, 31500, 437, 10, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (315, 31500, 437, 10, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Roselia - Swift - Tutor
-  (315, 31500, 129, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 56),
+  (315, 31500, 129, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 55),
   -- Roselia - Snore - Tutor
-  (315, 31500, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 57),
+  (315, 31500, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 56),
   -- Roselia - Mud-Slap - Tutor
-  (315, 31500, 189, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 58),
+  (315, 31500, 189, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 57),
   -- Roselia - Fury Cutter - Tutor
-  (315, 31500, 210, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 59),
+  (315, 31500, 210, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 58),
   -- Roselia - Synthesis - Tutor
-  (315, 31500, 235, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 60),
+  (315, 31500, 235, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 59),
   -- Roselia - Worry Seed - Tutor
-  (315, 31500, 388, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 61),
+  (315, 31500, 388, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 60),
   -- Roselia - Seed Bomb - Tutor
-  (315, 31500, 402, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 62),
+  (315, 31500, 402, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 61),
   -- Gulpin - Pound - Level 1
   (316, 31600, 1, 10, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gulpin - Yawn - Level 6

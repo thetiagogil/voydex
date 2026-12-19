@@ -269,8 +269,6 @@ INSERT INTO reference.pokemon_learnsets (
   (352, 35200, 417, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Kecleon - Foul Play - Egg
   (352, 35200, 492, 15, NULL, 5, NULL, NULL, NULL, NULL, 67),
-  -- Kecleon - Power-Up Punch - Egg
-  (352, 35200, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 68),
 
   -- Shuppet - Knock Off - Level 1
   (353, 35300, 282, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -886,8 +884,6 @@ INSERT INTO reference.pokemon_learnsets (
   (357, 35700, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Tropius - Leaf Storm - Egg
   (357, 35700, 437, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Tropius - Dragon Hammer - Egg
-  (357, 35700, 692, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
 
   -- Chimecho - Wrap - Level 1
   (358, 35800, 35, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1005,20 +1001,16 @@ INSERT INTO reference.pokemon_learnsets (
   (358, 35800, 105, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Chimecho - Curse - Egg
   (358, 35800, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Chimecho - Perish Song - Egg
-  (358, 35800, 195, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Chimecho - Future Sight - Egg
-  (358, 35800, 248, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (358, 35800, 248, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Chimecho - Wish - Egg
-  (358, 35800, 273, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (358, 35800, 273, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Chimecho - Skill Swap - Egg
-  (358, 35800, 285, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (358, 35800, 285, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Chimecho - Cosmic Power - Egg
-  (358, 35800, 322, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (358, 35800, 322, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Chimecho - Stored Power - Egg
-  (358, 35800, 500, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Chimecho - Crafty Shield - Egg
-  (358, 35800, 578, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (358, 35800, 500, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
 
   -- Absol - Scratch - Level 1
   (359, 35900, 10, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3968,12 +3960,10 @@ INSERT INTO reference.pokemon_learnsets (
   (387, 38700, 414, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Turtwig - Wide Guard - Egg
   (387, 38700, 469, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Turtwig - Heavy Slam - Egg
-  (387, 38700, 484, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Turtwig - Grassy Terrain - Egg
-  (387, 38700, 580, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (387, 38700, 580, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Turtwig - Grass Pledge - Tutor
-  (387, 38700, 520, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 54),
+  (387, 38700, 520, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 53),
 
   -- Grotle - Tackle - Level 1
   (388, 38800, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4283,10 +4273,8 @@ INSERT INTO reference.pokemon_learnsets (
   (390, 39000, 299, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Chimchar - Quick Guard - Egg
   (390, 39000, 501, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Chimchar - Power-Up Punch - Egg
-  (390, 39000, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Chimchar - Fire Pledge - Tutor
-  (390, 39000, 519, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 62),
+  (390, 39000, 519, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 61),
 
   -- Monferno - Scratch - Level 1
   (391, 39100, 10, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4638,10 +4626,8 @@ INSERT INTO reference.pokemon_learnsets (
   (393, 39300, 392, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Piplup - Double Hit - Egg
   (393, 39300, 458, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Piplup - Power Trip - Egg
-  (393, 39300, 681, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Piplup - Water Pledge - Tutor
-  (393, 39300, 518, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 57),
+  (393, 39300, 518, 15, NULL, 6, NULL, NULL, NULL, 'Sun / Moon Move Tutor.', 56),
 
   -- Prinplup - Tackle - Level 1
   (394, 39400, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -5220,16 +5206,14 @@ INSERT INTO reference.pokemon_learnsets (
   (399, 39900, 205, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Bidoof - Sleep Talk - Egg
   (399, 39900, 214, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Bidoof - Mud Sport - Egg
-  (399, 39900, 300, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Bidoof - Odor Sleuth - Egg
-  (399, 39900, 316, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (399, 39900, 316, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Bidoof - Water Sport - Egg
-  (399, 39900, 346, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (399, 39900, 346, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Bidoof - Aqua Tail - Egg
-  (399, 39900, 401, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (399, 39900, 401, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Bidoof - Rock Climb - Egg
-  (399, 39900, 431, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (399, 39900, 431, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
 
   -- Bibarel - Tackle - Level 1
   (400, 40000, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

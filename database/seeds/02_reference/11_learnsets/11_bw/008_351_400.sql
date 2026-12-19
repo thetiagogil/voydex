@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black / White
 -- Pokémon: #351-#400
--- Rows: 2565
+-- Rows: 2564
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black / White seed.
@@ -952,14 +952,12 @@ VALUES
   (358, 35800, 248, 11, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Chimecho - Hypnosis - Egg Move
   (358, 35800, 95, 11, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Chimecho - Recover - Egg Move
-  (358, 35800, 105, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Chimecho - Skill Swap - Egg Move
-  (358, 35800, 285, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (358, 35800, 285, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Chimecho - Stored Power - Egg Move
-  (358, 35800, 500, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (358, 35800, 500, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Chimecho - Wish - Egg Move
-  (358, 35800, 273, 11, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (358, 35800, 273, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Absol - Scratch - Level 1
   (359, 35900, 10, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Absol - Feint - Level 1

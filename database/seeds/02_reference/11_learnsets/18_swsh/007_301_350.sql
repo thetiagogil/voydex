@@ -3935,38 +3935,34 @@ INSERT INTO reference.pokemon_learnsets (
   (329, 32900, 450, 18, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Vibrava - First Impression - Egg
   (329, 32900, 660, 18, NULL, 5, NULL, NULL, NULL, NULL, 69),
-  -- Flygon - Outrage - Level 1
-  (330, 33000, 200, 18, NULL, 1, 1, NULL, NULL, NULL, 80),
   -- Flygon - Gust - Egg
-  (330, 33000, 16, 18, NULL, 5, NULL, NULL, NULL, NULL, 81),
+  (330, 33000, 16, 18, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Flygon - Quick Attack - Egg
-  (330, 33000, 98, 18, NULL, 5, NULL, NULL, NULL, NULL, 82),
+  (330, 33000, 98, 18, NULL, 5, NULL, NULL, NULL, NULL, 81),
   -- Flygon - Flail - Egg
-  (330, 33000, 175, 18, NULL, 5, NULL, NULL, NULL, NULL, 83),
+  (330, 33000, 175, 18, NULL, 5, NULL, NULL, NULL, NULL, 82),
   -- Flygon - Fury Cutter - Egg
-  (330, 33000, 210, 18, NULL, 5, NULL, NULL, NULL, NULL, 84),
+  (330, 33000, 210, 18, NULL, 5, NULL, NULL, NULL, NULL, 83),
   -- Flygon - Feint - Egg
-  (330, 33000, 364, 18, NULL, 5, NULL, NULL, NULL, NULL, 85),
+  (330, 33000, 364, 18, NULL, 5, NULL, NULL, NULL, NULL, 84),
   -- Flygon - Bug Bite - Egg
-  (330, 33000, 450, 18, NULL, 5, NULL, NULL, NULL, NULL, 86),
+  (330, 33000, 450, 18, NULL, 5, NULL, NULL, NULL, NULL, 85),
   -- Flygon - First Impression - Egg
-  (330, 33000, 660, 18, NULL, 5, NULL, NULL, NULL, NULL, 87),
-  -- Altaria - Hurricane - Level 1
-  (334, 33400, 542, 18, NULL, 1, 1, NULL, NULL, NULL, 61),
+  (330, 33000, 660, 18, NULL, 5, NULL, NULL, NULL, NULL, 86),
   -- Altaria - Haze - Egg
-  (334, 33400, 114, 18, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (334, 33400, 114, 18, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Altaria - Feather Dance - Egg
-  (334, 33400, 297, 18, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (334, 33400, 297, 18, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Altaria - Astonish - Egg
-  (334, 33400, 310, 18, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (334, 33400, 310, 18, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Altaria - Roost - Egg
-  (334, 33400, 355, 18, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (334, 33400, 355, 18, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Altaria - Tailwind - Egg
-  (334, 33400, 366, 18, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (334, 33400, 366, 18, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Altaria - Dragon Rush - Egg
-  (334, 33400, 407, 18, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (334, 33400, 407, 18, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Altaria - Defog - Egg
-  (334, 33400, 432, 18, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (334, 33400, 432, 18, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Whiscash - Take Down - Egg
   (340, 34000, 36, 18, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Whiscash - Thrash - Egg

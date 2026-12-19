@@ -4027,6 +4027,8 @@ INSERT INTO reference.pokemon_learnsets (
   (636, 63600, 393, 13, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Larvesta - Zen Headbutt - Egg
   (636, 63600, 428, 13, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  -- Larvesta - String Shot - Egg
+  (636, 63600, 81, 13, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Volcarona - Gust - Level 1
   (637, 63700, 16, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Volcarona - Thrash - Level 1

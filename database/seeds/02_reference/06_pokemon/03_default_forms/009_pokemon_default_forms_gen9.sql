@@ -224,7 +224,7 @@ VALUES
   -- Iron Leaves
   (101000, 1010, 'iron-leaves', 'Iron Leaves', 9, TRUE, 1, 15, 1250, NULL, NULL),
   -- Dipplin
-  (101100, 1011, 'dipplin', 'Dipplin', 9, TRUE, 1, 4, 97, NULL, NULL),
+  (101100, 1011, 'dipplin', 'Dipplin', 9, TRUE, 1, 4, 44, NULL, NULL),
   -- Poltchageist
   (101200, 1012, 'poltchageist', 'Poltchageist', 9, TRUE, 1, 1, 11, NULL, NULL),
   -- Sinistcha

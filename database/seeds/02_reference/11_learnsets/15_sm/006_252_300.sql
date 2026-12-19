@@ -1351,18 +1351,16 @@ INSERT INTO reference.pokemon_learnsets (
   (263, 26300, 214, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Zigzagoon - Pursuit - Egg
   (263, 26300, 228, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Zigzagoon - Extreme Speed - Egg
-  (263, 26300, 245, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Zigzagoon - Helping Hand - Egg
-  (263, 26300, 270, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (263, 26300, 270, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Zigzagoon - Trick - Egg
-  (263, 26300, 271, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (263, 26300, 271, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Zigzagoon - Tickle - Egg
-  (263, 26300, 321, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (263, 26300, 321, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Zigzagoon - Rock Climb - Egg
-  (263, 26300, 431, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (263, 26300, 431, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Zigzagoon - Simple Beam - Egg
-  (263, 26300, 493, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (263, 26300, 493, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
 
   -- Linoone - Sand Attack - Level 1
   (264, 26400, 28, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4077,28 +4075,26 @@ INSERT INTO reference.pokemon_learnsets (
   (293, 29300, 164, 15, NULL, 2, NULL, NULL, 15002090, NULL, 38),
   -- Whismur - Confide - TM100
   (293, 29300, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 39),
-  -- Whismur - Whirlwind - Egg
-  (293, 29300, 18, 15, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Whismur - Take Down - Egg
-  (293, 29300, 36, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (293, 29300, 36, 15, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Whismur - Smokescreen - Egg
-  (293, 29300, 108, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (293, 29300, 108, 15, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Whismur - Snore - Egg
-  (293, 29300, 173, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (293, 29300, 173, 15, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Whismur - Smelling Salts - Egg
-  (293, 29300, 265, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (293, 29300, 265, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Whismur - Endeavor - Egg
-  (293, 29300, 283, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (293, 29300, 283, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Whismur - Fake Tears - Egg
-  (293, 29300, 313, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (293, 29300, 313, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Whismur - Extrasensory - Egg
-  (293, 29300, 326, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (293, 29300, 326, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Whismur - Hammer Arm - Egg
-  (293, 29300, 359, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (293, 29300, 359, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Whismur - Circle Throw - Egg
-  (293, 29300, 509, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (293, 29300, 509, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Whismur - Disarming Voice - Egg
-  (293, 29300, 574, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (293, 29300, 574, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
 
   -- Loudred - Pound - Level 1
   (294, 29400, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

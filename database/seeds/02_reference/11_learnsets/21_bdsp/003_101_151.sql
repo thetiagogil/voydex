@@ -5080,6 +5080,8 @@ INSERT INTO reference.pokemon_learnsets (
   (147, 14700, 54, 21, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Dratini - Supersonic - Egg
   (147, 14700, 48, 21, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  -- Dratini - Draco Meteor - Tutor
+  (147, 14700, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 52),
   -- Dragonair - Wrap - Starting Move
   (148, 14800, 35, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Dragonair - Leer - Starting Move
@@ -5182,6 +5184,8 @@ INSERT INTO reference.pokemon_learnsets (
   (148, 14800, 54, 21, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Dragonair - Supersonic - Egg
   (148, 14800, 48, 21, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  -- Dragonair - Draco Meteor - Tutor
+  (148, 14800, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 52),
   -- Dragonite - Hurricane - Starting Move
   (149, 14900, 542, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Dragonite - Wing Attack - Starting Move
@@ -5338,6 +5342,8 @@ INSERT INTO reference.pokemon_learnsets (
   (149, 14900, 54, 21, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Dragonite - Supersonic - Egg
   (149, 14900, 48, 21, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  -- Dragonite - Draco Meteor - Tutor
+  (149, 14900, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 79),
   -- Mewtwo - Life Dew - Starting Move
   (150, 15000, 791, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Mewtwo - Laser Focus - Starting Move

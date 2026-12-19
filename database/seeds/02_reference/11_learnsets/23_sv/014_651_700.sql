@@ -2403,268 +2403,244 @@ INSERT INTO reference.pokemon_learnsets (
   (678, 67800, 212, 23, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Meowstic - Fake Out - Level 1
   (678, 67800, 252, 23, NULL, 1, 1, NULL, NULL, NULL, 4),
-  -- Meowstic - Magical Leaf - Level 1
-  (678, 67800, 345, 23, NULL, 1, 1, NULL, NULL, NULL, 5),
   -- Meowstic - Disarming Voice - Level 1
-  (678, 67800, 574, 23, NULL, 1, 1, NULL, NULL, NULL, 6),
+  (678, 67800, 574, 23, NULL, 1, 1, NULL, NULL, NULL, 5),
   -- Meowstic - Confusion - Level 9
-  (678, 67800, 93, 23, NULL, 1, 9, NULL, NULL, NULL, 7),
+  (678, 67800, 93, 23, NULL, 1, 9, NULL, NULL, NULL, 6),
   -- Meowstic - Helping Hand - Level 12
-  (678, 67800, 270, 23, NULL, 1, 12, NULL, NULL, NULL, 8),
-  -- Meowstic - Stored Power - Level 12
-  (678, 67800, 500, 23, NULL, 1, 12, NULL, NULL, NULL, 9),
+  (678, 67800, 270, 23, NULL, 1, 12, NULL, NULL, NULL, 7),
   -- Meowstic - Charm - Level 15
-  (678, 67800, 204, 23, NULL, 1, 15, NULL, NULL, NULL, 10),
-  -- Meowstic - Charge Beam - Level 15
-  (678, 67800, 451, 23, NULL, 1, 15, NULL, NULL, NULL, 11),
+  (678, 67800, 204, 23, NULL, 1, 15, NULL, NULL, NULL, 8),
   -- Meowstic - Covet - Level 18
-  (678, 67800, 343, 23, NULL, 1, 18, NULL, NULL, NULL, 12),
+  (678, 67800, 343, 23, NULL, 1, 18, NULL, NULL, NULL, 9),
   -- Meowstic - Psybeam - Level 21
-  (678, 67800, 60, 23, NULL, 1, 21, NULL, NULL, NULL, 13),
+  (678, 67800, 60, 23, NULL, 1, 21, NULL, NULL, NULL, 10),
   -- Meowstic - Sucker Punch - Level 24
-  (678, 67800, 389, 23, NULL, 1, 24, NULL, NULL, NULL, 14),
+  (678, 67800, 389, 23, NULL, 1, 24, NULL, NULL, NULL, 11),
   -- Meowstic - Role Play - Level 29
-  (678, 67800, 272, 23, NULL, 1, 29, NULL, NULL, NULL, 15),
+  (678, 67800, 272, 23, NULL, 1, 29, NULL, NULL, NULL, 12),
   -- Meowstic - Light Screen - Level 34
-  (678, 67800, 113, 23, NULL, 1, 34, NULL, NULL, NULL, 16),
+  (678, 67800, 113, 23, NULL, 1, 34, NULL, NULL, NULL, 13),
   -- Meowstic - Reflect - Level 34
-  (678, 67800, 115, 23, NULL, 1, 34, NULL, NULL, NULL, 17),
+  (678, 67800, 115, 23, NULL, 1, 34, NULL, NULL, NULL, 14),
   -- Meowstic - Psyshock - Level 39
-  (678, 67800, 473, 23, NULL, 1, 39, NULL, NULL, NULL, 18),
+  (678, 67800, 473, 23, NULL, 1, 39, NULL, NULL, NULL, 15),
   -- Meowstic - Imprison - Level 44
-  (678, 67800, 286, 23, NULL, 1, 44, NULL, NULL, NULL, 19),
-  -- Meowstic - Extrasensory - Level 44
-  (678, 67800, 326, 23, NULL, 1, 44, NULL, NULL, NULL, 20),
-  -- Meowstic - Shadow Ball - Level 49
-  (678, 67800, 247, 23, NULL, 1, 49, NULL, NULL, NULL, 21),
+  (678, 67800, 286, 23, NULL, 1, 44, NULL, NULL, NULL, 16),
   -- Meowstic - Quick Guard - Level 49
-  (678, 67800, 501, 23, NULL, 1, 49, NULL, NULL, NULL, 22),
+  (678, 67800, 501, 23, NULL, 1, 49, NULL, NULL, NULL, 17),
   -- Meowstic - Psychic - Level 54
-  (678, 67800, 94, 23, NULL, 1, 54, NULL, NULL, NULL, 23),
-  -- Meowstic - Future Sight - Level 59
-  (678, 67800, 248, 23, NULL, 1, 59, NULL, NULL, NULL, 24),
+  (678, 67800, 94, 23, NULL, 1, 54, NULL, NULL, NULL, 18),
   -- Meowstic - Misty Terrain - Level 59
-  (678, 67800, 581, 23, NULL, 1, 59, NULL, NULL, NULL, 25),
+  (678, 67800, 581, 23, NULL, 1, 59, NULL, NULL, NULL, 19),
   -- Meowstic - Charm - TM002
-  (678, 67800, 204, 23, NULL, 2, NULL, NULL, 23002002, NULL, 26),
+  (678, 67800, 204, 23, NULL, 2, NULL, NULL, 23002002, NULL, 20),
   -- Meowstic - Fake Tears - TM003
-  (678, 67800, 313, 23, NULL, 2, NULL, NULL, 23002003, NULL, 27),
+  (678, 67800, 313, 23, NULL, 2, NULL, NULL, 23002003, NULL, 21),
   -- Meowstic - Protect - TM007
-  (678, 67800, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 28),
+  (678, 67800, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 22),
   -- Meowstic - Psybeam - TM016
-  (678, 67800, 60, 23, NULL, 2, NULL, NULL, 23002016, NULL, 29),
+  (678, 67800, 60, 23, NULL, 2, NULL, NULL, 23002016, NULL, 23),
   -- Meowstic - Disarming Voice - TM019
-  (678, 67800, 574, 23, NULL, 2, NULL, NULL, 23002019, NULL, 30),
+  (678, 67800, 574, 23, NULL, 2, NULL, NULL, 23002019, NULL, 24),
   -- Meowstic - Trailblaze - TM020
-  (678, 67800, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 31),
+  (678, 67800, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 25),
   -- Meowstic - Charge Beam - TM023
-  (678, 67800, 451, 23, NULL, 2, NULL, NULL, 23002023, NULL, 32),
+  (678, 67800, 451, 23, NULL, 2, NULL, NULL, 23002023, NULL, 26),
   -- Meowstic - Facade - TM025
-  (678, 67800, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 33),
+  (678, 67800, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 27),
   -- Meowstic - Swift - TM032
-  (678, 67800, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 34),
+  (678, 67800, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 28),
   -- Meowstic - Stored Power - TM041
-  (678, 67800, 500, 23, NULL, 2, NULL, NULL, 23002041, NULL, 35),
+  (678, 67800, 500, 23, NULL, 2, NULL, NULL, 23002041, NULL, 29),
   -- Meowstic - Endure - TM047
-  (678, 67800, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 36),
+  (678, 67800, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 30),
   -- Meowstic - Sunny Day - TM049
-  (678, 67800, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 37),
+  (678, 67800, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 31),
   -- Meowstic - Rain Dance - TM050
-  (678, 67800, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 38),
+  (678, 67800, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 32),
   -- Meowstic - Psyshock - TM054
-  (678, 67800, 473, 23, NULL, 2, NULL, NULL, 23002054, NULL, 39),
+  (678, 67800, 473, 23, NULL, 2, NULL, NULL, 23002054, NULL, 33),
   -- Meowstic - Dig - TM055
-  (678, 67800, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 40),
+  (678, 67800, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 34),
   -- Meowstic - Zen Headbutt - TM059
-  (678, 67800, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 41),
+  (678, 67800, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 35),
   -- Meowstic - Sleep Talk - TM070
-  (678, 67800, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 42),
+  (678, 67800, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 36),
   -- Meowstic - Reflect - TM074
-  (678, 67800, 115, 23, NULL, 2, NULL, NULL, 23002074, NULL, 43),
+  (678, 67800, 115, 23, NULL, 2, NULL, NULL, 23002074, NULL, 37),
   -- Meowstic - Light Screen - TM075
-  (678, 67800, 113, 23, NULL, 2, NULL, NULL, 23002075, NULL, 44),
+  (678, 67800, 113, 23, NULL, 2, NULL, NULL, 23002075, NULL, 38),
   -- Meowstic - Thunder Wave - TM082
-  (678, 67800, 86, 23, NULL, 2, NULL, NULL, 23002082, NULL, 45),
+  (678, 67800, 86, 23, NULL, 2, NULL, NULL, 23002082, NULL, 39),
   -- Meowstic - Rest - TM085
-  (678, 67800, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 46),
+  (678, 67800, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 40),
   -- Meowstic - Imprison - TM092
-  (678, 67800, 286, 23, NULL, 2, NULL, NULL, 23002092, NULL, 47),
+  (678, 67800, 286, 23, NULL, 2, NULL, NULL, 23002092, NULL, 41),
   -- Meowstic - Dark Pulse - TM094
-  (678, 67800, 399, 23, NULL, 2, NULL, NULL, 23002094, NULL, 48),
+  (678, 67800, 399, 23, NULL, 2, NULL, NULL, 23002094, NULL, 42),
   -- Meowstic - Skill Swap - TM098
-  (678, 67800, 285, 23, NULL, 2, NULL, NULL, 23002098, NULL, 49),
+  (678, 67800, 285, 23, NULL, 2, NULL, NULL, 23002098, NULL, 43),
   -- Meowstic - Substitute - TM103
-  (678, 67800, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 50),
+  (678, 67800, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 44),
   -- Meowstic - Trick - TM109
-  (678, 67800, 271, 23, NULL, 2, NULL, NULL, 23002109, NULL, 51),
+  (678, 67800, 271, 23, NULL, 2, NULL, NULL, 23002109, NULL, 45),
   -- Meowstic - Shadow Ball - TM114
-  (678, 67800, 247, 23, NULL, 2, NULL, NULL, 23002114, NULL, 52),
+  (678, 67800, 247, 23, NULL, 2, NULL, NULL, 23002114, NULL, 46),
   -- Meowstic - Energy Ball - TM119
-  (678, 67800, 412, 23, NULL, 2, NULL, NULL, 23002119, NULL, 53),
+  (678, 67800, 412, 23, NULL, 2, NULL, NULL, 23002119, NULL, 47),
   -- Meowstic - Psychic - TM120
-  (678, 67800, 94, 23, NULL, 2, NULL, NULL, 23002120, NULL, 54),
+  (678, 67800, 94, 23, NULL, 2, NULL, NULL, 23002120, NULL, 48),
   -- Meowstic - Thunderbolt - TM126
-  (678, 67800, 85, 23, NULL, 2, NULL, NULL, 23002126, NULL, 55),
+  (678, 67800, 85, 23, NULL, 2, NULL, NULL, 23002126, NULL, 49),
   -- Meowstic - Play Rough - TM127
-  (678, 67800, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 56),
+  (678, 67800, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 50),
   -- Meowstic - Calm Mind - TM129
-  (678, 67800, 347, 23, NULL, 2, NULL, NULL, 23002129, NULL, 57),
+  (678, 67800, 347, 23, NULL, 2, NULL, NULL, 23002129, NULL, 51),
   -- Meowstic - Helping Hand - TM130
-  (678, 67800, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 58),
+  (678, 67800, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 52),
   -- Meowstic - Baton Pass - TM132
-  (678, 67800, 226, 23, NULL, 2, NULL, NULL, 23002132, NULL, 59),
+  (678, 67800, 226, 23, NULL, 2, NULL, NULL, 23002132, NULL, 53),
   -- Meowstic - Psychic Terrain - TM138
-  (678, 67800, 678, 23, NULL, 2, NULL, NULL, 23002138, NULL, 60),
+  (678, 67800, 678, 23, NULL, 2, NULL, NULL, 23002138, NULL, 54),
   -- Meowstic - Misty Terrain - TM139
-  (678, 67800, 581, 23, NULL, 2, NULL, NULL, 23002139, NULL, 61),
+  (678, 67800, 581, 23, NULL, 2, NULL, NULL, 23002139, NULL, 55),
   -- Meowstic - Nasty Plot - TM140
-  (678, 67800, 417, 23, NULL, 2, NULL, NULL, 23002140, NULL, 62),
+  (678, 67800, 417, 23, NULL, 2, NULL, NULL, 23002140, NULL, 56),
   -- Meowstic - Giga Impact - TM152
-  (678, 67800, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 63),
+  (678, 67800, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 57),
   -- Meowstic - Trick Room - TM161
-  (678, 67800, 433, 23, NULL, 2, NULL, NULL, 23002161, NULL, 64),
+  (678, 67800, 433, 23, NULL, 2, NULL, NULL, 23002161, NULL, 58),
   -- Meowstic - Hyper Beam - TM163
-  (678, 67800, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 65),
+  (678, 67800, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 59),
   -- Meowstic - Tera Blast - TM171
-  (678, 67800, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 66),
+  (678, 67800, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 60),
   -- Meowstic - Yawn - Egg
-  (678, 67800, 281, 23, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (678, 67800, 281, 23, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Meowstic - Tickle - Egg
-  (678, 67800, 321, 23, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (678, 67800, 321, 23, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Meowstic (Female) - Scratch - Level 1
   (678, 67801, 10, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Meowstic (Female) - Leer - Level 1
   (678, 67801, 43, 23, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Meowstic (Female) - Mean Look - Level 1
-  (678, 67801, 212, 23, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Meowstic (Female) - Fake Out - Level 1
-  (678, 67801, 252, 23, NULL, 1, 1, NULL, NULL, NULL, 4),
+  (678, 67801, 252, 23, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Meowstic (Female) - Magical Leaf - Level 1
-  (678, 67801, 345, 23, NULL, 1, 1, NULL, NULL, NULL, 5),
+  (678, 67801, 345, 23, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Meowstic (Female) - Disarming Voice - Level 1
-  (678, 67801, 574, 23, NULL, 1, 1, NULL, NULL, NULL, 6),
+  (678, 67801, 574, 23, NULL, 1, 1, NULL, NULL, NULL, 5),
   -- Meowstic (Female) - Confusion - Level 9
-  (678, 67801, 93, 23, NULL, 1, 9, NULL, NULL, NULL, 7),
-  -- Meowstic (Female) - Helping Hand - Level 12
-  (678, 67801, 270, 23, NULL, 1, 12, NULL, NULL, NULL, 8),
+  (678, 67801, 93, 23, NULL, 1, 9, NULL, NULL, NULL, 6),
   -- Meowstic (Female) - Stored Power - Level 12
-  (678, 67801, 500, 23, NULL, 1, 12, NULL, NULL, NULL, 9),
-  -- Meowstic (Female) - Charm - Level 15
-  (678, 67801, 204, 23, NULL, 1, 15, NULL, NULL, NULL, 10),
+  (678, 67801, 500, 23, NULL, 1, 12, NULL, NULL, NULL, 7),
   -- Meowstic (Female) - Charge Beam - Level 15
-  (678, 67801, 451, 23, NULL, 1, 15, NULL, NULL, NULL, 11),
+  (678, 67801, 451, 23, NULL, 1, 15, NULL, NULL, NULL, 8),
   -- Meowstic (Female) - Covet - Level 18
-  (678, 67801, 343, 23, NULL, 1, 18, NULL, NULL, NULL, 12),
+  (678, 67801, 343, 23, NULL, 1, 18, NULL, NULL, NULL, 9),
   -- Meowstic (Female) - Psybeam - Level 21
-  (678, 67801, 60, 23, NULL, 1, 21, NULL, NULL, NULL, 13),
+  (678, 67801, 60, 23, NULL, 1, 21, NULL, NULL, NULL, 10),
   -- Meowstic (Female) - Sucker Punch - Level 24
-  (678, 67801, 389, 23, NULL, 1, 24, NULL, NULL, NULL, 14),
+  (678, 67801, 389, 23, NULL, 1, 24, NULL, NULL, NULL, 11),
   -- Meowstic (Female) - Role Play - Level 29
-  (678, 67801, 272, 23, NULL, 1, 29, NULL, NULL, NULL, 15),
+  (678, 67801, 272, 23, NULL, 1, 29, NULL, NULL, NULL, 12),
   -- Meowstic (Female) - Light Screen - Level 34
-  (678, 67801, 113, 23, NULL, 1, 34, NULL, NULL, NULL, 16),
+  (678, 67801, 113, 23, NULL, 1, 34, NULL, NULL, NULL, 13),
   -- Meowstic (Female) - Reflect - Level 34
-  (678, 67801, 115, 23, NULL, 1, 34, NULL, NULL, NULL, 17),
+  (678, 67801, 115, 23, NULL, 1, 34, NULL, NULL, NULL, 14),
   -- Meowstic (Female) - Psyshock - Level 39
-  (678, 67801, 473, 23, NULL, 1, 39, NULL, NULL, NULL, 18),
-  -- Meowstic (Female) - Imprison - Level 44
-  (678, 67801, 286, 23, NULL, 1, 44, NULL, NULL, NULL, 19),
+  (678, 67801, 473, 23, NULL, 1, 39, NULL, NULL, NULL, 15),
   -- Meowstic (Female) - Extrasensory - Level 44
-  (678, 67801, 326, 23, NULL, 1, 44, NULL, NULL, NULL, 20),
+  (678, 67801, 326, 23, NULL, 1, 44, NULL, NULL, NULL, 16),
   -- Meowstic (Female) - Shadow Ball - Level 49
-  (678, 67801, 247, 23, NULL, 1, 49, NULL, NULL, NULL, 21),
-  -- Meowstic (Female) - Quick Guard - Level 49
-  (678, 67801, 501, 23, NULL, 1, 49, NULL, NULL, NULL, 22),
+  (678, 67801, 247, 23, NULL, 1, 49, NULL, NULL, NULL, 17),
   -- Meowstic (Female) - Psychic - Level 54
-  (678, 67801, 94, 23, NULL, 1, 54, NULL, NULL, NULL, 23),
+  (678, 67801, 94, 23, NULL, 1, 54, NULL, NULL, NULL, 18),
   -- Meowstic (Female) - Future Sight - Level 59
-  (678, 67801, 248, 23, NULL, 1, 59, NULL, NULL, NULL, 24),
-  -- Meowstic (Female) - Misty Terrain - Level 59
-  (678, 67801, 581, 23, NULL, 1, 59, NULL, NULL, NULL, 25),
+  (678, 67801, 248, 23, NULL, 1, 59, NULL, NULL, NULL, 19),
   -- Meowstic (Female) - Charm - TM002
-  (678, 67801, 204, 23, NULL, 2, NULL, NULL, 23002002, NULL, 26),
+  (678, 67801, 204, 23, NULL, 2, NULL, NULL, 23002002, NULL, 20),
   -- Meowstic (Female) - Fake Tears - TM003
-  (678, 67801, 313, 23, NULL, 2, NULL, NULL, 23002003, NULL, 27),
+  (678, 67801, 313, 23, NULL, 2, NULL, NULL, 23002003, NULL, 21),
   -- Meowstic (Female) - Protect - TM007
-  (678, 67801, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 28),
+  (678, 67801, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 22),
   -- Meowstic (Female) - Psybeam - TM016
-  (678, 67801, 60, 23, NULL, 2, NULL, NULL, 23002016, NULL, 29),
+  (678, 67801, 60, 23, NULL, 2, NULL, NULL, 23002016, NULL, 23),
   -- Meowstic (Female) - Disarming Voice - TM019
-  (678, 67801, 574, 23, NULL, 2, NULL, NULL, 23002019, NULL, 30),
+  (678, 67801, 574, 23, NULL, 2, NULL, NULL, 23002019, NULL, 24),
   -- Meowstic (Female) - Trailblaze - TM020
-  (678, 67801, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 31),
+  (678, 67801, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 25),
   -- Meowstic (Female) - Charge Beam - TM023
-  (678, 67801, 451, 23, NULL, 2, NULL, NULL, 23002023, NULL, 32),
+  (678, 67801, 451, 23, NULL, 2, NULL, NULL, 23002023, NULL, 26),
   -- Meowstic (Female) - Facade - TM025
-  (678, 67801, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 33),
+  (678, 67801, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 27),
   -- Meowstic (Female) - Swift - TM032
-  (678, 67801, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 34),
+  (678, 67801, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 28),
   -- Meowstic (Female) - Magical Leaf - TM033
-  (678, 67801, 345, 23, NULL, 2, NULL, NULL, 23002033, NULL, 35),
+  (678, 67801, 345, 23, NULL, 2, NULL, NULL, 23002033, NULL, 29),
   -- Meowstic (Female) - Stored Power - TM041
-  (678, 67801, 500, 23, NULL, 2, NULL, NULL, 23002041, NULL, 36),
+  (678, 67801, 500, 23, NULL, 2, NULL, NULL, 23002041, NULL, 30),
   -- Meowstic (Female) - Endure - TM047
-  (678, 67801, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 37),
+  (678, 67801, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 31),
   -- Meowstic (Female) - Sunny Day - TM049
-  (678, 67801, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 38),
+  (678, 67801, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 32),
   -- Meowstic (Female) - Rain Dance - TM050
-  (678, 67801, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 39),
+  (678, 67801, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 33),
   -- Meowstic (Female) - Psyshock - TM054
-  (678, 67801, 473, 23, NULL, 2, NULL, NULL, 23002054, NULL, 40),
+  (678, 67801, 473, 23, NULL, 2, NULL, NULL, 23002054, NULL, 34),
   -- Meowstic (Female) - Dig - TM055
-  (678, 67801, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 41),
+  (678, 67801, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 35),
   -- Meowstic (Female) - Zen Headbutt - TM059
-  (678, 67801, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 42),
+  (678, 67801, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 36),
   -- Meowstic (Female) - Sleep Talk - TM070
-  (678, 67801, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 43),
+  (678, 67801, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 37),
   -- Meowstic (Female) - Reflect - TM074
-  (678, 67801, 115, 23, NULL, 2, NULL, NULL, 23002074, NULL, 44),
+  (678, 67801, 115, 23, NULL, 2, NULL, NULL, 23002074, NULL, 38),
   -- Meowstic (Female) - Light Screen - TM075
-  (678, 67801, 113, 23, NULL, 2, NULL, NULL, 23002075, NULL, 45),
+  (678, 67801, 113, 23, NULL, 2, NULL, NULL, 23002075, NULL, 39),
   -- Meowstic (Female) - Thunder Wave - TM082
-  (678, 67801, 86, 23, NULL, 2, NULL, NULL, 23002082, NULL, 46),
+  (678, 67801, 86, 23, NULL, 2, NULL, NULL, 23002082, NULL, 40),
   -- Meowstic (Female) - Rest - TM085
-  (678, 67801, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 47),
+  (678, 67801, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 41),
   -- Meowstic (Female) - Dark Pulse - TM094
-  (678, 67801, 399, 23, NULL, 2, NULL, NULL, 23002094, NULL, 48),
+  (678, 67801, 399, 23, NULL, 2, NULL, NULL, 23002094, NULL, 42),
   -- Meowstic (Female) - Skill Swap - TM098
-  (678, 67801, 285, 23, NULL, 2, NULL, NULL, 23002098, NULL, 49),
+  (678, 67801, 285, 23, NULL, 2, NULL, NULL, 23002098, NULL, 43),
   -- Meowstic (Female) - Substitute - TM103
-  (678, 67801, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 50),
+  (678, 67801, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 44),
   -- Meowstic (Female) - Trick - TM109
-  (678, 67801, 271, 23, NULL, 2, NULL, NULL, 23002109, NULL, 51),
+  (678, 67801, 271, 23, NULL, 2, NULL, NULL, 23002109, NULL, 45),
   -- Meowstic (Female) - Shadow Ball - TM114
-  (678, 67801, 247, 23, NULL, 2, NULL, NULL, 23002114, NULL, 52),
+  (678, 67801, 247, 23, NULL, 2, NULL, NULL, 23002114, NULL, 46),
   -- Meowstic (Female) - Energy Ball - TM119
-  (678, 67801, 412, 23, NULL, 2, NULL, NULL, 23002119, NULL, 53),
+  (678, 67801, 412, 23, NULL, 2, NULL, NULL, 23002119, NULL, 47),
   -- Meowstic (Female) - Psychic - TM120
-  (678, 67801, 94, 23, NULL, 2, NULL, NULL, 23002120, NULL, 54),
+  (678, 67801, 94, 23, NULL, 2, NULL, NULL, 23002120, NULL, 48),
   -- Meowstic (Female) - Thunderbolt - TM126
-  (678, 67801, 85, 23, NULL, 2, NULL, NULL, 23002126, NULL, 55),
+  (678, 67801, 85, 23, NULL, 2, NULL, NULL, 23002126, NULL, 49),
   -- Meowstic (Female) - Play Rough - TM127
-  (678, 67801, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 56),
+  (678, 67801, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 50),
   -- Meowstic (Female) - Calm Mind - TM129
-  (678, 67801, 347, 23, NULL, 2, NULL, NULL, 23002129, NULL, 57),
+  (678, 67801, 347, 23, NULL, 2, NULL, NULL, 23002129, NULL, 51),
   -- Meowstic (Female) - Helping Hand - TM130
-  (678, 67801, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 58),
+  (678, 67801, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 52),
   -- Meowstic (Female) - Baton Pass - TM132
-  (678, 67801, 226, 23, NULL, 2, NULL, NULL, 23002132, NULL, 59),
+  (678, 67801, 226, 23, NULL, 2, NULL, NULL, 23002132, NULL, 53),
   -- Meowstic (Female) - Psychic Terrain - TM138
-  (678, 67801, 678, 23, NULL, 2, NULL, NULL, 23002138, NULL, 60),
+  (678, 67801, 678, 23, NULL, 2, NULL, NULL, 23002138, NULL, 54),
   -- Meowstic (Female) - Nasty Plot - TM140
-  (678, 67801, 417, 23, NULL, 2, NULL, NULL, 23002140, NULL, 61),
+  (678, 67801, 417, 23, NULL, 2, NULL, NULL, 23002140, NULL, 55),
   -- Meowstic (Female) - Giga Impact - TM152
-  (678, 67801, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 62),
+  (678, 67801, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 56),
   -- Meowstic (Female) - Trick Room - TM161
-  (678, 67801, 433, 23, NULL, 2, NULL, NULL, 23002161, NULL, 63),
+  (678, 67801, 433, 23, NULL, 2, NULL, NULL, 23002161, NULL, 57),
   -- Meowstic (Female) - Hyper Beam - TM163
-  (678, 67801, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 64),
+  (678, 67801, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 58),
   -- Meowstic (Female) - Tera Blast - TM171
-  (678, 67801, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 65),
+  (678, 67801, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 59),
   -- Meowstic (Female) - Yawn - Egg
-  (678, 67801, 281, 23, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (678, 67801, 281, 23, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Meowstic (Female) - Tickle - Egg
-  (678, 67801, 321, 23, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (678, 67801, 321, 23, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Inkay - Tackle - Level 1
   (686, 68600, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Inkay - Peck - Level 1

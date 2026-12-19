@@ -82,7 +82,7 @@ VALUES
   -- Hyperspace Hole Generation VI
   (593, 6, 11, 80, NULL, 5, 0, 'special', 'Never misses and breaks through protecting moves.'),
   -- Water Shuriken Generation VI
-  (594, 6, 3, 15, 100, 20, 1, 'special', 'Strikes first (+1 priority) and hits two to five times in a row.'),
+  (594, 6, 3, 15, 100, 20, 1, 'physical', 'Strikes first (+1 priority) and hits two to five times in a row.'),
   -- Mystical Fire Generation VI
   (595, 6, 2, 65, 100, 10, 0, 'special', 'Lowers the target''s Sp. Atk by one stage.'),
   -- Spiky Shield Generation VI

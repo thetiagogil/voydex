@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: FireRed / LeafGreen
 -- Pokémon: #051-#100
--- Rows: 2138
+-- Rows: 2126
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- HM08 Dive compatibility rows from game data are intentionally excluded because
 -- HM08 is not legitimately obtainable in FireRed / LeafGreen.
@@ -2951,22 +2951,10 @@ VALUES
   (84, 8400, 34, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 31),
   -- Doduo - Double-Edge - Move Tutor
   (84, 8400, 38, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 32),
-  -- Doduo - Endure - Move Tutor
-  (84, 8400, 203, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 33),
   -- Doduo - Mimic - Move Tutor
-  (84, 8400, 102, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 34),
-  -- Doduo - Mud-Slap - Move Tutor
-  (84, 8400, 189, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 35),
-  -- Doduo - Sleep Talk - Move Tutor
-  (84, 8400, 214, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 36),
-  -- Doduo - Snore - Move Tutor
-  (84, 8400, 173, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 37),
+  (84, 8400, 102, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 33),
   -- Doduo - Substitute - Move Tutor
-  (84, 8400, 164, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 38),
-  -- Doduo - Swagger - Move Tutor
-  (84, 8400, 207, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 39),
-  -- Doduo - Swift - Move Tutor
-  (84, 8400, 129, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 40),
+  (84, 8400, 164, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 34),
   -- Dodrio - Peck - Level 1
   (85, 8500, 64, 6, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Dodrio - Growl - Level 1
@@ -3029,22 +3017,10 @@ VALUES
   (85, 8500, 34, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 30),
   -- Dodrio - Double-Edge - Move Tutor
   (85, 8500, 38, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 31),
-  -- Dodrio - Endure - Move Tutor
-  (85, 8500, 203, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 32),
   -- Dodrio - Mimic - Move Tutor
-  (85, 8500, 102, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 33),
-  -- Dodrio - Mud-Slap - Move Tutor
-  (85, 8500, 189, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 34),
-  -- Dodrio - Sleep Talk - Move Tutor
-  (85, 8500, 214, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 35),
-  -- Dodrio - Snore - Move Tutor
-  (85, 8500, 173, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 36),
+  (85, 8500, 102, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 32),
   -- Dodrio - Substitute - Move Tutor
-  (85, 8500, 164, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 37),
-  -- Dodrio - Swagger - Move Tutor
-  (85, 8500, 207, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 38),
-  -- Dodrio - Swift - Move Tutor
-  (85, 8500, 129, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 39),
+  (85, 8500, 164, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 33),
   -- Seel - Headbutt - Level 1
   (86, 8600, 29, 6, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Seel - Growl - Level 9

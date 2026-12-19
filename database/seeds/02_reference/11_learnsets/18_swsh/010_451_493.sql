@@ -4347,18 +4347,16 @@ INSERT INTO reference.pokemon_learnsets (
   (465, 46500, 283, 18, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Tangrowth - Rage Powder - Egg
   (465, 46500, 476, 18, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Electivire - Wild Charge - Level 1
-  (466, 46600, 528, 18, NULL, 1, 1, NULL, NULL, NULL, 65),
   -- Electivire - Dynamic Punch - Egg
-  (466, 46600, 223, 18, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (466, 46600, 223, 18, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Electivire - Cross Chop - Egg
-  (466, 46600, 238, 18, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (466, 46600, 238, 18, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Electivire - Focus Punch - Egg
-  (466, 46600, 264, 18, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (466, 46600, 264, 18, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Electivire - Hammer Arm - Egg
-  (466, 46600, 359, 18, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (466, 46600, 359, 18, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Electivire - Feint - Egg
-  (466, 46600, 364, 18, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  (466, 46600, 364, 18, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Magmortar - Mach Punch - Egg
   (467, 46700, 183, 18, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Magmortar - Dynamic Punch - Egg

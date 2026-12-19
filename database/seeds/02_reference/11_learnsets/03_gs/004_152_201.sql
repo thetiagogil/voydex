@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Gold / Silver
 -- Pokémon: #152-#201
--- Rows: 1827
+-- Rows: 1826
 -- Scope: level-up, TM, HM, and egg move acquisition rows. Crystal-only,
 -- tutor, event, transfer, impossible breeding, and prior-evolution sections
 -- are intentionally excluded from this Gold / Silver seed.
@@ -335,10 +335,8 @@ VALUES
   (155, 15500, 98, 3, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Cyndaquil - Reversal - Egg Move
   (155, 15500, 179, 3, NULL, 5, NULL, NULL, NULL, NULL, 36),
-  -- Cyndaquil - Submission - Egg Move
-  (155, 15500, 66, 3, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Cyndaquil - Thrash - Egg Move
-  (155, 15500, 37, 3, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (155, 15500, 37, 3, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Quilava - Tackle - Level 1
   (156, 15600, 33, 3, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Quilava - Leer - Level 1

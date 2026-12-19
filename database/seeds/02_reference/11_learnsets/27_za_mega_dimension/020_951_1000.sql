@@ -5,7 +5,7 @@
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Mega Dimension rows include numeric level-up, evolution-learned, and TM001-TM160 rows for Pokémon/forms first available in the optional Mega Dimension scope, plus TM108-TM160 rows for base ZA Pokémon/forms.
 -- Delta note: Rows exclude Pokémon/forms already seeded in base ZA; base ZA TM machine rows are inherited through the parent content scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -1547,70 +1547,72 @@ INSERT INTO reference.pokemon_learnsets (
   (998, 99800, 665, 27, NULL, 1, 65, NULL, NULL, NULL, 16),
   -- Baxcalibur - Glaive Rush - Evolution
   (998, 99800, 862, 27, NULL, 7, NULL, NULL, NULL, NULL, 17),
+  -- Baxcalibur - Ice Shard - Reminder
+  (998, 99800, 420, 27, NULL, 9, NULL, NULL, NULL, NULL, 18),
   -- Baxcalibur - Dragon Claw - TM002
-  (998, 99800, 337, 27, NULL, 2, NULL, NULL, 26002002, NULL, 18),
+  (998, 99800, 337, 27, NULL, 2, NULL, NULL, 26002002, NULL, 19),
   -- Baxcalibur - Brick Break - TM010
-  (998, 99800, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 19),
+  (998, 99800, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 20),
   -- Baxcalibur - Ice Beam - TM013
-  (998, 99800, 58, 27, NULL, 2, NULL, NULL, 26002013, NULL, 20),
+  (998, 99800, 58, 27, NULL, 2, NULL, NULL, 26002013, NULL, 21),
   -- Baxcalibur - Ice Fang - TM015
-  (998, 99800, 423, 27, NULL, 2, NULL, NULL, 26002015, NULL, 21),
+  (998, 99800, 423, 27, NULL, 2, NULL, NULL, 26002015, NULL, 22),
   -- Baxcalibur - Protect - TM017
-  (998, 99800, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 22),
+  (998, 99800, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 23),
   -- Baxcalibur - Thunder Fang - TM021
-  (998, 99800, 422, 27, NULL, 2, NULL, NULL, 26002021, NULL, 23),
+  (998, 99800, 422, 27, NULL, 2, NULL, NULL, 26002021, NULL, 24),
   -- Baxcalibur - Aerial Ace - TM022
-  (998, 99800, 332, 27, NULL, 2, NULL, NULL, 26002022, NULL, 24),
+  (998, 99800, 332, 27, NULL, 2, NULL, NULL, 26002022, NULL, 25),
   -- Baxcalibur - Crunch - TM025
-  (998, 99800, 242, 27, NULL, 2, NULL, NULL, 26002025, NULL, 25),
+  (998, 99800, 242, 27, NULL, 2, NULL, NULL, 26002025, NULL, 26),
   -- Baxcalibur - Dig - TM028
-  (998, 99800, 91, 27, NULL, 2, NULL, NULL, 26002028, NULL, 26),
+  (998, 99800, 91, 27, NULL, 2, NULL, NULL, 26002028, NULL, 27),
   -- Baxcalibur - Swords Dance - TM030
-  (998, 99800, 14, 27, NULL, 2, NULL, NULL, 26002030, NULL, 27),
+  (998, 99800, 14, 27, NULL, 2, NULL, NULL, 26002030, NULL, 28),
   -- Baxcalibur - Body Slam - TM033
-  (998, 99800, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 28),
+  (998, 99800, 34, 27, NULL, 2, NULL, NULL, 26002033, NULL, 29),
   -- Baxcalibur - Endure - TM035
-  (998, 99800, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 29),
+  (998, 99800, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 30),
   -- Baxcalibur - Hyper Beam - TM044
-  (998, 99800, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 30),
+  (998, 99800, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 31),
   -- Baxcalibur - Icy Wind - TM049
-  (998, 99800, 196, 27, NULL, 2, NULL, NULL, 26002049, NULL, 31),
+  (998, 99800, 196, 27, NULL, 2, NULL, NULL, 26002049, NULL, 32),
   -- Baxcalibur - Draco Meteor - TM054
-  (998, 99800, 434, 27, NULL, 2, NULL, NULL, 26002054, NULL, 32),
+  (998, 99800, 434, 27, NULL, 2, NULL, NULL, 26002054, NULL, 33),
   -- Baxcalibur - Giga Impact - TM055
-  (998, 99800, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 33),
+  (998, 99800, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 34),
   -- Baxcalibur - Double-Edge - TM056
-  (998, 99800, 38, 27, NULL, 2, NULL, NULL, 26002056, NULL, 34),
+  (998, 99800, 38, 27, NULL, 2, NULL, NULL, 26002056, NULL, 35),
   -- Baxcalibur - Iron Head - TM058
-  (998, 99800, 442, 27, NULL, 2, NULL, NULL, 26002058, NULL, 35),
+  (998, 99800, 442, 27, NULL, 2, NULL, NULL, 26002058, NULL, 36),
   -- Baxcalibur - Zen Headbutt - TM059
-  (998, 99800, 428, 27, NULL, 2, NULL, NULL, 26002059, NULL, 36),
+  (998, 99800, 428, 27, NULL, 2, NULL, NULL, 26002059, NULL, 37),
   -- Baxcalibur - Earthquake - TM069
-  (998, 99800, 89, 27, NULL, 2, NULL, NULL, 26002069, NULL, 37),
+  (998, 99800, 89, 27, NULL, 2, NULL, NULL, 26002069, NULL, 38),
   -- Baxcalibur - Dragon Pulse - TM075
-  (998, 99800, 406, 27, NULL, 2, NULL, NULL, 26002075, NULL, 38),
+  (998, 99800, 406, 27, NULL, 2, NULL, NULL, 26002075, NULL, 39),
   -- Baxcalibur - Bulldoze - TM078
-  (998, 99800, 523, 27, NULL, 2, NULL, NULL, 26002078, NULL, 39),
+  (998, 99800, 523, 27, NULL, 2, NULL, NULL, 26002078, NULL, 40),
   -- Baxcalibur - Substitute - TM085
-  (998, 99800, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 40),
+  (998, 99800, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 41),
   -- Baxcalibur - Outrage - TM093
-  (998, 99800, 200, 27, NULL, 2, NULL, NULL, 26002093, NULL, 41),
+  (998, 99800, 200, 27, NULL, 2, NULL, NULL, 26002093, NULL, 42),
   -- Baxcalibur - Blizzard - TM105
-  (998, 99800, 59, 27, NULL, 2, NULL, NULL, 26002105, NULL, 42),
+  (998, 99800, 59, 27, NULL, 2, NULL, NULL, 26002105, NULL, 43),
   -- Baxcalibur - Facade - TM109
-  (998, 99800, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 43),
+  (998, 99800, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 44),
   -- Baxcalibur - False Swipe - TM122
-  (998, 99800, 206, 27, NULL, 2, NULL, NULL, 27002122, NULL, 44),
+  (998, 99800, 206, 27, NULL, 2, NULL, NULL, 27002122, NULL, 45),
   -- Baxcalibur - Psychic Fangs - TM124
-  (998, 99800, 706, 27, NULL, 2, NULL, NULL, 27002124, NULL, 45),
+  (998, 99800, 706, 27, NULL, 2, NULL, NULL, 27002124, NULL, 46),
   -- Baxcalibur - Frost Breath - TM138
-  (998, 99800, 524, 27, NULL, 2, NULL, NULL, 27002138, NULL, 46),
+  (998, 99800, 524, 27, NULL, 2, NULL, NULL, 27002138, NULL, 47),
   -- Baxcalibur - Scale Shot - TM143
-  (998, 99800, 799, 27, NULL, 2, NULL, NULL, 27002143, NULL, 47),
+  (998, 99800, 799, 27, NULL, 2, NULL, NULL, 27002143, NULL, 48),
   -- Baxcalibur - Icicle Spear - TM149
-  (998, 99800, 333, 27, NULL, 2, NULL, NULL, 27002149, NULL, 48),
+  (998, 99800, 333, 27, NULL, 2, NULL, NULL, 27002149, NULL, 49),
   -- Baxcalibur - Sheer Cold - TM155
-  (998, 99800, 329, 27, NULL, 2, NULL, NULL, 27002155, NULL, 49),
+  (998, 99800, 329, 27, NULL, 2, NULL, NULL, 27002155, NULL, 50),
   -- Gimmighoul - Tackle - Level 1
   (999, 99900, 33, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gimmighoul - Confuse Ray - Level 1

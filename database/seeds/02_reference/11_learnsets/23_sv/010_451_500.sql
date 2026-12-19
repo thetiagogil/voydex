@@ -1453,6 +1453,8 @@ INSERT INTO reference.pokemon_learnsets (
   (467, 46700, 266, 23, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Magmortar - Belch - Egg
   (467, 46700, 562, 23, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  -- Magmortar - Focus Punch - Egg
+  (467, 46700, 264, 23, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Yanmega - Tackle - Level 1
   (469, 46900, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Yanmega - Double Team - Level 1

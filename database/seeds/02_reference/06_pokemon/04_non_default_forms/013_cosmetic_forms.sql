@@ -226,6 +226,6 @@ VALUES
   -- Zarude (Dada)
   (89301, 893, 'zarude-dada', 'Zarude (Dada)', 8, FALSE, 2, 18, 700, NULL, NULL),
   -- Gimmighoul (Roaming Form)
-  (99901, 999, 'gimmighoul-roaming', 'Gimmighoul (Roaming Form)', 9, FALSE, 2, 1, 10, 'Coin Hunter', NULL),
+  (99901, 999, 'gimmighoul-roaming', 'Gimmighoul (Roaming Form)', 9, FALSE, 2, 1, 1, 'Coin Hunter', NULL),
   -- Keldeo (Resolute Form)
   (64701, 647, 'keldeo-resolute', 'Keldeo (Resolute Form)', 5, FALSE, 2, 14, 485, NULL, NULL);

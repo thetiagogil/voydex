@@ -232,47 +232,47 @@ VALUES
   -- #0869 Alcremie - Alcremie (Rainbow Swirl)
   (869, 86909, 8, 18, NULL, 175, NULL, 165, 8, 12, 65, 60, 75, 110, 121, 64),
   -- #0025 Pikachu - Pikachu (Original Cap)
-  (25, 2503, 7, 4, NULL, 9, NULL, 31, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2503, 7, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (Hoenn Cap)
-  (25, 2504, 7, 4, NULL, 9, NULL, 31, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2504, 7, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (Sinnoh Cap)
-  (25, 2505, 7, 4, NULL, 9, NULL, 31, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2505, 7, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (Unova Cap)
-  (25, 2506, 7, 4, NULL, 9, NULL, 31, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2506, 7, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (Kalos Cap)
-  (25, 2507, 7, 4, NULL, 9, NULL, 31, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2507, 7, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (Alola Cap)
-  (25, 2508, 7, 4, NULL, 9, NULL, 31, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2508, 7, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (Partner Cap)
-  (25, 2509, 7, 4, NULL, 9, NULL, 31, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2509, 7, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (World Cap)
-  (25, 2510, 8, 4, NULL, 9, NULL, 31, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2510, 8, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (Cosplay)
-  (25, 2511, 6, 4, NULL, 9, NULL, NULL, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2511, 6, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (Rock Star)
-  (25, 2512, 6, 4, NULL, 9, NULL, NULL, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2512, 6, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (Belle)
-  (25, 2513, 6, 4, NULL, 9, NULL, NULL, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2513, 6, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (Pop Star)
-  (25, 2514, 6, 4, NULL, 9, NULL, NULL, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2514, 6, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (PhD)
-  (25, 2515, 6, 4, NULL, 9, NULL, NULL, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2515, 6, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0025 Pikachu - Pikachu (Libre)
-  (25, 2516, 6, 4, NULL, 9, NULL, NULL, 7, 8, 35, 55, 40, 50, 50, 90),
+  (25, 2516, 6, 4, NULL, 9, NULL, 31, 15, NULL, 35, 55, 40, 50, 50, 90),
   -- #0774 Minior - Minior (Orange)
-  (774, 77402, 7, 13, 10, 197, NULL, NULL, 11, NULL, 60, 60, 100, 60, 100, 60),
+  (774, 77402, 7, 13, 10, 197, NULL, NULL, 11, NULL, 60, 100, 60, 100, 60, 120),
   -- #0774 Minior - Minior (Yellow)
-  (774, 77403, 7, 13, 10, 197, NULL, NULL, 11, NULL, 60, 60, 100, 60, 100, 60),
+  (774, 77403, 7, 13, 10, 197, NULL, NULL, 11, NULL, 60, 100, 60, 100, 60, 120),
   -- #0774 Minior - Minior (Green)
-  (774, 77404, 7, 13, 10, 197, NULL, NULL, 11, NULL, 60, 60, 100, 60, 100, 60),
+  (774, 77404, 7, 13, 10, 197, NULL, NULL, 11, NULL, 60, 100, 60, 100, 60, 120),
   -- #0774 Minior - Minior (Blue)
-  (774, 77405, 7, 13, 10, 197, NULL, NULL, 11, NULL, 60, 60, 100, 60, 100, 60),
+  (774, 77405, 7, 13, 10, 197, NULL, NULL, 11, NULL, 60, 100, 60, 100, 60, 120),
   -- #0774 Minior - Minior (Indigo)
-  (774, 77406, 7, 13, 10, 197, NULL, NULL, 11, NULL, 60, 60, 100, 60, 100, 60),
+  (774, 77406, 7, 13, 10, 197, NULL, NULL, 11, NULL, 60, 100, 60, 100, 60, 120),
   -- #0774 Minior - Minior (Violet)
-  (774, 77407, 7, 13, 10, 197, NULL, NULL, 11, NULL, 60, 60, 100, 60, 100, 60),
+  (774, 77407, 7, 13, 10, 197, NULL, NULL, 11, NULL, 60, 100, 60, 100, 60, 120),
   -- #0658 Greninja - Greninja (Battle Bond)
-  (658, 65802, 7, 3, 16, 210, NULL, NULL, 2, NULL, 72, 95, 67, 103, 71, 122),
+  (658, 65802, 7, 3, 16, 210, NULL, NULL, 15, NULL, 72, 95, 67, 103, 71, 122),
   -- #0172 Pichu - Pichu (Spiky-eared)
   (172, 17201, 4, 4, NULL, 9, NULL, NULL, 15, NULL, 20, 40, 15, 35, 35, 60),
   -- #0172 Pichu - Pichu (Spiky-eared)

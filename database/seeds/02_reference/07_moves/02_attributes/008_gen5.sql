@@ -22,7 +22,7 @@ VALUES
   -- Power Split Generation V
   (471, 5, 11, NULL, NULL, 10, 0, 'status', 'Averages the user''s Attack and Sp. Atk with the target''s.'),
   -- Wonder Room Generation V
-  (472, 5, 11, NULL, NULL, 10, 0, 'status', 'Swaps every Pokémon''s Defense and Sp. Def for five turns.'),
+  (472, 5, 11, NULL, NULL, 10, -7, 'status', 'Swaps every Pokémon''s Defense and Sp. Def for five turns.'),
   -- Psyshock Generation V
   (473, 5, 11, 80, 100, 10, 0, 'special', 'A special attack that deals damage against the target''s Defense.'),
   -- Venoshock Generation V
@@ -30,11 +30,11 @@ VALUES
   -- Autotomize Generation V
   (475, 5, 17, NULL, NULL, 15, 0, 'status', 'Raises the user''s Speed by two stages and makes it lighter.'),
   -- Rage Powder Generation V
-  (476, 5, 12, NULL, NULL, 20, 2, 'status', 'Draws the foes'' attacks to the user this turn.'),
+  (476, 5, 12, NULL, NULL, 20, 3, 'status', 'Draws the foes'' attacks to the user this turn.'),
   -- Telekinesis Generation V
   (477, 5, 11, NULL, NULL, 15, 0, 'status', 'Lifts the target for three turns, so most moves hit it but Ground moves miss.'),
   -- Magic Room Generation V
-  (478, 5, 11, NULL, NULL, 10, 0, 'status', 'Stops every Pokémon''s held item from working for five turns.'),
+  (478, 5, 11, NULL, NULL, 10, -7, 'status', 'Stops every Pokémon''s held item from working for five turns.'),
   -- Smack Down Generation V
   (479, 5, 13, 50, 100, 15, 0, 'physical', 'Knocks a flying or levitating target to the ground.'),
   -- Storm Throw Generation V
@@ -82,7 +82,7 @@ VALUES
   -- Quick Guard Generation V
   (501, 5, 7, NULL, NULL, 15, 3, 'status', 'Protects the user''s side from priority moves this turn.'),
   -- Ally Switch Generation V
-  (502, 5, 11, NULL, NULL, 15, 2, 'status', 'Swaps places with an ally.'),
+  (502, 5, 11, NULL, NULL, 15, 1, 'status', 'Swaps places with an ally.'),
   -- Scald Generation V
   (503, 5, 3, 80, 100, 15, 0, 'special', 'May burn the target (30% chance). Thaws the user if frozen.'),
   -- Shell Smash Generation V

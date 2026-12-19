@@ -130,6 +130,8 @@ VALUES
   (803, 80300, 804, 80400, NULL, 7, 5, NULL, NULL, NULL, 406, NULL, NULL, NULL, NULL, '[{"text": "Level up knowing Dragon Pulse", "mark": "levelUp"}]', '{"source_trigger":"level-up","known_move":"dragon-pulse"}', 427),
   -- Alolan Meowth -> Alolan Persian (Let's Go)
   (52, 5201, 53, 5301, 17, 7, 1, 28, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up to 28", "mark": "levelUp"}]', '{"source_trigger":"level-up"}', 597),
+  -- Alolan Rattata -> Alolan Raticate (Let's Go, at any time of day)
+  (19, 1901, 20, 2001, 17, 7, 1, 20, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up to 20", "mark": "levelUp"}]', '{"source_trigger":"level-up"}', 637),
   -- Pikachu -> Raichu (Ultra Sun / Ultra Moon)
   (25, 2500, 26, 2600, 16, 7, 2, NULL, 65, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Use Thunder Stone", "mark": "item"}, {"text": "Only if it came through an Ultra Wormhole", "mark": "special"}]', '{"source_trigger":"use-item","item":"thunder-stone","origin":"ultra-wormhole"}', 598),
   -- Exeggcute -> Exeggutor (Ultra Sun / Ultra Moon)

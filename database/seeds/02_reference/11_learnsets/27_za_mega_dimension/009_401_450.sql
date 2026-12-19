@@ -5,7 +5,7 @@
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Mega Dimension rows include numeric level-up, evolution-learned, and TM001-TM160 rows for Pokémon/forms first available in the optional Mega Dimension scope, plus TM108-TM160 rows for base ZA Pokémon/forms.
 -- Delta note: Rows exclude Pokémon/forms already seeded in base ZA; base ZA TM machine rows are inherited through the parent content scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -173,68 +173,74 @@ INSERT INTO reference.pokemon_learnsets (
   (439, 43900, 605, 27, NULL, 1, 44, NULL, NULL, NULL, 15),
   -- Mime Jr. - Psychic - Level 48
   (439, 43900, 94, 27, NULL, 1, 48, NULL, NULL, NULL, 16),
+  -- Mime Jr. - Haze - Reminder
+  (439, 43900, 114, 27, NULL, 9, NULL, NULL, NULL, NULL, 17),
+  -- Mime Jr. - Mist - Reminder
+  (439, 43900, 54, 27, NULL, 9, NULL, NULL, NULL, NULL, 18),
+  -- Mime Jr. - Smokescreen - Reminder
+  (439, 43900, 108, 27, NULL, 9, NULL, NULL, NULL, NULL, 19),
   -- Mime Jr. - Headbutt - TM001
-  (439, 43900, 29, 27, NULL, 2, NULL, NULL, 26002001, NULL, 17),
+  (439, 43900, 29, 27, NULL, 2, NULL, NULL, 26002001, NULL, 20),
   -- Mime Jr. - Psyshock - TM003
-  (439, 43900, 473, 27, NULL, 2, NULL, NULL, 26002003, NULL, 18),
+  (439, 43900, 473, 27, NULL, 2, NULL, NULL, 26002003, NULL, 21),
   -- Mime Jr. - Calm Mind - TM006
-  (439, 43900, 347, 27, NULL, 2, NULL, NULL, 26002006, NULL, 19),
+  (439, 43900, 347, 27, NULL, 2, NULL, NULL, 26002006, NULL, 22),
   -- Mime Jr. - Thunder Wave - TM008
-  (439, 43900, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 20),
+  (439, 43900, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 23),
   -- Mime Jr. - Brick Break - TM010
-  (439, 43900, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 21),
+  (439, 43900, 280, 27, NULL, 2, NULL, NULL, 26002010, NULL, 24),
   -- Mime Jr. - Light Screen - TM016
-  (439, 43900, 113, 27, NULL, 2, NULL, NULL, 26002016, NULL, 22),
+  (439, 43900, 113, 27, NULL, 2, NULL, NULL, 26002016, NULL, 25),
   -- Mime Jr. - Protect - TM017
-  (439, 43900, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 23),
+  (439, 43900, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 26),
   -- Mime Jr. - Energy Ball - TM026
-  (439, 43900, 412, 27, NULL, 2, NULL, NULL, 26002026, NULL, 24),
+  (439, 43900, 412, 27, NULL, 2, NULL, NULL, 26002026, NULL, 27),
   -- Mime Jr. - Reflect - TM031
-  (439, 43900, 115, 27, NULL, 2, NULL, NULL, 26002031, NULL, 25),
+  (439, 43900, 115, 27, NULL, 2, NULL, NULL, 26002031, NULL, 28),
   -- Mime Jr. - Endure - TM035
-  (439, 43900, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 26),
+  (439, 43900, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 29),
   -- Mime Jr. - Stealth Rock - TM037
-  (439, 43900, 446, 27, NULL, 2, NULL, NULL, 26002037, NULL, 27),
+  (439, 43900, 446, 27, NULL, 2, NULL, NULL, 26002037, NULL, 30),
   -- Mime Jr. - Icy Wind - TM049
-  (439, 43900, 196, 27, NULL, 2, NULL, NULL, 26002049, NULL, 28),
+  (439, 43900, 196, 27, NULL, 2, NULL, NULL, 26002049, NULL, 31),
   -- Mime Jr. - Safeguard - TM051
-  (439, 43900, 219, 27, NULL, 2, NULL, NULL, 26002051, NULL, 29),
+  (439, 43900, 219, 27, NULL, 2, NULL, NULL, 26002051, NULL, 32),
   -- Mime Jr. - Zen Headbutt - TM059
-  (439, 43900, 428, 27, NULL, 2, NULL, NULL, 26002059, NULL, 30),
+  (439, 43900, 428, 27, NULL, 2, NULL, NULL, 26002059, NULL, 33),
   -- Mime Jr. - Future Sight - TM060
-  (439, 43900, 248, 27, NULL, 2, NULL, NULL, 26002060, NULL, 31),
+  (439, 43900, 248, 27, NULL, 2, NULL, NULL, 26002060, NULL, 34),
   -- Mime Jr. - Psychic - TM063
-  (439, 43900, 94, 27, NULL, 2, NULL, NULL, 26002063, NULL, 32),
+  (439, 43900, 94, 27, NULL, 2, NULL, NULL, 26002063, NULL, 35),
   -- Mime Jr. - Solar Beam - TM064
-  (439, 43900, 76, 27, NULL, 2, NULL, NULL, 26002064, NULL, 33),
+  (439, 43900, 76, 27, NULL, 2, NULL, NULL, 26002064, NULL, 36),
   -- Mime Jr. - Thunderbolt - TM067
-  (439, 43900, 85, 27, NULL, 2, NULL, NULL, 26002067, NULL, 34),
+  (439, 43900, 85, 27, NULL, 2, NULL, NULL, 26002067, NULL, 37),
   -- Mime Jr. - Shadow Ball - TM074
-  (439, 43900, 247, 27, NULL, 2, NULL, NULL, 26002074, NULL, 35),
+  (439, 43900, 247, 27, NULL, 2, NULL, NULL, 26002074, NULL, 38),
   -- Mime Jr. - Nasty Plot - TM083
-  (439, 43900, 417, 27, NULL, 2, NULL, NULL, 26002083, NULL, 36),
+  (439, 43900, 417, 27, NULL, 2, NULL, NULL, 26002083, NULL, 39),
   -- Mime Jr. - Substitute - TM085
-  (439, 43900, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 37),
+  (439, 43900, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 40),
   -- Mime Jr. - Dazzling Gleam - TM092
-  (439, 43900, 605, 27, NULL, 2, NULL, NULL, 26002092, NULL, 38),
+  (439, 43900, 605, 27, NULL, 2, NULL, NULL, 26002092, NULL, 41),
   -- Mime Jr. - Taunt - TM095
-  (439, 43900, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 39),
+  (439, 43900, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 42),
   -- Mime Jr. - Heal Block - TM097
-  (439, 43900, 377, 27, NULL, 2, NULL, NULL, 26002097, NULL, 40),
+  (439, 43900, 377, 27, NULL, 2, NULL, NULL, 26002097, NULL, 43),
   -- Mime Jr. - Thunder - TM106
-  (439, 43900, 87, 27, NULL, 2, NULL, NULL, 26002106, NULL, 41),
+  (439, 43900, 87, 27, NULL, 2, NULL, NULL, 26002106, NULL, 44),
   -- Mime Jr. - Facade - TM109
-  (439, 43900, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 42),
+  (439, 43900, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 45),
   -- Mime Jr. - Mimic - TM125
-  (439, 43900, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 43),
+  (439, 43900, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 46),
   -- Mime Jr. - Dream Eater - TM127
-  (439, 43900, 138, 27, NULL, 2, NULL, NULL, 27002127, NULL, 44),
+  (439, 43900, 138, 27, NULL, 2, NULL, NULL, 27002127, NULL, 47),
   -- Mime Jr. - Drain Punch - TM131
-  (439, 43900, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 45),
+  (439, 43900, 409, 27, NULL, 2, NULL, NULL, 27002131, NULL, 48),
   -- Mime Jr. - Fake Out - TM141
-  (439, 43900, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 46),
+  (439, 43900, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 49),
   -- Mime Jr. - First Impression - TM142
-  (439, 43900, 660, 27, NULL, 2, NULL, NULL, 27002142, NULL, 47),
+  (439, 43900, 660, 27, NULL, 2, NULL, NULL, 27002142, NULL, 50),
   -- Gible - Facade - TM109
   (443, 44300, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 1),
   -- Gible - False Swipe - TM122

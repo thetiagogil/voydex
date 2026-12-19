@@ -2801,8 +2801,6 @@ INSERT INTO reference.pokemon_learnsets (
   (622, 62200, 477, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 64),
   -- Golett - Ally Switch - Tutor
   (622, 62200, 502, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 65),
-  -- Golett - Stomping Tantrum - Tutor
-  (622, 62200, 707, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 66),
 
   -- Golurk - Pound - Level 1
   (623, 62300, 1, 16, NULL, 1, 1, NULL, NULL, NULL, 1),

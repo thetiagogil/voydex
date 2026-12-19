@@ -4024,6 +4024,8 @@ INSERT INTO reference.pokemon_learnsets (
   (240, 24000, 266, 23, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Magby - Belch - Egg
   (240, 24000, 562, 23, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  -- Magby - Focus Punch - Egg
+  (240, 24000, 264, 23, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Blissey - Pound - Level 1
   (242, 24200, 1, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Blissey - Defense Curl - Level 1

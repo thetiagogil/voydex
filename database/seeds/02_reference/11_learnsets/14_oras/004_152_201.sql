@@ -4245,72 +4245,58 @@ INSERT INTO reference.pokemon_learnsets (
   (183, 18300, 249, 14, NULL, 3, NULL, NULL, 14003006, NULL, 46),
   -- Marill - Dive - HM07
   (183, 18300, 291, 14, NULL, 3, NULL, NULL, 14003007, NULL, 47),
-  -- Marill - Slam - Egg
-  (183, 18300, 21, 14, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Marill - Body Slam - Egg
-  (183, 18300, 34, 14, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Marill - Sing - Egg
-  (183, 18300, 47, 14, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (183, 18300, 34, 14, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Marill - Supersonic - Egg
-  (183, 18300, 48, 14, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (183, 18300, 48, 14, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Marill - Amnesia - Egg
-  (183, 18300, 133, 14, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (183, 18300, 133, 14, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Marill - Belly Drum - Egg
-  (183, 18300, 187, 14, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (183, 18300, 187, 14, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Marill - Perish Song - Egg
-  (183, 18300, 195, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (183, 18300, 195, 14, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Marill - Present - Egg
-  (183, 18300, 217, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Marill - Encore - Egg
-  (183, 18300, 227, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (183, 18300, 217, 14, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Marill - Future Sight - Egg
-  (183, 18300, 248, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (183, 18300, 248, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Marill - Superpower - Egg
-  (183, 18300, 276, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (183, 18300, 276, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Marill - Refresh - Egg
-  (183, 18300, 287, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (183, 18300, 287, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Marill - Camouflage - Egg
-  (183, 18300, 293, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Marill - Fake Tears - Egg
-  (183, 18300, 313, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Marill - Tickle - Egg
-  (183, 18300, 321, 14, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (183, 18300, 293, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Marill - Muddy Water - Egg
-  (183, 18300, 330, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (183, 18300, 330, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Marill - Water Sport - Egg
-  (183, 18300, 346, 14, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Marill - Copycat - Egg
-  (183, 18300, 383, 14, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (183, 18300, 346, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Marill - Aqua Jet - Egg
-  (183, 18300, 453, 14, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Marill - Soak - Egg
-  (183, 18300, 487, 14, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (183, 18300, 453, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Marill - Ice Punch - Tutor
-  (183, 18300, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (183, 18300, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 61),
   -- Marill - Snore - Tutor
-  (183, 18300, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (183, 18300, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 62),
   -- Marill - Icy Wind - Tutor
-  (183, 18300, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (183, 18300, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
   -- Marill - Iron Tail - Tutor
-  (183, 18300, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (183, 18300, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
   -- Marill - Focus Punch - Tutor
-  (183, 18300, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (183, 18300, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
   -- Marill - Helping Hand - Tutor
-  (183, 18300, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (183, 18300, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
   -- Marill - Superpower - Tutor
-  (183, 18300, 276, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (183, 18300, 276, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
   -- Marill - Knock Off - Tutor
-  (183, 18300, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (183, 18300, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
   -- Marill - Hyper Voice - Tutor
-  (183, 18300, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (183, 18300, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
   -- Marill - Bounce - Tutor
-  (183, 18300, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 77),
+  (183, 18300, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
   -- Marill - Covet - Tutor
-  (183, 18300, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 78),
+  (183, 18300, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
   -- Marill - Water Pulse - Tutor
-  (183, 18300, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 79),
+  (183, 18300, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
   -- Marill - Aqua Tail - Tutor
-  (183, 18300, 401, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 80),
+  (183, 18300, 401, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Azumarill - Tail Whip - Level 1

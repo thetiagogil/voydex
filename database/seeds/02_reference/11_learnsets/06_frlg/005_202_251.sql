@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: FireRed / LeafGreen
 -- Pokémon: #202-#251
--- Rows: 2155
+-- Rows: 2134
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- HM08 Dive compatibility rows from game data are intentionally excluded because
 -- HM08 is not legitimately obtainable in FireRed / LeafGreen.
@@ -2079,30 +2079,16 @@ VALUES
   (225, 22500, 68, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 28),
   -- Delibird - Double-Edge - Move Tutor
   (225, 22500, 38, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 29),
-  -- Delibird - Endure - Move Tutor
-  (225, 22500, 203, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 30),
-  -- Delibird - Icy Wind - Move Tutor
-  (225, 22500, 196, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 31),
   -- Delibird - Mega Kick - Move Tutor
-  (225, 22500, 25, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 32),
+  (225, 22500, 25, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 30),
   -- Delibird - Mega Punch - Move Tutor
-  (225, 22500, 5, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 33),
+  (225, 22500, 5, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 31),
   -- Delibird - Mimic - Move Tutor
-  (225, 22500, 102, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 34),
-  -- Delibird - Mud-Slap - Move Tutor
-  (225, 22500, 189, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 35),
+  (225, 22500, 102, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 32),
   -- Delibird - Seismic Toss - Move Tutor
-  (225, 22500, 69, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 36),
-  -- Delibird - Sleep Talk - Move Tutor
-  (225, 22500, 214, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 37),
-  -- Delibird - Snore - Move Tutor
-  (225, 22500, 173, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 38),
+  (225, 22500, 69, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 33),
   -- Delibird - Substitute - Move Tutor
-  (225, 22500, 164, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 39),
-  -- Delibird - Swagger - Move Tutor
-  (225, 22500, 207, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 40),
-  -- Delibird - Swift - Move Tutor
-  (225, 22500, 129, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 41),
+  (225, 22500, 164, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 34),
   -- Mantine - Tackle - Level 1
   (226, 22600, 33, 6, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Mantine - Bubble - Level 1
@@ -2579,26 +2565,12 @@ VALUES
   (231, 23100, 34, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 34),
   -- Phanpy - Counter - Move Tutor
   (231, 23100, 68, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 35),
-  -- Phanpy - Defense Curl - Move Tutor
-  (231, 23100, 111, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 36),
   -- Phanpy - Double-Edge - Move Tutor
-  (231, 23100, 38, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 37),
-  -- Phanpy - Endure - Move Tutor
-  (231, 23100, 203, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 38),
+  (231, 23100, 38, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 36),
   -- Phanpy - Mimic - Move Tutor
-  (231, 23100, 102, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 39),
-  -- Phanpy - Mud-Slap - Move Tutor
-  (231, 23100, 189, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 40),
-  -- Phanpy - Rollout - Move Tutor
-  (231, 23100, 205, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 41),
-  -- Phanpy - Sleep Talk - Move Tutor
-  (231, 23100, 214, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 42),
-  -- Phanpy - Snore - Move Tutor
-  (231, 23100, 173, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 43),
+  (231, 23100, 102, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 37),
   -- Phanpy - Substitute - Move Tutor
-  (231, 23100, 164, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 44),
-  -- Phanpy - Swagger - Move Tutor
-  (231, 23100, 207, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 45),
+  (231, 23100, 164, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 38),
   -- Donphan - Odor Sleuth - Level 1
   (232, 23200, 316, 6, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Donphan - Horn Attack - Level 1
@@ -2659,28 +2631,14 @@ VALUES
   (232, 23200, 34, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 29),
   -- Donphan - Counter - Move Tutor
   (232, 23200, 68, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 30),
-  -- Donphan - Defense Curl - Move Tutor
-  (232, 23200, 111, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 31),
   -- Donphan - Double-Edge - Move Tutor
-  (232, 23200, 38, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 32),
-  -- Donphan - Endure - Move Tutor
-  (232, 23200, 203, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 33),
+  (232, 23200, 38, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 31),
   -- Donphan - Mimic - Move Tutor
-  (232, 23200, 102, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 34),
-  -- Donphan - Mud-Slap - Move Tutor
-  (232, 23200, 189, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 35),
+  (232, 23200, 102, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 32),
   -- Donphan - Rock Slide - Move Tutor
-  (232, 23200, 157, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 36),
-  -- Donphan - Rollout - Move Tutor
-  (232, 23200, 205, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 37),
-  -- Donphan - Sleep Talk - Move Tutor
-  (232, 23200, 214, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 38),
-  -- Donphan - Snore - Move Tutor
-  (232, 23200, 173, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 39),
+  (232, 23200, 157, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 33),
   -- Donphan - Substitute - Move Tutor
-  (232, 23200, 164, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 40),
-  -- Donphan - Swagger - Move Tutor
-  (232, 23200, 207, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 41),
+  (232, 23200, 164, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 34),
   -- Porygon2 - Tackle - Level 1
   (233, 23300, 33, 6, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Porygon2 - Conversion - Level 1

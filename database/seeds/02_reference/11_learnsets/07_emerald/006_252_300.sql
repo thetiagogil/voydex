@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Emerald
 -- Pokémon: #252-#300
--- Rows: 2418
+-- Rows: 2417
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Emerald seed.
@@ -2703,120 +2703,118 @@ VALUES
   (280, 28000, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
   -- Ralts - Thunder Wave - Move Tutor
   (280, 28000, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 58),
-  -- Kirlia - Magical Leaf - Level 1
-  (281, 28100, 345, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Kirlia - Growl - Level 1
-  (281, 28100, 45, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
+  (281, 28100, 45, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Kirlia - Confusion - Level 1
-  (281, 28100, 93, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
+  (281, 28100, 93, 7, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Kirlia - Double Team - Level 1
-  (281, 28100, 104, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
+  (281, 28100, 104, 7, NULL, 1, 1, NULL, NULL, NULL, 3),
   -- Kirlia - Teleport - Level 1
-  (281, 28100, 100, 7, NULL, 1, 1, NULL, NULL, NULL, 5),
+  (281, 28100, 100, 7, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Kirlia - Confusion - Level 6
-  (281, 28100, 93, 7, NULL, 1, 6, NULL, NULL, NULL, 6),
+  (281, 28100, 93, 7, NULL, 1, 6, NULL, NULL, NULL, 5),
   -- Kirlia - Double Team - Level 11
-  (281, 28100, 104, 7, NULL, 1, 11, NULL, NULL, NULL, 7),
+  (281, 28100, 104, 7, NULL, 1, 11, NULL, NULL, NULL, 6),
   -- Kirlia - Teleport - Level 16
-  (281, 28100, 100, 7, NULL, 1, 16, NULL, NULL, NULL, 8),
+  (281, 28100, 100, 7, NULL, 1, 16, NULL, NULL, NULL, 7),
   -- Kirlia - Calm Mind - Level 21
-  (281, 28100, 347, 7, NULL, 1, 21, NULL, NULL, NULL, 9),
+  (281, 28100, 347, 7, NULL, 1, 21, NULL, NULL, NULL, 8),
   -- Kirlia - Psychic - Level 26
-  (281, 28100, 94, 7, NULL, 1, 26, NULL, NULL, NULL, 10),
+  (281, 28100, 94, 7, NULL, 1, 26, NULL, NULL, NULL, 9),
   -- Kirlia - Imprison - Level 33
-  (281, 28100, 286, 7, NULL, 1, 33, NULL, NULL, NULL, 11),
+  (281, 28100, 286, 7, NULL, 1, 33, NULL, NULL, NULL, 10),
   -- Kirlia - Future Sight - Level 40
-  (281, 28100, 248, 7, NULL, 1, 40, NULL, NULL, NULL, 12),
+  (281, 28100, 248, 7, NULL, 1, 40, NULL, NULL, NULL, 11),
   -- Kirlia - Hypnosis - Level 47
-  (281, 28100, 95, 7, NULL, 1, 47, NULL, NULL, NULL, 13),
+  (281, 28100, 95, 7, NULL, 1, 47, NULL, NULL, NULL, 12),
   -- Kirlia - Dream Eater - Level 54
-  (281, 28100, 138, 7, NULL, 1, 54, NULL, NULL, NULL, 14),
+  (281, 28100, 138, 7, NULL, 1, 54, NULL, NULL, NULL, 13),
   -- Kirlia - Calm Mind - TM04
-  (281, 28100, 347, 7, NULL, 2, NULL, NULL, 7002004, NULL, 15),
+  (281, 28100, 347, 7, NULL, 2, NULL, NULL, 7002004, NULL, 14),
   -- Kirlia - Toxic - TM06
-  (281, 28100, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 16),
+  (281, 28100, 92, 7, NULL, 2, NULL, NULL, 7002006, NULL, 15),
   -- Kirlia - Hidden Power - TM10
-  (281, 28100, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 17),
+  (281, 28100, 237, 7, NULL, 2, NULL, NULL, 7002010, NULL, 16),
   -- Kirlia - Sunny Day - TM11
-  (281, 28100, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 18),
+  (281, 28100, 241, 7, NULL, 2, NULL, NULL, 7002011, NULL, 17),
   -- Kirlia - Taunt - TM12
-  (281, 28100, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 19),
+  (281, 28100, 269, 7, NULL, 2, NULL, NULL, 7002012, NULL, 18),
   -- Kirlia - Light Screen - TM16
-  (281, 28100, 113, 7, NULL, 2, NULL, NULL, 7002016, NULL, 20),
+  (281, 28100, 113, 7, NULL, 2, NULL, NULL, 7002016, NULL, 19),
   -- Kirlia - Protect - TM17
-  (281, 28100, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 21),
+  (281, 28100, 182, 7, NULL, 2, NULL, NULL, 7002017, NULL, 20),
   -- Kirlia - Rain Dance - TM18
-  (281, 28100, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 22),
+  (281, 28100, 240, 7, NULL, 2, NULL, NULL, 7002018, NULL, 21),
   -- Kirlia - Safeguard - TM20
-  (281, 28100, 219, 7, NULL, 2, NULL, NULL, 7002020, NULL, 23),
+  (281, 28100, 219, 7, NULL, 2, NULL, NULL, 7002020, NULL, 22),
   -- Kirlia - Frustration - TM21
-  (281, 28100, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 24),
+  (281, 28100, 218, 7, NULL, 2, NULL, NULL, 7002021, NULL, 23),
   -- Kirlia - Thunderbolt - TM24
-  (281, 28100, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 25),
+  (281, 28100, 85, 7, NULL, 2, NULL, NULL, 7002024, NULL, 24),
   -- Kirlia - Return - TM27
-  (281, 28100, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 26),
+  (281, 28100, 216, 7, NULL, 2, NULL, NULL, 7002027, NULL, 25),
   -- Kirlia - Psychic - TM29
-  (281, 28100, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 27),
+  (281, 28100, 94, 7, NULL, 2, NULL, NULL, 7002029, NULL, 26),
   -- Kirlia - Shadow Ball - TM30
-  (281, 28100, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 28),
+  (281, 28100, 247, 7, NULL, 2, NULL, NULL, 7002030, NULL, 27),
   -- Kirlia - Double Team - TM32
-  (281, 28100, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 29),
+  (281, 28100, 104, 7, NULL, 2, NULL, NULL, 7002032, NULL, 28),
   -- Kirlia - Reflect - TM33
-  (281, 28100, 115, 7, NULL, 2, NULL, NULL, 7002033, NULL, 30),
+  (281, 28100, 115, 7, NULL, 2, NULL, NULL, 7002033, NULL, 29),
   -- Kirlia - Shock Wave - TM34
-  (281, 28100, 351, 7, NULL, 2, NULL, NULL, 7002034, NULL, 31),
+  (281, 28100, 351, 7, NULL, 2, NULL, NULL, 7002034, NULL, 30),
   -- Kirlia - Torment - TM41
-  (281, 28100, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 32),
+  (281, 28100, 259, 7, NULL, 2, NULL, NULL, 7002041, NULL, 31),
   -- Kirlia - Facade - TM42
-  (281, 28100, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 33),
+  (281, 28100, 263, 7, NULL, 2, NULL, NULL, 7002042, NULL, 32),
   -- Kirlia - Secret Power - TM43
-  (281, 28100, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 34),
+  (281, 28100, 290, 7, NULL, 2, NULL, NULL, 7002043, NULL, 33),
   -- Kirlia - Rest - TM44
-  (281, 28100, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 35),
+  (281, 28100, 156, 7, NULL, 2, NULL, NULL, 7002044, NULL, 34),
   -- Kirlia - Attract - TM45
-  (281, 28100, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 36),
+  (281, 28100, 213, 7, NULL, 2, NULL, NULL, 7002045, NULL, 35),
   -- Kirlia - Thief - TM46
-  (281, 28100, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 37),
+  (281, 28100, 168, 7, NULL, 2, NULL, NULL, 7002046, NULL, 36),
   -- Kirlia - Skill Swap - TM48
-  (281, 28100, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 38),
+  (281, 28100, 285, 7, NULL, 2, NULL, NULL, 7002048, NULL, 37),
   -- Kirlia - Snatch - TM49
-  (281, 28100, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 39),
+  (281, 28100, 289, 7, NULL, 2, NULL, NULL, 7002049, NULL, 38),
   -- Kirlia - Flash - HM05
-  (281, 28100, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 40),
+  (281, 28100, 148, 7, NULL, 3, NULL, NULL, 7003005, NULL, 39),
   -- Kirlia - Body Slam - Move Tutor
-  (281, 28100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
+  (281, 28100, 34, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 40),
   -- Kirlia - Defense Curl - Move Tutor
-  (281, 28100, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
+  (281, 28100, 111, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 41),
   -- Kirlia - Double-Edge - Move Tutor
-  (281, 28100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
+  (281, 28100, 38, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 42),
   -- Kirlia - Dream Eater - Move Tutor
-  (281, 28100, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
+  (281, 28100, 138, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 43),
   -- Kirlia - Endure - Move Tutor
-  (281, 28100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
+  (281, 28100, 203, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 44),
   -- Kirlia - Fire Punch - Move Tutor
-  (281, 28100, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
+  (281, 28100, 7, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 45),
   -- Kirlia - Ice Punch - Move Tutor
-  (281, 28100, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
+  (281, 28100, 8, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 46),
   -- Kirlia - Icy Wind - Move Tutor
-  (281, 28100, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
+  (281, 28100, 196, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 47),
   -- Kirlia - Mimic - Move Tutor
-  (281, 28100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
+  (281, 28100, 102, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 48),
   -- Kirlia - Mud-Slap - Move Tutor
-  (281, 28100, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
+  (281, 28100, 189, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 49),
   -- Kirlia - Psych Up - Move Tutor
-  (281, 28100, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
+  (281, 28100, 244, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 50),
   -- Kirlia - Sleep Talk - Move Tutor
-  (281, 28100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
+  (281, 28100, 214, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 51),
   -- Kirlia - Snore - Move Tutor
-  (281, 28100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
+  (281, 28100, 173, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 52),
   -- Kirlia - Substitute - Move Tutor
-  (281, 28100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
+  (281, 28100, 164, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 53),
   -- Kirlia - Swagger - Move Tutor
-  (281, 28100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
+  (281, 28100, 207, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 54),
   -- Kirlia - Thunder Punch - Move Tutor
-  (281, 28100, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
+  (281, 28100, 9, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 55),
   -- Kirlia - Thunder Wave - Move Tutor
-  (281, 28100, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 57),
+  (281, 28100, 86, 7, NULL, 6, NULL, NULL, NULL, 'Emerald Move Tutor. Includes the one-time Hoenn tutors and Battle Frontier BP tutors.', 56),
   -- Gardevoir - Growl - Level 1
   (282, 28200, 45, 7, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gardevoir - Confusion - Level 1

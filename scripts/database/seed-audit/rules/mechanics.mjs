@@ -158,9 +158,9 @@ export function assertMoveAttributeRows(context, tableRows) {
     "g-max-hydrosnipe",
   ]);
   const rowsByMoveId = new Map();
-  if (attributeRows.length !== 1159) {
+  if (attributeRows.length !== 1193) {
     context.errors.push(
-      `reference.move_attributes: expected 1159 generation change-point rows, got ${attributeRows.length}.`,
+      `reference.move_attributes: expected 1193 generation change-point rows, got ${attributeRows.length}.`,
     );
   }
   addCompositeDuplicateErrors(
@@ -353,13 +353,80 @@ export function assertMoveAttributeRows(context, tableRows) {
   expectAttribute("bite", 4, { type_id: 16, damage_class: "physical" });
   // A change row starts in the first generation that has the new value.
   expectAttribute("self-destruct", 2, { power: 200 });
-  expectAttribute("razor-wind", 2, { accuracy: 100 });
+  expectAttribute("razor-wind", 2, { accuracy: 75 });
+  expectAttribute("razor-wind", 3, { accuracy: 100 });
   expectAttribute("low-kick", 3, { power: null, accuracy: 100 });
   expectAttribute("dig", 4, { power: 80, damage_class: "physical" });
   expectAttribute("tackle", 5, { power: 50, accuracy: 100 });
   expectAttribute("flamethrower", 6, { power: 90 });
   expectAttribute("charm", 6, { type_id: 18 });
   expectAttribute("tackle", 7, { power: 40 });
+  // The healing moves drop to 5 PP in Generation 9 only.
+  for (const [moveSlug, firstGeneration] of [
+    ["rest", 1],
+    ["soft-boiled", 1],
+    ["milk-drink", 2],
+    ["slack-off", 3],
+    ["recover", 4],
+    ["roost", 4],
+    ["shore-up", 7],
+  ]) {
+    expectAttribute(moveSlug, firstGeneration, { pp: 10 });
+    expectAttribute(moveSlug, 9, { pp: 5 });
+  }
+  expectAttribute("mind-reader", 2, { pp: 5, accuracy: 100 });
+  expectAttribute("struggle", 1, { pp: 10, accuracy: 100 });
+  expectAttribute("struggle", 2, { pp: 1, accuracy: 100 });
+  expectAttribute("struggle", 4, { accuracy: null });
+  expectAttribute("take-heart", 9, { pp: 15 });
+  // Powers that changed in Generation 9.
+  expectAttribute("luster-purge", 3, { power: 70 });
+  expectAttribute("luster-purge", 9, { power: 95 });
+  expectAttribute("glacial-lance", 8, { power: 130 });
+  expectAttribute("glacial-lance", 9, { power: 120 });
+  expectAttribute("grassy-glide", 8, { power: 70 });
+  expectAttribute("grassy-glide", 9, { power: 55 });
+  expectAttribute("wicked-blow", 8, { power: 80 });
+  expectAttribute("wicked-blow", 9, { power: 75 });
+  expectAttribute("water-shuriken", 6, { damage_class: "physical" });
+  expectAttribute("water-shuriken", 7, { damage_class: "special" });
+  // Priorities by generation.
+  expectAttribute("counter", 1, { priority: -1 });
+  expectAttribute("counter", 3, { priority: -5 });
+  expectAttribute("roar", 3, { priority: -6 });
+  expectAttribute("whirlwind", 3, { priority: -6 });
+  expectAttribute("follow-me", 3, { priority: 3 });
+  expectAttribute("follow-me", 6, { priority: 2 });
+  expectAttribute("rage-powder", 5, { priority: 3 });
+  expectAttribute("rage-powder", 6, { priority: 2 });
+  expectAttribute("ally-switch", 5, { priority: 1 });
+  expectAttribute("ally-switch", 7, { priority: 2 });
+  expectAttribute("magic-room", 5, { priority: -7 });
+  expectAttribute("magic-room", 6, { priority: 0 });
+  expectAttribute("wonder-room", 5, { priority: -7 });
+  expectAttribute("wonder-room", 6, { priority: 0 });
+  expectAttribute("bide", 1, { priority: 0 });
+  expectAttribute("bide", 4, { priority: 1, accuracy: null });
+  expectAttribute("endure", 2, { priority: 2 });
+  expectAttribute("endure", 3, { priority: 3 });
+  expectAttribute("teleport", 1, { priority: 0 });
+  expectAttribute("teleport", 8, { priority: -6 });
+  // Moves that could miss before they stopped checking accuracy.
+  expectAttribute("mimic", 1, { accuracy: 100 });
+  expectAttribute("mimic", 3, { accuracy: null });
+  expectAttribute("bide", 2, { accuracy: 100 });
+  for (const moveSlug of ["foresight", "lock-on", "mind-reader"]) {
+    expectAttribute(moveSlug, 2, { accuracy: 100 });
+    expectAttribute(moveSlug, 4, { accuracy: null });
+  }
+  expectAttribute("odor-sleuth", 3, { accuracy: 100 });
+  expectAttribute("odor-sleuth", 4, { accuracy: null });
+  expectAttribute("pain-split", 2, { accuracy: 100 });
+  expectAttribute("pain-split", 3, { accuracy: null });
+  expectAttribute("nightmare", 2, { accuracy: null });
+  expectAttribute("nightmare", 4, { accuracy: 100 });
+  expectAttribute("memento", 3, { accuracy: null });
+  expectAttribute("memento", 4, { accuracy: 100 });
   expectAttribute("rapid-spin", 8, { power: 50 });
   expectAttribute("mist-ball", 9, { power: 95 });
   expectAttribute("hypnosis", 1, { accuracy: 60 });

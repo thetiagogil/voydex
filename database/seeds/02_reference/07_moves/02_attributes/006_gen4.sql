@@ -14,7 +14,7 @@
 INSERT INTO reference.move_attributes (move_id, generation_start_id, type_id, power, accuracy, pp, priority, damage_class, effect_summary)
 VALUES
   -- Roost Generation IV
-  (355, 4, 10, NULL, NULL, 5, 0, 'status', 'Restores half of the user''s max HP and drops its Flying type for the turn.'),
+  (355, 4, 10, NULL, NULL, 10, 0, 'status', 'Restores half of the user''s max HP and drops its Flying type for the turn.'),
   -- Gravity Generation IV
   (356, 4, 11, NULL, NULL, 5, 0, 'status', 'Intensifies gravity for five turns, grounding every Pokémon and raising accuracy.'),
   -- Miracle Eye Generation IV

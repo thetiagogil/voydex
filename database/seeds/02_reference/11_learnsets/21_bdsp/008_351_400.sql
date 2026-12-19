@@ -2166,6 +2166,8 @@ INSERT INTO reference.pokemon_learnsets (
   (371, 37100, 37, 21, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Bagon - Twister - Egg
   (371, 37100, 239, 21, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  -- Bagon - Draco Meteor - Tutor
+  (371, 37100, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 45),
   -- Shelgon - Protect - Starting Move
   (372, 37200, 182, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Shelgon - Ember - Starting Move
@@ -2258,6 +2260,8 @@ INSERT INTO reference.pokemon_learnsets (
   (372, 37200, 37, 21, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Shelgon - Twister - Egg
   (372, 37200, 239, 21, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  -- Shelgon - Draco Meteor - Tutor
+  (372, 37200, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 47),
   -- Salamence - Fly - Starting Move
   (373, 37300, 19, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Salamence - Protect - Starting Move
@@ -2374,6 +2378,8 @@ INSERT INTO reference.pokemon_learnsets (
   (373, 37300, 37, 21, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Salamence - Twister - Egg
   (373, 37300, 239, 21, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  -- Salamence - Draco Meteor - Tutor
+  (373, 37300, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 59),
   -- Beldum - Tackle - Starting Move
   (374, 37400, 33, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Metang - Confusion - Starting Move
@@ -3020,6 +3026,8 @@ INSERT INTO reference.pokemon_learnsets (
   (380, 38000, 432, 21, NULL, 2, NULL, NULL, 21002097, NULL, 63),
   -- Latias - Waterfall - TM99
   (380, 38000, 127, 21, NULL, 2, NULL, NULL, 21002099, NULL, 64),
+  -- Latias - Draco Meteor - Tutor
+  (380, 38000, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 65),
   -- Latios - Stored Power - Starting Move
   (381, 38100, 500, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Latios - Dragon Dance - Starting Move
@@ -3148,6 +3156,8 @@ INSERT INTO reference.pokemon_learnsets (
   (381, 38100, 432, 21, NULL, 2, NULL, NULL, 21002097, NULL, 63),
   -- Latios - Waterfall - TM99
   (381, 38100, 127, 21, NULL, 2, NULL, NULL, 21002099, NULL, 64),
+  -- Latios - Draco Meteor - Tutor
+  (381, 38100, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 65),
   -- Kyogre - Water Pulse - Starting Move
   (382, 38200, 352, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Kyogre - Ancient Power - Starting Move
@@ -3492,6 +3502,8 @@ INSERT INTO reference.pokemon_learnsets (
   (384, 38400, 249, 21, NULL, 2, NULL, NULL, 21002098, NULL, 63),
   -- Rayquaza - Waterfall - TM99
   (384, 38400, 127, 21, NULL, 2, NULL, NULL, 21002099, NULL, 64),
+  -- Rayquaza - Draco Meteor - Tutor
+  (384, 38400, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 65),
   -- Jirachi - Confusion - Starting Move
   (385, 38500, 93, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Jirachi - Wish - Starting Move
@@ -4530,6 +4542,8 @@ INSERT INTO reference.pokemon_learnsets (
   (389, 38900, 469, 21, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Torterra - Worry Seed - Egg
   (389, 38900, 388, 21, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  -- Torterra - Frenzy Plant - Tutor
+  (389, 38900, 338, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 74),
   -- Chimchar - Scratch - Starting Move
   (390, 39000, 10, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Chimchar - Leer - Starting Move
@@ -4966,6 +4980,8 @@ INSERT INTO reference.pokemon_learnsets (
   (392, 39200, 66, 21, NULL, 5, NULL, NULL, NULL, NULL, 83),
   -- Infernape - Thunder Punch - Egg
   (392, 39200, 9, 21, NULL, 5, NULL, NULL, NULL, NULL, 84),
+  -- Infernape - Blast Burn - Tutor
+  (392, 39200, 307, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 85),
   -- Piplup - Pound - Starting Move
   (393, 39300, 1, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Piplup - Growl - Level 4
@@ -5338,6 +5354,8 @@ INSERT INTO reference.pokemon_learnsets (
   (395, 39500, 48, 21, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Empoleon - Yawn - Egg
   (395, 39500, 281, 21, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  -- Empoleon - Hydro Cannon - Tutor
+  (395, 39500, 308, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 74),
   -- Starly - Tackle - Starting Move
   (396, 39600, 33, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Starly - Growl - Starting Move

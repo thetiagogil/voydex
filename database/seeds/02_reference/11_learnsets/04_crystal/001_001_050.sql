@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Crystal
 -- Pokémon: #001-#050
--- Rows: 1726
+-- Rows: 1725
 -- Scope: level-up, TM, HM, egg move, and Crystal Move Tutor acquisition rows.
 -- Event, transfer, impossible breeding, Gold/Silver-only egg rows, and
 -- prior-evolution sections are intentionally excluded from this Crystal seed.
@@ -999,8 +999,6 @@ VALUES
   (16, 1600, 193, 4, NULL, 5, NULL, NULL, NULL, NULL, 30),
   -- Pidgey - Pursuit - Egg Move
   (16, 1600, 228, 4, NULL, 5, NULL, NULL, NULL, NULL, 31),
-  -- Pidgey - Steel Wing - Egg Move
-  (16, 1600, 211, 4, NULL, 5, NULL, NULL, NULL, NULL, 32),
   -- Pidgeotto - Tackle - Level 1
   (17, 1700, 33, 4, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pidgeotto - Sand Attack - Level 1

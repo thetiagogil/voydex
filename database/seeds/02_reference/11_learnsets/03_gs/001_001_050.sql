@@ -987,6 +987,8 @@ VALUES
   (16, 1600, 193, 3, NULL, 5, NULL, NULL, NULL, NULL, 30),
   -- Pidgey - Pursuit - Egg Move
   (16, 1600, 228, 3, NULL, 5, NULL, NULL, NULL, NULL, 31),
+  -- Pidgey - Steel Wing - Egg Move
+  (16, 1600, 211, 3, NULL, 5, NULL, NULL, NULL, NULL, 32),
   -- Pidgeotto - Tackle - Level 1
   (17, 1700, 33, 3, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pidgeotto - Sand Attack - Level 1
@@ -1453,14 +1455,12 @@ VALUES
   (23, 2300, 70, 3, NULL, 3, NULL, NULL, 3003004, NULL, 29),
   -- Ekans - Beat Up - Egg Move
   (23, 2300, 251, 3, NULL, 5, NULL, NULL, NULL, NULL, 30),
-  -- Ekans - Crunch - Egg Move
-  (23, 2300, 242, 3, NULL, 5, NULL, NULL, NULL, NULL, 31),
   -- Ekans - Pursuit - Egg Move
-  (23, 2300, 228, 3, NULL, 5, NULL, NULL, NULL, NULL, 32),
+  (23, 2300, 228, 3, NULL, 5, NULL, NULL, NULL, NULL, 31),
   -- Ekans - Slam - Egg Move
-  (23, 2300, 21, 3, NULL, 5, NULL, NULL, NULL, NULL, 33),
+  (23, 2300, 21, 3, NULL, 5, NULL, NULL, NULL, NULL, 32),
   -- Ekans - Spite - Egg Move
-  (23, 2300, 180, 3, NULL, 5, NULL, NULL, NULL, NULL, 34),
+  (23, 2300, 180, 3, NULL, 5, NULL, NULL, NULL, NULL, 33),
   -- Arbok - Wrap - Level 1
   (24, 2400, 35, 3, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Arbok - Leer - Level 1

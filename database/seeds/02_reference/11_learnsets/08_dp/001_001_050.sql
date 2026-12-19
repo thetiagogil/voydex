@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: 1-50
--- Rows: 2377
+-- Rows: 2372
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -755,36 +755,34 @@ VALUES
   (7, 700, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 43),
   -- Squirtle - Strength - HM04
   (7, 700, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 44),
-  -- Squirtle - Defog - HM05
-  (7, 700, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 45),
   -- Squirtle - Rock Smash - HM06
-  (7, 700, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 46),
+  (7, 700, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 45),
   -- Squirtle - Waterfall - HM07
-  (7, 700, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 47),
+  (7, 700, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 46),
   -- Squirtle - Mist - Egg
-  (7, 700, 54, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (7, 700, 54, 8, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Squirtle - Haze - Egg
-  (7, 700, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (7, 700, 114, 8, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Squirtle - Flail - Egg
-  (7, 700, 175, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (7, 700, 175, 8, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Squirtle - Foresight - Egg
-  (7, 700, 193, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (7, 700, 193, 8, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Squirtle - Mirror Coat - Egg
-  (7, 700, 243, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (7, 700, 243, 8, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Squirtle - Fake Out - Egg
-  (7, 700, 252, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (7, 700, 252, 8, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Squirtle - Yawn - Egg
-  (7, 700, 281, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (7, 700, 281, 8, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Squirtle - Refresh - Egg
-  (7, 700, 287, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (7, 700, 287, 8, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Squirtle - Mud Sport - Egg
-  (7, 700, 300, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (7, 700, 300, 8, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Squirtle - Muddy Water - Egg
-  (7, 700, 330, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (7, 700, 330, 8, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Squirtle - Aqua Ring - Egg
-  (7, 700, 392, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (7, 700, 392, 8, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Squirtle - Aqua Jet - Egg
-  (7, 700, 453, 8, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (7, 700, 453, 8, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Wartortle - Tackle - Level 1
   (8, 800, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Wartortle - Tail Whip - Level 1
@@ -877,12 +875,10 @@ VALUES
   (8, 800, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 45),
   -- Wartortle - Strength - HM04
   (8, 800, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 46),
-  -- Wartortle - Defog - HM05
-  (8, 800, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 47),
   -- Wartortle - Rock Smash - HM06
-  (8, 800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 48),
+  (8, 800, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 47),
   -- Wartortle - Waterfall - HM07
-  (8, 800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 49),
+  (8, 800, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 48),
   -- Blastoise - Tackle - Level 1
   (9, 900, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Blastoise - Tail Whip - Level 1
@@ -995,16 +991,14 @@ VALUES
   (9, 900, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 55),
   -- Blastoise - Strength - HM04
   (9, 900, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 56),
-  -- Blastoise - Defog - HM05
-  (9, 900, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 57),
   -- Blastoise - Rock Smash - HM06
-  (9, 900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 58),
+  (9, 900, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 57),
   -- Blastoise - Waterfall - HM07
-  (9, 900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 59),
+  (9, 900, 127, 8, NULL, 3, NULL, NULL, 8003007, NULL, 58),
   -- Blastoise - Rock Climb - HM08
-  (9, 900, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 60),
+  (9, 900, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 59),
   -- Blastoise - Hydro Cannon - Tutor
-  (9, 900, 308, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 61),
+  (9, 900, 308, 8, NULL, 6, NULL, NULL, NULL, 'Diamond / Pearl Move Tutor.', 60),
   -- Caterpie - Tackle - Level 1
   (10, 1000, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Caterpie - String Shot - Level 1
@@ -2837,12 +2831,10 @@ VALUES
   (31, 3100, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 60),
   -- Nidoqueen - Strength - HM04
   (31, 3100, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 61),
-  -- Nidoqueen - Defog - HM05
-  (31, 3100, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 62),
   -- Nidoqueen - Rock Smash - HM06
-  (31, 3100, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 63),
+  (31, 3100, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 62),
   -- Nidoqueen - Rock Climb - HM08
-  (31, 3100, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 64),
+  (31, 3100, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 63),
   -- Nidoran M - Leer - Level 1
   (32, 3200, 43, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Nidoran M - Peck - Level 1
@@ -3163,12 +3155,10 @@ VALUES
   (34, 3400, 57, 8, NULL, 3, NULL, NULL, 8003003, NULL, 59),
   -- Nidoking - Strength - HM04
   (34, 3400, 70, 8, NULL, 3, NULL, NULL, 8003004, NULL, 60),
-  -- Nidoking - Defog - HM05
-  (34, 3400, 432, 8, NULL, 3, NULL, NULL, 8003005, NULL, 61),
   -- Nidoking - Rock Smash - HM06
-  (34, 3400, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 62),
+  (34, 3400, 249, 8, NULL, 3, NULL, NULL, 8003006, NULL, 61),
   -- Nidoking - Rock Climb - HM08
-  (34, 3400, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 63),
+  (34, 3400, 431, 8, NULL, 3, NULL, NULL, 8003008, NULL, 62),
   -- Clefairy - Pound - Level 1
   (35, 3500, 1, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Clefairy - Growl - Level 1

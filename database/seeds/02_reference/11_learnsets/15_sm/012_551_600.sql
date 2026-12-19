@@ -491,10 +491,8 @@ INSERT INTO reference.pokemon_learnsets (
   (554, 55400, 281, 15, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Darumaka - Snatch - Egg
   (554, 55400, 289, 15, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Darumaka - Extrasensory - Egg
-  (554, 55400, 326, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Darumaka - Hammer Arm - Egg
-  (554, 55400, 359, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (554, 55400, 359, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
 
   -- Darmanitan - Tackle - Level 1
   (555, 55500, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1068,12 +1066,8 @@ INSERT INTO reference.pokemon_learnsets (
   (559, 55900, 409, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Scraggy - Zen Headbutt - Egg
   (559, 55900, 428, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Scraggy - Acid Spray - Egg
-  (559, 55900, 491, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Scraggy - Quick Guard - Egg
-  (559, 55900, 501, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Scraggy - Power-Up Punch - Egg
-  (559, 55900, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (559, 55900, 501, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
 
   -- Scrafty - Sand Attack - Level 1
   (560, 56000, 28, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1429,8 +1423,6 @@ INSERT INTO reference.pokemon_learnsets (
   (562, 56200, 417, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Yamask - Ally Switch - Egg
   (562, 56200, 502, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Yamask - Crafty Shield - Egg
-  (562, 56200, 578, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
 
   -- Cofagrigus - Disable - Level 1
   (563, 56300, 50, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -2081,8 +2073,6 @@ INSERT INTO reference.pokemon_learnsets (
   (568, 56800, 300, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Trubbish - Rock Blast - Egg
   (568, 56800, 350, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Trubbish - Autotomize - Egg
-  (568, 56800, 475, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
 
   -- Garbodor - Pound - Level 1
   (569, 56900, 1, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3423,8 +3413,6 @@ INSERT INTO reference.pokemon_learnsets (
   (580, 58000, 381, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Ducklett - Me First - Egg
   (580, 58000, 382, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
-  -- Ducklett - Aqua Jet - Egg
-  (580, 58000, 453, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
 
   -- Swanna - Wing Attack - Level 1
   (581, 58100, 17, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3866,26 +3854,24 @@ INSERT INTO reference.pokemon_learnsets (
   (585, 58500, 267, 15, NULL, 2, NULL, NULL, 15002096, NULL, 41),
   -- Deerling - Confide - TM100
   (585, 58500, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 42),
-  -- Deerling - Headbutt - Egg
-  (585, 58500, 29, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Deerling - Agility - Egg
-  (585, 58500, 97, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (585, 58500, 97, 15, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Deerling - Sleep Talk - Egg
-  (585, 58500, 214, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (585, 58500, 214, 15, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Deerling - Baton Pass - Egg
-  (585, 58500, 226, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (585, 58500, 226, 15, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Deerling - Synthesis - Egg
-  (585, 58500, 235, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (585, 58500, 235, 15, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Deerling - Fake Tears - Egg
-  (585, 58500, 313, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  (585, 58500, 313, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Deerling - Odor Sleuth - Egg
-  (585, 58500, 316, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (585, 58500, 316, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Deerling - Grass Whistle - Egg
-  (585, 58500, 320, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (585, 58500, 320, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Deerling - Natural Gift - Egg
-  (585, 58500, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (585, 58500, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Deerling - Worry Seed - Egg
-  (585, 58500, 388, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (585, 58500, 388, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
 
   -- Sawsbuck - Sand Attack - Level 1
   (586, 58600, 28, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -4902,8 +4888,6 @@ INSERT INTO reference.pokemon_learnsets (
   (595, 59500, 431, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Joltik - Cross Poison - Egg
   (595, 59500, 440, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Joltik - Lunge - Egg
-  (595, 59500, 679, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
 
   -- Galvantula - Absorb - Level 1
   (596, 59600, 71, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

@@ -2158,30 +2158,28 @@ INSERT INTO reference.pokemon_learnsets (
   (315, 31500, 235, 16, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Roselia - Grass Whistle - Egg
   (315, 31500, 320, 16, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Roselia - Extrasensory - Egg
-  (315, 31500, 326, 16, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Roselia - Bullet Seed - Egg
-  (315, 31500, 331, 16, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (315, 31500, 331, 16, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Roselia - Natural Gift - Egg
-  (315, 31500, 363, 16, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (315, 31500, 363, 16, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Roselia - Seed Bomb - Egg
-  (315, 31500, 402, 16, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (315, 31500, 402, 16, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Roselia - Leaf Storm - Egg
-  (315, 31500, 437, 16, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (315, 31500, 437, 16, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Roselia - Power Whip - Egg
-  (315, 31500, 438, 16, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (315, 31500, 438, 16, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Roselia - Snore - Tutor
-  (315, 31500, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 60),
+  (315, 31500, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 59),
   -- Roselia - Giga Drain - Tutor
-  (315, 31500, 202, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 61),
+  (315, 31500, 202, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 60),
   -- Roselia - Synthesis - Tutor
-  (315, 31500, 235, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 62),
+  (315, 31500, 235, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 61),
   -- Roselia - Covet - Tutor
-  (315, 31500, 343, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 63),
+  (315, 31500, 343, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 62),
   -- Roselia - Worry Seed - Tutor
-  (315, 31500, 388, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 64),
+  (315, 31500, 388, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 63),
   -- Roselia - Seed Bomb - Tutor
-  (315, 31500, 402, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 65),
+  (315, 31500, 402, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 64),
 
   -- Gulpin - Pound - Level 1
   (316, 31600, 1, 16, NULL, 1, 1, NULL, NULL, NULL, 1),

@@ -1899,54 +1899,52 @@ INSERT INTO reference.pokemon_learnsets (
   (113, 11300, 356, 14, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Chansey - Natural Gift - Egg
   (113, 11300, 363, 14, NULL, 5, NULL, NULL, NULL, NULL, 81),
-  -- Chansey - Last Resort - Egg
-  (113, 11300, 387, 14, NULL, 5, NULL, NULL, NULL, NULL, 82),
   -- Chansey - Mud Bomb - Egg
-  (113, 11300, 426, 14, NULL, 5, NULL, NULL, NULL, NULL, 83),
+  (113, 11300, 426, 14, NULL, 5, NULL, NULL, NULL, NULL, 82),
   -- Chansey - Fire Punch - Tutor
-  (113, 11300, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 84),
+  (113, 11300, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 83),
   -- Chansey - Ice Punch - Tutor
-  (113, 11300, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 85),
+  (113, 11300, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 84),
   -- Chansey - Thunder Punch - Tutor
-  (113, 11300, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 86),
+  (113, 11300, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 85),
   -- Chansey - Snore - Tutor
-  (113, 11300, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 87),
+  (113, 11300, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 86),
   -- Chansey - Icy Wind - Tutor
-  (113, 11300, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 88),
+  (113, 11300, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 87),
   -- Chansey - Heal Bell - Tutor
-  (113, 11300, 215, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 89),
+  (113, 11300, 215, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 88),
   -- Chansey - Iron Tail - Tutor
-  (113, 11300, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 90),
+  (113, 11300, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 89),
   -- Chansey - Focus Punch - Tutor
-  (113, 11300, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 91),
+  (113, 11300, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 90),
   -- Chansey - Helping Hand - Tutor
-  (113, 11300, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 92),
+  (113, 11300, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 91),
   -- Chansey - Recycle - Tutor
-  (113, 11300, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 93),
+  (113, 11300, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 92),
   -- Chansey - Endeavor - Tutor
-  (113, 11300, 283, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 94),
+  (113, 11300, 283, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 93),
   -- Chansey - Skill Swap - Tutor
-  (113, 11300, 285, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 95),
+  (113, 11300, 285, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 94),
   -- Chansey - Snatch - Tutor
-  (113, 11300, 289, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 96),
+  (113, 11300, 289, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 95),
   -- Chansey - Hyper Voice - Tutor
-  (113, 11300, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 97),
+  (113, 11300, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 96),
   -- Chansey - Covet - Tutor
-  (113, 11300, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 98),
+  (113, 11300, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 97),
   -- Chansey - Shock Wave - Tutor
-  (113, 11300, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 99),
+  (113, 11300, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 98),
   -- Chansey - Water Pulse - Tutor
-  (113, 11300, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 100),
+  (113, 11300, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 99),
   -- Chansey - Gravity - Tutor
-  (113, 11300, 356, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 101),
+  (113, 11300, 356, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 100),
   -- Chansey - Last Resort - Tutor
-  (113, 11300, 387, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 102),
+  (113, 11300, 387, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 101),
   -- Chansey - Drain Punch - Tutor
-  (113, 11300, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 103),
+  (113, 11300, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 102),
   -- Chansey - Zen Headbutt - Tutor
-  (113, 11300, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 104),
+  (113, 11300, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 103),
   -- Chansey - Stealth Rock - Tutor
-  (113, 11300, 446, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 105),
+  (113, 11300, 446, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 104),
   -- Tangela - Constrict - Level 1
   (114, 11400, 132, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tangela - Ingrain - Level 1
@@ -3091,70 +3089,66 @@ INSERT INTO reference.pokemon_learnsets (
   (122, 12200, 109, 14, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mr. Mime - Icy Wind - Egg
   (122, 12200, 196, 14, NULL, 5, NULL, NULL, NULL, NULL, 76),
-  -- Mr. Mime - Charm - Egg
-  (122, 12200, 204, 14, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Mr. Mime - Future Sight - Egg
-  (122, 12200, 248, 14, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  (122, 12200, 248, 14, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Mr. Mime - Fake Out - Egg
-  (122, 12200, 252, 14, NULL, 5, NULL, NULL, NULL, NULL, 79),
+  (122, 12200, 252, 14, NULL, 5, NULL, NULL, NULL, NULL, 78),
   -- Mr. Mime - Trick - Egg
-  (122, 12200, 271, 14, NULL, 5, NULL, NULL, NULL, NULL, 80),
+  (122, 12200, 271, 14, NULL, 5, NULL, NULL, NULL, NULL, 79),
   -- Mr. Mime - Teeter Dance - Egg
-  (122, 12200, 298, 14, NULL, 5, NULL, NULL, NULL, NULL, 81),
+  (122, 12200, 298, 14, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Mr. Mime - Wake-Up Slap - Egg
-  (122, 12200, 358, 14, NULL, 5, NULL, NULL, NULL, NULL, 82),
-  -- Mr. Mime - Healing Wish - Egg
-  (122, 12200, 361, 14, NULL, 5, NULL, NULL, NULL, NULL, 83),
+  (122, 12200, 358, 14, NULL, 5, NULL, NULL, NULL, NULL, 81),
   -- Mr. Mime - Nasty Plot - Egg
-  (122, 12200, 417, 14, NULL, 5, NULL, NULL, NULL, NULL, 84),
+  (122, 12200, 417, 14, NULL, 5, NULL, NULL, NULL, NULL, 82),
   -- Mr. Mime - Power Split - Egg
-  (122, 12200, 471, 14, NULL, 5, NULL, NULL, NULL, NULL, 85),
+  (122, 12200, 471, 14, NULL, 5, NULL, NULL, NULL, NULL, 83),
   -- Mr. Mime - Magic Room - Egg
-  (122, 12200, 478, 14, NULL, 5, NULL, NULL, NULL, NULL, 86),
+  (122, 12200, 478, 14, NULL, 5, NULL, NULL, NULL, NULL, 84),
   -- Mr. Mime - Fire Punch - Tutor
-  (122, 12200, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 87),
+  (122, 12200, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 85),
   -- Mr. Mime - Ice Punch - Tutor
-  (122, 12200, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 88),
+  (122, 12200, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 86),
   -- Mr. Mime - Thunder Punch - Tutor
-  (122, 12200, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 89),
+  (122, 12200, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 87),
   -- Mr. Mime - Snore - Tutor
-  (122, 12200, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 90),
+  (122, 12200, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 88),
   -- Mr. Mime - Icy Wind - Tutor
-  (122, 12200, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 91),
+  (122, 12200, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 89),
   -- Mr. Mime - Focus Punch - Tutor
-  (122, 12200, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 92),
+  (122, 12200, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 90),
   -- Mr. Mime - Helping Hand - Tutor
-  (122, 12200, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 93),
+  (122, 12200, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 91),
   -- Mr. Mime - Trick - Tutor
-  (122, 12200, 271, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 94),
+  (122, 12200, 271, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 92),
   -- Mr. Mime - Role Play - Tutor
-  (122, 12200, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 95),
+  (122, 12200, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 93),
   -- Mr. Mime - Magic Coat - Tutor
-  (122, 12200, 277, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 96),
+  (122, 12200, 277, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 94),
   -- Mr. Mime - Recycle - Tutor
-  (122, 12200, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 97),
+  (122, 12200, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 95),
   -- Mr. Mime - Skill Swap - Tutor
-  (122, 12200, 285, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 98),
+  (122, 12200, 285, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 96),
   -- Mr. Mime - Snatch - Tutor
-  (122, 12200, 289, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 99),
+  (122, 12200, 289, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 97),
   -- Mr. Mime - Signal Beam - Tutor
-  (122, 12200, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 100),
+  (122, 12200, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 98),
   -- Mr. Mime - Iron Defense - Tutor
-  (122, 12200, 334, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 101),
+  (122, 12200, 334, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 99),
   -- Mr. Mime - Covet - Tutor
-  (122, 12200, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 102),
+  (122, 12200, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 100),
   -- Mr. Mime - Shock Wave - Tutor
-  (122, 12200, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 103),
+  (122, 12200, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 101),
   -- Mr. Mime - Drain Punch - Tutor
-  (122, 12200, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 104),
+  (122, 12200, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 102),
   -- Mr. Mime - Zen Headbutt - Tutor
-  (122, 12200, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 105),
+  (122, 12200, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 103),
   -- Mr. Mime - Wonder Room - Tutor
-  (122, 12200, 472, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 106),
+  (122, 12200, 472, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 104),
   -- Mr. Mime - Magic Room - Tutor
-  (122, 12200, 478, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 107),
+  (122, 12200, 478, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 105),
   -- Mr. Mime - Foul Play - Tutor
-  (122, 12200, 492, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 108),
+  (122, 12200, 492, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 106),
   -- Scyther - Leer - Level 1
   (123, 12300, 43, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Scyther - Quick Attack - Level 1
@@ -5735,64 +5729,60 @@ INSERT INTO reference.pokemon_learnsets (
   (143, 14300, 68, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Snorlax - Fissure - Egg
   (143, 14300, 90, 14, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Snorlax - Self-Destruct - Egg
-  (143, 14300, 120, 14, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Snorlax - Lick - Egg
-  (143, 14300, 122, 14, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (143, 14300, 122, 14, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Snorlax - Curse - Egg
-  (143, 14300, 174, 14, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (143, 14300, 174, 14, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Snorlax - Charm - Egg
-  (143, 14300, 204, 14, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (143, 14300, 204, 14, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Snorlax - Pursuit - Egg
-  (143, 14300, 228, 14, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (143, 14300, 228, 14, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Snorlax - Natural Gift - Egg
-  (143, 14300, 363, 14, NULL, 5, NULL, NULL, NULL, NULL, 70),
-  -- Snorlax - Zen Headbutt - Egg
-  (143, 14300, 428, 14, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  (143, 14300, 363, 14, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Snorlax - After You - Egg
-  (143, 14300, 495, 14, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  (143, 14300, 495, 14, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Snorlax - Belch - Egg
-  (143, 14300, 562, 14, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  (143, 14300, 562, 14, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Snorlax - Fire Punch - Tutor
-  (143, 14300, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (143, 14300, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
   -- Snorlax - Ice Punch - Tutor
-  (143, 14300, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (143, 14300, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
   -- Snorlax - Thunder Punch - Tutor
-  (143, 14300, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (143, 14300, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
   -- Snorlax - Snore - Tutor
-  (143, 14300, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 77),
+  (143, 14300, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
   -- Snorlax - Icy Wind - Tutor
-  (143, 14300, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 78),
+  (143, 14300, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
   -- Snorlax - Outrage - Tutor
-  (143, 14300, 200, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 79),
+  (143, 14300, 200, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 77),
   -- Snorlax - Focus Punch - Tutor
-  (143, 14300, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 80),
+  (143, 14300, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 78),
   -- Snorlax - Superpower - Tutor
-  (143, 14300, 276, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 81),
+  (143, 14300, 276, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 79),
   -- Snorlax - Recycle - Tutor
-  (143, 14300, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 82),
+  (143, 14300, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 80),
   -- Snorlax - Hyper Voice - Tutor
-  (143, 14300, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 83),
+  (143, 14300, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 81),
   -- Snorlax - Block - Tutor
-  (143, 14300, 335, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 84),
+  (143, 14300, 335, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 82),
   -- Snorlax - Covet - Tutor
-  (143, 14300, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 85),
+  (143, 14300, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 83),
   -- Snorlax - Shock Wave - Tutor
-  (143, 14300, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 86),
+  (143, 14300, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 84),
   -- Snorlax - Water Pulse - Tutor
-  (143, 14300, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 87),
+  (143, 14300, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 85),
   -- Snorlax - Last Resort - Tutor
-  (143, 14300, 387, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 88),
+  (143, 14300, 387, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 86),
   -- Snorlax - Seed Bomb - Tutor
-  (143, 14300, 402, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 89),
+  (143, 14300, 402, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 87),
   -- Snorlax - Zen Headbutt - Tutor
-  (143, 14300, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 90),
+  (143, 14300, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 88),
   -- Snorlax - Gunk Shot - Tutor
-  (143, 14300, 441, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 91),
+  (143, 14300, 441, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 89),
   -- Snorlax - Iron Head - Tutor
-  (143, 14300, 442, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 92),
+  (143, 14300, 442, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 90),
   -- Snorlax - After You - Tutor
-  (143, 14300, 495, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 93),
+  (143, 14300, 495, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 91),
   -- Articuno - Gust - Level 1
   (144, 14400, 16, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Articuno - Powder Snow - Level 1

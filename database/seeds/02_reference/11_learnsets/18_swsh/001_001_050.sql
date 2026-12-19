@@ -4129,20 +4129,18 @@ INSERT INTO reference.pokemon_learnsets (
   (26, 2600, 344, 18, NULL, 5, NULL, 364, NULL, 'Requires either parent to hold Light Ball.', 78),
   -- Raichu - Disarming Voice - Egg
   (26, 2600, 574, 18, NULL, 5, NULL, NULL, NULL, NULL, 79),
-  -- Sandslash - Agility - Level 1
-  (28, 2800, 97, 18, NULL, 1, 1, NULL, NULL, NULL, 64),
   -- Sandslash - Counter - Egg
-  (28, 2800, 68, 18, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (28, 2800, 68, 18, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Sandslash - Flail - Egg
-  (28, 2800, 175, 18, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (28, 2800, 175, 18, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Sandslash - Mud-Slap - Egg
-  (28, 2800, 189, 18, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (28, 2800, 189, 18, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Sandslash - Metal Claw - Egg
-  (28, 2800, 232, 18, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (28, 2800, 232, 18, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Sandslash - Night Slash - Egg
-  (28, 2800, 400, 18, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (28, 2800, 400, 18, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Sandslash - Hone Claws - Egg
-  (28, 2800, 468, 18, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  (28, 2800, 468, 18, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Nidorina - Take Down - Egg
   (30, 3000, 36, 18, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Nidorina - Supersonic - Egg
@@ -4157,22 +4155,20 @@ INSERT INTO reference.pokemon_learnsets (
   (30, 3000, 305, 18, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Nidorina - Poison Tail - Egg
   (30, 3000, 342, 18, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Nidoqueen - Sludge Wave - Level 1
-  (31, 3100, 482, 18, NULL, 1, 1, NULL, NULL, NULL, 87),
   -- Nidoqueen - Take Down - Egg
-  (31, 3100, 36, 18, NULL, 5, NULL, NULL, NULL, NULL, 88),
+  (31, 3100, 36, 18, NULL, 5, NULL, NULL, NULL, NULL, 87),
   -- Nidoqueen - Supersonic - Egg
-  (31, 3100, 48, 18, NULL, 5, NULL, NULL, NULL, NULL, 89),
+  (31, 3100, 48, 18, NULL, 5, NULL, NULL, NULL, NULL, 88),
   -- Nidoqueen - Disable - Egg
-  (31, 3100, 50, 18, NULL, 5, NULL, NULL, NULL, NULL, 90),
+  (31, 3100, 50, 18, NULL, 5, NULL, NULL, NULL, NULL, 89),
   -- Nidoqueen - Counter - Egg
-  (31, 3100, 68, 18, NULL, 5, NULL, NULL, NULL, NULL, 91),
+  (31, 3100, 68, 18, NULL, 5, NULL, NULL, NULL, NULL, 90),
   -- Nidoqueen - Skull Bash - Egg
-  (31, 3100, 130, 18, NULL, 5, NULL, NULL, NULL, NULL, 92),
+  (31, 3100, 130, 18, NULL, 5, NULL, NULL, NULL, NULL, 91),
   -- Nidoqueen - Poison Fang - Egg
-  (31, 3100, 305, 18, NULL, 5, NULL, NULL, NULL, NULL, 93),
+  (31, 3100, 305, 18, NULL, 5, NULL, NULL, NULL, NULL, 92),
   -- Nidoqueen - Poison Tail - Egg
-  (31, 3100, 342, 18, NULL, 5, NULL, NULL, NULL, NULL, 94),
+  (31, 3100, 342, 18, NULL, 5, NULL, NULL, NULL, NULL, 93),
   -- Nidorino - Horn Drill - Egg
   (33, 3300, 32, 18, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Nidorino - Take Down - Egg
@@ -4193,28 +4189,26 @@ INSERT INTO reference.pokemon_learnsets (
   (33, 3300, 389, 18, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Nidorino - Head Smash - Egg
   (33, 3300, 457, 18, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Nidoking - Sludge Wave - Level 1
-  (34, 3400, 482, 18, NULL, 1, 1, NULL, NULL, NULL, 88),
   -- Nidoking - Horn Drill - Egg
-  (34, 3400, 32, 18, NULL, 5, NULL, NULL, NULL, NULL, 89),
+  (34, 3400, 32, 18, NULL, 5, NULL, NULL, NULL, NULL, 88),
   -- Nidoking - Take Down - Egg
-  (34, 3400, 36, 18, NULL, 5, NULL, NULL, NULL, NULL, 90),
+  (34, 3400, 36, 18, NULL, 5, NULL, NULL, NULL, NULL, 89),
   -- Nidoking - Thrash - Egg
-  (34, 3400, 37, 18, NULL, 5, NULL, NULL, NULL, NULL, 91),
+  (34, 3400, 37, 18, NULL, 5, NULL, NULL, NULL, NULL, 90),
   -- Nidoking - Supersonic - Egg
-  (34, 3400, 48, 18, NULL, 5, NULL, NULL, NULL, NULL, 92),
+  (34, 3400, 48, 18, NULL, 5, NULL, NULL, NULL, NULL, 91),
   -- Nidoking - Disable - Egg
-  (34, 3400, 50, 18, NULL, 5, NULL, NULL, NULL, NULL, 93),
+  (34, 3400, 50, 18, NULL, 5, NULL, NULL, NULL, NULL, 92),
   -- Nidoking - Counter - Egg
-  (34, 3400, 68, 18, NULL, 5, NULL, NULL, NULL, NULL, 94),
+  (34, 3400, 68, 18, NULL, 5, NULL, NULL, NULL, NULL, 93),
   -- Nidoking - Confusion - Egg
-  (34, 3400, 93, 18, NULL, 5, NULL, NULL, NULL, NULL, 95),
+  (34, 3400, 93, 18, NULL, 5, NULL, NULL, NULL, NULL, 94),
   -- Nidoking - Poison Tail - Egg
-  (34, 3400, 342, 18, NULL, 5, NULL, NULL, NULL, NULL, 96),
+  (34, 3400, 342, 18, NULL, 5, NULL, NULL, NULL, NULL, 95),
   -- Nidoking - Sucker Punch - Egg
-  (34, 3400, 389, 18, NULL, 5, NULL, NULL, NULL, NULL, 97),
+  (34, 3400, 389, 18, NULL, 5, NULL, NULL, NULL, NULL, 96),
   -- Nidoking - Head Smash - Egg
-  (34, 3400, 457, 18, NULL, 5, NULL, NULL, NULL, NULL, 98),
+  (34, 3400, 457, 18, NULL, 5, NULL, NULL, NULL, NULL, 97),
   -- Clefairy - Present - Egg
   (35, 3500, 217, 18, NULL, 5, NULL, NULL, NULL, NULL, 89),
   -- Clefairy - Wish - Egg

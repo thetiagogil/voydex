@@ -34,7 +34,7 @@ VALUES
   -- Will-O-Wisp Generation III
   (261, 3, 2, NULL, 75, 15, 0, 'status', 'Burns the target.'),
   -- Memento Generation III
-  (262, 3, 16, NULL, 100, 10, 0, 'status', 'The user faints to lower the target''s Attack and Sp. Atk by two stages.'),
+  (262, 3, 16, NULL, NULL, 10, 0, 'status', 'The user faints to lower the target''s Attack and Sp. Atk by two stages.'),
   -- Facade Generation III
   (263, 3, 1, 70, 100, 20, 0, 'physical', 'Doubles in power if the user is burned, poisoned or paralyzed.'),
   -- Focus Punch Generation III
@@ -42,7 +42,7 @@ VALUES
   -- Smelling Salts Generation III
   (265, 3, 1, 60, 100, 10, 0, 'physical', 'Doubles in power against a paralyzed target, then cures its paralysis.'),
   -- Follow Me Generation III
-  (266, 3, 1, NULL, NULL, 20, 2, 'status', 'Draws the foes'' attacks to the user this turn.'),
+  (266, 3, 1, NULL, NULL, 20, 3, 'status', 'Draws the foes'' attacks to the user this turn.'),
   -- Nature Power Generation III
   (267, 3, 1, NULL, NULL, 20, 0, 'status', 'Turns into a move that depends on the battle terrain or location.'),
   -- Charge Generation III
@@ -100,7 +100,7 @@ VALUES
   -- Tail Glow Generation III
   (294, 3, 12, NULL, NULL, 20, 0, 'status', 'Raises the user''s Sp. Atk by three stages. In Gen 3-4 it was two stages.'),
   -- Luster Purge Generation III
-  (295, 3, 11, 95, 100, 5, 0, 'special', 'May lower the target''s Sp. Def by one stage (50% chance).'),
+  (295, 3, 11, 70, 100, 5, 0, 'special', 'May lower the target''s Sp. Def by one stage (50% chance).'),
   -- Mist Ball Generation III
   (296, 3, 11, 70, 100, 5, 0, 'special', 'May lower the target''s Sp. Atk by one stage (50% chance).'),
   -- Feather Dance Generation III
@@ -116,7 +116,7 @@ VALUES
   -- Needle Arm Generation III
   (302, 3, 5, 60, 100, 15, 0, 'special', 'May make the target flinch (30% chance).'),
   -- Slack Off Generation III
-  (303, 3, 1, NULL, NULL, 5, 0, 'status', 'Restores half of the user''s max HP.'),
+  (303, 3, 1, NULL, NULL, 10, 0, 'status', 'Restores half of the user''s max HP.'),
   -- Hyper Voice Generation III
   (304, 3, 1, 90, 100, 10, 0, 'physical', 'A plain attack with no added effect.'),
   -- Poison Fang Generation III
@@ -142,7 +142,7 @@ VALUES
   -- Overheat Generation III
   (315, 3, 2, 140, 90, 5, 0, 'special', 'Lowers the user''s Sp. Atk by two stages.'),
   -- Odor Sleuth Generation III
-  (316, 3, 1, NULL, NULL, 40, 0, 'status', 'Lets Normal and Fighting moves hit a Ghost target and ignores its evasion.'),
+  (316, 3, 1, NULL, 100, 40, 0, 'status', 'Lets Normal and Fighting moves hit a Ghost target and ignores its evasion.'),
   -- Rock Tomb Generation III
   (317, 3, 13, 50, 80, 10, 0, 'physical', 'Lowers the target''s Speed by one stage.'),
   -- Silver Wind Generation III

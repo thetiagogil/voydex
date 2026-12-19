@@ -2065,86 +2065,82 @@ INSERT INTO reference.pokemon_learnsets (
   (550, 55000, 242, 23, NULL, 1, 32, NULL, NULL, NULL, 10),
   -- Basculin - Take Down - Level 36
   (550, 55000, 36, 23, NULL, 1, 36, NULL, NULL, NULL, 11),
-  -- Basculin - Uproar - Level 40
-  (550, 55000, 253, 23, NULL, 1, 40, NULL, NULL, NULL, 12),
   -- Basculin - Final Gambit - Level 40
-  (550, 55000, 515, 23, NULL, 1, 40, NULL, NULL, NULL, 13),
+  (550, 55000, 515, 23, NULL, 1, 40, NULL, NULL, NULL, 12),
   -- Basculin - Wave Crash - Level 44
-  (550, 55000, 834, 23, NULL, 1, 44, NULL, NULL, NULL, 14),
+  (550, 55000, 834, 23, NULL, 1, 44, NULL, NULL, NULL, 13),
   -- Basculin - Thrash - Level 48
-  (550, 55000, 37, 23, NULL, 1, 48, NULL, NULL, NULL, 15),
+  (550, 55000, 37, 23, NULL, 1, 48, NULL, NULL, NULL, 14),
   -- Basculin - Double-Edge - Level 52
-  (550, 55000, 38, 23, NULL, 1, 52, NULL, NULL, NULL, 16),
+  (550, 55000, 38, 23, NULL, 1, 52, NULL, NULL, NULL, 15),
   -- Basculin - Head Smash - Level 56
-  (550, 55000, 457, 23, NULL, 1, 56, NULL, NULL, NULL, 17),
+  (550, 55000, 457, 23, NULL, 1, 56, NULL, NULL, NULL, 16),
   -- Basculin - Take Down - TM001
-  (550, 55000, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 18),
+  (550, 55000, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 17),
   -- Basculin - Agility - TM004
-  (550, 55000, 97, 23, NULL, 2, NULL, NULL, 23002004, NULL, 19),
+  (550, 55000, 97, 23, NULL, 2, NULL, NULL, 23002004, NULL, 18),
   -- Basculin - Scary Face - TM006
-  (550, 55000, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 20),
+  (550, 55000, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 19),
   -- Basculin - Protect - TM007
-  (550, 55000, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 21),
+  (550, 55000, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 20),
   -- Basculin - Ice Fang - TM010
-  (550, 55000, 423, 23, NULL, 2, NULL, NULL, 23002010, NULL, 22),
+  (550, 55000, 423, 23, NULL, 2, NULL, NULL, 23002010, NULL, 21),
   -- Basculin - Water Pulse - TM011
-  (550, 55000, 352, 23, NULL, 2, NULL, NULL, 23002011, NULL, 23),
+  (550, 55000, 352, 23, NULL, 2, NULL, NULL, 23002011, NULL, 22),
   -- Basculin - Chilling Water - TM022
-  (550, 55000, 886, 23, NULL, 2, NULL, NULL, 23002022, NULL, 24),
+  (550, 55000, 886, 23, NULL, 2, NULL, NULL, 23002022, NULL, 23),
   -- Basculin - Facade - TM025
-  (550, 55000, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 25),
+  (550, 55000, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 24),
   -- Basculin - Swift - TM032
-  (550, 55000, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 26),
+  (550, 55000, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 25),
   -- Basculin - Icy Wind - TM034
-  (550, 55000, 196, 23, NULL, 2, NULL, NULL, 23002034, NULL, 27),
+  (550, 55000, 196, 23, NULL, 2, NULL, NULL, 23002034, NULL, 26),
   -- Basculin - Mud Shot - TM035
-  (550, 55000, 341, 23, NULL, 2, NULL, NULL, 23002035, NULL, 28),
+  (550, 55000, 341, 23, NULL, 2, NULL, NULL, 23002035, NULL, 27),
   -- Basculin - Endure - TM047
-  (550, 55000, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 29),
+  (550, 55000, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 28),
   -- Basculin - Rain Dance - TM050
-  (550, 55000, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 30),
+  (550, 55000, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 29),
   -- Basculin - Snowscape - TM052
-  (550, 55000, 883, 23, NULL, 2, NULL, NULL, 23002052, NULL, 31),
+  (550, 55000, 883, 23, NULL, 2, NULL, NULL, 23002052, NULL, 30),
   -- Basculin - Zen Headbutt - TM059
-  (550, 55000, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 32),
+  (550, 55000, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 31),
   -- Basculin - Psychic Fangs - TM063
-  (550, 55000, 706, 23, NULL, 2, NULL, NULL, 23002063, NULL, 33),
+  (550, 55000, 706, 23, NULL, 2, NULL, NULL, 23002063, NULL, 32),
   -- Basculin - Sleep Talk - TM070
-  (550, 55000, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 34),
+  (550, 55000, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 33),
   -- Basculin - Waterfall - TM077
-  (550, 55000, 127, 23, NULL, 2, NULL, NULL, 23002077, NULL, 35),
+  (550, 55000, 127, 23, NULL, 2, NULL, NULL, 23002077, NULL, 34),
   -- Basculin - Rest - TM085
-  (550, 55000, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 36),
+  (550, 55000, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 35),
   -- Basculin - Taunt - TM087
-  (550, 55000, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 37),
+  (550, 55000, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 36),
   -- Basculin - Substitute - TM103
-  (550, 55000, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 38),
+  (550, 55000, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 37),
   -- Basculin - Crunch - TM108
-  (550, 55000, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 39),
+  (550, 55000, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 38),
   -- Basculin - Liquidation - TM110
-  (550, 55000, 710, 23, NULL, 2, NULL, NULL, 23002110, NULL, 40),
+  (550, 55000, 710, 23, NULL, 2, NULL, NULL, 23002110, NULL, 39),
   -- Basculin - Surf - TM123
-  (550, 55000, 57, 23, NULL, 2, NULL, NULL, 23002123, NULL, 41),
+  (550, 55000, 57, 23, NULL, 2, NULL, NULL, 23002123, NULL, 40),
   -- Basculin - Reversal - TM134
-  (550, 55000, 179, 23, NULL, 2, NULL, NULL, 23002134, NULL, 42),
+  (550, 55000, 179, 23, NULL, 2, NULL, NULL, 23002134, NULL, 41),
   -- Basculin - Ice Beam - TM135
-  (550, 55000, 58, 23, NULL, 2, NULL, NULL, 23002135, NULL, 43),
+  (550, 55000, 58, 23, NULL, 2, NULL, NULL, 23002135, NULL, 42),
   -- Basculin - Hydro Pump - TM142
-  (550, 55000, 56, 23, NULL, 2, NULL, NULL, 23002142, NULL, 44),
+  (550, 55000, 56, 23, NULL, 2, NULL, NULL, 23002142, NULL, 43),
   -- Basculin - Blizzard - TM143
-  (550, 55000, 59, 23, NULL, 2, NULL, NULL, 23002143, NULL, 45),
+  (550, 55000, 59, 23, NULL, 2, NULL, NULL, 23002143, NULL, 44),
   -- Basculin - Giga Impact - TM152
-  (550, 55000, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 46),
+  (550, 55000, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 45),
   -- Basculin - Hyper Beam - TM163
-  (550, 55000, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 47),
+  (550, 55000, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 46),
   -- Basculin - Tera Blast - TM171
-  (550, 55000, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 48),
+  (550, 55000, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 47),
   -- Basculin - Bubble Beam - Egg
-  (550, 55000, 61, 23, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (550, 55000, 61, 23, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Basculin - Endeavor - Egg
-  (550, 55000, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Basculin - Last Respects - Egg
-  (550, 55000, 854, 23, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (550, 55000, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Basculin (Blue-Striped) - Tail Whip - Level 1
   (550, 55001, 39, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Basculin (Blue-Striped) - Water Gun - Level 1
@@ -2167,86 +2163,82 @@ INSERT INTO reference.pokemon_learnsets (
   (550, 55001, 242, 23, NULL, 1, 32, NULL, NULL, NULL, 10),
   -- Basculin (Blue-Striped) - Take Down - Level 36
   (550, 55001, 36, 23, NULL, 1, 36, NULL, NULL, NULL, 11),
-  -- Basculin (Blue-Striped) - Uproar - Level 40
-  (550, 55001, 253, 23, NULL, 1, 40, NULL, NULL, NULL, 12),
   -- Basculin (Blue-Striped) - Final Gambit - Level 40
-  (550, 55001, 515, 23, NULL, 1, 40, NULL, NULL, NULL, 13),
+  (550, 55001, 515, 23, NULL, 1, 40, NULL, NULL, NULL, 12),
   -- Basculin (Blue-Striped) - Wave Crash - Level 44
-  (550, 55001, 834, 23, NULL, 1, 44, NULL, NULL, NULL, 14),
+  (550, 55001, 834, 23, NULL, 1, 44, NULL, NULL, NULL, 13),
   -- Basculin (Blue-Striped) - Thrash - Level 48
-  (550, 55001, 37, 23, NULL, 1, 48, NULL, NULL, NULL, 15),
+  (550, 55001, 37, 23, NULL, 1, 48, NULL, NULL, NULL, 14),
   -- Basculin (Blue-Striped) - Double-Edge - Level 52
-  (550, 55001, 38, 23, NULL, 1, 52, NULL, NULL, NULL, 16),
+  (550, 55001, 38, 23, NULL, 1, 52, NULL, NULL, NULL, 15),
   -- Basculin (Blue-Striped) - Head Smash - Level 56
-  (550, 55001, 457, 23, NULL, 1, 56, NULL, NULL, NULL, 17),
+  (550, 55001, 457, 23, NULL, 1, 56, NULL, NULL, NULL, 16),
   -- Basculin (Blue-Striped) - Take Down - TM001
-  (550, 55001, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 18),
+  (550, 55001, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 17),
   -- Basculin (Blue-Striped) - Agility - TM004
-  (550, 55001, 97, 23, NULL, 2, NULL, NULL, 23002004, NULL, 19),
+  (550, 55001, 97, 23, NULL, 2, NULL, NULL, 23002004, NULL, 18),
   -- Basculin (Blue-Striped) - Scary Face - TM006
-  (550, 55001, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 20),
+  (550, 55001, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 19),
   -- Basculin (Blue-Striped) - Protect - TM007
-  (550, 55001, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 21),
+  (550, 55001, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 20),
   -- Basculin (Blue-Striped) - Ice Fang - TM010
-  (550, 55001, 423, 23, NULL, 2, NULL, NULL, 23002010, NULL, 22),
+  (550, 55001, 423, 23, NULL, 2, NULL, NULL, 23002010, NULL, 21),
   -- Basculin (Blue-Striped) - Water Pulse - TM011
-  (550, 55001, 352, 23, NULL, 2, NULL, NULL, 23002011, NULL, 23),
+  (550, 55001, 352, 23, NULL, 2, NULL, NULL, 23002011, NULL, 22),
   -- Basculin (Blue-Striped) - Chilling Water - TM022
-  (550, 55001, 886, 23, NULL, 2, NULL, NULL, 23002022, NULL, 24),
+  (550, 55001, 886, 23, NULL, 2, NULL, NULL, 23002022, NULL, 23),
   -- Basculin (Blue-Striped) - Facade - TM025
-  (550, 55001, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 25),
+  (550, 55001, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 24),
   -- Basculin (Blue-Striped) - Swift - TM032
-  (550, 55001, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 26),
+  (550, 55001, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 25),
   -- Basculin (Blue-Striped) - Icy Wind - TM034
-  (550, 55001, 196, 23, NULL, 2, NULL, NULL, 23002034, NULL, 27),
+  (550, 55001, 196, 23, NULL, 2, NULL, NULL, 23002034, NULL, 26),
   -- Basculin (Blue-Striped) - Mud Shot - TM035
-  (550, 55001, 341, 23, NULL, 2, NULL, NULL, 23002035, NULL, 28),
+  (550, 55001, 341, 23, NULL, 2, NULL, NULL, 23002035, NULL, 27),
   -- Basculin (Blue-Striped) - Endure - TM047
-  (550, 55001, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 29),
+  (550, 55001, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 28),
   -- Basculin (Blue-Striped) - Rain Dance - TM050
-  (550, 55001, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 30),
+  (550, 55001, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 29),
   -- Basculin (Blue-Striped) - Snowscape - TM052
-  (550, 55001, 883, 23, NULL, 2, NULL, NULL, 23002052, NULL, 31),
+  (550, 55001, 883, 23, NULL, 2, NULL, NULL, 23002052, NULL, 30),
   -- Basculin (Blue-Striped) - Zen Headbutt - TM059
-  (550, 55001, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 32),
+  (550, 55001, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 31),
   -- Basculin (Blue-Striped) - Psychic Fangs - TM063
-  (550, 55001, 706, 23, NULL, 2, NULL, NULL, 23002063, NULL, 33),
+  (550, 55001, 706, 23, NULL, 2, NULL, NULL, 23002063, NULL, 32),
   -- Basculin (Blue-Striped) - Sleep Talk - TM070
-  (550, 55001, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 34),
+  (550, 55001, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 33),
   -- Basculin (Blue-Striped) - Waterfall - TM077
-  (550, 55001, 127, 23, NULL, 2, NULL, NULL, 23002077, NULL, 35),
+  (550, 55001, 127, 23, NULL, 2, NULL, NULL, 23002077, NULL, 34),
   -- Basculin (Blue-Striped) - Rest - TM085
-  (550, 55001, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 36),
+  (550, 55001, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 35),
   -- Basculin (Blue-Striped) - Taunt - TM087
-  (550, 55001, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 37),
+  (550, 55001, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 36),
   -- Basculin (Blue-Striped) - Substitute - TM103
-  (550, 55001, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 38),
+  (550, 55001, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 37),
   -- Basculin (Blue-Striped) - Crunch - TM108
-  (550, 55001, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 39),
+  (550, 55001, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 38),
   -- Basculin (Blue-Striped) - Liquidation - TM110
-  (550, 55001, 710, 23, NULL, 2, NULL, NULL, 23002110, NULL, 40),
+  (550, 55001, 710, 23, NULL, 2, NULL, NULL, 23002110, NULL, 39),
   -- Basculin (Blue-Striped) - Surf - TM123
-  (550, 55001, 57, 23, NULL, 2, NULL, NULL, 23002123, NULL, 41),
+  (550, 55001, 57, 23, NULL, 2, NULL, NULL, 23002123, NULL, 40),
   -- Basculin (Blue-Striped) - Reversal - TM134
-  (550, 55001, 179, 23, NULL, 2, NULL, NULL, 23002134, NULL, 42),
+  (550, 55001, 179, 23, NULL, 2, NULL, NULL, 23002134, NULL, 41),
   -- Basculin (Blue-Striped) - Ice Beam - TM135
-  (550, 55001, 58, 23, NULL, 2, NULL, NULL, 23002135, NULL, 43),
+  (550, 55001, 58, 23, NULL, 2, NULL, NULL, 23002135, NULL, 42),
   -- Basculin (Blue-Striped) - Hydro Pump - TM142
-  (550, 55001, 56, 23, NULL, 2, NULL, NULL, 23002142, NULL, 44),
+  (550, 55001, 56, 23, NULL, 2, NULL, NULL, 23002142, NULL, 43),
   -- Basculin (Blue-Striped) - Blizzard - TM143
-  (550, 55001, 59, 23, NULL, 2, NULL, NULL, 23002143, NULL, 45),
+  (550, 55001, 59, 23, NULL, 2, NULL, NULL, 23002143, NULL, 44),
   -- Basculin (Blue-Striped) - Giga Impact - TM152
-  (550, 55001, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 46),
+  (550, 55001, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 45),
   -- Basculin (Blue-Striped) - Hyper Beam - TM163
-  (550, 55001, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 47),
+  (550, 55001, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 46),
   -- Basculin (Blue-Striped) - Tera Blast - TM171
-  (550, 55001, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 48),
+  (550, 55001, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 47),
   -- Basculin (Blue-Striped) - Bubble Beam - Egg
-  (550, 55001, 61, 23, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  (550, 55001, 61, 23, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Basculin (Blue-Striped) - Endeavor - Egg
-  (550, 55001, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Basculin (Blue-Striped) - Last Respects - Egg
-  (550, 55001, 854, 23, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (550, 55001, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Basculin (White-Striped) - Tail Whip - Level 1
   (550, 55002, 39, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Basculin (White-Striped) - Water Gun - Level 1
@@ -2271,73 +2263,69 @@ INSERT INTO reference.pokemon_learnsets (
   (550, 55002, 36, 23, NULL, 1, 36, NULL, NULL, NULL, 11),
   -- Basculin (White-Striped) - Uproar - Level 40
   (550, 55002, 253, 23, NULL, 1, 40, NULL, NULL, NULL, 12),
-  -- Basculin (White-Striped) - Final Gambit - Level 40
-  (550, 55002, 515, 23, NULL, 1, 40, NULL, NULL, NULL, 13),
   -- Basculin (White-Striped) - Wave Crash - Level 44
-  (550, 55002, 834, 23, NULL, 1, 44, NULL, NULL, NULL, 14),
+  (550, 55002, 834, 23, NULL, 1, 44, NULL, NULL, NULL, 13),
   -- Basculin (White-Striped) - Thrash - Level 48
-  (550, 55002, 37, 23, NULL, 1, 48, NULL, NULL, NULL, 15),
+  (550, 55002, 37, 23, NULL, 1, 48, NULL, NULL, NULL, 14),
   -- Basculin (White-Striped) - Double-Edge - Level 52
-  (550, 55002, 38, 23, NULL, 1, 52, NULL, NULL, NULL, 16),
+  (550, 55002, 38, 23, NULL, 1, 52, NULL, NULL, NULL, 15),
   -- Basculin (White-Striped) - Head Smash - Level 56
-  (550, 55002, 457, 23, NULL, 1, 56, NULL, NULL, NULL, 17),
+  (550, 55002, 457, 23, NULL, 1, 56, NULL, NULL, NULL, 16),
   -- Basculin (White-Striped) - Take Down - TM001
-  (550, 55002, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 18),
+  (550, 55002, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 17),
   -- Basculin (White-Striped) - Agility - TM004
-  (550, 55002, 97, 23, NULL, 2, NULL, NULL, 23002004, NULL, 19),
+  (550, 55002, 97, 23, NULL, 2, NULL, NULL, 23002004, NULL, 18),
   -- Basculin (White-Striped) - Scary Face - TM006
-  (550, 55002, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 20),
+  (550, 55002, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 19),
   -- Basculin (White-Striped) - Protect - TM007
-  (550, 55002, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 21),
+  (550, 55002, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 20),
   -- Basculin (White-Striped) - Ice Fang - TM010
-  (550, 55002, 423, 23, NULL, 2, NULL, NULL, 23002010, NULL, 22),
+  (550, 55002, 423, 23, NULL, 2, NULL, NULL, 23002010, NULL, 21),
   -- Basculin (White-Striped) - Water Pulse - TM011
-  (550, 55002, 352, 23, NULL, 2, NULL, NULL, 23002011, NULL, 23),
+  (550, 55002, 352, 23, NULL, 2, NULL, NULL, 23002011, NULL, 22),
   -- Basculin (White-Striped) - Chilling Water - TM022
-  (550, 55002, 886, 23, NULL, 2, NULL, NULL, 23002022, NULL, 24),
+  (550, 55002, 886, 23, NULL, 2, NULL, NULL, 23002022, NULL, 23),
   -- Basculin (White-Striped) - Facade - TM025
-  (550, 55002, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 25),
+  (550, 55002, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 24),
   -- Basculin (White-Striped) - Swift - TM032
-  (550, 55002, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 26),
+  (550, 55002, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 25),
   -- Basculin (White-Striped) - Icy Wind - TM034
-  (550, 55002, 196, 23, NULL, 2, NULL, NULL, 23002034, NULL, 27),
+  (550, 55002, 196, 23, NULL, 2, NULL, NULL, 23002034, NULL, 26),
   -- Basculin (White-Striped) - Mud Shot - TM035
-  (550, 55002, 341, 23, NULL, 2, NULL, NULL, 23002035, NULL, 28),
+  (550, 55002, 341, 23, NULL, 2, NULL, NULL, 23002035, NULL, 27),
   -- Basculin (White-Striped) - Endure - TM047
-  (550, 55002, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 29),
+  (550, 55002, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 28),
   -- Basculin (White-Striped) - Rain Dance - TM050
-  (550, 55002, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 30),
+  (550, 55002, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 29),
   -- Basculin (White-Striped) - Snowscape - TM052
-  (550, 55002, 883, 23, NULL, 2, NULL, NULL, 23002052, NULL, 31),
+  (550, 55002, 883, 23, NULL, 2, NULL, NULL, 23002052, NULL, 30),
   -- Basculin (White-Striped) - Zen Headbutt - TM059
-  (550, 55002, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 32),
+  (550, 55002, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 31),
   -- Basculin (White-Striped) - Psychic Fangs - TM063
-  (550, 55002, 706, 23, NULL, 2, NULL, NULL, 23002063, NULL, 33),
+  (550, 55002, 706, 23, NULL, 2, NULL, NULL, 23002063, NULL, 32),
   -- Basculin (White-Striped) - Sleep Talk - TM070
-  (550, 55002, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 34),
+  (550, 55002, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 33),
   -- Basculin (White-Striped) - Waterfall - TM077
-  (550, 55002, 127, 23, NULL, 2, NULL, NULL, 23002077, NULL, 35),
+  (550, 55002, 127, 23, NULL, 2, NULL, NULL, 23002077, NULL, 34),
   -- Basculin (White-Striped) - Rest - TM085
-  (550, 55002, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 36),
+  (550, 55002, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 35),
   -- Basculin (White-Striped) - Substitute - TM103
-  (550, 55002, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 37),
+  (550, 55002, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 36),
   -- Basculin (White-Striped) - Crunch - TM108
-  (550, 55002, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 38),
+  (550, 55002, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 37),
   -- Basculin (White-Striped) - Liquidation - TM110
-  (550, 55002, 710, 23, NULL, 2, NULL, NULL, 23002110, NULL, 39),
+  (550, 55002, 710, 23, NULL, 2, NULL, NULL, 23002110, NULL, 38),
   -- Basculin (White-Striped) - Surf - TM123
-  (550, 55002, 57, 23, NULL, 2, NULL, NULL, 23002123, NULL, 40),
+  (550, 55002, 57, 23, NULL, 2, NULL, NULL, 23002123, NULL, 39),
   -- Basculin (White-Striped) - Ice Beam - TM135
-  (550, 55002, 58, 23, NULL, 2, NULL, NULL, 23002135, NULL, 41),
+  (550, 55002, 58, 23, NULL, 2, NULL, NULL, 23002135, NULL, 40),
   -- Basculin (White-Striped) - Hydro Pump - TM142
-  (550, 55002, 56, 23, NULL, 2, NULL, NULL, 23002142, NULL, 42),
+  (550, 55002, 56, 23, NULL, 2, NULL, NULL, 23002142, NULL, 41),
   -- Basculin (White-Striped) - Blizzard - TM143
-  (550, 55002, 59, 23, NULL, 2, NULL, NULL, 23002143, NULL, 43),
+  (550, 55002, 59, 23, NULL, 2, NULL, NULL, 23002143, NULL, 42),
   -- Basculin (White-Striped) - Tera Blast - TM171
-  (550, 55002, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 44),
-  -- Basculin (White-Striped) - Bubble Beam - Egg
-  (550, 55002, 61, 23, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (550, 55002, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 43),
   -- Basculin (White-Striped) - Endeavor - Egg
-  (550, 55002, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (550, 55002, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Basculin (White-Striped) - Last Respects - Egg
-  (550, 55002, 854, 23, NULL, 5, NULL, NULL, NULL, NULL, 47);
+  (550, 55002, 854, 23, NULL, 5, NULL, NULL, NULL, NULL, 45);

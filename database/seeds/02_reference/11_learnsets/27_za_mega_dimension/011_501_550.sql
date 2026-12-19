@@ -5,7 +5,7 @@
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Mega Dimension rows include numeric level-up, evolution-learned, and TM001-TM160 rows for Pokémon/forms first available in the optional Mega Dimension scope, plus TM108-TM160 rows for base ZA Pokémon/forms.
 -- Delta note: Rows exclude Pokémon/forms already seeded in base ZA; base ZA TM machine rows are inherited through the parent content scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -63,62 +63,64 @@ INSERT INTO reference.pokemon_learnsets (
   (509, 50900, 575, 27, NULL, 1, 44, NULL, NULL, NULL, 13),
   -- Purrloin - Play Rough - Level 52
   (509, 50900, 583, 27, NULL, 1, 52, NULL, NULL, NULL, 14),
+  -- Purrloin - Snarl - Reminder
+  (509, 50900, 555, 27, NULL, 9, NULL, NULL, NULL, NULL, 15),
   -- Purrloin - Thunder Wave - TM008
-  (509, 50900, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 15),
+  (509, 50900, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 16),
   -- Purrloin - Protect - TM017
-  (509, 50900, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 16),
+  (509, 50900, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 17),
   -- Purrloin - Play Rough - TM020
-  (509, 50900, 583, 27, NULL, 2, NULL, NULL, 26002020, NULL, 17),
+  (509, 50900, 583, 27, NULL, 2, NULL, NULL, 26002020, NULL, 18),
   -- Purrloin - Swift - TM027
-  (509, 50900, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 18),
+  (509, 50900, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 19),
   -- Purrloin - Double Team - TM032
-  (509, 50900, 104, 27, NULL, 2, NULL, NULL, 26002032, NULL, 19),
+  (509, 50900, 104, 27, NULL, 2, NULL, NULL, 26002032, NULL, 20),
   -- Purrloin - Night Slash - TM034
-  (509, 50900, 400, 27, NULL, 2, NULL, NULL, 26002034, NULL, 20),
+  (509, 50900, 400, 27, NULL, 2, NULL, NULL, 26002034, NULL, 21),
   -- Purrloin - Endure - TM035
-  (509, 50900, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 21),
+  (509, 50900, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 22),
   -- Purrloin - Knock Off - TM045
-  (509, 50900, 282, 27, NULL, 2, NULL, NULL, 26002045, NULL, 22),
+  (509, 50900, 282, 27, NULL, 2, NULL, NULL, 26002045, NULL, 23),
   -- Purrloin - Agility - TM047
-  (509, 50900, 97, 27, NULL, 2, NULL, NULL, 26002047, NULL, 23),
+  (509, 50900, 97, 27, NULL, 2, NULL, NULL, 26002047, NULL, 24),
   -- Purrloin - Shadow Claw - TM061
-  (509, 50900, 421, 27, NULL, 2, NULL, NULL, 26002061, NULL, 24),
+  (509, 50900, 421, 27, NULL, 2, NULL, NULL, 26002061, NULL, 25),
   -- Purrloin - Hyper Voice - TM071
-  (509, 50900, 304, 27, NULL, 2, NULL, NULL, 26002071, NULL, 25),
+  (509, 50900, 304, 27, NULL, 2, NULL, NULL, 26002071, NULL, 26),
   -- Purrloin - Shadow Ball - TM074
-  (509, 50900, 247, 27, NULL, 2, NULL, NULL, 26002074, NULL, 26),
+  (509, 50900, 247, 27, NULL, 2, NULL, NULL, 26002074, NULL, 27),
   -- Purrloin - U-turn - TM082
-  (509, 50900, 369, 27, NULL, 2, NULL, NULL, 26002082, NULL, 27),
+  (509, 50900, 369, 27, NULL, 2, NULL, NULL, 26002082, NULL, 28),
   -- Purrloin - Nasty Plot - TM083
-  (509, 50900, 417, 27, NULL, 2, NULL, NULL, 26002083, NULL, 28),
+  (509, 50900, 417, 27, NULL, 2, NULL, NULL, 26002083, NULL, 29),
   -- Purrloin - Substitute - TM085
-  (509, 50900, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 29),
+  (509, 50900, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 30),
   -- Purrloin - Iron Tail - TM087
-  (509, 50900, 231, 27, NULL, 2, NULL, NULL, 26002087, NULL, 30),
+  (509, 50900, 231, 27, NULL, 2, NULL, NULL, 26002087, NULL, 31),
   -- Purrloin - Dark Pulse - TM090
-  (509, 50900, 399, 27, NULL, 2, NULL, NULL, 26002090, NULL, 31),
+  (509, 50900, 399, 27, NULL, 2, NULL, NULL, 26002090, NULL, 32),
   -- Purrloin - Taunt - TM095
-  (509, 50900, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 32),
+  (509, 50900, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 33),
   -- Purrloin - Gunk Shot - TM100
-  (509, 50900, 441, 27, NULL, 2, NULL, NULL, 26002100, NULL, 33),
+  (509, 50900, 441, 27, NULL, 2, NULL, NULL, 26002100, NULL, 34),
   -- Purrloin - Facade - TM109
-  (509, 50900, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 34),
+  (509, 50900, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 35),
   -- Purrloin - Pay Day - TM116
-  (509, 50900, 6, 27, NULL, 2, NULL, NULL, 27002116, NULL, 35),
+  (509, 50900, 6, 27, NULL, 2, NULL, NULL, 27002116, NULL, 36),
   -- Purrloin - Torment - TM121
-  (509, 50900, 259, 27, NULL, 2, NULL, NULL, 27002121, NULL, 36),
+  (509, 50900, 259, 27, NULL, 2, NULL, NULL, 27002121, NULL, 37),
   -- Purrloin - Mimic - TM125
-  (509, 50900, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 37),
+  (509, 50900, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 38),
   -- Purrloin - Seed Bomb - TM128
-  (509, 50900, 402, 27, NULL, 2, NULL, NULL, 27002128, NULL, 38),
+  (509, 50900, 402, 27, NULL, 2, NULL, NULL, 27002128, NULL, 39),
   -- Purrloin - Double Hit - TM132
-  (509, 50900, 458, 27, NULL, 2, NULL, NULL, 27002132, NULL, 39),
+  (509, 50900, 458, 27, NULL, 2, NULL, NULL, 27002132, NULL, 40),
   -- Purrloin - Swagger - TM139
-  (509, 50900, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 40),
+  (509, 50900, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 41),
   -- Purrloin - Fake Out - TM141
-  (509, 50900, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 41),
+  (509, 50900, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 42),
   -- Purrloin - First Impression - TM142
-  (509, 50900, 660, 27, NULL, 2, NULL, NULL, 27002142, NULL, 42),
+  (509, 50900, 660, 27, NULL, 2, NULL, NULL, 27002142, NULL, 43),
   -- Liepard - Growl - Level 1
   (510, 51000, 45, 27, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Liepard - Quick Attack - Level 1
@@ -147,80 +149,82 @@ INSERT INTO reference.pokemon_learnsets (
   (510, 51000, 575, 27, NULL, 1, 44, NULL, NULL, NULL, 13),
   -- Liepard - Play Rough - Level 52
   (510, 51000, 583, 27, NULL, 1, 52, NULL, NULL, NULL, 14),
+  -- Liepard - Snarl - Reminder
+  (510, 51000, 555, 27, NULL, 9, NULL, NULL, NULL, NULL, 15),
   -- Liepard - Thunder Wave - TM008
-  (510, 51000, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 15),
+  (510, 51000, 86, 27, NULL, 2, NULL, NULL, 26002008, NULL, 16),
   -- Liepard - Fire Fang - TM014
-  (510, 51000, 424, 27, NULL, 2, NULL, NULL, 26002014, NULL, 16),
+  (510, 51000, 424, 27, NULL, 2, NULL, NULL, 26002014, NULL, 17),
   -- Liepard - Ice Fang - TM015
-  (510, 51000, 423, 27, NULL, 2, NULL, NULL, 26002015, NULL, 17),
+  (510, 51000, 423, 27, NULL, 2, NULL, NULL, 26002015, NULL, 18),
   -- Liepard - Protect - TM017
-  (510, 51000, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 18),
+  (510, 51000, 182, 27, NULL, 2, NULL, NULL, 26002017, NULL, 19),
   -- Liepard - Play Rough - TM020
-  (510, 51000, 583, 27, NULL, 2, NULL, NULL, 26002020, NULL, 19),
+  (510, 51000, 583, 27, NULL, 2, NULL, NULL, 26002020, NULL, 20),
   -- Liepard - Thunder Fang - TM021
-  (510, 51000, 422, 27, NULL, 2, NULL, NULL, 26002021, NULL, 20),
+  (510, 51000, 422, 27, NULL, 2, NULL, NULL, 26002021, NULL, 21),
   -- Liepard - Crunch - TM025
-  (510, 51000, 242, 27, NULL, 2, NULL, NULL, 26002025, NULL, 21),
+  (510, 51000, 242, 27, NULL, 2, NULL, NULL, 26002025, NULL, 22),
   -- Liepard - Swift - TM027
-  (510, 51000, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 22),
+  (510, 51000, 129, 27, NULL, 2, NULL, NULL, 26002027, NULL, 23),
   -- Liepard - Swords Dance - TM030
-  (510, 51000, 14, 27, NULL, 2, NULL, NULL, 26002030, NULL, 23),
+  (510, 51000, 14, 27, NULL, 2, NULL, NULL, 26002030, NULL, 24),
   -- Liepard - Double Team - TM032
-  (510, 51000, 104, 27, NULL, 2, NULL, NULL, 26002032, NULL, 24),
+  (510, 51000, 104, 27, NULL, 2, NULL, NULL, 26002032, NULL, 25),
   -- Liepard - Night Slash - TM034
-  (510, 51000, 400, 27, NULL, 2, NULL, NULL, 26002034, NULL, 25),
+  (510, 51000, 400, 27, NULL, 2, NULL, NULL, 26002034, NULL, 26),
   -- Liepard - Endure - TM035
-  (510, 51000, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 26),
+  (510, 51000, 203, 27, NULL, 2, NULL, NULL, 26002035, NULL, 27),
   -- Liepard - Hyper Beam - TM044
-  (510, 51000, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 27),
+  (510, 51000, 63, 27, NULL, 2, NULL, NULL, 26002044, NULL, 28),
   -- Liepard - Knock Off - TM045
-  (510, 51000, 282, 27, NULL, 2, NULL, NULL, 26002045, NULL, 28),
+  (510, 51000, 282, 27, NULL, 2, NULL, NULL, 26002045, NULL, 29),
   -- Liepard - Agility - TM047
-  (510, 51000, 97, 27, NULL, 2, NULL, NULL, 26002047, NULL, 29),
+  (510, 51000, 97, 27, NULL, 2, NULL, NULL, 26002047, NULL, 30),
   -- Liepard - Giga Impact - TM055
-  (510, 51000, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 30),
+  (510, 51000, 416, 27, NULL, 2, NULL, NULL, 26002055, NULL, 31),
   -- Liepard - Shadow Claw - TM061
-  (510, 51000, 421, 27, NULL, 2, NULL, NULL, 26002061, NULL, 31),
+  (510, 51000, 421, 27, NULL, 2, NULL, NULL, 26002061, NULL, 32),
   -- Liepard - Hyper Voice - TM071
-  (510, 51000, 304, 27, NULL, 2, NULL, NULL, 26002071, NULL, 32),
+  (510, 51000, 304, 27, NULL, 2, NULL, NULL, 26002071, NULL, 33),
   -- Liepard - Shadow Ball - TM074
-  (510, 51000, 247, 27, NULL, 2, NULL, NULL, 26002074, NULL, 33),
+  (510, 51000, 247, 27, NULL, 2, NULL, NULL, 26002074, NULL, 34),
   -- Liepard - X-Scissor - TM081
-  (510, 51000, 404, 27, NULL, 2, NULL, NULL, 26002081, NULL, 34),
+  (510, 51000, 404, 27, NULL, 2, NULL, NULL, 26002081, NULL, 35),
   -- Liepard - U-turn - TM082
-  (510, 51000, 369, 27, NULL, 2, NULL, NULL, 26002082, NULL, 35),
+  (510, 51000, 369, 27, NULL, 2, NULL, NULL, 26002082, NULL, 36),
   -- Liepard - Nasty Plot - TM083
-  (510, 51000, 417, 27, NULL, 2, NULL, NULL, 26002083, NULL, 36),
+  (510, 51000, 417, 27, NULL, 2, NULL, NULL, 26002083, NULL, 37),
   -- Liepard - Substitute - TM085
-  (510, 51000, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 37),
+  (510, 51000, 164, 27, NULL, 2, NULL, NULL, 26002085, NULL, 38),
   -- Liepard - Iron Tail - TM087
-  (510, 51000, 231, 27, NULL, 2, NULL, NULL, 26002087, NULL, 38),
+  (510, 51000, 231, 27, NULL, 2, NULL, NULL, 26002087, NULL, 39),
   -- Liepard - Dark Pulse - TM090
-  (510, 51000, 399, 27, NULL, 2, NULL, NULL, 26002090, NULL, 39),
+  (510, 51000, 399, 27, NULL, 2, NULL, NULL, 26002090, NULL, 40),
   -- Liepard - Taunt - TM095
-  (510, 51000, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 40),
+  (510, 51000, 269, 27, NULL, 2, NULL, NULL, 26002095, NULL, 41),
   -- Liepard - Gunk Shot - TM100
-  (510, 51000, 441, 27, NULL, 2, NULL, NULL, 26002100, NULL, 41),
+  (510, 51000, 441, 27, NULL, 2, NULL, NULL, 26002100, NULL, 42),
   -- Liepard - Facade - TM109
-  (510, 51000, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 42),
+  (510, 51000, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 43),
   -- Liepard - Pay Day - TM116
-  (510, 51000, 6, 27, NULL, 2, NULL, NULL, 27002116, NULL, 43),
+  (510, 51000, 6, 27, NULL, 2, NULL, NULL, 27002116, NULL, 44),
   -- Liepard - Torment - TM121
-  (510, 51000, 259, 27, NULL, 2, NULL, NULL, 27002121, NULL, 44),
+  (510, 51000, 259, 27, NULL, 2, NULL, NULL, 27002121, NULL, 45),
   -- Liepard - Psychic Fangs - TM124
-  (510, 51000, 706, 27, NULL, 2, NULL, NULL, 27002124, NULL, 45),
+  (510, 51000, 706, 27, NULL, 2, NULL, NULL, 27002124, NULL, 46),
   -- Liepard - Mimic - TM125
-  (510, 51000, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 46),
+  (510, 51000, 102, 27, NULL, 2, NULL, NULL, 27002125, NULL, 47),
   -- Liepard - Seed Bomb - TM128
-  (510, 51000, 402, 27, NULL, 2, NULL, NULL, 27002128, NULL, 47),
+  (510, 51000, 402, 27, NULL, 2, NULL, NULL, 27002128, NULL, 48),
   -- Liepard - Double Hit - TM132
-  (510, 51000, 458, 27, NULL, 2, NULL, NULL, 27002132, NULL, 48),
+  (510, 51000, 458, 27, NULL, 2, NULL, NULL, 27002132, NULL, 49),
   -- Liepard - Swagger - TM139
-  (510, 51000, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 49),
+  (510, 51000, 207, 27, NULL, 2, NULL, NULL, 27002139, NULL, 50),
   -- Liepard - Fake Out - TM141
-  (510, 51000, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 50),
+  (510, 51000, 252, 27, NULL, 2, NULL, NULL, 27002141, NULL, 51),
   -- Liepard - First Impression - TM142
-  (510, 51000, 660, 27, NULL, 2, NULL, NULL, 27002142, NULL, 51),
+  (510, 51000, 660, 27, NULL, 2, NULL, NULL, 27002142, NULL, 52),
   -- Pansage - Facade - TM109
   (511, 51100, 263, 27, NULL, 2, NULL, NULL, 27002109, NULL, 1),
   -- Pansage - Low Sweep - TM113

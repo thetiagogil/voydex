@@ -4721,154 +4721,156 @@ INSERT INTO reference.pokemon_learnsets (
   (40, 4000, 111, 14, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Wigglytuff - Play Rough - Level 1
   (40, 4000, 583, 14, NULL, 1, 1, NULL, NULL, NULL, 5),
+  -- Wigglytuff - Disable - Level 1
+  (40, 4000, 50, 14, NULL, 1, 1, NULL, NULL, NULL, 6),
   -- Wigglytuff - Toxic - TM06
-  (40, 4000, 92, 14, NULL, 2, NULL, NULL, 14002006, NULL, 6),
+  (40, 4000, 92, 14, NULL, 2, NULL, NULL, 14002006, NULL, 7),
   -- Wigglytuff - Hidden Power - TM10
-  (40, 4000, 237, 14, NULL, 2, NULL, NULL, 14002010, NULL, 7),
+  (40, 4000, 237, 14, NULL, 2, NULL, NULL, 14002010, NULL, 8),
   -- Wigglytuff - Sunny Day - TM11
-  (40, 4000, 241, 14, NULL, 2, NULL, NULL, 14002011, NULL, 8),
+  (40, 4000, 241, 14, NULL, 2, NULL, NULL, 14002011, NULL, 9),
   -- Wigglytuff - Ice Beam - TM13
-  (40, 4000, 58, 14, NULL, 2, NULL, NULL, 14002013, NULL, 9),
+  (40, 4000, 58, 14, NULL, 2, NULL, NULL, 14002013, NULL, 10),
   -- Wigglytuff - Blizzard - TM14
-  (40, 4000, 59, 14, NULL, 2, NULL, NULL, 14002014, NULL, 10),
+  (40, 4000, 59, 14, NULL, 2, NULL, NULL, 14002014, NULL, 11),
   -- Wigglytuff - Hyper Beam - TM15
-  (40, 4000, 63, 14, NULL, 2, NULL, NULL, 14002015, NULL, 11),
+  (40, 4000, 63, 14, NULL, 2, NULL, NULL, 14002015, NULL, 12),
   -- Wigglytuff - Light Screen - TM16
-  (40, 4000, 113, 14, NULL, 2, NULL, NULL, 14002016, NULL, 12),
+  (40, 4000, 113, 14, NULL, 2, NULL, NULL, 14002016, NULL, 13),
   -- Wigglytuff - Protect - TM17
-  (40, 4000, 182, 14, NULL, 2, NULL, NULL, 14002017, NULL, 13),
+  (40, 4000, 182, 14, NULL, 2, NULL, NULL, 14002017, NULL, 14),
   -- Wigglytuff - Rain Dance - TM18
-  (40, 4000, 240, 14, NULL, 2, NULL, NULL, 14002018, NULL, 14),
+  (40, 4000, 240, 14, NULL, 2, NULL, NULL, 14002018, NULL, 15),
   -- Wigglytuff - Safeguard - TM20
-  (40, 4000, 219, 14, NULL, 2, NULL, NULL, 14002020, NULL, 15),
+  (40, 4000, 219, 14, NULL, 2, NULL, NULL, 14002020, NULL, 16),
   -- Wigglytuff - Frustration - TM21
-  (40, 4000, 218, 14, NULL, 2, NULL, NULL, 14002021, NULL, 16),
+  (40, 4000, 218, 14, NULL, 2, NULL, NULL, 14002021, NULL, 17),
   -- Wigglytuff - Solar Beam - TM22
-  (40, 4000, 76, 14, NULL, 2, NULL, NULL, 14002022, NULL, 17),
+  (40, 4000, 76, 14, NULL, 2, NULL, NULL, 14002022, NULL, 18),
   -- Wigglytuff - Thunderbolt - TM24
-  (40, 4000, 85, 14, NULL, 2, NULL, NULL, 14002024, NULL, 18),
+  (40, 4000, 85, 14, NULL, 2, NULL, NULL, 14002024, NULL, 19),
   -- Wigglytuff - Thunder - TM25
-  (40, 4000, 87, 14, NULL, 2, NULL, NULL, 14002025, NULL, 19),
+  (40, 4000, 87, 14, NULL, 2, NULL, NULL, 14002025, NULL, 20),
   -- Wigglytuff - Return - TM27
-  (40, 4000, 216, 14, NULL, 2, NULL, NULL, 14002027, NULL, 20),
+  (40, 4000, 216, 14, NULL, 2, NULL, NULL, 14002027, NULL, 21),
   -- Wigglytuff - Dig - TM28
-  (40, 4000, 91, 14, NULL, 2, NULL, NULL, 14002028, NULL, 21),
+  (40, 4000, 91, 14, NULL, 2, NULL, NULL, 14002028, NULL, 22),
   -- Wigglytuff - Psychic - TM29
-  (40, 4000, 94, 14, NULL, 2, NULL, NULL, 14002029, NULL, 22),
+  (40, 4000, 94, 14, NULL, 2, NULL, NULL, 14002029, NULL, 23),
   -- Wigglytuff - Shadow Ball - TM30
-  (40, 4000, 247, 14, NULL, 2, NULL, NULL, 14002030, NULL, 23),
+  (40, 4000, 247, 14, NULL, 2, NULL, NULL, 14002030, NULL, 24),
   -- Wigglytuff - Brick Break - TM31
-  (40, 4000, 280, 14, NULL, 2, NULL, NULL, 14002031, NULL, 24),
+  (40, 4000, 280, 14, NULL, 2, NULL, NULL, 14002031, NULL, 25),
   -- Wigglytuff - Double Team - TM32
-  (40, 4000, 104, 14, NULL, 2, NULL, NULL, 14002032, NULL, 25),
+  (40, 4000, 104, 14, NULL, 2, NULL, NULL, 14002032, NULL, 26),
   -- Wigglytuff - Reflect - TM33
-  (40, 4000, 115, 14, NULL, 2, NULL, NULL, 14002033, NULL, 26),
+  (40, 4000, 115, 14, NULL, 2, NULL, NULL, 14002033, NULL, 27),
   -- Wigglytuff - Flamethrower - TM35
-  (40, 4000, 53, 14, NULL, 2, NULL, NULL, 14002035, NULL, 27),
+  (40, 4000, 53, 14, NULL, 2, NULL, NULL, 14002035, NULL, 28),
   -- Wigglytuff - Fire Blast - TM38
-  (40, 4000, 126, 14, NULL, 2, NULL, NULL, 14002038, NULL, 28),
+  (40, 4000, 126, 14, NULL, 2, NULL, NULL, 14002038, NULL, 29),
   -- Wigglytuff - Facade - TM42
-  (40, 4000, 263, 14, NULL, 2, NULL, NULL, 14002042, NULL, 29),
+  (40, 4000, 263, 14, NULL, 2, NULL, NULL, 14002042, NULL, 30),
   -- Wigglytuff - Rest - TM44
-  (40, 4000, 156, 14, NULL, 2, NULL, NULL, 14002044, NULL, 30),
+  (40, 4000, 156, 14, NULL, 2, NULL, NULL, 14002044, NULL, 31),
   -- Wigglytuff - Attract - TM45
-  (40, 4000, 213, 14, NULL, 2, NULL, NULL, 14002045, NULL, 31),
+  (40, 4000, 213, 14, NULL, 2, NULL, NULL, 14002045, NULL, 32),
   -- Wigglytuff - Round - TM48
-  (40, 4000, 496, 14, NULL, 2, NULL, NULL, 14002048, NULL, 32),
+  (40, 4000, 496, 14, NULL, 2, NULL, NULL, 14002048, NULL, 33),
   -- Wigglytuff - Echoed Voice - TM49
-  (40, 4000, 497, 14, NULL, 2, NULL, NULL, 14002049, NULL, 33),
+  (40, 4000, 497, 14, NULL, 2, NULL, NULL, 14002049, NULL, 34),
   -- Wigglytuff - Focus Blast - TM52
-  (40, 4000, 411, 14, NULL, 2, NULL, NULL, 14002052, NULL, 34),
+  (40, 4000, 411, 14, NULL, 2, NULL, NULL, 14002052, NULL, 35),
   -- Wigglytuff - Fling - TM56
-  (40, 4000, 374, 14, NULL, 2, NULL, NULL, 14002056, NULL, 35),
+  (40, 4000, 374, 14, NULL, 2, NULL, NULL, 14002056, NULL, 36),
   -- Wigglytuff - Charge Beam - TM57
-  (40, 4000, 451, 14, NULL, 2, NULL, NULL, 14002057, NULL, 36),
+  (40, 4000, 451, 14, NULL, 2, NULL, NULL, 14002057, NULL, 37),
   -- Wigglytuff - Incinerate - TM59
-  (40, 4000, 510, 14, NULL, 2, NULL, NULL, 14002059, NULL, 37),
+  (40, 4000, 510, 14, NULL, 2, NULL, NULL, 14002059, NULL, 38),
   -- Wigglytuff - Retaliate - TM67
-  (40, 4000, 514, 14, NULL, 2, NULL, NULL, 14002067, NULL, 38),
+  (40, 4000, 514, 14, NULL, 2, NULL, NULL, 14002067, NULL, 39),
   -- Wigglytuff - Giga Impact - TM68
-  (40, 4000, 416, 14, NULL, 2, NULL, NULL, 14002068, NULL, 39),
+  (40, 4000, 416, 14, NULL, 2, NULL, NULL, 14002068, NULL, 40),
   -- Wigglytuff - Flash - TM70
-  (40, 4000, 148, 14, NULL, 2, NULL, NULL, 14002070, NULL, 40),
+  (40, 4000, 148, 14, NULL, 2, NULL, NULL, 14002070, NULL, 41),
   -- Wigglytuff - Thunder Wave - TM73
-  (40, 4000, 86, 14, NULL, 2, NULL, NULL, 14002073, NULL, 41),
+  (40, 4000, 86, 14, NULL, 2, NULL, NULL, 14002073, NULL, 42),
   -- Wigglytuff - Gyro Ball - TM74
-  (40, 4000, 360, 14, NULL, 2, NULL, NULL, 14002074, NULL, 42),
+  (40, 4000, 360, 14, NULL, 2, NULL, NULL, 14002074, NULL, 43),
   -- Wigglytuff - Psych Up - TM77
-  (40, 4000, 244, 14, NULL, 2, NULL, NULL, 14002077, NULL, 43),
+  (40, 4000, 244, 14, NULL, 2, NULL, NULL, 14002077, NULL, 44),
   -- Wigglytuff - Dream Eater - TM85
-  (40, 4000, 138, 14, NULL, 2, NULL, NULL, 14002085, NULL, 44),
+  (40, 4000, 138, 14, NULL, 2, NULL, NULL, 14002085, NULL, 45),
   -- Wigglytuff - Grass Knot - TM86
-  (40, 4000, 447, 14, NULL, 2, NULL, NULL, 14002086, NULL, 45),
+  (40, 4000, 447, 14, NULL, 2, NULL, NULL, 14002086, NULL, 46),
   -- Wigglytuff - Swagger - TM87
-  (40, 4000, 207, 14, NULL, 2, NULL, NULL, 14002087, NULL, 46),
+  (40, 4000, 207, 14, NULL, 2, NULL, NULL, 14002087, NULL, 47),
   -- Wigglytuff - Sleep Talk - TM88
-  (40, 4000, 214, 14, NULL, 2, NULL, NULL, 14002088, NULL, 47),
+  (40, 4000, 214, 14, NULL, 2, NULL, NULL, 14002088, NULL, 48),
   -- Wigglytuff - Substitute - TM90
-  (40, 4000, 164, 14, NULL, 2, NULL, NULL, 14002090, NULL, 48),
+  (40, 4000, 164, 14, NULL, 2, NULL, NULL, 14002090, NULL, 49),
   -- Wigglytuff - Wild Charge - TM93
-  (40, 4000, 528, 14, NULL, 2, NULL, NULL, 14002093, NULL, 49),
+  (40, 4000, 528, 14, NULL, 2, NULL, NULL, 14002093, NULL, 50),
   -- Wigglytuff - Secret Power - TM94
-  (40, 4000, 290, 14, NULL, 2, NULL, NULL, 14002094, NULL, 50),
+  (40, 4000, 290, 14, NULL, 2, NULL, NULL, 14002094, NULL, 51),
   -- Wigglytuff - Power-Up Punch - TM98
-  (40, 4000, 612, 14, NULL, 2, NULL, NULL, 14002098, NULL, 51),
+  (40, 4000, 612, 14, NULL, 2, NULL, NULL, 14002098, NULL, 52),
   -- Wigglytuff - Dazzling Gleam - TM99
-  (40, 4000, 605, 14, NULL, 2, NULL, NULL, 14002099, NULL, 52),
+  (40, 4000, 605, 14, NULL, 2, NULL, NULL, 14002099, NULL, 53),
   -- Wigglytuff - Confide - TM100
-  (40, 4000, 590, 14, NULL, 2, NULL, NULL, 14002100, NULL, 53),
+  (40, 4000, 590, 14, NULL, 2, NULL, NULL, 14002100, NULL, 54),
   -- Wigglytuff - Strength - HM04
-  (40, 4000, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 54),
+  (40, 4000, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 55),
   -- Wigglytuff - Fire Punch - Tutor
-  (40, 4000, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
+  (40, 4000, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
   -- Wigglytuff - Ice Punch - Tutor
-  (40, 4000, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
+  (40, 4000, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
   -- Wigglytuff - Thunder Punch - Tutor
-  (40, 4000, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
+  (40, 4000, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
   -- Wigglytuff - Snore - Tutor
-  (40, 4000, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
+  (40, 4000, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
   -- Wigglytuff - Icy Wind - Tutor
-  (40, 4000, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
+  (40, 4000, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
   -- Wigglytuff - Heal Bell - Tutor
-  (40, 4000, 215, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
+  (40, 4000, 215, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 61),
   -- Wigglytuff - Pain Split - Tutor
-  (40, 4000, 220, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 61),
+  (40, 4000, 220, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 62),
   -- Wigglytuff - Focus Punch - Tutor
-  (40, 4000, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 62),
+  (40, 4000, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
   -- Wigglytuff - Helping Hand - Tutor
-  (40, 4000, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
+  (40, 4000, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
   -- Wigglytuff - Role Play - Tutor
-  (40, 4000, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
+  (40, 4000, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
   -- Wigglytuff - Magic Coat - Tutor
-  (40, 4000, 277, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
+  (40, 4000, 277, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
   -- Wigglytuff - Recycle - Tutor
-  (40, 4000, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (40, 4000, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
   -- Wigglytuff - Knock Off - Tutor
-  (40, 4000, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (40, 4000, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
   -- Wigglytuff - Endeavor - Tutor
-  (40, 4000, 283, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (40, 4000, 283, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
   -- Wigglytuff - Snatch - Tutor
-  (40, 4000, 289, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (40, 4000, 289, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
   -- Wigglytuff - Hyper Voice - Tutor
-  (40, 4000, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (40, 4000, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
   -- Wigglytuff - Bounce - Tutor
-  (40, 4000, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (40, 4000, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
   -- Wigglytuff - Covet - Tutor
-  (40, 4000, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (40, 4000, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
   -- Wigglytuff - Shock Wave - Tutor
-  (40, 4000, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (40, 4000, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
   -- Wigglytuff - Water Pulse - Tutor
-  (40, 4000, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (40, 4000, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
   -- Wigglytuff - Gravity - Tutor
-  (40, 4000, 356, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (40, 4000, 356, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
   -- Wigglytuff - Last Resort - Tutor
-  (40, 4000, 387, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (40, 4000, 387, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 77),
   -- Wigglytuff - Drain Punch - Tutor
-  (40, 4000, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 77),
+  (40, 4000, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 78),
   -- Wigglytuff - Stealth Rock - Tutor
-  (40, 4000, 446, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 78),
+  (40, 4000, 446, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 79),
   -- Wigglytuff - Magic Room - Tutor
-  (40, 4000, 478, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 79),
+  (40, 4000, 478, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 80),
   -- Zubat - Leech Life - Level 1
   (41, 4100, 141, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Zubat - Supersonic - Level 5
@@ -5351,90 +5353,92 @@ INSERT INTO reference.pokemon_learnsets (
   (45, 4500, 78, 14, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Vileplume - Aromatherapy - Level 1
   (45, 4500, 312, 14, NULL, 1, 1, NULL, NULL, NULL, 3),
+  -- Vileplume - Poison Powder - Level 1
+  (45, 4500, 77, 14, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Vileplume - Petal Blizzard - Level 49
-  (45, 4500, 572, 14, NULL, 1, 49, NULL, NULL, NULL, 4),
+  (45, 4500, 572, 14, NULL, 1, 49, NULL, NULL, NULL, 5),
   -- Vileplume - Petal Dance - Level 59
-  (45, 4500, 80, 14, NULL, 1, 59, NULL, NULL, NULL, 5),
+  (45, 4500, 80, 14, NULL, 1, 59, NULL, NULL, NULL, 6),
   -- Vileplume - Solar Beam - Level 64
-  (45, 4500, 76, 14, NULL, 1, 64, NULL, NULL, NULL, 6),
+  (45, 4500, 76, 14, NULL, 1, 64, NULL, NULL, NULL, 7),
   -- Vileplume - Toxic - TM06
-  (45, 4500, 92, 14, NULL, 2, NULL, NULL, 14002006, NULL, 7),
+  (45, 4500, 92, 14, NULL, 2, NULL, NULL, 14002006, NULL, 8),
   -- Vileplume - Venoshock - TM09
-  (45, 4500, 474, 14, NULL, 2, NULL, NULL, 14002009, NULL, 8),
+  (45, 4500, 474, 14, NULL, 2, NULL, NULL, 14002009, NULL, 9),
   -- Vileplume - Hidden Power - TM10
-  (45, 4500, 237, 14, NULL, 2, NULL, NULL, 14002010, NULL, 9),
+  (45, 4500, 237, 14, NULL, 2, NULL, NULL, 14002010, NULL, 10),
   -- Vileplume - Sunny Day - TM11
-  (45, 4500, 241, 14, NULL, 2, NULL, NULL, 14002011, NULL, 10),
+  (45, 4500, 241, 14, NULL, 2, NULL, NULL, 14002011, NULL, 11),
   -- Vileplume - Hyper Beam - TM15
-  (45, 4500, 63, 14, NULL, 2, NULL, NULL, 14002015, NULL, 11),
+  (45, 4500, 63, 14, NULL, 2, NULL, NULL, 14002015, NULL, 12),
   -- Vileplume - Protect - TM17
-  (45, 4500, 182, 14, NULL, 2, NULL, NULL, 14002017, NULL, 12),
+  (45, 4500, 182, 14, NULL, 2, NULL, NULL, 14002017, NULL, 13),
   -- Vileplume - Safeguard - TM20
-  (45, 4500, 219, 14, NULL, 2, NULL, NULL, 14002020, NULL, 13),
+  (45, 4500, 219, 14, NULL, 2, NULL, NULL, 14002020, NULL, 14),
   -- Vileplume - Frustration - TM21
-  (45, 4500, 218, 14, NULL, 2, NULL, NULL, 14002021, NULL, 14),
+  (45, 4500, 218, 14, NULL, 2, NULL, NULL, 14002021, NULL, 15),
   -- Vileplume - Solar Beam - TM22
-  (45, 4500, 76, 14, NULL, 2, NULL, NULL, 14002022, NULL, 15),
+  (45, 4500, 76, 14, NULL, 2, NULL, NULL, 14002022, NULL, 16),
   -- Vileplume - Return - TM27
-  (45, 4500, 216, 14, NULL, 2, NULL, NULL, 14002027, NULL, 16),
+  (45, 4500, 216, 14, NULL, 2, NULL, NULL, 14002027, NULL, 17),
   -- Vileplume - Double Team - TM32
-  (45, 4500, 104, 14, NULL, 2, NULL, NULL, 14002032, NULL, 17),
+  (45, 4500, 104, 14, NULL, 2, NULL, NULL, 14002032, NULL, 18),
   -- Vileplume - Sludge Bomb - TM36
-  (45, 4500, 188, 14, NULL, 2, NULL, NULL, 14002036, NULL, 18),
+  (45, 4500, 188, 14, NULL, 2, NULL, NULL, 14002036, NULL, 19),
   -- Vileplume - Facade - TM42
-  (45, 4500, 263, 14, NULL, 2, NULL, NULL, 14002042, NULL, 19),
+  (45, 4500, 263, 14, NULL, 2, NULL, NULL, 14002042, NULL, 20),
   -- Vileplume - Rest - TM44
-  (45, 4500, 156, 14, NULL, 2, NULL, NULL, 14002044, NULL, 20),
+  (45, 4500, 156, 14, NULL, 2, NULL, NULL, 14002044, NULL, 21),
   -- Vileplume - Attract - TM45
-  (45, 4500, 213, 14, NULL, 2, NULL, NULL, 14002045, NULL, 21),
+  (45, 4500, 213, 14, NULL, 2, NULL, NULL, 14002045, NULL, 22),
   -- Vileplume - Round - TM48
-  (45, 4500, 496, 14, NULL, 2, NULL, NULL, 14002048, NULL, 22),
+  (45, 4500, 496, 14, NULL, 2, NULL, NULL, 14002048, NULL, 23),
   -- Vileplume - Energy Ball - TM53
-  (45, 4500, 412, 14, NULL, 2, NULL, NULL, 14002053, NULL, 23),
+  (45, 4500, 412, 14, NULL, 2, NULL, NULL, 14002053, NULL, 24),
   -- Vileplume - Fling - TM56
-  (45, 4500, 374, 14, NULL, 2, NULL, NULL, 14002056, NULL, 24),
+  (45, 4500, 374, 14, NULL, 2, NULL, NULL, 14002056, NULL, 25),
   -- Vileplume - Giga Impact - TM68
-  (45, 4500, 416, 14, NULL, 2, NULL, NULL, 14002068, NULL, 25),
+  (45, 4500, 416, 14, NULL, 2, NULL, NULL, 14002068, NULL, 26),
   -- Vileplume - Flash - TM70
-  (45, 4500, 148, 14, NULL, 2, NULL, NULL, 14002070, NULL, 26),
+  (45, 4500, 148, 14, NULL, 2, NULL, NULL, 14002070, NULL, 27),
   -- Vileplume - Swords Dance - TM75
-  (45, 4500, 14, 14, NULL, 2, NULL, NULL, 14002075, NULL, 27),
+  (45, 4500, 14, 14, NULL, 2, NULL, NULL, 14002075, NULL, 28),
   -- Vileplume - Infestation - TM83
-  (45, 4500, 611, 14, NULL, 2, NULL, NULL, 14002083, NULL, 28),
+  (45, 4500, 611, 14, NULL, 2, NULL, NULL, 14002083, NULL, 29),
   -- Vileplume - Grass Knot - TM86
-  (45, 4500, 447, 14, NULL, 2, NULL, NULL, 14002086, NULL, 29),
+  (45, 4500, 447, 14, NULL, 2, NULL, NULL, 14002086, NULL, 30),
   -- Vileplume - Swagger - TM87
-  (45, 4500, 207, 14, NULL, 2, NULL, NULL, 14002087, NULL, 30),
+  (45, 4500, 207, 14, NULL, 2, NULL, NULL, 14002087, NULL, 31),
   -- Vileplume - Sleep Talk - TM88
-  (45, 4500, 214, 14, NULL, 2, NULL, NULL, 14002088, NULL, 31),
+  (45, 4500, 214, 14, NULL, 2, NULL, NULL, 14002088, NULL, 32),
   -- Vileplume - Substitute - TM90
-  (45, 4500, 164, 14, NULL, 2, NULL, NULL, 14002090, NULL, 32),
+  (45, 4500, 164, 14, NULL, 2, NULL, NULL, 14002090, NULL, 33),
   -- Vileplume - Secret Power - TM94
-  (45, 4500, 290, 14, NULL, 2, NULL, NULL, 14002094, NULL, 33),
+  (45, 4500, 290, 14, NULL, 2, NULL, NULL, 14002094, NULL, 34),
   -- Vileplume - Nature Power - TM96
-  (45, 4500, 267, 14, NULL, 2, NULL, NULL, 14002096, NULL, 34),
+  (45, 4500, 267, 14, NULL, 2, NULL, NULL, 14002096, NULL, 35),
   -- Vileplume - Dazzling Gleam - TM99
-  (45, 4500, 605, 14, NULL, 2, NULL, NULL, 14002099, NULL, 35),
+  (45, 4500, 605, 14, NULL, 2, NULL, NULL, 14002099, NULL, 36),
   -- Vileplume - Confide - TM100
-  (45, 4500, 590, 14, NULL, 2, NULL, NULL, 14002100, NULL, 36),
+  (45, 4500, 590, 14, NULL, 2, NULL, NULL, 14002100, NULL, 37),
   -- Vileplume - Cut - HM01
-  (45, 4500, 15, 14, NULL, 3, NULL, NULL, 14003001, NULL, 37),
+  (45, 4500, 15, 14, NULL, 3, NULL, NULL, 14003001, NULL, 38),
   -- Vileplume - Snore - Tutor
-  (45, 4500, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 38),
+  (45, 4500, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 39),
   -- Vileplume - Giga Drain - Tutor
-  (45, 4500, 202, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 39),
+  (45, 4500, 202, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 40),
   -- Vileplume - Synthesis - Tutor
-  (45, 4500, 235, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 40),
+  (45, 4500, 235, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 41),
   -- Vileplume - Gastro Acid - Tutor
-  (45, 4500, 380, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 41),
+  (45, 4500, 380, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 42),
   -- Vileplume - Worry Seed - Tutor
-  (45, 4500, 388, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 42),
+  (45, 4500, 388, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 43),
   -- Vileplume - Seed Bomb - Tutor
-  (45, 4500, 402, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 43),
+  (45, 4500, 402, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 44),
   -- Vileplume - Drain Punch - Tutor
-  (45, 4500, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 44),
+  (45, 4500, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 45),
   -- Vileplume - After You - Tutor
-  (45, 4500, 495, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 45),
+  (45, 4500, 495, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 46),
   -- Paras - Scratch - Level 1
   (46, 4600, 10, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Paras - Poison Powder - Level 6

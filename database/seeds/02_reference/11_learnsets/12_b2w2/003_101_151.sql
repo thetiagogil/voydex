@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black 2 / White 2
 -- Pokémon: #101-#151
--- Rows: 3323
+-- Rows: 3318
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black 2 / White 2 seed.
@@ -1762,56 +1762,54 @@ VALUES
   (113, 11300, 215, 12, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Chansey - Helping Hand - Egg Move
   (113, 11300, 270, 12, NULL, 5, NULL, NULL, NULL, NULL, 72),
-  -- Chansey - Last Resort - Egg Move
-  (113, 11300, 387, 12, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Chansey - Metronome - Egg Move
-  (113, 11300, 118, 12, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  (113, 11300, 118, 12, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Chansey - Mud Bomb - Egg Move
-  (113, 11300, 426, 12, NULL, 5, NULL, NULL, NULL, NULL, 75),
+  (113, 11300, 426, 12, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Chansey - Natural Gift - Egg Move
-  (113, 11300, 363, 12, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (113, 11300, 363, 12, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Chansey - Present - Egg Move
-  (113, 11300, 217, 12, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (113, 11300, 217, 12, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Chansey - Covet - Move Tutor
-  (113, 11300, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
+  (113, 11300, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
   -- Chansey - Drain Punch - Move Tutor
-  (113, 11300, 409, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
+  (113, 11300, 409, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
   -- Chansey - Endeavor - Move Tutor
-  (113, 11300, 283, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
+  (113, 11300, 283, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
   -- Chansey - Fire Punch - Move Tutor
-  (113, 11300, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
+  (113, 11300, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
   -- Chansey - Gravity - Move Tutor
-  (113, 11300, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
+  (113, 11300, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
   -- Chansey - Heal Bell - Move Tutor
-  (113, 11300, 215, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
+  (113, 11300, 215, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
   -- Chansey - Helping Hand - Move Tutor
-  (113, 11300, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
+  (113, 11300, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
   -- Chansey - Hyper Voice - Move Tutor
-  (113, 11300, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 85),
+  (113, 11300, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
   -- Chansey - Ice Punch - Move Tutor
-  (113, 11300, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 86),
+  (113, 11300, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 85),
   -- Chansey - Icy Wind - Move Tutor
-  (113, 11300, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 87),
+  (113, 11300, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 86),
   -- Chansey - Iron Tail - Move Tutor
-  (113, 11300, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 88),
+  (113, 11300, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 87),
   -- Chansey - Last Resort - Move Tutor
-  (113, 11300, 387, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 89),
+  (113, 11300, 387, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 88),
   -- Chansey - Recycle - Move Tutor
-  (113, 11300, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 90),
+  (113, 11300, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 89),
   -- Chansey - Skill Swap - Move Tutor
-  (113, 11300, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 91),
+  (113, 11300, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 90),
   -- Chansey - Sleep Talk - Move Tutor
-  (113, 11300, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 92),
+  (113, 11300, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 91),
   -- Chansey - Snatch - Move Tutor
-  (113, 11300, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 93),
+  (113, 11300, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 92),
   -- Chansey - Snore - Move Tutor
-  (113, 11300, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 94),
+  (113, 11300, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 93),
   -- Chansey - Stealth Rock - Move Tutor
-  (113, 11300, 446, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 95),
+  (113, 11300, 446, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 94),
   -- Chansey - Thunder Punch - Move Tutor
-  (113, 11300, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 96),
+  (113, 11300, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 95),
   -- Chansey - Zen Headbutt - Move Tutor
-  (113, 11300, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 97),
+  (113, 11300, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 96),
   -- Tangela - Ingrain - Level 1
   (114, 11400, 275, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tangela - Constrict - Level 1
@@ -2864,76 +2862,72 @@ VALUES
   (122, 12200, 164, 12, NULL, 2, NULL, NULL, 12002090, NULL, 65),
   -- Mr. Mime - Trick Room - TM92
   (122, 12200, 433, 12, NULL, 2, NULL, NULL, 12002092, NULL, 66),
-  -- Mr. Mime - Charm - Egg Move
-  (122, 12200, 204, 12, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Mr. Mime - Confuse Ray - Egg Move
-  (122, 12200, 109, 12, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (122, 12200, 109, 12, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Mr. Mime - Fake Out - Egg Move
-  (122, 12200, 252, 12, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (122, 12200, 252, 12, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Mr. Mime - Future Sight - Egg Move
-  (122, 12200, 248, 12, NULL, 5, NULL, NULL, NULL, NULL, 70),
-  -- Mr. Mime - Healing Wish - Egg Move
-  (122, 12200, 361, 12, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  (122, 12200, 248, 12, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Mr. Mime - Hypnosis - Egg Move
-  (122, 12200, 95, 12, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  (122, 12200, 95, 12, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Mr. Mime - Icy Wind - Egg Move
-  (122, 12200, 196, 12, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  (122, 12200, 196, 12, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Mr. Mime - Magic Room - Egg Move
-  (122, 12200, 478, 12, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  (122, 12200, 478, 12, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Mr. Mime - Mimic - Egg Move
-  (122, 12200, 102, 12, NULL, 5, NULL, NULL, NULL, NULL, 75),
+  (122, 12200, 102, 12, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Mr. Mime - Nasty Plot - Egg Move
-  (122, 12200, 417, 12, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (122, 12200, 417, 12, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Mr. Mime - Power Split - Egg Move
-  (122, 12200, 471, 12, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (122, 12200, 471, 12, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mr. Mime - Teeter Dance - Egg Move
-  (122, 12200, 298, 12, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  (122, 12200, 298, 12, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Mr. Mime - Trick - Egg Move
-  (122, 12200, 271, 12, NULL, 5, NULL, NULL, NULL, NULL, 79),
+  (122, 12200, 271, 12, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Mr. Mime - Wake-Up Slap - Egg Move
-  (122, 12200, 358, 12, NULL, 5, NULL, NULL, NULL, NULL, 80),
+  (122, 12200, 358, 12, NULL, 5, NULL, NULL, NULL, NULL, 78),
   -- Mr. Mime - Covet - Move Tutor
-  (122, 12200, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
+  (122, 12200, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
   -- Mr. Mime - Drain Punch - Move Tutor
-  (122, 12200, 409, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
+  (122, 12200, 409, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
   -- Mr. Mime - Fire Punch - Move Tutor
-  (122, 12200, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
+  (122, 12200, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
   -- Mr. Mime - Foul Play - Move Tutor
-  (122, 12200, 492, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
+  (122, 12200, 492, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
   -- Mr. Mime - Helping Hand - Move Tutor
-  (122, 12200, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 85),
+  (122, 12200, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
   -- Mr. Mime - Ice Punch - Move Tutor
-  (122, 12200, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 86),
+  (122, 12200, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
   -- Mr. Mime - Icy Wind - Move Tutor
-  (122, 12200, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 87),
+  (122, 12200, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 85),
   -- Mr. Mime - Iron Defense - Move Tutor
-  (122, 12200, 334, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 88),
+  (122, 12200, 334, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 86),
   -- Mr. Mime - Magic Coat - Move Tutor
-  (122, 12200, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 89),
+  (122, 12200, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 87),
   -- Mr. Mime - Magic Room - Move Tutor
-  (122, 12200, 478, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 90),
+  (122, 12200, 478, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 88),
   -- Mr. Mime - Recycle - Move Tutor
-  (122, 12200, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 91),
+  (122, 12200, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 89),
   -- Mr. Mime - Role Play - Move Tutor
-  (122, 12200, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 92),
+  (122, 12200, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 90),
   -- Mr. Mime - Signal Beam - Move Tutor
-  (122, 12200, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 93),
+  (122, 12200, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 91),
   -- Mr. Mime - Skill Swap - Move Tutor
-  (122, 12200, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 94),
+  (122, 12200, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 92),
   -- Mr. Mime - Sleep Talk - Move Tutor
-  (122, 12200, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 95),
+  (122, 12200, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 93),
   -- Mr. Mime - Snatch - Move Tutor
-  (122, 12200, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 96),
+  (122, 12200, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 94),
   -- Mr. Mime - Snore - Move Tutor
-  (122, 12200, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 97),
+  (122, 12200, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 95),
   -- Mr. Mime - Thunder Punch - Move Tutor
-  (122, 12200, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 98),
+  (122, 12200, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 96),
   -- Mr. Mime - Trick - Move Tutor
-  (122, 12200, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 99),
+  (122, 12200, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 97),
   -- Mr. Mime - Wonder Room - Move Tutor
-  (122, 12200, 472, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 100),
+  (122, 12200, 472, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 98),
   -- Mr. Mime - Zen Headbutt - Move Tutor
-  (122, 12200, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 101),
+  (122, 12200, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 99),
   -- Scyther - Vacuum Wave - Level 1
   (123, 12300, 410, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Scyther - Quick Attack - Level 1
@@ -5372,48 +5366,44 @@ VALUES
   (143, 14300, 363, 12, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Snorlax - Pursuit - Egg Move
   (143, 14300, 228, 12, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Snorlax - Self-Destruct - Egg Move
-  (143, 14300, 120, 12, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Snorlax - Whirlwind - Egg Move
-  (143, 14300, 18, 12, NULL, 5, NULL, NULL, NULL, NULL, 68),
-  -- Snorlax - Zen Headbutt - Egg Move
-  (143, 14300, 428, 12, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (143, 14300, 18, 12, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Snorlax - After You - Move Tutor
-  (143, 14300, 495, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
+  (143, 14300, 495, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
   -- Snorlax - Block - Move Tutor
-  (143, 14300, 335, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
+  (143, 14300, 335, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
   -- Snorlax - Covet - Move Tutor
-  (143, 14300, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
+  (143, 14300, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
   -- Snorlax - Fire Punch - Move Tutor
-  (143, 14300, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
+  (143, 14300, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
   -- Snorlax - Gunk Shot - Move Tutor
-  (143, 14300, 441, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
+  (143, 14300, 441, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
   -- Snorlax - Hyper Voice - Move Tutor
-  (143, 14300, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
+  (143, 14300, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
   -- Snorlax - Ice Punch - Move Tutor
-  (143, 14300, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 76),
+  (143, 14300, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
   -- Snorlax - Icy Wind - Move Tutor
-  (143, 14300, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
+  (143, 14300, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
   -- Snorlax - Iron Head - Move Tutor
-  (143, 14300, 442, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
+  (143, 14300, 442, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 76),
   -- Snorlax - Last Resort - Move Tutor
-  (143, 14300, 387, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
+  (143, 14300, 387, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
   -- Snorlax - Outrage - Move Tutor
-  (143, 14300, 200, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
+  (143, 14300, 200, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
   -- Snorlax - Recycle - Move Tutor
-  (143, 14300, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
+  (143, 14300, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
   -- Snorlax - Seed Bomb - Move Tutor
-  (143, 14300, 402, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
+  (143, 14300, 402, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
   -- Snorlax - Sleep Talk - Move Tutor
-  (143, 14300, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
+  (143, 14300, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
   -- Snorlax - Snore - Move Tutor
-  (143, 14300, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
+  (143, 14300, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
   -- Snorlax - Superpower - Move Tutor
-  (143, 14300, 276, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 85),
+  (143, 14300, 276, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
   -- Snorlax - Thunder Punch - Move Tutor
-  (143, 14300, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 86),
+  (143, 14300, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
   -- Snorlax - Zen Headbutt - Move Tutor
-  (143, 14300, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 87),
+  (143, 14300, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 85),
   -- Articuno - Gust - Level 1
   (144, 14400, 16, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Articuno - Powder Snow - Level 1

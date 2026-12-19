@@ -4,7 +4,7 @@
 -- Primary: Bulbapedia Pokémon Legends: Z-A Generation IX learnset raw pages.
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Base ZA rows include numeric level-up, evolution-learned, and TM001-TM107 rows for Pokémon/forms available in the base ZA scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -90,46 +90,50 @@ INSERT INTO reference.pokemon_learnsets (
   (407, 40700, 92, 26, NULL, 1, 44, NULL, NULL, NULL, 14),
   -- Roserade - Leaf Storm - Level 55
   (407, 40700, 437, 26, NULL, 1, 55, NULL, NULL, NULL, 15),
+  -- Roserade - Mortal Spin - Reminder
+  (407, 40700, 866, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 16),
+  -- Roserade - Poison Sting - Reminder
+  (407, 40700, 40, 26, NULL, 9, NULL, NULL, NULL, NULL, 17),
   -- Roserade - Toxic - TM007
-  (407, 40700, 92, 26, NULL, 2, NULL, NULL, 26002007, NULL, 16),
+  (407, 40700, 92, 26, NULL, 2, NULL, NULL, 26002007, NULL, 18),
   -- Roserade - Protect - TM017
-  (407, 40700, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 17),
+  (407, 40700, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 19),
   -- Roserade - Energy Ball - TM026
-  (407, 40700, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 18),
+  (407, 40700, 412, 26, NULL, 2, NULL, NULL, 26002026, NULL, 20),
   -- Roserade - Swift - TM027
-  (407, 40700, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 19),
+  (407, 40700, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 21),
   -- Roserade - Swords Dance - TM030
-  (407, 40700, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 20),
+  (407, 40700, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 22),
   -- Roserade - Body Slam - TM033
-  (407, 40700, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 21),
+  (407, 40700, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 23),
   -- Roserade - Endure - TM035
-  (407, 40700, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 22),
+  (407, 40700, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 24),
   -- Roserade - Bullet Seed - TM040
-  (407, 40700, 331, 26, NULL, 2, NULL, NULL, 26002040, NULL, 23),
+  (407, 40700, 331, 26, NULL, 2, NULL, NULL, 26002040, NULL, 25),
   -- Roserade - Giga Drain - TM042
-  (407, 40700, 202, 26, NULL, 2, NULL, NULL, 26002042, NULL, 24),
+  (407, 40700, 202, 26, NULL, 2, NULL, NULL, 26002042, NULL, 26),
   -- Roserade - Hyper Beam - TM044
-  (407, 40700, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 25),
+  (407, 40700, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 27),
   -- Roserade - Mud Shot - TM046
-  (407, 40700, 341, 26, NULL, 2, NULL, NULL, 26002046, NULL, 26),
+  (407, 40700, 341, 26, NULL, 2, NULL, NULL, 26002046, NULL, 28),
   -- Roserade - Sludge Bomb - TM053
-  (407, 40700, 188, 26, NULL, 2, NULL, NULL, 26002053, NULL, 27),
+  (407, 40700, 188, 26, NULL, 2, NULL, NULL, 26002053, NULL, 29),
   -- Roserade - Giga Impact - TM055
-  (407, 40700, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 28),
+  (407, 40700, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 30),
   -- Roserade - Solar Beam - TM064
-  (407, 40700, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 29),
+  (407, 40700, 76, 26, NULL, 2, NULL, NULL, 26002064, NULL, 31),
   -- Roserade - Shadow Ball - TM074
-  (407, 40700, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 30),
+  (407, 40700, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 32),
   -- Roserade - Poison Jab - TM077
-  (407, 40700, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 31),
+  (407, 40700, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 33),
   -- Roserade - Substitute - TM085
-  (407, 40700, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 32),
+  (407, 40700, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 34),
   -- Roserade - Spikes - TM088
-  (407, 40700, 191, 26, NULL, 2, NULL, NULL, 26002088, NULL, 33),
+  (407, 40700, 191, 26, NULL, 2, NULL, NULL, 26002088, NULL, 35),
   -- Roserade - Toxic Spikes - TM089
-  (407, 40700, 390, 26, NULL, 2, NULL, NULL, 26002089, NULL, 34),
+  (407, 40700, 390, 26, NULL, 2, NULL, NULL, 26002089, NULL, 36),
   -- Roserade - Dazzling Gleam - TM092
-  (407, 40700, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 35),
+  (407, 40700, 605, 26, NULL, 2, NULL, NULL, 26002092, NULL, 37),
   -- Buneary - Tackle - Level 1
   (427, 42700, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Buneary - Splash - Level 1
@@ -622,86 +626,88 @@ INSERT INTO reference.pokemon_learnsets (
   (448, 44800, 245, 26, NULL, 1, 45, NULL, NULL, NULL, 14),
   -- Lucario - Close Combat - Level 54
   (448, 44800, 370, 26, NULL, 1, 54, NULL, NULL, NULL, 15),
+  -- Lucario - Detect - Reminder
+  (448, 44800, 197, 26, NULL, 9, NULL, NULL, NULL, NULL, 16),
   -- Lucario - Rock Smash - TM004
-  (448, 44800, 249, 26, NULL, 2, NULL, NULL, 26002004, NULL, 16),
+  (448, 44800, 249, 26, NULL, 2, NULL, NULL, 26002004, NULL, 17),
   -- Lucario - Roar - TM005
-  (448, 44800, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 17),
+  (448, 44800, 46, 26, NULL, 2, NULL, NULL, 26002005, NULL, 18),
   -- Lucario - Calm Mind - TM006
-  (448, 44800, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 18),
+  (448, 44800, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 19),
   -- Lucario - Brick Break - TM010
-  (448, 44800, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 19),
+  (448, 44800, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 20),
   -- Lucario - Bulk Up - TM011
-  (448, 44800, 339, 26, NULL, 2, NULL, NULL, 26002011, NULL, 20),
+  (448, 44800, 339, 26, NULL, 2, NULL, NULL, 26002011, NULL, 21),
   -- Lucario - Rock Slide - TM012
-  (448, 44800, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 21),
+  (448, 44800, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 22),
   -- Lucario - Protect - TM017
-  (448, 44800, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 22),
+  (448, 44800, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 23),
   -- Lucario - Power-Up Punch - TM018
-  (448, 44800, 612, 26, NULL, 2, NULL, NULL, 26002018, NULL, 23),
+  (448, 44800, 612, 26, NULL, 2, NULL, NULL, 26002018, NULL, 24),
   -- Lucario - Aerial Ace - TM022
-  (448, 44800, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 24),
+  (448, 44800, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 25),
   -- Lucario - Thunder Punch - TM023
-  (448, 44800, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 25),
+  (448, 44800, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 26),
   -- Lucario - Ice Punch - TM024
-  (448, 44800, 8, 26, NULL, 2, NULL, NULL, 26002024, NULL, 26),
+  (448, 44800, 8, 26, NULL, 2, NULL, NULL, 26002024, NULL, 27),
   -- Lucario - Crunch - TM025
-  (448, 44800, 242, 26, NULL, 2, NULL, NULL, 26002025, NULL, 27),
+  (448, 44800, 242, 26, NULL, 2, NULL, NULL, 26002025, NULL, 28),
   -- Lucario - Swift - TM027
-  (448, 44800, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 28),
+  (448, 44800, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 29),
   -- Lucario - Dig - TM028
-  (448, 44800, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 29),
+  (448, 44800, 91, 26, NULL, 2, NULL, NULL, 26002028, NULL, 30),
   -- Lucario - Swords Dance - TM030
-  (448, 44800, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 30),
+  (448, 44800, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 31),
   -- Lucario - Endure - TM035
-  (448, 44800, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 31),
+  (448, 44800, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 32),
   -- Lucario - Rock Tomb - TM036
-  (448, 44800, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 32),
+  (448, 44800, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 33),
   -- Lucario - Water Pulse - TM041
-  (448, 44800, 352, 26, NULL, 2, NULL, NULL, 26002041, NULL, 33),
+  (448, 44800, 352, 26, NULL, 2, NULL, NULL, 26002041, NULL, 34),
   -- Lucario - Hyper Beam - TM044
-  (448, 44800, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 34),
+  (448, 44800, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 35),
   -- Lucario - Agility - TM047
-  (448, 44800, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 35),
+  (448, 44800, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 36),
   -- Lucario - Giga Impact - TM055
-  (448, 44800, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 36),
+  (448, 44800, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 37),
   -- Lucario - Zen Headbutt - TM059
-  (448, 44800, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 37),
+  (448, 44800, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 38),
   -- Lucario - Shadow Claw - TM061
-  (448, 44800, 421, 26, NULL, 2, NULL, NULL, 26002061, NULL, 38),
+  (448, 44800, 421, 26, NULL, 2, NULL, NULL, 26002061, NULL, 39),
   -- Lucario - Psychic - TM063
-  (448, 44800, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 39),
+  (448, 44800, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 40),
   -- Lucario - Stone Edge - TM065
-  (448, 44800, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 40),
+  (448, 44800, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 41),
   -- Lucario - Earthquake - TM069
-  (448, 44800, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 41),
+  (448, 44800, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 42),
   -- Lucario - Shadow Ball - TM074
-  (448, 44800, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 42),
+  (448, 44800, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 43),
   -- Lucario - Dragon Pulse - TM075
-  (448, 44800, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 43),
+  (448, 44800, 406, 26, NULL, 2, NULL, NULL, 26002075, NULL, 44),
   -- Lucario - Poison Jab - TM077
-  (448, 44800, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 44),
+  (448, 44800, 398, 26, NULL, 2, NULL, NULL, 26002077, NULL, 45),
   -- Lucario - Bulldoze - TM078
-  (448, 44800, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 45),
+  (448, 44800, 523, 26, NULL, 2, NULL, NULL, 26002078, NULL, 46),
   -- Lucario - Iron Defense - TM080
-  (448, 44800, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 46),
+  (448, 44800, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 47),
   -- Lucario - Nasty Plot - TM083
-  (448, 44800, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 47),
+  (448, 44800, 417, 26, NULL, 2, NULL, NULL, 26002083, NULL, 48),
   -- Lucario - Flash Cannon - TM084
-  (448, 44800, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 48),
+  (448, 44800, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 49),
   -- Lucario - Substitute - TM085
-  (448, 44800, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 49),
+  (448, 44800, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 50),
   -- Lucario - Iron Tail - TM087
-  (448, 44800, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 50),
+  (448, 44800, 231, 26, NULL, 2, NULL, NULL, 26002087, NULL, 51),
   -- Lucario - Dark Pulse - TM090
-  (448, 44800, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 51),
+  (448, 44800, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 52),
   -- Lucario - Metronome - TM099
-  (448, 44800, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 52),
+  (448, 44800, 118, 26, NULL, 2, NULL, NULL, 26002099, NULL, 53),
   -- Lucario - Focus Blast - TM102
-  (448, 44800, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 53),
+  (448, 44800, 411, 26, NULL, 2, NULL, NULL, 26002102, NULL, 54),
   -- Lucario - Work Up - TM103
-  (448, 44800, 526, 26, NULL, 2, NULL, NULL, 26002103, NULL, 54),
+  (448, 44800, 526, 26, NULL, 2, NULL, NULL, 26002103, NULL, 55),
   -- Lucario - Close Combat - TM107
-  (448, 44800, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 55),
+  (448, 44800, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 56),
   -- Hippopotas - Tackle - Level 1
   (449, 44900, 33, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Hippopotas - Bite - Level 4

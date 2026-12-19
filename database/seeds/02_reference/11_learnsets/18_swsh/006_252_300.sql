@@ -3673,22 +3673,20 @@ INSERT INTO reference.pokemon_learnsets (
   (256, 25600, 387, 18, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Combusken - Night Slash - Egg
   (256, 25600, 400, 18, NULL, 5, NULL, NULL, NULL, NULL, 72),
-  -- Blaziken - Close Combat - Level 1
-  (257, 25700, 370, 18, NULL, 1, 1, NULL, NULL, NULL, 81),
   -- Blaziken - Peck - Egg
-  (257, 25700, 64, 18, NULL, 5, NULL, NULL, NULL, NULL, 82),
+  (257, 25700, 64, 18, NULL, 5, NULL, NULL, NULL, NULL, 81),
   -- Blaziken - Counter - Egg
-  (257, 25700, 68, 18, NULL, 5, NULL, NULL, NULL, NULL, 83),
+  (257, 25700, 68, 18, NULL, 5, NULL, NULL, NULL, NULL, 82),
   -- Blaziken - Curse - Egg
-  (257, 25700, 174, 18, NULL, 5, NULL, NULL, NULL, NULL, 84),
+  (257, 25700, 174, 18, NULL, 5, NULL, NULL, NULL, NULL, 83),
   -- Blaziken - Crush Claw - Egg
-  (257, 25700, 306, 18, NULL, 5, NULL, NULL, NULL, NULL, 85),
+  (257, 25700, 306, 18, NULL, 5, NULL, NULL, NULL, NULL, 84),
   -- Blaziken - Feint - Egg
-  (257, 25700, 364, 18, NULL, 5, NULL, NULL, NULL, NULL, 86),
+  (257, 25700, 364, 18, NULL, 5, NULL, NULL, NULL, NULL, 85),
   -- Blaziken - Last Resort - Egg
-  (257, 25700, 387, 18, NULL, 5, NULL, NULL, NULL, NULL, 87),
+  (257, 25700, 387, 18, NULL, 5, NULL, NULL, NULL, NULL, 86),
   -- Blaziken - Night Slash - Egg
-  (257, 25700, 400, 18, NULL, 5, NULL, NULL, NULL, NULL, 88),
+  (257, 25700, 400, 18, NULL, 5, NULL, NULL, NULL, NULL, 87),
   -- Marshtomp - Stomp - Egg
   (259, 25900, 23, 18, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Marshtomp - Double-Edge - Egg

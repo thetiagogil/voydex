@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: HeartGold / SoulSilver
 -- Pokémon: #351-#400
--- Rows: 3249
+-- Rows: 3248
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this HeartGold / SoulSilver seed.
@@ -1163,42 +1163,40 @@ VALUES
   (358, 35800, 50, 10, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Chimecho - Hypnosis - Egg
   (358, 35800, 95, 10, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Chimecho - Recover - Egg
-  (358, 35800, 105, 10, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Chimecho - Dream Eater - Egg
-  (358, 35800, 138, 10, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (358, 35800, 138, 10, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Chimecho - Curse - Egg
-  (358, 35800, 174, 10, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (358, 35800, 174, 10, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Chimecho - Future Sight - Egg
-  (358, 35800, 248, 10, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (358, 35800, 248, 10, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Chimecho - Wish - Egg
-  (358, 35800, 273, 10, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (358, 35800, 273, 10, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Chimecho - Snore - Tutor
-  (358, 35800, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 59),
+  (358, 35800, 173, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 58),
   -- Chimecho - Icy Wind - Tutor
-  (358, 35800, 196, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 60),
+  (358, 35800, 196, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 59),
   -- Chimecho - Rollout - Tutor
-  (358, 35800, 205, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 61),
+  (358, 35800, 205, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 60),
   -- Chimecho - Heal Bell - Tutor
-  (358, 35800, 215, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 62),
+  (358, 35800, 215, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 61),
   -- Chimecho - Uproar - Tutor
-  (358, 35800, 253, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 63),
+  (358, 35800, 253, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 62),
   -- Chimecho - Helping Hand - Tutor
-  (358, 35800, 270, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 64),
+  (358, 35800, 270, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 63),
   -- Chimecho - Trick - Tutor
-  (358, 35800, 271, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 65),
+  (358, 35800, 271, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 64),
   -- Chimecho - Magic Coat - Tutor
-  (358, 35800, 277, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 66),
+  (358, 35800, 277, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 65),
   -- Chimecho - Knock Off - Tutor
-  (358, 35800, 282, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 67),
+  (358, 35800, 282, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 66),
   -- Chimecho - Signal Beam - Tutor
-  (358, 35800, 324, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 68),
+  (358, 35800, 324, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 67),
   -- Chimecho - Gravity - Tutor
-  (358, 35800, 356, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 69),
+  (358, 35800, 356, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 68),
   -- Chimecho - Last Resort - Tutor
-  (358, 35800, 387, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 70),
+  (358, 35800, 387, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 69),
   -- Chimecho - Zen Headbutt - Tutor
-  (358, 35800, 428, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 71),
+  (358, 35800, 428, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 70),
   -- Absol - Scratch - Level 1
   (359, 35900, 10, 10, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Absol - Feint - Level 1

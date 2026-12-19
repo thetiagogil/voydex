@@ -146,16 +146,14 @@ INSERT INTO reference.pokemon_learnsets (
   (701, 70100, 226, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Hawlucha - Mud Sport - Egg
   (701, 70100, 300, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Hawlucha - Feint - Egg
-  (701, 70100, 364, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Hawlucha - Me First - Egg
-  (701, 70100, 382, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (701, 70100, 382, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Hawlucha - Entrainment - Egg
-  (701, 70100, 494, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (701, 70100, 494, 15, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Hawlucha - Quick Guard - Egg
-  (701, 70100, 501, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (701, 70100, 501, 15, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Hawlucha - Ally Switch - Egg
-  (701, 70100, 502, 15, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (701, 70100, 502, 15, NULL, 5, NULL, NULL, NULL, NULL, 65),
 
   -- Dedenne - Tackle - Level 1
   (702, 70200, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -253,8 +251,6 @@ INSERT INTO reference.pokemon_learnsets (
   (702, 70200, 363, 15, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Dedenne - Eerie Impulse - Egg
   (702, 70200, 598, 15, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Dedenne - Tearful Look - Egg
-  (702, 70200, 715, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
 
   -- Carbink - Tackle - Level 1
   (703, 70300, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -815,8 +811,6 @@ INSERT INTO reference.pokemon_learnsets (
   (708, 70800, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Phantump - Venom Drench - Egg
   (708, 70800, 599, 15, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Phantump - Power-Up Punch - Egg
-  (708, 70800, 612, 15, NULL, 5, NULL, NULL, NULL, NULL, 51),
 
   -- Trevenant - Tackle - Level 1
   (709, 70900, 33, 15, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1039,12 +1033,10 @@ INSERT INTO reference.pokemon_learnsets (
   (710, 71000, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 51),
   -- Pumpkaboo - Disable - Egg
   (710, 71000, 50, 15, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pumpkaboo - Curse - Egg
-  (710, 71000, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Pumpkaboo - Destiny Bond - Egg
-  (710, 71000, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (710, 71000, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Pumpkaboo - Bestow - Egg
-  (710, 71000, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (710, 71000, 516, 15, NULL, 5, NULL, NULL, NULL, NULL, 54),
 
   -- Gourgeist - Confuse Ray - Level 1
   (711, 71100, 109, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

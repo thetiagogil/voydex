@@ -4,7 +4,7 @@
 -- Primary: Bulbapedia Pokémon Legends: Z-A Generation IX learnset raw pages.
 -- Cross-check: Serebii and PokemonDB Pokémon Legends: Z-A learnset pages during full row-level audit.
 -- Scope note: Base ZA rows include numeric level-up, evolution-learned, and TM001-TM107 rows for Pokémon/forms available in the base ZA scope.
--- Reminder note: source Move Reminder rows are intentionally excluded until reminder/relearn behavior is modeled for this game.
+-- Reminder note: a move a Pokémon only gets from the Move Reminder is a row with the reminder method, checked against the game's own data.
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -204,74 +204,78 @@ INSERT INTO reference.pokemon_learnsets (
   (359, 35900, 248, 26, NULL, 1, 48, NULL, NULL, NULL, 15),
   -- Absol - Perish Song - Level 54
   (359, 35900, 195, 26, NULL, 1, 54, NULL, NULL, NULL, 16),
+  -- Absol - Phantom Force - Reminder
+  (359, 35900, 566, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 17),
+  -- Absol - Snarl - Reminder
+  (359, 35900, 555, 26, NULL, 9, NULL, NULL, NULL, 'Version 2.0.0 onwards.', 18),
   -- Absol - Calm Mind - TM006
-  (359, 35900, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 17),
+  (359, 35900, 347, 26, NULL, 2, NULL, NULL, 26002006, NULL, 19),
   -- Absol - Thunder Wave - TM008
-  (359, 35900, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 18),
+  (359, 35900, 86, 26, NULL, 2, NULL, NULL, 26002008, NULL, 20),
   -- Absol - Rock Slide - TM012
-  (359, 35900, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 19),
+  (359, 35900, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 21),
   -- Absol - Ice Beam - TM013
-  (359, 35900, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 20),
+  (359, 35900, 58, 26, NULL, 2, NULL, NULL, 26002013, NULL, 22),
   -- Absol - Protect - TM017
-  (359, 35900, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 21),
+  (359, 35900, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 23),
   -- Absol - Play Rough - TM020
-  (359, 35900, 583, 26, NULL, 2, NULL, NULL, 26002020, NULL, 22),
+  (359, 35900, 583, 26, NULL, 2, NULL, NULL, 26002020, NULL, 24),
   -- Absol - Aerial Ace - TM022
-  (359, 35900, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 23),
+  (359, 35900, 332, 26, NULL, 2, NULL, NULL, 26002022, NULL, 25),
   -- Absol - Swift - TM027
-  (359, 35900, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 24),
+  (359, 35900, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 26),
   -- Absol - Swords Dance - TM030
-  (359, 35900, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 25),
+  (359, 35900, 14, 26, NULL, 2, NULL, NULL, 26002030, NULL, 27),
   -- Absol - Double Team - TM032
-  (359, 35900, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 26),
+  (359, 35900, 104, 26, NULL, 2, NULL, NULL, 26002032, NULL, 28),
   -- Absol - Body Slam - TM033
-  (359, 35900, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 27),
+  (359, 35900, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 29),
   -- Absol - Night Slash - TM034
-  (359, 35900, 400, 26, NULL, 2, NULL, NULL, 26002034, NULL, 28),
+  (359, 35900, 400, 26, NULL, 2, NULL, NULL, 26002034, NULL, 30),
   -- Absol - Endure - TM035
-  (359, 35900, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 29),
+  (359, 35900, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 31),
   -- Absol - Rock Tomb - TM036
-  (359, 35900, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 30),
+  (359, 35900, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 32),
   -- Absol - Fire Blast - TM038
-  (359, 35900, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 31),
+  (359, 35900, 126, 26, NULL, 2, NULL, NULL, 26002038, NULL, 33),
   -- Absol - Hyper Beam - TM044
-  (359, 35900, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 32),
+  (359, 35900, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 34),
   -- Absol - Knock Off - TM045
-  (359, 35900, 282, 26, NULL, 2, NULL, NULL, 26002045, NULL, 33),
+  (359, 35900, 282, 26, NULL, 2, NULL, NULL, 26002045, NULL, 35),
   -- Absol - Giga Impact - TM055
-  (359, 35900, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 34),
+  (359, 35900, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 36),
   -- Absol - Double-Edge - TM056
-  (359, 35900, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 35),
+  (359, 35900, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 37),
   -- Absol - Will-O-Wisp - TM057
-  (359, 35900, 261, 26, NULL, 2, NULL, NULL, 26002057, NULL, 36),
+  (359, 35900, 261, 26, NULL, 2, NULL, NULL, 26002057, NULL, 38),
   -- Absol - Zen Headbutt - TM059
-  (359, 35900, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 37),
+  (359, 35900, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 39),
   -- Absol - Future Sight - TM060
-  (359, 35900, 248, 26, NULL, 2, NULL, NULL, 26002060, NULL, 38),
+  (359, 35900, 248, 26, NULL, 2, NULL, NULL, 26002060, NULL, 40),
   -- Absol - Shadow Claw - TM061
-  (359, 35900, 421, 26, NULL, 2, NULL, NULL, 26002061, NULL, 39),
+  (359, 35900, 421, 26, NULL, 2, NULL, NULL, 26002061, NULL, 41),
   -- Absol - Flamethrower - TM062
-  (359, 35900, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 40),
+  (359, 35900, 53, 26, NULL, 2, NULL, NULL, 26002062, NULL, 42),
   -- Absol - Stone Edge - TM065
-  (359, 35900, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 41),
+  (359, 35900, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 43),
   -- Absol - Thunderbolt - TM067
-  (359, 35900, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 42),
+  (359, 35900, 85, 26, NULL, 2, NULL, NULL, 26002067, NULL, 44),
   -- Absol - Shadow Ball - TM074
-  (359, 35900, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 43),
+  (359, 35900, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 45),
   -- Absol - X-Scissor - TM081
-  (359, 35900, 404, 26, NULL, 2, NULL, NULL, 26002081, NULL, 44),
+  (359, 35900, 404, 26, NULL, 2, NULL, NULL, 26002081, NULL, 46),
   -- Absol - Substitute - TM085
-  (359, 35900, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 45),
+  (359, 35900, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 47),
   -- Absol - Dark Pulse - TM090
-  (359, 35900, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 46),
+  (359, 35900, 399, 26, NULL, 2, NULL, NULL, 26002090, NULL, 48),
   -- Absol - Taunt - TM095
-  (359, 35900, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 47),
+  (359, 35900, 269, 26, NULL, 2, NULL, NULL, 26002095, NULL, 49),
   -- Absol - Blizzard - TM105
-  (359, 35900, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 48),
+  (359, 35900, 59, 26, NULL, 2, NULL, NULL, 26002105, NULL, 50),
   -- Absol - Thunder - TM106
-  (359, 35900, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 49),
+  (359, 35900, 87, 26, NULL, 2, NULL, NULL, 26002106, NULL, 51),
   -- Absol - Close Combat - TM107
-  (359, 35900, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 50),
+  (359, 35900, 370, 26, NULL, 2, NULL, NULL, 26002107, NULL, 52),
   -- Snorunt - Headbutt - Level 1
   (361, 36100, 29, 26, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Snorunt - Leer - Level 1
@@ -766,65 +770,69 @@ INSERT INTO reference.pokemon_learnsets (
   (376, 37600, 334, 26, NULL, 1, 54, NULL, NULL, NULL, 12),
   -- Metagross - Hyper Beam - Level 58
   (376, 37600, 63, 26, NULL, 1, 58, NULL, NULL, NULL, 13),
+  -- Metagross - Explosion - Reminder
+  (376, 37600, 153, 26, NULL, 9, NULL, NULL, NULL, NULL, 14),
+  -- Metagross - Heavy Slam - Reminder
+  (376, 37600, 484, 26, NULL, 9, NULL, NULL, NULL, NULL, 15),
   -- Metagross - Headbutt - TM001
-  (376, 37600, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 14),
+  (376, 37600, 29, 26, NULL, 2, NULL, NULL, 26002001, NULL, 16),
   -- Metagross - Psyshock - TM003
-  (376, 37600, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 15),
+  (376, 37600, 473, 26, NULL, 2, NULL, NULL, 26002003, NULL, 17),
   -- Metagross - Brick Break - TM010
-  (376, 37600, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 16),
+  (376, 37600, 280, 26, NULL, 2, NULL, NULL, 26002010, NULL, 18),
   -- Metagross - Rock Slide - TM012
-  (376, 37600, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 17),
+  (376, 37600, 157, 26, NULL, 2, NULL, NULL, 26002012, NULL, 19),
   -- Metagross - Light Screen - TM016
-  (376, 37600, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 18),
+  (376, 37600, 113, 26, NULL, 2, NULL, NULL, 26002016, NULL, 20),
   -- Metagross - Protect - TM017
-  (376, 37600, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 19),
+  (376, 37600, 182, 26, NULL, 2, NULL, NULL, 26002017, NULL, 21),
   -- Metagross - Power-Up Punch - TM018
-  (376, 37600, 612, 26, NULL, 2, NULL, NULL, 26002018, NULL, 20),
+  (376, 37600, 612, 26, NULL, 2, NULL, NULL, 26002018, NULL, 22),
   -- Metagross - Thunder Punch - TM023
-  (376, 37600, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 21),
+  (376, 37600, 9, 26, NULL, 2, NULL, NULL, 26002023, NULL, 23),
   -- Metagross - Ice Punch - TM024
-  (376, 37600, 8, 26, NULL, 2, NULL, NULL, 26002024, NULL, 22),
+  (376, 37600, 8, 26, NULL, 2, NULL, NULL, 26002024, NULL, 24),
   -- Metagross - Swift - TM027
-  (376, 37600, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 23),
+  (376, 37600, 129, 26, NULL, 2, NULL, NULL, 26002027, NULL, 25),
   -- Metagross - Reflect - TM031
-  (376, 37600, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 24),
+  (376, 37600, 115, 26, NULL, 2, NULL, NULL, 26002031, NULL, 26),
   -- Metagross - Body Slam - TM033
-  (376, 37600, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 25),
+  (376, 37600, 34, 26, NULL, 2, NULL, NULL, 26002033, NULL, 27),
   -- Metagross - Endure - TM035
-  (376, 37600, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 26),
+  (376, 37600, 203, 26, NULL, 2, NULL, NULL, 26002035, NULL, 28),
   -- Metagross - Rock Tomb - TM036
-  (376, 37600, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 27),
+  (376, 37600, 317, 26, NULL, 2, NULL, NULL, 26002036, NULL, 29),
   -- Metagross - Stealth Rock - TM037
-  (376, 37600, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 28),
+  (376, 37600, 446, 26, NULL, 2, NULL, NULL, 26002037, NULL, 30),
   -- Metagross - Hyper Beam - TM044
-  (376, 37600, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 29),
+  (376, 37600, 63, 26, NULL, 2, NULL, NULL, 26002044, NULL, 31),
   -- Metagross - Knock Off - TM045
-  (376, 37600, 282, 26, NULL, 2, NULL, NULL, 26002045, NULL, 30),
+  (376, 37600, 282, 26, NULL, 2, NULL, NULL, 26002045, NULL, 32),
   -- Metagross - Agility - TM047
-  (376, 37600, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 31),
+  (376, 37600, 97, 26, NULL, 2, NULL, NULL, 26002047, NULL, 33),
   -- Metagross - Self-Destruct - TM048
-  (376, 37600, 120, 26, NULL, 2, NULL, NULL, 26002048, NULL, 32),
+  (376, 37600, 120, 26, NULL, 2, NULL, NULL, 26002048, NULL, 34),
   -- Metagross - Sludge Bomb - TM053
-  (376, 37600, 188, 26, NULL, 2, NULL, NULL, 26002053, NULL, 33),
+  (376, 37600, 188, 26, NULL, 2, NULL, NULL, 26002053, NULL, 35),
   -- Metagross - Giga Impact - TM055
-  (376, 37600, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 34),
+  (376, 37600, 416, 26, NULL, 2, NULL, NULL, 26002055, NULL, 36),
   -- Metagross - Double-Edge - TM056
-  (376, 37600, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 35),
+  (376, 37600, 38, 26, NULL, 2, NULL, NULL, 26002056, NULL, 37),
   -- Metagross - Iron Head - TM058
-  (376, 37600, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 36),
+  (376, 37600, 442, 26, NULL, 2, NULL, NULL, 26002058, NULL, 38),
   -- Metagross - Zen Headbutt - TM059
-  (376, 37600, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 37),
+  (376, 37600, 428, 26, NULL, 2, NULL, NULL, 26002059, NULL, 39),
   -- Metagross - Psychic - TM063
-  (376, 37600, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 38),
+  (376, 37600, 94, 26, NULL, 2, NULL, NULL, 26002063, NULL, 40),
   -- Metagross - Stone Edge - TM065
-  (376, 37600, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 39),
+  (376, 37600, 444, 26, NULL, 2, NULL, NULL, 26002065, NULL, 41),
   -- Metagross - Earthquake - TM069
-  (376, 37600, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 40),
+  (376, 37600, 89, 26, NULL, 2, NULL, NULL, 26002069, NULL, 42),
   -- Metagross - Shadow Ball - TM074
-  (376, 37600, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 41),
+  (376, 37600, 247, 26, NULL, 2, NULL, NULL, 26002074, NULL, 43),
   -- Metagross - Iron Defense - TM080
-  (376, 37600, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 42),
+  (376, 37600, 334, 26, NULL, 2, NULL, NULL, 26002080, NULL, 44),
   -- Metagross - Flash Cannon - TM084
-  (376, 37600, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 43),
+  (376, 37600, 430, 26, NULL, 2, NULL, NULL, 26002084, NULL, 45),
   -- Metagross - Substitute - TM085
-  (376, 37600, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 44);
+  (376, 37600, 164, 26, NULL, 2, NULL, NULL, 26002085, NULL, 46);

@@ -166,7 +166,7 @@ VALUES
   -- Mega Delphox
   (65501, 655, 'mega-delphox', 'Mega Delphox', 9, FALSE, 2, 15, 390, NULL, NULL),
   -- Mega Greninja
-  (65801, 658, 'mega-greninja', 'Mega Greninja', 9, FALSE, 2, NULL, NULL, NULL, NULL),
+  (65801, 658, 'mega-greninja', 'Mega Greninja', 9, FALSE, 2, 15, 400, NULL, NULL),
   -- Mega Pyroar
   (66801, 668, 'mega-pyroar', 'Mega Pyroar', 9, FALSE, 2, 15, 933, NULL, NULL),
   -- Mega Floette

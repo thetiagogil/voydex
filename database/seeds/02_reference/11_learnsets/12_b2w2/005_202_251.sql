@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black 2 / White 2
 -- Pokémon: #202-#251
--- Rows: 3249
+-- Rows: 3248
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black 2 / White 2 seed.
@@ -3306,40 +3306,38 @@ VALUES
   (226, 22600, 243, 12, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Mantine - Mud Sport - Egg Move
   (226, 22600, 300, 12, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Mantine - Signal Beam - Egg Move
-  (226, 22600, 324, 12, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Mantine - Slam - Egg Move
-  (226, 22600, 21, 12, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (226, 22600, 21, 12, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Mantine - Splash - Egg Move
-  (226, 22600, 150, 12, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (226, 22600, 150, 12, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Mantine - Twister - Egg Move
-  (226, 22600, 239, 12, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (226, 22600, 239, 12, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Mantine - Water Sport - Egg Move
-  (226, 22600, 346, 12, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (226, 22600, 346, 12, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Mantine - Wide Guard - Egg Move
-  (226, 22600, 469, 12, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (226, 22600, 469, 12, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Mantine - Aqua Tail - Move Tutor
-  (226, 22600, 401, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
+  (226, 22600, 401, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
   -- Mantine - Bounce - Move Tutor
-  (226, 22600, 340, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 61),
+  (226, 22600, 340, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
   -- Mantine - Gunk Shot - Move Tutor
-  (226, 22600, 441, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 62),
+  (226, 22600, 441, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 61),
   -- Mantine - Helping Hand - Move Tutor
-  (226, 22600, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 63),
+  (226, 22600, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 62),
   -- Mantine - Icy Wind - Move Tutor
-  (226, 22600, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 64),
+  (226, 22600, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 63),
   -- Mantine - Iron Head - Move Tutor
-  (226, 22600, 442, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
+  (226, 22600, 442, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 64),
   -- Mantine - Seed Bomb - Move Tutor
-  (226, 22600, 402, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
+  (226, 22600, 402, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
   -- Mantine - Signal Beam - Move Tutor
-  (226, 22600, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
+  (226, 22600, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
   -- Mantine - Sleep Talk - Move Tutor
-  (226, 22600, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
+  (226, 22600, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
   -- Mantine - Snore - Move Tutor
-  (226, 22600, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
+  (226, 22600, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
   -- Mantine - Tailwind - Move Tutor
-  (226, 22600, 366, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
+  (226, 22600, 366, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
   -- Skarmory - Leer - Level 1
   (227, 22700, 43, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Skarmory - Peck - Level 1

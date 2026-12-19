@@ -1360,170 +1360,166 @@ INSERT INTO reference.pokemon_learnsets (
 
   -- Rhyhorn - Horn Attack - Level 1
   (111, 11100, 30, 16, NULL, 1, 1, NULL, NULL, NULL, 1),
-  -- Rhyhorn - Fury Attack - Level 1
-  (111, 11100, 31, 16, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Rhyhorn - Tail Whip - Level 1
-  (111, 11100, 39, 16, NULL, 1, 1, NULL, NULL, NULL, 3),
-  -- Rhyhorn - Scary Face - Level 1
-  (111, 11100, 184, 16, NULL, 1, 1, NULL, NULL, NULL, 4),
+  (111, 11100, 39, 16, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Rhyhorn - Fury Attack - Level 5
-  (111, 11100, 31, 16, NULL, 1, 5, NULL, NULL, NULL, 5),
+  (111, 11100, 31, 16, NULL, 1, 5, NULL, NULL, NULL, 3),
   -- Rhyhorn - Scary Face - Level 9
-  (111, 11100, 184, 16, NULL, 1, 9, NULL, NULL, NULL, 6),
+  (111, 11100, 184, 16, NULL, 1, 9, NULL, NULL, NULL, 4),
   -- Rhyhorn - Smack Down - Level 13
-  (111, 11100, 479, 16, NULL, 1, 13, NULL, NULL, NULL, 7),
+  (111, 11100, 479, 16, NULL, 1, 13, NULL, NULL, NULL, 5),
   -- Rhyhorn - Stomp - Level 17
-  (111, 11100, 23, 16, NULL, 1, 17, NULL, NULL, NULL, 8),
+  (111, 11100, 23, 16, NULL, 1, 17, NULL, NULL, NULL, 6),
   -- Rhyhorn - Bulldoze - Level 21
-  (111, 11100, 523, 16, NULL, 1, 21, NULL, NULL, NULL, 9),
+  (111, 11100, 523, 16, NULL, 1, 21, NULL, NULL, NULL, 7),
   -- Rhyhorn - Chip Away - Level 25
-  (111, 11100, 498, 16, NULL, 1, 25, NULL, NULL, NULL, 10),
+  (111, 11100, 498, 16, NULL, 1, 25, NULL, NULL, NULL, 8),
   -- Rhyhorn - Rock Blast - Level 29
-  (111, 11100, 350, 16, NULL, 1, 29, NULL, NULL, NULL, 11),
+  (111, 11100, 350, 16, NULL, 1, 29, NULL, NULL, NULL, 9),
   -- Rhyhorn - Drill Run - Level 33
-  (111, 11100, 529, 16, NULL, 1, 33, NULL, NULL, NULL, 12),
+  (111, 11100, 529, 16, NULL, 1, 33, NULL, NULL, NULL, 10),
   -- Rhyhorn - Take Down - Level 37
-  (111, 11100, 36, 16, NULL, 1, 37, NULL, NULL, NULL, 13),
+  (111, 11100, 36, 16, NULL, 1, 37, NULL, NULL, NULL, 11),
   -- Rhyhorn - Stone Edge - Level 41
-  (111, 11100, 444, 16, NULL, 1, 41, NULL, NULL, NULL, 14),
+  (111, 11100, 444, 16, NULL, 1, 41, NULL, NULL, NULL, 12),
   -- Rhyhorn - Earthquake - Level 45
-  (111, 11100, 89, 16, NULL, 1, 45, NULL, NULL, NULL, 15),
+  (111, 11100, 89, 16, NULL, 1, 45, NULL, NULL, NULL, 13),
   -- Rhyhorn - Megahorn - Level 49
-  (111, 11100, 224, 16, NULL, 1, 49, NULL, NULL, NULL, 16),
+  (111, 11100, 224, 16, NULL, 1, 49, NULL, NULL, NULL, 14),
   -- Rhyhorn - Horn Drill - Level 53
-  (111, 11100, 32, 16, NULL, 1, 53, NULL, NULL, NULL, 17),
+  (111, 11100, 32, 16, NULL, 1, 53, NULL, NULL, NULL, 15),
   -- Rhyhorn - Roar - TM05
-  (111, 11100, 46, 16, NULL, 2, NULL, NULL, 16002005, NULL, 18),
+  (111, 11100, 46, 16, NULL, 2, NULL, NULL, 16002005, NULL, 16),
   -- Rhyhorn - Toxic - TM06
-  (111, 11100, 92, 16, NULL, 2, NULL, NULL, 16002006, NULL, 19),
+  (111, 11100, 92, 16, NULL, 2, NULL, NULL, 16002006, NULL, 17),
   -- Rhyhorn - Hidden Power - TM10
-  (111, 11100, 237, 16, NULL, 2, NULL, NULL, 16002010, NULL, 20),
+  (111, 11100, 237, 16, NULL, 2, NULL, NULL, 16002010, NULL, 18),
   -- Rhyhorn - Sunny Day - TM11
-  (111, 11100, 241, 16, NULL, 2, NULL, NULL, 16002011, NULL, 21),
+  (111, 11100, 241, 16, NULL, 2, NULL, NULL, 16002011, NULL, 19),
   -- Rhyhorn - Ice Beam - TM13
-  (111, 11100, 58, 16, NULL, 2, NULL, NULL, 16002013, NULL, 22),
+  (111, 11100, 58, 16, NULL, 2, NULL, NULL, 16002013, NULL, 20),
   -- Rhyhorn - Blizzard - TM14
-  (111, 11100, 59, 16, NULL, 2, NULL, NULL, 16002014, NULL, 23),
+  (111, 11100, 59, 16, NULL, 2, NULL, NULL, 16002014, NULL, 21),
   -- Rhyhorn - Protect - TM17
-  (111, 11100, 182, 16, NULL, 2, NULL, NULL, 16002017, NULL, 24),
+  (111, 11100, 182, 16, NULL, 2, NULL, NULL, 16002017, NULL, 22),
   -- Rhyhorn - Rain Dance - TM18
-  (111, 11100, 240, 16, NULL, 2, NULL, NULL, 16002018, NULL, 25),
+  (111, 11100, 240, 16, NULL, 2, NULL, NULL, 16002018, NULL, 23),
   -- Rhyhorn - Frustration - TM21
-  (111, 11100, 218, 16, NULL, 2, NULL, NULL, 16002021, NULL, 26),
+  (111, 11100, 218, 16, NULL, 2, NULL, NULL, 16002021, NULL, 24),
   -- Rhyhorn - Smack Down - TM23
-  (111, 11100, 479, 16, NULL, 2, NULL, NULL, 16002023, NULL, 27),
+  (111, 11100, 479, 16, NULL, 2, NULL, NULL, 16002023, NULL, 25),
   -- Rhyhorn - Thunderbolt - TM24
-  (111, 11100, 85, 16, NULL, 2, NULL, NULL, 16002024, NULL, 28),
+  (111, 11100, 85, 16, NULL, 2, NULL, NULL, 16002024, NULL, 26),
   -- Rhyhorn - Thunder - TM25
-  (111, 11100, 87, 16, NULL, 2, NULL, NULL, 16002025, NULL, 29),
+  (111, 11100, 87, 16, NULL, 2, NULL, NULL, 16002025, NULL, 27),
   -- Rhyhorn - Earthquake - TM26
-  (111, 11100, 89, 16, NULL, 2, NULL, NULL, 16002026, NULL, 30),
+  (111, 11100, 89, 16, NULL, 2, NULL, NULL, 16002026, NULL, 28),
   -- Rhyhorn - Return - TM27
-  (111, 11100, 216, 16, NULL, 2, NULL, NULL, 16002027, NULL, 31),
+  (111, 11100, 216, 16, NULL, 2, NULL, NULL, 16002027, NULL, 29),
   -- Rhyhorn - Double Team - TM32
-  (111, 11100, 104, 16, NULL, 2, NULL, NULL, 16002032, NULL, 32),
+  (111, 11100, 104, 16, NULL, 2, NULL, NULL, 16002032, NULL, 30),
   -- Rhyhorn - Flamethrower - TM35
-  (111, 11100, 53, 16, NULL, 2, NULL, NULL, 16002035, NULL, 33),
+  (111, 11100, 53, 16, NULL, 2, NULL, NULL, 16002035, NULL, 31),
   -- Rhyhorn - Sandstorm - TM37
-  (111, 11100, 201, 16, NULL, 2, NULL, NULL, 16002037, NULL, 34),
+  (111, 11100, 201, 16, NULL, 2, NULL, NULL, 16002037, NULL, 32),
   -- Rhyhorn - Fire Blast - TM38
-  (111, 11100, 126, 16, NULL, 2, NULL, NULL, 16002038, NULL, 35),
+  (111, 11100, 126, 16, NULL, 2, NULL, NULL, 16002038, NULL, 33),
   -- Rhyhorn - Rock Tomb - TM39
-  (111, 11100, 317, 16, NULL, 2, NULL, NULL, 16002039, NULL, 36),
+  (111, 11100, 317, 16, NULL, 2, NULL, NULL, 16002039, NULL, 34),
   -- Rhyhorn - Facade - TM42
-  (111, 11100, 263, 16, NULL, 2, NULL, NULL, 16002042, NULL, 37),
+  (111, 11100, 263, 16, NULL, 2, NULL, NULL, 16002042, NULL, 35),
   -- Rhyhorn - Rest - TM44
-  (111, 11100, 156, 16, NULL, 2, NULL, NULL, 16002044, NULL, 38),
+  (111, 11100, 156, 16, NULL, 2, NULL, NULL, 16002044, NULL, 36),
   -- Rhyhorn - Attract - TM45
-  (111, 11100, 213, 16, NULL, 2, NULL, NULL, 16002045, NULL, 39),
+  (111, 11100, 213, 16, NULL, 2, NULL, NULL, 16002045, NULL, 37),
   -- Rhyhorn - Thief - TM46
-  (111, 11100, 168, 16, NULL, 2, NULL, NULL, 16002046, NULL, 40),
+  (111, 11100, 168, 16, NULL, 2, NULL, NULL, 16002046, NULL, 38),
   -- Rhyhorn - Round - TM48
-  (111, 11100, 496, 16, NULL, 2, NULL, NULL, 16002048, NULL, 41),
+  (111, 11100, 496, 16, NULL, 2, NULL, NULL, 16002048, NULL, 39),
   -- Rhyhorn - Payback - TM66
-  (111, 11100, 371, 16, NULL, 2, NULL, NULL, 16002066, NULL, 42),
+  (111, 11100, 371, 16, NULL, 2, NULL, NULL, 16002066, NULL, 40),
   -- Rhyhorn - Smart Strike - TM67
-  (111, 11100, 684, 16, NULL, 2, NULL, NULL, 16002067, NULL, 43),
+  (111, 11100, 684, 16, NULL, 2, NULL, NULL, 16002067, NULL, 41),
   -- Rhyhorn - Rock Polish - TM69
-  (111, 11100, 397, 16, NULL, 2, NULL, NULL, 16002069, NULL, 44),
+  (111, 11100, 397, 16, NULL, 2, NULL, NULL, 16002069, NULL, 42),
   -- Rhyhorn - Stone Edge - TM71
-  (111, 11100, 444, 16, NULL, 2, NULL, NULL, 16002071, NULL, 45),
+  (111, 11100, 444, 16, NULL, 2, NULL, NULL, 16002071, NULL, 43),
   -- Rhyhorn - Swords Dance - TM75
-  (111, 11100, 14, 16, NULL, 2, NULL, NULL, 16002075, NULL, 46),
+  (111, 11100, 14, 16, NULL, 2, NULL, NULL, 16002075, NULL, 44),
   -- Rhyhorn - Bulldoze - TM78
-  (111, 11100, 523, 16, NULL, 2, NULL, NULL, 16002078, NULL, 47),
+  (111, 11100, 523, 16, NULL, 2, NULL, NULL, 16002078, NULL, 45),
   -- Rhyhorn - Rock Slide - TM80
-  (111, 11100, 157, 16, NULL, 2, NULL, NULL, 16002080, NULL, 48),
+  (111, 11100, 157, 16, NULL, 2, NULL, NULL, 16002080, NULL, 46),
   -- Rhyhorn - Poison Jab - TM84
-  (111, 11100, 398, 16, NULL, 2, NULL, NULL, 16002084, NULL, 49),
+  (111, 11100, 398, 16, NULL, 2, NULL, NULL, 16002084, NULL, 47),
   -- Rhyhorn - Swagger - TM87
-  (111, 11100, 207, 16, NULL, 2, NULL, NULL, 16002087, NULL, 50),
+  (111, 11100, 207, 16, NULL, 2, NULL, NULL, 16002087, NULL, 48),
   -- Rhyhorn - Sleep Talk - TM88
-  (111, 11100, 214, 16, NULL, 2, NULL, NULL, 16002088, NULL, 51),
+  (111, 11100, 214, 16, NULL, 2, NULL, NULL, 16002088, NULL, 49),
   -- Rhyhorn - Substitute - TM90
-  (111, 11100, 164, 16, NULL, 2, NULL, NULL, 16002090, NULL, 52),
+  (111, 11100, 164, 16, NULL, 2, NULL, NULL, 16002090, NULL, 50),
   -- Rhyhorn - Confide - TM100
-  (111, 11100, 590, 16, NULL, 2, NULL, NULL, 16002100, NULL, 53),
+  (111, 11100, 590, 16, NULL, 2, NULL, NULL, 16002100, NULL, 51),
   -- Rhyhorn - Counter - Egg
-  (111, 11100, 68, 16, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (111, 11100, 68, 16, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Rhyhorn - Skull Bash - Egg
-  (111, 11100, 130, 16, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (111, 11100, 130, 16, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Rhyhorn - Curse - Egg
-  (111, 11100, 174, 16, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (111, 11100, 174, 16, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Rhyhorn - Reversal - Egg
-  (111, 11100, 179, 16, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (111, 11100, 179, 16, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Rhyhorn - Magnitude - Egg
-  (111, 11100, 222, 16, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (111, 11100, 222, 16, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Rhyhorn - Iron Tail - Egg
-  (111, 11100, 231, 16, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (111, 11100, 231, 16, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Rhyhorn - Crunch - Egg
-  (111, 11100, 242, 16, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (111, 11100, 242, 16, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Rhyhorn - Crush Claw - Egg
-  (111, 11100, 306, 16, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (111, 11100, 306, 16, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Rhyhorn - Metal Burst - Egg
-  (111, 11100, 368, 16, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (111, 11100, 368, 16, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Rhyhorn - Dragon Rush - Egg
-  (111, 11100, 407, 16, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (111, 11100, 407, 16, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Rhyhorn - Thunder Fang - Egg
-  (111, 11100, 422, 16, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (111, 11100, 422, 16, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Rhyhorn - Ice Fang - Egg
-  (111, 11100, 423, 16, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (111, 11100, 423, 16, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Rhyhorn - Fire Fang - Egg
-  (111, 11100, 424, 16, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (111, 11100, 424, 16, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Rhyhorn - Rock Climb - Egg
-  (111, 11100, 431, 16, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (111, 11100, 431, 16, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Rhyhorn - Guard Split - Egg
-  (111, 11100, 470, 16, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (111, 11100, 470, 16, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Rhyhorn - Rototiller - Egg
-  (111, 11100, 563, 16, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (111, 11100, 563, 16, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Rhyhorn - Snore - Tutor
-  (111, 11100, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 70),
+  (111, 11100, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 68),
   -- Rhyhorn - Spite - Tutor
-  (111, 11100, 180, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 71),
+  (111, 11100, 180, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 69),
   -- Rhyhorn - Icy Wind - Tutor
-  (111, 11100, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 72),
+  (111, 11100, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 70),
   -- Rhyhorn - Iron Tail - Tutor
-  (111, 11100, 231, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 73),
+  (111, 11100, 231, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 71),
   -- Rhyhorn - Uproar - Tutor
-  (111, 11100, 253, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 74),
+  (111, 11100, 253, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 72),
   -- Rhyhorn - Superpower - Tutor
-  (111, 11100, 276, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 75),
+  (111, 11100, 276, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 73),
   -- Rhyhorn - Endeavor - Tutor
-  (111, 11100, 283, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 76),
+  (111, 11100, 283, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 74),
   -- Rhyhorn - Shock Wave - Tutor
-  (111, 11100, 351, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 77),
+  (111, 11100, 351, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 75),
   -- Rhyhorn - Aqua Tail - Tutor
-  (111, 11100, 401, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 78),
+  (111, 11100, 401, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 76),
   -- Rhyhorn - Dragon Pulse - Tutor
-  (111, 11100, 406, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 79),
+  (111, 11100, 406, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 77),
   -- Rhyhorn - Earth Power - Tutor
-  (111, 11100, 414, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 80),
+  (111, 11100, 414, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 78),
   -- Rhyhorn - Stealth Rock - Tutor
-  (111, 11100, 446, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 81),
+  (111, 11100, 446, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 79),
   -- Rhyhorn - Drill Run - Tutor
-  (111, 11100, 529, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 82),
+  (111, 11100, 529, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 80),
   -- Rhyhorn - Stomping Tantrum - Tutor
-  (111, 11100, 707, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 83),
+  (111, 11100, 707, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 81),
 
   -- Rhydon - Horn Attack - Level 1
   (112, 11200, 30, 16, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -1846,62 +1842,60 @@ INSERT INTO reference.pokemon_learnsets (
   (113, 11300, 356, 16, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Chansey - Natural Gift - Egg
   (113, 11300, 363, 16, NULL, 5, NULL, NULL, NULL, NULL, 75),
-  -- Chansey - Last Resort - Egg
-  (113, 11300, 387, 16, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Chansey - Mud Bomb - Egg
-  (113, 11300, 426, 16, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (113, 11300, 426, 16, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Chansey - Fire Punch - Tutor
-  (113, 11300, 7, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 78),
+  (113, 11300, 7, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 77),
   -- Chansey - Ice Punch - Tutor
-  (113, 11300, 8, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 79),
+  (113, 11300, 8, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 78),
   -- Chansey - Thunder Punch - Tutor
-  (113, 11300, 9, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 80),
+  (113, 11300, 9, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 79),
   -- Chansey - Snore - Tutor
-  (113, 11300, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 81),
+  (113, 11300, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 80),
   -- Chansey - Icy Wind - Tutor
-  (113, 11300, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 82),
+  (113, 11300, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 81),
   -- Chansey - Heal Bell - Tutor
-  (113, 11300, 215, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 83),
+  (113, 11300, 215, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 82),
   -- Chansey - Iron Tail - Tutor
-  (113, 11300, 231, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 84),
+  (113, 11300, 231, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 83),
   -- Chansey - Focus Punch - Tutor
-  (113, 11300, 264, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 85),
+  (113, 11300, 264, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 84),
   -- Chansey - Helping Hand - Tutor
-  (113, 11300, 270, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 86),
+  (113, 11300, 270, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 85),
   -- Chansey - Recycle - Tutor
-  (113, 11300, 278, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 87),
+  (113, 11300, 278, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 86),
   -- Chansey - Endeavor - Tutor
-  (113, 11300, 283, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 88),
+  (113, 11300, 283, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 87),
   -- Chansey - Skill Swap - Tutor
-  (113, 11300, 285, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 89),
+  (113, 11300, 285, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 88),
   -- Chansey - Snatch - Tutor
-  (113, 11300, 289, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 90),
+  (113, 11300, 289, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 89),
   -- Chansey - Hyper Voice - Tutor
-  (113, 11300, 304, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 91),
+  (113, 11300, 304, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 90),
   -- Chansey - Covet - Tutor
-  (113, 11300, 343, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 92),
+  (113, 11300, 343, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 91),
   -- Chansey - Shock Wave - Tutor
-  (113, 11300, 351, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 93),
+  (113, 11300, 351, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 92),
   -- Chansey - Water Pulse - Tutor
-  (113, 11300, 352, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 94),
+  (113, 11300, 352, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 93),
   -- Chansey - Gravity - Tutor
-  (113, 11300, 356, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 95),
+  (113, 11300, 356, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 94),
   -- Chansey - Last Resort - Tutor
-  (113, 11300, 387, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 96),
+  (113, 11300, 387, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 95),
   -- Chansey - Drain Punch - Tutor
-  (113, 11300, 409, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 97),
+  (113, 11300, 409, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 96),
   -- Chansey - Zen Headbutt - Tutor
-  (113, 11300, 428, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 98),
+  (113, 11300, 428, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 97),
   -- Chansey - Stealth Rock - Tutor
-  (113, 11300, 446, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 99),
+  (113, 11300, 446, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 98),
   -- Chansey - Telekinesis - Tutor
-  (113, 11300, 477, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 100),
+  (113, 11300, 477, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 99),
   -- Chansey - Ally Switch - Tutor
-  (113, 11300, 502, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 101),
+  (113, 11300, 502, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 100),
   -- Chansey - Laser Focus - Tutor
-  (113, 11300, 673, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 102),
+  (113, 11300, 673, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 101),
   -- Chansey - Stomping Tantrum - Tutor
-  (113, 11300, 707, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 103),
+  (113, 11300, 707, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 102),
 
   -- Tangela - Constrict - Level 1
   (114, 11400, 132, 16, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -3019,76 +3013,72 @@ INSERT INTO reference.pokemon_learnsets (
   (122, 12200, 109, 16, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Mr. Mime - Icy Wind - Egg
   (122, 12200, 196, 16, NULL, 5, NULL, NULL, NULL, NULL, 74),
-  -- Mr. Mime - Charm - Egg
-  (122, 12200, 204, 16, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mr. Mime - Future Sight - Egg
-  (122, 12200, 248, 16, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (122, 12200, 248, 16, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Mr. Mime - Fake Out - Egg
-  (122, 12200, 252, 16, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (122, 12200, 252, 16, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Mr. Mime - Trick - Egg
-  (122, 12200, 271, 16, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  (122, 12200, 271, 16, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Mr. Mime - Teeter Dance - Egg
-  (122, 12200, 298, 16, NULL, 5, NULL, NULL, NULL, NULL, 79),
+  (122, 12200, 298, 16, NULL, 5, NULL, NULL, NULL, NULL, 78),
   -- Mr. Mime - Wake-Up Slap - Egg
-  (122, 12200, 358, 16, NULL, 5, NULL, NULL, NULL, NULL, 80),
-  -- Mr. Mime - Healing Wish - Egg
-  (122, 12200, 361, 16, NULL, 5, NULL, NULL, NULL, NULL, 81),
+  (122, 12200, 358, 16, NULL, 5, NULL, NULL, NULL, NULL, 79),
   -- Mr. Mime - Nasty Plot - Egg
-  (122, 12200, 417, 16, NULL, 5, NULL, NULL, NULL, NULL, 82),
+  (122, 12200, 417, 16, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Mr. Mime - Power Split - Egg
-  (122, 12200, 471, 16, NULL, 5, NULL, NULL, NULL, NULL, 83),
+  (122, 12200, 471, 16, NULL, 5, NULL, NULL, NULL, NULL, 81),
   -- Mr. Mime - Magic Room - Egg
-  (122, 12200, 478, 16, NULL, 5, NULL, NULL, NULL, NULL, 84),
+  (122, 12200, 478, 16, NULL, 5, NULL, NULL, NULL, NULL, 82),
   -- Mr. Mime - Psychic Terrain - Egg
-  (122, 12200, 678, 16, NULL, 5, NULL, NULL, NULL, NULL, 85),
+  (122, 12200, 678, 16, NULL, 5, NULL, NULL, NULL, NULL, 83),
   -- Mr. Mime - Fire Punch - Tutor
-  (122, 12200, 7, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 86),
+  (122, 12200, 7, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 84),
   -- Mr. Mime - Ice Punch - Tutor
-  (122, 12200, 8, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 87),
+  (122, 12200, 8, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 85),
   -- Mr. Mime - Thunder Punch - Tutor
-  (122, 12200, 9, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 88),
+  (122, 12200, 9, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 86),
   -- Mr. Mime - Snore - Tutor
-  (122, 12200, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 89),
+  (122, 12200, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 87),
   -- Mr. Mime - Icy Wind - Tutor
-  (122, 12200, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 90),
+  (122, 12200, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 88),
   -- Mr. Mime - Focus Punch - Tutor
-  (122, 12200, 264, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 91),
+  (122, 12200, 264, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 89),
   -- Mr. Mime - Helping Hand - Tutor
-  (122, 12200, 270, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 92),
+  (122, 12200, 270, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 90),
   -- Mr. Mime - Trick - Tutor
-  (122, 12200, 271, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 93),
+  (122, 12200, 271, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 91),
   -- Mr. Mime - Role Play - Tutor
-  (122, 12200, 272, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 94),
+  (122, 12200, 272, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 92),
   -- Mr. Mime - Magic Coat - Tutor
-  (122, 12200, 277, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 95),
+  (122, 12200, 277, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 93),
   -- Mr. Mime - Recycle - Tutor
-  (122, 12200, 278, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 96),
+  (122, 12200, 278, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 94),
   -- Mr. Mime - Skill Swap - Tutor
-  (122, 12200, 285, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 97),
+  (122, 12200, 285, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 95),
   -- Mr. Mime - Snatch - Tutor
-  (122, 12200, 289, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 98),
+  (122, 12200, 289, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 96),
   -- Mr. Mime - Signal Beam - Tutor
-  (122, 12200, 324, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 99),
+  (122, 12200, 324, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 97),
   -- Mr. Mime - Iron Defense - Tutor
-  (122, 12200, 334, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 100),
+  (122, 12200, 334, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 98),
   -- Mr. Mime - Covet - Tutor
-  (122, 12200, 343, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 101),
+  (122, 12200, 343, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 99),
   -- Mr. Mime - Shock Wave - Tutor
-  (122, 12200, 351, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 102),
+  (122, 12200, 351, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 100),
   -- Mr. Mime - Drain Punch - Tutor
-  (122, 12200, 409, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 103),
+  (122, 12200, 409, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 101),
   -- Mr. Mime - Zen Headbutt - Tutor
-  (122, 12200, 428, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 104),
+  (122, 12200, 428, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 102),
   -- Mr. Mime - Wonder Room - Tutor
-  (122, 12200, 472, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 105),
+  (122, 12200, 472, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 103),
   -- Mr. Mime - Telekinesis - Tutor
-  (122, 12200, 477, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 106),
+  (122, 12200, 477, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 104),
   -- Mr. Mime - Magic Room - Tutor
-  (122, 12200, 478, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 107),
+  (122, 12200, 478, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 105),
   -- Mr. Mime - Foul Play - Tutor
-  (122, 12200, 492, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 108),
+  (122, 12200, 492, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 106),
   -- Mr. Mime - Ally Switch - Tutor
-  (122, 12200, 502, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 109),
+  (122, 12200, 502, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 107),
 
   -- Scyther - Leer - Level 1
   (123, 12300, 43, 16, NULL, 1, 1, NULL, NULL, NULL, 1),
@@ -5534,70 +5524,66 @@ INSERT INTO reference.pokemon_learnsets (
   (143, 14300, 68, 16, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Snorlax - Fissure - Egg
   (143, 14300, 90, 16, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Snorlax - Self-Destruct - Egg
-  (143, 14300, 120, 16, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Snorlax - Lick - Egg
-  (143, 14300, 122, 16, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (143, 14300, 122, 16, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Snorlax - Curse - Egg
-  (143, 14300, 174, 16, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (143, 14300, 174, 16, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Snorlax - Charm - Egg
-  (143, 14300, 204, 16, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (143, 14300, 204, 16, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Snorlax - Pursuit - Egg
-  (143, 14300, 228, 16, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (143, 14300, 228, 16, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Snorlax - Natural Gift - Egg
-  (143, 14300, 363, 16, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Snorlax - Zen Headbutt - Egg
-  (143, 14300, 428, 16, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (143, 14300, 363, 16, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Snorlax - After You - Egg
-  (143, 14300, 495, 16, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (143, 14300, 495, 16, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Snorlax - Belch - Egg
-  (143, 14300, 562, 16, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (143, 14300, 562, 16, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Snorlax - Power-Up Punch - Egg
-  (143, 14300, 612, 16, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  (143, 14300, 612, 16, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Snorlax - Fire Punch - Tutor
-  (143, 14300, 7, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 71),
+  (143, 14300, 7, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 69),
   -- Snorlax - Ice Punch - Tutor
-  (143, 14300, 8, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 72),
+  (143, 14300, 8, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 70),
   -- Snorlax - Thunder Punch - Tutor
-  (143, 14300, 9, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 73),
+  (143, 14300, 9, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 71),
   -- Snorlax - Snore - Tutor
-  (143, 14300, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 74),
+  (143, 14300, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 72),
   -- Snorlax - Icy Wind - Tutor
-  (143, 14300, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 75),
+  (143, 14300, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 73),
   -- Snorlax - Outrage - Tutor
-  (143, 14300, 200, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 76),
+  (143, 14300, 200, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 74),
   -- Snorlax - Focus Punch - Tutor
-  (143, 14300, 264, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 77),
+  (143, 14300, 264, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 75),
   -- Snorlax - Superpower - Tutor
-  (143, 14300, 276, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 78),
+  (143, 14300, 276, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 76),
   -- Snorlax - Recycle - Tutor
-  (143, 14300, 278, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 79),
+  (143, 14300, 278, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 77),
   -- Snorlax - Snatch - Tutor
-  (143, 14300, 289, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 80),
+  (143, 14300, 289, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 78),
   -- Snorlax - Hyper Voice - Tutor
-  (143, 14300, 304, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 81),
+  (143, 14300, 304, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 79),
   -- Snorlax - Block - Tutor
-  (143, 14300, 335, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 82),
+  (143, 14300, 335, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 80),
   -- Snorlax - Covet - Tutor
-  (143, 14300, 343, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 83),
+  (143, 14300, 343, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 81),
   -- Snorlax - Shock Wave - Tutor
-  (143, 14300, 351, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 84),
+  (143, 14300, 351, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 82),
   -- Snorlax - Water Pulse - Tutor
-  (143, 14300, 352, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 85),
+  (143, 14300, 352, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 83),
   -- Snorlax - Last Resort - Tutor
-  (143, 14300, 387, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 86),
+  (143, 14300, 387, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 84),
   -- Snorlax - Seed Bomb - Tutor
-  (143, 14300, 402, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 87),
+  (143, 14300, 402, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 85),
   -- Snorlax - Zen Headbutt - Tutor
-  (143, 14300, 428, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 88),
+  (143, 14300, 428, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 86),
   -- Snorlax - Gunk Shot - Tutor
-  (143, 14300, 441, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 89),
+  (143, 14300, 441, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 87),
   -- Snorlax - Iron Head - Tutor
-  (143, 14300, 442, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 90),
+  (143, 14300, 442, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 88),
   -- Snorlax - After You - Tutor
-  (143, 14300, 495, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 91),
+  (143, 14300, 495, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 89),
   -- Snorlax - Stomping Tantrum - Tutor
-  (143, 14300, 707, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 92),
+  (143, 14300, 707, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 90),
 
   -- Articuno - Gust - Level 1
   (144, 14400, 16, 16, NULL, 1, 1, NULL, NULL, NULL, 1),

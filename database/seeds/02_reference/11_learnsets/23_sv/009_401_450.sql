@@ -228,6 +228,8 @@ INSERT INTO reference.pokemon_learnsets (
   (403, 40300, 351, 23, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Shinx - Baby-Doll Eyes - Egg
   (403, 40300, 608, 23, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  -- Shinx - Night Slash - Egg
+  (403, 40300, 400, 23, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Luxio - Tackle - Level 1
   (404, 40400, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Luxio - Leer - Level 1
@@ -336,6 +338,8 @@ INSERT INTO reference.pokemon_learnsets (
   (404, 40400, 351, 23, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Luxio - Baby-Doll Eyes - Egg
   (404, 40400, 608, 23, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  -- Luxio - Night Slash - Egg
+  (404, 40400, 400, 23, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Luxray - Tackle - Level 1
   (405, 40500, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Luxray - Leer - Level 1
@@ -454,6 +458,8 @@ INSERT INTO reference.pokemon_learnsets (
   (405, 40500, 351, 23, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Luxray - Baby-Doll Eyes - Egg
   (405, 40500, 608, 23, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  -- Luxray - Night Slash - Egg
+  (405, 40500, 400, 23, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Cranidos - Headbutt - Level 1
   (408, 40800, 29, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Cranidos - Leer - Level 1

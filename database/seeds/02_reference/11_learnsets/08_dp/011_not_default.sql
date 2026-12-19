@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Diamond / Pearl
 -- Pokémon: not-default forms
--- Rows: 322
+-- Rows: 305
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Diamond / Pearl seed.
@@ -493,84 +493,68 @@ VALUES
   (413, 41301, 90, 8, NULL, 1, 47, NULL, NULL, NULL, 12),
   -- Wormadam (Sandy Cloak) - Toxic - TM06
   (413, 41301, 92, 8, NULL, 2, NULL, NULL, 8002006, NULL, 13),
-  -- Wormadam (Sandy Cloak) - Bullet Seed - TM09
-  (413, 41301, 331, 8, NULL, 2, NULL, NULL, 8002009, NULL, 14),
   -- Wormadam (Sandy Cloak) - Hidden Power - TM10
-  (413, 41301, 237, 8, NULL, 2, NULL, NULL, 8002010, NULL, 15),
+  (413, 41301, 237, 8, NULL, 2, NULL, NULL, 8002010, NULL, 14),
   -- Wormadam (Sandy Cloak) - Sunny Day - TM11
-  (413, 41301, 241, 8, NULL, 2, NULL, NULL, 8002011, NULL, 16),
+  (413, 41301, 241, 8, NULL, 2, NULL, NULL, 8002011, NULL, 15),
   -- Wormadam (Sandy Cloak) - Hyper Beam - TM15
-  (413, 41301, 63, 8, NULL, 2, NULL, NULL, 8002015, NULL, 17),
+  (413, 41301, 63, 8, NULL, 2, NULL, NULL, 8002015, NULL, 16),
   -- Wormadam (Sandy Cloak) - Protect - TM17
-  (413, 41301, 182, 8, NULL, 2, NULL, NULL, 8002017, NULL, 18),
+  (413, 41301, 182, 8, NULL, 2, NULL, NULL, 8002017, NULL, 17),
   -- Wormadam (Sandy Cloak) - Rain Dance - TM18
-  (413, 41301, 240, 8, NULL, 2, NULL, NULL, 8002018, NULL, 19),
-  -- Wormadam (Sandy Cloak) - Giga Drain - TM19
-  (413, 41301, 202, 8, NULL, 2, NULL, NULL, 8002019, NULL, 20),
+  (413, 41301, 240, 8, NULL, 2, NULL, NULL, 8002018, NULL, 18),
   -- Wormadam (Sandy Cloak) - Safeguard - TM20
-  (413, 41301, 219, 8, NULL, 2, NULL, NULL, 8002020, NULL, 21),
+  (413, 41301, 219, 8, NULL, 2, NULL, NULL, 8002020, NULL, 19),
   -- Wormadam (Sandy Cloak) - Frustration - TM21
-  (413, 41301, 218, 8, NULL, 2, NULL, NULL, 8002021, NULL, 22),
-  -- Wormadam (Sandy Cloak) - Solar Beam - TM22
-  (413, 41301, 76, 8, NULL, 2, NULL, NULL, 8002022, NULL, 23),
+  (413, 41301, 218, 8, NULL, 2, NULL, NULL, 8002021, NULL, 20),
   -- Wormadam (Sandy Cloak) - Earthquake - TM26
-  (413, 41301, 89, 8, NULL, 2, NULL, NULL, 8002026, NULL, 24),
+  (413, 41301, 89, 8, NULL, 2, NULL, NULL, 8002026, NULL, 21),
   -- Wormadam (Sandy Cloak) - Return - TM27
-  (413, 41301, 216, 8, NULL, 2, NULL, NULL, 8002027, NULL, 25),
+  (413, 41301, 216, 8, NULL, 2, NULL, NULL, 8002027, NULL, 22),
   -- Wormadam (Sandy Cloak) - Dig - TM28
-  (413, 41301, 91, 8, NULL, 2, NULL, NULL, 8002028, NULL, 26),
+  (413, 41301, 91, 8, NULL, 2, NULL, NULL, 8002028, NULL, 23),
   -- Wormadam (Sandy Cloak) - Psychic - TM29
-  (413, 41301, 94, 8, NULL, 2, NULL, NULL, 8002029, NULL, 27),
+  (413, 41301, 94, 8, NULL, 2, NULL, NULL, 8002029, NULL, 24),
   -- Wormadam (Sandy Cloak) - Shadow Ball - TM30
-  (413, 41301, 247, 8, NULL, 2, NULL, NULL, 8002030, NULL, 28),
+  (413, 41301, 247, 8, NULL, 2, NULL, NULL, 8002030, NULL, 25),
   -- Wormadam (Sandy Cloak) - Double Team - TM32
-  (413, 41301, 104, 8, NULL, 2, NULL, NULL, 8002032, NULL, 29),
+  (413, 41301, 104, 8, NULL, 2, NULL, NULL, 8002032, NULL, 26),
   -- Wormadam (Sandy Cloak) - Sandstorm - TM37
-  (413, 41301, 201, 8, NULL, 2, NULL, NULL, 8002037, NULL, 30),
+  (413, 41301, 201, 8, NULL, 2, NULL, NULL, 8002037, NULL, 27),
   -- Wormadam (Sandy Cloak) - Rock Tomb - TM39
-  (413, 41301, 317, 8, NULL, 2, NULL, NULL, 8002039, NULL, 31),
+  (413, 41301, 317, 8, NULL, 2, NULL, NULL, 8002039, NULL, 28),
   -- Wormadam (Sandy Cloak) - Facade - TM42
-  (413, 41301, 263, 8, NULL, 2, NULL, NULL, 8002042, NULL, 32),
+  (413, 41301, 263, 8, NULL, 2, NULL, NULL, 8002042, NULL, 29),
   -- Wormadam (Sandy Cloak) - Secret Power - TM43
-  (413, 41301, 290, 8, NULL, 2, NULL, NULL, 8002043, NULL, 33),
+  (413, 41301, 290, 8, NULL, 2, NULL, NULL, 8002043, NULL, 30),
   -- Wormadam (Sandy Cloak) - Rest - TM44
-  (413, 41301, 156, 8, NULL, 2, NULL, NULL, 8002044, NULL, 34),
+  (413, 41301, 156, 8, NULL, 2, NULL, NULL, 8002044, NULL, 31),
   -- Wormadam (Sandy Cloak) - Attract - TM45
-  (413, 41301, 213, 8, NULL, 2, NULL, NULL, 8002045, NULL, 35),
+  (413, 41301, 213, 8, NULL, 2, NULL, NULL, 8002045, NULL, 32),
   -- Wormadam (Sandy Cloak) - Thief - TM46
-  (413, 41301, 168, 8, NULL, 2, NULL, NULL, 8002046, NULL, 36),
+  (413, 41301, 168, 8, NULL, 2, NULL, NULL, 8002046, NULL, 33),
   -- Wormadam (Sandy Cloak) - Skill Swap - TM48
-  (413, 41301, 285, 8, NULL, 2, NULL, NULL, 8002048, NULL, 37),
-  -- Wormadam (Sandy Cloak) - Energy Ball - TM53
-  (413, 41301, 412, 8, NULL, 2, NULL, NULL, 8002053, NULL, 38),
+  (413, 41301, 285, 8, NULL, 2, NULL, NULL, 8002048, NULL, 34),
   -- Wormadam (Sandy Cloak) - Endure - TM58
-  (413, 41301, 203, 8, NULL, 2, NULL, NULL, 8002058, NULL, 39),
+  (413, 41301, 203, 8, NULL, 2, NULL, NULL, 8002058, NULL, 35),
   -- Wormadam (Sandy Cloak) - Giga Impact - TM68
-  (413, 41301, 416, 8, NULL, 2, NULL, NULL, 8002068, NULL, 40),
+  (413, 41301, 416, 8, NULL, 2, NULL, NULL, 8002068, NULL, 36),
   -- Wormadam (Sandy Cloak) - Flash - TM70
-  (413, 41301, 148, 8, NULL, 2, NULL, NULL, 8002070, NULL, 41),
-  -- Wormadam (Sandy Cloak) - Gyro Ball - TM74
-  (413, 41301, 360, 8, NULL, 2, NULL, NULL, 8002074, NULL, 42),
-  -- Wormadam (Sandy Cloak) - Stealth Rock - TM76
-  (413, 41301, 446, 8, NULL, 2, NULL, NULL, 8002076, NULL, 43),
+  (413, 41301, 148, 8, NULL, 2, NULL, NULL, 8002070, NULL, 37),
   -- Wormadam (Sandy Cloak) - Psych Up - TM77
-  (413, 41301, 244, 8, NULL, 2, NULL, NULL, 8002077, NULL, 44),
+  (413, 41301, 244, 8, NULL, 2, NULL, NULL, 8002077, NULL, 38),
   -- Wormadam (Sandy Cloak) - Captivate - TM78
-  (413, 41301, 445, 8, NULL, 2, NULL, NULL, 8002078, NULL, 45),
+  (413, 41301, 445, 8, NULL, 2, NULL, NULL, 8002078, NULL, 39),
   -- Wormadam (Sandy Cloak) - Sleep Talk - TM82
-  (413, 41301, 214, 8, NULL, 2, NULL, NULL, 8002082, NULL, 46),
+  (413, 41301, 214, 8, NULL, 2, NULL, NULL, 8002082, NULL, 40),
   -- Wormadam (Sandy Cloak) - Natural Gift - TM83
-  (413, 41301, 363, 8, NULL, 2, NULL, NULL, 8002083, NULL, 47),
+  (413, 41301, 363, 8, NULL, 2, NULL, NULL, 8002083, NULL, 41),
   -- Wormadam (Sandy Cloak) - Dream Eater - TM85
-  (413, 41301, 138, 8, NULL, 2, NULL, NULL, 8002085, NULL, 48),
-  -- Wormadam (Sandy Cloak) - Grass Knot - TM86
-  (413, 41301, 447, 8, NULL, 2, NULL, NULL, 8002086, NULL, 49),
+  (413, 41301, 138, 8, NULL, 2, NULL, NULL, 8002085, NULL, 42),
   -- Wormadam (Sandy Cloak) - Swagger - TM87
-  (413, 41301, 207, 8, NULL, 2, NULL, NULL, 8002087, NULL, 50),
+  (413, 41301, 207, 8, NULL, 2, NULL, NULL, 8002087, NULL, 43),
   -- Wormadam (Sandy Cloak) - Substitute - TM90
-  (413, 41301, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 51),
-  -- Wormadam (Sandy Cloak) - Flash Cannon - TM91
-  (413, 41301, 430, 8, NULL, 2, NULL, NULL, 8002091, NULL, 52),
+  (413, 41301, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 44),
   -- Wormadam (Trash Cloak) - Tackle - Level 1
   (413, 41302, 33, 8, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Wormadam (Trash Cloak) - Protect - Level 10
@@ -597,81 +581,63 @@ VALUES
   (413, 41302, 442, 8, NULL, 1, 47, NULL, NULL, NULL, 12),
   -- Wormadam (Trash Cloak) - Toxic - TM06
   (413, 41302, 92, 8, NULL, 2, NULL, NULL, 8002006, NULL, 13),
-  -- Wormadam (Trash Cloak) - Bullet Seed - TM09
-  (413, 41302, 331, 8, NULL, 2, NULL, NULL, 8002009, NULL, 14),
   -- Wormadam (Trash Cloak) - Hidden Power - TM10
-  (413, 41302, 237, 8, NULL, 2, NULL, NULL, 8002010, NULL, 15),
+  (413, 41302, 237, 8, NULL, 2, NULL, NULL, 8002010, NULL, 14),
   -- Wormadam (Trash Cloak) - Sunny Day - TM11
-  (413, 41302, 241, 8, NULL, 2, NULL, NULL, 8002011, NULL, 16),
+  (413, 41302, 241, 8, NULL, 2, NULL, NULL, 8002011, NULL, 15),
   -- Wormadam (Trash Cloak) - Hyper Beam - TM15
-  (413, 41302, 63, 8, NULL, 2, NULL, NULL, 8002015, NULL, 17),
+  (413, 41302, 63, 8, NULL, 2, NULL, NULL, 8002015, NULL, 16),
   -- Wormadam (Trash Cloak) - Protect - TM17
-  (413, 41302, 182, 8, NULL, 2, NULL, NULL, 8002017, NULL, 18),
+  (413, 41302, 182, 8, NULL, 2, NULL, NULL, 8002017, NULL, 17),
   -- Wormadam (Trash Cloak) - Rain Dance - TM18
-  (413, 41302, 240, 8, NULL, 2, NULL, NULL, 8002018, NULL, 19),
-  -- Wormadam (Trash Cloak) - Giga Drain - TM19
-  (413, 41302, 202, 8, NULL, 2, NULL, NULL, 8002019, NULL, 20),
+  (413, 41302, 240, 8, NULL, 2, NULL, NULL, 8002018, NULL, 18),
   -- Wormadam (Trash Cloak) - Safeguard - TM20
-  (413, 41302, 219, 8, NULL, 2, NULL, NULL, 8002020, NULL, 21),
+  (413, 41302, 219, 8, NULL, 2, NULL, NULL, 8002020, NULL, 19),
   -- Wormadam (Trash Cloak) - Frustration - TM21
-  (413, 41302, 218, 8, NULL, 2, NULL, NULL, 8002021, NULL, 22),
-  -- Wormadam (Trash Cloak) - Solar Beam - TM22
-  (413, 41302, 76, 8, NULL, 2, NULL, NULL, 8002022, NULL, 23),
-  -- Wormadam (Trash Cloak) - Earthquake - TM26
-  (413, 41302, 89, 8, NULL, 2, NULL, NULL, 8002026, NULL, 24),
+  (413, 41302, 218, 8, NULL, 2, NULL, NULL, 8002021, NULL, 20),
   -- Wormadam (Trash Cloak) - Return - TM27
-  (413, 41302, 216, 8, NULL, 2, NULL, NULL, 8002027, NULL, 25),
-  -- Wormadam (Trash Cloak) - Dig - TM28
-  (413, 41302, 91, 8, NULL, 2, NULL, NULL, 8002028, NULL, 26),
+  (413, 41302, 216, 8, NULL, 2, NULL, NULL, 8002027, NULL, 21),
   -- Wormadam (Trash Cloak) - Psychic - TM29
-  (413, 41302, 94, 8, NULL, 2, NULL, NULL, 8002029, NULL, 27),
+  (413, 41302, 94, 8, NULL, 2, NULL, NULL, 8002029, NULL, 22),
   -- Wormadam (Trash Cloak) - Shadow Ball - TM30
-  (413, 41302, 247, 8, NULL, 2, NULL, NULL, 8002030, NULL, 28),
+  (413, 41302, 247, 8, NULL, 2, NULL, NULL, 8002030, NULL, 23),
   -- Wormadam (Trash Cloak) - Double Team - TM32
-  (413, 41302, 104, 8, NULL, 2, NULL, NULL, 8002032, NULL, 29),
-  -- Wormadam (Trash Cloak) - Sandstorm - TM37
-  (413, 41302, 201, 8, NULL, 2, NULL, NULL, 8002037, NULL, 30),
-  -- Wormadam (Trash Cloak) - Rock Tomb - TM39
-  (413, 41302, 317, 8, NULL, 2, NULL, NULL, 8002039, NULL, 31),
+  (413, 41302, 104, 8, NULL, 2, NULL, NULL, 8002032, NULL, 24),
   -- Wormadam (Trash Cloak) - Facade - TM42
-  (413, 41302, 263, 8, NULL, 2, NULL, NULL, 8002042, NULL, 32),
+  (413, 41302, 263, 8, NULL, 2, NULL, NULL, 8002042, NULL, 25),
   -- Wormadam (Trash Cloak) - Secret Power - TM43
-  (413, 41302, 290, 8, NULL, 2, NULL, NULL, 8002043, NULL, 33),
+  (413, 41302, 290, 8, NULL, 2, NULL, NULL, 8002043, NULL, 26),
   -- Wormadam (Trash Cloak) - Rest - TM44
-  (413, 41302, 156, 8, NULL, 2, NULL, NULL, 8002044, NULL, 34),
+  (413, 41302, 156, 8, NULL, 2, NULL, NULL, 8002044, NULL, 27),
   -- Wormadam (Trash Cloak) - Attract - TM45
-  (413, 41302, 213, 8, NULL, 2, NULL, NULL, 8002045, NULL, 35),
+  (413, 41302, 213, 8, NULL, 2, NULL, NULL, 8002045, NULL, 28),
   -- Wormadam (Trash Cloak) - Thief - TM46
-  (413, 41302, 168, 8, NULL, 2, NULL, NULL, 8002046, NULL, 36),
+  (413, 41302, 168, 8, NULL, 2, NULL, NULL, 8002046, NULL, 29),
   -- Wormadam (Trash Cloak) - Skill Swap - TM48
-  (413, 41302, 285, 8, NULL, 2, NULL, NULL, 8002048, NULL, 37),
-  -- Wormadam (Trash Cloak) - Energy Ball - TM53
-  (413, 41302, 412, 8, NULL, 2, NULL, NULL, 8002053, NULL, 38),
+  (413, 41302, 285, 8, NULL, 2, NULL, NULL, 8002048, NULL, 30),
   -- Wormadam (Trash Cloak) - Endure - TM58
-  (413, 41302, 203, 8, NULL, 2, NULL, NULL, 8002058, NULL, 39),
+  (413, 41302, 203, 8, NULL, 2, NULL, NULL, 8002058, NULL, 31),
   -- Wormadam (Trash Cloak) - Giga Impact - TM68
-  (413, 41302, 416, 8, NULL, 2, NULL, NULL, 8002068, NULL, 40),
+  (413, 41302, 416, 8, NULL, 2, NULL, NULL, 8002068, NULL, 32),
   -- Wormadam (Trash Cloak) - Flash - TM70
-  (413, 41302, 148, 8, NULL, 2, NULL, NULL, 8002070, NULL, 41),
+  (413, 41302, 148, 8, NULL, 2, NULL, NULL, 8002070, NULL, 33),
   -- Wormadam (Trash Cloak) - Gyro Ball - TM74
-  (413, 41302, 360, 8, NULL, 2, NULL, NULL, 8002074, NULL, 42),
+  (413, 41302, 360, 8, NULL, 2, NULL, NULL, 8002074, NULL, 34),
   -- Wormadam (Trash Cloak) - Stealth Rock - TM76
-  (413, 41302, 446, 8, NULL, 2, NULL, NULL, 8002076, NULL, 43),
+  (413, 41302, 446, 8, NULL, 2, NULL, NULL, 8002076, NULL, 35),
   -- Wormadam (Trash Cloak) - Psych Up - TM77
-  (413, 41302, 244, 8, NULL, 2, NULL, NULL, 8002077, NULL, 44),
+  (413, 41302, 244, 8, NULL, 2, NULL, NULL, 8002077, NULL, 36),
   -- Wormadam (Trash Cloak) - Captivate - TM78
-  (413, 41302, 445, 8, NULL, 2, NULL, NULL, 8002078, NULL, 45),
+  (413, 41302, 445, 8, NULL, 2, NULL, NULL, 8002078, NULL, 37),
   -- Wormadam (Trash Cloak) - Sleep Talk - TM82
-  (413, 41302, 214, 8, NULL, 2, NULL, NULL, 8002082, NULL, 46),
+  (413, 41302, 214, 8, NULL, 2, NULL, NULL, 8002082, NULL, 38),
   -- Wormadam (Trash Cloak) - Natural Gift - TM83
-  (413, 41302, 363, 8, NULL, 2, NULL, NULL, 8002083, NULL, 47),
+  (413, 41302, 363, 8, NULL, 2, NULL, NULL, 8002083, NULL, 39),
   -- Wormadam (Trash Cloak) - Dream Eater - TM85
-  (413, 41302, 138, 8, NULL, 2, NULL, NULL, 8002085, NULL, 48),
-  -- Wormadam (Trash Cloak) - Grass Knot - TM86
-  (413, 41302, 447, 8, NULL, 2, NULL, NULL, 8002086, NULL, 49),
+  (413, 41302, 138, 8, NULL, 2, NULL, NULL, 8002085, NULL, 40),
   -- Wormadam (Trash Cloak) - Swagger - TM87
-  (413, 41302, 207, 8, NULL, 2, NULL, NULL, 8002087, NULL, 50),
+  (413, 41302, 207, 8, NULL, 2, NULL, NULL, 8002087, NULL, 41),
   -- Wormadam (Trash Cloak) - Substitute - TM90
-  (413, 41302, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 51),
+  (413, 41302, 164, 8, NULL, 2, NULL, NULL, 8002090, NULL, 42),
   -- Wormadam (Trash Cloak) - Flash Cannon - TM91
-  (413, 41302, 430, 8, NULL, 2, NULL, NULL, 8002091, NULL, 52);
+  (413, 41302, 430, 8, NULL, 2, NULL, NULL, 8002091, NULL, 43);

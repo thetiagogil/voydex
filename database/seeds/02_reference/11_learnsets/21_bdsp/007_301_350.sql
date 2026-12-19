@@ -3370,6 +3370,8 @@ INSERT INTO reference.pokemon_learnsets (
   (329, 32900, 341, 21, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Vibrava - Quick Attack - Egg
   (329, 32900, 98, 21, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  -- Vibrava - Draco Meteor - Tutor
+  (329, 32900, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 61),
   -- Flygon - Dragon Claw - Starting Move
   (330, 33000, 337, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Flygon - Outrage - Starting Move
@@ -3512,6 +3514,8 @@ INSERT INTO reference.pokemon_learnsets (
   (330, 33000, 341, 21, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Flygon - Quick Attack - Egg
   (330, 33000, 98, 21, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  -- Flygon - Draco Meteor - Tutor
+  (330, 33000, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 72),
   -- Cacnea - Poison Sting - Starting Move
   (331, 33100, 40, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Cacnea - Leer - Starting Move
@@ -3984,6 +3988,8 @@ INSERT INTO reference.pokemon_learnsets (
   (334, 33400, 384, 21, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Altaria - Tailwind - Egg
   (334, 33400, 366, 21, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  -- Altaria - Draco Meteor - Tutor
+  (334, 33400, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 64),
   -- Zangoose - Scratch - Starting Move
   (335, 33500, 10, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Zangoose - Leer - Starting Move

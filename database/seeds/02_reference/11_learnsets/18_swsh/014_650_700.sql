@@ -1332,8 +1332,8 @@ INSERT INTO reference.pokemon_learnsets (
   (682, 68200, 186, 18, NULL, 1, 3, NULL, NULL, NULL, 3),
   -- Spritzee - Echoed Voice - Level 6
   (682, 68200, 497, 18, NULL, 1, 6, NULL, NULL, NULL, 4),
-  -- Spritzee - Disarming Voice - Level 9
-  (682, 68200, 574, 18, NULL, 1, 9, NULL, NULL, NULL, 5),
+  -- Spritzee - Draining Kiss - Level 9
+  (682, 68200, 577, 18, NULL, 1, 9, NULL, NULL, NULL, 5),
   -- Spritzee - Aromatherapy - Level 12
   (682, 68200, 312, 18, NULL, 1, 12, NULL, NULL, NULL, 6),
   -- Spritzee - Draining Kiss - Level 15

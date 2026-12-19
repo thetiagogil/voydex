@@ -1629,220 +1629,202 @@ INSERT INTO reference.pokemon_learnsets (
   (876, 87600, 500, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Indeedee - Play Nice - Level 1
   (876, 87600, 589, 23, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Indeedee - Baton Pass - Level 5
-  (876, 87600, 226, 23, NULL, 1, 5, NULL, NULL, NULL, 3),
   -- Indeedee - Encore - Level 5
-  (876, 87600, 227, 23, NULL, 1, 5, NULL, NULL, NULL, 4),
+  (876, 87600, 227, 23, NULL, 1, 5, NULL, NULL, NULL, 3),
   -- Indeedee - Disarming Voice - Level 10
-  (876, 87600, 574, 23, NULL, 1, 10, NULL, NULL, NULL, 5),
+  (876, 87600, 574, 23, NULL, 1, 10, NULL, NULL, NULL, 4),
   -- Indeedee - Psybeam - Level 15
-  (876, 87600, 60, 23, NULL, 1, 15, NULL, NULL, NULL, 6),
+  (876, 87600, 60, 23, NULL, 1, 15, NULL, NULL, NULL, 5),
   -- Indeedee - Helping Hand - Level 20
-  (876, 87600, 270, 23, NULL, 1, 20, NULL, NULL, NULL, 7),
-  -- Indeedee - Follow Me - Level 25
-  (876, 87600, 266, 23, NULL, 1, 25, NULL, NULL, NULL, 8),
+  (876, 87600, 270, 23, NULL, 1, 20, NULL, NULL, NULL, 6),
   -- Indeedee - After You - Level 25
-  (876, 87600, 495, 23, NULL, 1, 25, NULL, NULL, NULL, 9),
+  (876, 87600, 495, 23, NULL, 1, 25, NULL, NULL, NULL, 7),
   -- Indeedee - Healing Wish - Level 30
-  (876, 87600, 361, 23, NULL, 1, 30, NULL, NULL, NULL, 10),
+  (876, 87600, 361, 23, NULL, 1, 30, NULL, NULL, NULL, 8),
   -- Indeedee - Psychic - Level 35
-  (876, 87600, 94, 23, NULL, 1, 35, NULL, NULL, NULL, 11),
+  (876, 87600, 94, 23, NULL, 1, 35, NULL, NULL, NULL, 9),
   -- Indeedee - Calm Mind - Level 40
-  (876, 87600, 347, 23, NULL, 1, 40, NULL, NULL, NULL, 12),
-  -- Indeedee - Guard Split - Level 45
-  (876, 87600, 470, 23, NULL, 1, 45, NULL, NULL, NULL, 13),
+  (876, 87600, 347, 23, NULL, 1, 40, NULL, NULL, NULL, 10),
   -- Indeedee - Power Split - Level 45
-  (876, 87600, 471, 23, NULL, 1, 45, NULL, NULL, NULL, 14),
+  (876, 87600, 471, 23, NULL, 1, 45, NULL, NULL, NULL, 11),
   -- Indeedee - Psychic Terrain - Level 50
-  (876, 87600, 678, 23, NULL, 1, 50, NULL, NULL, NULL, 15),
+  (876, 87600, 678, 23, NULL, 1, 50, NULL, NULL, NULL, 12),
   -- Indeedee - Last Resort - Level 55
-  (876, 87600, 387, 23, NULL, 1, 55, NULL, NULL, NULL, 16),
+  (876, 87600, 387, 23, NULL, 1, 55, NULL, NULL, NULL, 13),
   -- Indeedee - Take Down - TM001
-  (876, 87600, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 17),
+  (876, 87600, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 14),
   -- Indeedee - Protect - TM007
-  (876, 87600, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 18),
+  (876, 87600, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 15),
   -- Indeedee - Psybeam - TM016
-  (876, 87600, 60, 23, NULL, 2, NULL, NULL, 23002016, NULL, 19),
+  (876, 87600, 60, 23, NULL, 2, NULL, NULL, 23002016, NULL, 16),
   -- Indeedee - Disarming Voice - TM019
-  (876, 87600, 574, 23, NULL, 2, NULL, NULL, 23002019, NULL, 20),
+  (876, 87600, 574, 23, NULL, 2, NULL, NULL, 23002019, NULL, 17),
   -- Indeedee - Facade - TM025
-  (876, 87600, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 21),
+  (876, 87600, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 18),
   -- Indeedee - Swift - TM032
-  (876, 87600, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 22),
+  (876, 87600, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 19),
   -- Indeedee - Magical Leaf - TM033
-  (876, 87600, 345, 23, NULL, 2, NULL, NULL, 23002033, NULL, 23),
+  (876, 87600, 345, 23, NULL, 2, NULL, NULL, 23002033, NULL, 20),
   -- Indeedee - Draining Kiss - TM037
-  (876, 87600, 577, 23, NULL, 2, NULL, NULL, 23002037, NULL, 24),
+  (876, 87600, 577, 23, NULL, 2, NULL, NULL, 23002037, NULL, 21),
   -- Indeedee - Stored Power - TM041
-  (876, 87600, 500, 23, NULL, 2, NULL, NULL, 23002041, NULL, 25),
+  (876, 87600, 500, 23, NULL, 2, NULL, NULL, 23002041, NULL, 22),
   -- Indeedee - Endure - TM047
-  (876, 87600, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 26),
+  (876, 87600, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 23),
   -- Indeedee - Psyshock - TM054
-  (876, 87600, 473, 23, NULL, 2, NULL, NULL, 23002054, NULL, 27),
+  (876, 87600, 473, 23, NULL, 2, NULL, NULL, 23002054, NULL, 24),
   -- Indeedee - Zen Headbutt - TM059
-  (876, 87600, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 28),
+  (876, 87600, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 25),
   -- Indeedee - Body Slam - TM066
-  (876, 87600, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 29),
+  (876, 87600, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 26),
   -- Indeedee - Sleep Talk - TM070
-  (876, 87600, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 30),
+  (876, 87600, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 27),
   -- Indeedee - Drain Punch - TM073
-  (876, 87600, 409, 23, NULL, 2, NULL, NULL, 23002073, NULL, 31),
+  (876, 87600, 409, 23, NULL, 2, NULL, NULL, 23002073, NULL, 28),
   -- Indeedee - Dazzling Gleam - TM079
-  (876, 87600, 605, 23, NULL, 2, NULL, NULL, 23002079, NULL, 32),
+  (876, 87600, 605, 23, NULL, 2, NULL, NULL, 23002079, NULL, 29),
   -- Indeedee - Metronome - TM080
-  (876, 87600, 118, 23, NULL, 2, NULL, NULL, 23002080, NULL, 33),
+  (876, 87600, 118, 23, NULL, 2, NULL, NULL, 23002080, NULL, 30),
   -- Indeedee - Rest - TM085
-  (876, 87600, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 34),
+  (876, 87600, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 31),
   -- Indeedee - Imprison - TM092
-  (876, 87600, 286, 23, NULL, 2, NULL, NULL, 23002092, NULL, 35),
+  (876, 87600, 286, 23, NULL, 2, NULL, NULL, 23002092, NULL, 32),
   -- Indeedee - Skill Swap - TM098
-  (876, 87600, 285, 23, NULL, 2, NULL, NULL, 23002098, NULL, 36),
+  (876, 87600, 285, 23, NULL, 2, NULL, NULL, 23002098, NULL, 33),
   -- Indeedee - Substitute - TM103
-  (876, 87600, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 37),
+  (876, 87600, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 34),
   -- Indeedee - Trick - TM109
-  (876, 87600, 271, 23, NULL, 2, NULL, NULL, 23002109, NULL, 38),
+  (876, 87600, 271, 23, NULL, 2, NULL, NULL, 23002109, NULL, 35),
   -- Indeedee - Shadow Ball - TM114
-  (876, 87600, 247, 23, NULL, 2, NULL, NULL, 23002114, NULL, 39),
+  (876, 87600, 247, 23, NULL, 2, NULL, NULL, 23002114, NULL, 36),
   -- Indeedee - Hyper Voice - TM117
-  (876, 87600, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 40),
+  (876, 87600, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 37),
   -- Indeedee - Energy Ball - TM119
-  (876, 87600, 412, 23, NULL, 2, NULL, NULL, 23002119, NULL, 41),
+  (876, 87600, 412, 23, NULL, 2, NULL, NULL, 23002119, NULL, 38),
   -- Indeedee - Psychic - TM120
-  (876, 87600, 94, 23, NULL, 2, NULL, NULL, 23002120, NULL, 42),
+  (876, 87600, 94, 23, NULL, 2, NULL, NULL, 23002120, NULL, 39),
   -- Indeedee - Encore - TM122
-  (876, 87600, 227, 23, NULL, 2, NULL, NULL, 23002122, NULL, 43),
+  (876, 87600, 227, 23, NULL, 2, NULL, NULL, 23002122, NULL, 40),
   -- Indeedee - Play Rough - TM127
-  (876, 87600, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 44),
+  (876, 87600, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 41),
   -- Indeedee - Calm Mind - TM129
-  (876, 87600, 347, 23, NULL, 2, NULL, NULL, 23002129, NULL, 45),
+  (876, 87600, 347, 23, NULL, 2, NULL, NULL, 23002129, NULL, 42),
   -- Indeedee - Helping Hand - TM130
-  (876, 87600, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 46),
+  (876, 87600, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 43),
   -- Indeedee - Psychic Terrain - TM138
-  (876, 87600, 678, 23, NULL, 2, NULL, NULL, 23002138, NULL, 47),
+  (876, 87600, 678, 23, NULL, 2, NULL, NULL, 23002138, NULL, 44),
   -- Indeedee - Trick Room - TM161
-  (876, 87600, 433, 23, NULL, 2, NULL, NULL, 23002161, NULL, 48),
+  (876, 87600, 433, 23, NULL, 2, NULL, NULL, 23002161, NULL, 45),
   -- Indeedee - Tera Blast - TM171
-  (876, 87600, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 49),
+  (876, 87600, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 46),
   -- Indeedee - Psych Up - Egg
-  (876, 87600, 244, 23, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  (876, 87600, 244, 23, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Indeedee - Fake Out - Egg
-  (876, 87600, 252, 23, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (876, 87600, 252, 23, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Indeedee - Extrasensory - Egg
-  (876, 87600, 326, 23, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Indeedee - Heal Pulse - Egg
-  (876, 87600, 505, 23, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (876, 87600, 326, 23, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Indeedee (Female) - Stored Power - Level 1
   (876, 87601, 500, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Indeedee (Female) - Play Nice - Level 1
   (876, 87601, 589, 23, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Indeedee (Female) - Baton Pass - Level 5
   (876, 87601, 226, 23, NULL, 1, 5, NULL, NULL, NULL, 3),
-  -- Indeedee (Female) - Encore - Level 5
-  (876, 87601, 227, 23, NULL, 1, 5, NULL, NULL, NULL, 4),
   -- Indeedee (Female) - Disarming Voice - Level 10
-  (876, 87601, 574, 23, NULL, 1, 10, NULL, NULL, NULL, 5),
+  (876, 87601, 574, 23, NULL, 1, 10, NULL, NULL, NULL, 4),
   -- Indeedee (Female) - Psybeam - Level 15
-  (876, 87601, 60, 23, NULL, 1, 15, NULL, NULL, NULL, 6),
+  (876, 87601, 60, 23, NULL, 1, 15, NULL, NULL, NULL, 5),
   -- Indeedee (Female) - Helping Hand - Level 20
-  (876, 87601, 270, 23, NULL, 1, 20, NULL, NULL, NULL, 7),
+  (876, 87601, 270, 23, NULL, 1, 20, NULL, NULL, NULL, 6),
   -- Indeedee (Female) - Follow Me - Level 25
-  (876, 87601, 266, 23, NULL, 1, 25, NULL, NULL, NULL, 8),
-  -- Indeedee (Female) - After You - Level 25
-  (876, 87601, 495, 23, NULL, 1, 25, NULL, NULL, NULL, 9),
+  (876, 87601, 266, 23, NULL, 1, 25, NULL, NULL, NULL, 7),
   -- Indeedee (Female) - Healing Wish - Level 30
-  (876, 87601, 361, 23, NULL, 1, 30, NULL, NULL, NULL, 10),
+  (876, 87601, 361, 23, NULL, 1, 30, NULL, NULL, NULL, 8),
   -- Indeedee (Female) - Psychic - Level 35
-  (876, 87601, 94, 23, NULL, 1, 35, NULL, NULL, NULL, 11),
+  (876, 87601, 94, 23, NULL, 1, 35, NULL, NULL, NULL, 9),
   -- Indeedee (Female) - Calm Mind - Level 40
-  (876, 87601, 347, 23, NULL, 1, 40, NULL, NULL, NULL, 12),
+  (876, 87601, 347, 23, NULL, 1, 40, NULL, NULL, NULL, 10),
   -- Indeedee (Female) - Guard Split - Level 45
-  (876, 87601, 470, 23, NULL, 1, 45, NULL, NULL, NULL, 13),
-  -- Indeedee (Female) - Power Split - Level 45
-  (876, 87601, 471, 23, NULL, 1, 45, NULL, NULL, NULL, 14),
+  (876, 87601, 470, 23, NULL, 1, 45, NULL, NULL, NULL, 11),
   -- Indeedee (Female) - Psychic Terrain - Level 50
-  (876, 87601, 678, 23, NULL, 1, 50, NULL, NULL, NULL, 15),
-  -- Indeedee (Female) - Last Resort - Level 55
-  (876, 87601, 387, 23, NULL, 1, 55, NULL, NULL, NULL, 16),
+  (876, 87601, 678, 23, NULL, 1, 50, NULL, NULL, NULL, 12),
   -- Indeedee (Female) - Take Down - TM001
-  (876, 87601, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 17),
+  (876, 87601, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 13),
   -- Indeedee (Female) - Charm - TM002
-  (876, 87601, 204, 23, NULL, 2, NULL, NULL, 23002002, NULL, 18),
+  (876, 87601, 204, 23, NULL, 2, NULL, NULL, 23002002, NULL, 14),
   -- Indeedee (Female) - Protect - TM007
-  (876, 87601, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 19),
+  (876, 87601, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 15),
   -- Indeedee (Female) - Psybeam - TM016
-  (876, 87601, 60, 23, NULL, 2, NULL, NULL, 23002016, NULL, 20),
+  (876, 87601, 60, 23, NULL, 2, NULL, NULL, 23002016, NULL, 16),
   -- Indeedee (Female) - Disarming Voice - TM019
-  (876, 87601, 574, 23, NULL, 2, NULL, NULL, 23002019, NULL, 21),
+  (876, 87601, 574, 23, NULL, 2, NULL, NULL, 23002019, NULL, 17),
   -- Indeedee (Female) - Facade - TM025
-  (876, 87601, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 22),
+  (876, 87601, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 18),
   -- Indeedee (Female) - Swift - TM032
-  (876, 87601, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 23),
+  (876, 87601, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 19),
   -- Indeedee (Female) - Magical Leaf - TM033
-  (876, 87601, 345, 23, NULL, 2, NULL, NULL, 23002033, NULL, 24),
+  (876, 87601, 345, 23, NULL, 2, NULL, NULL, 23002033, NULL, 20),
   -- Indeedee (Female) - Draining Kiss - TM037
-  (876, 87601, 577, 23, NULL, 2, NULL, NULL, 23002037, NULL, 25),
+  (876, 87601, 577, 23, NULL, 2, NULL, NULL, 23002037, NULL, 21),
   -- Indeedee (Female) - Stored Power - TM041
-  (876, 87601, 500, 23, NULL, 2, NULL, NULL, 23002041, NULL, 26),
+  (876, 87601, 500, 23, NULL, 2, NULL, NULL, 23002041, NULL, 22),
   -- Indeedee (Female) - Endure - TM047
-  (876, 87601, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 27),
+  (876, 87601, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 23),
   -- Indeedee (Female) - Psyshock - TM054
-  (876, 87601, 473, 23, NULL, 2, NULL, NULL, 23002054, NULL, 28),
+  (876, 87601, 473, 23, NULL, 2, NULL, NULL, 23002054, NULL, 24),
   -- Indeedee (Female) - Zen Headbutt - TM059
-  (876, 87601, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 29),
+  (876, 87601, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 25),
   -- Indeedee (Female) - Body Slam - TM066
-  (876, 87601, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 30),
+  (876, 87601, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 26),
   -- Indeedee (Female) - Sleep Talk - TM070
-  (876, 87601, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 31),
+  (876, 87601, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 27),
   -- Indeedee (Female) - Drain Punch - TM073
-  (876, 87601, 409, 23, NULL, 2, NULL, NULL, 23002073, NULL, 32),
+  (876, 87601, 409, 23, NULL, 2, NULL, NULL, 23002073, NULL, 28),
   -- Indeedee (Female) - Reflect - TM074
-  (876, 87601, 115, 23, NULL, 2, NULL, NULL, 23002074, NULL, 33),
+  (876, 87601, 115, 23, NULL, 2, NULL, NULL, 23002074, NULL, 29),
   -- Indeedee (Female) - Light Screen - TM075
-  (876, 87601, 113, 23, NULL, 2, NULL, NULL, 23002075, NULL, 34),
+  (876, 87601, 113, 23, NULL, 2, NULL, NULL, 23002075, NULL, 30),
   -- Indeedee (Female) - Dazzling Gleam - TM079
-  (876, 87601, 605, 23, NULL, 2, NULL, NULL, 23002079, NULL, 35),
+  (876, 87601, 605, 23, NULL, 2, NULL, NULL, 23002079, NULL, 31),
   -- Indeedee (Female) - Metronome - TM080
-  (876, 87601, 118, 23, NULL, 2, NULL, NULL, 23002080, NULL, 36),
+  (876, 87601, 118, 23, NULL, 2, NULL, NULL, 23002080, NULL, 32),
   -- Indeedee (Female) - Rest - TM085
-  (876, 87601, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 37),
+  (876, 87601, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 33),
   -- Indeedee (Female) - Imprison - TM092
-  (876, 87601, 286, 23, NULL, 2, NULL, NULL, 23002092, NULL, 38),
+  (876, 87601, 286, 23, NULL, 2, NULL, NULL, 23002092, NULL, 34),
   -- Indeedee (Female) - Skill Swap - TM098
-  (876, 87601, 285, 23, NULL, 2, NULL, NULL, 23002098, NULL, 39),
+  (876, 87601, 285, 23, NULL, 2, NULL, NULL, 23002098, NULL, 35),
   -- Indeedee (Female) - Substitute - TM103
-  (876, 87601, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 40),
+  (876, 87601, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 36),
   -- Indeedee (Female) - Trick - TM109
-  (876, 87601, 271, 23, NULL, 2, NULL, NULL, 23002109, NULL, 41),
+  (876, 87601, 271, 23, NULL, 2, NULL, NULL, 23002109, NULL, 37),
   -- Indeedee (Female) - Shadow Ball - TM114
-  (876, 87601, 247, 23, NULL, 2, NULL, NULL, 23002114, NULL, 42),
+  (876, 87601, 247, 23, NULL, 2, NULL, NULL, 23002114, NULL, 38),
   -- Indeedee (Female) - Hyper Voice - TM117
-  (876, 87601, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 43),
+  (876, 87601, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 39),
   -- Indeedee (Female) - Energy Ball - TM119
-  (876, 87601, 412, 23, NULL, 2, NULL, NULL, 23002119, NULL, 44),
+  (876, 87601, 412, 23, NULL, 2, NULL, NULL, 23002119, NULL, 40),
   -- Indeedee (Female) - Psychic - TM120
-  (876, 87601, 94, 23, NULL, 2, NULL, NULL, 23002120, NULL, 45),
+  (876, 87601, 94, 23, NULL, 2, NULL, NULL, 23002120, NULL, 41),
   -- Indeedee (Female) - Play Rough - TM127
-  (876, 87601, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 46),
+  (876, 87601, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 42),
   -- Indeedee (Female) - Calm Mind - TM129
-  (876, 87601, 347, 23, NULL, 2, NULL, NULL, 23002129, NULL, 47),
+  (876, 87601, 347, 23, NULL, 2, NULL, NULL, 23002129, NULL, 43),
   -- Indeedee (Female) - Helping Hand - TM130
-  (876, 87601, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 48),
+  (876, 87601, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 44),
   -- Indeedee (Female) - Baton Pass - TM132
-  (876, 87601, 226, 23, NULL, 2, NULL, NULL, 23002132, NULL, 49),
+  (876, 87601, 226, 23, NULL, 2, NULL, NULL, 23002132, NULL, 45),
   -- Indeedee (Female) - Psychic Terrain - TM138
-  (876, 87601, 678, 23, NULL, 2, NULL, NULL, 23002138, NULL, 50),
+  (876, 87601, 678, 23, NULL, 2, NULL, NULL, 23002138, NULL, 46),
   -- Indeedee (Female) - Trick Room - TM161
-  (876, 87601, 433, 23, NULL, 2, NULL, NULL, 23002161, NULL, 51),
+  (876, 87601, 433, 23, NULL, 2, NULL, NULL, 23002161, NULL, 47),
   -- Indeedee (Female) - Tera Blast - TM171
-  (876, 87601, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 52),
+  (876, 87601, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 48),
   -- Indeedee (Female) - Psych Up - Egg
-  (876, 87601, 244, 23, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (876, 87601, 244, 23, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Indeedee (Female) - Fake Out - Egg
-  (876, 87601, 252, 23, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Indeedee (Female) - Extrasensory - Egg
-  (876, 87601, 326, 23, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (876, 87601, 252, 23, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Indeedee (Female) - Heal Pulse - Egg
-  (876, 87601, 505, 23, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (876, 87601, 505, 23, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Morpeko - Tail Whip - Level 1
   (877, 87700, 39, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Morpeko - Thunder Shock - Level 1

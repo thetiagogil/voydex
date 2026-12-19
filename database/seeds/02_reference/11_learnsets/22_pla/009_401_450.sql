@@ -472,28 +472,24 @@ INSERT INTO reference.pokemon_learnsets (
   (413, 41300, 318, 22, NULL, 1, 18, NULL, NULL, NULL, 4),
   -- Wormadam - Energy Ball - Level 25
   (413, 41300, 412, 22, NULL, 1, 25, NULL, NULL, NULL, 5),
-  -- Wormadam - Earth Power - Level 25
-  (413, 41300, 414, 22, NULL, 1, 25, NULL, NULL, NULL, 6),
-  -- Wormadam - Iron Head - Level 25
-  (413, 41300, 442, 22, NULL, 1, 25, NULL, NULL, NULL, 7),
   -- Wormadam - Psychic - Level 34
-  (413, 41300, 94, 22, NULL, 1, 34, NULL, NULL, NULL, 8),
+  (413, 41300, 94, 22, NULL, 1, 34, NULL, NULL, NULL, 6),
   -- Wormadam - Bug Buzz - Level 43
-  (413, 41300, 405, 22, NULL, 1, 43, NULL, NULL, NULL, 9),
+  (413, 41300, 405, 22, NULL, 1, 43, NULL, NULL, NULL, 7),
   -- Wormadam - Hyper Beam - Tutor
-  (413, 41300, 63, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
+  (413, 41300, 63, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 8),
   -- Wormadam - Psychic - Tutor
-  (413, 41300, 94, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
+  (413, 41300, 94, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 9),
   -- Wormadam - Rest - Tutor
-  (413, 41300, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
+  (413, 41300, 156, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 10),
   -- Wormadam - Shadow Ball - Tutor
-  (413, 41300, 247, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
+  (413, 41300, 247, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 11),
   -- Wormadam - Magical Leaf - Tutor
-  (413, 41300, 345, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
+  (413, 41300, 345, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 12),
   -- Wormadam - Energy Ball - Tutor
-  (413, 41300, 412, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 15),
+  (413, 41300, 412, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 13),
   -- Wormadam - Giga Impact - Tutor
-  (413, 41300, 416, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 16),
+  (413, 41300, 416, 22, NULL, 6, NULL, NULL, NULL, 'Pokémon Legends: Arceus Move Tutor.', 14),
   -- Mothim - Struggle Bug - Level 1
   (414, 41400, 522, 22, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Mothim - Gust - Level 6

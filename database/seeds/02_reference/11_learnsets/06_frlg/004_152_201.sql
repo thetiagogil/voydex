@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: FireRed / LeafGreen
 -- Pokémon: #152-#201
--- Rows: 2055
+-- Rows: 2050
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- HM08 Dive compatibility rows from game data are intentionally excluded because
 -- HM08 is not legitimately obtainable in FireRed / LeafGreen.
@@ -2689,42 +2689,32 @@ VALUES
   (183, 18300, 133, 6, NULL, 5, NULL, NULL, NULL, NULL, 33),
   -- Marill - Belly Drum - Egg Move
   (183, 18300, 187, 6, NULL, 5, NULL, NULL, NULL, NULL, 34),
-  -- Marill - Encore - Egg Move
-  (183, 18300, 227, 6, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Marill - Future Sight - Egg Move
-  (183, 18300, 248, 6, NULL, 5, NULL, NULL, NULL, NULL, 36),
+  (183, 18300, 248, 6, NULL, 5, NULL, NULL, NULL, NULL, 35),
   -- Marill - Light Screen - Egg Move
-  (183, 18300, 113, 6, NULL, 5, NULL, NULL, NULL, NULL, 37),
+  (183, 18300, 113, 6, NULL, 5, NULL, NULL, NULL, NULL, 36),
   -- Marill - Perish Song - Egg Move
-  (183, 18300, 195, 6, NULL, 5, NULL, NULL, NULL, NULL, 38),
+  (183, 18300, 195, 6, NULL, 5, NULL, NULL, NULL, NULL, 37),
   -- Marill - Present - Egg Move
-  (183, 18300, 217, 6, NULL, 5, NULL, NULL, NULL, NULL, 39),
-  -- Marill - Refresh - Egg Move
-  (183, 18300, 287, 6, NULL, 5, NULL, NULL, NULL, NULL, 40),
-  -- Marill - Sing - Egg Move
-  (183, 18300, 47, 6, NULL, 5, NULL, NULL, NULL, NULL, 41),
-  -- Marill - Slam - Egg Move
-  (183, 18300, 21, 6, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (183, 18300, 217, 6, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Marill - Substitute - Egg Move
-  (183, 18300, 164, 6, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (183, 18300, 164, 6, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Marill - Supersonic - Egg Move
-  (183, 18300, 48, 6, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Marill - Tickle - Egg Move
-  (183, 18300, 321, 6, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (183, 18300, 48, 6, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Marill - Body Slam - Move Tutor
-  (183, 18300, 34, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 46),
+  (183, 18300, 34, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 41),
   -- Marill - Double-Edge - Move Tutor
-  (183, 18300, 38, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 47),
+  (183, 18300, 38, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 42),
   -- Marill - Mega Kick - Move Tutor
-  (183, 18300, 25, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 48),
+  (183, 18300, 25, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 43),
   -- Marill - Mega Punch - Move Tutor
-  (183, 18300, 5, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 49),
+  (183, 18300, 5, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 44),
   -- Marill - Mimic - Move Tutor
-  (183, 18300, 102, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 50),
+  (183, 18300, 102, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 45),
   -- Marill - Seismic Toss - Move Tutor
-  (183, 18300, 69, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 51),
+  (183, 18300, 69, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 46),
   -- Marill - Substitute - Move Tutor
-  (183, 18300, 164, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 52),
+  (183, 18300, 164, 6, NULL, 6, NULL, NULL, NULL, 'One-time FireRed/LeafGreen Move Tutor.', 47),
   -- Azumarill - Tackle - Level 1
   (184, 18400, 33, 6, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Azumarill - Defense Curl - Level 1

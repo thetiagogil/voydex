@@ -804,98 +804,96 @@ INSERT INTO reference.pokemon_learnsets (
   (570, 57001, 269, 23, NULL, 1, 20, NULL, NULL, NULL, 7),
   -- Zorua (Hisuian Zorua) - Knock Off - Level 24
   (570, 57001, 282, 23, NULL, 1, 24, NULL, NULL, NULL, 8),
-  -- Zorua (Hisuian Zorua) - Spite - Level 28
-  (570, 57001, 180, 23, NULL, 1, 28, NULL, NULL, NULL, 9),
   -- Zorua (Hisuian Zorua) - Agility - Level 32
-  (570, 57001, 97, 23, NULL, 1, 32, NULL, NULL, NULL, 10),
+  (570, 57001, 97, 23, NULL, 1, 32, NULL, NULL, NULL, 9),
   -- Zorua (Hisuian Zorua) - Shadow Ball - Level 36
-  (570, 57001, 247, 23, NULL, 1, 36, NULL, NULL, NULL, 11),
+  (570, 57001, 247, 23, NULL, 1, 36, NULL, NULL, NULL, 10),
   -- Zorua (Hisuian Zorua) - Bitter Malice - Level 40
-  (570, 57001, 841, 23, NULL, 1, 40, NULL, NULL, NULL, 12),
+  (570, 57001, 841, 23, NULL, 1, 40, NULL, NULL, NULL, 11),
   -- Zorua (Hisuian Zorua) - Nasty Plot - Level 44
-  (570, 57001, 417, 23, NULL, 1, 44, NULL, NULL, NULL, 13),
+  (570, 57001, 417, 23, NULL, 1, 44, NULL, NULL, NULL, 12),
   -- Zorua (Hisuian Zorua) - Foul Play - Level 48
-  (570, 57001, 492, 23, NULL, 1, 48, NULL, NULL, NULL, 14),
+  (570, 57001, 492, 23, NULL, 1, 48, NULL, NULL, NULL, 13),
   -- Zorua (Hisuian Zorua) - Take Down - TM001
-  (570, 57001, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 15),
+  (570, 57001, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 14),
   -- Zorua (Hisuian Zorua) - Fake Tears - TM003
-  (570, 57001, 313, 23, NULL, 2, NULL, NULL, 23002003, NULL, 16),
+  (570, 57001, 313, 23, NULL, 2, NULL, NULL, 23002003, NULL, 15),
   -- Zorua (Hisuian Zorua) - Agility - TM004
-  (570, 57001, 97, 23, NULL, 2, NULL, NULL, 23002004, NULL, 17),
+  (570, 57001, 97, 23, NULL, 2, NULL, NULL, 23002004, NULL, 16),
   -- Zorua (Hisuian Zorua) - Protect - TM007
-  (570, 57001, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 18),
+  (570, 57001, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 17),
   -- Zorua (Hisuian Zorua) - Confuse Ray - TM017
-  (570, 57001, 109, 23, NULL, 2, NULL, NULL, 23002017, NULL, 19),
+  (570, 57001, 109, 23, NULL, 2, NULL, NULL, 23002017, NULL, 18),
   -- Zorua (Hisuian Zorua) - Thief - TM018
-  (570, 57001, 168, 23, NULL, 2, NULL, NULL, 23002018, NULL, 20),
+  (570, 57001, 168, 23, NULL, 2, NULL, NULL, 23002018, NULL, 19),
   -- Zorua (Hisuian Zorua) - Facade - TM025
-  (570, 57001, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 21),
+  (570, 57001, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 20),
   -- Zorua (Hisuian Zorua) - Hex - TM029
-  (570, 57001, 506, 23, NULL, 2, NULL, NULL, 23002029, NULL, 22),
+  (570, 57001, 506, 23, NULL, 2, NULL, NULL, 23002029, NULL, 21),
   -- Zorua (Hisuian Zorua) - Snarl - TM030
-  (570, 57001, 555, 23, NULL, 2, NULL, NULL, 23002030, NULL, 23),
+  (570, 57001, 555, 23, NULL, 2, NULL, NULL, 23002030, NULL, 22),
   -- Zorua (Hisuian Zorua) - Swift - TM032
-  (570, 57001, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 24),
+  (570, 57001, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 23),
   -- Zorua (Hisuian Zorua) - Icy Wind - TM034
-  (570, 57001, 196, 23, NULL, 2, NULL, NULL, 23002034, NULL, 25),
+  (570, 57001, 196, 23, NULL, 2, NULL, NULL, 23002034, NULL, 24),
   -- Zorua (Hisuian Zorua) - Night Shade - TM042
-  (570, 57001, 101, 23, NULL, 2, NULL, NULL, 23002042, NULL, 26),
+  (570, 57001, 101, 23, NULL, 2, NULL, NULL, 23002042, NULL, 25),
   -- Zorua (Hisuian Zorua) - Fling - TM043
-  (570, 57001, 374, 23, NULL, 2, NULL, NULL, 23002043, NULL, 27),
+  (570, 57001, 374, 23, NULL, 2, NULL, NULL, 23002043, NULL, 26),
   -- Zorua (Hisuian Zorua) - Endure - TM047
-  (570, 57001, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 28),
+  (570, 57001, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 27),
   -- Zorua (Hisuian Zorua) - Rain Dance - TM050
-  (570, 57001, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 29),
+  (570, 57001, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 28),
   -- Zorua (Hisuian Zorua) - Snowscape - TM052
-  (570, 57001, 883, 23, NULL, 2, NULL, NULL, 23002052, NULL, 30),
+  (570, 57001, 883, 23, NULL, 2, NULL, NULL, 23002052, NULL, 29),
   -- Zorua (Hisuian Zorua) - Dig - TM055
-  (570, 57001, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 31),
+  (570, 57001, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 30),
   -- Zorua (Hisuian Zorua) - U-turn - TM060
-  (570, 57001, 369, 23, NULL, 2, NULL, NULL, 23002060, NULL, 32),
+  (570, 57001, 369, 23, NULL, 2, NULL, NULL, 23002060, NULL, 31),
   -- Zorua (Hisuian Zorua) - Shadow Claw - TM061
-  (570, 57001, 421, 23, NULL, 2, NULL, NULL, 23002061, NULL, 33),
+  (570, 57001, 421, 23, NULL, 2, NULL, NULL, 23002061, NULL, 32),
   -- Zorua (Hisuian Zorua) - Foul Play - TM062
-  (570, 57001, 492, 23, NULL, 2, NULL, NULL, 23002062, NULL, 34),
+  (570, 57001, 492, 23, NULL, 2, NULL, NULL, 23002062, NULL, 33),
   -- Zorua (Hisuian Zorua) - Sleep Talk - TM070
-  (570, 57001, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 35),
+  (570, 57001, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 34),
   -- Zorua (Hisuian Zorua) - Rest - TM085
-  (570, 57001, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 36),
+  (570, 57001, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 35),
   -- Zorua (Hisuian Zorua) - Taunt - TM087
-  (570, 57001, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 37),
+  (570, 57001, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 36),
   -- Zorua (Hisuian Zorua) - Imprison - TM092
-  (570, 57001, 286, 23, NULL, 2, NULL, NULL, 23002092, NULL, 38),
+  (570, 57001, 286, 23, NULL, 2, NULL, NULL, 23002092, NULL, 37),
   -- Zorua (Hisuian Zorua) - Dark Pulse - TM094
-  (570, 57001, 399, 23, NULL, 2, NULL, NULL, 23002094, NULL, 39),
+  (570, 57001, 399, 23, NULL, 2, NULL, NULL, 23002094, NULL, 38),
   -- Zorua (Hisuian Zorua) - Substitute - TM103
-  (570, 57001, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 40),
+  (570, 57001, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 39),
   -- Zorua (Hisuian Zorua) - Will-O-Wisp - TM107
-  (570, 57001, 261, 23, NULL, 2, NULL, NULL, 23002107, NULL, 41),
+  (570, 57001, 261, 23, NULL, 2, NULL, NULL, 23002107, NULL, 40),
   -- Zorua (Hisuian Zorua) - Trick - TM109
-  (570, 57001, 271, 23, NULL, 2, NULL, NULL, 23002109, NULL, 42),
+  (570, 57001, 271, 23, NULL, 2, NULL, NULL, 23002109, NULL, 41),
   -- Zorua (Hisuian Zorua) - Shadow Ball - TM114
-  (570, 57001, 247, 23, NULL, 2, NULL, NULL, 23002114, NULL, 43),
+  (570, 57001, 247, 23, NULL, 2, NULL, NULL, 23002114, NULL, 42),
   -- Zorua (Hisuian Zorua) - Calm Mind - TM129
-  (570, 57001, 347, 23, NULL, 2, NULL, NULL, 23002129, NULL, 44),
+  (570, 57001, 347, 23, NULL, 2, NULL, NULL, 23002129, NULL, 43),
   -- Zorua (Hisuian Zorua) - Nasty Plot - TM140
-  (570, 57001, 417, 23, NULL, 2, NULL, NULL, 23002140, NULL, 45),
+  (570, 57001, 417, 23, NULL, 2, NULL, NULL, 23002140, NULL, 44),
   -- Zorua (Hisuian Zorua) - Sludge Bomb - TM148
-  (570, 57001, 188, 23, NULL, 2, NULL, NULL, 23002148, NULL, 46),
+  (570, 57001, 188, 23, NULL, 2, NULL, NULL, 23002148, NULL, 45),
   -- Zorua (Hisuian Zorua) - Phantom Force - TM151
-  (570, 57001, 566, 23, NULL, 2, NULL, NULL, 23002151, NULL, 47),
+  (570, 57001, 566, 23, NULL, 2, NULL, NULL, 23002151, NULL, 46),
   -- Zorua (Hisuian Zorua) - Giga Impact - TM152
-  (570, 57001, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 48),
+  (570, 57001, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 47),
   -- Zorua (Hisuian Zorua) - Hyper Beam - TM163
-  (570, 57001, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 49),
+  (570, 57001, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 48),
   -- Zorua (Hisuian Zorua) - Tera Blast - TM171
-  (570, 57001, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 50),
+  (570, 57001, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 49),
   -- Zorua (Hisuian Zorua) - Detect - Egg
-  (570, 57001, 197, 23, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  (570, 57001, 197, 23, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Zorua (Hisuian Zorua) - Memento - Egg
-  (570, 57001, 262, 23, NULL, 5, NULL, NULL, NULL, NULL, 52),
+  (570, 57001, 262, 23, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Zorua (Hisuian Zorua) - Extrasensory - Egg
-  (570, 57001, 326, 23, NULL, 5, NULL, NULL, NULL, NULL, 53),
+  (570, 57001, 326, 23, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Zorua (Hisuian Zorua) - Comeuppance - Egg
-  (570, 57001, 894, 23, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (570, 57001, 894, 23, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Zoroark - Scratch - Level 1
   (571, 57100, 10, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Zoroark - Leer - Level 1

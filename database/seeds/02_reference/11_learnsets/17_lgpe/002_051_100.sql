@@ -143,8 +143,6 @@ INSERT INTO reference.pokemon_learnsets (
   (52, 5200, 583, 17, NULL, 2, NULL, NULL, 17002044, NULL, 30),
   -- Meowth - Pay Day - TM57
   (52, 5200, 6, 17, NULL, 2, NULL, NULL, 17002057, NULL, 31),
-  -- Meowth - Dream Eater - TM59
-  (52, 5200, 138, 17, NULL, 2, NULL, NULL, 17002059, NULL, 32),
   -- Persian - Swift - Level 1
   (53, 5300, 129, 17, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Persian - Amnesia - Level 1
