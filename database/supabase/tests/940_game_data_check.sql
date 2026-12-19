@@ -5,7 +5,7 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (31);
+    plan (32);
 CREATE TEMP VIEW learn AS
 SELECT
     pokemon_forms.slug AS form,
@@ -358,6 +358,17 @@ SELECT
                         AND learn.game = earlier.game
                         AND learn.method = 'egg'
                         AND learn.move = earlier.move) $$, 'From Sword / Shield on an evolved Pokemon lists its earlier stage''s egg moves');
+SELECT
+    results_eq ($$
+        SELECT
+            pokemon_forms.slug::text, pokemon_training_attributes.base_experience FROM reference.pokemon_training_attributes
+            JOIN reference.pokemon_forms ON pokemon_forms.id = pokemon_training_attributes.form_id
+            JOIN reference.version_groups ON version_groups.id = pokemon_training_attributes.version_group_start_id
+            WHERE
+                version_groups.slug = 'za'
+                AND pokemon_forms.slug IN ('mega-mawile', 'mega-medicham')
+            ORDER BY pokemon_forms.slug $$, $$
+            VALUES ('mega-mawile', 183), ('mega-medicham', 193) $$, 'Mega Mawile and Mega Medicham give their own experience in Legends: Z-A');
 SELECT
     *
 FROM
