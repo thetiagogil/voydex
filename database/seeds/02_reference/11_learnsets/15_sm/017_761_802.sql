@@ -1855,22 +1855,20 @@ INSERT INTO reference.pokemon_learnsets (
   (778, 77800, 164, 15, NULL, 2, NULL, NULL, 15002090, NULL, 53),
   -- Mimikyu - Trick Room - TM92
   (778, 77800, 433, 15, NULL, 2, NULL, NULL, 15002092, NULL, 54),
-  -- Mimikyu - Surf - TM94
-  (778, 77800, 57, 15, NULL, 2, NULL, NULL, 15002094, NULL, 55),
   -- Mimikyu - Dark Pulse - TM97
-  (778, 77800, 399, 15, NULL, 2, NULL, NULL, 15002097, NULL, 56),
+  (778, 77800, 399, 15, NULL, 2, NULL, NULL, 15002097, NULL, 55),
   -- Mimikyu - Dazzling Gleam - TM99
-  (778, 77800, 605, 15, NULL, 2, NULL, NULL, 15002099, NULL, 57),
+  (778, 77800, 605, 15, NULL, 2, NULL, NULL, 15002099, NULL, 56),
   -- Mimikyu - Confide - TM100
-  (778, 77800, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 58),
+  (778, 77800, 590, 15, NULL, 2, NULL, NULL, 15002100, NULL, 57),
   -- Mimikyu - Nightmare - Egg
-  (778, 77800, 171, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (778, 77800, 171, 15, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Mimikyu - Curse - Egg
-  (778, 77800, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (778, 77800, 174, 15, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Mimikyu - Destiny Bond - Egg
-  (778, 77800, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (778, 77800, 194, 15, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Mimikyu - Grudge - Egg
-  (778, 77800, 288, 15, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (778, 77800, 288, 15, NULL, 5, NULL, NULL, NULL, NULL, 61),
 
   -- Bruxish - Water Gun - Level 1
   (779, 77900, 55, 15, NULL, 1, 1, NULL, NULL, NULL, 1),

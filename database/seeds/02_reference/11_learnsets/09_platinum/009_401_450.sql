@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Platinum
 -- Pokémon: #401-#450
--- Rows: 2848
+-- Rows: 2845
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Platinum seed.
@@ -77,74 +77,72 @@ VALUES
   (402, 40200, 237, 9, NULL, 2, NULL, NULL, 9002010, NULL, 15),
   -- Kricketune - Sunny Day - TM11
   (402, 40200, 241, 9, NULL, 2, NULL, NULL, 9002011, NULL, 16),
-  -- Kricketune - Taunt - TM12
-  (402, 40200, 269, 9, NULL, 2, NULL, NULL, 9002012, NULL, 17),
   -- Kricketune - Hyper Beam - TM15
-  (402, 40200, 63, 9, NULL, 2, NULL, NULL, 9002015, NULL, 18),
+  (402, 40200, 63, 9, NULL, 2, NULL, NULL, 9002015, NULL, 17),
   -- Kricketune - Protect - TM17
-  (402, 40200, 182, 9, NULL, 2, NULL, NULL, 9002017, NULL, 19),
+  (402, 40200, 182, 9, NULL, 2, NULL, NULL, 9002017, NULL, 18),
   -- Kricketune - Rain Dance - TM18
-  (402, 40200, 240, 9, NULL, 2, NULL, NULL, 9002018, NULL, 20),
+  (402, 40200, 240, 9, NULL, 2, NULL, NULL, 9002018, NULL, 19),
   -- Kricketune - Frustration - TM21
-  (402, 40200, 218, 9, NULL, 2, NULL, NULL, 9002021, NULL, 21),
+  (402, 40200, 218, 9, NULL, 2, NULL, NULL, 9002021, NULL, 20),
   -- Kricketune - Return - TM27
-  (402, 40200, 216, 9, NULL, 2, NULL, NULL, 9002027, NULL, 22),
+  (402, 40200, 216, 9, NULL, 2, NULL, NULL, 9002027, NULL, 21),
   -- Kricketune - Brick Break - TM31
-  (402, 40200, 280, 9, NULL, 2, NULL, NULL, 9002031, NULL, 23),
+  (402, 40200, 280, 9, NULL, 2, NULL, NULL, 9002031, NULL, 22),
   -- Kricketune - Double Team - TM32
-  (402, 40200, 104, 9, NULL, 2, NULL, NULL, 9002032, NULL, 24),
+  (402, 40200, 104, 9, NULL, 2, NULL, NULL, 9002032, NULL, 23),
   -- Kricketune - Aerial Ace - TM40
-  (402, 40200, 332, 9, NULL, 2, NULL, NULL, 9002040, NULL, 25),
+  (402, 40200, 332, 9, NULL, 2, NULL, NULL, 9002040, NULL, 24),
   -- Kricketune - Facade - TM42
-  (402, 40200, 263, 9, NULL, 2, NULL, NULL, 9002042, NULL, 26),
+  (402, 40200, 263, 9, NULL, 2, NULL, NULL, 9002042, NULL, 25),
   -- Kricketune - Secret Power - TM43
-  (402, 40200, 290, 9, NULL, 2, NULL, NULL, 9002043, NULL, 27),
+  (402, 40200, 290, 9, NULL, 2, NULL, NULL, 9002043, NULL, 26),
   -- Kricketune - Rest - TM44
-  (402, 40200, 156, 9, NULL, 2, NULL, NULL, 9002044, NULL, 28),
+  (402, 40200, 156, 9, NULL, 2, NULL, NULL, 9002044, NULL, 27),
   -- Kricketune - Attract - TM45
-  (402, 40200, 213, 9, NULL, 2, NULL, NULL, 9002045, NULL, 29),
+  (402, 40200, 213, 9, NULL, 2, NULL, NULL, 9002045, NULL, 28),
   -- Kricketune - False Swipe - TM54
-  (402, 40200, 206, 9, NULL, 2, NULL, NULL, 9002054, NULL, 30),
+  (402, 40200, 206, 9, NULL, 2, NULL, NULL, 9002054, NULL, 29),
   -- Kricketune - Endure - TM58
-  (402, 40200, 203, 9, NULL, 2, NULL, NULL, 9002058, NULL, 31),
+  (402, 40200, 203, 9, NULL, 2, NULL, NULL, 9002058, NULL, 30),
   -- Kricketune - Silver Wind - TM62
-  (402, 40200, 318, 9, NULL, 2, NULL, NULL, 9002062, NULL, 32),
+  (402, 40200, 318, 9, NULL, 2, NULL, NULL, 9002062, NULL, 31),
   -- Kricketune - Giga Impact - TM68
-  (402, 40200, 416, 9, NULL, 2, NULL, NULL, 9002068, NULL, 33),
+  (402, 40200, 416, 9, NULL, 2, NULL, NULL, 9002068, NULL, 32),
   -- Kricketune - Flash - TM70
-  (402, 40200, 148, 9, NULL, 2, NULL, NULL, 9002070, NULL, 34),
+  (402, 40200, 148, 9, NULL, 2, NULL, NULL, 9002070, NULL, 33),
   -- Kricketune - Swords Dance - TM75
-  (402, 40200, 14, 9, NULL, 2, NULL, NULL, 9002075, NULL, 35),
+  (402, 40200, 14, 9, NULL, 2, NULL, NULL, 9002075, NULL, 34),
   -- Kricketune - Captivate - TM78
-  (402, 40200, 445, 9, NULL, 2, NULL, NULL, 9002078, NULL, 36),
+  (402, 40200, 445, 9, NULL, 2, NULL, NULL, 9002078, NULL, 35),
   -- Kricketune - X-Scissor - TM81
-  (402, 40200, 404, 9, NULL, 2, NULL, NULL, 9002081, NULL, 37),
+  (402, 40200, 404, 9, NULL, 2, NULL, NULL, 9002081, NULL, 36),
   -- Kricketune - Sleep Talk - TM82
-  (402, 40200, 214, 9, NULL, 2, NULL, NULL, 9002082, NULL, 38),
+  (402, 40200, 214, 9, NULL, 2, NULL, NULL, 9002082, NULL, 37),
   -- Kricketune - Natural Gift - TM83
-  (402, 40200, 363, 9, NULL, 2, NULL, NULL, 9002083, NULL, 39),
+  (402, 40200, 363, 9, NULL, 2, NULL, NULL, 9002083, NULL, 38),
   -- Kricketune - Swagger - TM87
-  (402, 40200, 207, 9, NULL, 2, NULL, NULL, 9002087, NULL, 40),
+  (402, 40200, 207, 9, NULL, 2, NULL, NULL, 9002087, NULL, 39),
   -- Kricketune - Substitute - TM90
-  (402, 40200, 164, 9, NULL, 2, NULL, NULL, 9002090, NULL, 41),
+  (402, 40200, 164, 9, NULL, 2, NULL, NULL, 9002090, NULL, 40),
   -- Kricketune - Cut - HM01
-  (402, 40200, 15, 9, NULL, 3, NULL, NULL, 9003001, NULL, 42),
+  (402, 40200, 15, 9, NULL, 3, NULL, NULL, 9003001, NULL, 41),
   -- Kricketune - Strength - HM04
-  (402, 40200, 70, 9, NULL, 3, NULL, NULL, 9003004, NULL, 43),
+  (402, 40200, 70, 9, NULL, 3, NULL, NULL, 9003004, NULL, 42),
   -- Kricketune - Rock Smash - HM06
-  (402, 40200, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 44),
+  (402, 40200, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 43),
   -- Kricketune - Snore - Tutor
-  (402, 40200, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 45),
+  (402, 40200, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 44),
   -- Kricketune - Mud-Slap - Tutor
-  (402, 40200, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 46),
+  (402, 40200, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 45),
   -- Kricketune - Fury Cutter - Tutor
-  (402, 40200, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
+  (402, 40200, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 46),
   -- Kricketune - Uproar - Tutor
-  (402, 40200, 253, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
+  (402, 40200, 253, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
   -- Kricketune - Knock Off - Tutor
-  (402, 40200, 282, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
+  (402, 40200, 282, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
   -- Kricketune - Endeavor - Tutor
-  (402, 40200, 283, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 50),
+  (402, 40200, 283, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
   -- Shinx - Tackle - Level 1
   (403, 40300, 33, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Shinx - Leer - Level 5
@@ -5567,64 +5565,62 @@ VALUES
   (449, 44900, 89, 9, NULL, 2, NULL, NULL, 9002026, NULL, 19),
   -- Hippopotas - Return - TM27
   (449, 44900, 216, 9, NULL, 2, NULL, NULL, 9002027, NULL, 20),
-  -- Hippopotas - Dig - TM28
-  (449, 44900, 91, 9, NULL, 2, NULL, NULL, 9002028, NULL, 21),
   -- Hippopotas - Double Team - TM32
-  (449, 44900, 104, 9, NULL, 2, NULL, NULL, 9002032, NULL, 22),
+  (449, 44900, 104, 9, NULL, 2, NULL, NULL, 9002032, NULL, 21),
   -- Hippopotas - Sandstorm - TM37
-  (449, 44900, 201, 9, NULL, 2, NULL, NULL, 9002037, NULL, 23),
+  (449, 44900, 201, 9, NULL, 2, NULL, NULL, 9002037, NULL, 22),
   -- Hippopotas - Rock Tomb - TM39
-  (449, 44900, 317, 9, NULL, 2, NULL, NULL, 9002039, NULL, 24),
+  (449, 44900, 317, 9, NULL, 2, NULL, NULL, 9002039, NULL, 23),
   -- Hippopotas - Facade - TM42
-  (449, 44900, 263, 9, NULL, 2, NULL, NULL, 9002042, NULL, 25),
+  (449, 44900, 263, 9, NULL, 2, NULL, NULL, 9002042, NULL, 24),
   -- Hippopotas - Secret Power - TM43
-  (449, 44900, 290, 9, NULL, 2, NULL, NULL, 9002043, NULL, 26),
+  (449, 44900, 290, 9, NULL, 2, NULL, NULL, 9002043, NULL, 25),
   -- Hippopotas - Rest - TM44
-  (449, 44900, 156, 9, NULL, 2, NULL, NULL, 9002044, NULL, 27),
+  (449, 44900, 156, 9, NULL, 2, NULL, NULL, 9002044, NULL, 26),
   -- Hippopotas - Attract - TM45
-  (449, 44900, 213, 9, NULL, 2, NULL, NULL, 9002045, NULL, 28),
+  (449, 44900, 213, 9, NULL, 2, NULL, NULL, 9002045, NULL, 27),
   -- Hippopotas - Endure - TM58
-  (449, 44900, 203, 9, NULL, 2, NULL, NULL, 9002058, NULL, 29),
+  (449, 44900, 203, 9, NULL, 2, NULL, NULL, 9002058, NULL, 28),
   -- Hippopotas - Stealth Rock - TM76
-  (449, 44900, 446, 9, NULL, 2, NULL, NULL, 9002076, NULL, 30),
+  (449, 44900, 446, 9, NULL, 2, NULL, NULL, 9002076, NULL, 29),
   -- Hippopotas - Captivate - TM78
-  (449, 44900, 445, 9, NULL, 2, NULL, NULL, 9002078, NULL, 31),
+  (449, 44900, 445, 9, NULL, 2, NULL, NULL, 9002078, NULL, 30),
   -- Hippopotas - Rock Slide - TM80
-  (449, 44900, 157, 9, NULL, 2, NULL, NULL, 9002080, NULL, 32),
+  (449, 44900, 157, 9, NULL, 2, NULL, NULL, 9002080, NULL, 31),
   -- Hippopotas - Sleep Talk - TM82
-  (449, 44900, 214, 9, NULL, 2, NULL, NULL, 9002082, NULL, 33),
+  (449, 44900, 214, 9, NULL, 2, NULL, NULL, 9002082, NULL, 32),
   -- Hippopotas - Natural Gift - TM83
-  (449, 44900, 363, 9, NULL, 2, NULL, NULL, 9002083, NULL, 34),
+  (449, 44900, 363, 9, NULL, 2, NULL, NULL, 9002083, NULL, 33),
   -- Hippopotas - Swagger - TM87
-  (449, 44900, 207, 9, NULL, 2, NULL, NULL, 9002087, NULL, 35),
+  (449, 44900, 207, 9, NULL, 2, NULL, NULL, 9002087, NULL, 34),
   -- Hippopotas - Substitute - TM90
-  (449, 44900, 164, 9, NULL, 2, NULL, NULL, 9002090, NULL, 36),
+  (449, 44900, 164, 9, NULL, 2, NULL, NULL, 9002090, NULL, 35),
   -- Hippopotas - Strength - HM04
-  (449, 44900, 70, 9, NULL, 3, NULL, NULL, 9003004, NULL, 37),
+  (449, 44900, 70, 9, NULL, 3, NULL, NULL, 9003004, NULL, 36),
   -- Hippopotas - Rock Smash - HM06
-  (449, 44900, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 38),
+  (449, 44900, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 37),
   -- Hippopotas - Body Slam - Egg
-  (449, 44900, 34, 9, NULL, 5, NULL, NULL, NULL, NULL, 39),
+  (449, 44900, 34, 9, NULL, 5, NULL, NULL, NULL, NULL, 38),
   -- Hippopotas - Curse - Egg
-  (449, 44900, 174, 9, NULL, 5, NULL, NULL, NULL, NULL, 40),
+  (449, 44900, 174, 9, NULL, 5, NULL, NULL, NULL, NULL, 39),
   -- Hippopotas - Stockpile - Egg
-  (449, 44900, 254, 9, NULL, 5, NULL, NULL, NULL, NULL, 41),
+  (449, 44900, 254, 9, NULL, 5, NULL, NULL, NULL, NULL, 40),
   -- Hippopotas - Spit Up - Egg
-  (449, 44900, 255, 9, NULL, 5, NULL, NULL, NULL, NULL, 42),
+  (449, 44900, 255, 9, NULL, 5, NULL, NULL, NULL, NULL, 41),
   -- Hippopotas - Swallow - Egg
-  (449, 44900, 256, 9, NULL, 5, NULL, NULL, NULL, NULL, 43),
+  (449, 44900, 256, 9, NULL, 5, NULL, NULL, NULL, NULL, 42),
   -- Hippopotas - Slack Off - Egg
-  (449, 44900, 303, 9, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  (449, 44900, 303, 9, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Hippopotas - Sand Tomb - Egg
-  (449, 44900, 328, 9, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  (449, 44900, 328, 9, NULL, 5, NULL, NULL, NULL, NULL, 44),
   -- Hippopotas - Snore - Tutor
-  (449, 44900, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 46),
+  (449, 44900, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 45),
   -- Hippopotas - Mud-Slap - Tutor
-  (449, 44900, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
+  (449, 44900, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 46),
   -- Hippopotas - Superpower - Tutor
-  (449, 44900, 276, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
+  (449, 44900, 276, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
   -- Hippopotas - Earth Power - Tutor
-  (449, 44900, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
+  (449, 44900, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
   -- Hippowdon - Sand Attack - Level 1
   (450, 45000, 28, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Hippowdon - Tackle - Level 1
@@ -5677,53 +5673,51 @@ VALUES
   (450, 45000, 89, 9, NULL, 2, NULL, NULL, 9002026, NULL, 25),
   -- Hippowdon - Return - TM27
   (450, 45000, 216, 9, NULL, 2, NULL, NULL, 9002027, NULL, 26),
-  -- Hippowdon - Dig - TM28
-  (450, 45000, 91, 9, NULL, 2, NULL, NULL, 9002028, NULL, 27),
   -- Hippowdon - Double Team - TM32
-  (450, 45000, 104, 9, NULL, 2, NULL, NULL, 9002032, NULL, 28),
+  (450, 45000, 104, 9, NULL, 2, NULL, NULL, 9002032, NULL, 27),
   -- Hippowdon - Sandstorm - TM37
-  (450, 45000, 201, 9, NULL, 2, NULL, NULL, 9002037, NULL, 29),
+  (450, 45000, 201, 9, NULL, 2, NULL, NULL, 9002037, NULL, 28),
   -- Hippowdon - Rock Tomb - TM39
-  (450, 45000, 317, 9, NULL, 2, NULL, NULL, 9002039, NULL, 30),
+  (450, 45000, 317, 9, NULL, 2, NULL, NULL, 9002039, NULL, 29),
   -- Hippowdon - Facade - TM42
-  (450, 45000, 263, 9, NULL, 2, NULL, NULL, 9002042, NULL, 31),
+  (450, 45000, 263, 9, NULL, 2, NULL, NULL, 9002042, NULL, 30),
   -- Hippowdon - Secret Power - TM43
-  (450, 45000, 290, 9, NULL, 2, NULL, NULL, 9002043, NULL, 32),
+  (450, 45000, 290, 9, NULL, 2, NULL, NULL, 9002043, NULL, 31),
   -- Hippowdon - Rest - TM44
-  (450, 45000, 156, 9, NULL, 2, NULL, NULL, 9002044, NULL, 33),
+  (450, 45000, 156, 9, NULL, 2, NULL, NULL, 9002044, NULL, 32),
   -- Hippowdon - Attract - TM45
-  (450, 45000, 213, 9, NULL, 2, NULL, NULL, 9002045, NULL, 34),
+  (450, 45000, 213, 9, NULL, 2, NULL, NULL, 9002045, NULL, 33),
   -- Hippowdon - Endure - TM58
-  (450, 45000, 203, 9, NULL, 2, NULL, NULL, 9002058, NULL, 35),
+  (450, 45000, 203, 9, NULL, 2, NULL, NULL, 9002058, NULL, 34),
   -- Hippowdon - Giga Impact - TM68
-  (450, 45000, 416, 9, NULL, 2, NULL, NULL, 9002068, NULL, 36),
+  (450, 45000, 416, 9, NULL, 2, NULL, NULL, 9002068, NULL, 35),
   -- Hippowdon - Stone Edge - TM71
-  (450, 45000, 444, 9, NULL, 2, NULL, NULL, 9002071, NULL, 37),
+  (450, 45000, 444, 9, NULL, 2, NULL, NULL, 9002071, NULL, 36),
   -- Hippowdon - Stealth Rock - TM76
-  (450, 45000, 446, 9, NULL, 2, NULL, NULL, 9002076, NULL, 38),
+  (450, 45000, 446, 9, NULL, 2, NULL, NULL, 9002076, NULL, 37),
   -- Hippowdon - Captivate - TM78
-  (450, 45000, 445, 9, NULL, 2, NULL, NULL, 9002078, NULL, 39),
+  (450, 45000, 445, 9, NULL, 2, NULL, NULL, 9002078, NULL, 38),
   -- Hippowdon - Rock Slide - TM80
-  (450, 45000, 157, 9, NULL, 2, NULL, NULL, 9002080, NULL, 40),
+  (450, 45000, 157, 9, NULL, 2, NULL, NULL, 9002080, NULL, 39),
   -- Hippowdon - Sleep Talk - TM82
-  (450, 45000, 214, 9, NULL, 2, NULL, NULL, 9002082, NULL, 41),
+  (450, 45000, 214, 9, NULL, 2, NULL, NULL, 9002082, NULL, 40),
   -- Hippowdon - Natural Gift - TM83
-  (450, 45000, 363, 9, NULL, 2, NULL, NULL, 9002083, NULL, 42),
+  (450, 45000, 363, 9, NULL, 2, NULL, NULL, 9002083, NULL, 41),
   -- Hippowdon - Swagger - TM87
-  (450, 45000, 207, 9, NULL, 2, NULL, NULL, 9002087, NULL, 43),
+  (450, 45000, 207, 9, NULL, 2, NULL, NULL, 9002087, NULL, 42),
   -- Hippowdon - Substitute - TM90
-  (450, 45000, 164, 9, NULL, 2, NULL, NULL, 9002090, NULL, 44),
+  (450, 45000, 164, 9, NULL, 2, NULL, NULL, 9002090, NULL, 43),
   -- Hippowdon - Strength - HM04
-  (450, 45000, 70, 9, NULL, 3, NULL, NULL, 9003004, NULL, 45),
+  (450, 45000, 70, 9, NULL, 3, NULL, NULL, 9003004, NULL, 44),
   -- Hippowdon - Rock Smash - HM06
-  (450, 45000, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 46),
+  (450, 45000, 249, 9, NULL, 3, NULL, NULL, 9003006, NULL, 45),
   -- Hippowdon - Snore - Tutor
-  (450, 45000, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
+  (450, 45000, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 46),
   -- Hippowdon - Mud-Slap - Tutor
-  (450, 45000, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
+  (450, 45000, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 47),
   -- Hippowdon - Superpower - Tutor
-  (450, 45000, 276, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
+  (450, 45000, 276, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 48),
   -- Hippowdon - Earth Power - Tutor
-  (450, 45000, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 50),
+  (450, 45000, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 49),
   -- Hippowdon - Iron Head - Tutor
-  (450, 45000, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 51);
+  (450, 45000, 442, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 50);

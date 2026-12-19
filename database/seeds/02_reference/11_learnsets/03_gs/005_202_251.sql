@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Gold / Silver
 -- Pokémon: #202-#251
--- Rows: 1828
+-- Rows: 1827
 -- Scope: level-up, TM, HM, and egg move acquisition rows. Crystal-only,
 -- tutor, event, transfer, impossible breeding, and prior-evolution sections
 -- are intentionally excluded from this Gold / Silver seed.
@@ -1137,12 +1137,10 @@ VALUES
   (216, 21600, 242, 3, NULL, 5, NULL, NULL, NULL, NULL, 43),
   -- Teddiursa - Focus Energy - Egg Move
   (216, 21600, 116, 3, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Teddiursa - Metal Claw - Egg Move
-  (216, 21600, 232, 3, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Teddiursa - Seismic Toss - Egg Move
-  (216, 21600, 69, 3, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  (216, 21600, 69, 3, NULL, 5, NULL, NULL, NULL, NULL, 45),
   -- Teddiursa - Take Down - Egg Move
-  (216, 21600, 36, 3, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  (216, 21600, 36, 3, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Ursaring - Scratch - Level 1
   (217, 21700, 10, 3, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Ursaring - Leer - Level 1

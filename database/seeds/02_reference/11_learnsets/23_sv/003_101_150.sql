@@ -2150,6 +2150,8 @@ INSERT INTO reference.pokemon_learnsets (
   (126, 12600, 266, 23, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Magmar - Belch - Egg
   (126, 12600, 562, 23, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  -- Magmar - Focus Punch - Egg
+  (126, 12600, 264, 23, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Tauros - Tackle - Level 1
   (128, 12800, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tauros - Tail Whip - Level 1

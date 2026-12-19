@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Platinum
 -- Pokémon: #101-#151
--- Rows: 3255
+-- Rows: 3254
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Platinum seed.
@@ -487,34 +487,32 @@ VALUES
   (104, 10400, 187, 9, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Cubone - Perish Song - Egg
   (104, 10400, 195, 9, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Cubone - Detect - Egg
-  (104, 10400, 197, 9, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Cubone - Ancient Power - Egg
-  (104, 10400, 246, 9, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (104, 10400, 246, 9, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Cubone - Iron Head - Egg
-  (104, 10400, 442, 9, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (104, 10400, 442, 9, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Cubone - Fire Punch - Tutor
-  (104, 10400, 7, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
+  (104, 10400, 7, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
   -- Cubone - Thunder Punch - Tutor
-  (104, 10400, 9, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
+  (104, 10400, 9, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
   -- Cubone - Snore - Tutor
-  (104, 10400, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
+  (104, 10400, 173, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
   -- Cubone - Mud-Slap - Tutor
-  (104, 10400, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
+  (104, 10400, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
   -- Cubone - Icy Wind - Tutor
-  (104, 10400, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
+  (104, 10400, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
   -- Cubone - Fury Cutter - Tutor
-  (104, 10400, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
+  (104, 10400, 210, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
   -- Cubone - Uproar - Tutor
-  (104, 10400, 253, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
+  (104, 10400, 253, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
   -- Cubone - Knock Off - Tutor
-  (104, 10400, 282, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 70),
+  (104, 10400, 282, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
   -- Cubone - Endeavor - Tutor
-  (104, 10400, 283, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 71),
+  (104, 10400, 283, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 70),
   -- Cubone - Iron Defense - Tutor
-  (104, 10400, 334, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 72),
+  (104, 10400, 334, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 71),
   -- Cubone - Earth Power - Tutor
-  (104, 10400, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 73),
+  (104, 10400, 414, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 72),
   -- Marowak - Headbutt - Level 1
   (105, 10500, 29, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Marowak - Tail Whip - Level 1

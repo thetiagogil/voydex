@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black / White
 -- Pokémon: #202-#251
--- Rows: 2690
+-- Rows: 2689
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black / White seed.
@@ -1416,100 +1416,98 @@ VALUES
   (214, 21400, 224, 11, NULL, 1, 55, NULL, NULL, NULL, 14),
   -- Heracross - Toxic - TM06
   (214, 21400, 92, 11, NULL, 2, NULL, NULL, 11002006, NULL, 15),
-  -- Heracross - Bulk Up - TM08
-  (214, 21400, 339, 11, NULL, 2, NULL, NULL, 11002008, NULL, 16),
   -- Heracross - Venoshock - TM09
-  (214, 21400, 474, 11, NULL, 2, NULL, NULL, 11002009, NULL, 17),
+  (214, 21400, 474, 11, NULL, 2, NULL, NULL, 11002009, NULL, 16),
   -- Heracross - Hidden Power - TM10
-  (214, 21400, 237, 11, NULL, 2, NULL, NULL, 11002010, NULL, 18),
+  (214, 21400, 237, 11, NULL, 2, NULL, NULL, 11002010, NULL, 17),
   -- Heracross - Sunny Day - TM11
-  (214, 21400, 241, 11, NULL, 2, NULL, NULL, 11002011, NULL, 19),
+  (214, 21400, 241, 11, NULL, 2, NULL, NULL, 11002011, NULL, 18),
   -- Heracross - Hyper Beam - TM15
-  (214, 21400, 63, 11, NULL, 2, NULL, NULL, 11002015, NULL, 20),
+  (214, 21400, 63, 11, NULL, 2, NULL, NULL, 11002015, NULL, 19),
   -- Heracross - Protect - TM17
-  (214, 21400, 182, 11, NULL, 2, NULL, NULL, 11002017, NULL, 21),
+  (214, 21400, 182, 11, NULL, 2, NULL, NULL, 11002017, NULL, 20),
   -- Heracross - Rain Dance - TM18
-  (214, 21400, 240, 11, NULL, 2, NULL, NULL, 11002018, NULL, 22),
+  (214, 21400, 240, 11, NULL, 2, NULL, NULL, 11002018, NULL, 21),
   -- Heracross - Frustration - TM21
-  (214, 21400, 218, 11, NULL, 2, NULL, NULL, 11002021, NULL, 23),
+  (214, 21400, 218, 11, NULL, 2, NULL, NULL, 11002021, NULL, 22),
   -- Heracross - Smack Down - TM23
-  (214, 21400, 479, 11, NULL, 2, NULL, NULL, 11002023, NULL, 24),
+  (214, 21400, 479, 11, NULL, 2, NULL, NULL, 11002023, NULL, 23),
   -- Heracross - Earthquake - TM26
-  (214, 21400, 89, 11, NULL, 2, NULL, NULL, 11002026, NULL, 25),
+  (214, 21400, 89, 11, NULL, 2, NULL, NULL, 11002026, NULL, 24),
   -- Heracross - Return - TM27
-  (214, 21400, 216, 11, NULL, 2, NULL, NULL, 11002027, NULL, 26),
+  (214, 21400, 216, 11, NULL, 2, NULL, NULL, 11002027, NULL, 25),
   -- Heracross - Dig - TM28
-  (214, 21400, 91, 11, NULL, 2, NULL, NULL, 11002028, NULL, 27),
+  (214, 21400, 91, 11, NULL, 2, NULL, NULL, 11002028, NULL, 26),
   -- Heracross - Brick Break - TM31
-  (214, 21400, 280, 11, NULL, 2, NULL, NULL, 11002031, NULL, 28),
+  (214, 21400, 280, 11, NULL, 2, NULL, NULL, 11002031, NULL, 27),
   -- Heracross - Double Team - TM32
-  (214, 21400, 104, 11, NULL, 2, NULL, NULL, 11002032, NULL, 29),
+  (214, 21400, 104, 11, NULL, 2, NULL, NULL, 11002032, NULL, 28),
   -- Heracross - Rock Tomb - TM39
-  (214, 21400, 317, 11, NULL, 2, NULL, NULL, 11002039, NULL, 30),
+  (214, 21400, 317, 11, NULL, 2, NULL, NULL, 11002039, NULL, 29),
   -- Heracross - Aerial Ace - TM40
-  (214, 21400, 332, 11, NULL, 2, NULL, NULL, 11002040, NULL, 31),
+  (214, 21400, 332, 11, NULL, 2, NULL, NULL, 11002040, NULL, 30),
   -- Heracross - Facade - TM42
-  (214, 21400, 263, 11, NULL, 2, NULL, NULL, 11002042, NULL, 32),
+  (214, 21400, 263, 11, NULL, 2, NULL, NULL, 11002042, NULL, 31),
   -- Heracross - Rest - TM44
-  (214, 21400, 156, 11, NULL, 2, NULL, NULL, 11002044, NULL, 33),
+  (214, 21400, 156, 11, NULL, 2, NULL, NULL, 11002044, NULL, 32),
   -- Heracross - Attract - TM45
-  (214, 21400, 213, 11, NULL, 2, NULL, NULL, 11002045, NULL, 34),
+  (214, 21400, 213, 11, NULL, 2, NULL, NULL, 11002045, NULL, 33),
   -- Heracross - Thief - TM46
-  (214, 21400, 168, 11, NULL, 2, NULL, NULL, 11002046, NULL, 35),
+  (214, 21400, 168, 11, NULL, 2, NULL, NULL, 11002046, NULL, 34),
   -- Heracross - Round - TM48
-  (214, 21400, 496, 11, NULL, 2, NULL, NULL, 11002048, NULL, 36),
+  (214, 21400, 496, 11, NULL, 2, NULL, NULL, 11002048, NULL, 35),
   -- Heracross - Focus Blast - TM52
-  (214, 21400, 411, 11, NULL, 2, NULL, NULL, 11002052, NULL, 37),
+  (214, 21400, 411, 11, NULL, 2, NULL, NULL, 11002052, NULL, 36),
   -- Heracross - False Swipe - TM54
-  (214, 21400, 206, 11, NULL, 2, NULL, NULL, 11002054, NULL, 38),
+  (214, 21400, 206, 11, NULL, 2, NULL, NULL, 11002054, NULL, 37),
   -- Heracross - Fling - TM56
-  (214, 21400, 374, 11, NULL, 2, NULL, NULL, 11002056, NULL, 39),
+  (214, 21400, 374, 11, NULL, 2, NULL, NULL, 11002056, NULL, 38),
   -- Heracross - Shadow Claw - TM65
-  (214, 21400, 421, 11, NULL, 2, NULL, NULL, 11002065, NULL, 40),
+  (214, 21400, 421, 11, NULL, 2, NULL, NULL, 11002065, NULL, 39),
   -- Heracross - Retaliate - TM67
-  (214, 21400, 514, 11, NULL, 2, NULL, NULL, 11002067, NULL, 41),
+  (214, 21400, 514, 11, NULL, 2, NULL, NULL, 11002067, NULL, 40),
   -- Heracross - Giga Impact - TM68
-  (214, 21400, 416, 11, NULL, 2, NULL, NULL, 11002068, NULL, 42),
+  (214, 21400, 416, 11, NULL, 2, NULL, NULL, 11002068, NULL, 41),
   -- Heracross - Stone Edge - TM71
-  (214, 21400, 444, 11, NULL, 2, NULL, NULL, 11002071, NULL, 43),
+  (214, 21400, 444, 11, NULL, 2, NULL, NULL, 11002071, NULL, 42),
   -- Heracross - Swords Dance - TM75
-  (214, 21400, 14, 11, NULL, 2, NULL, NULL, 11002075, NULL, 44),
+  (214, 21400, 14, 11, NULL, 2, NULL, NULL, 11002075, NULL, 43),
   -- Heracross - Struggle Bug - TM76
-  (214, 21400, 522, 11, NULL, 2, NULL, NULL, 11002076, NULL, 45),
+  (214, 21400, 522, 11, NULL, 2, NULL, NULL, 11002076, NULL, 44),
   -- Heracross - Bulldoze - TM78
-  (214, 21400, 523, 11, NULL, 2, NULL, NULL, 11002078, NULL, 46),
+  (214, 21400, 523, 11, NULL, 2, NULL, NULL, 11002078, NULL, 45),
   -- Heracross - Rock Slide - TM80
-  (214, 21400, 157, 11, NULL, 2, NULL, NULL, 11002080, NULL, 47),
+  (214, 21400, 157, 11, NULL, 2, NULL, NULL, 11002080, NULL, 46),
   -- Heracross - Work Up - TM83
-  (214, 21400, 526, 11, NULL, 2, NULL, NULL, 11002083, NULL, 48),
+  (214, 21400, 526, 11, NULL, 2, NULL, NULL, 11002083, NULL, 47),
   -- Heracross - Swagger - TM87
-  (214, 21400, 207, 11, NULL, 2, NULL, NULL, 11002087, NULL, 49),
+  (214, 21400, 207, 11, NULL, 2, NULL, NULL, 11002087, NULL, 48),
   -- Heracross - Substitute - TM90
-  (214, 21400, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 50),
+  (214, 21400, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 49),
   -- Heracross - Rock Smash - TM94
-  (214, 21400, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 51),
+  (214, 21400, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 50),
   -- Heracross - Cut - HM01
-  (214, 21400, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 52),
+  (214, 21400, 15, 11, NULL, 3, NULL, NULL, 11003001, NULL, 51),
   -- Heracross - Strength - HM04
-  (214, 21400, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 53),
+  (214, 21400, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 52),
   -- Heracross - Bide - Egg Move
-  (214, 21400, 117, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (214, 21400, 117, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Heracross - Double-Edge - Egg Move
-  (214, 21400, 38, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (214, 21400, 38, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Heracross - Flail - Egg Move
-  (214, 21400, 175, 11, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (214, 21400, 175, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Heracross - Focus Punch - Egg Move
-  (214, 21400, 264, 11, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (214, 21400, 264, 11, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Heracross - Harden - Egg Move
-  (214, 21400, 106, 11, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (214, 21400, 106, 11, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Heracross - Megahorn - Egg Move
-  (214, 21400, 224, 11, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (214, 21400, 224, 11, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Heracross - Pursuit - Egg Move
-  (214, 21400, 228, 11, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (214, 21400, 228, 11, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Heracross - Revenge - Egg Move
-  (214, 21400, 279, 11, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (214, 21400, 279, 11, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Heracross - Seismic Toss - Egg Move
-  (214, 21400, 69, 11, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (214, 21400, 69, 11, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Sneasel - Scratch - Level 1
   (215, 21500, 10, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Sneasel - Leer - Level 1

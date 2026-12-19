@@ -37,336 +37,310 @@ INSERT INTO reference.pokemon_learnsets (
   (901, 90100, 313, 23, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Ursaluna - Covet - Level 1
   (901, 90100, 343, 23, NULL, 1, 1, NULL, NULL, NULL, 5),
-  -- Ursaluna - Headlong Rush - Level 1
-  (901, 90100, 838, 23, NULL, 1, 1, NULL, NULL, NULL, 6),
   -- Ursaluna - Fury Swipes - Level 8
-  (901, 90100, 154, 23, NULL, 1, 8, NULL, NULL, NULL, 7),
+  (901, 90100, 154, 23, NULL, 1, 8, NULL, NULL, NULL, 6),
   -- Ursaluna - Payback - Level 13
-  (901, 90100, 371, 23, NULL, 1, 13, NULL, NULL, NULL, 8),
-  -- Ursaluna - Harden - Level 17
-  (901, 90100, 106, 23, NULL, 1, 17, NULL, NULL, NULL, 9),
+  (901, 90100, 371, 23, NULL, 1, 13, NULL, NULL, NULL, 7),
   -- Ursaluna - Sweet Scent - Level 17
-  (901, 90100, 230, 23, NULL, 1, 17, NULL, NULL, NULL, 10),
+  (901, 90100, 230, 23, NULL, 1, 17, NULL, NULL, NULL, 8),
   -- Ursaluna - Slash - Level 22
-  (901, 90100, 163, 23, NULL, 1, 22, NULL, NULL, NULL, 11),
+  (901, 90100, 163, 23, NULL, 1, 22, NULL, NULL, NULL, 9),
   -- Ursaluna - Play Nice - Level 25
-  (901, 90100, 589, 23, NULL, 1, 25, NULL, NULL, NULL, 12),
+  (901, 90100, 589, 23, NULL, 1, 25, NULL, NULL, NULL, 10),
   -- Ursaluna - Play Rough - Level 29
-  (901, 90100, 583, 23, NULL, 1, 29, NULL, NULL, NULL, 13),
+  (901, 90100, 583, 23, NULL, 1, 29, NULL, NULL, NULL, 11),
   -- Ursaluna - Scary Face - Level 35
-  (901, 90100, 184, 23, NULL, 1, 35, NULL, NULL, NULL, 14),
+  (901, 90100, 184, 23, NULL, 1, 35, NULL, NULL, NULL, 12),
   -- Ursaluna - Rest - Level 41
-  (901, 90100, 156, 23, NULL, 1, 41, NULL, NULL, NULL, 15),
+  (901, 90100, 156, 23, NULL, 1, 41, NULL, NULL, NULL, 13),
   -- Ursaluna - Snore - Level 41
-  (901, 90100, 173, 23, NULL, 1, 41, NULL, NULL, NULL, 16),
-  -- Ursaluna - Earth Power - Level 48
-  (901, 90100, 414, 23, NULL, 1, 48, NULL, NULL, NULL, 17),
+  (901, 90100, 173, 23, NULL, 1, 41, NULL, NULL, NULL, 14),
   -- Ursaluna - High Horsepower - Level 48
-  (901, 90100, 667, 23, NULL, 1, 48, NULL, NULL, NULL, 18),
+  (901, 90100, 667, 23, NULL, 1, 48, NULL, NULL, NULL, 15),
   -- Ursaluna - Thrash - Level 56
-  (901, 90100, 37, 23, NULL, 1, 56, NULL, NULL, NULL, 19),
-  -- Ursaluna - Moonblast - Level 56
-  (901, 90100, 585, 23, NULL, 1, 56, NULL, NULL, NULL, 20),
+  (901, 90100, 37, 23, NULL, 1, 56, NULL, NULL, NULL, 16),
   -- Ursaluna - Hammer Arm - Level 64
-  (901, 90100, 359, 23, NULL, 1, 64, NULL, NULL, NULL, 21),
-  -- Ursaluna - Blood Moon - Level 70
-  (901, 90100, 901, 23, NULL, 1, 70, NULL, NULL, NULL, 22),
+  (901, 90100, 359, 23, NULL, 1, 64, NULL, NULL, NULL, 17),
   -- Ursaluna - Take Down - TM001
-  (901, 90100, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 23),
+  (901, 90100, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 18),
   -- Ursaluna - Charm - TM002
-  (901, 90100, 204, 23, NULL, 2, NULL, NULL, 23002002, NULL, 24),
+  (901, 90100, 204, 23, NULL, 2, NULL, NULL, 23002002, NULL, 19),
   -- Ursaluna - Fake Tears - TM003
-  (901, 90100, 313, 23, NULL, 2, NULL, NULL, 23002003, NULL, 25),
+  (901, 90100, 313, 23, NULL, 2, NULL, NULL, 23002003, NULL, 20),
   -- Ursaluna - Scary Face - TM006
-  (901, 90100, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 26),
+  (901, 90100, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 21),
   -- Ursaluna - Protect - TM007
-  (901, 90100, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 27),
+  (901, 90100, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 22),
   -- Ursaluna - Low Kick - TM012
-  (901, 90100, 67, 23, NULL, 2, NULL, NULL, 23002012, NULL, 28),
+  (901, 90100, 67, 23, NULL, 2, NULL, NULL, 23002012, NULL, 23),
   -- Ursaluna - Thief - TM018
-  (901, 90100, 168, 23, NULL, 2, NULL, NULL, 23002018, NULL, 29),
+  (901, 90100, 168, 23, NULL, 2, NULL, NULL, 23002018, NULL, 24),
   -- Ursaluna - Trailblaze - TM020
-  (901, 90100, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 30),
+  (901, 90100, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 25),
   -- Ursaluna - Facade - TM025
-  (901, 90100, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 31),
+  (901, 90100, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 26),
   -- Ursaluna - Aerial Ace - TM027
-  (901, 90100, 332, 23, NULL, 2, NULL, NULL, 23002027, NULL, 32),
+  (901, 90100, 332, 23, NULL, 2, NULL, NULL, 23002027, NULL, 27),
   -- Ursaluna - Bulldoze - TM028
-  (901, 90100, 523, 23, NULL, 2, NULL, NULL, 23002028, NULL, 33),
+  (901, 90100, 523, 23, NULL, 2, NULL, NULL, 23002028, NULL, 28),
   -- Ursaluna - Metal Claw - TM031
-  (901, 90100, 232, 23, NULL, 2, NULL, NULL, 23002031, NULL, 34),
+  (901, 90100, 232, 23, NULL, 2, NULL, NULL, 23002031, NULL, 29),
   -- Ursaluna - Swift - TM032
-  (901, 90100, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 35),
+  (901, 90100, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 30),
   -- Ursaluna - Rock Tomb - TM036
-  (901, 90100, 317, 23, NULL, 2, NULL, NULL, 23002036, NULL, 36),
+  (901, 90100, 317, 23, NULL, 2, NULL, NULL, 23002036, NULL, 31),
   -- Ursaluna - Fling - TM043
-  (901, 90100, 374, 23, NULL, 2, NULL, NULL, 23002043, NULL, 37),
+  (901, 90100, 374, 23, NULL, 2, NULL, NULL, 23002043, NULL, 32),
   -- Ursaluna - Avalanche - TM046
-  (901, 90100, 419, 23, NULL, 2, NULL, NULL, 23002046, NULL, 38),
+  (901, 90100, 419, 23, NULL, 2, NULL, NULL, 23002046, NULL, 33),
   -- Ursaluna - Endure - TM047
-  (901, 90100, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 39),
+  (901, 90100, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 34),
   -- Ursaluna - Sunny Day - TM049
-  (901, 90100, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 40),
+  (901, 90100, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 35),
   -- Ursaluna - Rain Dance - TM050
-  (901, 90100, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 41),
+  (901, 90100, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 36),
   -- Ursaluna - Dig - TM055
-  (901, 90100, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 42),
+  (901, 90100, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 37),
   -- Ursaluna - Brick Break - TM058
-  (901, 90100, 280, 23, NULL, 2, NULL, NULL, 23002058, NULL, 43),
+  (901, 90100, 280, 23, NULL, 2, NULL, NULL, 23002058, NULL, 38),
   -- Ursaluna - Shadow Claw - TM061
-  (901, 90100, 421, 23, NULL, 2, NULL, NULL, 23002061, NULL, 44),
+  (901, 90100, 421, 23, NULL, 2, NULL, NULL, 23002061, NULL, 39),
   -- Ursaluna - Bulk Up - TM064
-  (901, 90100, 339, 23, NULL, 2, NULL, NULL, 23002064, NULL, 45),
+  (901, 90100, 339, 23, NULL, 2, NULL, NULL, 23002064, NULL, 40),
   -- Ursaluna - Body Slam - TM066
-  (901, 90100, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 46),
+  (901, 90100, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 41),
   -- Ursaluna - Fire Punch - TM067
-  (901, 90100, 7, 23, NULL, 2, NULL, NULL, 23002067, NULL, 47),
+  (901, 90100, 7, 23, NULL, 2, NULL, NULL, 23002067, NULL, 42),
   -- Ursaluna - Thunder Punch - TM068
-  (901, 90100, 9, 23, NULL, 2, NULL, NULL, 23002068, NULL, 48),
+  (901, 90100, 9, 23, NULL, 2, NULL, NULL, 23002068, NULL, 43),
   -- Ursaluna - Ice Punch - TM069
-  (901, 90100, 8, 23, NULL, 2, NULL, NULL, 23002069, NULL, 49),
+  (901, 90100, 8, 23, NULL, 2, NULL, NULL, 23002069, NULL, 44),
   -- Ursaluna - Sleep Talk - TM070
-  (901, 90100, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 50),
+  (901, 90100, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 45),
   -- Ursaluna - Seed Bomb - TM071
-  (901, 90100, 402, 23, NULL, 2, NULL, NULL, 23002071, NULL, 51),
+  (901, 90100, 402, 23, NULL, 2, NULL, NULL, 23002071, NULL, 46),
   -- Ursaluna - Drain Punch - TM073
-  (901, 90100, 409, 23, NULL, 2, NULL, NULL, 23002073, NULL, 52),
+  (901, 90100, 409, 23, NULL, 2, NULL, NULL, 23002073, NULL, 47),
   -- Ursaluna - Metronome - TM080
-  (901, 90100, 118, 23, NULL, 2, NULL, NULL, 23002080, NULL, 53),
+  (901, 90100, 118, 23, NULL, 2, NULL, NULL, 23002080, NULL, 48),
   -- Ursaluna - Stomping Tantrum - TM084
-  (901, 90100, 707, 23, NULL, 2, NULL, NULL, 23002084, NULL, 54),
+  (901, 90100, 707, 23, NULL, 2, NULL, NULL, 23002084, NULL, 49),
   -- Ursaluna - Rest - TM085
-  (901, 90100, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 55),
+  (901, 90100, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 50),
   -- Ursaluna - Rock Slide - TM086
-  (901, 90100, 157, 23, NULL, 2, NULL, NULL, 23002086, NULL, 56),
+  (901, 90100, 157, 23, NULL, 2, NULL, NULL, 23002086, NULL, 51),
   -- Ursaluna - Taunt - TM087
-  (901, 90100, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 57),
+  (901, 90100, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 52),
   -- Ursaluna - Swords Dance - TM088
-  (901, 90100, 14, 23, NULL, 2, NULL, NULL, 23002088, NULL, 58),
+  (901, 90100, 14, 23, NULL, 2, NULL, NULL, 23002088, NULL, 53),
   -- Ursaluna - Body Press - TM089
-  (901, 90100, 776, 23, NULL, 2, NULL, NULL, 23002089, NULL, 59),
+  (901, 90100, 776, 23, NULL, 2, NULL, NULL, 23002089, NULL, 54),
   -- Ursaluna - Gunk Shot - TM102
-  (901, 90100, 441, 23, NULL, 2, NULL, NULL, 23002102, NULL, 60),
+  (901, 90100, 441, 23, NULL, 2, NULL, NULL, 23002102, NULL, 55),
   -- Ursaluna - Substitute - TM103
-  (901, 90100, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 61),
+  (901, 90100, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 56),
   -- Ursaluna - Crunch - TM108
-  (901, 90100, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 62),
+  (901, 90100, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 57),
   -- Ursaluna - Hyper Voice - TM117
-  (901, 90100, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 63),
+  (901, 90100, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 58),
   -- Ursaluna - Heavy Slam - TM121
-  (901, 90100, 484, 23, NULL, 2, NULL, NULL, 23002121, NULL, 64),
+  (901, 90100, 484, 23, NULL, 2, NULL, NULL, 23002121, NULL, 59),
   -- Ursaluna - Play Rough - TM127
-  (901, 90100, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 65),
+  (901, 90100, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 60),
   -- Ursaluna - Helping Hand - TM130
-  (901, 90100, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 66),
+  (901, 90100, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 61),
   -- Ursaluna - Earth Power - TM133
-  (901, 90100, 414, 23, NULL, 2, NULL, NULL, 23002133, NULL, 67),
+  (901, 90100, 414, 23, NULL, 2, NULL, NULL, 23002133, NULL, 62),
   -- Ursaluna - Earthquake - TM149
-  (901, 90100, 89, 23, NULL, 2, NULL, NULL, 23002149, NULL, 68),
+  (901, 90100, 89, 23, NULL, 2, NULL, NULL, 23002149, NULL, 63),
   -- Ursaluna - Stone Edge - TM150
-  (901, 90100, 444, 23, NULL, 2, NULL, NULL, 23002150, NULL, 69),
+  (901, 90100, 444, 23, NULL, 2, NULL, NULL, 23002150, NULL, 64),
   -- Ursaluna - Giga Impact - TM152
-  (901, 90100, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 70),
+  (901, 90100, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 65),
   -- Ursaluna - Hyper Beam - TM163
-  (901, 90100, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 71),
+  (901, 90100, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 66),
   -- Ursaluna - Close Combat - TM167
-  (901, 90100, 370, 23, NULL, 2, NULL, NULL, 23002167, NULL, 72),
+  (901, 90100, 370, 23, NULL, 2, NULL, NULL, 23002167, NULL, 67),
   -- Ursaluna - Tera Blast - TM171
-  (901, 90100, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 73),
+  (901, 90100, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 68),
   -- Ursaluna - Double-Edge - Egg
-  (901, 90100, 38, 23, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  (901, 90100, 38, 23, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Ursaluna - Counter - Egg
-  (901, 90100, 68, 23, NULL, 5, NULL, NULL, NULL, NULL, 75),
+  (901, 90100, 68, 23, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Ursaluna - Seismic Toss - Egg
-  (901, 90100, 69, 23, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (901, 90100, 69, 23, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Ursaluna - Belly Drum - Egg
-  (901, 90100, 187, 23, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (901, 90100, 187, 23, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Ursaluna - Fury Cutter - Egg
-  (901, 90100, 210, 23, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  (901, 90100, 210, 23, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Ursaluna - Metal Claw - Egg
-  (901, 90100, 232, 23, NULL, 5, NULL, NULL, NULL, NULL, 79),
+  (901, 90100, 232, 23, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Ursaluna - Cross Chop - Egg
-  (901, 90100, 238, 23, NULL, 5, NULL, NULL, NULL, NULL, 80),
+  (901, 90100, 238, 23, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Ursaluna - Crunch - Egg
-  (901, 90100, 242, 23, NULL, 5, NULL, NULL, NULL, NULL, 81),
+  (901, 90100, 242, 23, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Ursaluna - Yawn - Egg
-  (901, 90100, 281, 23, NULL, 5, NULL, NULL, NULL, NULL, 82),
+  (901, 90100, 281, 23, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Ursaluna - Fake Tears - Egg
-  (901, 90100, 313, 23, NULL, 5, NULL, NULL, NULL, NULL, 83),
+  (901, 90100, 313, 23, NULL, 5, NULL, NULL, NULL, NULL, 78),
   -- Ursaluna - Close Combat - Egg
-  (901, 90100, 370, 23, NULL, 5, NULL, NULL, NULL, NULL, 84),
+  (901, 90100, 370, 23, NULL, 5, NULL, NULL, NULL, NULL, 79),
   -- Ursaluna - Night Slash - Egg
-  (901, 90100, 400, 23, NULL, 5, NULL, NULL, NULL, NULL, 85),
+  (901, 90100, 400, 23, NULL, 5, NULL, NULL, NULL, NULL, 80),
   -- Ursaluna - Headlong Rush - Evolution
-  (901, 90100, 838, 23, NULL, 7, NULL, NULL, NULL, NULL, 86),
-  -- Ursaluna - Moonlight - Reminder
-  (901, 90100, 236, 23, NULL, 9, NULL, NULL, NULL, NULL, 87),
+  (901, 90100, 838, 23, NULL, 7, NULL, NULL, NULL, NULL, 81),
   -- Ursaluna (Bloodmoon) - Scratch - Level 1
   (901, 90101, 10, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Ursaluna (Bloodmoon) - Leer - Level 1
   (901, 90101, 43, 23, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Ursaluna (Bloodmoon) - Lick - Level 1
   (901, 90101, 122, 23, NULL, 1, 1, NULL, NULL, NULL, 3),
-  -- Ursaluna (Bloodmoon) - Fake Tears - Level 1
-  (901, 90101, 313, 23, NULL, 1, 1, NULL, NULL, NULL, 4),
-  -- Ursaluna (Bloodmoon) - Covet - Level 1
-  (901, 90101, 343, 23, NULL, 1, 1, NULL, NULL, NULL, 5),
   -- Ursaluna (Bloodmoon) - Headlong Rush - Level 1
-  (901, 90101, 838, 23, NULL, 1, 1, NULL, NULL, NULL, 6),
+  (901, 90101, 838, 23, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Ursaluna (Bloodmoon) - Fury Swipes - Level 8
-  (901, 90101, 154, 23, NULL, 1, 8, NULL, NULL, NULL, 7),
+  (901, 90101, 154, 23, NULL, 1, 8, NULL, NULL, NULL, 5),
   -- Ursaluna (Bloodmoon) - Payback - Level 13
-  (901, 90101, 371, 23, NULL, 1, 13, NULL, NULL, NULL, 8),
+  (901, 90101, 371, 23, NULL, 1, 13, NULL, NULL, NULL, 6),
   -- Ursaluna (Bloodmoon) - Harden - Level 17
-  (901, 90101, 106, 23, NULL, 1, 17, NULL, NULL, NULL, 9),
-  -- Ursaluna (Bloodmoon) - Sweet Scent - Level 17
-  (901, 90101, 230, 23, NULL, 1, 17, NULL, NULL, NULL, 10),
+  (901, 90101, 106, 23, NULL, 1, 17, NULL, NULL, NULL, 7),
   -- Ursaluna (Bloodmoon) - Slash - Level 22
-  (901, 90101, 163, 23, NULL, 1, 22, NULL, NULL, NULL, 11),
+  (901, 90101, 163, 23, NULL, 1, 22, NULL, NULL, NULL, 8),
   -- Ursaluna (Bloodmoon) - Play Nice - Level 25
-  (901, 90101, 589, 23, NULL, 1, 25, NULL, NULL, NULL, 12),
-  -- Ursaluna (Bloodmoon) - Play Rough - Level 29
-  (901, 90101, 583, 23, NULL, 1, 29, NULL, NULL, NULL, 13),
+  (901, 90101, 589, 23, NULL, 1, 25, NULL, NULL, NULL, 9),
   -- Ursaluna (Bloodmoon) - Scary Face - Level 35
-  (901, 90101, 184, 23, NULL, 1, 35, NULL, NULL, NULL, 14),
+  (901, 90101, 184, 23, NULL, 1, 35, NULL, NULL, NULL, 10),
   -- Ursaluna (Bloodmoon) - Rest - Level 41
-  (901, 90101, 156, 23, NULL, 1, 41, NULL, NULL, NULL, 15),
+  (901, 90101, 156, 23, NULL, 1, 41, NULL, NULL, NULL, 11),
   -- Ursaluna (Bloodmoon) - Snore - Level 41
-  (901, 90101, 173, 23, NULL, 1, 41, NULL, NULL, NULL, 16),
+  (901, 90101, 173, 23, NULL, 1, 41, NULL, NULL, NULL, 12),
   -- Ursaluna (Bloodmoon) - Earth Power - Level 48
-  (901, 90101, 414, 23, NULL, 1, 48, NULL, NULL, NULL, 17),
-  -- Ursaluna (Bloodmoon) - High Horsepower - Level 48
-  (901, 90101, 667, 23, NULL, 1, 48, NULL, NULL, NULL, 18),
-  -- Ursaluna (Bloodmoon) - Thrash - Level 56
-  (901, 90101, 37, 23, NULL, 1, 56, NULL, NULL, NULL, 19),
+  (901, 90101, 414, 23, NULL, 1, 48, NULL, NULL, NULL, 13),
   -- Ursaluna (Bloodmoon) - Moonblast - Level 56
-  (901, 90101, 585, 23, NULL, 1, 56, NULL, NULL, NULL, 20),
+  (901, 90101, 585, 23, NULL, 1, 56, NULL, NULL, NULL, 14),
   -- Ursaluna (Bloodmoon) - Hammer Arm - Level 64
-  (901, 90101, 359, 23, NULL, 1, 64, NULL, NULL, NULL, 21),
+  (901, 90101, 359, 23, NULL, 1, 64, NULL, NULL, NULL, 15),
   -- Ursaluna (Bloodmoon) - Blood Moon - Level 70
-  (901, 90101, 901, 23, NULL, 1, 70, NULL, NULL, NULL, 22),
+  (901, 90101, 901, 23, NULL, 1, 70, NULL, NULL, NULL, 16),
   -- Ursaluna (Bloodmoon) - Take Down - TM001
-  (901, 90101, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 23),
+  (901, 90101, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 17),
   -- Ursaluna (Bloodmoon) - Scary Face - TM006
-  (901, 90101, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 24),
+  (901, 90101, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 18),
   -- Ursaluna (Bloodmoon) - Protect - TM007
-  (901, 90101, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 25),
+  (901, 90101, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 19),
   -- Ursaluna (Bloodmoon) - Low Kick - TM012
-  (901, 90101, 67, 23, NULL, 2, NULL, NULL, 23002012, NULL, 26),
+  (901, 90101, 67, 23, NULL, 2, NULL, NULL, 23002012, NULL, 20),
   -- Ursaluna (Bloodmoon) - Thief - TM018
-  (901, 90101, 168, 23, NULL, 2, NULL, NULL, 23002018, NULL, 27),
+  (901, 90101, 168, 23, NULL, 2, NULL, NULL, 23002018, NULL, 21),
   -- Ursaluna (Bloodmoon) - Trailblaze - TM020
-  (901, 90101, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 28),
+  (901, 90101, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 22),
   -- Ursaluna (Bloodmoon) - Facade - TM025
-  (901, 90101, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 29),
+  (901, 90101, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 23),
   -- Ursaluna (Bloodmoon) - Bulldoze - TM028
-  (901, 90101, 523, 23, NULL, 2, NULL, NULL, 23002028, NULL, 30),
+  (901, 90101, 523, 23, NULL, 2, NULL, NULL, 23002028, NULL, 24),
   -- Ursaluna (Bloodmoon) - Snarl - TM030
-  (901, 90101, 555, 23, NULL, 2, NULL, NULL, 23002030, NULL, 31),
+  (901, 90101, 555, 23, NULL, 2, NULL, NULL, 23002030, NULL, 25),
   -- Ursaluna (Bloodmoon) - Metal Claw - TM031
-  (901, 90101, 232, 23, NULL, 2, NULL, NULL, 23002031, NULL, 32),
+  (901, 90101, 232, 23, NULL, 2, NULL, NULL, 23002031, NULL, 26),
   -- Ursaluna (Bloodmoon) - Swift - TM032
-  (901, 90101, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 33),
+  (901, 90101, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 27),
   -- Ursaluna (Bloodmoon) - Mud Shot - TM035
-  (901, 90101, 341, 23, NULL, 2, NULL, NULL, 23002035, NULL, 34),
+  (901, 90101, 341, 23, NULL, 2, NULL, NULL, 23002035, NULL, 28),
   -- Ursaluna (Bloodmoon) - Rock Tomb - TM036
-  (901, 90101, 317, 23, NULL, 2, NULL, NULL, 23002036, NULL, 35),
+  (901, 90101, 317, 23, NULL, 2, NULL, NULL, 23002036, NULL, 29),
   -- Ursaluna (Bloodmoon) - Fling - TM043
-  (901, 90101, 374, 23, NULL, 2, NULL, NULL, 23002043, NULL, 36),
+  (901, 90101, 374, 23, NULL, 2, NULL, NULL, 23002043, NULL, 30),
   -- Ursaluna (Bloodmoon) - Avalanche - TM046
-  (901, 90101, 419, 23, NULL, 2, NULL, NULL, 23002046, NULL, 37),
+  (901, 90101, 419, 23, NULL, 2, NULL, NULL, 23002046, NULL, 31),
   -- Ursaluna (Bloodmoon) - Endure - TM047
-  (901, 90101, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 38),
+  (901, 90101, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 32),
   -- Ursaluna (Bloodmoon) - Sunny Day - TM049
-  (901, 90101, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 39),
+  (901, 90101, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 33),
   -- Ursaluna (Bloodmoon) - Rain Dance - TM050
-  (901, 90101, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 40),
+  (901, 90101, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 34),
   -- Ursaluna (Bloodmoon) - Dig - TM055
-  (901, 90101, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 41),
+  (901, 90101, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 35),
   -- Ursaluna (Bloodmoon) - Brick Break - TM058
-  (901, 90101, 280, 23, NULL, 2, NULL, NULL, 23002058, NULL, 42),
+  (901, 90101, 280, 23, NULL, 2, NULL, NULL, 23002058, NULL, 36),
   -- Ursaluna (Bloodmoon) - Shadow Claw - TM061
-  (901, 90101, 421, 23, NULL, 2, NULL, NULL, 23002061, NULL, 43),
+  (901, 90101, 421, 23, NULL, 2, NULL, NULL, 23002061, NULL, 37),
   -- Ursaluna (Bloodmoon) - Body Slam - TM066
-  (901, 90101, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 44),
+  (901, 90101, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 38),
   -- Ursaluna (Bloodmoon) - Fire Punch - TM067
-  (901, 90101, 7, 23, NULL, 2, NULL, NULL, 23002067, NULL, 45),
+  (901, 90101, 7, 23, NULL, 2, NULL, NULL, 23002067, NULL, 39),
   -- Ursaluna (Bloodmoon) - Thunder Punch - TM068
-  (901, 90101, 9, 23, NULL, 2, NULL, NULL, 23002068, NULL, 46),
+  (901, 90101, 9, 23, NULL, 2, NULL, NULL, 23002068, NULL, 40),
   -- Ursaluna (Bloodmoon) - Ice Punch - TM069
-  (901, 90101, 8, 23, NULL, 2, NULL, NULL, 23002069, NULL, 47),
+  (901, 90101, 8, 23, NULL, 2, NULL, NULL, 23002069, NULL, 41),
   -- Ursaluna (Bloodmoon) - Sleep Talk - TM070
-  (901, 90101, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 48),
+  (901, 90101, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 42),
   -- Ursaluna (Bloodmoon) - Seed Bomb - TM071
-  (901, 90101, 402, 23, NULL, 2, NULL, NULL, 23002071, NULL, 49),
+  (901, 90101, 402, 23, NULL, 2, NULL, NULL, 23002071, NULL, 43),
   -- Ursaluna (Bloodmoon) - Stomping Tantrum - TM084
-  (901, 90101, 707, 23, NULL, 2, NULL, NULL, 23002084, NULL, 50),
+  (901, 90101, 707, 23, NULL, 2, NULL, NULL, 23002084, NULL, 44),
   -- Ursaluna (Bloodmoon) - Rest - TM085
-  (901, 90101, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 51),
+  (901, 90101, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 45),
   -- Ursaluna (Bloodmoon) - Rock Slide - TM086
-  (901, 90101, 157, 23, NULL, 2, NULL, NULL, 23002086, NULL, 52),
+  (901, 90101, 157, 23, NULL, 2, NULL, NULL, 23002086, NULL, 46),
   -- Ursaluna (Bloodmoon) - Taunt - TM087
-  (901, 90101, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 53),
+  (901, 90101, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 47),
   -- Ursaluna (Bloodmoon) - Swords Dance - TM088
-  (901, 90101, 14, 23, NULL, 2, NULL, NULL, 23002088, NULL, 54),
+  (901, 90101, 14, 23, NULL, 2, NULL, NULL, 23002088, NULL, 48),
   -- Ursaluna (Bloodmoon) - Body Press - TM089
-  (901, 90101, 776, 23, NULL, 2, NULL, NULL, 23002089, NULL, 55),
+  (901, 90101, 776, 23, NULL, 2, NULL, NULL, 23002089, NULL, 49),
   -- Ursaluna (Bloodmoon) - Gunk Shot - TM102
-  (901, 90101, 441, 23, NULL, 2, NULL, NULL, 23002102, NULL, 56),
+  (901, 90101, 441, 23, NULL, 2, NULL, NULL, 23002102, NULL, 50),
   -- Ursaluna (Bloodmoon) - Substitute - TM103
-  (901, 90101, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 57),
+  (901, 90101, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 51),
   -- Ursaluna (Bloodmoon) - Crunch - TM108
-  (901, 90101, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 58),
+  (901, 90101, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 52),
   -- Ursaluna (Bloodmoon) - Hyper Voice - TM117
-  (901, 90101, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 59),
+  (901, 90101, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 53),
   -- Ursaluna (Bloodmoon) - Heavy Slam - TM121
-  (901, 90101, 484, 23, NULL, 2, NULL, NULL, 23002121, NULL, 60),
+  (901, 90101, 484, 23, NULL, 2, NULL, NULL, 23002121, NULL, 54),
   -- Ursaluna (Bloodmoon) - Calm Mind - TM129
-  (901, 90101, 347, 23, NULL, 2, NULL, NULL, 23002129, NULL, 61),
+  (901, 90101, 347, 23, NULL, 2, NULL, NULL, 23002129, NULL, 55),
   -- Ursaluna (Bloodmoon) - Helping Hand - TM130
-  (901, 90101, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 62),
+  (901, 90101, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 56),
   -- Ursaluna (Bloodmoon) - Earth Power - TM133
-  (901, 90101, 414, 23, NULL, 2, NULL, NULL, 23002133, NULL, 63),
+  (901, 90101, 414, 23, NULL, 2, NULL, NULL, 23002133, NULL, 57),
   -- Ursaluna (Bloodmoon) - Earthquake - TM149
-  (901, 90101, 89, 23, NULL, 2, NULL, NULL, 23002149, NULL, 64),
+  (901, 90101, 89, 23, NULL, 2, NULL, NULL, 23002149, NULL, 58),
   -- Ursaluna (Bloodmoon) - Stone Edge - TM150
-  (901, 90101, 444, 23, NULL, 2, NULL, NULL, 23002150, NULL, 65),
+  (901, 90101, 444, 23, NULL, 2, NULL, NULL, 23002150, NULL, 59),
   -- Ursaluna (Bloodmoon) - Giga Impact - TM152
-  (901, 90101, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 66),
+  (901, 90101, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 60),
   -- Ursaluna (Bloodmoon) - Focus Blast - TM158
-  (901, 90101, 411, 23, NULL, 2, NULL, NULL, 23002158, NULL, 67),
+  (901, 90101, 411, 23, NULL, 2, NULL, NULL, 23002158, NULL, 61),
   -- Ursaluna (Bloodmoon) - Hyper Beam - TM163
-  (901, 90101, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 68),
+  (901, 90101, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 62),
   -- Ursaluna (Bloodmoon) - Tera Blast - TM171
-  (901, 90101, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 69),
+  (901, 90101, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 63),
   -- Ursaluna (Bloodmoon) - Double-Edge - Egg
-  (901, 90101, 38, 23, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  (901, 90101, 38, 23, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Ursaluna (Bloodmoon) - Counter - Egg
-  (901, 90101, 68, 23, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  (901, 90101, 68, 23, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Ursaluna (Bloodmoon) - Seismic Toss - Egg
-  (901, 90101, 69, 23, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  (901, 90101, 69, 23, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Ursaluna (Bloodmoon) - Belly Drum - Egg
-  (901, 90101, 187, 23, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  (901, 90101, 187, 23, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Ursaluna (Bloodmoon) - Fury Cutter - Egg
-  (901, 90101, 210, 23, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  (901, 90101, 210, 23, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Ursaluna (Bloodmoon) - Metal Claw - Egg
-  (901, 90101, 232, 23, NULL, 5, NULL, NULL, NULL, NULL, 75),
+  (901, 90101, 232, 23, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Ursaluna (Bloodmoon) - Cross Chop - Egg
-  (901, 90101, 238, 23, NULL, 5, NULL, NULL, NULL, NULL, 76),
+  (901, 90101, 238, 23, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Ursaluna (Bloodmoon) - Crunch - Egg
-  (901, 90101, 242, 23, NULL, 5, NULL, NULL, NULL, NULL, 77),
+  (901, 90101, 242, 23, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Ursaluna (Bloodmoon) - Yawn - Egg
-  (901, 90101, 281, 23, NULL, 5, NULL, NULL, NULL, NULL, 78),
+  (901, 90101, 281, 23, NULL, 5, NULL, NULL, NULL, NULL, 72),
   -- Ursaluna (Bloodmoon) - Fake Tears - Egg
-  (901, 90101, 313, 23, NULL, 5, NULL, NULL, NULL, NULL, 79),
+  (901, 90101, 313, 23, NULL, 5, NULL, NULL, NULL, NULL, 73),
   -- Ursaluna (Bloodmoon) - Close Combat - Egg
-  (901, 90101, 370, 23, NULL, 5, NULL, NULL, NULL, NULL, 80),
+  (901, 90101, 370, 23, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Ursaluna (Bloodmoon) - Night Slash - Egg
-  (901, 90101, 400, 23, NULL, 5, NULL, NULL, NULL, NULL, 81),
-  -- Ursaluna (Bloodmoon) - Headlong Rush - Evolution
-  (901, 90101, 838, 23, NULL, 7, NULL, NULL, NULL, NULL, 82),
+  (901, 90101, 400, 23, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Ursaluna (Bloodmoon) - Moonlight - Reminder
-  (901, 90101, 236, 23, NULL, 9, NULL, NULL, NULL, NULL, 83),
+  (901, 90101, 236, 23, NULL, 9, NULL, NULL, NULL, NULL, 76),
   -- Basculegion - Tail Whip - Level 1
   (902, 90200, 39, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Basculegion - Water Gun - Level 1
@@ -2181,262 +2155,210 @@ INSERT INTO reference.pokemon_learnsets (
   (916, 91600, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Oinkologne - Tail Whip - Level 1
   (916, 91600, 39, 23, NULL, 1, 1, NULL, NULL, NULL, 2),
-  -- Oinkologne - Disarming Voice - Level 3
-  (916, 91600, 574, 23, NULL, 1, 3, NULL, NULL, NULL, 3),
   -- Oinkologne - Disarming Voice - Level 5
-  (916, 91600, 574, 23, NULL, 1, 5, NULL, NULL, NULL, 4),
-  -- Oinkologne - Echoed Voice - Level 6
-  (916, 91600, 497, 23, NULL, 1, 6, NULL, NULL, NULL, 5),
+  (916, 91600, 574, 23, NULL, 1, 5, NULL, NULL, NULL, 3),
   -- Oinkologne - Echoed Voice - Level 8
-  (916, 91600, 497, 23, NULL, 1, 8, NULL, NULL, NULL, 6),
-  -- Oinkologne - Mud Shot - Level 9
-  (916, 91600, 341, 23, NULL, 1, 9, NULL, NULL, NULL, 7),
+  (916, 91600, 497, 23, NULL, 1, 8, NULL, NULL, NULL, 4),
   -- Oinkologne - Mud Shot - Level 12
-  (916, 91600, 341, 23, NULL, 1, 12, NULL, NULL, NULL, 8),
-  -- Oinkologne - Covet - Level 12
-  (916, 91600, 343, 23, NULL, 1, 12, NULL, NULL, NULL, 9),
-  -- Oinkologne - Dig - Level 15
-  (916, 91600, 91, 23, NULL, 1, 15, NULL, NULL, NULL, 10),
+  (916, 91600, 341, 23, NULL, 1, 12, NULL, NULL, NULL, 5),
   -- Oinkologne - Covet - Level 15
-  (916, 91600, 343, 23, NULL, 1, 15, NULL, NULL, NULL, 11),
-  -- Oinkologne - Headbutt - Level 17
-  (916, 91600, 29, 23, NULL, 1, 17, NULL, NULL, NULL, 12),
+  (916, 91600, 343, 23, NULL, 1, 15, NULL, NULL, NULL, 6),
   -- Oinkologne - Dig - Level 17
-  (916, 91600, 91, 23, NULL, 1, 17, NULL, NULL, NULL, 13),
+  (916, 91600, 91, 23, NULL, 1, 17, NULL, NULL, NULL, 7),
   -- Oinkologne - Headbutt - Level 23
-  (916, 91600, 29, 23, NULL, 1, 23, NULL, NULL, NULL, 14),
-  -- Oinkologne - Yawn - Level 23
-  (916, 91600, 281, 23, NULL, 1, 23, NULL, NULL, NULL, 15),
+  (916, 91600, 29, 23, NULL, 1, 23, NULL, NULL, NULL, 8),
   -- Oinkologne - Take Down - Level 26
-  (916, 91600, 36, 23, NULL, 1, 26, NULL, NULL, NULL, 16),
+  (916, 91600, 36, 23, NULL, 1, 26, NULL, NULL, NULL, 9),
   -- Oinkologne - Yawn - Level 27
-  (916, 91600, 281, 23, NULL, 1, 27, NULL, NULL, NULL, 17),
-  -- Oinkologne - Take Down - Level 28
-  (916, 91600, 36, 23, NULL, 1, 28, NULL, NULL, NULL, 18),
-  -- Oinkologne - Work Up - Level 30
-  (916, 91600, 526, 23, NULL, 1, 30, NULL, NULL, NULL, 19),
-  -- Oinkologne - Uproar - Level 34
-  (916, 91600, 253, 23, NULL, 1, 34, NULL, NULL, NULL, 20),
+  (916, 91600, 281, 23, NULL, 1, 27, NULL, NULL, NULL, 10),
   -- Oinkologne - Work Up - Level 34
-  (916, 91600, 526, 23, NULL, 1, 34, NULL, NULL, NULL, 21),
+  (916, 91600, 526, 23, NULL, 1, 34, NULL, NULL, NULL, 11),
   -- Oinkologne - Uproar - Level 38
-  (916, 91600, 253, 23, NULL, 1, 38, NULL, NULL, NULL, 22),
-  -- Oinkologne - Double-Edge - Level 39
-  (916, 91600, 38, 23, NULL, 1, 39, NULL, NULL, NULL, 23),
+  (916, 91600, 253, 23, NULL, 1, 38, NULL, NULL, NULL, 12),
   -- Oinkologne - Double-Edge - Level 42
-  (916, 91600, 38, 23, NULL, 1, 42, NULL, NULL, NULL, 24),
-  -- Oinkologne - Earth Power - Level 45
-  (916, 91600, 414, 23, NULL, 1, 45, NULL, NULL, NULL, 25),
+  (916, 91600, 38, 23, NULL, 1, 42, NULL, NULL, NULL, 13),
   -- Oinkologne - Earth Power - Level 48
-  (916, 91600, 414, 23, NULL, 1, 48, NULL, NULL, NULL, 26),
-  -- Oinkologne - Belch - Level 51
-  (916, 91600, 562, 23, NULL, 1, 51, NULL, NULL, NULL, 27),
+  (916, 91600, 414, 23, NULL, 1, 48, NULL, NULL, NULL, 14),
   -- Oinkologne - Belch - Level 54
-  (916, 91600, 562, 23, NULL, 1, 54, NULL, NULL, NULL, 28),
+  (916, 91600, 562, 23, NULL, 1, 54, NULL, NULL, NULL, 15),
   -- Oinkologne - Take Down - TM001
-  (916, 91600, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 29),
+  (916, 91600, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 16),
   -- Oinkologne - Mud-Slap - TM005
-  (916, 91600, 189, 23, NULL, 2, NULL, NULL, 23002005, NULL, 30),
+  (916, 91600, 189, 23, NULL, 2, NULL, NULL, 23002005, NULL, 17),
   -- Oinkologne - Protect - TM007
-  (916, 91600, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 31),
+  (916, 91600, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 18),
   -- Oinkologne - Thief - TM018
-  (916, 91600, 168, 23, NULL, 2, NULL, NULL, 23002018, NULL, 32),
+  (916, 91600, 168, 23, NULL, 2, NULL, NULL, 23002018, NULL, 19),
   -- Oinkologne - Disarming Voice - TM019
-  (916, 91600, 574, 23, NULL, 2, NULL, NULL, 23002019, NULL, 33),
+  (916, 91600, 574, 23, NULL, 2, NULL, NULL, 23002019, NULL, 20),
   -- Oinkologne - Trailblaze - TM020
-  (916, 91600, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 34),
+  (916, 91600, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 21),
   -- Oinkologne - Chilling Water - TM022
-  (916, 91600, 886, 23, NULL, 2, NULL, NULL, 23002022, NULL, 35),
+  (916, 91600, 886, 23, NULL, 2, NULL, NULL, 23002022, NULL, 22),
   -- Oinkologne - Facade - TM025
-  (916, 91600, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 36),
+  (916, 91600, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 23),
   -- Oinkologne - Bulldoze - TM028
-  (916, 91600, 523, 23, NULL, 2, NULL, NULL, 23002028, NULL, 37),
+  (916, 91600, 523, 23, NULL, 2, NULL, NULL, 23002028, NULL, 24),
   -- Oinkologne - Mud Shot - TM035
-  (916, 91600, 341, 23, NULL, 2, NULL, NULL, 23002035, NULL, 38),
+  (916, 91600, 341, 23, NULL, 2, NULL, NULL, 23002035, NULL, 25),
   -- Oinkologne - Endure - TM047
-  (916, 91600, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 39),
+  (916, 91600, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 26),
   -- Oinkologne - Sunny Day - TM049
-  (916, 91600, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 40),
+  (916, 91600, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 27),
   -- Oinkologne - Rain Dance - TM050
-  (916, 91600, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 41),
+  (916, 91600, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 28),
   -- Oinkologne - Dig - TM055
-  (916, 91600, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 42),
+  (916, 91600, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 29),
   -- Oinkologne - Bullet Seed - TM056
-  (916, 91600, 331, 23, NULL, 2, NULL, NULL, 23002056, NULL, 43),
+  (916, 91600, 331, 23, NULL, 2, NULL, NULL, 23002056, NULL, 30),
   -- Oinkologne - Zen Headbutt - TM059
-  (916, 91600, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 44),
+  (916, 91600, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 31),
   -- Oinkologne - Body Slam - TM066
-  (916, 91600, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 45),
+  (916, 91600, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 32),
   -- Oinkologne - Sleep Talk - TM070
-  (916, 91600, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 46),
+  (916, 91600, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 33),
   -- Oinkologne - Seed Bomb - TM071
-  (916, 91600, 402, 23, NULL, 2, NULL, NULL, 23002071, NULL, 47),
+  (916, 91600, 402, 23, NULL, 2, NULL, NULL, 23002071, NULL, 34),
   -- Oinkologne - Stomping Tantrum - TM084
-  (916, 91600, 707, 23, NULL, 2, NULL, NULL, 23002084, NULL, 48),
+  (916, 91600, 707, 23, NULL, 2, NULL, NULL, 23002084, NULL, 35),
   -- Oinkologne - Rest - TM085
-  (916, 91600, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 49),
+  (916, 91600, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 36),
   -- Oinkologne - Body Press - TM089
-  (916, 91600, 776, 23, NULL, 2, NULL, NULL, 23002089, NULL, 50),
+  (916, 91600, 776, 23, NULL, 2, NULL, NULL, 23002089, NULL, 37),
   -- Oinkologne - Iron Head - TM099
-  (916, 91600, 442, 23, NULL, 2, NULL, NULL, 23002099, NULL, 51),
+  (916, 91600, 442, 23, NULL, 2, NULL, NULL, 23002099, NULL, 38),
   -- Oinkologne - Substitute - TM103
-  (916, 91600, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 52),
+  (916, 91600, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 39),
   -- Oinkologne - Hyper Voice - TM117
-  (916, 91600, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 53),
+  (916, 91600, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 40),
   -- Oinkologne - Energy Ball - TM119
-  (916, 91600, 412, 23, NULL, 2, NULL, NULL, 23002119, NULL, 54),
+  (916, 91600, 412, 23, NULL, 2, NULL, NULL, 23002119, NULL, 41),
   -- Oinkologne - Play Rough - TM127
-  (916, 91600, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 55),
+  (916, 91600, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 42),
   -- Oinkologne - Helping Hand - TM130
-  (916, 91600, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 56),
+  (916, 91600, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 43),
   -- Oinkologne - Earth Power - TM133
-  (916, 91600, 414, 23, NULL, 2, NULL, NULL, 23002133, NULL, 57),
+  (916, 91600, 414, 23, NULL, 2, NULL, NULL, 23002133, NULL, 44),
   -- Oinkologne - Giga Impact - TM152
-  (916, 91600, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 58),
+  (916, 91600, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 45),
   -- Oinkologne - Hyper Beam - TM163
-  (916, 91600, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 59),
+  (916, 91600, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 46),
   -- Oinkologne - Tera Blast - TM171
-  (916, 91600, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 60),
+  (916, 91600, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 47),
   -- Oinkologne - Stockpile - Egg
-  (916, 91600, 254, 23, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (916, 91600, 254, 23, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Oinkologne - Spit Up - Egg
-  (916, 91600, 255, 23, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (916, 91600, 255, 23, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Oinkologne - Swallow - Egg
-  (916, 91600, 256, 23, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (916, 91600, 256, 23, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Oinkologne - Endeavor - Egg
-  (916, 91600, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (916, 91600, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Oinkologne - Stuff Cheeks - Egg
-  (916, 91600, 747, 23, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (916, 91600, 747, 23, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Oinkologne (Female) - Tackle - Level 1
   (916, 91601, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Oinkologne (Female) - Tail Whip - Level 1
   (916, 91601, 39, 23, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Oinkologne (Female) - Disarming Voice - Level 3
   (916, 91601, 574, 23, NULL, 1, 3, NULL, NULL, NULL, 3),
-  -- Oinkologne (Female) - Disarming Voice - Level 5
-  (916, 91601, 574, 23, NULL, 1, 5, NULL, NULL, NULL, 4),
   -- Oinkologne (Female) - Echoed Voice - Level 6
-  (916, 91601, 497, 23, NULL, 1, 6, NULL, NULL, NULL, 5),
-  -- Oinkologne (Female) - Echoed Voice - Level 8
-  (916, 91601, 497, 23, NULL, 1, 8, NULL, NULL, NULL, 6),
+  (916, 91601, 497, 23, NULL, 1, 6, NULL, NULL, NULL, 4),
   -- Oinkologne (Female) - Mud Shot - Level 9
-  (916, 91601, 341, 23, NULL, 1, 9, NULL, NULL, NULL, 7),
-  -- Oinkologne (Female) - Mud Shot - Level 12
-  (916, 91601, 341, 23, NULL, 1, 12, NULL, NULL, NULL, 8),
+  (916, 91601, 341, 23, NULL, 1, 9, NULL, NULL, NULL, 5),
   -- Oinkologne (Female) - Covet - Level 12
-  (916, 91601, 343, 23, NULL, 1, 12, NULL, NULL, NULL, 9),
+  (916, 91601, 343, 23, NULL, 1, 12, NULL, NULL, NULL, 6),
   -- Oinkologne (Female) - Dig - Level 15
-  (916, 91601, 91, 23, NULL, 1, 15, NULL, NULL, NULL, 10),
-  -- Oinkologne (Female) - Covet - Level 15
-  (916, 91601, 343, 23, NULL, 1, 15, NULL, NULL, NULL, 11),
+  (916, 91601, 91, 23, NULL, 1, 15, NULL, NULL, NULL, 7),
   -- Oinkologne (Female) - Headbutt - Level 17
-  (916, 91601, 29, 23, NULL, 1, 17, NULL, NULL, NULL, 12),
-  -- Oinkologne (Female) - Dig - Level 17
-  (916, 91601, 91, 23, NULL, 1, 17, NULL, NULL, NULL, 13),
-  -- Oinkologne (Female) - Headbutt - Level 23
-  (916, 91601, 29, 23, NULL, 1, 23, NULL, NULL, NULL, 14),
+  (916, 91601, 29, 23, NULL, 1, 17, NULL, NULL, NULL, 8),
   -- Oinkologne (Female) - Yawn - Level 23
-  (916, 91601, 281, 23, NULL, 1, 23, NULL, NULL, NULL, 15),
-  -- Oinkologne (Female) - Take Down - Level 26
-  (916, 91601, 36, 23, NULL, 1, 26, NULL, NULL, NULL, 16),
-  -- Oinkologne (Female) - Yawn - Level 27
-  (916, 91601, 281, 23, NULL, 1, 27, NULL, NULL, NULL, 17),
+  (916, 91601, 281, 23, NULL, 1, 23, NULL, NULL, NULL, 9),
   -- Oinkologne (Female) - Take Down - Level 28
-  (916, 91601, 36, 23, NULL, 1, 28, NULL, NULL, NULL, 18),
+  (916, 91601, 36, 23, NULL, 1, 28, NULL, NULL, NULL, 10),
   -- Oinkologne (Female) - Work Up - Level 30
-  (916, 91601, 526, 23, NULL, 1, 30, NULL, NULL, NULL, 19),
+  (916, 91601, 526, 23, NULL, 1, 30, NULL, NULL, NULL, 11),
   -- Oinkologne (Female) - Uproar - Level 34
-  (916, 91601, 253, 23, NULL, 1, 34, NULL, NULL, NULL, 20),
-  -- Oinkologne (Female) - Work Up - Level 34
-  (916, 91601, 526, 23, NULL, 1, 34, NULL, NULL, NULL, 21),
-  -- Oinkologne (Female) - Uproar - Level 38
-  (916, 91601, 253, 23, NULL, 1, 38, NULL, NULL, NULL, 22),
+  (916, 91601, 253, 23, NULL, 1, 34, NULL, NULL, NULL, 12),
   -- Oinkologne (Female) - Double-Edge - Level 39
-  (916, 91601, 38, 23, NULL, 1, 39, NULL, NULL, NULL, 23),
-  -- Oinkologne (Female) - Double-Edge - Level 42
-  (916, 91601, 38, 23, NULL, 1, 42, NULL, NULL, NULL, 24),
+  (916, 91601, 38, 23, NULL, 1, 39, NULL, NULL, NULL, 13),
   -- Oinkologne (Female) - Earth Power - Level 45
-  (916, 91601, 414, 23, NULL, 1, 45, NULL, NULL, NULL, 25),
-  -- Oinkologne (Female) - Earth Power - Level 48
-  (916, 91601, 414, 23, NULL, 1, 48, NULL, NULL, NULL, 26),
+  (916, 91601, 414, 23, NULL, 1, 45, NULL, NULL, NULL, 14),
   -- Oinkologne (Female) - Belch - Level 51
-  (916, 91601, 562, 23, NULL, 1, 51, NULL, NULL, NULL, 27),
-  -- Oinkologne (Female) - Belch - Level 54
-  (916, 91601, 562, 23, NULL, 1, 54, NULL, NULL, NULL, 28),
+  (916, 91601, 562, 23, NULL, 1, 51, NULL, NULL, NULL, 15),
   -- Oinkologne (Female) - Take Down - TM001
-  (916, 91601, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 29),
+  (916, 91601, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 16),
   -- Oinkologne (Female) - Mud-Slap - TM005
-  (916, 91601, 189, 23, NULL, 2, NULL, NULL, 23002005, NULL, 30),
+  (916, 91601, 189, 23, NULL, 2, NULL, NULL, 23002005, NULL, 17),
   -- Oinkologne (Female) - Protect - TM007
-  (916, 91601, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 31),
+  (916, 91601, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 18),
   -- Oinkologne (Female) - Thief - TM018
-  (916, 91601, 168, 23, NULL, 2, NULL, NULL, 23002018, NULL, 32),
+  (916, 91601, 168, 23, NULL, 2, NULL, NULL, 23002018, NULL, 19),
   -- Oinkologne (Female) - Disarming Voice - TM019
-  (916, 91601, 574, 23, NULL, 2, NULL, NULL, 23002019, NULL, 33),
+  (916, 91601, 574, 23, NULL, 2, NULL, NULL, 23002019, NULL, 20),
   -- Oinkologne (Female) - Trailblaze - TM020
-  (916, 91601, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 34),
+  (916, 91601, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 21),
   -- Oinkologne (Female) - Chilling Water - TM022
-  (916, 91601, 886, 23, NULL, 2, NULL, NULL, 23002022, NULL, 35),
+  (916, 91601, 886, 23, NULL, 2, NULL, NULL, 23002022, NULL, 22),
   -- Oinkologne (Female) - Facade - TM025
-  (916, 91601, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 36),
+  (916, 91601, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 23),
   -- Oinkologne (Female) - Bulldoze - TM028
-  (916, 91601, 523, 23, NULL, 2, NULL, NULL, 23002028, NULL, 37),
+  (916, 91601, 523, 23, NULL, 2, NULL, NULL, 23002028, NULL, 24),
   -- Oinkologne (Female) - Mud Shot - TM035
-  (916, 91601, 341, 23, NULL, 2, NULL, NULL, 23002035, NULL, 38),
+  (916, 91601, 341, 23, NULL, 2, NULL, NULL, 23002035, NULL, 25),
   -- Oinkologne (Female) - Endure - TM047
-  (916, 91601, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 39),
+  (916, 91601, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 26),
   -- Oinkologne (Female) - Sunny Day - TM049
-  (916, 91601, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 40),
+  (916, 91601, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 27),
   -- Oinkologne (Female) - Rain Dance - TM050
-  (916, 91601, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 41),
+  (916, 91601, 240, 23, NULL, 2, NULL, NULL, 23002050, NULL, 28),
   -- Oinkologne (Female) - Dig - TM055
-  (916, 91601, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 42),
+  (916, 91601, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 29),
   -- Oinkologne (Female) - Bullet Seed - TM056
-  (916, 91601, 331, 23, NULL, 2, NULL, NULL, 23002056, NULL, 43),
+  (916, 91601, 331, 23, NULL, 2, NULL, NULL, 23002056, NULL, 30),
   -- Oinkologne (Female) - Zen Headbutt - TM059
-  (916, 91601, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 44),
+  (916, 91601, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 31),
   -- Oinkologne (Female) - Body Slam - TM066
-  (916, 91601, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 45),
+  (916, 91601, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 32),
   -- Oinkologne (Female) - Sleep Talk - TM070
-  (916, 91601, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 46),
+  (916, 91601, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 33),
   -- Oinkologne (Female) - Seed Bomb - TM071
-  (916, 91601, 402, 23, NULL, 2, NULL, NULL, 23002071, NULL, 47),
+  (916, 91601, 402, 23, NULL, 2, NULL, NULL, 23002071, NULL, 34),
   -- Oinkologne (Female) - Stomping Tantrum - TM084
-  (916, 91601, 707, 23, NULL, 2, NULL, NULL, 23002084, NULL, 48),
+  (916, 91601, 707, 23, NULL, 2, NULL, NULL, 23002084, NULL, 35),
   -- Oinkologne (Female) - Rest - TM085
-  (916, 91601, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 49),
+  (916, 91601, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 36),
   -- Oinkologne (Female) - Body Press - TM089
-  (916, 91601, 776, 23, NULL, 2, NULL, NULL, 23002089, NULL, 50),
+  (916, 91601, 776, 23, NULL, 2, NULL, NULL, 23002089, NULL, 37),
   -- Oinkologne (Female) - Iron Head - TM099
-  (916, 91601, 442, 23, NULL, 2, NULL, NULL, 23002099, NULL, 51),
+  (916, 91601, 442, 23, NULL, 2, NULL, NULL, 23002099, NULL, 38),
   -- Oinkologne (Female) - Substitute - TM103
-  (916, 91601, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 52),
+  (916, 91601, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 39),
   -- Oinkologne (Female) - Hyper Voice - TM117
-  (916, 91601, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 53),
+  (916, 91601, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 40),
   -- Oinkologne (Female) - Energy Ball - TM119
-  (916, 91601, 412, 23, NULL, 2, NULL, NULL, 23002119, NULL, 54),
+  (916, 91601, 412, 23, NULL, 2, NULL, NULL, 23002119, NULL, 41),
   -- Oinkologne (Female) - Play Rough - TM127
-  (916, 91601, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 55),
+  (916, 91601, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 42),
   -- Oinkologne (Female) - Helping Hand - TM130
-  (916, 91601, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 56),
+  (916, 91601, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 43),
   -- Oinkologne (Female) - Earth Power - TM133
-  (916, 91601, 414, 23, NULL, 2, NULL, NULL, 23002133, NULL, 57),
+  (916, 91601, 414, 23, NULL, 2, NULL, NULL, 23002133, NULL, 44),
   -- Oinkologne (Female) - Giga Impact - TM152
-  (916, 91601, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 58),
+  (916, 91601, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 45),
   -- Oinkologne (Female) - Hyper Beam - TM163
-  (916, 91601, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 59),
+  (916, 91601, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 46),
   -- Oinkologne (Female) - Tera Blast - TM171
-  (916, 91601, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 60),
+  (916, 91601, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 47),
   -- Oinkologne (Female) - Stockpile - Egg
-  (916, 91601, 254, 23, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (916, 91601, 254, 23, NULL, 5, NULL, NULL, NULL, NULL, 48),
   -- Oinkologne (Female) - Spit Up - Egg
-  (916, 91601, 255, 23, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (916, 91601, 255, 23, NULL, 5, NULL, NULL, NULL, NULL, 49),
   -- Oinkologne (Female) - Swallow - Egg
-  (916, 91601, 256, 23, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (916, 91601, 256, 23, NULL, 5, NULL, NULL, NULL, NULL, 50),
   -- Oinkologne (Female) - Endeavor - Egg
-  (916, 91601, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (916, 91601, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 51),
   -- Oinkologne (Female) - Stuff Cheeks - Egg
-  (916, 91601, 747, 23, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (916, 91601, 747, 23, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Tarountula - Tackle - Level 1
   (917, 91700, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tarountula - String Shot - Level 1

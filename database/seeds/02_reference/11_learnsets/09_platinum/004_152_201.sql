@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Platinum
 -- Pokémon: #152-#201
--- Rows: 2994
+-- Rows: 2993
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this Platinum seed.
@@ -5691,28 +5691,26 @@ VALUES
   (198, 19800, 297, 9, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Murkrow - Psycho Shift - Egg
   (198, 19800, 375, 9, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Murkrow - Brave Bird - Egg
-  (198, 19800, 413, 9, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Murkrow - Swift - Tutor
-  (198, 19800, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
+  (198, 19800, 129, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 60),
   -- Murkrow - Spite - Tutor
-  (198, 19800, 180, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
+  (198, 19800, 180, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 61),
   -- Murkrow - Mud-Slap - Tutor
-  (198, 19800, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
+  (198, 19800, 189, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 62),
   -- Murkrow - Icy Wind - Tutor
-  (198, 19800, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
+  (198, 19800, 196, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 63),
   -- Murkrow - Twister - Tutor
-  (198, 19800, 239, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
+  (198, 19800, 239, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 64),
   -- Murkrow - Uproar - Tutor
-  (198, 19800, 253, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
+  (198, 19800, 253, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 65),
   -- Murkrow - Heat Wave - Tutor
-  (198, 19800, 257, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
+  (198, 19800, 257, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 66),
   -- Murkrow - Air Cutter - Tutor
-  (198, 19800, 314, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
+  (198, 19800, 314, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 67),
   -- Murkrow - Sucker Punch - Tutor
-  (198, 19800, 389, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
+  (198, 19800, 389, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 68),
   -- Murkrow - Ominous Wind - Tutor
-  (198, 19800, 466, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 70),
+  (198, 19800, 466, 9, NULL, 6, NULL, NULL, NULL, 'Platinum Move Tutor.', 69),
   -- Slowking - Tackle - Level 1
   (199, 19900, 33, 9, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Slowking - Curse - Level 1

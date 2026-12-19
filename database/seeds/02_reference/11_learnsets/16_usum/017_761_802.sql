@@ -2269,46 +2269,44 @@ INSERT INTO reference.pokemon_learnsets (
   (778, 77800, 164, 16, NULL, 2, NULL, NULL, 16002090, NULL, 53),
   -- Mimikyu - Trick Room - TM92
   (778, 77800, 433, 16, NULL, 2, NULL, NULL, 16002092, NULL, 54),
-  -- Mimikyu - Surf - TM94
-  (778, 77800, 57, 16, NULL, 2, NULL, NULL, 16002094, NULL, 55),
   -- Mimikyu - Dark Pulse - TM97
-  (778, 77800, 399, 16, NULL, 2, NULL, NULL, 16002097, NULL, 56),
+  (778, 77800, 399, 16, NULL, 2, NULL, NULL, 16002097, NULL, 55),
   -- Mimikyu - Dazzling Gleam - TM99
-  (778, 77800, 605, 16, NULL, 2, NULL, NULL, 16002099, NULL, 57),
+  (778, 77800, 605, 16, NULL, 2, NULL, NULL, 16002099, NULL, 56),
   -- Mimikyu - Confide - TM100
-  (778, 77800, 590, 16, NULL, 2, NULL, NULL, 16002100, NULL, 58),
+  (778, 77800, 590, 16, NULL, 2, NULL, NULL, 16002100, NULL, 57),
   -- Mimikyu - Nightmare - Egg
-  (778, 77800, 171, 16, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (778, 77800, 171, 16, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Mimikyu - Curse - Egg
-  (778, 77800, 174, 16, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (778, 77800, 174, 16, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Mimikyu - Destiny Bond - Egg
-  (778, 77800, 194, 16, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (778, 77800, 194, 16, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Mimikyu - Grudge - Egg
-  (778, 77800, 288, 16, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (778, 77800, 288, 16, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Mimikyu - Snore - Tutor
-  (778, 77800, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 63),
+  (778, 77800, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 62),
   -- Mimikyu - Spite - Tutor
-  (778, 77800, 180, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 64),
+  (778, 77800, 180, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 63),
   -- Mimikyu - Giga Drain - Tutor
-  (778, 77800, 202, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 65),
+  (778, 77800, 202, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 64),
   -- Mimikyu - Pain Split - Tutor
-  (778, 77800, 220, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 66),
+  (778, 77800, 220, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 65),
   -- Mimikyu - Trick - Tutor
-  (778, 77800, 271, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 67),
+  (778, 77800, 271, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 66),
   -- Mimikyu - Snatch - Tutor
-  (778, 77800, 289, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 68),
+  (778, 77800, 289, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 67),
   -- Mimikyu - Covet - Tutor
-  (778, 77800, 343, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 69),
+  (778, 77800, 343, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 68),
   -- Mimikyu - Last Resort - Tutor
-  (778, 77800, 387, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 70),
+  (778, 77800, 387, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 69),
   -- Mimikyu - Drain Punch - Tutor
-  (778, 77800, 409, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 71),
+  (778, 77800, 409, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 70),
   -- Mimikyu - Telekinesis - Tutor
-  (778, 77800, 477, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 72),
+  (778, 77800, 477, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 71),
   -- Mimikyu - Magic Room - Tutor
-  (778, 77800, 478, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 73),
+  (778, 77800, 478, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 72),
   -- Mimikyu - After You - Tutor
-  (778, 77800, 495, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 74),
+  (778, 77800, 495, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 73),
 
   -- Bruxish - Water Gun - Level 1
   (779, 77900, 55, 16, NULL, 1, 1, NULL, NULL, NULL, 1),

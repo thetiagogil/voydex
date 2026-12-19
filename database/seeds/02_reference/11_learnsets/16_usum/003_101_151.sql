@@ -1360,170 +1360,166 @@ INSERT INTO reference.pokemon_learnsets (
 
   -- Rhyhorn - Horn Attack - Level 1
   (111, 11100, 30, 16, NULL, 1, 1, NULL, NULL, NULL, 1),
-  -- Rhyhorn - Fury Attack - Level 1
-  (111, 11100, 31, 16, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Rhyhorn - Tail Whip - Level 1
-  (111, 11100, 39, 16, NULL, 1, 1, NULL, NULL, NULL, 3),
-  -- Rhyhorn - Scary Face - Level 1
-  (111, 11100, 184, 16, NULL, 1, 1, NULL, NULL, NULL, 4),
+  (111, 11100, 39, 16, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Rhyhorn - Fury Attack - Level 5
-  (111, 11100, 31, 16, NULL, 1, 5, NULL, NULL, NULL, 5),
+  (111, 11100, 31, 16, NULL, 1, 5, NULL, NULL, NULL, 3),
   -- Rhyhorn - Scary Face - Level 9
-  (111, 11100, 184, 16, NULL, 1, 9, NULL, NULL, NULL, 6),
+  (111, 11100, 184, 16, NULL, 1, 9, NULL, NULL, NULL, 4),
   -- Rhyhorn - Smack Down - Level 13
-  (111, 11100, 479, 16, NULL, 1, 13, NULL, NULL, NULL, 7),
+  (111, 11100, 479, 16, NULL, 1, 13, NULL, NULL, NULL, 5),
   -- Rhyhorn - Stomp - Level 17
-  (111, 11100, 23, 16, NULL, 1, 17, NULL, NULL, NULL, 8),
+  (111, 11100, 23, 16, NULL, 1, 17, NULL, NULL, NULL, 6),
   -- Rhyhorn - Bulldoze - Level 21
-  (111, 11100, 523, 16, NULL, 1, 21, NULL, NULL, NULL, 9),
+  (111, 11100, 523, 16, NULL, 1, 21, NULL, NULL, NULL, 7),
   -- Rhyhorn - Chip Away - Level 25
-  (111, 11100, 498, 16, NULL, 1, 25, NULL, NULL, NULL, 10),
+  (111, 11100, 498, 16, NULL, 1, 25, NULL, NULL, NULL, 8),
   -- Rhyhorn - Rock Blast - Level 29
-  (111, 11100, 350, 16, NULL, 1, 29, NULL, NULL, NULL, 11),
+  (111, 11100, 350, 16, NULL, 1, 29, NULL, NULL, NULL, 9),
   -- Rhyhorn - Drill Run - Level 33
-  (111, 11100, 529, 16, NULL, 1, 33, NULL, NULL, NULL, 12),
+  (111, 11100, 529, 16, NULL, 1, 33, NULL, NULL, NULL, 10),
   -- Rhyhorn - Take Down - Level 37
-  (111, 11100, 36, 16, NULL, 1, 37, NULL, NULL, NULL, 13),
+  (111, 11100, 36, 16, NULL, 1, 37, NULL, NULL, NULL, 11),
   -- Rhyhorn - Stone Edge - Level 41
-  (111, 11100, 444, 16, NULL, 1, 41, NULL, NULL, NULL, 14),
+  (111, 11100, 444, 16, NULL, 1, 41, NULL, NULL, NULL, 12),
   -- Rhyhorn - Earthquake - Level 45
-  (111, 11100, 89, 16, NULL, 1, 45, NULL, NULL, NULL, 15),
+  (111, 11100, 89, 16, NULL, 1, 45, NULL, NULL, NULL, 13),
   -- Rhyhorn - Megahorn - Level 49
-  (111, 11100, 224, 16, NULL, 1, 49, NULL, NULL, NULL, 16),
+  (111, 11100, 224, 16, NULL, 1, 49, NULL, NULL, NULL, 14),
   -- Rhyhorn - Horn Drill - Level 53
-  (111, 11100, 32, 16, NULL, 1, 53, NULL, NULL, NULL, 17),
+  (111, 11100, 32, 16, NULL, 1, 53, NULL, NULL, NULL, 15),
   -- Rhyhorn - Roar - TM05
-  (111, 11100, 46, 16, NULL, 2, NULL, NULL, 16002005, NULL, 18),
+  (111, 11100, 46, 16, NULL, 2, NULL, NULL, 16002005, NULL, 16),
   -- Rhyhorn - Toxic - TM06
-  (111, 11100, 92, 16, NULL, 2, NULL, NULL, 16002006, NULL, 19),
+  (111, 11100, 92, 16, NULL, 2, NULL, NULL, 16002006, NULL, 17),
   -- Rhyhorn - Hidden Power - TM10
-  (111, 11100, 237, 16, NULL, 2, NULL, NULL, 16002010, NULL, 20),
+  (111, 11100, 237, 16, NULL, 2, NULL, NULL, 16002010, NULL, 18),
   -- Rhyhorn - Sunny Day - TM11
-  (111, 11100, 241, 16, NULL, 2, NULL, NULL, 16002011, NULL, 21),
+  (111, 11100, 241, 16, NULL, 2, NULL, NULL, 16002011, NULL, 19),
   -- Rhyhorn - Ice Beam - TM13
-  (111, 11100, 58, 16, NULL, 2, NULL, NULL, 16002013, NULL, 22),
+  (111, 11100, 58, 16, NULL, 2, NULL, NULL, 16002013, NULL, 20),
   -- Rhyhorn - Blizzard - TM14
-  (111, 11100, 59, 16, NULL, 2, NULL, NULL, 16002014, NULL, 23),
+  (111, 11100, 59, 16, NULL, 2, NULL, NULL, 16002014, NULL, 21),
   -- Rhyhorn - Protect - TM17
-  (111, 11100, 182, 16, NULL, 2, NULL, NULL, 16002017, NULL, 24),
+  (111, 11100, 182, 16, NULL, 2, NULL, NULL, 16002017, NULL, 22),
   -- Rhyhorn - Rain Dance - TM18
-  (111, 11100, 240, 16, NULL, 2, NULL, NULL, 16002018, NULL, 25),
+  (111, 11100, 240, 16, NULL, 2, NULL, NULL, 16002018, NULL, 23),
   -- Rhyhorn - Frustration - TM21
-  (111, 11100, 218, 16, NULL, 2, NULL, NULL, 16002021, NULL, 26),
+  (111, 11100, 218, 16, NULL, 2, NULL, NULL, 16002021, NULL, 24),
   -- Rhyhorn - Smack Down - TM23
-  (111, 11100, 479, 16, NULL, 2, NULL, NULL, 16002023, NULL, 27),
+  (111, 11100, 479, 16, NULL, 2, NULL, NULL, 16002023, NULL, 25),
   -- Rhyhorn - Thunderbolt - TM24
-  (111, 11100, 85, 16, NULL, 2, NULL, NULL, 16002024, NULL, 28),
+  (111, 11100, 85, 16, NULL, 2, NULL, NULL, 16002024, NULL, 26),
   -- Rhyhorn - Thunder - TM25
-  (111, 11100, 87, 16, NULL, 2, NULL, NULL, 16002025, NULL, 29),
+  (111, 11100, 87, 16, NULL, 2, NULL, NULL, 16002025, NULL, 27),
   -- Rhyhorn - Earthquake - TM26
-  (111, 11100, 89, 16, NULL, 2, NULL, NULL, 16002026, NULL, 30),
+  (111, 11100, 89, 16, NULL, 2, NULL, NULL, 16002026, NULL, 28),
   -- Rhyhorn - Return - TM27
-  (111, 11100, 216, 16, NULL, 2, NULL, NULL, 16002027, NULL, 31),
+  (111, 11100, 216, 16, NULL, 2, NULL, NULL, 16002027, NULL, 29),
   -- Rhyhorn - Double Team - TM32
-  (111, 11100, 104, 16, NULL, 2, NULL, NULL, 16002032, NULL, 32),
+  (111, 11100, 104, 16, NULL, 2, NULL, NULL, 16002032, NULL, 30),
   -- Rhyhorn - Flamethrower - TM35
-  (111, 11100, 53, 16, NULL, 2, NULL, NULL, 16002035, NULL, 33),
+  (111, 11100, 53, 16, NULL, 2, NULL, NULL, 16002035, NULL, 31),
   -- Rhyhorn - Sandstorm - TM37
-  (111, 11100, 201, 16, NULL, 2, NULL, NULL, 16002037, NULL, 34),
+  (111, 11100, 201, 16, NULL, 2, NULL, NULL, 16002037, NULL, 32),
   -- Rhyhorn - Fire Blast - TM38
-  (111, 11100, 126, 16, NULL, 2, NULL, NULL, 16002038, NULL, 35),
+  (111, 11100, 126, 16, NULL, 2, NULL, NULL, 16002038, NULL, 33),
   -- Rhyhorn - Rock Tomb - TM39
-  (111, 11100, 317, 16, NULL, 2, NULL, NULL, 16002039, NULL, 36),
+  (111, 11100, 317, 16, NULL, 2, NULL, NULL, 16002039, NULL, 34),
   -- Rhyhorn - Facade - TM42
-  (111, 11100, 263, 16, NULL, 2, NULL, NULL, 16002042, NULL, 37),
+  (111, 11100, 263, 16, NULL, 2, NULL, NULL, 16002042, NULL, 35),
   -- Rhyhorn - Rest - TM44
-  (111, 11100, 156, 16, NULL, 2, NULL, NULL, 16002044, NULL, 38),
+  (111, 11100, 156, 16, NULL, 2, NULL, NULL, 16002044, NULL, 36),
   -- Rhyhorn - Attract - TM45
-  (111, 11100, 213, 16, NULL, 2, NULL, NULL, 16002045, NULL, 39),
+  (111, 11100, 213, 16, NULL, 2, NULL, NULL, 16002045, NULL, 37),
   -- Rhyhorn - Thief - TM46
-  (111, 11100, 168, 16, NULL, 2, NULL, NULL, 16002046, NULL, 40),
+  (111, 11100, 168, 16, NULL, 2, NULL, NULL, 16002046, NULL, 38),
   -- Rhyhorn - Round - TM48
-  (111, 11100, 496, 16, NULL, 2, NULL, NULL, 16002048, NULL, 41),
+  (111, 11100, 496, 16, NULL, 2, NULL, NULL, 16002048, NULL, 39),
   -- Rhyhorn - Payback - TM66
-  (111, 11100, 371, 16, NULL, 2, NULL, NULL, 16002066, NULL, 42),
+  (111, 11100, 371, 16, NULL, 2, NULL, NULL, 16002066, NULL, 40),
   -- Rhyhorn - Smart Strike - TM67
-  (111, 11100, 684, 16, NULL, 2, NULL, NULL, 16002067, NULL, 43),
+  (111, 11100, 684, 16, NULL, 2, NULL, NULL, 16002067, NULL, 41),
   -- Rhyhorn - Rock Polish - TM69
-  (111, 11100, 397, 16, NULL, 2, NULL, NULL, 16002069, NULL, 44),
+  (111, 11100, 397, 16, NULL, 2, NULL, NULL, 16002069, NULL, 42),
   -- Rhyhorn - Stone Edge - TM71
-  (111, 11100, 444, 16, NULL, 2, NULL, NULL, 16002071, NULL, 45),
+  (111, 11100, 444, 16, NULL, 2, NULL, NULL, 16002071, NULL, 43),
   -- Rhyhorn - Swords Dance - TM75
-  (111, 11100, 14, 16, NULL, 2, NULL, NULL, 16002075, NULL, 46),
+  (111, 11100, 14, 16, NULL, 2, NULL, NULL, 16002075, NULL, 44),
   -- Rhyhorn - Bulldoze - TM78
-  (111, 11100, 523, 16, NULL, 2, NULL, NULL, 16002078, NULL, 47),
+  (111, 11100, 523, 16, NULL, 2, NULL, NULL, 16002078, NULL, 45),
   -- Rhyhorn - Rock Slide - TM80
-  (111, 11100, 157, 16, NULL, 2, NULL, NULL, 16002080, NULL, 48),
+  (111, 11100, 157, 16, NULL, 2, NULL, NULL, 16002080, NULL, 46),
   -- Rhyhorn - Poison Jab - TM84
-  (111, 11100, 398, 16, NULL, 2, NULL, NULL, 16002084, NULL, 49),
+  (111, 11100, 398, 16, NULL, 2, NULL, NULL, 16002084, NULL, 47),
   -- Rhyhorn - Swagger - TM87
-  (111, 11100, 207, 16, NULL, 2, NULL, NULL, 16002087, NULL, 50),
+  (111, 11100, 207, 16, NULL, 2, NULL, NULL, 16002087, NULL, 48),
   -- Rhyhorn - Sleep Talk - TM88
-  (111, 11100, 214, 16, NULL, 2, NULL, NULL, 16002088, NULL, 51),
+  (111, 11100, 214, 16, NULL, 2, NULL, NULL, 16002088, NULL, 49),
   -- Rhyhorn - Substitute - TM90
-  (111, 11100, 164, 16, NULL, 2, NULL, NULL, 16002090, NULL, 52),
+  (111, 11100, 164, 16, NULL, 2, NULL, NULL, 16002090, NULL, 50),
   -- Rhyhorn - Confide - TM100
-  (111, 11100, 590, 16, NULL, 2, NULL, NULL, 16002100, NULL, 53),
+  (111, 11100, 590, 16, NULL, 2, NULL, NULL, 16002100, NULL, 51),
   -- Rhyhorn - Counter - Egg
-  (111, 11100, 68, 16, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  (111, 11100, 68, 16, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Rhyhorn - Skull Bash - Egg
-  (111, 11100, 130, 16, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  (111, 11100, 130, 16, NULL, 5, NULL, NULL, NULL, NULL, 53),
   -- Rhyhorn - Curse - Egg
-  (111, 11100, 174, 16, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  (111, 11100, 174, 16, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Rhyhorn - Reversal - Egg
-  (111, 11100, 179, 16, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (111, 11100, 179, 16, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Rhyhorn - Magnitude - Egg
-  (111, 11100, 222, 16, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (111, 11100, 222, 16, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Rhyhorn - Iron Tail - Egg
-  (111, 11100, 231, 16, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (111, 11100, 231, 16, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Rhyhorn - Crunch - Egg
-  (111, 11100, 242, 16, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (111, 11100, 242, 16, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Rhyhorn - Crush Claw - Egg
-  (111, 11100, 306, 16, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (111, 11100, 306, 16, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Rhyhorn - Metal Burst - Egg
-  (111, 11100, 368, 16, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (111, 11100, 368, 16, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Rhyhorn - Dragon Rush - Egg
-  (111, 11100, 407, 16, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (111, 11100, 407, 16, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Rhyhorn - Thunder Fang - Egg
-  (111, 11100, 422, 16, NULL, 5, NULL, NULL, NULL, NULL, 64),
+  (111, 11100, 422, 16, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Rhyhorn - Ice Fang - Egg
-  (111, 11100, 423, 16, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  (111, 11100, 423, 16, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Rhyhorn - Fire Fang - Egg
-  (111, 11100, 424, 16, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  (111, 11100, 424, 16, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Rhyhorn - Rock Climb - Egg
-  (111, 11100, 431, 16, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (111, 11100, 431, 16, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Rhyhorn - Guard Split - Egg
-  (111, 11100, 470, 16, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (111, 11100, 470, 16, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Rhyhorn - Rototiller - Egg
-  (111, 11100, 563, 16, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (111, 11100, 563, 16, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Rhyhorn - Snore - Tutor
-  (111, 11100, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 70),
+  (111, 11100, 173, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 68),
   -- Rhyhorn - Spite - Tutor
-  (111, 11100, 180, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 71),
+  (111, 11100, 180, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 69),
   -- Rhyhorn - Icy Wind - Tutor
-  (111, 11100, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 72),
+  (111, 11100, 196, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 70),
   -- Rhyhorn - Iron Tail - Tutor
-  (111, 11100, 231, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 73),
+  (111, 11100, 231, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 71),
   -- Rhyhorn - Uproar - Tutor
-  (111, 11100, 253, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 74),
+  (111, 11100, 253, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 72),
   -- Rhyhorn - Superpower - Tutor
-  (111, 11100, 276, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 75),
+  (111, 11100, 276, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 73),
   -- Rhyhorn - Endeavor - Tutor
-  (111, 11100, 283, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 76),
+  (111, 11100, 283, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 74),
   -- Rhyhorn - Shock Wave - Tutor
-  (111, 11100, 351, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 77),
+  (111, 11100, 351, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 75),
   -- Rhyhorn - Aqua Tail - Tutor
-  (111, 11100, 401, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 78),
+  (111, 11100, 401, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 76),
   -- Rhyhorn - Dragon Pulse - Tutor
-  (111, 11100, 406, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 79),
+  (111, 11100, 406, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 77),
   -- Rhyhorn - Earth Power - Tutor
-  (111, 11100, 414, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 80),
+  (111, 11100, 414, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 78),
   -- Rhyhorn - Stealth Rock - Tutor
-  (111, 11100, 446, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 81),
+  (111, 11100, 446, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 79),
   -- Rhyhorn - Drill Run - Tutor
-  (111, 11100, 529, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 82),
+  (111, 11100, 529, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 80),
   -- Rhyhorn - Stomping Tantrum - Tutor
-  (111, 11100, 707, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 83),
+  (111, 11100, 707, 16, NULL, 6, NULL, NULL, NULL, 'Ultra Sun / Ultra Moon Move Tutor.', 81),
 
   -- Rhydon - Horn Attack - Level 1
   (112, 11200, 30, 16, NULL, 1, 1, NULL, NULL, NULL, 1),

@@ -12,7 +12,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: HeartGold / SoulSilver
 -- Pokémon: not-default forms
--- Rows: 757
+-- Rows: 758
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, and prior-evolution sections are intentionally excluded from
 -- this HeartGold / SoulSilver seed.
@@ -645,6 +645,8 @@ VALUES
   (413, 41301, 414, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 53),
   -- Wormadam (Sandy Cloak) - Bug Bite - Tutor
   (413, 41301, 450, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 54),
+  -- Wormadam (Sandy Cloak) - Rollout - Tutor
+  (413, 41301, 205, 10, NULL, 6, NULL, NULL, NULL, 'HeartGold / SoulSilver Move Tutor.', 55),
   -- Wormadam (Trash Cloak) - Tackle - Level 1
   (413, 41302, 33, 10, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Wormadam (Trash Cloak) - Protect - Level 10

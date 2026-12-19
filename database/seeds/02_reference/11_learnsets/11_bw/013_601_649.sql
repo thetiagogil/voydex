@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black / White
 -- Pokémon: #601-#649
--- Rows: 2563
+-- Rows: 2562
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black / White seed.
@@ -112,10 +112,8 @@ VALUES
   (601, 60100, 430, 11, NULL, 2, NULL, NULL, 11002091, NULL, 39),
   -- Klinklang - Trick Room - TM92
   (601, 60100, 433, 11, NULL, 2, NULL, NULL, 11002092, NULL, 40),
-  -- Klinklang - Wild Charge - TM93
-  (601, 60100, 528, 11, NULL, 2, NULL, NULL, 11002093, NULL, 41),
   -- Klinklang - Rock Smash - TM94
-  (601, 60100, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 42),
+  (601, 60100, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 41),
   -- Tynamo - Tackle - Level 1
   (602, 60200, 33, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Tynamo - Thunder Wave - Level 1

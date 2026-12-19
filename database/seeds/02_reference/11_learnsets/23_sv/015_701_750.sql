@@ -5189,302 +5189,274 @@ INSERT INTO reference.pokemon_learnsets (
   (745, 74500, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Lycanroc - Leer - Level 1
   (745, 74500, 43, 23, NULL, 1, 1, NULL, NULL, NULL, 3),
-  -- Lycanroc - Counter - Level 1
-  (745, 74500, 68, 23, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Lycanroc - Quick Attack - Level 1
-  (745, 74500, 98, 23, NULL, 1, 1, NULL, NULL, NULL, 5),
+  (745, 74500, 98, 23, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Lycanroc - Double Team - Level 1
-  (745, 74500, 104, 23, NULL, 1, 1, NULL, NULL, NULL, 6),
-  -- Lycanroc - Reversal - Level 1
-  (745, 74500, 179, 23, NULL, 1, 1, NULL, NULL, NULL, 7),
-  -- Lycanroc - Endure - Level 1
-  (745, 74500, 203, 23, NULL, 1, 1, NULL, NULL, NULL, 8),
-  -- Lycanroc - Taunt - Level 1
-  (745, 74500, 269, 23, NULL, 1, 1, NULL, NULL, NULL, 9),
-  -- Lycanroc - Sucker Punch - Level 1
-  (745, 74500, 389, 23, NULL, 1, 1, NULL, NULL, NULL, 10),
+  (745, 74500, 104, 23, NULL, 1, 1, NULL, NULL, NULL, 5),
   -- Lycanroc - Quick Guard - Level 1
-  (745, 74500, 501, 23, NULL, 1, 1, NULL, NULL, NULL, 11),
+  (745, 74500, 501, 23, NULL, 1, 1, NULL, NULL, NULL, 6),
   -- Lycanroc - Accelerock - Level 1
-  (745, 74500, 709, 23, NULL, 1, 1, NULL, NULL, NULL, 12),
+  (745, 74500, 709, 23, NULL, 1, 1, NULL, NULL, NULL, 7),
   -- Lycanroc - Rock Throw - Level 12
-  (745, 74500, 88, 23, NULL, 1, 12, NULL, NULL, NULL, 13),
+  (745, 74500, 88, 23, NULL, 1, 12, NULL, NULL, NULL, 8),
   -- Lycanroc - Howl - Level 16
-  (745, 74500, 336, 23, NULL, 1, 16, NULL, NULL, NULL, 14),
+  (745, 74500, 336, 23, NULL, 1, 16, NULL, NULL, NULL, 9),
   -- Lycanroc - Bite - Level 20
-  (745, 74500, 44, 23, NULL, 1, 20, NULL, NULL, NULL, 15),
+  (745, 74500, 44, 23, NULL, 1, 20, NULL, NULL, NULL, 10),
   -- Lycanroc - Rock Tomb - Level 24
-  (745, 74500, 317, 23, NULL, 1, 24, NULL, NULL, NULL, 16),
+  (745, 74500, 317, 23, NULL, 1, 24, NULL, NULL, NULL, 11),
   -- Lycanroc - Roar - Level 30
-  (745, 74500, 46, 23, NULL, 1, 30, NULL, NULL, NULL, 17),
+  (745, 74500, 46, 23, NULL, 1, 30, NULL, NULL, NULL, 12),
   -- Lycanroc - Rock Slide - Level 36
-  (745, 74500, 157, 23, NULL, 1, 36, NULL, NULL, NULL, 18),
+  (745, 74500, 157, 23, NULL, 1, 36, NULL, NULL, NULL, 13),
   -- Lycanroc - Crunch - Level 42
-  (745, 74500, 242, 23, NULL, 1, 42, NULL, NULL, NULL, 19),
+  (745, 74500, 242, 23, NULL, 1, 42, NULL, NULL, NULL, 14),
   -- Lycanroc - Scary Face - Level 48
-  (745, 74500, 184, 23, NULL, 1, 48, NULL, NULL, NULL, 20),
+  (745, 74500, 184, 23, NULL, 1, 48, NULL, NULL, NULL, 15),
   -- Lycanroc - Stealth Rock - Level 54
-  (745, 74500, 446, 23, NULL, 1, 54, NULL, NULL, NULL, 21),
+  (745, 74500, 446, 23, NULL, 1, 54, NULL, NULL, NULL, 16),
   -- Lycanroc - Stone Edge - Level 60
-  (745, 74500, 444, 23, NULL, 1, 60, NULL, NULL, NULL, 22),
+  (745, 74500, 444, 23, NULL, 1, 60, NULL, NULL, NULL, 17),
   -- Lycanroc - Take Down - TM001
-  (745, 74500, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 23),
+  (745, 74500, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 18),
   -- Lycanroc - Charm - TM002
-  (745, 74500, 204, 23, NULL, 2, NULL, NULL, 23002002, NULL, 24),
+  (745, 74500, 204, 23, NULL, 2, NULL, NULL, 23002002, NULL, 19),
   -- Lycanroc - Agility - TM004
-  (745, 74500, 97, 23, NULL, 2, NULL, NULL, 23002004, NULL, 25),
+  (745, 74500, 97, 23, NULL, 2, NULL, NULL, 23002004, NULL, 20),
   -- Lycanroc - Mud-Slap - TM005
-  (745, 74500, 189, 23, NULL, 2, NULL, NULL, 23002005, NULL, 26),
+  (745, 74500, 189, 23, NULL, 2, NULL, NULL, 23002005, NULL, 21),
   -- Lycanroc - Scary Face - TM006
-  (745, 74500, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 27),
+  (745, 74500, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 22),
   -- Lycanroc - Protect - TM007
-  (745, 74500, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 28),
+  (745, 74500, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 23),
   -- Lycanroc - Fire Fang - TM008
-  (745, 74500, 424, 23, NULL, 2, NULL, NULL, 23002008, NULL, 29),
+  (745, 74500, 424, 23, NULL, 2, NULL, NULL, 23002008, NULL, 24),
   -- Lycanroc - Thunder Fang - TM009
-  (745, 74500, 422, 23, NULL, 2, NULL, NULL, 23002009, NULL, 30),
+  (745, 74500, 422, 23, NULL, 2, NULL, NULL, 23002009, NULL, 25),
   -- Lycanroc - Trailblaze - TM020
-  (745, 74500, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 31),
+  (745, 74500, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 26),
   -- Lycanroc - Facade - TM025
-  (745, 74500, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 32),
+  (745, 74500, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 27),
   -- Lycanroc - Bulldoze - TM028
-  (745, 74500, 523, 23, NULL, 2, NULL, NULL, 23002028, NULL, 33),
+  (745, 74500, 523, 23, NULL, 2, NULL, NULL, 23002028, NULL, 28),
   -- Lycanroc - Snarl - TM030
-  (745, 74500, 555, 23, NULL, 2, NULL, NULL, 23002030, NULL, 34),
+  (745, 74500, 555, 23, NULL, 2, NULL, NULL, 23002030, NULL, 29),
   -- Lycanroc - Swift - TM032
-  (745, 74500, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 35),
+  (745, 74500, 129, 23, NULL, 2, NULL, NULL, 23002032, NULL, 30),
   -- Lycanroc - Rock Tomb - TM036
-  (745, 74500, 317, 23, NULL, 2, NULL, NULL, 23002036, NULL, 36),
+  (745, 74500, 317, 23, NULL, 2, NULL, NULL, 23002036, NULL, 31),
   -- Lycanroc - Endure - TM047
-  (745, 74500, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 37),
+  (745, 74500, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 32),
   -- Lycanroc - Sunny Day - TM049
-  (745, 74500, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 38),
+  (745, 74500, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 33),
   -- Lycanroc - Sandstorm - TM051
-  (745, 74500, 201, 23, NULL, 2, NULL, NULL, 23002051, NULL, 39),
+  (745, 74500, 201, 23, NULL, 2, NULL, NULL, 23002051, NULL, 34),
   -- Lycanroc - Dig - TM055
-  (745, 74500, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 40),
+  (745, 74500, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 35),
   -- Lycanroc - Brick Break - TM058
-  (745, 74500, 280, 23, NULL, 2, NULL, NULL, 23002058, NULL, 41),
+  (745, 74500, 280, 23, NULL, 2, NULL, NULL, 23002058, NULL, 36),
   -- Lycanroc - Zen Headbutt - TM059
-  (745, 74500, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 42),
+  (745, 74500, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 37),
   -- Lycanroc - Psychic Fangs - TM063
-  (745, 74500, 706, 23, NULL, 2, NULL, NULL, 23002063, NULL, 43),
+  (745, 74500, 706, 23, NULL, 2, NULL, NULL, 23002063, NULL, 38),
   -- Lycanroc - Bulk Up - TM064
-  (745, 74500, 339, 23, NULL, 2, NULL, NULL, 23002064, NULL, 44),
+  (745, 74500, 339, 23, NULL, 2, NULL, NULL, 23002064, NULL, 39),
   -- Lycanroc - Body Slam - TM066
-  (745, 74500, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 45),
+  (745, 74500, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 40),
   -- Lycanroc - Sleep Talk - TM070
-  (745, 74500, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 46),
+  (745, 74500, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 41),
   -- Lycanroc - Rock Blast - TM076
-  (745, 74500, 350, 23, NULL, 2, NULL, NULL, 23002076, NULL, 47),
+  (745, 74500, 350, 23, NULL, 2, NULL, NULL, 23002076, NULL, 42),
   -- Lycanroc - Stomping Tantrum - TM084
-  (745, 74500, 707, 23, NULL, 2, NULL, NULL, 23002084, NULL, 48),
+  (745, 74500, 707, 23, NULL, 2, NULL, NULL, 23002084, NULL, 43),
   -- Lycanroc - Rest - TM085
-  (745, 74500, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 49),
+  (745, 74500, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 44),
   -- Lycanroc - Rock Slide - TM086
-  (745, 74500, 157, 23, NULL, 2, NULL, NULL, 23002086, NULL, 50),
+  (745, 74500, 157, 23, NULL, 2, NULL, NULL, 23002086, NULL, 45),
   -- Lycanroc - Taunt - TM087
-  (745, 74500, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 51),
+  (745, 74500, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 46),
   -- Lycanroc - Swords Dance - TM088
-  (745, 74500, 14, 23, NULL, 2, NULL, NULL, 23002088, NULL, 52),
+  (745, 74500, 14, 23, NULL, 2, NULL, NULL, 23002088, NULL, 47),
   -- Lycanroc - Iron Head - TM099
-  (745, 74500, 442, 23, NULL, 2, NULL, NULL, 23002099, NULL, 53),
+  (745, 74500, 442, 23, NULL, 2, NULL, NULL, 23002099, NULL, 48),
   -- Lycanroc - Substitute - TM103
-  (745, 74500, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 54),
+  (745, 74500, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 49),
   -- Lycanroc - Iron Defense - TM104
-  (745, 74500, 334, 23, NULL, 2, NULL, NULL, 23002104, NULL, 55),
+  (745, 74500, 334, 23, NULL, 2, NULL, NULL, 23002104, NULL, 50),
   -- Lycanroc - Drill Run - TM106
-  (745, 74500, 529, 23, NULL, 2, NULL, NULL, 23002106, NULL, 56),
+  (745, 74500, 529, 23, NULL, 2, NULL, NULL, 23002106, NULL, 51),
   -- Lycanroc - Crunch - TM108
-  (745, 74500, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 57),
+  (745, 74500, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 52),
   -- Lycanroc - Stealth Rock - TM116
-  (745, 74500, 446, 23, NULL, 2, NULL, NULL, 23002116, NULL, 58),
+  (745, 74500, 446, 23, NULL, 2, NULL, NULL, 23002116, NULL, 53),
   -- Lycanroc - Hyper Voice - TM117
-  (745, 74500, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 59),
+  (745, 74500, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 54),
   -- Lycanroc - Play Rough - TM127
-  (745, 74500, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 60),
+  (745, 74500, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 55),
   -- Lycanroc - Helping Hand - TM130
-  (745, 74500, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 61),
+  (745, 74500, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 56),
   -- Lycanroc - Earth Power - TM133
-  (745, 74500, 414, 23, NULL, 2, NULL, NULL, 23002133, NULL, 62),
+  (745, 74500, 414, 23, NULL, 2, NULL, NULL, 23002133, NULL, 57),
   -- Lycanroc - Stone Edge - TM150
-  (745, 74500, 444, 23, NULL, 2, NULL, NULL, 23002150, NULL, 63),
+  (745, 74500, 444, 23, NULL, 2, NULL, NULL, 23002150, NULL, 58),
   -- Lycanroc - Giga Impact - TM152
-  (745, 74500, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 64),
+  (745, 74500, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 59),
   -- Lycanroc - Close Combat - TM167
-  (745, 74500, 370, 23, NULL, 2, NULL, NULL, 23002167, NULL, 65),
+  (745, 74500, 370, 23, NULL, 2, NULL, NULL, 23002167, NULL, 60),
   -- Lycanroc - Tera Blast - TM171
-  (745, 74500, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 66),
+  (745, 74500, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 61),
   -- Lycanroc - Thrash - Egg
-  (745, 74500, 37, 23, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  (745, 74500, 37, 23, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Lycanroc - Endeavor - Egg
-  (745, 74500, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  (745, 74500, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 63),
   -- Lycanroc - Last Resort - Egg
-  (745, 74500, 387, 23, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  (745, 74500, 387, 23, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Lycanroc - Sucker Punch - Egg
-  (745, 74500, 389, 23, NULL, 5, NULL, NULL, NULL, NULL, 70),
-  -- Lycanroc - Counter - Evolution
-  (745, 74500, 68, 23, NULL, 7, NULL, NULL, NULL, NULL, 71),
-  -- Lycanroc - Crush Claw - Evolution
-  (745, 74500, 306, 23, NULL, 7, NULL, NULL, NULL, NULL, 72),
+  (745, 74500, 389, 23, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Lycanroc - Sucker Punch - Evolution
-  (745, 74500, 389, 23, NULL, 7, NULL, NULL, NULL, NULL, 73),
+  (745, 74500, 389, 23, NULL, 7, NULL, NULL, NULL, NULL, 66),
   -- Lycanroc (Midnight) - Sand Attack - Level 1
   (745, 74501, 28, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Lycanroc (Midnight) - Tackle - Level 1
   (745, 74501, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 2),
   -- Lycanroc (Midnight) - Leer - Level 1
   (745, 74501, 43, 23, NULL, 1, 1, NULL, NULL, NULL, 3),
-  -- Lycanroc (Midnight) - Counter - Level 1
-  (745, 74501, 68, 23, NULL, 1, 1, NULL, NULL, NULL, 4),
-  -- Lycanroc (Midnight) - Quick Attack - Level 1
-  (745, 74501, 98, 23, NULL, 1, 1, NULL, NULL, NULL, 5),
   -- Lycanroc (Midnight) - Double Team - Level 1
-  (745, 74501, 104, 23, NULL, 1, 1, NULL, NULL, NULL, 6),
+  (745, 74501, 104, 23, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Lycanroc (Midnight) - Reversal - Level 1
-  (745, 74501, 179, 23, NULL, 1, 1, NULL, NULL, NULL, 7),
+  (745, 74501, 179, 23, NULL, 1, 1, NULL, NULL, NULL, 5),
   -- Lycanroc (Midnight) - Endure - Level 1
-  (745, 74501, 203, 23, NULL, 1, 1, NULL, NULL, NULL, 8),
+  (745, 74501, 203, 23, NULL, 1, 1, NULL, NULL, NULL, 6),
   -- Lycanroc (Midnight) - Taunt - Level 1
-  (745, 74501, 269, 23, NULL, 1, 1, NULL, NULL, NULL, 9),
-  -- Lycanroc (Midnight) - Sucker Punch - Level 1
-  (745, 74501, 389, 23, NULL, 1, 1, NULL, NULL, NULL, 10),
-  -- Lycanroc (Midnight) - Quick Guard - Level 1
-  (745, 74501, 501, 23, NULL, 1, 1, NULL, NULL, NULL, 11),
-  -- Lycanroc (Midnight) - Accelerock - Level 1
-  (745, 74501, 709, 23, NULL, 1, 1, NULL, NULL, NULL, 12),
+  (745, 74501, 269, 23, NULL, 1, 1, NULL, NULL, NULL, 7),
   -- Lycanroc (Midnight) - Rock Throw - Level 12
-  (745, 74501, 88, 23, NULL, 1, 12, NULL, NULL, NULL, 13),
+  (745, 74501, 88, 23, NULL, 1, 12, NULL, NULL, NULL, 8),
   -- Lycanroc (Midnight) - Howl - Level 16
-  (745, 74501, 336, 23, NULL, 1, 16, NULL, NULL, NULL, 14),
+  (745, 74501, 336, 23, NULL, 1, 16, NULL, NULL, NULL, 9),
   -- Lycanroc (Midnight) - Bite - Level 20
-  (745, 74501, 44, 23, NULL, 1, 20, NULL, NULL, NULL, 15),
+  (745, 74501, 44, 23, NULL, 1, 20, NULL, NULL, NULL, 10),
   -- Lycanroc (Midnight) - Rock Tomb - Level 24
-  (745, 74501, 317, 23, NULL, 1, 24, NULL, NULL, NULL, 16),
+  (745, 74501, 317, 23, NULL, 1, 24, NULL, NULL, NULL, 11),
   -- Lycanroc (Midnight) - Roar - Level 30
-  (745, 74501, 46, 23, NULL, 1, 30, NULL, NULL, NULL, 17),
+  (745, 74501, 46, 23, NULL, 1, 30, NULL, NULL, NULL, 12),
   -- Lycanroc (Midnight) - Rock Slide - Level 36
-  (745, 74501, 157, 23, NULL, 1, 36, NULL, NULL, NULL, 18),
+  (745, 74501, 157, 23, NULL, 1, 36, NULL, NULL, NULL, 13),
   -- Lycanroc (Midnight) - Crunch - Level 42
-  (745, 74501, 242, 23, NULL, 1, 42, NULL, NULL, NULL, 19),
+  (745, 74501, 242, 23, NULL, 1, 42, NULL, NULL, NULL, 14),
   -- Lycanroc (Midnight) - Scary Face - Level 48
-  (745, 74501, 184, 23, NULL, 1, 48, NULL, NULL, NULL, 20),
+  (745, 74501, 184, 23, NULL, 1, 48, NULL, NULL, NULL, 15),
   -- Lycanroc (Midnight) - Stealth Rock - Level 54
-  (745, 74501, 446, 23, NULL, 1, 54, NULL, NULL, NULL, 21),
+  (745, 74501, 446, 23, NULL, 1, 54, NULL, NULL, NULL, 16),
   -- Lycanroc (Midnight) - Stone Edge - Level 60
-  (745, 74501, 444, 23, NULL, 1, 60, NULL, NULL, NULL, 22),
+  (745, 74501, 444, 23, NULL, 1, 60, NULL, NULL, NULL, 17),
   -- Lycanroc (Midnight) - Take Down - TM001
-  (745, 74501, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 23),
+  (745, 74501, 36, 23, NULL, 2, NULL, NULL, 23002001, NULL, 18),
   -- Lycanroc (Midnight) - Charm - TM002
-  (745, 74501, 204, 23, NULL, 2, NULL, NULL, 23002002, NULL, 24),
+  (745, 74501, 204, 23, NULL, 2, NULL, NULL, 23002002, NULL, 19),
   -- Lycanroc (Midnight) - Mud-Slap - TM005
-  (745, 74501, 189, 23, NULL, 2, NULL, NULL, 23002005, NULL, 25),
+  (745, 74501, 189, 23, NULL, 2, NULL, NULL, 23002005, NULL, 20),
   -- Lycanroc (Midnight) - Scary Face - TM006
-  (745, 74501, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 26),
+  (745, 74501, 184, 23, NULL, 2, NULL, NULL, 23002006, NULL, 21),
   -- Lycanroc (Midnight) - Protect - TM007
-  (745, 74501, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 27),
+  (745, 74501, 182, 23, NULL, 2, NULL, NULL, 23002007, NULL, 22),
   -- Lycanroc (Midnight) - Fire Fang - TM008
-  (745, 74501, 424, 23, NULL, 2, NULL, NULL, 23002008, NULL, 28),
+  (745, 74501, 424, 23, NULL, 2, NULL, NULL, 23002008, NULL, 23),
   -- Lycanroc (Midnight) - Thunder Fang - TM009
-  (745, 74501, 422, 23, NULL, 2, NULL, NULL, 23002009, NULL, 29),
+  (745, 74501, 422, 23, NULL, 2, NULL, NULL, 23002009, NULL, 24),
   -- Lycanroc (Midnight) - Trailblaze - TM020
-  (745, 74501, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 30),
+  (745, 74501, 885, 23, NULL, 2, NULL, NULL, 23002020, NULL, 25),
   -- Lycanroc (Midnight) - Facade - TM025
-  (745, 74501, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 31),
+  (745, 74501, 263, 23, NULL, 2, NULL, NULL, 23002025, NULL, 26),
   -- Lycanroc (Midnight) - Bulldoze - TM028
-  (745, 74501, 523, 23, NULL, 2, NULL, NULL, 23002028, NULL, 32),
+  (745, 74501, 523, 23, NULL, 2, NULL, NULL, 23002028, NULL, 27),
   -- Lycanroc (Midnight) - Snarl - TM030
-  (745, 74501, 555, 23, NULL, 2, NULL, NULL, 23002030, NULL, 33),
+  (745, 74501, 555, 23, NULL, 2, NULL, NULL, 23002030, NULL, 28),
   -- Lycanroc (Midnight) - Rock Tomb - TM036
-  (745, 74501, 317, 23, NULL, 2, NULL, NULL, 23002036, NULL, 34),
+  (745, 74501, 317, 23, NULL, 2, NULL, NULL, 23002036, NULL, 29),
   -- Lycanroc (Midnight) - Low Sweep - TM039
-  (745, 74501, 490, 23, NULL, 2, NULL, NULL, 23002039, NULL, 35),
+  (745, 74501, 490, 23, NULL, 2, NULL, NULL, 23002039, NULL, 30),
   -- Lycanroc (Midnight) - Fling - TM043
-  (745, 74501, 374, 23, NULL, 2, NULL, NULL, 23002043, NULL, 36),
+  (745, 74501, 374, 23, NULL, 2, NULL, NULL, 23002043, NULL, 31),
   -- Lycanroc (Midnight) - Endure - TM047
-  (745, 74501, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 37),
+  (745, 74501, 203, 23, NULL, 2, NULL, NULL, 23002047, NULL, 32),
   -- Lycanroc (Midnight) - Sunny Day - TM049
-  (745, 74501, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 38),
+  (745, 74501, 241, 23, NULL, 2, NULL, NULL, 23002049, NULL, 33),
   -- Lycanroc (Midnight) - Sandstorm - TM051
-  (745, 74501, 201, 23, NULL, 2, NULL, NULL, 23002051, NULL, 39),
+  (745, 74501, 201, 23, NULL, 2, NULL, NULL, 23002051, NULL, 34),
   -- Lycanroc (Midnight) - Dig - TM055
-  (745, 74501, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 40),
+  (745, 74501, 91, 23, NULL, 2, NULL, NULL, 23002055, NULL, 35),
   -- Lycanroc (Midnight) - Brick Break - TM058
-  (745, 74501, 280, 23, NULL, 2, NULL, NULL, 23002058, NULL, 41),
+  (745, 74501, 280, 23, NULL, 2, NULL, NULL, 23002058, NULL, 36),
   -- Lycanroc (Midnight) - Zen Headbutt - TM059
-  (745, 74501, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 42),
+  (745, 74501, 428, 23, NULL, 2, NULL, NULL, 23002059, NULL, 37),
   -- Lycanroc (Midnight) - Shadow Claw - TM061
-  (745, 74501, 421, 23, NULL, 2, NULL, NULL, 23002061, NULL, 43),
+  (745, 74501, 421, 23, NULL, 2, NULL, NULL, 23002061, NULL, 38),
   -- Lycanroc (Midnight) - Foul Play - TM062
-  (745, 74501, 492, 23, NULL, 2, NULL, NULL, 23002062, NULL, 44),
+  (745, 74501, 492, 23, NULL, 2, NULL, NULL, 23002062, NULL, 39),
   -- Lycanroc (Midnight) - Psychic Fangs - TM063
-  (745, 74501, 706, 23, NULL, 2, NULL, NULL, 23002063, NULL, 45),
+  (745, 74501, 706, 23, NULL, 2, NULL, NULL, 23002063, NULL, 40),
   -- Lycanroc (Midnight) - Bulk Up - TM064
-  (745, 74501, 339, 23, NULL, 2, NULL, NULL, 23002064, NULL, 46),
+  (745, 74501, 339, 23, NULL, 2, NULL, NULL, 23002064, NULL, 41),
   -- Lycanroc (Midnight) - Body Slam - TM066
-  (745, 74501, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 47),
+  (745, 74501, 34, 23, NULL, 2, NULL, NULL, 23002066, NULL, 42),
   -- Lycanroc (Midnight) - Fire Punch - TM067
-  (745, 74501, 7, 23, NULL, 2, NULL, NULL, 23002067, NULL, 48),
+  (745, 74501, 7, 23, NULL, 2, NULL, NULL, 23002067, NULL, 43),
   -- Lycanroc (Midnight) - Thunder Punch - TM068
-  (745, 74501, 9, 23, NULL, 2, NULL, NULL, 23002068, NULL, 49),
+  (745, 74501, 9, 23, NULL, 2, NULL, NULL, 23002068, NULL, 44),
   -- Lycanroc (Midnight) - Sleep Talk - TM070
-  (745, 74501, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 50),
+  (745, 74501, 214, 23, NULL, 2, NULL, NULL, 23002070, NULL, 45),
   -- Lycanroc (Midnight) - Rock Blast - TM076
-  (745, 74501, 350, 23, NULL, 2, NULL, NULL, 23002076, NULL, 51),
+  (745, 74501, 350, 23, NULL, 2, NULL, NULL, 23002076, NULL, 46),
   -- Lycanroc (Midnight) - Stomping Tantrum - TM084
-  (745, 74501, 707, 23, NULL, 2, NULL, NULL, 23002084, NULL, 52),
+  (745, 74501, 707, 23, NULL, 2, NULL, NULL, 23002084, NULL, 47),
   -- Lycanroc (Midnight) - Rest - TM085
-  (745, 74501, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 53),
+  (745, 74501, 156, 23, NULL, 2, NULL, NULL, 23002085, NULL, 48),
   -- Lycanroc (Midnight) - Rock Slide - TM086
-  (745, 74501, 157, 23, NULL, 2, NULL, NULL, 23002086, NULL, 54),
+  (745, 74501, 157, 23, NULL, 2, NULL, NULL, 23002086, NULL, 49),
   -- Lycanroc (Midnight) - Taunt - TM087
-  (745, 74501, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 55),
+  (745, 74501, 269, 23, NULL, 2, NULL, NULL, 23002087, NULL, 50),
   -- Lycanroc (Midnight) - Swords Dance - TM088
-  (745, 74501, 14, 23, NULL, 2, NULL, NULL, 23002088, NULL, 56),
+  (745, 74501, 14, 23, NULL, 2, NULL, NULL, 23002088, NULL, 51),
   -- Lycanroc (Midnight) - Iron Head - TM099
-  (745, 74501, 442, 23, NULL, 2, NULL, NULL, 23002099, NULL, 57),
+  (745, 74501, 442, 23, NULL, 2, NULL, NULL, 23002099, NULL, 52),
   -- Lycanroc (Midnight) - Substitute - TM103
-  (745, 74501, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 58),
+  (745, 74501, 164, 23, NULL, 2, NULL, NULL, 23002103, NULL, 53),
   -- Lycanroc (Midnight) - Iron Defense - TM104
-  (745, 74501, 334, 23, NULL, 2, NULL, NULL, 23002104, NULL, 59),
+  (745, 74501, 334, 23, NULL, 2, NULL, NULL, 23002104, NULL, 54),
   -- Lycanroc (Midnight) - Crunch - TM108
-  (745, 74501, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 60),
+  (745, 74501, 242, 23, NULL, 2, NULL, NULL, 23002108, NULL, 55),
   -- Lycanroc (Midnight) - Stealth Rock - TM116
-  (745, 74501, 446, 23, NULL, 2, NULL, NULL, 23002116, NULL, 61),
+  (745, 74501, 446, 23, NULL, 2, NULL, NULL, 23002116, NULL, 56),
   -- Lycanroc (Midnight) - Hyper Voice - TM117
-  (745, 74501, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 62),
+  (745, 74501, 304, 23, NULL, 2, NULL, NULL, 23002117, NULL, 57),
   -- Lycanroc (Midnight) - Play Rough - TM127
-  (745, 74501, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 63),
+  (745, 74501, 583, 23, NULL, 2, NULL, NULL, 23002127, NULL, 58),
   -- Lycanroc (Midnight) - Helping Hand - TM130
-  (745, 74501, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 64),
+  (745, 74501, 270, 23, NULL, 2, NULL, NULL, 23002130, NULL, 59),
   -- Lycanroc (Midnight) - Earth Power - TM133
-  (745, 74501, 414, 23, NULL, 2, NULL, NULL, 23002133, NULL, 65),
+  (745, 74501, 414, 23, NULL, 2, NULL, NULL, 23002133, NULL, 60),
   -- Lycanroc (Midnight) - Reversal - TM134
-  (745, 74501, 179, 23, NULL, 2, NULL, NULL, 23002134, NULL, 66),
+  (745, 74501, 179, 23, NULL, 2, NULL, NULL, 23002134, NULL, 61),
   -- Lycanroc (Midnight) - Stone Edge - TM150
-  (745, 74501, 444, 23, NULL, 2, NULL, NULL, 23002150, NULL, 67),
+  (745, 74501, 444, 23, NULL, 2, NULL, NULL, 23002150, NULL, 62),
   -- Lycanroc (Midnight) - Giga Impact - TM152
-  (745, 74501, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 68),
+  (745, 74501, 416, 23, NULL, 2, NULL, NULL, 23002152, NULL, 63),
   -- Lycanroc (Midnight) - Outrage - TM156
-  (745, 74501, 200, 23, NULL, 2, NULL, NULL, 23002156, NULL, 69),
+  (745, 74501, 200, 23, NULL, 2, NULL, NULL, 23002156, NULL, 64),
   -- Lycanroc (Midnight) - Close Combat - TM167
-  (745, 74501, 370, 23, NULL, 2, NULL, NULL, 23002167, NULL, 70),
+  (745, 74501, 370, 23, NULL, 2, NULL, NULL, 23002167, NULL, 65),
   -- Lycanroc (Midnight) - Tera Blast - TM171
-  (745, 74501, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 71),
+  (745, 74501, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 66),
   -- Lycanroc (Midnight) - Thrash - Egg
-  (745, 74501, 37, 23, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  (745, 74501, 37, 23, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Lycanroc (Midnight) - Endeavor - Egg
-  (745, 74501, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  (745, 74501, 283, 23, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Lycanroc (Midnight) - Last Resort - Egg
-  (745, 74501, 387, 23, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  (745, 74501, 387, 23, NULL, 5, NULL, NULL, NULL, NULL, 69),
   -- Lycanroc (Midnight) - Sucker Punch - Egg
-  (745, 74501, 389, 23, NULL, 5, NULL, NULL, NULL, NULL, 75),
+  (745, 74501, 389, 23, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Lycanroc (Midnight) - Counter - Evolution
-  (745, 74501, 68, 23, NULL, 7, NULL, NULL, NULL, NULL, 76),
-  -- Lycanroc (Midnight) - Crush Claw - Evolution
-  (745, 74501, 306, 23, NULL, 7, NULL, NULL, NULL, NULL, 77),
-  -- Lycanroc (Midnight) - Sucker Punch - Evolution
-  (745, 74501, 389, 23, NULL, 7, NULL, NULL, NULL, NULL, 78),
+  (745, 74501, 68, 23, NULL, 7, NULL, NULL, NULL, NULL, 71),
   -- Lycanroc (Dusk) - Sand Attack - Level 1
   (745, 74502, 28, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Lycanroc (Dusk) - Tackle - Level 1
@@ -5623,12 +5595,8 @@ INSERT INTO reference.pokemon_learnsets (
   (745, 74502, 387, 23, NULL, 5, NULL, NULL, NULL, NULL, 68),
   -- Lycanroc (Dusk) - Sucker Punch - Egg
   (745, 74502, 389, 23, NULL, 5, NULL, NULL, NULL, NULL, 69),
-  -- Lycanroc (Dusk) - Counter - Evolution
-  (745, 74502, 68, 23, NULL, 7, NULL, NULL, NULL, NULL, 70),
   -- Lycanroc (Dusk) - Crush Claw - Evolution
-  (745, 74502, 306, 23, NULL, 7, NULL, NULL, NULL, NULL, 71),
-  -- Lycanroc (Dusk) - Sucker Punch - Evolution
-  (745, 74502, 389, 23, NULL, 7, NULL, NULL, NULL, NULL, 72),
+  (745, 74502, 306, 23, NULL, 7, NULL, NULL, NULL, NULL, 70),
   -- Mareanie - Poison Sting - Level 1
   (747, 74700, 40, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Mareanie - Peck - Level 1

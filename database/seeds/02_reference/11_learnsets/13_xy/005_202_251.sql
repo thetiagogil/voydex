@@ -3419,80 +3419,82 @@ INSERT INTO reference.pokemon_learnsets (
   (230, 23000, 281, 13, NULL, 1, 1, NULL, NULL, NULL, 4),
   -- Kingdra - Dragon Pulse - Level 1
   (230, 23000, 406, 13, NULL, 1, 1, NULL, NULL, NULL, 5),
+  -- Kingdra - Bubble - Level 1
+  (230, 23000, 145, 13, NULL, 1, 1, NULL, NULL, NULL, 6),
   -- Kingdra - Smokescreen - Level 4
-  (230, 23000, 108, 13, NULL, 1, 4, NULL, NULL, NULL, 6),
+  (230, 23000, 108, 13, NULL, 1, 4, NULL, NULL, NULL, 7),
   -- Kingdra - Leer - Level 8
-  (230, 23000, 43, 13, NULL, 1, 8, NULL, NULL, NULL, 7),
+  (230, 23000, 43, 13, NULL, 1, 8, NULL, NULL, NULL, 8),
   -- Kingdra - Bubble - Level 11
-  (230, 23000, 145, 13, NULL, 1, 11, NULL, NULL, NULL, 8),
+  (230, 23000, 145, 13, NULL, 1, 11, NULL, NULL, NULL, 9),
   -- Kingdra - Focus Energy - Level 14
-  (230, 23000, 116, 13, NULL, 1, 14, NULL, NULL, NULL, 9),
+  (230, 23000, 116, 13, NULL, 1, 14, NULL, NULL, NULL, 10),
   -- Kingdra - Bubble Beam - Level 18
-  (230, 23000, 61, 13, NULL, 1, 18, NULL, NULL, NULL, 10),
+  (230, 23000, 61, 13, NULL, 1, 18, NULL, NULL, NULL, 11),
   -- Kingdra - Agility - Level 23
-  (230, 23000, 97, 13, NULL, 1, 23, NULL, NULL, NULL, 11),
+  (230, 23000, 97, 13, NULL, 1, 23, NULL, NULL, NULL, 12),
   -- Kingdra - Twister - Level 26
-  (230, 23000, 239, 13, NULL, 1, 26, NULL, NULL, NULL, 12),
+  (230, 23000, 239, 13, NULL, 1, 26, NULL, NULL, NULL, 13),
   -- Kingdra - Brine - Level 30
-  (230, 23000, 362, 13, NULL, 1, 30, NULL, NULL, NULL, 13),
+  (230, 23000, 362, 13, NULL, 1, 30, NULL, NULL, NULL, 14),
   -- Kingdra - Hydro Pump - Level 40
-  (230, 23000, 56, 13, NULL, 1, 40, NULL, NULL, NULL, 14),
+  (230, 23000, 56, 13, NULL, 1, 40, NULL, NULL, NULL, 15),
   -- Kingdra - Dragon Dance - Level 48
-  (230, 23000, 349, 13, NULL, 1, 48, NULL, NULL, NULL, 15),
+  (230, 23000, 349, 13, NULL, 1, 48, NULL, NULL, NULL, 16),
   -- Kingdra - Dragon Pulse - Level 57
-  (230, 23000, 406, 13, NULL, 1, 57, NULL, NULL, NULL, 16),
+  (230, 23000, 406, 13, NULL, 1, 57, NULL, NULL, NULL, 17),
   -- Kingdra - Toxic - TM06
-  (230, 23000, 92, 13, NULL, 2, NULL, NULL, 13002006, NULL, 17),
+  (230, 23000, 92, 13, NULL, 2, NULL, NULL, 13002006, NULL, 18),
   -- Kingdra - Hail - TM07
-  (230, 23000, 258, 13, NULL, 2, NULL, NULL, 13002007, NULL, 18),
+  (230, 23000, 258, 13, NULL, 2, NULL, NULL, 13002007, NULL, 19),
   -- Kingdra - Hidden Power - TM10
-  (230, 23000, 237, 13, NULL, 2, NULL, NULL, 13002010, NULL, 19),
+  (230, 23000, 237, 13, NULL, 2, NULL, NULL, 13002010, NULL, 20),
   -- Kingdra - Ice Beam - TM13
-  (230, 23000, 58, 13, NULL, 2, NULL, NULL, 13002013, NULL, 20),
+  (230, 23000, 58, 13, NULL, 2, NULL, NULL, 13002013, NULL, 21),
   -- Kingdra - Blizzard - TM14
-  (230, 23000, 59, 13, NULL, 2, NULL, NULL, 13002014, NULL, 21),
+  (230, 23000, 59, 13, NULL, 2, NULL, NULL, 13002014, NULL, 22),
   -- Kingdra - Hyper Beam - TM15
-  (230, 23000, 63, 13, NULL, 2, NULL, NULL, 13002015, NULL, 22),
+  (230, 23000, 63, 13, NULL, 2, NULL, NULL, 13002015, NULL, 23),
   -- Kingdra - Protect - TM17
-  (230, 23000, 182, 13, NULL, 2, NULL, NULL, 13002017, NULL, 23),
+  (230, 23000, 182, 13, NULL, 2, NULL, NULL, 13002017, NULL, 24),
   -- Kingdra - Rain Dance - TM18
-  (230, 23000, 240, 13, NULL, 2, NULL, NULL, 13002018, NULL, 24),
+  (230, 23000, 240, 13, NULL, 2, NULL, NULL, 13002018, NULL, 25),
   -- Kingdra - Frustration - TM21
-  (230, 23000, 218, 13, NULL, 2, NULL, NULL, 13002021, NULL, 25),
+  (230, 23000, 218, 13, NULL, 2, NULL, NULL, 13002021, NULL, 26),
   -- Kingdra - Return - TM27
-  (230, 23000, 216, 13, NULL, 2, NULL, NULL, 13002027, NULL, 26),
+  (230, 23000, 216, 13, NULL, 2, NULL, NULL, 13002027, NULL, 27),
   -- Kingdra - Double Team - TM32
-  (230, 23000, 104, 13, NULL, 2, NULL, NULL, 13002032, NULL, 27),
+  (230, 23000, 104, 13, NULL, 2, NULL, NULL, 13002032, NULL, 28),
   -- Kingdra - Facade - TM42
-  (230, 23000, 263, 13, NULL, 2, NULL, NULL, 13002042, NULL, 28),
+  (230, 23000, 263, 13, NULL, 2, NULL, NULL, 13002042, NULL, 29),
   -- Kingdra - Rest - TM44
-  (230, 23000, 156, 13, NULL, 2, NULL, NULL, 13002044, NULL, 29),
+  (230, 23000, 156, 13, NULL, 2, NULL, NULL, 13002044, NULL, 30),
   -- Kingdra - Attract - TM45
-  (230, 23000, 213, 13, NULL, 2, NULL, NULL, 13002045, NULL, 30),
+  (230, 23000, 213, 13, NULL, 2, NULL, NULL, 13002045, NULL, 31),
   -- Kingdra - Round - TM48
-  (230, 23000, 496, 13, NULL, 2, NULL, NULL, 13002048, NULL, 31),
+  (230, 23000, 496, 13, NULL, 2, NULL, NULL, 13002048, NULL, 32),
   -- Kingdra - Scald - TM55
-  (230, 23000, 503, 13, NULL, 2, NULL, NULL, 13002055, NULL, 32),
+  (230, 23000, 503, 13, NULL, 2, NULL, NULL, 13002055, NULL, 33),
   -- Kingdra - Quash - TM60
-  (230, 23000, 511, 13, NULL, 2, NULL, NULL, 13002060, NULL, 33),
+  (230, 23000, 511, 13, NULL, 2, NULL, NULL, 13002060, NULL, 34),
   -- Kingdra - Giga Impact - TM68
-  (230, 23000, 416, 13, NULL, 2, NULL, NULL, 13002068, NULL, 34),
+  (230, 23000, 416, 13, NULL, 2, NULL, NULL, 13002068, NULL, 35),
   -- Kingdra - Swagger - TM87
-  (230, 23000, 207, 13, NULL, 2, NULL, NULL, 13002087, NULL, 35),
+  (230, 23000, 207, 13, NULL, 2, NULL, NULL, 13002087, NULL, 36),
   -- Kingdra - Sleep Talk - TM88
-  (230, 23000, 214, 13, NULL, 2, NULL, NULL, 13002088, NULL, 36),
+  (230, 23000, 214, 13, NULL, 2, NULL, NULL, 13002088, NULL, 37),
   -- Kingdra - Substitute - TM90
-  (230, 23000, 164, 13, NULL, 2, NULL, NULL, 13002090, NULL, 37),
+  (230, 23000, 164, 13, NULL, 2, NULL, NULL, 13002090, NULL, 38),
   -- Kingdra - Flash Cannon - TM91
-  (230, 23000, 430, 13, NULL, 2, NULL, NULL, 13002091, NULL, 38),
+  (230, 23000, 430, 13, NULL, 2, NULL, NULL, 13002091, NULL, 39),
   -- Kingdra - Confide - TM100
-  (230, 23000, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 39),
+  (230, 23000, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 40),
   -- Kingdra - Surf - HM03
-  (230, 23000, 57, 13, NULL, 3, NULL, NULL, 13003003, NULL, 40),
+  (230, 23000, 57, 13, NULL, 3, NULL, NULL, 13003003, NULL, 41),
   -- Kingdra - Waterfall - HM05
-  (230, 23000, 127, 13, NULL, 3, NULL, NULL, 13003005, NULL, 41),
+  (230, 23000, 127, 13, NULL, 3, NULL, NULL, 13003005, NULL, 42),
   -- Kingdra - Draco Meteor - Tutor
-  (230, 23000, 434, 13, NULL, 6, NULL, NULL, NULL, 'X / Y Move Tutor.', 42),
+  (230, 23000, 434, 13, NULL, 6, NULL, NULL, NULL, 'X / Y Move Tutor.', 43),
   -- Phanpy - Tackle - Level 1
   (231, 23100, 33, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Phanpy - Growl - Level 1
