@@ -153,8 +153,26 @@ export const useOpenLocalDb = ({
   );
 
   useEffect(() => {
-    /* Already open and ready in this visit: the app is showing. */
-    if (readOpenNow(prepare)) return;
+    /*
+     * Already open and ready in this visit: the app is showing, unless it
+     * opened after this first drew (a page change that waits for its view
+     * transition), so the state catches up instead of staying "opening".
+     */
+    const openNow = readOpenNow(prepare);
+
+    if (openNow) {
+      let current = true;
+
+      void openLocalDb().then(() => {
+        if (current) {
+          setState((shown) => (shown.status === "open" ? shown : openNow));
+        }
+      });
+
+      return () => {
+        current = false;
+      };
+    }
 
     let current = true;
     const shownAt = performance.now();

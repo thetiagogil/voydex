@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 
 import { readMaybeGzippedText } from "@/platform/local-db/gzip";
 import {
@@ -100,11 +100,17 @@ export const usePrebuiltData = <Data>(
     fetchPrebuiltData<Data>(path).then(
       (data) => {
         if (!current) return;
-        setState(
-          data === null
-            ? { path, status: "missing" }
-            : { data, path, status: "ready" },
-        );
+        /*
+         * A transition, so the page's band carries from its loading state
+         * to the page (#67) instead of jumping.
+         */
+        startTransition(() => {
+          setState(
+            data === null
+              ? { path, status: "missing" }
+              : { data, path, status: "ready" },
+          );
+        });
       },
       (error: unknown) => {
         if (!current) return;
