@@ -185,4 +185,184 @@
       }
     }
   }
+
+  /*
+   * A page change carries the band (#67): the bars stay put, the band's blue
+   * eases to the new page's height, and what the old page held fades out at
+   * once, then the new head and content fade in as the band settles.
+   * React's `ViewTransition` in `PageBand` starts it on a page change and
+   * names the band's parts (`band-carry`, `band-head`). The bars and the
+   * page under the band are named here, only while a change runs, so they
+   * are never a layer of their own otherwise. Clicks pass through.
+   */
+  :root:active-view-transition {
+    & [data-top-bar] {
+      view-transition-name: top-bar;
+    }
+
+    & [data-phone-title-bar] {
+      view-transition-name: phone-bar;
+    }
+
+    & [data-tab-bar] {
+      view-transition-name: tab-bar;
+    }
+
+    & [data-page-content] {
+      view-transition-name: page-content;
+    }
+
+    & [data-sonner-toaster] {
+      view-transition-name: toasts;
+    }
+  }
+
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  /*
+   * The bars and the toasts: drawn once, the new ones, still and on top, so
+   * a toast shown as a page changes (Archive, Delete) never hides under it.
+   */
+  ::view-transition-group(top-bar),
+  ::view-transition-group(phone-bar),
+  ::view-transition-group(tab-bar),
+  ::view-transition-group(toasts) {
+    z-index: 4;
+    animation: none;
+  }
+
+  ::view-transition-group(toasts) {
+    z-index: 5;
+  }
+
+  ::view-transition-old(top-bar),
+  ::view-transition-old(phone-bar),
+  ::view-transition-old(tab-bar),
+  ::view-transition-old(toasts) {
+    display: none;
+  }
+
+  ::view-transition-new(top-bar),
+  ::view-transition-new(phone-bar),
+  ::view-transition-new(tab-bar),
+  ::view-transition-new(toasts) {
+    animation: none;
+  }
+
+  ::view-transition-group(page-content) {
+    z-index: 1;
+  }
+
+  /*
+   * The band's blue eases from the old page's band to the new one's. Both
+   * pictures of it fill its box as it grows, so no gap opens while the two
+   * blues blend. A band with no partner (the new page has none, as a Play's
+   * Overview on a phone, or the old page had none) tucks back under the bar
+   * or drops from it, round corners kept.
+   */
+  ::view-transition-group(page-band) {
+    z-index: 2;
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  ::view-transition-old(page-band),
+  ::view-transition-new(page-band) {
+    block-size: 100%;
+    animation-duration: 200ms;
+  }
+
+  ::view-transition-old(page-band):only-child,
+  ::view-transition-new(page-band):only-child {
+    object-fit: none;
+    object-position: bottom;
+    animation: 200ms cubic-bezier(0.2, 0, 0, 1) both band-tuck;
+  }
+
+  ::view-transition-new(page-band):only-child {
+    animation-direction: reverse;
+  }
+
+  ::view-transition-group(.band-head) {
+    z-index: 3;
+  }
+
+  /*
+   * The head's rules stand apart from the page's: a browser that can't read
+   * a class selector drops only those, and the page still fades.
+   */
+  ::view-transition-group(page-content) {
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  ::view-transition-group(.band-head) {
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* Out quickly, then in as the band settles, with no blank moment; never stretched. */
+  ::view-transition-old(page-content) {
+    inline-size: auto;
+    animation: 80ms ease-out both band-fade-out;
+  }
+
+  ::view-transition-old(.band-head) {
+    inline-size: auto;
+    animation: 80ms ease-out both band-fade-out;
+  }
+
+  ::view-transition-new(page-content) {
+    inline-size: auto;
+    animation: 120ms ease-out 80ms both band-fade-in;
+  }
+
+  ::view-transition-new(.band-head) {
+    inline-size: auto;
+    animation: 120ms ease-out 80ms both band-fade-in;
+  }
+
+  /*
+   * Motion None or reduced motion: no growing and no fading, just the
+   * swap. The old page is never drawn, so nothing shows twice.
+   */
+  :root[data-motion="none"]::view-transition-group(*),
+  :root[data-motion="none"]::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  :root[data-motion="none"]::view-transition-old(*) {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+
+    ::view-transition-old(*) {
+      display: none !important;
+    }
+  }
+}
+
+@keyframes band-tuck {
+  to {
+    block-size: 0;
+  }
+}
+
+@keyframes band-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes band-fade-in {
+  from {
+    opacity: 0;
+  }
 }

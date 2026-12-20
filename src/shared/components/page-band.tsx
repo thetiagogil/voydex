@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 
 import { cn } from "@/shared/utils/cn";
 
@@ -42,38 +42,72 @@ export const PageBand = ({
 }: PageBandProps) => (
   <div
     className={cn(
-      "page-band pale-ground full-bleed bg-band relative isolate",
-      !pinnedBarBelow && "rounded-b-2xl",
+      "page-band pale-ground full-bleed relative isolate",
       fill && "flex flex-1 flex-col",
     )}
   >
+    {/*
+     * The band's blue is its own layer, so a page change carries it: the
+     * old page's band eases to the new one's height while what it holds
+     * fades out and back in.
+     */}
+    <ViewTransition
+      name="page-band"
+      default="none"
+      enter="band-carry"
+      exit="band-carry"
+      share="band-carry"
+    >
+      <span
+        className={cn(
+          "bg-band pointer-events-none absolute inset-0 -z-1",
+          !pinnedBarBelow && "rounded-b-2xl",
+        )}
+      />
+    </ViewTransition>
     {/*
      * The page's mark, if it has one: quiet enough to sit under anything.
      * It is clipped on its own layer, so a handle can sit on the band's edge,
      * and anchored to the top, so it stays put when the band grows.
      */}
     {mark ? (
-      <span
-        aria-hidden
+      <ViewTransition
+        name="page-band-mark"
+        default="none"
+        enter="band-head"
+        exit="band-head"
+        share="band-head"
+      >
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-0 -z-1 overflow-hidden",
+            !pinnedBarBelow && "rounded-b-2xl",
+          )}
+        >
+          <span className="text-calm absolute -top-24 -right-16 flex size-96 -rotate-12 opacity-6 max-sm:-top-16 max-sm:size-64">
+            {mark}
+          </span>
+        </span>
+      </ViewTransition>
+    ) : null}
+    <ViewTransition
+      name="page-band-head"
+      default="none"
+      enter="band-head"
+      exit="band-head"
+      share="band-head"
+    >
+      <div
         className={cn(
-          "pointer-events-none absolute inset-0 -z-1 overflow-hidden",
-          !pinnedBarBelow && "rounded-b-2xl",
+          "mx-auto w-full max-w-(--page-width) px-(--page-gutter)",
+          pinnedBarBelow ? "pb-1" : "pb-6 sm:pb-8",
+          fill && "flex-1",
+          className,
         )}
       >
-        <span className="text-calm absolute -top-24 -right-16 flex size-96 -rotate-12 opacity-6 max-sm:-top-16 max-sm:size-64">
-          {mark}
-        </span>
-      </span>
-    ) : null}
-    <div
-      className={cn(
-        "mx-auto w-full max-w-(--page-width) px-(--page-gutter)",
-        pinnedBarBelow ? "pb-1" : "pb-6 sm:pb-8",
-        fill && "flex-1",
-        className,
-      )}
-    >
-      {children}
-    </div>
+        {children}
+      </div>
+    </ViewTransition>
   </div>
 );

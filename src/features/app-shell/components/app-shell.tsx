@@ -98,7 +98,14 @@ export const AppShell = ({
         />
       )}
       <main className="page-column relative z-10 flex min-w-0 flex-1 flex-col pt-(--page-top) pb-12 lg:pb-18">
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
+        {/*
+         * The page itself: it fades out and in on a page change while the
+         * band carries over (`app-base.css`).
+         */}
+        <div
+          data-page-content
+          className="flex min-h-0 min-w-0 flex-1 flex-col gap-2"
+        >
           {isApp ? (
             <AppPhoneTitleProvider>
               <AccountFoldsProvider>{children}</AccountFoldsProvider>

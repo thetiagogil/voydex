@@ -26,6 +26,7 @@ export const AppNavbar = ({
   withSections = false,
 }: AppNavbarProps) => (
   <header
+    data-top-bar
     className={cn("text-ink relative isolate z-40 w-full shrink-0", className)}
   >
     {/*

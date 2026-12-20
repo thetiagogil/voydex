@@ -29,7 +29,15 @@ export const PageLoadingState = ({
     <>
       {band ? (
         <PageBand>
-          <div aria-hidden className="h-20 sm:h-24" />
+          {/*
+           * Room for a list page's head (a title and its line, as on Plays,
+           * the Codex and Collection), drawn unseen in the same type, so the
+           * band carries from a list to its loading state at the same height.
+           */}
+          <div aria-hidden className="invisible pt-4 sm:pt-6">
+            <p className="title-page">{"\u00a0"}</p>
+            <p className="copy-body mt-1.5">{"\u00a0"}</p>
+          </div>
         </PageBand>
       ) : null}
       <div
