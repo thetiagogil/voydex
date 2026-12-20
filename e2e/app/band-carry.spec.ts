@@ -144,9 +144,9 @@ test.describe("Band carry", () => {
       expect(carry.moving).not.toContain(`::view-transition-group(${bars[0]})`);
       expect(carry.page).toBe("page-content");
       /* The page waits for the band to settle. */
-      expect(carry.contentDelay).toBe(150);
+      expect(carry.contentDelay).toBe(80);
       /* A band with a partner on both pages eases between the two. */
-      if (carry.band) expect(carry.band.duration).toBe(250);
+      if (carry.band) expect(carry.band.duration).toBe(200);
     }
 
     /* Somewhere along the way the band grew to the Pokémon's height. */

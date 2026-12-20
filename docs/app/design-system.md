@@ -405,9 +405,11 @@ exceptions: the front page's shelf of covers drifting by
 (`animate-shelf-drift`) and a Team Planner slot wiggling while it waits to
 be swapped (`animate-wiggle`); both keep still under reduced motion. `app-base.css` honours
 reduced motion. A page change carries the band (#67): the bars stay put,
-the band's blue eases (250ms) from the old page's band to the new one's
-height, what the old page held fades out at once (100ms), and the new head
-and content fade in once the band has settled (150ms, after 150ms). A band
+the band's blue eases (200ms) from the old page's band to the new one's
+height, what the old page held fades out at once (80ms), and the new head
+and content fade in as the band settles (120ms, from 80ms), so no blank
+moment shows. The loading state's band is a list page's height, so going
+from a list to a page still loading never moves it. A band
 with no partner tucks back under the bar, or drops from it (a Play's
 Overview on a phone has none). React's `ViewTransition` in `PageBand` starts
 it on any page change, the loading state's band included, and names the
