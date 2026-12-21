@@ -206,7 +206,7 @@ VALUES
   (179, 17900, 335, 8, NULL, 14, 7, 9, NULL),
   (309, 30900, 335, 8, NULL, 15, 7, 7, NULL),
   (239, 23900, 335, 8, NULL, 18, 9, 9, 'With Pokémon FireRed in the GBA slot'),
-  (425, 42500, 335, 8, NULL, 25, 22, 22, NULL),
+  (425, 42500, 335, 8, NULL, 25, 22, 22, 'On Fridays'),
   -- Eterna Forest in dp
   (198, 19800, 262, 8, 12, 1, 10, 11, 'Night'),
   (200, 20000, 262, 8, 13, 1, 10, 11, 'Night'),
@@ -731,7 +731,7 @@ VALUES
   (95, 9500, 322, 8, NULL, 3, 50, 53, NULL),
   (208, 20800, 322, 8, NULL, 3, 52, 56, NULL),
   (215, 21500, 322, 8, NULL, 3, 50, 56, NULL),
-  (486, 48600, 322, 8, NULL, 25, 70, 70, NULL),
+  (486, 48600, 322, 8, NULL, 25, 70, 70, 'With Regirock, Regice and Registeel in your party'),
   -- Lake Acuity in dp
   (54, 5400, 272, 8, NULL, 1, 34, 36, NULL),
   (164, 16400, 272, 8, NULL, 1, 34, 36, 'Night'),
@@ -1329,7 +1329,7 @@ VALUES
   (446, 44600, 335, 9, NULL, 13, 5, 15, NULL),
   (179, 17900, 335, 9, NULL, 14, 10, 12, NULL),
   (309, 30900, 335, 9, NULL, 15, 9, 10, NULL),
-  (425, 42500, 335, 9, NULL, 25, 15, 15, NULL),
+  (425, 42500, 335, 9, NULL, 25, 15, 15, 'On Fridays'),
   -- Route 205 in platinum
   (163, 16300, 293, 9, NULL, 1, 12, 12, 'Night'),
   (265, 26500, 293, 9, NULL, 1, 13, 13, 'Morning and day'),
@@ -2051,7 +2051,7 @@ VALUES
   (124, 12400, 322, 9, NULL, 3, 47, 51, NULL),
   (215, 21500, 322, 9, NULL, 3, 49, 51, NULL),
   (238, 23800, 322, 9, NULL, 3, 47, 49, NULL),
-  (486, 48600, 322, 9, NULL, 25, 1, 1, NULL),
+  (486, 48600, 322, 9, NULL, 25, 1, 1, 'With Regirock, Regice and Registeel in your party'),
   -- Turnback Cave in platinum
   (42, 4200, 332, 9, NULL, 3, 17, 38, NULL),
   (92, 9200, 332, 9, NULL, 3, 15, 17, NULL),

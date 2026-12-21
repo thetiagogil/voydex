@@ -6,9 +6,9 @@ import {
   relative,
 } from "../core.mjs";
 
-const EXPECTED_LOCATION_ROWS = 1030;
-const EXPECTED_LOCATION_VERSION_GROUP_ROWS = 2000;
-const EXPECTED_ENCOUNTER_ROWS = 28148;
+const EXPECTED_LOCATION_ROWS = 1031;
+const EXPECTED_LOCATION_VERSION_GROUP_ROWS = 2004;
+const EXPECTED_ENCOUNTER_ROWS = 28391;
 
 /* Which rods each version group fishes with, by way slug: Old, Good and
    Super Rod through Generation IV, X / Y, Omega Ruby / Alpha Sapphire and
@@ -167,7 +167,7 @@ export function assertLocationRows(context, tableRows) {
     {
       count: EXPECTED_LOCATION_ROWS,
       sha256:
-        "7978b3c297ce91b765528e09ba619a0d9148bb527e5d61c241b95b576d6cd4d2",
+        "485dbda79057b1df16733f1edf64346a5ac47720348fde4bea955e51e1290bc5",
     },
   );
   for (const { row, filePath } of locations) {

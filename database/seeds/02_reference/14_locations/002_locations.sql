@@ -2102,4 +2102,6 @@ VALUES
   -- Ultra Forest
   (1033, 7, 'alola-ultra-forest', 'Ultra Forest'),
   -- Ultra Ruin
-  (1034, 7, 'alola-ultra-ruin', 'Ultra Ruin');
+  (1034, 7, 'alola-ultra-ruin', 'Ultra Ruin'),
+  -- Hall of Origin
+  (1035, 4, 'sinnoh-hall-of-origin', 'Hall of Origin');

@@ -68,7 +68,7 @@ SELECT
             COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 21 $$, $$
-            VALUES (126, 98, 28, 4) $$, 'Brilliant Diamond / Shining Pearl''s roadmap has 126 steps: 98 places and its 28 milestones, and 4 battles on the way on steps of their own');
+            VALUES (129, 101, 28, 4) $$, 'Brilliant Diamond / Shining Pearl''s roadmap has 129 steps: 101 places and its 28 milestones, and 4 battles on the way on steps of their own');
 SELECT
     *
 FROM

@@ -405,7 +405,8 @@ sources remain authoritative for game-specific mechanics and availability.
   counts as tall grass; Route 8 and Moor of Icirrus swarm rows keep "Spring,
   summer and autumn" and the Castelia Sewers water "Spring and summer"; the
   ghost Marowak, the catching lesson Pokémon and Burned Tower's leftover
-  Entei are not rows; and roaming Pokémon are left for their own issue.
+  Entei are not rows; and roaming Pokémon are left for their own issue
+  (#580).
   X / Y to Let's Go were checked the same way, read through PKHeX. Hordes
   are their own rows at the horde level, Pokémon you only find hidden with
   the DexNav say "Hidden Pokémon, after you catch or beat Groudon or
@@ -421,6 +422,27 @@ sources remain authoritative for game-specific mechanics and availability.
   tables stay per version; Mirage spots keep their names by direction;
   unused Alola fossil slots have no row; and Let's Go's Chansey keeps its
   wide range.
+  Brilliant Diamond / Shining Pearl and Sword / Shield were checked the same
+  way, read through PKHeX. Honey tree rows come from the game's tables,
+  Floaroma Meadow included. A Grand Underground Pokémon starts at the
+  lowest level you can meet it at and says when it starts to appear (after
+  you can use Strength, Defog or Waterfall, after the Icicle Badge, or after
+  the National Pokédex, from Lv 58). Ramanas Park lists each Pokémon of
+  legend with the slate that calls it and the trio you catch first, and the
+  Hall of Origin's Arceus names the Azure Flute from a Legends: Arceus save.
+  In Sword / Shield every Max Raid den row takes its level from the den's
+  stars (Lv 15 to 20 for one star up to Lv 55 to 60 for five), a wild
+  Pokémon that only shows in some of its place's weathers says which, and
+  in the Wild Area a weather that only starts later says when (snowstorms
+  and sandstorms once you reach Hammerlocke, heavy fog after you become
+  Champion). Meowstic and Indeedee are male in Sword and female in Shield.
+  Kept on purpose: tall grass covers both the Pokémon you see and the ones
+  hidden in the grass; Overworld is a Pokémon that stands or wanders in one
+  spot; Route 3's Trubbish stays in tall grass; the Tower Summit's Zacian and
+  Zamazenta keep the Crowned form; Potbottom Desert keeps a level range per
+  version; Stony Wilderness has no berry tree; curry rows stay as they are;
+  Wedgehurst Station's Slowpoke is under Wedgehurst; and a Grand Underground
+  room keeps one row per Pokémon, not one per badge step.
   Source: Bulbapedia's location pages for the rows and its walkthroughs for
   the story order (Scarlet / Violet's and Legends: Arceus's stop partway and
   the expansions have none, so those tails and Kitakami, Blueberry Academy and

@@ -1,12 +1,12 @@
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
--- Where Pokémon are found in Red / Blue to Let's Go was compared
+-- Where Pokémon are found in Red / Blue to Sword / Shield was compared
 -- with each game's own data (#575). One check for each block of fixes, so a
 -- row that came back would fail here.
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (43);
+    plan (59);
 CREATE TEMP VIEW enc AS
 SELECT
     version_groups.slug AS vg,
@@ -155,7 +155,7 @@ SELECT
             vg::text, coalesce(game, '')::text, place::text, form::text FROM enc
             WHERE
                 condition LIKE 'Event only%' ORDER BY vg, place, form, game $$, $$
-            VALUES ('bw', '', 'unova-liberty-garden', 'victini'), ('crystal', '', 'johto-ilex-forest', 'celebi'), ('emerald', '', 'hoenn-faraway-island', 'mew'), ('emerald', '', 'hoenn-southern-island', 'latias'), ('emerald', '', 'hoenn-southern-island', 'latios'), ('emerald', '', 'kanto-birth-island', 'deoxys-speed'), ('emerald', '', 'kanto-navel-rock', 'ho-oh'), ('emerald', '', 'kanto-navel-rock', 'lugia'), ('frlg', 'firered', 'kanto-birth-island', 'deoxys-attack'), ('frlg', 'leafgreen', 'kanto-birth-island', 'deoxys-defense'), ('frlg', '', 'kanto-navel-rock', 'ho-oh'), ('frlg', '', 'kanto-navel-rock', 'lugia'), ('hgss', '', 'johto-ilex-forest', 'pichu-spiky-eared'), ('hgss', '', 'johto-sinjoh-ruins', 'dialga'), ('hgss', '', 'johto-sinjoh-ruins', 'giratina'), ('hgss', '', 'johto-sinjoh-ruins', 'palkia'), ('hgss', 'soulsilver', 'kanto-pewter-city', 'latias'), ('hgss', 'heartgold', 'kanto-pewter-city', 'latios'), ('platinum', '', 'sinnoh-flower-paradise', 'shaymin'), ('platinum', '', 'sinnoh-iceberg-ruins', 'regice'), ('platinum', '', 'sinnoh-iron-ruins', 'registeel'), ('platinum', '', 'sinnoh-newmoon-island', 'darkrai'), ('platinum', '', 'sinnoh-rock-peak-ruins', 'regirock'), ('rs', 'ruby', 'hoenn-southern-island', 'latias'), ('rs', 'sapphire', 'hoenn-southern-island', 'latios') $$, 'Pokémon you only get from an event item say Event only');
+            VALUES ('bdsp', '', 'sinnoh-flower-paradise', 'shaymin'), ('bdsp', '', 'sinnoh-newmoon-island', 'darkrai'), ('bw', '', 'unova-liberty-garden', 'victini'), ('crystal', '', 'johto-ilex-forest', 'celebi'), ('emerald', '', 'hoenn-faraway-island', 'mew'), ('emerald', '', 'hoenn-southern-island', 'latias'), ('emerald', '', 'hoenn-southern-island', 'latios'), ('emerald', '', 'kanto-birth-island', 'deoxys-speed'), ('emerald', '', 'kanto-navel-rock', 'ho-oh'), ('emerald', '', 'kanto-navel-rock', 'lugia'), ('frlg', 'firered', 'kanto-birth-island', 'deoxys-attack'), ('frlg', 'leafgreen', 'kanto-birth-island', 'deoxys-defense'), ('frlg', '', 'kanto-navel-rock', 'ho-oh'), ('frlg', '', 'kanto-navel-rock', 'lugia'), ('hgss', '', 'johto-ilex-forest', 'pichu-spiky-eared'), ('hgss', '', 'johto-sinjoh-ruins', 'dialga'), ('hgss', '', 'johto-sinjoh-ruins', 'giratina'), ('hgss', '', 'johto-sinjoh-ruins', 'palkia'), ('hgss', 'soulsilver', 'kanto-pewter-city', 'latias'), ('hgss', 'heartgold', 'kanto-pewter-city', 'latios'), ('platinum', '', 'sinnoh-flower-paradise', 'shaymin'), ('platinum', '', 'sinnoh-iceberg-ruins', 'regice'), ('platinum', '', 'sinnoh-iron-ruins', 'registeel'), ('platinum', '', 'sinnoh-newmoon-island', 'darkrai'), ('platinum', '', 'sinnoh-rock-peak-ruins', 'regirock'), ('rs', 'ruby', 'hoenn-southern-island', 'latias'), ('rs', 'sapphire', 'hoenn-southern-island', 'latios') $$, 'Pokémon you only get from an event item say Event only');
 -- Ruby / Sapphire / Emerald copies.
 SELECT
     is_empty ($$
@@ -204,7 +204,7 @@ SELECT
                 AND way = 'honey-tree'
                 AND (level_min, level_max) = (5, 15)
             GROUP BY vg ORDER BY vg $$, $$
-            VALUES ('dp', 9), ('platinum', 7) $$, 'Floaroma Meadow has its honey trees');
+            VALUES ('bdsp', 9), ('dp', 9), ('platinum', 7) $$, 'Floaroma Meadow has its honey trees');
 SELECT
     is_empty ($$
         SELECT
@@ -493,6 +493,175 @@ SELECT
                 AND way IN ('sky', 'surfing')
             GROUP BY way ORDER BY way $$, $$
             VALUES ('sky', 8, 3, 56), ('surfing', 5, 37, 44) $$, 'Let''s Go Route 20 has every flying Pokémon of the sea routes and its surf levels');
+-- Brilliant Diamond / Shining Pearl.
+SELECT
+    results_eq ($$
+        SELECT
+            place::text, form::text, way::text, level_min, level_max FROM enc
+            WHERE
+                vg = 'bdsp'
+                AND ((place = 'sinnoh-route-205'
+                    AND form = 'pachirisu')
+                OR (place = 'sinnoh-route-212'
+                    AND form = 'seaking'
+                    AND way = 'super-rod'))
+        ORDER BY place $$, $$
+        VALUES ('sinnoh-route-205'::text, 'pachirisu'::text, 'tall-grass'::text, 9, 11), ('sinnoh-route-212', 'seaking', 'super-rod', 20, 50) $$, 'Brilliant Diamond / Shining Pearl route levels follow the game');
+SELECT
+    results_eq ($$
+        SELECT
+            condition::text, count(*)::int, min(level_min)
+            FROM enc
+            WHERE
+                vg = 'bdsp'
+                AND way = 'cave'
+                AND condition LIKE 'After you %' GROUP BY condition ORDER BY condition $$, $$
+            VALUES ('After you can use Defog'::text, 38, 25), ('After you can use Strength', 47, 25), ('After you can use Waterfall', 15, 50), ('After you get the Icicle Badge', 37, 42), ('After you get the National Pokédex', 519, 58) $$, 'Grand Underground Pokémon say when they start to appear, and never show below that step''s level');
+SELECT
+    results_eq ($$
+        SELECT
+            level_min, level_max, condition::text FROM enc
+            WHERE
+                vg = 'bdsp'
+                AND place = 'sinnoh-spacious-cave'
+                AND form = 'rhydon' ORDER BY 1 $$, $$
+            VALUES (58, 63, 'After you get the National Pokédex'::text) $$, 'Spacious Cave lists Rhydon like the other caves');
+SELECT
+    results_eq ($$
+        SELECT
+            count(*)::int, count(DISTINCT place)::int, min(level_min), max(level_max)
+            FROM enc
+            WHERE
+                vg = 'bdsp'
+                AND way = 'honey-tree' ORDER BY 1 $$, $$
+            VALUES (162, 18, 5, 15) $$, 'Brilliant Diamond / Shining Pearl list every honey tree');
+SELECT
+    results_eq ($$
+        SELECT
+            count(*)::int, count(DISTINCT form)::int, min(level_min), max(level_max)
+            FROM enc
+            WHERE
+                vg = 'bdsp'
+                AND place = 'sinnoh-ramanas-park'
+                AND way = 'special' ORDER BY 1 $$, $$
+            VALUES (21, 17, 70, 70) $$, 'Ramanas Park lists every Pokémon of legend its slates call');
+SELECT
+    results_eq ($$
+        SELECT
+            place::text, form::text, coalesce(game, 'both')::text, level_min FROM enc
+            WHERE
+                vg = 'bdsp'
+                AND way = 'special'
+                AND place <> 'sinnoh-ramanas-park' ORDER BY form, game $$, $$
+            VALUES ('sinnoh-hall-of-origin'::text, 'arceus'::text, 'both'::text, 80), ('sinnoh-lake-valor', 'azelf', 'both', 50), ('sinnoh-newmoon-island', 'darkrai', 'both', 50), ('sinnoh-spear-pillar', 'dialga', 'brilliant-diamond', 47), ('sinnoh-valley-windworks', 'drifloon', 'both', 22), ('sinnoh-turnback-cave', 'giratina', 'both', 70), ('sinnoh-stark-mountain', 'heatran', 'both', 70), ('sinnoh-spear-pillar', 'palkia', 'shining-pearl', 47), ('sinnoh-snowpoint-temple', 'regigigas', 'both', 70), ('sinnoh-old-chateau', 'rotom', 'both', 15), ('sinnoh-flower-paradise', 'shaymin', 'both', 30), ('sinnoh-route-209', 'spiritomb', 'both', 25), ('sinnoh-lake-acuity', 'uxie', 'both', 50) $$, 'Brilliant Diamond / Shining Pearl list their set encounters');
+SELECT
+    results_eq ($$
+        SELECT
+            vg::text, form::text, condition::text FROM enc
+            WHERE
+                vg IN ('dp', 'platinum', 'bdsp')
+                AND way = 'special'
+                AND form IN ('drifloon', 'regigigas')
+            ORDER BY vg, form $$, $$
+            VALUES ('bdsp'::text, 'drifloon'::text, 'On Fridays'::text), ('bdsp', 'regigigas', 'With Regirock, Regice and Registeel in your party'), ('dp', 'drifloon', 'On Fridays'), ('dp', 'regigigas', 'With Regirock, Regice and Registeel in your party'), ('platinum', 'drifloon', 'On Fridays'), ('platinum', 'regigigas', 'With Regirock, Regice and Registeel in your party') $$, 'Drifloon comes on Fridays and Regigigas needs the three Regis in Sinnoh');
+-- Sword / Shield.
+SELECT
+    results_eq ($$
+        SELECT
+            place::text, form::text, level_min, level_max FROM enc
+            WHERE (vg = 'swsh'
+                AND way = 'tall-grass'
+                AND ((place = 'galar-route-7'
+                    AND form = 'liepard')
+                OR (place = 'galar-route-9'
+                    AND form = 'toxapex')))
+        OR (vg = 'swsh-ct'
+            AND way = 'overworld'
+            AND place = 'galar-slippery-slope'
+            AND form = 'trevenant')
+    ORDER BY place $$, $$
+    VALUES ('galar-route-7'::text, 'liepard'::text, 36, 41), ('galar-route-9', 'toxapex', 39, 43), ('galar-slippery-slope', 'trevenant', 63, 63) $$, 'Sword / Shield route levels follow the game');
+SELECT
+    is_empty ($$
+        SELECT
+            vg, place, form, game FROM enc
+            WHERE
+                vg LIKE 'swsh%'
+                AND way NOT IN ('gift', 'trade', 'curry')
+                AND ((form IN ('meowstic-female', 'indeedee-female')
+                    AND game IS DISTINCT FROM 'shield')
+                OR (form IN ('meowstic', 'indeedee')
+                    AND game IS DISTINCT FROM 'sword')) $$, 'Meowstic and Indeedee are male in Sword and female in Shield');
+SELECT
+    is_empty ($$
+        SELECT
+            place, form FROM enc
+            WHERE
+                vg = 'swsh-ct'
+                AND place IN ('galar-giants-bed', 'galar-roaring-sea-caves')
+                AND way = 'tall-grass'
+                AND form IN ('magikarp', 'barboach', 'feebas', 'basculin', 'omanyte', 'kabuto') $$, 'Water Pokémon in Giant''s Bed and the Roaring-Sea Caves are met on the water');
+SELECT
+    is_empty ($$
+        SELECT
+            place, form FROM enc
+            WHERE (vg = 'swsh'
+                AND ((place = 'galar-slumbering-weald'
+                    AND form LIKE 'zacian%')
+                OR (place = 'galar-slumbering-weald'
+                    AND form LIKE 'zamazenta%')
+                OR (place = 'galar-giants-mirror'
+                    AND way = 'surfing')))
+        OR (vg = 'swsh-ct'
+            AND place = 'galar-freezington'
+            AND form IN ('glastrier', 'spectrier', 'calyrex')) $$, 'battles that are not catches and tables no spot uses are left out');
+SELECT
+    results_eq ($$
+        SELECT
+            place::text, count(*)::int FROM enc
+            WHERE
+                vg = 'swsh-ioa'
+                AND way = 'overworld'
+                AND place IN ('galar-challenge-beach', 'galar-forest-of-focus', 'galar-loop-lagoon', 'galar-training-lowlands', 'galar-courageous-cavern')
+            GROUP BY place ORDER BY place $$, $$
+            VALUES ('galar-challenge-beach'::text, 34), ('galar-courageous-cavern', 8), ('galar-forest-of-focus', 30), ('galar-loop-lagoon', 18), ('galar-training-lowlands', 38) $$, 'the Isle of Armor lists its wandering Pokémon');
+SELECT
+    is_empty ($$
+        SELECT
+            vg, place, form, level_min, level_max FROM enc
+            WHERE
+                vg LIKE 'swsh%'
+                AND way = 'raid'
+                AND NOT (level_min IN (15, 25, 35, 45, 55)
+                    AND level_max IN (20, 30, 40, 50, 60)
+                    AND level_max > level_min) $$, 'Max Raid levels follow the den''s stars, from Lv 15 to 20 for one star to Lv 55 to 60 for five');
+SELECT
+    results_eq ($$
+        SELECT
+            vg::text, count(*)::int FROM enc
+            WHERE
+                vg LIKE 'swsh%'
+                AND way = 'raid' GROUP BY vg ORDER BY vg $$, $$
+            VALUES ('swsh'::text, 1657), ('swsh-ct', 918), ('swsh-ioa', 1073) $$, 'every den Pokémon of the game''s den tables is listed');
+SELECT
+    results_eq ($$
+        SELECT
+            vg::text, count(*)::int FROM enc
+            WHERE
+                vg LIKE 'swsh%'
+                AND (condition LIKE 'Only in %'
+                    OR condition LIKE 'Not in %')
+            GROUP BY vg ORDER BY vg $$, $$
+            VALUES ('swsh'::text, 711), ('swsh-ct', 208), ('swsh-ioa', 123) $$, 'Sword / Shield wild Pokémon that need some weather say which');
+SELECT
+    results_eq ($$ SELECT DISTINCT
+            condition::text FROM enc
+            WHERE
+                vg = 'swsh'
+                AND place = 'galar-rolling-fields'
+                AND way = 'tall-grass'
+                AND form = 'delibird' ORDER BY 1 $$, $$
+            VALUES ('Only in snowstorms, once you reach Hammerlocke'::text) $$, 'a Wild Area Pokémon of a late weather says when that weather starts');
 SELECT
     *
 FROM
