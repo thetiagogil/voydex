@@ -6,8 +6,9 @@ route configuration remain implementation evidence.
 
 ## Navigation Model
 
-Voydex has two modules: Mainline, the playthrough workspace, and Codex, the
-shared reference browser. Account and global settings stay outside both. The
+Voydex has one game line today: Mainline, the playthrough workspace, with
+its Codex (the Pokémon and Games reference) as one of its features. Account
+and global settings stay outside it. The
 app shell (`src/features/app-shell`) draws v3's bars; there is no module
 switcher.
 
@@ -192,11 +193,8 @@ Mainline owns:
 - Plans: the Team Planner and Plans.
 - Collection.
 - Statistics.
-
-Codex owns:
-
-- Pokémon browse and game-scoped detail.
-- Games, game detail, and game Pokedex browsing.
+- The Codex: Pokémon browse and game-scoped detail; Games, game detail, and
+  game Pokedex browsing.
 
 Only implemented views should appear in navigation. Generations remain useful
 reference/filter context; they are not currently a required top-level view.

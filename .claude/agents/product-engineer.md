@@ -29,12 +29,12 @@ product and Pokémon-domain playbook; `CLAUDE.md` and
    slice (`docs/product/feature-contract.md`,
    `docs/product/navigation-and-routes.md`,
    `docs/product/data-ownership.md`).
-2. Trace the real path: the route under `src/app/(app)` or
-   `src/app/(app-public)` → the module entry under `src/modules/<module>/features`
+2. Trace the real path: the route under `src/app/(app)` → the module entry
+   under `src/modules/<module>/features`
    → its `server` queries, readers and actions → `data` mappers → `sections`
    and components. Mainline Play views live under
    `src/modules/mainline/features/plays/hub/views/<view>`; Codex under
-   `src/modules/codex/features/{pokemon,games}`; shared Pokémon and game
+   `src/modules/mainline/features/codex/{pokemon,games}`; shared Pokémon and game
    contracts under `src/modules/reference`.
 3. Find the nearest comparable view and reuse its read/write shape and UI
    primitives before writing anything new. Find each UI job in the

@@ -82,7 +82,8 @@ modularity without distributed-system cost.
 
 ## Guardrails
 
-- No direct dependency between `mainline` and `codex`.
+- No direct dependency between `mainline` and `codex`. (Since 2026-12-21,
+  #584: modules are game lines only, and the Codex is a Mainline feature.)
 - Consumers may depend on `reference`; `reference` may not depend on them.
 - No database client creation or raw schema reads in component folders.
 - No empty ceremonial architecture folders.

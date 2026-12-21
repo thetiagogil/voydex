@@ -32,6 +32,8 @@ const heart = (page: Page) => page.getByRole("button", { name: "Favourite" });
 
 /* Saves the heart as `on` and waits for the database to have it. */
 const setHeart = async (page: Page, on: boolean) => {
+  /* Once the app is open (past the trainer step on a new device). */
+  await expect(heart(page)).toBeVisible(forTheAnswer);
   if ((await heart(page).getAttribute("aria-pressed")) === String(on)) return;
 
   const saved = waitForAction(page);

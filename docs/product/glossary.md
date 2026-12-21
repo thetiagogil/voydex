@@ -8,7 +8,7 @@ This glossary standardizes product language for the Voydex rebuild.
 
 A frontend product workspace inside the Voydex app.
 
-Current app modules include `mainline` and `codex`.
+App modules are game lines: `mainline` now, with its Codex as one of its features, over the shared `reference`.
 
 Home (`/app`) is a view inside `mainline`. Settings is a global app/account area.
 

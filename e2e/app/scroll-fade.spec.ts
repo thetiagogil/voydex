@@ -19,6 +19,10 @@ const fadeSize = 48;
 const openSectionBar = async (page: Page, width: number) => {
   await page.setViewportSize({ width, height: 900 });
   await page.goto("/app/codex/pokemon/pikachu", { waitUntil: "networkidle" });
+  /* Once the app is open (past the trainer step on a new device). */
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Pikachu" }),
+  ).toBeVisible(forTheAnswer);
   await page.evaluate(() => window.scrollTo(0, 1500));
   const nav = page.getByRole("navigation", { name: "Pikachu: sections" });
 

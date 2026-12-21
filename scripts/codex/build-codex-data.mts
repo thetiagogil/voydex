@@ -18,7 +18,7 @@ import zlib from "node:zlib";
 
 import { PGlite } from "@electric-sql/pglite";
 
-import { buildCodexFiles } from "@/modules/codex/shared/server/codex-data-build";
+import { buildCodexFiles } from "@/modules/mainline/features/codex/codex-data-build";
 import { buildPlannerFiles } from "@/modules/mainline/features/plans/planner/server/planner-files-build";
 import { gameCatalogueFile } from "@/modules/reference/features/games/client/game-catalogue";
 import { readGameCatalogue } from "@/modules/reference/features/games/server/game-catalogue-query";

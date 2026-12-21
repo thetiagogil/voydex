@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "../support/test";
 
 import { expectAccessible } from "../support/accessibility";
-import { waitForAction } from "../support/actions";
+import { forTheAnswer, waitForAction } from "../support/actions";
 import { expectNoClippedFocusRings } from "../support/clipping";
 import { savePlan } from "../support/plans";
 import { startPlay, uniquePlayName } from "../support/plays";
@@ -268,6 +268,9 @@ test.describe("The Codex and lists on a phone", () => {
     await page.goto("/app/codex/pokemon/charizard?game=swsh", {
       waitUntil: "networkidle",
     });
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Charizard" }),
+    ).toBeVisible(forTheAnswer);
 
     /* What you look up mid game, in order, then the facts you rarely need. */
     const order = [
@@ -365,6 +368,9 @@ test.describe("The Codex and lists on a phone", () => {
     await page.goto("/app/codex/pokemon/charizard?game=swsh", {
       waitUntil: "networkidle",
     });
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Charizard" }),
+    ).toBeVisible(forTheAnswer);
 
     const stats = entryRow(page, "base-stats");
     const before = await topOf(page, "base-stats");
@@ -612,6 +618,10 @@ test.describe("The Codex and lists on a phone", () => {
     await page.goto("/app/codex/pokemon/wurmple?game=oras", {
       waitUntil: "networkidle",
     });
+    /* A full load opens the device first, as every app page does. */
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Wurmple" }),
+    ).toBeVisible(forTheAnswer);
 
     const line = await entryRow(page, "evolution")
       .row.getByRole("link")

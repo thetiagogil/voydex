@@ -8,7 +8,6 @@ import { FavouritePokemonButton } from "@/modules/mainline/features/collection/c
 import { readIsFavouritePokemon } from "@/modules/mainline/shared/client/favourite-pokemon-reader";
 import { CodexAddToPlay } from "@/modules/mainline/features/plays/hub/components/codex-add-to-play";
 import { CodexPlanTeam } from "@/modules/mainline/features/plans/planner/sections/codex-plan-team";
-import { NewPlayDialogProvider } from "@/modules/mainline/features/plays/new/components/new-play-dialog";
 import { NewPlayTrigger } from "@/modules/mainline/features/plays/shared/components/new-play-trigger";
 import { filterPlaysWithSpecies } from "@/modules/mainline/features/plays/browse/data/codex-plays-model";
 import {
@@ -34,8 +33,8 @@ import {
 } from "@/platform/local-db/local-db-context";
 
 /*
- * Mainline's public entry for the Codex's pieces about your Plays (v3 B20,
- * B21): the Codex routes inject them, since Codex can't import Mainline.
+ * The Codex's pieces about your Plays (v3 B20, B21), drawn from several
+ * Mainline features, so they sit at the module's root for the Codex pages.
  * Each reads your Plays on this device and renders nothing until it can,
  * or when the read fails: these are extras, never a reason to fail a page.
  */
@@ -63,16 +62,6 @@ const onDevice = <Props extends object>(Piece: (props: Props) => ReactNode) => {
 
   return OnDevice;
 };
-
-/*
- * New Play, hosted on a Codex page as the Mainline layout hosts it: Start a
- * Play opens the dialog over the page, and only starting the Play moves on,
- * to the new Play. The card waits for the device database, which New Play
- * reads and saves through.
- */
-const CodexNewPlayHost = ({ children }: { children: ReactNode }) => (
-  <NewPlayDialogProvider>{children}</NewPlayDialogProvider>
-);
 
 const getAddItems = (plays: CodexPlay[]) =>
   plays.map((play) => ({
@@ -298,60 +287,56 @@ export const CodexInYourPlays = onDevice(
     );
 
     return (
-      <CodexNewPlayHost>
-        <DetailSectionCard
-          title="In your Plays"
-          aside={
-            members.length
-              ? `${members.length} on your rosters`
-              : "Not in any Play yet"
-          }
-          action={addAction}
-        >
-          {members.length ? (
-            <ul className="grid gap-2">
-              {members.map((member) => {
-                const play = member.play_id
-                  ? playById.get(member.play_id)
-                  : null;
+      <DetailSectionCard
+        title="In your Plays"
+        aside={
+          members.length
+            ? `${members.length} on your rosters`
+            : "Not in any Play yet"
+        }
+        action={addAction}
+      >
+        {members.length ? (
+          <ul className="grid gap-2">
+            {members.map((member) => {
+              const play = member.play_id ? playById.get(member.play_id) : null;
 
-                if (!play || !member.play_pokemon_id) return null;
+              if (!play || !member.play_pokemon_id) return null;
 
-                const name = getPlayTeamMemberName(member);
+              const name = getPlayTeamMemberName(member);
 
-                return (
-                  <PlayRow
-                    key={member.play_pokemon_id}
-                    detail={[
-                      name,
-                      member.level ? `Lv. ${member.level}` : null,
-                      /* On the team goes without saying; anywhere else is a badge. */
-                      member.roster_state_slug === "active" ? null : (
-                        <StatusBadge key="place" dot={false}>
-                          {member.roster_state_slug === "reserve"
-                            ? "In reserve"
-                            : member.roster_state_name}
-                        </StatusBadge>
-                      ),
-                    ]}
-                    href={appRoutes.mainlinePlayTeamPokemon(
-                      play.id,
-                      member.play_pokemon_id,
-                    )}
-                    label={`Open ${member.is_shiny ? "shiny " : ""}${name} in ${play.name}`}
-                    play={play}
-                    shiny={Boolean(member.is_shiny)}
-                  />
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="text-ink-2 copy-body">
-              It hasn&apos;t joined one of your teams yet.
-            </p>
-          )}
-        </DetailSectionCard>
-      </CodexNewPlayHost>
+              return (
+                <PlayRow
+                  key={member.play_pokemon_id}
+                  detail={[
+                    name,
+                    member.level ? `Lv. ${member.level}` : null,
+                    /* On the team goes without saying; anywhere else is a badge. */
+                    member.roster_state_slug === "active" ? null : (
+                      <StatusBadge key="place" dot={false}>
+                        {member.roster_state_slug === "reserve"
+                          ? "In reserve"
+                          : member.roster_state_name}
+                      </StatusBadge>
+                    ),
+                  ]}
+                  href={appRoutes.mainlinePlayTeamPokemon(
+                    play.id,
+                    member.play_pokemon_id,
+                  )}
+                  label={`Open ${member.is_shiny ? "shiny " : ""}${name} in ${play.name}`}
+                  play={play}
+                  shiny={Boolean(member.is_shiny)}
+                />
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="text-ink-2 copy-body">
+            It hasn&apos;t joined one of your teams yet.
+          </p>
+        )}
+      </DetailSectionCard>
     );
   },
 );
@@ -382,46 +367,44 @@ export const CodexGameYourPlays = onDevice(
     );
 
     return (
-      <CodexNewPlayHost>
-        <DetailSectionCard
-          title="Your Plays"
-          aside={
-            plays.length
-              ? `${plays.length} of these games`
-              : "None of these games yet"
-          }
-          action={
-            <div className="flex flex-wrap gap-2">
-              <NewPlayTrigger gameSlug={gameSlug} className={buttonVariants()}>
-                <AppIcon icon={appIcons.actions.create} inline="start" />
-                Start a {gameShortName} Play
-              </NewPlayTrigger>
-              <CodexPlanTeam
-                versionGameSlug={gameSlug}
-                versionGroupSlug={versionGroupSlug}
+      <DetailSectionCard
+        title="Your Plays"
+        aside={
+          plays.length
+            ? `${plays.length} of these games`
+            : "None of these games yet"
+        }
+        action={
+          <div className="flex flex-wrap gap-2">
+            <NewPlayTrigger gameSlug={gameSlug} className={buttonVariants()}>
+              <AppIcon icon={appIcons.actions.create} inline="start" />
+              Start a {gameShortName} Play
+            </NewPlayTrigger>
+            <CodexPlanTeam
+              versionGameSlug={gameSlug}
+              versionGroupSlug={versionGroupSlug}
+            />
+          </div>
+        }
+      >
+        {plays.length ? (
+          <ul className="grid gap-2">
+            {plays.map((play) => (
+              <PlayRow
+                key={play.id}
+                detail={getGameShortName(play.gameName)}
+                href={appRoutes.mainlinePlay(play.id)}
+                label={`Open ${play.label}`}
+                play={play}
               />
-            </div>
-          }
-        >
-          {plays.length ? (
-            <ul className="grid gap-2">
-              {plays.map((play) => (
-                <PlayRow
-                  key={play.id}
-                  detail={getGameShortName(play.gameName)}
-                  href={appRoutes.mainlinePlay(play.id)}
-                  label={`Open ${play.label}`}
-                  play={play}
-                />
-              ))}
-            </ul>
-          ) : (
-            <p className="text-ink-2 copy-body">
-              You haven&apos;t started a Play of these games yet.
-            </p>
-          )}
-        </DetailSectionCard>
-      </CodexNewPlayHost>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-ink-2 copy-body">
+            You haven&apos;t started a Play of these games yet.
+          </p>
+        )}
+      </DetailSectionCard>
     );
   },
 );
