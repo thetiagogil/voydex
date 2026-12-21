@@ -419,7 +419,9 @@ band's parts; the bars (`data-top-bar`, `data-phone-title-bar`,
 `data-tab-bar`) and the page (`data-page-content`) take their names only
 while a change runs (`:active-view-transition`, `app-base.css`). A page that
 fills in from a download draws in a transition (`usePrebuiltData`), so its
-band carries too. The browser's Back and Forward never animate (React skips
+band carries too. Every `Link` marks its page change as a "page" change,
+and `AppShell` fades the page on those even with no band on either page (a
+phone's lists); in-page updates (filters, saves) never fade it. The browser's Back and Forward never animate (React skips
 them), and Motion None or reduced motion keep it to a swap with nothing
 moving. Settings' Motion is Full or None: None sets
 `data-motion="none"` on the root element and stills every animation and
