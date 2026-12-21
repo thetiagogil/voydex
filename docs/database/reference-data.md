@@ -443,6 +443,38 @@ sources remain authoritative for game-specific mechanics and availability.
   version; Stony Wilderness has no berry tree; curry rows stay as they are;
   Wedgehurst Station's Slowpoke is under Wedgehurst; and a Grand Underground
   room keeps one row per Pokémon, not one per badge step.
+  Legends: Arceus, Scarlet / Violet with its expansions and Legends: Z-A
+  with Mega Dimension were checked the same way (held by pgTAP 951), with
+  Serebii's Hisui, Paldea, Kitakami, Terarium and Lumiose City pages as the
+  second source. A Pokémon sits at the place the game names when you catch
+  it: a Hisui sub-area, a Lumiose sector, plaza or boulevard, and West
+  Province (Area Two) for Colonnade Hollow, which is a landmark. A set
+  encounter inside a smaller spot the app has no place for (Acuity Cavern,
+  Lava Dome Sanctum, the Old Building, Magenta Sector 8, Hyperspace
+  Primordial Sea) sits at the place around it and names the spot. Kitakami
+  rows give the first-visit levels and add the levels after The Way Home
+  ("Lv. 63 to 72 after The Way Home"). The Indigo Disk legendaries are rows
+  of The Indigo Disk at the Paldea place they return to, with the treat or
+  photo that calls them, and those places sit under the optional
+  Snacksworth milestone. Timeless Woods, the Dreaded Den and the Great
+  Crater of Paldea are places of their own. Kept on purpose: random alphas
+  and massive mass outbreaks are not rows; Legends: Arceus outbreak rows no
+  game table shows stay, since the game draws normal outbreaks from the
+  area's Pokémon; a Hisui row the game only tags with a big area (Crimson
+  Mirelands) stays where it is; Scarlet / Violet Pokémon only the game's
+  area tables hold (they also hold Pokémon that wander in from the next
+  area) are not added; Gimmighoul chests stay, and so do the few set
+  Pokémon Bulbapedia lists that the game's fixed spawn table does not hold
+  (Wingull, Fletchling and Squawkabilly on the first routes, Great Tusk and
+  Iron Treads in the Asado Desert); Tera Raid Battles are not rows; levels above the game's top level in
+  Paldea, Kitakami and the hyperspace type zones stay, since the game's
+  tables do not say which zone or spot; Z-A fossils revive at Lv 20, or Lv 35 when the Pokémon comes out an alpha;
+  the street Pokémon of Rouge Sector 1, Bleu Sector 6 and Coulant Waterway
+  wait for those places to join Z-A's own route; and these set encounters
+  wait for a source that says how you catch them: Paras, Stunky and Snover
+  (Legends: Arceus requests), Tatsugiri Lv 45 at Casseroya Lake, Ariados
+  Lv 65 in the Timeless Woods, and Garchomp and Magnezone on the Great
+  Crater's walls.
   Source: Bulbapedia's location pages for the rows and its walkthroughs for
   the story order (Scarlet / Violet's and Legends: Arceus's stop partway and
   the expansions have none, so those tails and Kitakami, Blueberry Academy and

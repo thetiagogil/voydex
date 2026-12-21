@@ -15,7 +15,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 24
                 AND mainline_categories.slug = 'dlc-story' ORDER BY mainline_milestones.sort_order, mainline_milestones.id $$, $$
-            VALUES ('arrive-kitakami'::text, 'Mossui Town'::text), ('festival-of-masks', 'Kitakami Hall'), ('three-signboards', 'Paradise Barrens'), ('loyal-three-quest', 'Oni Mountain'), ('ogerpon-battle', 'Oni Mountain') $$, 'The Teal Mask''s Main Story follows its walkthrough, each beat at its place, and in order');
+            VALUES ('arrive-kitakami'::text, 'Mossui Town'::text), ('festival-of-masks', 'Kitakami Hall'), ('three-signboards', 'Paradise Barrens'), ('loyal-three-quest', 'Oni Mountain'), ('ogerpon-battle', 'Dreaded Den') $$, 'The Teal Mask''s Main Story follows its walkthrough, each beat at its place, and in order');
 SELECT
     results_eq ($$
         SELECT

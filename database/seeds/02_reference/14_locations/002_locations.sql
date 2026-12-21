@@ -2104,4 +2104,10 @@ VALUES
   -- Ultra Ruin
   (1034, 7, 'alola-ultra-ruin', 'Ultra Ruin'),
   -- Hall of Origin
-  (1035, 4, 'sinnoh-hall-of-origin', 'Hall of Origin');
+  (1035, 4, 'sinnoh-hall-of-origin', 'Hall of Origin'),
+  -- Timeless Woods
+  (1036, 10, 'paldea-timeless-woods', 'Timeless Woods'),
+  -- Dreaded Den
+  (1037, 10, 'paldea-dreaded-den', 'Dreaded Den'),
+  -- Great Crater of Paldea
+  (1038, 10, 'paldea-great-crater-of-paldea', 'Great Crater of Paldea');
