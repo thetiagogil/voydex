@@ -119,6 +119,8 @@ VALUES
   (777, 77700, 517, 16, 28, 27, 35, 35, 'Totem-sized, for 70 Totem Stickers', 'Samson Oak', NULL, NULL, NULL, NULL, NULL),
   -- Kommo-o (gift), Pokémon Ultra Moon only
   (784, 78400, 517, 16, 28, 27, 50, 50, 'Totem-sized, for 100 Totem Stickers', 'Samson Oak', NULL, NULL, NULL, NULL, NULL),
+  -- Heahea City in usum
+  (25, 2500, 923, 16, NULL, 27, 40, 40, 'After you beat every Mantine Surf high score', 'A former Mantine Surfer', NULL, NULL, NULL, NULL, NULL),
   -- Pikachu Valley in usum
   -- Pikachu (Partner Cap) (gift)
   (25, 2509, 534, 16, NULL, 27, 21, 21, 'With the QR code from the event', NULL, NULL, NULL, NULL, NULL, NULL),
@@ -177,6 +179,8 @@ VALUES
   -- Ancient Poni Path in usum
   -- Type: Null (gift)
   (772, 77200, 507, 16, NULL, 27, 60, 60, 'After you enter the Hall of Fame', 'Wicke', NULL, NULL, NULL, NULL, NULL),
+  -- Megalo Tower in usum
+  (803, 80300, 932, 16, NULL, 27, 40, 40, NULL, 'The Ultra Recon Squad', NULL, NULL, NULL, NULL, NULL),
   -- Poni Gauntlet in usum
   -- Tauros for Bewear, holds Normalium Z
   (128, 12800, 537, 16, NULL, 28, 59, 59, NULL, 'Anga', 760, 76000, 'Professor', 245, NULL),

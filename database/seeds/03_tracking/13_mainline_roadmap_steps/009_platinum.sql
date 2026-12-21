@@ -90,8 +90,8 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (9, 30, 293, NULL, 'East of Floaroma Town. A little girl asks you to save her father at the Valley Windworks. Grunts block the bridge north.', NULL, NULL),
   -- 31: Valley Windworks
   (9, 31, 335, NULL, 'A Grunt at the door battles you, then locks himself in. He lets slip that his friends in Floaroma Meadow have a second key.', NULL, NULL),
-  -- 32: Floaroma Town
-  (9, 32, 263, NULL, 'The Grunts have gone into the meadow, where they are robbing a man of his Honey. Beat both for the Works Key, and the man gives you some Honey.', NULL, NULL),
+  -- 32: Floaroma Meadow
+  (9, 32, 1014, NULL, 'North of Floaroma Town. Two Grunts are robbing a man of his Honey here. Beat both for the Works Key, and the man gives you some Honey.', NULL, NULL),
   -- 33: Valley Windworks (milestone)
   (9, 33, NULL, 90028, NULL, NULL, NULL),
   -- 34: Route 205
@@ -303,4 +303,14 @@ INSERT INTO tracking.mainline_roadmap_steps (
   -- 137: Victory Road
   (9, 137, 338, NULL, 'The east side of Victory Road, beyond the Pokémon League''s entrance, leads out to Route 224.', NULL, NULL),
   -- 138: Route 224
-  (9, 138, 312, NULL, 'Grassy fields, sandbars and sea east of the Pokémon League. A polished white rock stands at the north end.', NULL, NULL);
+  (9, 138, 312, NULL, 'Grassy fields, sandbars and sea east of the Pokémon League. A polished white rock stands at the north end.', NULL, NULL),
+  -- 139: Flower Paradise
+  (9, 139, 1019, NULL, 'With Oak''s Letter, an event item, meet Professor Oak at the north end of Route 224. The Seabreak Path opens beyond him to this field of flowers, where a Pokémon of legend waits.', NULL, NULL),
+  -- 140: Iron Ruins
+  (9, 140, 1017, NULL, 'A sealed chamber on Iron Island. It opens only with an event Regigigas in your party, and a Pokémon of legend waits inside.', NULL, NULL),
+  -- 141: Iceberg Ruins
+  (9, 141, 1016, NULL, 'A sealed chamber on Route 217. It opens only with an event Regigigas in your party, and a Pokémon of legend waits inside.', NULL, NULL),
+  -- 142: Rock Peak Ruins
+  (9, 142, 1015, NULL, 'A sealed chamber on Route 228. It opens only with an event Regigigas in your party, and a Pokémon of legend waits inside.', NULL, NULL),
+  -- 143: Newmoon Island
+  (9, 143, 1018, NULL, 'Sail from Canalave City with the Member Card, an event item. A Pokémon of legend waits deep in the island''s dark forest.', NULL, NULL);

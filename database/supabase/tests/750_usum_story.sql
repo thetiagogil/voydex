@@ -37,7 +37,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 16
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'team-rainbow-rocket'::text, 'Aether Paradise'::text), ('side-content', 'solgaleo-or-lunala', 'Mahalo Trail'), ('side-content', 'necrozma', 'Mount Lanakila'), ('side-content', 'tapu-koko', 'Ruins of Conflict'), ('side-content', 'tapu-lele', 'Ruins of Life'), ('side-content', 'tapu-bulu', 'Ruins of Abundance'), ('side-content', 'tapu-fini', 'Ruins of Hope'), ('side-content', 'zygarde', 'Resolution Cave'), ('side-content', 'blacephalon-or-stakataka', 'Poni Grove'), ('side-content', 'ilima-bonus-trial', 'Verdant Cavern') $$, 'Ultra Sun / Ultra Moon''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'team-rainbow-rocket'::text, 'Team Rocket''s Castle'::text), ('side-content', 'solgaleo-or-lunala', 'Mahalo Trail'), ('side-content', 'necrozma', 'Mount Lanakila'), ('side-content', 'tapu-koko', 'Ruins of Conflict'), ('side-content', 'tapu-lele', 'Ruins of Life'), ('side-content', 'tapu-bulu', 'Ruins of Abundance'), ('side-content', 'tapu-fini', 'Ruins of Hope'), ('side-content', 'zygarde', 'Resolution Cave'), ('side-content', 'blacephalon-or-stakataka', 'Poni Grove'), ('side-content', 'ilima-bonus-trial', 'Verdant Cavern'), ('side-content', 'ultra-space-wilds', 'Ultra Space Wilds') $$, 'Ultra Sun / Ultra Moon''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT
@@ -70,7 +70,7 @@ SELECT
             COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 16 $$, $$
-            VALUES (100, 70, 30, 15) $$, 'Ultra Sun / Ultra Moon''s roadmap has 100 steps: 70 places and its 30 milestones, and 15 battles on the way on steps of their own');
+            VALUES (101, 70, 31, 15) $$, 'Ultra Sun / Ultra Moon''s roadmap has 101 steps: 70 places and its 31 milestones, and 15 battles on the way on steps of their own');
 SELECT
     *
 FROM

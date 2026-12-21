@@ -12,7 +12,7 @@ SELECT
                 COUNT(*)::integer
             FROM
                 reference.locations),
-            1006,
+            1031,
             'every place is seeded');
 SELECT
     IS ((
@@ -20,7 +20,7 @@ SELECT
                 COUNT(*)::integer
             FROM
                 reference.pokemon_encounters),
-            27834,
+            28391,
             'every encounter row is seeded');
 SELECT
     is_empty ($$
@@ -155,7 +155,7 @@ SELECT
                 e.form_id = 14700
                 AND e.version_group_id = 3
                 AND l.slug = 'johto-route-45' ORDER BY w.sort_order $$, $$
-            VALUES ('good-rod', 20, 20), ('super-rod', 40, 40) $$, 'Dratini on Gold / Silver''s Route 45 comes at the Good Rod''s Lv 20 and the Super Rod''s Lv 40');
+            VALUES ('good-rod', 10, 10), ('super-rod', 10, 10) $$, 'Dratini on Gold / Silver''s Route 45 comes at Lv 10 with the Good Rod and the Super Rod');
 SELECT
     is_empty ($$ SELECT DISTINCT
             vg.slug, w.slug FROM reference.pokemon_encounters e

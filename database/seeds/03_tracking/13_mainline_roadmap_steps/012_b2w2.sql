@@ -245,4 +245,6 @@ INSERT INTO tracking.mainline_roadmap_steps (
   -- 108: Route 15
   (12, 108, 381, NULL, 'Cliffs east of Route 14. The Poké Transfer Lab in the middle moves Pokémon over from older games.', NULL, NULL),
   -- 109: Cresselia (milestone)
-  (12, 109, NULL, 120027, NULL, NULL, NULL);
+  (12, 109, NULL, 120027, NULL, NULL, NULL),
+  -- 110: Nature Preserve
+  (12, 110, 1021, NULL, 'Fly from Mistralton City''s airport with the Permit, which Professor Juniper gives once you have seen every Pokémon in the Unova Pokédex. Pokémon from far away live in its woods.', NULL, NULL);
