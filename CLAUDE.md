@@ -3,9 +3,10 @@
 Voydex is a Pokémon companion app: Next.js 16 App Router, React 19, strict
 TypeScript, Tailwind v4, shadcn-style primitives on Base UI, PGlite on the
 device for user data, and Supabase for login and backups.
-**Mainline** owns playthrough workflows (Plays, Team, Progress, History, Plans,
-Settings); **Codex** owns shared reference browsing; the internal
-**reference** module owns Pokémon and game contracts both consume. The main
+Modules are game lines: **Mainline** owns playthrough workflows (Plays, Team,
+Progress, History, Plans, Settings) and its **Codex** (the Pokémon and Games
+reference, a Mainline feature); the internal **reference** module owns the
+Pokémon and game contracts every line consumes. The main
 session owns every task from understanding to handoff.
 
 ## Read By Scope
