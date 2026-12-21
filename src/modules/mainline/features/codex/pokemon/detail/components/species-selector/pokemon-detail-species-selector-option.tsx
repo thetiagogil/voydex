@@ -1,0 +1,94 @@
+import { Fragment } from "react";
+
+import { cn } from "@/shared/utils/cn";
+import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
+import type { PokemonDetailMenuPokemon } from "@/modules/reference/types";
+import { getPokemonPortraitType } from "@/modules/mainline/features/codex/pokemon/detail/client/pokemon-detail-species-menu-model";
+import { PokemonPortrait } from "@/modules/reference/features/pokemon/components/pokemon-portrait";
+import { MenuOptionContent } from "@/shared/components/menu-option-content";
+import { ComboboxItem } from "@/shared/components/ui/combobox";
+import { menuGroupLabelClassName } from "@/shared/components/ui/menu-surface";
+import { formatPokedexNumber } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
+
+type PokemonDetailSpeciesSelectorOptionProps = {
+  groupHeader?: string;
+  isActive: boolean;
+  pokemonItem: PokemonDetailMenuPokemon;
+};
+
+type PokemonDetailSpeciesSelectorOptionContentProps = {
+  pokemonItem: PokemonDetailMenuPokemon;
+};
+
+type PokemonDetailSpeciesSelectorGroupHeaderProps = {
+  groupHeader?: string;
+};
+
+export const PokemonDetailSpeciesSelectorGroupHeader = ({
+  groupHeader,
+}: PokemonDetailSpeciesSelectorGroupHeaderProps) => {
+  if (!groupHeader) {
+    return null;
+  }
+
+  return (
+    <div
+      className={cn(menuGroupLabelClassName, "bg-surface sticky top-0 z-30")}
+    >
+      {groupHeader}
+    </div>
+  );
+};
+
+export const PokemonDetailSpeciesSelectorOptionContent = ({
+  pokemonItem,
+}: PokemonDetailSpeciesSelectorOptionContentProps) => {
+  const displayNumber = pokemonItem.pokedexNumber ?? pokemonItem.nationalNumber;
+
+  /* As every picker's option: the Pokémon on its type tint, its name, its number under it. */
+  return (
+    <MenuOptionContent
+      leading={
+        <PokemonPortrait
+          alt=""
+          imageUrl={pokemonItem.imageUrl}
+          name={pokemonItem.name}
+          type={getPokemonPortraitType(pokemonItem)}
+          className="size-11"
+          imageClassName="p-1"
+        />
+      }
+      leadingClassName="size-11 rounded-full bg-transparent"
+      title={pokemonItem.name}
+      description={
+        <span className="tabular-nums">
+          {formatPokedexNumber(displayNumber)}
+        </span>
+      }
+      trailing={
+        <PokemonTypeList
+          primaryType={pokemonItem.primaryType}
+          secondaryType={pokemonItem.secondaryType}
+          badgeDisplay="icon"
+          badgeSize="sm"
+          className="gap-1"
+        />
+      }
+    />
+  );
+};
+
+export const PokemonDetailSpeciesSelectorOption = ({
+  groupHeader,
+  isActive,
+  pokemonItem,
+}: PokemonDetailSpeciesSelectorOptionProps) => {
+  return (
+    <Fragment>
+      <PokemonDetailSpeciesSelectorGroupHeader groupHeader={groupHeader} />
+      <ComboboxItem value={pokemonItem} current={isActive}>
+        <PokemonDetailSpeciesSelectorOptionContent pokemonItem={pokemonItem} />
+      </ComboboxItem>
+    </Fragment>
+  );
+};

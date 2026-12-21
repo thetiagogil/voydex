@@ -25,7 +25,6 @@ src/
     site/
     system/
   modules/
-    codex/
     mainline/
     reference/
   platform/
@@ -52,14 +51,21 @@ The active source follows these ownership rules:
   session is read through `useAuthSession` (`src/platform/local-db`).
 - reusable Pokemon/game contracts, domain rules, artwork/type primitives,
   reference row loading, and catalogue tokens live under
-  `src/modules/reference`; Codex and Mainline consume that directed dependency.
-- `src/modules/codex/shared` contains only Codex-owned shared pieces: its head
-  (the path back to a list), generation pills, Pokémon card link and grid, result
-  summary, pending value, game-name helpers, and the version-group route read
-  every Codex address resolves through. The Pokémon type filter is the
-  reference module's `PokemonTypeFilter`, shared with Mainline.
+  `src/modules/reference`; every game line consumes that directed dependency.
+- `src/modules` holds game lines only, over `reference`: Mainline now; other
+  lines (Pokopia, Go, Mystery Dungeon) later, each its own module with its
+  own Codex inside. Pieces two lines' Codexes share go to `reference` or
+  `src/shared`, never a Codex module. `architecture:check` rejects any other
+  module.
+- `src/modules/mainline/features/codex/shared` contains only Codex-owned shared
+  pieces: its head (the path back to a list), generation pills, Pokémon card
+  link and grid, result summary, pending value, game-name helpers, and the
+  version-group route read every Codex address resolves through. The Pokémon
+  type filter is the reference module's `PokemonTypeFilter`, shared with the
+  rest of Mainline.
 - Mainline's features are `home` (Mainline Home), `plays`, `plans` (the Team
-  Planner and Plans), `stats` and `collection`. `src/modules/mainline/shared`
+  Planner and Plans), `stats`, `collection` and `codex` (the Pokémon and
+  Games reference). `src/modules/mainline/shared`
   holds what several of them read: the team type analysis (Team Analysis and
   the Planner), the trainer's Pokémon reader and model (Collection and
   Statistics), the build-option readers (the roster editor and the Planner's slot
@@ -109,9 +115,7 @@ src/
     settings/
     site/
     system/
-  modules/                     # product modules
-    codex/
-      features/
+  modules/                     # game lines, over reference
     mainline/
       features/
     reference/                 # internal Pokemon/game catalogue capability
@@ -161,15 +165,15 @@ into module internals.
 
 ### `src/modules`
 
-Product capabilities with their own language and behavior. `mainline` owns
-playthrough workflows. `codex` owns public catalogue browsing experiences.
-`reference` is an internal supporting module for Pokemon/game catalogue
-semantics, exact-game mechanic capabilities, and reusable reference-data
-presentation; it is not a navbar module.
+Game lines, each with its own language and behavior. `mainline` owns the
+main series: playthrough workflows and its Codex, the Pokémon and Games
+reference. A later line (Pokopia, Go, Mystery Dungeon) becomes its own module
+with its own Codex. `reference` is an internal supporting module for
+Pokemon/game catalogue semantics, exact-game mechanic capabilities, and
+reusable reference-data presentation; it is not a navbar module.
 
-`mainline` and `codex` must not import each other. Both may depend on the public
-surface of `reference`. The `reference` module must not depend on either
-consumer.
+Game lines must not import each other. Each may depend on the public surface
+of `reference`. The `reference` module must not depend on any line.
 
 Game-scoped product reads resolve one reference-owned mechanics profile from
 the exact game, version group, and generation context. That profile
@@ -194,24 +198,26 @@ do not belong here.
 
 ## Dependency Direction
 
-| Source                        | Allowed application dependencies                      |
-| ----------------------------- | ----------------------------------------------------- |
-| `app`                         | `config`, `features`, `modules`, `platform`, `shared` |
-| global `features`             | `config`, `platform`, `shared`                        |
-| `modules/mainline` or `codex` | `reference`, `config`, `platform`, `shared`           |
-| `modules/reference`           | `config`, `platform`, `shared`                        |
-| `platform`                    | `shared`                                              |
-| `config`                      | `shared`                                              |
-| `shared`                      | `shared` and external packages                        |
+| Source              | Allowed application dependencies                      |
+| ------------------- | ----------------------------------------------------- |
+| `app`               | `config`, `features`, `modules`, `platform`, `shared` |
+| global `features`   | `config`, `platform`, `shared`                        |
+| `modules/mainline`  | `reference`, `config`, `platform`, `shared`           |
+| `modules/reference` | `config`, `platform`, `shared`                        |
+| `platform`          | `shared`                                              |
+| `config`            | `shared`                                              |
+| `shared`            | `shared` and external packages                        |
 
 Import a feature through its intended public entry point when one exists. Do
 not bypass ownership by reaching into another feature's component, server, or
 data folders.
 
 `npm run architecture:check` enforces the migrated foundation: `src/lib` is
-retired; shared, platform, and config dependency direction is protected;
-Mainline and Codex features cannot import a sibling feature's internals
-(`plays/shared` is open to all); only the Play Hub and Mainline's `public-*`
+retired; `src/modules` holds only game lines and `reference`; every /app page
+sits under the one app layout (`src/app/(app)/layout.tsx`), and nothing under
+it mounts a second shell; shared, platform, and config dependency direction
+is protected; Mainline features cannot import a sibling feature's internals
+(`plays/shared` and `codex/shared` are open to all); only the Play Hub and Mainline's `public-*`
 entries may import Play Hub internals; global
 features cannot depend laterally or reach into product modules; product modules
 cannot import global feature internals; the only lateral module dependency is
@@ -277,18 +283,17 @@ features (which can't import a module), typed by `src/config/public-art.ts`.
 Mainline has the one matching entry, `src/modules/mainline/public-play-art.tsx`,
 which fills that contract's `PublicPlayArt` with the Play's own pieces for the
 example Play on Home and Intro; routes, not global features, import either
-entry. Two more Mainline entries follow the same pattern: `public-you.ts`
-gives the You page (a global feature) its figures, and `public-codex.tsx`
-fills the Codex's slots about your Plays. `src/modules/codex/codex-slots.ts` types
-those slots (an entry's Add to a Play and In your Plays, a game page's Start a
-Play, Plan a team and Your Plays, the Played counts on Games; the first and
-last open Mainline's Add Pokémon and Team Planner over the Codex page); the Codex routes fill them
-from Mainline, since Codex can't import Mainline, and an empty slot reads as
-signed out. The Pokémon type colour tokens are the only feature-owned CSS; they stay beside Pokemon and
+entry. `public-you.ts` follows the same pattern: it gives the You page (a
+global feature) its figures. `public-codex.tsx` is different: it holds the
+Codex's pieces about your Plays (an entry's Add to a Play, heart and In your
+Plays, a game page's Your Plays with Start a Play and Plan a team), drawn
+from several Mainline features, and the Codex feature imports it directly.
+Like every module-root file it is no feature boundary, so keep it to those
+pieces; anything else shared goes in a `shared` folder. The Pokémon type colour tokens are the only feature-owned CSS; they stay beside Pokemon and
 are composed through the module's public `styles.css` manifest. Game colours
 are one TypeScript table in `games/utils/game-color-styles.ts`. Concrete game and Pokemon components or domain utilities
 use their explicit feature paths. Codex-owned page composition remains in
-`modules/codex`; `reference` must not import Codex or Mainline.
+`mainline/features/codex`; `reference` must not import any game line.
 
 Feature folders may be nested to match the product hierarchy. Mainline Plays
 is expected to evolve toward a shape like:
@@ -377,9 +382,12 @@ preview, Team Plan does not load Team Roster timeline data, and Team Analysis
 owns its detailed analysis enrichment. Leaf views never import sibling-view
 internals; genuinely shared helpers or domain behavior move to the Hub or
 view-family owner. The architecture check enforces this direction. In
-Mainline and Codex a feature never imports a sibling feature's internals:
+Mainline a feature never imports a sibling feature's internals:
 `mainline/plays` is a family whose children (`browse`, `hub`, `new`) are
 separate features, and only its `shared` child is open to every feature;
+`mainline/codex` is the same, with `pokemon`, `games` and `shared`, and its
+root files (`codex-files.ts`, `codex-pages.ts`, the build's
+`codex-data-build.ts`) belong to the whole family;
 module-wide code goes in the module's `shared`. Only the Hub itself and
 Mainline's `public-*` entries may import Play Hub internals. Prefer this
 product-first hierarchy over a single broad `components` folder or mixing view
@@ -427,7 +435,7 @@ sit beside the tests that use them.
 | A visible area of one screen                    | `<feature>/sections/<area>/` |
 | UI reused by several sections of one feature    | `<feature>/components/`      |
 | UI reused across modules, with no Pokémon rules | `src/shared/components/`     |
-| Pokémon or game UI used by Mainline and Codex   | `src/modules/reference/...`  |
+| Pokémon or game UI used across game lines       | `src/modules/reference/...`  |
 | A hook, state or optimistic logic for a client  | `<feature>/client/`          |
 | A user-data read, save or action (the device)   | `<feature>/client/`          |
 | A server read (game data, the session)          | `<feature>/server/`          |
@@ -756,14 +764,15 @@ Current route groups remain:
   always shows the front page;
 - auth: `/login`, `/forgot-password`, `/reset-password` and
   `/auth/callback`;
-- the Codex, under the app's address and frame but with no device gate
-  (`src/app/(app-public)/app/codex`): `/app/codex`, Pokemon browse/detail,
-  Games browse/detail, and game Pokedex routes;
 - app (open to everyone, data on the device, `src/app/(app)/app`): Home (`/app`), Plays and New Play, every Play
   Hub view (Overview, Team Roster, Plan and Analysis, Story, Pokédex,
   Collectibles, History, Settings), the Team Planner and Plans
   (`/app/planner`, `/app/plans`), `/app/statistics`, `/app/collection`,
-  `/app/library`, `/app/settings` and `/app/you`.
+  `/app/library`, `/app/settings`, `/app/you` and the Codex (`/app/codex`,
+  Pokemon browse/detail, Games browse/detail, and game Pokedex routes). One
+  layout, `src/app/(app)/layout.tsx`, puts the device gate, the trainer step
+  and the app frame above every one of them, so the bars and the band carry
+  from page to page.
 
 [Navigation And Routes](../product/navigation-and-routes.md) lists every
 address; code is the evidence for what is mounted.

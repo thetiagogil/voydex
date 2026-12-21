@@ -77,12 +77,19 @@ const pureFolderNames = new Set(["data", "domain", "utils"]);
 const clientFactoryNames = new Set(["createServerSupabaseClient"]);
 
 /* Product modules whose features must not reach into each other. */
-const featureBoundaryModules = new Set(["codex", "mainline"]);
+const featureBoundaryModules = new Set(["mainline"]);
 /*
  * Feature families: each child is its own feature, and the family's
  * `shared` child is the one place its siblings (and other features) share.
  */
-const featureFamilies = new Set(["mainline/plays"]);
+const featureFamilies = new Set(["mainline/codex", "mainline/plays"]);
+/*
+ * Modules are game lines only (Mainline now; others such as Pokopia or Go
+ * later, each with its own Codex inside), over `reference`, the shared base.
+ * Anything else is a feature of a line or a global feature.
+ */
+const gameLineModules = new Set(["mainline"]);
+const allowedModules = new Set([...gameLineModules, "reference"]);
 
 const normalizePath = (value) => value.split(path.sep).join("/");
 const startsWithSegments = (segments, prefix) =>
@@ -129,7 +136,11 @@ function crossesPlayHubViewBoundary(sourceSegments, targetSegments) {
 /*
  * The feature an import path belongs to, as { key, shared }: `shared` marks a
  * family's shared child (or a file at the family root), which any feature of
- * the module may use. Null outside a boundary module's features.
+ * the module may use. A file at the family root (`familyRoot`) is the
+ * family's own entry, like a file at the module root: it may also compose
+ * the family's children, as the Codex's build file does. Import paths come
+ * without their extension, so a last segment right under the family counts
+ * as a root file. Null outside a boundary module's features.
  */
 function getModuleFeature(segments) {
   const [area, moduleName, root, featureName, child] = segments;
@@ -148,12 +159,14 @@ function getModuleFeature(segments) {
     return { key: `${moduleName}/${featureName}`, shared: false };
   }
 
-  if (
-    !child ||
-    child === "shared" ||
-    sourceExtensions.has(path.extname(child))
-  ) {
-    return { key: `${moduleName}/${featureName}/shared`, shared: true };
+  const familyRoot = Boolean(child) && segments.length === 5;
+
+  if (!child || child === "shared" || familyRoot) {
+    return {
+      familyRoot,
+      key: `${moduleName}/${featureName}/shared`,
+      shared: true,
+    };
   }
 
   return { key: `${moduleName}/${featureName}/${child}`, shared: false };
@@ -163,8 +176,18 @@ function crossesFeatureBoundary(sourceSegments, targetSegments) {
   const source = getModuleFeature(sourceSegments);
   const target = getModuleFeature(targetSegments);
 
+  /* A family's root files compose that family's children, no other feature. */
+  const familyPrefix = source?.key.replace(/shared$/, "") ?? "";
+  const isOwnFamily = Boolean(
+    source?.familyRoot && target?.key.startsWith(familyPrefix),
+  );
+
   return Boolean(
-    source && target && !target.shared && source.key !== target.key,
+    source &&
+    target &&
+    !target.shared &&
+    source.key !== target.key &&
+    !isOwnFamily,
   );
 }
 
@@ -210,6 +233,43 @@ function verifyFeatureBoundaryFixtures() {
       target: "modules/reference/features/pokemon/types.ts",
       violates: false,
     },
+    {
+      source: "modules/mainline/features/codex/pokemon/browse/pokedex-page.tsx",
+      target: "modules/mainline/features/codex/games/browse/games-page",
+      violates: true,
+    },
+    {
+      source: "modules/mainline/features/codex/shared/client/use-codex-file.ts",
+      target: "modules/mainline/features/codex/pokemon/browse/pokedex-page",
+      violates: true,
+    },
+    {
+      source: "modules/mainline/features/plays/hub/mainline-play-hub.tsx",
+      target: "modules/mainline/features/codex/pokemon/browse/pokedex-page",
+      violates: true,
+    },
+    {
+      source: "modules/mainline/features/codex/games/browse/games-page.tsx",
+      target: "modules/mainline/features/codex/shared/client/use-codex-file",
+      violates: false,
+    },
+    {
+      source: "modules/mainline/features/codex/games/browse/games-page.tsx",
+      target: "modules/mainline/features/codex/codex-files",
+      violates: false,
+    },
+    {
+      source: "modules/mainline/features/codex/codex-data-build.ts",
+      target:
+        "modules/mainline/features/codex/pokemon/browse/server/pokedex-page-query",
+      violates: false,
+    },
+    {
+      source: "modules/mainline/features/codex/codex-pages.ts",
+      target:
+        "modules/mainline/features/collection/client/favourite-pokemon-action",
+      violates: true,
+    },
   ];
 
   for (const fixture of fixtures) {
@@ -228,18 +288,26 @@ function verifyFeatureBoundaryFixtures() {
 
 /*
  * The Codex reads pre-built files (ADR 0008, issue #256): its pages and
- * routes never reach a database, and its server/ readers run only in the
- * build (`npm run codex:build`), never in the app. `segments` is the
- * importing file's path below src; type-only imports are fine.
+ * routes never reach a database, and its server/ readers and the build file
+ * that runs them (`codex-data-build.ts`) run only in the build
+ * (`npm run codex:build`), never in the app. `segments` is the importing
+ * file's path below src; type-only imports are fine.
  */
-function getCodexBuildViolation(segments, specifier) {
+const codexFeaturePath = ["modules", "mainline", "features", "codex"];
+const codexBuildFile = "codex-data-build";
+
+function getCodexBuildViolation(segments, rawSpecifier) {
+  /* A relative import is read as the `@/` path it points at. */
+  const specifier = rawSpecifier.startsWith(".")
+    ? `@/${path.posix.join(path.posix.dirname(segments.join("/")), rawSpecifier)}`
+    : rawSpecifier;
   const isTest = /\.test\.tsx?$/.test(segments.at(-1) ?? "");
   const isCodexBuildReader =
-    startsWithSegments(segments, ["modules", "codex"]) &&
-    segments.includes("server");
+    startsWithSegments(segments, codexFeaturePath) &&
+    (segments.includes("server") || segments.at(-1) === `${codexBuildFile}.ts`);
   const isCodexRuntime =
-    (startsWithSegments(segments, ["modules", "codex"]) ||
-      startsWithSegments(segments, ["app", "(app-public)", "app", "codex"])) &&
+    (startsWithSegments(segments, codexFeaturePath) ||
+      startsWithSegments(segments, ["app", "(app)", "app", "codex"])) &&
     !isCodexBuildReader;
 
   if (isTest) {
@@ -252,7 +320,10 @@ function getCodexBuildViolation(segments, specifier) {
 
   if (
     !isCodexBuildReader &&
-    /^@\/modules\/codex\/(.+\/)?server\//.test(specifier)
+    (/^@\/modules\/mainline\/features\/codex\/(.+\/)?server\//.test(
+      specifier,
+    ) ||
+      specifier === `@/modules/mainline/features/codex/${codexBuildFile}`)
   ) {
     return "the Codex's server/ readers run only in the build (npm run codex:build); pages read the pre-built files";
   }
@@ -263,37 +334,48 @@ function getCodexBuildViolation(segments, specifier) {
 function verifyCodexBuildBoundaryFixtures() {
   const fixtures = [
     {
-      source: "modules/codex/features/pokemon/detail/pokemon-detail-page.tsx",
+      source:
+        "modules/mainline/features/codex/pokemon/detail/pokemon-detail-page.tsx",
       specifier: "@/platform/supabase/server-client",
       violates: true,
     },
     {
-      source: "app/(app-public)/app/codex/games/(browse)/page.tsx",
+      source: "app/(app)/app/codex/games/(browse)/page.tsx",
       specifier: "@/platform/supabase/browser-client",
       violates: true,
     },
     {
-      source: "app/(app-public)/app/codex/pokemon/[speciesSlug]/page.tsx",
+      source: "app/(app)/app/codex/pokemon/[speciesSlug]/page.tsx",
       specifier:
-        "@/modules/codex/features/pokemon/detail/server/pokemon-detail-page-query",
+        "@/modules/mainline/features/codex/pokemon/detail/server/pokemon-detail-page-query",
       violates: true,
     },
     {
       source: "modules/mainline/public-codex.tsx",
-      specifier: "@/modules/codex/shared/server/codex-data-build",
+      specifier: "@/modules/mainline/features/codex/codex-data-build",
       violates: true,
     },
     {
-      source: "modules/codex/features/games/browse/games-page.tsx",
+      source: "modules/mainline/features/codex/games/browse/games-page.tsx",
       specifier:
-        "@/modules/codex/features/games/browse/data/games-page-mappers",
+        "@/modules/mainline/features/codex/games/browse/data/games-page-mappers",
       violates: false,
     },
     {
-      source: "modules/codex/shared/server/codex-data-build.ts",
+      source: "modules/mainline/features/codex/codex-data-build.ts",
       specifier:
-        "@/modules/codex/features/games/detail/server/game-detail-loaders",
+        "@/modules/mainline/features/codex/games/detail/server/game-detail-loaders",
       violates: false,
+    },
+    {
+      source: "modules/mainline/features/codex/codex-pages.ts",
+      specifier: "./codex-data-build",
+      violates: true,
+    },
+    {
+      source: "modules/mainline/features/codex/pokemon/browse/pokedex-page.tsx",
+      specifier: "./server/pokedex-page-query",
+      violates: true,
     },
     {
       source: "features/auth/client/auth-actions.ts",
@@ -399,13 +481,13 @@ function getFolderViolation(segments) {
 
 function verifyFolderVocabularyFixtures() {
   const fixtures = [
-    ["modules/codex/features/pokemon/detail/hooks", true],
+    ["modules/mainline/features/codex/pokemon/detail/hooks", true],
     ["modules/mainline/features/plays/hub/server/__tests__", true],
     ["modules/mainline/features/stats/types", true],
     ["modules/mainline/features/stats/domain", true],
     ["modules/mainline/features/stats/server/readers", true],
     ["modules/mainline/features/stats/views", true],
-    ["modules/codex/features/games/shell", true],
+    ["modules/mainline/features/codex/games/shell", true],
     ["modules/mainline/features/stats/Sections", true],
     ["modules/reference/features/games/domain", false],
     ["modules/mainline/features/plays/hub/shell/top-section", false],
@@ -680,6 +762,109 @@ function checkImportBoundary({
   }
 }
 
+/*
+ * Modules are game lines over `reference` (see `allowedModules`), and every
+ * /app page sits under one app layout, `src/app/(app)/layout.tsx`: it mounts
+ * the app frame once, so the bars and the band carry from page to page. No
+ * other route group may hold an /app page, and nothing under `(app)` mounts
+ * a second shell. `segments` is the file's path below src.
+ */
+const appLayoutSegments = ["app", "(app)", "layout.tsx"];
+const shellSpecifiers = new Set([
+  "@/features/app-shell/components/app-shell",
+  "@/features/app-shell/components/public-app-shell",
+]);
+
+function getModuleViolation(segments) {
+  if (segments[0] !== "modules" || segments.length < 2) return null;
+
+  return allowedModules.has(segments[1])
+    ? null
+    : `src/modules holds game lines (${[...gameLineModules].join(", ")}) and reference only; put ${segments[1]} inside a game line's features`;
+}
+
+function getAppLayoutViolation(segments, specifiers = []) {
+  if (segments[0] !== "app") return null;
+
+  const isRouteGroup = (segment) => /^\(.+\)$/.test(segment);
+  const routeSegments = segments
+    .slice(1)
+    .filter((segment) => !isRouteGroup(segment));
+  const isAppPage = routeSegments[0] === "app" && routeSegments.length > 1;
+
+  if (isAppPage && !(segments[1] === "(app)" && segments[2] === "app")) {
+    return "every /app page lives under src/app/(app)/app, below the one app layout";
+  }
+
+  const isUnderAppLayout = segments[1] === "(app)";
+  const isAppLayout =
+    appLayoutSegments.every((segment, index) => segments[index] === segment) &&
+    segments.length === appLayoutSegments.length;
+
+  if (
+    isUnderAppLayout &&
+    !isAppLayout &&
+    specifiers.some((specifier) => shellSpecifiers.has(specifier))
+  ) {
+    return "only src/app/(app)/layout.tsx mounts the app frame; pages under it never mount a second shell";
+  }
+
+  return null;
+}
+
+function verifyModuleAndAppLayoutFixtures() {
+  const moduleFixtures = [
+    ["modules/codex/features/pokemon/pokedex-page.tsx", true],
+    ["modules/statistics/stats-page.tsx", true],
+    ["modules/codex.ts", true],
+    ["modules/mainline/features/codex/codex-files.ts", false],
+    ["modules/reference/types.ts", false],
+  ];
+
+  for (const [file, violates] of moduleFixtures) {
+    if (Boolean(getModuleViolation(file.split("/"))) !== violates) {
+      throw new Error(`Game-line module fixture failed: ${file}`);
+    }
+  }
+
+  const layoutFixtures = [
+    ["app/(app-public)/app/codex/layout.tsx", [], true],
+    ["app/(app-public)/app/codex/page.tsx", [], true],
+    ["app/(site)/app/codex/page.tsx", [], true],
+    [
+      "app/(app)/app/codex/layout.tsx",
+      ["@/features/app-shell/components/public-app-shell"],
+      true,
+    ],
+    [
+      "app/(app)/app/plays/page.tsx",
+      ["@/features/app-shell/components/app-shell"],
+      true,
+    ],
+    [
+      "app/(app)/layout.tsx",
+      ["@/features/app-shell/components/app-shell"],
+      false,
+    ],
+    ["app/(app)/app/codex/page.tsx", [], false],
+    ["app/(app)/app/layout.tsx", [], false],
+    [
+      "app/(site)/page.tsx",
+      ["@/features/app-shell/components/public-app-shell"],
+      false,
+    ],
+    ["app/(system)/offline/page.tsx", [], false],
+  ];
+
+  for (const [file, specifiers, violates] of layoutFixtures) {
+    if (
+      Boolean(getAppLayoutViolation(file.split("/"), specifiers)) !== violates
+    ) {
+      throw new Error(`One app layout fixture failed: ${file}`);
+    }
+  }
+}
+
 async function checkFile(filePath) {
   const sourceText = await readFile(filePath, "utf8");
   const relativePath = normalizePath(path.relative(sourceRoot, filePath));
@@ -745,7 +930,7 @@ async function checkFile(filePath) {
 
   const retiredPokemonCompatibilityRoute = [
     "app",
-    "(app-public)",
+    "(app)",
     "app",
     "codex",
     "pokemon",
@@ -760,8 +945,23 @@ async function checkFile(filePath) {
     segments.length === retiredPokemonCompatibilityRoute.length
   ) {
     violations.push(
-      `${normalizePath(path.relative(projectRoot, filePath))}: Pokemon detail routes must use the [speciesSlug] segment; do not restore src/app/(app-public)/app/codex/pokemon/[gameSlug]/page.tsx`,
+      `${normalizePath(path.relative(projectRoot, filePath))}: Pokemon detail routes must use the [speciesSlug] segment; do not restore src/app/(app)/app/codex/pokemon/[gameSlug]/page.tsx`,
     );
+  }
+
+  const relativeFilePath = normalizePath(path.relative(projectRoot, filePath));
+  const moduleViolation = getModuleViolation(segments);
+  const appLayoutViolation = getAppLayoutViolation(
+    segments,
+    collectModuleSpecifiers(sourceFile),
+  );
+
+  if (moduleViolation) {
+    violations.push(`${relativeFilePath}: ${moduleViolation}`);
+  }
+
+  if (appLayoutViolation) {
+    violations.push(`${relativeFilePath}: ${appLayoutViolation}`);
   }
 
   for (const specifier of collectModuleSpecifiers(sourceFile)) {
@@ -894,6 +1094,7 @@ verifyPlayHubBoundaryFixtures();
 verifyFeatureBoundaryFixtures();
 verifyCodexBuildBoundaryFixtures();
 verifyFolderVocabularyFixtures();
+verifyModuleAndAppLayoutFixtures();
 
 const sourceFiles = await collectSourceFiles(sourceRoot);
 const folderViolations = (
