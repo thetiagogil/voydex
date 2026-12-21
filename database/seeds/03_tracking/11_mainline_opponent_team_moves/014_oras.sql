@@ -159,14 +159,14 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (14004, NULL, 140001, 'mudkip', NULL, 3, ARRAY[98, 72, 210, 228]),
     -- Wally: Ralts Lv. 17: Lucky Chant, Teleport, Magical Leaf, Disarming Voice
     (14005, NULL, NULL, NULL, NULL, 1, ARRAY[381, 100, 345, 574]),
-    -- Maxie: Mightyena Lv. 25: Roar, Snarl, Assurance, Swagger
-    (14010, NULL, NULL, NULL, NULL, 1, ARRAY[46, 555, 372, 207]),
+    -- Maxie: Mightyena Lv. 25: Roar, Snarl, Swagger, Assurance
+    (14010, NULL, NULL, NULL, NULL, 1, ARRAY[46, 555, 207, 372]),
     -- Maxie: Golbat Lv. 25: Wing Attack, Confuse Ray, Air Cutter, Swift
     (14010, NULL, NULL, NULL, NULL, 2, ARRAY[17, 109, 314, 129]),
     -- Maxie: Camerupt Lv. 27: Flame Burst, Amnesia, Lava Plume, Earth Power
     (14010, NULL, NULL, NULL, NULL, 3, ARRAY[481, 133, 436, 414]),
-    -- Archie: Mightyena Lv. 25: Roar, Snarl, Assurance, Swagger
-    (14012, NULL, NULL, NULL, NULL, 1, ARRAY[46, 555, 372, 207]),
+    -- Archie: Mightyena Lv. 25: Roar, Snarl, Swagger, Assurance
+    (14012, NULL, NULL, NULL, NULL, 1, ARRAY[46, 555, 207, 372]),
     -- Archie: Golbat Lv. 25: Wing Attack, Confuse Ray, Air Cutter, Swift
     (14012, NULL, NULL, NULL, NULL, 2, ARRAY[17, 109, 314, 129]),
     -- Archie: Sharpedo Lv. 27: Assurance, Screech, Swagger, Ice Fang
@@ -217,16 +217,16 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (14027, NULL, NULL, NULL, NULL, 1, ARRAY[184, 36, 269, 373]),
     -- Maxie: Weezing Lv. 41: Haze, Double Hit, Sludge Bomb, Explosion
     (14027, NULL, NULL, NULL, NULL, 2, ARRAY[114, 458, 188, 153]),
-    -- Maxie: Crobat Lv. 41: Haze, Poison Fang, Acrobatics, Mean Look
-    (14027, NULL, NULL, NULL, NULL, 3, ARRAY[114, 305, 512, 212]),
+    -- Maxie: Crobat Lv. 41: Poison Fang, Mean Look, Acrobatics, Haze
+    (14027, NULL, NULL, NULL, NULL, 3, ARRAY[305, 212, 512, 114]),
     -- Maxie: Mega Camerupt Lv. 43: Curse, Take Down, Rock Slide, Yawn
     (14027, NULL, NULL, NULL, NULL, 4, ARRAY[174, 36, 157, 281]),
     -- Archie: Mightyena Lv. 41: Scary Face, Take Down, Taunt, Embargo
     (14028, NULL, NULL, NULL, NULL, 1, ARRAY[184, 36, 269, 373]),
     -- Archie: Muk Lv. 41: Sludge Wave, Screech, Venom Drench, Gunk Shot
     (14028, NULL, NULL, NULL, NULL, 2, ARRAY[482, 103, 599, 441]),
-    -- Archie: Crobat Lv. 41: Haze, Poison Fang, Acrobatics, Mean Look
-    (14028, NULL, NULL, NULL, NULL, 3, ARRAY[114, 305, 512, 212]),
+    -- Archie: Crobat Lv. 41: Poison Fang, Mean Look, Acrobatics, Haze
+    (14028, NULL, NULL, NULL, NULL, 3, ARRAY[305, 212, 512, 114]),
     -- Archie: Mega Sharpedo Lv. 43: Scary Face, Slash, Poison Fang, Crunch
     (14028, NULL, NULL, NULL, NULL, 4, ARRAY[184, 163, 305, 242]),
     -- Wally: Altaria Lv. 46: Aerial Ace, Safeguard, Dragon Pulse, Cotton Guard

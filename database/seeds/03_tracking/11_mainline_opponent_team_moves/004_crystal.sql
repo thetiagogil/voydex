@@ -389,8 +389,8 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (4016, NULL, NULL, NULL, NULL, 5, ARRAY[33, 120, 124, 108]),
     -- Petrel: Koffing Lv. 30: Tackle, Smog, Sludge, Smokescreen
     (4016, NULL, NULL, NULL, NULL, 6, ARRAY[33, 123, 124, 108]),
-    -- Proton: Golbat Lv. 36: Leech Life, Bite, Confuse Ray, Wing Attack
-    (4018, NULL, NULL, NULL, NULL, 1, ARRAY[141, 44, 109, 17]),
+    -- Proton: Golbat Lv. 36: Supersonic, Bite, Confuse Ray, Wing Attack
+    (4018, NULL, NULL, NULL, NULL, 1, ARRAY[48, 44, 109, 17]),
     -- Ariana: Arbok Lv. 32: Wrap, Poison Sting, Bite, Glare
     (4019, NULL, NULL, NULL, NULL, 1, ARRAY[35, 40, 44, 137]),
     -- Ariana: Vileplume Lv. 32: Absorb, Sweet Scent, Sleep Powder, Acid

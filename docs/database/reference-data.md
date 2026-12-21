@@ -189,6 +189,32 @@ sources remain authoritative for game-specific mechanics and availability.
   Arceus and the lake guardians (game data), Barry's Roselia (Serebii and
   PokéWiki), Legends: Z-A (Serebii). This is the last slice of the per-game
   audit (#115).
+- Every Story battle team was compared again on 2026-12-21 (#575, held by
+  pgTAP 960). Red / Blue to HeartGold / SoulSilver were read against the pret
+  trainer data with the games' special moves (the Gen 1 Gym Leader, Elite Four
+  and Champion moves, Yellow's set moves) and the default moveset the game
+  builds when it sets none, skipping a move the Pokémon already knows. All
+  590 teams matched but three: Proton's Golbat in Gold / Silver and Crystal
+  has Supersonic, not Leech Life, and Proton's first Koffing and the Dragon's
+  Den Multi Battle (Clair & Lance, and Silver beside you) now keep the game's
+  move order. Black / White to Z-A Mega Dimension were compared with
+  Bulbapedia's party tables (its API) and Serebii's trainer tables, and every
+  one-Pokémon battle with the games' set encounters in PKHeX. Fixed: a move
+  order both sites agree on (Colress in the Giant Chasm, Hugh at Victory Road,
+  Marshal, Iris, Maxie's and Archie's Mightyena and Crobat, Hau's first
+  starter, Guzma's three Ultra Sun / Ultra Moon teams), and the game's order
+  for N's Zekrom and Reshiram in Black 2 / White 2 and Rogue Mega Zeraora.
+  Kept where the seed matches the game or one of the two sites: Giratina in
+  Legends: Arceus, the catchable Koraidon and Miraidon's signature move and
+  Terapagos's Tera Starstorm (game data); the Titans' fourth move, Hop's
+  Wooloo's Defense Curl, Barry's Big Root Roserade, Mustard's Focus Sash
+  Kubfu, the Special Scan Latias and Latios with no Mega Stone, and the Z-A
+  partners' teams in the rogue Mega battles (Bulbapedia; Serebii lists the
+  partner's own battle there); Hugh's and Cheren's early teams with no fourth
+  move, Drasna's Noivern and Wally's first Ralts (Bulbapedia, against
+  Serebii); the rival's Marshtomp with Mud Shot and Colress's Elgyem with
+  three moves (Serebii, against Bulbapedia). Where the two sites disagree on
+  a move's order only, the seed keeps its order.
 - The Story redo (#155) placed every battle by the beat rule in the
   [Progress contract](../product/feature-contract/progress.md#story-progression):
   on the beat at whose place it is fought, or on the beat a road battle leads
