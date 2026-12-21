@@ -11,8 +11,8 @@
 -- Where the two differ the game wins: the Grunt beside Ariana has Hypnosis on Drowzee,
 -- Petrel's last Koffing in the Radio Tower has Smog, and move order follows the game.
 -- Proton's and Petrel's first teams have no set moves; they get the game's default.
--- Dragon's Den Multi Battle (Clair & Lance, Silver beside you): Bulbapedia's Dragon's
--- Den page; it opens after Silver's rematch at Mt. Moon and can be skipped.
+-- Dragon's Den Multi Battle (Clair & Lance, Silver beside you): the pret pokeheartgold
+-- trainer data, move order included. It opens after Silver's rematch at Mt. Moon and can be skipped.
 -- Scope: HeartGold / SoulSilver Story battle opponents' moves.
 -- ============================================================================
 -- File Scope
@@ -388,8 +388,8 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (10053, NULL, NULL, NULL, NULL, 1, ARRAY[156, 403, 246, 200]),
     -- Proton: Zubat Lv. 8: Leech Life, Supersonic
     (10003, NULL, NULL, NULL, NULL, 1, ARRAY[141, 48]),
-    -- Proton: Koffing Lv. 12: Tackle, Poison Gas, Smog, Smokescreen
-    (10003, NULL, NULL, NULL, NULL, 2, ARRAY[33, 139, 123, 108]),
+    -- Proton: Koffing Lv. 12: Poison Gas, Tackle, Smog, Smokescreen
+    (10003, NULL, NULL, NULL, NULL, 2, ARRAY[139, 33, 123, 108]),
     -- Petrel: Zubat Lv. 22: Astonish, Bite, Wing Attack, Confuse Ray
     (10014, NULL, NULL, NULL, NULL, 1, ARRAY[310, 44, 17, 109]),
     -- Petrel: Raticate Lv. 24: Hyper Fang, Sucker Punch, Scary Face, Crunch
@@ -434,18 +434,18 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (10021, NULL, NULL, NULL, NULL, 2, ARRAY[33, 124, 108, 114]),
     -- Archer: Houndoom Lv. 38: Fire Fang, Smog, Bite, Feint Attack
     (10021, NULL, NULL, NULL, NULL, 3, ARRAY[424, 123, 44, 185]),
-    -- Clair & Lance: Dragonair Lv. 52: Thunder Wave, Flamethrower, Dragon Rush, Thunderbolt
-    (10054, NULL, NULL, NULL, NULL, 1, ARRAY[86, 53, 407, 85]),
-    -- Clair & Lance: Kingdra Lv. 56: Ice Beam, Yawn, Dragon Breath, Hydro Pump
-    (10054, NULL, NULL, NULL, NULL, 2, ARRAY[58, 281, 225, 56]),
-    -- Clair & Lance: Dragonite Lv. 60: Protect, Thunder, Dragon Breath, Hyper Beam
-    (10054, NULL, NULL, NULL, NULL, 3, ARRAY[182, 87, 225, 63]),
-    -- Clair & Lance: Gyarados Lv. 68: Thunder Wave, Dragon Dance, Ice Fang, Waterfall
-    (10054, NULL, NULL, NULL, NULL, 4, ARRAY[86, 349, 423, 127]),
-    -- Clair & Lance: Charizard Lv. 68: Dragon Claw, Air Slash, Flamethrower, Hyper Beam
-    (10054, NULL, NULL, NULL, NULL, 5, ARRAY[337, 403, 53, 63]),
-    -- Clair & Lance: Dragonite Lv. 75: Draco Meteor, Fire Punch, Safeguard, Hyper Beam
-    (10054, NULL, NULL, NULL, NULL, 6, ARRAY[434, 7, 219, 63]),
+    -- Clair & Lance: Dragonair Lv. 52: Thunder Wave, Dragon Rush, Thunderbolt, Flamethrower
+    (10054, NULL, NULL, NULL, NULL, 1, ARRAY[86, 407, 85, 53]),
+    -- Clair & Lance: Kingdra Lv. 56: Yawn, Hydro Pump, Ice Beam, Dragon Breath
+    (10054, NULL, NULL, NULL, NULL, 2, ARRAY[281, 56, 58, 225]),
+    -- Clair & Lance: Dragonite Lv. 60: Thunder, Protect, Dragon Breath, Hyper Beam
+    (10054, NULL, NULL, NULL, NULL, 3, ARRAY[87, 182, 225, 63]),
+    -- Clair & Lance: Gyarados Lv. 68: Thunder Wave, Ice Fang, Waterfall, Dragon Dance
+    (10054, NULL, NULL, NULL, NULL, 4, ARRAY[86, 423, 127, 349]),
+    -- Clair & Lance: Charizard Lv. 68: Flamethrower, Air Slash, Dragon Claw, Hyper Beam
+    (10054, NULL, NULL, NULL, NULL, 5, ARRAY[53, 403, 337, 63]),
+    -- Clair & Lance: Dragonite Lv. 75: Fire Punch, Safeguard, Draco Meteor, Hyper Beam
+    (10054, NULL, NULL, NULL, NULL, 6, ARRAY[7, 219, 434, 63]),
     -- Eusine: Drowzee Lv. 25: Dream Eater, Hypnosis, Disable, Confusion
     (10012, NULL, NULL, NULL, NULL, 1, ARRAY[138, 95, 50, 93]),
     -- Eusine: Haunter Lv. 25: Lick, Hypnosis, Mean Look, Curse
