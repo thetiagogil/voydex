@@ -1,3 +1,5 @@
+import { ViewTransition } from "react";
+
 import { AppBarSections } from "@/features/app-shell/components/navigation/app-bar-sections";
 import { AppNavbar } from "@/features/app-shell/components/navigation/app-navbar";
 import {
@@ -100,20 +102,27 @@ export const AppShell = ({
       <main className="page-column relative z-10 flex min-w-0 flex-1 flex-col pt-(--page-top) pb-12 lg:pb-18">
         {/*
          * The page itself: it fades out and in on a page change while the
-         * band carries over (`app-base.css`).
+         * band carries over (`app-base.css`), and on a link's page change
+         * even with no band on either page (a phone's lists).
          */}
-        <div
-          data-page-content
-          className="flex min-h-0 min-w-0 flex-1 flex-col gap-2"
+        <ViewTransition
+          name="page-content"
+          default="none"
+          update={{ page: "page-change", default: "none" }}
         >
-          {isApp ? (
-            <AppPhoneTitleProvider>
-              <AccountFoldsProvider>{children}</AccountFoldsProvider>
-            </AppPhoneTitleProvider>
-          ) : (
-            children
-          )}
-        </div>
+          <div
+            data-page-content
+            className="flex min-h-0 min-w-0 flex-1 flex-col gap-2"
+          >
+            {isApp ? (
+              <AppPhoneTitleProvider>
+                <AccountFoldsProvider>{children}</AccountFoldsProvider>
+              </AppPhoneTitleProvider>
+            ) : (
+              children
+            )}
+          </div>
+        </ViewTransition>
       </main>
       {isApp ? <AppTabBar /> : <SiteFooter />}
       <Toaster />

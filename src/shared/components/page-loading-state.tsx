@@ -1,3 +1,4 @@
+import { LoadingBandRoom } from "@/shared/components/loading-band-room";
 import { PageBand } from "@/shared/components/page-band";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
@@ -29,15 +30,7 @@ export const PageLoadingState = ({
     <>
       {band ? (
         <PageBand>
-          {/*
-           * Room for a list page's head (a title and its line, as on Plays,
-           * the Codex and Collection), drawn unseen in the same type, so the
-           * band carries from a list to its loading state at the same height.
-           */}
-          <div aria-hidden className="invisible pt-4 sm:pt-6">
-            <p className="title-page">{"\u00a0"}</p>
-            <p className="copy-body mt-1.5">{"\u00a0"}</p>
-          </div>
+          <LoadingBandRoom />
         </PageBand>
       ) : null}
       <div

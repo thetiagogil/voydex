@@ -394,22 +394,18 @@ once-per-visit reveals on Statistics: its title rises in, its covers fade
 up and a title's Pokémon pop in (`animate-pop-in`), once per browser tab. A reveal takes its name from
 `useFirstVisit` as `data-first-visit`, and `FirstVisitGuard` in the root
 layout keeps one the tab has seen still from first paint, so a reload never
-starts it. Long lists of cards (the Codex's Pokémon and games, the
-Collection) fade in as you scroll, nothing moving: `PokemonCardGrid`,
-`GameShelfGrid` and `ScrollReveal` hold each card below the window unseen
-until it comes into view, then fade it in (180ms, a 30ms step between cards
-of one row), once each, a new batch included. What is in view when a page
-opens or a filter changes never fades, and Motion None or reduced motion
-shows everything at once (`useScrollReveal`, #35). Controls don't bounce, and nothing loops but two quiet
+starts it. Lists of cards appear at once as you scroll, with no fade, the same in every list. Controls don't bounce, and nothing loops but two quiet
 exceptions: the front page's shelf of covers drifting by
 (`animate-shelf-drift`) and a Team Planner slot wiggling while it waits to
 be swapped (`animate-wiggle`); both keep still under reduced motion. `app-base.css` honours
 reduced motion. A page change carries the band (#67): the bars stay put,
-the band's blue eases (200ms) from the old page's band to the new one's
-height, what the old page held fades out at once (80ms), and the new head
-and content fade in as the band settles (120ms, from 80ms), so no blank
-moment shows. The loading state's band is a list page's height, so going
-from a list to a page still loading never moves it. A band
+the band's blue eases (300ms) from the old page's band to the new one's
+height, and the page dips softly to the new one (300ms: the old page dims to
+half, the new one takes its place at half and firms up), so no blank
+moment shows. The loading state's band holds the height of the page being left
+(`LoadingBandRoom`), so a change through a loading state still carries the
+band once, from that page to the next; with no page before it (the app
+opening), it has a list page's height. A band
 with no partner tucks back under the bar, or drops from it (a Play's
 Overview on a phone has none). React's `ViewTransition` in `PageBand` starts
 it on any page change, the loading state's band included, and names the
@@ -417,7 +413,9 @@ band's parts; the bars (`data-top-bar`, `data-phone-title-bar`,
 `data-tab-bar`) and the page (`data-page-content`) take their names only
 while a change runs (`:active-view-transition`, `app-base.css`). A page that
 fills in from a download draws in a transition (`usePrebuiltData`), so its
-band carries too. The browser's Back and Forward never animate (React skips
+band carries too. Every `Link` marks its page change as a "page" change,
+and `AppShell` fades the page on those even with no band on either page (a
+phone's lists); in-page updates (filters, saves) never fade it. The browser's Back and Forward never animate (React skips
 them), and Motion None or reduced motion keep it to a swap with nothing
 moving. Settings' Motion is Full or None: None sets
 `data-motion="none"` on the root element and stills every animation and

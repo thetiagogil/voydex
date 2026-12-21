@@ -264,21 +264,21 @@
    */
   ::view-transition-group(page-band) {
     z-index: 2;
-    animation-duration: 200ms;
+    animation-duration: 300ms;
     animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
   }
 
   ::view-transition-old(page-band),
   ::view-transition-new(page-band) {
     block-size: 100%;
-    animation-duration: 200ms;
+    animation-duration: 300ms;
   }
 
   ::view-transition-old(page-band):only-child,
   ::view-transition-new(page-band):only-child {
     object-fit: none;
     object-position: bottom;
-    animation: 200ms cubic-bezier(0.2, 0, 0, 1) both band-tuck;
+    animation: 300ms cubic-bezier(0.2, 0, 0, 1) both band-tuck;
   }
 
   ::view-transition-new(page-band):only-child {
@@ -294,34 +294,38 @@
    * a class selector drops only those, and the page still fades.
    */
   ::view-transition-group(page-content) {
-    animation-duration: 200ms;
+    animation-duration: 300ms;
     animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
   }
 
   ::view-transition-group(.band-head) {
-    animation-duration: 200ms;
+    animation-duration: 300ms;
     animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
   }
 
-  /* Out quickly, then in as the band settles, with no blank moment; never stretched. */
+  /*
+   * A soft dip, never a blank page: the old page dims to half, the new one
+   * takes its place at half and firms up as the band settles. Never
+   * stretched.
+   */
   ::view-transition-old(page-content) {
     inline-size: auto;
-    animation: 80ms ease-out both band-fade-out;
+    animation: 300ms linear both page-dip-out;
   }
 
   ::view-transition-old(.band-head) {
     inline-size: auto;
-    animation: 80ms ease-out both band-fade-out;
+    animation: 300ms linear both page-dip-out;
   }
 
   ::view-transition-new(page-content) {
     inline-size: auto;
-    animation: 120ms ease-out 80ms both band-fade-in;
+    animation: 300ms linear both page-dip-in;
   }
 
   ::view-transition-new(.band-head) {
     inline-size: auto;
-    animation: 120ms ease-out 80ms both band-fade-in;
+    animation: 300ms linear both page-dip-in;
   }
 
   /*
@@ -355,14 +359,33 @@
   }
 }
 
-@keyframes band-fade-out {
-  to {
+@keyframes page-dip-out {
+  0% {
+    opacity: 1;
+  }
+
+  40% {
+    opacity: 0.5;
+  }
+
+  40.01%,
+  100% {
     opacity: 0;
   }
 }
 
-@keyframes band-fade-in {
-  from {
+@keyframes page-dip-in {
+  0%,
+  40% {
     opacity: 0;
+  }
+
+  40.01% {
+    opacity: 0.5;
+    animation-timing-function: ease-out;
+  }
+
+  100% {
+    opacity: 1;
   }
 }

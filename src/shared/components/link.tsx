@@ -10,7 +10,16 @@ type LinkProps = ComponentProps<typeof NextLink>;
  * A full prefetch (`prefetch`) would ask a server to draw the page, and
  * there is none: it would download the page's HTML instead and the click
  * would go nowhere, so this link never asks for one.
+ * Its page change is marked a "page" change, so the page fades over even
+ * where there is no band to carry (`AppShell`).
  */
-export const Link = ({ prefetch, ...props }: LinkProps) => (
-  <NextLink prefetch={prefetch === false ? false : undefined} {...props} />
+export const Link = ({ prefetch, transitionTypes, ...props }: LinkProps) => (
+  <NextLink
+    prefetch={prefetch === false ? false : undefined}
+    transitionTypes={transitionTypes ?? pageChange}
+    {...props}
+  />
 );
+
+/* The transition type every link's page change carries. */
+export const pageChange = ["page"];

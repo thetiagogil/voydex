@@ -17,7 +17,7 @@ import { IconTip } from "@/shared/components/icon-tip";
 import { cn } from "@/shared/utils/cn";
 
 /* How long the fold takes, so it stops clipping once it has opened. */
-const FOLD_MS = 200;
+const FOLD_MS = 300;
 
 /*
  * What folds: it grows open, then its contents fade in; it folds back the
@@ -63,7 +63,7 @@ export const FoldPanel = ({
       id={id}
       inert={!open}
       className={cn(
-        "grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none",
+        "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
         open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
       )}
     >
@@ -71,7 +71,7 @@ export const FoldPanel = ({
         <div
           ref={contentRef}
           className={cn(
-            "relative transition-opacity duration-200 ease-out motion-reduce:transition-none",
+            "relative transition-opacity duration-300 ease-out motion-reduce:transition-none",
             open ? "opacity-100 delay-100" : "opacity-0",
           )}
         >
