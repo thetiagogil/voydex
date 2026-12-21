@@ -171,6 +171,42 @@ test.describe("Band carry", () => {
     );
   });
 
+  test("one Pokémon to another carries the band once, never down to the loading state's @phone", async ({
+    page,
+  }) => {
+    await openAPokemon(page);
+    await watchCarries(page);
+
+    /* A phone folds the evolution line: opened, and its link clicked where the page is, so the band is on screen as it goes. */
+    const fold = page.getByRole("button", { name: /^Evolution/ });
+
+    if (await fold.isVisible()) {
+      await fold.evaluate((button: HTMLElement) => button.click());
+    }
+
+    await page
+      .getByRole("link", { name: /Ivysaur/ })
+      .first()
+      .evaluate((link: HTMLElement) => link.click());
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Ivysaur" }),
+    ).toBeVisible();
+    await page.waitForFunction(
+      () => !document.querySelector(":root:active-view-transition"),
+    );
+
+    const bands = (await carriesSoFar(page)).flatMap((carry) =>
+      carry.band ? [carry.band] : [],
+    );
+
+    expect(bands.length).toBeGreaterThan(0);
+
+    /* The loading state holds the Pokémon's band; it never drops to a list's. */
+    for (const band of bands) {
+      expect(band.to).toBeGreaterThan(bands[0].from - 50);
+    }
+  });
+
   test("nothing moves when the device asks for reduced motion, or with Motion None", async ({
     page,
   }) => {
