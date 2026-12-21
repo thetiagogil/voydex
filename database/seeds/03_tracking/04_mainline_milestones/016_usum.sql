@@ -19,9 +19,10 @@
 -- to 160019) and the Hall of Fame milestone (160021) merged into it
 -- (160020); database/game-data/id-changes.json moves saved Plays over. Post
 -- Game is Team Rainbow Rocket. Side Content is the legendary Pokémon and
--- Ilima's bonus trial. Dense optional walkthrough beats (Mantine Surf, the
--- Battle Agency, Ultra Warp Ride, the Battle Tree) are intentionally
--- excluded.
+-- Ilima's bonus trial. Ultra Warp Ride is one optional milestone at Ultra Space
+-- Wilds, its eight places grouped under it. Dense optional walkthrough
+-- beats (Mantine Surf, the Battle Agency, the Battle Tree) are
+-- intentionally excluded.
 -- ============================================================================
 
 INSERT INTO tracking.mainline_milestones (
@@ -73,7 +74,7 @@ INSERT INTO tracking.mainline_milestones (
   -- Vast Poni Canyon Trial (Vast Poni Canyon)
   (160013, 16, NULL, 1601, 3, 2, NULL, 'vast-poni-canyon-trial', 'Vast Poni Canyon Trial', 'Climb through Vast Poni Canyon, where the Ultra Recon Squad tests you once more, to the trial site that has no captain. Beat the Pokémon that guard it and then the Totem Kommo-o for Dragonium Z.', NULL, 16, true, 570),
   -- Ultra Necrozma (Megalo Tower)
-  (160015, 16, NULL, 1601, 6, 3, NULL, 'ultra-necrozma', 'Ultra Necrozma', 'At the altar above Vast Poni Canyon, Necrozma comes through an Ultra Wormhole and takes over Nebby. Beat it as Dusk Mane Necrozma in Ultra Sun or Dawn Wings Necrozma in Ultra Moon. Then ride to Ultra Megalopolis and beat Ultra Necrozma on Megalo Tower to bring Alola''s light back.', 'Faced Ultra Necrozma', 17, true, 932),
+  (160015, 16, NULL, 1601, 6, 3, NULL, 'ultra-necrozma', 'Ultra Necrozma', 'At the altar above Vast Poni Canyon, Necrozma comes through an Ultra Wormhole and takes over Nebby. Beat it as Dusk Mane Necrozma in Ultra Sun or Dawn Wings Necrozma in Ultra Moon. Then ride to Ultra Megalopolis and beat Ultra Necrozma on Megalo Tower to bring Alola''s light back. The Ultra Recon Squad then gives you Poipole.', 'Faced Ultra Necrozma', 17, true, 932),
   -- Mina's Trial (Seafolk Village)
   (160012, 16, NULL, 1601, 3, 2, NULL, 'mina-trial', 'Mina''s Trial', 'Mina starts her trial at her houseboat in Seafolk Village and sends you round the islands. Battle her and then the captains for their petals, and bring all seven back to draw out the Totem Ribombee. Beat it for Fairium Z.', NULL, 18, true, 562),
   -- Hapu's Grand Trial (Exeggutor Island)
@@ -81,7 +82,7 @@ INSERT INTO tracking.mainline_milestones (
   -- Pokémon League (Pokémon League)
   (160020, 16, NULL, 1601, 8, 3, NULL, 'pokemon-league', 'Pokémon League', 'Beat the Elite Four in any order at Alola''s new Pokémon League on Mount Lanakila. Hau then comes up as the last challenger for the title of first Champion. Your team enters the Hall of Fame.', 'Became Alola''s first Champion', 20, true, 931),
   -- Team Rainbow Rocket (Aether Paradise)
-  (160022, 16, NULL, 1604, 6, 3, NULL, 'team-rainbow-rocket', 'Team Rainbow Rocket', 'After the credits, Team Rainbow Rocket takes over Aether Paradise. Fight through its castle with Lillie and Guzma, beating Faba and then the bosses Archie, Maxie, Cyrus, Lysandre and Ghetsis on the way to Giovanni.', 'Beat Team Rainbow Rocket', 1, false, 505),
+  (160022, 16, NULL, 1604, 6, 3, NULL, 'team-rainbow-rocket', 'Team Rainbow Rocket', 'After the credits, Team Rainbow Rocket takes over Aether Paradise. Fight through its castle with Lillie and Guzma, beating Faba and then the bosses Archie, Maxie, Cyrus, Lysandre and Ghetsis on the way to Giovanni.', 'Beat Team Rainbow Rocket', 1, false, 1026),
   -- Solgaleo or Lunala (Mahalo Trail)
   (160024, 16, NULL, 1605, 15, 2, NULL, 'solgaleo-or-lunala', 'Solgaleo or Lunala', 'After you become Champion, Lillie waits on the plank bridge of Mahalo Trail with Nebby, now Solgaleo in Ultra Sun or Lunala in Ultra Moon. Catch or defeat it.', NULL, 1, false, 933),
   -- Necrozma (Mount Lanakila)
@@ -99,4 +100,6 @@ INSERT INTO tracking.mainline_milestones (
   -- Blacephalon or Stakataka (Poni Grove)
   (160031, 16, NULL, 1605, 15, 2, NULL, 'blacephalon-or-stakataka', 'Blacephalon or Stakataka', 'After you become Champion, help the Ultra Recon Squad and Hau with the Ultra Beasts loose in Poni Grove, Blacephalon in Ultra Sun or Stakataka in Ultra Moon. Catch or defeat them.', NULL, 8, false, 538),
   -- Ilima's Bonus Trial (Verdant Cavern)
-  (160032, 16, NULL, 1605, 3, 2, NULL, 'ilima-bonus-trial', 'Ilima''s Bonus Trial', 'After you become Champion, pick up Ilima''s Normalium Z in the Totem''s Den of Verdant Cavern and its Totem Pokémon attacks again. Beat it.', NULL, 9, false, 571);
+  (160032, 16, NULL, 1605, 3, 2, NULL, 'ilima-bonus-trial', 'Ilima''s Bonus Trial', 'After you become Champion, pick up Ilima''s Normalium Z in the Totem''s Den of Verdant Cavern and its Totem Pokémon attacks again. Beat it.', NULL, 9, false, 571),
+  -- Ultra Space Wilds (Ultra Space Wilds)
+  (160036, 16, NULL, 1605, 1, 1, NULL, 'ultra-space-wilds', 'Ultra Space Wilds', 'After you become Champion, ride Solgaleo or Lunala on Ultra Warp Ride. Each colour of Ultra Wormhole leads to its own world, and the far ones hold Pokémon of legend. White ones lead to the worlds of the Ultra Beasts.', 'Went through Ultra Space', 10, false, 1027);

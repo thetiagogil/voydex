@@ -406,6 +406,21 @@ sources remain authoritative for game-specific mechanics and availability.
   summer and autumn" and the Castelia Sewers water "Spring and summer"; the
   ghost Marowak, the catching lesson Pokémon and Burned Tower's leftover
   Entei are not rows; and roaming Pokémon are left for their own issue.
+  X / Y to Let's Go were checked the same way, read through PKHeX. Hordes
+  are their own rows at the horde level, Pokémon you only find hidden with
+  the DexNav say "Hidden Pokémon, after you catch or beat Groudon or
+  Kyogre", Island Scan Pokémon name their day, and X / Y's legendary bird
+  names the starter it follows. Places the game has and we lacked are added
+  with their Story step or milestone: Sea Spirit's Den, the Altars of the
+  Sunne and Moone, Team Rocket's Castle, and Ultra Warp Ride's worlds
+  (Ultra Space Wilds and the seven Ultra Beast worlds, grouped under one
+  optional milestone). Ultra Space Wilds rows name the wormhole colour and
+  the two Pokémon some legendaries need in your party. Kept on purpose:
+  SOS allies and the Pokémon that drop from a ceiling, come out of the
+  ground or hide in a berry pile are not rows; the Magma and Aqua Hideout
+  tables stay per version; Mirage spots keep their names by direction;
+  unused Alola fossil slots have no row; and Let's Go's Chansey keeps its
+  wide range.
   Source: Bulbapedia's location pages for the rows and its walkthroughs for
   the story order (Scarlet / Violet's and Legends: Arceus's stop partway and
   the expansions have none, so those tails and Kitakami, Blueberry Academy and

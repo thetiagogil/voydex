@@ -1,12 +1,12 @@
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 
--- Where Pokémon are found in Red / Blue to Black 2 / White 2 was compared
+-- Where Pokémon are found in Red / Blue to Let's Go was compared
 -- with each game's own data (#575). One check for each block of fixes, so a
 -- row that came back would fail here.
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (29);
+    plan (43);
 CREATE TEMP VIEW enc AS
 SELECT
     version_groups.slug AS vg,
@@ -357,6 +357,142 @@ WHERE
     vg = 'b2w2'
     AND way = 'special'
     AND condition = 'After a Memory Link with a Black or White save';
+-- X / Y.
+SELECT
+    IS (count(*)::int,
+        1,
+        'Lost Hotel has one Rotom, on Tuesdays, and no form copies')
+FROM
+    enc
+WHERE
+    vg = 'xy'
+    AND place = 'kalos-lost-hotel'
+    AND form LIKE 'rotom%'
+    AND condition = 'On Tuesdays';
+SELECT
+    results_eq ($$
+        SELECT
+            form::text, level_min, condition FROM enc
+            WHERE
+                vg = 'xy'
+                AND place = 'kalos-sea-spirits-den' ORDER BY form $$, $$
+            VALUES ('articuno', 70, 'If you chose Chespin, once it stops roaming Kalos'), ('moltres', 70, 'If you chose Froakie, once it stops roaming Kalos'), ('zapdos', 70, 'If you chose Fennekin, once it stops roaming Kalos') $$, 'The legendary bird settles in Sea Spirit''s Den by your starter');
+SELECT
+    results_eq ($$
+        SELECT
+            place::text, form::text, game::text, level_min FROM enc
+            WHERE
+                vg = 'xy'
+                AND form IN ('mewtwo', 'xerneas', 'yveltal')
+            ORDER BY form $$, $$
+            VALUES ('kalos-unknown-dungeon', 'mewtwo', NULL, 70), ('kalos-team-flare-secret-hq', 'xerneas', 'x', 50), ('kalos-team-flare-secret-hq', 'yveltal', 'y', 50) $$, 'X / Y''s set legendary Pokémon are listed');
+-- Omega Ruby / Alpha Sapphire.
+SELECT
+    is_empty ($$
+        SELECT
+            form FROM enc
+            WHERE
+                vg = 'oras'
+                AND place = 'hoenn-underwater' $$, 'Omega Ruby / Alpha Sapphire keep dive Pokémon on their routes, not on an Underwater copy');
+SELECT
+    IS (count(*)::int,
+        125,
+        'Omega Ruby / Alpha Sapphire Pokémon found only as hidden Pokémon say so')
+FROM
+    enc
+WHERE
+    vg = 'oras'
+    AND condition = 'Hidden Pokémon, after you catch or beat Groudon or Kyogre';
+SELECT
+    results_eq ($$
+        SELECT
+            place::text, way::text, form::text, level_min, level_max FROM enc
+            WHERE
+                vg = 'oras'
+                AND place IN ('hoenn-route-118', 'hoenn-route-121')
+                AND form IN ('electrike', 'kecleon', 'wingull', 'shuppet')
+                AND way IN ('tall-grass', 'horde')
+            ORDER BY place, way, form $$, $$
+            VALUES ('hoenn-route-118', 'horde', 'electrike', 12, 12), ('hoenn-route-118', 'horde', 'kecleon', 12, 12), ('hoenn-route-118', 'horde', 'wingull', 12, 12), ('hoenn-route-118', 'tall-grass', 'electrike', 21, 24), ('hoenn-route-118', 'tall-grass', 'kecleon', 24, 24), ('hoenn-route-118', 'tall-grass', 'wingull', 22, 24), ('hoenn-route-121', 'horde', 'kecleon', 15, 15), ('hoenn-route-121', 'horde', 'shuppet', 15, 15), ('hoenn-route-121', 'horde', 'wingull', 15, 15), ('hoenn-route-121', 'tall-grass', 'kecleon', 30, 30), ('hoenn-route-121', 'tall-grass', 'shuppet', 27, 29) $$, 'Routes 118 and 121 keep hordes apart from tall grass');
+SELECT
+    IS (count(*)::int,
+        21,
+        'Omega Ruby / Alpha Sapphire''s set legendary Pokémon are at their places')
+FROM
+    enc
+WHERE
+    vg = 'oras'
+    AND way = 'special'
+    AND place IN ('hoenn-desert-ruins', 'hoenn-island-cave', 'hoenn-ancient-tomb', 'hoenn-trackless-forest', 'hoenn-nameless-cavern', 'hoenn-crescent-isle', 'hoenn-pathless-plain', 'hoenn-gnarled-den', 'hoenn-fabled-cave', 'hoenn-mossdeep-city', 'hoenn-new-mauville', 'hoenn-team-magma-hideout', 'hoenn-team-aqua-hideout');
+-- Sun / Moon and Ultra Sun / Ultra Moon.
+SELECT
+    results_eq ($$
+        SELECT
+            vg::text, count(*)::int FROM enc
+            WHERE
+                condition LIKE 'Island Scan on %day%' GROUP BY vg ORDER BY vg $$, $$
+            VALUES ('sm', 28), ('usum', 28) $$, 'Each Island Scan Pokémon names its day');
+SELECT
+    IS (count(*)::int,
+        8,
+        'Every Tapu waits at its ruins at Lv 60')
+FROM
+    enc
+WHERE
+    form LIKE 'tapu-%'
+    AND way = 'special'
+    AND level_min = 60
+    AND place LIKE 'alola-ruins-of-%';
+SELECT
+    results_eq ($$
+        SELECT
+            place::text, form::text, game::text, level_min FROM enc
+            WHERE
+                vg = 'sm'
+                AND form IN ('solgaleo', 'lunala', 'nihilego', 'buzzwole', 'pheromosa', 'xurkitree', 'celesteela', 'kartana', 'guzzlord', 'necrozma')
+            ORDER BY form, place $$, $$
+            VALUES ('alola-melemele-meadow', 'buzzwole', 'sun', 65), ('alola-haina-desert', 'celesteela', 'moon', 65), ('alola-malie-garden', 'celesteela', 'moon', 65), ('alola-resolution-cave', 'guzzlord', NULL, 70), ('alola-malie-garden', 'kartana', 'sun', 60), ('alola-route-17', 'kartana', 'sun', 60), ('alola-altar-of-the-moone', 'lunala', 'moon', 55), ('alola-ten-carat-hill', 'necrozma', NULL, 75), ('alola-digletts-tunnel', 'nihilego', NULL, 55), ('alola-wela-volcano-park', 'nihilego', NULL, 55), ('alola-verdant-cavern', 'pheromosa', 'moon', 60), ('alola-altar-of-the-sunne', 'solgaleo', 'sun', 55), ('alola-lush-jungle', 'xurkitree', NULL, 65), ('alola-memorial-hill', 'xurkitree', NULL, 65) $$, 'Sun / Moon''s legendary Pokémon and Ultra Beasts are at their places');
+SELECT
+    results_eq ($$
+        SELECT
+            place::text, count(*)::int FROM enc
+            WHERE
+                vg = 'usum'
+                AND place LIKE 'alola-ultra-%'
+                AND level_min = 60 GROUP BY place ORDER BY place $$, $$
+            VALUES ('alola-ultra-crater', 1), ('alola-ultra-deep-sea', 1), ('alola-ultra-desert', 1), ('alola-ultra-forest', 1), ('alola-ultra-jungle', 1), ('alola-ultra-plant', 1), ('alola-ultra-ruin', 1), ('alola-ultra-space-wilds', 57) $$, 'Ultra Warp Ride lists every world and its Pokémon');
+SELECT
+    IS (count(*)::int,
+        5,
+        'Ultra Space Wilds names the legendary Pokémon that need two others in your party')
+FROM
+    enc
+WHERE
+    vg = 'usum'
+    AND place = 'alola-ultra-space-wilds'
+    AND condition LIKE '%in your party';
+SELECT
+    results_eq ($$
+        SELECT
+            place::text, form::text, level_min FROM enc
+            WHERE
+                vg = 'usum'
+                AND way = 'gift'
+                AND form IN ('poipole', 'pikachu')
+            ORDER BY form $$, $$
+            VALUES ('alola-heahea-city', 'pikachu', 40), ('alola-megalo-tower', 'poipole', 40) $$, 'Ultra Sun / Ultra Moon list Poipole and the surfing Pikachu');
+-- Let's Go.
+SELECT
+    results_eq ($$
+        SELECT
+            way::text, count(*)::int, min(level_min), max(level_max)
+            FROM enc
+            WHERE
+                vg = 'lgpe'
+                AND place = 'kanto-route-20'
+                AND way IN ('sky', 'surfing')
+            GROUP BY way ORDER BY way $$, $$
+            VALUES ('sky', 8, 3, 56), ('surfing', 5, 37, 44) $$, 'Let''s Go Route 20 has every flying Pokémon of the sea routes and its surf levels');
 SELECT
     *
 FROM

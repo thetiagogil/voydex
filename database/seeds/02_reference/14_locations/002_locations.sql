@@ -2078,4 +2078,28 @@ VALUES
   -- Nature Preserve
   (1021, 5, 'unova-nature-preserve', 'Nature Preserve'),
   -- Liberty Garden
-  (1022, 5, 'unova-liberty-garden', 'Liberty Garden');
+  (1022, 5, 'unova-liberty-garden', 'Liberty Garden'),
+  -- Sea Spirit's Den
+  (1023, 6, 'kalos-sea-spirits-den', 'Sea Spirit''s Den'),
+  -- Altar of the Sunne
+  (1024, 7, 'alola-altar-of-the-sunne', 'Altar of the Sunne'),
+  -- Altar of the Moone
+  (1025, 7, 'alola-altar-of-the-moone', 'Altar of the Moone'),
+  -- Team Rocket's Castle
+  (1026, 7, 'alola-team-rockets-castle', 'Team Rocket''s Castle'),
+  -- Ultra Space Wilds
+  (1027, 7, 'alola-ultra-space-wilds', 'Ultra Space Wilds'),
+  -- Ultra Deep Sea
+  (1028, 7, 'alola-ultra-deep-sea', 'Ultra Deep Sea'),
+  -- Ultra Jungle
+  (1029, 7, 'alola-ultra-jungle', 'Ultra Jungle'),
+  -- Ultra Desert
+  (1030, 7, 'alola-ultra-desert', 'Ultra Desert'),
+  -- Ultra Plant
+  (1031, 7, 'alola-ultra-plant', 'Ultra Plant'),
+  -- Ultra Crater
+  (1032, 7, 'alola-ultra-crater', 'Ultra Crater'),
+  -- Ultra Forest
+  (1033, 7, 'alola-ultra-forest', 'Ultra Forest'),
+  -- Ultra Ruin
+  (1034, 7, 'alola-ultra-ruin', 'Ultra Ruin');
