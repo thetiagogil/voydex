@@ -1,5 +1,4 @@
 import { Link } from "@/shared/components/link";
-import { ScrollReveal } from "@/shared/components/scroll-reveal";
 import { memo, type ReactNode } from "react";
 
 import {
@@ -91,7 +90,7 @@ PokemonCardLink.displayName = "PokemonCardLink";
 
 /*
  * Three cards across on phones; on wider screens as many 128px columns as
- * fit. Cards fade in as they scroll into view (`ScrollReveal`).
+ * fit.
  */
 export const PokemonCardGrid = ({
   children,
@@ -101,13 +100,13 @@ export const PokemonCardGrid = ({
   className?: string;
 }) => {
   return (
-    <ScrollReveal
+    <div
       className={cn(
         "grid min-w-0 grid-cols-3 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(128px,1fr))] sm:gap-3",
         className,
       )}
     >
       {children}
-    </ScrollReveal>
+    </div>
   );
 };

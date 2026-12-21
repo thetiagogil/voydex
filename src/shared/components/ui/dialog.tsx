@@ -33,7 +33,7 @@ const DialogOverlay = ({
       data-slot="dialog-overlay"
       forceRender
       className={cn(
-        "data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 bg-scrim fixed inset-0 isolate z-50 duration-100",
+        "data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 bg-scrim fixed inset-0 isolate z-50 duration-300",
         className,
       )}
       {...props}
@@ -84,7 +84,7 @@ const DialogContent = ({
         data-slot="dialog-content"
         onKeyDown={wrapFocus}
         className={cn(
-          "bg-surface text-ink data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 shadow-overlay text-15 fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-2xl p-6 duration-100 outline-none sm:max-w-sm",
+          "bg-surface text-ink data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 shadow-overlay text-15 fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-2xl p-6 duration-300 outline-none sm:max-w-sm",
           fullScreenOnPhone &&
             "max-sm:h-dvh max-sm:max-h-dvh max-sm:max-w-none max-sm:rounded-none",
           className,
