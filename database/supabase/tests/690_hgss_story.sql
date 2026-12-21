@@ -70,7 +70,7 @@ SELECT
             COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 10 $$, $$
-            VALUES (166, 122, 44, 9) $$, 'HeartGold / SoulSilver''s roadmap has 166 steps: 122 places and its 44 milestones, and 9 battles on the way on steps of their own');
+            VALUES (167, 123, 44, 9) $$, 'HeartGold / SoulSilver''s roadmap has 167 steps: 123 places and its 44 milestones, and 9 battles on the way on steps of their own');
 SELECT
     *
 FROM

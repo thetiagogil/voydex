@@ -101,11 +101,11 @@ INSERT INTO tracking.mainline_milestones (
   -- Sealed Chamber (Sealed Chamber)
   (70023, 7, NULL, 704, 1, 2, NULL, 'sealed-chamber', 'Sealed Chamber', 'Dive on Route 134 into the Sealed Chamber and read its Braille. Use Dig at the wall, then stand before the last stone with Wailord first and Relicanth last in your party. Three caves open across Hoenn, with Regirock, Regice and Registeel inside.', 'Opened the Sealed Chamber', 3, false, 241),
   -- Regirock (Route 111)
-  (70035, 7, NULL, 704, 15, 2, NULL, 'regirock', 'Regirock', 'Once the Sealed Chamber is open, go to the Desert Ruins in the desert of Route 111. From the Braille on the back wall, take two steps left and two steps down, then use Rock Smash. The wall opens. Catch or defeat Regirock.', NULL, 4, false, 211),
+  (70035, 7, NULL, 704, 15, 2, NULL, 'regirock', 'Regirock', 'Once the Sealed Chamber is open, go to the Desert Ruins in the desert of Route 111. From the Braille on the back wall, take two steps left and two steps down, then use Rock Smash. The wall opens. Catch or defeat Regirock.', NULL, 4, false, 1011),
   -- Regice (Route 105)
-  (70036, 7, NULL, 704, 15, 2, NULL, 'regice', 'Regice', 'Once the Sealed Chamber is open, go to the Island Cave on Route 105. Read the Braille on the back wall, then walk one full lap of the room along its walls. The wall opens. Catch or defeat Regice.', NULL, 5, false, 205),
+  (70036, 7, NULL, 704, 15, 2, NULL, 'regice', 'Regice', 'Once the Sealed Chamber is open, go to the Island Cave on Route 105. Read the Braille on the back wall, then walk one full lap of the room along its walls. The wall opens. Catch or defeat Regice.', NULL, 5, false, 916),
   -- Registeel (Route 120)
-  (70037, 7, NULL, 704, 15, 2, NULL, 'registeel', 'Registeel', 'Once the Sealed Chamber is open, go to the Ancient Tomb on Route 120. Stand in the middle of the room and use Flash. The wall opens. Catch or defeat Registeel.', NULL, 6, false, 220),
+  (70037, 7, NULL, 704, 15, 2, NULL, 'registeel', 'Registeel', 'Once the Sealed Chamber is open, go to the Ancient Tomb on Route 120. Stand in the middle of the room and use Flash. The wall opens. Catch or defeat Registeel.', NULL, 6, false, 1012),
   -- Groudon (Terra Cave)
   (70025, 7, NULL, 704, 15, 2, NULL, 'groudon', 'Groudon', 'After the Hall of Fame, ask the scientist at the Weather Institute where the drought is. Terra Cave opens on that route, Route 114, 115, 116 or 118, and Groudon waits inside. Catch or defeat it.', NULL, 7, false, 855),
   -- Kyogre (Marine Cave)

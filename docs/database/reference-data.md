@@ -356,15 +356,56 @@ sources remain authoritative for game-specific mechanics and availability.
   Square's Clefairy); no odds. The ways follow the games' own terms (tall
   grass, ground for sand, snow and marsh, cave, indoors, overworld for the
   games with visible spawns, then surfing, the rods and the rest); shaking
-  spots cover rustling grass, dust clouds and rippling water; raid dens take
-  their levels from the star ranks. Fishing names the rod it takes, with
+  spots cover rustling grass and dust clouds, while rippling water counts
+  under the way it takes (Surfing or the Super Rod) with "In rippling water"
+  when the Pokémon comes only there; a swarm in Black / White and Black 2 /
+  White 2 is a Swarm row; raid dens take their levels from the star ranks. Fishing names the rod it takes, with
   that rod's own levels and time of day: Old, Good and Super Rod through
   Generation IV, X / Y, Omega Ruby / Alpha Sapphire and Brilliant Diamond /
   Shining Pearl; the Super Rod alone in Black / White and Black 2 / White 2;
   one Fishing Rod from Sun / Moon to Sword / Shield. The rods are checked
   against PokeAPI (Generation I to IV) and the games' own encounter tables
   (X / Y to Brilliant Diamond / Shining Pearl); Gold / Silver / Crystal's
-  Route 45 takes the rods' usual Lv 20 and 40 where its page says 10.
+  Route 45 gives Lv 10 with every rod, as its map's fishing group says.
+  Red / Blue to Black 2 / White 2 were checked row by row against the games'
+  own data (#575, held by pgTAP 950): the wild tables, each map's fishing
+  group and water tiles, the tree and rock tables, honey trees, the GBA-slot
+  and radio tables, the Safari Zone and Bug-Catching Contest tables and the
+  map scripts for the set encounters. What follows from it: a Pokémon you
+  meet once on the map (Snorlax, the legendaries, the red Gyarados, Team
+  Rocket's Electrode) is a Special row at its set level. A Pokémon you only
+  get from an event item is a row with "Event only" in its condition (the
+  Regis in Platinum, Deoxys, Lugia and Ho-Oh on Navel Rock, Mew, Darkrai,
+  Shaymin, Victini, Latias and Latios in HeartGold / SoulSilver), and each
+  place only an event opens is a step at the end of its game's route that
+  names the event item. FireRed / LeafGreen's rows add that the Switch
+  release hands out the tickets after the Hall of Fame. The Bug-Catching Contest
+  rows say "During the Bug-Catching Contest", GBA-slot rows name the game
+  in the slot, HeartGold / SoulSilver Safari Zone rows that need placed
+  objects say so, and N's Pokémon in Black 2 / White 2 say they need a
+  Memory Link. Places only an event opens have their own place (Faraway
+  Island, Navel Rock, Birth Island, Newmoon Island, Flower Paradise,
+  Liberty Garden, Sinjoh Ruins) and so do the Regis' chambers (Desert
+  Ruins, Island Cave, Ancient Tomb, Rock Peak Ruins, Iceberg Ruins, Iron
+  Ruins). Hidden Grottoes keep only their levelless rows, and the dive
+  Pokémon of Routes 124 and 126 and Mirage Island's Wynaut have one row
+  each. Kept on purpose where the game data says otherwise: one walking
+  table per map is split into tall grass, cave and indoors; a Gold / Silver
+  / Crystal map whose fishing group or tree table is never used (no water
+  you can stand next to, no tree to Headbutt, no rock in Slowpoke Well) has
+  no rows; Crystal has no fishing in Cerulean City, Cerulean Gym, Route 4
+  and Celadon City; the S.S. Anne dock is part of Vermilion City and Lost
+  Tower keeps its own place; Altering Cave lists only Zubat, since its other
+  tables needed an event that was never held; Route 119's Feebas takes the
+  fishing code's Lv 20 to 25; Emerald's Battle Pike Pokémon take their
+  level from your team; a swarm, Poké Radar or GBA-slot slot that repeats a
+  Pokémon the normal table has adds no row; a Gold / Silver National Park
+  row folds the contest and normal levels into one range; one row for both
+  versions holds the widest range where they differ by a level; dark grass
+  counts as tall grass; Route 8 and Moor of Icirrus swarm rows keep "Spring,
+  summer and autumn" and the Castelia Sewers water "Spring and summer"; the
+  ghost Marowak, the catching lesson Pokémon and Burned Tower's leftover
+  Entei are not rows; and roaming Pokémon are left for their own issue.
   Source: Bulbapedia's location pages for the rows and its walkthroughs for
   the story order (Scarlet / Violet's and Legends: Arceus's stop partway and
   the expansions have none, so those tails and Kitakami, Blueberry Academy and

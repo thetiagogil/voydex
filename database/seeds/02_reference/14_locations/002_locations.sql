@@ -2054,4 +2054,28 @@ VALUES
   -- Seven Island (town): a Story place with no wild Pokémon (FireRed / LeafGreen's Sevii Islands)
   (1009, 1, 'kanto-seven-island-town', 'Seven Island (town)'),
   -- Survival Area: a Story place with no wild Pokémon (Sinnoh's Battle Zone)
-  (1010, 4, 'sinnoh-survival-area', 'Survival Area');
+  (1010, 4, 'sinnoh-survival-area', 'Survival Area'),
+  -- Desert Ruins
+  (1011, 3, 'hoenn-desert-ruins', 'Desert Ruins'),
+  -- Ancient Tomb
+  (1012, 3, 'hoenn-ancient-tomb', 'Ancient Tomb'),
+  -- Faraway Island
+  (1013, 3, 'hoenn-faraway-island', 'Faraway Island'),
+  -- Floaroma Meadow
+  (1014, 4, 'sinnoh-floaroma-meadow', 'Floaroma Meadow'),
+  -- Rock Peak Ruins
+  (1015, 4, 'sinnoh-rock-peak-ruins', 'Rock Peak Ruins'),
+  -- Iceberg Ruins
+  (1016, 4, 'sinnoh-iceberg-ruins', 'Iceberg Ruins'),
+  -- Iron Ruins
+  (1017, 4, 'sinnoh-iron-ruins', 'Iron Ruins'),
+  -- Newmoon Island
+  (1018, 4, 'sinnoh-newmoon-island', 'Newmoon Island'),
+  -- Flower Paradise
+  (1019, 4, 'sinnoh-flower-paradise', 'Flower Paradise'),
+  -- Sinjoh Ruins
+  (1020, 2, 'johto-sinjoh-ruins', 'Sinjoh Ruins'),
+  -- Nature Preserve
+  (1021, 5, 'unova-nature-preserve', 'Nature Preserve'),
+  -- Liberty Garden
+  (1022, 5, 'unova-liberty-garden', 'Liberty Garden');

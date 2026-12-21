@@ -378,4 +378,6 @@ INSERT INTO tracking.mainline_roadmap_steps (
   -- 174: Rayquaza (milestone)
   (10, 174, NULL, 100051, NULL, NULL, NULL),
   -- 175: Dragon's Den (milestone)
-  (10, 175, NULL, 100041, NULL, NULL, NULL);
+  (10, 175, NULL, 100041, NULL, NULL, NULL),
+  -- 176: Sinjoh Ruins
+  (10, 176, 1020, NULL, 'Visit the Ruins of Alph with an event Arceus in your party and you are taken here, where Cynthia waits. Arceus makes a Pokémon of legend for you to take.', NULL, NULL);
