@@ -5,7 +5,7 @@ import { runQuery, type LocalDb } from "@/platform/local-db/local-db";
  * how many rows they hold and which values are common. A server learns
  * that on its own, in the background; the device database never does
  * (PGlite runs no background work), so without it the Play views take the
- * slow way round. With the 44 Plays of the fixture account, getting the
+ * slow way round. With 44 Plays (the Every game test account), getting the
  * app's tabs ready took 12 s instead of about 1.5 s.
  *
  * So the device looks at its tables (`ANALYZE`): the game data's once game
