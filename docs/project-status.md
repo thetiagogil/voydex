@@ -106,9 +106,8 @@ to 4 are done (#51 to #62). Phase 4 was reviewed live with the owner on
   browser tests run every axe rule.
 
 Phase 5, Data and features (milestone 5), is under way; the local-data
-issues above come first. The open Components issues
-(#35 to #37, #39, #63, #64, #66) and the later ones (#67 band motion, #68
-favicon, #69 keyboard pass) are follow-ups to pick up alongside it.
+issues above come first. The one open Components follow-up is #69
+(keyboard pass), to pick up alongside it.
 
 On a new computer, run `git status`, `git log -1 --oneline` and `npm install`
 before editing, and start the local database with `npm run db:start`. Preserve
