@@ -2,8 +2,8 @@ import { expect, test, type Page } from "../support/test";
 
 /*
  * A page change carries the band (#67): the bars stay put, the band's blue
- * eases to the new page's height, and the new head and content fade in once
- * it has settled. Motion None and reduced motion keep it to a swap.
+ * eases to the new page's height, and the page dips softly to the new one.
+ * Motion None and reduced motion keep it to a swap.
  */
 
 type Carry = {
@@ -143,8 +143,8 @@ test.describe("Band carry", () => {
       expect(carry.bars).toEqual(bars);
       expect(carry.moving).not.toContain(`::view-transition-group(${bars[0]})`);
       expect(carry.page).toBe("page-content");
-      /* The page waits for the band to settle. */
-      expect(carry.contentDelay).toBe(80);
+      /* The page dips with the band, never waiting on a blank page. */
+      expect(carry.contentDelay).toBe(0);
       /* A band with a partner on both pages eases between the two. */
       if (carry.band) expect(carry.band.duration).toBe(200);
     }

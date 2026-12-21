@@ -406,8 +406,8 @@ exceptions: the front page's shelf of covers drifting by
 be swapped (`animate-wiggle`); both keep still under reduced motion. `app-base.css` honours
 reduced motion. A page change carries the band (#67): the bars stay put,
 the band's blue eases (200ms) from the old page's band to the new one's
-height, what the old page held fades out at once (80ms), and the new head
-and content fade in as the band settles (120ms, from 80ms), so no blank
+height, and the page dips softly to the new one (200ms: the old page dims to
+half, the new one takes its place at half and firms up), so no blank
 moment shows. The loading state's band holds the height of the page being left
 (`LoadingBandRoom`), so a change through a loading state still carries the
 band once, from that page to the next; with no page before it (the app
