@@ -10,12 +10,15 @@ const tokensPath = path.join(
   "styles",
   "app-tokens.css",
 );
-const sourceSvgPath = path.join(
+const shapePath = path.join(
   rootDir,
-  "public",
+  "src",
+  "shared",
+  "components",
   "brand",
-  "voydex-app-icon.svg",
+  "logo-mark-shape.json",
 );
+const brandDir = path.join(rootDir, "public", "brand");
 const iconPath = path.join(rootDir, "src", "app", "icon.png");
 const appleIconPath = path.join(rootDir, "src", "app", "apple-icon.png");
 const faviconPath = path.join(rootDir, "src", "app", "favicon.ico");
@@ -112,11 +115,27 @@ function colorTokenToHex(value) {
   throw new Error(`Unsupported icon color token: ${value}`);
 }
 
-/* The "V" tile: a placeholder until the logo is designed. */
-function createIconSvg({ action, onAction }) {
+/*
+ * The mark on its round disc: the browser tab, the bar's logo and the
+ * installed app where the phone shows the icon as it is.
+ */
+function createRoundSvg({ action, vPath }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Voydex">
-  <rect width="512" height="512" rx="120" fill="${action}"/>
-  <path d="M168 168 256 352 344 168" fill="none" stroke="${onAction}" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="256" fill="${action}"/>
+  <path d="${vPath}" fill="#ffffff"/>
+</svg>
+`;
+}
+
+/*
+ * The mark on a full square: iPhone and Android cut their own shape from
+ * it, so no corner is ever white or black. The V sits inside Android's
+ * safe circle (80% of the side).
+ */
+function createSquareSvg({ action, vPath }) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="${action}"/>
+  <path d="${vPath}" fill="#ffffff"/>
 </svg>
 `;
 }
@@ -154,22 +173,38 @@ function createIco(pngs) {
 }
 
 async function renderPng(svg, size) {
-  return sharp(Buffer.from(svg)).resize(size, size).png().toBuffer();
+  return sharp(Buffer.from(svg), { density: 300 })
+    .resize(size, size)
+    .png()
+    .toBuffer();
 }
 
 const css = await fs.readFile(tokensPath, "utf8");
 const action = colorTokenToHex(parseToken(css, "action"));
-const svg = createIconSvg({ action, onAction: "#ffffff" });
+const { path: vPath } = JSON.parse(await fs.readFile(shapePath, "utf8"));
+const round = createRoundSvg({ action, vPath });
+const square = createSquareSvg({ action, vPath });
 
-await fs.writeFile(sourceSvgPath, svg, "utf8");
-await fs.writeFile(iconPath, await renderPng(svg, 512));
-await fs.writeFile(appleIconPath, await renderPng(svg, 180));
+await fs.writeFile(path.join(brandDir, "voydex-app-icon.svg"), round, "utf8");
+await fs.writeFile(iconPath, await renderPng(round, 512));
+await fs.writeFile(
+  path.join(brandDir, "icon-192.png"),
+  await renderPng(round, 192),
+);
+await fs.writeFile(
+  path.join(brandDir, "icon-512.png"),
+  await renderPng(round, 512),
+);
+await fs.writeFile(
+  path.join(brandDir, "icon-maskable-512.png"),
+  await renderPng(square, 512),
+);
+await fs.writeFile(appleIconPath, await renderPng(square, 180));
 
-const faviconSizes = [16, 32, 48, 64, 128, 256];
 const faviconPngs = await Promise.all(
-  faviconSizes.map(async (size) => ({
+  [16, 32, 48].map(async (size) => ({
     size,
-    buffer: await renderPng(svg, size),
+    buffer: await renderPng(round, size),
   })),
 );
 

@@ -15,8 +15,16 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#eef3fb",
     description: "A Pokémon companion for tracking and planning playthroughs.",
     display: "standalone",
+    /* Drawn by `npm run icons:generate` from the one V shape. */
     icons: [
-      { sizes: "512x512", src: "/icon.png", type: "image/png" },
+      { sizes: "192x192", src: "/brand/icon-192.png", type: "image/png" },
+      { sizes: "512x512", src: "/brand/icon-512.png", type: "image/png" },
+      {
+        purpose: "maskable",
+        sizes: "512x512",
+        src: "/brand/icon-maskable-512.png",
+        type: "image/png",
+      },
       {
         sizes: "any",
         src: "/brand/voydex-app-icon.svg",
