@@ -224,6 +224,10 @@ test.describe("Band carry", () => {
 
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/app/codex/pokemon", { waitUntil: "networkidle" });
+    /* Once the app is open and has set its own motion. */
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Pokémon" }),
+    ).toBeVisible();
     await page.evaluate(() => {
       document.documentElement.dataset.motion = "none";
     });
