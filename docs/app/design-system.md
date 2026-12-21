@@ -394,19 +394,13 @@ once-per-visit reveals on Statistics: its title rises in, its covers fade
 up and a title's Pokémon pop in (`animate-pop-in`), once per browser tab. A reveal takes its name from
 `useFirstVisit` as `data-first-visit`, and `FirstVisitGuard` in the root
 layout keeps one the tab has seen still from first paint, so a reload never
-starts it. Long lists of cards (the Codex's Pokémon and games, the
-Collection) fade in as you scroll, nothing moving: `PokemonCardGrid`,
-`GameShelfGrid` and `ScrollReveal` hold each card below the window unseen
-until it comes into view, then fade it in (180ms, a 30ms step between cards
-of one row), once each, a new batch included. What is in view when a page
-opens or a filter changes never fades, and Motion None or reduced motion
-shows everything at once (`useScrollReveal`, #35). Controls don't bounce, and nothing loops but two quiet
+starts it. Lists of cards appear at once as you scroll, with no fade, the same in every list. Controls don't bounce, and nothing loops but two quiet
 exceptions: the front page's shelf of covers drifting by
 (`animate-shelf-drift`) and a Team Planner slot wiggling while it waits to
 be swapped (`animate-wiggle`); both keep still under reduced motion. `app-base.css` honours
 reduced motion. A page change carries the band (#67): the bars stay put,
-the band's blue eases (200ms) from the old page's band to the new one's
-height, and the page dips softly to the new one (200ms: the old page dims to
+the band's blue eases (300ms) from the old page's band to the new one's
+height, and the page dips softly to the new one (300ms: the old page dims to
 half, the new one takes its place at half and firms up), so no blank
 moment shows. The loading state's band holds the height of the page being left
 (`LoadingBandRoom`), so a change through a loading state still carries the

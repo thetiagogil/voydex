@@ -110,7 +110,7 @@ export const DockedBar = ({
         aria-hidden={!isDocked}
         inert={!isDocked}
         className={cn(
-          "fixed inset-x-0 top-0 z-30 transition-[translate,opacity,visibility] duration-200 ease-out max-md:top-[calc(var(--bar-h)+env(safe-area-inset-top))]",
+          "fixed inset-x-0 top-0 z-30 transition-[translate,opacity,visibility] duration-300 ease-out max-md:top-[calc(var(--bar-h)+env(safe-area-inset-top))]",
           !onPhones && "max-md:hidden",
           isDocked
             ? "visible translate-y-0 opacity-100"

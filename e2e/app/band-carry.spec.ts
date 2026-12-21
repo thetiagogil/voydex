@@ -146,7 +146,7 @@ test.describe("Band carry", () => {
       /* The page dips with the band, never waiting on a blank page. */
       expect(carry.contentDelay).toBe(0);
       /* A band with a partner on both pages eases between the two. */
-      if (carry.band) expect(carry.band.duration).toBe(200);
+      if (carry.band) expect(carry.band.duration).toBe(300);
     }
 
     /* Somewhere along the way the band grew to the Pokémon's height. */
