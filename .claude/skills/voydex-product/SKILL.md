@@ -1,6 +1,6 @@
 ---
 name: voydex-product
-description: Voydex product and Pokémon-domain judgment for meaningful product, implementation, architecture, review or debugging work. Use when deciding what to build, where it belongs (Mainline, Codex, reference), which existing component or pattern to reuse, or how Pokémon games, generations, versions, species, forms, evolutions, Pokédexes, availability and mechanics should shape product behavior.
+description: Voydex product and Pokémon-domain judgment for meaningful product, implementation, architecture, review or debugging work. Use when deciding what to build, where it belongs (Mainline and its Codex, reference), which existing component or pattern to reuse, or how Pokémon games, generations, versions, species, forms, evolutions, Pokédexes, availability and mechanics should shape product behavior.
 ---
 
 # Voydex Product
@@ -29,8 +29,10 @@ verification.
 
 ## Decide What Voydex Should Build
 
-- Protect the product boundary: Codex owns shared Pokémon reference browsing;
-  Mainline owns personal Plays, Plans, Teams, Progress, History and Settings.
+- Protect the product boundary: modules are game lines. Mainline owns
+  personal Plays, Plans, Teams, Progress, History and Settings, and its Codex
+  (Pokémon and Games reference browsing) is one of its features; a later line
+  gets its own Codex.
 - Recommend one coherent direction when the contract leaves room for judgment.
   Explain the user benefit, domain correctness, architecture fit, responsive
   behavior and the important tradeoff.
