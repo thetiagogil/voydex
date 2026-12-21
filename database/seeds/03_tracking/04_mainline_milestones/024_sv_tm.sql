@@ -36,7 +36,7 @@ INSERT INTO tracking.mainline_milestones (
   -- The Loyal Three (Oni Mountain)
   (240004, 24, NULL, 2401, 6, 3, NULL, 'loyal-three-quest', 'The Loyal Three', 'Kieran takes the mended mask and battles you for it at Loyalty Plaza. The Loyal Three come back to life and carry off Ogerpon''s three masks. Drive them off her at the Dreaded Den, then beat each of them with Carmine, in any order, to win the masks back.', 'Beat Kieran at Loyalty Plaza', 4, true, 771),
   -- Ogerpon (Oni Mountain)
-  (240005, 24, NULL, 2401, 6, 3, NULL, 'ogerpon-battle', 'Ogerpon', 'At the Dreaded Den, Ogerpon wants to go with you. Kieran wants to be her partner himself and battles you first. Then Ogerpon tests you with all four masks. Catch her to finish the story.', NULL, 5, true, 771),
+  (240005, 24, NULL, 2401, 6, 3, NULL, 'ogerpon-battle', 'Ogerpon', 'At the Dreaded Den, Ogerpon wants to go with you. Kieran wants to be her partner himself and battles you first. Then Ogerpon tests you with all four masks. Catch her to finish the story.', NULL, 5, true, 1037),
   -- Bloodmoon Ursaluna (Mossui Town)
   (240007, 24, NULL, 2402, 15, 3, NULL, 'bloodmoon-ursaluna', 'Bloodmoon Ursaluna', 'Once your Kitakami Pokédex has 150 entries, Perrin, a photographer, battles you in Mossui Town and asks for help. Find the Bloodmoon Beast with her in the Timeless Woods on a foggy night. Catch or defeat it.', NULL, 1, false, 765),
   -- Okidogi (Paradise Barrens)
