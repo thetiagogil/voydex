@@ -355,12 +355,12 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (16062, 28, NULL, NULL, NULL, 4, ARRAY[224, 89, 444, 9]),
     -- Giovanni: Mega Mewtwo Y Lv. 70: Psystrike, Aura Sphere, Psychic, Ice Beam
     (16062, 28, NULL, NULL, NULL, 5, ARRAY[540, 396, 94, 58]),
-    -- Hau: Popplio Lv. 5: Pound, Growl, Water Gun
-    (16001, NULL, 160001, 'rowlet', NULL, 1, ARRAY[1, 45, 55]),
-    -- Hau: Rowlet Lv. 5: Tackle, Growl, Leafage
-    (16001, NULL, 160001, 'litten', NULL, 1, ARRAY[33, 45, 670]),
-    -- Hau: Litten Lv. 5: Scratch, Growl, Ember
-    (16001, NULL, 160001, 'popplio', NULL, 1, ARRAY[10, 45, 52]),
+    -- Hau: Popplio Lv. 5: Pound, Water Gun, Growl
+    (16001, NULL, 160001, 'rowlet', NULL, 1, ARRAY[1, 55, 45]),
+    -- Hau: Rowlet Lv. 5: Tackle, Leafage, Growl
+    (16001, NULL, 160001, 'litten', NULL, 1, ARRAY[33, 670, 45]),
+    -- Hau: Litten Lv. 5: Scratch, Ember, Growl
+    (16001, NULL, 160001, 'popplio', NULL, 1, ARRAY[10, 52, 45]),
     -- Hau: Pichu Lv. 6: Thunder Shock, Charm, Tail Whip
     (16002, NULL, 160001, 'rowlet', NULL, 1, ARRAY[84, 204, 39]),
     -- Hau: Popplio Lv. 7: Pound, Water Gun, Growl
@@ -469,16 +469,16 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (16021, NULL, 160001, 'popplio', NULL, 4, ARRAY[228, 30]),
     -- Hau: Alolan Raichu Lv. 29: Electro Ball, Quick Attack, Psychic
     (16021, NULL, 160001, 'popplio', NULL, 5, ARRAY[486, 98, 94]),
-    -- Guzma: Golisopod Lv. 34: First Impression, Razor Shell, Sucker Punch
-    (16022, NULL, NULL, NULL, NULL, 1, ARRAY[660, 534, 389]),
-    -- Guzma: Masquerain Lv. 34: Bug Buzz, Icy Wind, Air Slash
-    (16022, NULL, NULL, NULL, NULL, 2, ARRAY[405, 196, 403]),
-    -- Guzma: Golisopod Lv. 41: First Impression, Razor Shell, Sucker Punch
-    (16026, NULL, NULL, NULL, NULL, 1, ARRAY[660, 534, 389]),
-    -- Guzma: Masquerain Lv. 41: Bug Buzz, Icy Wind, Air Slash
-    (16026, NULL, NULL, NULL, NULL, 2, ARRAY[405, 196, 403]),
-    -- Guzma: Pinsir Lv. 41: Storm Throw, Throat Chop, X-Scissor
-    (16026, NULL, NULL, NULL, NULL, 3, ARRAY[480, 675, 404]),
+    -- Guzma: Golisopod Lv. 34: Sucker Punch, Razor Shell, First Impression
+    (16022, NULL, NULL, NULL, NULL, 1, ARRAY[389, 534, 660]),
+    -- Guzma: Masquerain Lv. 34: Air Slash, Bug Buzz, Icy Wind
+    (16022, NULL, NULL, NULL, NULL, 2, ARRAY[403, 405, 196]),
+    -- Guzma: Golisopod Lv. 41: Sucker Punch, Razor Shell, First Impression
+    (16026, NULL, NULL, NULL, NULL, 1, ARRAY[389, 534, 660]),
+    -- Guzma: Masquerain Lv. 41: Air Slash, Bug Buzz, Icy Wind
+    (16026, NULL, NULL, NULL, NULL, 2, ARRAY[403, 405, 196]),
+    -- Guzma: Pinsir Lv. 41: Throat Chop, Storm Throw, X-Scissor
+    (16026, NULL, NULL, NULL, NULL, 3, ARRAY[675, 480, 404]),
     -- Gladion: Golbat Lv. 42: Acrobatics, Poison Fang, Venoshock
     (16027, NULL, NULL, NULL, NULL, 1, ARRAY[512, 305, 474]),
     -- Gladion: Zoroark Lv. 42: Snarl, Hyper Voice
@@ -497,12 +497,12 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (16030, NULL, NULL, NULL, NULL, 4, ARRAY[113, 115, 403, 405]),
     -- Faba (labs): Pupitar Lv. 42: Snarl
     (16030, NULL, NULL, NULL, NULL, 5, ARRAY[555]),
-    -- Guzma: Golisopod Lv. 45: First Impression, Razor Shell, Sucker Punch
-    (16031, NULL, NULL, NULL, NULL, 1, ARRAY[660, 534, 389]),
-    -- Guzma: Masquerain Lv. 45: Bug Buzz, Icy Wind, Air Slash
-    (16031, NULL, NULL, NULL, NULL, 2, ARRAY[405, 196, 403]),
-    -- Guzma: Pinsir Lv. 45: Storm Throw, Throat Chop, X-Scissor, Stone Edge
-    (16031, NULL, NULL, NULL, NULL, 3, ARRAY[480, 675, 404, 444]),
+    -- Guzma: Golisopod Lv. 45: Sucker Punch, Razor Shell, First Impression
+    (16031, NULL, NULL, NULL, NULL, 1, ARRAY[389, 534, 660]),
+    -- Guzma: Masquerain Lv. 45: Air Slash, Bug Buzz, Icy Wind
+    (16031, NULL, NULL, NULL, NULL, 2, ARRAY[403, 405, 196]),
+    -- Guzma: Pinsir Lv. 45: Throat Chop, Storm Throw, X-Scissor, Stone Edge
+    (16031, NULL, NULL, NULL, NULL, 3, ARRAY[675, 480, 404, 444]),
     -- Guzma: Vikavolt Lv. 45: Flash Cannon, Thunderbolt, Bug Buzz, Energy Ball
     (16031, NULL, NULL, NULL, NULL, 4, ARRAY[430, 85, 405, 412]),
     -- Dulse (Aether Paradise): Poipole Lv. 47: Nasty Plot, Poison Jab, Toxic, Fell Stinger

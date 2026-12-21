@@ -70,16 +70,16 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (12020, NULL, NULL, NULL, NULL, 2, ARRAY[503, 205, 340, 133]),
     -- Marlon: Jellicent Lv. 51: Scald, Ominous Wind, Brine, Recover
     (12020, NULL, NULL, NULL, NULL, 3, ARRAY[503, 466, 362, 105]),
-    -- Colress: Magneton Lv. 50: Thunder Wave, Volt Switch, Tri Attack, Flash Cannon
-    (12023, NULL, NULL, NULL, NULL, 1, ARRAY[86, 521, 161, 430]),
-    -- Colress: Metang Lv. 50: Agility, Zen Headbutt, Rock Slide, Meteor Mash
-    (12023, NULL, NULL, NULL, NULL, 2, ARRAY[97, 428, 157, 309]),
-    -- Colress: Beheeyem Lv. 50: Psychic, Calm Mind, Energy Ball, Recover
-    (12023, NULL, NULL, NULL, NULL, 3, ARRAY[94, 347, 412, 105]),
-    -- Colress: Magnezone Lv. 50: Discharge, Thunder Wave, Explosion, Flash Cannon
-    (12023, NULL, NULL, NULL, NULL, 4, ARRAY[435, 86, 153, 430]),
-    -- Colress: Klinklang Lv. 52: Shift Gear, Gear Grind, Giga Impact, Thunderbolt
-    (12023, NULL, NULL, NULL, NULL, 5, ARRAY[508, 544, 416, 85]),
+    -- Colress: Magneton Lv. 50: Volt Switch, Flash Cannon, Tri Attack, Thunder Wave
+    (12023, NULL, NULL, NULL, NULL, 1, ARRAY[521, 430, 161, 86]),
+    -- Colress: Metang Lv. 50: Meteor Mash, Zen Headbutt, Rock Slide, Agility
+    (12023, NULL, NULL, NULL, NULL, 2, ARRAY[309, 428, 157, 97]),
+    -- Colress: Beheeyem Lv. 50: Psychic, Energy Ball, Calm Mind, Recover
+    (12023, NULL, NULL, NULL, NULL, 3, ARRAY[94, 412, 347, 105]),
+    -- Colress: Magnezone Lv. 50: Discharge, Flash Cannon, Explosion, Thunder Wave
+    (12023, NULL, NULL, NULL, NULL, 4, ARRAY[435, 430, 153, 86]),
+    -- Colress: Klinklang Lv. 52: Gear Grind, Thunderbolt, Giga Impact, Shift Gear
+    (12023, NULL, NULL, NULL, NULL, 5, ARRAY[544, 85, 416, 508]),
     -- Ghetsis: Cofagrigus Lv. 50: Protect, Shadow Ball, Toxic, Psychic
     (12028, NULL, NULL, NULL, NULL, 1, ARRAY[182, 247, 92, 94]),
     -- Ghetsis: Seismitoad Lv. 50: Muddy Water, Sludge Wave, Earthquake, Drain Punch
@@ -120,20 +120,20 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (12033, NULL, NULL, NULL, NULL, 1, ARRAY[480, 523, 317, 371]),
     -- Marshal: Sawk Lv. 56: Brick Break, Retaliate, Rock Slide, Payback
     (12033, NULL, NULL, NULL, NULL, 2, ARRAY[280, 514, 157, 371]),
-    -- Marshal: Mienshao Lv. 56: High Jump Kick, Retaliate, Bounce, U-turn
-    (12033, NULL, NULL, NULL, NULL, 3, ARRAY[136, 514, 340, 369]),
+    -- Marshal: Mienshao Lv. 56: High Jump Kick, U-turn, Bounce, Retaliate
+    (12033, NULL, NULL, NULL, NULL, 3, ARRAY[136, 369, 340, 514]),
     -- Marshal: Conkeldurr Lv. 58: Hammer Arm, Retaliate, Bulk Up, Stone Edge
     (12033, NULL, NULL, NULL, NULL, 4, ARRAY[359, 514, 339, 444]),
     -- Iris: Hydreigon Lv. 57: Flamethrower, Charge Beam, Dragon Pulse, Surf
     (12034, NULL, NULL, NULL, NULL, 1, ARRAY[53, 451, 406, 57]),
-    -- Iris: Druddigon Lv. 57: Flamethrower, Rock Slide, Dragon Tail, Focus Blast
-    (12034, NULL, NULL, NULL, NULL, 2, ARRAY[53, 157, 525, 411]),
+    -- Iris: Druddigon Lv. 57: Rock Slide, Flamethrower, Dragon Tail, Focus Blast
+    (12034, NULL, NULL, NULL, NULL, 2, ARRAY[157, 53, 525, 411]),
     -- Iris: Archeops Lv. 57: Acrobatics, Rock Slide, Dragon Claw, Endeavor
     (12034, NULL, NULL, NULL, NULL, 3, ARRAY[512, 157, 337, 283]),
-    -- Iris: Aggron Lv. 57: Earthquake, Rock Slide, Double-Edge, Autotomize
-    (12034, NULL, NULL, NULL, NULL, 4, ARRAY[89, 157, 38, 475]),
-    -- Iris: Lapras Lv. 57: Ice Beam, Thunderbolt, Sing, Surf
-    (12034, NULL, NULL, NULL, NULL, 5, ARRAY[58, 85, 47, 57]),
+    -- Iris: Aggron Lv. 57: Earthquake, Double-Edge, Rock Slide, Autotomize
+    (12034, NULL, NULL, NULL, NULL, 4, ARRAY[89, 38, 157, 475]),
+    -- Iris: Lapras Lv. 57: Surf, Ice Beam, Thunderbolt, Sing
+    (12034, NULL, NULL, NULL, NULL, 5, ARRAY[57, 58, 85, 47]),
     -- Iris: Haxorus Lv. 59: Earthquake, X-Scissor, Dual Chop, Dragon Dance
     (12034, NULL, NULL, NULL, NULL, 6, ARRAY[89, 404, 530, 349]),
     -- Hugh: Tepig Lv. 5: Tackle, Tail Whip
@@ -200,28 +200,28 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (12027, 20, NULL, NULL, NULL, 1, ARRAY[225, 163, 558, 554]),
     -- Hugh: Unfezant Lv. 55: Facade, Aerial Ace, U-turn, Swagger
     (12029, NULL, 120001, 'snivy', NULL, 1, ARRAY[263, 332, 369, 207]),
-    -- Hugh: Simipour Lv. 55: Rock Slide, Surf, Brick Break, Crunch
-    (12029, NULL, 120001, 'snivy', NULL, 2, ARRAY[157, 57, 280, 242]),
+    -- Hugh: Simipour Lv. 55: Rock Slide, Crunch, Brick Break, Surf
+    (12029, NULL, 120001, 'snivy', NULL, 2, ARRAY[157, 242, 280, 57]),
     -- Hugh: Bouffalant Lv. 55: Head Charge, Wild Charge, Megahorn, Earthquake
     (12029, NULL, 120001, 'snivy', NULL, 3, ARRAY[543, 528, 224, 89]),
-    -- Hugh: Emboar Lv. 57: Rock Slide, Brick Break, Scald, Flamethrower
-    (12029, NULL, 120001, 'snivy', NULL, 4, ARRAY[157, 280, 503, 53]),
+    -- Hugh: Emboar Lv. 57: Flamethrower, Rock Slide, Brick Break, Scald
+    (12029, NULL, 120001, 'snivy', NULL, 4, ARRAY[53, 157, 280, 503]),
     -- Hugh: Unfezant Lv. 55: Facade, Aerial Ace, U-turn, Swagger
     (12029, NULL, 120001, 'tepig', NULL, 1, ARRAY[263, 332, 369, 207]),
-    -- Hugh: Simisage Lv. 55: Rock Slide, Energy Ball, Brick Break, Crunch
-    (12029, NULL, 120001, 'tepig', NULL, 2, ARRAY[157, 412, 280, 242]),
+    -- Hugh: Simisage Lv. 55: Rock Slide, Crunch, Brick Break, Energy Ball
+    (12029, NULL, 120001, 'tepig', NULL, 2, ARRAY[157, 242, 280, 412]),
     -- Hugh: Bouffalant Lv. 55: Head Charge, Wild Charge, Megahorn, Earthquake
     (12029, NULL, 120001, 'tepig', NULL, 3, ARRAY[543, 528, 224, 89]),
     -- Hugh: Samurott Lv. 57: Surf, X-Scissor, Ice Beam, Revenge
     (12029, NULL, 120001, 'tepig', NULL, 4, ARRAY[57, 404, 58, 279]),
     -- Hugh: Unfezant Lv. 55: Facade, Aerial Ace, U-turn, Swagger
     (12029, NULL, 120001, 'oshawott', NULL, 1, ARRAY[263, 332, 369, 207]),
-    -- Hugh: Simisear Lv. 55: Rock Slide, Flamethrower, Brick Break, Crunch
-    (12029, NULL, 120001, 'oshawott', NULL, 2, ARRAY[157, 53, 280, 242]),
+    -- Hugh: Simisear Lv. 55: Rock Slide, Crunch, Brick Break, Flamethrower
+    (12029, NULL, 120001, 'oshawott', NULL, 2, ARRAY[157, 242, 280, 53]),
     -- Hugh: Bouffalant Lv. 55: Head Charge, Wild Charge, Megahorn, Earthquake
     (12029, NULL, 120001, 'oshawott', NULL, 3, ARRAY[543, 528, 224, 89]),
-    -- Hugh: Serperior Lv. 57: Leaf Blade, Coil, Dragon Tail, Giga Drain
-    (12029, NULL, 120001, 'oshawott', NULL, 4, ARRAY[348, 489, 525, 202]),
+    -- Hugh: Serperior Lv. 57: Giga Drain, Leaf Blade, Dragon Tail, Coil
+    (12029, NULL, 120001, 'oshawott', NULL, 4, ARRAY[202, 348, 525, 489]),
     -- Hugh: Unfezant Lv. 62: Facade, Aerial Ace, U-turn, Swagger
     (12035, NULL, 120001, 'snivy', NULL, 1, ARRAY[263, 332, 369, 207]),
     -- Hugh: Simipour Lv. 62: Rock Slide, Crunch, Brick Break, Surf
@@ -348,10 +348,10 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (12026, NULL, NULL, NULL, NULL, 2, ARRAY[185, 163, 468, 232]),
     -- Shadow (Accelgor): Accelgor Lv. 51: Bug Buzz, Me First, Swift, Giga Drain
     (12026, NULL, NULL, NULL, NULL, 3, ARRAY[405, 382, 129, 202]),
-    -- N: Zekrom Lv. 70: Fusion Bolt, Imprison, Dragon Claw, Zen Headbutt
-    (12041, 19, NULL, NULL, NULL, 1, ARRAY[559, 286, 337, 428]),
-    -- N: Reshiram Lv. 70: Fusion Flare, Imprison, Dragon Pulse, Extrasensory
-    (12041, 20, NULL, NULL, NULL, 1, ARRAY[558, 286, 406, 326])
+    -- N: Zekrom Lv. 70: Zen Headbutt, Fusion Bolt, Dragon Claw, Imprison
+    (12041, 19, NULL, NULL, NULL, 1, ARRAY[428, 559, 337, 286]),
+    -- N: Reshiram Lv. 70: Extrasensory, Fusion Flare, Dragon Pulse, Imprison
+    (12041, 20, NULL, NULL, NULL, 1, ARRAY[326, 558, 406, 286])
 )
 INSERT INTO tracking.mainline_opponent_team_member_moves (team_member_id, slot, move_id)
 SELECT

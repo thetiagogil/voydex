@@ -6,8 +6,9 @@
 -- Barry's Spear Pillar parties (Diamond / Pearl, Platinum) and Lance's Team Rocket HQ
 -- party (HeartGold / SoulSilver): the pret trainer data only; Bulbapedia's trainer
 -- pages list no partner team for those games.
--- Silver's Dragon's Den party (HeartGold / SoulSilver): Bulbapedia's Dragon's Den page;
--- his starter is the one that beats yours.
+-- Silver's Dragon's Den party (HeartGold / SoulSilver): the pret pokeheartgold trainer
+-- data, move order included, matching Bulbapedia's Dragon's Den page. His starter is the
+-- one that beats yours.
 -- Every other ally: Bulbapedia trainer pages (Trace, Hop, Hugh, Barry, Brendan and May, Steven,
 -- Calem and Serena, Arven, Carmine,
 -- Kieran, Lida, Naveen, Taunie, Urbain and Korrina), the party listed for each

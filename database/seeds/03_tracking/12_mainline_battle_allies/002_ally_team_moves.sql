@@ -6,8 +6,9 @@
 -- Barry's Spear Pillar parties (Diamond / Pearl, Platinum) and Lance's Team Rocket HQ
 -- party (HeartGold / SoulSilver): the pret trainer data only; Bulbapedia's trainer
 -- pages list no partner team for those games.
--- Silver's Dragon's Den party (HeartGold / SoulSilver): Bulbapedia's Dragon's Den page;
--- his starter is the one that beats yours.
+-- Silver's Dragon's Den party (HeartGold / SoulSilver): the pret pokeheartgold trainer
+-- data, move order included, matching Bulbapedia's Dragon's Den page. His starter is the
+-- one that beats yours.
 -- Every other ally: Bulbapedia trainer pages (Trace, Hop, Hugh, Barry, Brendan and May, Steven,
 -- Calem and Serena, Arven, Carmine,
 -- Kieran, Lida, Naveen, Taunie, Urbain and Korrina), the party listed for each
@@ -693,24 +694,24 @@ WITH team_moves (battle_id, ally_opponent_id, game_id, decision_milestone_id, de
     (21018, 21014, NULL, 210001, 'piplup', NULL, 5, ARRAY[39, 97, 172, 23]),
     -- Barry beside you vs Mars & Jupiter [piplup]: Torterra Lv. 45: Razor Leaf, Bite, Leech Seed, Stealth Rock
     (21018, 21014, NULL, 210001, 'piplup', NULL, 6, ARRAY[75, 44, 73, 446]),
-    -- Silver beside you vs Clair & Lance [chikorita]: Typhlosion Lv. 60: Flamethrower, Rollout, Will-O-Wisp, Swift
-    (10054, 10023, NULL, 100001, 'chikorita', NULL, 1, ARRAY[53, 205, 261, 129]),
-    -- Silver beside you vs Clair & Lance [chikorita]: Crobat Lv. 58: Air Cutter, Bite, Confuse Ray, Toxic
-    (10054, 10023, NULL, 100001, 'chikorita', NULL, 2, ARRAY[314, 44, 109, 92]),
-    -- Silver beside you vs Clair & Lance [chikorita]: Gengar Lv. 56: Dark Pulse, Confuse Ray, Sludge Bomb, Shadow Ball
-    (10054, 10023, NULL, 100001, 'chikorita', NULL, 3, ARRAY[399, 109, 188, 247]),
-    -- Silver beside you vs Clair & Lance [cyndaquil]: Feraligatr Lv. 60: Ice Fang, Slash, Aqua Tail, Crunch
-    (10054, 10023, NULL, 100001, 'cyndaquil', NULL, 1, ARRAY[423, 163, 401, 242]),
-    -- Silver beside you vs Clair & Lance [cyndaquil]: Crobat Lv. 58: Air Cutter, Bite, Confuse Ray, Toxic
-    (10054, 10023, NULL, 100001, 'cyndaquil', NULL, 2, ARRAY[314, 44, 109, 92]),
-    -- Silver beside you vs Clair & Lance [cyndaquil]: Gengar Lv. 56: Dark Pulse, Confuse Ray, Sludge Bomb, Shadow Ball
-    (10054, 10023, NULL, 100001, 'cyndaquil', NULL, 3, ARRAY[399, 109, 188, 247]),
-    -- Silver beside you vs Clair & Lance [totodile]: Meganium Lv. 60: Synthesis, Body Slam, Petal Dance, Light Screen
-    (10054, 10023, NULL, 100001, 'totodile', NULL, 1, ARRAY[235, 34, 80, 113]),
-    -- Silver beside you vs Clair & Lance [totodile]: Crobat Lv. 58: Air Cutter, Bite, Confuse Ray, Toxic
-    (10054, 10023, NULL, 100001, 'totodile', NULL, 2, ARRAY[314, 44, 109, 92]),
-    -- Silver beside you vs Clair & Lance [totodile]: Gengar Lv. 56: Dark Pulse, Confuse Ray, Sludge Bomb, Shadow Ball
-    (10054, 10023, NULL, 100001, 'totodile', NULL, 3, ARRAY[399, 109, 188, 247]),
+    -- Silver beside you vs Clair & Lance [chikorita]: Typhlosion Lv. 60: Rollout, Flamethrower, Will-O-Wisp, Swift
+    (10054, 10023, NULL, 100001, 'chikorita', NULL, 1, ARRAY[205, 53, 261, 129]),
+    -- Silver beside you vs Clair & Lance [chikorita]: Crobat Lv. 58: Toxic, Bite, Confuse Ray, Air Cutter
+    (10054, 10023, NULL, 100001, 'chikorita', NULL, 2, ARRAY[92, 44, 109, 314]),
+    -- Silver beside you vs Clair & Lance [chikorita]: Gengar Lv. 56: Dark Pulse, Sludge Bomb, Shadow Ball, Confuse Ray
+    (10054, 10023, NULL, 100001, 'chikorita', NULL, 3, ARRAY[399, 188, 247, 109]),
+    -- Silver beside you vs Clair & Lance [cyndaquil]: Feraligatr Lv. 60: Crunch, Aqua Tail, Slash, Ice Fang
+    (10054, 10023, NULL, 100001, 'cyndaquil', NULL, 1, ARRAY[242, 401, 163, 423]),
+    -- Silver beside you vs Clair & Lance [cyndaquil]: Crobat Lv. 58: Toxic, Bite, Confuse Ray, Air Cutter
+    (10054, 10023, NULL, 100001, 'cyndaquil', NULL, 2, ARRAY[92, 44, 109, 314]),
+    -- Silver beside you vs Clair & Lance [cyndaquil]: Gengar Lv. 56: Dark Pulse, Sludge Bomb, Shadow Ball, Confuse Ray
+    (10054, 10023, NULL, 100001, 'cyndaquil', NULL, 3, ARRAY[399, 188, 247, 109]),
+    -- Silver beside you vs Clair & Lance [totodile]: Meganium Lv. 60: Petal Dance, Body Slam, Light Screen, Synthesis
+    (10054, 10023, NULL, 100001, 'totodile', NULL, 1, ARRAY[80, 34, 113, 235]),
+    -- Silver beside you vs Clair & Lance [totodile]: Crobat Lv. 58: Toxic, Bite, Confuse Ray, Air Cutter
+    (10054, 10023, NULL, 100001, 'totodile', NULL, 2, ARRAY[92, 44, 109, 314]),
+    -- Silver beside you vs Clair & Lance [totodile]: Gengar Lv. 56: Dark Pulse, Sludge Bomb, Shadow Ball, Confuse Ray
+    (10054, 10023, NULL, 100001, 'totodile', NULL, 3, ARRAY[399, 188, 247, 109]),
     -- Naveen beside you vs Lebanne: Ariados Lv. 73: Megahorn, Poison Jab
     (27003, 27029, NULL, NULL, NULL, NULL, 1, ARRAY[224, 398]),
     -- Naveen beside you vs Lebanne: Sableye Lv. 73: Shadow Claw, Zen Headbutt

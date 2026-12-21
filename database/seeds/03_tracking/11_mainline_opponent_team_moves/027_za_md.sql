@@ -68,8 +68,8 @@ WITH team_moves (battle_id, game_id, decision_milestone_id, decision_option_slug
     (27025, NULL, NULL, NULL, NULL, 1, ARRAY[403, 224, 533, 14]),
     -- Meloetta: Meloetta Lv. 60: Psychic, U-turn, Relic Song, Psybeam
     (27026, NULL, NULL, NULL, NULL, 1, ARRAY[94, 369, 547, 60]),
-    -- Rogue Mega Zeraora: Mega Zeraora Lv. 85: Plasma Fists, Electroweb, Dynamic Punch, Wild Charge
-    (27027, NULL, NULL, NULL, NULL, 1, ARRAY[721, 527, 223, 528]),
+    -- Rogue Mega Zeraora: Mega Zeraora Lv. 85: Plasma Fists, Dynamic Punch, Electroweb, Wild Charge
+    (27027, NULL, NULL, NULL, NULL, 1, ARRAY[721, 223, 527, 528]),
     -- Korrina: Machamp Lv. 85: Dynamic Punch, Close Combat, Bulk Up, Low Sweep
     (27001, NULL, NULL, NULL, NULL, 1, ARRAY[223, 370, 339, 490]),
     -- Korrina: Hawlucha Lv. 85: Flying Press, Swords Dance, Feather Dance, Brave Bird
