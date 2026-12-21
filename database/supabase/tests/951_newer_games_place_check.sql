@@ -187,11 +187,11 @@ SELECT
 SELECT
     results_eq ($$
         SELECT
-            form::text, level_min, level_max FROM enc
+            form::text, level_min, level_max, condition::text FROM enc
             WHERE
                 vg = 'za'
-                AND way = 'fossil' ORDER BY form COLLATE "C", level_min, level_max $$, $$
-            VALUES ('aerodactyl', 20, 35), ('amaura', 20, 35), ('tyrunt', 20, 35) $$, 'Legends: Z-A fossils revive at Lv 20 or 35');
+                AND way = 'fossil' ORDER BY form COLLATE "C", level_min, level_max, condition COLLATE "C" $$, $$
+            VALUES ('aerodactyl', 20, 20, 'Bring the Old Amber. Lv. 35 if it comes out an alpha'), ('amaura', 20, 20, 'Bring the Sail Fossil. Lv. 35 if it comes out an alpha'), ('tyrunt', 20, 20, 'Bring the Jaw Fossil. Lv. 35 if it comes out an alpha') $$, 'Legends: Z-A fossils revive at Lv 20, an alpha at Lv 35');
 SELECT
     results_eq ($$
         SELECT

@@ -468,7 +468,7 @@ sources remain authoritative for game-specific mechanics and availability.
   (Wingull, Fletchling and Squawkabilly on the first routes, Great Tusk and
   Iron Treads in the Asado Desert); Tera Raid Battles are not rows; levels above the game's top level in
   Paldea, Kitakami and the hyperspace type zones stay, since the game's
-  tables do not say which zone or spot; Z-A fossils revive at Lv 20 or 35;
+  tables do not say which zone or spot; Z-A fossils revive at Lv 20, or Lv 35 when the Pokémon comes out an alpha;
   the street Pokémon of Rouge Sector 1, Bleu Sector 6 and Coulant Waterway
   wait for those places to join Z-A's own route; and these set encounters
   wait for a source that says how you catch them: Paras, Stunky and Snover

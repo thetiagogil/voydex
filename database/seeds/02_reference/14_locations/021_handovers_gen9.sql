@@ -170,11 +170,11 @@ VALUES
   -- Squirtle (gift)
   (7, 700, 445, 26, NULL, 27, 5, 5, 'For side mission 22, pick one', 'Mable', NULL, NULL, NULL, NULL, NULL),
   -- Aerodactyl (fossil)
-  (142, 14200, 445, 26, NULL, 29, 20, 35, 'Bring the Old Amber', 'Reg', NULL, NULL, NULL, NULL, NULL),
+  (142, 14200, 445, 26, NULL, 29, 20, 20, 'Bring the Old Amber. Lv. 35 if it comes out an alpha', 'Reg', NULL, NULL, NULL, NULL, NULL),
   -- Tyrunt (fossil)
-  (696, 69600, 445, 26, NULL, 29, 20, 35, 'Bring the Jaw Fossil', 'Reg', NULL, NULL, NULL, NULL, NULL),
+  (696, 69600, 445, 26, NULL, 29, 20, 20, 'Bring the Jaw Fossil. Lv. 35 if it comes out an alpha', 'Reg', NULL, NULL, NULL, NULL, NULL),
   -- Amaura (fossil)
-  (698, 69800, 445, 26, NULL, 29, 20, 35, 'Bring the Sail Fossil', 'Reg', NULL, NULL, NULL, NULL, NULL),
+  (698, 69800, 445, 26, NULL, 29, 20, 20, 'Bring the Sail Fossil. Lv. 35 if it comes out an alpha', 'Reg', NULL, NULL, NULL, NULL, NULL),
   -- Hyperspace Lumiose in za-md
   -- Hoopa (gift)
   (720, 72000, 806, 27, NULL, 27, 80, 80, 'After you beat Hoopa Unbound in side mission 196', NULL, NULL, NULL, NULL, NULL, NULL),
