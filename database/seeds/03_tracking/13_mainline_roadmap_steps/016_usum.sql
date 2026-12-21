@@ -256,4 +256,6 @@ INSERT INTO tracking.mainline_roadmap_steps (
   -- 114: Lake of the Sunne
   (16, 114, 523, NULL, 'After the League, take the Ultra Wormhole at the altar above Vast Poni Canyon with your legendary partner. In that reverse world, this lake stands in place of the one you know. Go there with your partner and you can get a Cosmog.', 27, NULL),
   -- 115: Lake of the Moone
-  (16, 115, 522, NULL, 'After the League, take the Ultra Wormhole at the altar above Vast Poni Canyon with your legendary partner. In that reverse world, this lake stands in place of the one you know. Go there with your partner and you can get a Cosmog.', 28, NULL);
+  (16, 115, 522, NULL, 'After the League, take the Ultra Wormhole at the altar above Vast Poni Canyon with your legendary partner. In that reverse world, this lake stands in place of the one you know. Go there with your partner and you can get a Cosmog.', 28, NULL),
+  -- 116: Ultra Space Wilds (milestone)
+  (16, 116, NULL, 160036, NULL, NULL, NULL);

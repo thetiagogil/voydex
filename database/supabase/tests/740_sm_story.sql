@@ -70,7 +70,7 @@ SELECT
             COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 15 $$, $$
-            VALUES (95, 71, 24, 14) $$, 'Sun / Moon''s roadmap has 95 steps: 71 places and its 24 milestones, and 14 battles on the way on steps of their own');
+            VALUES (97, 73, 24, 14) $$, 'Sun / Moon''s roadmap has 97 steps: 73 places and its 24 milestones, and 14 battles on the way on steps of their own');
 SELECT
     *
 FROM

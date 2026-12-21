@@ -7,6 +7,9 @@
 -- trees): PokeAPI's encounter tables, Generation I to Sword / Shield.
 -- Rods (read 2026-11-13): each fishing row names the rod it takes, from
 -- the same location pages, cross-checked rod by rod against PokeAPI.
+-- Checked row by row against the games' own data on 2026-12-21: the pret
+-- pokered and pokeyellow wild tables, map scripts for the set encounters,
+-- and the map tiles for which waters you can reach (#575).
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -411,6 +414,7 @@ VALUES
   (82, 8200, 34, 1, NULL, 4, 32, 35, NULL),
   (100, 10000, 34, 1, NULL, 4, 21, 23, NULL),
   (125, 12500, 34, 1, 1, 4, 33, 36, NULL),
+  (100, 10000, 34, 1, NULL, 25, 40, 40, NULL),
   (101, 10100, 34, 1, NULL, 25, 43, 43, NULL),
   (145, 14500, 34, 1, NULL, 25, 50, 50, NULL),
   -- Route 23 in rb
@@ -438,6 +442,7 @@ VALUES
   (75, 7500, 75, 1, NULL, 3, 41, 43, NULL),
   (95, 9500, 75, 1, NULL, 3, 36, 45, NULL),
   (105, 10500, 75, 1, NULL, 3, 40, 43, NULL),
+  (146, 14600, 75, 1, NULL, 25, 50, 50, NULL),
   -- Indigo Plateau in rb
   (129, 12900, 21, 1, NULL, 31, 5, 5, NULL),
   (60, 6000, 21, 1, NULL, 32, 10, 10, NULL),
@@ -818,6 +823,7 @@ VALUES
   (88, 8800, 34, 2, NULL, 4, 33, 37, NULL),
   (89, 8900, 34, 2, NULL, 4, 33, 37, NULL),
   (100, 10000, 34, 2, NULL, 4, 33, 37, NULL),
+  (100, 10000, 34, 2, NULL, 25, 40, 40, NULL),
   (101, 10100, 34, 2, NULL, 25, 43, 43, NULL),
   (145, 14500, 34, 2, NULL, 25, 50, 50, NULL),
   -- Route 23 in yellow
@@ -838,6 +844,7 @@ VALUES
   (74, 7400, 75, 2, NULL, 3, 26, 46, NULL),
   (75, 7500, 75, 2, NULL, 3, 41, 47, NULL),
   (95, 9500, 75, 2, NULL, 3, 43, 49, NULL),
+  (146, 14600, 75, 2, NULL, 25, 50, 50, NULL),
   -- Indigo Plateau in yellow
   (129, 12900, 21, 2, NULL, 31, 5, 5, NULL),
   (60, 6000, 21, 2, NULL, 32, 10, 10, NULL),

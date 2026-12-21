@@ -38,7 +38,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 7
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'lati-choice'::text, 'Littleroot Town'), ('post-game', 'steven', 'Meteor Falls'), ('post-game', 'choose-johto-starter', 'Professor Birch''s Laboratory'), ('side-content', 'choose-fossil', 'Mirage Tower'), ('side-content', 'rayquaza', 'Sky Pillar'), ('side-content', 'sealed-chamber', 'Sealed Chamber'), ('side-content', 'regirock', 'Route 111'), ('side-content', 'regice', 'Route 105'), ('side-content', 'registeel', 'Route 120'), ('side-content', 'groudon', 'Terra Cave'), ('side-content', 'kyogre', 'Marine Cave') $$, 'Emerald''s optional beats sit in Post Game and Side Content, each at its place');
+            VALUES ('post-game'::text, 'lati-choice'::text, 'Littleroot Town'), ('post-game', 'steven', 'Meteor Falls'), ('post-game', 'choose-johto-starter', 'Professor Birch''s Laboratory'), ('side-content', 'choose-fossil', 'Mirage Tower'), ('side-content', 'rayquaza', 'Sky Pillar'), ('side-content', 'sealed-chamber', 'Sealed Chamber'), ('side-content', 'regirock', 'Desert Ruins'), ('side-content', 'regice', 'Island Cave'), ('side-content', 'registeel', 'Ancient Tomb'), ('side-content', 'groudon', 'Terra Cave'), ('side-content', 'kyogre', 'Marine Cave') $$, 'Emerald''s optional beats sit in Post Game and Side Content, each at its place');
 -- The League fights Wally in Victory Road, the Elite Four, then Champion Wallace, each with its team.
 SELECT
     results_eq ($$
@@ -75,7 +75,7 @@ SELECT
             COUNT(*) FILTER (WHERE battle_id IS NULL)::integer, COUNT(location_id) FILTER (WHERE battle_id IS NULL)::integer, COUNT(milestone_id)::integer, COUNT(battle_id)::integer FROM tracking.mainline_roadmap_steps
             WHERE
                 version_group_id = 7 $$, $$
-            VALUES (135, 102, 33, 7) $$, 'Emerald''s roadmap has 135 steps: 102 places and its 33 milestones, and 7 battles on the way on steps of their own');
+            VALUES (138, 105, 33, 7) $$, 'Emerald''s roadmap has 138 steps: 105 places and its 33 milestones, and 7 battles on the way on steps of their own');
 SELECT
     *
 FROM

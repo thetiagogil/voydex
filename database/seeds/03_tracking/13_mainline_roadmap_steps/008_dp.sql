@@ -89,8 +89,8 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (8, 30, 293, NULL, 'East of Floaroma Town. A little girl asks you to save her father at the Valley Windworks. Grunts block the bridge north.', NULL, NULL),
   -- 31: Valley Windworks
   (8, 31, 335, NULL, 'A Grunt at the door battles you, then locks himself in. He lets slip that his friends in Floaroma Meadow have a second key.', NULL, NULL),
-  -- 32: Floaroma Town
-  (8, 32, 263, NULL, 'The Grunts have gone into the meadow, where they are robbing a man of his Honey. Beat both for the Works Key, and the man gives you some Honey.', NULL, NULL),
+  -- 32: Floaroma Meadow
+  (8, 32, 1014, NULL, 'North of Floaroma Town. Two Grunts are robbing a man of his Honey here. Beat both for the Works Key, and the man gives you some Honey.', NULL, NULL),
   -- 33: Valley Windworks (milestone)
   (8, 33, NULL, 80025, NULL, NULL, NULL),
   -- 34: Route 205

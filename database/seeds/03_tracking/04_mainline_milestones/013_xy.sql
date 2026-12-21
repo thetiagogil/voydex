@@ -86,4 +86,4 @@ INSERT INTO tracking.mainline_milestones (
   -- Mewtwo (Unknown Dungeon)
   (130024, 13, NULL, 1304, 15, 2, NULL, 'mewtwo', 'Mewtwo', 'After the Hall of Fame, Surf across the water in Pokémon Village to the Unknown Dungeon. Mewtwo waits inside. Catch or defeat it.', NULL, 2, false, 915),
   -- Roaming Legendary Bird (Azure Bay)
-  (130025, 13, NULL, 1304, 15, 2, NULL, 'roaming-legendary-bird', 'Roaming Legendary Bird', 'After the Hall of Fame, Articuno, Zapdos or Moltres roams Kalos, depending on your starter. Keep running into it until it settles in the Sea Spirit''s Den in Azure Bay, then catch or defeat it.', NULL, 3, false, 414);
+  (130025, 13, NULL, 1304, 15, 2, NULL, 'roaming-legendary-bird', 'Roaming Legendary Bird', 'After the Hall of Fame, Articuno, Zapdos or Moltres roams Kalos, depending on your starter. Keep running into it until it settles in the Sea Spirit''s Den in Azure Bay, then catch or defeat it.', NULL, 3, false, 1023);

@@ -7,6 +7,8 @@
 -- trees): PokeAPI's encounter tables, Generation I to Sword / Shield.
 -- Rods (read 2026-11-13): each fishing row names the rod it takes, from
 -- the same location pages, cross-checked rod by rod against PokeAPI.
+-- Checked row by row against the games' own data on 2026-12-21: the pret
+-- pokeruby, pokefirered and pokeemerald wild tables and map scripts (#575).
 -- ============================================================================
 -- File Scope
 -- ============================================================================
@@ -190,6 +192,8 @@ VALUES
   (339, 33900, 211, 5, NULL, 32, 10, 30, NULL),
   (339, 33900, 211, 5, NULL, 33, 20, 45, NULL),
   (74, 7400, 211, 5, NULL, 12, 5, 20, NULL),
+  -- Desert Ruins in rs
+  (377, 37700, 1011, 5, NULL, 25, 40, 40, NULL),
   -- Route 112 in rs
   (66, 6600, 212, 5, NULL, 1, 14, 16, NULL),
   (322, 32200, 212, 5, NULL, 1, 14, 16, NULL),
@@ -269,6 +273,7 @@ VALUES
   (82, 8200, 197, 5, NULL, 3, 26, 26, NULL),
   (100, 10000, 197, 5, NULL, 3, 22, 26, NULL),
   (101, 10100, 197, 5, NULL, 3, 26, 26, NULL),
+  (100, 10000, 197, 5, NULL, 25, 25, 25, NULL),
   -- Route 118 in rs
   (263, 26300, 218, 5, NULL, 1, 24, 26, NULL),
   (264, 26400, 218, 5, NULL, 1, 26, 26, NULL),
@@ -295,6 +300,7 @@ VALUES
   (72, 7200, 219, 5, NULL, 6, 5, 35, NULL),
   (278, 27800, 219, 5, NULL, 6, 10, 30, NULL),
   (279, 27900, 219, 5, NULL, 6, 25, 30, NULL),
+  (352, 35200, 219, 5, NULL, 25, 30, 30, NULL),
   (72, 7200, 219, 5, NULL, 31, 5, 10, NULL),
   (129, 12900, 219, 5, NULL, 31, 5, 10, NULL),
   (349, 34900, 219, 5, NULL, 31, 20, 25, NULL),
@@ -314,6 +320,7 @@ VALUES
   (359, 35900, 220, 5, NULL, 1, 25, 27, NULL),
   (183, 18300, 220, 5, NULL, 6, 5, 35, NULL),
   (283, 28300, 220, 5, NULL, 6, 20, 30, NULL),
+  (352, 35200, 220, 5, NULL, 25, 30, 30, NULL),
   (118, 11800, 220, 5, NULL, 31, 5, 10, NULL),
   (129, 12900, 220, 5, NULL, 31, 5, 10, NULL),
   (118, 11800, 220, 5, NULL, 32, 10, 30, NULL),
@@ -321,6 +328,8 @@ VALUES
   (339, 33900, 220, 5, NULL, 32, 10, 30, NULL),
   (339, 33900, 220, 5, NULL, 33, 20, 45, NULL),
   (283, 28300, 220, 5, NULL, 15, 28, 28, NULL),
+  -- Ancient Tomb in rs
+  (379, 37900, 1012, 5, NULL, 25, 40, 40, NULL),
   -- Route 121 in rs
   (43, 4300, 221, 5, NULL, 1, 26, 28, NULL),
   (44, 4400, 221, 5, NULL, 1, 28, 28, NULL),
@@ -429,10 +438,6 @@ VALUES
   (170, 17000, 224, 5, NULL, 8, 20, 30, NULL),
   (366, 36600, 224, 5, NULL, 8, 20, 35, NULL),
   (369, 36900, 224, 5, NULL, 8, 30, 35, NULL),
-  -- Underwater in rs
-  (170, 17000, 250, 5, NULL, 8, 20, 30, NULL),
-  (366, 36600, 250, 5, NULL, 8, 20, 35, NULL),
-  (369, 36900, 250, 5, NULL, 8, 30, 35, NULL),
   -- Mossdeep City in rs
   (72, 7200, 195, 5, NULL, 6, 5, 35, NULL),
   (278, 27800, 195, 5, NULL, 6, 10, 30, NULL),
@@ -540,7 +545,6 @@ VALUES
   (319, 31900, 229, 5, NULL, 33, 30, 35, NULL),
   (320, 32000, 229, 5, NULL, 33, 25, 45, NULL),
   -- Route 130 in rs
-  (360, 36000, 230, 5, NULL, 1, 5, 50, NULL),
   (72, 7200, 230, 5, NULL, 6, 5, 35, NULL),
   (278, 27800, 230, 5, NULL, 6, 10, 30, NULL),
   (279, 27900, 230, 5, NULL, 6, 25, 30, NULL),
@@ -619,6 +623,8 @@ VALUES
   (129, 12900, 205, 5, NULL, 32, 10, 30, NULL),
   (320, 32000, 205, 5, NULL, 32, 10, 30, NULL),
   (320, 32000, 205, 5, NULL, 33, 20, 45, NULL),
+  -- Island Cave in rs
+  (378, 37800, 916, 5, NULL, 25, 40, 40, NULL),
   -- Route 107 in rs
   (72, 7200, 207, 5, NULL, 6, 5, 35, NULL),
   (278, 27800, 207, 5, NULL, 6, 10, 30, NULL),
@@ -693,7 +699,7 @@ VALUES
   (356, 35600, 243, 5, 7, 3, 48, 56, NULL),
   (384, 38400, 243, 5, NULL, 25, 70, 70, NULL),
   -- Team Magma Hideout in rs
-  (101, 10100, 249, 5, NULL, 25, 30, 30, NULL),
+  (101, 10100, 249, 5, 7, 25, 30, 30, NULL),
   -- Team Aqua Hideout in rs
   (101, 10100, 248, 5, 8, 25, 30, 30, NULL),
   -- Cave of Origin in rs
@@ -706,8 +712,8 @@ VALUES
   -- Mirage Island (Generation III) in rs
   (360, 36000, 177, 5, NULL, 1, 5, 50, NULL),
   -- Southern Island in rs
-  (380, 38000, 247, 5, 7, 25, 50, 50, NULL),
-  (381, 38100, 247, 5, 8, 25, 50, 50, NULL),
+  (380, 38000, 247, 5, 7, 25, 50, 50, 'Event only'),
+  (381, 38100, 247, 5, 8, 25, 50, 50, 'Event only'),
   -- Pallet Town in frlg
   (72, 7200, 30, 6, NULL, 6, 5, 40, NULL),
   (129, 12900, 30, 6, NULL, 31, 5, 10, NULL),
@@ -1284,6 +1290,7 @@ VALUES
   (55, 5500, 2, 6, 9, 6, 35, 40, NULL),
   (79, 7900, 2, 6, 10, 6, 5, 40, NULL),
   (80, 8000, 2, 6, 10, 6, 35, 40, NULL),
+  (97, 9700, 2, 6, NULL, 25, 30, 30, NULL),
   (129, 12900, 2, 6, NULL, 31, 5, 5, NULL),
   (60, 6000, 2, 6, NULL, 32, 5, 15, NULL),
   (118, 11800, 2, 6, NULL, 32, 5, 15, NULL),
@@ -1607,6 +1614,12 @@ VALUES
   (74, 7400, 8, 6, NULL, 12, 30, 60, NULL),
   (75, 7500, 8, 6, NULL, 12, 40, 65, NULL),
   (150, 15000, 8, 6, NULL, 25, 70, 70, NULL),
+  -- Navel Rock in frlg
+  (249, 24900, 852, 6, NULL, 25, 70, 70, 'Event only on the Game Boy Advance. The Switch release gives the ticket after the Hall of Fame'),
+  (250, 25000, 852, 6, NULL, 25, 70, 70, 'Event only on the Game Boy Advance. The Switch release gives the ticket after the Hall of Fame'),
+  -- Birth Island in frlg
+  (386, 38601, 853, 6, 9, 25, 30, 30, 'Event only on the Game Boy Advance. The Switch release gives the ticket after the Hall of Fame'),
+  (386, 38602, 853, 6, 10, 25, 30, 30, 'Event only on the Game Boy Advance. The Switch release gives the ticket after the Hall of Fame'),
   -- Icefall Cave in frlg
   (41, 4100, 20, 6, NULL, 3, 40, 40, NULL),
   (42, 4200, 20, 6, NULL, 3, 45, 48, NULL),
@@ -1903,6 +1916,8 @@ VALUES
   (339, 33900, 211, 7, NULL, 32, 10, 30, NULL),
   (339, 33900, 211, 7, NULL, 33, 20, 45, NULL),
   (74, 7400, 211, 7, NULL, 12, 5, 20, NULL),
+  -- Desert Ruins in emerald
+  (377, 37700, 1011, 7, NULL, 25, 40, 40, NULL),
   -- Route 112 in emerald
   (183, 18300, 212, 7, NULL, 1, 14, 16, NULL),
   (322, 32200, 212, 7, NULL, 1, 14, 16, NULL),
@@ -1984,6 +1999,8 @@ VALUES
   (129, 12900, 205, 7, NULL, 32, 10, 30, NULL),
   (320, 32000, 205, 7, NULL, 32, 10, 30, NULL),
   (320, 32000, 205, 7, NULL, 33, 20, 45, NULL),
+  -- Island Cave in emerald
+  (378, 37800, 916, 7, NULL, 25, 40, 40, NULL),
   -- Route 107 in emerald
   (72, 7200, 207, 7, NULL, 6, 5, 35, NULL),
   (278, 27800, 207, 7, NULL, 6, 10, 30, NULL),
@@ -2018,6 +2035,7 @@ VALUES
   (82, 8200, 197, 7, NULL, 3, 26, 26, NULL),
   (100, 10000, 197, 7, NULL, 3, 22, 26, NULL),
   (101, 10100, 197, 7, NULL, 3, 26, 26, NULL),
+  (100, 10000, 197, 7, NULL, 25, 25, 25, NULL),
   -- Route 123 in emerald
   (43, 4300, 223, 7, NULL, 1, 26, 28, NULL),
   (44, 4400, 223, 7, NULL, 1, 28, 28, NULL),
@@ -2044,6 +2062,7 @@ VALUES
   (72, 7200, 219, 7, NULL, 6, 5, 35, NULL),
   (278, 27800, 219, 7, NULL, 6, 10, 30, NULL),
   (279, 27900, 219, 7, NULL, 6, 25, 30, NULL),
+  (352, 35200, 219, 7, NULL, 25, 30, 30, NULL),
   (72, 7200, 219, 7, NULL, 31, 5, 10, NULL),
   (129, 12900, 219, 7, NULL, 31, 5, 10, NULL),
   (349, 34900, 219, 7, NULL, 31, 20, 25, NULL),
@@ -2063,6 +2082,7 @@ VALUES
   (359, 35900, 220, 7, NULL, 1, 25, 27, NULL),
   (118, 11800, 220, 7, NULL, 6, 20, 30, NULL),
   (183, 18300, 220, 7, NULL, 6, 5, 35, NULL),
+  (352, 35200, 220, 7, NULL, 25, 30, 30, NULL),
   (118, 11800, 220, 7, NULL, 31, 5, 10, NULL),
   (129, 12900, 220, 7, NULL, 31, 5, 10, NULL),
   (118, 11800, 220, 7, NULL, 32, 10, 30, NULL),
@@ -2070,6 +2090,8 @@ VALUES
   (339, 33900, 220, 7, NULL, 32, 10, 30, NULL),
   (339, 33900, 220, 7, NULL, 33, 20, 45, NULL),
   (273, 27300, 220, 7, NULL, 15, 25, 25, NULL),
+  -- Ancient Tomb in emerald
+  (379, 37900, 1012, 7, NULL, 25, 40, 40, NULL),
   -- Route 121 in emerald
   (43, 4300, 221, 7, NULL, 1, 26, 28, NULL),
   (44, 4400, 221, 7, NULL, 1, 28, 28, NULL),
@@ -2131,10 +2153,6 @@ VALUES
   (170, 17000, 224, 7, NULL, 8, 20, 30, NULL),
   (366, 36600, 224, 7, NULL, 8, 20, 35, NULL),
   (369, 36900, 224, 7, NULL, 8, 30, 35, NULL),
-  -- Underwater in emerald
-  (170, 17000, 250, 7, NULL, 8, 20, 30, NULL),
-  (366, 36600, 250, 7, NULL, 8, 20, 35, NULL),
-  (369, 36900, 250, 7, NULL, 8, 30, 35, NULL),
   -- Mossdeep City in emerald
   (72, 7200, 195, 7, NULL, 6, 5, 35, NULL),
   (278, 27800, 195, 7, NULL, 6, 10, 30, NULL),
@@ -2244,7 +2262,6 @@ VALUES
   (319, 31900, 229, 7, NULL, 33, 30, 35, NULL),
   (320, 32000, 229, 7, NULL, 33, 25, 45, NULL),
   -- Route 130 in emerald
-  (360, 36000, 230, 7, NULL, 1, 5, 50, NULL),
   (72, 7200, 230, 7, NULL, 6, 5, 35, NULL),
   (278, 27800, 230, 7, NULL, 6, 10, 30, NULL),
   (279, 27900, 230, 7, NULL, 6, 25, 30, NULL),
@@ -2361,6 +2378,17 @@ VALUES
   (132, 13200, 147, 7, NULL, 3, 38, 45, NULL),
   (293, 29300, 147, 7, NULL, 3, 35, 38, NULL),
   (294, 29400, 147, 7, NULL, 3, 38, 44, NULL),
+  -- Terra Cave in emerald
+  (383, 38300, 855, 7, NULL, 25, 70, 70, NULL),
+  -- Marine Cave in emerald
+  (382, 38200, 856, 7, NULL, 25, 70, 70, NULL),
+  -- Faraway Island in emerald
+  (151, 15100, 1013, 7, NULL, 25, 30, 30, 'Event only'),
+  -- Birth Island in emerald
+  (386, 38603, 853, 7, NULL, 25, 30, 30, 'Event only'),
+  -- Navel Rock in emerald
+  (249, 24900, 852, 7, NULL, 25, 70, 70, 'Event only'),
+  (250, 25000, 852, 7, NULL, 25, 70, 70, 'Event only'),
   -- Safari Zone in emerald
   (25, 2500, 237, 7, NULL, 1, 25, 27, NULL),
   (43, 4300, 237, 7, NULL, 1, 25, 29, NULL),
@@ -2411,12 +2439,12 @@ VALUES
   (336, 33600, 143, 7, NULL, 4, 46, 96, NULL),
   (350, 35000, 143, 7, NULL, 4, 46, 96, NULL),
   (356, 35600, 143, 7, NULL, 4, 45, 95, NULL),
+  -- Battle Frontier (Generation III) in emerald
+  (185, 18500, 142, 7, NULL, 25, 40, 40, NULL),
   -- Team Aqua Hideout in emerald
   (101, 10100, 248, 7, NULL, 25, 30, 30, NULL),
   -- Artisan Cave in emerald
   (235, 23500, 141, 7, NULL, 3, 40, 50, NULL),
   -- Southern Island in emerald
-  (380, 38000, 247, 7, NULL, 25, 50, 50, NULL),
-  (381, 38100, 247, 7, NULL, 25, 50, 50, NULL),
-  -- Magma Hideout (Jagged Pass) in emerald
-  (101, 10100, 159, 7, NULL, 25, 30, 30, NULL);
+  (380, 38000, 247, 7, NULL, 25, 50, 50, 'Event only'),
+  (381, 38100, 247, 7, NULL, 25, 50, 50, 'Event only');

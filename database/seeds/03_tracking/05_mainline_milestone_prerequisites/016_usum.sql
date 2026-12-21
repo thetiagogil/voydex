@@ -78,4 +78,6 @@ INSERT INTO tracking.mainline_milestone_prerequisites (
   -- Blacephalon or Stakataka opens after Pokémon League
   (160031, 160020, 16, 4, 1, NULL),
   -- Ilima's Bonus Trial opens after Pokémon League
-  (160032, 160020, 16, 4, 1, NULL);
+  (160032, 160020, 16, 4, 1, NULL),
+  -- Ultra Space Wilds opens after Pokémon League
+  (160036, 160020, 16, 4, 1, NULL);

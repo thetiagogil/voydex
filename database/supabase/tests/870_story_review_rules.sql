@@ -50,7 +50,7 @@ SELECT
             SELECT
                 1
             FROM (
-                VALUES ('bdsp', 'grand-underground', '^(Big Bluff|Bogsunk|Dazzling|Fountainspring|Glacial|Grassland|Icy|Riverbank|Rocky|Sandsear|Spacious|Stargleam|Still-Water|Sunlit|Swampy|Typhlo|Volcanic|Whiteout) Cav(e|ern)$'), ('oras', 'mirage-spots', '^Mirage (Cave|Forest|Island|Mountain) \('), ('za-md', 'hyperspace-wild-zones', '-type Hyperspace Wild Zones$')) AS grouped (version_group_slug, milestone_slug, place_pattern)
+                VALUES ('bdsp', 'grand-underground', '^(Big Bluff|Bogsunk|Dazzling|Fountainspring|Glacial|Grassland|Icy|Riverbank|Rocky|Sandsear|Spacious|Stargleam|Still-Water|Sunlit|Swampy|Typhlo|Volcanic|Whiteout) Cav(e|ern)$'), ('oras', 'mirage-spots', '^Mirage (Cave|Forest|Island|Mountain) \('), ('usum', 'ultra-space-wilds', '^Ultra (Space Wilds|Deep Sea|Jungle|Desert|Plant|Crater|Forest|Ruin)$'), ('za-md', 'hyperspace-wild-zones', '-type Hyperspace Wild Zones$')) AS grouped (version_group_slug, milestone_slug, place_pattern)
             JOIN tracking.mainline_milestones ON mainline_milestones.slug = grouped.milestone_slug
                     AND mainline_milestones.version_group_id = location_version_groups.version_group_id
             WHERE
@@ -124,9 +124,10 @@ SELECT
         -- Crystal's Odd Egg (named as the Odd Egg), Primo's secret-phrase Eggs,
         -- event and code-only gifts, the Totem-sized Pokémon (named as a
         -- group), the Isle of Armor's rewards for the Diglett hunt and Omega
-        -- Ruby / Alpha Sapphire's Battle Resort gifts.
+        -- Ruby / Alpha Sapphire's Battle Resort gifts, and Ultra Sun / Ultra
+        -- Moon's surfing Pikachu for the Mantine Surf high scores.
         AND (version_groups.slug, locations.name)
-        NOT IN (('crystal', 'Route 34'), ('hgss', 'Violet City'), ('hgss', 'Cianwood City'), ('bw', 'Castelia City'), ('sm', 'Hau''oli City'), ('usum', 'Hau''oli City'), ('usum', 'Heahea Beach'), ('swsh-ioa', 'Fields of Honor'), ('oras', 'Battle Resort'), ('za-md', 'Hyperspace Lumiose')) $$, 'a Pokémon someone hands you is named in the game''s Story');
+        NOT IN (('crystal', 'Route 34'), ('hgss', 'Violet City'), ('hgss', 'Cianwood City'), ('bw', 'Castelia City'), ('sm', 'Hau''oli City'), ('usum', 'Hau''oli City'), ('usum', 'Heahea Beach'), ('usum', 'Heahea City'), ('swsh-ioa', 'Fields of Honor'), ('oras', 'Battle Resort'), ('za-md', 'Hyperspace Lumiose')) $$, 'a Pokémon someone hands you is named in the game''s Story');
 -- Notes and descriptions never say "other", which reads vague in a walkthrough.
 SELECT
     is_empty ($$

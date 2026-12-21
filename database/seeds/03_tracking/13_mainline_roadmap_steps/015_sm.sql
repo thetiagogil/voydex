@@ -197,51 +197,55 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (15, 84, NULL, 150013, NULL, NULL, NULL),
   -- 85: Vast Poni Canyon Trial (milestone)
   (15, 85, NULL, 150012, NULL, NULL, NULL),
-  -- 86: Ultra Space (milestone)
-  (15, 86, NULL, 150022, NULL, NULL, NULL),
-  -- 87: Mount Lanakila
-  (15, 87, 531, NULL, 'A lift from Tapu Village takes you up the frozen mountain. Gladion battles you at the bottom, and Hau at the top.', NULL, NULL),
-  -- 88: Gladion (battle)
-  (15, 88, 531, NULL, NULL, NULL, 15035),
-  -- 89: Hau (battle)
-  (15, 89, 531, NULL, NULL, NULL, 15036),
-  -- 90: Pokémon League
-  (15, 90, 931, NULL, 'Alola''s first Pokémon League, just built. Its four rooms can be taken in any order. Once you go in, there''s no way out until you win or lose.', NULL, NULL),
-  -- 91: Pokémon League (milestone)
-  (15, 91, NULL, 150018, NULL, NULL, NULL),
-  -- 92: Ruins of Conflict
-  (15, 92, 927, NULL, 'After the party in Iki Town, Lillie takes you up Mahalo Trail to thank the island''s guardian, and it comes out to battle you.', NULL, NULL),
-  -- 93: Tapu Koko (battle)
-  (15, 93, 927, NULL, NULL, NULL, 15042),
-  -- 94: Ultra Beast Missions (milestone)
-  (15, 94, NULL, 150020, NULL, NULL, NULL),
-  -- 95: Tapu Lele (milestone)
-  (15, 95, NULL, 150023, NULL, NULL, NULL),
-  -- 96: Haina Desert
-  (15, 96, 513, NULL, 'North of Route 13. Harsh sun by day and a sandstorm by night turn the shifting sands into a maze. The Ruins of Abundance are inside.', NULL, NULL),
-  -- 97: Tapu Bulu (milestone)
-  (15, 97, NULL, 150024, NULL, NULL, NULL),
-  -- 98: Tapu Fini (milestone)
-  (15, 98, NULL, 150025, NULL, NULL, NULL),
-  -- 99: Necrozma (milestone)
-  (15, 99, NULL, 150026, NULL, NULL, NULL),
-  -- 100: Melemele Sea
-  (15, 100, 528, NULL, 'Fly to Melemele Island and ride Lapras or Sharpedo along its southeast coast. Sharpedo reaches a cave on the southwest side of Ten Carat Hill.', NULL, NULL),
-  -- 101: Poni Grove
-  (15, 101, 538, NULL, 'Fly to Poni Island. A short, lush path east from Ancient Poni Path.', NULL, NULL),
-  -- 102: Poni Plains
-  (15, 102, 540, NULL, 'Open plains that link Poni Meadow and Poni Coast.', NULL, NULL),
-  -- 103: Poni Meadow
-  (15, 103, 539, NULL, 'A quiet meadow between Poni Plains and Resolution Cave.', NULL, NULL),
-  -- 104: Resolution Cave
-  (15, 104, 542, NULL, 'A deep cave past Poni Meadow, crossed on Mudsdale. A Pokémon of legend waits at the bottom.', NULL, NULL),
-  -- 105: Poni Coast
-  (15, 105, 536, NULL, 'A rocky shore north from Poni Plains, strewn with boulders.', NULL, NULL),
-  -- 106: Poni Gauntlet
-  (15, 106, 537, NULL, 'A lush field on the north side of Poni Island, crossed by bridges over small waterfalls. Some of the strongest trainers in Alola gather here.', NULL, NULL),
-  -- 107: Lake of the Sunne
-  (15, 107, 523, NULL, 'After the League, take the Ultra Wormhole at the altar above Vast Poni Canyon with your legendary partner. In that reverse world, this lake stands in place of the one you know. Go there with your partner and you can get a Cosmog.', 25, NULL),
-  -- 108: Lake of the Moone
-  (15, 108, 522, NULL, 'After the League, take the Ultra Wormhole at the altar above Vast Poni Canyon with your legendary partner. In that reverse world, this lake stands in place of the one you know. Go there with your partner and you can get a Cosmog.', 26, NULL),
-  -- 109: Aether Paradise
-  (15, 109, 505, NULL, 'After the League, Gladion waits at Aether Paradise and gives you a Type: Null.', NULL, NULL);
+  -- 86: Altar of the Sunne
+  (15, 86, 1024, NULL, 'In Sun. The altar at the top of Vast Poni Canyon, where Lillie plays the Sun Flute and the Moon Flute. Back from Ultra Space, the Pokémon of legend waits here for you to catch.', 25, NULL),
+  -- 87: Altar of the Moone
+  (15, 87, 1025, NULL, 'In Moon. The altar at the top of Vast Poni Canyon, where Lillie plays the Sun Flute and the Moon Flute. Back from Ultra Space, the Pokémon of legend waits here for you to catch.', 26, NULL),
+  -- 88: Ultra Space (milestone)
+  (15, 88, NULL, 150022, NULL, NULL, NULL),
+  -- 89: Mount Lanakila
+  (15, 89, 531, NULL, 'A lift from Tapu Village takes you up the frozen mountain. Gladion battles you at the bottom, and Hau at the top.', NULL, NULL),
+  -- 90: Gladion (battle)
+  (15, 90, 531, NULL, NULL, NULL, 15035),
+  -- 91: Hau (battle)
+  (15, 91, 531, NULL, NULL, NULL, 15036),
+  -- 92: Pokémon League
+  (15, 92, 931, NULL, 'Alola''s first Pokémon League, just built. Its four rooms can be taken in any order. Once you go in, there''s no way out until you win or lose.', NULL, NULL),
+  -- 93: Pokémon League (milestone)
+  (15, 93, NULL, 150018, NULL, NULL, NULL),
+  -- 94: Ruins of Conflict
+  (15, 94, 927, NULL, 'After the party in Iki Town, Lillie takes you up Mahalo Trail to thank the island''s guardian, and it comes out to battle you.', NULL, NULL),
+  -- 95: Tapu Koko (battle)
+  (15, 95, 927, NULL, NULL, NULL, 15042),
+  -- 96: Ultra Beast Missions (milestone)
+  (15, 96, NULL, 150020, NULL, NULL, NULL),
+  -- 97: Tapu Lele (milestone)
+  (15, 97, NULL, 150023, NULL, NULL, NULL),
+  -- 98: Haina Desert
+  (15, 98, 513, NULL, 'North of Route 13. Harsh sun by day and a sandstorm by night turn the shifting sands into a maze. The Ruins of Abundance are inside.', NULL, NULL),
+  -- 99: Tapu Bulu (milestone)
+  (15, 99, NULL, 150024, NULL, NULL, NULL),
+  -- 100: Tapu Fini (milestone)
+  (15, 100, NULL, 150025, NULL, NULL, NULL),
+  -- 101: Necrozma (milestone)
+  (15, 101, NULL, 150026, NULL, NULL, NULL),
+  -- 102: Melemele Sea
+  (15, 102, 528, NULL, 'Fly to Melemele Island and ride Lapras or Sharpedo along its southeast coast. Sharpedo reaches a cave on the southwest side of Ten Carat Hill.', NULL, NULL),
+  -- 103: Poni Grove
+  (15, 103, 538, NULL, 'Fly to Poni Island. A short, lush path east from Ancient Poni Path.', NULL, NULL),
+  -- 104: Poni Plains
+  (15, 104, 540, NULL, 'Open plains that link Poni Meadow and Poni Coast.', NULL, NULL),
+  -- 105: Poni Meadow
+  (15, 105, 539, NULL, 'A quiet meadow between Poni Plains and Resolution Cave.', NULL, NULL),
+  -- 106: Resolution Cave
+  (15, 106, 542, NULL, 'A deep cave past Poni Meadow, crossed on Mudsdale. A Pokémon of legend waits at the bottom.', NULL, NULL),
+  -- 107: Poni Coast
+  (15, 107, 536, NULL, 'A rocky shore north from Poni Plains, strewn with boulders.', NULL, NULL),
+  -- 108: Poni Gauntlet
+  (15, 108, 537, NULL, 'A lush field on the north side of Poni Island, crossed by bridges over small waterfalls. Some of the strongest trainers in Alola gather here.', NULL, NULL),
+  -- 109: Lake of the Sunne
+  (15, 109, 523, NULL, 'After the League, take the Ultra Wormhole at the altar above Vast Poni Canyon with your legendary partner. In that reverse world, this lake stands in place of the one you know. Go there with your partner and you can get a Cosmog.', 25, NULL),
+  -- 110: Lake of the Moone
+  (15, 110, 522, NULL, 'After the League, take the Ultra Wormhole at the altar above Vast Poni Canyon with your legendary partner. In that reverse world, this lake stands in place of the one you know. Go there with your partner and you can get a Cosmog.', 26, NULL),
+  -- 111: Aether Paradise
+  (15, 111, 505, NULL, 'After the League, Gladion waits at Aether Paradise and gives you a Type: Null.', NULL, NULL);

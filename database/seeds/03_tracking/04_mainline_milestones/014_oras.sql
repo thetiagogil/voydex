@@ -95,11 +95,11 @@ INSERT INTO tracking.mainline_milestones (
   -- Sealed Chamber (Sealed Chamber)
   (140021, 14, NULL, 1404, 1, 2, NULL, 'sealed-chamber', 'Sealed Chamber', 'Dive on Route 134 into the Sealed Chamber and read its Braille. Use Dig at the wall, then stand before the last stone with Relicanth first and Wailord last in your party. Three caves open across Hoenn, with Regirock, Regice and Registeel inside.', 'Opened the Sealed Chamber', 2, false, 241),
   -- Regirock (Route 111)
-  (140042, 14, NULL, 1404, 15, 2, NULL, 'regirock', 'Regirock', 'Once the Sealed Chamber is open, go to the Desert Ruins in the desert of Route 111. From the Braille on the back wall, take two steps right and two steps down, then use Strength. The wall opens. Catch or defeat Regirock.', NULL, 3, false, 211),
+  (140042, 14, NULL, 1404, 15, 2, NULL, 'regirock', 'Regirock', 'Once the Sealed Chamber is open, go to the Desert Ruins in the desert of Route 111. From the Braille on the back wall, take two steps right and two steps down, then use Strength. The wall opens. Catch or defeat Regirock.', NULL, 3, false, 1011),
   -- Regice (Island Cave)
   (140043, 14, NULL, 1404, 15, 2, NULL, 'regice', 'Regice', 'Once the Sealed Chamber is open, go to the Island Cave on Route 105. Read the Braille on the back wall, then wait two minutes without moving. The wall opens. Catch or defeat Regice.', NULL, 4, false, 916),
   -- Registeel (Route 120)
-  (140044, 14, NULL, 1404, 15, 2, NULL, 'registeel', 'Registeel', 'Once the Sealed Chamber is open, go to the Ancient Tomb on Route 120. Stand in the middle of the room and use Fly. The wall opens. Catch or defeat Registeel.', NULL, 5, false, 220),
+  (140044, 14, NULL, 1404, 15, 2, NULL, 'registeel', 'Registeel', 'Once the Sealed Chamber is open, go to the Ancient Tomb on Route 120. Stand in the middle of the room and use Fly. The wall opens. Catch or defeat Registeel.', NULL, 5, false, 1012),
   -- Heatran (Scorched Slab)
   (140022, 14, NULL, 1404, 15, 2, NULL, 'heatran', 'Heatran', 'After the Cave of Origin, go to the bottom of the Scorched Slab on Route 120. Heatran waits behind a ring of light. Catch or defeat it.', NULL, 6, false, 238),
   -- Ho-Oh or Lugia (Sea Mauville)

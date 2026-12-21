@@ -214,4 +214,6 @@ INSERT INTO tracking.mainline_roadmap_steps (
   -- 92: Route 16
   (11, 92, 382, NULL, 'A short road to Nimbasa City. A gap in the trees to the north leads to Lostlorn Forest.', NULL, NULL),
   -- 93: Lostlorn Forest
-  (11, 93, 363, NULL, 'A small wood where people get lost. A quiet woman lives alone in the trailer on its north side.', NULL, NULL);
+  (11, 93, 363, NULL, 'A small wood where people get lost. A quiet woman lives alone in the trailer on its north side.', NULL, NULL),
+  -- 94: Liberty Garden
+  (11, 94, 1022, NULL, 'Sail from Castelia City with the Liberty Pass, an event item. Team Plasma guards the lighthouse, and a Pokémon of legend hides in its basement.', NULL, NULL);

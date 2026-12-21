@@ -87,8 +87,8 @@ INSERT INTO tracking.mainline_roadmap_steps (
   (21, 30, 293, NULL, 'East of Floaroma Town. A little girl asks you to save her father at the Valley Windworks. Grunts block the bridge north.', NULL, NULL),
   -- 31: Valley Windworks
   (21, 31, 335, NULL, 'A Grunt at the door battles you, then locks himself in. He lets slip that his friends in Floaroma Meadow have a second key.', NULL, NULL),
-  -- 32: Floaroma Town
-  (21, 32, 263, NULL, 'The Grunts have gone into the meadow, where they are robbing a man of his Honey. Beat both for the Works Key, and the man gives you some Honey.', NULL, NULL),
+  -- 32: Floaroma Meadow
+  (21, 32, 1014, NULL, 'North of Floaroma Town. Two Grunts are robbing a man of his Honey here. Beat both for the Works Key, and the man gives you some Honey.', NULL, NULL),
   -- 33: Valley Windworks (milestone)
   (21, 33, NULL, 210026, NULL, NULL, NULL),
   -- 34: Route 205
@@ -284,4 +284,10 @@ INSERT INTO tracking.mainline_roadmap_steps (
   -- 129: Victory Road
   (21, 129, 338, NULL, 'The east side of Victory Road, beyond the Pokémon League''s entrance, leads out to Route 224.', NULL, NULL),
   -- 130: Route 224
-  (21, 130, 312, NULL, 'Grassy fields, sandbars and sea east of the Pokémon League. A polished white rock stands at the north end.', NULL, NULL);
+  (21, 130, 312, NULL, 'Grassy fields, sandbars and sea east of the Pokémon League. A polished white rock stands at the north end.', NULL, NULL),
+  -- 131: Hall of Origin
+  (21, 131, 1035, NULL, 'With the Azure Flute, which a finished Legends: Arceus save leaves in your room in Twinleaf Town, play it at the Spear Pillar. Stairs of light lead up to this hall, where a Pokémon of legend waits.', NULL, NULL),
+  -- 132: Flower Paradise
+  (21, 132, 1019, NULL, 'With Oak''s Letter, an event item, meet Professor Oak at the north end of Route 224. The Seabreak Path opens beyond him to this field of flowers, where a Pokémon of legend waits.', NULL, NULL),
+  -- 133: Newmoon Island
+  (21, 133, 1018, NULL, 'Sail from Canalave City with the Member Card, an event item. A Pokémon of legend waits deep in the island''s dark forest.', NULL, NULL);

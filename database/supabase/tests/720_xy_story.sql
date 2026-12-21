@@ -37,7 +37,7 @@ SELECT
             WHERE
                 mainline_milestones.version_group_id = 13
                 AND mainline_categories.slug <> 'main-story' ORDER BY mainline_categories.sort_order, mainline_milestones.sort_order $$, $$
-            VALUES ('post-game'::text, 'kiloude-city'::text, 'Kiloude City'::text), ('post-game', 'looker-bureau', 'Lumiose City'), ('side-content', 'zygarde', 'Terminus Cave'), ('side-content', 'mewtwo', 'Unknown Dungeon'), ('side-content', 'roaming-legendary-bird', 'Azure Bay') $$, 'X / Y''s optional beats sit in their chapters, each at its place');
+            VALUES ('post-game'::text, 'kiloude-city'::text, 'Kiloude City'::text), ('post-game', 'looker-bureau', 'Lumiose City'), ('side-content', 'zygarde', 'Terminus Cave'), ('side-content', 'mewtwo', 'Unknown Dungeon'), ('side-content', 'roaming-legendary-bird', 'Sea Spirit''s Den') $$, 'X / Y''s optional beats sit in their chapters, each at its place');
 SELECT
     results_eq ($$
         SELECT

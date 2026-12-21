@@ -315,4 +315,10 @@ INSERT INTO tracking.mainline_roadmap_steps (
   -- 141: Artisan Cave
   (7, 141, 141, NULL, 'Tunnels across the Battle Frontier''s island, reached by water from its south side. The exit comes out just east of the Battle Tower.', NULL, NULL),
   -- 142: Southern Island
-  (7, 142, 247, NULL, 'Sail from Lilycove City with the Eon Ticket, an event item, to this island far to the south. A Pokémon of legend waits there.', NULL, NULL);
+  (7, 142, 247, NULL, 'Sail from Lilycove City with the Eon Ticket, an event item, to this island far to the south. A Pokémon of legend waits there.', NULL, NULL),
+  -- 143: Faraway Island
+  (7, 143, 1013, NULL, 'Sail from Lilycove City with the Old Sea Map, an event item, to this island far out at sea. A Pokémon of legend hides in its tall grass.', NULL, NULL),
+  -- 144: Birth Island
+  (7, 144, 853, NULL, 'Sail from Lilycove City with the AuroraTicket, an event item. Solve the triangle puzzle and a Pokémon of legend appears.', NULL, NULL),
+  -- 145: Navel Rock
+  (7, 145, 852, NULL, 'Sail from Lilycove City with the MysticTicket, an event item. Pokémon of legend wait at the summit and in the deepest room.', NULL, NULL);
