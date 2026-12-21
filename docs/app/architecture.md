@@ -283,12 +283,13 @@ features (which can't import a module), typed by `src/config/public-art.ts`.
 Mainline has the one matching entry, `src/modules/mainline/public-play-art.tsx`,
 which fills that contract's `PublicPlayArt` with the Play's own pieces for the
 example Play on Home and Intro; routes, not global features, import either
-entry. Two more Mainline entries follow the same pattern: `public-you.ts`
-gives the You page (a global feature) its figures, and `public-codex.tsx`
-holds the Codex's pieces about your Plays (an entry's Add to a Play, heart
-and In your Plays, a game page's Your Plays with Start a Play and Plan a
-team), drawn from several Mainline features; the Codex pages render them
-directly. The Pokémon type colour tokens are the only feature-owned CSS; they stay beside Pokemon and
+entry. `public-you.ts` follows the same pattern: it gives the You page (a
+global feature) its figures. `public-codex.tsx` is different: it holds the
+Codex's pieces about your Plays (an entry's Add to a Play, heart and In your
+Plays, a game page's Your Plays with Start a Play and Plan a team), drawn
+from several Mainline features, and the Codex feature imports it directly.
+Like every module-root file it is no feature boundary, so keep it to those
+pieces; anything else shared goes in a `shared` folder. The Pokémon type colour tokens are the only feature-owned CSS; they stay beside Pokemon and
 are composed through the module's public `styles.css` manifest. Game colours
 are one TypeScript table in `games/utils/game-color-styles.ts`. Concrete game and Pokemon components or domain utilities
 use their explicit feature paths. Codex-owned page composition remains in

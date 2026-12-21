@@ -176,12 +176,18 @@ function crossesFeatureBoundary(sourceSegments, targetSegments) {
   const source = getModuleFeature(sourceSegments);
   const target = getModuleFeature(targetSegments);
 
+  /* A family's root files compose that family's children, no other feature. */
+  const familyPrefix = source?.key.replace(/shared$/, "") ?? "";
+  const isOwnFamily = Boolean(
+    source?.familyRoot && target?.key.startsWith(familyPrefix),
+  );
+
   return Boolean(
     source &&
-    !source.familyRoot &&
     target &&
     !target.shared &&
-    source.key !== target.key,
+    source.key !== target.key &&
+    !isOwnFamily,
   );
 }
 
@@ -258,6 +264,12 @@ function verifyFeatureBoundaryFixtures() {
         "modules/mainline/features/codex/pokemon/browse/server/pokedex-page-query",
       violates: false,
     },
+    {
+      source: "modules/mainline/features/codex/codex-pages.ts",
+      target:
+        "modules/mainline/features/collection/client/favourite-pokemon-action",
+      violates: true,
+    },
   ];
 
   for (const fixture of fixtures) {
@@ -284,7 +296,11 @@ function verifyFeatureBoundaryFixtures() {
 const codexFeaturePath = ["modules", "mainline", "features", "codex"];
 const codexBuildFile = "codex-data-build";
 
-function getCodexBuildViolation(segments, specifier) {
+function getCodexBuildViolation(segments, rawSpecifier) {
+  /* A relative import is read as the `@/` path it points at. */
+  const specifier = rawSpecifier.startsWith(".")
+    ? `@/${path.posix.join(path.posix.dirname(segments.join("/")), rawSpecifier)}`
+    : rawSpecifier;
   const isTest = /\.test\.tsx?$/.test(segments.at(-1) ?? "");
   const isCodexBuildReader =
     startsWithSegments(segments, codexFeaturePath) &&
@@ -350,6 +366,16 @@ function verifyCodexBuildBoundaryFixtures() {
       specifier:
         "@/modules/mainline/features/codex/games/detail/server/game-detail-loaders",
       violates: false,
+    },
+    {
+      source: "modules/mainline/features/codex/codex-pages.ts",
+      specifier: "./codex-data-build",
+      violates: true,
+    },
+    {
+      source: "modules/mainline/features/codex/pokemon/browse/pokedex-page.tsx",
+      specifier: "./server/pokedex-page-query",
+      violates: true,
     },
     {
       source: "features/auth/client/auth-actions.ts",
@@ -750,7 +776,7 @@ const shellSpecifiers = new Set([
 ]);
 
 function getModuleViolation(segments) {
-  if (segments[0] !== "modules" || segments.length < 3) return null;
+  if (segments[0] !== "modules" || segments.length < 2) return null;
 
   return allowedModules.has(segments[1])
     ? null
@@ -790,6 +816,7 @@ function verifyModuleAndAppLayoutFixtures() {
   const moduleFixtures = [
     ["modules/codex/features/pokemon/pokedex-page.tsx", true],
     ["modules/statistics/stats-page.tsx", true],
+    ["modules/codex.ts", true],
     ["modules/mainline/features/codex/codex-files.ts", false],
     ["modules/reference/types.ts", false],
   ];

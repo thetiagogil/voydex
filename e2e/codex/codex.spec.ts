@@ -311,4 +311,22 @@ test.describe("Codex", () => {
       }
     }
   });
+  test("a page that fails stays in the app, and Back home leads to Home", async ({
+    page,
+  }) => {
+    await page.route("**/pokemon/pikachu.json.gz", (route) => route.abort());
+    await page.goto("/app/codex/pokemon/pikachu");
+
+    await expect(
+      page.getByRole("heading", { name: "Something went wrong" }),
+    ).toBeVisible();
+    /* The app's own bar stays above the error. */
+    await expect(
+      page.getByRole("link", { name: "Plays" }).first(),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: "Back home" })).toHaveAttribute(
+      "href",
+      "/app",
+    );
+  });
 });

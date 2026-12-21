@@ -9,8 +9,7 @@ type PublicAppShellProps = Pick<
 
 /*
  * The shell for pages outside the app's own routes: the site and log-in
- * pages take the site frame, the offline and not found pages the app's (everyone uses it with
- * their data on this device).
+ * pages take the site frame, the offline and not found pages the app's.
  */
 export const PublicAppShell = ({
   bar,
