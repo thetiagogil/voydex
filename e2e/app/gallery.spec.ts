@@ -1,0 +1,117 @@
+import { expect, test, type Page } from "../support/test";
+
+/*
+ * The component gallery (`/gallery`), which only the dev server shows: the
+ * published app answers it with Not found (`not-found.spec.ts` covers that
+ * page), so on a build there is nothing here to test.
+ */
+const openGallery = async (page: Page) => {
+  const response = await page.goto("/gallery");
+
+  test.skip(response?.status() === 404, "The gallery is only in development.");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Component gallery" }),
+  ).toBeVisible();
+};
+
+const piece = (page: Page, job: string) =>
+  page.getByRole("article", { exact: true, name: job });
+
+test("jumps to a family and marks the one you're reading", async ({ page }) => {
+  await openGallery(page);
+  const families = page.getByRole("navigation", { name: "Families" });
+
+  await expect(families.getByRole("link")).toHaveCount(14);
+
+  const fields = families.getByRole("link", { name: "Fields and selects" });
+  await fields.focus();
+  await page.keyboard.press("Enter");
+
+  await expect(page).toHaveURL(/#fields$/);
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Fields and selects" }),
+  ).toBeInViewport();
+  await expect(fields).toHaveAttribute("aria-current", "location");
+});
+
+test("shows a piece's job, name, options and looks, also in a phone's window", async ({
+  page,
+}) => {
+  await openGallery(page);
+  const entry = piece(page, "One of a few");
+  await entry.scrollIntoViewIfNeeded();
+
+  await expect(entry).toContainText("SegmentedControl");
+  await expect(entry.getByText("On a phone", { exact: true })).toBeVisible();
+  await expect(
+    entry.getByRole("group", { name: "Desktop" }).getByRole("figure").first(),
+  ).toBeVisible();
+
+  const frame = entry.locator("iframe");
+  await expect(frame).toHaveAccessibleName("SegmentedControl on a phone");
+  const phone = frame.contentFrame();
+  await expect(phone.getByRole("figure").first()).toBeVisible();
+  expect(await phone.locator("html").evaluate(() => window.innerWidth)).toBe(
+    390,
+  );
+  /* As tall as its looks, so nothing scrolls inside. */
+  await expect
+    .poll(() =>
+      phone
+        .locator("html")
+        .evaluate((root) => root.scrollHeight - window.innerHeight),
+    )
+    .toBeLessThanOrEqual(0);
+});
+
+test("opens a sheet inside the phone's window alone", async ({ page }) => {
+  await openGallery(page);
+  const entry = piece(page, "A side or bottom sheet");
+  await entry.scrollIntoViewIfNeeded();
+  const phone = entry.locator("iframe").contentFrame();
+
+  /* The window is drawn before it answers a press. */
+  await expect(async () => {
+    await phone
+      .getByRole("button", { name: "Open a sheet" })
+      .click({ timeout: 1000 });
+    await expect(phone.getByRole("dialog")).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.keyboard.press("Escape");
+  await expect(phone.getByRole("dialog")).toHaveCount(0);
+});
+
+test("opens phone windows only as their piece comes near", async ({ page }) => {
+  await openGallery(page);
+  const opened = page.locator("iframe[src]");
+
+  await expect(opened).not.toHaveCount(0);
+  expect(await opened.count()).toBeLessThan(6);
+});
+
+test("says which pieces have no sample", async ({ page }) => {
+  await openGallery(page);
+
+  await expect(
+    piece(page, "Lay a form's fields out").getByText("No sample yet"),
+  ).toBeVisible();
+});
+
+test("draws each piece once on a phone, with no sideways scroll @phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 844, width: 390 });
+  await openGallery(page);
+
+  await expect(
+    piece(page, "The page's main action").getByRole("figure").first(),
+  ).toBeVisible();
+  await expect(page.locator("iframe:visible")).toHaveCount(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    ),
+  ).toBeLessThanOrEqual(0);
+});

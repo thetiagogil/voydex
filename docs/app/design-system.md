@@ -30,14 +30,16 @@ component started from.
 | Retired-design guard     | `scripts/design/check-design-leftovers.mjs` (`npm run design:check`)      |
 | Component gallery        | `/gallery` while developing (`src/features/system/components/gallery`)    |
 
-The component gallery shows every shared component as it is, family by
-family (colours, type, buttons, switches, chips, labels, cards, fields,
-toolbars, overlays), each on the ground it meets. A change to a shared
+The component gallery shows every shared component by its job, in the 11
+families of the `voydex-components` skill, then the colours, type and edges
+they are drawn with. Each piece has its options, what a phone changes and its
+live looks on the ground it meets, on a desktop beside a real 390px window. A
+piece nobody has drawn yet says "No sample yet". A change to a shared
 component is reviewed there before it reaches a screen, and a new shared
-component or variant gets its specimen in the same change. It exists only
-while developing: the published app answers `/gallery` with Not found and
-never loads its code. Product pieces (a Pokémon's card, a Play's card, the
-bars) stay on their own pages.
+component or variant gets its sample in the same change. It exists only while
+developing: the published app answers `/gallery` with Not found and never
+loads its code. Gallery and skill read one list, the catalogue in
+`src/features/system/catalogue`.
 
 Light mode only for now. Tokens are named by role so dark mode can later be a
 second set of values for the same names (`.dark`), without renaming anything.
@@ -947,7 +949,7 @@ Generic icons (arrows, check, plus, close, search) stay the library's.
 - No icon beside a field that already has a label (Nature, Ability, Held
   item), and never an icon, a label, a picture and a name stacked together.
 - `game-icons.test.tsx` fails when a stock icon comes back for one of these
-  ideas. The dev gallery's Icons family shows them all.
+  ideas. The dev gallery shows them all, under Labels and marks.
 
 ## Copy
 

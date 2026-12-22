@@ -1,70 +1,76 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+
 import { PageBand } from "@/shared/components/page/page-band";
 import { PageHeader } from "@/shared/components/page/page-header";
-import { TextLink } from "@/shared/components/actions/text-link";
 
-import { GalleryActions } from "./gallery-actions";
-import { GalleryCards } from "./gallery-cards";
-import { GalleryChoices } from "./gallery-choices";
-import { GalleryFields } from "./gallery-fields";
+import { catalogue } from "../../catalogue/data/catalogue";
+import { CatalogueText } from "./catalogue-text";
+import { GalleryEntry } from "./gallery-entry";
 import { GalleryFoundations } from "./gallery-foundations";
-import { GalleryIcons } from "./gallery-icons";
-import { GalleryMarks } from "./gallery-marks";
-import { GalleryOverlays } from "./gallery-overlays";
+import { GalleryNav } from "./gallery-nav";
+import { GallerySection } from "./gallery-parts";
+import { GalleryPiece, readPiece } from "./gallery-phone";
+import { findSample } from "./samples/gallery-samples";
 
-const families = [
-  { id: "colours", label: "Colours" },
-  { id: "type", label: "Type" },
-  { id: "edges", label: "Edges and shadows" },
-  { id: "buttons", label: "Buttons" },
-  { id: "links", label: "Text links" },
-  { id: "switches", label: "Switches and tabs" },
-  { id: "chips", label: "Chips and choices" },
-  { id: "labels", label: "Labels and marks" },
-  { id: "icons", label: "Icons" },
-  { id: "feedback", label: "Progress and messages" },
-  { id: "heads", label: "Section heads" },
-  { id: "cards", label: "Cards" },
-  { id: "fields", label: "Fields" },
-  { id: "toolbars", label: "Toolbars" },
-  { id: "overlays", label: "Overlays" },
+/* The families, then what every one of them is drawn with. */
+const places = [
+  ...catalogue,
+  { id: "colours", title: "Colours" },
+  { id: "type", title: "Type" },
+  { id: "edges", title: "Edges and shadows" },
 ];
 
-/*
- * Every shared component as it looks today, family by family, each on the
- * ground it meets. The redesign reviews and changes one family at a time
- * here before it reaches a screen. Shown only while developing; product
- * pieces (a Pokémon's card, a Play's card, the bars) stay on their pages.
- */
-export const ComponentGallery = () => (
-  <main className="flex flex-col gap-8 pb-16 [--bar-h:0rem]">
+const GalleryPage = () => (
+  <main className="flex flex-col gap-8 pb-16 [--bar-h:0rem] [--page-width:100rem]">
     <PageBand>
       <PageHeader
         title="Component gallery"
-        description="Every shared component as it is today. Only shown while developing."
+        description="Every shared component by the job it does, on a desktop and on a phone. Only shown while developing."
       />
     </PageBand>
     <div className="page-column grid gap-10 lg:grid-cols-[13rem_minmax(0,1fr)]">
-      <nav aria-label="Families" className="lg:sticky-column">
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 lg:flex-col">
-          {families.map((family) => (
-            <li key={family.id}>
-              <TextLink href={`#${family.id}`} tone="quiet" standalone>
-                {family.label}
-              </TextLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <GalleryNav places={places} />
       <div className="flex min-w-0 flex-col gap-14">
+        {catalogue.map((family) => (
+          <GallerySection
+            key={family.id}
+            id={family.id}
+            title={family.title}
+            description={family.intro && <CatalogueText text={family.intro} />}
+          >
+            {family.entries.map((entry) => (
+              <GalleryEntry key={entry.id} entry={entry} />
+            ))}
+          </GallerySection>
+        ))}
         <GalleryFoundations />
-        <GalleryActions />
-        <GalleryChoices />
-        <GalleryMarks />
-        <GalleryIcons />
-        <GalleryCards />
-        <GalleryFields />
-        <GalleryOverlays />
       </div>
     </div>
   </main>
+);
+
+const GalleryView = () => {
+  const piece = readPiece(useSearchParams());
+  const sample = piece ? findSample(piece) : undefined;
+
+  return piece && sample ? (
+    <GalleryPiece id={piece} sample={sample} />
+  ) : (
+    <GalleryPage />
+  );
+};
+
+/*
+ * The catalogue of shared components, drawn: the 11 families agents read in
+ * the voydex-components skill, each piece with its live looks. A change to a
+ * piece is reviewed here before it reaches a screen. Shown only while
+ * developing.
+ */
+export const ComponentGallery = () => (
+  <Suspense>
+    <GalleryView />
+  </Suspense>
 );

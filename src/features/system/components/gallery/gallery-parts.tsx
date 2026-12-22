@@ -22,7 +22,7 @@ export const GallerySection = ({
   title,
 }: {
   children: ReactNode;
-  description: string;
+  description?: ReactNode;
   id: string;
   title: string;
 }) => (
