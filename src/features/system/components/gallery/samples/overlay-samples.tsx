@@ -2,18 +2,10 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/shared/components/ui/alert-dialog";
 import { Button } from "@/shared/components/ui/button";
 import {
   DropdownMenu,
@@ -41,7 +33,7 @@ import {
 import { Specimen } from "../gallery-parts";
 import type { GallerySamples } from "../gallery-types";
 import {
-  AlertDialogCover,
+  ConfirmDialogCover,
   DropdownMenuCover,
   OfflineDataDialogCover,
   OverlayDialogCover,
@@ -50,6 +42,9 @@ import {
   PopoverCover,
   ToasterCover,
 } from "./overlay-covers";
+
+/* Long enough to see the action wait. */
+const sampleWaitMs = 1500;
 
 const OverlaySheetSample = () => (
   <Specimen
@@ -88,34 +83,76 @@ const OverlayDialogSample = () => (
   </Specimen>
 );
 
-const AlertDialogSample = () => {
-  const [confirming, setConfirming] = useState(false);
+const ConfirmDialogSample = () => {
+  const [open, setOpen] = useState<"danger" | "default" | "fails" | null>(null);
+  const openChange = (next: boolean) => {
+    if (!next) setOpen(null);
+  };
 
   return (
-    <Specimen label="AlertDialog" note="Only asks yes or no">
-      <Button variant="destructive" onClick={() => setConfirming(true)}>
-        Open a confirm
-      </Button>
-      <AlertDialog open={confirming} onOpenChange={setConfirming}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Delete this Play?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Its team, progress and moments go with it. This can&apos;t be
-              undone.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Keep it</AlertDialogCancel>
-            <Button variant="destructive" onClick={() => setConfirming(false)}>
-              Delete Play
-            </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </Specimen>
+    <>
+      <Specimen label="danger" note="Something is lost for good">
+        <Button variant="destructive" onClick={() => setOpen("danger")}>
+          Delete Play
+        </Button>
+        <ConfirmDialog
+          open={open === "danger"}
+          onOpenChange={openChange}
+          title="Delete this Play?"
+          description="Its team, Story, Pokédex and History go with it. This can't be undone."
+          confirmLabel="Delete Play"
+          onConfirm={() => undefined}
+        />
+      </Specimen>
+      <Specimen label="default" note="A question, with nothing lost">
+        <Button variant="secondary" onClick={() => setOpen("default")}>
+          Unlock
+        </Button>
+        <ConfirmDialog
+          open={open === "default"}
+          onOpenChange={openChange}
+          tone="default"
+          title="Unlock this Plan?"
+          description="A Play follows it. When you save, that Play compares against the changed Plan."
+          cancelLabel="Keep it locked"
+          icon={<AppIcon icon={appIcons.actions.unlock} inline="start" />}
+          confirmLabel="Unlock"
+          onConfirm={() => undefined}
+        />
+      </Specimen>
+      <Specimen label="When it fails" note="It waits, then says why">
+        <Button variant="secondary" onClick={() => setOpen("fails")}>
+          Delete tag
+        </Button>
+        <ConfirmDialog
+          open={open === "fails"}
+          onOpenChange={openChange}
+          title="Delete Nuzlocke?"
+          description="2 Plays let it go. This can't be undone."
+          confirmLabel="Delete tag"
+          onConfirm={() =>
+            new Promise((resolve) => {
+              setTimeout(
+                () => resolve("That didn't work. Try again."),
+                sampleWaitMs,
+              );
+            })
+          }
+        />
+      </Specimen>
+    </>
   );
 };
+
+/* The primitive has no look of its own to open: the confirm shows it. */
+const AlertDialogSample = () => (
+  <Specimen
+    label="AlertDialog"
+    note="Never on its own: ConfirmDialog is how it opens"
+  >
+    <p className="copy-body">Its parts are ConfirmDialog&apos;s.</p>
+  </Specimen>
+);
 
 const DropdownMenuSample = () => (
   <Specimen label="DropdownMenu" note="The ⋯ menu of a card or a page">
@@ -422,10 +459,11 @@ export const overlaySamples: GallerySamples = {
     Cover: OverlayDialogCover,
     Sample: OverlayDialogSample,
   },
-  "alert-dialog": {
+  "alert-dialog": { Cover: ConfirmDialogCover, Sample: AlertDialogSample },
+  "confirm-dialog": {
     phoneHeight: 640,
-    Cover: AlertDialogCover,
-    Sample: AlertDialogSample,
+    Cover: ConfirmDialogCover,
+    Sample: ConfirmDialogSample,
   },
   "dropdown-menu": {
     phoneHeight: 480,

@@ -52,7 +52,7 @@ export const OverlayDialogCover = () => (
   </OverPage>
 );
 
-export const AlertDialogCover = () => (
+export const ConfirmDialogCover = () => (
   <OverPage className="items-center justify-center">
     <Card size="sm">
       <p className="copy-strong">Delete this Play?</p>

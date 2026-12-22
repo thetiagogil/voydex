@@ -5,19 +5,6 @@
 
 /* Copies from before the check, each group with the issue that merges it. */
 export const known = [
-  {
-    issue: 591,
-    pieces: [
-      "LibraryDeleteDialog",
-      "PlanActionsMenu",
-      "PlannerRemoveDialog",
-      "PlannerSlotSheet",
-      "PlannerSwitchDialog",
-      "PlannerUnlockDialog",
-      "PlaySettingsDangerSection",
-      "StartFreshButton",
-    ],
-  },
   { issue: 592, pieces: ["PokemonDetailHead", "SiteSectionHead"] },
   { issue: 593, pieces: ["PlanActionsMenu", "PlayActionsMenu"] },
   { issue: 594, pieces: ["AreaHead"] },

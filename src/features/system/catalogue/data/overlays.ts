@@ -14,7 +14,7 @@ export const overlays: CatalogueFamily = {
         { when: "One short thing in the middle", id: "overlay-dialog" },
         {
           when: "A question before something that can't be undone",
-          id: "alert-dialog",
+          id: "confirm-dialog",
         },
         { when: "A few actions", id: "dropdown-menu" },
         { when: "Something small next to its button", id: "popover" },
@@ -50,6 +50,7 @@ export const overlays: CatalogueFamily = {
       names: ["OverlayDialog"],
       options: [
         "`size` `sm` 384, `md` 448, `lg` 512, `xl` 720, `2xl` 880px, `full`",
+        "`role` `alertdialog` for a form that asks before something is lost",
       ],
       phone:
         "Stays a centred dialog, 16px in from the screen's edges. With `fullScreenOnPhone` it fills the screen below 640px, the close button above the content.",
@@ -68,9 +69,24 @@ export const overlays: CatalogueFamily = {
       never: ["A hand-built header with its own close"],
     },
     {
-      id: "alert-dialog",
+      id: "confirm-dialog",
       job: "A confirm that asks before something can't be undone",
-      also: ["confirmation"],
+      also: ["confirmation", "are you sure"],
+      names: ["ConfirmDialog"],
+      options: [
+        "`tone` `danger` (the soft red delete button) or `default` (the main button)",
+        '`cancelLabel`, "Keep it" unless told otherwise',
+        "`icon` before the action's words",
+        "a list of what it touches as `children`",
+        "waits while `onConfirm` runs, and shows the message it gives back",
+      ],
+      phone: "Centred too. Its words centre and its buttons stack below 640px.",
+      never: ["A sheet used as a confirm", "`AlertDialog` parts put together"],
+    },
+    {
+      id: "alert-dialog",
+      level: "inside",
+      job: "The confirm primitive",
       names: [
         "AlertDialog",
         "AlertDialogContent",
@@ -82,9 +98,9 @@ export const overlays: CatalogueFamily = {
         "AlertDialogOverlay",
         "AlertDialogPortal",
       ],
-      options: ["Closes on an answer or Escape"],
-      phone: "Centred too. Its words centre and its buttons stack below 640px.",
-      never: ["A sheet used as a confirm"],
+      options: ["Used inside `ConfirmDialog` only"],
+      phone: "Same on a phone.",
+      never: ["Its own look per screen"],
     },
     {
       id: "sheet",

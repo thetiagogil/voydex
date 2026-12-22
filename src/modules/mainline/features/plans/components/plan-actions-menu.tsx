@@ -15,15 +15,7 @@ import { readPlanFollowersAction } from "@/modules/mainline/features/plans/clien
 import { setPlanArchivedAction } from "@/modules/mainline/features/plans/client/plan-archive-action";
 import { renamePlanAction } from "@/modules/mainline/features/plans/client/plan-rename-action";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/shared/components/ui/alert-dialog";
+import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 import { Button } from "@/shared/components/ui/button";
 import {
   DropdownMenu,
@@ -78,7 +70,6 @@ export const PlanActionsMenu = ({
   const router = useRouter();
   const [isRenameOpen, setIsRenameOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [isWorking, startWorking] = useTransition();
   const plays = usePlayTeamsDialog(() => readPlanFollowersAction(plan.id));
 
@@ -96,23 +87,17 @@ export const PlanActionsMenu = ({
       );
     });
 
-  const deletePlan = () =>
-    startWorking(async () => {
-      const result = await deletePlanAction(plan.id);
+  const deletePlan = async () => {
+    const result = await deletePlanAction(plan.id);
 
-      if (result.status === "error") {
-        setError(result.message);
-        return;
-      }
+    if (result.status === "error") return result.message;
 
-      setIsDeleteOpen(false);
-      toast.success(`${plan.name} deleted`);
+    toast.success(`${plan.name} deleted`);
 
-      if (placement === "planner") {
-        router.push(appRoutes.mainlinePlans);
-        return;
-      }
-    });
+    if (placement === "planner") router.push(appRoutes.mainlinePlans);
+
+    return null;
+  };
 
   return (
     <>
@@ -177,10 +162,7 @@ export const PlanActionsMenu = ({
           <DropdownMenuSeparator />
           <DropdownMenuItem
             variant="destructive"
-            onClick={() => {
-              setError(null);
-              setIsDeleteOpen(true);
-            }}
+            onClick={() => setIsDeleteOpen(true)}
           >
             <AppIcon icon={appIcons.actions.clear} />
             Delete
@@ -216,41 +198,18 @@ export const PlanActionsMenu = ({
         empty="No Play follows this Plan yet."
       />
 
-      <AlertDialog
+      <ConfirmDialog
         open={isDeleteOpen}
-        onOpenChange={(open) => {
-          if (!isWorking) setIsDeleteOpen(open);
-        }}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Delete {plan.name}?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Its Pokémon and their builds go with it.
-              {plan.linkedPlayCount
-                ? ` The ${plan.linkedPlayCount === 1 ? "Play that follows it stops" : `${plan.linkedPlayCount} Plays that follow it stop`} comparing against it.`
-                : ""}{" "}
-              This can&apos;t be undone.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          {error ? (
-            <p role="alert" className="text-danger copy-label">
-              {error}
-            </p>
-          ) : null}
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={isWorking}>Keep it</AlertDialogCancel>
-            <Button
-              type="button"
-              variant="destructive"
-              pending={isWorking}
-              onClick={deletePlan}
-            >
-              Delete Plan
-            </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+        onOpenChange={setIsDeleteOpen}
+        title={`Delete ${plan.name}?`}
+        description={`Its Pokémon and their builds go with it.${
+          plan.linkedPlayCount
+            ? ` The ${plan.linkedPlayCount === 1 ? "Play that follows it stops" : `${plan.linkedPlayCount} Plays that follow it stop`} comparing against it.`
+            : ""
+        } This can't be undone.`}
+        confirmLabel="Delete Plan"
+        onConfirm={deletePlan}
+      />
     </>
   );
 };
