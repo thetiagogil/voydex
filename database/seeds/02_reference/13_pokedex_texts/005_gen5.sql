@@ -212,7 +212,7 @@ VALUES
   -- krabby in black
   (98, 9800, 17, 'It lives in burrows dug on sandy beaches. Its pincers fully grow back if they are broken in battle.'),
   -- kingler in black
-  (99, 9900, 17, 'The larger pincer has 10,000- horsepower strength. However, it is so heavy, it is difficult to aim.'),
+  (99, 9900, 17, 'The larger pincer has 10,000-horsepower strength. However, it is so heavy, it is difficult to aim.'),
   -- voltorb in black
   (100, 10000, 17, 'It looks just like a Poké Ball. It is dangerous because it may electrocute or explode on touch.'),
   -- electrode in black
@@ -230,7 +230,7 @@ VALUES
   -- hitmonchan in black
   (107, 10700, 17, 'The arm-twisting punches it throws pulverize even concrete. It rests after three minutes of fighting.'),
   -- lickitung in black
-  (108, 10800, 17, 'When it extends its over-six-foot- long tongue, its tail quivers. There is a possibility they are connected.'),
+  (108, 10800, 17, 'When it extends its over-six-foot-long tongue, its tail quivers. There is a possibility they are connected.'),
   -- koffing in black
   (109, 10900, 17, 'Lighter-than-air gases in its body keep it aloft. The gases not only smell, they are also explosive.'),
   -- weezing in black
@@ -366,7 +366,7 @@ VALUES
   -- togepi in black
   (175, 17500, 17, 'It transforms the kindness and joy of others into happiness, which it stores in its shell.'),
   -- togetic in black
-  (176, 17600, 17, 'To share its happiness, it flies around the world seeking kind- hearted people.'),
+  (176, 17600, 17, 'To share its happiness, it flies around the world seeking kind-hearted people.'),
   -- natu in black
   (177, 17700, 17, 'It picks food from cactus plants, deftly avoiding buds and spines. It seems to skip about to move.'),
   -- xatu in black
@@ -924,7 +924,7 @@ VALUES
   -- toxicroak in black
   (454, 45400, 17, 'It has a poison sac at its throat. When it croaks, the stored poison is churned for greater potency.'),
   -- carnivine in black
-  (455, 45500, 17, 'It binds itself to trees in marshes. It attracts prey with its sweet- smelling drool and gulps them down.'),
+  (455, 45500, 17, 'It binds itself to trees in marshes. It attracts prey with its sweet-smelling drool and gulps them down.'),
   -- finneon in black
   (456, 45600, 17, 'The line running down its side can store sunlight. It shines vividly at night.'),
   -- lumineon in black
@@ -1510,7 +1510,7 @@ VALUES
   -- krabby in white
   (98, 9800, 18, 'It lives in burrows dug on sandy beaches. Its pincers fully grow back if they are broken in battle.'),
   -- kingler in white
-  (99, 9900, 18, 'The larger pincer has 10,000- horsepower strength. However, it is so heavy, it is difficult to aim.'),
+  (99, 9900, 18, 'The larger pincer has 10,000-horsepower strength. However, it is so heavy, it is difficult to aim.'),
   -- voltorb in white
   (100, 10000, 18, 'It looks just like a Poké Ball. It is dangerous because it may electrocute or explode on touch.'),
   -- electrode in white
@@ -1528,7 +1528,7 @@ VALUES
   -- hitmonchan in white
   (107, 10700, 18, 'The arm-twisting punches it throws pulverize even concrete. It rests after three minutes of fighting.'),
   -- lickitung in white
-  (108, 10800, 18, 'When it extends its over-six-foot- long tongue, its tail quivers. There is a possibility they are connected.'),
+  (108, 10800, 18, 'When it extends its over-six-foot-long tongue, its tail quivers. There is a possibility they are connected.'),
   -- koffing in white
   (109, 10900, 18, 'Lighter-than-air gases in its body keep it aloft. The gases not only smell, they are also explosive.'),
   -- weezing in white
@@ -1664,7 +1664,7 @@ VALUES
   -- togepi in white
   (175, 17500, 18, 'It transforms the kindness and joy of others into happiness, which it stores in its shell.'),
   -- togetic in white
-  (176, 17600, 18, 'To share its happiness, it flies around the world seeking kind- hearted people.'),
+  (176, 17600, 18, 'To share its happiness, it flies around the world seeking kind-hearted people.'),
   -- natu in white
   (177, 17700, 18, 'It picks food from cactus plants, deftly avoiding buds and spines. It seems to skip about to move.'),
   -- xatu in white
@@ -2222,7 +2222,7 @@ VALUES
   -- toxicroak in white
   (454, 45400, 18, 'It has a poison sac at its throat. When it croaks, the stored poison is churned for greater potency.'),
   -- carnivine in white
-  (455, 45500, 18, 'It binds itself to trees in marshes. It attracts prey with its sweet- smelling drool and gulps them down.'),
+  (455, 45500, 18, 'It binds itself to trees in marshes. It attracts prey with its sweet-smelling drool and gulps them down.'),
   -- finneon in white
   (456, 45600, 18, 'The line running down its side can store sunlight. It shines vividly at night.'),
   -- lumineon in white
@@ -2808,7 +2808,7 @@ VALUES
   -- krabby in black-2
   (98, 9800, 19, 'It lives in burrows dug on sandy beaches. Its pincers fully grow back if they are broken in battle.'),
   -- kingler in black-2
-  (99, 9900, 19, 'The larger pincer has 10,000- horsepower strength. However, it is so heavy, it is difficult to aim.'),
+  (99, 9900, 19, 'The larger pincer has 10,000-horsepower strength. However, it is so heavy, it is difficult to aim.'),
   -- voltorb in black-2
   (100, 10000, 19, 'It looks just like a Poké Ball. It is dangerous because it may electrocute or explode on contact.'),
   -- electrode in black-2
@@ -2962,7 +2962,7 @@ VALUES
   -- togepi in black-2
   (175, 17500, 19, 'It transforms the kindness and joy of others into happiness, which it stores in its shell.'),
   -- togetic in black-2
-  (176, 17600, 19, 'To share its happiness, it flies around the world seeking kind- hearted people.'),
+  (176, 17600, 19, 'To share its happiness, it flies around the world seeking kind-hearted people.'),
   -- natu in black-2
   (177, 17700, 19, 'It picks food from cactus plants, deftly avoiding buds and spines. It seems to skip about to move.'),
   -- xatu in black-2
@@ -4106,7 +4106,7 @@ VALUES
   -- krabby in white-2
   (98, 9800, 20, 'It lives in burrows dug on sandy beaches. Its pincers fully grow back if they are broken in battle.'),
   -- kingler in white-2
-  (99, 9900, 20, 'The larger pincer has 10,000- horsepower strength. However, it is so heavy, it is difficult to aim.'),
+  (99, 9900, 20, 'The larger pincer has 10,000-horsepower strength. However, it is so heavy, it is difficult to aim.'),
   -- voltorb in white-2
   (100, 10000, 20, 'It looks just like a Poké Ball. It is dangerous because it may electrocute or explode on contact.'),
   -- electrode in white-2
@@ -4260,7 +4260,7 @@ VALUES
   -- togepi in white-2
   (175, 17500, 20, 'It transforms the kindness and joy of others into happiness, which it stores in its shell.'),
   -- togetic in white-2
-  (176, 17600, 20, 'To share its happiness, it flies around the world seeking kind- hearted people.'),
+  (176, 17600, 20, 'To share its happiness, it flies around the world seeking kind-hearted people.'),
   -- natu in white-2
   (177, 17700, 20, 'It picks food from cactus plants, deftly avoiding buds and spines. It seems to skip about to move.'),
   -- xatu in white-2

@@ -290,7 +290,7 @@ VALUES
   -- porygon in ruby
   (137, 13700, 7, 'PORYGON is capable of reverting itself entirely back to program data and entering cyberspace. This POKéMON is copy-protected so it cannot be duplicated by copying.'),
   -- omanyte in ruby
-  (138, 13800, 7, 'OMANYTE is one of the ancient and long- since-extinct POKéMON that have been regenerated from fossils by people. If attacked by an enemy, it withdraws itself inside its hard shell.'),
+  (138, 13800, 7, 'OMANYTE is one of the ancient and long-since-extinct POKéMON that have been regenerated from fossils by people. If attacked by an enemy, it withdraws itself inside its hard shell.'),
   -- omastar in ruby
   (139, 13900, 7, 'OMASTAR uses its tentacles to capture its prey. It is believed to have become extinct because its shell grew too large and heavy, causing its movements to become too slow and ponderous.'),
   -- kabuto in ruby
@@ -434,7 +434,7 @@ VALUES
   -- snubbull in ruby
   (209, 20900, 7, 'By baring its fangs and making a scary face, SNUBBULL sends smaller POKéMON scurrying away in terror. However, this POKéMON seems a little sad at making its foes flee.'),
   -- granbull in ruby
-  (210, 21000, 7, 'GRANBULL has a particularly well- developed lower jaw. The enormous fangs are heavy, causing the POKéMON to tip its head back for balance. Unless it is startled, it will not try to bite indiscriminately.'),
+  (210, 21000, 7, 'GRANBULL has a particularly well-developed lower jaw. The enormous fangs are heavy, causing the POKéMON to tip its head back for balance. Unless it is startled, it will not try to bite indiscriminately.'),
   -- qwilfish in ruby
   (211, 21100, 7, 'QWILFISH sucks in water, inflating itself. This POKéMON uses the pressure of the water it swallowed to shoot toxic quills all at once from all over its body. It finds swimming somewhat challenging.'),
   -- scizor in ruby
@@ -686,7 +686,7 @@ VALUES
   -- zangoose in ruby
   (335, 33500, 7, 'Memories of battling its arch-rival SEVIPER are etched into every cell of ZANGOOSE’s body. This POKéMON adroitly dodges attacks with incredible agility.'),
   -- seviper in ruby
-  (336, 33600, 7, 'SEVIPER shares a generations-long feud with ZANGOOSE. The scars on its body are evidence of vicious battles. This POKéMON attacks using its sword- edged tail.'),
+  (336, 33600, 7, 'SEVIPER shares a generations-long feud with ZANGOOSE. The scars on its body are evidence of vicious battles. This POKéMON attacks using its sword-edged tail.'),
   -- lunatone in ruby
   (337, 33700, 7, 'LUNATONE was discovered at a location where a meteorite fell. As a result, some people theorize that this POKéMON came from space. However, no one has been able to prove this theory so far.'),
   -- solrock in ruby
@@ -872,7 +872,7 @@ VALUES
   -- golbat in sapphire
   (42, 4200, 8, 'GOLBAT bites down on prey with its four fangs and drinks the victim’s blood. It becomes active on inky dark moonless nights, flying around to attack people and POKéMON.'),
   -- oddish in sapphire
-  (43, 4300, 8, 'ODDISH searches for fertile, nutrient- rich soil, then plants itself. During the daytime, while it is planted, this POKéMON’s feet are thought to change shape and become similar to the roots of trees.'),
+  (43, 4300, 8, 'ODDISH searches for fertile, nutrient-rich soil, then plants itself. During the daytime, while it is planted, this POKéMON’s feet are thought to change shape and become similar to the roots of trees.'),
   -- gloom in sapphire
   (44, 4400, 8, 'From its mouth GLOOM drips honey that smells absolutely horrible. Apparently, it loves the horrid stench. It sniffs the noxious fumes and then drools even more of its honey.'),
   -- vileplume in sapphire
@@ -962,7 +962,7 @@ VALUES
   -- dewgong in sapphire
   (87, 8700, 8, 'DEWGONG loves to snooze on bitterly cold ice. The sight of this POKéMON sleeping on a glacier was mistakenly thought to be a mermaid by a mariner long ago.'),
   -- grimer in sapphire
-  (88, 8800, 8, 'GRIMER emerged from the sludge that settled on a polluted seabed. This POKéMON loves anything filthy. It constantly leaks a horribly germ- infested fluid from all over its body.'),
+  (88, 8800, 8, 'GRIMER emerged from the sludge that settled on a polluted seabed. This POKéMON loves anything filthy. It constantly leaks a horribly germ-infested fluid from all over its body.'),
   -- muk in sapphire
   (89, 8900, 8, 'This POKéMON’s favorite food is anything that is repugnantly filthy. In dirty towns where people think nothing of throwing away litter on the streets, MUK are certain to gather.'),
   -- shellder in sapphire
@@ -1062,7 +1062,7 @@ VALUES
   -- porygon in sapphire
   (137, 13700, 8, 'PORYGON is capable of reverting itself entirely back to program data and entering cyberspace. This POKéMON is copy-protected so it cannot be duplicated by copying.'),
   -- omanyte in sapphire
-  (138, 13800, 8, 'OMANYTE is one of the ancient and long- since-extinct POKéMON that have been regenerated from fossils by people. If attacked by an enemy, it withdraws itself inside its hard shell.'),
+  (138, 13800, 8, 'OMANYTE is one of the ancient and long-since-extinct POKéMON that have been regenerated from fossils by people. If attacked by an enemy, it withdraws itself inside its hard shell.'),
   -- omastar in sapphire
   (139, 13900, 8, 'OMASTAR uses its tentacles to capture its prey. It is believed to have become extinct because its shell grew too large and heavy, causing its movements to become too slow and ponderous.'),
   -- kabuto in sapphire
@@ -1206,7 +1206,7 @@ VALUES
   -- snubbull in sapphire
   (209, 20900, 8, 'By baring its fangs and making a scary face, SNUBBULL sends smaller POKéMON scurrying away in terror. However, this POKéMON seems a little sad at making its foes flee.'),
   -- granbull in sapphire
-  (210, 21000, 8, 'GRANBULL has a particularly well- developed lower jaw. The enormous fangs are heavy, causing the POKéMON to tip its head back for balance. Unless it is startled, it will not try to bite indiscriminately.'),
+  (210, 21000, 8, 'GRANBULL has a particularly well-developed lower jaw. The enormous fangs are heavy, causing the POKéMON to tip its head back for balance. Unless it is startled, it will not try to bite indiscriminately.'),
   -- qwilfish in sapphire
   (211, 21100, 8, 'QWILFISH sucks in water, inflating itself. This POKéMON uses the pressure of the water it swallowed to shoot toxic quills all at once from all over its body. It finds swimming somewhat challenging.'),
   -- scizor in sapphire
@@ -1458,7 +1458,7 @@ VALUES
   -- zangoose in sapphire
   (335, 33500, 8, 'ZANGOOSE usually stays on all fours, but when angered, it gets up on its hind legs and extends its claws. This POKéMON shares a bitter rivalry with SEVIPER that dates back over generations.'),
   -- seviper in sapphire
-  (336, 33600, 8, 'SEVIPER’s swordlike tail serves two purposes - it slashes foes and douses them with secreted poison. This POKéMON will not give up its long- running blood feud with ZANGOOSE.'),
+  (336, 33600, 8, 'SEVIPER’s swordlike tail serves two purposes - it slashes foes and douses them with secreted poison. This POKéMON will not give up its long-running blood feud with ZANGOOSE.'),
   -- lunatone in sapphire
   (337, 33700, 8, 'LUNATONE becomes active around the time of the full moon. Instead of walking, it moves by floating in midair. The POKéMON’s intimidating red eyes cause all those who see it to become transfixed with fear.'),
   -- solrock in sapphire
@@ -1496,7 +1496,7 @@ VALUES
   -- banette in sapphire
   (354, 35400, 8, 'A cursed energy permeated the stuffing of a discarded and forgotten plush doll, giving it new life as BANETTE. The POKéMON’s energy would escape if it were to ever open its mouth.'),
   -- duskull in sapphire
-  (355, 35500, 8, 'DUSKULL wanders lost among the deep darkness of midnight. There is an oft- told admonishment given to misbehaving children that this POKéMON will spirit away bad children who earn scoldings from their mothers.'),
+  (355, 35500, 8, 'DUSKULL wanders lost among the deep darkness of midnight. There is an oft-told admonishment given to misbehaving children that this POKéMON will spirit away bad children who earn scoldings from their mothers.'),
   -- dusclops in sapphire
   (356, 35600, 8, 'DUSCLOPS absorbs anything, however large the object may be. This POKéMON hypnotizes its foe by waving its hands in a macabre manner and by bringing its single eye to bear. The hypnotized foe is made to do DUSCLOPS’s bidding.'),
   -- tropius in sapphire
@@ -1620,11 +1620,11 @@ VALUES
   -- nidorina in firered
   (30, 3000, 9, 'The female has a gentle temperament. It emits ultrasonic cries that have the power to befuddle foes.'),
   -- nidoqueen in firered
-  (31, 3100, 9, 'The body is covered by stiff, needle- like scales. If it becomes excited, the needles bristle outwards.'),
+  (31, 3100, 9, 'The body is covered by stiff, needle-like scales. If it becomes excited, the needles bristle outwards.'),
   -- nidoran-m in firered
   (32, 3200, 9, 'Its large ears are flapped like wings when it is listening to distant sounds. It extends toxic barbs when angered.'),
   -- nidorino in firered
-  (33, 3300, 9, 'It is easily angered. By swinging its well- developed horn wildly, it can even punch through diamond.'),
+  (33, 3300, 9, 'It is easily angered. By swinging its well-developed horn wildly, it can even punch through diamond.'),
   -- nidoking in firered
   (34, 3400, 9, 'It is recognized by its rock-hard hide and its extended horn. Be careful with the horn as it contains venom.'),
   -- clefairy in firered
@@ -1642,7 +1642,7 @@ VALUES
   -- zubat in firered
   (41, 4100, 9, 'It has no eyes. Instead, it relies on its ultrasonic cries for echo location to flit about in darkness.'),
   -- golbat in firered
-  (42, 4200, 9, 'It clamps down on its prey with needle- sharp fangs and drains over 10 ounces of blood in one gulp.'),
+  (42, 4200, 9, 'It clamps down on its prey with needle-sharp fangs and drains over 10 ounces of blood in one gulp.'),
   -- oddish in firered
   (43, 4300, 9, 'Its scientific name is “Oddium Wanderus.” At night, it is said to walk nearly 1,000 feet on its two roots.'),
   -- gloom in firered
@@ -1756,13 +1756,13 @@ VALUES
   -- krabby in firered
   (98, 9800, 9, 'It can be found near the sea. The large pincers grow back if they are torn out of their sockets.'),
   -- kingler in firered
-  (99, 9900, 9, 'Its large and hard pincer has 10,000- horsepower strength. However, being so big, it is unwieldy to move.'),
+  (99, 9900, 9, 'Its large and hard pincer has 10,000-horsepower strength. However, being so big, it is unwieldy to move.'),
   -- voltorb in firered
   (100, 10000, 9, 'A life-form whose identity is unknown. It is said to SCREECH or suddenly SELFDESTRUCT.'),
   -- electrode in firered
   (101, 10100, 9, 'It explodes in response to even minor stimuli. It is feared, with the nickname of “The Bomb Ball.”'),
   -- exeggcute in firered
-  (102, 10200, 9, 'Even though it appears to be eggs of some sort, it was discovered to be a life- form more like plant seeds.'),
+  (102, 10200, 9, 'Even though it appears to be eggs of some sort, it was discovered to be a life-form more like plant seeds.'),
   -- exeggutor in firered
   (103, 10300, 9, 'It is called “The Walking Tropical Rainforest.” Each of the nuts has a face and a will of its own.'),
   -- cubone in firered
@@ -1822,7 +1822,7 @@ VALUES
   -- lapras in firered
   (131, 13100, 9, 'Its high intelligence enables it to understand human speech. It likes to ferry people on its back.'),
   -- ditto in firered
-  (132, 13200, 9, 'It can freely recombine its own cellular structure to transform into other life- forms.'),
+  (132, 13200, 9, 'It can freely recombine its own cellular structure to transform into other life-forms.'),
   -- eevee in firered
   (133, 13300, 9, 'An extremely rare POKéMON that may evolve in a number of different ways depending on stimuli.'),
   -- vaporeon in firered
@@ -2174,7 +2174,7 @@ VALUES
   -- meditite in firered
   (307, 30700, 9, 'It never skips its daily yoga training. It heightens its inner strength through meditation.'),
   -- medicham in firered
-  (308, 30800, 9, 'It elegantly avoids attacks with dance- like steps, then launches a devastating blow in the same motion.'),
+  (308, 30800, 9, 'It elegantly avoids attacks with dance-like steps, then launches a devastating blow in the same motion.'),
   -- electrike in firered
   (309, 30900, 9, 'It stores static electricity in its fur for discharging. It gives off sparks if a storm approaches.'),
   -- manectric in firered
@@ -2348,7 +2348,7 @@ VALUES
   -- wartortle in leafgreen
   (8, 800, 10, 'It often hides in water to stalk unwary prey. For fast swimming, it moves its ears to maintain balance.'),
   -- blastoise in leafgreen
-  (9, 900, 10, 'The pressurized water jets on this brutal POKéMON’s shell are used for high- speed tackles.'),
+  (9, 900, 10, 'The pressurized water jets on this brutal POKéMON’s shell are used for high-speed tackles.'),
   -- caterpie in leafgreen
   (10, 1000, 10, 'Its short feet are tipped with suction pads that enable it to tirelessly climb slopes and walls.'),
   -- metapod in leafgreen
@@ -2404,7 +2404,7 @@ VALUES
   -- clefable in leafgreen
   (36, 3600, 10, 'A timid fairy POKéMON that is rarely seen, it will run and hide the moment it senses people.'),
   -- vulpix in leafgreen
-  (37, 3700, 10, 'When it is born, it has just one snow- white tail. The tail splits from its tip as it grows older.'),
+  (37, 3700, 10, 'When it is born, it has just one snow-white tail. The tail splits from its tip as it grows older.'),
   -- ninetales in leafgreen
   (38, 3800, 10, 'Very smart and very vengeful. Grabbing one of its many tails could result in a 1,000-year curse.'),
   -- jigglypuff in leafgreen
@@ -2630,7 +2630,7 @@ VALUES
   -- dragonite in leafgreen
   (149, 14900, 10, 'Only a very few people ever see this POKéMON. Its intelligence is said to match that of humans.'),
   -- mewtwo in leafgreen
-  (150, 15000, 10, 'It was created by a scientist after years of horrific gene-splicing and DNA- engineering experiments.'),
+  (150, 15000, 10, 'It was created by a scientist after years of horrific gene-splicing and DNA-engineering experiments.'),
   -- mew in leafgreen
   (151, 15100, 10, 'So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.'),
   -- chikorita in leafgreen
@@ -2740,7 +2740,7 @@ VALUES
   -- pineco in leafgreen
   (204, 20400, 10, 'It likes to make its shell thicker by adding layers of tree bark. The extra weight doesn’t bother it.'),
   -- forretress in leafgreen
-  (205, 20500, 10, 'Its entire body is shielded by a steel- hard shell. What lurks inside the armor is a total mystery.'),
+  (205, 20500, 10, 'Its entire body is shielded by a steel-hard shell. What lurks inside the armor is a total mystery.'),
   -- dunsparce in leafgreen
   (206, 20600, 10, 'When spotted, this POKéMON escapes backward by furiously boring into the ground with its tail.'),
   -- gligar in leafgreen
@@ -2946,7 +2946,7 @@ VALUES
   -- meditite in leafgreen
   (307, 30700, 10, 'It never skips its daily yoga training. It heightens its inner strength through meditation.'),
   -- medicham in leafgreen
-  (308, 30800, 10, 'It elegantly avoids attacks with dance- like steps, then launches a devastating blow in the same motion.'),
+  (308, 30800, 10, 'It elegantly avoids attacks with dance-like steps, then launches a devastating blow in the same motion.'),
   -- electrike in leafgreen
   (309, 30900, 10, 'It stores static electricity in its fur for discharging. It gives off sparks if a storm approaches.'),
   -- manectric in leafgreen
@@ -3160,7 +3160,7 @@ VALUES
   -- sandslash in emerald
   (28, 2800, 11, 'It curls up in a ball to protect itself from enemy attacks. It also curls up to prevent heatstroke during the daytime when temperatures rise sharply.'),
   -- nidoran-f in emerald
-  (29, 2900, 11, 'Its highly toxic barbs are thought to have developed as protection for this small- bodied POKéMON. When enraged, it releases a horrible toxin from its horn.'),
+  (29, 2900, 11, 'Its highly toxic barbs are thought to have developed as protection for this small-bodied POKéMON. When enraged, it releases a horrible toxin from its horn.'),
   -- nidorina in emerald
   (30, 3000, 11, 'When it is with its friends or family, its barbs are tucked away to prevent injury. It appears to become nervous if separated from the others.'),
   -- nidoqueen in emerald
@@ -3376,7 +3376,7 @@ VALUES
   -- flareon in emerald
   (136, 13600, 11, 'FLAREON’s fluffy fur releases heat into the air so that its body does not get excessively hot. Its body temperature can rise to a maximum of 1,650 degrees F.'),
   -- porygon in emerald
-  (137, 13700, 11, 'It is capable of reverting itself entirely back to program data in order to enter cyberspace. A PORYGON is copy- protected so it cannot be duplicated.'),
+  (137, 13700, 11, 'It is capable of reverting itself entirely back to program data in order to enter cyberspace. A PORYGON is copy-protected so it cannot be duplicated.'),
   -- omanyte in emerald
   (138, 13800, 11, 'One of the ancient and long-since-extinct POKéMON that have been regenerated from fossils by humans. If attacked, it withdraws into its hard shell.'),
   -- omastar in emerald
@@ -3550,7 +3550,7 @@ VALUES
   -- remoraid in emerald
   (223, 22300, 11, 'A REMORAID uses its abdominal muscles to forcefully expel swallowed water, then shoot down flying prey. When evolution approaches, it travels down rivers.'),
   -- octillery in emerald
-  (224, 22400, 11, 'It ensnares its foe with its suction- cupped tentacles before delivering the finishing blow. If the foe turns out to be too strong, it spews ink to escape.'),
+  (224, 22400, 11, 'It ensnares its foe with its suction-cupped tentacles before delivering the finishing blow. If the foe turns out to be too strong, it spews ink to escape.'),
   -- delibird in emerald
   (225, 22500, 11, 'It carries food bundled up in its tail. There was a famous explorer who managed to scale Mt. Everest thanks to a DELIBIRD sharing its food.'),
   -- mantine in emerald
@@ -3630,7 +3630,7 @@ VALUES
   -- zigzagoon in emerald
   (263, 26300, 11, 'Rubbing its nose against the ground, it always wanders about back and forth in search of something. It is distinguished by the zigzag footprints it leaves.'),
   -- linoone in emerald
-  (264, 26400, 11, 'It is exceedingly fast if it only has to run in a straight line. When it spots pond- dwelling prey underwater, it quickly leaps in and catches it with its sharp claws.'),
+  (264, 26400, 11, 'It is exceedingly fast if it only has to run in a straight line. When it spots pond-dwelling prey underwater, it quickly leaps in and catches it with its sharp claws.'),
   -- wurmple in emerald
   (265, 26500, 11, 'It sticks to tree branches and eats leaves. The thread it spits from its mouth, which becomes gooey when it touches air, slows the movement of its foes.'),
   -- silcoon in emerald
@@ -3718,7 +3718,7 @@ VALUES
   -- meditite in emerald
   (307, 30700, 11, 'It continually meditates for hours every day. As a result of rigorous and dedicated yoga training, it has tempered its spiritual power so much it can fly.'),
   -- medicham in emerald
-  (308, 30800, 11, 'Through crushingly harsh yoga training, it gained the power to foretell its foe’s actions. It battles with elegant, dance- like movement.'),
+  (308, 30800, 11, 'Through crushingly harsh yoga training, it gained the power to foretell its foe’s actions. It battles with elegant, dance-like movement.'),
   -- electrike in emerald
   (309, 30900, 11, 'It generates electricity using friction from the atmosphere. In seasons with especially arid air, its entire body blazes with violent showers of sparks.'),
   -- manectric in emerald

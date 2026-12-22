@@ -98,21 +98,31 @@ sources remain authoritative for game-specific mechanics and availability.
   words about a form, verbatim and keyed by version (Sword and Shield never
   share a text; Red and Blue always do), from the games' text data: the
   PokeAPI snapshot of it for Red / Blue to Scarlet / Violet (species rows),
-  and the text dumps of Ultra Sun / Ultra Moon, Let's Go, Sword / Shield and
-  Legends: Z-A (Mega Dimension included), whose Z-A rows are the per-form
-  ones (Megas included). Brilliant Diamond / Shining Pearl reuse Diamond /
-  Pearl's. The per-form entries of Sun / Moon to Scarlet / Violet (Alolan,
-  Galarian, Hisuian and Paldean forms, caps, cloaks, patterns, Gigantamax,
-  Megas in Sun / Moon and Ultra Sun / Ultra Moon) come from Bulbapedia's
-  per-form listing of each page, with the games' curly apostrophes restored;
-  a species-level entry Let's Go or Scarlet / Violet gives an older species
-  that the snapshot lacks comes from Bulbapedia or Serebii, and where two
-  sources have the same row they match. A species-level text lands on the
-  default form, unless the game never hands that form out (Kantonian
-  Growlithe in Legends: Arceus): then it sits on the form the game has. A
-  form without its own row reads its species' default form. Platinum's and
-  Black 2 / White 2's form-specific entries (Origin Forme, Black Kyurem) are
-  not separated yet.
+  and the text files of Ultra Sun / Ultra Moon, Let's Go, Sword / Shield,
+  Brilliant Diamond / Shining Pearl (which reword 189 of Diamond / Pearl's
+  493), Legends: Arceus, Scarlet / Violet (as released) and Legends: Z-A
+  (Mega Dimension included), whose Z-A rows are the per-form ones (Megas
+  included). Sun / Moon's per-form entries and the ones The Teal Mask and The
+  Indigo Disk added come from Bulbapedia's and Serebii's per-form listings. A
+  species-level text lands on the default form, unless the game never hands
+  that form out (Kantonian Growlithe in Legends: Arceus): then it sits on the
+  form the game has. A form without its own row reads its species' default
+  form.
+- Every text was read again on 2026-12-22 (#575, part 5): Red to SoulSilver
+  against the games' decompiled text, the games above against their text
+  files, and Diamond to Legends: Z-A against Serebii, with Bulbapedia as the
+  third reading where two disagreed. How a text is written follows the game:
+  a hyphen where the game breaks the line joins without a space, curly quotes
+  from Ruby / Sapphire on, and a missing final period stays missing (Froslass
+  in SoulSilver, Kalos Cap Pikachu in Shield). Kept on purpose:
+  - Platinum and Black 2 / White 2 have one entry per species, so Origin
+    Forme Giratina and Black or White Kyurem read their species' entry.
+  - Koraidon and Miraidon have a second entry in Scarlet / Violet for their
+    other build. Voydex has one form of each, with the first entry.
+  - The females of Unfezant (Sword), Frillish (Shield) and Jellicent (both)
+    have their own entry. Voydex has no form for them, so the male's shows.
+  - Mew and Mewtwo have no entry in Sword / Shield's text file, so they have
+    no row there.
 - A Pokédex entry's `display_form_id` is the form the dex shows: in the
   dex's own version group, a regional variant that the game hands out better
   than the default (wild or set encounters, starters and raids over gifts,

@@ -392,7 +392,7 @@ VALUES
   -- donphan in scarlet
   (232, 23200, 36, 'Donphan is covered in tough hide, so even being hit by a car won’t faze this Pokémon. However, it is extremely susceptible to rain.'),
   -- porygon2 in scarlet
-  (233, 23300, 36, 'This artificial Pokémon evolved thanks to cutting- edge science. It sometimes displays behavior that is not in its programming.'),
+  (233, 23300, 36, 'This artificial Pokémon evolved thanks to cutting-edge science. It sometimes displays behavior that is not in its programming.'),
   -- stantler in scarlet
   (234, 23400, 36, 'This Pokémon apparently used to live in much harsher environments, and thus it once had stronger psychic powers than it does now.'),
   -- smeargle in scarlet
@@ -508,7 +508,7 @@ VALUES
   -- grumpig in scarlet
   (326, 32600, 36, 'It can perform odd dance steps to influence foes. Its style of dancing became hugely popular overseas.'),
   -- trapinch in scarlet
-  (328, 32800, 36, 'This Pokémon lives in arid deserts. It patiently awaits prey inside its funnel- shaped nest.'),
+  (328, 32800, 36, 'This Pokémon lives in arid deserts. It patiently awaits prey inside its funnel-shaped nest.'),
   -- vibrava in scarlet
   (329, 32900, 36, 'Rather than using its underdeveloped wings for flight, it rubs them together, emitting ultrasonic waves to attack its enemies.'),
   -- flygon in scarlet
@@ -536,7 +536,7 @@ VALUES
   -- feebas in scarlet
   (349, 34900, 36, 'This tough Pokémon is perfectly fine even in dirty water. However, due to its ragged, shabby appearance, it isn’t popular.'),
   -- milotic in scarlet
-  (350, 35000, 36, 'Its lovely scales are described as rainbow- colored. They change color depending on the viewing angle.'),
+  (350, 35000, 36, 'Its lovely scales are described as rainbow-colored. They change color depending on the viewing angle.'),
   -- shuppet in scarlet
   (353, 35300, 36, 'It loves to feed on feelings like envy and malice. Its upright horn catches the emotions of people.'),
   -- banette in scarlet
@@ -762,7 +762,7 @@ VALUES
   -- leavanny in scarlet
   (542, 54200, 36, 'This gentle Pokémon has strong protective instincts. The leaves on its arms are sharp enough to slice a thick tree in half with one stroke.'),
   -- cottonee in scarlet
-  (546, 54600, 36, 'Pillows and beds stuffed with cotton exhaled by Cottonee are soft and puffy, light and airy- altogether top quality.'),
+  (546, 54600, 36, 'Pillows and beds stuffed with cotton exhaled by Cottonee are soft and puffy, light and airy—altogether top quality.'),
   -- whimsicott in scarlet
   (547, 54700, 36, 'Like the wind, it can slip through any gap, no matter how small. It leaves balls of white fluff behind.'),
   -- petilil in scarlet
@@ -1120,7 +1120,7 @@ VALUES
   -- salazzle in scarlet
   (758, 75800, 36, 'Salazzle makes its opponents light-headed with poisonous gas, then captivates them with alluring movements to turn them into loyal servants.'),
   -- bounsweet in scarlet
-  (761, 76100, 36, 'Its sweat is sweet, like syrup made from boiled- down fruit. Because of this, Bounsweet was highly valued in the past, when sweeteners were scarce.'),
+  (761, 76100, 36, 'Its sweat is sweet, like syrup made from boiled-down fruit. Because of this, Bounsweet was highly valued in the past, when sweeteners were scarce.'),
   -- steenee in scarlet
   (762, 76200, 36, 'Steenee spreads a sweet scent that makes others feel invigorated. This same scent is popular for antiperspirants.'),
   -- tsareena in scarlet
@@ -1164,7 +1164,7 @@ VALUES
   -- hakamo-o in scarlet
   (783, 78300, 36, 'It gets into fistfights so intense that the scales on its arms peel off. Bare arms are a sign of valiance.'),
   -- kommo-o in scarlet
-  (784, 78400, 36, 'It lets its arm hang, and then-quick as a flash- swings upward to land its specialty punch and send the opponent flying high into the sky.'),
+  (784, 78400, 36, 'It lets its arm hang, and then—quick as a flash—swings upward to land its specialty punch and send the opponent flying high into the sky.'),
   -- grookey in scarlet
   (810, 81000, 36, 'The stick Grookey holds has grown harder and more flexible after soaking in the energy that emanates from inside Grookey’s body.'),
   -- thwackey in scarlet
@@ -1441,6 +1441,8 @@ VALUES
   (963, 96300, 36, 'It likes playing with others of its kind using the water ring on its tail. It uses ultrasonic waves to sense the emotions of other living creatures.'),
   -- palafin in scarlet
   (964, 96400, 36, 'This Pokémon changes its appearance if it hears its allies calling for help. Palafin will never show anybody its moment of transformation.'),
+  -- palafin-hero in scarlet
+  (964, 96401, 36, 'This Pokémon’s ancient genes have awakened. It is now so extraordinarily strong that it can easily lift a cruise ship with one fin.'),
   -- varoom in scarlet
   (965, 96500, 36, 'It is said that this Pokémon was born when an unknown poison Pokémon entered and inspirited an engine left at a scrap-processing factory.'),
   -- revavroom in scarlet
@@ -1470,7 +1472,7 @@ VALUES
   -- tatsugiri in scarlet
   (978, 97800, 36, 'This is a small dragon Pokémon. It lives inside the mouth of Dondozo to protect itself from enemies on the outside.'),
   -- tatsugiri-droopy in scarlet
-  (978, 97801, 36, 'This species'' differing colors and patterns are apparently the result of Tatsugiri changing itself to suit the preferences of the prey it lures in.'),
+  (978, 97801, 36, 'This species’ differing colors and patterns are apparently the result of Tatsugiri changing itself to suit the preferences of the prey it lures in.'),
   -- tatsugiri-stretchy in scarlet
   (978, 97802, 36, 'Bird Pokémon are its main prey. This Pokémon knows it’s weak, so it hunts with a partner.'),
   -- annihilape in scarlet
@@ -1579,6 +1581,10 @@ VALUES
   (1023, 102300, 36, 'It resembles a mysterious object introduced in a paranormal magazine as a cutting-edge weapon shaped like a Cobalion.'),
   -- terapagos in scarlet
   (1024, 102400, 36, 'Terapagos protects itself using its power to transform energy into hard crystals. This Pokémon is the source of the Terastal phenomenon.'),
+  -- terapagos-terastal in scarlet
+  (1024, 102401, 36, 'Upon sensing danger, it prepares itself for battle by creating a sturdy shell of crystallized Terastal energy.'),
+  -- terapagos-stellar in scarlet
+  (1024, 102402, 36, 'In this form, Terapagos resembles the world as the ancients saw it, and its Terastal energy is abnormally amplified.'),
   -- pecharunt in scarlet
   (1025, 102500, 36, 'It feeds others toxic mochi that draw out desires and capabilities. Those who eat the mochi fall under Pecharunt’s control, chained to its will.'),
   -- bulbasaur in violet
@@ -1624,7 +1630,7 @@ VALUES
   -- raichu in violet
   (26, 2600, 37, 'If the electric pouches in its cheeks become fully charged, both ears will stand straight up.'),
   -- sandshrew in violet
-  (27, 2700, 37, 'No matter how high a place it falls from, this Pokémon can save itself by rolling in a ball and bouncing.'),
+  (27, 2700, 37, 'No matter how high a place it falls from, this Pokémon can save itself by rolling into a ball and bouncing.'),
   -- alolan-sandshrew in violet
   (27, 2701, 37, 'An ancient tradition of Alolan festivals, still carried on to this day, is a competition to slide Sandshrew across ice as far as one can.'),
   -- sandslash in violet
@@ -1672,7 +1678,7 @@ VALUES
   -- psyduck in violet
   (54, 5400, 37, 'If its chronic headache peaks, it may exhibit odd powers. It seems unable to recall such an episode.'),
   -- golduck in violet
-  (55, 5500, 37, 'It swims gracefully along on the quiet, slow- moving rivers and lakes of which it is so fond.'),
+  (55, 5500, 37, 'It swims gracefully along on the quiet, slow-moving rivers and lakes of which it is so fond.'),
   -- mankey in violet
   (56, 5600, 37, 'It is extremely quick to anger. It could be docile one moment, then thrashing away the next instant.'),
   -- primeape in violet
@@ -2072,7 +2078,7 @@ VALUES
   -- spoink in violet
   (325, 32500, 37, 'Using its tail like a spring, it keeps its heart beating by bouncing constantly. If it stops, it dies.'),
   -- grumpig in violet
-  (326, 32600, 37, 'It uses black pearls to amplify its psychic power. It does a strange dance to control foes'' minds.'),
+  (326, 32600, 37, 'It uses black pearls to amplify its psychic power. It does a strange dance to control foes’ minds.'),
   -- trapinch in violet
   (328, 32800, 37, 'As it digs through the sand, its giant jaws crush any rocks that obstruct its path. It builds a funnel-shaped nest.'),
   -- vibrava in violet
@@ -2116,7 +2122,7 @@ VALUES
   -- chimecho in violet
   (358, 35800, 37, 'Its cries echo inside its hollow body to emerge as beautiful notes for startling and repelling foes.'),
   -- snorunt in violet
-  (361, 36100, 37, 'It is said that a home visited by a Snorunt will prosper. It can withstand cold of -150 degrees Fahrenheit.'),
+  (361, 36100, 37, 'It is said that a home visited by a Snorunt will prosper. It can withstand cold of −150 degrees Fahrenheit.'),
   -- glalie in violet
   (362, 36200, 37, 'It prevents prey from escaping by instantaneously freezing moisture in the air.'),
   -- luvdisc in violet
@@ -2330,7 +2336,7 @@ VALUES
   -- cottonee in violet
   (546, 54600, 37, 'When attacked, it escapes by shooting cotton from its body. The cotton serves as a decoy to distract the attacker.'),
   -- whimsicott in violet
-  (547, 54700, 37, 'It rides on the wind and slips into people’s homes. After it has turned a room into a cotton- filled mess, it giggles to itself and takes off.'),
+  (547, 54700, 37, 'It rides on the wind and slips into people’s homes. After it has turned a room into a cotton-filled mess, it giggles to itself and takes off.'),
   -- petilil in violet
   (548, 54800, 37, 'If the leaves on its head are pruned with regularity, this Pokémon can be grown into a fine plump shape.'),
   -- lilligant in violet
@@ -2552,7 +2558,7 @@ VALUES
   -- florges-yellow in violet
   (671, 67101, 37, 'This Pokémon battles by drawing forth the power of yellow flowers. It ruthlessly punishes anyone who tramples on flowering plants.'),
   -- florges-orange in violet
-  (671, 67102, 37, 'In times long past, castle governors would lovingly raise Florges to care for their castles'' exquisite gardens.'),
+  (671, 67102, 37, 'In times long past, castle governors would lovingly raise Florges to care for their castles’ exquisite gardens.'),
   -- florges-blue in violet
   (671, 67103, 37, 'Blue pigments were tremendously expensive in the past, so paintings of blue Florges are highly valuable.'),
   -- florges-white in violet
@@ -2580,7 +2586,7 @@ VALUES
   -- clawitzer in violet
   (693, 69300, 37, 'The cannonballs of seawater that Clawitzer launches from its claw are powerful enough to punch through tanker hulls.'),
   -- sylveon in violet
-  (700, 70000, 37, 'Sylveon cuts an elegant figure as it dances lightly around, feelers fluttering, but its piercing moves aim straight for its opponents'' weak spots.'),
+  (700, 70000, 37, 'Sylveon cuts an elegant figure as it dances lightly around, feelers fluttering, but its piercing moves aim straight for its opponents’ weak spots.'),
   -- hawlucha in violet
   (701, 70100, 37, 'Hawlucha live quietly without flocking together. They fight constantly with their natural enemies: noisy groups of Primeape.'),
   -- dedenne in violet
@@ -2600,7 +2606,7 @@ VALUES
   -- trevenant in violet
   (709, 70900, 37, 'Trevenant is very kind to Pokémon living in the forest. It doesn’t even care if these Pokémon take up residence in the greenery on its head.'),
   -- bergmite in violet
-  (712, 71200, 37, 'Bergmite protects itself by coating its body in ice formed by frigid air of -148 degrees Fahrenheit. It fights with Frigibax whenever they meet.'),
+  (712, 71200, 37, 'Bergmite protects itself by coating its body in ice formed by frigid air of −148 degrees Fahrenheit. It fights with Frigibax whenever they meet.'),
   -- avalugg in violet
   (713, 71300, 37, 'This Pokémon uses its massive icy body to flatten anything that gets in its way. When it’s floating out on the ocean, it looks exactly like drift ice.'),
   -- noibat in violet
@@ -2730,7 +2736,7 @@ VALUES
   -- hakamo-o in violet
   (783, 78300, 37, 'It fires itself up by striking its scales with force as it dances. Its roar is a battle cry.'),
   -- kommo-o in violet
-  (784, 78400, 37, 'It bashes its scales to test its opponents'' mettle. The sound of struck Kommo-o scales frightens weaker foes and sends them running.'),
+  (784, 78400, 37, 'It bashes its scales to test its opponents’ mettle. The sound of struck Kommo-o scales frightens weaker foes and sends them running.'),
   -- grookey in violet
   (810, 81000, 37, 'As Grookey strikes everything in sight with its stick, it has more and more fun, and its rhythm becomes livelier.'),
   -- thwackey in violet
@@ -2856,7 +2862,7 @@ VALUES
   -- morpeko in violet
   (877, 87700, 37, 'It has a small stomach. If it isn’t constantly eating the seeds it keeps in its pockets, it will get hungry immediately.'),
   -- morpeko-hangry in violet
-  (877, 87701, 37, 'Hunger has disrupted this Pokémon’s hormonal balance. The Electric energy stored in its cheek sacs has turned into Dark-type energy.'),
+  (877, 87701, 37, 'Hunger has disrupted this Pokémon’s hormonal balance. The Electric-type energy stored in its cheek sacs has turned into Dark-type energy.'),
   -- cufant in violet
   (878, 87800, 37, 'Cufant can lift loads weighing five tons. In the mornings, it heads into caves with its herd, in search of the ore on which these Pokémon feed.'),
   -- copperajah in violet
@@ -2876,7 +2882,7 @@ VALUES
   -- basculegion in violet
   (902, 90200, 37, 'It can jump with incredible power. Parts of its body are tinged red by the rage of its fallen friends.'),
   -- basculegion-female in violet
-  (902, 90201, 37, 'It can afflict a target with terrifying illusions that are under its control. The deeper the sadness in its friends'' souls, the paler Basculegion becomes.'),
+  (902, 90201, 37, 'It can afflict a target with terrifying illusions that are under its control. The deeper the sadness in its friends’ souls, the paler Basculegion becomes.'),
   -- overqwil in violet
   (904, 90400, 37, 'It’s ferocious and has a short temper. The ends of its spikes are barbed, and they can’t be easily removed once they’ve punctured something.'),
   -- sprigatito in violet
@@ -3007,6 +3013,8 @@ VALUES
   (963, 96300, 37, 'Its water ring is made from seawater mixed with a sticky fluid that Finizen secretes from its blowhole.'),
   -- palafin in violet
   (964, 96400, 37, 'Its physical capabilities are no different than a Finizen’s, but when its allies are in danger, it transforms and powers itself up.'),
+  -- palafin-hero in violet
+  (964, 96401, 37, 'This hero of the ocean swims at a speed of 50 knots and saves drowning people and Pokémon.'),
   -- varoom in violet
   (965, 96500, 37, 'The steel section is Varoom’s actual body. This Pokémon clings to rocks and converts the minerals within into energy to fuel its activities.'),
   -- revavroom in violet
@@ -3145,6 +3153,10 @@ VALUES
   (1023, 102300, 37, 'There was supposedly an incident in which it launched shining blades to cut everything around it to pieces. Little else is known about it.'),
   -- terapagos in violet
   (1024, 102400, 37, 'It’s thought that this Pokémon lived in ancient Paldea until it got caught in seismic shifts and went extinct.'),
+  -- terapagos-terastal in violet
+  (1024, 102401, 37, 'The shell is made of crystallized Terastal energy. When struck by a move, this shell absorbs the move’s energy and transfers it to Terapagos.'),
+  -- terapagos-stellar in violet
+  (1024, 102402, 37, 'An old expedition journal describes the sight of this Pokémon buried in the depths of the earth as resembling a planet floating in space.'),
   -- pecharunt in violet
   (1025, 102500, 37, 'Its peach-shaped shell serves as storage for a potent poison. It makes poisonous mochi and serves them to people and Pokémon.'),
   -- bulbasaur in legends-za
@@ -3320,7 +3332,7 @@ VALUES
   -- porygon in legends-za
   (137, 13700, 38, 'This is an artificial Pokémon created as a result of research. Its programming contains only the most basic of actions.'),
   -- aerodactyl in legends-za
-  (142, 14200, 38, 'It was regenerated from a pterosaur’s genetic matter that was found in amber. It flies with high- pitched cries.'),
+  (142, 14200, 38, 'It was regenerated from a pterosaur’s genetic matter that was found in amber. It flies with high-pitched cries.'),
   -- mega-aerodactyl in legends-za
   (142, 14201, 38, 'Parts of its body have become stone. Some scholars claim that this is Aerodactyl’s true appearance.'),
   -- dratini in legends-za
@@ -3372,7 +3384,7 @@ VALUES
   -- ampharos in legends-za
   (181, 18100, 38, 'The tail’s tip shines brightly and can be seen from far away. It acts as a beacon for lost people.'),
   -- mega-ampharos in legends-za
-  (181, 18101, 38, 'Massive amounts of energy intensely stimulated Ampharos’s cells, apparently awakening its long- sleeping dragon’s blood.'),
+  (181, 18101, 38, 'Massive amounts of energy intensely stimulated Ampharos’s cells, apparently awakening its long-sleeping dragon’s blood.'),
   -- espeon in legends-za
   (196, 19600, 38, 'It uses the fine fur on its body to sense movement in the air and predict the weather...as well as its foes’ thoughts.'),
   -- umbreon in legends-za
@@ -3880,7 +3892,7 @@ VALUES
   -- vivillon-poke-ball in legends-za
   (666, 66619, 38, 'The patterns on this Pokémon depend on the climate and topography of the land it was born in. This form is from a special land.'),
   -- litleo in legends-za
-  (667, 66700, 38, 'They set off on their own from their pride and live by themselves to become stronger. These hot- blooded Pokémon are quick to fight.'),
+  (667, 66700, 38, 'They set off on their own from their pride and live by themselves to become stronger. These hot-blooded Pokémon are quick to fight.'),
   -- pyroar in legends-za
   (668, 66800, 38, 'The male with the largest mane of fire is the leader of the pride.'),
   -- mega-pyroar in legends-za

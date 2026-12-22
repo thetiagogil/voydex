@@ -45,6 +45,8 @@ VALUES
   (11, 1100, 31, 'It is waiting for the moment to evolve. At this stage, it can only harden, so it remains motionless to avoid attack.'),
   -- butterfree in sword
   (12, 1200, 31, 'In battle, it flaps its wings at great speed to release highly toxic dust into the air.'),
+  -- gigantamax-butterfree in sword
+  (12, 1201, 31, 'Crystallized Gigantamax energy makes up this Pokémon’s blindingly bright and highly toxic scales.'),
   -- pikachu in sword
   (25, 2500, 31, 'Pikachu that can generate powerful electricity have cheek sacs that are extra soft and super stretchy.'),
   -- gigantamax-pikachu in sword
@@ -161,6 +163,8 @@ VALUES
   (67, 6700, 31, 'Its muscular body is so powerful, it must wear a power-save belt to be able to regulate its motions.'),
   -- machamp in sword
   (68, 6800, 31, 'It quickly swings its four arms to rock its opponents with ceaseless punches and chops from all angles.'),
+  -- gigantamax-machamp in sword
+  (68, 6801, 31, 'The Gigantamax energy coursing through its arms makes its punches hit as hard as bomb blasts.'),
   -- tentacool in sword
   (72, 7200, 31, 'Tentacool is not a particularly strong swimmer. It drifts across the surface of shallow seas as it searches for prey.'),
   -- tentacruel in sword
@@ -207,6 +211,8 @@ VALUES
   (98, 9800, 31, 'It can be found near the sea. The large pincers grow back if they are torn out of their sockets.'),
   -- kingler in sword
   (99, 9900, 31, 'Its large and hard pincer has 10,000-horsepower strength. However, being so big, it is unwieldy to move.'),
+  -- gigantamax-kingler in sword
+  (99, 9901, 31, 'The flow of Gigantamax energy has spurred this Pokémon’s left pincer to grow to an enormous size. That claw can pulverize anything.'),
   -- exeggcute in sword
   (102, 10200, 31, 'Though it may look like it’s just a bunch of eggs, it’s a proper Pokémon. Exeggcute communicates with others of its kind via telepathy, apparently.'),
   -- exeggutor in sword
@@ -275,10 +281,14 @@ VALUES
   (130, 13000, 31, 'It has an extremely aggressive nature. The Hyper Beam it shoots from its mouth totally incinerates all targets.'),
   -- lapras in sword
   (131, 13100, 31, 'A smart and kindhearted Pokémon, it glides across the surface of the sea while its beautiful song echoes around it.'),
+  -- gigantamax-lapras in sword
+  (131, 13101, 31, 'Over 5,000 people can ride on its shell at once. And it’s a very comfortable ride, without the slightest shaking or swaying.'),
   -- ditto in sword
   (132, 13200, 31, 'It can reconstitute its entire cellular structure to change into what it sees, but it returns to normal when it relaxes.'),
   -- eevee in sword
   (133, 13300, 31, 'It has the ability to alter the composition of its body to suit its surrounding environment.'),
+  -- gigantamax-eevee in sword
+  (133, 13302, 31, 'Gigantamax energy upped the fluffiness of the fur around Eevee’s neck. The fur will envelop a foe, capturing its body and captivating its mind.'),
   -- vaporeon in sword
   (134, 13400, 31, 'When Vaporeon’s fins begin to vibrate, it is a sign that rain will come within a few hours.'),
   -- jolteon in sword
@@ -299,6 +309,8 @@ VALUES
   (142, 14200, 31, 'This is a ferocious Pokémon from ancient times. Apparently even modern technology is incapable of producing a perfectly restored specimen.'),
   -- snorlax in sword
   (143, 14300, 31, 'It is not satisfied unless it eats over 880 pounds of food every day. When it is done eating, it goes promptly to sleep.'),
+  -- gigantamax-snorlax in sword
+  (143, 14301, 31, 'Gigantamax energy has affected stray seeds and even pebbles that got stuck to Snorlax, making them grow to a huge size.'),
   -- articuno in sword
   (144, 14400, 31, 'It’s said that this Pokémon’s beautiful blue wings are made of ice. Articuno flies over snowy mountains, its long tail fluttering along behind it.'),
   -- galarian-articuno in sword
@@ -570,7 +582,7 @@ VALUES
   -- registeel in sword
   (379, 37900, 31, 'Registeel’s body is made of a strange material that is flexible enough to stretch and shrink but also more durable than any metal.'),
   -- jirachi in sword
-  (385, 38500, 31, 'Once every 1,000 years, the singing of a pure voice will rouse this Pokémon from its near- perpetual slumber. It wakes for only seven days.'),
+  (385, 38500, 31, 'Once every 1,000 years, the singing of a pure voice will rouse this Pokémon from its near-perpetual slumber. It wakes for only seven days.'),
   -- shinx in sword
   (403, 40300, 31, 'This Pokémon generates electricity by contracting its muscles. Excited trembling is a sign that Shinx is generating a tremendous amount of electricity.'),
   -- luxio in sword
@@ -589,6 +601,8 @@ VALUES
   (420, 42000, 31, 'It nimbly dashes about to avoid getting pecked by bird Pokémon that would love to make off with its small, nutrient-rich storage ball.'),
   -- cherrim in sword
   (421, 42100, 31, 'As a bud, it barely moves. It sits still, placidly waiting for sunlight to appear.'),
+  -- cherrim-sunshine in sword
+  (421, 42101, 31, 'After absorbing plenty of sunlight, Cherrim takes this form. It’s full of energy while it’s like this, and its liveliness will go on until sundown.'),
   -- shellos in sword
   (422, 42200, 31, 'This Pokémon’s habitat shapes its physique. According to some theories, life in warm ocean waters causes this variation to develop.'),
   -- shellos-east in sword
@@ -618,7 +632,7 @@ VALUES
   -- mime-jr in sword
   (439, 43900, 31, 'It mimics everyone it sees, but it puts extra effort into copying the graceful dance steps of Mr. Rime as practice.'),
   -- happiny in sword
-  (440, 44000, 31, 'Mimicking Chansey, Happiny will place an egg- shaped stone in its belly pouch. Happiny will treasure this stone.'),
+  (440, 44000, 31, 'Mimicking Chansey, Happiny will place an egg-shaped stone in its belly pouch. Happiny will treasure this stone.'),
   -- spiritomb in sword
   (442, 44200, 31, 'Exactly 108 spirits gathered to become this Pokémon. Apparently there are some ill-natured spirits in the mix.'),
   -- gible in sword
@@ -813,6 +827,8 @@ VALUES
   (568, 56800, 31, 'Its favorite places are unsanitary ones. If you leave trash lying around, you could even find one of these Pokémon living in your room.'),
   -- garbodor in sword
   (569, 56900, 31, 'This Pokémon eats trash, which turns into poison inside its body. The main component of the poison depends on what sort of trash was eaten.'),
+  -- gigantamax-garbodor in sword
+  (569, 56901, 31, 'Due to Gigantamax energy, this Pokémon’s toxic gas has become much thicker, congealing into masses shaped like discarded toys.'),
   -- zorua in sword
   (570, 57000, 31, 'Zorua is a timid Pokémon. This disposition seems to be what led to the development of Zorua’s ability to take on the forms of other creatures.'),
   -- zoroark in sword
@@ -981,6 +997,8 @@ VALUES
   (680, 68000, 31, 'Honedge evolves into twins. The two blades rub together to emit a metallic sound that unnerves opponents.'),
   -- aegislash in sword
   (681, 68100, 31, 'In this defensive stance, Aegislash uses its steel body and a force field of spectral power to reduce the damage of any attack.'),
+  -- aegislash-blade in sword
+  (681, 68101, 31, 'This stance is dedicated to offense. It can cleave any opponent with the strength and weight of its steel blade.'),
   -- spritzee in sword
   (682, 68200, 31, 'A scent pouch within this Pokémon’s body allows it to create various scents. A change in its diet will alter the fragrance it produces.'),
   -- aromatisse in sword
@@ -1099,6 +1117,8 @@ VALUES
   (745, 74502, 31, 'This form of Lycanroc is normally calm and quiet. Once a battle begins, however, this Pokémon displays a ferocious fighting spirit.'),
   -- wishiwashi in sword
   (746, 74600, 31, 'Individually, they’re incredibly weak. It’s by gathering up into schools that they’re able to confront opponents.'),
+  -- wishiwashi-school in sword
+  (746, 74601, 31, 'On their own, they’re very weak. But when Wishiwashi pool their power together in a school, they become a demon of the sea.'),
   -- mareanie in sword
   (747, 74700, 31, 'The first symptom of its sting is numbness. The next is an itching sensation so intense that it’s impossible to resist the urge to claw at your skin.'),
   -- toxapex in sword
@@ -1227,24 +1247,32 @@ VALUES
   (808, 80800, 31, 'It dissolves and eats metal. Circulating liquid metal within its body is how it generates energy.'),
   -- melmetal in sword
   (809, 80900, 31, 'At the end of its life-span, Melmetal will rust and fall apart. The small shards left behind will eventually be reborn as Meltan.'),
+  -- gigantamax-melmetal in sword
+  (809, 80901, 31, 'In a distant land, there are legends about a cyclopean giant. In fact, the giant was a Melmetal that was flooded with Gigantamax energy.'),
   -- grookey in sword
   (810, 81000, 31, 'When it uses its special stick to strike up a beat, the sound waves produced carry revitalizing energy to the plants and flowers in the area.'),
   -- thwackey in sword
   (811, 81100, 31, 'The faster a Thwackey can beat out a rhythm with its two sticks, the more respect it wins from its peers.'),
   -- rillaboom in sword
   (812, 81200, 31, 'By drumming, it taps into the power of its special tree stump. The roots of the stump follow its direction in battle.'),
+  -- gigantamax-rillaboom in sword
+  (812, 81201, 31, 'Gigantamax energy has caused Rillaboom’s stump to grow into a drum set that resembles a forest.'),
   -- scorbunny in sword
   (813, 81300, 31, 'A warm-up of running around gets fire energy coursing through this Pokémon’s body. Once that happens, it’s ready to fight at full power.'),
   -- raboot in sword
   (814, 81400, 31, 'Its thick and fluffy fur protects it from the cold and enables it to use hotter fire moves.'),
   -- cinderace in sword
   (815, 81500, 31, 'It juggles a pebble with its feet, turning it into a burning soccer ball. Its shots strike opponents hard and leave them scorched.'),
+  -- gigantamax-cinderace in sword
+  (815, 81501, 31, 'Infused with Cinderace’s fighting spirit, the gigantic Pyro Ball never misses its targets and completely roasts opponents.'),
   -- sobble in sword
   (816, 81600, 31, 'When scared, this Pokémon cries. Its tears pack the chemical punch of 100 onions, and attackers won’t be able to resist weeping.'),
   -- drizzile in sword
   (817, 81700, 31, 'A clever combatant, this Pokémon battles using water balloons created with moisture secreted from its palms.'),
   -- inteleon in sword
   (818, 81800, 31, 'It has many hidden capabilities, such as fingertips that can shoot water and a membrane on its back that it can use to glide through the air.'),
+  -- gigantamax-inteleon in sword
+  (818, 81801, 31, 'Gigantamax Inteleon’s Water Gun move fires at Mach 7. As the Pokémon takes aim, it uses the crest on its head to gauge wind and temperature.'),
   -- skwovet in sword
   (819, 81900, 31, 'Found throughout the Galar region, this Pokémon becomes uneasy if its cheeks are ever completely empty of berries.'),
   -- greedent in sword
@@ -1255,12 +1283,16 @@ VALUES
   (822, 82200, 31, 'Smart enough to use tools in battle, these Pokémon have been seen picking up rocks and flinging them or using ropes to wrap up enemies.'),
   -- corviknight in sword
   (823, 82300, 31, 'This Pokémon reigns supreme in the skies of the Galar region. The black luster of its steel body could drive terror into the heart of any foe.'),
+  -- gigantamax-corviknight in sword
+  (823, 82301, 31, 'Imbued with Gigantamax energy, its wings can whip up winds more forceful than any a hurricane could muster. The gusts blow everything away.'),
   -- blipbug in sword
   (824, 82400, 31, 'A constant collector of information, this Pokémon is very smart. Very strong is what it isn’t.'),
   -- dottler in sword
   (825, 82500, 31, 'It barely moves, but it’s still alive. Hiding in its shell without food or water seems to have awakened its psychic powers.'),
   -- orbeetle in sword
   (826, 82600, 31, 'It’s famous for its high level of intelligence, and the large size of its brain is proof that it also possesses immense psychic power.'),
+  -- gigantamax-orbeetle in sword
+  (826, 82601, 31, 'Its brain has grown to a gargantuan size, as has the rest of its body. This Pokémon’s intellect and psychic abilities are overpowering.'),
   -- nickit in sword
   (827, 82700, 31, 'Aided by the soft pads on its feet, it silently raids the food stores of other Pokémon. It survives off its ill-gotten gains.'),
   -- thievul in sword
@@ -1277,6 +1309,8 @@ VALUES
   (833, 83300, 31, 'Apparently the itch of its teething impels it to snap its jaws at anything in front of it.'),
   -- drednaw in sword
   (834, 83400, 31, 'With jaws that can shear through steel rods, this highly aggressive Pokémon chomps down on its unfortunate prey.'),
+  -- gigantamax-drednaw in sword
+  (834, 83401, 31, 'It responded to Gigantamax energy by becoming bipedal. First it comes crashing down on foes, and then it finishes them off with its massive jaws.'),
   -- yamper in sword
   (835, 83500, 31, 'This Pokémon is very popular as a herding dog in the Galar region. As it runs, it generates electricity from the base of its tail.'),
   -- boltund in sword
@@ -1287,16 +1321,24 @@ VALUES
   (838, 83800, 31, 'It forms coal inside its body. Coal dropped by this Pokémon once helped fuel the lives of people in the Galar region.'),
   -- coalossal in sword
   (839, 83900, 31, 'It’s usually peaceful, but the vandalism of mines enrages it. Offenders will be incinerated with flames that reach 2,700 degrees Fahrenheit.'),
+  -- gigantamax-coalossal in sword
+  (839, 83901, 31, 'Its body is a colossal stove. With Gigantamax energy stoking the fire, this Pokémon’s flame burns hotter than 3,600 degrees Fahrenheit.'),
   -- applin in sword
   (840, 84000, 31, 'It spends its entire life inside an apple. It hides from its natural enemies, bird Pokémon, by pretending it’s just an apple and nothing more.'),
   -- flapple in sword
   (841, 84100, 31, 'It ate a sour apple, and that induced its evolution. In its cheeks, it stores an acid capable of causing chemical burns.'),
+  -- gigantamax-flapple in sword
+  (841, 84101, 31, 'Under the influence of Gigantamax energy, it produces much more sweet nectar, and its shape has changed to resemble a giant apple.'),
   -- appletun in sword
   (842, 84200, 31, 'Eating a sweet apple caused its evolution. A nectarous scent wafts from its body, luring in the bug Pokémon it preys on.'),
+  -- gigantamax-appletun in sword
+  (842, 84201, 31, 'It blasts its opponents with massive amounts of sweet, sticky nectar, drowning them under the deluge.'),
   -- silicobra in sword
   (843, 84300, 31, 'As it digs, it swallows sand and stores it in its neck pouch. The pouch can hold more than 17 pounds of sand.'),
   -- sandaconda in sword
   (844, 84400, 31, 'When it contracts its body, over 220 pounds of sand sprays from its nose. If it ever runs out of sand, it becomes disheartened.'),
+  -- gigantamax-sandaconda in sword
+  (844, 84401, 31, 'Its sand pouch has grown to tremendous proportions. More than 1,000,000 tons of sand now swirl around its body.'),
   -- cramorant in sword
   (845, 84500, 31, 'It’s so strong that it can knock out some opponents in a single hit, but it also may forget what it’s battling midfight.'),
   -- cramorant-gulping in sword
@@ -1321,6 +1363,8 @@ VALUES
   (850, 85000, 31, 'It stores flammable gas in its body and uses it to generate heat. The yellow sections on its belly get particularly hot.'),
   -- centiskorch in sword
   (851, 85100, 31, 'When it heats up, its body temperature reaches about 1,500 degrees Fahrenheit. It lashes its body like a whip and launches itself at enemies.'),
+  -- gigantamax-centiskorch in sword
+  (851, 85101, 31, 'Gigantamax energy has evoked a rise in its body temperature, now reaching over 1,800 degrees Fahrenheit. Its heat waves incinerate its enemies.'),
   -- clobbopus in sword
   (852, 85200, 31, 'It’s very curious, but its means of investigating things is to try to punch them with its tentacles. The search for food is what brings it onto land.'),
   -- grapploct in sword
@@ -1339,12 +1383,16 @@ VALUES
   (857, 85700, 31, 'No matter who you are, if you bring strong emotions near this Pokémon, it will silence you violently.'),
   -- hatterene in sword
   (858, 85800, 31, 'It emits psychic power strong enough to cause headaches as a deterrent to the approach of others.'),
+  -- gigantamax-hatterene in sword
+  (858, 85801, 31, 'This Pokémon can read the emotions of creatures over 30 miles away. The minute it senses hostility, it goes on the attack.'),
   -- impidimp in sword
   (859, 85900, 31, 'Through its nose, it sucks in the emanations produced by people and Pokémon when they feel annoyed. It thrives off this negative energy.'),
   -- morgrem in sword
   (860, 86000, 31, 'When it gets down on all fours as if to beg for forgiveness, it’s trying to lure opponents in so that it can stab them with its spear-like hair.'),
   -- grimmsnarl in sword
   (861, 86100, 31, 'With the hair wrapped around its body helping to enhance its muscles, this Pokémon can overwhelm even Machamp.'),
+  -- gigantamax-grimmsnarl in sword
+  (861, 86101, 31, 'By transforming its leg hair, this Pokémon delivers power-packed drill kicks that can bore huge holes in Galar’s terrain.'),
   -- obstagoon in sword
   (862, 86200, 31, 'Its voice is staggering in volume. Obstagoon has a tendency to take on a threatening posture and shout—this move is known as Obstruct.'),
   -- perrserker in sword
@@ -1400,11 +1448,13 @@ VALUES
   -- morpeko in sword
   (877, 87700, 31, 'As it eats the seeds stored up in its pocket-like pouches, this Pokémon is not just satisfying its constant hunger. It’s also generating electricity.'),
   -- morpeko-hangry in sword
-  (877, 87701, 31, 'Intense hunger drives it to extremes of violence, and the electricity in its cheek sacs has converted into a Dark energy.'),
+  (877, 87701, 31, 'Intense hunger drives it to extremes of violence, and the electricity in its cheek sacs has converted into a Dark-type energy.'),
   -- cufant in sword
   (878, 87800, 31, 'It digs up the ground with its trunk. It’s also very strong, being able to carry loads of over five tons without any problem at all.'),
   -- copperajah in sword
   (879, 87900, 31, 'They came over from another region long ago and worked together with humans. Their green skin is resistant to water.'),
+  -- gigantamax-copperajah in sword
+  (879, 87901, 31, 'So much power is packed within its trunk that if it were to unleash that power, the resulting blast could level mountains and change the landscape.'),
   -- dracozolt in sword
   (880, 88000, 31, 'In ancient times, it was unbeatable thanks to its powerful lower body, but it went extinct anyway after it depleted all its plant-based food sources.'),
   -- arctozolt in sword
@@ -1415,6 +1465,8 @@ VALUES
   (883, 88300, 31, 'Though it’s able to capture prey by freezing its surroundings, it has trouble eating the prey afterward because its mouth is on top of its head.'),
   -- duraludon in sword
   (884, 88400, 31, 'Its body resembles polished metal, and it’s both lightweight and strong. The only drawback is that it rusts easily.'),
+  -- gigantamax-duraludon in sword
+  (884, 88401, 31, 'It’s grown to resemble a skyscraper. Parts of its towering body glow due to a profusion of energy.'),
   -- dreepy in sword
   (885, 88500, 31, 'After being reborn as a ghost Pokémon, Dreepy wanders the areas it used to inhabit back when it was alive in prehistoric seas.'),
   -- drakloak in sword
@@ -1423,10 +1475,16 @@ VALUES
   (887, 88700, 31, 'When it isn’t battling, it keeps Dreepy in the holes on its horns. Once a fight starts, it launches the Dreepy like supersonic missiles.'),
   -- zacian in sword
   (888, 88800, 31, 'Known as a legendary hero, this Pokémon absorbs metal particles, transforming them into a weapon it uses to battle.'),
+  -- zacian-crowned in sword
+  (888, 88801, 31, 'Now armed with a weapon it used in ancient times, this Pokémon needs only a single strike to fell even Gigantamax Pokémon.'),
   -- zamazenta in sword
   (889, 88900, 31, 'In times past, it worked together with a king of the people to save the Galar region. It absorbs metal that it then uses in battle.'),
+  -- zamazenta-crowned in sword
+  (889, 88901, 31, 'Its ability to deflect any attack led to it being known as the Fighting Master’s Shield. It was feared and respected by all.'),
   -- eternatus in sword
   (890, 89000, 31, 'The core on its chest absorbs energy emanating from the lands of the Galar region. This energy is what allows Eternatus to stay active.'),
+  -- eternamax-eternatus in sword
+  (890, 89001, 31, 'As a result of Rose’s meddling, Eternatus absorbed all the energy in the Galar region. It’s now in a state of power overload.'),
   -- kubfu in sword
   (891, 89100, 31, 'Kubfu trains hard to perfect its moves. The moves it masters will determine which form it takes when it evolves.'),
   -- urshifu in sword
@@ -1452,7 +1510,7 @@ VALUES
   -- calyrex in sword
   (898, 89800, 31, 'Calyrex is a merciful Pokémon, capable of providing healing and blessings. It reigned over the Galar region in times of yore.'),
   -- calyrex-ice-rider in sword
-  (898, 89801, 31, 'According to lore, this Pokémon showed no mercy to those who got in its way, yet it would heal its opponents'' wounds after battle.'),
+  (898, 89801, 31, 'According to lore, this Pokémon showed no mercy to those who got in its way, yet it would heal its opponents’ wounds after battle.'),
   -- calyrex-shadow-rider in sword
   (898, 89802, 31, 'It’s said that Calyrex and a Pokémon that had bonded with it ran all across the Galar region to bring green to the wastelands.'),
   -- bulbasaur in shield
@@ -1485,6 +1543,8 @@ VALUES
   (11, 1100, 32, 'Even though it is encased in a sturdy shell, the body inside is tender. It can’t withstand a harsh attack.'),
   -- butterfree in shield
   (12, 1200, 32, 'It collects honey every day. It rubs honey onto the hairs on its legs to carry it back to its nest.'),
+  -- gigantamax-butterfree in shield
+  (12, 1201, 32, 'Once it has opponents trapped in a tornado that could blow away a 10-ton truck, it finishes them off with its poisonous scales.'),
   -- pikachu in shield
   (25, 2500, 32, 'When Pikachu meet, they’ll touch their tails together and exchange electricity through them as a form of greeting.'),
   -- gigantamax-pikachu in shield
@@ -1498,7 +1558,7 @@ VALUES
   -- pikachu-unova-cap in shield
   (25, 2506, 32, 'This Pikachu is wearing its Trainer’s cap. The cap is proof that the two traveled throughout the Unova region together.'),
   -- pikachu-kalos-cap in shield
-  (25, 2507, 32, 'This Pikachu is wearing its Trainer’s cap. The cap is proof that the two traveled throughout the Kalos region together.'),
+  (25, 2507, 32, 'This Pikachu is wearing its Trainer’s cap. The cap is proof that the two traveled throughout the Kalos region together'),
   -- pikachu-alola-cap in shield
   (25, 2508, 32, 'This Pikachu is wearing its Trainer’s cap. The cap is proof that the two traveled throughout the Alola region together.'),
   -- pikachu-partner-cap in shield
@@ -1566,7 +1626,7 @@ VALUES
   -- meowth in shield
   (52, 5200, 32, 'It washes its face regularly to keep the coin on its forehead spotless. It doesn’t get along with Galarian Meowth.'),
   -- alolan-meowth in shield
-  (52, 5201, 32, 'Deeply proud and keenly smart, this Pokémon moves with cunning during battle and relentlessly attacks enemies'' weak points.'),
+  (52, 5201, 32, 'Deeply proud and keenly smart, this Pokémon moves with cunning during battle and relentlessly attacks enemies’ weak points.'),
   -- galarian-meowth in shield
   (52, 5202, 32, 'These daring Pokémon have coins on their foreheads. Darker coins are harder, and harder coins garner more respect among Meowth.'),
   -- gigantamax-meowth in shield
@@ -1601,6 +1661,8 @@ VALUES
   (67, 6700, 32, 'Its formidable body never gets tired. It helps people by doing work such as the moving of heavy goods.'),
   -- machamp in shield
   (68, 6800, 32, 'With four arms that react more quickly than it can think, it can execute many punches at once.'),
+  -- gigantamax-machamp in shield
+  (68, 6801, 32, 'One of these Pokémon once used its immeasurable strength to lift a large ship that was in trouble. It then carried the ship to port.'),
   -- tentacool in shield
   (72, 7200, 32, 'This Pokémon is mostly made of water. A Tentacool out in the ocean is very hard to spot, because its body blends in with the sea.'),
   -- tentacruel in shield
@@ -1640,13 +1702,15 @@ VALUES
   -- gengar in shield
   (94, 9400, 32, 'It is said to emerge from darkness to steal the lives of those who become lost in mountains.'),
   -- gigantamax-gengar in shield
-  (94, 9402, 32, 'It lays traps, hoping to steal the lives of those it catches. If you stand in front of its mouth, you’ll hear your loved ones'' voices calling out to you.'),
+  (94, 9402, 32, 'It lays traps, hoping to steal the lives of those it catches. If you stand in front of its mouth, you’ll hear your loved ones’ voices calling out to you.'),
   -- onix in shield
   (95, 9500, 32, 'It rapidly bores through the ground at 50 mph by squirming and twisting its massive, rugged body.'),
   -- krabby in shield
   (98, 9800, 32, 'If it senses danger approaching, it cloaks itself with bubbles from its mouth so it will look bigger.'),
   -- kingler in shield
   (99, 9900, 32, 'Its oversized claw is very powerful, but when it’s not in battle, the claw just gets in the way.'),
+  -- gigantamax-kingler in shield
+  (99, 9901, 32, 'The bubbles it spews out are strongly alkaline. Any opponents hit by them will have their bodies quickly melted away.'),
   -- exeggcute in shield
   (102, 10200, 32, 'These Pokémon get nervous when they’re not in a group of six. The minute even one member of the group goes missing, Exeggcute become cowardly.'),
   -- exeggutor in shield
@@ -1715,10 +1779,14 @@ VALUES
   (130, 13000, 32, 'Once it begins to rampage, a Gyarados will burn everything down, even in a harsh storm.'),
   -- lapras in shield
   (131, 13100, 32, 'Crossing icy seas is no issue for this cold-resistant Pokémon. Its smooth skin is a little cool to the touch.'),
+  -- gigantamax-lapras in shield
+  (131, 13101, 32, 'It surrounds itself with a huge ring of gathered ice particles. It uses the ring to smash any icebergs that might impede its graceful swimming.'),
   -- ditto in shield
   (132, 13200, 32, 'When it encounters another Ditto, it will move faster than normal to duplicate that opponent exactly.'),
   -- eevee in shield
   (133, 13300, 32, 'Thanks to its unstable genetic makeup, this special Pokémon conceals many different possible evolutions.'),
+  -- gigantamax-eevee in shield
+  (133, 13302, 32, 'Having gotten even friendlier and more innocent, Eevee tries to play with anyone around, only to end up crushing them with its immense body.'),
   -- vaporeon in shield
   (134, 13400, 32, 'Its body’s cellular structure is similar to the molecular composition of water. It can melt invisibly in water.'),
   -- jolteon in shield
@@ -1739,6 +1807,8 @@ VALUES
   (142, 14200, 32, 'Aerodactyl’s sawlike fangs can shred skin to tatters—even the skin of Steel-type Pokémon.'),
   -- snorlax in shield
   (143, 14300, 32, 'This Pokémon’s stomach is so strong, even eating moldy or rotten food will not affect it.'),
+  -- gigantamax-snorlax in shield
+  (143, 14301, 32, 'Terrifyingly strong, this Pokémon is the size of a mountain—and moves about as much as one as well.'),
   -- articuno in shield
   (144, 14400, 32, 'This Pokémon can control ice at will. Articuno is said to live in snowy mountains riddled with permafrost.'),
   -- galarian-articuno in shield
@@ -1784,7 +1854,7 @@ VALUES
   -- bellossom in shield
   (182, 18200, 32, 'Bellossom gather at times and appear to dance. They say that the dance is a ritual to summon the sun.'),
   -- marill in shield
-  (183, 18300, 32, 'Even after Marill swims in a cold sea, its water- repellent fur dries almost as soon as Marill leaves the water. That’s why this Pokémon is never cold.'),
+  (183, 18300, 32, 'Even after Marill swims in a cold sea, its water-repellent fur dries almost as soon as Marill leaves the water. That’s why this Pokémon is never cold.'),
   -- azumarill in shield
   (184, 18400, 32, 'These Pokémon create air-filled bubbles. When Azurill play in rivers, Azumarill will cover them with these bubbles.'),
   -- sudowoodo in shield
@@ -1826,7 +1896,7 @@ VALUES
   -- corsola in shield
   (222, 22200, 32, 'These Pokémon live in warm seas. In prehistoric times, many lived in the oceans around the Galar region as well.'),
   -- galarian-corsola in shield
-  (222, 22201, 32, 'Sudden climate change wiped out this ancient kind of Corsola. This Pokémon absorbs others'' life-force through its branches.'),
+  (222, 22201, 32, 'Sudden climate change wiped out this ancient kind of Corsola. This Pokémon absorbs others’ life-force through its branches.'),
   -- remoraid in shield
   (223, 22300, 32, 'Using its dorsal fin as a suction pad, it clings to a Mantine’s underside to scavenge for leftovers.'),
   -- octillery in shield
@@ -2029,6 +2099,8 @@ VALUES
   (420, 42000, 32, 'The deeper a Cherubi’s red, the more nutrients it has stockpiled in its body. And the sweeter and tastier its small ball!'),
   -- cherrim in shield
   (421, 42100, 32, 'Its folded petals are pretty tough. Bird Pokémon can peck at them all they want, and Cherrim won’t be bothered at all.'),
+  -- cherrim-sunshine in shield
+  (421, 42101, 32, 'The faint scent that emanates from its full blossom entices bug Pokémon to it.'),
   -- shellos in shield
   (422, 42200, 32, 'Subjecting this Pokémon to a strong force causes it to secrete a strange purple fluid. Though harmless, the fluid is awfully sticky.'),
   -- shellos-east in shield
@@ -2253,6 +2325,8 @@ VALUES
   (568, 56800, 32, 'This Pokémon was born from a bag stuffed with trash. Galarian Weezing relish the fumes belched by Trubbish.'),
   -- garbodor in shield
   (569, 56900, 32, 'The toxic liquid it launches from its right arm is so virulent that it can kill a weakened creature instantly.'),
+  -- gigantamax-garbodor in shield
+  (569, 56901, 32, 'It sprays toxic gas from its mouth and fingers. If the gas engulfs you, the toxins will seep in all the way down to your bones.'),
   -- zorua in shield
   (570, 57000, 32, 'Zorua sometimes transforms into a person and goes into cities to search for food. When Zorua does this, it usually takes on the form of a child.'),
   -- zoroark in shield
@@ -2421,6 +2495,8 @@ VALUES
   (680, 68000, 32, 'The two swords employ a strategy of rapidly alternating between offense and defense to bring down their prey.'),
   -- aegislash in shield
   (681, 68100, 32, 'Its potent spectral powers allow it to manipulate others. It once used its powers to force people and Pokémon to build a kingdom to its liking.'),
+  -- aegislash-blade in shield
+  (681, 68101, 32, 'Once upon a time, a king with an Aegislash reigned over the land. His Pokémon eventually drained him of life, and his kingdom fell with him.'),
   -- spritzee in shield
   (682, 68200, 32, 'The scent its body gives off enraptures those who smell it. Noble ladies had no shortage of love for Spritzee.'),
   -- aromatisse in shield
@@ -2534,11 +2610,13 @@ VALUES
   -- lycanroc in shield
   (745, 74500, 32, 'With swift movements, this Pokémon gradually backs its prey into a corner. Lycanroc’s fangs are always aimed toward opponents’ weak spots.'),
   -- lycanroc-midnight in shield
-  (745, 74501, 32, 'It’s invigorated by powerful opponents–the stronger the better. A full-force headbutt from one of these Lycanroc can shatter giant boulders.'),
+  (745, 74501, 32, 'It’s invigorated by powerful opponents—the stronger the better. A full-force headbutt from one of these Lycanroc can shatter giant boulders.'),
   -- lycanroc-dusk in shield
   (745, 74502, 32, 'These Pokémon have both calm and ferocious qualities. Their temperamental nature makes them a difficult species to raise.'),
   -- wishiwashi in shield
   (746, 74600, 32, 'When it senses danger, its eyes tear up. The sparkle of its tears signals other Wishiwashi to gather.'),
+  -- wishiwashi-school in shield
+  (746, 74601, 32, 'When facing tough opponents, they get into formation. But if they get wounded in battle, they’ll scatter and become solitary again.'),
   -- mareanie in shield
   (747, 74700, 32, 'Unlike their Alolan counterparts, the Mareanie of the Galar region have not yet figured out that the branches of Corsola are delicious.'),
   -- toxapex in shield
@@ -2667,24 +2745,32 @@ VALUES
   (808, 80800, 32, 'They live as a group, but when the time comes, one strong Meltan will absorb all the others and evolve.'),
   -- melmetal in shield
   (809, 80900, 32, 'Centrifugal force is behind the punches of Melmetal’s heavy hex-nut arms. Melmetal is said to deliver the strongest punches of all Pokémon.'),
+  -- gigantamax-melmetal in shield
+  (809, 80901, 32, 'It can send electric beams streaking out from the hole in its belly. The beams’ tremendous energy can vaporize an opponent in one shot.'),
   -- grookey in shield
   (810, 81000, 32, 'It attacks with rapid beats of its stick. As it strikes with amazing speed, it gets more and more pumped.'),
   -- thwackey in shield
   (811, 81100, 32, 'When it’s drumming out rapid beats in battle, it gets so caught up in the rhythm that it won’t even notice that it’s already knocked out its opponent.'),
   -- rillaboom in shield
   (812, 81200, 32, 'The one with the best drumming techniques becomes the boss of the troop. It has a gentle disposition and values harmony among its group.'),
+  -- gigantamax-rillaboom in shield
+  (812, 81201, 32, 'Rillaboom has become one with its forest of drums and continues to lay down beats that shake all of Galar.'),
   -- scorbunny in shield
   (813, 81300, 32, 'It has special pads on the backs of its feet, and one on its nose. Once it’s raring to fight, these pads radiate tremendous heat.'),
   -- raboot in shield
   (814, 81400, 32, 'It kicks berries right off the branches of trees and then juggles them with its feet, practicing its footwork.'),
   -- cinderace in shield
   (815, 81500, 32, 'It’s skilled at both offense and defense, and it gets pumped up when cheered on. But if it starts showboating, it could put itself in a tough spot.'),
+  -- gigantamax-cinderace in shield
+  (815, 81501, 32, 'Gigantamax energy can sometimes cause the diameter of this Pokémon’s fireball to exceed 300 feet.'),
   -- sobble in shield
   (816, 81600, 32, 'When it gets wet, its skin changes color, and this Pokémon becomes invisible as if it were camouflaged.'),
   -- drizzile in shield
   (817, 81700, 32, 'Highly intelligent but also very lazy, it keeps enemies out of its territory by laying traps everywhere.'),
   -- inteleon in shield
   (818, 81800, 32, 'Its nictitating membranes let it pick out foes’ weak points so it can precisely blast them with water that shoots from its fingertips at Mach 3.'),
+  -- gigantamax-inteleon in shield
+  (818, 81801, 32, 'It has excellent sniping skills. Shooting a berry rolling along over nine miles away is a piece of cake for this Pokémon.'),
   -- skwovet in shield
   (819, 81900, 32, 'It eats berries nonstop—a habit that has made it more resilient than it looks. It’ll show up on farms, searching for yet more berries.'),
   -- greedent in shield
@@ -2695,12 +2781,16 @@ VALUES
   (822, 82200, 32, 'The lessons of many harsh battles have taught it how to accurately judge an opponent’s strength.'),
   -- corviknight in shield
   (823, 82300, 32, 'With their great intellect and flying skills, these Pokémon very successfully act as the Galar region’s airborne taxi service.'),
+  -- gigantamax-corviknight in shield
+  (823, 82301, 32, 'The eight feathers on its back are called blade birds, and they can launch off its body to attack foes independently.'),
   -- blipbug in shield
   (824, 82400, 32, 'Often found in gardens, this Pokémon has hairs on its body that it uses to assess its surroundings.'),
   -- dottler in shield
   (825, 82500, 32, 'As it grows inside its shell, it uses its psychic abilities to monitor the outside world and prepare for evolution.'),
   -- orbeetle in shield
   (826, 82600, 32, 'It emits psychic energy to observe and study what’s around it—and what’s around it can include things over six miles away.'),
+  -- gigantamax-orbeetle in shield
+  (826, 82601, 32, 'If it were to utilize every last bit of its power, it could control the minds of every living being in its vicinity.'),
   -- nickit in shield
   (827, 82700, 32, 'Cunning and cautious, this Pokémon survives by stealing food from others. It erases its tracks with swipes of its tail as it makes off with its plunder.'),
   -- thievul in shield
@@ -2717,6 +2807,8 @@ VALUES
   (833, 83300, 32, 'It starts off battles by attacking with its rock-hard horn, but as soon as the opponent flinches, this Pokémon bites down and never lets go.'),
   -- drednaw in shield
   (834, 83400, 32, 'This Pokémon rapidly extends its retractable neck to sink its sharp fangs into distant enemies and take them down.'),
+  -- gigantamax-drednaw in shield
+  (834, 83401, 32, 'In the Galar region, there’s a tale about this Pokémon chewing up a mountain and using the rubble to stop a flood.'),
   -- yamper in shield
   (835, 83500, 32, 'This gluttonous Pokémon only assists people with their work because it wants treats. As it runs, it crackles with electricity.'),
   -- boltund in shield
@@ -2727,16 +2819,24 @@ VALUES
   (838, 83800, 32, 'By rapidly rolling its legs, it can travel at over 18 mph. The temperature of the flames it breathes exceeds 1,800 degrees Fahrenheit.'),
   -- coalossal in shield
   (839, 83900, 32, 'While it’s engaged in battle, its mountain of coal will burn bright red, sending off sparks that scorch the surrounding area.'),
+  -- gigantamax-coalossal in shield
+  (839, 83901, 32, 'When Galar was hit by a harsh cold wave, this Pokémon served as a giant heating stove and saved many lives.'),
   -- applin in shield
   (840, 84000, 32, 'As soon as it’s born, it burrows into an apple. Not only does the apple serve as its food source, but the flavor of the fruit determines its evolution.'),
   -- flapple in shield
   (841, 84100, 32, 'It flies on wings of apple skin and spits a powerful acid. It can also change its shape into that of an apple.'),
+  -- gigantamax-flapple in shield
+  (841, 84101, 32, 'If it stretches its neck, the strong aroma of its nectar pours out. The scent is so sickeningly sweet that one whiff makes other Pokémon faint.'),
   -- appletun in shield
   (842, 84200, 32, 'Its body is covered in sweet nectar, and the skin on its back is especially yummy. Children used to have it as a snack.'),
+  -- gigantamax-appletun in shield
+  (842, 84201, 32, 'Due to Gigantamax energy, this Pokémon’s nectar has thickened. The increased viscosity lets the nectar absorb more damage than before.'),
   -- silicobra in shield
   (843, 84300, 32, 'It spews sand from its nostrils. While the enemy is blinded, it burrows into the ground to hide.'),
   -- sandaconda in shield
   (844, 84400, 32, 'Its unique style of coiling allows it to blast sand out of its sand sac more efficiently.'),
+  -- gigantamax-sandaconda in shield
+  (844, 84401, 32, 'Sand swirls around its body with such speed and power that it could pulverize a skyscraper.'),
   -- cramorant in shield
   (845, 84500, 32, 'This hungry Pokémon swallows Arrokuda whole. Occasionally, it makes a mistake and tries to swallow a Pokémon other than its preferred prey.'),
   -- cramorant-gulping in shield
@@ -2761,6 +2861,8 @@ VALUES
   (850, 85000, 32, 'It wraps prey up with its heated body, cooking them in its coils. Once they’re well-done, it will voraciously nibble them down to the last morsel.'),
   -- centiskorch in shield
   (851, 85100, 32, 'While its burning body is already dangerous on its own, this excessively hostile Pokémon also has large and very sharp fangs.'),
+  -- gigantamax-centiskorch in shield
+  (851, 85101, 32, 'The heat that comes off a Gigantamax Centiskorch may destabilize air currents. Sometimes it can even cause storms.'),
   -- clobbopus in shield
   (852, 85200, 32, 'Its tentacles tear off easily, but it isn’t alarmed when that happens—it knows they’ll grow back. It’s about as smart as a three-year-old.'),
   -- grapploct in shield
@@ -2779,12 +2881,16 @@ VALUES
   (857, 85700, 32, 'Using the braids on its head, it pummels foes to get them to quiet down. One blow from those braids would knock out a professional boxer.'),
   -- hatterene in shield
   (858, 85800, 32, 'If you’re too loud around it, you risk being torn apart by the claws on its tentacle. This Pokémon is also known as the Forest Witch.'),
+  -- gigantamax-hatterene in shield
+  (858, 85801, 32, 'Beams like lightning shoot down from its tentacles. It’s known to some as the Raging Goddess.'),
   -- impidimp in shield
   (859, 85900, 32, 'It sneaks into people’s homes, stealing things and feasting on the negative energy of the frustrated occupants.'),
   -- morgrem in shield
   (860, 86000, 32, 'With sly cunning, it tries to lure people into the woods. Some believe it to have the power to make crops grow.'),
   -- grimmsnarl in shield
   (861, 86100, 32, 'Its hairs work like muscle fibers. When its hairs unfurl, they latch on to opponents, ensnaring them as tentacles would.'),
+  -- gigantamax-grimmsnarl in shield
+  (861, 86101, 32, 'Gigantamax energy has caused more hair to sprout all over its body. With the added strength, it can jump over the world’s tallest building.'),
   -- obstagoon in shield
   (862, 86200, 32, 'It evolved after experiencing numerous fights. While crossing its arms, it lets out a shout that would make any opponent flinch.'),
   -- perrserker in shield
@@ -2845,6 +2951,8 @@ VALUES
   (878, 87800, 32, 'If a job requires serious strength, this Pokémon will excel at it. Its copper body tarnishes in the rain, turning a vibrant green color.'),
   -- copperajah in shield
   (879, 87900, 32, 'These Pokémon live in herds. Their trunks have incredible grip strength, strong enough to crush giant rocks into powder.'),
+  -- gigantamax-copperajah in shield
+  (879, 87901, 32, 'After this Pokémon has Gigantamaxed, its massive nose can utterly demolish large structures with a single smashing blow.'),
   -- dracozolt in shield
   (880, 88000, 32, 'The powerful muscles in its tail generate its electricity. Compared to its lower body, its upper half is entirely too small.'),
   -- arctozolt in shield
@@ -2855,6 +2963,8 @@ VALUES
   (883, 88300, 32, 'The skin on its face is impervious to attack, but breathing difficulties made this Pokémon go extinct anyway.'),
   -- duraludon in shield
   (884, 88400, 32, 'The special metal that composes its body is very light, so this Pokémon has considerable agility. It lives in caves because it dislikes the rain.'),
+  -- gigantamax-duraludon in shield
+  (884, 88401, 32, 'The hardness of its cells is exceptional, even among Steel types. It also has a body structure that’s resistant to earthquakes.'),
   -- dreepy in shield
   (885, 88500, 32, 'If this weak Pokémon is by itself, a mere child could defeat it. But if Dreepy has friends to help it train, it can evolve and become much stronger.'),
   -- drakloak in shield
@@ -2863,10 +2973,16 @@ VALUES
   (887, 88700, 32, 'Apparently the Dreepy inside Dragapult’s horns eagerly look forward to being launched out at Mach speeds.'),
   -- zacian in shield
   (888, 88800, 32, 'This Pokémon has slumbered for many years. Some say it’s Zamazenta’s elder sister—others say the two Pokémon are rivals.'),
+  -- zacian-crowned in shield
+  (888, 88801, 32, 'Able to cut down anything with a single strike, it became known as the Fairy King’s Sword, and it inspired awe in friend and foe alike.'),
   -- zamazenta in shield
   (889, 88900, 32, 'This Pokémon slept for aeons while in the form of a statue. It was asleep for so long, people forgot that it ever existed.'),
+  -- zamazenta-crowned in shield
+  (889, 88901, 32, 'Now that it’s equipped with its shield, it can shrug off impressive blows, including the attacks of Dynamax Pokémon.'),
   -- eternatus in shield
   (890, 89000, 32, 'It was inside a meteorite that fell 20,000 years ago. There seems to be a connection between this Pokémon and the Dynamax phenomenon.'),
+  -- eternamax-eternatus in shield
+  (890, 89001, 32, 'Infinite amounts of energy pour from this Pokémon’s enlarged core, warping the surrounding space-time.'),
   -- kubfu in shield
   (891, 89100, 32, 'If Kubfu pulls the long white hair on its head, its fighting spirit heightens and power wells up from the depths of its belly.'),
   -- urshifu in shield
@@ -2896,29 +3012,29 @@ VALUES
   -- calyrex-shadow-rider in shield
   (898, 89802, 32, 'Legend says that by using its power to see all events from past to future, this Pokémon saved the creatures of a forest from a meteorite strike.'),
   -- bulbasaur in brilliant-diamond
-  (1, 100, 33, 'For some time after its birth, it grows by gaining nourishment from the seed on its back.'),
+  (1, 100, 33, 'For some time after its birth, it grows by taking nourishment from the seed on its back.'),
   -- ivysaur in brilliant-diamond
   (2, 200, 33, 'When the bud on its back starts swelling, a sweet aroma wafts to indicate the flower’s coming bloom.'),
   -- venusaur in brilliant-diamond
   (3, 300, 33, 'After a rainy day, the flower on its back smells stronger. The scent attracts other Pokémon.'),
   -- charmander in brilliant-diamond
-  (4, 400, 33, 'The fire on the tip of its tail is a measure of its life. If healthy, its tail burns intensely.'),
+  (4, 400, 33, 'The fire on the tip of its tail is a measure of its life. If the Pokémon is healthy, its tail burns intensely.'),
   -- charmeleon in brilliant-diamond
-  (5, 500, 33, 'In the rocky mountains where CHARMELEON live, their fiery tails shine at night like stars.'),
+  (5, 500, 33, 'In the rocky mountains where Charmeleon live, their fiery tails shine at night like stars.'),
   -- charizard in brilliant-diamond
-  (6, 600, 33, 'It is said that CHARIZARD’s fire burns hotter if it has experienced harsh battles.'),
+  (6, 600, 33, 'It is said that Charizard’s fire burns hotter if it has experienced harsh battles.'),
   -- squirtle in brilliant-diamond
-  (7, 700, 33, 'It shelters itself in its shell, then strikes back with spouts of water at every opportunity.'),
+  (7, 700, 33, 'It hides in its shell to protect itself, then strikes back with spouts of water at every opportunity.'),
   -- wartortle in brilliant-diamond
   (8, 800, 33, 'It is said to live 10,000 years. Its furry tail is popular as a symbol of longevity.'),
   -- blastoise in brilliant-diamond
   (9, 900, 33, 'The jets of water it spouts from the rocket cannons on its shell can punch through thick steel.'),
   -- caterpie in brilliant-diamond
-  (10, 1000, 33, 'It releases a stench from its red antenna to repel enemies. It grows by molting repeatedly.'),
+  (10, 1000, 33, 'It releases a stench from its red antennae to repel enemies. It grows by molting repeatedly.'),
   -- metapod in brilliant-diamond
-  (11, 1100, 33, 'A steel-hard shell protects its tender body. It quietly endures hardships while awaiting evolution.'),
+  (11, 1100, 33, 'A steel-hard shell protects its tender body. The Pokémon quietly endures hardships while awaiting evolution.'),
   -- butterfree in brilliant-diamond
-  (12, 1200, 33, 'It loves the honey of flowers and can locate flower patches that have even tiny amounts of pollen.'),
+  (12, 1200, 33, 'It loves the nectar of flowers and can locate flower patches that have even tiny amounts of pollen.'),
   -- weedle in brilliant-diamond
   (13, 1300, 33, 'It eats its weight in leaves every day. It fends off attackers with the needle on its head.'),
   -- kakuna in brilliant-diamond
@@ -2930,11 +3046,11 @@ VALUES
   -- pidgeotto in brilliant-diamond
   (17, 1700, 33, 'It flies over its wide territory in search of prey, downing it with its highly developed claws.'),
   -- pidgeot in brilliant-diamond
-  (18, 1800, 33, 'By flapping its wings with all its might, PIDGEOT can make a gust of wind capable of bending tall trees.'),
+  (18, 1800, 33, 'By flapping its wings with all its might, Pidgeot can make a gust of wind capable of bending tall trees.'),
   -- rattata in brilliant-diamond
-  (19, 1900, 33, 'Cautious in the extreme, its hardy vitality lets it live in any kind of environment.'),
+  (19, 1900, 33, 'It’s cautious in the extreme, and its hardy vitality lets it live in any kind of environment.'),
   -- raticate in brilliant-diamond
-  (20, 2000, 33, 'It whittles its constantly growing fangs by gnawing on hard things. It can chew apart cinder walls.'),
+  (20, 2000, 33, 'It whittles down its constantly growing fangs by gnawing on hard things. It can chew apart cinder block walls.'),
   -- spearow in brilliant-diamond
   (21, 2100, 33, 'It flaps its small wings busily to fly. Using its beak, it searches in grass for prey.'),
   -- fearow in brilliant-diamond
@@ -2944,7 +3060,7 @@ VALUES
   -- arbok in brilliant-diamond
   (24, 2400, 33, 'The pattern on its belly is for intimidation. It constricts foes while they are frozen in fear.'),
   -- pikachu in brilliant-diamond
-  (25, 2500, 33, 'It lives in forests with others. It stores electricity in the pouches on its cheeks.'),
+  (25, 2500, 33, 'It lives in forests with others. It stores electricity in the electric sacs on its cheeks.'),
   -- raichu in brilliant-diamond
   (26, 2600, 33, 'It turns aggressive if it has too much electricity in its body. It discharges power through its tail.'),
   -- sandshrew in brilliant-diamond
@@ -2952,15 +3068,15 @@ VALUES
   -- sandslash in brilliant-diamond
   (28, 2800, 33, 'It curls up, then rolls into foes with its back. Its sharp spines inflict severe damage.'),
   -- nidoran-f in brilliant-diamond
-  (29, 2900, 33, 'While it does not prefer to fight, even one drop of the poison it secretes from barbs can be fatal.'),
+  (29, 2900, 33, 'While this Pokémon does not prefer to fight, even one drop of the venom it secretes from its barbs can be fatal.'),
   -- nidorina in brilliant-diamond
-  (30, 3000, 33, 'When it senses danger, it raises all the barbs on its body. These barbs grow slower than NIDORINO’s.'),
+  (30, 3000, 33, 'When it senses danger, it raises all the barbs on its body. These barbs grow more slowly than Nidorino’s.'),
   -- nidoqueen in brilliant-diamond
   (31, 3100, 33, 'Its entire body is armored with hard scales. It will protect the young in its burrow with its life.'),
   -- nidoran-m in brilliant-diamond
   (32, 3200, 33, 'It scans its surroundings by raising its ears out of the grass. Its toxic horn is for protection.'),
   -- nidorino in brilliant-diamond
-  (33, 3300, 33, 'It has a violent disposition and stabs foes with its horn, which oozes poison upon impact.'),
+  (33, 3300, 33, 'It has a violent disposition and stabs foes with its horn, which oozes venom upon impact.'),
   -- nidoking in brilliant-diamond
   (34, 3400, 33, 'One swing of its mighty tail can snap a telephone pole as if it were a matchstick.'),
   -- clefairy in brilliant-diamond
@@ -2970,7 +3086,7 @@ VALUES
   -- vulpix in brilliant-diamond
   (37, 3700, 33, 'It controls balls of fire. As it grows, its six tails split from their tips to make more tails.'),
   -- ninetales in brilliant-diamond
-  (38, 3800, 33, 'Its nine tails are said to be imbued with a mystic power. It can live for a thousand years.'),
+  (38, 3800, 33, 'Its nine tails are said to be imbued with a mystic power. The Pokémon is said to live for 1,000 years.'),
   -- jigglypuff in brilliant-diamond
   (39, 3900, 33, 'When it wavers its big, round eyes, it begins singing a lullaby that makes everyone drowsy.'),
   -- wigglytuff in brilliant-diamond
@@ -2982,35 +3098,35 @@ VALUES
   -- oddish in brilliant-diamond
   (43, 4300, 33, 'It often plants its root feet in the ground during the day and sows seeds as it walks about at night.'),
   -- gloom in brilliant-diamond
-  (44, 4400, 33, 'The honey it drools from its mouth smells so atrocious, it can curl noses more than a mile away.'),
+  (44, 4400, 33, 'The nectar it drools from its mouth smells so atrocious that it can make noses curl from more than a mile away.'),
   -- vileplume in brilliant-diamond
   (45, 4500, 33, 'Its petals are the largest in the world. As it walks, it scatters extremely allergenic pollen.'),
   -- paras in brilliant-diamond
-  (46, 4600, 33, 'Mushrooms named tochukaso grow on its back. They grow along with the host PARAS.'),
+  (46, 4600, 33, 'Mushrooms named tochukaso grow on its back. They grow along with the host Paras.'),
   -- parasect in brilliant-diamond
-  (47, 4700, 33, 'A mushroom grown larger than the host’s body controls PARASECT. It scatters poisonous spores.'),
+  (47, 4700, 33, 'Parasect is controlled by a mushroom that has grown larger than its host’s body. The Pokémon scatters poisonous spores.'),
   -- venonat in brilliant-diamond
   (48, 4800, 33, 'Its big eyes are actually clusters of tiny eyes. At night, its kind is drawn by light.'),
   -- venomoth in brilliant-diamond
   (49, 4900, 33, 'It flutters its wings to scatter dustlike scales. The scales leach toxins if they contact skin.'),
   -- diglett in brilliant-diamond
-  (50, 5000, 33, 'A Pokémon that lives underground. Because of its dark habitat, it is repelled by bright sunlight.'),
+  (50, 5000, 33, 'This Pokémon lives underground. Because of its dark habitat, it is repelled by bright sunlight.'),
   -- dugtrio in brilliant-diamond
   (51, 5100, 33, 'Its three heads move alternately, driving it through tough soil to depths of over 60 miles.'),
   -- meowth in brilliant-diamond
-  (52, 5200, 33, 'It is nocturnal in nature. If it spots something shiny, its eyes glitter brightly.'),
+  (52, 5200, 33, 'It is nocturnal by nature. If it spots something shiny, its eyes glitter as brightly as the shiny object.'),
   -- persian in brilliant-diamond
-  (53, 5300, 33, 'A very haughty Pokémon. Among fans, the size of the jewel in its forehead is a topic of much talk.'),
+  (53, 5300, 33, 'It is a very haughty Pokémon. Among fans of Persian, the size of the jewel in its forehead is a topic of much talk.'),
   -- psyduck in brilliant-diamond
   (54, 5400, 33, 'If its usual headache worsens, it starts exhibiting odd powers. It can’t remember doing so, however.'),
   -- golduck in brilliant-diamond
-  (55, 5500, 33, 'A Pokémon that lives in lakes. It swims faster than any human swimming champion.'),
+  (55, 5500, 33, 'This Pokémon lives in lakes. It swims faster than any world-class swimmer.'),
   -- mankey in brilliant-diamond
-  (56, 5600, 33, 'It lives in treetop colonies. If one becomes enraged, the whole colony rampages for no reason.'),
+  (56, 5600, 33, 'It lives in treetop colonies. If one member of the group becomes enraged, the whole colony rampages for no reason.'),
   -- primeape in brilliant-diamond
-  (57, 5700, 33, 'It grows angry if you see its eyes and gets angrier if you run. If you beat it, it gets even madder.'),
+  (57, 5700, 33, 'It becomes angry if it sees an opponent’s eyes and gets angrier if the opponent runs. Even after it beats the opponent, it is still angry.'),
   -- growlithe in brilliant-diamond
-  (58, 5800, 33, 'A Pokémon with a loyal nature. It will remain motionless until it is given an order by its Trainer.'),
+  (58, 5800, 33, 'It is a Pokémon with a loyal nature. It will remain motionless until it is given an order by its Trainer.'),
   -- arcanine in brilliant-diamond
   (59, 5900, 33, 'Its proud and regal appearance has captured the hearts of people since long ago.'),
   -- poliwag in brilliant-diamond
@@ -3018,7 +3134,7 @@ VALUES
   -- poliwhirl in brilliant-diamond
   (61, 6100, 33, 'The spiral pattern on its belly subtly undulates. Staring at it gradually causes drowsiness.'),
   -- poliwrath in brilliant-diamond
-  (62, 6200, 33, 'With its extremely tough muscles, it can keep swimming in the Pacific Ocean without resting.'),
+  (62, 6200, 33, 'With its extremely tough muscles, it could keep swimming in the Pacific Ocean without resting.'),
   -- abra in brilliant-diamond
   (63, 6300, 33, 'It sleeps for 18 hours a day. Even when awake, it teleports itself while remaining seated.'),
   -- kadabra in brilliant-diamond
@@ -3026,63 +3142,63 @@ VALUES
   -- alakazam in brilliant-diamond
   (65, 6500, 33, 'Its superb memory lets it recall everything it has experienced from birth. Its IQ exceeds 5,000.'),
   -- machop in brilliant-diamond
-  (66, 6600, 33, 'It hefts a GRAVELER repeatedly to strengthen its entire body. It uses every type of martial arts.'),
+  (66, 6600, 33, 'It hefts a Graveler repeatedly to strengthen its entire body. It uses every type of martial arts.'),
   -- machoke in brilliant-diamond
-  (67, 6700, 33, 'MACHOKE’s boundless power is very dangerous, so it wears a belt that suppresses its energy.'),
+  (67, 6700, 33, 'Machoke’s boundless power is very dangerous, so it wears a belt that suppresses its energy.'),
   -- machamp in brilliant-diamond
   (68, 6800, 33, 'It punches with its four arms at blinding speed. It can launch 1,000 punches in two seconds.'),
   -- bellsprout in brilliant-diamond
   (69, 6900, 33, 'It prefers hot and humid environments. It is quick at capturing prey with its vines.'),
   -- weepinbell in brilliant-diamond
-  (70, 7000, 33, 'A Pokémon that appears to be a plant. It captures unwary prey by dousing them with a toxic powder.'),
+  (70, 7000, 33, 'This Pokémon has the appearance of a plant. It captures unwary prey by dousing them with a toxic powder.'),
   -- victreebel in brilliant-diamond
-  (71, 7100, 33, 'It pools in its mouth a fluid with a honeylike scent, which is really an acid that dissolves anything.'),
+  (71, 7100, 33, 'In its mouth, it pools a fragrant nectar-like fluid. The fluid is really an acid that dissolves anything.'),
   -- tentacool in brilliant-diamond
-  (72, 7200, 33, 'Its body is virtually composed of water. It shoots strange beams from its crystal-like eyes.'),
+  (72, 7200, 33, 'Its body is mostly composed of water. It shoots strange beams from its crystal-like eyes.'),
   -- tentacruel in brilliant-diamond
   (73, 7300, 33, 'With 80 tentacles for ensnaring victims, it prevents escape until the prey is weakened by poison.'),
   -- geodude in brilliant-diamond
-  (74, 7400, 33, 'Many live on mountain trails and remain half buried while keeping an eye on climbers.'),
+  (74, 7400, 33, 'Many live on mountain trails and remain half-buried while keeping an eye on climbers.'),
   -- graveler in brilliant-diamond
-  (75, 7500, 33, 'GRAVELER make their homes on sheer cliff faces by gouging out numerous horizontal holes.'),
+  (75, 7500, 33, 'Graveler make their homes on sheer cliff faces that have numerous holes in them.'),
   -- golem in brilliant-diamond
-  (76, 7600, 33, 'It sheds its hide once a year. Its boulderlike body is so tough, even dynamite can’t harm it.'),
+  (76, 7600, 33, 'It sheds its hide once a year. Its boulder-like body is so tough, even dynamite can’t harm it.'),
   -- ponyta in brilliant-diamond
-  (77, 7700, 33, 'About an hour after birth, its fiery mane and tail grow out, giving it an impressive appearance.'),
+  (77, 7700, 33, 'About an hour after birth, Ponyta’s fiery mane and tail grow out, giving the Pokémon an impressive appearance.'),
   -- rapidash in brilliant-diamond
   (78, 7800, 33, 'It gallops at nearly 150 mph. With its mane blazing ferociously, it races as if it were an arrow.'),
   -- slowpoke in brilliant-diamond
   (79, 7900, 33, 'Although slow, it is skilled at fishing with its tail. It does not feel pain if its tail is bitten.'),
   -- slowbro in brilliant-diamond
-  (80, 8000, 33, 'Though usually dim witted, it seems to become inspired if the SHELLDER on its tail bites down.'),
+  (80, 8000, 33, 'Though usually dim-witted, it seems to become inspired if the Shellder on its tail bites down.'),
   -- magnemite in brilliant-diamond
   (81, 8100, 33, 'The units at its sides generate electromagnetic waves that keep it airborne. It feeds on electricity.'),
   -- magneton in brilliant-diamond
-  (82, 8200, 33, 'It is actually three MAGNEMITE linked by magnetism. A group can set off a magnetic storm.'),
+  (82, 8200, 33, 'A Magneton is actually three Magnemite linked by magnetism. A group of these Pokémon can set off a magnetic storm.'),
   -- farfetchd in brilliant-diamond
   (83, 8300, 33, 'It can’t live without the stalk it holds. That’s why it defends the stalk from attackers with its life.'),
   -- doduo in brilliant-diamond
   (84, 8400, 33, 'The brains in its two heads appear to communicate emotions to each other with a telepathic power.'),
   -- dodrio in brilliant-diamond
-  (85, 8500, 33, 'When DODUO evolves into this odd breed, one of its heads splits into two. It runs at nearly 40 mph.'),
+  (85, 8500, 33, 'When Doduo evolves into this odd breed, one of its heads splits into two. This Pokémon runs at nearly 40 mph.'),
   -- seel in brilliant-diamond
-  (86, 8600, 33, 'A Pokémon that lives on icebergs. It swims in the sea using the point on its head to break up ice.'),
+  (86, 8600, 33, 'This Pokémon lives on icebergs. It uses the sharp point on its head to break up ice as it swims in the sea.'),
   -- dewgong in brilliant-diamond
   (87, 8700, 33, 'In snow, the pure white coat covering its body obscures it from predators.'),
   -- grimer in brilliant-diamond
   (88, 8800, 33, 'It was born when sludge in a dirty stream was exposed to the moon’s X-rays. It appears among filth.'),
   -- muk in brilliant-diamond
-  (89, 8900, 33, 'A toxic fluid seeps from its body. The fluid instantly kills plants and trees on contact.'),
+  (89, 8900, 33, 'A toxic fluid seeps from its body. The fluid kills plants and trees immediately upon contact.'),
   -- shellder in brilliant-diamond
   (90, 9000, 33, 'It swims backward by opening and closing its two shells. Its large tongue is always kept hanging out.'),
   -- cloyster in brilliant-diamond
   (91, 9100, 33, 'It fights by keeping its shell tightly shut for protection and by shooting spikes to repel foes.'),
   -- gastly in brilliant-diamond
-  (92, 9200, 33, 'This Pokémon’s body is 95% made up of gases, which are blown away by strong gusts of wind.'),
+  (92, 9200, 33, 'This Pokémon’s body is 95 percent made up of gases. The Pokémon can be blown away by strong gusts of wind.'),
   -- haunter in brilliant-diamond
   (93, 9300, 33, 'It can slip through any obstacle. It lurks inside walls to keep an eye on its foes.'),
   -- gengar in brilliant-diamond
-  (94, 9400, 33, 'It hides in shadows. It is said that if GENGAR is hiding, it cools the area by nearly 10 degrees F.'),
+  (94, 9400, 33, 'It hides in shadows. It is said that in rooms where Gengar is hiding, the temperature drops by nearly 10 degrees Fahrenheit.'),
   -- onix in brilliant-diamond
   (95, 9500, 33, 'When it travels underground, it causes rumbling and tremors. It can move at 50 mph.'),
   -- drowzee in brilliant-diamond
@@ -3090,9 +3206,9 @@ VALUES
   -- hypno in brilliant-diamond
   (97, 9700, 33, 'Seeing its swinging pendulum can induce sleep in three seconds, even in someone who just woke up.'),
   -- krabby in brilliant-diamond
-  (98, 9800, 33, 'It lives in burrows dug on sandy beaches. Its pincers fully grow back if they are broken in battle.'),
+  (98, 9800, 33, 'It lives in burrows dug on sandy beaches. Its pincers fully grow back if they are lost in battle.'),
   -- kingler in brilliant-diamond
-  (99, 9900, 33, 'The larger pincer has 10,000- horsepower strength. However, it is so heavy, it is difficult to aim.'),
+  (99, 9900, 33, 'The larger pincer has 10,000-horsepower strength. However, it is so heavy, it is difficult to aim.'),
   -- voltorb in brilliant-diamond
   (100, 10000, 33, 'It looks just like a Poké Ball. It is dangerous because it may electrocute or explode on touch.'),
   -- electrode in brilliant-diamond
@@ -3100,19 +3216,19 @@ VALUES
   -- exeggcute in brilliant-diamond
   (102, 10200, 33, 'Its six eggs converse using telepathy. They can quickly gather if they become separated.'),
   -- exeggutor in brilliant-diamond
-  (103, 10300, 33, 'It is called “The Walking Jungle.” If a head grows too big, it falls off and becomes an EXEGGCUTE.'),
+  (103, 10300, 33, 'It is called the Walking Jungle. If a head grows too big, it falls off and becomes an Exeggcute.'),
   -- cubone in brilliant-diamond
   (104, 10400, 33, 'When it thinks of its dead mother, it cries. Its crying makes the skull it wears rattle hollowly.'),
   -- marowak in brilliant-diamond
-  (105, 10500, 33, 'From its birth, this savage Pokémon constantly holds bones. It is skilled in using them as weapons.'),
+  (105, 10500, 33, 'The bones it uses have been in its possession since it was born. It has a ferocious nature.'),
   -- hitmonlee in brilliant-diamond
-  (106, 10600, 33, 'Its legs can stretch double. First-time foes are startled by its extensible reach.'),
+  (106, 10600, 33, 'Its legs can stretch to double their length. First-time foes are startled by Hitmonlee’s extensible reach.'),
   -- hitmonchan in brilliant-diamond
-  (107, 10700, 33, 'The arm-twisting punches it throws pulverize even concrete. It rests after three minutes of fighting.'),
+  (107, 10700, 33, 'When Hitmonchan twists its arm while throwing a punch, the blow will pulverize even concrete. The Pokémon rests after three minutes of fighting.'),
   -- lickitung in brilliant-diamond
-  (108, 10800, 33, 'Instead of hands, it uses its tongue, which is twice its height. Its sticky saliva grips anything.'),
+  (108, 10800, 33, 'Instead of its hands, it uses its tongue, which can stretch to twice this Pokémon’s height. Lickitung’s sticky saliva grips anything.'),
   -- koffing in brilliant-diamond
-  (109, 10900, 33, 'Lighter-than-air gases in its body keep it aloft. The gases not only smell, they are also explosive.'),
+  (109, 10900, 33, 'Lighter-than-air gases in its body keep it aloft. The gases not only smell; they are also explosive.'),
   -- weezing in brilliant-diamond
   (110, 11000, 33, 'It grows by feeding on gases released by garbage. Though very rare, triplets have been found.'),
   -- rhyhorn in brilliant-diamond
@@ -3124,19 +3240,19 @@ VALUES
   -- tangela in brilliant-diamond
   (114, 11400, 33, 'It is shrouded by blue vines. No one has seen the face hidden behind this growth of vines.'),
   -- kangaskhan in brilliant-diamond
-  (115, 11500, 33, 'It raises its offspring in its belly pouch. It lets the baby out to play only when it feels safe.'),
+  (115, 11500, 33, 'It raises its offspring in its belly pouch. It lets its baby out to play only when it feels safe to do so.'),
   -- horsea in brilliant-diamond
-  (116, 11600, 33, 'It makes its nest in the shade of corals. If it senses danger, it spits murky ink and flees.'),
+  (116, 11600, 33, 'It makes its nest in the shade of corals. If it senses danger, it spits black ink and flees.'),
   -- seadra in brilliant-diamond
   (117, 11700, 33, 'Its spines provide protection. Its fins and bones are prized as traditional medicine ingredients.'),
   -- goldeen in brilliant-diamond
   (118, 11800, 33, 'It swims elegantly by flittering its tail fin as if it were a dress. It has the look of a queen.'),
   -- seaking in brilliant-diamond
-  (119, 11900, 33, 'It makes its nest by hollowing out boulders in streams with its horn. It defends its eggs with its life.'),
+  (119, 11900, 33, 'It makes its nest by hollowing out boulders in streams with its horn. The Pokémon defends its eggs with its life.'),
   -- staryu in brilliant-diamond
-  (120, 12000, 33, 'If its body is torn, it can grow back if the red core remains. The core flashes at midnight.'),
+  (120, 12000, 33, 'If Staryu’s body is damaged, it will regenerate as long as the red core remains. The core flashes at midnight.'),
   -- starmie in brilliant-diamond
-  (121, 12100, 33, 'At the center of its body is a red core, which sends mysterious radio signals into the night sky.'),
+  (121, 12100, 33, 'At the center of its body is a red core that sends mysterious radio signals into the night sky.'),
   -- mr-mime in brilliant-diamond
   (122, 12200, 33, 'It is a pantomime expert that can create invisible but solid walls using miming gestures.'),
   -- scyther in brilliant-diamond
@@ -3146,59 +3262,59 @@ VALUES
   -- electabuzz in brilliant-diamond
   (125, 12500, 33, 'Half of all blackouts occur when this Pokémon appears at power plants and eats electricity.'),
   -- magmar in brilliant-diamond
-  (126, 12600, 33, 'Born in the spout of a volcano, its body is covered by flames that shimmer like the sun.'),
+  (126, 12600, 33, 'It was born in the crater of a volcano. Its body is covered with flames that shimmer like the sun.'),
   -- pinsir in brilliant-diamond
-  (127, 12700, 33, 'It grips prey with its pincers until the prey is torn in half. What it can’t tear, it tosses far.'),
+  (127, 12700, 33, 'It grips prey with its pincers until the prey is torn apart. What it can’t tear, it tosses far away.'),
   -- tauros in brilliant-diamond
-  (128, 12800, 33, 'Once it takes aim at its foe, it makes a headlong charge. It is famous for its violent nature.'),
+  (128, 12800, 33, 'Once it takes aim at its prey, it makes a headlong charge. It is famous for its violent nature.'),
   -- magikarp in brilliant-diamond
   (129, 12900, 33, 'It is said to be the world’s weakest Pokémon. No one knows why it has managed to survive.'),
   -- gyarados in brilliant-diamond
-  (130, 13000, 33, 'Once it appears, its rage never settles until it has razed the fields and mountains around it.'),
+  (130, 13000, 33, 'Once Gyarados appears, its rage never settles until the Pokémon has razed the fields and mountains around it.'),
   -- lapras in brilliant-diamond
   (131, 13100, 33, 'It loves crossing the sea with people and Pokémon on its back. It understands human speech.'),
   -- ditto in brilliant-diamond
   (132, 13200, 33, 'It has the ability to reconstitute its entire cellular structure to transform into whatever it sees.'),
   -- eevee in brilliant-diamond
-  (133, 13300, 33, 'A rare Pokémon that adapts to harsh environments by taking on different evolutionary forms.'),
+  (133, 13300, 33, 'It is a rare Pokémon that adapts to harsh environments by changing its appearance and capabilities when it evolves.'),
   -- vaporeon in brilliant-diamond
-  (134, 13400, 33, 'It has evolved to be suitable for an aquatic life. It can invisibly melt away into water.'),
+  (134, 13400, 33, 'It has evolved to be suited for an aquatic life. It can become invisible when it melts away into water.'),
   -- jolteon in brilliant-diamond
-  (135, 13500, 33, 'It controls 10,000-volt power and can raise all the fur on its body as if it were sharp needles.'),
+  (135, 13500, 33, 'It controls 10,000-volt power. When the fur covering its body stands on end, the fur is hard and sharp, like needles.'),
   -- flareon in brilliant-diamond
   (136, 13600, 33, 'It has a flame sac in its body. Its body temperature tops 1,650 degrees Fahrenheit before battle.'),
   -- porygon in brilliant-diamond
   (137, 13700, 33, 'The world’s first artificially created Pokémon. It can travel through electronic space.'),
   -- omanyte in brilliant-diamond
-  (138, 13800, 33, 'A Pokémon that was resurrected from a fossil using modern science. It swam in ancient seas.'),
+  (138, 13800, 33, 'It’s a Pokémon that was resurrected from a fossil using modern science. It swam in ancient seas.'),
   -- omastar in brilliant-diamond
   (139, 13900, 33, 'It is thought that this Pokémon became extinct because its spiral shell grew too large.'),
   -- kabuto in brilliant-diamond
-  (140, 14000, 33, 'It is thought to have inhabited beaches 300 million years ago. It is protected by a stiff shell.'),
+  (140, 14000, 33, 'It is thought to have inhabited beaches 300 million years ago. It is protected by a sturdy shell.'),
   -- kabutops in brilliant-diamond
   (141, 14100, 33, 'It is thought that this Pokémon came onto land because its prey adapted to life on land.'),
   -- aerodactyl in brilliant-diamond
-  (142, 14200, 33, 'A Pokémon that roamed the skies in the dinosaur era. Its teeth are like saw blades.'),
+  (142, 14200, 33, 'It’s a Pokémon that roamed the skies in the dinosaur era. Its teeth are like saw blades.'),
   -- snorlax in brilliant-diamond
   (143, 14300, 33, 'Its stomach can digest any kind of food, even if it happens to be moldy or rotten.'),
   -- articuno in brilliant-diamond
-  (144, 14400, 33, 'A legendary bird Pokémon. It can create blizzards by freezing moisture in the air.'),
+  (144, 14400, 33, 'This legendary bird Pokémon can create blizzards by freezing moisture in the air.'),
   -- zapdos in brilliant-diamond
-  (145, 14500, 33, 'A legendary Pokémon that is said to live in thunderclouds. It freely controls lightning bolts.'),
+  (145, 14500, 33, 'This legendary Pokémon is said to live in thunderclouds. It freely controls lightning bolts.'),
   -- moltres in brilliant-diamond
-  (146, 14600, 33, 'One of the legendary bird Pokémon. It is said that its appearance indicates the coming of spring.'),
+  (146, 14600, 33, 'It is one of the legendary bird Pokémon. Its appearance is said to indicate the coming of spring.'),
   -- dratini in brilliant-diamond
-  (147, 14700, 33, 'It is called the “Mirage Pokémon” because so few have seen it. Its shed skin has been found.'),
+  (147, 14700, 33, 'It is called the Mirage Pokémon because so few have seen it, but its shed skin has been found.'),
   -- dragonair in brilliant-diamond
   (148, 14800, 33, 'If its body takes on an aura, the weather changes instantly. It is said to live in seas and lakes.'),
   -- dragonite in brilliant-diamond
-  (149, 14900, 33, 'It is said to make its home somewhere in the sea. It guides crews of shipwrecks to shore.'),
+  (149, 14900, 33, 'It is said to make its home somewhere in the sea. It guides wrecked ships to shore.'),
   -- mewtwo in brilliant-diamond
-  (150, 15000, 33, 'A Pokémon created by recombining MEW’s genes. It’s said to have the most savage heart among Pokémon.'),
+  (150, 15000, 33, 'Mewtwo was created by recombining Mew’s genes. It’s said to have the most savage heart among Pokémon.'),
   -- mew in brilliant-diamond
-  (151, 15100, 33, 'Because it can use all kinds of moves, many scientists believe MEW to be the ancestor of Pokémon.'),
+  (151, 15100, 33, 'Because it can use all kinds of moves, many scientists believe Mew to be the ancestor of Pokémon.'),
   -- chikorita in brilliant-diamond
-  (152, 15200, 33, 'It uses the leaf on its head to determine the temperature and humidity. It loves to sunbathe.'),
+  (152, 15200, 33, 'It uses the leaf on its head to determine the air’s temperature and humidity. It loves to sunbathe.'),
   -- bayleef in brilliant-diamond
   (153, 15300, 33, 'The buds that ring its neck give off a spicy aroma that perks people up.'),
   -- meganium in brilliant-diamond
@@ -3206,11 +3322,11 @@ VALUES
   -- cyndaquil in brilliant-diamond
   (155, 15500, 33, 'It has a timid nature. If it is startled, the flames on its back burn more vigorously.'),
   -- quilava in brilliant-diamond
-  (156, 15600, 33, 'It intimidates foes with the heat of its flames. The fire burns more strongly when it readies to fight.'),
+  (156, 15600, 33, 'It intimidates foes with the heat of its flames. The fire burns stronger as it prepares to fight.'),
   -- typhlosion in brilliant-diamond
   (157, 15700, 33, 'It attacks using blasts of fire. It creates heat shimmers with intense fire to hide itself.'),
   -- totodile in brilliant-diamond
-  (158, 15800, 33, 'It has the habit of biting anything with its developed jaws. Even its Trainer needs to be careful.'),
+  (158, 15800, 33, 'It has a habit of biting everything with its well-developed jaws. Even its Trainer needs to be careful.'),
   -- croconaw in brilliant-diamond
   (159, 15900, 33, 'Once it bites down, it won’t let go until it loses its fangs. New fangs quickly grow into place.'),
   -- feraligatr in brilliant-diamond
@@ -3224,21 +3340,21 @@ VALUES
   -- noctowl in brilliant-diamond
   (164, 16400, 33, 'Its eyes are special. They can pick out objects as long as there is the tiniest amount of light.'),
   -- ledyba in brilliant-diamond
-  (165, 16500, 33, 'It is so timid, it can’t move if it isn’t with a swarm of others. It conveys its feelings with scent.'),
+  (165, 16500, 33, 'It’s so timid that it can’t move unless it’s with a swarm. It conveys its feelings through scent.'),
   -- ledian in brilliant-diamond
   (166, 16600, 33, 'It uses starlight as energy. When more stars appear at night, the patterns on its back grow larger.'),
   -- spinarak in brilliant-diamond
-  (167, 16700, 33, 'It sets a trap by spinning a web with thin but strong silk. It waits motionlessly for prey to arrive.'),
+  (167, 16700, 33, 'It sets a trap by spinning a web with thin but strong thread. It waits motionlessly for prey to arrive.'),
   -- ariados in brilliant-diamond
   (168, 16800, 33, 'It attaches silk to its prey and sets it free. Later, it tracks the silk to the prey and its friends.'),
   -- crobat in brilliant-diamond
   (169, 16900, 33, 'Having four wings enables it to fly faster and more quietly. It turns active when the night comes.'),
   -- chinchou in brilliant-diamond
-  (170, 17000, 33, 'It discharges positive and negative electricity from its antenna tips to shock its foes.'),
+  (170, 17000, 33, 'It discharges positive and negative electricity from the tips of its antennae to shock its foes.'),
   -- lanturn in brilliant-diamond
-  (171, 17100, 33, 'LANTURN’s light can shine up from great depths. It is nicknamed “The Deep-Sea Star.”'),
+  (171, 17100, 33, 'Lanturn’s light can shine up from great depths. It is nicknamed the Deep-Sea Star.'),
   -- pichu in brilliant-diamond
-  (172, 17200, 33, 'The electric pouches on its cheeks are still small. They cannot store much electricity yet.'),
+  (172, 17200, 33, 'The electric sacs on its cheeks are still small. They cannot store much electricity yet.'),
   -- cleffa in brilliant-diamond
   (173, 17300, 33, 'Its silhouette is like a star. It is believed to arrive riding on shooting stars.'),
   -- igglybuff in brilliant-diamond
@@ -3246,29 +3362,29 @@ VALUES
   -- togepi in brilliant-diamond
   (175, 17500, 33, 'Its shell is said to be stuffed with happiness that it shares with kindhearted people.'),
   -- togetic in brilliant-diamond
-  (176, 17600, 33, 'It is said to appear in front of kindly people to scatter a glowing down called “joy dust.”'),
+  (176, 17600, 33, 'It is said to appear in front of kindly people to scatter a glowing down called joy dust.'),
   -- natu in brilliant-diamond
   (177, 17700, 33, 'It picks food from cactus plants, deftly avoiding buds and spines. It seems to skip about to move.'),
   -- xatu in brilliant-diamond
   (178, 17800, 33, 'This odd Pokémon can see both the past and the future. It eyes the sun’s movement all day.'),
   -- mareep in brilliant-diamond
-  (179, 17900, 33, 'Its fluffy coat swells to double when static electricity builds up. Touching it can be shocking.'),
+  (179, 17900, 33, 'Its fluffy coat doubles in size when static electricity builds up. Touching it can be shocking.'),
   -- flaaffy in brilliant-diamond
-  (180, 18000, 33, 'If its coat becomes fully charged with electricity, its tail lights up. It fires hair that zaps on impact.'),
+  (180, 18000, 33, 'If its coat becomes fully charged with electricity, its tail lights up. Flaaffy can fire hair that zaps on impact.'),
   -- ampharos in brilliant-diamond
-  (181, 18100, 33, 'The tip of its tail shines brightly. In the olden days, people sent signals using the tail’s light.'),
+  (181, 18100, 33, 'The tip of its tail shines brightly. In the olden days, people sent signals using the light from this Pokémon’s tail.'),
   -- bellossom in brilliant-diamond
   (182, 18200, 33, 'When the heavy rainfall season ends, it is drawn out by warm sunlight to dance in the open.'),
   -- marill in brilliant-diamond
-  (183, 18300, 33, 'Using its tail as a float, it dives underwater. It likes eating plants that grow on river bottoms.'),
+  (183, 18300, 33, 'Using its tail as a float, it dives underwater. It likes eating plants that grow in riverbeds.'),
   -- azumarill in brilliant-diamond
   (184, 18400, 33, 'It lives in rivers and lakes. In water, its coloring and patterns trick the vision of foes.'),
   -- sudowoodo in brilliant-diamond
-  (185, 18500, 33, 'Despite appearing to be a tree, its body is closer to rocks and stones. It is very weak to water.'),
+  (185, 18500, 33, 'Though it looks like a tree, its body is actually more like rock or stone. The Pokémon is very weak to water.'),
   -- politoed in brilliant-diamond
-  (186, 18600, 33, 'It gathers groups of others as their leader. Its cries make POLIWAG obey.'),
+  (186, 18600, 33, 'A group of Poliwag and Poliwhirl will form with a Politoed as the leader. Politoed’s cries make the Pokémon of the group obey.'),
   -- hoppip in brilliant-diamond
-  (187, 18700, 33, 'It drifts on winds. It is said that when HOPPIP gather in fields and mountains, spring is on the way.'),
+  (187, 18700, 33, 'They are blown adrift by winds. It is said that when Hoppip gather in fields and mountains, spring is on the way.'),
   -- skiploom in brilliant-diamond
   (188, 18800, 33, 'It blooms when the weather warms. It floats in the sky to soak up as much sunlight as possible.'),
   -- jumpluff in brilliant-diamond
@@ -3276,35 +3392,35 @@ VALUES
   -- aipom in brilliant-diamond
   (190, 19000, 33, 'It uses its tail to pluck fruits that are out of reach. Its tail is more adept than its real hands.'),
   -- sunkern in brilliant-diamond
-  (191, 19100, 33, 'It suddenly falls out of the sky in the morning. A year after a cold summer, their population explodes.'),
+  (191, 19100, 33, 'They may suddenly fall out of the sky in the morning. In the year following a cold summer, their population explodes.'),
   -- sunflora in brilliant-diamond
   (192, 19200, 33, 'It gets energy from warm sunlight and is known for its habit of moving in pursuit of it.'),
   -- yanma in brilliant-diamond
-  (193, 19300, 33, 'Its eyes can see 360 degrees without moving its head. It won’t miss prey--even those behind it.'),
+  (193, 19300, 33, 'Its eyes can see 360 degrees without the Pokémon moving its head. It won’t miss prey— even those behind it.'),
   -- wooper in brilliant-diamond
   (194, 19400, 33, 'It lives in cold water, half burying itself in mud at the bottom to sleep.'),
   -- quagsire in brilliant-diamond
   (195, 19500, 33, 'It has a sluggish nature. It lies at the river’s bottom, waiting for prey to stray into its mouth.'),
   -- espeon in brilliant-diamond
-  (196, 19600, 33, 'Its fur has the look and feel of velvet. The orb on its forehead glows when it uses psycho-power.'),
+  (196, 19600, 33, 'Its fur has the look and feel of velvet. The orb on its forehead glows when it uses psychic power.'),
   -- umbreon in brilliant-diamond
-  (197, 19700, 33, 'The light of the moon changed EEVEE’s genetic structure. It lurks in darkness for prey.'),
+  (197, 19700, 33, 'The light of the moon changed Eevee’s genetic structure. It lurks in the darkness, waiting for prey.'),
   -- murkrow in brilliant-diamond
   (198, 19800, 33, 'It is believed that seeing this Pokémon at night will bring about ominous occurrences.'),
   -- slowking in brilliant-diamond
-  (199, 19900, 33, 'Being bitten by SHELLDER gave it intelligence comparable to that of award-winning scientists.'),
+  (199, 19900, 33, 'Being bitten by Shellder gave it intelligence comparable to that of internationally recognized scientists.'),
   -- misdreavus in brilliant-diamond
-  (200, 20000, 33, 'It loves to sneak up on people late at night, then startle them with its shrieklike cry.'),
+  (200, 20000, 33, 'It loves to sneak up on people late at night and startle them with its shrieking cry.'),
   -- unown in brilliant-diamond
-  (201, 20100, 33, 'Shaped like ancient writing, it is a huge mystery whether language or UNOWN came first.'),
+  (201, 20100, 33, 'Because the Pokémon is shaped like ancient writing, it is a huge mystery whether written language or Unown came first.'),
   -- wobbuffet in brilliant-diamond
-  (202, 20200, 33, 'It desperately tries to keep its black tail hidden. It is said to be proof the tail hides a secret.'),
+  (202, 20200, 33, 'It desperately tries to keep its black tail hidden. This behavior is said to be proof that its tail hides a secret.'),
   -- girafarig in brilliant-diamond
-  (203, 20300, 33, 'Its tail also has a small brain. It bites to repel any foe trying to sneak up on it from behind.'),
+  (203, 20300, 33, 'Its tail has a separate small brain. The tail bites to repel any foe trying to sneak up on the Pokémon from behind.'),
   -- pineco in brilliant-diamond
   (204, 20400, 33, 'It looks just like a pinecone. Its shell protects it from bird Pokémon that peck it by mistake.'),
   -- forretress in brilliant-diamond
-  (205, 20500, 33, 'It is encased in a steel shell. Its peering eyes are all that can be seen of its mysterious innards.'),
+  (205, 20500, 33, 'It is encased in a steel shell. Forretress’s eyes peer out, but what lies within this Pokémon’s shell is unknown.'),
   -- dunsparce in brilliant-diamond
   (206, 20600, 33, 'It digs into the ground with its tail and makes a mazelike nest. It can fly just a little.'),
   -- gligar in brilliant-diamond
@@ -3312,15 +3428,15 @@ VALUES
   -- steelix in brilliant-diamond
   (208, 20800, 33, 'Tempered underground under high pressure and heat, its body is harder than any metal.'),
   -- snubbull in brilliant-diamond
-  (209, 20900, 33, 'Small Pokémon flee from its scary face. It is, however, considered by women to be cute.'),
+  (209, 20900, 33, 'Small Pokémon flee from its scary face. It is, however, considered by many people to be cute.'),
   -- granbull in brilliant-diamond
   (210, 21000, 33, 'It is timid in spite of its looks. If it becomes enraged, however, it will strike with its huge fangs.'),
   -- qwilfish in brilliant-diamond
-  (211, 21100, 33, 'It shoots the poison spines on its body in all directions. Its round form makes it a poor swimmer.'),
+  (211, 21100, 33, 'It shoots the poison spikes on its body in all directions. Its round form makes it a poor swimmer.'),
   -- scizor in brilliant-diamond
   (212, 21200, 33, 'It has a steel-hard body. It intimidates foes by upraising its eye-patterned pincers.'),
   -- shuckle in brilliant-diamond
-  (213, 21300, 33, 'It stores berries in its shell. The berries eventually ferment to become delicious juices.'),
+  (213, 21300, 33, 'It stores berries in its shell. The berries mix with its body fluids to become delicious juices.'),
   -- heracross in brilliant-diamond
   (214, 21400, 33, 'It gathers in forests to search for tree sap, its favorite food. It’s strong enough to hurl foes.'),
   -- sneasel in brilliant-diamond
@@ -3332,7 +3448,7 @@ VALUES
   -- slugma in brilliant-diamond
   (218, 21800, 33, 'Its body is made of magma. If it doesn’t keep moving, its body will cool and harden.'),
   -- magcargo in brilliant-diamond
-  (219, 21900, 33, 'Its body temperature is roughly 18,000 degrees F. Flames spout from gaps in its hardened shell.'),
+  (219, 21900, 33, 'Its body temperature is roughly 18,000 degrees Fahrenheit. Flames burst from gaps in its shell made of hardened magma.'),
   -- swinub in brilliant-diamond
   (220, 22000, 33, 'It loves eating mushrooms that grow under dead grass. It also finds hot springs while foraging.'),
   -- piloswine in brilliant-diamond
@@ -3344,11 +3460,11 @@ VALUES
   -- octillery in brilliant-diamond
   (224, 22400, 33, 'It lives in the gaps of boulders and in holes on the seafloor. Its suction cups grip prey tightly.'),
   -- delibird in brilliant-diamond
-  (225, 22500, 33, 'It carries food rolled up in its tail. It has the habit of sharing food with people lost in mountains.'),
+  (225, 22500, 33, 'It carries food rolled up in its tail. It has a habit of sharing food with people lost in the mountains.'),
   -- mantine in brilliant-diamond
-  (226, 22600, 33, 'When the waves are calm, one may encounter a swarm of MANTINE swimming as if they are in flight.'),
+  (226, 22600, 33, 'When the waves are calm, one may encounter a swarm of Mantine swimming as if they are in flight.'),
   -- skarmory in brilliant-diamond
-  (227, 22700, 33, 'Despite being clad entirely in iron-hard armor, it flies at speeds over 180 mph.'),
+  (227, 22700, 33, 'Skarmory is clad entirely in ironhard armor. It flies at speeds over 180 mph.'),
   -- houndour in brilliant-diamond
   (228, 22800, 33, 'It conveys its feelings using different cries. It works in a pack to cleverly take down prey.'),
   -- houndoom in brilliant-diamond
@@ -3358,7 +3474,7 @@ VALUES
   -- phanpy in brilliant-diamond
   (231, 23100, 33, 'It is strong despite its compact size. It can easily pick up and carry an adult human on its back.'),
   -- donphan in brilliant-diamond
-  (232, 23200, 33, 'It attacks by curling up, then rolling into its foe. It can blow apart a house in one hit.'),
+  (232, 23200, 33, 'It attacks by curling up and rolling into its foe. It can blow apart a house in one hit.'),
   -- porygon2 in brilliant-diamond
   (233, 23300, 33, 'With planetary development software installed, it became capable of working in space.'),
   -- stantler in brilliant-diamond
@@ -3368,15 +3484,15 @@ VALUES
   -- tyrogue in brilliant-diamond
   (236, 23600, 33, 'It is famous for its eagerness to fight and always nurses injuries from challenging larger foes.'),
   -- hitmontop in brilliant-diamond
-  (237, 23700, 33, 'It fights while spinning like a top. The centrifugal force boosts its destructive power by ten.'),
+  (237, 23700, 33, 'It fights while spinning like a top. The centrifugal force boosts its destructive power by a factor of 10.'),
   -- smoochum in brilliant-diamond
   (238, 23800, 33, 'It tests everything by touching with its lips, which remember what it likes and dislikes.'),
   -- elekid in brilliant-diamond
   (239, 23900, 33, 'It generates electricity by whirling its arms. However, it can’t store the energy it makes.'),
   -- magby in brilliant-diamond
-  (240, 24000, 33, 'Its body temperature is around 1,100 degrees F. It is healthy if it is breathing yellow flames.'),
+  (240, 24000, 33, 'Its body temperature is around 1,100 degrees Fahrenheit. It is healthy if it is exhaling yellow flames.'),
   -- miltank in brilliant-diamond
-  (241, 24100, 33, 'It is said that kids who drink MILTANK’s milk grow up to become hearty, healthy adults.'),
+  (241, 24100, 33, 'It is said that kids who drink Miltank’s milk grow up to become hearty, healthy adults.'),
   -- blissey in brilliant-diamond
   (242, 24200, 33, 'This kindhearted Pokémon nurses sick Pokémon to health. It senses feelings of sadness.'),
   -- raikou in brilliant-diamond
@@ -3386,7 +3502,7 @@ VALUES
   -- suicune in brilliant-diamond
   (245, 24500, 33, 'It races around the world to purify fouled water. It dashes away with the north wind.'),
   -- larvitar in brilliant-diamond
-  (246, 24600, 33, 'A Pokémon that eats soil. Once it has eaten a large mountain, it goes to sleep so it can grow.'),
+  (246, 24600, 33, 'This Pokémon eats soil. Once it has eaten a large mountain, it goes to sleep so it can grow.'),
   -- pupitar in brilliant-diamond
   (247, 24700, 33, 'Its body is as hard as bedrock. By venting pressurized gas, it can launch itself like a rocket.'),
   -- tyranitar in brilliant-diamond
@@ -3398,19 +3514,19 @@ VALUES
   -- celebi in brilliant-diamond
   (251, 25100, 33, 'It has the power to travel across time, but it is said to appear only in peaceful times.'),
   -- treecko in brilliant-diamond
-  (252, 25200, 33, 'The soles of its feet are covered by countless tiny spikes, enabling it to walk on walls and ceilings.'),
+  (252, 25200, 33, 'The soles of its feet are covered by countless tiny hooks, enabling it to walk on walls and ceilings.'),
   -- grovyle in brilliant-diamond
   (253, 25300, 33, 'It lives in dense jungles. While closing in on its prey, it leaps from branch to branch.'),
   -- sceptile in brilliant-diamond
   (254, 25400, 33, 'The leaves that grow on its arms can slice down thick trees. It is without peer in jungle combat.'),
   -- torchic in brilliant-diamond
-  (255, 25500, 33, 'A fire burns inside, so it feels very warm to hug. It launches fireballs of 1,800 degrees F.'),
+  (255, 25500, 33, 'A fire burns inside it, so it feels very warm to hug. It launches fireballs of 1,800 degrees Fahrenheit.'),
   -- combusken in brilliant-diamond
   (256, 25600, 33, 'Its kicking mastery lets it loose 10 kicks per second. It emits sharp cries to intimidate foes.'),
   -- blaziken in brilliant-diamond
   (257, 25700, 33, 'Flames spout from its wrists, enveloping its knuckles. Its punches scorch its foes.'),
   -- mudkip in brilliant-diamond
-  (258, 25800, 33, 'To alert it, the fin on its head senses the flow of water. It has the strength to heft boulders.'),
+  (258, 25800, 33, 'Using the fin on its head, Mudkip senses the flow of water to keep track of what’s going on around it. Mudkip has the strength to heft boulders.'),
   -- marshtomp in brilliant-diamond
   (259, 25900, 33, 'Its sturdy legs give it sure footing, even in mud. It burrows into dirt to sleep.'),
   -- swampert in brilliant-diamond
@@ -3420,11 +3536,11 @@ VALUES
   -- mightyena in brilliant-diamond
   (262, 26200, 33, 'It chases down prey in a pack. It will never disobey the commands of a skilled Trainer.'),
   -- zigzagoon in brilliant-diamond
-  (263, 26300, 33, 'It walks in zigzag fashion. It is good at finding items in the grass and even in the ground.'),
+  (263, 26300, 33, 'It walks in zigzag fashion. It’s good at finding items in the grass and even in the ground.'),
   -- linoone in brilliant-diamond
   (264, 26400, 33, 'It charges prey at speeds over 60 mph. However, because it can only run straight, it often fails.'),
   -- wurmple in brilliant-diamond
-  (265, 26500, 33, 'It loves to eat leaves. If it is attacked by a STARLY, it will defend itself with its spiked rear.'),
+  (265, 26500, 33, 'It loves to eat leaves. If it is attacked by a Starly, it will defend itself with its spiked rear.'),
   -- silcoon in brilliant-diamond
   (266, 26600, 33, 'It anchors itself by wrapping twigs with the silk from its body. It motionlessly awaits evolution.'),
   -- beautifly in brilliant-diamond
@@ -3432,23 +3548,23 @@ VALUES
   -- cascoon in brilliant-diamond
   (268, 26800, 33, 'It is hot inside its cocoon. All the cells in its body create the energy for it to evolve.'),
   -- dustox in brilliant-diamond
-  (269, 26900, 33, 'A nocturnal Pokémon. Drawn by streetlights, they messily eat the leaves of trees lining boulevards.'),
+  (269, 26900, 33, 'Dustox are nocturnal Pokémon. Drawn by streetlights, they messily eat the leaves of trees lining boulevards.'),
   -- lotad in brilliant-diamond
-  (270, 27000, 33, 'It looks like an aquatic plant and serves as a ferry to Pokémon that can’t swim.'),
+  (270, 27000, 33, 'It looks like an aquatic plant and serves as a ferry for Pokémon that can’t swim.'),
   -- lombre in brilliant-diamond
   (271, 27100, 33, 'It has a mischievous spirit. If it spots an angler, it will tug on the fishing line to interfere.'),
   -- ludicolo in brilliant-diamond
   (272, 27200, 33, 'If it hears festive music, all its muscles fill with energy. It can’t help breaking out into a dance.'),
   -- seedot in brilliant-diamond
-  (273, 27300, 33, 'When it dangles from a tree branch, it looks just like an acorn. It enjoys scaring other Pokémon.'),
+  (273, 27300, 33, 'When it dangles from a tree branch, it looks just like an acorn. It enjoys scaring other Pokémon that try to peck at it.'),
   -- nuzleaf in brilliant-diamond
-  (274, 27400, 33, 'The sound of its grass flute makes its listeners uneasy. It lives deep in forests.'),
+  (274, 27400, 33, 'The sound of its grass flute makes its listeners uneasy. It lives deep in the forest.'),
   -- shiftry in brilliant-diamond
-  (275, 27500, 33, 'By flapping its leafy fan, it can whip up gusts of 100 ft/second that can level houses.'),
+  (275, 27500, 33, 'By flapping its leafy fans, it can whip up gusts of 100 feet per second that can level houses.'),
   -- taillow in brilliant-diamond
   (276, 27600, 33, 'It has a gutsy spirit that makes it bravely take on tough foes. It flies in search of warm climates.'),
   -- swellow in brilliant-diamond
-  (277, 27700, 33, 'It circles the sky in search of prey. When it spots one, it dives steeply to catch the prey.'),
+  (277, 27700, 33, 'It circles the sky in search of prey and dives sharply to catch its target.'),
   -- wingull in brilliant-diamond
   (278, 27800, 33, 'It makes its nest on steep sea cliffs. Riding updrafts, it soars to great heights.'),
   -- pelipper in brilliant-diamond
@@ -3460,25 +3576,25 @@ VALUES
   -- gardevoir in brilliant-diamond
   (282, 28200, 33, 'It will try to guard its trusted Trainer with its life. It has the ability to see the future.'),
   -- surskit in brilliant-diamond
-  (283, 28300, 33, 'It appears as if it is skating on water. It draws prey with a sweet scent from the tip of its head.'),
+  (283, 28300, 33, 'It appears as if it is skating on water. It draws prey in with a sweet scent released from the tip of its head.'),
   -- masquerain in brilliant-diamond
   (284, 28400, 33, 'Its antennae have eye patterns on them. Its four wings enable it to hover and fly in any direction.'),
   -- shroomish in brilliant-diamond
-  (285, 28500, 33, 'It spouts poison spores from the top of its head. These spores cause pain all over if inhaled.'),
+  (285, 28500, 33, 'It spouts poison spores from the top of its head. These spores cause pain all over the body if inhaled.'),
   -- breloom in brilliant-diamond
   (286, 28600, 33, 'Its short arms stretch when it throws punches. Its technique is equal to that of pro boxers.'),
   -- slakoth in brilliant-diamond
   (287, 28700, 33, 'It spends nearly all its time in a day sprawled out. Just seeing it makes one drowsy.'),
   -- vigoroth in brilliant-diamond
-  (288, 28800, 33, 'Its heart beats at a tenfold tempo, so it cannot sit still for even a moment.'),
+  (288, 28800, 33, 'Its heart beats at 10 times its previous rate, so it cannot sit still for even a moment.'),
   -- slaking in brilliant-diamond
-  (289, 28900, 33, 'The world’s laziest Pokémon. When it is lounging, it is actually saving energy for striking back.'),
+  (289, 28900, 33, 'It is the world’s laziest Pokémon. When it is lounging, it is actually saving energy for striking back.'),
   -- nincada in brilliant-diamond
   (290, 29000, 33, 'It grows underground, sensing its surroundings using antennae instead of its virtually blind eyes.'),
   -- ninjask in brilliant-diamond
-  (291, 29100, 33, 'Because it moves so quickly, it sometimes becomes unseeable. It congregates around tree sap.'),
+  (291, 29100, 33, 'Because they move so quickly, they sometimes become unseeable. They congregate around tree sap.'),
   -- shedinja in brilliant-diamond
-  (292, 29200, 33, 'A discarded bug shell that came to life. Peering into the crack on its back is said to steal one’s spirit.'),
+  (292, 29200, 33, 'It is a discarded bug shell that came to life. Peering into the crack on its back is said to steal one’s spirit.'),
   -- whismur in brilliant-diamond
   (293, 29300, 33, 'Usually, its cries are like quiet murmurs. If frightened, it shrieks at the same volume as a jet plane.'),
   -- loudred in brilliant-diamond
@@ -3488,43 +3604,43 @@ VALUES
   -- makuhita in brilliant-diamond
   (296, 29600, 33, 'It toughens its body by slamming into thick trees. Many snapped trees can be found near its nest.'),
   -- hariyama in brilliant-diamond
-  (297, 29700, 33, 'It loves to match power with big-bodied Pokémon. It can knock a truck flying with its arm thrusts.'),
+  (297, 29700, 33, 'It loves to match power with big-bodied Pokémon. It can send a truck flying with its arm thrusts.'),
   -- azurill in brilliant-diamond
-  (298, 29800, 33, 'A Pokémon that lives by water. It moves quickly on land by bouncing on its big tail.'),
+  (298, 29800, 33, 'It’s a Pokémon that lives by water. It moves quickly on land by bouncing on its big tail.'),
   -- nosepass in brilliant-diamond
   (299, 29900, 33, 'Its nose is a magnet. As a result, this Pokémon always keeps its face pointing north.'),
   -- skitty in brilliant-diamond
-  (300, 30000, 33, 'It can’t stop itself from chasing moving things, and it runs in a circle, chasing its own tail.'),
+  (300, 30000, 33, 'It can’t stop itself from chasing moving things, and it runs in circles, chasing its own tail.'),
   -- delcatty in brilliant-diamond
-  (301, 30100, 33, 'It is highly popular among female Trainers for its sublime fur. It does not keep a nest.'),
+  (301, 30100, 33, 'It is highly popular among Trainers for its sublime fur. It does not keep a nest.'),
   -- sableye in brilliant-diamond
   (302, 30200, 33, 'It hides in the darkness of caves. Its diet of gems has transformed its eyes into gemstones.'),
   -- mawile in brilliant-diamond
   (303, 30300, 33, 'Attached to its head is a huge set of jaws formed by horns. It can chew through iron beams.'),
   -- aron in brilliant-diamond
-  (304, 30400, 33, 'It usually lives deep in mountains. However, hunger may drive it to eat railroad tracks and cars.'),
+  (304, 30400, 33, 'It usually lives deep in mountains. But when it’s hungry, it shows up at the foot of the mountains and eats railroad tracks and cars.'),
   -- lairon in brilliant-diamond
   (305, 30500, 33, 'For food, it digs up iron ore. It smashes its steely body against others to fight over territory.'),
   -- aggron in brilliant-diamond
   (306, 30600, 33, 'While seeking iron for food, it digs tunnels by breaking through bedrock with its steel horns.'),
   -- meditite in brilliant-diamond
-  (307, 30700, 33, 'It eats just one berry a day. By enduring hunger, its spirit is tempered and made sharper.'),
+  (307, 30700, 33, 'It meditates in order to build up its mental energy. It’s said to eat just one Berry a day.'),
   -- medicham in brilliant-diamond
   (308, 30800, 33, 'Through yoga training, it has honed its sixth sense. Its movements are elegant.'),
   -- electrike in brilliant-diamond
   (309, 30900, 33, 'Using electricity stored in its fur, it stimulates its muscles to heighten its reaction speed.'),
   -- manectric in brilliant-diamond
-  (310, 31000, 33, 'It discharges electricity from its mane. It creates a thundercloud overhead to drop lightning bolts.'),
+  (310, 31000, 33, 'It discharges electricity from its mane. The Pokémon creates a thundercloud overhead from which to drop lightning bolts.'),
   -- plusle in brilliant-diamond
   (311, 31100, 33, 'It cheers on friends with pom-poms made of sparks. It drains power from telephone poles.'),
   -- minun in brilliant-diamond
   (312, 31200, 33, 'It cheers on friends. If its friends are losing, its body lets off more and more sparks.'),
   -- volbeat in brilliant-diamond
-  (313, 31300, 33, 'It communicates with others by lighting up its rear at night. It loves ILLUMISE’s sweet aroma.'),
+  (313, 31300, 33, 'It communicates with others by lighting up its rear at night. It loves Illumise’s sweet aroma.'),
   -- illumise in brilliant-diamond
-  (314, 31400, 33, 'With its sweet aroma, it guides VOLBEAT to draw signs with light in the night sky.'),
+  (314, 31400, 33, 'With its sweet aroma, it guides Volbeat to draw signs with light in the night sky.'),
   -- roselia in brilliant-diamond
-  (315, 31500, 33, 'ROSELIA raised on clean drinking water are known to grow vividly colored flowers.'),
+  (315, 31500, 33, 'Roselia raised on clean drinking water are known to grow vividly colored flowers.'),
   -- gulpin in brilliant-diamond
   (316, 31600, 33, 'Almost all its body is its stomach. Its harsh digestive juices quickly dissolve anything it swallows.'),
   -- swalot in brilliant-diamond
@@ -3532,29 +3648,29 @@ VALUES
   -- carvanha in brilliant-diamond
   (318, 31800, 33, 'They swarm any foe that invades their territory. Their sharp fangs can tear out boat hulls.'),
   -- sharpedo in brilliant-diamond
-  (319, 31900, 33, 'Its fangs rip through sheet iron. It swims at 75 mph and is known as “The Bully of the Sea.”'),
+  (319, 31900, 33, 'Its fangs rip through sheet iron. It swims at 75 mph and is known as the Bully of the Sea.'),
   -- wailmer in brilliant-diamond
-  (320, 32000, 33, 'On sunny days, it lands on beaches to bounce like a ball and play. It spouts water from its nose.'),
+  (320, 32000, 33, 'On sunny days, it lands on beaches to bounce like a ball and play. It spouts water from its nostrils.'),
   -- wailord in brilliant-diamond
-  (321, 32100, 33, 'The biggest of all Pokémon. It can dive to a depth of almost 10,000 feet on only one breath.'),
+  (321, 32100, 33, 'It’s the biggest of all Pokémon. It can dive to a depth of almost 10,000 feet on only one breath.'),
   -- numel in brilliant-diamond
-  (322, 32200, 33, 'Its humped back stores intensely hot magma. In rain, the magma cools, slowing its movement.'),
+  (322, 32200, 33, 'Its humped back stores intensely hot magma. In rain, the magma cools, slowing Numel down.'),
   -- camerupt in brilliant-diamond
   (323, 32300, 33, 'It has volcanoes on its back. If magma builds up in its body, it shudders, then erupts violently.'),
   -- torkoal in brilliant-diamond
-  (324, 32400, 33, 'It burns coal inside its shell for energy. It blows out black soot if it is endangered.'),
+  (324, 32400, 33, 'It burns coal inside its shell for energy. It blows out black soot if it is in a tough situation.'),
   -- spoink in brilliant-diamond
   (325, 32500, 33, 'It bounces constantly, using its tail like a spring. The shock of bouncing keeps its heart beating.'),
   -- grumpig in brilliant-diamond
-  (326, 32600, 33, 'It uses black pearls to amplify its psycho-power. It does an odd dance to gain control over foes.'),
+  (326, 32600, 33, 'It uses black pearls to amplify its psychic power. It does an odd dance to gain control over foes.'),
   -- spinda in brilliant-diamond
-  (327, 32700, 33, 'No two SPINDA have the same pattern of spots. Its tottering step fouls the aim of foes.'),
+  (327, 32700, 33, 'No two Spinda have the same pattern of spots. Their tottering steps hinder the aim of foes.'),
   -- trapinch in brilliant-diamond
   (328, 32800, 33, 'It makes a conical pit in desert sand and lies in wait at the bottom for prey to come tumbling down.'),
   -- vibrava in brilliant-diamond
   (329, 32900, 33, 'It violently shudders its wings, generating ultrasonic waves to induce headaches in people.'),
   -- flygon in brilliant-diamond
-  (330, 33000, 33, 'It whips up sandstorms with powerful flaps of its wings. It is known as “The Desert Spirit.”'),
+  (330, 33000, 33, 'It whips up sandstorms with powerful flaps of its wings. It is known as the Desert Spirit.'),
   -- cacnea in brilliant-diamond
   (331, 33100, 33, 'By storing water in its body, this desert dweller can survive for 30 days without water.'),
   -- cacturne in brilliant-diamond
@@ -3564,13 +3680,13 @@ VALUES
   -- altaria in brilliant-diamond
   (334, 33400, 33, 'It looks like a fluffy cloud when it is in flight. It hums with its soprano voice.'),
   -- zangoose in brilliant-diamond
-  (335, 33500, 33, 'It has feuded with SEVIPER for many generations. Its sharp claws are its biggest weapons.'),
+  (335, 33500, 33, 'It has feuded with Seviper for many generations. Its sharp claws are its greatest weapons.'),
   -- seviper in brilliant-diamond
-  (336, 33600, 33, 'For many generations, it has feuded with ZANGOOSE. It whets its bladed tail on rocks for battle.'),
+  (336, 33600, 33, 'For many generations, it has feuded with Zangoose. It whets its bladed tail on rocks for battle.'),
   -- lunatone in brilliant-diamond
-  (337, 33700, 33, 'Because it turns active on nights of the full moon, it is said to have some link to the lunar phases.'),
+  (337, 33700, 33, 'It becomes active on nights with a full moon, so it is said to have some link to the lunar phases.'),
   -- solrock in brilliant-diamond
-  (338, 33800, 33, 'A new Pokémon species, rumored to be from the sun. It gives off light while spinning.'),
+  (338, 33800, 33, 'This new Pokémon species is rumored to be an avatar of the sun. The Pokémon gives off light while spinning.'),
   -- barboach in brilliant-diamond
   (339, 33900, 33, 'It coats its entire body with a slimy fluid so it can squirm and slip away if grabbed.'),
   -- whiscash in brilliant-diamond
@@ -3582,17 +3698,17 @@ VALUES
   -- baltoy in brilliant-diamond
   (343, 34300, 33, 'It moves by spinning on its foot. It is a rare Pokémon that was discovered in ancient ruins.'),
   -- claydol in brilliant-diamond
-  (344, 34400, 33, 'An ancient clay figurine that came to life as a Pokémon from exposure to a mysterious ray of light.'),
+  (344, 34400, 33, 'An ancient clay figurine was exposed to a mysterious ray of light, and it came to life as a Pokémon.'),
   -- lileep in brilliant-diamond
   (345, 34500, 33, 'It lived on the seafloor 100 million years ago and was reanimated scientifically.'),
   -- cradily in brilliant-diamond
   (346, 34600, 33, 'It lives in the shallows of warm seas. When the tide goes out, it digs up prey from beaches.'),
   -- anorith in brilliant-diamond
-  (347, 34700, 33, 'A Pokémon ancestor that was reanimated from a fossil. It lived in the sea and hunted with claws.'),
+  (347, 34700, 33, 'This Pokémon ancestor was reanimated from a fossil. It lived in the sea and hunted with its claws.'),
   -- armaldo in brilliant-diamond
   (348, 34800, 33, 'It went ashore after evolving. Its entire body is clad in a sturdy armor.'),
   -- feebas in brilliant-diamond
-  (349, 34900, 33, 'It is famous for its shabby appearance. While populous, they tend to cluster in set locations.'),
+  (349, 34900, 33, 'They are famous for their shabby appearance. Although populous, they tend to cluster in set locations.'),
   -- milotic in brilliant-diamond
   (350, 35000, 33, 'When people bicker, it is said to arise from the depths of lakes to becalm violent hearts.'),
   -- castform in brilliant-diamond
@@ -3600,11 +3716,11 @@ VALUES
   -- kecleon in brilliant-diamond
   (352, 35200, 33, 'It can freely change its body’s color. The zigzag pattern on its belly doesn’t change, however.'),
   -- shuppet in brilliant-diamond
-  (353, 35300, 33, 'It loves vengeful emotions and hangs in rows under the eaves of houses where vengeful people live.'),
+  (353, 35300, 33, 'They love vengeful emotions and hang in rows under the eaves of houses where vengeful people live.'),
   -- banette in brilliant-diamond
-  (354, 35400, 33, 'A doll that became a Pokémon over its grudge from being junked. It seeks the child that disowned it.'),
+  (354, 35400, 33, 'A doll bore a grudge over being junked, and it became a Pokémon. It seeks the child that disowned it.'),
   -- duskull in brilliant-diamond
-  (355, 35500, 33, 'It doggedly pursues its prey wherever it goes. However, the chase is abandoned at sunrise.'),
+  (355, 35500, 33, 'It doggedly pursues its prey wherever the prey goes. However, the chase is abandoned at sunrise.'),
   -- dusclops in brilliant-diamond
   (356, 35600, 33, 'Its body is hollow. It is said that those who look into its body are sucked into the void.'),
   -- tropius in brilliant-diamond
@@ -3614,17 +3730,17 @@ VALUES
   -- absol in brilliant-diamond
   (359, 35900, 33, 'It senses coming disasters and appears before people only to warn them of impending danger.'),
   -- wynaut in brilliant-diamond
-  (360, 36000, 33, 'It grows strong by pushing up against others en masse. It loves eating sweet fruit.'),
+  (360, 36000, 33, 'They grow strong by pushing up against one another en masse. They love eating sweet fruit.'),
   -- snorunt in brilliant-diamond
-  (361, 36100, 33, 'In the snow country, certain folklore says a house will prosper if a SNORUNT lives there.'),
+  (361, 36100, 33, 'In some snowy lands, certain folklore says a house will prosper if a Snorunt lives there.'),
   -- glalie in brilliant-diamond
-  (362, 36200, 33, 'To protect itself, it clads its body in an armor of ice, made by freezing moisture in the air.'),
+  (362, 36200, 33, 'To protect itself, it clad its body in an armor of ice, made by freezing moisture in the air.'),
   -- spheal in brilliant-diamond
   (363, 36300, 33, 'It rolls across ice floes to reach shore because its body is poorly shaped for swimming.'),
   -- sealeo in brilliant-diamond
   (364, 36400, 33, 'It habitually spins things on its nose. By doing so, it learns textures and odors.'),
   -- walrein in brilliant-diamond
-  (365, 36500, 33, 'It shatters ice with its big tusks. Its thick blubber repels not only the cold, but also enemy attacks.'),
+  (365, 36500, 33, 'It shatters ice with its big tusks. Its thick blubber repels not only the cold but also enemy attacks.'),
   -- clamperl in brilliant-diamond
   (366, 36600, 33, 'It makes a single pearl during its lifetime. The pearl is said to amplify psychic power.'),
   -- huntail in brilliant-diamond
@@ -3632,51 +3748,51 @@ VALUES
   -- gorebyss in brilliant-diamond
   (368, 36800, 33, 'It lives at the bottom of the sea. In the springtime, its pink body turns more vivid for some reason.'),
   -- relicanth in brilliant-diamond
-  (369, 36900, 33, 'A rare Pokémon discovered during a deep-sea exploration. It has not changed in over 100 million years.'),
+  (369, 36900, 33, 'This rare Pokémon was discovered during a deep-sea exploration. It has not changed in over 100 million years.'),
   -- luvdisc in brilliant-diamond
-  (370, 37000, 33, 'It lives in warm seas. It is said that a couple finding this Pokémon will be blessed with eternal love.'),
+  (370, 37000, 33, 'It lives in warm seas. It is said that couples who find this Pokémon will be blessed with eternal love.'),
   -- bagon in brilliant-diamond
   (371, 37100, 33, 'Dreaming of one day flying, it practices by leaping off cliffs every day.'),
   -- shelgon in brilliant-diamond
-  (372, 37200, 33, 'Within its rugged shell, its cells have begun changing. The shell peels off the instant it evolves.'),
+  (372, 37200, 33, 'Within its rugged shell, its cells have begun changing. The shell peels off the instant the Pokémon evolves.'),
   -- salamence in brilliant-diamond
   (373, 37300, 33, 'As a result of its long-held dream of flying, its cellular structure changed, and wings grew out.'),
   -- beldum in brilliant-diamond
-  (374, 37400, 33, 'It converses with others by using magnetic pulses. In a swarm, they move in perfect unison.'),
+  (374, 37400, 33, 'They converse with one another by using magnetic pulses. In a swarm, they move in perfect unison.'),
   -- metang in brilliant-diamond
-  (375, 37500, 33, 'It is formed by two BELDUM joining together. Its steel body won’t be scratched if it collides with a jet.'),
+  (375, 37500, 33, 'It is formed by two Beldum joining together. Its steel body won’t be scratched if it collides with a jet.'),
   -- metagross in brilliant-diamond
-  (376, 37600, 33, 'METANG combined to form it. With four brains, it has the intelligence of a supercomputer.'),
+  (376, 37600, 33, 'Metang combined to form it. With four brains, it has the intelligence of a supercomputer.'),
   -- regirock in brilliant-diamond
-  (377, 37700, 33, 'Its entire body is made of rock. If any part chips off in battle, it attaches rocks to repair itself.'),
+  (377, 37700, 33, 'Its entire body is made of rock. If any part chips off in battle, Regirock attaches rocks to repair itself.'),
   -- regice in brilliant-diamond
-  (378, 37800, 33, 'Its body is made of ice from the ice age. It controls frigid air of -328 degrees Fahrenheit.'),
+  (378, 37800, 33, 'Its body is made of ice from the ice age. It controls frigid air of −328 degrees Fahrenheit.'),
   -- registeel in brilliant-diamond
   (379, 37900, 33, 'Tempered by pressure underground over tens of thousands of years, its body cannot be scratched.'),
   -- latias in brilliant-diamond
   (380, 38000, 33, 'Its body is covered with a down that can refract light in such a way that it becomes invisible.'),
   -- latios in brilliant-diamond
-  (381, 38100, 33, 'A highly intelligent Pokémon. By folding back its wings in flight, it can overtake jet planes.'),
+  (381, 38100, 33, 'It is a highly intelligent Pokémon. By folding back its forelegs in flight, it can overtake jet planes.'),
   -- kyogre in brilliant-diamond
   (382, 38200, 33, 'It is said to have widened the seas by causing downpours. It had been asleep in a marine trench.'),
   -- groudon in brilliant-diamond
-  (383, 38300, 33, 'It had been asleep in underground magma ever since it fiercely fought KYOGRE long ago.'),
+  (383, 38300, 33, 'It had been asleep in underground magma ever since it fiercely fought Kyogre long ago.'),
   -- rayquaza in brilliant-diamond
   (384, 38400, 33, 'It lives in the ozone layer far above the clouds and cannot be seen from the ground.'),
   -- jirachi in brilliant-diamond
-  (385, 38500, 33, 'It is said to have the ability to grant any wish for just one week every thousand years.'),
+  (385, 38500, 33, 'It is said to wake up for just seven days every 1,000 years and use its power to grant any wish.'),
   -- deoxys in brilliant-diamond
-  (386, 38600, 33, 'An alien virus that fell to earth on a meteor underwent a DNA mutation to become this Pokémon.'),
+  (386, 38600, 33, 'An alien virus that fell to earth on a meteorite underwent a DNA mutation to become this Pokémon.'),
   -- turtwig in brilliant-diamond
   (387, 38700, 33, 'Made from soil, the shell on its back hardens when it drinks water. It lives along lakes.'),
   -- grotle in brilliant-diamond
-  (388, 38800, 33, 'It lives along water in forests. In the daytime, it leaves the forest to sunbathe its treed shell.'),
+  (388, 38800, 33, 'It lives along water in forests. In the daytime, it leaves the forest to sunbathe the trees on its shell.'),
   -- torterra in brilliant-diamond
   (389, 38900, 33, 'Small Pokémon occasionally gather on its unmoving back to begin building their nests.'),
   -- chimchar in brilliant-diamond
   (390, 39000, 33, 'It agilely scales sheer cliffs to live atop craggy mountains. Its fire is put out when it sleeps.'),
   -- monferno in brilliant-diamond
-  (391, 39100, 33, 'To intimidate attackers, it stretches the fire on its tail to make itself appear bigger.'),
+  (391, 39100, 33, 'To intimidate attackers, it expands the fire on its tail to make itself appear bigger.'),
   -- infernape in brilliant-diamond
   (392, 39200, 33, 'It uses a special kind of martial arts involving all its limbs. Its fire never goes out.'),
   -- piplup in brilliant-diamond
@@ -3688,9 +3804,9 @@ VALUES
   -- starly in brilliant-diamond
   (396, 39600, 33, 'They flock in great numbers. Though small, they flap their wings with great power.'),
   -- staravia in brilliant-diamond
-  (397, 39700, 33, 'It flies around forests and fields in search of bug Pokémon. It stays within a huge flock.'),
+  (397, 39700, 33, 'They fly around forests and fields in search of bug Pokémon, moving together in huge flocks.'),
   -- staraptor in brilliant-diamond
-  (398, 39800, 33, 'It has a savage nature. It will courageously challenge foes that are much larger.'),
+  (398, 39800, 33, 'It has a savage nature. It will courageously challenge foes that are much larger than itself.'),
   -- bidoof in brilliant-diamond
   (399, 39900, 33, 'With nerves of steel, nothing can perturb it. It is more agile and active than it appears.'),
   -- bibarel in brilliant-diamond
@@ -3702,7 +3818,7 @@ VALUES
   -- shinx in brilliant-diamond
   (403, 40300, 33, 'All of its fur dazzles if danger is sensed. It flees while the foe is momentarily blinded.'),
   -- luxio in brilliant-diamond
-  (404, 40400, 33, 'Its claws loose electricity with enough amperage to cause fainting. They live in small groups.'),
+  (404, 40400, 33, 'Its claws loose electricity with enough amperage to cause opponents to faint. It lives in small groups.'),
   -- luxray in brilliant-diamond
   (405, 40500, 33, 'It has eyes that can see through anything. It spots and captures prey hiding behind objects.'),
   -- budew in brilliant-diamond
@@ -3712,7 +3828,7 @@ VALUES
   -- cranidos in brilliant-diamond
   (408, 40800, 33, 'It lived in jungles around 100 million years ago. Its skull is as hard as iron.'),
   -- rampardos in brilliant-diamond
-  (409, 40900, 33, 'Its powerful head butt has enough power to shatter even the most durable things upon impact.'),
+  (409, 40900, 33, 'Its powerful headbutt has enough force to shatter even the most durable things upon impact.'),
   -- shieldon in brilliant-diamond
   (410, 41000, 33, 'A Pokémon that lived in jungles around 100 million years ago. Its facial hide is extremely hard.'),
   -- bastiodon in brilliant-diamond
@@ -3720,23 +3836,23 @@ VALUES
   -- burmy in brilliant-diamond
   (412, 41200, 33, 'To shelter itself from cold, wintry winds, it covers itself with a cloak made of twigs and leaves.'),
   -- wormadam in brilliant-diamond
-  (413, 41300, 33, 'When BURMY evolved, its cloak became a part of this Pokémon’s body. The cloak is never shed.'),
+  (413, 41300, 33, 'When Burmy evolves, its cloak becomes a part of its body. Wormadam’s cloak is never shed.'),
   -- mothim in brilliant-diamond
-  (414, 41400, 33, 'It loves the honey of flowers and steals honey collected by COMBEE.'),
+  (414, 41400, 33, 'It loves the nectar of flowers and steals nectar collected by Combee.'),
   -- combee in brilliant-diamond
-  (415, 41500, 33, 'A Pokémon formed by three others. It busily carries sweet floral honey to VESPIQUEN.'),
+  (415, 41500, 33, 'Three Pokémon joined to become one. It busily carries sweet nectar to Vespiquen.'),
   -- vespiquen in brilliant-diamond
-  (416, 41600, 33, 'Its abdomen is a honeycomb for grubs. It raises its grubs on honey collected by COMBEE.'),
+  (416, 41600, 33, 'Its abdomen is a honeycomb for grubs. It raises its grubs on nectar collected by Combee.'),
   -- pachirisu in brilliant-diamond
-  (417, 41700, 33, 'It makes fur balls that crackle with static electricity. It stores them with berries in tree holes.'),
+  (417, 41700, 33, 'It stores its own fur balls that crackle with static electricity together with its favorite berries in tree hollows.'),
   -- buizel in brilliant-diamond
-  (418, 41800, 33, 'It has a flotation sac that is like an inflatable collar. It floats on water with its head out.'),
+  (418, 41800, 33, 'When air fills the flotation sac on its neck, the sac balloons like an inner tube. This Pokémon floats with its head out of the water.'),
   -- floatzel in brilliant-diamond
   (419, 41900, 33, 'It floats using its well-developed flotation sac. It assists in the rescues of drowning people.'),
   -- cherubi in brilliant-diamond
   (420, 42000, 33, 'The small ball holds the nutrients needed for evolution. Apparently, it is very sweet and tasty.'),
   -- cherrim in brilliant-diamond
-  (421, 42100, 33, 'It blooms during times of strong sunlight. It tries to make up for everything it endured as a bud.'),
+  (421, 42100, 33, 'It blooms during times of strong sunlight. The Pokémon tries to make up for everything it endured as a bud.'),
   -- shellos in brilliant-diamond
   (422, 42200, 33, 'Its colors and shapes differ from region to region. In the Sinnoh region, two types are confirmed.'),
   -- gastrodon in brilliant-diamond
@@ -3744,17 +3860,17 @@ VALUES
   -- ambipom in brilliant-diamond
   (424, 42400, 33, 'To eat, it deftly shucks nuts with its two tails. It rarely uses its arms now.'),
   -- drifloon in brilliant-diamond
-  (425, 42500, 33, 'A Pokémon formed by the spirits of people and Pokémon. It loves damp, humid seasons.'),
+  (425, 42500, 33, 'It is a Pokémon formed by the spirits of people and Pokémon. It loves damp, humid seasons.'),
   -- drifblim in brilliant-diamond
-  (426, 42600, 33, 'It’s drowzy in daytime, but flies off in the evening in big groups. No one knows where they go.'),
+  (426, 42600, 33, 'They’re drowsy in daytime but fly off in the evening in big groups. No one knows where they go.'),
   -- buneary in brilliant-diamond
   (427, 42700, 33, 'It slams foes by sharply uncoiling its rolled ears. It stings enough to make a grown-up cry in pain.'),
   -- lopunny in brilliant-diamond
-  (428, 42800, 33, 'An extremely cautious Pokémon. It cloaks its body with its fluffy ear fur when it senses danger.'),
+  (428, 42800, 33, 'An extremely cautious Pokémon that cloaks its body with its fluffy ear fur when it senses danger.'),
   -- mismagius in brilliant-diamond
-  (429, 42900, 33, 'Its cries sound like incantations. Those hearing it are tormented by headaches and hallucinations.'),
+  (429, 42900, 33, 'Its cries sound like incantations. Those who hear it are tormented by headaches and hallucinations.'),
   -- honchkrow in brilliant-diamond
-  (430, 43000, 33, 'Becoming active at night, it is known to swarm with numerous MURKROW in tow.'),
+  (430, 43000, 33, 'Becoming active at night, it is known to form flocks with numerous Murkrow in tow.'),
   -- glameow in brilliant-diamond
   (431, 43100, 33, 'It claws if displeased and purrs when affectionate. Its fickleness is very popular among some.'),
   -- purugly in brilliant-diamond
@@ -3764,29 +3880,29 @@ VALUES
   -- stunky in brilliant-diamond
   (434, 43400, 33, 'It protects itself by spraying a noxious fluid from its rear. The stench lingers for 24 hours.'),
   -- skuntank in brilliant-diamond
-  (435, 43500, 33, 'It sprays a vile-smelling fluid from the tip of its tail to attack. Its range is over 160 feet.'),
+  (435, 43500, 33, 'It sprays a vile-smelling fluid from the tip of its tail to attack. It can fire this spray more than 160 feet.'),
   -- bronzor in brilliant-diamond
-  (436, 43600, 33, 'Implements shaped like it were discovered in ancient tombs. It is unknown if they are related.'),
+  (436, 43600, 33, 'Implements shaped like Bronzor were discovered in ancient tombs. It is unknown whether they are related.'),
   -- bronzong in brilliant-diamond
-  (437, 43700, 33, 'One caused a news sensation when it was dug up at a construction site after a 2,000-year sleep.'),
+  (437, 43700, 33, 'One caused a media storm when it was dug up at a construction site after a 2,000-year sleep.'),
   -- bonsly in brilliant-diamond
   (438, 43800, 33, 'It looks as if it is always crying. It is actually adjusting its body’s fluid levels by eliminating excess.'),
   -- mime-jr in brilliant-diamond
-  (439, 43900, 33, 'It habitually mimics foes. Once mimicked, the foe cannot take its eyes off this Pokémon.'),
+  (439, 43900, 33, 'It habitually mimics foes. The mimicked foe is said to be unable to look away from Mime Jr.'),
   -- happiny in brilliant-diamond
-  (440, 44000, 33, 'It loves round white things. It carries an egg-shaped rock in imitation of CHANSEY.'),
+  (440, 44000, 33, 'It loves round, white things. It carries an egg-shaped rock in imitation of Chansey.'),
   -- chatot in brilliant-diamond
-  (441, 44100, 33, 'It can learn and speak human words. If they gather, they all learn the same saying.'),
+  (441, 44100, 33, 'They can learn and speak human words. If they gather, they all learn the same saying.'),
   -- spiritomb in brilliant-diamond
-  (442, 44200, 33, 'A Pokémon that was formed by 108 spirits. It is bound to a fissure in an odd keystone.'),
+  (442, 44200, 33, 'It is a Pokémon that was formed by 108 spirits. It is bound to a fissure in an odd keystone.'),
   -- gible in brilliant-diamond
   (443, 44300, 33, 'It nests in small, horizontal holes in cave walls. It pounces to catch prey that stray too close.'),
   -- gabite in brilliant-diamond
-  (444, 44400, 33, 'There is a long-held belief that medicine made from its scales will heal even incurable illnesses.'),
+  (444, 44400, 33, 'There is a long-held belief that medicine made from its scales will heal incurable illnesses.'),
   -- garchomp in brilliant-diamond
   (445, 44500, 33, 'When it folds up its body and extends its wings, it looks like a jet plane. It flies at sonic speed.'),
   -- munchlax in brilliant-diamond
-  (446, 44600, 33, 'It wolfs down its weight in food once a day, swallowing food whole with almost no chewing.'),
+  (446, 44600, 33, 'It wolfs down its weight in food once a day, swallowing it whole with almost no chewing.'),
   -- riolu in brilliant-diamond
   (447, 44700, 33, 'The aura that emanates from its body intensifies to alert others if it is afraid or sad.'),
   -- lucario in brilliant-diamond
@@ -3804,13 +3920,13 @@ VALUES
   -- toxicroak in brilliant-diamond
   (454, 45400, 33, 'Its knuckle claws secrete a toxin so vile that even a scratch could prove fatal.'),
   -- carnivine in brilliant-diamond
-  (455, 45500, 33, 'It attracts prey with its sweet- smelling saliva, then chomps down. It takes a whole day to eat prey.'),
+  (455, 45500, 33, 'It attracts prey with its sweet-smelling saliva, then chomps down. It takes a whole day to eat its prey.'),
   -- finneon in brilliant-diamond
   (456, 45600, 33, 'After long exposure to sunlight, the patterns on its tail fins shine vividly when darkness arrives.'),
   -- lumineon in brilliant-diamond
-  (457, 45700, 33, 'It lives on the deep-sea floor. It attracts prey by flashing the patterns on its four tail fins.'),
+  (457, 45700, 33, 'It lives on the deep-sea floor. It attracts prey by flashing patterns on its four fins.'),
   -- mantyke in brilliant-diamond
-  (458, 45800, 33, 'A friendly Pokémon that captures the subtle flows of seawater using its two antennae.'),
+  (458, 45800, 33, 'A friendly Pokémon that senses the subtle flows of seawater using its two antennae.'),
   -- snover in brilliant-diamond
   (459, 45900, 33, 'It lives on snowy mountains. Having had little contact with humans, it is boldly inquisitive.'),
   -- abomasnow in brilliant-diamond
@@ -3818,47 +3934,47 @@ VALUES
   -- weavile in brilliant-diamond
   (461, 46100, 33, 'They live in cold regions, forming groups of four or five that hunt prey with impressive coordination.'),
   -- magnezone in brilliant-diamond
-  (462, 46200, 33, 'It evolved from exposure to a special magnetic field. Three units generate magnetism.'),
+  (462, 46200, 33, 'It evolved from exposure to a special magnetic field. Its three units generate magnetism.'),
   -- lickilicky in brilliant-diamond
   (463, 46300, 33, 'It wraps things with its extensible tongue. Getting too close to it will leave you soaked with drool.'),
   -- rhyperior in brilliant-diamond
-  (464, 46400, 33, 'It puts rocks in holes in its palms and uses its muscles to shoot them. GEODUDE are shot at rare times.'),
+  (464, 46400, 33, 'It puts rocks in holes in its palms and uses its muscles to shoot them. On rare occasions, the Pokémon even shoots out Geodude.'),
   -- tangrowth in brilliant-diamond
   (465, 46500, 33, 'It ensnares prey by extending arms made of vines. Losing arms to predators does not trouble it.'),
   -- electivire in brilliant-diamond
-  (466, 46600, 33, 'It pushes the tips of its two tails against the foe, then lets loose with over 20,000 volts of power.'),
+  (466, 46600, 33, 'It pushes the tips of its two tails against the foe, then lets loose with over 20,000 volts of electricity.'),
   -- magmortar in brilliant-diamond
-  (467, 46700, 33, 'It blasts fireballs of over 3,600 degrees F from the ends of its arms. It lives in volcanic craters.'),
+  (467, 46700, 33, 'It blasts fireballs of over 3,600 degrees Fahrenheit from the ends of its arms. It lives in volcanic craters.'),
   -- togekiss in brilliant-diamond
-  (468, 46800, 33, 'It will never appear where there is strife. Its sightings have become rare recently.'),
+  (468, 46800, 33, 'It will never appear where there is strife. Sightings of this Pokémon have recently become rare.'),
   -- yanmega in brilliant-diamond
   (469, 46900, 33, 'By churning its wings, it creates shock waves that inflict critical internal injuries to foes.'),
   -- leafeon in brilliant-diamond
   (470, 47000, 33, 'Just like a plant, it uses photosynthesis. As a result, it is always enveloped in clear air.'),
   -- glaceon in brilliant-diamond
-  (471, 47100, 33, 'As a protective technique, it can completely freeze its fur to make its hairs stand like needles.'),
+  (471, 47100, 33, 'As a defense mechanism, it can completely freeze its fur to make its hairs stand out like needles.'),
   -- gliscor in brilliant-diamond
-  (472, 47200, 33, 'It observes prey while hanging inverted from branches. When the chance presents itself, it swoops!'),
+  (472, 47200, 33, 'It observes prey while hanging inverted from branches. When the chance presents itself, Gliscor swoops!'),
   -- mamoswine in brilliant-diamond
-  (473, 47300, 33, 'Its impressive tusks are made of ice. The population thinned when it turned warm after the ice age.'),
+  (473, 47300, 33, 'Its impressive tusks are made of ice. The ice age is over and the climate has warmed, so this Pokémon’s population has thinned.'),
   -- porygon-z in brilliant-diamond
-  (474, 47400, 33, 'Additional software was installed to make it a better Pokémon. It began acting oddly, however.'),
+  (474, 47400, 33, 'Additional software was installed to make it an even better Pokémon. It began acting oddly, however.'),
   -- gallade in brilliant-diamond
-  (475, 47500, 33, 'A master of courtesy and swordsmanship, it fights using extending swords on its elbows.'),
+  (475, 47500, 33, 'A master of courtesy and swordsmanship, it fights using the extending swords on its elbows.'),
   -- probopass in brilliant-diamond
-  (476, 47600, 33, 'It exudes strong magnetism from all over. It controls three small units called Mini-Noses.'),
+  (476, 47600, 33, 'Its entire body exudes strong magnetism. Probopass controls three small units called Mini-Noses.'),
   -- dusknoir in brilliant-diamond
   (477, 47700, 33, 'The antenna on its head captures radio waves from the world of spirits that command it to take people there.'),
   -- froslass in brilliant-diamond
-  (478, 47800, 33, 'It freezes foes with an icy breath nearly -60 degrees F. What seems to be its body is actually hollow.'),
+  (478, 47800, 33, 'It freezes foes with an icy breath that is nearly −60 degrees Fahrenheit. What seems to be its body is actually hollow.'),
   -- rotom in brilliant-diamond
   (479, 47900, 33, 'Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.'),
   -- uxie in brilliant-diamond
-  (480, 48000, 33, 'Known as “The Being of Knowledge.” It is said that it can wipe out the memory of those who see its eyes.'),
+  (480, 48000, 33, 'Known as the Being of Knowledge, it is said that it can wipe out the memory of those who see its eyes.'),
   -- mesprit in brilliant-diamond
-  (481, 48100, 33, 'Known as “The Being of Emotion.” It taught humans the nobility of sorrow, pain, and joy.'),
+  (481, 48100, 33, 'It is known as the Being of Emotion. It taught humans the nobility of sorrow, pain, and joy.'),
   -- azelf in brilliant-diamond
-  (482, 48200, 33, 'Known as “The Being of Willpower.” It sleeps at the bottom of a lake to keep the world in balance.'),
+  (482, 48200, 33, 'It is known as the Being of Willpower. It sleeps at the bottom of a lake to keep the world in balance.'),
   -- dialga in brilliant-diamond
   (483, 48300, 33, 'It has the power to control time. It appears in Sinnoh-region myths as an ancient deity.'),
   -- palkia in brilliant-diamond
@@ -3870,41 +3986,41 @@ VALUES
   -- giratina in brilliant-diamond
   (487, 48700, 33, 'A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.'),
   -- cresselia in brilliant-diamond
-  (488, 48800, 33, 'Shiny particles are released from its wings like a veil. It is said to represent the crescent moon.'),
+  (488, 48800, 33, 'When it flies, it releases shiny particles from its veil-like wings. It is said to represent the crescent moon.'),
   -- phione in brilliant-diamond
   (489, 48900, 33, 'A Pokémon that lives in warm seas. It inflates the flotation sac on its head to drift and search for food.'),
   -- manaphy in brilliant-diamond
   (490, 49000, 33, 'Born on a cold seafloor, it will swim great distances to return to its birthplace.'),
   -- darkrai in brilliant-diamond
-  (491, 49100, 33, 'It can lull people to sleep and make them dream. It is active during nights of the new moon.'),
+  (491, 49100, 33, 'It can lull people to sleep and make them dream. It is active during nights of a new moon.'),
   -- shaymin in brilliant-diamond
-  (492, 49200, 33, 'It lives in flower patches and avoids detection by curling up to look like a flowering plant.'),
+  (492, 49200, 33, 'It lives in common flower patches but is rarely noticed. It is often mistaken for a flowering plant when curled up.'),
   -- arceus in brilliant-diamond
   (493, 49300, 33, 'It is described in mythology as the Pokémon that shaped the universe with its 1,000 arms.'),
   -- bulbasaur in shining-pearl
-  (1, 100, 34, 'For some time after its birth, it grows by gaining nourishment from the seed on its back.'),
+  (1, 100, 34, 'For some time after its birth, it grows by taking nourishment from the seed on its back.'),
   -- ivysaur in shining-pearl
   (2, 200, 34, 'When the bud on its back starts swelling, a sweet aroma wafts to indicate the flower’s coming bloom.'),
   -- venusaur in shining-pearl
   (3, 300, 34, 'After a rainy day, the flower on its back smells stronger. The scent attracts other Pokémon.'),
   -- charmander in shining-pearl
-  (4, 400, 34, 'The fire on the tip of its tail is a measure of its life. If healthy, its tail burns intensely.'),
+  (4, 400, 34, 'The fire on the tip of its tail is a measure of its life. If the Pokémon is healthy, its tail burns intensely.'),
   -- charmeleon in shining-pearl
-  (5, 500, 34, 'In the rocky mountains where CHARMELEON live, their fiery tails shine at night like stars.'),
+  (5, 500, 34, 'In the rocky mountains where Charmeleon live, their fiery tails shine at night like stars.'),
   -- charizard in shining-pearl
-  (6, 600, 34, 'It is said that CHARIZARD’s fire burns hotter if it has experienced harsh battles.'),
+  (6, 600, 34, 'It is said that Charizard’s fire burns hotter if it has experienced harsh battles.'),
   -- squirtle in shining-pearl
-  (7, 700, 34, 'It shelters itself in its shell, then strikes back with spouts of water at every opportunity.'),
+  (7, 700, 34, 'It hides in its shell to protect itself, then strikes back with spouts of water at every opportunity.'),
   -- wartortle in shining-pearl
   (8, 800, 34, 'It is said to live 10,000 years. Its furry tail is popular as a symbol of longevity.'),
   -- blastoise in shining-pearl
   (9, 900, 34, 'The jets of water it spouts from the rocket cannons on its shell can punch through thick steel.'),
   -- caterpie in shining-pearl
-  (10, 1000, 34, 'It releases a stench from its red antenna to repel enemies. It grows by molting repeatedly.'),
+  (10, 1000, 34, 'It releases a stench from its red antennae to repel enemies. It grows by molting repeatedly.'),
   -- metapod in shining-pearl
-  (11, 1100, 34, 'A steel-hard shell protects its tender body. It quietly endures hardships while awaiting evolution.'),
+  (11, 1100, 34, 'A steel-hard shell protects its tender body. The Pokémon quietly endures hardships while awaiting evolution.'),
   -- butterfree in shining-pearl
-  (12, 1200, 34, 'It loves the honey of flowers and can locate flower patches that have even tiny amounts of pollen.'),
+  (12, 1200, 34, 'It loves the nectar of flowers and can locate flower patches that have even tiny amounts of pollen.'),
   -- weedle in shining-pearl
   (13, 1300, 34, 'It eats its weight in leaves every day. It fends off attackers with the needle on its head.'),
   -- kakuna in shining-pearl
@@ -3916,21 +4032,21 @@ VALUES
   -- pidgeotto in shining-pearl
   (17, 1700, 34, 'It flies over its wide territory in search of prey, downing it with its highly developed claws.'),
   -- pidgeot in shining-pearl
-  (18, 1800, 34, 'By flapping its wings with all its might, PIDGEOT can make a gust of wind capable of bending tall trees.'),
+  (18, 1800, 34, 'By flapping its wings with all its might, Pidgeot can make a gust of wind capable of bending tall trees.'),
   -- rattata in shining-pearl
-  (19, 1900, 34, 'Cautious in the extreme, its hardy vitality lets it live in any kind of environment.'),
+  (19, 1900, 34, 'It’s cautious in the extreme, and its hardy vitality lets it live in any kind of environment.'),
   -- raticate in shining-pearl
-  (20, 2000, 34, 'It whittles its constantly growing fangs by gnawing on hard things. It can chew apart cinder walls.'),
+  (20, 2000, 34, 'It whittles down its constantly growing fangs by gnawing on hard things. It can chew apart cinder block walls.'),
   -- spearow in shining-pearl
   (21, 2100, 34, 'It flaps its small wings busily to fly. Using its beak, it searches in grass for prey.'),
   -- fearow in shining-pearl
-  (22, 2200, 34, 'It has the stamina to keep flying all day on its broad wings. It fights by using its sharp beak.'),
+  (22, 2200, 34, 'It has the stamina to fly all day on its broad wings. It fights by using its sharp beak.'),
   -- ekans in shining-pearl
   (23, 2300, 34, 'It sneaks through grass without making a sound and strikes unsuspecting prey from behind.'),
   -- arbok in shining-pearl
   (24, 2400, 34, 'The pattern on its belly is for intimidation. It constricts foes while they are frozen in fear.'),
   -- pikachu in shining-pearl
-  (25, 2500, 34, 'If it looses crackling power from the electric pouches on its cheeks, it is being wary.'),
+  (25, 2500, 34, 'If it looses crackling power from the electric sacs on its cheeks, it is being wary.'),
   -- raichu in shining-pearl
   (26, 2600, 34, 'It can loose 100,000-volt bursts of electricity, instantly downing foes several times its size.'),
   -- sandshrew in shining-pearl
@@ -3938,25 +4054,25 @@ VALUES
   -- sandslash in shining-pearl
   (28, 2800, 34, 'It curls up, then rolls into foes with its back. Its sharp spines inflict severe damage.'),
   -- nidoran-f in shining-pearl
-  (29, 2900, 34, 'While it does not prefer to fight, even one drop of the poison it secretes from barbs can be fatal.'),
+  (29, 2900, 34, 'While this Pokémon does not prefer to fight, even one drop of the venom it secretes from its barbs can be fatal.'),
   -- nidorina in shining-pearl
-  (30, 3000, 34, 'When it senses danger, it raises all the barbs on its body. These barbs grow slower than NIDORINO’s.'),
+  (30, 3000, 34, 'When it senses danger, it raises all the barbs on its body. These barbs grow more slowly than Nidorino’s.'),
   -- nidoqueen in shining-pearl
   (31, 3100, 34, 'Its entire body is armored with hard scales. It will protect the young in its burrow with its life.'),
   -- nidoran-m in shining-pearl
   (32, 3200, 34, 'It scans its surroundings by raising its ears out of the grass. Its toxic horn is for protection.'),
   -- nidorino in shining-pearl
-  (33, 3300, 34, 'It has a violent disposition and stabs foes with its horn, which oozes poison upon impact.'),
+  (33, 3300, 34, 'It has a violent disposition and stabs foes with its horn, which oozes venom upon impact.'),
   -- nidoking in shining-pearl
   (34, 3400, 34, 'One swing of its mighty tail can snap a telephone pole as if it were a matchstick.'),
   -- clefairy in shining-pearl
-  (35, 3500, 34, 'It flies using the wings on its back to collect moonlight. This Pokémon is difficult to find.'),
+  (35, 3500, 34, 'Moonlight gathers on the wings on Clefairy’s back, allowing Clefairy to fly. This Pokémon is difficult to find.'),
   -- clefable in shining-pearl
   (36, 3600, 34, 'Its hearing is so acute it can hear a pin drop over half a mile away. It lives on quiet mountains.'),
   -- vulpix in shining-pearl
   (37, 3700, 34, 'It controls balls of fire. As it grows, its six tails split from their tips to make more tails.'),
   -- ninetales in shining-pearl
-  (38, 3800, 34, 'Its nine tails are said to be imbued with a mystic power. It can live for a thousand years.'),
+  (38, 3800, 34, 'Its nine tails are said to be imbued with a mystic power. The Pokémon is said to live for 1,000 years.'),
   -- jigglypuff in shining-pearl
   (39, 3900, 34, 'When it wavers its big, round eyes, it begins singing a lullaby that makes everyone drowsy.'),
   -- wigglytuff in shining-pearl
@@ -3968,35 +4084,35 @@ VALUES
   -- oddish in shining-pearl
   (43, 4300, 34, 'It often plants its root feet in the ground during the day and sows seeds as it walks about at night.'),
   -- gloom in shining-pearl
-  (44, 4400, 34, 'The honey it drools from its mouth smells so atrocious, it can curl noses more than a mile away.'),
+  (44, 4400, 34, 'The nectar it drools from its mouth smells so atrocious that it can make noses curl from more than a mile away.'),
   -- vileplume in shining-pearl
   (45, 4500, 34, 'Its petals are the largest in the world. As it walks, it scatters extremely allergenic pollen.'),
   -- paras in shining-pearl
-  (46, 4600, 34, 'Mushrooms named tochukaso grow on its back. They grow along with the host PARAS.'),
+  (46, 4600, 34, 'Mushrooms named tochukaso grow on its back. They grow along with the host Paras.'),
   -- parasect in shining-pearl
-  (47, 4700, 34, 'It is controlled by a mushroom grown larger than the bug body. It is said to prefer damp places.'),
+  (47, 4700, 34, 'It is controlled by the mushroom, which has grown larger than the bug body. It is said to prefer damp places.'),
   -- venonat in shining-pearl
   (48, 4800, 34, 'Its big eyes are actually clusters of tiny eyes. At night, its kind is drawn by light.'),
   -- venomoth in shining-pearl
   (49, 4900, 34, 'It flutters its wings to scatter dustlike scales. The scales leach toxins if they contact skin.'),
   -- diglett in shining-pearl
-  (50, 5000, 34, 'A Pokémon that lives underground. Because of its dark habitat, it is repelled by bright sunlight.'),
+  (50, 5000, 34, 'This Pokémon lives underground. Because of its dark habitat, it is repelled by bright sunlight.'),
   -- dugtrio in shining-pearl
   (51, 5100, 34, 'Its three heads move alternately, driving it through tough soil to depths of over 60 miles.'),
   -- meowth in shining-pearl
-  (52, 5200, 34, 'It is nocturnal in nature. If it spots something shiny, its eyes glitter brightly.'),
+  (52, 5200, 34, 'It is nocturnal by nature. If it spots something shiny, its eyes glitter as brightly as the shiny object.'),
   -- persian in shining-pearl
-  (53, 5300, 34, 'A very haughty Pokémon. Among fans, the size of the jewel in its forehead is a topic of much talk.'),
+  (53, 5300, 34, 'It is a very haughty Pokémon. Among fans of Persian, the size of the jewel in its forehead is a topic of much talk.'),
   -- psyduck in shining-pearl
   (54, 5400, 34, 'It never remembers using its odd powers, so it always tilts its head in puzzlement.'),
   -- golduck in shining-pearl
   (55, 5500, 34, 'The flippers of its well-developed limbs give it shocking speed. It is the best swimmer among Pokémon.'),
   -- mankey in shining-pearl
-  (56, 5600, 34, 'It lives in treetop colonies. If one becomes enraged, the whole colony rampages for no reason.'),
+  (56, 5600, 34, 'It lives in treetop colonies. If one member of the group becomes enraged, the whole colony rampages for no reason.'),
   -- primeape in shining-pearl
-  (57, 5700, 34, 'It grows angry if you see its eyes and gets angrier if you run. If you beat it, it gets even madder.'),
+  (57, 5700, 34, 'It becomes angry if it sees an opponent’s eyes and gets angrier if the opponent runs. Even after it beats the opponent, it is still angry.'),
   -- growlithe in shining-pearl
-  (58, 5800, 34, 'A Pokémon with a loyal nature. It will remain motionless until it is given an order by its Trainer.'),
+  (58, 5800, 34, 'It is a Pokémon with a loyal nature. It will remain motionless until it is given an order by its Trainer.'),
   -- arcanine in shining-pearl
   (59, 5900, 34, 'Its proud and regal appearance has captured the hearts of people since long ago.'),
   -- poliwag in shining-pearl
@@ -4004,71 +4120,71 @@ VALUES
   -- poliwhirl in shining-pearl
   (61, 6100, 34, 'The spiral pattern on its belly subtly undulates. Staring at it gradually causes drowsiness.'),
   -- poliwrath in shining-pearl
-  (62, 6200, 34, 'With its extremely tough muscles, it can keep swimming in the Pacific Ocean without resting.'),
+  (62, 6200, 34, 'With its extremely tough muscles, it could keep swimming in the Pacific Ocean without resting.'),
   -- abra in shining-pearl
   (63, 6300, 34, 'Even while asleep, it maintains a telepathic radar. It teleports when it is threatened.'),
   -- kadabra in shining-pearl
-  (64, 6400, 34, 'When it uses its psychic power, it emits strong ha waves that can ruin precision devices.'),
+  (64, 6400, 34, 'When it uses its psychic power, it emits strong alpha waves that can ruin precision instruments.'),
   -- alakazam in shining-pearl
   (65, 6500, 34, 'Its highly developed brain is on par with a supercomputer. It can use all forms of psychic abilities.'),
   -- machop in shining-pearl
   (66, 6600, 34, 'Its muscles never cramp however much it trains. It lives in the mountains away from humans.'),
   -- machoke in shining-pearl
-  (67, 6700, 34, 'It can lift a dump truck with one hand. Using that power, it helps people with heavy jobs.'),
+  (67, 6700, 34, 'It can lift a dump truck with one hand. Using that kind of strength, it helps people do heavy jobs.'),
   -- machamp in shining-pearl
   (68, 6800, 34, 'It can knock a train flying with a punch. However, it is terrible at delicate work using its fingers.'),
   -- bellsprout in shining-pearl
   (69, 6900, 34, 'It prefers hot and humid environments. It is quick at capturing prey with its vines.'),
   -- weepinbell in shining-pearl
-  (70, 7000, 34, 'A Pokémon that appears to be a plant. It captures unwary prey by dousing them with a toxic powder.'),
+  (70, 7000, 34, 'This Pokémon has the appearance of a plant. It captures unwary prey by dousing them with a toxic powder.'),
   -- victreebel in shining-pearl
-  (71, 7100, 34, 'It pools in its mouth a fluid with a honeylike scent, which is really an acid that dissolves anything.'),
+  (71, 7100, 34, 'In its mouth, it pools a fragrant nectar-like fluid. The fluid is really an acid that dissolves anything.'),
   -- tentacool in shining-pearl
-  (72, 7200, 34, 'It drifts in sea currents. Countless fishermen are hurt by its poison stingers.'),
+  (72, 7200, 34, 'It drifts in sea currents. Countless fishers are hurt by its poison stingers.'),
   -- tentacruel in shining-pearl
   (73, 7300, 34, 'It alerts others to danger by stridently flashing the red orbs on its head.'),
   -- geodude in shining-pearl
-  (74, 7400, 34, 'It is impossible to distinguish from rocks. It slams against others in contests of hardness.'),
+  (74, 7400, 34, 'It is impossible to distinguish from rocks. It slams against others in contests of toughness.'),
   -- graveler in shining-pearl
   (75, 7500, 34, 'It tumbles down slopes, heedless of any body parts chipping off. It eats a ton of rocks daily.'),
   -- golem in shining-pearl
   (76, 7600, 34, 'It tumbles down mountains, leaving grooves from peak to base. Stay clear of these grooves.'),
   -- ponyta in shining-pearl
-  (77, 7700, 34, 'Its legs grow strong while it chases after its parent. It runs in fields and mountains all day.'),
+  (77, 7700, 34, 'Its legs grow strong while it chases after its parents. It runs all day in fields and on mountains.'),
   -- rapidash in shining-pearl
   (78, 7800, 34, 'It has astounding acceleration. From a standstill, it can reach top speed within 10 steps.'),
   -- slowpoke in shining-pearl
   (79, 7900, 34, 'Although slow, it is skilled at fishing with its tail. It does not feel pain if its tail is bitten.'),
   -- slowbro in shining-pearl
-  (80, 8000, 34, 'Though usually dim witted, it seems to become inspired if the SHELLDER on its tail bites down.'),
+  (80, 8000, 34, 'Though usually dim-witted, it seems to become inspired if the Shellder on its tail bites down.'),
   -- magnemite in shining-pearl
   (81, 8100, 34, 'The units at its sides generate electromagnetic waves that keep it airborne. It feeds on electricity.'),
   -- magneton in shining-pearl
-  (82, 8200, 34, 'It is actually three MAGNEMITE linked by magnetism. A group can set off a magnetic storm.'),
+  (82, 8200, 34, 'A Magneton is actually three Magnemite linked by magnetism. A group of these Pokémon can set off a magnetic storm.'),
   -- farfetchd in shining-pearl
   (83, 8300, 34, 'It can’t live without the stalk it holds. That’s why it defends the stalk from attackers with its life.'),
   -- doduo in shining-pearl
   (84, 8400, 34, 'The brains in its two heads appear to communicate emotions to each other with a telepathic power.'),
   -- dodrio in shining-pearl
-  (85, 8500, 34, 'When DODUO evolves into this odd breed, one of its heads splits into two. It runs at nearly 40 mph.'),
+  (85, 8500, 34, 'When Doduo evolves into this odd breed, one of its heads splits into two. This Pokémon runs at nearly 40 mph.'),
   -- seel in shining-pearl
-  (86, 8600, 34, 'A Pokémon that lives on icebergs. It swims in the sea using the point on its head to break up ice.'),
+  (86, 8600, 34, 'This Pokémon lives on icebergs. It uses the sharp point on its head to break up ice as it swims in the sea.'),
   -- dewgong in shining-pearl
   (87, 8700, 34, 'In snow, the pure white coat covering its body obscures it from predators.'),
   -- grimer in shining-pearl
   (88, 8800, 34, 'It was born when sludge in a dirty stream was exposed to the moon’s X-rays. It appears among filth.'),
   -- muk in shining-pearl
-  (89, 8900, 34, 'A toxic fluid seeps from its body. The fluid instantly kills plants and trees on contact.'),
+  (89, 8900, 34, 'A toxic fluid seeps from its body. The fluid kills plants and trees immediately upon contact.'),
   -- shellder in shining-pearl
   (90, 9000, 34, 'It swims backward by opening and closing its two shells. Its large tongue is always kept hanging out.'),
   -- cloyster in shining-pearl
   (91, 9100, 34, 'It fights by keeping its shell tightly shut for protection and by shooting spikes to repel foes.'),
   -- gastly in shining-pearl
-  (92, 9200, 34, 'A Pokémon born from poison gases. It defeats even the largest foes by enveloping them in gas.'),
+  (92, 9200, 34, 'It’s a Pokémon born from poison gases. It defeats even the largest foes by enveloping them in gas.'),
   -- haunter in shining-pearl
-  (93, 9300, 34, 'It licks with its gaseous tongue to steal the victim’s life force. It lurks in darkness for prey.'),
+  (93, 9300, 34, 'It licks with its gaseous tongue to steal its victim’s life-force. It lurks in darkness, waiting for prey.'),
   -- gengar in shining-pearl
-  (94, 9400, 34, 'Lurking in the shadowy corners of rooms, it awaits chances to steal its prey’s life force.'),
+  (94, 9400, 34, 'Lurking in the shadowy corners of rooms, it awaits chances to steal its prey’s life-force.'),
   -- onix in shining-pearl
   (95, 9500, 34, 'It squirms through the ground using its long and rugged body. It always eats while burrowing.'),
   -- drowzee in shining-pearl
@@ -4076,9 +4192,9 @@ VALUES
   -- hypno in shining-pearl
   (97, 9700, 34, 'Seeing its swinging pendulum can induce sleep in three seconds, even in someone who just woke up.'),
   -- krabby in shining-pearl
-  (98, 9800, 34, 'It lives in burrows dug on sandy beaches. Its pincers fully grow back if they are broken in battle.'),
+  (98, 9800, 34, 'It lives in burrows dug on sandy beaches. Its pincers fully grow back if they are lost in battle.'),
   -- kingler in shining-pearl
-  (99, 9900, 34, 'The larger pincer has 10,000- horsepower strength. However, it is so heavy, it is difficult to aim.'),
+  (99, 9900, 34, 'The larger pincer has 10,000-horsepower strength. However, it is so heavy, it is difficult to aim.'),
   -- voltorb in shining-pearl
   (100, 10000, 34, 'It looks just like a Poké Ball. It is dangerous because it may electrocute or explode on touch.'),
   -- electrode in shining-pearl
@@ -4086,19 +4202,19 @@ VALUES
   -- exeggcute in shining-pearl
   (102, 10200, 34, 'Its six eggs converse using telepathy. They can quickly gather if they become separated.'),
   -- exeggutor in shining-pearl
-  (103, 10300, 34, 'It is called “The Walking Jungle.” If a head grows too big, it falls off and becomes an EXEGGCUTE.'),
+  (103, 10300, 34, 'It is called the Walking Jungle. If a head grows too big, it falls off and becomes an Exeggcute.'),
   -- cubone in shining-pearl
   (104, 10400, 34, 'When it thinks of its dead mother, it cries. Its crying makes the skull it wears rattle hollowly.'),
   -- marowak in shining-pearl
-  (105, 10500, 34, 'From its birth, this savage Pokémon constantly holds bones. It is skilled in using them as weapons.'),
+  (105, 10500, 34, 'The bones it uses have been in its possession since it was born. It has a ferocious nature.'),
   -- hitmonlee in shining-pearl
-  (106, 10600, 34, 'Its legs can stretch double. First-time foes are startled by its extensible reach.'),
+  (106, 10600, 34, 'Its legs can stretch to double their length. First-time foes are startled by Hitmonlee’s extensible reach.'),
   -- hitmonchan in shining-pearl
-  (107, 10700, 34, 'The arm-twisting punches it throws pulverize even concrete. It rests after three minutes of fighting.'),
+  (107, 10700, 34, 'When Hitmonchan twists its arm while throwing a punch, the blow will pulverize even concrete. The Pokémon rests after three minutes of fighting.'),
   -- lickitung in shining-pearl
-  (108, 10800, 34, 'Instead of hands, it uses its tongue, which is twice its height. Its sticky saliva grips anything.'),
+  (108, 10800, 34, 'Instead of its hands, it uses its tongue, which can stretch to twice this Pokémon’s height. Lickitung’s sticky saliva grips anything.'),
   -- koffing in shining-pearl
-  (109, 10900, 34, 'Lighter-than-air gases in its body keep it aloft. The gases not only smell, they are also explosive.'),
+  (109, 10900, 34, 'Lighter-than-air gases in its body keep it aloft. The gases not only smell; they are also explosive.'),
   -- weezing in shining-pearl
   (110, 11000, 34, 'It grows by feeding on gases released by garbage. Though very rare, triplets have been found.'),
   -- rhyhorn in shining-pearl
@@ -4110,19 +4226,19 @@ VALUES
   -- tangela in shining-pearl
   (114, 11400, 34, 'It is shrouded by blue vines. No one has seen the face hidden behind this growth of vines.'),
   -- kangaskhan in shining-pearl
-  (115, 11500, 34, 'It raises its offspring in its belly pouch. It lets the baby out to play only when it feels safe.'),
+  (115, 11500, 34, 'It raises its offspring in its belly pouch. It lets its baby out to play only when it feels safe to do so.'),
   -- horsea in shining-pearl
-  (116, 11600, 34, 'It makes its nest in the shade of corals. If it senses danger, it spits murky ink and flees.'),
+  (116, 11600, 34, 'It makes its nest in the shade of corals. If it senses danger, it spits black ink and flees.'),
   -- seadra in shining-pearl
   (117, 11700, 34, 'Its spines provide protection. Its fins and bones are prized as traditional medicine ingredients.'),
   -- goldeen in shining-pearl
-  (118, 11800, 34, 'It swims at a steady 5 knots. If it senses danger, it will strike back with its sharp horn.'),
+  (118, 11800, 34, 'It swims at a steady five knots. If it senses danger, it will strike back with its sharp horn.'),
   -- seaking in shining-pearl
   (119, 11900, 34, 'To protect its family, it will fight with its drill-sharp horn. It lives in hollowed rocks in streams.'),
   -- staryu in shining-pearl
-  (120, 12000, 34, 'If its body is torn, it can grow back if the red core remains. The core flashes at midnight.'),
+  (120, 12000, 34, 'If Staryu’s body is damaged, it will regenerate as long as the red core remains. The core flashes at midnight.'),
   -- starmie in shining-pearl
-  (121, 12100, 34, 'At the center of its body is a red core, which sends mysterious radio signals into the night sky.'),
+  (121, 12100, 34, 'At the center of its body is a red core that sends mysterious radio signals into the night sky.'),
   -- mr-mime in shining-pearl
   (122, 12200, 34, 'Emanations from its fingertips solidify the air into invisible walls that repel even harsh attacks.'),
   -- scyther in shining-pearl
@@ -4132,59 +4248,59 @@ VALUES
   -- electabuzz in shining-pearl
   (125, 12500, 34, 'Half of all blackouts occur when this Pokémon appears at power plants and eats electricity.'),
   -- magmar in shining-pearl
-  (126, 12600, 34, 'Born in the spout of a volcano, its body is covered by flames that shimmer like the sun.'),
+  (126, 12600, 34, 'It was born in the crater of a volcano. Its body is covered with flames that shimmer like the sun.'),
   -- pinsir in shining-pearl
-  (127, 12700, 34, 'It grips prey with its pincers until the prey is torn in half. What it can’t tear, it tosses far.'),
+  (127, 12700, 34, 'It grips prey with its pincers until the prey is torn apart. What it can’t tear, it tosses far away.'),
   -- tauros in shining-pearl
-  (128, 12800, 34, 'Once it takes aim at its foe, it makes a headlong charge. It is famous for its violent nature.'),
+  (128, 12800, 34, 'Once it takes aim at its prey, it makes a headlong charge. It is famous for its violent nature.'),
   -- magikarp in shining-pearl
   (129, 12900, 34, 'It is unable to swim against even slow-moving currents. It always splashes about for some reason.'),
   -- gyarados in shining-pearl
-  (130, 13000, 34, 'In ancient literature, there is a record of a GYARADOS that razed a village when violence flared.'),
+  (130, 13000, 34, 'In ancient literature, there is a record of a Gyarados that razed a village when violence flared.'),
   -- lapras in shining-pearl
   (131, 13100, 34, 'It loves crossing the sea with people and Pokémon on its back. It understands human speech.'),
   -- ditto in shining-pearl
   (132, 13200, 34, 'It has the ability to reconstitute its entire cellular structure to transform into whatever it sees.'),
   -- eevee in shining-pearl
-  (133, 13300, 34, 'A rare Pokémon that adapts to harsh environments by taking on different evolutionary forms.'),
+  (133, 13300, 34, 'It is a rare Pokémon that adapts to harsh environments by changing its appearance and capabilities when it evolves.'),
   -- vaporeon in shining-pearl
-  (134, 13400, 34, 'It has evolved to be suitable for an aquatic life. It can invisibly melt away into water.'),
+  (134, 13400, 34, 'It has evolved to be suited for an aquatic life. It can become invisible when it melts away into water.'),
   -- jolteon in shining-pearl
-  (135, 13500, 34, 'It controls 10,000-volt power and can raise all the fur on its body as if it were sharp needles.'),
+  (135, 13500, 34, 'It controls 10,000-volt power. When the fur covering its body stands on end, the fur is hard and sharp, like needles.'),
   -- flareon in shining-pearl
   (136, 13600, 34, 'It has a flame sac in its body. Its body temperature tops 1,650 degrees Fahrenheit before battle.'),
   -- porygon in shining-pearl
   (137, 13700, 34, 'The world’s first artificially created Pokémon. It can travel through electronic space.'),
   -- omanyte in shining-pearl
-  (138, 13800, 34, 'A Pokémon that was resurrected from a fossil using modern science. It swam in ancient seas.'),
+  (138, 13800, 34, 'It’s a Pokémon that was resurrected from a fossil using modern science. It swam in ancient seas.'),
   -- omastar in shining-pearl
   (139, 13900, 34, 'It is thought that this Pokémon became extinct because its spiral shell grew too large.'),
   -- kabuto in shining-pearl
-  (140, 14000, 34, 'It is thought to have inhabited beaches 300 million years ago. It is protected by a stiff shell.'),
+  (140, 14000, 34, 'It is thought to have inhabited beaches 300 million years ago. It is protected by a sturdy shell.'),
   -- kabutops in shining-pearl
   (141, 14100, 34, 'It is thought that this Pokémon came onto land because its prey adapted to life on land.'),
   -- aerodactyl in shining-pearl
-  (142, 14200, 34, 'A Pokémon that roamed the skies in the dinosaur era. Its teeth are like saw blades.'),
+  (142, 14200, 34, 'It’s a Pokémon that roamed the skies in the dinosaur era. Its teeth are like saw blades.'),
   -- snorlax in shining-pearl
   (143, 14300, 34, 'It stops eating only to sleep. It doesn’t feel full unless it eats nearly 900 pounds a day.'),
   -- articuno in shining-pearl
-  (144, 14400, 34, 'A legendary bird Pokémon. It can create blizzards by freezing moisture in the air.'),
+  (144, 14400, 34, 'This legendary bird Pokémon can create blizzards by freezing moisture in the air.'),
   -- zapdos in shining-pearl
-  (145, 14500, 34, 'A legendary Pokémon that is said to live in thunderclouds. It freely controls lightning bolts.'),
+  (145, 14500, 34, 'This legendary Pokémon is said to live in thunderclouds. It freely controls lightning bolts.'),
   -- moltres in shining-pearl
-  (146, 14600, 34, 'One of the legendary bird Pokémon. It is said that its appearance indicates the coming of spring.'),
+  (146, 14600, 34, 'It is one of the legendary bird Pokémon. Its appearance is said to indicate the coming of spring.'),
   -- dratini in shining-pearl
-  (147, 14700, 34, 'It is called the “Mirage Pokémon” because so few have seen it. Its shed skin has been found.'),
+  (147, 14700, 34, 'It is called the Mirage Pokémon because so few have seen it, but its shed skin has been found.'),
   -- dragonair in shining-pearl
   (148, 14800, 34, 'If its body takes on an aura, the weather changes instantly. It is said to live in seas and lakes.'),
   -- dragonite in shining-pearl
-  (149, 14900, 34, 'It is said to make its home somewhere in the sea. It guides crews of shipwrecks to shore.'),
+  (149, 14900, 34, 'It is said to make its home somewhere in the sea. It guides wrecked ships to shore.'),
   -- mewtwo in shining-pearl
-  (150, 15000, 34, 'A Pokémon created by recombining MEW’s genes. It’s said to have the most savage heart among Pokémon.'),
+  (150, 15000, 34, 'Mewtwo was created by recombining Mew’s genes. It’s said to have the most savage heart among Pokémon.'),
   -- mew in shining-pearl
-  (151, 15100, 34, 'Because it can use all kinds of moves, many scientists believe MEW to be the ancestor of Pokémon.'),
+  (151, 15100, 34, 'Because it can use all kinds of moves, many scientists believe Mew to be the ancestor of Pokémon.'),
   -- chikorita in shining-pearl
-  (152, 15200, 34, 'It uses the leaf on its head to determine the temperature and humidity. It loves to sunbathe.'),
+  (152, 15200, 34, 'It uses the leaf on its head to determine the air’s temperature and humidity. It loves to sunbathe.'),
   -- bayleef in shining-pearl
   (153, 15300, 34, 'The buds that ring its neck give off a spicy aroma that perks people up.'),
   -- meganium in shining-pearl
@@ -4192,11 +4308,11 @@ VALUES
   -- cyndaquil in shining-pearl
   (155, 15500, 34, 'It has a timid nature. If it is startled, the flames on its back burn more vigorously.'),
   -- quilava in shining-pearl
-  (156, 15600, 34, 'It intimidates foes with the heat of its flames. The fire burns more strongly when it readies to fight.'),
+  (156, 15600, 34, 'It intimidates foes with the heat of its flames. The fire burns stronger as it prepares to fight.'),
   -- typhlosion in shining-pearl
   (157, 15700, 34, 'It attacks using blasts of fire. It creates heat shimmers with intense fire to hide itself.'),
   -- totodile in shining-pearl
-  (158, 15800, 34, 'It has the habit of biting anything with its developed jaws. Even its Trainer needs to be careful.'),
+  (158, 15800, 34, 'It has a habit of biting everything with its well-developed jaws. Even its Trainer needs to be careful.'),
   -- croconaw in shining-pearl
   (159, 15900, 34, 'Once it bites down, it won’t let go until it loses its fangs. New fangs quickly grow into place.'),
   -- feraligatr in shining-pearl
@@ -4206,23 +4322,23 @@ VALUES
   -- furret in shining-pearl
   (162, 16200, 34, 'The mother puts its offspring to sleep by curling up around them. It corners foes with speed.'),
   -- hoothoot in shining-pearl
-  (163, 16300, 34, 'It switches its standing foot so quickly, it can’t be seen. It cries at the same time every day.'),
+  (163, 16300, 34, 'It switches its standing foot so quickly that the switch can’t be seen. It cries at the same time every day.'),
   -- noctowl in shining-pearl
   (164, 16400, 34, 'If it flips its head upside down, it’s a sign that it is engaged in very complex thinking.'),
   -- ledyba in shining-pearl
-  (165, 16500, 34, 'It is so timid, it can’t move if it isn’t with a swarm of others. It conveys its feelings with scent.'),
+  (165, 16500, 34, 'It’s so timid that it can’t move unless it’s with a swarm. It conveys its feelings through scent.'),
   -- ledian in shining-pearl
   (166, 16600, 34, 'It uses starlight as energy. When more stars appear at night, the patterns on its back grow larger.'),
   -- spinarak in shining-pearl
-  (167, 16700, 34, 'It sets a trap by spinning a web with thin but strong silk. It waits motionlessly for prey to arrive.'),
+  (167, 16700, 34, 'It sets a trap by spinning a web with thin but strong thread. It waits motionlessly for prey to arrive.'),
   -- ariados in shining-pearl
   (168, 16800, 34, 'It attaches silk to its prey and sets it free. Later, it tracks the silk to the prey and its friends.'),
   -- crobat in shining-pearl
-  (169, 16900, 34, 'A Pokémon that gained vastly enhanced flying performance by having its legs turn into wings.'),
+  (169, 16900, 34, 'This Pokémon gained vastly enhanced flying capabilities after its legs became wings.'),
   -- chinchou in shining-pearl
-  (170, 17000, 34, 'It discharges positive and negative electricity from its antenna tips to shock its foes.'),
+  (170, 17000, 34, 'It discharges positive and negative electricity from the tips of its antennae to shock its foes.'),
   -- lanturn in shining-pearl
-  (171, 17100, 34, 'LANTURN’s light can shine up from great depths. It is nicknamed “The Deep-Sea Star.”'),
+  (171, 17100, 34, 'Lanturn’s light can shine up from great depths. It is nicknamed the Deep-Sea Star.'),
   -- pichu in shining-pearl
   (172, 17200, 34, 'It plays with others by touching tails and setting off sparks. This appears to be a test of courage.'),
   -- cleffa in shining-pearl
@@ -4232,17 +4348,17 @@ VALUES
   -- togepi in shining-pearl
   (175, 17500, 34, 'Its shell is said to be stuffed with happiness that it shares with kindhearted people.'),
   -- togetic in shining-pearl
-  (176, 17600, 34, 'It is said to appear in front of kindly people to scatter a glowing down called “joy dust.”'),
+  (176, 17600, 34, 'It is said to appear in front of kindly people to scatter a glowing down called joy dust.'),
   -- natu in shining-pearl
   (177, 17700, 34, 'It picks food from cactus plants, deftly avoiding buds and spines. It seems to skip about to move.'),
   -- xatu in shining-pearl
   (178, 17800, 34, 'This odd Pokémon can see both the past and the future. It eyes the sun’s movement all day.'),
   -- mareep in shining-pearl
-  (179, 17900, 34, 'Its fluffy coat swells to double when static electricity builds up. Touching it can be shocking.'),
+  (179, 17900, 34, 'Its fluffy coat doubles in size when static electricity builds up. Touching it can be shocking.'),
   -- flaaffy in shining-pearl
-  (180, 18000, 34, 'If its coat becomes fully charged with electricity, its tail lights up. It fires hair that zaps on impact.'),
+  (180, 18000, 34, 'If its coat becomes fully charged with electricity, its tail lights up. Flaaffy can fire hair that zaps on impact.'),
   -- ampharos in shining-pearl
-  (181, 18100, 34, 'The tip of its tail shines brightly. In the olden days, people sent signals using the tail’s light.'),
+  (181, 18100, 34, 'The tip of its tail shines brightly. In the olden days, people sent signals using the light from this Pokémon’s tail.'),
   -- bellossom in shining-pearl
   (182, 18200, 34, 'When the heavy rainfall season ends, it is drawn out by warm sunlight to dance in the open.'),
   -- marill in shining-pearl
@@ -4252,9 +4368,9 @@ VALUES
   -- sudowoodo in shining-pearl
   (185, 18500, 34, 'It stands along paths pretending to be a tree. If it starts raining, it seems to disappear.'),
   -- politoed in shining-pearl
-  (186, 18600, 34, 'It gathers groups of others as their leader. Its cries make POLIWAG obey.'),
+  (186, 18600, 34, 'A group of Poliwag and Poliwhirl will form with a Politoed as the leader. Politoed’s cries make the Pokémon of the group obey.'),
   -- hoppip in shining-pearl
-  (187, 18700, 34, 'It drifts on winds. It is said that when HOPPIP gather in fields and mountains, spring is on the way.'),
+  (187, 18700, 34, 'They are blown adrift by winds. It is said that when Hoppip gather in fields and mountains, spring is on the way.'),
   -- skiploom in shining-pearl
   (188, 18800, 34, 'It blooms when the weather warms. It floats in the sky to soak up as much sunlight as possible.'),
   -- jumpluff in shining-pearl
@@ -4262,35 +4378,35 @@ VALUES
   -- aipom in shining-pearl
   (190, 19000, 34, 'It lives atop giant trees. It wraps its tail around a branch so it won’t fall off while asleep.'),
   -- sunkern in shining-pearl
-  (191, 19100, 34, 'It suddenly falls out of the sky in the morning. A year after a cold summer, their population explodes.'),
+  (191, 19100, 34, 'They may suddenly fall out of the sky in the morning. In the year following a cold summer, their population explodes.'),
   -- sunflora in shining-pearl
   (192, 19200, 34, 'It gets energy from warm sunlight and is known for its habit of moving in pursuit of it.'),
   -- yanma in shining-pearl
-  (193, 19300, 34, 'Its eyes can see 360 degrees without moving its head. It won’t miss prey--even those behind it.'),
+  (193, 19300, 34, 'Its eyes can see 360 degrees without the Pokémon moving its head. It won’t miss prey— even those behind it.'),
   -- wooper in shining-pearl
   (194, 19400, 34, 'When the temperature cools in the evening, they emerge from water to seek food along the shore.'),
   -- quagsire in shining-pearl
   (195, 19500, 34, 'A dim-witted Pokémon. It doesn’t care if it bumps its head into boats or rocks while swimming.'),
   -- espeon in shining-pearl
-  (196, 19600, 34, 'Its fur has the look and feel of velvet. The orb on its forehead glows when it uses psycho-power.'),
+  (196, 19600, 34, 'Its fur has the look and feel of velvet. The orb on its forehead glows when it uses psychic power.'),
   -- umbreon in shining-pearl
-  (197, 19700, 34, 'The light of the moon changed EEVEE’s genetic structure. It lurks in darkness for prey.'),
+  (197, 19700, 34, 'The light of the moon changed Eevee’s genetic structure. It lurks in the darkness, waiting for prey.'),
   -- murkrow in shining-pearl
-  (198, 19800, 34, 'It appears near travelers to lure them into deep forests. It is said to carry misfortune.'),
+  (198, 19800, 34, 'It appears near travelers to lure them into deep forests. It is said to bring misfortune.'),
   -- slowking in shining-pearl
-  (199, 19900, 34, 'Being bitten by SHELLDER gave it intelligence comparable to that of award-winning scientists.'),
+  (199, 19900, 34, 'Being bitten by Shellder gave it intelligence comparable to that of internationally recognized scientists.'),
   -- misdreavus in shining-pearl
-  (200, 20000, 34, 'It gets nourishment from fear that it absorbs into its red orbs. In daytime, it sleeps in darkness.'),
+  (200, 20000, 34, 'It gets nourishment from fear that it absorbs into its red orbs. During the daytime, it sleeps in the shadows.'),
   -- unown in shining-pearl
   (201, 20100, 34, 'They seem to communicate among each other telepathically. They are always found stuck on walls.'),
   -- wobbuffet in shining-pearl
-  (202, 20200, 34, 'It desperately tries to keep its black tail hidden. It is said to be proof the tail hides a secret.'),
+  (202, 20200, 34, 'It desperately tries to keep its black tail hidden. This behavior is said to be proof that its tail hides a secret.'),
   -- girafarig in shining-pearl
   (203, 20300, 34, 'While it sleeps, the head on its tail keeps watch. The tail doesn’t need to sleep.'),
   -- pineco in shining-pearl
   (204, 20400, 34, 'It looks just like a pinecone. Its shell protects it from bird Pokémon that peck it by mistake.'),
   -- forretress in shining-pearl
-  (205, 20500, 34, 'It is encased in a steel shell. Its peering eyes are all that can be seen of its mysterious innards.'),
+  (205, 20500, 34, 'It is encased in a steel shell. Forretress’s eyes peer out, but what lies within this Pokémon’s shell is unknown.'),
   -- dunsparce in shining-pearl
   (206, 20600, 34, 'It digs into the ground with its tail and makes a mazelike nest. It can fly just a little.'),
   -- gligar in shining-pearl
@@ -4298,17 +4414,17 @@ VALUES
   -- steelix in shining-pearl
   (208, 20800, 34, 'It chews its way through boulders with its sturdy jaws. Its eyes can see in the darkness underground.'),
   -- snubbull in shining-pearl
-  (209, 20900, 34, 'Small Pokémon flee from its scary face. It is, however, considered by women to be cute.'),
+  (209, 20900, 34, 'Small Pokémon flee from its scary face. It is, however, considered by many people to be cute.'),
   -- granbull in shining-pearl
   (210, 21000, 34, 'It is timid in spite of its looks. If it becomes enraged, however, it will strike with its huge fangs.'),
   -- qwilfish in shining-pearl
-  (211, 21100, 34, 'It shoots the poison spines on its body in all directions. Its round form makes it a poor swimmer.'),
+  (211, 21100, 34, 'It shoots the poison spikes on its body in all directions. Its round form makes it a poor swimmer.'),
   -- scizor in shining-pearl
   (212, 21200, 34, 'It has a steel-hard body. It intimidates foes by upraising its eye-patterned pincers.'),
   -- shuckle in shining-pearl
-  (213, 21300, 34, 'It stores berries in its shell. The berries eventually ferment to become delicious juices.'),
+  (213, 21300, 34, 'It stores berries in its shell. The berries mix with its body fluids to become delicious juices.'),
   -- heracross in shining-pearl
-  (214, 21400, 34, 'With powerful legs and claws, it generates enough power to hurl foes over great distances.'),
+  (214, 21400, 34, 'Its powerful legs and claws give it enough power to hurl foes over great distances.'),
   -- sneasel in shining-pearl
   (215, 21500, 34, 'It is extremely vicious and will not stop attacking until its foe is incapable of moving.'),
   -- teddiursa in shining-pearl
@@ -4318,7 +4434,7 @@ VALUES
   -- slugma in shining-pearl
   (218, 21800, 34, 'Its body is made of magma. If it doesn’t keep moving, its body will cool and harden.'),
   -- magcargo in shining-pearl
-  (219, 21900, 34, 'Its body temperature is roughly 18,000 degrees F. Flames spout from gaps in its hardened shell.'),
+  (219, 21900, 34, 'Its body temperature is roughly 18,000 degrees Fahrenheit. Flames burst from gaps in its shell made of hardened magma.'),
   -- swinub in shining-pearl
   (220, 22000, 34, 'It loves eating mushrooms that grow under dead grass. It also finds hot springs while foraging.'),
   -- piloswine in shining-pearl
@@ -4326,15 +4442,15 @@ VALUES
   -- corsola in shining-pearl
   (222, 22200, 34, 'Many live in the clean seas of the south. They apparently can’t live in polluted waters.'),
   -- remoraid in shining-pearl
-  (223, 22300, 34, 'It clings to MANTINE to feed on the big Pokémon’s scraps. This is an adaptation to avoid foes.'),
+  (223, 22300, 34, 'It clings to Mantine to feed on the big Pokémon’s scraps. This is an adaptation to avoid foes.'),
   -- octillery in shining-pearl
-  (224, 22400, 34, 'It obscures its foe’s vision by spitting a cloud of murky ink. It makes its nest among boulders.'),
+  (224, 22400, 34, 'It obscures its foe’s vision by spitting a cloud of black ink. It makes its nest among boulders.'),
   -- delibird in shining-pearl
-  (225, 22500, 34, 'It carries food rolled up in its tail. It has the habit of sharing food with people lost in mountains.'),
+  (225, 22500, 34, 'It carries food rolled up in its tail. It has a habit of sharing food with people lost in the mountains.'),
   -- mantine in shining-pearl
-  (226, 22600, 34, 'It swims elegantly, mindless of REMORAID hitching on to its broad fins. It has a docile nature.'),
+  (226, 22600, 34, 'It swims elegantly, mindless of Remoraid hitching onto its broad fins. It is naturally docile.'),
   -- skarmory in shining-pearl
-  (227, 22700, 34, 'Despite being clad entirely in iron-hard armor, it flies at speeds over 180 mph.'),
+  (227, 22700, 34, 'Skarmory is clad entirely in ironhard armor. It flies at speeds over 180 mph.'),
   -- houndour in shining-pearl
   (228, 22800, 34, 'It conveys its feelings using different cries. It works in a pack to cleverly take down prey.'),
   -- houndoom in shining-pearl
@@ -4344,7 +4460,7 @@ VALUES
   -- phanpy in shining-pearl
   (231, 23100, 34, 'It is strong despite its compact size. It can easily pick up and carry an adult human on its back.'),
   -- donphan in shining-pearl
-  (232, 23200, 34, 'It attacks by curling up, then rolling into its foe. It can blow apart a house in one hit.'),
+  (232, 23200, 34, 'It attacks by curling up and rolling into its foe. It can blow apart a house in one hit.'),
   -- porygon2 in shining-pearl
   (233, 23300, 34, 'With planetary development software installed, it became capable of working in space.'),
   -- stantler in shining-pearl
@@ -4354,15 +4470,15 @@ VALUES
   -- tyrogue in shining-pearl
   (236, 23600, 34, 'It is famous for its eagerness to fight and always nurses injuries from challenging larger foes.'),
   -- hitmontop in shining-pearl
-  (237, 23700, 34, 'It fights while spinning like a top. The centrifugal force boosts its destructive power by ten.'),
+  (237, 23700, 34, 'It fights while spinning like a top. The centrifugal force boosts its destructive power by a factor of 10.'),
   -- smoochum in shining-pearl
   (238, 23800, 34, 'It tests everything by touching with its lips, which remember what it likes and dislikes.'),
   -- elekid in shining-pearl
   (239, 23900, 34, 'It generates electricity by whirling its arms. However, it can’t store the energy it makes.'),
   -- magby in shining-pearl
-  (240, 24000, 34, 'Its body temperature is around 1,100 degrees F. It is healthy if it is breathing yellow flames.'),
+  (240, 24000, 34, 'Its body temperature is around 1,100 degrees Fahrenheit. It is healthy if it is exhaling yellow flames.'),
   -- miltank in shining-pearl
-  (241, 24100, 34, 'It is said that kids who drink MILTANK’s milk grow up to become hearty, healthy adults.'),
+  (241, 24100, 34, 'It is said that kids who drink Miltank’s milk grow up to become hearty, healthy adults.'),
   -- blissey in shining-pearl
   (242, 24200, 34, 'It is a Pokémon that delivers happiness. Eating its egg is said to make one kind to everyone.'),
   -- raikou in shining-pearl
@@ -4372,7 +4488,7 @@ VALUES
   -- suicune in shining-pearl
   (245, 24500, 34, 'It races around the world to purify fouled water. It dashes away with the north wind.'),
   -- larvitar in shining-pearl
-  (246, 24600, 34, 'A Pokémon that eats soil. Once it has eaten a large mountain, it goes to sleep so it can grow.'),
+  (246, 24600, 34, 'This Pokémon eats soil. Once it has eaten a large mountain, it goes to sleep so it can grow.'),
   -- pupitar in shining-pearl
   (247, 24700, 34, 'Its body is as hard as bedrock. By venting pressurized gas, it can launch itself like a rocket.'),
   -- tyranitar in shining-pearl
@@ -4384,19 +4500,19 @@ VALUES
   -- celebi in shining-pearl
   (251, 25100, 34, 'It has the power to travel across time, but it is said to appear only in peaceful times.'),
   -- treecko in shining-pearl
-  (252, 25200, 34, 'The soles of its feet are covered by countless tiny spikes, enabling it to walk on walls and ceilings.'),
+  (252, 25200, 34, 'The soles of its feet are covered by countless tiny hooks, enabling it to walk on walls and ceilings.'),
   -- grovyle in shining-pearl
   (253, 25300, 34, 'It lives in dense jungles. While closing in on its prey, it leaps from branch to branch.'),
   -- sceptile in shining-pearl
   (254, 25400, 34, 'The leaves that grow on its arms can slice down thick trees. It is without peer in jungle combat.'),
   -- torchic in shining-pearl
-  (255, 25500, 34, 'A fire burns inside, so it feels very warm to hug. It launches fireballs of 1,800 degrees F.'),
+  (255, 25500, 34, 'A fire burns inside it, so it feels very warm to hug. It launches fireballs of 1,800 degrees Fahrenheit.'),
   -- combusken in shining-pearl
   (256, 25600, 34, 'Its kicking mastery lets it loose 10 kicks per second. It emits sharp cries to intimidate foes.'),
   -- blaziken in shining-pearl
   (257, 25700, 34, 'Flames spout from its wrists, enveloping its knuckles. Its punches scorch its foes.'),
   -- mudkip in shining-pearl
-  (258, 25800, 34, 'To alert it, the fin on its head senses the flow of water. It has the strength to heft boulders.'),
+  (258, 25800, 34, 'Using the fin on its head, Mudkip senses the flow of water to keep track of what’s going on around it. Mudkip has the strength to heft boulders.'),
   -- marshtomp in shining-pearl
   (259, 25900, 34, 'Its sturdy legs give it sure footing, even in mud. It burrows into dirt to sleep.'),
   -- swampert in shining-pearl
@@ -4406,13 +4522,13 @@ VALUES
   -- mightyena in shining-pearl
   (262, 26200, 34, 'It chases down prey in a pack. It will never disobey the commands of a skilled Trainer.'),
   -- zigzagoon in shining-pearl
-  (263, 26300, 34, 'It walks in zigzag fashion. It is good at finding items in the grass and even in the ground.'),
+  (263, 26300, 34, 'It walks in zigzag fashion. It’s good at finding items in the grass and even in the ground.'),
   -- linoone in shining-pearl
   (264, 26400, 34, 'It charges prey at speeds over 60 mph. However, because it can only run straight, it often fails.'),
   -- wurmple in shining-pearl
-  (265, 26500, 34, 'It spits a white silk that turns sticky when it contacts air. It is used to immobilize foes.'),
+  (265, 26500, 34, 'It spits a white silk thread that turns sticky when coming into contact with air. The silk is used to immobilize foes.'),
   -- silcoon in shining-pearl
-  (266, 26600, 34, 'It drinks dew that collects on its silk and waits for evolution. Its hard cocoon repels attacks.'),
+  (266, 26600, 34, 'It drinks dew that collects on its silk while it waits for evolution. Its hard cocoon repels attacks.'),
   -- beautifly in shining-pearl
   (267, 26700, 34, 'When flower fields bloom, it flits around, collecting pollen. Despite its appearance, it is savage.'),
   -- cascoon in shining-pearl
@@ -4420,21 +4536,21 @@ VALUES
   -- dustox in shining-pearl
   (269, 26900, 34, 'It violently flutters its wings to scatter toxic dust when attacked. It becomes active after sunset.'),
   -- lotad in shining-pearl
-  (270, 27000, 34, 'It looks like an aquatic plant and serves as a ferry to Pokémon that can’t swim.'),
+  (270, 27000, 34, 'It looks like an aquatic plant and serves as a ferry for Pokémon that can’t swim.'),
   -- lombre in shining-pearl
   (271, 27100, 34, 'It has a mischievous spirit. If it spots an angler, it will tug on the fishing line to interfere.'),
   -- ludicolo in shining-pearl
   (272, 27200, 34, 'If it hears festive music, all its muscles fill with energy. It can’t help breaking out into a dance.'),
   -- seedot in shining-pearl
-  (273, 27300, 34, 'When it dangles from a tree branch, it looks just like an acorn. It enjoys scaring other Pokémon.'),
+  (273, 27300, 34, 'When it dangles from a tree branch, it looks just like an acorn. It enjoys scaring other Pokémon that try to peck at it.'),
   -- nuzleaf in shining-pearl
-  (274, 27400, 34, 'The sound of its grass flute makes its listeners uneasy. It lives deep in forests.'),
+  (274, 27400, 34, 'The sound of its grass flute makes its listeners uneasy. It lives deep in the forest.'),
   -- shiftry in shining-pearl
-  (275, 27500, 34, 'By flapping its leafy fan, it can whip up gusts of 100 ft/second that can level houses.'),
+  (275, 27500, 34, 'By flapping its leafy fans, it can whip up gusts of 100 feet per second that can level houses.'),
   -- taillow in shining-pearl
   (276, 27600, 34, 'It has a gutsy spirit that makes it bravely take on tough foes. It flies in search of warm climates.'),
   -- swellow in shining-pearl
-  (277, 27700, 34, 'It circles the sky in search of prey. When it spots one, it dives steeply to catch the prey.'),
+  (277, 27700, 34, 'It circles the sky in search of prey and dives sharply to catch its target.'),
   -- wingull in shining-pearl
   (278, 27800, 34, 'Catching sea winds with its long wings, it soars as if it were a glider. It folds its wings to rest.'),
   -- pelipper in shining-pearl
@@ -4446,25 +4562,25 @@ VALUES
   -- gardevoir in shining-pearl
   (282, 28200, 34, 'It will try to guard its trusted Trainer with its life. It has the ability to see the future.'),
   -- surskit in shining-pearl
-  (283, 28300, 34, 'It appears as if it is skating on water. It draws prey with a sweet scent from the tip of its head.'),
+  (283, 28300, 34, 'It appears as if it is skating on water. It draws prey in with a sweet scent released from the tip of its head.'),
   -- masquerain in shining-pearl
   (284, 28400, 34, 'Its antennae have eye patterns on them. Its four wings enable it to hover and fly in any direction.'),
   -- shroomish in shining-pearl
-  (285, 28500, 34, 'It spouts poison spores from the top of its head. These spores cause pain all over if inhaled.'),
+  (285, 28500, 34, 'It spouts poison spores from the top of its head. These spores cause pain all over the body if inhaled.'),
   -- breloom in shining-pearl
   (286, 28600, 34, 'Its short arms stretch when it throws punches. Its technique is equal to that of pro boxers.'),
   -- slakoth in shining-pearl
   (287, 28700, 34, 'It spends nearly all its time in a day sprawled out. Just seeing it makes one drowsy.'),
   -- vigoroth in shining-pearl
-  (288, 28800, 34, 'Its heart beats at a tenfold tempo, so it cannot sit still for even a moment.'),
+  (288, 28800, 34, 'Its heart beats at 10 times its previous rate, so it cannot sit still for even a moment.'),
   -- slaking in shining-pearl
-  (289, 28900, 34, 'The world’s laziest Pokémon. When it is lounging, it is actually saving energy for striking back.'),
+  (289, 28900, 34, 'It is the world’s laziest Pokémon. When it is lounging, it is actually saving energy for striking back.'),
   -- nincada in shining-pearl
   (290, 29000, 34, 'It grows underground, sensing its surroundings using antennae instead of its virtually blind eyes.'),
   -- ninjask in shining-pearl
-  (291, 29100, 34, 'Because it moves so quickly, it sometimes becomes unseeable. It congregates around tree sap.'),
+  (291, 29100, 34, 'Because they move so quickly, they sometimes become unseeable. They congregate around tree sap.'),
   -- shedinja in shining-pearl
-  (292, 29200, 34, 'A discarded bug shell that came to life. Peering into the crack on its back is said to steal one’s spirit.'),
+  (292, 29200, 34, 'It is a discarded bug shell that came to life. Peering into the crack on its back is said to steal one’s spirit.'),
   -- whismur in shining-pearl
   (293, 29300, 34, 'Usually, its cries are like quiet murmurs. If frightened, it shrieks at the same volume as a jet plane.'),
   -- loudred in shining-pearl
@@ -4474,21 +4590,21 @@ VALUES
   -- makuhita in shining-pearl
   (296, 29600, 34, 'It toughens its body by slamming into thick trees. Many snapped trees can be found near its nest.'),
   -- hariyama in shining-pearl
-  (297, 29700, 34, 'It loves to match power with big-bodied Pokémon. It can knock a truck flying with its arm thrusts.'),
+  (297, 29700, 34, 'It loves to match power with big-bodied Pokémon. It can send a truck flying with its arm thrusts.'),
   -- azurill in shining-pearl
   (298, 29800, 34, 'Its tail is filled with nutrients necessary for growth. It plays by bouncing on its tail.'),
   -- nosepass in shining-pearl
   (299, 29900, 34, 'Its nose is a magnet. As a result, this Pokémon always keeps its face pointing north.'),
   -- skitty in shining-pearl
-  (300, 30000, 34, 'It can’t stop itself from chasing moving things, and it runs in a circle, chasing its own tail.'),
+  (300, 30000, 34, 'It can’t stop itself from chasing moving things, and it runs in circles, chasing its own tail.'),
   -- delcatty in shining-pearl
-  (301, 30100, 34, 'It is highly popular among female Trainers for its sublime fur. It does not keep a nest.'),
+  (301, 30100, 34, 'It is highly popular among Trainers for its sublime fur. It does not keep a nest.'),
   -- sableye in shining-pearl
   (302, 30200, 34, 'It hides in the darkness of caves. Its diet of gems has transformed its eyes into gemstones.'),
   -- mawile in shining-pearl
   (303, 30300, 34, 'Attached to its head is a huge set of jaws formed by horns. It can chew through iron beams.'),
   -- aron in shining-pearl
-  (304, 30400, 34, 'It usually lives deep in mountains. However, hunger may drive it to eat railroad tracks and cars.'),
+  (304, 30400, 34, 'It usually lives deep in mountains. But when it’s hungry, it shows up at the foot of the mountains and eats railroad tracks and cars.'),
   -- lairon in shining-pearl
   (305, 30500, 34, 'For food, it digs up iron ore. It smashes its steely body against others to fight over territory.'),
   -- aggron in shining-pearl
@@ -4500,15 +4616,15 @@ VALUES
   -- electrike in shining-pearl
   (309, 30900, 34, 'Using electricity stored in its fur, it stimulates its muscles to heighten its reaction speed.'),
   -- manectric in shining-pearl
-  (310, 31000, 34, 'It discharges electricity from its mane. It creates a thundercloud overhead to drop lightning bolts.'),
+  (310, 31000, 34, 'It discharges electricity from its mane. The Pokémon creates a thundercloud overhead from which to drop lightning bolts.'),
   -- plusle in shining-pearl
   (311, 31100, 34, 'It cheers on friends with pom-poms made of sparks. It drains power from telephone poles.'),
   -- minun in shining-pearl
   (312, 31200, 34, 'It cheers on friends. If its friends are losing, its body lets off more and more sparks.'),
   -- volbeat in shining-pearl
-  (313, 31300, 34, 'It communicates with others by lighting up its rear at night. It loves ILLUMISE’s sweet aroma.'),
+  (313, 31300, 34, 'It communicates with others by lighting up its rear at night. It loves Illumise’s sweet aroma.'),
   -- illumise in shining-pearl
-  (314, 31400, 34, 'With its sweet aroma, it guides VOLBEAT to draw signs with light in the night sky.'),
+  (314, 31400, 34, 'With its sweet aroma, it guides Volbeat to draw signs with light in the night sky.'),
   -- roselia in shining-pearl
   (315, 31500, 34, 'The beautiful flowers on its arms have toxic thorns. Don’t even think about picking those flowers.'),
   -- gulpin in shining-pearl
@@ -4518,29 +4634,29 @@ VALUES
   -- carvanha in shining-pearl
   (318, 31800, 34, 'They swarm any foe that invades their territory. Their sharp fangs can tear out boat hulls.'),
   -- sharpedo in shining-pearl
-  (319, 31900, 34, 'Its fangs rip through sheet iron. It swims at 75 mph and is known as “The Bully of the Sea.”'),
+  (319, 31900, 34, 'Its fangs rip through sheet iron. It swims at 75 mph and is known as the Bully of the Sea.'),
   -- wailmer in shining-pearl
-  (320, 32000, 34, 'On sunny days, it lands on beaches to bounce like a ball and play. It spouts water from its nose.'),
+  (320, 32000, 34, 'On sunny days, it lands on beaches to bounce like a ball and play. It spouts water from its nostrils.'),
   -- wailord in shining-pearl
-  (321, 32100, 34, 'The biggest of all Pokémon. It can dive to a depth of almost 10,000 feet on only one breath.'),
+  (321, 32100, 34, 'It’s the biggest of all Pokémon. It can dive to a depth of almost 10,000 feet on only one breath.'),
   -- numel in shining-pearl
-  (322, 32200, 34, 'Its humped back stores intensely hot magma. In rain, the magma cools, slowing its movement.'),
+  (322, 32200, 34, 'Its humped back stores intensely hot magma. In rain, the magma cools, slowing Numel down.'),
   -- camerupt in shining-pearl
   (323, 32300, 34, 'It has volcanoes on its back. If magma builds up in its body, it shudders, then erupts violently.'),
   -- torkoal in shining-pearl
-  (324, 32400, 34, 'It burns coal inside its shell for energy. It blows out black soot if it is endangered.'),
+  (324, 32400, 34, 'It burns coal inside its shell for energy. It blows out black soot if it is in a tough situation.'),
   -- spoink in shining-pearl
   (325, 32500, 34, 'It bounces constantly, using its tail like a spring. The shock of bouncing keeps its heart beating.'),
   -- grumpig in shining-pearl
-  (326, 32600, 34, 'It uses black pearls to amplify its psycho-power. It does an odd dance to gain control over foes.'),
+  (326, 32600, 34, 'It uses black pearls to amplify its psychic power. It does an odd dance to gain control over foes.'),
   -- spinda in shining-pearl
-  (327, 32700, 34, 'No two SPINDA have the same pattern of spots. Its tottering step fouls the aim of foes.'),
+  (327, 32700, 34, 'No two Spinda have the same pattern of spots. Their tottering steps hinder the aim of foes.'),
   -- trapinch in shining-pearl
   (328, 32800, 34, 'It makes a conical pit in desert sand and lies in wait at the bottom for prey to come tumbling down.'),
   -- vibrava in shining-pearl
   (329, 32900, 34, 'It violently shudders its wings, generating ultrasonic waves to induce headaches in people.'),
   -- flygon in shining-pearl
-  (330, 33000, 34, 'It whips up sandstorms with powerful flaps of its wings. It is known as “The Desert Spirit.”'),
+  (330, 33000, 34, 'It whips up sandstorms with powerful flaps of its wings. It is known as the Desert Spirit.'),
   -- cacnea in shining-pearl
   (331, 33100, 34, 'By storing water in its body, this desert dweller can survive for 30 days without water.'),
   -- cacturne in shining-pearl
@@ -4550,13 +4666,13 @@ VALUES
   -- altaria in shining-pearl
   (334, 33400, 34, 'It looks like a fluffy cloud when it is in flight. It hums with its soprano voice.'),
   -- zangoose in shining-pearl
-  (335, 33500, 34, 'It has feuded with SEVIPER for many generations. Its sharp claws are its biggest weapons.'),
+  (335, 33500, 34, 'It has feuded with Seviper for many generations. Its sharp claws are its greatest weapons.'),
   -- seviper in shining-pearl
-  (336, 33600, 34, 'For many generations, it has feuded with ZANGOOSE. It whets its bladed tail on rocks for battle.'),
+  (336, 33600, 34, 'For many generations, it has feuded with Zangoose. It whets its bladed tail on rocks for battle.'),
   -- lunatone in shining-pearl
-  (337, 33700, 34, 'Because it turns active on nights of the full moon, it is said to have some link to the lunar phases.'),
+  (337, 33700, 34, 'It becomes active on nights with a full moon, so it is said to have some link to the lunar phases.'),
   -- solrock in shining-pearl
-  (338, 33800, 34, 'A new Pokémon species, rumored to be from the sun. It gives off light while spinning.'),
+  (338, 33800, 34, 'This new Pokémon species is rumored to be an avatar of the sun. The Pokémon gives off light while spinning.'),
   -- barboach in shining-pearl
   (339, 33900, 34, 'Its whiskers make a superb radar. They are used to locate prey, even in the murkiest of water.'),
   -- whiscash in shining-pearl
@@ -4568,49 +4684,49 @@ VALUES
   -- baltoy in shining-pearl
   (343, 34300, 34, 'It moves by spinning on its foot. It is a rare Pokémon that was discovered in ancient ruins.'),
   -- claydol in shining-pearl
-  (344, 34400, 34, 'An ancient clay figurine that came to life as a Pokémon from exposure to a mysterious ray of light.'),
+  (344, 34400, 34, 'An ancient clay figurine was exposed to a mysterious ray of light, and it came to life as a Pokémon.'),
   -- lileep in shining-pearl
   (345, 34500, 34, 'It lived on the seafloor 100 million years ago and was reanimated scientifically.'),
   -- cradily in shining-pearl
   (346, 34600, 34, 'It lives in the shallows of warm seas. When the tide goes out, it digs up prey from beaches.'),
   -- anorith in shining-pearl
-  (347, 34700, 34, 'A Pokémon ancestor that was reanimated from a fossil. It lived in the sea and hunted with claws.'),
+  (347, 34700, 34, 'This Pokémon ancestor was reanimated from a fossil. It lived in the sea and hunted with its claws.'),
   -- armaldo in shining-pearl
   (348, 34800, 34, 'It went ashore after evolving. Its entire body is clad in a sturdy armor.'),
   -- feebas in shining-pearl
   (349, 34900, 34, 'It eats anything, so it can even live in polluted streams and lakes. No one pays any attention to it.'),
   -- milotic in shining-pearl
-  (350, 35000, 34, 'It is the world’s most beautiful Pokémon. There are many works of art featuring MILOTIC.'),
+  (350, 35000, 34, 'It is the world’s most beautiful Pokémon. There are many works of art featuring Milotic.'),
   -- castform in shining-pearl
   (351, 35100, 34, 'Its appearance changes with the weather. Recently, its molecules were found to be just like water.'),
   -- kecleon in shining-pearl
   (352, 35200, 34, 'It can freely change its body’s color. The zigzag pattern on its belly doesn’t change, however.'),
   -- shuppet in shining-pearl
-  (353, 35300, 34, 'It loves vengeful emotions and hangs in rows under the eaves of houses where vengeful people live.'),
+  (353, 35300, 34, 'They love vengeful emotions and hang in rows under the eaves of houses where vengeful people live.'),
   -- banette in shining-pearl
-  (354, 35400, 34, 'A doll that became a Pokémon over its grudge from being junked. It seeks the child that disowned it.'),
+  (354, 35400, 34, 'A doll bore a grudge over being junked, and it became a Pokémon. It seeks the child that disowned it.'),
   -- duskull in shining-pearl
-  (355, 35500, 34, 'It doggedly pursues its prey wherever it goes. However, the chase is abandoned at sunrise.'),
+  (355, 35500, 34, 'It doggedly pursues its prey wherever the prey goes. However, the chase is abandoned at sunrise.'),
   -- dusclops in shining-pearl
   (356, 35600, 34, 'Its body is hollow. It is said that those who look into its body are sucked into the void.'),
   -- tropius in shining-pearl
   (357, 35700, 34, 'Because it continually ate only its favorite fruit, the fruit started growing around its neck.'),
   -- chimecho in shining-pearl
-  (358, 35800, 34, 'Emitting ultrasonic cries, it floats on winds to travel great distances.'),
+  (358, 35800, 34, 'Chimecho emits ultrasonic cries. It floats on the wind to travel great distances.'),
   -- absol in shining-pearl
   (359, 35900, 34, 'It senses coming disasters and appears before people only to warn them of impending danger.'),
   -- wynaut in shining-pearl
-  (360, 36000, 34, 'It grows strong by pushing up against others en masse. It loves eating sweet fruit.'),
+  (360, 36000, 34, 'They grow strong by pushing up against one another en masse. They love eating sweet fruit.'),
   -- snorunt in shining-pearl
-  (361, 36100, 34, 'In the snow country, certain folklore says a house will prosper if a SNORUNT lives there.'),
+  (361, 36100, 34, 'In some snowy lands, certain folklore says a house will prosper if a Snorunt lives there.'),
   -- glalie in shining-pearl
-  (362, 36200, 34, 'To protect itself, it clads its body in an armor of ice, made by freezing moisture in the air.'),
+  (362, 36200, 34, 'To protect itself, it clad its body in an armor of ice, made by freezing moisture in the air.'),
   -- spheal in shining-pearl
   (363, 36300, 34, 'It rolls across ice floes to reach shore because its body is poorly shaped for swimming.'),
   -- sealeo in shining-pearl
   (364, 36400, 34, 'It habitually spins things on its nose. By doing so, it learns textures and odors.'),
   -- walrein in shining-pearl
-  (365, 36500, 34, 'It shatters ice with its big tusks. Its thick blubber repels not only the cold, but also enemy attacks.'),
+  (365, 36500, 34, 'It shatters ice with its big tusks. Its thick blubber repels not only the cold but also enemy attacks.'),
   -- clamperl in shining-pearl
   (366, 36600, 34, 'It makes a single pearl during its lifetime. The pearl is said to amplify psychic power.'),
   -- huntail in shining-pearl
@@ -4618,55 +4734,55 @@ VALUES
   -- gorebyss in shining-pearl
   (368, 36800, 34, 'It lives at the bottom of the sea. In the springtime, its pink body turns more vivid for some reason.'),
   -- relicanth in shining-pearl
-  (369, 36900, 34, 'A rare Pokémon discovered during a deep-sea exploration. It has not changed in over 100 million years.'),
+  (369, 36900, 34, 'This rare Pokémon was discovered during a deep-sea exploration. It has not changed in over 100 million years.'),
   -- luvdisc in shining-pearl
-  (370, 37000, 34, 'It lives in warm seas. It is said that a couple finding this Pokémon will be blessed with eternal love.'),
+  (370, 37000, 34, 'It lives in warm seas. It is said that couples who find this Pokémon will be blessed with eternal love.'),
   -- bagon in shining-pearl
   (371, 37100, 34, 'Dreaming of one day flying, it practices by leaping off cliffs every day.'),
   -- shelgon in shining-pearl
-  (372, 37200, 34, 'Within its rugged shell, its cells have begun changing. The shell peels off the instant it evolves.'),
+  (372, 37200, 34, 'Within its rugged shell, its cells have begun changing. The shell peels off the instant the Pokémon evolves.'),
   -- salamence in shining-pearl
   (373, 37300, 34, 'As a result of its long-held dream of flying, its cellular structure changed, and wings grew out.'),
   -- beldum in shining-pearl
-  (374, 37400, 34, 'It converses with others by using magnetic pulses. In a swarm, they move in perfect unison.'),
+  (374, 37400, 34, 'They converse with one another by using magnetic pulses. In a swarm, they move in perfect unison.'),
   -- metang in shining-pearl
-  (375, 37500, 34, 'It is formed by two BELDUM joining together. Its steel body won’t be scratched if it collides with a jet.'),
+  (375, 37500, 34, 'It is formed by two Beldum joining together. Its steel body won’t be scratched if it collides with a jet.'),
   -- metagross in shining-pearl
-  (376, 37600, 34, 'METANG combined to form it. With four brains, it has the intelligence of a supercomputer.'),
+  (376, 37600, 34, 'Metang combined to form it. With four brains, it has the intelligence of a supercomputer.'),
   -- regirock in shining-pearl
-  (377, 37700, 34, 'Its entire body is made of rock. If any part chips off in battle, it attaches rocks to repair itself.'),
+  (377, 37700, 34, 'Its entire body is made of rock. If any part chips off in battle, Regirock attaches rocks to repair itself.'),
   -- regice in shining-pearl
-  (378, 37800, 34, 'Its body is made of ice from the ice age. It controls frigid air of -328 degrees Fahrenheit.'),
+  (378, 37800, 34, 'Its body is made of ice from the ice age. It controls frigid air of −328 degrees Fahrenheit.'),
   -- registeel in shining-pearl
   (379, 37900, 34, 'Tempered by pressure underground over tens of thousands of years, its body cannot be scratched.'),
   -- latias in shining-pearl
   (380, 38000, 34, 'Its body is covered with a down that can refract light in such a way that it becomes invisible.'),
   -- latios in shining-pearl
-  (381, 38100, 34, 'A highly intelligent Pokémon. By folding back its wings in flight, it can overtake jet planes.'),
+  (381, 38100, 34, 'It is a highly intelligent Pokémon. By folding back its forelegs in flight, it can overtake jet planes.'),
   -- kyogre in shining-pearl
   (382, 38200, 34, 'It is said to have widened the seas by causing downpours. It had been asleep in a marine trench.'),
   -- groudon in shining-pearl
-  (383, 38300, 34, 'It had been asleep in underground magma ever since it fiercely fought KYOGRE long ago.'),
+  (383, 38300, 34, 'It had been asleep in underground magma ever since it fiercely fought Kyogre long ago.'),
   -- rayquaza in shining-pearl
   (384, 38400, 34, 'It lives in the ozone layer far above the clouds and cannot be seen from the ground.'),
   -- jirachi in shining-pearl
-  (385, 38500, 34, 'It is said to have the ability to grant any wish for just one week every thousand years.'),
+  (385, 38500, 34, 'It is said to wake up for just seven days every 1,000 years and use its power to grant any wish.'),
   -- deoxys in shining-pearl
-  (386, 38600, 34, 'An alien virus that fell to earth on a meteor underwent a DNA mutation to become this Pokémon.'),
+  (386, 38600, 34, 'An alien virus that fell to earth on a meteorite underwent a DNA mutation to become this Pokémon.'),
   -- turtwig in shining-pearl
-  (387, 38700, 34, 'It undertakes photosynthesis with its body, making oxygen. The leaf on its head wilts if it is thirsty.'),
+  (387, 38700, 34, 'It undertakes photosynthesis within its body, making oxygen. The leaf on its head wilts if the Pokémon is thirsty.'),
   -- grotle in shining-pearl
-  (388, 38800, 34, 'The shell is hardened soil. Some Pokémon come to peck the berries growing on the trees on its back.'),
+  (388, 38800, 34, 'Its shell is hardened soil. Some Pokémon come to peck the berries growing on the trees on its back.'),
   -- torterra in shining-pearl
-  (389, 38900, 34, 'Groups of this Pokémon migrating in search of water have been mistaken for “moving forests.”'),
+  (389, 38900, 34, 'Groups of this Pokémon migrating in search of water have been mistaken for moving forests.'),
   -- chimchar in shining-pearl
   (390, 39000, 34, 'Its fiery rear end is fueled by gas made in its belly. Even rain can’t extinguish the fire.'),
   -- monferno in shining-pearl
-  (391, 39100, 34, 'It uses ceilings and walls to launch aerial attacks. Its fiery tail is but one weapon.'),
+  (391, 39100, 34, 'It uses ceilings and walls to launch aerial attacks. Its fiery tail is but one of its weapons.'),
   -- infernape in shining-pearl
   (392, 39200, 34, 'Its crown of fire is indicative of its fiery nature. It is beaten by none in terms of quickness.'),
   -- piplup in shining-pearl
-  (393, 39300, 34, 'It lives along shores in northern countries. A skilled swimmer, it dives for over 10 minutes to hunt.'),
+  (393, 39300, 34, 'It lives along the shore in northern countries. A skilled swimmer, it dives for over 10 minutes while hunting.'),
   -- prinplup in shining-pearl
   (394, 39400, 34, 'Its wings deliver wicked blows that snap even the thickest of trees. It searches for prey in icy seas.'),
   -- empoleon in shining-pearl
@@ -4674,85 +4790,85 @@ VALUES
   -- starly in shining-pearl
   (396, 39600, 34, 'Usually with a large flock, it is barely noticeable when alone. Its cries are very strident.'),
   -- staravia in shining-pearl
-  (397, 39700, 34, 'It lives in forests and fields. Squabbles over territory occur when flocks collide.'),
+  (397, 39700, 34, 'They live in forests and fields. Squabbles over territory occur when flocks collide.'),
   -- staraptor in shining-pearl
   (398, 39800, 34, 'The muscles in its wings and legs are strong. It can easily fly while gripping a small Pokémon.'),
   -- bidoof in shining-pearl
   (399, 39900, 34, 'It constantly gnaws on logs and rocks to whittle down its front teeth. It nests alongside water.'),
   -- bibarel in shining-pearl
-  (400, 40000, 34, 'While its movements out of water are sluggish, it can swim as fast as any FEEBAS.'),
+  (400, 40000, 34, 'While its movements out of water are sluggish, it can swim as fast as any Feebas.'),
   -- kricketot in shining-pearl
-  (401, 40100, 34, 'It chats with others using the sounds of its colliding antennae. These sounds are fall hallmarks.'),
+  (401, 40100, 34, 'It chats with others using the sounds of its colliding antennae. These sounds are the hallmarks of fall evenings.'),
   -- kricketune in shining-pearl
   (402, 40200, 34, 'It signals its emotions with its melodies. Scientists are studying these melodic patterns.'),
   -- shinx in shining-pearl
-  (403, 40300, 34, 'Its forelegs have a muscle-based system of generating electricity. Its body shines if endangered.'),
+  (403, 40300, 34, 'Its forelegs have a muscle-based system of generating electricity. Its body shines when it is in danger.'),
   -- luxio in shining-pearl
   (404, 40400, 34, 'It rests its forelegs on others to communicate with rhythmic electric pulses from its claws.'),
   -- luxray in shining-pearl
-  (405, 40500, 34, 'When its eyes gleam gold, it can spot hiding prey--even those taking shelter behind a wall.'),
+  (405, 40500, 34, 'When its eyes gleam gold, it can spot hiding prey—even those taking shelter behind a wall.'),
   -- budew in shining-pearl
   (406, 40600, 34, 'It lives alongside clear ponds. It scatters pollen that induces harsh sneezing and runny noses.'),
   -- roserade in shining-pearl
   (407, 40700, 34, 'With the movements of a dancer, it strikes with whips that are densely lined with poison thorns.'),
   -- cranidos in shining-pearl
-  (408, 40800, 34, 'It was resurrected from an iron ball-like fossil. It downs prey with its head butts.'),
+  (408, 40800, 34, 'It was resurrected from an iron-ball-like fossil. It downs prey with its headbutts.'),
   -- rampardos in shining-pearl
   (409, 40900, 34, 'Its skull is as hard as iron. It is a brute that tears down jungle trees while catching prey.'),
   -- shieldon in shining-pearl
   (410, 41000, 34, 'It habitually polishes its face by rubbing it against tree trunks. It is weak to attacks from behind.'),
   -- bastiodon in shining-pearl
-  (411, 41100, 34, 'When attacked, they form a wall with their shieldlike faces to protect their young.'),
+  (411, 41100, 34, 'When attacked, they form a wall with their shield-like faces to protect their young.'),
   -- burmy in shining-pearl
   (412, 41200, 34, 'If its cloak is broken in battle, it quickly remakes the cloak with materials nearby.'),
   -- wormadam in shining-pearl
   (413, 41300, 34, 'Its appearance changes depending on where it evolved. The materials on hand become a part of its body.'),
   -- mothim in shining-pearl
-  (414, 41400, 34, 'It does not keep a nest. It flies over fields and mountains in constant search of floral honey.'),
+  (414, 41400, 34, 'It does not keep a nest. It flies over fields and mountains in constant search of its much-beloved nectar.'),
   -- combee in shining-pearl
-  (415, 41500, 34, 'It collects and delivers honey to its colony. At night, they cluster to form a beehive and sleep.'),
+  (415, 41500, 34, 'They collect and deliver honey to their colony. At night, they cluster to form a beehive and sleep.'),
   -- vespiquen in shining-pearl
-  (416, 41600, 34, 'When endangered, grubs from its six-cell honeycomb strike back. There is only one in a colony.'),
+  (416, 41600, 34, 'When it is in danger, grubs from its six-cell honeycomb strike back. There is only one in a colony.'),
   -- pachirisu in shining-pearl
   (417, 41700, 34, 'It makes electricity with pouches in its cheeks and shoots charges from its tail. It lives atop trees.'),
   -- buizel in shining-pearl
   (418, 41800, 34, 'It swims by rotating its two tails like a screw. When it dives, its flotation sac collapses.'),
   -- floatzel in shining-pearl
-  (419, 41900, 34, 'Its flotation sac developed as a result of pursuing aquatic prey. It can double as a rubber raft.'),
+  (419, 41900, 34, 'Its flotation sac developed as a result of pursuing aquatic prey. Floatzel carries people as if it were a rubber raft.'),
   -- cherubi in shining-pearl
-  (420, 42000, 34, 'Sunlight colors it red. When the small ball is drained of nutrients, it shrivels to herald evolution.'),
+  (420, 42000, 34, 'Sunlight colors it red. When the small ball is drained of nutrients and shriveled, evolution is near.'),
   -- cherrim in shining-pearl
-  (421, 42100, 34, 'It is docile as a bud, but turns cheerful when it blooms. It folds back into a bud if sunlight wanes.'),
+  (421, 42100, 34, 'It is docile as a bud and turns cheerful when it blooms. It folds back into a bud if sunlight wanes.'),
   -- shellos in shining-pearl
-  (422, 42200, 34, 'It lives along bodies of water. Its body shape has changed to suit its habitat.'),
+  (422, 42200, 34, 'It lives along bodies of water. Its body shape changed to suit its habitat.'),
   -- gastrodon in shining-pearl
   (423, 42300, 34, 'It apparently had a huge shell for protection in ancient times. It lives in shallow tidal pools.'),
   -- ambipom in shining-pearl
   (424, 42400, 34, 'They work in large colonies and make rings by linking their tails, apparently in friendship.'),
   -- drifloon in shining-pearl
-  (425, 42500, 34, 'It tugs on the hands of children to steal them away. However, it gets pulled around instead.'),
+  (425, 42500, 34, 'It tugs on the hands of children to spirit them away. However, it gets pulled around instead.'),
   -- drifblim in shining-pearl
   (426, 42600, 34, 'It carries people and Pokémon when it flies. But since it only drifts, it can end up anywhere.'),
   -- buneary in shining-pearl
   (427, 42700, 34, 'When it senses danger, it perks up its ears. On cold nights, it sleeps with its head tucked into its fur.'),
   -- lopunny in shining-pearl
-  (428, 42800, 34, 'It is very conscious of its looks and never fails to groom its ears. It runs with sprightly jumps.'),
+  (428, 42800, 34, 'It likes to keep itself clean and never fails to groom its ears. It runs with sprightly jumps.'),
   -- mismagius in shining-pearl
-  (429, 42900, 34, 'It chants incantations. While they usually torment targets, some chants bring happiness.'),
+  (429, 42900, 34, 'It chants incantations. While these incantations can torment targets, some bring happiness.'),
   -- honchkrow in shining-pearl
-  (430, 43000, 34, 'It makes its MURKROW cronies bring it food. It idles its time away, grooming itself in its nest.'),
+  (430, 43000, 34, 'It makes its Murkrow cronies bring it food. It idles its time away, grooming itself in its nest.'),
   -- glameow in shining-pearl
   (431, 43100, 34, 'With its sharp glare, it puts foes in a mild hypnotic state. It is a very fickle Pokémon.'),
   -- purugly in shining-pearl
-  (432, 43200, 34, 'To make itself appear intimidatingly beefy, it tightly cinches its waist with its twin tails.'),
+  (432, 43200, 34, 'To make itself appear intimidatingly beefy, it tightly cinches its waist with its split tail.'),
   -- chingling in shining-pearl
   (433, 43300, 34, 'Each time it hops, it makes a ringing sound. It deafens foes by emitting high-frequency cries.'),
   -- stunky in shining-pearl
   (434, 43400, 34, 'It sprays a nose-curling, stinky fluid from its rear to repel attackers.'),
   -- skuntank in shining-pearl
-  (435, 43500, 34, 'It sprays a stinky fluid from its tail. The fluid smells worse the longer it is allowed to fester.'),
+  (435, 43500, 34, 'It sprays a stinky fluid from its tail. The fluid smells worse the longer it is allowed to fester in its belly.'),
   -- bronzor in shining-pearl
-  (436, 43600, 34, 'X-ray photos were taken to check its body structure. Nothing appeared, however.'),
+  (436, 43600, 34, 'X-ray photos were taken to check its body structure, but nothing was seen.'),
   -- bronzong in shining-pearl
   (437, 43700, 34, 'It can summon rain clouds. People long ago revered it as the bringer of plentiful harvests.'),
   -- bonsly in shining-pearl
@@ -4762,7 +4878,7 @@ VALUES
   -- happiny in shining-pearl
   (440, 44000, 34, 'It carries a round, egg-shaped rock in its belly pouch and gives the rock to its friends.'),
   -- chatot in shining-pearl
-  (441, 44100, 34, 'It keeps rhythm by flicking its tail feathers like a metronome. It imitates human speech.'),
+  (441, 44100, 34, 'It keeps rhythm by flicking its tail feathers like a metronome. It also imitates human speech.'),
   -- spiritomb in shining-pearl
   (442, 44200, 34, 'It was bound to a fissure in an odd keystone as punishment for misdeeds 500 years ago.'),
   -- gible in shining-pearl
@@ -4776,23 +4892,23 @@ VALUES
   -- riolu in shining-pearl
   (447, 44700, 34, 'Its body is lithe yet powerful. It can crest three mountains and cross two canyons in one night.'),
   -- lucario in shining-pearl
-  (448, 44800, 34, 'By catching the aura emanating from others, it can read their thoughts and movements.'),
+  (448, 44800, 34, 'By sensing the aura emanating from others, it can read their thoughts and movements.'),
   -- hippopotas in shining-pearl
   (449, 44900, 34, 'It enshrouds itself with sand to protect itself from germs. It does not enjoy getting wet.'),
   -- hippowdon in shining-pearl
-  (450, 45000, 34, 'Its huge mouth is almost seven feet across. It has enough power to completely crush a car.'),
+  (450, 45000, 34, 'Its huge mouth opens almost seven feet wide. It has enough power to completely crush a car.'),
   -- skorupi in shining-pearl
   (451, 45100, 34, 'It lives in arid lands. It buries itself in sand and lies in wait for unsuspecting prey.'),
   -- drapion in shining-pearl
   (452, 45200, 34, 'Its body is encased in a sturdy shell. Its head rotates 180 degrees, eliminating blind spots.'),
   -- croagunk in shining-pearl
-  (453, 45300, 34, 'Inflating its poison sacs, it makes an eerie blubbering sound for intimidation.'),
+  (453, 45300, 34, 'It inflates its poison sacs and makes a blubbering sound to intimidate foes.'),
   -- toxicroak in shining-pearl
-  (454, 45400, 34, 'The toxin made in its poison sacs is pumped to the knuckle claws through tubes down its arms.'),
+  (454, 45400, 34, 'The toxin made in its poison sac is pumped to the knuckle claws through tubes down its arms.'),
   -- carnivine in shining-pearl
-  (455, 45500, 34, 'Hanging from branches using its tentacles, it looks like a plant. It awaits prey, mouth wide open.'),
+  (455, 45500, 34, 'Using its tentacles to hang from branches, it looks like a plant when it is not moving. It awaits prey with its mouth wide open.'),
   -- finneon in shining-pearl
-  (456, 45600, 34, 'The way its two tail fins flutter while it swims has earned it the nickname “BEAUTIFLY of the Sea.”'),
+  (456, 45600, 34, 'The way its two tail fins flutter while it swims has earned it the nickname Beautifly of the Sea.'),
   -- lumineon in shining-pearl
   (457, 45700, 34, 'To avoid detection by predators, it crawls along the seafloor using the two fins on its chest.'),
   -- mantyke in shining-pearl
@@ -4800,43 +4916,43 @@ VALUES
   -- snover in shining-pearl
   (459, 45900, 34, 'In the spring, it grows berries with the texture of frozen treats around its belly.'),
   -- abomasnow in shining-pearl
-  (460, 46000, 34, 'It blankets wide areas in snow by whipping up blizzards. It is also known as “The Ice Monster.”'),
+  (460, 46000, 34, 'It blankets wide areas in snow by whipping up blizzards. It is also known as the Ice Monster.'),
   -- weavile in shining-pearl
-  (461, 46100, 34, 'It sends signals to others by carving odd patterns in frost- covered trees and ice.'),
+  (461, 46100, 34, 'It sends signals to others of its kind by carving odd patterns on trees and ice.'),
   -- magnezone in shining-pearl
-  (462, 46200, 34, 'It evolved from exposure to a special magnetic field. Three units generate magnetism.'),
+  (462, 46200, 34, 'It evolved from exposure to a special magnetic field. Its three units generate magnetism.'),
   -- lickilicky in shining-pearl
   (463, 46300, 34, 'It wraps things with its extensible tongue. Getting too close to it will leave you soaked with drool.'),
   -- rhyperior in shining-pearl
-  (464, 46400, 34, 'It puts rocks in holes in its palms and uses its muscles to shoot them. GEODUDE are shot at rare times.'),
+  (464, 46400, 34, 'It puts rocks in holes in its palms and uses its muscles to shoot them. On rare occasions, the Pokémon even shoots out Geodude.'),
   -- tangrowth in shining-pearl
   (465, 46500, 34, 'It ensnares prey by extending arms made of vines. Losing arms to predators does not trouble it.'),
   -- electivire in shining-pearl
-  (466, 46600, 34, 'It pushes the tips of its two tails against the foe, then lets loose with over 20,000 volts of power.'),
+  (466, 46600, 34, 'It pushes the tips of its two tails against the foe, then lets loose with over 20,000 volts of electricity.'),
   -- magmortar in shining-pearl
-  (467, 46700, 34, 'It blasts fireballs of over 3,600 degrees F from the ends of its arms. It lives in volcanic craters.'),
+  (467, 46700, 34, 'It blasts fireballs of over 3,600 degrees Fahrenheit from the ends of its arms. It lives in volcanic craters.'),
   -- togekiss in shining-pearl
-  (468, 46800, 34, 'It will never appear where there is strife. Its sightings have become rare recently.'),
+  (468, 46800, 34, 'It will never appear where there is strife. Sightings of this Pokémon have recently become rare.'),
   -- yanmega in shining-pearl
   (469, 46900, 34, 'By churning its wings, it creates shock waves that inflict critical internal injuries to foes.'),
   -- leafeon in shining-pearl
   (470, 47000, 34, 'Just like a plant, it uses photosynthesis. As a result, it is always enveloped in clear air.'),
   -- glaceon in shining-pearl
-  (471, 47100, 34, 'As a protective technique, it can completely freeze its fur to make its hairs stand like needles.'),
+  (471, 47100, 34, 'As a defense mechanism, it can completely freeze its fur to make its hairs stand out like needles.'),
   -- gliscor in shining-pearl
-  (472, 47200, 34, 'It observes prey while hanging inverted from branches. When the chance presents itself, it swoops!'),
+  (472, 47200, 34, 'It observes prey while hanging inverted from branches. When the chance presents itself, Gliscor swoops!'),
   -- mamoswine in shining-pearl
-  (473, 47300, 34, 'Its impressive tusks are made of ice. The population thinned when it turned warm after the ice age.'),
+  (473, 47300, 34, 'Its impressive tusks are made of ice. The ice age is over and the climate has warmed, so this Pokémon’s population has thinned.'),
   -- porygon-z in shining-pearl
-  (474, 47400, 34, 'Additional software was installed to make it a better Pokémon. It began acting oddly, however.'),
+  (474, 47400, 34, 'Additional software was installed to make it an even better Pokémon. It began acting oddly, however.'),
   -- gallade in shining-pearl
-  (475, 47500, 34, 'A master of courtesy and swordsmanship, it fights using extending swords on its elbows.'),
+  (475, 47500, 34, 'A master of courtesy and swordsmanship, it fights using the extending swords on its elbows.'),
   -- probopass in shining-pearl
-  (476, 47600, 34, 'It exudes strong magnetism from all over. It controls three small units called Mini-Noses.'),
+  (476, 47600, 34, 'Its entire body exudes strong magnetism. Probopass controls three small units called Mini-Noses.'),
   -- dusknoir in shining-pearl
   (477, 47700, 34, 'The antenna on its head captures radio waves from the world of spirits that command it to take people there.'),
   -- froslass in shining-pearl
-  (478, 47800, 34, 'It freezes foes with an icy breath nearly -60 degrees F. What seems to be its body is actually hollow.'),
+  (478, 47800, 34, 'It freezes foes with an icy breath that is nearly −60 degrees Fahrenheit. What seems to be its body is actually hollow.'),
   -- rotom in shining-pearl
   (479, 47900, 34, 'Its body is composed of plasma. It is known to infiltrate electronic devices and wreak havoc.'),
   -- uxie in shining-pearl
@@ -4844,11 +4960,11 @@ VALUES
   -- mesprit in shining-pearl
   (481, 48100, 34, 'It sleeps at the bottom of a lake. Its spirit is said to leave its body to fly on the lake’s surface.'),
   -- azelf in shining-pearl
-  (482, 48200, 34, 'It is thought that UXIE, MESPRIT and AZELF all came from the same egg.'),
+  (482, 48200, 34, 'It is thought that Uxie, Mesprit, and Azelf all came from the same egg.'),
   -- dialga in shining-pearl
-  (483, 48300, 34, 'A Pokémon spoken of in legend. It is said that time began moving when DIALGA was born.'),
+  (483, 48300, 34, 'This Pokémon is spoken of in legend. It is said that time began moving when Dialga was born.'),
   -- palkia in shining-pearl
-  (484, 48400, 34, 'It is said to live in a gap in the spatial dimension parallel to ours. It appears in mythology.'),
+  (484, 48400, 34, 'It is said to live in a gap in the spatial dimension parallel to ours. Palkia appears in mythology.'),
   -- heatran in shining-pearl
   (485, 48500, 34, 'It dwells in volcanic caves. It digs in with its cross-shaped feet to crawl on ceilings and walls.'),
   -- regigigas in shining-pearl
@@ -4856,17 +4972,17 @@ VALUES
   -- giratina in shining-pearl
   (487, 48700, 34, 'A Pokémon that is said to live in a world on the reverse side of ours. It appears in an ancient cemetery.'),
   -- cresselia in shining-pearl
-  (488, 48800, 34, 'Shiny particles are released from its wings like a veil. It is said to represent the crescent moon.'),
+  (488, 48800, 34, 'When it flies, it releases shiny particles from its veil-like wings. It is said to represent the crescent moon.'),
   -- phione in shining-pearl
   (489, 48900, 34, 'A Pokémon that lives in warm seas. It inflates the flotation sac on its head to drift and search for food.'),
   -- manaphy in shining-pearl
-  (490, 49000, 34, 'Water makes up 80% of its body. This Pokémon is easily affected by its environment.'),
+  (490, 49000, 34, 'Water makes up 80 percent of its body. This Pokémon is easily affected by its environment.'),
   -- darkrai in shining-pearl
   (491, 49100, 34, 'Folklore has it that on moonless nights, this Pokémon will make people see horrific nightmares.'),
   -- shaymin in shining-pearl
   (492, 49200, 34, 'It can dissolve toxins in the air to instantly transform ruined land into a lush field of flowers.'),
   -- arceus in shining-pearl
-  (493, 49300, 34, 'It is told in mythology that this Pokémon was born before the universe even existed.'),
+  (493, 49300, 34, 'It is told in mythology that this Pokémon was the first Pokémon born before the universe even existed.'),
   -- pikachu in legends-arceus
   (25, 2500, 35, 'Possesses cheek sacs in which it stores electricity. This clever forest-dweller roasts tough berries with an electric shock before consuming them.'),
   -- raichu in legends-arceus
@@ -4934,7 +5050,7 @@ VALUES
   -- haunter in legends-arceus
   (93, 9300, 35, 'This frightful, malevolent spirit can glide through walls, appearing wherever it likes. According to rumor, victims of a Haunter’s lick will wither to death day by day.'),
   -- gengar in legends-arceus
-  (94, 9400, 35, 'Possesses potential victims'' shadows in an effort to steal away the victims'' lives. If your shadow begins to laugh, you must take hold of a protective charm posthaste!'),
+  (94, 9400, 35, 'Possesses potential victims’ shadows in an effort to steal away the victims’ lives. If your shadow begins to laugh, you must take hold of a protective charm posthaste!'),
   -- onix in legends-arceus
   (95, 9500, 35, 'This chain of immense stones resembles a giant serpent. Tremors shake the earth above as it burrows deep beneath the ground, feeding on boulders as it goes.'),
   -- hisuian-voltorb in legends-arceus
@@ -4948,7 +5064,7 @@ VALUES
   -- rhydon in legends-arceus
   (112, 11200, 35, 'Rapidly rotates its horn to bore through bedrock. It swaggers around volcanic regions, protected from the lava’s heat by its tough, armorlike hide.'),
   -- chansey in legends-arceus
-  (113, 11300, 35, 'This purehearted Pokémon shares its eggs with the injured.'),
+  (113, 11300, 35, 'This purehearted Pokémon shares its eggs with the injured. These eggs are so nutritious that they’ve been nicknamed “doctors’ doubles.”'),
   -- tangela in legends-arceus
   (114, 11400, 35, 'It is cloaked entirely in blue vines, preventing any glimpse of its true identity. The vines impart a refreshing sensation when chewed—they’re useful as a spice.'),
   -- mr-mime in legends-arceus
@@ -5002,11 +5118,11 @@ VALUES
   -- umbreon in legends-arceus
   (197, 19700, 35, 'It is most active in the wee hours of the night, when moonlight bathes the land. Its large eyes can pierce the darkness and perceive prey with absolute clarity.'),
   -- murkrow in legends-arceus
-  (198, 19800, 35, 'Widely shunned as a bearer of ill fortune. Upon crossing paths with this creature, I’ve been told one must chant ”Workrum, Workrum—bad luck, don’t come” as a protective incantation.'),
+  (198, 19800, 35, 'Widely shunned as a bearer of ill fortune. Upon crossing paths with this creature, I’ve been told one must chant “Workrum, Workrum—bad luck, don’t come” as a protective incantation.'),
   -- misdreavus in legends-arceus
-  (200, 20000, 35, 'It conceals itself in darkness, sending chills up travelers'' spines with its childlike weeping. As it observes the frightened travelers with glee, the red orbs upon its chest let off an eerie light.'),
+  (200, 20000, 35, 'It conceals itself in darkness, sending chills up travelers’ spines with its childlike weeping. As it observes the frightened travelers with glee, the red orbs upon its chest let off an eerie light.'),
   -- unown in legends-arceus
-  (201, 20100, 35, 'It is hard to believe these strangely shaped Pokémon are truly living creatures. I’ve pointed out that the species'' many forms resemble writing from other lands; no one will take me seriously.'),
+  (201, 20100, 35, 'It is hard to believe these strangely shaped Pokémon are truly living creatures. I’ve pointed out that the species’ many forms resemble writing from other lands; no one will take me seriously.'),
   -- gligar in legends-arceus
   (207, 20700, 35, 'Its tail is tipped by a thick, horrible stinger. To bring down prey, it will first obscure their vision by covering their faces with its body, and then it will use the stinger to inject them with venom.'),
   -- steelix in legends-arceus
@@ -5018,7 +5134,7 @@ VALUES
   -- heracross in legends-arceus
   (214, 21400, 35, 'This Pokémon has an unparalleled horn. Heracross itself demonstrates tremendous power—it’s capable of throwing several people trained in the traditional arts of war at once.'),
   -- sneasel in legends-arceus
-  (215, 21500, 35, 'Its sturdy, curved claws are ideal for traversing precipitous cliffs. From the tips of these claws drips a venom that infiltrates the nerves of any prey caught in Sneasel’s grasp.'),
+  (215, 21500, 35, 'This Pokémon shares roots with the Sneasel of Hisui, but unlike that species, this one is spiteful in personality. I hypothesize that water and earth can affect Sneasel’s mind and body.'),
   -- hisuian-sneasel in legends-arceus
   (215, 21501, 35, 'Its sturdy, curved claws are ideal for traversing precipitous cliffs. From the tips of these claws drips a venom that infiltrates the nerves of any prey caught in Sneasel’s grasp.'),
   -- teddiursa in legends-arceus
@@ -5092,7 +5208,7 @@ VALUES
   -- torterra in legends-arceus
   (389, 38900, 35, 'This remarkable, large-bodied Pokémon would serve beautifully as borrowed scenery for a garden, and its strength is peerless. Torterra roams the wilderness in search of clean water.'),
   -- chimchar in legends-arceus
-  (390, 39000, 35, 'Full of vigor and always in high spirits. It was once known by the name ”Lantern-Tail” and feared as some kind of apparition.'),
+  (390, 39000, 35, 'Full of vigor and always in high spirits. It was once known by the name “Lantern-Tail” and feared as some kind of apparition.'),
   -- monferno in legends-arceus
   (391, 39100, 35, 'The deeper the blue on its face, the more powerful it will grow to become. It leaps about every which way and lands powerful blows against its opponents with the flame on its tail.'),
   -- infernape in legends-arceus
@@ -5163,6 +5279,8 @@ VALUES
   (420, 42000, 35, 'Once the fruit growing alongside the main body is large and plump, Cherubi will use the nutrients within to evolve. The fruit then detaches, becoming nourishment for other creatures.'),
   -- cherrim in legends-arceus
   (421, 42100, 35, 'Motionless, save for the occasional quiver. A rich array of Pokémon can be found gathered around it, drawn by the scent exuded from Cherrim’s folded petals.'),
+  -- cherrim-sunshine in legends-arceus
+  (421, 42101, 35, 'Cheerfully active on sunny days. Immediately closes its petals and becomes immobile once the sun becomes hidden, however.'),
   -- shellos in legends-arceus
   (422, 42200, 35, 'Found in abundance on seashores bordering warm waters. Shellos are unexpectedly friendly and will crawl toward any person they see. Take care not to get coated in mucus!'),
   -- shellos-east in legends-arceus
@@ -5220,11 +5338,11 @@ VALUES
   -- riolu in legends-arceus
   (447, 44700, 35, 'Though infantile in appearance, it has the mysterious ability to read the minds of humans. The pure of heart are met with Riolu’s approval, while those of ill nature earn only its loathing.'),
   -- lucario in legends-arceus
-  (448, 44800, 35, 'A most gallant-looking creature. It emits energy waves and controls them with precision, using them to sense even faraway beings. I have given the name ”aura” to this power.'),
+  (448, 44800, 35, 'A most gallant-looking creature. It emits energy waves and controls them with precision, using them to sense even faraway beings. I have given the name “aura” to this power.'),
   -- hippopotas in legends-arceus
   (449, 44900, 35, 'Though large and languid, Hippopotas is difficult to detect due to its tendency to burrow into and lurk beneath the soil. When agitated or excited, it expels sand from its nostrils.'),
   -- hippowdon in legends-arceus
-  (450, 45000, 35, 'Short-tempered and easily moved to violence. It whips up whirlwinds of sand to crush its foes'' spirits, then goes in for the attack.'),
+  (450, 45000, 35, 'Short-tempered and easily moved to violence. It whips up whirlwinds of sand to crush its foes’ spirits, then goes in for the attack.'),
   -- skorupi in legends-arceus
   (451, 45100, 35, 'Its claws are not only razor-sharp but poisonous, making Skorupi a highly dangerous Pokémon. It seems to be weakened by cold temperatures, however.'),
   -- drapion in legends-arceus
@@ -5236,7 +5354,7 @@ VALUES
   -- carnivine in legends-arceus
   (455, 45500, 35, 'Though this is a plant Pokémon, it has a gluttonous and unruly temperament. Carnivine attacks its prey with its cavernous maw wide open.'),
   -- finneon in legends-arceus
-  (456, 45600, 35, 'What a gorgeous sight this Pokémon is as it swims with its long, pink-painted caudal fins fluttering behind it. Finneon’s beautiful appearance has led to its nickname: ”finery fish.”'),
+  (456, 45600, 35, 'What a gorgeous sight this Pokémon is as it swims with its long, pink-painted caudal fins fluttering behind it. Finneon’s beautiful appearance has led to its nickname: “finery fish.”'),
   -- lumineon in legends-arceus
   (457, 45700, 35, 'Uses its gleaming fins to hunt its prey. The view of Lumineon schooling near the surface of the sea at night is breathtaking— it’s as though there were shining stars right there.'),
   -- mantyke in legends-arceus
@@ -5282,7 +5400,7 @@ VALUES
   -- froslass in legends-arceus
   (478, 47800, 35, 'A Pokémon inhabited by the soul of a woman who died bearing a grudge in the snowy mountains. Legends of Froslass placing deathly curses on misbehaving men send shivers down my spine.'),
   -- rotom in legends-arceus
-  (479, 47900, 35, 'This bizarre Pokémon appears to be a will-o''-the-wisp powered by electricity. Be wary, as Rotom is both smart and mischievous.'),
+  (479, 47900, 35, 'This bizarre Pokémon appears to be a will-o’-the-wisp powered by electricity. Be wary, as Rotom is both smart and mischievous.'),
   -- rotom-heat in legends-arceus
   (479, 47901, 35, 'A form in which Rotom lurks within a strange cauldron. The cauldron’s origin is unknown. A bothersome Pokémon, causing trouble with the flames it spits.'),
   -- rotom-wash in legends-arceus
@@ -5330,7 +5448,7 @@ VALUES
   -- arceus in legends-arceus
   (493, 49300, 35, 'It is the heavenly fount from which pours the light that shines across Hisui. Its luminance guides and protects all Pokémon. Hisuian mythology states that Arceus is the creator of all things.'),
   -- oshawott in legends-arceus
-  (501, 50100, 35, 'This Pokémon from the Unova region uses the shell on its belly as a weapon to cut down its foes. Thus, I’ve conferred upon this shell the name ”scalchop”.'),
+  (501, 50100, 35, 'This Pokémon from the Unova region uses the shell on its belly as a weapon to cut down its foes. Thus, I’ve conferred upon this shell the name “scalchop.”'),
   -- dewott in legends-arceus
   (502, 50200, 35, 'Its exquisite double-scalchop technique is likely the result of daily training, and it can send even masters of the blade fleeing in defeat.'),
   -- hisuian-samurott in legends-arceus
@@ -5390,7 +5508,7 @@ VALUES
   -- sneasler in legends-arceus
   (903, 90300, 35, 'Because of Sneasler’s virulent poison and daunting physical prowess, no other species could hope to best it on the frozen highlands. Preferring solitude, this species does not form packs.'),
   -- overqwil in legends-arceus
-  (904, 90400, 35, 'Its lancelike spikes and savage temperament have earned it the nickname ”sea fiend.” It slurps up poison to nourish itself.'),
+  (904, 90400, 35, 'Its lancelike spikes and savage temperament have earned it the nickname “sea fiend.” It slurps up poison to nourish itself.'),
   -- enamorus in legends-arceus
   (905, 90500, 35, 'When it flies to this land from across the sea, the bitter winter comes to an end. According to legend, this Pokémon’s love gives rise to the budding of fresh life across Hisui.'),
   -- enamorus-therian in legends-arceus
