@@ -108,25 +108,35 @@ FROM
       OR mainline_challenge_rules.user_id = md5('voydex-test:account:' || preset_rules.account_key)::uuid
     );
 
--- The Games library: a few games for One journey, every game for Every game
--- and Long and full, each status in turn.
-WITH journey_library (game_slug, library_status_id) AS (
+-- The Games library: a few games for One journey, Plans and Water
+-- Specialist, every game for Every game and Long and full, each status in
+-- turn. Pokémon Trainer keeps none.
+WITH small_libraries (account_key, game_slug, library_status_id) AS (
   VALUES
-    ('scarlet', 3),
-    ('violet', 1),
-    ('legends-za', 2),
-    ('sword', 4),
-    ('lets-go-eevee', 5)
+    ('journey', 'scarlet', 3),
+    ('journey', 'violet', 1),
+    ('journey', 'legends-za', 2),
+    ('journey', 'sword', 4),
+    ('journey', 'lets-go-eevee', 5),
+    ('plans', 'sword', 3),
+    ('plans', 'platinum', 4),
+    ('plans', 'red', 3),
+    ('plans', 'shield', 2),
+    ('plans', 'legends-arceus', 1),
+    ('specialist', 'red', 4),
+    ('specialist', 'gold', 3),
+    ('specialist', 'sword', 3),
+    ('specialist', 'crystal', 5)
 )
 INSERT INTO gameplay.user_game_library_entries (user_id, game_id, library_status_id, notes)
 SELECT
-  md5('voydex-test:account:journey')::uuid,
+  md5('voydex-test:account:' || small_libraries.account_key)::uuid,
   games.id,
-  journey_library.library_status_id,
-  CASE WHEN journey_library.game_slug = 'violet' THEN 'For a second run with Violet''s own Pokémon.' ELSE NULL END
+  small_libraries.library_status_id,
+  CASE WHEN small_libraries.account_key = 'journey' AND small_libraries.game_slug = 'violet' THEN 'For a second run with Violet''s own Pokémon.' ELSE NULL END
 FROM
-  journey_library
-  JOIN reference.games ON games.slug = journey_library.game_slug
+  small_libraries
+  JOIN reference.games ON games.slug = small_libraries.game_slug
 UNION ALL
 SELECT
   md5('voydex-test:account:every')::uuid,
@@ -142,8 +152,9 @@ SELECT
   'A long note on ' || games.name || ' to see how notes wrap. It goes on about which version to buy, where the copy is, who it was lent to and when it should come back, and then it keeps going a little longer so that it needs more than two lines anywhere it is shown.'
 FROM reference.games;
 
--- Favourite Pokémon: a few, and for Long and full every first-generation
--- Pokémon, so the Favourites list needs to load more.
+-- Favourite Pokémon: one for Pokémon Trainer, a few for the others (forms
+-- that are not the default included), and for Long and full every
+-- first-generation Pokémon, so the Favourites list needs to load more.
 INSERT INTO gameplay.user_favourite_pokemon (user_id, species_id, form_id)
 SELECT
   md5('voydex-test:account:' || favourites.account_key)::uuid,
@@ -159,7 +170,22 @@ FROM
       ('every', 'eevee'),
       ('every', 'gengar'),
       ('every', 'lucario'),
-      ('every', 'garchomp')
+      ('every', 'garchomp'),
+      ('plans', 'rillaboom'),
+      ('plans', 'garchomp'),
+      ('plans', 'lucario'),
+      ('plans', 'toxtricity-low-key'),
+      ('plans', 'rotom-wash'),
+      ('plans', 'alolan-raichu'),
+      ('specialist', 'squirtle'),
+      ('specialist', 'gyarados'),
+      ('specialist', 'lapras'),
+      ('specialist', 'vaporeon'),
+      ('specialist', 'starmie'),
+      ('specialist', 'kingdra'),
+      ('specialist', 'milotic'),
+      ('specialist', 'swampert'),
+      ('trainer', 'eevee')
   ) AS favourites (account_key, form_slug)
   JOIN reference.pokemon_forms ON pokemon_forms.slug = favourites.form_slug
 UNION ALL

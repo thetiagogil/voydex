@@ -14,6 +14,8 @@
 --   100%, and a blank Play beside each one.
 -- - Plans: three Plays the Plans are checked against.
 -- - Water Specialist, Pokémon Trainer: the Plays behind each Statistics title.
+--   They record little: no trainer name, one Play with no time played, and
+--   Pokémon Trainer's first Play has no start date either.
 -- - Long and full: many Plays, every status, archived Plays, two 100% runs
 --   and the longest Play name the app takes (200 characters).
 -- ============================================================================
@@ -39,10 +41,10 @@ WITH test_plays (
     ('plans:platinum', 'plans', 'platinum', 4, 'Platinum - Champion', 'Pat', DATE '2026-03-01', DATE '2026-05-10', 2820, NULL, NULL, NULL, NULL),
     ('plans:red', 'plans', 'red', 3, 'Red - No Plan', 'Pat', DATE '2026-11-01', NULL, 420, NULL, NULL, NULL, NULL),
     ('specialist:red', 'specialist', 'red', 4, 'Red - Tidal Run', NULL, DATE '2025-03-01', NULL, 1840, NULL, NULL, NULL, NULL),
-    ('specialist:gold', 'specialist', 'gold', 3, 'Gold - Whirl Islands', NULL, DATE '2025-06-10', NULL, 1320, NULL, NULL, NULL, NULL),
+    ('specialist:gold', 'specialist', 'gold', 3, 'Gold - Whirl Islands', NULL, DATE '2025-06-10', NULL, NULL, NULL, NULL, NULL, NULL),
     ('specialist:sword', 'specialist', 'sword', 2, 'Sword - Wild Area Waves', NULL, DATE '2026-02-14', NULL, 760, NULL, NULL, NULL, NULL),
-    ('trainer:red', 'trainer', 'red', 4, 'Red - First Journey', NULL, DATE '2025-09-05', NULL, 1500, NULL, NULL, NULL, NULL),
-    ('trainer:firered', 'trainer', 'firered', 2, 'FireRed - Back to Kanto', NULL, DATE '2026-04-20', NULL, 540, NULL, NULL, NULL, NULL),
+    ('trainer:red', 'trainer', 'red', 4, 'Red - First Journey', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+    ('trainer:firered', 'trainer', 'firered', 2, 'FireRed - Back to Kanto', NULL, DATE '2026-04-20', NULL, NULL, NULL, NULL, NULL, NULL),
     -- Long and full: the longest name the app takes, then one Play per
     -- status and more, archived ones and two 100% runs.
     ('long:longest', 'long', 'sun', 2, 'Sun - The run where every Pokémon gets a name from a book on the shelf, every trial is done without items, and every evening ends with a note on what happened, so this name is two hundred letters long', 'Christabelle', DATE '2026-08-01', NULL, 3100,
@@ -120,13 +122,17 @@ every_plays AS (
     (ARRAY['Alex', 'Bea', 'Cal', 'Dawn', 'Eli', 'Fern', 'Gloria', 'Hilbert'])[(ROW_NUMBER() OVER (ORDER BY every_game.version_group_id) - 1) % 8 + 1] AS trainer_name,
     DATE '2025-01-01' + (every_game.version_group_id * 7) AS started_on,
     CASE WHEN every_game.stage_key IN ('story', 'postgame', 'complete') THEN DATE '2025-01-01' + (every_game.version_group_id * 7 + 45) ELSE NULL END AS completed_on,
-    CASE every_game.stage_key
+    -- Two Plays have no time played recorded.
+    CASE
+      WHEN every_game.version_group_id IN (6, 13) THEN NULL
+      ELSE CASE every_game.stage_key
       WHEN 'early' THEN 300
       WHEN 'middle' THEN 900
       WHEN 'late' THEN 1700
       WHEN 'story' THEN 2600
       WHEN 'postgame' THEN 3800
       ELSE 6200
+      END
     END AS playtime_minutes,
     NULL::text AS notes,
     NULL::text AS save_notes,

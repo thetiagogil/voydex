@@ -21,7 +21,7 @@ WITH custom_definition (play_key, event_key, event_type_id, title, body, day_off
     ('journey:scarlet', 'starter', 8, NULL, 'Picked Fuecoco' || chr(10) || 'It was the one that looked hungriest.', 0),
     ('journey:scarlet', 'retired', 4, 'Retired Lechonk', 'Thanks for the first gym.', 12),
     ('journey:scarlet', 'evolved', 3, 'Fuecoco evolved into Crocalor', NULL, 14),
-    ('journey:scarlet', 'shiny', 8, NULL, 'Shiny Flamigo by the lake' || chr(10) || 'Almost ran from it.', 20),
+    ('journey:scarlet', 'shiny', 8, NULL, 'Shiny Flamigo in South Province' || chr(10) || 'Almost ran from it.', 20),
     ('journey:scarlet', 'replaced', 5, 'Replaced Squawkabilly with Armarouge', NULL, 26),
     ('plans:sword', 'retired', 4, 'Retired Eldegoss', NULL, 10),
     ('plans:sword', 'replaced', 5, 'Replaced Boltund with Centiskorch', NULL, 18),
@@ -84,7 +84,7 @@ status_events AS (
     5 AS event_origin_id,
     mainline_play_statuses.name AS title,
     NULL::text AS body,
-    COALESCE(play_rows.completed_on, play_rows.started_on + 61) + TIME '21:00' AS happened_at,
+    COALESCE(play_rows.completed_on, play_rows.started_on + 61, DATE '2026-07-01') + TIME '21:00' AS happened_at,
     NULL::integer AS milestone_id,
     FALSE AS is_pinned
   FROM
@@ -289,7 +289,8 @@ SELECT
   mainline_play_pokemon.species_id,
   mainline_play_pokemon.form_id,
   mainline_play_pokemon.nickname,
-  GREATEST(1, mainline_play_pokemon.level - 4),
+  -- No level stays none: GREATEST would turn it into 1.
+  CASE WHEN mainline_play_pokemon.level IS NULL THEN NULL ELSE GREATEST(1, mainline_play_pokemon.level - 4) END,
   mainline_play_pokemon.gender,
   mainline_play_pokemon.is_shiny,
   mainline_play_pokemon.nature_id,

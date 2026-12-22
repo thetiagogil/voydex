@@ -33,7 +33,7 @@ export const devTestAccounts: DevTestAccount[] = [
   testAccount(
     "journey",
     "One journey",
-    "One Scarlet Play halfway through the story with everything filled in. Opens fast.",
+    "One Scarlet Play halfway through the story with everything recorded. Opens fast.",
   ),
   testAccount(
     "every",
@@ -48,12 +48,12 @@ export const devTestAccounts: DevTestAccount[] = [
   testAccount(
     "specialist",
     "Water Specialist",
-    "Three Water-heavy Plays: Statistics reads Water Specialist with its podium.",
+    "Three Water-heavy Plays with the basics recorded. Statistics reads Water Specialist.",
   ),
   testAccount(
     "trainer",
     "Pokémon Trainer",
-    "Two Kanto Plays with mixed types: Statistics reads Pokémon Trainer.",
+    "Two Kanto Plays with little recorded: no time played, Pokémon with few or no moves.",
   ),
   testAccount(
     "long",

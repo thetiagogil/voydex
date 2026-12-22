@@ -6,7 +6,7 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (54);
+    plan (61);
 -- Accounts
 SELECT
     IS ((
@@ -87,19 +87,31 @@ SELECT
                 gameplay.mainline_play_pokemon),
             219::bigint,
             'every seeded Pokémon was found in its game');
+-- How much is recorded: most Pokémon have four moves, some fewer or none,
+-- and a team snapshot keeps what its Pokémon has.
 SELECT
     IS ((
             SELECT
-                COUNT(*)
-            FROM
-                gameplay.mainline_play_pokemon AS play_pokemon
-            WHERE (
+                string_agg(move_count || ':' || pokemon_count, ',' ORDER BY move_count)
+            FROM (
                 SELECT
-                    COUNT(*)
-                FROM
-                    gameplay.mainline_play_pokemon_moves
-                WHERE
-                    play_pokemon_id = play_pokemon.id) <> 4), 0::bigint, 'every Pokémon has four moves');
+                    move_count,
+                    COUNT(*) AS pokemon_count
+                FROM (
+                    SELECT
+                        (
+                            SELECT
+                                COUNT(*)
+                            FROM
+                                gameplay.mainline_play_pokemon_moves
+                            WHERE
+                                play_pokemon_id = play_pokemon.id) AS move_count
+                        FROM
+                            gameplay.mainline_play_pokemon AS play_pokemon) AS per_pokemon
+                    GROUP BY
+                        move_count) AS per_count),
+                '0:6,1:2,2:4,3:2,4:205',
+                'Pokémon have four moves, fewer or none');
 SELECT
     IS ((
             SELECT
@@ -112,7 +124,133 @@ SELECT
                 FROM
                     gameplay.mainline_play_event_team_snapshot_moves
                 WHERE
-                    snapshot_id = snapshots.id) <> 4), 0::bigint, 'every Pokémon in a team snapshot keeps four moves');
+                    snapshot_id = snapshots.id) <> (
+                    SELECT
+                        COUNT(*)
+                    FROM
+                        gameplay.mainline_play_pokemon_moves
+                    WHERE
+                        play_pokemon_id = snapshots.play_pokemon_id)),
+                0::bigint,
+                'every Pokémon in a team snapshot keeps the moves it has');
+SELECT
+    IS ((
+            SELECT
+                COUNT(*)
+            FROM
+                gameplay.mainline_play_pokemon AS play_pokemon
+            WHERE
+                play_id IN (md5('voydex-test:play:journey:scarlet')::uuid, md5('voydex-test:play:long:longest')::uuid, md5('voydex-test:play:every:23')::uuid)
+                AND (level IS NULL
+                    OR gender = 'unknown'
+                    OR nature_id IS NULL
+                    OR ability_id IS NULL
+                    OR held_item_id IS NULL
+                    OR ball_item_id IS NULL
+                    OR met_location_label IS NULL
+                    OR met_level IS NULL
+                    OR met_level > level
+                    OR (
+                        SELECT
+                            COUNT(*)
+                        FROM
+                            gameplay.mainline_play_pokemon_moves
+                        WHERE
+                            play_pokemon_id = play_pokemon.id) <> 4)),
+                0::bigint,
+                'three Plays record everything on every Pokémon');
+SELECT
+    IS ((
+            SELECT
+                COUNT(*)
+            FROM
+                gameplay.mainline_play_pokemon
+            WHERE
+                play_id IN (md5('voydex-test:play:journey:scarlet')::uuid, md5('voydex-test:play:every:23')::uuid)
+                AND tera_type_id IS NULL),
+            0::bigint,
+            'the two fully recorded Scarlet and Violet Plays have a Tera Type on every Pokémon');
+SELECT
+    IS ((
+            SELECT
+                ARRAY[COUNT(*) FILTER (WHERE level IS NULL), COUNT(*) FILTER (WHERE nature_id IS NULL
+                    AND ability_id IS NULL
+                    AND ball_item_id IS NULL
+                    AND gender = 'unknown'), COUNT(*) FILTER (WHERE met_location_label IS NULL)]
+            FROM
+                gameplay.mainline_play_pokemon
+            WHERE
+                play_id = md5('voydex-test:play:trainer:firered')::uuid),
+            ARRAY[1, 5, 5]::bigint[],
+            'Pokémon Trainer''s FireRed Play has Pokémon with no level and no details');
+SELECT
+    IS ((
+            SELECT
+                string_agg(account_key || ':' || play_count, ',' ORDER BY account_key)
+            FROM (
+                SELECT
+                    split_part(users.email, '@', 1) AS account_key,
+                    COUNT(*) AS play_count
+                FROM
+                    gameplay.mainline_plays
+                    JOIN auth.users ON users.id = mainline_plays.user_id
+                WHERE
+                    users.email LIKE '%@voydex.test'
+                    AND mainline_plays.playtime_minutes IS NULL
+                    AND EXISTS (
+                        SELECT
+                        FROM
+                            gameplay.mainline_play_pokemon
+                        WHERE
+                            play_id = mainline_plays.id)
+                    GROUP BY
+                        users.email) AS per_account),
+                'every:2,specialist:1,trainer:2',
+                'some Plays with a team have no time played');
+SELECT
+    IS ((
+            SELECT
+                ARRAY[COUNT(*) FILTER (WHERE started_on IS NULL), COUNT(*) FILTER (WHERE trainer_name IS NULL)]
+            FROM
+                gameplay.mainline_plays
+            WHERE
+                user_id = md5('voydex-test:account:trainer')::uuid),
+            ARRAY[1, 2]::bigint[],
+            'Pokémon Trainer has a Play with no start date and none with a trainer name');
+SELECT
+    IS ((
+            SELECT
+                string_agg(account_key || ':' || favourite_count, ',' ORDER BY account_key)
+            FROM (
+                SELECT
+                    split_part(users.email, '@', 1) AS account_key,
+                    COUNT(*) AS favourite_count
+                FROM
+                    gameplay.user_favourite_pokemon
+                    JOIN auth.users ON users.id = user_favourite_pokemon.user_id
+                WHERE
+                    users.email LIKE '%@voydex.test'
+                GROUP BY
+                    users.email) AS per_account),
+            'every:5,journey:3,long:151,plans:6,specialist:8,trainer:1',
+            'every account with Plays has favourite Pokémon');
+SELECT
+    IS ((
+            SELECT
+                string_agg(account_key || ':' || game_count, ',' ORDER BY account_key)
+            FROM (
+                SELECT
+                    split_part(users.email, '@', 1) AS account_key,
+                    COUNT(*) AS game_count
+                FROM
+                    gameplay.user_game_library_entries
+                    JOIN auth.users ON users.id = user_game_library_entries.user_id
+                WHERE
+                    users.email LIKE '%@voydex.test'
+                GROUP BY
+                    users.email) AS per_account),
+            'every:38,journey:5,long:38,plans:5,specialist:4',
+            'five accounts keep a Games library, Pokémon Trainer none');
 -- One journey
 SELECT
     IS ((

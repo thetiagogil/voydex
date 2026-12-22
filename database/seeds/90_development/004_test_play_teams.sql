@@ -8,7 +8,11 @@
 -- The test accounts' Pokémon: teams, reserves, retired and replaced
 -- Pokémon, their moves, tags and the Plays' rules. Every Pokémon is one the
 -- game has (its form included), every move one it learns there by its level,
--- every held item one that exists in its generation. A Pokémon's id is
+-- every held item one that exists in its generation. How much is recorded
+-- differs on purpose: a few Plays keep everything (where each Pokémon was
+-- met included, read from the game's own encounters), most keep the usual,
+-- and some Pokémon have no level, no nature or ability, fewer than four
+-- moves or none. A Pokémon's id is
 -- md5('voydex-test:pokemon:' || play key || ':' || its key).
 -- ============================================================================
 
@@ -33,14 +37,14 @@ WITH roster_definition (
     -- and one replaced.
     ('journey:scarlet', 'crocalor', 1, 1, 'crocalor', NULL, 35, 'Salsa', FALSE, 'charcoal', 'poke-ball', 'fire', TRUE, 'The starter. Carries every gym so far.'),
     ('journey:scarlet', 'pawmo', 1, 2, 'pawmo', NULL, 33, NULL, FALSE, 'magnet', 'quick-ball', 'electric', FALSE, NULL),
-    ('journey:scarlet', 'tinkatuff', 1, 3, 'tinkatuff', NULL, 34, 'Hammer', FALSE, NULL, 'great-ball', 'fairy', FALSE, NULL),
+    ('journey:scarlet', 'tinkatuff', 1, 3, 'tinkatuff', NULL, 34, 'Hammer', FALSE, 'metal-coat', 'great-ball', 'fairy', FALSE, NULL),
     ('journey:scarlet', 'armarouge', 1, 4, 'armarouge', NULL, 36, NULL, FALSE, 'life-orb', 'great-ball', 'psychic', FALSE, 'Joined after the Squawkabilly fight.'),
     ('journey:scarlet', 'lokix', 1, 5, 'lokix', NULL, 33, NULL, FALSE, 'black-belt', 'poke-ball', 'bug', FALSE, NULL),
-    ('journey:scarlet', 'flamigo', 1, 6, 'flamigo', NULL, 32, NULL, TRUE, 'focus-sash', 'ultra-ball', 'flying', FALSE, 'Shiny, found by the lake.'),
-    ('journey:scarlet', 'dondozo', 2, 7, 'dondozo', NULL, 38, NULL, FALSE, 'leftovers', 'dusk-ball', 'water', FALSE, NULL),
-    ('journey:scarlet', 'tatsugiri', 2, 8, 'tatsugiri', NULL, 31, NULL, FALSE, NULL, 'quick-ball', 'dragon', FALSE, NULL),
-    ('journey:scarlet', 'lechonk', 3, NULL, 'lechonk', NULL, 12, NULL, FALSE, NULL, 'poke-ball', 'normal', FALSE, 'First catch. Retired after the first gym.'),
-    ('journey:scarlet', 'squawkabilly', 4, NULL, 'squawkabilly', NULL, 27, NULL, FALSE, NULL, 'poke-ball', 'normal', FALSE, 'Replaced by Armarouge.'),
+    ('journey:scarlet', 'flamigo', 1, 6, 'flamigo', NULL, 32, NULL, TRUE, 'focus-sash', 'ultra-ball', 'flying', FALSE, 'Shiny, met in South Province.'),
+    ('journey:scarlet', 'gyarados', 2, 7, 'gyarados', NULL, 38, NULL, FALSE, 'leftovers', 'dusk-ball', 'water', FALSE, NULL),
+    ('journey:scarlet', 'wattrel', 2, 8, 'wattrel', NULL, 31, NULL, FALSE, 'sharp-beak', 'quick-ball', 'electric', FALSE, NULL),
+    ('journey:scarlet', 'lechonk', 3, NULL, 'lechonk', NULL, 12, NULL, FALSE, 'oran-berry', 'poke-ball', 'normal', FALSE, 'First catch. Retired after the first gym.'),
+    ('journey:scarlet', 'squawkabilly', 4, NULL, 'squawkabilly', NULL, 27, NULL, FALSE, 'silk-scarf', 'poke-ball', 'normal', FALSE, 'Replaced by Armarouge.'),
     -- Plans: the Sword Play the Active Plan is checked against.
     ('plans:sword', 'rillaboom', 1, 1, 'rillaboom', NULL, 42, NULL, FALSE, 'miracle-seed', 'poke-ball', NULL, TRUE, NULL),
     ('plans:sword', 'corviknight', 1, 2, 'corviknight', NULL, 40, NULL, FALSE, 'leftovers', 'great-ball', NULL, FALSE, NULL),
@@ -109,7 +113,7 @@ WITH roster_definition (
     ('long:longest', 'mimikyu', 1, 6, 'mimikyu', NULL, 56, 'Lanternlight', TRUE, 'life-orb', 'luxury-ball', NULL, FALSE, NULL),
     ('long:longest', 'toucannon', 2, 7, 'toucannon', NULL, 50, 'Marigoldglow', FALSE, 'silk-scarf', 'poke-ball', NULL, FALSE, NULL),
     ('long:longest', 'vikavolt', 2, 8, 'vikavolt', NULL, 49, 'Nightingales', FALSE, 'magnet', 'poke-ball', NULL, FALSE, NULL),
-    ('long:longest', 'ribombee', 2, 9, 'ribombee', NULL, 47, 'Tumbleweedie', FALSE, NULL, 'quick-ball', NULL, FALSE, NULL),
+    ('long:longest', 'ribombee', 2, 9, 'ribombee', NULL, 47, 'Tumbleweedie', FALSE, 'pixie-plate', 'quick-ball', NULL, FALSE, NULL),
     ('long:longest', 'golisopod', 2, 10, 'golisopod', NULL, 52, 'Butterscotch', FALSE, 'assault-vest', 'dusk-ball', NULL, FALSE, NULL),
     ('long:longest', 'bewear', 2, 11, 'bewear', NULL, 51, 'Starlightsky', FALSE, 'black-belt', 'great-ball', NULL, FALSE, NULL),
     ('long:longest', 'kommo-o', 2, 12, 'kommo-o', NULL, 57, 'Peppermintea', FALSE, 'dragon-fang', 'ultra-ball', NULL, FALSE, NULL),
@@ -170,18 +174,51 @@ UNION ALL
     every_stage.base_level + every_team.slot,
     CASE WHEN every_team.slot = 1 THEN (ARRAY['Ace', 'Buddy', 'Comet', 'Scout'])[(every_team.version_group_id - 1) % 4 + 1] ELSE NULL END,
     every_team.version_group_id IN (4, 15, 22, 23) AND every_team.slot = 6,
-    NULL,
-    'poke-ball',
-    NULL,
+    -- The 100% Play records a held item, its own ball and a Tera Type on
+    -- every Pokémon.
+    CASE WHEN every_team.version_group_id = 23 THEN (ARRAY['charcoal', 'magnet', 'leftovers', 'mystic-water', 'never-melt-ice', 'sharp-beak'])[every_team.slot] ELSE NULL END,
+    CASE WHEN every_team.version_group_id = 23 THEN (ARRAY['poke-ball', 'quick-ball', 'great-ball', 'dusk-ball', 'ultra-ball', 'luxury-ball'])[every_team.slot] ELSE 'poke-ball' END,
+    CASE WHEN every_team.version_group_id = 23 THEN (ARRAY['fire', 'electric', 'fairy', 'water', 'dragon', 'electric'])[every_team.slot] ELSE NULL END,
     every_team.slot = 1,
     NULL
   FROM
     every_team
     JOIN every_stage USING (version_group_id)
 ),
+-- Pokémon recorded with less than usual: how many moves they have, whether
+-- their level is known, and whether the rest (gender, nature, ability, ball)
+-- is.
+recorded_less (play_key, record_key, move_count, keeps_level, keeps_details) AS (
+  VALUES
+    ('trainer:red', 'pidgeotto', 2, TRUE, FALSE),
+    ('trainer:red', 'geodude', 0, TRUE, FALSE),
+    ('trainer:firered', 'blastoise', 3, TRUE, FALSE),
+    ('trainer:firered', 'venusaur', 2, TRUE, FALSE),
+    ('trainer:firered', 'raichu', 1, TRUE, FALSE),
+    ('trainer:firered', 'snorlax', 0, TRUE, FALSE),
+    ('trainer:firered', 'golem', 0, FALSE, FALSE),
+    ('specialist:gold', 'quagsire', 0, TRUE, TRUE),
+    ('specialist:gold', 'azumarill', 2, TRUE, TRUE),
+    ('every:6', 'butterfree', 0, TRUE, FALSE),
+    ('every:6', 'gloom', 2, TRUE, TRUE),
+    ('every:11', 'petilil', 1, TRUE, TRUE),
+    ('every:11', 'tranquill', 0, FALSE, FALSE),
+    ('every:16', 'cutiefly', 3, TRUE, TRUE)
+),
+-- Plays that record everything, where each Pokémon was met included.
+fully_recorded (play_key) AS (
+  VALUES
+    ('journey:scarlet'),
+    ('long:longest'),
+    ('every:23')
+),
 resolved_roster AS (
   SELECT
     all_roster.*,
+    COALESCE(recorded_less.keeps_level, TRUE) AS keeps_level,
+    COALESCE(recorded_less.keeps_details, TRUE) AS keeps_details,
+    met.location_name AS met_location_name,
+    met.level_min AS met_level_min,
     mainline_plays.id AS play_id,
     games.generation_id,
     pokemon_species.id AS species_id,
@@ -217,6 +254,27 @@ resolved_roster AS (
       ORDER BY pokemon_attributes.generation_start_id DESC
       LIMIT 1
     ) AS chosen_attributes ON TRUE
+    LEFT JOIN recorded_less ON recorded_less.play_key = all_roster.play_key
+      AND recorded_less.record_key = all_roster.record_key
+    -- Where the game first has the Pokémon or an earlier stage of it, at or
+    -- under its level.
+    LEFT JOIN LATERAL (
+      SELECT
+        locations.name AS location_name,
+        pokemon_encounters.level_min
+      FROM
+        reference.pokemon_encounters
+        JOIN reference.pokemon_species AS met_species ON met_species.id = pokemon_encounters.species_id
+        JOIN reference.locations ON locations.id = pokemon_encounters.location_id
+      WHERE
+        all_roster.play_key IN (SELECT fully_recorded.play_key FROM fully_recorded)
+        AND met_species.evolution_family_id = pokemon_species.evolution_family_id
+        AND pokemon_encounters.version_group_id = mainline_plays.version_group_id
+        AND (pokemon_encounters.game_id IS NULL OR pokemon_encounters.game_id = mainline_plays.game_id)
+        AND pokemon_encounters.level_min <= all_roster.level
+      ORDER BY pokemon_encounters.level_min, locations.name, pokemon_encounters.id
+      LIMIT 1
+    ) AS met ON TRUE
 )
 INSERT INTO gameplay.mainline_play_pokemon (
   id,
@@ -247,10 +305,10 @@ SELECT
   resolved_roster.species_id,
   resolved_roster.form_id,
   resolved_roster.nickname,
-  resolved_roster.level,
+  CASE WHEN resolved_roster.keeps_level THEN resolved_roster.level ELSE NULL END,
   -- Generation I has no genders, then each species' own ratio.
   CASE
-    WHEN resolved_roster.generation_id = 1 THEN 'unknown'
+    WHEN resolved_roster.generation_id = 1 OR NOT resolved_roster.keeps_details THEN 'unknown'
     WHEN resolved_roster.female_ratio_eighths IS NULL THEN 'genderless'
     WHEN resolved_roster.female_ratio_eighths = 0 THEN 'male'
     WHEN resolved_roster.female_ratio_eighths = 8 THEN 'female'
@@ -259,13 +317,13 @@ SELECT
   END,
   resolved_roster.is_shiny AND resolved_roster.generation_id >= 2,
   -- Natures and abilities arrived in Generation III.
-  CASE WHEN resolved_roster.generation_id >= 3 THEN ((resolved_roster.level + COALESCE(resolved_roster.slot, 3)) % 25) + 1 ELSE NULL END,
-  CASE WHEN resolved_roster.generation_id >= 3 THEN resolved_roster.primary_ability_id ELSE NULL END,
+  CASE WHEN resolved_roster.generation_id >= 3 AND resolved_roster.keeps_details THEN ((resolved_roster.level + COALESCE(resolved_roster.slot, 3)) % 25) + 1 ELSE NULL END,
+  CASE WHEN resolved_roster.generation_id >= 3 AND resolved_roster.keeps_details THEN resolved_roster.primary_ability_id ELSE NULL END,
   held_items.id,
   tera_types.id,
-  CASE WHEN resolved_roster.slot = 1 THEN 'First partner' ELSE NULL END,
-  CASE WHEN resolved_roster.slot = 1 THEN 5 ELSE NULL END,
-  balls.id,
+  COALESCE(resolved_roster.met_location_name, CASE WHEN resolved_roster.slot = 1 THEN 'First partner' ELSE NULL END),
+  COALESCE(resolved_roster.met_level_min, CASE WHEN resolved_roster.slot = 1 THEN 5 ELSE NULL END),
+  CASE WHEN resolved_roster.keeps_details THEN balls.id ELSE NULL END,
   resolved_roster.notes,
   resolved_roster.is_mvp
 FROM
@@ -276,9 +334,27 @@ FROM
     AND balls.introduced_generation_id <= resolved_roster.generation_id
   LEFT JOIN reference.tera_types ON tera_types.slug = resolved_roster.tera_slug;
 
--- Four moves each, picked from what the Pokémon learns in its game by its
--- level, the same way every time.
-WITH move_candidates AS (
+-- Four moves each (fewer or none where less is recorded), picked from what
+-- the Pokémon learns in its game by its level, the same way every time.
+-- The list of who has fewer is the one above.
+WITH recorded_less (play_key, record_key, move_count) AS (
+  VALUES
+    ('trainer:red', 'pidgeotto', 2),
+    ('trainer:red', 'geodude', 0),
+    ('trainer:firered', 'blastoise', 3),
+    ('trainer:firered', 'venusaur', 2),
+    ('trainer:firered', 'raichu', 1),
+    ('trainer:firered', 'snorlax', 0),
+    ('trainer:firered', 'golem', 0),
+    ('specialist:gold', 'quagsire', 0),
+    ('specialist:gold', 'azumarill', 2),
+    ('every:6', 'butterfree', 0),
+    ('every:6', 'gloom', 2),
+    ('every:11', 'petilil', 1),
+    ('every:11', 'tranquill', 0),
+    ('every:16', 'cutiefly', 3)
+),
+move_candidates AS (
   SELECT DISTINCT ON (mainline_play_pokemon.id, learnsets.move_id)
     mainline_play_pokemon.id AS play_pokemon_id,
     learnsets.move_id
@@ -303,9 +379,11 @@ ranked_moves AS (
   FROM move_candidates
 )
 INSERT INTO gameplay.mainline_play_pokemon_moves (play_pokemon_id, slot, move_id)
-SELECT play_pokemon_id, move_slot, move_id
-FROM ranked_moves
-WHERE move_slot <= 4;
+SELECT ranked_moves.play_pokemon_id, ranked_moves.move_slot, ranked_moves.move_id
+FROM
+  ranked_moves
+  LEFT JOIN recorded_less ON md5('voydex-test:pokemon:' || recorded_less.play_key || ':' || recorded_less.record_key)::uuid = ranked_moves.play_pokemon_id
+WHERE ranked_moves.move_slot <= COALESCE(recorded_less.move_count, 4);
 
 WITH play_tags (play_key, account_key, tag_slug) AS (
   VALUES
