@@ -2,6 +2,7 @@ import type { GallerySamples } from "@/features/system/components/gallery/galler
 
 import { mainlineSamples } from "./mainline-samples";
 import { pokemonAndGamesSamples } from "./pokemon-and-games-samples";
+import { sharedWithPokemonSamples } from "./shared-with-pokemon-samples";
 
 /*
  * The looks of the product's own pieces. They live beside the route, since
@@ -11,4 +12,5 @@ import { pokemonAndGamesSamples } from "./pokemon-and-games-samples";
 export const productSamples: GallerySamples = {
   ...mainlineSamples,
   ...pokemonAndGamesSamples,
+  ...sharedWithPokemonSamples,
 };

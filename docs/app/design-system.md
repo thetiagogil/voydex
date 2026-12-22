@@ -36,7 +36,8 @@ then the special cases and the inside parts behind a switch. The colours, type
 and edges they are drawn with follow the families. A card opens its piece: one
 live look at a time on the ground it meets, on a desktop or in a real 390px
 window, with its options, what a phone changes and what never to use folded
-under it. A piece nobody has drawn yet says "No picture yet". A change to a
+under it. A piece nobody has drawn yet says "No picture yet", and a unit test fails
+until it is drawn. A change to a
 shared component is reviewed there before it reaches a screen, and a new
 shared component or variant gets its sample in the same change. It exists only
 while developing: the published app answers `/gallery` with Not found and

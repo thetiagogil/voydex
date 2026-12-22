@@ -59,7 +59,7 @@ export const GalleryFrame = ({
        */}
       <style>
         {
-          "nextjs-portal { display: none } html { scrollbar-gutter: auto; scrollbar-width: none }"
+          "nextjs-portal { display: none } html { scrollbar-gutter: auto } html { scrollbar-width: none }"
         }
       </style>
       <OneLook {...looks} look={look} place={framed ? "window" : "open"}>

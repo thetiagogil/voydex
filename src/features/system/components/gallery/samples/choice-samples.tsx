@@ -8,6 +8,8 @@ import { Field, FieldContent, FieldLabel } from "@/shared/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
 import { Switch } from "@/shared/components/ui/switch";
 
+import { Checkbox } from "@/shared/components/ui/checkbox";
+
 import { Specimen } from "../gallery-parts";
 import type { GallerySamples } from "../gallery-types";
 
@@ -251,10 +253,20 @@ const SwitchSample = () => {
   );
 };
 
+const CheckboxSample = () => (
+  <Specimen label="Checkbox" note="Off, on and switched off">
+    <Checkbox aria-label="Off" />
+    <Checkbox defaultChecked aria-label="On" />
+    <Checkbox disabled aria-label="Switched off" />
+  </Specimen>
+);
+
 export const choiceSamples: GallerySamples = {
   "segmented-control": { Sample: SegmentedControlSample },
   "choice-chip": { Sample: ChoiceChipSample },
   "checkbox-card": { Sample: CheckboxCardSample },
   "radio-group": { Sample: RadioGroupSample },
   switch: { Sample: SwitchSample },
+
+  checkbox: { Sample: CheckboxSample },
 };

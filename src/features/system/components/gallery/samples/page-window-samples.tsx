@@ -51,7 +51,7 @@ const PageCover = ({
     <div className="bg-bg flex h-50 w-full flex-col">
       {children}
       <div className="flex grow flex-col p-4">
-        <span className="bg-surface shadow-card grow rounded-lg" />
+        <Card size="sm" className="grow" />
       </div>
       {foot}
     </div>
