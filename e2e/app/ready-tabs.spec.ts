@@ -206,4 +206,28 @@ test.describe("Ready tabs", () => {
         .getByText("Paused", { exact: true }),
     ).toBeVisible();
   });
+
+  /*
+   * React holds a page back for a picture still on its way, behind the
+   * loading state, unless the picture says it takes care of itself
+   * (`showBeforeLoaded`).
+   */
+  test("a tab shows without waiting for its pictures", async ({ page }) => {
+    await countQueries(page);
+    await startPlay(page, {
+      game: "Pokémon Blue, 1996",
+      name: uniquePlayName("Pictures"),
+      partner: "Bulbasaur",
+    });
+    await page.goto("/app/statistics", { waitUntil: "networkidle" });
+    await waitForQuiet(page);
+    /* From here on every picture is still on its way. */
+    await page.evaluate(() => {
+      Object.defineProperty(HTMLImageElement.prototype, "complete", {
+        get: () => false,
+      });
+    });
+
+    await switchTabsWithoutWaiting(page);
+  });
 });
