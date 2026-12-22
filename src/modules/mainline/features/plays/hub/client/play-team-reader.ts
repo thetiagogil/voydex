@@ -1,6 +1,8 @@
 import { getMainlinePlayTeamMoveIds } from "@/modules/mainline/features/plays/hub/data/team-member-mappers";
 import type { MainlinePlayTeamRows } from "@/modules/mainline/features/plays/hub/types";
+import { applyBaseStatOverrides } from "@/modules/reference/features/pokemon/data/base-stat-overrides";
 import { applyMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/data/move-attribute-overrides";
+import { readBaseStatOverrides } from "@/modules/reference/features/pokemon/server/base-stat-override-reader";
 import { readMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/server/move-override-reader";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 import { uniqueNumberIds } from "@/shared/utils/collections";
@@ -77,6 +79,7 @@ export const readMainlinePlayTeamRows = async (
     evolutionEdgesResult,
     versionGroupsResult,
     moveOverrides,
+    baseStatOverrides,
   ] = await Promise.all([
     abilityAttributesQuery
       .order("ability_id", { ascending: true })
@@ -122,6 +125,7 @@ export const readMainlinePlayTeamRows = async (
           .is("version_group_id", null),
     supabase.schema("reference").from("version_groups").select("*"),
     readMoveVersionGroupOverrides(supabase, { moveIds, versionGroupId }),
+    readBaseStatOverrides(supabase, { versionGroupId }),
   ]);
 
   if (
@@ -138,7 +142,11 @@ export const readMainlinePlayTeamRows = async (
     throw new Error("Unable to load Mainline play team references.");
   }
 
-  const attributes = attributesResult.data ?? [];
+  const attributes = applyBaseStatOverrides(
+    attributesResult.data ?? [],
+    baseStatOverrides,
+    versionGroupId,
+  );
   const moveAttributes = applyMoveVersionGroupOverrides(
     moveAttributesResult.data ?? [],
     moveOverrides,

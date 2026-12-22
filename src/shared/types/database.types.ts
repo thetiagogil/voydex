@@ -4410,6 +4410,61 @@ export type Database = {
           },
         ];
       };
+      pokemon_version_group_attributes: {
+        Row: {
+          base_attack: number;
+          base_defense: number;
+          base_hp: number;
+          base_special_attack: number;
+          base_special_defense: number;
+          base_speed: number;
+          created_at: string;
+          form_id: number;
+          species_id: number;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          base_attack: number;
+          base_defense: number;
+          base_hp: number;
+          base_special_attack: number;
+          base_special_defense: number;
+          base_speed: number;
+          created_at?: string;
+          form_id: number;
+          species_id: number;
+          version_group_id: number;
+        };
+        Update: {
+          base_attack?: number;
+          base_defense?: number;
+          base_hp?: number;
+          base_special_attack?: number;
+          base_special_defense?: number;
+          base_speed?: number;
+          created_at?: string;
+          form_id?: number;
+          species_id?: number;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "pokemon_version_group_attributes_form_fkey";
+            columns: ["species_id", "form_id"];
+            isOneToOne: false;
+            referencedRelation: "pokemon_forms";
+            referencedColumns: ["species_id", "id"];
+          },
+          {
+            foreignKeyName: "pokemon_version_group_attributes_version_group_id_fkey";
+            columns: ["version_group_id"];
+            isOneToOne: false;
+            referencedRelation: "version_groups";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       product_families: {
         Row: {
           created_at: string;

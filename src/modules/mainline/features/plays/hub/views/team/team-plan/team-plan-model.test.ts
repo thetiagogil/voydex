@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  buildEdge,
   buildMember,
   buildMove,
   buildPlanRow,
@@ -202,14 +203,7 @@ describe("team plan model", () => {
     const evolvedPast = summarize(
       [buildPlanRow(1)],
       [buildMember("member-1", { form_id: 2, species_id: 2 })],
-      [
-        {
-          from_form_id: 1,
-          from_species_id: 1,
-          to_form_id: 2,
-          to_species_id: 2,
-        } as NonNullable<Parameters<typeof buildTeamPlanSummary>[2]>[number],
-      ],
+      [buildEdge(1, 2)],
     );
 
     const retired = summarize(
@@ -225,14 +219,7 @@ describe("team plan model", () => {
     const earlier = summarize(
       [buildPlanRow(2)],
       [buildMember("member-1")],
-      [
-        {
-          from_form_id: 1,
-          from_species_id: 1,
-          to_form_id: 2,
-          to_species_id: 2,
-        } as NonNullable<Parameters<typeof buildTeamPlanSummary>[2]>[number],
-      ],
+      [buildEdge(1, 2)],
     );
     const standingOf = ({
       comparison,

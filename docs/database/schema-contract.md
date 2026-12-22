@@ -26,7 +26,10 @@ columns, foreign keys, constraints, grants, and policies are authoritative in
   forms, mechanics, training values, moves, items, evolution, availability,
   learnsets, and
   Pokedex definitions.
-- Generation-aware attributes preserve mechanics that changed over time.
+- Generation-aware attributes preserve mechanics that changed over time. A
+  single game that differs from its generation has a version-group row over it:
+  `reference.move_version_group_attributes` for moves and
+  `reference.pokemon_version_group_attributes` for base stats.
 - `reference.items.effect_summary` is a short "what it does" sentence, set for
   every held item and empty for items that are never held.
 - `reference.tera_types` is the Tera Type lookup (the 18 types plus Stellar).

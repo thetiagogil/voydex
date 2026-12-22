@@ -89,6 +89,7 @@ export const buildPokemonDetailData = ({
     abilities: relatedRows.abilities,
     abilityAttributes: relatedRows.abilityAttributes,
     availability,
+    baseStatOverrides: speciesRows.baseStatOverrides ?? [],
     defaultForm: null,
     encounters,
     versionGroups: baseRows.versionGroups,

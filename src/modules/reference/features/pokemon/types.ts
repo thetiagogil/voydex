@@ -19,6 +19,7 @@ import type {
   PokedexEntry,
   PokemonPokedexText,
   PokemonAttributes,
+  PokemonVersionGroupAttributes,
   PokemonTrainingAttributes,
   PokemonEncounter,
   PokemonEvolutionEdge,
@@ -214,6 +215,8 @@ export type PokemonEvolutionFamilySummary = {
 export type PokemonDetailData = {
   abilities: Ability[];
   abilityAttributes: AbilityAttribute[];
+  /* The base stats single games changed for the species' forms. */
+  baseStatOverrides: PokemonVersionGroupAttributes[];
   defaultForm: PokemonFormSummary | null;
   eggGroups: EggGroup[];
   /* Every version group, expansions included, to place a game in release order. */

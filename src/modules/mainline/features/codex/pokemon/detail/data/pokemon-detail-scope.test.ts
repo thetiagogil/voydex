@@ -18,6 +18,7 @@ import type {
   PokemonAvailabilitySummary,
   PokemonDetailData,
   PokemonGenerationDetail,
+  PokemonVersionGroupAttributes,
   VersionGroup,
 } from "@/modules/reference/types";
 
@@ -122,6 +123,40 @@ describe("resolvePokemonDetailScope", () => {
     expect(
       resolvePokemonDetailScope(data, { versionGroup: "swsh-ioa" }),
     ).toBeNull();
+  });
+});
+
+describe("resolvePokemonDetailScope's base stats", () => {
+  it("shows the open game's own stats, and the generation's in its other games", () => {
+    const attributes = { base_attack: 60, base_speed: 80, form_id: 100 };
+    const generation = {
+      ...generationEight,
+      forms: [
+        {
+          attributes,
+          form: { id: 100, is_default: true, slug: "arcanine" },
+        },
+      ],
+    } as unknown as PokemonGenerationDetail;
+    const attackIn = (slug: string) =>
+      resolvePokemonDetailScope(
+        {
+          ...data,
+          baseStatOverrides: [
+            {
+              ...attributes,
+              base_attack: 84,
+              species_id: 1,
+              version_group_id: swsh.id,
+            } as PokemonVersionGroupAttributes,
+          ],
+          generationDetails: [generation],
+        },
+        { versionGroup: slug },
+      )?.form?.attributes?.base_attack;
+
+    expect(attackIn("swsh")).toBe(84);
+    expect(attackIn("bdsp")).toBe(60);
   });
 });
 
