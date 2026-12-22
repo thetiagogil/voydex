@@ -2235,38 +2235,6 @@ INSERT INTO reference.pokemon_learnsets (
   (25, 2500, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 45),
   -- Pikachu - Strength - HM04
   (25, 2500, 70, 13, NULL, 3, NULL, NULL, 13003004, NULL, 46),
-  -- Pikachu - Double Slap - Egg
-  (25, 2500, 3, 13, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Pikachu - Thunder Punch - Egg
-  (25, 2500, 9, 13, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Pikachu - Bide - Egg
-  (25, 2500, 117, 13, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Pikachu - Flail - Egg
-  (25, 2500, 175, 13, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Pikachu - Reversal - Egg
-  (25, 2500, 179, 13, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Pikachu - Endure - Egg
-  (25, 2500, 203, 13, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pikachu - Present - Egg
-  (25, 2500, 217, 13, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Pikachu - Encore - Egg
-  (25, 2500, 227, 13, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Pikachu - Fake Out - Egg
-  (25, 2500, 252, 13, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Pikachu - Charge - Egg
-  (25, 2500, 268, 13, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Pikachu - Wish - Egg
-  (25, 2500, 273, 13, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Pikachu - Tickle - Egg
-  (25, 2500, 321, 13, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Pikachu - Volt Tackle - Egg
-  (25, 2500, 344, 13, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Pikachu - Lucky Chant - Egg
-  (25, 2500, 381, 13, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Pikachu - Bestow - Egg
-  (25, 2500, 516, 13, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Pikachu - Disarming Voice - Egg
-  (25, 2500, 574, 13, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Raichu - Tail Whip - Level 1
   (26, 2600, 39, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Raichu - Thunder Shock - Level 1
@@ -3397,34 +3365,6 @@ INSERT INTO reference.pokemon_learnsets (
   (35, 3500, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 69),
   -- Clefairy - Strength - HM04
   (35, 3500, 70, 13, NULL, 3, NULL, NULL, 13003004, NULL, 70),
-  -- Clefairy - Mimic - Egg
-  (35, 3500, 102, 13, NULL, 5, NULL, NULL, NULL, NULL, 71),
-  -- Clefairy - Metronome - Egg
-  (35, 3500, 118, 13, NULL, 5, NULL, NULL, NULL, NULL, 72),
-  -- Clefairy - Amnesia - Egg
-  (35, 3500, 133, 13, NULL, 5, NULL, NULL, NULL, NULL, 73),
-  -- Clefairy - Splash - Egg
-  (35, 3500, 150, 13, NULL, 5, NULL, NULL, NULL, NULL, 74),
-  -- Clefairy - Belly Drum - Egg
-  (35, 3500, 187, 13, NULL, 5, NULL, NULL, NULL, NULL, 75),
-  -- Clefairy - Present - Egg
-  (35, 3500, 217, 13, NULL, 5, NULL, NULL, NULL, NULL, 76),
-  -- Clefairy - Wish - Egg
-  (35, 3500, 273, 13, NULL, 5, NULL, NULL, NULL, NULL, 77),
-  -- Clefairy - Aromatherapy - Egg
-  (35, 3500, 312, 13, NULL, 5, NULL, NULL, NULL, NULL, 78),
-  -- Clefairy - Fake Tears - Egg
-  (35, 3500, 313, 13, NULL, 5, NULL, NULL, NULL, NULL, 79),
-  -- Clefairy - Tickle - Egg
-  (35, 3500, 321, 13, NULL, 5, NULL, NULL, NULL, NULL, 80),
-  -- Clefairy - Covet - Egg
-  (35, 3500, 343, 13, NULL, 5, NULL, NULL, NULL, NULL, 81),
-  -- Clefairy - Stored Power - Egg
-  (35, 3500, 500, 13, NULL, 5, NULL, NULL, NULL, NULL, 82),
-  -- Clefairy - Heal Pulse - Egg
-  (35, 3500, 505, 13, NULL, 5, NULL, NULL, NULL, NULL, 83),
-  -- Clefairy - Misty Terrain - Egg
-  (35, 3500, 581, 13, NULL, 5, NULL, NULL, NULL, NULL, 84),
   -- Clefable - Double Slap - Level 1
   (36, 3600, 3, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Clefable - Sing - Level 1
@@ -3859,32 +3799,6 @@ INSERT INTO reference.pokemon_learnsets (
   (39, 3900, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 60),
   -- Jigglypuff - Strength - HM04
   (39, 3900, 70, 13, NULL, 3, NULL, NULL, 13003004, NULL, 61),
-  -- Jigglypuff - Feint Attack - Egg
-  (39, 3900, 185, 13, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Jigglypuff - Perish Song - Egg
-  (39, 3900, 195, 13, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Jigglypuff - Sleep Talk - Egg
-  (39, 3900, 214, 13, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Jigglypuff - Present - Egg
-  (39, 3900, 217, 13, NULL, 5, NULL, NULL, NULL, NULL, 65),
-  -- Jigglypuff - Wish - Egg
-  (39, 3900, 273, 13, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Jigglypuff - Fake Tears - Egg
-  (39, 3900, 313, 13, NULL, 5, NULL, NULL, NULL, NULL, 67),
-  -- Jigglypuff - Covet - Egg
-  (39, 3900, 343, 13, NULL, 5, NULL, NULL, NULL, NULL, 68),
-  -- Jigglypuff - Gravity - Egg
-  (39, 3900, 356, 13, NULL, 5, NULL, NULL, NULL, NULL, 69),
-  -- Jigglypuff - Punishment - Egg
-  (39, 3900, 386, 13, NULL, 5, NULL, NULL, NULL, NULL, 70),
-  -- Jigglypuff - Last Resort - Egg
-  (39, 3900, 387, 13, NULL, 5, NULL, NULL, NULL, NULL, 71),
-  -- Jigglypuff - Captivate - Egg
-  (39, 3900, 445, 13, NULL, 5, NULL, NULL, NULL, NULL, 72),
-  -- Jigglypuff - Heal Pulse - Egg
-  (39, 3900, 505, 13, NULL, 5, NULL, NULL, NULL, NULL, 73),
-  -- Jigglypuff - Misty Terrain - Egg
-  (39, 3900, 581, 13, NULL, 5, NULL, NULL, NULL, NULL, 74),
   -- Wigglytuff - Double Slap - Level 1
   (40, 4000, 3, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Wigglytuff - Double-Edge - Level 1

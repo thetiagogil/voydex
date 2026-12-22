@@ -646,9 +646,9 @@ export function assertPokemonEvolutionEdgeRows(context, tableRows) {
       }
     }
   }
-  if (edgeRows.length !== 637) {
+  if (edgeRows.length !== 655) {
     context.errors.push(
-      `reference.pokemon_evolution_edges: expected 637 curated evolution edge rows, got ${edgeRows.length}.`,
+      `reference.pokemon_evolution_edges: expected 655 curated evolution edge rows, got ${edgeRows.length}.`,
     );
   }
   assertContiguousSortOrder(
@@ -2914,9 +2914,9 @@ export function assertPokemonEvolutionEdgeRows(context, tableRows) {
   const gen8EdgeRows = edgeRows
     .map(({ row }) => row)
     .filter((row) => row.introduced_generation_id === 8);
-  if (gen8EdgeRows.length !== 120) {
+  if (gen8EdgeRows.length !== 138) {
     context.errors.push(
-      `reference.pokemon_evolution_edges: expected 120 source-verified Generation VIII evolution rows, got ${gen8EdgeRows.length}.`,
+      `reference.pokemon_evolution_edges: expected 138 source-verified Generation VIII evolution rows, got ${gen8EdgeRows.length}.`,
     );
   }
   const gen8SeedFile = path.join(
@@ -2940,7 +2940,7 @@ export function assertPokemonEvolutionEdgeRows(context, tableRows) {
     .digest("hex");
   if (
     gen8SeedFingerprint !==
-    "8b5a470e0f75444e1764437d994c02823ffc13281794b8c1243876b7d9be04f4"
+    "9204b308dcfc2e71c68d1990017bd94f3ebfbd13e5723e4e98d740d9382c2aab"
   ) {
     context.errors.push(
       `reference.pokemon_evolution_edges: Generation VIII source-verified rowset fingerprint changed (${gen8SeedFingerprint}).`,
