@@ -120,8 +120,7 @@ describe("seed audit reusable rules", () => {
 
 describe("seed audit mutations", () => {
   const referenceSeed = "database/seeds/02_reference/001_types.sql";
-  const developmentSeed =
-    "database/seeds/90_development/008_fixture_profiles.sql";
+  const developmentSeed = "database/seeds/90_development/001_test_accounts.sql";
 
   it("refuses schema changes and mutations in a seed", () => {
     for (const sql of [

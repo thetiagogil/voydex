@@ -1,128 +1,72 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 
+import { logInWithPassword } from "@/features/auth/client/auth-actions";
 import type { DevTestAccount } from "@/features/auth/dev-test-account";
-import { Button } from "@/shared/components/ui/button";
-import {
-  Combobox,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxList,
-  ComboboxTrigger,
-  ComboboxValue,
-} from "@/shared/components/ui/combobox";
+import { SelectControl } from "@/shared/components/select-control";
 import { FieldDescription } from "@/shared/components/ui/field";
-import { IconDisc } from "@/shared/components/icon-disc";
 
-const setFormField = (form: HTMLFormElement, name: string, value: string) => {
-  const field = form.elements.namedItem(name);
+/* Logs in as the account, then goes on as Log in's own form would. */
+const logInAs = async (
+  router: ReturnType<typeof useRouter>,
+  account: DevTestAccount,
+  next: string,
+) => {
+  const formData = new FormData();
 
-  if (field instanceof HTMLInputElement) {
-    field.value = value;
-  }
+  formData.set("email", account.email);
+  formData.set("password", account.password);
+  formData.set("next", next);
+  router.push(await logInWithPassword(formData));
 };
 
-/* What the search matches: the account's name, email and what it tests. */
-const getAccountSearchValue = (account: DevTestAccount) =>
-  [account.label, account.email, account.description].join(" ");
-
 /*
- * Local development only: pick one of the seeded test accounts and its email
- * and password fill in. Built like the Codex's Pokémon picker: a trigger
- * that opens a searchable list, each row the account's name, email and what
- * it is there to test. Log in renders it only while the dev server talks to
- * the local stack.
+ * Local development only: log in as one of the seeded test accounts from a
+ * plain select under Log in's card, apart from its form, so the form looks
+ * as it does to everyone else. A pick logs straight in, and
+ * `/login?as=<account>` (the part of its email before the @) logs in as it
+ * on opening. Log in renders it only while the dev server talks to the
+ * local stack.
  */
 export const DevAccountPicker = ({
   accounts,
+  next,
 }: {
   accounts: DevTestAccount[];
+  /* Where Log in goes on to, as its own form would. */
+  next: string;
 }) => {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [picked, setPicked] = useState<DevTestAccount | null>(null);
+  const router = useRouter();
+  const asKey = useSearchParams().get("as");
+
+  /* `/login?as=<account>` logs in as it once, on opening. */
+  useEffect(() => {
+    const account = accounts.find((candidate) => candidate.key === asKey);
+
+    if (account) void logInAs(router, account, next);
+  }, [accounts, asKey, next, router]);
 
   return (
-    <div
-      ref={rootRef}
-      className="border-line flex flex-col gap-2 rounded-lg border-[1.5px] border-dashed p-3.5"
-    >
-      <Combobox
-        items={accounts}
-        value={picked}
-        itemToStringLabel={getAccountSearchValue}
-        itemToStringValue={(account: DevTestAccount) => account.email}
-        isItemEqualToValue={(left: DevTestAccount, right: DevTestAccount) =>
-          left.email === right.email
-        }
-        onValueChange={(account: DevTestAccount | null) => {
-          setPicked(account);
+    <div className="flex flex-col gap-2">
+      <SelectControl
+        ariaLabel="Log in as a test account"
+        className="w-full"
+        placeholder="Log in as a test account"
+        options={accounts.map((account) => ({
+          description: account.description,
+          label: account.label,
+          value: account.key,
+        }))}
+        onValueChange={(key) => {
+          const account = accounts.find((candidate) => candidate.key === key);
 
-          const form = rootRef.current?.closest("form");
-
-          if (account && form) {
-            setFormField(form, "email", account.email);
-            setFormField(form, "password", account.password);
-          }
+          if (account) void logInAs(router, account, next);
         }}
-        autoHighlight
-      >
-        {/* A combobox takes its name from a label, never from its text. */}
-        <ComboboxTrigger
-          aria-label={
-            picked ? `Test account: ${picked.label}` : "Pick a test account"
-          }
-          render={
-            <Button
-              type="button"
-              variant="secondary"
-              size="lg"
-              className="w-full justify-between"
-            />
-          }
-        >
-          <ComboboxValue>
-            {(account: DevTestAccount | null) =>
-              account ? account.label : "Pick a test account"
-            }
-          </ComboboxValue>
-        </ComboboxTrigger>
-        <ComboboxContent className="w-100 max-w-[calc(100vw-2rem)]">
-          <ComboboxInput
-            showTrigger={false}
-            placeholder="Search by name, email or what it tests"
-          />
-          <ComboboxEmpty>No test account matches.</ComboboxEmpty>
-          <ComboboxList className="max-h-96 pt-0">
-            {(account: DevTestAccount) => (
-              <ComboboxItem
-                key={account.email}
-                value={account}
-                className="min-h-14 items-start gap-3"
-              >
-                <IconDisc size="lg" tone="letter">
-                  {account.label.slice(0, 1)}
-                </IconDisc>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-extrabold">
-                    {account.label}
-                  </span>
-                  <span className="copy-mark text-ink-3 block truncate">
-                    {account.email}
-                  </span>
-                  <span className="copy-meta text-ink-2 mt-0.5 block">
-                    {account.description}
-                  </span>
-                </span>
-              </ComboboxItem>
-            )}
-          </ComboboxList>
-        </ComboboxContent>
-      </Combobox>
-      <FieldDescription>
-        Local development only. Fills in the email and password.
+      />
+      <FieldDescription className="text-center">
+        Local development only. Every test account uses the password 123456.
       </FieldDescription>
     </div>
   );

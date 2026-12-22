@@ -143,7 +143,7 @@ test.describe("Log in", () => {
     page,
   }) => {
     test.setTimeout(180_000);
-    await logIn(page, seededAccounts.fixture);
+    await logIn(page, seededAccounts.every);
 
     /* The step says how far it has got while the games come down. */
     await expect(

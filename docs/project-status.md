@@ -126,8 +126,6 @@ confirm the linked Supabase migration list before any remote database write.
   List are not built.
 - Pokémon Browse maps the latest available attributes to its cards, so a card
   and the entry it opens can disagree until the scoped query is corrected.
-- The development Team fixture still stores a non-ball item in `ball_item_id`;
-  the read model shows it as `Not recorded`.
 - Codex reference-query performance has not been profiled under realistic
   use.
 

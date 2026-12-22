@@ -1,23 +1,25 @@
 #!/usr/bin/env node
 
 /*
- * Gives each local fixture account its seeded Plays and Plans as an account
+ * Gives each local test account its seeded Plays and Plans as an account
  * backup, so signing in to one on a device brings them in:
  *
  *   npm run db:fixtures     (runs on its own after npm run db:reset)
  *
- * The development seeds (database/seeds/90_development) put the fixture
+ * The development seeds (database/seeds/90_development) put the test
  * accounts' rows in the local stack's tables, but the app keeps your data on
  * the device and only reads an account's backups. This reads each account's
  * rows the way a device's backup holds them (the device's one local user in
  * place of the account's id), saves them as the account's only backup and
- * leaves the tables as they are. Local stack only.
+ * leaves the tables as they are. An account that starts empty gets no
+ * backup, as a new account has none. Local stack only.
  */
 
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
+import { devTestAccounts } from "@/features/auth/dev-test-accounts";
 import {
   backupFormat,
   createBackup,
@@ -34,12 +36,9 @@ import {
   type AccountColumns,
 } from "./fixture-account-data.mjs";
 
-/* Keep in step with database/seeds/90_development/README.md. */
-const fixtureEmails = [
-  "fixture@voydex.test",
-  "specialist@voydex.test",
-  "trainer@voydex.test",
-];
+const testEmails = devTestAccounts
+  .filter((account) => !account.startsEmpty)
+  .map((account) => account.email);
 
 const bucket = "backups";
 
@@ -106,11 +105,11 @@ const main = async () => {
   ).length;
   const accounts = query<{ email: string; id: string }>(
     `SELECT email, id FROM auth.users
-     WHERE email IN (${fixtureEmails.map(quote).join(", ")}) ORDER BY email`,
+     WHERE email IN (${testEmails.map(quote).join(", ")}) ORDER BY email`,
   );
 
   if (!accounts.length) {
-    console.log("No fixture accounts in the local database: nothing to do.");
+    console.log("No test accounts in the local database: nothing to do.");
     return;
   }
 

@@ -37,10 +37,10 @@ move a private value into a `NEXT_PUBLIC_*` variable.
   file; `audit-schema-files.mjs` rejects a separate index tree.
 - `database/seeds/<NN_schema>/...`: deterministic seeds. Every seed file
   declares its source and file scope in comments. `90_development` holds the
-  local fixture account and Play scenarios and must never reach a linked
+  local test accounts and their Plays and must never reach a linked
   project.
 - `database/supabase/tests/NNN_*.sql`: pgTAP suites (security smoke,
-  reference access, user-data RLS, mutation functions, fixture coverage).
+  reference access, user-data RLS, mutation functions, test accounts).
 - Generated, never hand-edited: `database/supabase/migrations/*`,
   `database/supabase/seed.sql`, `src/shared/types/database.types.ts`.
 

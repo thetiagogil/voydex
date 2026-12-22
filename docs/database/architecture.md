@@ -427,17 +427,16 @@ and verifies generated type parity. It never targets a linked project. SQL is
 formatted with pgFormatter 5.11 (`brew install pgformatter` on a Mac, or point
 `PG_FORMAT_BIN` at its `pg_format`); the GitHub check pins the same version.
 
-Local resets also create the development account and version-group-spanning
-gameplay fixtures documented in
-`database/seeds/90_development/README.md`. The fixture matrix has exactly two
-plays for each of the 22 supported base version groups: one comprehensive play
-and one deliberately blank play. Its 22 linked plans, staged completion bands,
-game-valid teams, history, snapshots, and representative custom states cover the
-gameplay and planning surfaces without turning UI tests into manual database
-setup. The app reads an account's data only from its backups, so after each
-reset `npm run db:fixtures` saves every fixture account's rows as its one
-account backup; signing in to a fixture account then brings them to the
-device.
+Local resets also create the seven local test accounts documented in
+`database/seeds/90_development/README.md`, each one there for one kind of
+check: a new trainer with nothing saved, one journey with everything filled
+in, every game, every Plan state, the two Statistics titles, and the longest
+text and lists the app takes. Their game-valid teams, progress, History and
+Plans cover the gameplay and planning surfaces without turning UI tests into
+manual database setup. The app reads an account's data only from its backups,
+so after each reset `npm run db:fixtures` saves every test account's rows as
+its one account backup (New trainer gets none). Signing in to an account then
+brings them to the device.
 
 Day-to-day development points `.env.local` at the local stack. Reference images
 (Pokémon, game covers, item sprites, move category icons, trainer portraits and gym badges) don't live in the database: they come from the
