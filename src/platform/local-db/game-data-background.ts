@@ -19,8 +19,9 @@ import { isStorageFullError } from "@/platform/local-db/prepare-device";
  * learnsets, so New Play, the Team Planner and the move pickers work
  * offline for any game. Each file goes in on its own, so a run cut short
  * keeps what it finished and the next run picks up the rest. It never
- * swaps the device's game data for a newer release; that waits for the
- * update when the app opens or a game is downloaded.
+ * swaps the device's game data for a newer release; that is downloaded
+ * apart (`next-game-data.ts`) and goes in when the app opens, or when a game
+ * someone waits for needs it.
  */
 
 export type BackgroundDownload = {

@@ -7,6 +7,7 @@ import {
   isPrefetch,
   keptAddressFor,
   metaCacheName,
+  nextGameDataCacheName,
   nextReleases,
   releaseCacheName,
   ruleFor,
@@ -28,7 +29,7 @@ const request = (
 });
 
 describe("ruleFor", () => {
-  it("answers pages network first", () => {
+  it("answers pages as pages, whatever their query", () => {
     expect(ruleFor(request("/app", { mode: "navigate" }), origin)).toBe("page");
     expect(
       ruleFor(request("/app/plays/play?id=abc", { mode: "navigate" }), origin),
@@ -50,7 +51,7 @@ describe("ruleFor", () => {
     ).toBe("script");
   });
 
-  it("answers page data, icons and Codex files network first", () => {
+  it("answers page data, icons and Codex files as files", () => {
     expect(ruleFor(request("/app.txt?_rsc=1x"), origin)).toBe("file");
     expect(
       ruleFor(request("/codex-data/pokemon/pikachu.json.gz"), origin),
@@ -58,13 +59,19 @@ describe("ruleFor", () => {
     expect(ruleFor(request("/manifest.webmanifest"), origin)).toBe("file");
   });
 
-  it("answers the device schema network first, so a release keeps its own", () => {
+  it("answers the device schema as a file, so a release keeps its own", () => {
     expect(ruleFor(request("/local-db/schema-hash.txt"), origin)).toBe("file");
     expect(ruleFor(request("/local-db/updates.json"), origin)).toBe("file");
   });
 
+  it("answers the release's game data list, but asks the server for the newest", () => {
+    const list = request("/game-data/versions.json");
+
+    expect(ruleFor(list, origin)).toBe("file");
+    expect(ruleFor({ ...list, cache: "no-cache" }, origin)).toBe("pass");
+  });
+
   it("leaves game data to its own update rules", () => {
-    expect(ruleFor(request("/game-data/versions.json"), origin)).toBe("pass");
     expect(
       ruleFor(request("/game-data/base.0123456789abcdef.json.gz"), origin),
     ).toBe("pass");
@@ -211,7 +218,9 @@ describe("keptAddressFor", () => {
   });
 
   it("keeps the device schema the release's code was built for", () => {
-    expect(keptAddressFor("local-db/schema.sql")).toBe("/local-db/schema.sql");
+    expect(keptAddressFor("local-db/schema.sql.gz")).toBe(
+      "/local-db/schema.sql.gz",
+    );
     expect(keptAddressFor("local-db/schema-hash.txt")).toBe(
       "/local-db/schema-hash.txt",
     );
@@ -220,8 +229,13 @@ describe("keptAddressFor", () => {
     );
   });
 
+  it("keeps the list of the game data the release came with", () => {
+    expect(keptAddressFor("game-data/versions.json")).toBe(
+      "/game-data/versions.json",
+    );
+  });
+
   it("leaves out game data files and the worker", () => {
-    expect(keptAddressFor("game-data/versions.json")).toBeNull();
     expect(
       keptAddressFor("game-data/base.0123456789abcdef.json.gz"),
     ).toBeNull();
@@ -252,8 +266,9 @@ describe("releases", () => {
     });
   });
 
-  it("deletes older releases and failed installs, never the pictures or other sites' caches", () => {
+  it("deletes older releases and failed installs, never the pictures, the next game data or other sites' caches", () => {
     const names = [
+      nextGameDataCacheName,
       imagesCacheName,
       releaseCacheName("a"),
       visitedCacheName("a"),

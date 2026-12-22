@@ -19,6 +19,7 @@ import {
   type GameDataProgress,
 } from "@/platform/local-db/game-data";
 import { waitForWrites } from "@/platform/local-db/durable-writes";
+import { readMaybeGzippedText } from "@/platform/local-db/gzip";
 import { runQuery } from "@/platform/local-db/local-db";
 import { movePageReadRevision } from "@/platform/local-db/page-reads";
 import {
@@ -39,7 +40,7 @@ import {
  * test measures.
  */
 
-const schemaUrl = "/local-db/schema.sql";
+const schemaUrl = "/local-db/schema.sql.gz";
 const schemaHashUrl = "/local-db/schema-hash.txt";
 const gameSlug = "swsh";
 const timedSaveCount = 10;
@@ -172,7 +173,7 @@ const startCheck = async (
 
       if (!response.ok) throw new Error("The device schema didn't download.");
 
-      return response.text();
+      return readMaybeGzippedText(new Uint8Array(await response.arrayBuffer()));
     },
   });
   const schemaMs = elapsed(startedAt);
