@@ -8,7 +8,8 @@
  * (src/platform/local-db/device-changes.sql), then what the device leaves
  * out of the server's schema (src/platform/local-db/device-trims.sql), then
  * the device updates it already holds. The app serves them as static files,
- * so a returning device only fetches the hash. The device updates
+ * so a returning device only reads the hash. The schema is gzipped here
+ * (0.6 MB down to 0.08), as the host sends a .sql file as it is. The device updates
  * (database/device-updates/) go to updates.json, which only a device with
  * an older schema fetches. PGlite's own file system bundle goes beside them,
  * gzipped (`pglite-bundle.mjs`).
@@ -17,6 +18,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 import { rootDir, supabaseDir } from "./context.mjs";
@@ -152,7 +154,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const outputDir = path.join(rootDir, "public", "local-db");
 
   fs.mkdirSync(outputDir, { recursive: true });
-  fs.writeFileSync(path.join(outputDir, "schema.sql"), sql);
+  /* The plain file an older build wrote here. */
+  fs.rmSync(path.join(outputDir, "schema.sql"), { force: true });
+  fs.writeFileSync(
+    path.join(outputDir, "schema.sql.gz"),
+    gzipSync(sql, { level: 9 }),
+  );
   fs.writeFileSync(
     path.join(outputDir, "schema-hash.txt"),
     hashDeviceSchemaSql(sql),
