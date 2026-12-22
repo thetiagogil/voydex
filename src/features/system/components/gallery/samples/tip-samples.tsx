@@ -116,6 +116,6 @@ const MoreTipSample = () => (
 
 export const tipSamples: GallerySamples = {
   "icon-tip": { phoneHeight: 320, Sample: IconTipSample },
-  "tip-card": { phoneHeight: 560, Sample: TipCardSample },
+  "tip-card": { phoneHeight: 672, Sample: TipCardSample },
   "more-tip": { phoneHeight: 320, Sample: MoreTipSample },
 };

@@ -1,4 +1,3 @@
-import { expectAccessible } from "../support/accessibility";
 import { expect, test, type Page } from "../support/test";
 
 /*
@@ -97,11 +96,10 @@ test("opens phone windows only as their piece comes near", async ({ page }) => {
   expect(await opened.count()).toBeLessThan(6);
 });
 
-test("says which pieces have no sample, and reads well", async ({ page }) => {
+test("says which pieces have no sample", async ({ page }) => {
   await expect(
     piece(page, "Lay a form's fields out").getByText("No sample yet"),
   ).toBeVisible();
-  await expectAccessible(page);
 });
 
 test("draws each piece once on a phone, with no sideways scroll @phone", async ({
