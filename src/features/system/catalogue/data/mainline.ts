@@ -226,9 +226,10 @@ export const mainline: CatalogueFamily = {
         "PickCardStage",
         "PickCardFoot",
         "PickCardClose",
+        "PickCardLoading",
       ],
       options: [
-        "New Play and New Plan: a band with the question, a foot with its buttons, `PickCardHead` pins the steps",
+        "New Play and New Plan: a band with the question, a foot with its buttons, `PickCardHead` pins the steps, `PickCardLoading` holds its room",
       ],
       phone:
         "Fills the screen below 640px, square to its edges. The foot's buttons share the row.",

@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 # A newer push to a pull request cancels its older run. Runs on `main` never
 # cancel each other, so a deploy is never stopped halfway.
@@ -36,6 +37,17 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # Reads the description as it is now, so after editing it a re-run is enough.
+      - name: Check the reason for new components
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL: ${{ github.event.pull_request.number }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PULL/files" \
+            --jq '.[] | select(.status == "added") | .filename' > "$RUNNER_TEMP/added.txt"
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL" --jq '.body // ""' > "$RUNNER_TEMP/body.md"
+          node scripts/design/check-added-components.mjs "$RUNNER_TEMP/body.md" "$RUNNER_TEMP/added.txt"
 
       - name: Check documentation
         run: npm run docs:check

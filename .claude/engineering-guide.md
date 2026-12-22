@@ -257,7 +257,9 @@ pattern:
    (`src/features/system/catalogue/data`) in the same change, then
    `npm run components:build`; `npm run components:check` fails until both
    are done. The pull
-   request's Components section names what was reused, extended and added.
+   request's Components section names what was reused, extended and added,
+   and says for each new component why no existing piece could do its job;
+   GitHub's Quality check fails without that line.
 
 Review UI changes against both the target view and the chosen reference view.
 Looking coherent in isolation is not enough.

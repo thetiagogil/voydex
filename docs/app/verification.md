@@ -17,8 +17,8 @@ that Soft Clay replaced; see [Design System](./design-system.md). It also
 fails when a screen sets a shared control's corner, height, padding, edge,
 fill or text, draws a raw button or link as a control, or exports a look for
 others to wear, with no allow list. The browser test
-`e2e/app/same-job.spec.ts` measures the same controls on screen, desktop and
-phone; run it before merging a UI change
+`e2e/app/same-job.spec.ts` measures the same controls, and cards, rows,
+sheets, dialogs and tip cards, on a desktop and on phones 360 and 390 wide; run it before merging a UI change
 (`npx playwright test e2e/app/same-job.spec.ts`).
 `copy:check` fails on a semicolon in app text or in the text a seed gives
 the app.
@@ -26,7 +26,10 @@ the app.
 date with the catalogue it is written from (`npm run components:build` writes
 it), when a shared component is missing from the list, when the list names one
 that is gone, or when a component's file and its row are not in the same
-family.
+family. It also fails on a copy in a screen folder: a part named like a job
+(Sheet, Dialog, Card, Menu, Head) that is not built on that job's shared piece
+or draws its own look, and two parts built the same way. The copies still to
+merge are in `scripts/design/known-copies.mjs`, each under its issue.
 The gallery's own browser test, `e2e/app/gallery.spec.ts`, runs on the dev
 server only and skips itself on a build. `knip` fails
 on a file, export, type or package nothing uses; its settings are in
@@ -36,7 +39,10 @@ generated database types may keep unused exports, and the Supabase CLI and
 
 GitHub's Quality check on a pull request runs only the quick part of this
 gate (no game data, Codex files or build), so run the full `verify` on the Mac
-before merging. The build runs on GitHub only when `main` deploys.
+before merging. The build runs on GitHub only when `main` deploys. Quality
+also fails a pull request that adds a component file without a line for it
+under "Added" in its Components section. After editing the description, run the
+check again; no new commit is needed.
 
 Individual commands remain available:
 

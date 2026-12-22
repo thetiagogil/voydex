@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
+import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 
 /*
@@ -27,6 +28,13 @@ const pickCardFootClassName =
 export const PickCard = (
   props: Omit<ComponentProps<"section">, "className">,
 ) => <section data-slot="card" className={pickCardClassName} {...props} />;
+
+/* The card's room while what you pick from loads. The label is read out. */
+export const PickCardLoading = ({ label }: { label: string }) => (
+  <div className="bg-surface mx-auto flex min-h-60 w-full max-w-220 items-center justify-center rounded-2xl max-sm:rounded-none">
+    <Spinner aria-label={label} className="text-progress size-7" />
+  </div>
+);
 
 export const PickCardBody = ({ children }: { children: ReactNode }) => (
   <div className={pickCardBodyClassName}>{children}</div>

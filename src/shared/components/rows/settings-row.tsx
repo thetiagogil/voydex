@@ -26,6 +26,7 @@ export const SettingsRow = ({
   titleId,
 }: SettingsRowProps) => (
   <div
+    data-slot="settings-row"
     className={cn(
       "flex flex-col items-start gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4",
       className,

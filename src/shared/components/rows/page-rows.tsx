@@ -46,7 +46,12 @@ export const PageRowButton = ({
   ...props
 }: PageRowContentProps &
   Omit<ComponentProps<"button">, "children" | "type">) => (
-  <button type="button" className={cn(pageRowClassName, className)} {...props}>
+  <button
+    type="button"
+    data-slot="page-row"
+    className={cn(pageRowClassName, className)}
+    {...props}
+  >
     <PageRowContent description={description} icon={icon} title={title} />
   </button>
 );
@@ -70,6 +75,7 @@ export const PageRow = ({
   <Link
     href={href}
     onClick={onFollow}
+    data-slot="page-row"
     className={cn(pageRowClassName, className)}
   >
     <PageRowContent {...content} />
