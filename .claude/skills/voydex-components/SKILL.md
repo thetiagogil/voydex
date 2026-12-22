@@ -30,8 +30,10 @@ Where things live:
   picture cards, and each piece open with its live looks
   (`samples/<family>-samples.tsx`, by the row's `id`), on a desktop or in a
   390px phone window. `npm run dev`, then `/gallery`, or straight to a piece
-  with `/gallery?piece=<id>`. A sample's first look is its card's picture; one
-  that is only a button to press gives a `Cover` too.
+  with `/gallery?piece=<id>`. The looks of Pokémon, game and Mainline pieces
+  live beside the route, in `src/app/(system)/gallery/samples`. A sample's
+  first look is its card's picture; one that is only a button to press gives a
+  `Cover` too.
 - **Primitives**, `src/shared/components/ui`: one per job, edited in place
   for looks, variants and sizes. Never wrapped in a second component that
   redoes the look. No product logic.

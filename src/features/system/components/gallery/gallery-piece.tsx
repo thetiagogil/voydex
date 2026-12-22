@@ -17,9 +17,9 @@ import { CatalogueText } from "./catalogue-text";
 import { toFamilyHref } from "./gallery-address";
 import { OneLook, useLookLabels } from "./gallery-looks";
 import { GallerySection } from "./gallery-parts";
-import { GalleryPhone } from "./gallery-phone";
+import { useSample } from "./gallery-sample";
 import type { GallerySample } from "./gallery-types";
-import { findSample } from "./samples/gallery-samples";
+import { GalleryWindow } from "./gallery-window";
 
 const screens = [
   { label: "Desktop", value: "desktop" },
@@ -36,8 +36,11 @@ const PieceStage = ({
 }) => {
   const looks = useLookLabels();
   const [picked, setPicked] = useState<string>();
-  const [screen, setScreen] = useState<"desktop" | "phone">("desktop");
+  const [screen, setScreen] = useState<"desktop" | "phone">(
+    sample.framed === "phone" ? "phone" : "desktop",
+  );
   const look = picked ?? looks.labels[0];
+  const inWindow = Boolean(sample.framed) || screen === "phone";
 
   return (
     <div className="flex flex-col gap-4">
@@ -51,31 +54,34 @@ const PieceStage = ({
           />
         ) : null}
         {/* On a phone the page is that window already. */}
-        <div className="ml-auto max-md:hidden">
-          <SegmentedControl
-            ariaLabel="Screen"
-            variant="segment"
-            size="sm"
-            value={screen}
-            onValueChange={setScreen}
-            options={screens}
-          />
-        </div>
+        {sample.framed === "phone" ? null : (
+          <div className="ml-auto max-md:hidden">
+            <SegmentedControl
+              ariaLabel="Screen"
+              variant="segment"
+              size="sm"
+              value={screen}
+              onValueChange={setScreen}
+              options={screens}
+            />
+          </div>
+        )}
       </div>
-      {/* Stays mounted beside the phone, since its looks name the switch. */}
-      <div hidden={screen === "phone"}>
-        <OneLook {...looks} look={look}>
+      {/* Stays mounted beside the window, since its looks name the switch. */}
+      <div hidden={inWindow}>
+        <OneLook {...looks} look={look} namesOnly={Boolean(sample.framed)}>
           <sample.Sample />
         </OneLook>
       </div>
-      {screen === "phone" ? (
+      {inWindow ? (
         <div className="flex justify-center">
-          <GalleryPhone
-            key={look}
+          <GalleryWindow
+            key={`${look} ${screen}`}
             id={entry.id}
             look={look}
             name={entry.names[0] ?? entry.job}
-            phoneHeight={sample.phoneHeight}
+            screen={screen}
+            windowHeight={sample.phoneHeight}
           />
         </div>
       ) : null}
@@ -94,7 +100,7 @@ export const GalleryPiece = ({
   entry: CatalogueEntry;
   family: CatalogueFamily;
 }) => {
-  const sample = findSample(entry.id);
+  const sample = useSample(entry.id);
   const facts = [
     ...(entry.use || entry.names.length > 1
       ? [{ id: "parts", lines: [describeComponents(entry)], title: "Parts" }]

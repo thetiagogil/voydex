@@ -451,7 +451,10 @@ catalogue (`src/features/system/catalogue/data`) lists it; `components:check`
 fails on a file in any other folder, and on a Pokémon, game or Mainline piece
 listed outside its own family. The catalogue writes the
 `voydex-components` skill's list, draws the dev-only gallery and answers
-`npm run components:find`. No app page reads it.
+`npm run components:find`. No app page reads it. The gallery's samples of
+`reference` and Mainline pieces live beside its route
+(`src/app/(system)/gallery/samples`), which hands them to the gallery: only a
+route may use a global feature and a product module together.
 
 `domain/` stays only in `reference`; `shell/` and `views/` stay only in the
 Play Hub; `styles/` holds only the Pokémon type colour tokens.

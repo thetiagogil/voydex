@@ -9,9 +9,14 @@ import {
   type ReactNode,
 } from "react";
 
+/*
+ * Where a look is drawn: on its piece's page, as a card's picture, or filling
+ * a window of its own (`framed`). The last two are the look with no words.
+ */
+type LookPlace = "cover" | "open" | "window";
+
 type Looks = {
-  /* A card's picture: the look alone, with no words under it. */
-  isCover: boolean;
+  place: LookPlace;
   register: (label: string) => () => void;
   shown?: string;
 };
@@ -31,23 +36,32 @@ export const useLookLabels = () => {
   return { labels, register };
 };
 
-/* Draws one look of the sample inside it, the first unless `look` names one. */
+/*
+ * Draws one look of the sample inside it, the first unless `look` names one,
+ * or none of them, for a sample that only has to name its looks.
+ */
 export const OneLook = ({
   children,
-  isCover = false,
   labels,
   look,
+  namesOnly = false,
+  place = "open",
   register,
 }: ReturnType<typeof useLookLabels> & {
   children: ReactNode;
-  isCover?: boolean;
   look?: string;
+  namesOnly?: boolean;
+  place?: LookPlace;
 }) => (
   <LooksContext
     value={{
-      isCover,
+      place,
       register,
-      shown: look && labels.includes(look) ? look : labels[0],
+      shown: namesOnly
+        ? undefined
+        : look && labels.includes(look)
+          ? look
+          : labels[0],
     }}
   >
     {children}
@@ -64,5 +78,5 @@ export const useLook = (label: string) => {
   if (!looks) return "listed";
   if (looks.shown !== label) return "hidden";
 
-  return looks.isCover ? "cover" : "open";
+  return looks.place;
 };

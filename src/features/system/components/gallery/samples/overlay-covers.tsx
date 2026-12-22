@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
+import { Progress } from "@/shared/components/ui/progress";
 import { cn } from "@/shared/utils/cn";
 
 import { Specimen } from "../gallery-parts";
@@ -19,7 +20,7 @@ const Lines = ({ count }: { count: number }) =>
   ));
 
 /* A page behind what opens over it, so a card shows where the piece lands. */
-const OverPage = ({
+export const OverPage = ({
   children,
   className,
 }: {
@@ -77,6 +78,42 @@ export const ToasterCover = () => (
   <OverPage className="items-end justify-center pb-6">
     <Card size="sm" className="copy-strong">
       Play saved.
+    </Card>
+  </OverPage>
+);
+
+export const OverlayFrameCover = () => (
+  <OverPage className="items-center justify-center">
+    <Card size="sm" className="w-3/5 gap-0 p-0">
+      <p className="border-line copy-strong border-b p-3">Title</p>
+      <div className="bg-surface-2 grid gap-2 p-3">
+        <Lines count={2} />
+      </div>
+      <div className="border-line flex justify-end border-t p-3">
+        <Button>Save</Button>
+      </div>
+    </Card>
+  </OverPage>
+);
+
+export const PopoverCover = () => (
+  <OverPage className="flex-col items-center justify-center gap-1">
+    <Button variant="secondary">Open a panel</Button>
+    <Card size="sm" className="w-2/5">
+      <p className="copy-strong">Monday</p>
+      <Lines count={1} />
+    </Card>
+  </OverPage>
+);
+
+export const OfflineDataDialogCover = () => (
+  <OverPage className="items-center justify-center">
+    <Card size="sm" className="w-3/5">
+      <p className="copy-strong">Offline data</p>
+      <p className="copy-meta text-ink-2">Games, 10 of 22</p>
+      <Progress aria-label="Games" max={22} value={10} />
+      <p className="copy-meta text-ink-2">Moves, 4 of 22</p>
+      <Progress aria-label="Moves" max={22} value={4} />
     </Card>
   </OverPage>
 );
