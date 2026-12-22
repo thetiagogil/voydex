@@ -3,7 +3,10 @@
 import type { ReactNode } from "react";
 
 import { DeviceGate } from "@/features/system/components/device-gate";
+import { NewDeviceTrainer } from "@/features/settings/components/trainer-gate";
 import type { LocalDb } from "@/platform/local-db/local-db";
+
+import { prepareMainlineTabs as prepareTabsAgain } from "./prepare-mainline-tabs";
 
 /*
  * Mainline's tabs, loaded with the code that reads them only when the gate
@@ -16,7 +19,21 @@ const prepareMainlineTabs = async (db: LocalDb) => {
   await prepare(db);
 };
 
-/* The app's device gate, getting Mainline's tabs ready before they open. */
+/*
+ * The app's device gate, getting Mainline's tabs ready before they open. A
+ * new device picks its trainer meanwhile.
+ */
 export const AppDeviceGate = ({ children }: { children: ReactNode }) => (
-  <DeviceGate prepare={prepareMainlineTabs}>{children}</DeviceGate>
+  <DeviceGate
+    prepare={prepareMainlineTabs}
+    newDeviceStep={({ onDone, start }) => (
+      <NewDeviceTrainer
+        prepare={prepareTabsAgain}
+        start={start}
+        onDone={onDone}
+      />
+    )}
+  >
+    {children}
+  </DeviceGate>
 );

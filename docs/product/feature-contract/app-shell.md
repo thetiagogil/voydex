@@ -21,7 +21,8 @@ the trainer step first when the account has no trainer yet.
 **The trainer step** (2026-11-23): every trainer has a display name, a
 default trainer name and a Pokémon icon, on the device and in an account
 alike. Before the app opens (after the start screen and, right after Log in,
-the account step), a profile missing any of them shows "Your trainer" alone
+the account step, or in place of the start screen on a new device, which gets
+ready behind it), a profile missing any of them shows "Your trainer" alone
 on the wall, with no bars: the trainer card as a form, filled in with what
 you already have and, for what's missing, Ash for both names and a starter
 picked at random, so Continue alone is enough. The trainer name follows the

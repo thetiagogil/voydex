@@ -2,6 +2,7 @@ import {
   getProfileIconPath,
   getProfileIconType,
   isProfileIconSlug,
+  profileIcons,
   profileIconSlugs,
 } from "@/config/profile-icons";
 import type { ProfileIconChoice } from "@/features/settings/types";
@@ -43,6 +44,18 @@ export const readProfileIconChoices = async (
       : [];
   });
 };
+
+/*
+ * The same choices on a new device, before its game data is in. The save
+ * still checks the picked one against the device's data.
+ */
+export const getNewDeviceIconChoices = (): ProfileIconChoice[] =>
+  profileIcons.map((icon) => ({
+    formId: icon.formId,
+    name: icon.name,
+    typeSlug: icon.type,
+    url: getAssetUrl(getProfileIconPath(icon.slug)),
+  }));
 
 /* Whether a form is one of the icons a trainer can pick. */
 export const isProfileIconForm = async (

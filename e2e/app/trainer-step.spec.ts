@@ -3,7 +3,7 @@ import { expect, test, type Page } from "../support/test";
 import { expectAccessible } from "../support/accessibility";
 import { waitForAction } from "../support/actions";
 import { newTestEmail } from "../support/accounts";
-import { createAccount, logIn } from "../support/auth";
+import { createAccount, logIn, waitForFirstBackup } from "../support/auth";
 
 /* These tests are about the step itself: nothing passes it for them. */
 test.use({ trainerStep: "stop" });
@@ -88,6 +88,46 @@ test.describe("Trainer step", () => {
         .getByRole("group", { name: "Your icon" })
         .getByRole("button", { name: starter ?? "" }),
     ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("a new device picks its trainer while it gets ready @phone", async ({
+    page,
+  }) => {
+    /* Held open: the device can't be ready while its own files wait. */
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+
+    await page.route("**/local-db/**", async (route) => {
+      await held;
+      await route.continue().catch(() => undefined);
+    });
+    await page.goto("/app", { waitUntil: "commit" });
+
+    const step = trainerStep(page);
+
+    await step.getByRole("textbox", { name: "Display name" }).fill("Misty");
+    await step.getByRole("button", { name: "Continue" }).click();
+
+    /* Too early: the start screen takes over until it is ready. */
+    const start = page.getByRole("status").filter({ hasText: "Step 1 of 2" });
+
+    await expect(start).toBeVisible();
+    await expect(step).toBeHidden();
+    await expect(page.getByRole("navigation")).toHaveCount(0);
+
+    release();
+
+    await expect(page.getByRole("navigation").first()).toBeVisible();
+    await expect(step).toHaveCount(0);
+
+    await page.goto("/app/settings?section=profile");
+    await expect(
+      page
+        .getByRole("form", { name: "Profile" })
+        .getByRole("textbox", { name: "Display name" }),
+    ).toHaveValue("Misty");
   });
 
   test("the trainer name follows the display name until you change it", async ({
@@ -189,6 +229,57 @@ test.describe("Trainer step", () => {
     await expect(
       page.getByRole("region", { name: "Your trainer card" }),
     ).toContainText("Brock");
+  });
+
+  test("a logged-in device that lost its data gets its trainer back, and is never asked for one", async ({
+    page,
+  }) => {
+    await page.goto("/app");
+    await finishStep(page);
+
+    const email = newTestEmail("trainer-lost");
+
+    await createAccount(email);
+    await logIn(page, email);
+    await page.waitForURL("**/app");
+    await trainerStep(page)
+      .getByRole("textbox", { name: "Display name" })
+      .fill("Brock");
+    await finishStep(page);
+    await waitForFirstBackup(page);
+
+    /* The browser drops the device's databases, but not the login. */
+    await page.goto("/");
+    await page.evaluate(async () => {
+      for (const { name } of await indexedDB.databases()) {
+        await new Promise<void>((resolve, reject) => {
+          const request = indexedDB.deleteDatabase(name ?? "");
+
+          request.onsuccess = () => resolve();
+          request.onerror = () => reject(request.error);
+        });
+      }
+    });
+
+    await page.addInitScript(() => {
+      const seen = window as unknown as { trainerAsked: boolean };
+
+      seen.trainerAsked = false;
+      new MutationObserver(() => {
+        if (document.querySelector("form[aria-label='Your trainer']")) {
+          seen.trainerAsked = true;
+        }
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await page.goto("/app");
+    await expect(
+      page.getByRole("region", { name: "Your trainer card" }),
+    ).toContainText("Brock");
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { trainerAsked: boolean }).trainerAsked,
+      ),
+    ).toBe(false);
   });
 
   test("Settings never leaves a name empty", async ({ page }) => {
