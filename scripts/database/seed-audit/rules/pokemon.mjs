@@ -1755,7 +1755,7 @@ export function assertPokemonTrainingAttributeRows(context, tableRows) {
 }
 
 /* Set when the seeds are regenerated; the audit refuses a silent change. */
-const EXPECTED_POKEDEX_TEXT_ROWS = 17936;
+const EXPECTED_POKEDEX_TEXT_ROWS = 18081;
 
 /*
  * Every game has Pokédex entries, each row names a seeded form and game,

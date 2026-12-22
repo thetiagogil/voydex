@@ -13,7 +13,7 @@ SELECT
                 COUNT(*)::integer
             FROM
                 reference.pokemon_pokedex_texts),
-            17936,
+            18081,
             'every game''s entries are seeded');
 SELECT
     is_empty ($$

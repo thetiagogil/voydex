@@ -284,7 +284,7 @@ VALUES
   -- vaporeon in red
   (134, 13400, 1, 'Lives close to water. Its long tail is ridged with a fin which is often mistaken for a mermaid''s.'),
   -- jolteon in red
-  (135, 13500, 1, 'It accumulates negative ions in the atmosphere to blast out 10000- volt lightning bolts.'),
+  (135, 13500, 1, 'It accumulates negative ions in the atmosphere to blast out 10000-volt lightning bolts.'),
   -- flareon in red
   (136, 13600, 1, 'When storing thermal energy in its body, its temperature could soar to over 1600 degrees.'),
   -- porygon in red
@@ -586,7 +586,7 @@ VALUES
   -- vaporeon in blue
   (134, 13400, 2, 'Lives close to water. Its long tail is ridged with a fin which is often mistaken for a mermaid''s.'),
   -- jolteon in blue
-  (135, 13500, 2, 'It accumulates negative ions in the atmosphere to blast out 10000- volt lightning bolts.'),
+  (135, 13500, 2, 'It accumulates negative ions in the atmosphere to blast out 10000-volt lightning bolts.'),
   -- flareon in blue
   (136, 13600, 2, 'When storing thermal energy in its body, its temperature could soar to over 1600 degrees.'),
   -- porygon in blue
@@ -628,7 +628,7 @@ VALUES
   -- charmander in yellow
   (4, 400, 3, 'The flame at the tip of its tail makes a sound as it burns. You can only hear it in quiet places.'),
   -- charmeleon in yellow
-  (5, 500, 3, 'Tough fights could excite this POKéMON. When excited, it may blow out bluish- white flames.'),
+  (5, 500, 3, 'Tough fights could excite this POKéMON. When excited, it may blow out bluish-white flames.'),
   -- charizard in yellow
   (6, 600, 3, 'When expelling a blast of super hot fire, the red flame at the tip of its tail burns more intensely.'),
   -- squirtle in yellow
@@ -706,7 +706,7 @@ VALUES
   -- oddish in yellow
   (43, 4300, 3, 'It may be mistaken for a clump of weeds. If you try to yank it out of the ground, it shrieks horribly.'),
   -- gloom in yellow
-  (44, 4400, 3, 'Smells incredibly foul! However, around 1 out of 1,000 people enjoy sniffing its nose- bending stink.'),
+  (44, 4400, 3, 'Smells incredibly foul! However, around 1 out of 1,000 people enjoy sniffing its nose-bending stink.'),
   -- vileplume in yellow
   (45, 4500, 3, 'Flaps its broad flower petals to scatter its poisonous pollen. The flapping sound is very loud.'),
   -- paras in yellow
@@ -782,7 +782,7 @@ VALUES
   -- magnemite in yellow
   (81, 8100, 3, 'It is born with the ability to defy gravity. It floats in air on powerful electromagnetic waves.'),
   -- magneton in yellow
-  (82, 8200, 3, 'Generates strange radio signals. It raises the tem perature by 3.6F degrees within 3,300 feet.'),
+  (82, 8200, 3, 'Generates strange radio signals. It raises the temperature by 3.6F degrees within 3,300 feet.'),
   -- farfetchd in yellow
   (83, 8300, 3, 'Lives where reedy plants grow. They are rarely seen, so it''s thought their numbers are decreasing.'),
   -- doduo in yellow
@@ -800,7 +800,7 @@ VALUES
   -- shellder in yellow
   (90, 9000, 3, 'The shell can withstand any attack. However, when it is open, the tender body is exposed.'),
   -- cloyster in yellow
-  (91, 9100, 3, 'For protection, it uses its harder- than-diamonds shell. It also shoots spikes from the shell.'),
+  (91, 9100, 3, 'For protection, it uses its harder-than-diamonds shell. It also shoots spikes from the shell.'),
   -- gastly in yellow
   (92, 9200, 3, 'Said to appear in decrepit, deserted buildings. It has no real shape as it appears to be made of a gas.'),
   -- haunter in yellow
