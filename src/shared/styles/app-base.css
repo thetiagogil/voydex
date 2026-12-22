@@ -371,14 +371,14 @@
     }
 
     &::view-transition-old(still-band),
-    &::view-transition-old(page-band):not(:only-child),
+    &::view-transition-old(page-band),
     &::view-transition-old(page-band-head),
     &::view-transition-old(page-band-mark) {
       display: none;
     }
 
     &::view-transition-new(still-band),
-    &::view-transition-new(page-band):not(:only-child),
+    &::view-transition-new(page-band),
     &::view-transition-new(page-band-head),
     &::view-transition-new(page-band-mark) {
       animation: none;
@@ -390,6 +390,7 @@
      * would be two directions at once.
      */
     &::view-transition-old(page-band):only-child {
+      display: block;
       animation: 220ms linear both page-out;
     }
 
