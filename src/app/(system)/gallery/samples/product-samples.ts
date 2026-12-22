@@ -1,5 +1,6 @@
 import type { GallerySamples } from "@/features/system/components/gallery/gallery-types";
 
+import { mainlineSamples } from "./mainline-samples";
 import { pokemonAndGamesSamples } from "./pokemon-and-games-samples";
 
 /*
@@ -8,5 +9,6 @@ import { pokemonAndGamesSamples } from "./pokemon-and-games-samples";
  * together.
  */
 export const productSamples: GallerySamples = {
+  ...mainlineSamples,
   ...pokemonAndGamesSamples,
 };

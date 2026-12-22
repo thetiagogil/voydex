@@ -19,7 +19,7 @@ const Lines = ({ count }: { count: number }) =>
   ));
 
 /* A page behind what opens over it, so a card shows where the piece lands. */
-const OverPage = ({
+export const OverPage = ({
   children,
   className,
 }: {
