@@ -5,10 +5,10 @@ import {
   pokedexModeOptions,
   trackingRowCopy,
 } from "@/config/play-tracking";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SettingsChoiceSection } from "@/shared/components/settings-choice-section";
-import { SettingsRow } from "@/shared/components/settings-row";
-import { SettingsSwitchRow } from "@/shared/components/settings-switch-row";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SettingsChoiceSection } from "@/shared/components/rows/settings-choice-section";
+import { SettingsRow } from "@/shared/components/rows/settings-row";
+import { SettingsSwitchRow } from "@/shared/components/rows/settings-switch-row";
 
 import { updatePlayTrackingAction } from "../../client/play-settings-actions";
 import type { MainlinePlaySettingsData } from "../../types";

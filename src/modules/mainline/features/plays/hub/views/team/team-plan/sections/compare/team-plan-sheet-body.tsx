@@ -1,7 +1,7 @@
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { CutList } from "@/shared/components/cut-list";
-import { SheetSection } from "@/shared/components/sheet-section";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { CutList } from "@/shared/components/surfaces/cut-list";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { cn } from "@/shared/utils/cn";
 
 import { TeamPlanMark } from "../../components/team-plan-mark";

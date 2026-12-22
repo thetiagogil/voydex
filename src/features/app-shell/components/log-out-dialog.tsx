@@ -13,7 +13,7 @@ import {
 import { useAuthSession } from "@/platform/local-db/account-session";
 import { backUpNow, hasOwnDataAside } from "@/platform/local-db/account-runner";
 import { LocalDbError } from "@/platform/local-db/local-db";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/cn";
 

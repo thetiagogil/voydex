@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { appRoutes } from "@/config/routes";
 import { PlayToken } from "@/modules/mainline/features/plays/shared/components/play-token";

@@ -5,7 +5,7 @@ import {
   getStartupTitle,
   startupStepLabels,
 } from "@/platform/local-db/startup-steps";
-import { LoadingSteps } from "@/shared/components/brand/loading-steps";
+import { LoadingSteps } from "@/shared/components/page/loading-steps";
 
 /* What opening the device is doing, when it is more than opening. */
 const describeStep = (step: PrepareStep | null) => {

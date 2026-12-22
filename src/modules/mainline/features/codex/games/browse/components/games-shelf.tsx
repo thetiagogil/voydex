@@ -5,8 +5,8 @@ import {
 } from "@/modules/reference/features/games/components/game-shelf-card";
 import { appRoutes } from "@/config/routes";
 import { getGameShelfCardGame } from "@/modules/reference/reference-data";
-import { RangeHeading } from "@/shared/components/range-heading";
-import { FactRow } from "@/shared/components/fact-row";
+import { RangeHeading } from "@/shared/components/rows/range-heading";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 const EAGER_COVER_COUNT = 6;
 

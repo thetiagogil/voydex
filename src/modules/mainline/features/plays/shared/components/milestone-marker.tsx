@@ -8,8 +8,8 @@ import {
 } from "@/modules/mainline/features/plays/shared/utils/milestone-icon";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import { getTrainerInitials } from "@/modules/reference/features/trainers/data/trainer-initials";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { FallbackImage } from "@/shared/components/fallback-image";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { cn } from "@/shared/utils/cn";
 
 import { Medallion } from "./medallion";

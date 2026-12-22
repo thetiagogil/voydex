@@ -1,5 +1,5 @@
-import { PageHeader } from "@/shared/components/page-header";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { PageHeader } from "@/shared/components/page/page-header";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 
 import {
   getPokedexScopeCounts,
@@ -9,7 +9,7 @@ import type {
   MainlinePlayPokedexScope,
   PokedexProgressState,
 } from "../../types";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 const getScopeProgress = (
   scope: MainlinePlayPokedexScope,

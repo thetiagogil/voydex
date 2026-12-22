@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   Alert,
   AlertDescription,
@@ -12,8 +12,8 @@ import {
   formatPokedexNumber,
   formatShortFormName,
 } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
-import { EmptyState } from "@/shared/components/empty-state";
-import { LoadMoreTrigger } from "@/shared/components/load-more-trigger";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { LoadMoreTrigger } from "@/shared/components/rows/load-more-trigger";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { Switch } from "@/shared/components/ui/switch";
@@ -22,7 +22,7 @@ import {
   getPokemonChoiceTypes,
   type PokemonChoice,
 } from "@/modules/mainline/features/plays/shared/utils/pokemon-choices";
-import { IconTip } from "@/shared/components/icon-tip";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 
 export type AddPokemonLoadState =
   | { status: "idle" }

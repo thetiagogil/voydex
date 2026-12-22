@@ -12,12 +12,12 @@ import {
   type GameKind,
 } from "@/modules/reference/features/games/domain/game-kinds";
 import type { GameCard } from "@/modules/reference/types";
-import { SearchControl } from "@/shared/components/search-control";
-import { SelectControl } from "@/shared/components/select-control";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import {
   FilterSheetRow,
   FilterToolbar,
-} from "@/shared/components/filter-toolbar";
+} from "@/shared/components/rows/filter-toolbar";
 
 type GamesToolbarProps = {
   filters: GamesBrowseFilters;

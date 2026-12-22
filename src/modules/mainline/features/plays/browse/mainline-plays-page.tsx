@@ -1,7 +1,7 @@
 "use client";
 
-import { BackLink } from "@/shared/components/back-link";
-import { Link } from "@/shared/components/link";
+import { BackLink } from "@/shared/components/actions/back-link";
+import { Link } from "@/shared/components/actions/link";
 
 import { appRoutes } from "@/config/routes";
 import { ArchivedPlaysList } from "@/modules/mainline/features/plays/browse/components/archived-plays-list";
@@ -18,11 +18,11 @@ import { FirstPlayStart } from "@/modules/mainline/features/plays/shared/compone
 import { NewPlayTrigger } from "@/modules/mainline/features/plays/shared/components/new-play-trigger";
 import { DataNote } from "@/modules/mainline/shared/components/data-note";
 import { useLocalPageRead } from "@/platform/local-db/local-db-context";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { EmptyState } from "@/shared/components/empty-state";
-import { PageBand } from "@/shared/components/page-band";
-import { PageHeader } from "@/shared/components/page-header";
-import { PhoneBarTools } from "@/shared/components/phone-title-bar";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { PageBand } from "@/shared/components/page/page-band";
+import { PageHeader } from "@/shared/components/page/page-header";
+import { PhoneBarTools } from "@/shared/components/page/phone-title-bar";
 import { buttonVariants } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 

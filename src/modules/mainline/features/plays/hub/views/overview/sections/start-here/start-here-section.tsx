@@ -8,10 +8,10 @@ import {
   AppIcon,
   appIcons,
   type AppIconComponent,
-} from "@/shared/components/app-icon";
-import { IconDisc } from "@/shared/components/icon-disc";
-import { Link } from "@/shared/components/link";
-import { SectionHead } from "@/shared/components/section-head";
+} from "@/shared/components/labels/app-icon";
+import { IconDisc } from "@/shared/components/labels/icon-disc";
+import { Link } from "@/shared/components/actions/link";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 

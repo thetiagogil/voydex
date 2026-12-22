@@ -5,7 +5,7 @@ import {
   TipRow,
   TipRows,
   type TipTone,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 import {
   Tooltip,
   TooltipContent,

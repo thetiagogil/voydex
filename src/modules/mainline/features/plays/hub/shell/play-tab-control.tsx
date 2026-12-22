@@ -4,7 +4,7 @@ import {
   NavigationMenuLink,
   NavigationMenuTrigger,
 } from "@/shared/components/ui/navigation-menu";
-import { getTabPillClassName } from "@/shared/components/tab-pill";
+import { getTabPillClassName } from "@/shared/components/choices/tab-pill";
 import { cn } from "@/shared/utils/cn";
 
 type NavigationMenuControlTriggerProps = Omit<

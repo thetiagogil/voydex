@@ -1,4 +1,4 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import type { CSSProperties, ReactNode } from "react";
 
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
@@ -16,7 +16,7 @@ import {
 } from "@/modules/reference/features/pokemon/components/collector-card-face";
 import { collectorCardGridClassName } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { cn } from "@/shared/utils/cn";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* A game you've played also says its generation, as a Pokémon its number. */
 type GameShelfPlayedGame = GameShelfCardGame &

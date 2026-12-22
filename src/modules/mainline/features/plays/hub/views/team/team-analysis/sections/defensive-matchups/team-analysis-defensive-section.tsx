@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import {
   getPlayTeamMemberName,
@@ -17,7 +17,7 @@ import {
   sortDefensiveMatchupRows,
 } from "@/modules/mainline/shared/data/defensive-matchup-sort";
 import type { TeamAnalysisDefensiveRow } from "@/modules/mainline/features/plays/hub/views/team/team-analysis/types";
-import { SelectControl } from "@/shared/components/select-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 
 import { getTeamAnalysisMemberId } from "../../data/team-analysis-rows";
 

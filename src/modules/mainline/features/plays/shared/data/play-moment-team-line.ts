@@ -4,7 +4,7 @@ import {
   type PlayMomentPokemon,
 } from "@/modules/mainline/features/plays/shared/data/play-moment-pokemon";
 import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
-import type { AppIconComponent } from "@/shared/components/app-icon";
+import type { AppIconComponent } from "@/shared/components/labels/app-icon";
 import { appIcons } from "@/shared/domain/icons/app-icons";
 
 export type PlayMomentTextPart = {

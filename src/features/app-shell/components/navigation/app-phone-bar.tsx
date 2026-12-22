@@ -14,7 +14,7 @@ import {
   PhoneBarTitleProvider,
   PhoneBarToolSlot,
   PhoneTitleBar,
-} from "@/shared/components/phone-title-bar";
+} from "@/shared/components/page/phone-title-bar";
 
 /*
  * Phones, outside a Play: the red title bar with the page's name, a back

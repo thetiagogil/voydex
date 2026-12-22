@@ -11,8 +11,8 @@ import {
   renameLibraryTagAction,
 } from "@/modules/mainline/features/library/client/library-actions";
 import type { LibraryTag } from "@/modules/mainline/features/library/types";
-import { TagLabel } from "@/shared/components/tag-label";
-import { EmptyState } from "@/shared/components/empty-state";
+import { TagLabel } from "@/shared/components/labels/tag-label";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
 
 type TagDialog =
   { mode: "delete"; tag: LibraryTag } | { mode: "view"; tag: LibraryTag };

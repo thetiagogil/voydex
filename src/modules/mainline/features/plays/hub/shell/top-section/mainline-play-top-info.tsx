@@ -1,5 +1,5 @@
 import { formatPlayMinutes } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
-import { StatusBadge } from "@/shared/components/status-badge";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import type {
   MainlinePlayShellData,
   PlayHeaderEditing,

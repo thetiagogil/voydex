@@ -3,7 +3,7 @@
 import {
   PhoneBarTools,
   PhoneBarButton,
-} from "@/shared/components/phone-title-bar";
+} from "@/shared/components/page/phone-title-bar";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -14,7 +14,7 @@ import {
 } from "@/modules/mainline/features/library/client/library-actions";
 import type { LibraryRuleKind } from "@/modules/mainline/features/library/types";
 import { libraryNameMaxLength } from "@/modules/mainline/shared/utils/library-names";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
 
 /*

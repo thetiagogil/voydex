@@ -1,4 +1,4 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { appRoutes } from "@/config/routes";
 import { modules } from "@/config/modules";
 import {
@@ -6,7 +6,7 @@ import {
   type NotFoundPokemon,
 } from "@/features/system/utils/not-found-copy";
 import { SystemState } from "@/features/system/components/system-state";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { buttonVariants } from "@/shared/components/ui/button";
 
 type ProtectedNotFoundPageProps = {

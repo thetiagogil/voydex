@@ -1,9 +1,9 @@
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
-import { FieldGrid } from "@/shared/components/field-grid";
-import { CheckboxCard } from "@/shared/components/checkbox-card";
-import { EditedMark } from "@/shared/components/edited-mark";
-import { SheetSection } from "@/shared/components/sheet-section";
-import { SelectControl } from "@/shared/components/select-control";
+import { FieldGrid } from "@/shared/components/fields/field-grid";
+import { CheckboxCard } from "@/shared/components/choices/checkbox-card";
+import { EditedMark } from "@/shared/components/fields/edited-mark";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import { Field, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import {

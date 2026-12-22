@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 
 import { toPokemonFormOption } from "@/modules/reference/features/pokemon/components/pokemon-form-menu";
 import { formatShortFormName } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
-import { FieldGrid } from "@/shared/components/field-grid";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SelectControl } from "@/shared/components/select-control";
-import { SheetSection } from "@/shared/components/sheet-section";
+import { FieldGrid } from "@/shared/components/fields/field-grid";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 

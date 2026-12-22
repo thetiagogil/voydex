@@ -1,4 +1,4 @@
-import { PendingData } from "@/shared/components/pending-data";
+import { PendingData } from "@/shared/components/surfaces/pending-data";
 import { cn } from "@/shared/utils/cn";
 
 type CodexPendingValueProps = {

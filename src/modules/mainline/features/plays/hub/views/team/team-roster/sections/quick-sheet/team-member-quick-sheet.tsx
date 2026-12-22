@@ -17,11 +17,11 @@ import { pokemonSheetHead } from "@/modules/mainline/shared/components/pokemon-s
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { NumberStepper } from "@/shared/components/number-stepper";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
-import { SheetSection } from "@/shared/components/sheet-section";
-import { SlotPicker } from "@/shared/components/slot-picker";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { NumberStepper } from "@/shared/components/fields/number-stepper";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { SlotPicker } from "@/shared/components/choices/slot-picker";
 import { Button } from "@/shared/components/ui/button";
 import {
   DropdownMenu,

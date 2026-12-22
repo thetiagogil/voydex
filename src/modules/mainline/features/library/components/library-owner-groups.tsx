@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { SectionHead } from "@/shared/components/section-head";
+import { SectionHead } from "@/shared/components/page/section-head";
 
 /*
  * The Rules and Presets tabs, split by who made them: yours first, then

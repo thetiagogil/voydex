@@ -1,7 +1,7 @@
 "use client";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { IconTip } from "@/shared/components/icon-tip";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 import {
   getMoveCategory,
   type MoveCategorySlug,

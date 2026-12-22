@@ -105,8 +105,8 @@ const sourceRules = [
      */
     only: [
       path.join("src", "shared", "components", "ui"),
-      path.join("src", "shared", "components", "picked-mark.tsx"),
-      path.join("src", "shared", "components", "corner-bubble.tsx"),
+      path.join("src", "shared", "components", "labels", "picked-mark.tsx"),
+      path.join("src", "shared", "components", "labels", "corner-bubble.tsx"),
       path.join("src", "features", "app-shell"),
       path.join(
         "src",
@@ -150,7 +150,7 @@ const sourceRules = [
         "intro-stages.tsx",
       ),
       path.join("src", "shared", "components", "ui", "card.tsx"),
-      path.join("src", "shared", "components", "toolbar.tsx"),
+      path.join("src", "shared", "components", "rows", "toolbar.tsx"),
       path.join(
         "src",
         "features",
@@ -190,8 +190,8 @@ const sourceRules = [
       /\bbg-(?:calm|select-soft)\s+bubble\b|\bbubble\s+bg-(?:calm|select-soft)\b/,
     /* Marks on a card (the picked tick, a fold's dot) keep their band. */
     allow: [
-      path.join("src", "shared", "components", "picked-mark.tsx"),
-      path.join("src", "shared", "components", "fold.tsx"),
+      path.join("src", "shared", "components", "labels", "picked-mark.tsx"),
+      path.join("src", "shared", "components", "surfaces", "fold.tsx"),
     ],
   },
   {
@@ -246,8 +246,14 @@ const sourceRules = [
       "a sheet or dialog built on the primitive's content (use OverlaySheet or OverlayDialog)",
     pattern: /<(?:Dialog|Sheet)Content\b/,
     allow: [
-      path.join("src", "shared", "components", "overlay-dialog.tsx"),
-      path.join("src", "shared", "components", "overlay-sheet.tsx"),
+      path.join(
+        "src",
+        "shared",
+        "components",
+        "overlays",
+        "overlay-dialog.tsx",
+      ),
+      path.join("src", "shared", "components", "overlays", "overlay-sheet.tsx"),
     ],
   },
   /*

@@ -1,7 +1,7 @@
 "use client";
 
-import { CornerBubble } from "@/shared/components/corner-bubble";
-import { TextLink } from "@/shared/components/text-link";
+import { CornerBubble } from "@/shared/components/labels/corner-bubble";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { useState, type ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
@@ -24,22 +24,22 @@ import {
   AppIcon,
   appIcons,
   type AppIconComponent,
-} from "@/shared/components/app-icon";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
-import { SectionMoreLink } from "@/shared/components/section-head";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
+} from "@/shared/components/labels/app-icon";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
+import { SectionMoreLink } from "@/shared/components/page/section-head";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { cardTiltClassName, cardTiltHandlers } from "@/shared/utils/card-tilt";
 import { cn } from "@/shared/utils/cn";
-import { IconDisc } from "@/shared/components/icon-disc";
-import { IconTip } from "@/shared/components/icon-tip";
+import { IconDisc } from "@/shared/components/labels/icon-disc";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 import {
   TipBody,
   TipCard,
   TipHead,
   TipRow,
   TipRows,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 
 type StatsStyleSectionProps = {

@@ -1,7 +1,7 @@
 import type { PokemonDetailHeroSentencePart } from "@/modules/mainline/features/codex/pokemon/detail/sections/hero/pokemon-detail-hero-model";
 import { PokemonDetailHeroWords } from "@/modules/mainline/features/codex/pokemon/detail/sections/hero/pokemon-detail-hero-words";
 import type { PokemonDetailPokedexEntryText } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-pokedex-text";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
 
 type PokemonDetailPokedexEntryCardProps = {
   entries: PokemonDetailPokedexEntryText[];

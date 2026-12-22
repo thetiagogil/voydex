@@ -1,4 +1,4 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { appRoutes } from "@/config/routes";
 import {
@@ -10,8 +10,8 @@ import { GameCover } from "@/modules/reference/features/games/components/game-co
 import { getGameCoverImageUrl } from "@/modules/reference/features/games/data/game-images";
 import { formatPokedexName } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 import type { GamePokedexData } from "@/modules/reference/types";
-import { PageHeader } from "@/shared/components/page-header";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { PageHeader } from "@/shared/components/page/page-header";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 
 type GamePokedexHeadSectionProps = {
   data: GamePokedexData;

@@ -16,7 +16,7 @@ import {
 } from "@/modules/mainline/features/codex/pokemon/detail/data/pokemon-detail-route";
 import { resolvePokemonDetailScope } from "@/modules/mainline/features/codex/pokemon/detail/data/pokemon-detail-scope";
 import { useCodexFile } from "@/modules/mainline/features/codex/shared/client/use-codex-file";
-import { PageLoadingState } from "@/shared/components/page-loading-state";
+import { PageLoadingState } from "@/shared/components/page/page-loading-state";
 
 type PokemonDetailPageProps = {
   form?: string;

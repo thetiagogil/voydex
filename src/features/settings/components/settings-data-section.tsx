@@ -34,10 +34,10 @@ import {
   readLastAccountBackup,
 } from "@/platform/local-db/backups";
 import { useLocalDb, useLocalRead } from "@/platform/local-db/local-db-context";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
-import { NeedsInternet } from "@/shared/components/needs-internet";
-import { SettingsRow } from "@/shared/components/settings-row";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
+import { NeedsInternet } from "@/shared/components/page/needs-internet";
+import { SettingsRow } from "@/shared/components/rows/settings-row";
 import { Button } from "@/shared/components/ui/button";
 
 const keptLine =

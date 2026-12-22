@@ -1,6 +1,6 @@
 "use client";
 
-import { PickedMark } from "@/shared/components/picked-mark";
+import { PickedMark } from "@/shared/components/labels/picked-mark";
 import {
   useCallback,
   useEffect,
@@ -13,18 +13,18 @@ import {
 
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import type { GameShelfGame } from "@/modules/reference/features/games/types";
-import { Carousel } from "@/shared/components/carousel";
-import { ScrollRow } from "@/shared/components/scroll-row";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { Carousel } from "@/shared/components/surfaces/carousel";
+import { ScrollRow } from "@/shared/components/surfaces/scroll-row";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { cn } from "@/shared/utils/cn";
 import { toSearchText } from "@/shared/utils/search-text";
-import { IconTip } from "@/shared/components/icon-tip";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 import { scrollIntoRowView } from "@/shared/hooks/use-scroll-fade";
 import { getScrollBehavior } from "@/shared/utils/motion";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
-import { SearchControl } from "@/shared/components/search-control";
-import { FactRow } from "@/shared/components/fact-row";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   menuCheckClassName,
   menuGroupLabelClassName,

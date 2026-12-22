@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { usePathname } from "next/navigation";
 
 import {
@@ -9,13 +9,13 @@ import {
   isCurrentLink,
   type CodexViewLink,
 } from "@/features/app-shell/utils/app-navigation";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   BottomTabButton,
   BottomTabIcon,
   BottomTabLabel,
-} from "@/shared/components/bottom-tab-bar";
-import { MenuOptionContent } from "@/shared/components/menu-option-content";
+} from "@/shared/components/page/bottom-tab-bar";
+import { MenuOptionContent } from "@/shared/components/overlays/menu-option-content";
 import {
   DropdownMenu,
   DropdownMenuContent,

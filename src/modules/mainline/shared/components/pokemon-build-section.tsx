@@ -6,17 +6,17 @@ import {
   MoveSlotGrid,
   type MoveSlotOption,
 } from "@/modules/mainline/shared/components/move-slot-select";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { EmptyState } from "@/shared/components/empty-state";
-import { FieldGrid } from "@/shared/components/field-grid";
-import { ItemIcon } from "@/shared/components/item-icon";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { FieldGrid } from "@/shared/components/fields/field-grid";
+import { ItemIcon } from "@/shared/components/labels/item-icon";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import {
   SelectControl,
   type SelectControlOption,
-} from "@/shared/components/select-control";
-import { SheetSection } from "@/shared/components/sheet-section";
-import { TextLink } from "@/shared/components/text-link";
+} from "@/shared/components/fields/select-control";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { TextLink } from "@/shared/components/actions/text-link";
 import {
   Field,
   FieldLabel,

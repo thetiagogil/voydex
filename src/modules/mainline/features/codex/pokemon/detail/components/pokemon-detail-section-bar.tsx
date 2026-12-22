@@ -10,9 +10,9 @@ import {
 } from "@/modules/mainline/features/codex/pokemon/detail/components/pokemon-detail-sections";
 import { PokemonPortrait } from "@/modules/reference/features/pokemon/components/pokemon-portrait";
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { BarLink } from "@/shared/components/bar-link";
-import { DockedBar } from "@/shared/components/docked-bar";
-import { ScrollRow } from "@/shared/components/scroll-row";
+import { BarLink } from "@/shared/components/page/bar-link";
+import { DockedBar } from "@/shared/components/page/docked-bar";
+import { ScrollRow } from "@/shared/components/surfaces/scroll-row";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { scrollIntoRowView } from "@/shared/hooks/use-scroll-fade";
 

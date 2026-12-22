@@ -15,8 +15,8 @@ import {
   type TrainerDraft,
 } from "@/features/settings/utils/trainer-profile";
 import { appRoutes } from "@/config/routes";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { BackLink } from "@/shared/components/back-link";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { BackLink } from "@/shared/components/actions/back-link";
 import { Button } from "@/shared/components/ui/button";
 
 type TrainerSetupProps = {

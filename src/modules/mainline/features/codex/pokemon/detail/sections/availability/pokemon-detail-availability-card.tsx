@@ -9,7 +9,7 @@ import {
   type RefObject,
 } from "react";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import {
   getPokemonDetailCompactWhereToFindRows,
@@ -20,16 +20,16 @@ import {
   type PokemonDetailWhereToFindWay,
 } from "@/modules/mainline/features/codex/pokemon/detail/sections/availability/pokemon-detail-availability-display";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   DetailSectionCard,
   type DetailSectionLayout,
-} from "@/shared/components/detail-section-card";
-import { FoldPanel } from "@/shared/components/fold";
-import { TextLink } from "@/shared/components/text-link";
+} from "@/shared/components/surfaces/detail-section-card";
+import { FoldPanel } from "@/shared/components/surfaces/fold";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/cn";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* A phone lists a row's first places until Show all, unless one more is all. */
 const COMPACT_PLACE_COUNT = 2;

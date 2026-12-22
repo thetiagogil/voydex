@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { PageHeader } from "@/shared/components/page-header";
+import { PageHeader } from "@/shared/components/page/page-header";
 
 export const TeamAnalysisPageHead = ({
   description,

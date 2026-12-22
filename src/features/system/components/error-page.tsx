@@ -1,9 +1,9 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { SystemState } from "@/features/system/components/system-state";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 
 /* What Next hands an `error.tsx` boundary. */

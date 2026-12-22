@@ -1,11 +1,11 @@
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
-import { FieldGrid } from "@/shared/components/field-grid";
-import { SheetSection } from "@/shared/components/sheet-section";
-import { EmptyState } from "@/shared/components/empty-state";
+import { FieldGrid } from "@/shared/components/fields/field-grid";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { toItemOptions } from "@/modules/mainline/shared/components/item-options";
 import { getItemImageUrl } from "@/modules/reference/features/items/data/item-images";
-import { ItemIcon } from "@/shared/components/item-icon";
-import { SelectControl } from "@/shared/components/select-control";
+import { ItemIcon } from "@/shared/components/labels/item-icon";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import { Field } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";

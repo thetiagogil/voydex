@@ -13,9 +13,9 @@ import {
   collectorCardPhoneGridClassName,
 } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { PokemonEmptySlot } from "@/modules/reference/features/pokemon/components/pokemon-empty-slot";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { FoldPanel } from "@/shared/components/fold";
-import { SectionHead } from "@/shared/components/section-head";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { FoldPanel } from "@/shared/components/surfaces/fold";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/cn";
 

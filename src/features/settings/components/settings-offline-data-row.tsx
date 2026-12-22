@@ -7,8 +7,8 @@ import { useOfflineData } from "@/platform/offline/use-offline-data";
 import {
   OfflineDataDialog,
   offlineDataSummaries,
-} from "@/shared/components/offline-data-dialog";
-import { SettingsRow } from "@/shared/components/settings-row";
+} from "@/shared/components/overlays/offline-data-dialog";
+import { SettingsRow } from "@/shared/components/rows/settings-row";
 import { Button } from "@/shared/components/ui/button";
 import { useOnline } from "@/shared/hooks/use-online";
 

@@ -10,7 +10,7 @@ import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/s
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
-import { ListWithPanel } from "@/shared/components/list-with-panel";
+import { ListWithPanel } from "@/shared/components/surfaces/list-with-panel";
 import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 
 import {

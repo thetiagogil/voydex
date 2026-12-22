@@ -4,11 +4,11 @@ import type { AuthErrorCode } from "@/features/auth/auth-errors";
 import { getForgotPasswordHref } from "@/features/auth/auth-links";
 import { AuthErrorAlert } from "@/features/auth/components/auth-error-alert";
 import { AuthSubmitButton } from "@/features/auth/components/auth-submit-button";
-import { PasswordInput } from "@/shared/components/password-input";
+import { PasswordInput } from "@/shared/components/fields/password-input";
 import { logInWithPassword } from "@/features/auth/client/auth-actions";
 import { useAuthFormAction } from "@/features/auth/client/use-auth-form-action";
 import { Field, FieldLabel } from "@/shared/components/ui/field";
-import { TextLink } from "@/shared/components/text-link";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { Input } from "@/shared/components/ui/input";
 
 type AuthPanelProps = {

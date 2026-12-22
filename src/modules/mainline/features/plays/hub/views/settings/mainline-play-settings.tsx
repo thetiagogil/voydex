@@ -3,13 +3,16 @@
 import { useSearchParams } from "next/navigation";
 
 import { appRoutes } from "@/config/routes";
-import { appIcons, type AppIconComponent } from "@/shared/components/app-icon";
-import { BackLink } from "@/shared/components/back-link";
-import { PageRow, PageRows } from "@/shared/components/page-rows";
-import { PhonePinnedBar } from "@/shared/components/phone-pinned-bar";
+import {
+  appIcons,
+  type AppIconComponent,
+} from "@/shared/components/labels/app-icon";
+import { BackLink } from "@/shared/components/actions/back-link";
+import { PageRow, PageRows } from "@/shared/components/rows/page-rows";
+import { PhonePinnedBar } from "@/shared/components/page/phone-pinned-bar";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { cn } from "@/shared/utils/cn";
-import { PageHeader } from "@/shared/components/page-header";
+import { PageHeader } from "@/shared/components/page/page-header";
 
 import { SettingsSectionNav } from "./components/settings-section-nav";
 import { PlaySettingsDangerSection } from "./sections/danger/play-settings-danger-section";

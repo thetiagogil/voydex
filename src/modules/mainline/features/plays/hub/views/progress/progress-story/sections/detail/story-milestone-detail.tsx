@@ -6,8 +6,8 @@ import {
   type ViewerClock,
 } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
 import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { StatusBadge } from "@/shared/components/status-badge";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 
 import type { StoryMilestone } from "../../types";
 import {

@@ -5,10 +5,14 @@ import { usePathname } from "next/navigation";
 import { toast } from "sonner";
 
 import { useOptimisticMarks } from "@/modules/mainline/features/plays/shared/client/use-optimistic-marks";
-import { EmptyState } from "@/shared/components/empty-state";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
-import { FoldHead, FoldToggle, useFold } from "@/shared/components/fold";
+import {
+  FoldHead,
+  FoldToggle,
+  useFold,
+} from "@/shared/components/surfaces/fold";
 
 import { CollectibleEntriesSection } from "./sections/entries/collectible-entries-section";
 import { CollectiblesPageHead } from "./sections/head/collectibles-page-head";

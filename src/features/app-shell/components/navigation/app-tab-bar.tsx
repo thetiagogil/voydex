@@ -18,8 +18,11 @@ import {
   youLinks,
 } from "@/features/app-shell/utils/app-navigation";
 import { getMainlineViewIcon } from "@/features/app-shell/utils/mainline-view-icons";
-import { AppIcon } from "@/shared/components/app-icon";
-import { BottomTab, BottomTabBar } from "@/shared/components/bottom-tab-bar";
+import { AppIcon } from "@/shared/components/labels/app-icon";
+import {
+  BottomTab,
+  BottomTabBar,
+} from "@/shared/components/page/bottom-tab-bar";
 
 /*
  * Phones (below 768px): the app's four tabs on the bottom edge. Plays (with

@@ -62,8 +62,8 @@ import {
   getGenerationNumeral,
 } from "@/modules/reference/features/games/utils/game-display";
 import type { EggGroup, PokemonDetailData } from "@/modules/reference/types";
-import { DetailSectionRows } from "@/shared/components/detail-section-rows";
-import { PageBand } from "@/shared/components/page-band";
+import { DetailSectionRows } from "@/shared/components/surfaces/detail-section-rows";
+import { PageBand } from "@/shared/components/page/page-band";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import {
   CodexFavouriteButton,

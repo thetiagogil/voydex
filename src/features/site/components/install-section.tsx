@@ -1,7 +1,7 @@
 import { frontPageSections } from "@/config/routes";
 import { SiteSectionHead } from "@/features/site/components/site-section-head";
-import { StepNumber } from "@/shared/components/step-number";
-import { LogoMark } from "@/shared/components/brand/logo-mark";
+import { StepNumber } from "@/shared/components/labels/step-number";
+import { LogoMark } from "@/shared/components/labels/logo-mark";
 import { Card } from "@/shared/components/ui/card";
 
 const installWays = [

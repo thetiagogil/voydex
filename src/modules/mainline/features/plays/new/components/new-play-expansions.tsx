@@ -3,7 +3,7 @@
 import { useId } from "react";
 
 import type { GameExpansion } from "@/modules/reference/features/games/types";
-import { ChoiceChip } from "@/shared/components/choice-chip";
+import { ChoiceChip } from "@/shared/components/choices/choice-chip";
 import { FieldLabel } from "@/shared/components/ui/field";
 
 /*

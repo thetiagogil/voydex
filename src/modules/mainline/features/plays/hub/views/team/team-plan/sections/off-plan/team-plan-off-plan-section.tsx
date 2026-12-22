@@ -5,8 +5,8 @@ import {
   getPlayTeamMemberName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { SectionHead } from "@/shared/components/section-head";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { SectionHead } from "@/shared/components/page/section-head";
 
 import { TeamPlanCardGrid } from "../../components/team-plan-card-grid";
 

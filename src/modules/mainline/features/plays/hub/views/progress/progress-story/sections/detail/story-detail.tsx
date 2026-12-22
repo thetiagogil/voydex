@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { MilestoneMarker } from "@/modules/mainline/features/plays/shared/components/milestone-marker";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
-import { SheetSection } from "@/shared/components/sheet-section";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 

@@ -1,5 +1,5 @@
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import type { StatusBadgeTone } from "@/shared/components/status-badge";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import type { StatusBadgeTone } from "@/shared/components/labels/status-badge";
 import { cn } from "@/shared/utils/cn";
 
 import type { MatchupState } from "../../data/story-battle-reading";

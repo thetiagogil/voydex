@@ -1,4 +1,4 @@
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 
 /*
  * How many Plays follow this Plan, in one quiet line, in the words its card

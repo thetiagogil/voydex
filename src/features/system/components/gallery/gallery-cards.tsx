@@ -2,15 +2,15 @@
 
 import { useState } from "react";
 
-import { appIcons } from "@/shared/components/app-icon";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
-import { EmptyState } from "@/shared/components/empty-state";
-import { OfferCard } from "@/shared/components/offer-card";
-import { SectionHead } from "@/shared/components/section-head";
-import { SettingsRow } from "@/shared/components/settings-row";
-import { SettingsSwitchRow } from "@/shared/components/settings-switch-row";
-import { StatTile } from "@/shared/components/stat-tile";
-import { StatusBadge } from "@/shared/components/status-badge";
+import { appIcons } from "@/shared/components/labels/app-icon";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { OfferCard } from "@/shared/components/surfaces/offer-card";
+import { SectionHead } from "@/shared/components/page/section-head";
+import { SettingsRow } from "@/shared/components/rows/settings-row";
+import { SettingsSwitchRow } from "@/shared/components/rows/settings-switch-row";
+import { StatTile } from "@/shared/components/surfaces/stat-tile";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardContent } from "@/shared/components/ui/card";
 

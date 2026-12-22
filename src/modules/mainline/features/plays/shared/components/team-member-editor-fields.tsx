@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { EditedMark } from "@/shared/components/edited-mark";
+import { EditedMark } from "@/shared/components/fields/edited-mark";
 import { FieldLabel } from "@/shared/components/ui/field";
 
 import type {

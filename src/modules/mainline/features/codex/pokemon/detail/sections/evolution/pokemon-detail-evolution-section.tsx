@@ -7,7 +7,7 @@ import {
 import {
   DetailSectionCard,
   type DetailSectionLayout,
-} from "@/shared/components/detail-section-card";
+} from "@/shared/components/surfaces/detail-section-card";
 import { PokemonDetailEvolutionCondition } from "@/modules/mainline/features/codex/pokemon/detail/sections/evolution/pokemon-detail-evolution-condition";
 import { getPokemonDetailEvolutionPaths } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-evolution-paths";
 import { getPokemonDetailScopedEvolutionEdges } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-evolution-scope";

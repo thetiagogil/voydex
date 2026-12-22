@@ -13,8 +13,8 @@ import {
   samplePlayHistory,
   samplePlayTeam,
 } from "@/features/site/data/sample-play";
-import { PickedMark } from "@/shared/components/picked-mark";
-import { StatusBadge } from "@/shared/components/status-badge";
+import { PickedMark } from "@/shared/components/labels/picked-mark";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { cn } from "@/shared/utils/cn";
 
 /* The badges' resting tilts, as the stamp card draws them. */

@@ -9,14 +9,14 @@ import type {
   LibraryRule,
   LibraryRuleKind,
 } from "@/modules/mainline/features/library/types";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import type { RulePreset } from "@/modules/mainline/shared/data/rule-presets";
 import {
   libraryNameMaxLength,
   ruleDescriptionMaxLength,
 } from "@/modules/mainline/shared/utils/library-names";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { SheetSection } from "@/shared/components/sheet-section";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { Button } from "@/shared/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";

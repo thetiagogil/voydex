@@ -6,7 +6,7 @@ import {
   usePlayTeamsDialog,
 } from "@/modules/mainline/shared/components/play-teams-dialog";
 import { readPlayTeamsAction } from "@/modules/mainline/shared/client/play-teams-action";
-import { TextLink } from "@/shared/components/text-link";
+import { TextLink } from "@/shared/components/actions/text-link";
 
 /*
  * Why a Pokémon breaks a rule. No Pokémon reuse ends with a link, "another

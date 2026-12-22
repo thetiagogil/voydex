@@ -1,5 +1,5 @@
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 
 import type { PokedexUpdateMode } from "../types";
 

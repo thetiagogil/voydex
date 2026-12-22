@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { StatusBadge } from "@/shared/components/status-badge";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { PokemonDetailMechanicNoteCard } from "@/modules/mainline/features/codex/pokemon/detail/components/pokemon-detail-mechanic-note";
 import type { PokemonDetailMechanicNote } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-mechanic-notes";
 import {
@@ -17,10 +17,10 @@ import type { EggGroup } from "@/modules/reference/types";
 import {
   DetailSectionCard,
   type DetailSectionLayout,
-} from "@/shared/components/detail-section-card";
+} from "@/shared/components/surfaces/detail-section-card";
 import { cn } from "@/shared/utils/cn";
 import { Meter } from "@/shared/components/ui/meter";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type PokemonDetailBreedingCardProps = {
   /* `row` on a phone, where the entry lists its sections as rows that open. */

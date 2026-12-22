@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 
-import { CornerBubble } from "@/shared/components/corner-bubble";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
-import { RangeHeading } from "@/shared/components/range-heading";
+import { CornerBubble } from "@/shared/components/labels/corner-bubble";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import { RangeHeading } from "@/shared/components/rows/range-heading";
 import { Button } from "@/shared/components/ui/button";
 
 import { CollectibleToken } from "../../components/collectible-token";
@@ -18,8 +18,8 @@ import {
   TipCard,
   TipNamed,
   TipText,
-} from "@/shared/components/tip-parts";
-import { FactRow } from "@/shared/components/fact-row";
+} from "@/shared/components/tips/tip-parts";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 export const getCollectibleAreaHeadingId = (areaId: string) =>
   `${areaId}-heading`;

@@ -1,7 +1,7 @@
 "use client";
 
-import { SheetSection } from "@/shared/components/sheet-section";
-import { Link } from "@/shared/components/link";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { Link } from "@/shared/components/actions/link";
 import { useState } from "react";
 
 import { useIsMobile } from "@/shared/hooks/use-mobile";
@@ -30,12 +30,12 @@ import {
   type ShownPlanSlot,
 } from "@/modules/mainline/features/plans/planner/utils/plan-shown-slot";
 import { pokemonSheetHead } from "@/modules/mainline/shared/components/pokemon-sheet-head";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { toNatureOptions } from "@/modules/reference/features/pokemon/components/nature-options";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { SlotPicker } from "@/shared/components/slot-picker";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { SlotPicker } from "@/shared/components/choices/slot-picker";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 import { Textarea } from "@/shared/components/ui/textarea";
 import {

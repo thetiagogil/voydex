@@ -6,7 +6,7 @@ import { appRoutes } from "@/config/routes";
 import { getPokedexShortName } from "@/modules/mainline/features/codex/shared/utils/game-names";
 import { formatPokedexName } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 import type { GamePokedexData } from "@/modules/reference/types";
-import { SelectControl } from "@/shared/components/select-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 
 type GamePokedexPickerProps = {
   data: GamePokedexData;

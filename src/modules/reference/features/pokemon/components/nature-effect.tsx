@@ -1,5 +1,5 @@
 import { getNatureEffect } from "@/modules/reference/features/pokemon/domain/nature-stats";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 
 /*
  * What a nature does, in one short line wherever natures are listed: the raised

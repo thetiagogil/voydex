@@ -9,9 +9,9 @@ import {
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { PokemonSheetArt } from "@/modules/mainline/shared/components/pokemon-sheet-head";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
-import { StatusBadge } from "@/shared/components/status-badge";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { cn } from "@/shared/utils/cn";
 
 import { getTeamPlanPlannedImageUrl } from "../../components/team-plan-pokemon";

@@ -1,7 +1,10 @@
 import type { MedallionContent } from "@/modules/mainline/features/plays/shared/components/medallion";
 import type { MomentMilestoneSubject } from "@/modules/mainline/features/plays/shared/data/play-moment-milestones";
 import type { MilestoneBadge } from "@/modules/mainline/features/plays/shared/data/play-stamps";
-import { appIcons, type AppIconComponent } from "@/shared/components/app-icon";
+import {
+  appIcons,
+  type AppIconComponent,
+} from "@/shared/components/labels/app-icon";
 
 const milestoneIconByTypeSlug: Record<string, AppIconComponent> = {
   boss: appIcons.product.battle,

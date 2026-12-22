@@ -2,9 +2,9 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
-import { OverlayFrame } from "@/shared/components/overlay-frame";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
+import { OverlayFrame } from "@/shared/components/overlays/overlay-frame";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import {
   AlertDialog,

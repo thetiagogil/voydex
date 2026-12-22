@@ -12,7 +12,7 @@ import {
   sendPlanLink,
 } from "@/modules/mainline/features/plans/planner/client/send-plan-link";
 import { Button } from "@/shared/components/ui/button";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Input } from "@/shared/components/ui/input";
 import { FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { useIsMobile } from "@/shared/hooks/use-mobile";

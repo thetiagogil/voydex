@@ -29,17 +29,17 @@ import {
   formatPokedexNumber,
 } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 import type { GamePokedexData } from "@/modules/reference/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { ResetListButton } from "@/shared/components/reset-list-button";
-import { EmptyState } from "@/shared/components/empty-state";
-import { ListBand } from "@/shared/components/list-filters";
-import { SearchControl } from "@/shared/components/search-control";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SelectControl } from "@/shared/components/select-control";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { ListBand } from "@/shared/components/rows/list-filters";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import {
   FilterSheetRow,
   FilterToolbar,
-} from "@/shared/components/filter-toolbar";
+} from "@/shared/components/rows/filter-toolbar";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 const sortOptions = [

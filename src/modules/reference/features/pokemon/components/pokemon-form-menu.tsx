@@ -3,7 +3,7 @@ import { PokemonTypeList } from "@/modules/reference/features/pokemon/components
 import {
   SelectControl,
   type SelectControlOption,
-} from "@/shared/components/select-control";
+} from "@/shared/components/fields/select-control";
 import { cn } from "@/shared/utils/cn";
 
 /*

@@ -14,9 +14,9 @@ import {
   joinStatsList,
 } from "@/modules/mainline/shared/utils/stats-format";
 import { getGameColourStyle } from "@/modules/reference/features/games/utils/game-color-styles";
-import { SectionHead } from "@/shared/components/section-head";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { Card } from "@/shared/components/ui/card";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { useHoverFocus } from "@/shared/hooks/use-hover-focus";
 import { cn } from "@/shared/utils/cn";
 import {

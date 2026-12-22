@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { BackLink } from "@/shared/components/back-link";
-import { PageBand } from "@/shared/components/page-band";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { BackLink } from "@/shared/components/actions/back-link";
+import { PageBand } from "@/shared/components/page/page-band";
 import { Card } from "@/shared/components/ui/card";
 
 type AuthFrameProps = {
