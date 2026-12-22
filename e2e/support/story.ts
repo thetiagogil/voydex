@@ -9,8 +9,14 @@ export const storyDetail = (page: Page, name: string) =>
     .getByRole("dialog", { name })
     .or(page.getByRole("region", { exact: true, name }));
 
-/* Opens every folded chapter on the Story route, so any stop can be reached. */
+/*
+ * Opens every folded chapter on the Story route, so any stop can be reached.
+ * The chapters are drawn together once the Story is read: before that none
+ * is there to open.
+ */
 export const openAllChapters = async (page: Page) => {
+  await page.locator('[data-slot="chapter-toggle"]').first().waitFor();
+
   const folded = page.locator(
     '[data-slot="chapter-toggle"][aria-expanded="false"]',
   );
