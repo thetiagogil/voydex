@@ -18,6 +18,17 @@ import { Progress } from "@/shared/components/ui/progress";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 
+import {
+  ActivitySquare,
+  ActivitySquareButton,
+  activityLevels,
+  type ActivityLevel,
+} from "@/shared/components/labels/activity-square";
+import { GradeScale } from "@/shared/components/labels/grade-scale";
+import { Logo } from "@/shared/components/labels/logo";
+import { LogoMark } from "@/shared/components/labels/logo-mark";
+import { StepNumber } from "@/shared/components/labels/step-number";
+
 import { Specimen } from "../gallery-parts";
 import type { GallerySamples } from "../gallery-types";
 
@@ -294,6 +305,86 @@ const SpinnerSample = () => (
   </Specimen>
 );
 
+const StepNumberSample = () => (
+  <Specimen label="StepNumber" note="The step you are on, then those ahead">
+    <StepNumber number={1} />
+    <StepNumber quiet number={2} />
+    <StepNumber quiet number={3} />
+  </Specimen>
+);
+
+const grades = [
+  { label: "Weak", tone: "danger" },
+  { label: "Fair", tone: "warn" },
+  { label: "Good", tone: "ok" },
+  { label: "Strong", tone: "ok" },
+] as const;
+
+const GradeScaleSample = () => (
+  <Specimen
+    label="GradeScale"
+    note="Lit up to the grade, in the grade's own colour"
+    className="flex-col flex-nowrap items-stretch"
+  >
+    {["Weak", "Fair", "Strong"].map((grade) => (
+      <div
+        key={grade}
+        className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-3"
+      >
+        <span className="copy-label">{grade}</span>
+        <GradeScale current={grade} grades={[...grades]} />
+      </div>
+    ))}
+  </Specimen>
+);
+
+const LogoSample = () => (
+  <>
+    <Specimen label="Logo" note="The mark and the name">
+      <Logo />
+    </Specimen>
+    <Specimen label="LogoMark" note="The V on its red disc">
+      <LogoMark />
+      <LogoMark className="size-18" />
+    </Specimen>
+  </>
+);
+
+/* Four weeks of a Play, one of its days a press away. */
+const activityDays: ActivityLevel[] = [
+  0, 1, 0, 2, 3, 0, 1, 1, 0, 0, 2, 2, 3, 1, 0, 0, 1, 3, 2, 0, 0, 1, 2, 0, 0, 0,
+  0, 0,
+];
+
+const ActivitySquareSample = () => (
+  <>
+    <Specimen label="a month" note="A day opens, one to come stays blank">
+      <div className="grid w-56 grid-cols-7 gap-1.5">
+        {activityDays.map((level, day) =>
+          level ? (
+            <ActivitySquareButton
+              key={day}
+              level={level}
+              aria-label={`Day ${day + 1}`}
+            />
+          ) : (
+            <ActivitySquare key={day} level={level} future={day > 23} />
+          ),
+        )}
+      </div>
+    </Specimen>
+    <Specimen label="legend" note="12px, from less to more">
+      <span className="copy-meta text-ink-2 inline-flex items-center gap-1.5">
+        Less
+        {activityLevels.map((level) => (
+          <ActivitySquare key={level} legend level={level} />
+        ))}
+        More
+      </span>
+    </Specimen>
+  </>
+);
+
 export const labelSamples: GallerySamples = {
   badge: { Sample: BadgeSample },
   "status-badge": { Sample: StatusBadgeSample },
@@ -306,4 +397,9 @@ export const labelSamples: GallerySamples = {
   progress: { Sample: ProgressSample },
   meter: { Sample: MeterSample },
   spinner: { Sample: SpinnerSample },
+
+  "activity-square": { Sample: ActivitySquareSample },
+  "grade-scale": { Sample: GradeScaleSample },
+  logo: { Sample: LogoSample },
+  "step-number": { Sample: StepNumberSample },
 };

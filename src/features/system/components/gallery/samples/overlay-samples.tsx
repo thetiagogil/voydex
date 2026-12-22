@@ -26,13 +26,28 @@ import { Field, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Toaster, twoActionToast } from "@/shared/components/ui/sonner";
 
+import { MenuOptionButton } from "@/shared/components/overlays/menu-option-button";
+import { MenuOptionContent } from "@/shared/components/overlays/menu-option-content";
+import { OfflineDataDialog } from "@/shared/components/overlays/offline-data-dialog";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/shared/components/ui/popover";
+
 import { Specimen } from "../gallery-parts";
 import type { GallerySamples } from "../gallery-types";
 import {
   AlertDialogCover,
   DropdownMenuCover,
+  OfflineDataDialogCover,
   OverlayDialogCover,
+  OverlayFrameCover,
   OverlaySheetCover,
+  PopoverCover,
   ToasterCover,
 } from "./overlay-covers";
 
@@ -187,6 +202,215 @@ const ToasterSample = () => (
   </>
 );
 
+const OverlayFrameSample = () => {
+  const [query, setQuery] = useState("");
+
+  return (
+    <Specimen
+      label="OverlayFrame"
+      note="The inside of every sheet and dialog: what stays, and what scrolls"
+    >
+      <OverlayDialog
+        title="Pick a place"
+        description="Its title, search and buttons stay while the list scrolls."
+        toolbar={
+          <SearchControl
+            ariaLabel="Search places"
+            placeholder="Search places"
+            value={query}
+            onValueChange={setQuery}
+          />
+        }
+        trigger={<Button variant="secondary">Open its parts</Button>}
+        footer={<Button>Save</Button>}
+      >
+        <div className="grid gap-2">
+          {Array.from({ length: 12 }, (_, index) => (
+            <p key={index} className="tile copy-strong">
+              Route {index + 1}
+            </p>
+          ))}
+        </div>
+      </OverlayDialog>
+    </Specimen>
+  );
+};
+
+const SheetSample = () => (
+  <Specimen label="Sheet" note="Never on its own: OverlaySheet is how it opens">
+    <OverlaySheet
+      title="The sheet primitive"
+      description="It slides in, dims the page and holds the focus."
+      trigger={<Button variant="secondary">Open it</Button>}
+    >
+      <p className="copy-body">Its frame is OverlayFrame.</p>
+    </OverlaySheet>
+  </Specimen>
+);
+
+const DialogSample = () => (
+  <Specimen
+    label="Dialog"
+    note="Never on its own: OverlayDialog is how it opens"
+  >
+    <OverlayDialog
+      title="The dialog primitive"
+      description="It opens in the middle, dims the page and holds the focus."
+      trigger={<Button variant="secondary">Open it</Button>}
+    >
+      <p className="copy-body">Its frame is OverlayFrame.</p>
+    </OverlayDialog>
+  </Specimen>
+);
+
+const SheetSectionSample = () => (
+  <>
+    <Specimen
+      label="title"
+      note="A part of a sheet, with an aside or an action"
+      className="flex-col flex-nowrap items-stretch"
+    >
+      <SheetSection
+        title="Your Plays"
+        aside="2 Plays"
+        action={<Button variant="secondary">Add</Button>}
+      >
+        <p className="tile copy-strong">Late Journey</p>
+      </SheetSection>
+    </Specimen>
+    <Specimen
+      label="label"
+      note="A smaller part inside a card"
+      className="flex-col flex-nowrap items-stretch"
+    >
+      <SheetSection heading="label" title="Found at">
+        <p className="copy-strong">Route 7, Lv. 32</p>
+      </SheetSection>
+    </Specimen>
+  </>
+);
+
+const menuOptionPicture = (
+  <AppIcon icon={appIcons.views.codex.pokemon} size="lg" />
+);
+
+const MenuOptionContentSample = () => (
+  <Specimen
+    label="MenuOptionContent"
+    note="The inside of a picker's row"
+    className="flex-col flex-nowrap items-stretch"
+  >
+    <span className="copy-strong flex items-center gap-3">
+      <MenuOptionContent
+        title="Pokémon"
+        description="Every species and form"
+        leading={menuOptionPicture}
+      />
+    </span>
+    <span className="copy-strong flex items-center gap-3">
+      <MenuOptionContent
+        muted
+        title="Moves"
+        description="Not in Voydex yet"
+        leading={<AppIcon icon={appIcons.moves.physical} size="lg" />}
+      />
+    </span>
+  </Specimen>
+);
+
+const MenuOptionButtonSample = () => {
+  const [picked, setPicked] = useState("Pokémon");
+
+  return (
+    <Specimen
+      label="MenuOptionButton"
+      note="The phone's Codex menu: the page you are on is tinted"
+      className="flex-col flex-nowrap items-stretch gap-0.5"
+    >
+      {["Pokémon", "Games"].map((title) => (
+        <MenuOptionButton
+          key={title}
+          current={picked === title}
+          onClick={() => setPicked(title)}
+        >
+          <MenuOptionContent
+            active={picked === title}
+            title={title}
+            leading={menuOptionPicture}
+          />
+        </MenuOptionButton>
+      ))}
+    </Specimen>
+  );
+};
+
+const PopoverSample = () => (
+  <Specimen label="Popover" note="A small panel by what opened it">
+    <Popover>
+      <PopoverTrigger render={<Button variant="secondary" />}>
+        Open a panel
+      </PopoverTrigger>
+      <PopoverContent>
+        <PopoverTitle>Monday</PopoverTitle>
+        <p className="copy-note text-ink-2">3 moments in Late Journey.</p>
+      </PopoverContent>
+    </Popover>
+  </Specimen>
+);
+
+const OfflineDataDialogSample = () => {
+  const [open, setOpen] = useState<"downloading" | "ready" | null>(null);
+  const shared = {
+    onDownloadNow: () => setOpen(null),
+    onOpenChange: (next: boolean) => {
+      if (!next) setOpen(null);
+    },
+  };
+
+  return (
+    <>
+      <Specimen label="downloading" note="On mobile data the rest waits">
+        <OfflineDataDialog
+          {...shared}
+          open={open === "downloading"}
+          state="downloading"
+          counts={{
+            games: { done: 10, total: 22 },
+            images: null,
+            learnsets: { done: 4, total: 22 },
+          }}
+          usageBytes={58 * 1024 * 1024}
+          waitingForWifi
+          trigger={
+            <Button variant="secondary" onClick={() => setOpen("downloading")}>
+              While it downloads
+            </Button>
+          }
+        />
+      </Specimen>
+      <Specimen label="ready" note="Everything is on the device">
+        <OfflineDataDialog
+          {...shared}
+          open={open === "ready"}
+          state="ready"
+          counts={{
+            games: { done: 22, total: 22 },
+            images: { done: 1025, total: 1025 },
+            learnsets: { done: 22, total: 22 },
+          }}
+          usageBytes={210 * 1024 * 1024}
+          waitingForWifi={false}
+          trigger={
+            <Button variant="secondary" onClick={() => setOpen("ready")}>
+              When it is ready
+            </Button>
+          }
+        />
+      </Specimen>
+    </>
+  );
+};
+
 export const overlaySamples: GallerySamples = {
   "overlay-sheet": {
     phoneHeight: 720,
@@ -209,4 +433,21 @@ export const overlaySamples: GallerySamples = {
     Sample: DropdownMenuSample,
   },
   toaster: { phoneHeight: 480, Cover: ToasterCover, Sample: ToasterSample },
+
+  dialog: { Cover: OverlayDialogCover, phoneHeight: 480, Sample: DialogSample },
+  "menu-option-button": { Sample: MenuOptionButtonSample },
+  "menu-option-content": { Sample: MenuOptionContentSample },
+  "offline-data-dialog": {
+    Cover: OfflineDataDialogCover,
+    phoneHeight: 672,
+    Sample: OfflineDataDialogSample,
+  },
+  "overlay-frame": {
+    Cover: OverlayFrameCover,
+    phoneHeight: 560,
+    Sample: OverlayFrameSample,
+  },
+  popover: { Cover: PopoverCover, phoneHeight: 320, Sample: PopoverSample },
+  sheet: { Cover: OverlaySheetCover, phoneHeight: 480, Sample: SheetSample },
+  "sheet-section": { Sample: SheetSectionSample },
 };

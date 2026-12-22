@@ -6,6 +6,17 @@ import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
 
+import { AvatarButton } from "@/shared/components/actions/avatar-button";
+import { BackLink } from "@/shared/components/actions/back-link";
+import { CornerRemoveButton } from "@/shared/components/actions/corner-remove-button";
+import { PlainButton } from "@/shared/components/actions/plain-button";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
+import { TileButton } from "@/shared/components/actions/tile-button";
+import { TagLabel } from "@/shared/components/labels/tag-label";
+import { Avatar, AvatarFallback } from "@/shared/components/ui/avatar";
+import { Card } from "@/shared/components/ui/card";
+import { toPieceHref } from "../gallery-address";
+
 import { Specimen } from "../gallery-parts";
 import type { GallerySamples } from "../gallery-types";
 
@@ -179,10 +190,121 @@ const TextLinkSample = () => (
   </>
 );
 
+const BackLinkSample = () => (
+  <>
+    <Specimen label="default" note="It says where it leads" ground="ground">
+      <BackLink href={toPieceHref("back-link")} label="All Plays" />
+    </Specimen>
+    <Specimen label="lg" note="Beside a form's main action">
+      <BackLink size="lg" href={toPieceHref("back-link")} label="Back home" />
+      <Button size="lg">Log in</Button>
+    </Specimen>
+  </>
+);
+
+const LinkSample = () => (
+  <Specimen
+    label="Link"
+    note="No look of its own: it dresses as a button, a card or a text link"
+  >
+    <Link href={toPieceHref("link")}>Plain words</Link>
+    <Link
+      href={toPieceHref("link")}
+      className={buttonVariants({ variant: "secondary" })}
+    >
+      As a button
+    </Link>
+  </Specimen>
+);
+
+const CornerRemoveButtonSample = () => (
+  <Specimen
+    label="CornerRemoveButton"
+    note="Hover the card: touch screens always show it"
+    ground="ground"
+  >
+    <Card size="sm" className="group/removable copy-strong relative">
+      Galar sweep
+      <CornerRemoveButton label="Delete Galar sweep" />
+    </Card>
+  </Specimen>
+);
+
+/* The × stays hidden until the card is hovered, so its picture draws it. */
+const CornerRemoveButtonCover = () => (
+  <Specimen label="Cover" ground="ground">
+    <Card size="sm" className="copy-strong relative">
+      Galar sweep
+      <CornerRemoveButton label="Delete" className="pointer-fine:opacity-100" />
+    </Card>
+  </Specimen>
+);
+
+const ResetListButtonSample = () => (
+  <Specimen label="ResetListButton" note="In a list with nothing left">
+    <ResetListButton />
+  </Specimen>
+);
+
+const AvatarButtonSample = () => (
+  <Specimen label="AvatarButton" note="Your icon on the top bar" ground="bar">
+    <AvatarButton aria-label="You">
+      <Avatar className="size-full">
+        <AvatarFallback className="group-hover/avatar:brightness-95">
+          A
+        </AvatarFallback>
+      </Avatar>
+    </AvatarButton>
+  </Specimen>
+);
+
+const PlainButtonSample = () => (
+  <>
+    <Specimen label="inline" note="Quiet words in a line" ground="band">
+      <p className="copy-body text-ink-2 flex gap-6">
+        <PlainButton variant="inline">Trainer Gloria</PlainButton>
+        <PlainButton variant="inline">46h 12m</PlainButton>
+      </p>
+    </Specimen>
+    <Specimen label="marks" note="A few marks that open a tip">
+      <PlainButton variant="marks" aria-label="Level up at night">
+        <AppIcon icon={appIcons.product.levelUp} />
+        <AppIcon icon={appIcons.product.timeNight} />
+      </PlainButton>
+    </Specimen>
+  </>
+);
+
+const TileButtonSample = () => (
+  <Specimen label="TileButton" note="A region in Statistics">
+    <div className="grid w-64 grid-cols-2 gap-2">
+      <TileButton>
+        <b className="copy-strong">Galar</b>
+        <TagLabel>3 Plays</TagLabel>
+      </TileButton>
+      <TileButton>
+        <b className="copy-strong">Johto</b>
+        <TagLabel>1 Play</TagLabel>
+      </TileButton>
+    </div>
+  </Specimen>
+);
+
 export const actionSamples: GallerySamples = {
   "main-button": { Sample: MainButtonSample },
   button: { Sample: ButtonSample },
   "button-link": { Sample: ButtonLinkSample },
   "button-group": { Sample: ButtonGroupSample },
   "text-link": { Sample: TextLinkSample },
+
+  "avatar-button": { Sample: AvatarButtonSample },
+  "back-link": { Sample: BackLinkSample },
+  "corner-remove-button": {
+    Cover: CornerRemoveButtonCover,
+    Sample: CornerRemoveButtonSample,
+  },
+  link: { Sample: LinkSample },
+  "plain-button": { Sample: PlainButtonSample },
+  "reset-list-button": { Sample: ResetListButtonSample },
+  "tile-button": { Sample: TileButtonSample },
 };

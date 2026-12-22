@@ -171,7 +171,7 @@ export const surfaces: CatalogueFamily = {
         "TableCell",
         "TableCaption",
       ],
-      options: ["Quiet chrome, no row hairlines"],
+      options: ["Quiet heads, a hairline between rows"],
       phone: "Scrolls sideways where it is too wide. Nothing else changes.",
       never: ["A raw `table`"],
     },

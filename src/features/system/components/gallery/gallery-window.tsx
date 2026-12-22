@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { cn } from "@/shared/utils/cn";
+
 import { toFrameHref } from "./gallery-address";
 import { OneLook, useLookLabels } from "./gallery-looks";
 import type { GallerySample } from "./gallery-types";
@@ -18,7 +20,7 @@ const isPieceHeight = (data: unknown): data is PieceHeight =>
 export const GalleryFrame = ({
   id,
   look,
-  sample: { Sample },
+  sample: { framed, Sample },
 }: {
   id: string;
   look?: string;
@@ -47,10 +49,20 @@ export const GalleryFrame = ({
   }, [id]);
 
   return (
-    <main ref={pieceRef} className="grid gap-4 p-4">
-      {/* Next's own development badge would cover a small frame. */}
-      <style>{"nextjs-portal { display: none }"}</style>
-      <OneLook {...looks} look={look}>
+    <main
+      ref={pieceRef}
+      className={framed ? "flex min-h-dvh flex-col" : "grid gap-4 p-4"}
+    >
+      {/*
+       * Next's own development badge would cover a small frame, and a phone's
+       * scrollbar takes no room.
+       */}
+      <style>
+        {
+          "nextjs-portal { display: none } html { scrollbar-gutter: auto } html { scrollbar-width: none }"
+        }
+      </style>
+      <OneLook {...looks} look={look} place={framed ? "window" : "open"}>
         <Sample />
       </OneLook>
     </main>
@@ -58,19 +70,22 @@ export const GalleryFrame = ({
 };
 
 /*
- * A piece in a real 390px window, so every phone rule applies as it does on
- * a phone.
+ * A piece in a real window, 390px wide for a phone, so every rule for that
+ * screen applies as it does there.
  */
-export const GalleryPhone = ({
+export const GalleryWindow = ({
   id,
   look,
   name,
-  phoneHeight,
+  screen,
+  windowHeight,
 }: {
   id: string;
   look?: string;
   name: string;
-  phoneHeight?: number;
+  screen: "desktop" | "phone";
+  /* As tall as its look without it. */
+  windowHeight?: number;
 }) => {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(160);
@@ -94,10 +109,13 @@ export const GalleryPhone = ({
   return (
     <iframe
       ref={frameRef}
-      aria-label={`${name} on a phone`}
+      aria-label={`${name} on a ${screen}`}
       src={toFrameHref(id, look)}
-      style={{ height: phoneHeight ?? height }}
-      className="border-line bg-bg box-content w-97.5 max-w-full rounded-lg border"
+      style={{ height: windowHeight ?? height }}
+      className={cn(
+        "border-line bg-bg max-w-full rounded-lg border",
+        screen === "phone" ? "box-content w-97.5" : "w-full",
+      )}
     />
   );
 };

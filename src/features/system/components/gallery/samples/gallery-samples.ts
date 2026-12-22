@@ -1,4 +1,4 @@
-import type { GallerySample, GallerySamples } from "../gallery-types";
+import type { GallerySamples } from "../gallery-types";
 import { actionSamples } from "./action-samples";
 import { choiceSamples } from "./choice-samples";
 import { fieldSamples } from "./field-samples";
@@ -9,7 +9,8 @@ import { rowSamples } from "./row-samples";
 import { surfaceSamples } from "./surface-samples";
 import { tipSamples } from "./tip-samples";
 
-const gallerySamples: GallerySamples = {
+/* The looks of the shared pieces, by family. */
+export const gallerySamples: GallerySamples = {
   ...actionSamples,
   ...choiceSamples,
   ...fieldSamples,
@@ -20,9 +21,3 @@ const gallerySamples: GallerySamples = {
   ...surfaceSamples,
   ...tipSamples,
 };
-
-export const sampledIds = Object.keys(gallerySamples);
-
-/* A piece's live looks, or none while nobody has drawn them. */
-export const findSample = (id: string): GallerySample | undefined =>
-  gallerySamples[id];

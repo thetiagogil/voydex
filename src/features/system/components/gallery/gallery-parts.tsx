@@ -9,11 +9,16 @@ import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { useLook } from "./gallery-looks";
 
 /* What a specimen sits on, so each look is judged on the surface it meets. */
-type GalleryGround = "action" | "band" | "card" | "ground";
+type GalleryGround = "action" | "band" | "bar" | "card" | "ground";
+
+/* The red top bar, with the inks its links read. */
+const barClassName =
+  "bg-band-deep text-white [--bar-brand:var(--surface)] [--bar-current-ink:var(--action-ink)] [--bar-hover:rgb(255_255_255/0.18)] [--bar-ink-2:#fff] [--bar-ink:#fff] [--focus:var(--surface)]";
 
 const groundClassNames: Record<GalleryGround, string> = {
   action: "bg-action text-white",
   band: "bg-band",
+  bar: barClassName,
   card: "bg-surface shadow-card",
   ground: "bg-bg border-line border",
 };
@@ -25,6 +30,7 @@ const groundClassNames: Record<GalleryGround, string> = {
 const coverClassNames: Record<GalleryGround, string> = {
   action: "bg-action text-white",
   band: "bg-band",
+  bar: barClassName,
   card: "",
   ground: "bg-band",
 };
@@ -103,6 +109,7 @@ export const Specimen = ({
   const place = useLook(label);
 
   if (place === "hidden") return null;
+  if (place === "window") return children;
 
   if (place === "cover") {
     return (

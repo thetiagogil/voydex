@@ -141,14 +141,13 @@ test("opens a sheet inside the phone's window alone", async ({ page }) => {
   await expect(phone.getByRole("dialog")).toHaveCount(0);
 });
 
-test("opens a piece nobody has drawn on its words", async ({ page }) => {
-  await page.goto("/gallery?piece=field-grid");
+test("draws a bar in a phone window of its own", async ({ page }) => {
+  await page.goto("/gallery?piece=bottom-tab-bar");
 
-  await expect(page.getByText("No picture yet")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Options" })).toHaveAttribute(
-    "aria-expanded",
-    "true",
-  );
+  const phone = page.frameLocator("iframe");
+
+  await expect(phone.getByRole("navigation").first()).toBeVisible();
+  await expect(page.locator("[role=group][aria-label=Screen]")).toHaveCount(0);
 });
 
 test("fits every picture in its card", async ({ page }) => {
@@ -169,6 +168,23 @@ test("fits every picture in its card", async ({ page }) => {
       )
       .toBeLessThanOrEqual(1);
   }
+});
+
+test("keeps a picture as big as its card allows, with less motion too", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/gallery?family=pokemon-and-games");
+  const pokemonCard = page
+    .locator("[data-slot=gallery-card]")
+    .filter({ hasText: "A Pokémon you look up" })
+    .locator(".plain-card")
+    .first();
+
+  /* 128px wide on a page, so more than half of that here. */
+  await expect
+    .poll(async () => (await pokemonCard.boundingBox())?.width ?? 0)
+    .toBeGreaterThan(70);
 });
 
 test("picks a family and a piece on a phone, with no sideways scroll @phone", async ({

@@ -11,9 +11,11 @@ import { readAddress } from "./gallery-address";
 import { GalleryFamily } from "./gallery-family";
 import { foundations } from "./gallery-foundations";
 import { GalleryNav } from "./gallery-nav";
-import { GalleryFrame } from "./gallery-phone";
+import { GalleryFrame } from "./gallery-window";
 import { GalleryPiece } from "./gallery-piece";
-import { findSample } from "./samples/gallery-samples";
+import { SamplesContext, useSample } from "./gallery-sample";
+import type { GallerySamples } from "./gallery-types";
+import { gallerySamples } from "./samples/gallery-samples";
 
 /* The families, then what every one of them is drawn with. */
 const places = [...catalogue, ...foundations];
@@ -29,7 +31,7 @@ const findPiece = (id: string | null) => {
 
 const GalleryView = () => {
   const address = readAddress(useSearchParams());
-  const framed = address.frame ? findSample(address.frame) : undefined;
+  const framed = useSample(address.frame);
 
   if (address.frame && framed) {
     return (
@@ -74,8 +76,15 @@ const GalleryView = () => {
  * its own with a switch for its looks. A change to a piece is reviewed here
  * before it reaches a screen. Shown only while developing.
  */
-export const ComponentGallery = () => (
-  <Suspense>
-    <GalleryView />
-  </Suspense>
+export const ComponentGallery = ({
+  samples,
+}: {
+  /* The product's own pieces, which only the route can reach. */
+  samples: GallerySamples;
+}) => (
+  <SamplesContext value={{ ...gallerySamples, ...samples }}>
+    <Suspense>
+      <GalleryView />
+    </Suspense>
+  </SamplesContext>
 );
