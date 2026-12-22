@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
 
+import { appRoutes } from "@/config/routes";
 import {
   getMainlinePlayMarkedPath,
   getMainlinePlayNavigationState,
+  getMainlinePlayProgressViews,
+  getMainlinePlayTabChange,
+  getMainlinePlayTeamViews,
 } from "@/modules/mainline/features/plays/hub/shell/mainline-play-navigation-model";
 
 const playId = "00000000-0000-4000-8000-000000000001";
@@ -166,5 +170,44 @@ describe("getMainlinePlayMarkedPath", () => {
     expect(
       getMainlinePlayMarkedPath(analysis, { from: story, href: story }),
     ).toBe(analysis);
+  });
+});
+
+describe("getMainlinePlayTabChange", () => {
+  const pathOf = (href: string) => href.split("?")[0] ?? href;
+  /* Every page, as the tabs and their menus list them. */
+  const pages = [
+    appRoutes.mainlinePlay(playId),
+    ...getMainlinePlayTeamViews(playId).map(({ href }) => href),
+    ...getMainlinePlayProgressViews(playId, {
+      collectiblesAvailable: true,
+      storyTracked: true,
+    }).map(({ href }) => href),
+    appRoutes.mainlinePlayHistory(playId),
+    appRoutes.mainlinePlaySettings(playId),
+  ];
+
+  it("slides toward the tab picked, for every pair of tabs", () => {
+    pages.forEach((from, current) =>
+      pages.forEach((href, picked) => {
+        if (current === picked) return;
+
+        expect(getMainlinePlayTabChange(pathOf(from), href, playId)).toEqual([
+          "page",
+          picked > current ? "tab-forward" : "tab-back",
+        ]);
+      }),
+    );
+  });
+
+  it("is a plain page change for the tab you are on, or from elsewhere", () => {
+    const history = appRoutes.mainlinePlayHistory(playId);
+
+    expect(getMainlinePlayTabChange(pathOf(history), history, playId)).toEqual([
+      "page",
+    ]);
+    expect(getMainlinePlayTabChange("/app/plays", history, playId)).toEqual([
+      "page",
+    ]);
   });
 });

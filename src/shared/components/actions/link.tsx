@@ -23,3 +23,14 @@ export const Link = ({ prefetch, transitionTypes, ...props }: LinkProps) => (
 
 /* The transition type every link's page change carries. */
 export const pageChange = ["page"];
+
+/*
+ * The types a tab's page change carries, from the places of the current tab
+ * and the picked one in their row: the band stays still and what is under it
+ * slides the way the pick lies (`app-base.css`). With no current tab, or the
+ * same one, it is a plain page change.
+ */
+export const getTabChange = (current: number, picked: number) =>
+  current < 0 || picked < 0 || current === picked
+    ? pageChange
+    : [...pageChange, picked > current ? "tab-forward" : "tab-back"];

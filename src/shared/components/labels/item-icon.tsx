@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { cn } from "@/shared/utils/cn";
+import { showBeforeLoaded } from "@/shared/utils/show-before-loaded";
 
 /*
  * An item's picture: its sprite, or a stand-in by kind (a Poké Ball, or a box
@@ -35,6 +36,7 @@ export const ItemIcon = ({
         data-item={name}
         loading="lazy"
         onError={() => setFailedSrc(src)}
+        onLoad={showBeforeLoaded}
         // A sprite that failed before React hydrated never fires onError.
         ref={(image) => {
           if (image?.complete && !image.naturalWidth) {

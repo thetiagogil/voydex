@@ -9,6 +9,7 @@ import {
   getMainlinePlayMarkedPath,
   getMainlinePlayNavigationState,
   getMainlinePlayProgressViews,
+  getMainlinePlayTabChange,
   getMainlinePlayTeamViews,
   type MainlinePlayPickedTab,
   type MainlinePlayProgressView,
@@ -130,6 +131,12 @@ export const MainlinePlayNavigation = ({
 
     setPicked({ from: pathname, href });
   };
+  /* What every tab's link carries: where it goes, its pick and its slide. */
+  const tabTo = (href: string) => ({
+    href,
+    onClick: pick(href),
+    transitionTypes: getMainlinePlayTabChange(pathname, href, playId),
+  });
   const teamViews = getMainlinePlayTeamViews(playId).map((view) => ({
     ...view,
     ...teamViewDetails[view.value],
@@ -162,12 +169,7 @@ export const MainlinePlayNavigation = ({
       <NavigationMenuItem>
         <NavigationMenuControlLink
           active={state.activeSection === "overview"}
-          render={
-            <Link
-              href={appRoutes.mainlinePlay(playId)}
-              onClick={pick(appRoutes.mainlinePlay(playId))}
-            />
-          }
+          render={<Link {...tabTo(appRoutes.mainlinePlay(playId))} />}
           className="justify-center px-4"
         >
           Overview
@@ -188,7 +190,7 @@ export const MainlinePlayNavigation = ({
               active={state.activeTeamView === view.value}
               description={view.description}
               leading={<AppIcon icon={view.icon} size="md" />}
-              render={<Link href={view.href} onClick={pick(view.href)} />}
+              render={<Link {...tabTo(view.href)} />}
               title={view.label}
             />
           ))}
@@ -209,7 +211,7 @@ export const MainlinePlayNavigation = ({
               active={state.activeProgressView === view.value}
               description={view.description}
               leading={<AppIcon icon={view.icon} size="md" />}
-              render={<Link href={view.href} onClick={pick(view.href)} />}
+              render={<Link {...tabTo(view.href)} />}
               title={view.label}
             />
           ))}
@@ -219,12 +221,7 @@ export const MainlinePlayNavigation = ({
       <NavigationMenuItem>
         <NavigationMenuControlLink
           active={state.activeSection === "history"}
-          render={
-            <Link
-              href={appRoutes.mainlinePlayHistory(playId)}
-              onClick={pick(appRoutes.mainlinePlayHistory(playId))}
-            />
-          }
+          render={<Link {...tabTo(appRoutes.mainlinePlayHistory(playId))} />}
           className="justify-center px-4"
         >
           History
@@ -234,12 +231,7 @@ export const MainlinePlayNavigation = ({
       <NavigationMenuItem>
         <NavigationMenuControlLink
           active={state.activeSection === "settings"}
-          render={
-            <Link
-              href={appRoutes.mainlinePlaySettings(playId)}
-              onClick={pick(appRoutes.mainlinePlaySettings(playId))}
-            />
-          }
+          render={<Link {...tabTo(appRoutes.mainlinePlaySettings(playId))} />}
           className="justify-center px-4"
         >
           Settings

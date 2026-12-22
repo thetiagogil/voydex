@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/shared/components/actions/link";
+import { getTabChange, Link } from "@/shared/components/actions/link";
 import { type CSSProperties, type ReactNode, useRef } from "react";
 
 import { IconTip } from "@/shared/components/tips/icon-tip";
@@ -150,6 +150,9 @@ export const SegmentedControl = <TValue extends string>({
       ? "strong"
       : (selectedToneProp ?? (variant === "segment" ? "strong" : "soft"));
   const isNavigation = options.some((option) => option.href !== undefined);
+  /* Tabs slide the page under them the way the pick lies. */
+  const isTabs = variant === "tabs" || variant === "quiet-tabs";
+  const currentIndex = options.findIndex((option) => option.value === value);
   const Container = isNavigation ? "nav" : "div";
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -188,7 +191,7 @@ export const SegmentedControl = <TValue extends string>({
         className,
       )}
     >
-      {options.map((option) => {
+      {options.map((option, index) => {
         const { ariaCurrent, isActive, isDisabled, isSelected } =
           getSegmentedOptionState(option, value);
         const optionClassName = cn(
@@ -351,6 +354,9 @@ export const SegmentedControl = <TValue extends string>({
             key={option.value}
             href={option.href}
             scroll={false}
+            transitionTypes={
+              isTabs ? getTabChange(currentIndex, index) : undefined
+            }
             aria-current={ariaCurrent}
             className={optionClassName}
           >

@@ -49,6 +49,7 @@ export const BottomTab = ({
   isCurrent,
   label,
   onClick,
+  transitionTypes,
 }: {
   /* What the tab carries besides its name, read after it (the offline status). */
   detail?: string;
@@ -57,10 +58,13 @@ export const BottomTab = ({
   isCurrent: boolean;
   label: string;
   onClick?: () => void;
+  /* Which way its page slides in (`getTabChange`); without it, it fades. */
+  transitionTypes?: string[];
 }) => (
   <Link
     href={href}
     onClick={onClick}
+    transitionTypes={transitionTypes}
     aria-current={isCurrent ? "page" : undefined}
     className={bottomTabClassName(isCurrent)}
   >
