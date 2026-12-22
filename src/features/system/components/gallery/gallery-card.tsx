@@ -61,7 +61,7 @@ const CardPicture = ({
         ref={pictureRef}
         className="flex shrink-0 grow flex-col transition-none"
       >
-        <OneLook {...looks} isCover>
+        <OneLook {...looks} place="cover">
           <Picture />
         </OneLook>
       </div>

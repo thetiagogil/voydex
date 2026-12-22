@@ -11,7 +11,7 @@ import { readAddress } from "./gallery-address";
 import { GalleryFamily } from "./gallery-family";
 import { foundations } from "./gallery-foundations";
 import { GalleryNav } from "./gallery-nav";
-import { GalleryFrame } from "./gallery-phone";
+import { GalleryFrame } from "./gallery-window";
 import { GalleryPiece } from "./gallery-piece";
 import { SamplesContext, useSample } from "./gallery-sample";
 import type { GallerySamples } from "./gallery-types";
