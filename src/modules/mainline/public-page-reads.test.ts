@@ -50,6 +50,10 @@ vi.mock(
   "@/modules/mainline/features/collection/client/collection-page-query",
   () => ({ collectionPageRead: reads.read("collection") }),
 );
+vi.mock(
+  "@/modules/mainline/features/library/client/library-page-query",
+  () => ({ libraryPageRead: reads.read("library") }),
+);
 vi.mock("@/modules/mainline/features/plays/hub/client/play-page-reads", () => ({
   playPageReads: (playId: string) => ({
     overview: reads.read(`overview:${playId}`),
@@ -94,12 +98,13 @@ describe("prepareMainlineTabs", () => {
       "collection",
       "shell:play-1",
       "overview:play-1",
+      "library",
     ]) {
       await vi.waitFor(() => expect(started.at(-1)).toBe(key));
       finish(key);
     }
 
-    expect(started).toHaveLength(8);
+    expect(started).toHaveLength(9);
   });
 
   it("waits for Plays even when Home is ready first, so a phone opens on a finished tab", async () => {
