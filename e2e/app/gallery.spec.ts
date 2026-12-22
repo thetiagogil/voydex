@@ -204,3 +204,60 @@ test("picks a family and a piece on a phone, with no sideways scroll @phone", as
   await expect(page.getByRole("group", { name: "Screen" })).toBeHidden();
   expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0);
 });
+
+test("keeps a confirm open while it works, and says why it failed @phone", async ({
+  page,
+}) => {
+  await page.goto("/gallery?piece=confirm-dialog");
+  await page
+    .getByRole("group", { name: "Look" })
+    .getByText("When it fails", { exact: true })
+    .click();
+  const trigger = page.getByRole("button", { exact: true, name: "Delete tag" });
+  await trigger.click();
+  const confirm = page.getByRole("alertdialog", { name: "Delete Nuzlocke?" });
+  await confirm.getByRole("button", { name: "Delete tag" }).click();
+
+  /* No way out until it has answered. */
+  await expect(confirm.getByRole("button", { name: "Keep it" })).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(confirm.getByRole("alert")).toHaveText(
+    "That didn't work. Try again.",
+  );
+
+  /* Asked again, it starts clean. */
+  await page.keyboard.press("Escape");
+  await expect(confirm).toBeHidden();
+  await trigger.click();
+  await expect(confirm).toBeVisible();
+  await expect(confirm.getByRole("alert")).toHaveCount(0);
+});
+
+test("keeps a confirm's words in its middle on a phone @phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 844, width: 390 });
+  await page.goto("/gallery?piece=confirm-dialog");
+  await page.getByRole("button", { exact: true, name: "Delete Play" }).click();
+  const confirm = page.getByRole("alertdialog", { name: "Delete this Play?" });
+
+  /* The X in the corner never pushes them to one side. */
+  await expect
+    .poll(() =>
+      confirm.evaluate((dialog) => {
+        const middle = (box: DOMRect) => box.left + box.width / 2;
+        const words = document.createRange();
+
+        return [...dialog.querySelectorAll("h2, p, button:not(.absolute)")].map(
+          (part) => {
+            words.selectNodeContents(part);
+            return Math.abs(
+              middle(words.getBoundingClientRect()) -
+                middle(dialog.getBoundingClientRect()),
+            );
+          },
+        );
+      }),
+    )
+    .toEqual(Array(4).fill(expect.closeTo(0, 0)));
+});

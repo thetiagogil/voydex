@@ -1,16 +1,7 @@
 "use client";
 
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/shared/components/ui/alert-dialog";
-import { Button } from "@/shared/components/ui/button";
+import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* A planned Pokémon as the switch dialog lists it. */
@@ -84,17 +75,24 @@ export const PlannerSwitchDialog = ({
   removed: PlannerSwitchPokemon[];
   versionGroupName: string;
 }) => (
-  <AlertDialog open={open} onOpenChange={onOpenChange}>
-    <AlertDialogContent>
-      <AlertDialogHeader>
-        <AlertDialogTitle>Switch game?</AlertDialogTitle>
-        <AlertDialogDescription>
-          {removed.length || changed.length
-            ? "Not everything on this team is in"
-            : "Your team moves as it is to"}
-          <b className="text-ink block font-extrabold">{versionGroupName}</b>
-        </AlertDialogDescription>
-      </AlertDialogHeader>
+  <ConfirmDialog
+    open={open}
+    onOpenChange={onOpenChange}
+    tone="default"
+    title="Switch game?"
+    description={
+      <>
+        {removed.length || changed.length
+          ? "Not everything on this team is in"
+          : "Your team moves as it is to"}
+        <b className="text-ink block font-extrabold">{versionGroupName}</b>
+      </>
+    }
+    cancelLabel="Keep this game"
+    confirmLabel="Switch game"
+    onConfirm={onConfirm}
+  >
+    {removed.length || changed.length ? (
       <div className="grid gap-4">
         {removed.length ? (
           <SwitchList pokemon={removed} title="Leaves the team" />
@@ -103,12 +101,6 @@ export const PlannerSwitchDialog = ({
           <SwitchList pokemon={changed} title="Loses part of its build" />
         ) : null}
       </div>
-      <AlertDialogFooter>
-        <AlertDialogCancel>Keep this game</AlertDialogCancel>
-        <Button type="button" onClick={onConfirm}>
-          Switch game
-        </Button>
-      </AlertDialogFooter>
-    </AlertDialogContent>
-  </AlertDialog>
+    ) : null}
+  </ConfirmDialog>
 );

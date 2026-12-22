@@ -242,14 +242,21 @@ const sourceRules = [
   /*
    * The overlay rule (Design System, Dialog or sheet): every sheet is an
    * `OverlaySheet` and every dialog an `OverlayDialog`, so the title, corner
-   * close, footer and scrolling match. Only an `AlertDialog` confirm builds
-   * on its own content.
+   * close, footer and scrolling match. A yes-or-no question is a
+   * `ConfirmDialog`.
    */
   {
     label:
-      "a sheet or dialog built on the primitive's content (use OverlaySheet or OverlayDialog)",
-    pattern: /<(?:Dialog|Sheet)Content\b/,
+      "a sheet or dialog built on the primitive's content (use OverlaySheet, OverlayDialog or ConfirmDialog)",
+    pattern: /<(?:AlertDialog|Dialog|Sheet)Content\b/,
     allow: [
+      path.join(
+        "src",
+        "shared",
+        "components",
+        "overlays",
+        "confirm-dialog.tsx",
+      ),
       path.join(
         "src",
         "shared",

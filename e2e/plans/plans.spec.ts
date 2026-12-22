@@ -940,7 +940,18 @@ test.describe("Team Planner", () => {
       name: "Remove Charizard?",
     });
     await expect(confirm).toBeVisible();
+    /* It keeps its words while it fades out. */
+    const changes = await confirm.evaluateHandle((dialog) => {
+      const seen: string[] = [];
+      new MutationObserver(() => seen.push(dialog.textContent)).observe(
+        dialog,
+        { characterData: true, childList: true, subtree: true },
+      );
+      return seen;
+    });
     await confirm.getByRole("button", { name: "Keep it" }).click();
+    await expect(page.getByRole("alertdialog")).toHaveCount(0);
+    expect(await changes.jsonValue()).toEqual([]);
     await expect(
       page
         .getByRole("region", { name: "Your team" })

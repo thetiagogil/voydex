@@ -3,14 +3,8 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
-import { OverlayFrame } from "@/shared/components/overlays/overlay-frame";
 import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-} from "@/shared/components/ui/alert-dialog";
 import { Button } from "@/shared/components/ui/button";
 import { DialogClose } from "@/shared/components/ui/dialog";
 import { SheetClose } from "@/shared/components/ui/sheet";
@@ -66,7 +60,6 @@ export const StoryMilestoneEditor = ({
    */
   returnTo?: () => HTMLElement | null;
 }) => {
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const usesBottomSheet = useBottomSheetLayout();
   const [state, formAction] = useActionState(
     updateStoryMilestoneAction,
@@ -141,37 +134,9 @@ export const StoryMilestoneEditor = ({
     );
   }
 
-  if (intent === "incomplete") {
-    return (
-      /* A confirm stays an AlertDialog; its inside is the dialog's frame. */
-      <AlertDialog open={isOpen} onOpenChange={onOpenChange}>
-        <AlertDialogContent
-          className="flex max-h-[85dvh] flex-col gap-0 overflow-hidden p-0 sm:max-w-lg"
-          initialFocus={titleRef}
-          finalFocus={returnFocus}
-        >
-          <OverlayFrame
-            placement="dialog"
-            titleRef={titleRef}
-            title={copy.title}
-            description={copy.description}
-            form={{ action: formAction }}
-            footer={
-              <>
-                <AlertDialogCancel type="button">Cancel</AlertDialogCancel>
-                {submit}
-              </>
-            }
-          >
-            {fields}
-          </OverlayFrame>
-        </AlertDialogContent>
-      </AlertDialog>
-    );
-  }
-
   return (
     <OverlayDialog
+      role={intent === "incomplete" ? "alertdialog" : undefined}
       open={isOpen}
       onOpenChange={onOpenChange}
       finalFocus={returnFocus}

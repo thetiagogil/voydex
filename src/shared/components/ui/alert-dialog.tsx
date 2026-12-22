@@ -97,8 +97,12 @@ const AlertDialogHeader = ({
     <div
       data-slot="alert-dialog-header"
       className={cn(
-        /* Room for the close button in the corner. */
-        "grid grid-rows-[auto_1fr] place-items-center gap-1.5 pr-8 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
+        /*
+         * Room for the close button in the corner. Centred on a phone, only
+         * the title is level with it, so the title keeps the room on both
+         * sides and stays in the middle.
+         */
+        "grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4 max-sm:*:data-[slot=alert-dialog-title]:px-8 sm:pr-8 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
         className,
       )}
       {...props}

@@ -6,15 +6,7 @@ import { SystemState } from "@/features/system/components/system-state";
 import type { DeviceProblem } from "@/platform/local-db/prepare-device";
 import { forgetReleaseCopy } from "@/platform/offline/release-copy";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/shared/components/ui/alert-dialog";
+import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 import { Button } from "@/shared/components/ui/button";
 
 const problemCopy: Record<
@@ -68,32 +60,15 @@ const StartFreshButton = ({ onConfirm }: { onConfirm: () => void }) => {
       <Button type="button" variant="destructive" onClick={() => setOpen(true)}>
         Start fresh
       </Button>
-      <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              Delete the Plays on this device?
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              Everything Voydex saved on this device goes. This can&apos;t be
-              undone.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Keep them</AlertDialogCancel>
-            <Button
-              type="button"
-              variant="destructive"
-              onClick={() => {
-                setOpen(false);
-                onConfirm();
-              }}
-            >
-              Delete and start fresh
-            </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmDialog
+        open={open}
+        onOpenChange={setOpen}
+        title="Delete the Plays on this device?"
+        description="Everything Voydex saved on this device goes. This can't be undone."
+        cancelLabel="Keep them"
+        confirmLabel="Delete and start fresh"
+        onConfirm={onConfirm}
+      />
     </>
   );
 };

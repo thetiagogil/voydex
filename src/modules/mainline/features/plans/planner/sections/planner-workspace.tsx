@@ -613,8 +613,6 @@ export const PlannerWorkspace = ({
           if (confirmRemoveIndex !== null) {
             team.removeSlot(confirmRemoveIndex);
           }
-
-          setConfirmRemoveIndex(null);
         }}
       />
 
@@ -673,7 +671,6 @@ export const PlannerWorkspace = ({
         onConfirm={() => {
           setIsUnlocked(true);
           pendingEdit?.();
-          setPendingEdit(null);
         }}
       />
 
@@ -692,8 +689,6 @@ export const PlannerWorkspace = ({
               pendingSwitch.versionGameSlug,
             );
           }
-
-          setPendingSwitch(null);
         }}
         versionGroupName={pendingSwitch?.versionGroupName ?? ""}
       />

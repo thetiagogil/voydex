@@ -149,6 +149,11 @@ const cases = [
     "a sheet or dialog built on the primitive's content",
   ],
   [
+    "src/modules/mainline/own-confirm.tsx",
+    "<AlertDialogContent>Delete it?</AlertDialogContent>",
+    "a sheet or dialog built on the primitive's content",
+  ],
+  [
     "src/shared/components/overlays/overlay-sheet.tsx",
     "<SheetContent>{children}</SheetContent>",
     null,

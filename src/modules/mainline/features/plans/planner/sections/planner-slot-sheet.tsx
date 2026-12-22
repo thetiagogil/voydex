@@ -38,15 +38,7 @@ import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { SlotPicker } from "@/shared/components/choices/slot-picker";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 import { Textarea } from "@/shared/components/ui/textarea";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/shared/components/ui/alert-dialog";
+import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 
 type PlannerSlotSheetProps = {
   /* What each ability does in the version group, by its id. */
@@ -361,30 +353,15 @@ export const PlannerSlotSheet = ({
         </div>
       </fieldset>
 
-      <AlertDialog open={isDiscardOpen} onOpenChange={setIsDiscardOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Discard your changes?</AlertDialogTitle>
-            <AlertDialogDescription>
-              You changed {pokemon.name} without saving. Closing now keeps it as
-              it was.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Keep editing</AlertDialogCancel>
-            <Button
-              type="button"
-              variant="destructive"
-              onClick={() => {
-                setIsDiscardOpen(false);
-                onClose();
-              }}
-            >
-              Discard changes
-            </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmDialog
+        open={isDiscardOpen}
+        onOpenChange={setIsDiscardOpen}
+        title="Discard your changes?"
+        description={`You changed ${pokemon.name} without saving. Closing now keeps it as it was.`}
+        cancelLabel="Keep editing"
+        confirmLabel="Discard changes"
+        onConfirm={onClose}
+      />
     </OverlaySheet>
   );
 };

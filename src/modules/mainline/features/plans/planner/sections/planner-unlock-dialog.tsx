@@ -1,16 +1,7 @@
 "use client";
 
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/shared/components/ui/alert-dialog";
-import { Button } from "@/shared/components/ui/button";
+import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 
 /*
  * A Plan that Plays follow opens locked: the first edit asks here, saying
@@ -27,23 +18,19 @@ export const PlannerUnlockDialog = ({
   onOpenChange: (open: boolean) => void;
   open: boolean;
 }) => (
-  <AlertDialog open={open} onOpenChange={onOpenChange}>
-    <AlertDialogContent>
-      <AlertDialogHeader>
-        <AlertDialogTitle>Unlock this Plan?</AlertDialogTitle>
-        <AlertDialogDescription>
-          {followerCount === 1
-            ? "A Play follows it. When you save, that Play compares against the changed Plan."
-            : `${followerCount} Plays follow it. When you save, each of them compares against the changed Plan.`}
-        </AlertDialogDescription>
-      </AlertDialogHeader>
-      <AlertDialogFooter>
-        <AlertDialogCancel>Keep it locked</AlertDialogCancel>
-        <Button type="button" onClick={onConfirm}>
-          <AppIcon icon={appIcons.actions.unlock} inline="start" />
-          Unlock
-        </Button>
-      </AlertDialogFooter>
-    </AlertDialogContent>
-  </AlertDialog>
+  <ConfirmDialog
+    open={open}
+    onOpenChange={onOpenChange}
+    tone="default"
+    title="Unlock this Plan?"
+    description={
+      followerCount === 1
+        ? "A Play follows it. When you save, that Play compares against the changed Plan."
+        : `${followerCount} Plays follow it. When you save, each of them compares against the changed Plan.`
+    }
+    cancelLabel="Keep it locked"
+    icon={<AppIcon icon={appIcons.actions.unlock} inline="start" />}
+    confirmLabel="Unlock"
+    onConfirm={onConfirm}
+  />
 );

@@ -43,6 +43,8 @@ type OverlayDialogBaseProps = {
   initialFocus?: DialogContentProps["initialFocus"];
   onOpenChange?: (open: boolean) => void;
   open?: boolean;
+  /* `alertdialog` for a form that asks before something is lost. */
+  role?: "alertdialog";
   size?: OverlayDialogSize;
   /* The element that opens the dialog, through `render`. */
   trigger?: ReactElement;
@@ -69,7 +71,7 @@ export type OverlayDialogProps =
  * The one dialog, for something quick: a name, a rule's details, a short
  * form. It is centred at every width, with the same title, corner close,
  * scrolling body and footer as the sheet. A confirm that only asks yes or no
- * stays an `AlertDialog`.
+ * is a `ConfirmDialog`.
  */
 export const OverlayDialog = (props: OverlayDialogProps) => {
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -81,6 +83,7 @@ export const OverlayDialog = (props: OverlayDialogProps) => {
     initialFocus,
     onOpenChange,
     open,
+    role,
     size = "md",
     trigger,
   } = props;
@@ -90,6 +93,7 @@ export const OverlayDialog = (props: OverlayDialogProps) => {
     <Dialog open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       {trigger ? <DialogTrigger render={trigger} /> : null}
       <DialogContent
+        {...(role ? { role } : null)}
         aria-label={bare ? props.label : undefined}
         fullScreenOnPhone={fullScreenOnPhone}
         showCloseButton={!bare}

@@ -8,15 +8,7 @@ import { appRoutes } from "@/config/routes";
 import { RestorePlayButton } from "@/modules/mainline/features/plays/shared/components/restore-play-button";
 import { setPlayArchivedAction } from "@/modules/mainline/features/plays/shared/client/play-archive-action";
 import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/shared/components/ui/alert-dialog";
+import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 import { Button } from "@/shared/components/ui/button";
 import { SettingsRow } from "@/shared/components/rows/settings-row";
 
@@ -38,9 +30,7 @@ export const PlaySettingsDangerSection = ({
 }) => {
   const router = useRouter();
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
-  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [isArchiving, startArchiving] = useTransition();
-  const [isDeleting, startDeleting] = useTransition();
 
   const restore = () => {
     void setPlayArchivedAction({ archived: false, playId }).then((result) => {
@@ -70,19 +60,15 @@ export const PlaySettingsDangerSection = ({
     });
   };
 
-  const remove = () => {
-    startDeleting(async () => {
-      const result = await deletePlayAction({ playId });
+  const remove = async () => {
+    const result = await deletePlayAction({ playId });
 
-      if (result.status === "error") {
-        setDeleteError(result.message);
-        return;
-      }
+    if (result.status === "error") return result.message;
 
-      setIsConfirmOpen(false);
-      toast.success(`${playName} deleted`);
-      router.push(appRoutes.mainlinePlays);
-    });
+    toast.success(`${playName} deleted`);
+    router.push(appRoutes.mainlinePlays);
+
+    return null;
   };
 
   return (
@@ -116,49 +102,20 @@ export const PlaySettingsDangerSection = ({
         <Button
           type="button"
           variant="destructive"
-          onClick={() => {
-            setDeleteError(null);
-            setIsConfirmOpen(true);
-          }}
+          onClick={() => setIsConfirmOpen(true)}
         >
           Delete Play
         </Button>
       </SettingsRow>
 
-      <AlertDialog
+      <ConfirmDialog
         open={isConfirmOpen}
-        onOpenChange={(open) => {
-          if (!isDeleting) {
-            setIsConfirmOpen(open);
-          }
-        }}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Delete {playName}?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Its team, Story, Pokédex and History go with it. This can&apos;t
-              be undone. To keep it out of the way instead, archive it.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          {deleteError ? (
-            <p role="alert" className="text-danger copy-label">
-              {deleteError}
-            </p>
-          ) : null}
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>Keep it</AlertDialogCancel>
-            <Button
-              type="button"
-              variant="destructive"
-              pending={isDeleting}
-              onClick={remove}
-            >
-              Delete Play
-            </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+        onOpenChange={setIsConfirmOpen}
+        title={`Delete ${playName}?`}
+        description="Its team, Story, Pokédex and History go with it. This can't be undone. To keep it out of the way instead, archive it."
+        confirmLabel="Delete Play"
+        onConfirm={remove}
+      />
     </DetailSectionCard>
   );
 };
