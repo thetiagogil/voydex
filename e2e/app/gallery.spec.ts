@@ -1,24 +1,33 @@
+import { expectAccessible } from "../support/accessibility";
 import { expect, test, type Page } from "../support/test";
 
 /*
- * The component gallery (`/gallery`), which only the dev server shows: the
- * published app answers it with Not found (`not-found.spec.ts` covers that
- * page), so on a build there is nothing here to test.
+ * The component gallery (`/gallery`), which only `next dev` draws: the built
+ * app answers its address with Not found, so there these check just that.
  */
-const openGallery = async (page: Page) => {
-  const response = await page.goto("/gallery");
+test.beforeEach(async ({ page, request }) => {
+  const built = await request.get("/sw.js");
 
-  test.skip(response?.status() === 404, "The gallery is only in development.");
+  await page.goto("/gallery");
+
+  if (built.ok()) {
+    await expect(
+      page.getByRole("heading", { name: "Component gallery" }),
+    ).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
+
+  test.skip(built.ok(), "Only the dev server draws the gallery.");
+
   await expect(
     page.getByRole("heading", { level: 1, name: "Component gallery" }),
   ).toBeVisible();
-};
+});
 
 const piece = (page: Page, job: string) =>
   page.getByRole("article", { exact: true, name: job });
 
 test("jumps to a family and marks the one you're reading", async ({ page }) => {
-  await openGallery(page);
   const families = page.getByRole("navigation", { name: "Families" });
 
   await expect(families.getByRole("link")).toHaveCount(14);
@@ -37,7 +46,6 @@ test("jumps to a family and marks the one you're reading", async ({ page }) => {
 test("shows a piece's job, name, options and looks, also in a phone's window", async ({
   page,
 }) => {
-  await openGallery(page);
   const entry = piece(page, "One of a few");
   await entry.scrollIntoViewIfNeeded();
 
@@ -65,7 +73,6 @@ test("shows a piece's job, name, options and looks, also in a phone's window", a
 });
 
 test("opens a sheet inside the phone's window alone", async ({ page }) => {
-  await openGallery(page);
   const entry = piece(page, "A side or bottom sheet");
   await entry.scrollIntoViewIfNeeded();
   const phone = entry.locator("iframe").contentFrame();
@@ -84,27 +91,23 @@ test("opens a sheet inside the phone's window alone", async ({ page }) => {
 });
 
 test("opens phone windows only as their piece comes near", async ({ page }) => {
-  await openGallery(page);
   const opened = page.locator("iframe[src]");
 
   await expect(opened).not.toHaveCount(0);
   expect(await opened.count()).toBeLessThan(6);
 });
 
-test("says which pieces have no sample", async ({ page }) => {
-  await openGallery(page);
-
+test("says which pieces have no sample, and reads well", async ({ page }) => {
   await expect(
     piece(page, "Lay a form's fields out").getByText("No sample yet"),
   ).toBeVisible();
+  await expectAccessible(page);
 });
 
 test("draws each piece once on a phone, with no sideways scroll @phone", async ({
   page,
 }) => {
   await page.setViewportSize({ height: 844, width: 390 });
-  await openGallery(page);
-
   await expect(
     piece(page, "The page's main action").getByRole("figure").first(),
   ).toBeVisible();
