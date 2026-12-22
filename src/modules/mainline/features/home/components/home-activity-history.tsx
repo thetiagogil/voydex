@@ -20,8 +20,8 @@ import {
   ActivitySquare,
   ActivitySquareButton,
   activityLevels,
-} from "@/shared/components/activity-square";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
+} from "@/shared/components/labels/activity-square";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
 import { cn } from "@/shared/utils/cn";
 
 /* Phones show the last half of the weeks, so each day stays a fair size. */

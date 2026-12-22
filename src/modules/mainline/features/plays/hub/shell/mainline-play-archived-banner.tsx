@@ -1,5 +1,5 @@
 import { RestorePlayButton } from "@/modules/mainline/features/plays/shared/components/restore-play-button";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   Alert,
   AlertAction,

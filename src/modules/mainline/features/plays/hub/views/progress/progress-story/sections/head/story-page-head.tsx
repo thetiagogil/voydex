@@ -3,18 +3,18 @@
 import { useState, type ReactNode } from "react";
 
 import { PlayViewTool } from "@/modules/mainline/features/plays/hub/shell/phone/play-view-switch";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { FilterSheetRow } from "@/shared/components/filter-toolbar";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
-import { PageHeader } from "@/shared/components/page-header";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SelectControl } from "@/shared/components/select-control";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { FilterSheetRow } from "@/shared/components/rows/filter-toolbar";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import { PageHeader } from "@/shared/components/page/page-header";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import { Button } from "@/shared/components/ui/button";
 import { Switch } from "@/shared/components/ui/switch";
 
 import type { StoryScope } from "../../types";
 import { useStoryHidesRecorded } from "../route/use-story-hides-recorded";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 const getPercent = (scope: StoryScope) =>
   scope.totalCount

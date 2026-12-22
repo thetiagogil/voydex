@@ -1,12 +1,12 @@
 "use client";
 
-import { SearchControl } from "@/shared/components/search-control";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SelectControl } from "@/shared/components/select-control";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import {
   FilterSheetRow,
   FilterToolbar,
-} from "@/shared/components/filter-toolbar";
+} from "@/shared/components/rows/filter-toolbar";
 
 import type {
   PlayHistoryFilter,

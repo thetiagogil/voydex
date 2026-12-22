@@ -10,7 +10,7 @@ import {
   type GamesPageRows,
 } from "@/modules/mainline/features/codex/games/browse/data/games-page-mappers";
 import { useCodexFile } from "@/modules/mainline/features/codex/shared/client/use-codex-file";
-import { PageLoadingState } from "@/shared/components/page-loading-state";
+import { PageLoadingState } from "@/shared/components/page/page-loading-state";
 
 /* Every game, from the pre-built browse rows, with the address's filters. */
 export const GamesPage = () => {

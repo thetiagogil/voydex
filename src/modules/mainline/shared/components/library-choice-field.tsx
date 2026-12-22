@@ -1,16 +1,16 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { useState, useTransition, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { appRoutes } from "@/config/routes";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { formatRuleLabel } from "@/modules/mainline/shared/data/challenge-rule-options";
 import type { LibraryChoice } from "@/modules/mainline/shared/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { ChoiceChip } from "@/shared/components/choice-chip";
-import { RemovableChip } from "@/shared/components/removable-chip";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { ChoiceChip } from "@/shared/components/choices/choice-chip";
+import { RemovableChip } from "@/shared/components/labels/removable-chip";
 import { Button } from "@/shared/components/ui/button";
 import {
   Combobox,
@@ -26,7 +26,7 @@ import {
 } from "@/shared/components/ui/combobox";
 import { menuOptionShapeClassName } from "@/shared/components/ui/menu-surface";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { OptionTip } from "@/shared/components/option-tip";
+import { OptionTip } from "@/shared/components/tips/option-tip";
 import {
   TipBody,
   TipCard,
@@ -35,7 +35,7 @@ import {
   TipRow,
   TipRows,
   TipScroll,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 import { cn } from "@/shared/utils/cn";
 import { plural } from "@/shared/utils/plural";
 

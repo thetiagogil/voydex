@@ -5,7 +5,7 @@ import {
 } from "@/modules/reference/features/games/components/game-shelf-card";
 import { appRoutes } from "@/config/routes";
 import { getGameShelfCardGame } from "@/modules/reference/reference-data";
-import { SectionHead } from "@/shared/components/section-head";
+import { SectionHead } from "@/shared/components/page/section-head";
 
 type GameDetailRelatedGamesSectionProps = {
   data: CodexGameDetailData;

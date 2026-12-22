@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { appRoutes } from "@/config/routes";
 import { RestorePlayButton } from "@/modules/mainline/features/plays/shared/components/restore-play-button";
 import { setPlayArchivedAction } from "@/modules/mainline/features/plays/shared/client/play-archive-action";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -18,7 +18,7 @@ import {
   AlertDialogTitle,
 } from "@/shared/components/ui/alert-dialog";
 import { Button } from "@/shared/components/ui/button";
-import { SettingsRow } from "@/shared/components/settings-row";
+import { SettingsRow } from "@/shared/components/rows/settings-row";
 
 import { deletePlayAction } from "../../client/play-settings-actions";
 

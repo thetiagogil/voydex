@@ -51,7 +51,7 @@ const eslintConfig = defineConfig([
   },
   {
     files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/shared/components/link.tsx"],
+    ignores: ["src/shared/components/actions/link.tsx"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -60,7 +60,7 @@ const eslintConfig = defineConfig([
             {
               name: "next/link",
               message:
-                "Use Link from @/shared/components/link: it fetches the whole page ahead of the click.",
+                "Use Link from @/shared/components/actions/link: it fetches the whole page ahead of the click.",
             },
           ],
         },

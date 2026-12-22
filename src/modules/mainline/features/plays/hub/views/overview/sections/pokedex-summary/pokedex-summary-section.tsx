@@ -3,13 +3,13 @@ import { useId } from "react";
 import type { MainlinePlayOverview } from "@/modules/mainline/features/plays/hub/types";
 import type { OverviewCatch } from "@/modules/mainline/features/plays/hub/views/overview/data/latest-catches-mapper";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
-import { SectionHead } from "@/shared/components/section-head";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
-import { ProgressDonut } from "@/shared/components/progress-donut";
+import { ProgressDonut } from "@/shared/components/labels/progress-donut";
 
 import { getProgressSummaryItems } from "./progress-summary-model";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type PokedexSummarySectionProps = {
   className?: string;

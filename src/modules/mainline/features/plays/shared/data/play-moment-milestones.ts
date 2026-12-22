@@ -5,7 +5,7 @@ import {
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { getTrainerPortraitUrl } from "@/modules/reference/features/trainers/data/trainer-portraits";
-import type { AppIconComponent } from "@/shared/components/app-icon";
+import type { AppIconComponent } from "@/shared/components/labels/app-icon";
 import type { Json } from "@/shared/types/database.types";
 
 /* A Pokémon a milestone shows: one you met alone, or the one you chose. */

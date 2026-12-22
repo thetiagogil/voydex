@@ -3,12 +3,12 @@
 import { useState } from "react";
 
 import { useOfflineData } from "@/platform/offline/use-offline-data";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   OfflineDataDialog,
   type OfflineDataState,
-} from "@/shared/components/offline-data-dialog";
-import { ProgressDonut } from "@/shared/components/progress-donut";
+} from "@/shared/components/overlays/offline-data-dialog";
+import { ProgressDonut } from "@/shared/components/labels/progress-donut";
 import { Button } from "@/shared/components/ui/button";
 import { useOnline } from "@/shared/hooks/use-online";
 import { cn } from "@/shared/utils/cn";

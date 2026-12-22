@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import {
   DetailSectionCard,
   type DetailSectionLayout,
-} from "@/shared/components/detail-section-card";
+} from "@/shared/components/surfaces/detail-section-card";
 import type {
   PokemonDetailTypeMatchup,
   PokemonDetailTypeMatchups,
@@ -13,14 +13,14 @@ import {
   PokemonTypeMark,
 } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { cn } from "@/shared/utils/cn";
-import { IconTip } from "@/shared/components/icon-tip";
-import { MoreTip } from "@/shared/components/more-tip";
+import { IconTip } from "@/shared/components/tips/icon-tip";
+import { MoreTip } from "@/shared/components/tips/more-tip";
 import {
   TipBody,
   TipCard,
   TipHead,
   TipMarks,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 
 type PokemonDetailTypeMatchupsCardProps = {
   /* `row` on a phone, where the entry lists its sections as rows that open. */

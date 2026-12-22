@@ -9,8 +9,8 @@ import {
   useAccountBackupStatus,
 } from "@/platform/local-db/account-runner";
 import { LocalDbError } from "@/platform/local-db/local-db";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
-import { NeedsInternet } from "@/shared/components/needs-internet";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
+import { NeedsInternet } from "@/shared/components/page/needs-internet";
 import { Button } from "@/shared/components/ui/button";
 
 type Pending = "keep" | "use" | null;

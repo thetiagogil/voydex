@@ -1,10 +1,10 @@
 import { toItemOptions } from "@/modules/mainline/shared/components/item-options";
 import { toNatureOptions } from "@/modules/reference/features/pokemon/components/nature-options";
-import { ItemIcon } from "@/shared/components/item-icon";
+import { ItemIcon } from "@/shared/components/labels/item-icon";
 import {
   SelectControl,
   type SelectControlOption,
-} from "@/shared/components/select-control";
+} from "@/shared/components/fields/select-control";
 import { Field } from "@/shared/components/ui/field";
 
 import type { PokemonBuildOptions } from "@/modules/mainline/features/plays/shared/client/pokemon-build-options-reader";

@@ -2,8 +2,8 @@
 
 import { PokemonCollectorCard } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import { PokemonEmptySlot } from "@/modules/reference/features/pokemon/components/pokemon-empty-slot";
-import { CornerBubble } from "@/shared/components/corner-bubble";
-import { TextLink } from "@/shared/components/text-link";
+import { CornerBubble } from "@/shared/components/labels/corner-bubble";
+import { TextLink } from "@/shared/components/actions/text-link";
 
 import type { PlannerSlots } from "@/modules/mainline/features/plans/planner/client/use-planner-team";
 import {
@@ -13,11 +13,11 @@ import {
 import type { PlanRandomMode } from "@/modules/mainline/features/plans/planner/data/plan-random-team";
 import type { PlanTeamTip } from "@/modules/mainline/features/plans/planner/data/plan-team-analysis";
 import type { PlannerPokemon } from "@/modules/mainline/features/plans/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
-import { CornerRemoveButton } from "@/shared/components/corner-remove-button";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import { CornerRemoveButton } from "@/shared/components/actions/corner-remove-button";
 import { Button } from "@/shared/components/ui/button";
-import { IconTip } from "@/shared/components/icon-tip";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -25,7 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
-import { FallbackImage } from "@/shared/components/fallback-image";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import {
   slotDragSourceClassName,
   useSlotDrag,
@@ -34,7 +34,7 @@ import { getPlannerFormTip } from "@/modules/mainline/features/plans/planner/dat
 import { cardTiltClassName, cardTiltHandlers } from "@/shared/utils/card-tilt";
 import { cn } from "@/shared/utils/cn";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
-import { TipBody, TipCard, TipHead } from "@/shared/components/tip-parts";
+import { TipBody, TipCard, TipHead } from "@/shared/components/tips/tip-parts";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import { toFormNameTip } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
 

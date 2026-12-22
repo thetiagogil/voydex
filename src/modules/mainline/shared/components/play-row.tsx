@@ -5,7 +5,7 @@ import type {
   ReactNode,
 } from "react";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import type { TrainerPlay } from "@/modules/mainline/shared/data/trainer-pokemon-model";
 import { getPlayStatusTone } from "@/modules/mainline/shared/utils/play-status-tone";
@@ -16,12 +16,12 @@ import {
   isPokemonTypeSlug,
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { IconDisc } from "@/shared/components/icon-disc";
-import { StatusBadge } from "@/shared/components/status-badge";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconDisc } from "@/shared/components/labels/icon-disc";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { rowInteractionVariants } from "@/shared/components/ui/row-interaction";
 import { cn } from "@/shared/utils/cn";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 const toTypeSlug = (slug: string | null | undefined): PokemonTypeSlug | null =>
   slug && isPokemonTypeSlug(slug) ? slug : null;

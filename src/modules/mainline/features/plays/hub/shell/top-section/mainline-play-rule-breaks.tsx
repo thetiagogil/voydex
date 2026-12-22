@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { appRoutes } from "@/config/routes";
 import type {
@@ -13,8 +13,8 @@ import { PokemonTip } from "@/modules/reference/features/pokemon/components/poke
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { PlayHeaderBadgeButton } from "@/modules/mainline/features/plays/hub/shell/top-section/play-header-badge-button";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { Button } from "@/shared/components/ui/button";
 import { RuleWarningText } from "@/modules/mainline/features/plays/shared/components/rule-warning-text";
 import { Card } from "@/shared/components/ui/card";

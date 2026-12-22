@@ -7,7 +7,7 @@ import type {
   PlayTeam,
   PlayTeamsResult,
 } from "@/modules/mainline/shared/types";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Spinner } from "@/shared/components/ui/spinner";
 
 type PlayTeamsDialogState = {

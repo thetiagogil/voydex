@@ -1,6 +1,6 @@
 import { appRoutes } from "@/config/routes";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
-import { TextLink } from "@/shared/components/text-link";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
+import { TextLink } from "@/shared/components/actions/text-link";
 
 const aboutLinks = [
   { href: appRoutes.howItWorks, label: "How it works" },

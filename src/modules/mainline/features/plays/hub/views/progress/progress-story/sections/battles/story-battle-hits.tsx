@@ -3,14 +3,14 @@ import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/component
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { Type } from "@/modules/reference/types";
-import { CornerBubble } from "@/shared/components/corner-bubble";
+import { CornerBubble } from "@/shared/components/labels/corner-bubble";
 import {
   TipBody,
   TipCard,
   TipHead,
   TipRow,
   TipRows,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 import {
   Tooltip,
   TooltipContent,

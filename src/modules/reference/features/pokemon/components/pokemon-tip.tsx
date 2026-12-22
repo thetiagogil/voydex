@@ -17,8 +17,8 @@ import {
   TipMarks,
   TipRow,
   TipRows,
-} from "@/shared/components/tip-parts";
-import { TipScope, useInsideTip } from "@/shared/components/tip-scope";
+} from "@/shared/components/tips/tip-parts";
+import { TipScope, useInsideTip } from "@/shared/components/tips/tip-scope";
 import {
   Tooltip,
   TooltipContent,

@@ -1,4 +1,4 @@
-import { PageLoadingState } from "@/shared/components/page-loading-state";
+import { PageLoadingState } from "@/shared/components/page/page-loading-state";
 
 /*
  * Between Plans and the Team Planner, the same.

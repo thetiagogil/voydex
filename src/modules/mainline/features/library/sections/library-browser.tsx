@@ -21,16 +21,16 @@ import type {
   LibraryPageData,
   LibraryTab,
 } from "@/modules/mainline/features/library/types";
-import { EmptyState } from "@/shared/components/empty-state";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import {
   FilterSheetRow,
   FilterToolbar,
-} from "@/shared/components/filter-toolbar";
-import { ListBand } from "@/shared/components/list-filters";
-import { ResetListButton } from "@/shared/components/reset-list-button";
-import { SearchControl } from "@/shared/components/search-control";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SelectControl } from "@/shared/components/select-control";
+} from "@/shared/components/rows/filter-toolbar";
+import { ListBand } from "@/shared/components/rows/list-filters";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 
 /*
  * The Library's band (its head, the tabs and, folded under the head's

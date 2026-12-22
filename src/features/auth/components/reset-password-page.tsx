@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { parseAuthErrorCode } from "@/features/auth/auth-errors";
 import {
@@ -13,11 +13,11 @@ import { getSafeAuthRedirectPath } from "@/features/auth/auth-redirects";
 import { AuthErrorAlert } from "@/features/auth/components/auth-error-alert";
 import { AuthFrame } from "@/features/auth/components/auth-frame";
 import { AuthSubmitButton } from "@/features/auth/components/auth-submit-button";
-import { PasswordInput } from "@/shared/components/password-input";
+import { PasswordInput } from "@/shared/components/fields/password-input";
 import { saveNewPassword } from "@/features/auth/client/auth-actions";
 import { useAuthFormAction } from "@/features/auth/client/use-auth-form-action";
 import { useAuthSession } from "@/platform/local-db/account-session";
-import { PageLoadingState } from "@/shared/components/page-loading-state";
+import { PageLoadingState } from "@/shared/components/page/page-loading-state";
 import { buttonVariants } from "@/shared/components/ui/button";
 import {
   Field,

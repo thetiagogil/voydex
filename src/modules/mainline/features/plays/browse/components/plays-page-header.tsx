@@ -1,10 +1,10 @@
 import { getPlayLibraryDescription } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
 import { NewPlayTrigger } from "@/modules/mainline/features/plays/shared/components/new-play-trigger";
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { PageHeader } from "@/shared/components/page-header";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { PageHeader } from "@/shared/components/page/page-header";
 import { buttonVariants } from "@/shared/components/ui/button";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type PlaysPageHeaderProps = {
   plays: PlayBrowseItem[];

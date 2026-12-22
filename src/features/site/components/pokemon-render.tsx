@@ -1,5 +1,5 @@
 import type { PublicArt, PublicPokemonForm } from "@/config/public-art";
-import { FallbackImage } from "@/shared/components/fallback-image";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { cn } from "@/shared/utils/cn";
 
 type PokemonRenderProps = {

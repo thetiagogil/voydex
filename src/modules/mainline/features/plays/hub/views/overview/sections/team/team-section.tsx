@@ -19,7 +19,7 @@ import {
   PokemonAvatarSlot,
   PokemonAvatarTile,
 } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
-import { SectionHead } from "@/shared/components/section-head";
+import { SectionHead } from "@/shared/components/page/section-head";
 
 type TeamSectionProps = {
   href: string;

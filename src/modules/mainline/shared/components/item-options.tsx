@@ -1,7 +1,7 @@
 import type { BuildItemOption } from "@/modules/mainline/shared/types";
 import { getItemImageUrl } from "@/modules/reference/features/items/data/item-images";
-import { ItemIcon } from "@/shared/components/item-icon";
-import type { SelectControlOption } from "@/shared/components/select-control";
+import { ItemIcon } from "@/shared/components/labels/item-icon";
+import type { SelectControlOption } from "@/shared/components/fields/select-control";
 
 /*
  * Held items or Poké Balls as select options, each with its sprite. Held

@@ -11,8 +11,8 @@ import {
   requestPersistentStorage,
   type LocalStorageStatus,
 } from "@/platform/local-db/storage";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { SettingsRow } from "@/shared/components/settings-row";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { SettingsRow } from "@/shared/components/rows/settings-row";
 import { Button } from "@/shared/components/ui/button";
 
 type KeepDataState = LocalStorageStatus & {

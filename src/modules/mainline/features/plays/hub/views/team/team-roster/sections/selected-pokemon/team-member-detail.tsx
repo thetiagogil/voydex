@@ -1,11 +1,11 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { useId } from "react";
 
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import type { MemberBattle } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 import { appRoutes } from "@/config/routes";
-import { EmptyState } from "@/shared/components/empty-state";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";

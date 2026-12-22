@@ -1,4 +1,4 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { formatPokedexNumber } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";

@@ -9,11 +9,11 @@ import {
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { getItemImageUrl } from "@/modules/reference/features/items/data/item-images";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
-import { IconTip } from "@/shared/components/icon-tip";
-import { ItemIcon } from "@/shared/components/item-icon";
-import { SheetSection } from "@/shared/components/sheet-section";
-import { TipNamed } from "@/shared/components/tip-parts";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import { IconTip } from "@/shared/components/tips/icon-tip";
+import { ItemIcon } from "@/shared/components/labels/item-icon";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { TipNamed } from "@/shared/components/tips/tip-parts";
 import { useScrollFade } from "@/shared/hooks/use-scroll-fade";
 import { cn } from "@/shared/utils/cn";
 

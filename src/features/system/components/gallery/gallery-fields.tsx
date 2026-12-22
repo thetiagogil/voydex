@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { ChoiceChip } from "@/shared/components/choice-chip";
-import { PasswordInput } from "@/shared/components/password-input";
-import { SearchControl } from "@/shared/components/search-control";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { ChoiceChip } from "@/shared/components/choices/choice-chip";
+import { PasswordInput } from "@/shared/components/fields/password-input";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import {
   SelectControl,
   type SelectControlOption,
-} from "@/shared/components/select-control";
-import { Toolbar, ToolbarGroup } from "@/shared/components/toolbar";
+} from "@/shared/components/fields/select-control";
+import { Toolbar, ToolbarGroup } from "@/shared/components/rows/toolbar";
 import {
   Field,
   FieldDescription,

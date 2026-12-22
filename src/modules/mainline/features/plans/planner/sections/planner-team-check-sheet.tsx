@@ -17,15 +17,15 @@ import {
   type PlanMatchupRow,
 } from "@/modules/mainline/features/plans/planner/data/plan-team-analysis";
 import type { PlannerPokemon } from "@/modules/mainline/features/plans/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { FallbackImage } from "@/shared/components/fallback-image";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
-import { SheetSection } from "@/shared/components/sheet-section";
-import { StatTile } from "@/shared/components/stat-tile";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { StatTile } from "@/shared/components/surfaces/stat-tile";
 import {
   StatusBadge,
   type StatusBadgeTone,
-} from "@/shared/components/status-badge";
+} from "@/shared/components/labels/status-badge";
 import { Button } from "@/shared/components/ui/button";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 

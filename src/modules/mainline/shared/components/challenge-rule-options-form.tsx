@@ -12,8 +12,8 @@ import {
 import type { GameTypeChoice } from "@/modules/reference/features/games/domain/game-types";
 import { PokemonTypeMark } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { CheckboxCard } from "@/shared/components/checkbox-card";
-import { SelectControl } from "@/shared/components/select-control";
+import { CheckboxCard } from "@/shared/components/choices/checkbox-card";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import { Field, FieldLabel } from "@/shared/components/ui/field";
 
 /*

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { StatusBadge } from "@/shared/components/status-badge";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { objectiveTitleClassNames } from "@/modules/mainline/features/plays/shared/components/objective-card";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
 import { TypeName } from "@/modules/mainline/shared/components/type-name";
@@ -8,12 +8,12 @@ import { PokemonTypeList } from "@/modules/reference/features/pokemon/components
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { getTrainerInitials } from "@/modules/reference/features/trainers/data/trainer-initials";
 import type { Type } from "@/modules/reference/types";
-import { AppIcon } from "@/shared/components/app-icon";
-import { FactRow } from "@/shared/components/fact-row";
-import { PendingData } from "@/shared/components/pending-data";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SheetSection } from "@/shared/components/sheet-section";
-import { CutList } from "@/shared/components/cut-list";
+import { AppIcon } from "@/shared/components/labels/app-icon";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
+import { PendingData } from "@/shared/components/surfaces/pending-data";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { CutList } from "@/shared/components/surfaces/cut-list";
 import { Button } from "@/shared/components/ui/button";
 import {
   Alert,

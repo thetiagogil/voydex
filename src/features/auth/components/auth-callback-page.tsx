@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { appRoutes } from "@/config/routes";
 import { getLogInHref } from "@/features/auth/auth-links";
 import { completeAuthLink } from "@/features/auth/client/auth-callback";
-import { PageLoadingState } from "@/shared/components/page-loading-state";
+import { PageLoadingState } from "@/shared/components/page/page-loading-state";
 
 /*
  * One finish per link: a code can be exchanged only once, and the page may

@@ -1,10 +1,10 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { appRoutes } from "@/config/routes";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
-import { IconTip } from "@/shared/components/icon-tip";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 import { cn } from "@/shared/utils/cn";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 

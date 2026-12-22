@@ -4,9 +4,9 @@ import { useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import { appRoutes } from "@/config/routes";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { Link } from "@/shared/components/link";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { Link } from "@/shared/components/actions/link";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 

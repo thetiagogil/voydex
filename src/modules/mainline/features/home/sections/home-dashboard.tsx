@@ -19,8 +19,8 @@ import { PlayMomentCard } from "@/modules/mainline/features/plays/shared/compone
 import { PlayCard } from "@/modules/mainline/features/plays/shared/components/play-card";
 import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
 import { formatHomeMomentAge } from "@/modules/mainline/features/home/data/home-activity-model";
-import { PageBand } from "@/shared/components/page-band";
-import { SectionHead } from "@/shared/components/section-head";
+import { PageBand } from "@/shared/components/page/page-band";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { Card } from "@/shared/components/ui/card";
 
 /* What the app hands Home for its trainer card: the shared card, with Home's parts inside. */

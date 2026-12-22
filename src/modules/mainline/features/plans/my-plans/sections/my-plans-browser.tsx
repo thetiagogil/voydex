@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { useMemo, useState, type ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
@@ -27,17 +27,17 @@ import {
 } from "@/modules/mainline/features/plans/planner/utils/plan-share-code";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { TeamStrip } from "@/modules/mainline/shared/components/team-strip";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { ResetListButton } from "@/shared/components/reset-list-button";
-import { EmptyState } from "@/shared/components/empty-state";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
-import { ListBand } from "@/shared/components/list-filters";
-import { SearchControl } from "@/shared/components/search-control";
-import { SelectControl } from "@/shared/components/select-control";
+import { ListBand } from "@/shared/components/rows/list-filters";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import {
   FilterSheetRow,
   FilterToolbar,
-} from "@/shared/components/filter-toolbar";
+} from "@/shared/components/rows/filter-toolbar";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 

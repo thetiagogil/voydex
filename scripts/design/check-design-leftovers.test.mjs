@@ -149,7 +149,7 @@ const cases = [
     "a sheet or dialog built on the primitive's content",
   ],
   [
-    "src/shared/components/overlay-sheet.tsx",
+    "src/shared/components/overlays/overlay-sheet.tsx",
     "<SheetContent>{children}</SheetContent>",
     null,
   ],

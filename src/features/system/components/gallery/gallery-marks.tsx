@@ -1,10 +1,10 @@
 "use client";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { IconDisc } from "@/shared/components/icon-disc";
-import { PickedMark } from "@/shared/components/picked-mark";
-import { ProgressDonut } from "@/shared/components/progress-donut";
-import { StatusBadge } from "@/shared/components/status-badge";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconDisc } from "@/shared/components/labels/icon-disc";
+import { PickedMark } from "@/shared/components/labels/picked-mark";
+import { ProgressDonut } from "@/shared/components/labels/progress-donut";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import {
   Alert,
   AlertDescription,

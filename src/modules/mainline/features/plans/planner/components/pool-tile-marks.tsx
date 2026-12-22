@@ -1,12 +1,15 @@
-import { CornerBubble, SlotMark } from "@/shared/components/corner-bubble";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
+import {
+  CornerBubble,
+  SlotMark,
+} from "@/shared/components/labels/corner-bubble";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
 import {
   TipBody,
   TipCard,
   TipHead,
   TipRow,
   TipRows,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 
 /*
  * A Team Planner pool tile's marks, inside it so they lift with it (the

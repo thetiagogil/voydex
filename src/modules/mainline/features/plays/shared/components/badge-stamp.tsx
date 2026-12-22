@@ -2,9 +2,12 @@ import type { CSSProperties } from "react";
 
 import type { MilestoneBadge } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
-import { AppIcon, type AppIconComponent } from "@/shared/components/app-icon";
+import {
+  AppIcon,
+  type AppIconComponent,
+} from "@/shared/components/labels/app-icon";
 import { cn } from "@/shared/utils/cn";
-import { IconTip } from "@/shared/components/icon-tip";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 import {
   TipBody,
   TipCard,
@@ -12,7 +15,7 @@ import {
   TipHead,
   TipLine,
   TipText,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 import {
   Tooltip,
   TooltipContent,

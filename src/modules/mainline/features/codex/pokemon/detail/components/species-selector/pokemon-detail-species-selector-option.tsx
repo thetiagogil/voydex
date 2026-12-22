@@ -5,7 +5,7 @@ import { PokemonTypeList } from "@/modules/reference/features/pokemon/components
 import type { PokemonDetailMenuPokemon } from "@/modules/reference/types";
 import { getPokemonPortraitType } from "@/modules/mainline/features/codex/pokemon/detail/client/pokemon-detail-species-menu-model";
 import { PokemonPortrait } from "@/modules/reference/features/pokemon/components/pokemon-portrait";
-import { MenuOptionContent } from "@/shared/components/menu-option-content";
+import { MenuOptionContent } from "@/shared/components/overlays/menu-option-content";
 import { ComboboxItem } from "@/shared/components/ui/combobox";
 import { menuGroupLabelClassName } from "@/shared/components/ui/menu-surface";
 import { formatPokedexNumber } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";

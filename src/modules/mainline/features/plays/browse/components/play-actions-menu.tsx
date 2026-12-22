@@ -12,8 +12,8 @@ import {
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
 import { NameDialog } from "@/modules/mainline/shared/components/name-dialog";
 import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Button } from "@/shared/components/ui/button";
 import {
   DropdownMenu,

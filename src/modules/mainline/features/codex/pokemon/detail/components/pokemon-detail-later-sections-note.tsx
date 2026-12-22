@@ -1,4 +1,4 @@
-import { TextLink } from "@/shared/components/text-link";
+import { TextLink } from "@/shared/components/actions/text-link";
 
 import type { PokemonDetailMechanicNote } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-mechanic-notes";
 import { formatGenerationName } from "@/modules/reference/features/games/utils/game-display";

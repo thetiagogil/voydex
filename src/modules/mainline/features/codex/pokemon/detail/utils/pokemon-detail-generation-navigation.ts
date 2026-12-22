@@ -8,7 +8,7 @@ import { getPokemonDetailScopeHref } from "@/modules/mainline/features/codex/pok
 import { getVersionGroupShortName } from "@/modules/reference/features/games/utils/game-display";
 import { getGenerationNumeral } from "@/modules/reference/features/games/utils/game-display";
 import type { PokemonDetailData } from "@/modules/reference/types";
-import type { SegmentedControlOption } from "@/shared/components/segmented-control";
+import type { SegmentedControlOption } from "@/shared/components/choices/segmented-control";
 
 /* A form other than the default carries over between pages. */
 const getScopedFormSlug = (scope: ResolvedPokemonDetailScope) => {

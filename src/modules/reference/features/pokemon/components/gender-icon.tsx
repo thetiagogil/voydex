@@ -1,4 +1,4 @@
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { cn } from "@/shared/utils/cn";
 
 export type PokemonGender = "female" | "genderless" | "male" | "unknown";

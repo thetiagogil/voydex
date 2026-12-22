@@ -3,21 +3,21 @@
 import { useCallback, useMemo, useState } from "react";
 
 import type { PokedexMode } from "@/config/play-tracking";
-import { ResetListButton } from "@/shared/components/reset-list-button";
-import { EmptyState } from "@/shared/components/empty-state";
-import { LoadMoreTrigger } from "@/shared/components/load-more-trigger";
-import { SearchControl } from "@/shared/components/search-control";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { LoadMoreTrigger } from "@/shared/components/rows/load-more-trigger";
+import { SearchControl } from "@/shared/components/fields/search-control";
 import {
   SegmentedControl,
   type SegmentedControlOption,
-} from "@/shared/components/segmented-control";
+} from "@/shared/components/choices/segmented-control";
 import {
   FilterSheetRow,
   FilterToolbar,
-} from "@/shared/components/filter-toolbar";
-import { ChoiceChip } from "@/shared/components/choice-chip";
-import { ListFilters } from "@/shared/components/list-filters";
-import { SelectControl } from "@/shared/components/select-control";
+} from "@/shared/components/rows/filter-toolbar";
+import { ChoiceChip } from "@/shared/components/choices/choice-chip";
+import { ListFilters } from "@/shared/components/rows/list-filters";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import { cn } from "@/shared/utils/cn";
 
 import {

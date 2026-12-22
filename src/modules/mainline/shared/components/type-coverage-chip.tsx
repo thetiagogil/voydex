@@ -3,7 +3,7 @@ import {
   PokemonTypeIcon,
 } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { IconDisc } from "@/shared/components/icon-disc";
+import { IconDisc } from "@/shared/components/labels/icon-disc";
 
 /*
  * One type in a team's coverage, the same in a Play's Team analysis and the

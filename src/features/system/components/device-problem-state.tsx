@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { SystemState } from "@/features/system/components/system-state";
 import type { DeviceProblem } from "@/platform/local-db/prepare-device";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   AlertDialog,
   AlertDialogCancel,

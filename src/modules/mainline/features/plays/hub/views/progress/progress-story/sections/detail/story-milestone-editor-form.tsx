@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useFormStatus } from "react-dom";
 
 import { formatMilestoneRange } from "@/modules/mainline/features/plays/shared/data/play-milestones";
-import { CheckboxCard } from "@/shared/components/checkbox-card";
+import { CheckboxCard } from "@/shared/components/choices/checkbox-card";
 import { Alert, AlertDescription } from "@/shared/components/ui/alert";
 import { Button } from "@/shared/components/ui/button";
 import {

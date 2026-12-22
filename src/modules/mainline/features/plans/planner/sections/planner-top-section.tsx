@@ -1,7 +1,7 @@
 "use client";
 
 import { gameDownloadReason } from "@/platform/local-db/game-downloads";
-import { NeedsInternet } from "@/shared/components/needs-internet";
+import { NeedsInternet } from "@/shared/components/page/needs-internet";
 
 import { appRoutes } from "@/config/routes";
 import {
@@ -16,14 +16,14 @@ import type {
 import { untitledPlanName } from "@/modules/mainline/features/plans/planner/utils/plan-save-input";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { IconTip } from "@/shared/components/icon-tip";
-import { PageTrail } from "@/shared/components/page-trail";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconTip } from "@/shared/components/tips/icon-tip";
+import { PageTrail } from "@/shared/components/page/page-trail";
 import {
   PhoneBarTools,
   PhoneBarButton,
-} from "@/shared/components/phone-title-bar";
-import { SelectControl } from "@/shared/components/select-control";
+} from "@/shared/components/page/phone-title-bar";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import { Button } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/cn";
 

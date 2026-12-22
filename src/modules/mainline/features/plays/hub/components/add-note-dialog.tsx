@@ -3,11 +3,11 @@
 import { useId, useState, useTransition, type ComponentProps } from "react";
 import { toast } from "sonner";
 
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { addMainlinePlayNoteAction } from "@/modules/mainline/features/plays/hub/client/play-note-action";
 import { playNoteMaxLength } from "@/modules/mainline/features/plays/hub/utils/play-note-text";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { IconTip } from "@/shared/components/icon-tip";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 import { Button } from "@/shared/components/ui/button";
 import {
   Field,

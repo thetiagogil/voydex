@@ -19,7 +19,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/shared/components/ui/accordion";
-import { TextLink } from "@/shared/components/text-link";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { cn } from "@/shared/utils/cn";
 
 /*

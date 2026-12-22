@@ -1,6 +1,6 @@
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
 import { getPlayStatusTone } from "@/modules/mainline/shared/utils/play-status-tone";
-import { StatusBadge } from "@/shared/components/status-badge";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 
 /* A Play's lifecycle status as the list and the grid both mark it. */
 export const PlayCardStatus = ({

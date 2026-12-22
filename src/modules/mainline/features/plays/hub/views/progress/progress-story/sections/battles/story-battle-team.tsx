@@ -3,7 +3,7 @@ import {
   getPlayTeamMemberTip,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
-import { PendingData } from "@/shared/components/pending-data";
+import { PendingData } from "@/shared/components/surfaces/pending-data";
 import { cn } from "@/shared/utils/cn";
 
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";

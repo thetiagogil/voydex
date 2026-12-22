@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 
-import { SideNavLink } from "@/shared/components/side-nav-link";
+import { SideNavLink } from "@/shared/components/page/side-nav-link";
 import { getScrollBehavior } from "@/shared/utils/motion";
 
 type SettingsSection = { href: `#${string}`; label: string };

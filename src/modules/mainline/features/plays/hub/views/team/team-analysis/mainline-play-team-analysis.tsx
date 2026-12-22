@@ -1,11 +1,11 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
-import { StatusBadge } from "@/shared/components/status-badge";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { appRoutes } from "@/config/routes";
 import type { MainlinePlayTeamAnalysisData } from "@/modules/mainline/features/plays/hub/views/team/team-analysis/types";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
-import { EmptyState } from "@/shared/components/empty-state";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { Button } from "@/shared/components/ui/button";
 
 import { joinTeamAnalysisList } from "./data/team-analysis-health";
@@ -13,7 +13,7 @@ import { TeamAnalysisDefensiveSection } from "./sections/defensive-matchups/team
 import { TeamAnalysisMoveCoverageSection } from "./sections/move-coverage/team-analysis-move-coverage-section";
 import { TeamAnalysisPageHead } from "./sections/page-head/team-analysis-page-head";
 import { TeamAnalysisHealthSection } from "./sections/team-health/team-analysis-health-section";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type MainlinePlayTeamAnalysisProps = {
   data: MainlinePlayTeamAnalysisData;

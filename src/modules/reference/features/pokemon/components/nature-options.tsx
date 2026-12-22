@@ -1,5 +1,5 @@
 import { getNatureFocus } from "@/modules/reference/features/pokemon/domain/nature-stats";
-import type { SelectControlOption } from "@/shared/components/select-control";
+import type { SelectControlOption } from "@/shared/components/fields/select-control";
 
 import { NatureEffect } from "./nature-effect";
 

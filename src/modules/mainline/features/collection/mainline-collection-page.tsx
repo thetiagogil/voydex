@@ -1,4 +1,4 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { appRoutes } from "@/config/routes";
 import { CollectionViewSwitch } from "@/modules/mainline/features/collection/components/collection-view-switch";
@@ -11,10 +11,10 @@ import type {
 } from "@/modules/mainline/features/collection/types";
 import { NewPlayTrigger } from "@/modules/mainline/features/plays/shared/components/new-play-trigger";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { EmptyState } from "@/shared/components/empty-state";
-import { PageBand } from "@/shared/components/page-band";
-import { PageHeader } from "@/shared/components/page-header";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { PageBand } from "@/shared/components/page/page-band";
+import { PageHeader } from "@/shared/components/page/page-header";
 import { buttonVariants } from "@/shared/components/ui/button";
 
 type MainlineCollectionPageProps = {

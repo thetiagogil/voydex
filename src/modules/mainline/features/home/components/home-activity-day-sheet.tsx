@@ -16,8 +16,8 @@ import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/compone
 import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
-import { SheetSection } from "@/shared/components/sheet-section";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { plural } from "@/shared/utils/plural";
 
 /*

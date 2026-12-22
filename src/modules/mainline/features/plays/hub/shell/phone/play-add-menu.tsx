@@ -19,9 +19,9 @@ import {
 import { PokedexMarkSheet } from "@/modules/mainline/features/plays/hub/views/progress/progress-pokedex/sections/mark-sheet/pokedex-mark-sheet";
 import { formatChapterProgress } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { useLocalPageRead } from "@/platform/local-db/local-db-context";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { Link } from "@/shared/components/link";
-import { MenuOptionContent } from "@/shared/components/menu-option-content";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { Link } from "@/shared/components/actions/link";
+import { MenuOptionContent } from "@/shared/components/overlays/menu-option-content";
 import { Button } from "@/shared/components/ui/button";
 import {
   DropdownMenu,

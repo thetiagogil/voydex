@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
-import { SheetSection } from "@/shared/components/sheet-section";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { Button } from "@/shared/components/ui/button";
 
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";

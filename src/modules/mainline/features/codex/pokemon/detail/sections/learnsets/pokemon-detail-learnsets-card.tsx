@@ -16,15 +16,15 @@ import {
 import {
   DetailSectionCard,
   type DetailSectionLayout,
-} from "@/shared/components/detail-section-card";
+} from "@/shared/components/surfaces/detail-section-card";
 import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/move-category-icon";
 import { PokemonTypeBadge } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { PokemonLearnsetSummary } from "@/modules/reference/types";
-import { FilterBarControls } from "@/shared/components/filter-bar-controls";
-import { SearchControl } from "@/shared/components/search-control";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SelectControl } from "@/shared/components/select-control";
+import { FilterBarControls } from "@/shared/components/rows/filter-bar-controls";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import {
   Table,
   TableBody,

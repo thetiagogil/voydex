@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { TipCard } from "@/shared/components/tip-parts";
+import { TipCard } from "@/shared/components/tips/tip-parts";
 
 import { PokemonAvatar } from "./pokemon-avatar";
 import { PokemonTip, PokemonTipCard } from "./pokemon-tip";

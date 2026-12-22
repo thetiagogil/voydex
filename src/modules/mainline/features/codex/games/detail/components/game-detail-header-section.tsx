@@ -11,8 +11,8 @@ import { getGameShortName } from "@/modules/reference/features/games/utils/game-
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { getGameColourStyle } from "@/modules/reference/features/games/utils/game-color-styles";
 import { formatPokedexName } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { FactRow } from "@/shared/components/fact-row";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type GameDetailHeaderSectionProps = {
   /* The route's Your Plays icon, beside the version switch, signed in. */

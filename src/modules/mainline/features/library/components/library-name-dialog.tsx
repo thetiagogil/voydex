@@ -3,9 +3,9 @@
 import { useId, useState, useTransition } from "react";
 
 import type { LibraryRuleKind } from "@/modules/mainline/features/library/types";
-import { SelectControl } from "@/shared/components/select-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import { Button } from "@/shared/components/ui/button";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";

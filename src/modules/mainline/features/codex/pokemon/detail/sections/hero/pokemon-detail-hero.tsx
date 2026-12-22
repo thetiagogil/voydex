@@ -16,11 +16,11 @@ import { PokemonPortrait } from "@/modules/reference/features/pokemon/components
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { PokemonTypePair } from "@/modules/reference/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { IconTip } from "@/shared/components/icon-tip";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 import { Button } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type PokemonDetailHeroProps = {
   /*

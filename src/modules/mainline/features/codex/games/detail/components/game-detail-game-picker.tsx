@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { appRoutes } from "@/config/routes";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
 import type { GameShelfGame } from "@/modules/reference/features/games/types";
-import { SelectControl } from "@/shared/components/select-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 
 type GameDetailGamePickerProps = {
   /* The game picked in the page's version switch, checked in the list. */

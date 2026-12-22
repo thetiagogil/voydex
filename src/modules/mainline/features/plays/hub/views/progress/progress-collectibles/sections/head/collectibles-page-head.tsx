@@ -1,9 +1,9 @@
-import { PageHeader } from "@/shared/components/page-header";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { PageHeader } from "@/shared/components/page/page-header";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 
 import type { MainlinePlayCollectibleGroup } from "../../types";
 import { getCollectibleGroupCounts } from "../../utils/collectibles-progress-model";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /*
  * The page head, as Pokédex's: the collectible's name, one line of progress

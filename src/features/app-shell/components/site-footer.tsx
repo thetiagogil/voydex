@@ -1,8 +1,8 @@
 import { appRoutes } from "@/config/routes";
 import { FooterLogInLink } from "@/features/app-shell/components/navigation/site-account-action";
-import { LogoMark } from "@/shared/components/brand/logo-mark";
-import { Link } from "@/shared/components/link";
-import { TextLink } from "@/shared/components/text-link";
+import { LogoMark } from "@/shared/components/labels/logo-mark";
+import { Link } from "@/shared/components/actions/link";
+import { TextLink } from "@/shared/components/actions/text-link";
 
 const footerLinks = [
   { href: appRoutes.howItWorks, label: "How it works" },

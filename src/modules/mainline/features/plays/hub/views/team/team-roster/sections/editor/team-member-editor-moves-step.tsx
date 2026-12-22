@@ -4,8 +4,8 @@ import {
   toMoveSlotOptions,
   type MoveSlotOption,
 } from "@/modules/mainline/shared/components/move-slot-select";
-import { EditedMark } from "@/shared/components/edited-mark";
-import { SheetSection } from "@/shared/components/sheet-section";
+import { EditedMark } from "@/shared/components/fields/edited-mark";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
 
 import type {
   TeamMemberEditorOptions,

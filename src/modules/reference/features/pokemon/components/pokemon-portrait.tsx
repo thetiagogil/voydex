@@ -5,7 +5,7 @@ import {
   pokemonTypeSoftBackgroundClassName,
 } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { FallbackImage } from "@/shared/components/fallback-image";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { cn } from "@/shared/utils/cn";
 
 /*

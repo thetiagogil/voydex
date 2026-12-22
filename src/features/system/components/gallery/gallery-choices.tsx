@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { CheckboxCard } from "@/shared/components/checkbox-card";
-import { ChoiceChip } from "@/shared/components/choice-chip";
-import { TagLabel } from "@/shared/components/tag-label";
-import { RemovableChip } from "@/shared/components/removable-chip";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { CheckboxCard } from "@/shared/components/choices/checkbox-card";
+import { ChoiceChip } from "@/shared/components/choices/choice-chip";
+import { TagLabel } from "@/shared/components/labels/tag-label";
+import { RemovableChip } from "@/shared/components/labels/removable-chip";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { Field, FieldContent, FieldLabel } from "@/shared/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
 import { Switch } from "@/shared/components/ui/switch";

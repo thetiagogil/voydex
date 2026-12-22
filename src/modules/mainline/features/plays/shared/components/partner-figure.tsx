@@ -3,8 +3,8 @@ import type { CSSProperties } from "react";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { FallbackImage } from "@/shared/components/fallback-image";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { cn } from "@/shared/utils/cn";
 
 type PartnerFigureProps = {

@@ -3,8 +3,8 @@
 import type { ReactNode } from "react";
 
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
-import { DockedBar } from "@/shared/components/docked-bar";
-import { ScrollRow } from "@/shared/components/scroll-row";
+import { DockedBar } from "@/shared/components/page/docked-bar";
+import { ScrollRow } from "@/shared/components/surfaces/scroll-row";
 
 type MainlinePlayDockedBarProps = {
   children: ReactNode;

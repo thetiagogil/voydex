@@ -7,19 +7,19 @@ import type {
   LibraryRule,
   LibraryRuleKind,
 } from "@/modules/mainline/features/library/types";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { ruleOptionNotes } from "@/modules/mainline/shared/data/challenge-rule-options";
 import {
   libraryNameMaxLength,
   ruleDescriptionMaxLength,
 } from "@/modules/mainline/shared/utils/library-names";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { SelectControl } from "@/shared/components/select-control";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import { Button } from "@/shared/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 export type LibraryRuleDraft = {
   description: string;

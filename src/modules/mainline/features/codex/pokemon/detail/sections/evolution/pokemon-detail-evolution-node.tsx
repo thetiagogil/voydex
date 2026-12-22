@@ -1,4 +1,4 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { getPokemonDetailScopeHref } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-routes";
 import type { PokemonDetailEvolutionTreeNode } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-evolution-tree";

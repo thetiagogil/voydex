@@ -4,8 +4,8 @@ import type { PokemonDetailMechanicNote } from "@/modules/mainline/features/code
 import {
   DetailSectionCard,
   type DetailSectionLayout,
-} from "@/shared/components/detail-section-card";
-import { FactRow } from "@/shared/components/fact-row";
+} from "@/shared/components/surfaces/detail-section-card";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type PokemonDetailAbilitiesCardProps = {
   abilitySlots: PokemonDetailAbilitySlot[];

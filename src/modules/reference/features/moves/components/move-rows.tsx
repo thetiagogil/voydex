@@ -1,4 +1,4 @@
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
 import { cn } from "@/shared/utils/cn";
 import { MoveCategoryIcon } from "@/modules/reference/features/moves/components/move-category-icon";
 import { MoveTip } from "@/modules/reference/features/moves/components/move-tip";

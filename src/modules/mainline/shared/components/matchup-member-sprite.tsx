@@ -1,6 +1,6 @@
 import type { TypeMatchupMember } from "@/modules/mainline/shared/data/type-matchup-rows";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
-import { FallbackImage } from "@/shared/components/fallback-image";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { cn } from "@/shared/utils/cn";
 
 /*

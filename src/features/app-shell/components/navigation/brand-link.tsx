@@ -1,7 +1,7 @@
 "use client";
 
 import { appRoutes } from "@/config/routes";
-import { LogoLink } from "@/shared/components/brand/logo-link";
+import { LogoLink } from "@/shared/components/page/logo-link";
 
 /*
  * The V tile and the name in the bar: on every page they lead to the front

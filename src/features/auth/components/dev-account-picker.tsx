@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 import { logInWithPassword } from "@/features/auth/client/auth-actions";
 import type { DevTestAccount } from "@/features/auth/dev-test-account";
-import { SelectControl } from "@/shared/components/select-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import { FieldDescription } from "@/shared/components/ui/field";
 
 /* Logs in as the account, then goes on as Log in's own form would. */

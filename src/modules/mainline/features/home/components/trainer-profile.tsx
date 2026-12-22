@@ -5,8 +5,8 @@ import { HomeActivityHistory } from "@/modules/mainline/features/home/components
 import type { HomeProfile } from "@/modules/mainline/features/home/types";
 import { HomeFavourites } from "@/modules/mainline/features/home/components/home-favourites";
 import { HomeGames } from "@/modules/mainline/features/home/components/home-games";
-import { SectionHead } from "@/shared/components/section-head";
-import { StatTile } from "@/shared/components/stat-tile";
+import { SectionHead } from "@/shared/components/page/section-head";
+import { StatTile } from "@/shared/components/surfaces/stat-tile";
 import { Card } from "@/shared/components/ui/card";
 
 const formatHours = (minutes: number) =>

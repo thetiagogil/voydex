@@ -5,7 +5,7 @@ import type {
 import { OpponentAvatar } from "@/modules/reference/features/trainers/components/opponent-avatar";
 import { PokemonTile } from "@/modules/reference/features/pokemon/components/pokemon-tile";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
 
 type GameDetailRegionSectionProps = {
   data: CodexGameDetailData;

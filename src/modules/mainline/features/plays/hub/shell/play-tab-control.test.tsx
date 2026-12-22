@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { getTabPillClassName } from "@/shared/components/tab-pill";
+import { getTabPillClassName } from "@/shared/components/choices/tab-pill";
 import {
   NavigationMenu,
   NavigationMenuItem,

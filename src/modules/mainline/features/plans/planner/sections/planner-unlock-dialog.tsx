@@ -1,6 +1,6 @@
 "use client";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   AlertDialog,
   AlertDialogCancel,

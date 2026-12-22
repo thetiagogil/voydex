@@ -1,6 +1,6 @@
 import type { MainlinePlayTeamPlanMemberComparison } from "@/modules/mainline/features/plays/hub/types";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
-import { SectionHead } from "@/shared/components/section-head";
+import { SectionHead } from "@/shared/components/page/section-head";
 
 import { TeamPlanCardGrid } from "../../components/team-plan-card-grid";
 import { TeamPlanTargetCard } from "./team-plan-target-card";

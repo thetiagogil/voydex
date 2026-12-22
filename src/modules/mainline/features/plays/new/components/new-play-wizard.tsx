@@ -13,7 +13,7 @@ import {
   useGameDownload,
 } from "@/platform/local-db/game-downloads";
 import { useLocalRead } from "@/platform/local-db/local-db-context";
-import { NeedsInternet } from "@/shared/components/needs-internet";
+import { NeedsInternet } from "@/shared/components/page/needs-internet";
 import { useStartPlay } from "@/modules/mainline/features/plays/shared/client/use-start-play";
 import { NewPlayExpansions } from "@/modules/mainline/features/plays/new/components/new-play-expansions";
 import { NewPlayRules } from "@/modules/mainline/features/plays/new/components/new-play-rules";
@@ -44,8 +44,8 @@ import { getGameTypes } from "@/modules/reference/features/games/domain/game-typ
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { GameShelfPicker } from "@/modules/reference/features/games/components/game-shelf-picker";
 import { hasGameCollectibles } from "@/modules/reference/features/games/data/game-collectibles";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { StepTrail } from "@/shared/components/step-trail";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { StepTrail } from "@/shared/components/page/step-trail";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { FieldLabel } from "@/shared/components/ui/field";
@@ -53,7 +53,7 @@ import { Progress } from "@/shared/components/ui/progress";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 import { getScrollBehavior } from "@/shared/utils/motion";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { PartnerTile } from "@/modules/mainline/features/plays/shared/components/partner-tile";
 
 type NewPlayWizardProps = {

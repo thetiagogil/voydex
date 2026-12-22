@@ -9,10 +9,10 @@ import {
   type StartResult,
 } from "@/modules/mainline/features/device-check/client/use-device-check";
 import { appRoutes } from "@/config/routes";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
-import { PageHeader } from "@/shared/components/page-header";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { StatTile } from "@/shared/components/stat-tile";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
+import { PageHeader } from "@/shared/components/page/page-header";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { StatTile } from "@/shared/components/surfaces/stat-tile";
 import { Alert, AlertDescription } from "@/shared/components/ui/alert";
 import { Button } from "@/shared/components/ui/button";
 import { Progress } from "@/shared/components/ui/progress";

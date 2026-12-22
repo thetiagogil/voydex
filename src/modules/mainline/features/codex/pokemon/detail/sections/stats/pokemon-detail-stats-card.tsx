@@ -1,7 +1,7 @@
 import {
   DetailSectionCard,
   type DetailSectionLayout,
-} from "@/shared/components/detail-section-card";
+} from "@/shared/components/surfaces/detail-section-card";
 import {
   getPokemonDetailStatsTotal,
   POKEMON_DETAIL_STAT_BAR_FULL_AT,

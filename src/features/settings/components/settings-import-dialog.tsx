@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import type { BackupFile } from "@/platform/local-db/backup-file";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Button } from "@/shared/components/ui/button";
 import {
   Field,

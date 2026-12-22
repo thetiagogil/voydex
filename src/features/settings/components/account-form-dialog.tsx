@@ -5,9 +5,9 @@ import { toast } from "sonner";
 
 import type { AccountFormState } from "@/features/settings/client/account-changes";
 import { SETTINGS_ACTION_CLASS_NAME } from "@/features/settings/components/settings-action";
-import { NeedsInternet } from "@/shared/components/needs-internet";
+import { NeedsInternet } from "@/shared/components/page/needs-internet";
 import { Button } from "@/shared/components/ui/button";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { DialogClose } from "@/shared/components/ui/dialog";
 
 type AccountFormDialogProps = {

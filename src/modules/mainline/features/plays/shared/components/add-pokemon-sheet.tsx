@@ -25,11 +25,11 @@ import {
   supportsGameMechanic,
   type GameMechanicsProfile,
 } from "@/modules/reference/features/games/domain/game-mechanics";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { SearchControl } from "@/shared/components/search-control";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { SearchControl } from "@/shared/components/fields/search-control";
 import { appRoutes } from "@/config/routes";
 import { Button } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
@@ -64,7 +64,7 @@ import {
   type PokemonBuildValues,
 } from "@/modules/mainline/shared/components/pokemon-build-section";
 import { toNatureOptions } from "@/modules/reference/features/pokemon/components/nature-options";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /*
  * A Pokémon to pick as the Play's rule checks read it; its shininess isn't

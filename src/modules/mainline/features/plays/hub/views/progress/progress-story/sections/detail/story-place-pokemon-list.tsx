@@ -13,8 +13,8 @@ import {
   AppIcon,
   appIcons,
   type AppIconComponent,
-} from "@/shared/components/app-icon";
-import { FactRow } from "@/shared/components/fact-row";
+} from "@/shared/components/labels/app-icon";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 const imageOf = (pokemon: { name: string; slug: string }) =>
   getPokemonFormImageUrl({ name: pokemon.name, slug: pokemon.slug }, "sm");

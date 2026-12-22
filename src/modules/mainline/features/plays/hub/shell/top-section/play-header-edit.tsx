@@ -1,6 +1,6 @@
 "use client";
 
-import { PlainButton } from "@/shared/components/plain-button";
+import { PlainButton } from "@/shared/components/actions/plain-button";
 import { useId, useState, useTransition, type ReactNode } from "react";
 import { toast } from "sonner";
 
@@ -14,9 +14,9 @@ import type {
 import { updatePlayHeaderFieldAction } from "@/modules/mainline/features/plays/shared/client/play-header-action";
 import { PlayHeaderBadgeButton } from "@/modules/mainline/features/plays/hub/shell/top-section/play-header-badge-button";
 import type { PlayHeaderChange } from "@/modules/mainline/features/plays/shared/utils/play-general-settings";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { getPlayStatusTone } from "@/modules/mainline/shared/utils/play-status-tone";
-import { ChoiceChip } from "@/shared/components/choice-chip";
+import { ChoiceChip } from "@/shared/components/choices/choice-chip";
 import { Button } from "@/shared/components/ui/button";
 import {
   Field,

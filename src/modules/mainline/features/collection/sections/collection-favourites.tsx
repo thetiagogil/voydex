@@ -29,8 +29,8 @@ import { FavouritePokemonCard } from "@/modules/mainline/shared/components/favou
 import { TrainerSpeciesSheet } from "@/modules/mainline/shared/components/trainer-species-sheet";
 import { collectorCardGridClassName } from "@/modules/reference/features/pokemon/components/pokemon-collector-card";
 import type { SpeciesGeneration } from "@/modules/reference/features/pokemon/data/species-generations";
-import { EmptyState } from "@/shared/components/empty-state";
-import { ResetListButton } from "@/shared/components/reset-list-button";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
 
 type CollectionFavouritesProps = {
   /* The Collection's Pokémon, for the sheet's evolution family. */

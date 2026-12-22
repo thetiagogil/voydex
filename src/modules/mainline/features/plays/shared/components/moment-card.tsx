@@ -1,8 +1,11 @@
 import type { CSSProperties, ReactNode, Ref } from "react";
 
-import { ExplanatoryTip, TipWords } from "@/shared/components/explanatory-tip";
-import { FactRow } from "@/shared/components/fact-row";
-import { Link } from "@/shared/components/link";
+import {
+  ExplanatoryTip,
+  TipWords,
+} from "@/shared/components/tips/explanatory-tip";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
+import { Link } from "@/shared/components/actions/link";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 

@@ -15,8 +15,8 @@ import {
 import { useGameCatalogue } from "@/modules/reference/features/games/client/game-catalogue";
 import { GameShelfPicker } from "@/modules/reference/features/games/components/game-shelf-picker";
 import type { GameShelfGame } from "@/modules/reference/features/games/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 

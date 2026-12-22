@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { useAuthFormAction } from "@/features/auth/client/use-auth-form-action";
 import { AuthSubmitButton } from "@/features/auth/components/auth-submit-button";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 
 type EmailSentActionsProps = {
   /* The other way on, such as "Back to Log in". */

@@ -1,7 +1,7 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { type AuthErrorCode, authErrorCopy } from "@/features/auth/auth-errors";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   Alert,
   AlertDescription,

@@ -16,7 +16,7 @@ import {
 } from "@/modules/mainline/features/plays/shared/client/new-play-dialog-context";
 import { useGameCatalogue } from "@/modules/reference/features/games/client/game-catalogue";
 import { useLocalRead } from "@/platform/local-db/local-db-context";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Spinner } from "@/shared/components/ui/spinner";
 
 /*

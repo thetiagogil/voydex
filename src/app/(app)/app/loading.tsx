@@ -1,4 +1,4 @@
-import { PageLoadingState } from "@/shared/components/page-loading-state";
+import { PageLoadingState } from "@/shared/components/page/page-loading-state";
 
 /*
  * Mainline's pages change at once; one still reading the device shows its

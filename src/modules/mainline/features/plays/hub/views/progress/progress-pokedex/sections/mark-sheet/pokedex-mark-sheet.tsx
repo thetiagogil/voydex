@@ -4,8 +4,8 @@ import { Suspense, useRef, useState } from "react";
 
 import { playPageReads } from "@/modules/mainline/features/plays/hub/client/play-page-reads";
 import { useLocalPageRead } from "@/platform/local-db/local-db-context";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
-import { SearchControl } from "@/shared/components/search-control";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import { SearchControl } from "@/shared/components/fields/search-control";
 import { Spinner } from "@/shared/components/ui/spinner";
 
 import { usePokedexMarks } from "../../client/use-pokedex-marks";

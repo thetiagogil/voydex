@@ -1,5 +1,5 @@
-import { EditedMark } from "@/shared/components/edited-mark";
-import { SheetSection } from "@/shared/components/sheet-section";
+import { EditedMark } from "@/shared/components/fields/edited-mark";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { Textarea } from "@/shared/components/ui/textarea";
 
 import { type TeamMemberEditorStepProps } from "@/modules/mainline/features/plays/shared/components/team-member-editor-fields";

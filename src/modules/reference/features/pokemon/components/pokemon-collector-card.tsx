@@ -19,8 +19,8 @@ import {
   PlayStateMark,
   ShinyMark,
   WarningMark,
-} from "@/shared/components/corner-bubble";
-import { FallbackImage } from "@/shared/components/fallback-image";
+} from "@/shared/components/labels/corner-bubble";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { cn } from "@/shared/utils/cn";
 
 type CollectorCardType = { name: string; slug: string };

@@ -1,7 +1,7 @@
 "use client";
 
-import { BackLink } from "@/shared/components/back-link";
-import { Link } from "@/shared/components/link";
+import { BackLink } from "@/shared/components/actions/back-link";
+import { Link } from "@/shared/components/actions/link";
 import { useState } from "react";
 
 import { appRoutes } from "@/config/routes";
@@ -15,14 +15,14 @@ import {
 } from "@/modules/mainline/features/plans/my-plans/sections/my-plans-browser";
 import { NewPlanDialog } from "@/modules/mainline/features/plans/my-plans/sections/new-plan-dialog";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { EmptyState } from "@/shared/components/empty-state";
-import { PageBand } from "@/shared/components/page-band";
-import { PageHeader } from "@/shared/components/page-header";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { PageBand } from "@/shared/components/page/page-band";
+import { PageHeader } from "@/shared/components/page/page-header";
 import {
   PhoneBarTools,
   PhoneBarButton,
-} from "@/shared/components/phone-title-bar";
+} from "@/shared/components/page/phone-title-bar";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 
 type MainlineMyPlansPageProps = {

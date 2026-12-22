@@ -8,8 +8,11 @@ import {
   isPokemonTypeSlug,
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { AppIcon, type AppIconComponent } from "@/shared/components/app-icon";
-import { FallbackImage } from "@/shared/components/fallback-image";
+import {
+  AppIcon,
+  type AppIconComponent,
+} from "@/shared/components/labels/app-icon";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { cn } from "@/shared/utils/cn";
 
 import { BadgeArt } from "./badge-art";

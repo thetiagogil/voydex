@@ -15,7 +15,7 @@ const shapePath = path.join(
   "src",
   "shared",
   "components",
-  "brand",
+  "labels",
   "logo-mark-shape.json",
 );
 const brandDir = path.join(rootDir, "public", "brand");

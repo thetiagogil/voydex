@@ -1,7 +1,7 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import type { ComponentProps } from "react";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/cn";
 

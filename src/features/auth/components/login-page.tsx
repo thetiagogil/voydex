@@ -16,7 +16,7 @@ import { DevAccountPicker } from "@/features/auth/components/dev-account-picker"
 import { useRememberedAuthEmail } from "@/features/auth/client/auth-email";
 import { readDevTestAccounts } from "@/features/auth/dev-test-accounts";
 import { useAuthSession } from "@/platform/local-db/account-session";
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { buttonVariants } from "@/shared/components/ui/button";
 
 /*

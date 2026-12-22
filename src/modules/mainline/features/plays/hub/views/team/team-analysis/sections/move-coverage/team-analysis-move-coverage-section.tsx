@@ -9,8 +9,8 @@ import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/p
 import { PokemonTypeMark } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { getPokemonTypeColour } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
 import {
   TipBody,
   TipCard,
@@ -19,7 +19,7 @@ import {
   TipNote,
   TipRow,
   TipRows,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 import { useHoverFocus } from "@/shared/hooks/use-hover-focus";
 import {
   getHoverFocusClassName,

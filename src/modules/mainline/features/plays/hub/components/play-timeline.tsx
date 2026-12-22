@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { formatPlayDate } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
-import { RangeHeading } from "@/shared/components/range-heading";
+import { RangeHeading } from "@/shared/components/rows/range-heading";
 import { landingProps } from "@/shared/utils/landing";
 import { cn } from "@/shared/utils/cn";
 

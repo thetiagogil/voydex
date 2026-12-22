@@ -5,7 +5,7 @@ import {
   changeEmailAction,
   changePasswordAction,
 } from "@/features/settings/client/account-changes";
-import { PasswordInput } from "@/shared/components/password-input";
+import { PasswordInput } from "@/shared/components/fields/password-input";
 import {
   Field,
   FieldDescription,

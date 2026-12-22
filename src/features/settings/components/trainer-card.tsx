@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 import { getProfileIconTintStyle } from "@/config/profile-icons";
 import type { PublicTypeSlug } from "@/config/public-art";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { FallbackImage } from "@/shared/components/fallback-image";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 

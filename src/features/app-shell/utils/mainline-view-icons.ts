@@ -1,5 +1,8 @@
 import { appRoutes } from "@/config/routes";
-import { appIcons, type AppIconComponent } from "@/shared/components/app-icon";
+import {
+  appIcons,
+  type AppIconComponent,
+} from "@/shared/components/labels/app-icon";
 
 /* The bars' icon for each Mainline view, by where it leads. */
 export const getMainlineViewIcon = (href: string): AppIconComponent => {

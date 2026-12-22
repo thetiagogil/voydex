@@ -15,13 +15,13 @@ import {
   isPokemonTypeSlug,
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { appIcons } from "@/shared/components/app-icon";
-import { PageBand } from "@/shared/components/page-band";
+import { appIcons } from "@/shared/components/labels/app-icon";
+import { PageBand } from "@/shared/components/page/page-band";
 import { useFirstVisit } from "@/shared/hooks/use-first-visit";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
-import { FallbackImage } from "@/shared/components/fallback-image";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { cn } from "@/shared/utils/cn";
-import { StatTile } from "@/shared/components/stat-tile";
+import { StatTile } from "@/shared/components/surfaces/stat-tile";
 
 type StatsHeroSectionProps = {
   onOpenPokemon: (pokemon: StatsMostPicked) => void;

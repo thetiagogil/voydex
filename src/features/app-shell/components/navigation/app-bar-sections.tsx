@@ -11,12 +11,12 @@ import {
   type AppBarItem,
   type BarMenuView,
 } from "@/features/app-shell/utils/app-navigation";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { BarLink, BarMenuTrigger } from "@/shared/components/bar-link";
-import { Link } from "@/shared/components/link";
-import { NavigationMenuBar } from "@/shared/components/navigation-menu/navigation-menu-bar";
-import { NavigationMenuOption } from "@/shared/components/navigation-menu/navigation-menu-option";
-import { NavigationMenuOptionsPanel } from "@/shared/components/navigation-menu/navigation-menu-options-panel";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { BarLink, BarMenuTrigger } from "@/shared/components/page/bar-link";
+import { Link } from "@/shared/components/actions/link";
+import { NavigationMenuBar } from "@/shared/components/page/navigation-menu-bar";
+import { NavigationMenuOption } from "@/shared/components/page/navigation-menu-option";
+import { NavigationMenuOptionsPanel } from "@/shared/components/page/navigation-menu-options-panel";
 import { NavigationMenuItem } from "@/shared/components/ui/navigation-menu";
 
 const viewIcons = {

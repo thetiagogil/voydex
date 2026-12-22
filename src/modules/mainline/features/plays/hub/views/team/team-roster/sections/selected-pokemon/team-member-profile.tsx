@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { StatusBadge } from "@/shared/components/status-badge";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { Badge } from "@/shared/components/ui/badge";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import {
@@ -18,10 +18,10 @@ import { NatureEffect } from "@/modules/reference/features/pokemon/components/na
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
-import { FallbackImage } from "@/shared/components/fallback-image";
-import { ItemIcon } from "@/shared/components/item-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
+import { ItemIcon } from "@/shared/components/labels/item-icon";
 import { Alert, AlertDescription } from "@/shared/components/ui/alert";
 import { cn } from "@/shared/utils/cn";
 
@@ -34,8 +34,8 @@ import {
   getTeamMoves,
 } from "./team-member-model";
 import { TeamMemberMoves } from "./team-member-moves";
-import { TipNamed } from "@/shared/components/tip-parts";
-import { FactRow } from "@/shared/components/fact-row";
+import { TipNamed } from "@/shared/components/tips/tip-parts";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* The name is the panel's heading: an h3 on the page, drawn but hidden from readers in a sheet, which names itself. */
 export const teamMemberNameClassName = "title-page wrap-break-word";

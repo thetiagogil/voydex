@@ -4,9 +4,9 @@ import { useId, useState, useTransition } from "react";
 
 import { LibraryUsedIn } from "@/modules/mainline/features/library/components/library-used-in";
 import type { LibraryTag } from "@/modules/mainline/features/library/types";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { libraryNameMaxLength } from "@/modules/mainline/shared/utils/library-names";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";

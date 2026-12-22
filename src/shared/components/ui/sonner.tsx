@@ -4,7 +4,7 @@ import { Toaster as Sonner, type ToasterProps } from "sonner";
 
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { buttonVariants } from "@/shared/components/ui/button";
 import { menuSurfaceClassName } from "@/shared/components/ui/menu-surface";
 import { Spinner } from "@/shared/components/ui/spinner";

@@ -2,8 +2,8 @@
 
 import { appRoutes } from "@/config/routes";
 import { SystemState } from "@/features/system/components/system-state";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { Link } from "@/shared/components/link";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { Link } from "@/shared/components/actions/link";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 
 /*

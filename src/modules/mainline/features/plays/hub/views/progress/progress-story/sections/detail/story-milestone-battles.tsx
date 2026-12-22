@@ -3,7 +3,7 @@ import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/p
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { getPokemonTypeColour } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { OpponentAvatar } from "@/modules/reference/features/trainers/components/opponent-avatar";
-import { ItemIcon } from "@/shared/components/item-icon";
+import { ItemIcon } from "@/shared/components/labels/item-icon";
 import {
   TipBody,
   TipCard,
@@ -11,17 +11,17 @@ import {
   TipMarks,
   TipRow,
   TipRows,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/shared/components/ui/tooltip";
 import { cn } from "@/shared/utils/cn";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { PendingData } from "@/shared/components/pending-data";
-import { SheetSection } from "@/shared/components/sheet-section";
-import { StatusBadge } from "@/shared/components/status-badge";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { PendingData } from "@/shared/components/surfaces/pending-data";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 
 import type { MatchupState } from "../../data/story-battle-reading";
 import type { StoryMatchupBattle } from "../../data/story-matchups-model";

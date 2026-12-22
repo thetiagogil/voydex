@@ -1,6 +1,6 @@
-import { PageBand } from "@/shared/components/page-band";
-import { PageHeader } from "@/shared/components/page-header";
-import { TextLink } from "@/shared/components/text-link";
+import { PageBand } from "@/shared/components/page/page-band";
+import { PageHeader } from "@/shared/components/page/page-header";
+import { TextLink } from "@/shared/components/actions/text-link";
 
 import { GalleryActions } from "./gallery-actions";
 import { GalleryCards } from "./gallery-cards";

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
-import { TextLink } from "@/shared/components/text-link";
+import { TextLink } from "@/shared/components/actions/text-link";
 
 export type LegalPageKind = "privacy" | "terms";
 

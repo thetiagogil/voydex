@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import type { PokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { FallbackImage } from "@/shared/components/fallback-image";
-import type { OverlayHead } from "@/shared/components/overlay-frame";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
+import type { OverlayHead } from "@/shared/components/overlays/overlay-frame";
 import { cn } from "@/shared/utils/cn";
 
 type PokemonSheetHeadProps = {

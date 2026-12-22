@@ -7,11 +7,11 @@ import { GamePokedexHeadSection } from "@/modules/mainline/features/codex/games/
 import { GamePokedexPicker } from "@/modules/mainline/features/codex/games/pokedex/components/game-pokedex-picker";
 import { useCodexFile } from "@/modules/mainline/features/codex/shared/client/use-codex-file";
 import { useCodexVersionGroupRoute } from "@/modules/mainline/features/codex/shared/client/use-codex-version-group-route";
-import { PageTrail } from "@/shared/components/page-trail";
+import { PageTrail } from "@/shared/components/page/page-trail";
 import { getVersionGroupShortName } from "@/modules/reference/features/games/utils/game-display";
 import { formatPokedexName } from "@/modules/reference/features/pokemon/utils/pokemon-formatters";
 import type { GamePokedexData } from "@/modules/reference/types";
-import { PageLoadingState } from "@/shared/components/page-loading-state";
+import { PageLoadingState } from "@/shared/components/page/page-loading-state";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 type GamePokedexPageProps = {

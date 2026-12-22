@@ -3,20 +3,23 @@ import type { LookAndFeel } from "@/features/settings/client/preferences-actions
 import type { ProfileIconChoice } from "@/features/settings/types";
 import { SettingsAboutSection } from "@/features/settings/components/settings-about-section";
 import { SettingsAccountSection } from "@/features/settings/components/settings-account-section";
-import { PageBand } from "@/shared/components/page-band";
+import { PageBand } from "@/shared/components/page/page-band";
 import { SettingsDataSection } from "@/features/settings/components/settings-data-section";
 import { SettingsLookSection } from "@/features/settings/components/settings-look-section";
 import { SettingsNewPlayDefaultsSection } from "@/features/settings/components/settings-new-play-defaults-section";
 import { SettingsProfileSection } from "@/features/settings/components/settings-profile-section";
-import { PageHeader } from "@/shared/components/page-header";
+import { PageHeader } from "@/shared/components/page/page-header";
 import { appRoutes } from "@/config/routes";
 import {
   findSettingsSection,
   settingsSections,
   type SettingsSectionKey,
 } from "@/config/settings-sections";
-import { appIcons, type AppIconComponent } from "@/shared/components/app-icon";
-import { PageRow, PageRows } from "@/shared/components/page-rows";
+import {
+  appIcons,
+  type AppIconComponent,
+} from "@/shared/components/labels/app-icon";
+import { PageRow, PageRows } from "@/shared/components/rows/page-rows";
 import { cn } from "@/shared/utils/cn";
 
 type SettingsPageProps = {

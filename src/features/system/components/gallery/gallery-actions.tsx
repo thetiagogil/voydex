@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { Link } from "@/shared/components/link";
-import { TextLink } from "@/shared/components/text-link";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { Link } from "@/shared/components/actions/link";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 import { ButtonGroup } from "@/shared/components/ui/button-group";
 

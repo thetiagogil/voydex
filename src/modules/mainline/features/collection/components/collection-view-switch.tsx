@@ -1,6 +1,6 @@
 import { appRoutes } from "@/config/routes";
 import type { CollectionView } from "@/modules/mainline/features/collection/types";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 
 type CollectionViewSwitchProps = {
   /* Hearted Pokémon. */

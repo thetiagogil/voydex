@@ -18,7 +18,7 @@ import type {
 import type { RulePreset } from "@/modules/mainline/shared/data/rule-presets";
 import { Badge } from "@/shared/components/ui/badge";
 import { Card } from "@/shared/components/ui/card";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type PresetDialog =
   { mode: "delete"; preset: RulePreset } | { mode: "view"; preset: RulePreset };

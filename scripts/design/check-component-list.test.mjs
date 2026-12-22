@@ -87,4 +87,78 @@ describe("component list check", () => {
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("FancySelect");
   });
+
+  /* A shared component file, in its family's folder and that family's list. */
+  const listRow = (name) =>
+    `| Job | Component | Never |\n| --- | --- | --- |\n| A job | \`${name}\` | \`Button\` |\n`;
+  const makeFamilyProject = (file, families) => {
+    makeProject(
+      "| Job | Component |\n| --- | --- |\n| Act | `Button` |\n| Look up | `PokemonCard` |\n| A Play | `PlayRow` |\n",
+    );
+    write(file, "export function BackLink() { return null; }\n");
+    for (const family of families) {
+      write(
+        `.claude/skills/voydex-components/references/${family}.md`,
+        listRow("BackLink"),
+      );
+    }
+  };
+
+  it("passes on a shared component in the family folder that lists it", () => {
+    makeFamilyProject("src/shared/components/actions/back-link.tsx", [
+      "actions",
+    ]);
+
+    const result = runCheck();
+
+    expect(result.stderr).toBe("");
+    expect(result.status).toBe(0);
+  });
+
+  it("fails on a file directly in the shared components folder", () => {
+    makeFamilyProject("src/shared/components/back-link.tsx", ["actions"]);
+    write("src/shared/components/tab-pill.ts", "export const pill = '';\n");
+
+    const result = runCheck();
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("outside a family folder");
+    expect(result.stderr).toContain("src/shared/components/back-link.tsx");
+    expect(result.stderr).toContain("src/shared/components/tab-pill.ts");
+    /* The primitives have their own folder. */
+    expect(result.stderr).not.toContain("ui/button.tsx");
+  });
+
+  it("fails on a folder that is not a family", () => {
+    makeFamilyProject("src/shared/components/brand/back-link.tsx", ["actions"]);
+
+    const result = runCheck();
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("outside a family folder");
+    expect(result.stderr).toContain(
+      "src/shared/components/brand/back-link.tsx",
+    );
+  });
+
+  it("fails on a component in another family's folder", () => {
+    makeFamilyProject("src/shared/components/page/back-link.tsx", ["actions"]);
+
+    const result = runCheck();
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("another family's folder");
+    expect(result.stderr).toContain(
+      "src/shared/components/page/back-link.tsx  belongs in actions",
+    );
+  });
+
+  it("takes either folder when two families list a file's components", () => {
+    makeFamilyProject("src/shared/components/page/back-link.tsx", [
+      "actions",
+      "page",
+    ]);
+
+    expect(runCheck().status).toBe(0);
+  });
 });

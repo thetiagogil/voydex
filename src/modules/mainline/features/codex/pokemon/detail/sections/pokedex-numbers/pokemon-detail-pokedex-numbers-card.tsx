@@ -1,12 +1,12 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { appRoutes } from "@/config/routes";
 import type { PokemonDetailPokedexNumber } from "@/modules/mainline/features/codex/pokemon/detail/sections/pokedex-numbers/pokemon-detail-pokedex-numbers-model";
 import {
   DetailSectionCard,
   type DetailSectionLayout,
-} from "@/shared/components/detail-section-card";
-import { FactRow } from "@/shared/components/fact-row";
+} from "@/shared/components/surfaces/detail-section-card";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type PokemonDetailPokedexNumbersCardProps = {
   /* `row` on a phone, where the entry lists its sections as rows that open. */

@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { cardTiltClassName, cardTiltHandlers } from "@/shared/utils/card-tilt";
 
 import { cn } from "@/shared/utils/cn";

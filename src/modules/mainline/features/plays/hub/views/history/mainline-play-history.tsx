@@ -11,11 +11,15 @@ import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/da
 import type { MainlinePlayHistoryData } from "@/modules/mainline/features/plays/hub/types";
 import { formatPlayDate } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
 import { useViewerClock } from "@/modules/mainline/features/plays/shared/client/use-viewer-clock";
-import { ResetListButton } from "@/shared/components/reset-list-button";
-import { EmptyState } from "@/shared/components/empty-state";
-import { FoldHead, FoldToggle, useFold } from "@/shared/components/fold";
-import { ListFilters } from "@/shared/components/list-filters";
-import { PageHeader } from "@/shared/components/page-header";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import {
+  FoldHead,
+  FoldToggle,
+  useFold,
+} from "@/shared/components/surfaces/fold";
+import { ListFilters } from "@/shared/components/rows/list-filters";
+import { PageHeader } from "@/shared/components/page/page-header";
 import { Button } from "@/shared/components/ui/button";
 import { useLanding } from "@/shared/hooks/use-landing";
 import { useIsMobile } from "@/shared/hooks/use-mobile";

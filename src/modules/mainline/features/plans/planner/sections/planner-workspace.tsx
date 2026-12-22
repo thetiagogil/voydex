@@ -3,7 +3,7 @@
 import { getScrollBehavior } from "@/shared/utils/motion";
 import { readVersionGroupOnDevice } from "@/platform/local-db/game-downloads";
 import { useLocalRead } from "@/platform/local-db/local-db-context";
-import { TextLink } from "@/shared/components/text-link";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -71,7 +71,7 @@ import type {
   PlannerPageData,
   PlannerPokemon,
 } from "@/modules/mainline/features/plans/types";
-import { PageBand } from "@/shared/components/page-band";
+import { PageBand } from "@/shared/components/page/page-band";
 
 type PlannerWorkspaceProps = {
   data: PlannerPageData;

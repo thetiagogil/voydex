@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { appRoutes } from "@/config/routes";
 import { useNewPlayDialog } from "@/modules/mainline/features/plays/shared/client/new-play-dialog-context";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { MenuOptionContent } from "@/shared/components/menu-option-content";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { MenuOptionContent } from "@/shared/components/overlays/menu-option-content";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 import {
   Combobox,
@@ -19,7 +19,7 @@ import {
   ComboboxList,
   ComboboxTrigger,
 } from "@/shared/components/ui/combobox";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 export type PlayPickerMenuItem = {
   id: string;

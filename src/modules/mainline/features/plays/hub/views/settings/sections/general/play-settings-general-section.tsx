@@ -4,12 +4,12 @@ import { useId, useState, useTransition, type ReactNode } from "react";
 import { toast } from "sonner";
 
 import { TRAINER_NAME_MAX_LENGTH } from "@/config/trainer-name";
-import { EditedMark } from "@/shared/components/edited-mark";
-import { DatePicker } from "@/shared/components/date-picker";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SettingsRow } from "@/shared/components/settings-row";
-import { UnsavedChangesFooter } from "@/shared/components/unsaved-changes-footer";
+import { EditedMark } from "@/shared/components/fields/edited-mark";
+import { DatePicker } from "@/shared/components/fields/date-picker";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SettingsRow } from "@/shared/components/rows/settings-row";
+import { UnsavedChangesFooter } from "@/shared/components/rows/unsaved-changes-footer";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 import { Input } from "@/shared/components/ui/input";
 

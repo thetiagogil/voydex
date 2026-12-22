@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { setPlayArchived } from "@/modules/mainline/features/plays/shared/client/play-archive-command";
 import { localUserId } from "@/platform/local-db/device-schema";
 import { useLocalDb } from "@/platform/local-db/local-db-context";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
 
 type RestorePlayButtonProps = {

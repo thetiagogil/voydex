@@ -9,10 +9,10 @@ import {
   stampStepMs,
   type StampOrder,
 } from "@/modules/mainline/features/plays/shared/data/play-stamps";
-import { EmptyState } from "@/shared/components/empty-state";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
-import { ListWithPanel } from "@/shared/components/list-with-panel";
+import { ListWithPanel } from "@/shared/components/surfaces/list-with-panel";
 
 import {
   getOwnStoryBattles,

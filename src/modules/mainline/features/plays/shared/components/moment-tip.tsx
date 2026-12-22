@@ -8,7 +8,7 @@ import { getPlayTeamSnapshotMemberName } from "@/modules/mainline/features/plays
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { getPokemonTypeColour } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { OpponentAvatar } from "@/modules/reference/features/trainers/components/opponent-avatar";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 import {
   TipBody,
   TipCard,
@@ -17,7 +17,7 @@ import {
   TipScroll,
   TipText,
   TipTitle,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 
 import { Medallion, type MedallionContent } from "./medallion";
 

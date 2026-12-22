@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { usePathname } from "next/navigation";
 
 import { useAppAccount } from "@/features/app-shell/components/app-account-provider";
@@ -11,9 +11,9 @@ import {
   isCurrentLink,
   libraryLink,
 } from "@/features/app-shell/utils/app-navigation";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { AvatarButton } from "@/shared/components/avatar-button";
-import { MenuOptionContent } from "@/shared/components/menu-option-content";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { AvatarButton } from "@/shared/components/actions/avatar-button";
+import { MenuOptionContent } from "@/shared/components/overlays/menu-option-content";
 import {
   DropdownMenu,
   DropdownMenuContent,

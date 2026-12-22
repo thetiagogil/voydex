@@ -9,8 +9,8 @@ import {
 } from "@/features/site/components/start-action";
 import { frontShelfGames } from "@/features/site/data/front-shelf";
 import { samplePlayTeam } from "@/features/site/data/sample-play";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { PageBand } from "@/shared/components/page-band";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { PageBand } from "@/shared/components/page/page-band";
 import { Badge } from "@/shared/components/ui/badge";
 
 /* The example Play's partner, the game's own face. */

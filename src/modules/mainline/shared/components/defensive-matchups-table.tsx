@@ -16,8 +16,8 @@ import {
   TypeMatchupPressureTag,
 } from "@/modules/mainline/shared/components/type-matchup-cell";
 import { TypeName } from "@/modules/mainline/shared/components/type-name";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { IconTip } from "@/shared/components/icon-tip";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 import { useHoverFocus } from "@/shared/hooks/use-hover-focus";
 import { cn } from "@/shared/utils/cn";
 import {

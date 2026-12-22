@@ -1,8 +1,8 @@
 "use client";
 
-import { MenuOptionButton } from "@/shared/components/menu-option-button";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
-import { SearchControl } from "@/shared/components/search-control";
+import { MenuOptionButton } from "@/shared/components/overlays/menu-option-button";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import { SearchControl } from "@/shared/components/fields/search-control";
 import type { UIEventHandler } from "react";
 
 import {
@@ -14,7 +14,7 @@ import {
   type PokemonMenuLoadState,
 } from "@/modules/mainline/features/codex/pokemon/detail/client/pokemon-detail-species-menu-model";
 import type { PokemonDetailMenuPokemon } from "@/modules/reference/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 

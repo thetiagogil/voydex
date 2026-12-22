@@ -12,9 +12,9 @@ import {
   isPokemonTypeSlug,
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { HoverInfo } from "@/shared/components/hover-info";
-import { InternetNote } from "@/shared/components/needs-internet";
-import { OptionTip } from "@/shared/components/option-tip";
+import { HoverInfo } from "@/shared/components/fields/hover-info";
+import { InternetNote } from "@/shared/components/page/needs-internet";
+import { OptionTip } from "@/shared/components/tips/option-tip";
 import {
   Combobox,
   ComboboxCollection,

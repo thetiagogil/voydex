@@ -1,8 +1,8 @@
 "use client";
 
-import { ChoiceChip } from "@/shared/components/choice-chip";
+import { ChoiceChip } from "@/shared/components/choices/choice-chip";
 
-import { SettingsChoiceSection } from "@/shared/components/settings-choice-section";
+import { SettingsChoiceSection } from "@/shared/components/rows/settings-choice-section";
 import { updatePlayExpansionsAction } from "../../client/play-settings-actions";
 import type { MainlinePlaySettingsData } from "../../types";
 import { diffIdSets } from "../../utils/play-settings-diff";

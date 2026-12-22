@@ -1,6 +1,6 @@
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
-import { PageBand } from "@/shared/components/page-band";
-import { PageHeader } from "@/shared/components/page-header";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
+import { PageBand } from "@/shared/components/page/page-band";
+import { PageHeader } from "@/shared/components/page/page-header";
 import {
   legalTexts,
   legalUpdatedOn,

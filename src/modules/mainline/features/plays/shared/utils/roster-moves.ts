@@ -4,7 +4,7 @@ import {
   getPlayTeamMemberName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { playTeamSize } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
-import type { SlotPickerGroup } from "@/shared/components/slot-picker";
+import type { SlotPickerGroup } from "@/shared/components/choices/slot-picker";
 
 /* Stored roster slots: 1 to 6 on the team, 7 to 12 (R1 to R6) in reserve. */
 export const rosterSlots = Array.from(

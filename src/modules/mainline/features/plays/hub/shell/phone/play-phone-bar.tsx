@@ -3,12 +3,12 @@
 import { appRoutes } from "@/config/routes";
 import { usePlayPhoneHead } from "@/modules/mainline/features/plays/hub/shell/phone/play-phone-head";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   PhoneBarLink,
   PhoneBarTitleButton,
   PhoneTitleBar,
-} from "@/shared/components/phone-title-bar";
+} from "@/shared/components/page/phone-title-bar";
 import { cn } from "@/shared/utils/cn";
 
 type PlayPhoneBarProps = {

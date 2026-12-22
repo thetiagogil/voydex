@@ -1,5 +1,5 @@
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { RangeHeading } from "@/shared/components/range-heading";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { RangeHeading } from "@/shared/components/rows/range-heading";
 import { Button } from "@/shared/components/ui/button";
 import {
   DropdownMenu,
@@ -15,7 +15,7 @@ import {
   type PokedexProgressEntrySection as PokedexProgressEntrySectionModel,
 } from "../../data/pokedex-progress-model";
 import type { PokedexProgressState, PokedexUpdateMode } from "../../types";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /*
  * One range of 60: its count, Mark all and Unmark all for what the filters

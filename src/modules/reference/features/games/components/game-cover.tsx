@@ -6,7 +6,7 @@ import { getGameCoverSlug } from "@/modules/reference/features/games/data/game-i
 import { getGameCoverPixelSize } from "@/modules/reference/features/games/domain/game-cover-sizes";
 import { getGameColourStyle } from "@/modules/reference/features/games/utils/game-color-styles";
 import { getGameInitials } from "@/modules/reference/features/games/utils/game-display";
-import { StandInText } from "@/shared/components/fallback-image";
+import { StandInText } from "@/shared/components/labels/fallback-image";
 import { cn } from "@/shared/utils/cn";
 
 /*

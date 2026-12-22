@@ -12,7 +12,7 @@ import {
   slotDragSourceClassName,
   useSlotDrag,
 } from "@/shared/hooks/use-slot-drag";
-import { SectionHead } from "@/shared/components/section-head";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { cn } from "@/shared/utils/cn";
 
 import { getRosterMove } from "@/modules/mainline/features/plays/shared/utils/roster-moves";

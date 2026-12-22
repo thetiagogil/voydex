@@ -1,11 +1,11 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import type { ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
 import { useNewPlayDialog } from "@/modules/mainline/features/plays/shared/client/new-play-dialog-context";
-import { IconTip } from "@/shared/components/icon-tip";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 
 type NewPlayTriggerProps = {
   "aria-label"?: string;

@@ -1,4 +1,4 @@
-import type { StatusBadgeTone } from "@/shared/components/status-badge";
+import type { StatusBadgeTone } from "@/shared/components/labels/status-badge";
 
 /*
  * A Play's status as one meaning colour, everywhere it shows (the Play

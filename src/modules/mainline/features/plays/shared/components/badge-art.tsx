@@ -1,6 +1,6 @@
 import type { MilestoneBadge } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import { PokemonTypeIcon } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
-import { FallbackImage } from "@/shared/components/fallback-image";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { cn } from "@/shared/utils/cn";
 
 type BadgeArtProps = {

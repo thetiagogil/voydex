@@ -23,7 +23,8 @@ phone; run it before merging a UI change
 `copy:check` fails on a semicolon in app text or in the text a seed gives
 the app.
 `components:check` fails when a shared component is missing from the
-`voydex-components` skill's list, or the list names one that is gone. `knip` fails
+`voydex-components` skill's list, when the list names one that is gone, or when
+a shared component's file is not in its family's folder. `knip` fails
 on a file, export, type or package nothing uses; its settings are in
 `knip.json` (the vendored primitives under `src/shared/components/ui` and the
 generated database types may keep unused exports, and the Supabase CLI and

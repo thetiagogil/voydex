@@ -27,9 +27,9 @@ import {
   TipRows,
   TipNote,
   TipRule,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 import { plural } from "@/shared/utils/plural";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* "3 moments", and in how many Plays when more than one. */
 export const describeHomeActivityCount = (day: HomeActivityDay) => {

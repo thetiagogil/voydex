@@ -13,9 +13,9 @@ import {
 } from "@/platform/local-db/account-runner";
 import type { AccountBackupEntry } from "@/platform/local-db/device-account";
 import { LocalDbError } from "@/platform/local-db/local-db";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Badge } from "@/shared/components/ui/badge";
-import { NeedsInternet } from "@/shared/components/needs-internet";
+import { NeedsInternet } from "@/shared/components/page/needs-internet";
 import { Button } from "@/shared/components/ui/button";
 import {
   Field,

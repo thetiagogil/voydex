@@ -18,11 +18,15 @@ import {
   type PlayBrowseParams,
 } from "@/modules/mainline/features/plays/browse/play-browse-model";
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
-import { ResetListButton } from "@/shared/components/reset-list-button";
-import { EmptyState } from "@/shared/components/empty-state";
-import { FoldHead, FoldToggle, useFold } from "@/shared/components/fold";
-import { ListFilters } from "@/shared/components/list-filters";
-import { PageBand } from "@/shared/components/page-band";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import {
+  FoldHead,
+  FoldToggle,
+  useFold,
+} from "@/shared/components/surfaces/fold";
+import { ListFilters } from "@/shared/components/rows/list-filters";
+import { PageBand } from "@/shared/components/page/page-band";
 
 type PlaysBrowserProps = {
   /* The page's head, which opens the band above the toolbar. */

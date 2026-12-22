@@ -5,9 +5,9 @@ import {
   getNotFoundDescription,
   type NotFoundPokemon,
 } from "@/features/system/utils/not-found-copy";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { buttonVariants } from "@/shared/components/ui/button";
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 type PublicNotFoundPageProps = {
   /* The Pokémon that looked for the page, when the route passes its art. */

@@ -3,7 +3,7 @@ import {
   AppIcon,
   appIcons,
   type AppIconComponent,
-} from "@/shared/components/app-icon";
+} from "@/shared/components/labels/app-icon";
 
 import { GalleryGroup, GallerySection, Specimen } from "./gallery-parts";
 

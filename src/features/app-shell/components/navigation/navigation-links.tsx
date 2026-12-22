@@ -8,7 +8,7 @@ import {
   isCurrentLink,
   type AppNavigationLink,
 } from "@/features/app-shell/utils/app-navigation";
-import { BarLink } from "@/shared/components/bar-link";
+import { BarLink } from "@/shared/components/page/bar-link";
 import { cn } from "@/shared/utils/cn";
 
 type NavigationLinksProps = {

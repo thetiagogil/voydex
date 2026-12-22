@@ -31,20 +31,20 @@ import type {
   PokedexPageData,
   PokedexPageFilters,
 } from "@/modules/reference/types";
-import { ResetListButton } from "@/shared/components/reset-list-button";
-import { EmptyState } from "@/shared/components/empty-state";
-import { ListBand } from "@/shared/components/list-filters";
-import { LoadMoreTrigger } from "@/shared/components/load-more-trigger";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { ListBand } from "@/shared/components/rows/list-filters";
+import { LoadMoreTrigger } from "@/shared/components/rows/load-more-trigger";
 import { takePokemonFromGroups } from "@/modules/reference/features/pokemon/utils/take-pokemon-from-groups";
-import { PageHeader } from "@/shared/components/page-header";
-import { RangeHeading } from "@/shared/components/range-heading";
-import { SearchControl } from "@/shared/components/search-control";
-import { SelectControl } from "@/shared/components/select-control";
+import { PageHeader } from "@/shared/components/page/page-header";
+import { RangeHeading } from "@/shared/components/rows/range-heading";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import {
   FilterSheetRow,
   FilterToolbar,
-} from "@/shared/components/filter-toolbar";
-import { FactRow } from "@/shared/components/fact-row";
+} from "@/shared/components/rows/filter-toolbar";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type PokedexBrowserProps = {
   data: PokedexPageData;

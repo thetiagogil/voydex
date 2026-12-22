@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { useRouter } from "next/navigation";
 import {
   createContext,
@@ -47,8 +47,8 @@ import {
   ObjectiveWhere,
   objectiveTitleClassNames,
 } from "@/modules/mainline/features/plays/shared/components/objective-card";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { SectionHead } from "@/shared/components/section-head";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { buttonVariants } from "@/shared/components/ui/button";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { Card } from "@/shared/components/ui/card";

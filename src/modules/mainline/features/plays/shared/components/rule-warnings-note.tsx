@@ -1,5 +1,5 @@
 import type { RuleWarning } from "@/modules/mainline/features/plays/shared/data/rule-checks";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   Alert,
   AlertDescription,

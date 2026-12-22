@@ -22,7 +22,10 @@ import {
   isPokemonTypeSlug,
   type PokemonTypeSlug,
 } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { appIcons, type AppIconComponent } from "@/shared/components/app-icon";
+import {
+  appIcons,
+  type AppIconComponent,
+} from "@/shared/components/labels/app-icon";
 
 /*
  * One recorded moment of a Play, the same wherever moments show (Overview's

@@ -3,9 +3,9 @@ import {
   CollectorCardGhost,
   type CollectorCardSize,
 } from "@/modules/reference/features/pokemon/components/collector-card-face";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { IconDisc } from "@/shared/components/icon-disc";
-import { Link } from "@/shared/components/link";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconDisc } from "@/shared/components/labels/icon-disc";
+import { Link } from "@/shared/components/actions/link";
 import { cn } from "@/shared/utils/cn";
 
 /*
