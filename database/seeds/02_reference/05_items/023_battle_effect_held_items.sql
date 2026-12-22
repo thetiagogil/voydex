@@ -26,7 +26,7 @@ VALUES
   -- Big Root
   (375, 'big-root', 'Big Root', 10, 4, 273, 375, 'Raises the HP the holder recovers from draining moves, Leech Seed and Ingrain by 30%.'),
   -- Binding Band
-  (376, 'binding-band', 'Binding Band', 10, 5, 587, 376, 'Makes the holder''s binding moves, such as Wrap and Fire Spin, deal a sixth of max HP each turn instead of an eighth.'),
+  (376, 'binding-band', 'Binding Band', 10, 5, 587, 376, 'Makes the holder''s binding moves, such as Wrap and Fire Spin, deal a sixth of max HP each turn instead of an eighth. In Gen 5 it was an eighth instead of a sixteenth.'),
   -- Black Sludge
   (377, 'black-sludge', 'Black Sludge', 10, 4, 258, 377, 'Restores a sixteenth of max HP each turn for Poison types, but hurts a holder of any different type by an eighth.'),
   -- Blunder Policy
@@ -68,7 +68,7 @@ VALUES
   -- Grassy Seed
   (396, 'grassy-seed', 'Grassy Seed', 10, 7, 901, 396, 'Raises Defense by one stage on Grassy Terrain, then is used up.'),
   -- Grip Claw
-  (397, 'grip-claw', 'Grip Claw', 10, 4, 263, 397, 'Makes the holder''s binding moves, such as Wrap, last 7 turns.'),
+  (397, 'grip-claw', 'Grip Claw', 10, 4, 263, 397, 'Makes the holder''s binding moves, such as Wrap, last 7 turns. In Gen 4 it was 5 turns.'),
   -- Heat Rock
   (398, 'heat-rock', 'Heat Rock', 10, 4, 261, 398, 'Makes harsh sunlight started by the holder last 8 turns instead of 5.'),
   -- Heavy-Duty Boots
@@ -90,7 +90,7 @@ VALUES
   -- Luminous Moss
   (407, 'luminous-moss', 'Luminous Moss', 10, 6, 688, 407, 'Raises Sp. Def by one stage when a Water-type move hits the holder, then is used up.'),
   -- Mental Herb
-  (408, 'mental-herb', 'Mental Herb', 10, 3, 196, 408, 'Frees the holder from infatuation, Taunt, Encore, Torment, Disable or Heal Block once, then is used up.'),
+  (408, 'mental-herb', 'Mental Herb', 10, 3, 196, 408, 'Frees the holder from infatuation, Taunt, Encore, Torment, Disable or Heal Block once, then is used up. In Gen 3-4 it only cured infatuation.'),
   -- Metronome
   (409, 'metronome', 'Metronome', 10, 4, 254, 409, 'Boosts a move each time the holder uses it in a row, up to double power.'),
   -- Mirror Herb

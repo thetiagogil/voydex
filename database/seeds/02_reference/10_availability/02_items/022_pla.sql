@@ -96,6 +96,8 @@ VALUES
   (83, 22, NULL, NULL, NULL),
   -- Razor Claw
   (84, 22, NULL, NULL, NULL),
+  -- Razor Fang
+  (85, 22, NULL, NULL, NULL),
   -- Special Evolution Items
   -- Linking Cord
   (105, 22, NULL, NULL, NULL),

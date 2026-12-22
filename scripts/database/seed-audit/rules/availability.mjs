@@ -94,113 +94,113 @@ export function assertItemAvailabilityRows(context, tableRows) {
     [
       3,
       {
-        count: 55,
+        count: 60,
         sha256:
-          "3c8fe172901b4d7bc31c5778260a30182adaab57feba0b6a61580ea73d112a1c",
+          "0def475d282c21664116495bfd6d2405e63e1edf0d96561f0a727ad57448a083",
       },
     ],
     [
       4,
       {
-        count: 55,
+        count: 60,
         sha256:
-          "2dcd79bed298a3123f70d70539bc054f4a9c44b5a854ea6ee7316916652f2346",
+          "36143b3ebabffe95c253a0bb6c8c107a38017a1b122fe7e4c5820aadb36b0468",
       },
     ],
     [
       5,
       {
-        count: 92,
+        count: 97,
         sha256:
-          "43353d6e1832cf47df82e3d9dafceb4478a98a9769ea1bc85f5f76137139d7b0",
+          "4fcee9fe1e9520eb48779d79862b1a1558096260840621c3ec6e42adb728dad6",
       },
     ],
     [
       6,
       {
-        count: 61,
+        count: 76,
         sha256:
-          "3ccb87674952f5c315ba05a3a4acefd7043dde8bc7ef7eeec2a1b8ffd07a1d39",
+          "9fcd91e8331e242bc1b8616b82d7cdb97cdf4fdfd2ae21c5c4b1d6dec0e75469",
       },
     ],
     [
       7,
       {
-        count: 94,
+        count: 100,
         sha256:
-          "70b5b7bbbd832211d75c26e75115880f370f95e4ce0ff5db108d60752fcebfd7",
+          "6e9e433c0fcdae7314727ac13ed353fdd3a3ac7dbe1b9226b7297d77f1daafe5",
       },
     ],
     [
       8,
       {
-        count: 189,
+        count: 201,
         sha256:
-          "1d1782933ed78a392d86d8068e519eadf7c01e87737418b7a5b1b0dca360522d",
+          "f7d23cc17b5ea8bb5e5e7d73692d19f3e46f805232a06a9957bfbaf8c6dc847b",
       },
     ],
     [
       9,
       {
-        count: 191,
+        count: 202,
         sha256:
-          "786eb51c00d8f2968412efd0d2bf3b18f7a3d12e56e61ea302a8588454c9686a",
+          "4f1397b95213666c921222627a99c978da5686aea9fcb535aae365793d7f7835",
       },
     ],
     [
       10,
       {
-        count: 183,
+        count: 207,
         sha256:
-          "39f32bd0bcf4a4008a98cfae85357f537879217bef29f081c630b34700959e0a",
+          "e998142d71a7458cad66d3adc605b0993ece80c3dda6d9144f262a419b7d60b3",
       },
     ],
     [
       11,
       {
-        count: 203,
+        count: 212,
         sha256:
-          "9a656c5a87705dec002bffa9606df1fffec20a6be70e94c637535fd28a10f74b",
+          "1ac513e8d8105de381c23351d826c91cf85824daad522c0ad8caa2b66edd49d4",
       },
     ],
     [
       12,
       {
-        count: 220,
+        count: 241,
         sha256:
-          "48b7f744e2a989149f3ae33fc7af536c8902f47bf717842a7b53928b829923ea",
+          "3336adb8f0d88623f28fa8ce6d2458f38acbc7810b8781f0136699adaf5cc8c2",
       },
     ],
     [
       13,
       {
-        count: 245,
+        count: 256,
         sha256:
-          "1f14d5d77229c49c1241409f8a27817056209adc06ccfc96b4714dbe5eb50a1f",
+          "352e932b0f795fb0bdba8c270dae937bf1166cf893e64fd40af360c2660cc51d",
       },
     ],
     [
       14,
       {
-        count: 275,
+        count: 292,
         sha256:
-          "bc75c01289551bcd9dd5a6c863bcc6b19cb6043f1c6b6e0371f8b325c5ee9d39",
+          "4756a3b9f0f6f6d360442a02c5ccb3c4a8f9652e43b23a41d27092b6aa926f05",
       },
     ],
     [
       15,
       {
-        count: 282,
+        count: 296,
         sha256:
-          "2f26ca70f2cbf9594e406cab1d554c43d7d13f091bd335fe45ee1264a19e9aab",
+          "91da7200f1218ce18ab5f3675f3ace9e6c96a377f1bd28ebca6ad927a33babbd",
       },
     ],
     [
       16,
       {
-        count: 331,
+        count: 340,
         sha256:
-          "e8780b41ccdd5ca62d6c1313cfc4937497fd3808be9f7cedf474fc4c7391a40e",
+          "8fa63468a91bdc4008a876eaafda2f38c3b252f60678774284c22dcb65672512",
       },
     ],
     [
@@ -214,49 +214,49 @@ export function assertItemAvailabilityRows(context, tableRows) {
     [
       18,
       {
-        count: 236,
+        count: 240,
         sha256:
-          "b9f55d9531960d884c6fce4ccb81641f21753556c398f5c34ac50f621e0392dc",
+          "d0b7298359aae383dee222e83d66b2a8288aa36f699aef61c91c9c3f8bc94024",
       },
     ],
     [
       19,
       {
-        count: 132,
+        count: 133,
         sha256:
-          "da27a6044390e9637acca739bf896d7f7ca359bd56645ec9436bc06d87d4c9dc",
+          "720daae32dbb5da3981020d99a6c51be5c0af4ca1b6369039aa901812bdc96ab",
       },
     ],
     [
       20,
       {
-        count: 116,
+        count: 117,
         sha256:
-          "e8cae54ba9cab80810146bb55a0b4b6285861848f88eefc5796a99a141b7a48b",
+          "cd6c5ac4940188aa6e0d41afcee4fab175be0385e4e987019c10a1b0d528376b",
       },
     ],
     [
       21,
       {
-        count: 221,
+        count: 226,
         sha256:
-          "c7b72df5b37ad859831440a42d9ed1f4630913dc01ed69aa1ef44cf9f4341083",
+          "9e4bfbb3a10ac87848f2e9517150801014fd27d215a6bbaebf9460645725bed1",
       },
     ],
     [
       22,
       {
-        count: 69,
+        count: 70,
         sha256:
-          "38a0a642c6ddb83e99a8e17d7e6023d2e7503cc67f6469ad9b527396a27ed4d5",
+          "cb880b4076b3b374051fa0713526630d8078482cdc55333bc8432cc213380a6a",
       },
     ],
     [
       23,
       {
-        count: 229,
+        count: 230,
         sha256:
-          "167199885ae603ad79405062ed9ce03cfd6f140d9a0cf0a592db36f48f3ddb0d",
+          "fcedba53058537376250da5d9b1bac4e508687784c292601e114f5aafdea84a0",
       },
     ],
     [
@@ -278,9 +278,9 @@ export function assertItemAvailabilityRows(context, tableRows) {
     [
       26,
       {
-        count: 203,
+        count: 204,
         sha256:
-          "aa7ec4d85606f3da34cebfa319cc8194d8410ce95f43a78ac2c0c9ddf878d8e2",
+          "8e6afbcdd0b0f70221468033aa34382ea6fa0e196af06e5f5899456209af632e",
       },
     ],
     [
@@ -335,9 +335,9 @@ export function assertItemAvailabilityRows(context, tableRows) {
       "evolution item availability",
       {
         slugs: new Set(expectedEvolutionItemSlugs),
-        count: 465,
+        count: 466,
         sha256:
-          "94ed0f9d672c134a64b381d2ff1fbda3e1cc5a44145e5740df3a5e3c3b15589b",
+          "19b31ee6d7f519f3a8d91962b62188a2c99d7f2f598540506dca2023346b72bd",
       },
     ],
     [
@@ -362,9 +362,9 @@ export function assertItemAvailabilityRows(context, tableRows) {
       "general held item availability",
       {
         slugs: new Set(expectedGeneralHeldAvailableItemSlugs),
-        count: 1380,
+        count: 1525,
         sha256:
-          "6119df91383fb00a54380cac2931dba9c90dac9ba99836b1c13512f8ed4e37c0",
+          "0986e42f0a031e8dab113bba7b63018b0baaac2663a87beb0582407fa02f61ba",
       },
     ],
   ]);
@@ -475,9 +475,9 @@ export function assertItemAvailabilityRows(context, tableRows) {
       );
     }
   }
-  if (rows.length !== 3969) {
+  if (rows.length !== 4147) {
     context.errors.push(
-      `reference.item_availability: expected 3969 curated item availability rows, got ${rows.length}.`,
+      `reference.item_availability: expected 4147 curated item availability rows, got ${rows.length}.`,
     );
   }
   addCompositeDuplicateErrors(

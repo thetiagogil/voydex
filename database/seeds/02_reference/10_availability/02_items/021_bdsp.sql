@@ -74,8 +74,6 @@ VALUES
   (77, 21, NULL, NULL, NULL),
   -- Oval Stone
   (78, 21, NULL, NULL, NULL),
-  -- Ice Stone
-  (89, 21, NULL, NULL, NULL),
   -- Held And Trade Evolution Items
   -- King's Rock
   (69, 21, NULL, NULL, NULL),
@@ -359,10 +357,22 @@ VALUES
   (357, 21, NULL, NULL, NULL),
   -- Soul Dew
   (358, 21, NULL, NULL, NULL),
+  -- Leek
+  (363, 21, NULL, NULL, NULL),
+  -- Light Ball
+  (364, 21, NULL, NULL, NULL),
   -- Lucky Punch
   (365, 21, NULL, NULL, NULL),
+  -- Metal Powder
+  (366, 21, NULL, NULL, NULL),
+  -- Quick Powder
+  (367, 21, NULL, NULL, NULL),
+  -- Thick Club
+  (368, 21, NULL, NULL, NULL),
   -- Big Root
   (375, 21, NULL, NULL, NULL),
+  -- Black Sludge
+  (377, 21, NULL, NULL, NULL),
   -- Bright Powder
   (379, 21, NULL, NULL, NULL),
   -- Choice Band

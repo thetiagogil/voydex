@@ -321,6 +321,8 @@ VALUES
   (361, 23, NULL, NULL, NULL),
   -- Rusted Shield
   (362, 23, NULL, NULL, NULL),
+  -- Light Ball
+  (364, 23, NULL, NULL, NULL),
   -- Booster Energy
   (369, 23, NULL, NULL, NULL),
   -- Ability Shield

@@ -256,6 +256,8 @@ VALUES
   (311, 8, NULL, NULL, NULL),
   -- Charcoal
   (312, 8, NULL, NULL, NULL),
+  -- Dragon Fang
+  (313, 8, 13, NULL, NULL),
   -- Hard Stone
   (315, 8, NULL, NULL, NULL),
   -- Magnet
@@ -268,6 +270,8 @@ VALUES
   (319, 8, NULL, NULL, NULL),
   -- Poison Barb
   (321, 8, NULL, NULL, NULL),
+  -- Sharp Beak
+  (323, 8, NULL, NULL, NULL),
   -- Silk Scarf
   (324, 8, NULL, NULL, NULL),
   -- Silver Powder
@@ -276,6 +280,8 @@ VALUES
   (326, 8, NULL, NULL, NULL),
   -- Spell Tag
   (327, 8, NULL, NULL, NULL),
+  -- Twisted Spoon
+  (328, 8, NULL, NULL, NULL),
   -- Sea Incense
   (347, 8, NULL, NULL, NULL),
   -- Lax Incense
@@ -298,8 +304,22 @@ VALUES
   (356, 8, NULL, NULL, NULL),
   -- Lustrous Orb
   (357, 8, NULL, NULL, NULL),
+  -- Leek
+  (363, 8, NULL, NULL, NULL),
+  -- Light Ball
+  (364, 8, NULL, NULL, NULL),
+  -- Lucky Punch
+  (365, 8, NULL, NULL, NULL),
+  -- Metal Powder
+  (366, 8, NULL, NULL, NULL),
+  -- Quick Powder
+  (367, 8, NULL, NULL, NULL),
+  -- Thick Club
+  (368, 8, NULL, NULL, NULL),
   -- Big Root
   (375, 8, NULL, NULL, NULL),
+  -- Black Sludge
+  (377, 8, NULL, NULL, NULL),
   -- Bright Powder
   (379, 8, NULL, NULL, NULL),
   -- Choice Band
@@ -352,6 +372,8 @@ VALUES
   (425, 8, NULL, NULL, NULL),
   -- Smooth Rock
   (426, 8, NULL, NULL, NULL),
+  -- Sticky Barb
+  (428, 8, NULL, NULL, NULL),
   -- Toxic Orb
   (431, 8, NULL, NULL, NULL),
   -- White Herb
@@ -378,6 +400,8 @@ VALUES
   (444, 8, NULL, NULL, NULL),
   -- Exp. Share
   (445, 8, NULL, NULL, NULL),
+  -- Lucky Egg
+  (446, 8, NULL, NULL, NULL),
   -- Amulet Coin
   (447, 8, NULL, NULL, NULL),
   -- Cleanse Tag

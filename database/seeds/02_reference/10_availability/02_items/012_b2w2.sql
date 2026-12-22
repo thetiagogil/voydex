@@ -204,6 +204,12 @@ VALUES
   (193, 12, NULL, NULL, NULL),
   -- Bluk Berry
   (194, 12, NULL, NULL, NULL),
+  -- Nanab Berry
+  (195, 12, NULL, NULL, NULL),
+  -- Wepear Berry
+  (196, 12, NULL, NULL, NULL),
+  -- Pinap Berry
+  (197, 12, NULL, NULL, NULL),
   -- Pomeg Berry
   (198, 12, NULL, NULL, NULL),
   -- Kelpsy Berry
@@ -216,6 +222,24 @@ VALUES
   (202, 12, NULL, NULL, NULL),
   -- Tamato Berry
   (203, 12, NULL, NULL, NULL),
+  -- Cornn Berry
+  (204, 12, NULL, NULL, NULL),
+  -- Magost Berry
+  (205, 12, NULL, NULL, NULL),
+  -- Rabuta Berry
+  (206, 12, NULL, NULL, NULL),
+  -- Nomel Berry
+  (207, 12, NULL, NULL, NULL),
+  -- Spelon Berry
+  (208, 12, NULL, NULL, NULL),
+  -- Pamtre Berry
+  (209, 12, NULL, NULL, NULL),
+  -- Watmel Berry
+  (210, 12, NULL, NULL, NULL),
+  -- Durin Berry
+  (211, 12, NULL, NULL, NULL),
+  -- Belue Berry
+  (212, 12, NULL, NULL, NULL),
   -- Occa Berry
   (213, 12, NULL, NULL, NULL),
   -- Passho Berry
@@ -289,6 +313,8 @@ VALUES
   (323, 12, NULL, NULL, NULL),
   -- Silk Scarf
   (324, 12, NULL, NULL, NULL),
+  -- Silver Powder
+  (325, 12, NULL, NULL, NULL),
   -- Soft Sand
   (326, 12, NULL, NULL, NULL),
   -- Spell Tag
@@ -353,6 +379,12 @@ VALUES
   (357, 12, NULL, NULL, NULL),
   -- Soul Dew
   (358, 12, NULL, NULL, NULL),
+  -- Leek
+  (363, 12, NULL, NULL, NULL),
+  -- Metal Powder
+  (366, 12, NULL, NULL, NULL),
+  -- Quick Powder
+  (367, 12, NULL, NULL, NULL),
   -- Absorb Bulb
   (371, 12, NULL, NULL, NULL),
   -- Air Balloon
@@ -397,10 +429,16 @@ VALUES
   (400, 12, NULL, NULL, NULL),
   -- Iron Ball
   (401, 12, NULL, NULL, NULL),
+  -- Lagging Tail
+  (402, 12, NULL, NULL, NULL),
   -- Leftovers
   (403, 12, NULL, NULL, NULL),
   -- Life Orb
   (404, 12, NULL, NULL, NULL),
+  -- Light Clay
+  (405, 12, NULL, NULL, NULL),
+  -- Mental Herb
+  (408, 12, NULL, NULL, NULL),
   -- Metronome
   (409, 12, NULL, NULL, NULL),
   -- Muscle Band
@@ -417,6 +455,8 @@ VALUES
   (420, 12, NULL, NULL, NULL),
   -- Scope Lens
   (423, 12, NULL, NULL, NULL),
+  -- Shed Shell
+  (424, 12, NULL, NULL, NULL),
   -- Shell Bell
   (425, 12, NULL, NULL, NULL),
   -- Smooth Rock
@@ -462,4 +502,6 @@ VALUES
   -- Smoke Ball
   (451, 12, NULL, NULL, NULL),
   -- Destiny Knot
-  (452, 12, NULL, NULL, NULL);
+  (452, 12, NULL, NULL, NULL),
+  -- Sacred Ash
+  (503, 12, NULL, NULL, NULL);
