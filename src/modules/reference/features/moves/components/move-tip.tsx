@@ -8,8 +8,8 @@ import {
   TipFigures,
   TipHead,
   TipText,
-} from "@/shared/components/tip-parts";
-import { FactRow } from "@/shared/components/fact-row";
+} from "@/shared/components/tips/tip-parts";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* What a move's tip shows, as the game it is in plays it. */
 export type MoveTipMove = {

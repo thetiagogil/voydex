@@ -1,4 +1,7 @@
-import { appIcons, type AppIconComponent } from "@/shared/components/app-icon";
+import {
+  appIcons,
+  type AppIconComponent,
+} from "@/shared/components/labels/app-icon";
 
 type PlaceKind = keyof typeof appIcons.places;
 

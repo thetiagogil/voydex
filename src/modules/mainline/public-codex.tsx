@@ -1,6 +1,6 @@
 "use client";
 
-import { StatusBadge } from "@/shared/components/status-badge";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import type { ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
@@ -21,9 +21,9 @@ import {
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { PlayRow } from "@/modules/mainline/shared/components/play-row";
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
-import { IconTip } from "@/shared/components/icon-tip";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 import { buttonVariants } from "@/shared/components/ui/button";
 import { localUserId } from "@/platform/local-db/device-schema";
 import {

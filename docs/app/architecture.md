@@ -122,7 +122,8 @@ src/
       features/
   shared/                      # generic and app-wide visual primitives
     components/
-      ui/
+      ui/                      # primitives
+      <family>/                # actions, fields, choices, overlays, surfaces, rows, labels, tips, page
     hooks/
     providers/
     styles/
@@ -429,21 +430,25 @@ only; retired names such as `hooks/`, `types/`, `__tests__/`, `lib/`,
 `helpers/`, `application/` and `infrastructure/` fail the check. Test helpers
 sit beside the tests that use them.
 
-| I am writing...                                 | It goes in                   |
-| ----------------------------------------------- | ---------------------------- |
-| A route, layout, loading or error file          | `src/app/...`, thin          |
-| A visible area of one screen                    | `<feature>/sections/<area>/` |
-| UI reused by several sections of one feature    | `<feature>/components/`      |
-| UI reused across modules, with no Pokémon rules | `src/shared/components/`     |
-| Pokémon or game UI used across game lines       | `src/modules/reference/...`  |
-| A hook, state or optimistic logic for a client  | `<feature>/client/`          |
-| A user-data read, save or action (the device)   | `<feature>/client/`          |
-| A server read (game data, the session)          | `<feature>/server/`          |
-| Pure mapping, models or selectors               | `<feature>/data/`            |
-| Small pure helpers, validation or formatting    | `<feature>/utils/`           |
-| Types for one feature                           | `<feature>/types.ts`         |
-| A unit test                                     | Next to the file it tests    |
-| An end-to-end test                              | `e2e/`                       |
+| I am writing...                                 | It goes in                        |
+| ----------------------------------------------- | --------------------------------- |
+| A route, layout, loading or error file          | `src/app/...`, thin               |
+| A visible area of one screen                    | `<feature>/sections/<area>/`      |
+| UI reused by several sections of one feature    | `<feature>/components/`           |
+| UI reused across modules, with no Pokémon rules | `src/shared/components/<family>/` |
+| Pokémon or game UI used across game lines       | `src/modules/reference/...`       |
+| A hook, state or optimistic logic for a client  | `<feature>/client/`               |
+| A user-data read, save or action (the device)   | `<feature>/client/`               |
+| A server read (game data, the session)          | `<feature>/server/`               |
+| Pure mapping, models or selectors               | `<feature>/data/`                 |
+| Small pure helpers, validation or formatting    | `<feature>/utils/`                |
+| Types for one feature                           | `<feature>/types.ts`              |
+| A unit test                                     | Next to the file it tests         |
+| An end-to-end test                              | `e2e/`                            |
+
+A shared component's `<family>` is the one whose reference file in the
+`voydex-components` skill lists it; `components:check` fails on a file in any
+other folder.
 
 `domain/` stays only in `reference`; `shell/` and `views/` stay only in the
 Play Hub; `styles/` holds only the Pokémon type colour tokens.
@@ -599,7 +604,7 @@ in the built app only, never under `next dev`.
   while games, moves and pictures download, the offline mark while there is
   no connection, a warning when the device is full. Once everything is on
   the device it goes. Settings, Your data, keeps an Offline data row. Both
-  open `OfflineDataDialog` (`src/shared/components`): what is on the
+  open `OfflineDataDialog` (`src/shared/components/overlays`): what is on the
   device, how much room it takes, what still needs the internet and, on
   mobile data, Download now (`downloadEverythingNow`). `offline-progress.ts`
   holds the counts the background downloads fill in, and `useOfflineData`
@@ -725,7 +730,7 @@ A page's data is read on the device, so what the server sends for a page is
 small and doesn't change while you use the app. Page changes never wait on
 it:
 
-- Links come from `@/shared/components/link` (lint forbids `next/link`
+- Links come from `@/shared/components/actions/link` (lint forbids `next/link`
   elsewhere). Next.js fetches each page on screen ahead of the click from the
   small files the build writes beside it. The shared link never asks for a
   full prefetch (`prefetch={true}`): on a file host that request gets the

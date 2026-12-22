@@ -1,8 +1,8 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import type { PokemonDetailMechanicNote } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-mechanic-notes";
 import { formatGenerationName } from "@/modules/reference/features/games/utils/game-display";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { cn } from "@/shared/utils/cn";
 
 type PokemonDetailMechanicNoteCardProps = {

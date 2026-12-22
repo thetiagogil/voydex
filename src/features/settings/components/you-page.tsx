@@ -6,11 +6,11 @@ import { useOfflineData } from "@/platform/offline/use-offline-data";
 import {
   OfflineDataDialog,
   offlineDataSummaries,
-} from "@/shared/components/offline-data-dialog";
+} from "@/shared/components/overlays/offline-data-dialog";
 import { useOnline } from "@/shared/hooks/use-online";
 
 import type { TrainerIcon } from "@/features/settings/types";
-import { PageBand } from "@/shared/components/page-band";
+import { PageBand } from "@/shared/components/page/page-band";
 import { appRoutes } from "@/config/routes";
 import {
   SettingsLogOutButton,
@@ -21,13 +21,13 @@ import {
   getStatisticsLine,
   type YouStatistics,
 } from "@/features/settings/utils/you-summary-lines";
-import { appIcons } from "@/shared/components/app-icon";
-import { PageHeader } from "@/shared/components/page-header";
+import { appIcons } from "@/shared/components/labels/app-icon";
+import { PageHeader } from "@/shared/components/page/page-header";
 import {
   PageRow,
   PageRowButton,
   PageRows,
-} from "@/shared/components/page-rows";
+} from "@/shared/components/rows/page-rows";
 import { plural } from "@/shared/utils/plural";
 
 /* The figures Mainline gives the You page, through its route. */

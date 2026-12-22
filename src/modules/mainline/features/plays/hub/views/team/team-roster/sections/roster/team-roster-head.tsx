@@ -1,7 +1,7 @@
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { PageHeader } from "@/shared/components/page-header";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { PageHeader } from "@/shared/components/page/page-header";
 import { Button } from "@/shared/components/ui/button";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* The page head: Team, one line of counts, and the page's main button. */
 export const TeamRosterHead = ({

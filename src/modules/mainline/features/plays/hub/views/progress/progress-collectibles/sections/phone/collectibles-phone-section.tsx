@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { EmptyState } from "@/shared/components/empty-state";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
-import { PhonePinnedBar } from "@/shared/components/phone-pinned-bar";
-import { SelectControl } from "@/shared/components/select-control";
-import { TipNamed } from "@/shared/components/tip-parts";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import { PhonePinnedBar } from "@/shared/components/page/phone-pinned-bar";
+import { SelectControl } from "@/shared/components/fields/select-control";
+import { TipNamed } from "@/shared/components/tips/tip-parts";
 import { Button } from "@/shared/components/ui/button";
 import {
   DropdownMenu,
@@ -32,7 +32,7 @@ import {
   type CollectibleAreaLevel,
   type CollectibleAreaSummary,
 } from "../../utils/collectibles-progress-model";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* A set this small shows every area on one page: no area to open first. */
 const SMALL_SET_SIZE = 20;

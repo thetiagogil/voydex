@@ -19,8 +19,11 @@ import {
   PokemonTypeMark,
 } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
-import { GradeScale, type GradeTone } from "@/shared/components/grade-scale";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import {
+  GradeScale,
+  type GradeTone,
+} from "@/shared/components/labels/grade-scale";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
 
@@ -39,7 +42,7 @@ import {
   TipRows,
   TipTitle,
   type TipTone,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 
 /* A verdict's word, in its own ink. */
 const statusWordClassNames: Record<TeamAnalysisHealthStatus, string> = {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import type { ReactNode } from "react";
 
 import { appRoutes } from "@/config/routes";
@@ -14,7 +14,7 @@ import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/ty
 import { formatPlayMinutes } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type PlayCardProps = {
   /*

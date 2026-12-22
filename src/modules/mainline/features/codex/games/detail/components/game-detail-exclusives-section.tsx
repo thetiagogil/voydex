@@ -1,6 +1,6 @@
 "use client";
 
-import { TextLink } from "@/shared/components/text-link";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { useState } from "react";
 
 import type { CodexGameVersionExclusives } from "@/modules/mainline/features/codex/games/detail/types";
@@ -8,9 +8,9 @@ import { GameCover } from "@/modules/reference/features/games/components/game-co
 import { getGameColourStyle } from "@/modules/reference/features/games/utils/game-color-styles";
 import { getGameShortName } from "@/modules/reference/features/games/utils/game-display";
 import { PokemonTile } from "@/modules/reference/features/pokemon/components/pokemon-tile";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { cn } from "@/shared/utils/cn";
 

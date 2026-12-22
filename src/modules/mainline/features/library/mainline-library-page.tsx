@@ -5,7 +5,7 @@ import type {
   LibraryPageData,
   LibraryTab,
 } from "@/modules/mainline/features/library/types";
-import { PageHeader } from "@/shared/components/page-header";
+import { PageHeader } from "@/shared/components/page/page-header";
 
 /*
  * Library: the challenge rules, presets and tags you keep for every Play,

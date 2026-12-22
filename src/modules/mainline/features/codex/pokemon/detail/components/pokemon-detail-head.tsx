@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 import { appRoutes } from "@/config/routes";
 import { PokemonDetailSpeciesSelector } from "@/modules/mainline/features/codex/pokemon/detail/components/species-selector/pokemon-detail-species-selector";
 import { CodexGenerationPills } from "@/modules/mainline/features/codex/shared/components/codex-generation-pills";
-import { PageTrail } from "@/shared/components/page-trail";
-import type { SegmentedControlOption } from "@/shared/components/segmented-control";
-import { SelectControl } from "@/shared/components/select-control";
+import { PageTrail } from "@/shared/components/page/page-trail";
+import type { SegmentedControlOption } from "@/shared/components/choices/segmented-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type PokemonDetailHeadProps = {
   activePokemon: {

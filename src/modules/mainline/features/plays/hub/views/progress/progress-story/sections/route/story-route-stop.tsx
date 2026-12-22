@@ -1,10 +1,10 @@
 import type { AnimationEventHandler, CSSProperties, ReactNode } from "react";
 
 import type { PlayMilestoneState } from "@/modules/mainline/features/plays/shared/data/play-milestones";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import type { AppIconComponent } from "@/shared/domain/icons/app-icons";
 import { cn } from "@/shared/utils/cn";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* The stop's button id, so focus can come back to it when its detail closes. */
 export const getStoryRouteStopId = (milestoneId: number) =>

@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-import { PlainButton } from "@/shared/components/plain-button";
+import { PlainButton } from "@/shared/components/actions/plain-button";
 import {
   getPokemonDetailDistinctEvolutionEdges,
   getPokemonDetailEvolutionConditionDescription,
@@ -17,9 +17,9 @@ import { PokemonTypeMark } from "@/modules/reference/features/pokemon/components
 import { getPokemonTypeColour } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { PokemonEvolutionEdgeSummary } from "@/modules/reference/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
-import { ItemIcon } from "@/shared/components/item-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import { ItemIcon } from "@/shared/components/labels/item-icon";
 import {
   TipBody,
   TipCard,
@@ -28,7 +28,7 @@ import {
   TipRow,
   TipRows,
   TipText,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 
 const timeIcons = {
   day: appIcons.product.timeDay,

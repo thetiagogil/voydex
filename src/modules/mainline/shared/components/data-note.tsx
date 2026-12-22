@@ -14,8 +14,8 @@ import {
   isInAppBrowser,
   readLocalStorageStatus,
 } from "@/platform/local-db/storage";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { TextLink } from "@/shared/components/text-link";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { TextLink } from "@/shared/components/actions/text-link";
 
 type BrowserRisk = "in-app" | "not-installed" | null;
 

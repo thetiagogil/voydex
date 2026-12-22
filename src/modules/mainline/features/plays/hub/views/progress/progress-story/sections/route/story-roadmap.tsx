@@ -1,6 +1,6 @@
 "use client";
 
-import { StatusBadge } from "@/shared/components/status-badge";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { MilestoneMarker } from "@/modules/mainline/features/plays/shared/components/milestone-marker";
@@ -8,8 +8,8 @@ import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/compone
 import type { StampOrder } from "@/modules/mainline/features/plays/shared/data/play-stamps";
 import type { PlayMilestoneState } from "@/modules/mainline/features/plays/shared/data/play-milestones";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { EmptyState } from "@/shared/components/empty-state";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { Button } from "@/shared/components/ui/button";
 
 import {

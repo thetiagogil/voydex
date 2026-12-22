@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { useState } from "react";
 
 import type {
@@ -9,10 +9,10 @@ import type {
 } from "@/modules/mainline/features/plays/hub/types";
 import { appRoutes } from "@/config/routes";
 import { usePlayId } from "@/modules/mainline/features/plays/hub/client/use-play-id";
-import { EmptyState } from "@/shared/components/empty-state";
-import { PageHeader } from "@/shared/components/page-header";
-import { PhonePinnedBar } from "@/shared/components/phone-pinned-bar";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { PageHeader } from "@/shared/components/page/page-header";
+import { PhonePinnedBar } from "@/shared/components/page/phone-pinned-bar";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 

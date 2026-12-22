@@ -20,7 +20,7 @@ import {
   getStartupTitle,
   startupStepLabels,
 } from "@/platform/local-db/startup-steps";
-import { LoadingSteps } from "@/shared/components/brand/loading-steps";
+import { LoadingSteps } from "@/shared/components/page/loading-steps";
 import { Button } from "@/shared/components/ui/button";
 
 type AccountGateProps = {

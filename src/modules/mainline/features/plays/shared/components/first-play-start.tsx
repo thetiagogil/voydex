@@ -1,9 +1,9 @@
 import { appRoutes } from "@/config/routes";
 import { NewPlayTrigger } from "@/modules/mainline/features/plays/shared/components/new-play-trigger";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { EmptyState } from "@/shared/components/empty-state";
-import { Link } from "@/shared/components/link";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { Link } from "@/shared/components/actions/link";
 import { buttonVariants } from "@/shared/components/ui/button";
 
 const art = {

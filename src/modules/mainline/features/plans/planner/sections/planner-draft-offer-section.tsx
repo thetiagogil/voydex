@@ -1,9 +1,9 @@
 import type { PlanDraft } from "@/modules/mainline/features/plans/planner/client/use-plan-draft";
 import { untitledPlanName } from "@/modules/mainline/features/plans/planner/utils/plan-save-input";
 import { TeamStrip } from "@/modules/mainline/shared/components/team-strip";
-import { OfferCard } from "@/shared/components/offer-card";
+import { OfferCard } from "@/shared/components/surfaces/offer-card";
 import { Button } from "@/shared/components/ui/button";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* "Continue your unsaved Plan?": the draft kept in this browser, offered once. */
 export const PlannerDraftOfferSection = ({

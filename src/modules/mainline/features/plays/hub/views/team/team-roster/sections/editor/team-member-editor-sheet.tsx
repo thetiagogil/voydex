@@ -4,7 +4,7 @@ import { useId, useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import { pokemonSheetHead } from "@/modules/mainline/shared/components/pokemon-sheet-head";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import {
   getPlayTeamMemberImageUrl,
@@ -38,7 +38,7 @@ import { TeamMemberEditorNotesStep } from "./team-member-editor-notes-step";
 import { TeamMemberEditorReview } from "./team-member-editor-review";
 import { TeamMemberEditorWhereStep } from "./team-member-editor-where-step";
 import { TeamMemberEditorWhoStep } from "./team-member-editor-who-step";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /*
  * Edit Pokémon (v3 `editor`): a side sheet over the Roster (a bottom sheet

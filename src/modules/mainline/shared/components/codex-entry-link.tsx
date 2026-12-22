@@ -3,8 +3,8 @@
 import { useSyncExternalStore } from "react";
 
 import { isInstalled } from "@/platform/local-db/storage";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { Link } from "@/shared/components/link";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { Link } from "@/shared/components/actions/link";
 import { buttonVariants } from "@/shared/components/ui/button";
 
 const noChange = () => () => undefined;

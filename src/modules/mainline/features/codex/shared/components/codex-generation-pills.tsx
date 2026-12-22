@@ -1,7 +1,7 @@
 import {
   SegmentedControl,
   type SegmentedControlOption,
-} from "@/shared/components/segmented-control";
+} from "@/shared/components/choices/segmented-control";
 import { cn } from "@/shared/utils/cn";
 
 type CodexGenerationPillsProps<TValue extends string> = {

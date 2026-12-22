@@ -1,6 +1,6 @@
 "use client";
 
-import { SelectControl } from "@/shared/components/select-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 
 import type { MainlinePlayPokedexScope } from "../../types";
 

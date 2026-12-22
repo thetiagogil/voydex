@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { cn } from "@/shared/utils/cn";
 
 import type { MainlinePlayCollectibleEntry } from "../types";

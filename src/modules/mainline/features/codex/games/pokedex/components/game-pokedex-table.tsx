@@ -1,4 +1,4 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { appRoutes } from "@/config/routes";
 import {
@@ -24,7 +24,7 @@ import type {
   GamePokedexData,
   GamePokedexPokemon,
 } from "@/modules/reference/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Card } from "@/shared/components/ui/card";
 import {
   Table,

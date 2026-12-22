@@ -3,7 +3,7 @@
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import type { MemberBattle } from "@/modules/reference/features/pokemon/data/battle-mechanics";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 
 import type { RuleWarning } from "@/modules/mainline/features/plays/shared/data/rule-checks";

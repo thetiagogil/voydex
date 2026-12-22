@@ -2,10 +2,10 @@ import type {
   StatsModel,
   StatsRegion,
 } from "@/modules/mainline/shared/data/stats-model";
-import { TileButton } from "@/shared/components/tile-button";
+import { TileButton } from "@/shared/components/actions/tile-button";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
-import { SectionHead } from "@/shared/components/section-head";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { Card } from "@/shared/components/ui/card";
 import {
   TipBody,
@@ -13,7 +13,7 @@ import {
   TipHead,
   TipRow,
   TipRows,
-} from "@/shared/components/tip-parts";
+} from "@/shared/components/tips/tip-parts";
 
 type StatsRegionsSectionProps = {
   stats: StatsModel;

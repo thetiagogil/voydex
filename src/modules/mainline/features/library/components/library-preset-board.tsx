@@ -11,8 +11,8 @@ import type {
   LibraryRule,
   LibraryRuleKind,
 } from "@/modules/mainline/features/library/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { CheckboxCard } from "@/shared/components/checkbox-card";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { CheckboxCard } from "@/shared/components/choices/checkbox-card";
 import { Button } from "@/shared/components/ui/button";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { cn } from "@/shared/utils/cn";

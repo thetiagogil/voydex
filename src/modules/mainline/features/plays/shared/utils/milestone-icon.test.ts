@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { appIcons } from "@/shared/components/app-icon";
+import { appIcons } from "@/shared/components/labels/app-icon";
 
 import {
   getMilestoneIcon,

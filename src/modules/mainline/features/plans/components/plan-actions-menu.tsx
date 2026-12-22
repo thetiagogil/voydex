@@ -14,7 +14,7 @@ import { deletePlanAction } from "@/modules/mainline/features/plans/client/delet
 import { readPlanFollowersAction } from "@/modules/mainline/features/plans/client/plan-followers-action";
 import { setPlanArchivedAction } from "@/modules/mainline/features/plans/client/plan-archive-action";
 import { renamePlanAction } from "@/modules/mainline/features/plans/client/plan-rename-action";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -33,7 +33,7 @@ import {
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
 import { Spinner } from "@/shared/components/ui/spinner";
-import { IconTip } from "@/shared/components/icon-tip";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 
 export type PlanActionsPlan = {
   id: string;

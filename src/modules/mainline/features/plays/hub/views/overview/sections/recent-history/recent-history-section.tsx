@@ -8,7 +8,7 @@ import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/compone
 import type { PlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
 import type { MainlinePlayTimelineEvent } from "@/modules/mainline/features/plays/shared/types";
 import { getPlayMomentInstant } from "@/modules/mainline/features/plays/shared/utils/play-moment-date";
-import { SectionHead } from "@/shared/components/section-head";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { Card } from "@/shared/components/ui/card";
 import { useItemsThatFit } from "@/shared/hooks/use-items-that-fit";
 import { cn } from "@/shared/utils/cn";

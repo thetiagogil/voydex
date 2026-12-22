@@ -1,7 +1,7 @@
 import { PokemonShownName } from "@/modules/reference/features/pokemon/components/pokemon-shown-name";
 import type { ReactNode } from "react";
 
-import { FallbackImage } from "@/shared/components/fallback-image";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import {

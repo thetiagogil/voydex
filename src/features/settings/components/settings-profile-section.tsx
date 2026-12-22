@@ -11,7 +11,7 @@ import {
   saveProfileAction,
 } from "@/features/settings/client/profile-actions";
 import type { TrainerDraft } from "@/features/settings/utils/trainer-profile";
-import { UnsavedChangesFooter } from "@/shared/components/unsaved-changes-footer";
+import { UnsavedChangesFooter } from "@/shared/components/rows/unsaved-changes-footer";
 
 type SettingsProfileSectionProps = {
   /* The Pokémon you can pick as your icon. */

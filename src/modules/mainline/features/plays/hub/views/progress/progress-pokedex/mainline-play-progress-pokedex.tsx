@@ -2,8 +2,12 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { FoldHead, FoldToggle, useFold } from "@/shared/components/fold";
-import { EmptyState } from "@/shared/components/empty-state";
+import {
+  FoldHead,
+  FoldToggle,
+  useFold,
+} from "@/shared/components/surfaces/fold";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 import {

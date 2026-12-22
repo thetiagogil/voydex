@@ -1,4 +1,4 @@
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { memo, type ReactNode } from "react";
 
 import {

@@ -8,11 +8,11 @@ import type { TrainerPokemonType } from "@/modules/mainline/shared/data/trainer-
 import {
   FilterSheetRow,
   FilterToolbar,
-} from "@/shared/components/filter-toolbar";
-import { ListBand } from "@/shared/components/list-filters";
-import { SearchControl } from "@/shared/components/search-control";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SelectControl } from "@/shared/components/select-control";
+} from "@/shared/components/rows/filter-toolbar";
+import { ListBand } from "@/shared/components/rows/list-filters";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 
 /* What every Collection view filters by; `kind` and `sort` are each view's own. */
 export type CollectionFilterValues<Kind extends string, Sort extends string> = {

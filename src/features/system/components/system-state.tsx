@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-import { FallbackImage } from "@/shared/components/fallback-image";
-import { PageBand } from "@/shared/components/page-band";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
+import { PageBand } from "@/shared/components/page/page-band";
 import { cn } from "@/shared/utils/cn";
 
 type SystemStateProps = {

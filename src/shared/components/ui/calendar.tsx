@@ -3,7 +3,7 @@
 import * as React from "react";
 import { DayPicker, type DropdownProps } from "react-day-picker";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import {
   Select,

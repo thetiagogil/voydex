@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { IconTip } from "@/shared/components/icon-tip";
-import { CutList } from "@/shared/components/cut-list";
-import { MoreTip } from "@/shared/components/more-tip";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { IconTip } from "@/shared/components/tips/icon-tip";
+import { CutList } from "@/shared/components/surfaces/cut-list";
+import { MoreTip } from "@/shared/components/tips/more-tip";
 import {
   TipBody,
   TipCard,
@@ -18,9 +18,9 @@ import {
   TipRow,
   TipRows,
   TipText,
-} from "@/shared/components/tip-parts";
-import { OverlayDialog } from "@/shared/components/overlay-dialog";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
+} from "@/shared/components/tips/tip-parts";
+import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -43,7 +43,7 @@ import { Input } from "@/shared/components/ui/input";
 import { Toaster, twoActionToast } from "@/shared/components/ui/sonner";
 
 import { GalleryGroup, GallerySection, Specimen } from "./gallery-parts";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* Everything that opens over the page: press each one to see it. */
 export const GalleryOverlays = () => {

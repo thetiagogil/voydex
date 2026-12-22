@@ -14,7 +14,7 @@ import {
   getStartupTitle,
   startupStepLabels,
 } from "@/platform/local-db/startup-steps";
-import { LoadingSteps } from "@/shared/components/brand/loading-steps";
+import { LoadingSteps } from "@/shared/components/page/loading-steps";
 
 /* Alone on the wall, like the start screen: no bars until the app shows. */
 const GateFrame = ({ children }: { children: ReactNode }) => (

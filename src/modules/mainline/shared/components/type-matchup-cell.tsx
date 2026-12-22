@@ -4,7 +4,7 @@ import type {
   TypeMatchupCell as TypeMatchupCellValue,
   TypeMatchupEffectiveness,
 } from "@/modules/mainline/shared/data/type-matchup-rows";
-import { StatusBadge } from "@/shared/components/status-badge";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { cn } from "@/shared/utils/cn";
 
 /* The cell's effectiveness, with 4× singled out as very weak. */

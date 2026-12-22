@@ -4,7 +4,7 @@ import type { MedallionContent } from "@/modules/mainline/features/plays/shared/
 import { MomentCard } from "@/modules/mainline/features/plays/shared/components/moment-card";
 import { getBadgeImageUrl } from "@/modules/reference/features/badges/data/badge-images";
 import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
-import { appIcons } from "@/shared/components/app-icon";
+import { appIcons } from "@/shared/components/labels/app-icon";
 
 /*
  * Mainline's public entry for the Play pieces the front page draws: the

@@ -5,7 +5,7 @@ import { toast } from "sonner";
 
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -16,7 +16,7 @@ import {
   AlertDialogTitle,
 } from "@/shared/components/ui/alert-dialog";
 import { toPokemonFormOption } from "@/modules/reference/features/pokemon/components/pokemon-form-menu";
-import { SelectControl } from "@/shared/components/select-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
 
 import type {
@@ -29,7 +29,7 @@ import {
   retireMainlinePlayPokemonAction,
 } from "../../client/team-member-mutation-actions";
 import { removeMainlinePlayPokemonAction } from "@/modules/mainline/features/plays/shared/client/team-member-remove-actions";
-import { IconTip } from "@/shared/components/icon-tip";
+import { IconTip } from "@/shared/components/tips/icon-tip";
 
 import type { ChangeReport } from "../../data/team-member-quick-edit";
 

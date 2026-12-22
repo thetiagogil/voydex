@@ -23,8 +23,8 @@ import {
   GameShelfGrid,
 } from "@/modules/reference/features/games/components/game-shelf-card";
 import type { SpeciesGeneration } from "@/modules/reference/features/pokemon/data/species-generations";
-import { EmptyState } from "@/shared/components/empty-state";
-import { ResetListButton } from "@/shared/components/reset-list-button";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
 
 type CollectionGamesShelfProps = {
   games: CollectionGames;

@@ -7,7 +7,7 @@ import {
 } from "@/modules/reference/features/pokemon/components/pokemon-picture";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
 import type { PokemonTipFacts } from "@/modules/reference/features/pokemon/data/pokemon-tip-facts";
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { cn } from "@/shared/utils/cn";
 
 /*

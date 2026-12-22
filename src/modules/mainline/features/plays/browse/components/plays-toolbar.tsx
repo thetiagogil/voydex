@@ -8,13 +8,13 @@ import {
   type PlayBrowseSort,
 } from "@/modules/mainline/features/plays/browse/play-browse-model";
 import { GameOptionCover } from "@/modules/reference/features/games/components/game-option-cover";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   FilterSheetRow,
   FilterToolbar,
-} from "@/shared/components/filter-toolbar";
-import { SearchControl } from "@/shared/components/search-control";
-import { SelectControl } from "@/shared/components/select-control";
+} from "@/shared/components/rows/filter-toolbar";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 
 type PlaysToolbarProps = {
   filters: PlayBrowseFilters;

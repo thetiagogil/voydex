@@ -4,8 +4,8 @@ import { useSyncExternalStore } from "react";
 
 import { readSignedIn } from "@/config/front-door";
 import { appRoutes } from "@/config/routes";
-import { Link } from "@/shared/components/link";
-import { TextLink } from "@/shared/components/text-link";
+import { Link } from "@/shared/components/actions/link";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { buttonVariants } from "@/shared/components/ui/button";
 
 const subscribe = () => () => undefined;

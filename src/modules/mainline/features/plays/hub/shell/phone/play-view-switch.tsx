@@ -9,7 +9,7 @@ import {
   getMainlinePlayProgressViews,
   getMainlinePlayTeamViews,
 } from "@/modules/mainline/features/plays/hub/shell/mainline-play-navigation-model";
-import { SegmentedControl } from "@/shared/components/segmented-control";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 
 type PlayViewSwitchProps = {
   collectiblesAvailable: boolean;

@@ -6,8 +6,11 @@ import type { PokedexMode } from "@/config/play-tracking";
 import { appRoutes } from "@/config/routes";
 import { getMainlinePlayNavigationState } from "@/modules/mainline/features/plays/hub/shell/mainline-play-navigation-model";
 import { PlayAddMenu } from "@/modules/mainline/features/plays/hub/shell/phone/play-add-menu";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { BottomTab, BottomTabBar } from "@/shared/components/bottom-tab-bar";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import {
+  BottomTab,
+  BottomTabBar,
+} from "@/shared/components/page/bottom-tab-bar";
 
 type PlayTabBarProps = {
   playId: string;

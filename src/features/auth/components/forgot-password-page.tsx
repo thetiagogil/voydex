@@ -20,7 +20,7 @@ import {
 import { useRememberedAuthEmail } from "@/features/auth/client/auth-email";
 import { useAuthFormAction } from "@/features/auth/client/use-auth-form-action";
 import { Field, FieldLabel } from "@/shared/components/ui/field";
-import { TextLink } from "@/shared/components/text-link";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { Input } from "@/shared/components/ui/input";
 
 /*

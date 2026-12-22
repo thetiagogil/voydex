@@ -24,8 +24,12 @@ Where things live:
 - **Primitives**, `src/shared/components/ui`: one per job, edited in place
   for looks, variants and sizes. Never wrapped in a second component that
   redoes the look. No product logic.
-- **Shared components**, `src/shared/components`: domain-neutral pieces
-  built on the primitives.
+- **Shared components**, `src/shared/components/<family>`: domain-neutral
+  pieces built on the primitives, one folder for each of the first nine
+  families below: `actions`, `fields`, `choices`, `overlays`, `surfaces`,
+  `rows`, `labels`, `tips` and `page`. A file sits in the family whose
+  reference file lists its component. Nothing sits directly in
+  `src/shared/components`.
 - **Pokémon and game pieces**, `src/modules/reference/features/*/components`.
 - **Mainline pieces** shared by Plays, Plans, Collection and Statistics,
   `src/modules/mainline/shared/components`.
@@ -82,7 +86,8 @@ component and its row.
 
 - `npm run components:check` (in `npm run verify`): every exported
   component in the four folders above is named in one of these files, and
-  every component a row names still exists.
+  every component a row names still exists. A file of
+  `src/shared/components` outside its family's folder fails too.
 - `npm run design:check` (in `npm run verify`): retired looks, hand-set text
   sizes, gaps, corners and hand-drawn edges, tiles and bands. Its control
   look rules (`scripts/design/check-control-looks.mjs`) fail when a screen

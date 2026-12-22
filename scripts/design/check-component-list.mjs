@@ -7,6 +7,10 @@
  * component that no longer exists. Shared means the folders other code
  * builds screens from: the primitives and shared components, the reference
  * module's Pokémon and game pieces, and Mainline's shared pieces.
+ *
+ * It also holds the shared components to one folder per family: every file
+ * sits in `src/shared/components/<family>/`, and the family is the one whose
+ * reference file lists its component.
  */
 
 import fs from "node:fs";
@@ -18,13 +22,28 @@ const rootDir = process.argv[2]
   ? path.resolve(process.argv[2])
   : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
+const sharedComponentsDir = "src/shared/components";
 const sharedFolders = [
-  "src/shared/components",
+  sharedComponentsDir,
   "src/modules/mainline/shared/components",
 ];
 /* `reference/features/<area>/components`, whatever the area. */
 const referenceFeatures = "src/modules/reference/features";
 const skillDir = ".claude/skills/voydex-components";
+/* The folders of `src/shared/components`, each named after its reference file. */
+const families = [
+  "actions",
+  "fields",
+  "choices",
+  "overlays",
+  "surfaces",
+  "rows",
+  "labels",
+  "tips",
+  "page",
+];
+/* The primitives keep their own folder, whatever their family. */
+const primitivesFolder = "ui";
 
 const listFiles = (dir, keep) => {
   const absolute = path.join(rootDir, dir);
@@ -149,7 +168,63 @@ for (const file of skillFiles) {
 const missing = [...exported].filter(([name]) => !mentioned.has(name));
 const gone = listed.filter(({ name }) => !exported.has(name));
 
-if (missing.length || gone.length) {
+/* The components a family's rows give for a job: the names that open the Component column. */
+const listedInFamily = (family) => {
+  const file = path.join(rootDir, skillDir, "references", `${family}.md`);
+  if (!fs.existsSync(file)) return new Set();
+
+  const names = fs
+    .readFileSync(file, "utf8")
+    .split("\n")
+    .filter((line) => line.startsWith("|"))
+    .flatMap((line) => {
+      const component = line.split(/(?<!\\)\|/)[2] ?? "";
+      const [opening] = component
+        .trim()
+        .match(/^(?:`[A-Za-z0-9]+`(?:, with | with |, | and )?)*/);
+      return [...opening.matchAll(/`([A-Za-z0-9]+)`/g)].map(([, name]) => name);
+    });
+
+  return new Set(names);
+};
+
+const componentsByFamily = new Map(
+  families.map((family) => [family, listedInFamily(family)]),
+);
+
+const outsideFamily = [];
+const wrongFamily = [];
+for (const file of listFiles(
+  sharedComponentsDir,
+  (name) => !name.startsWith("."),
+).sort()) {
+  const [folder, ...rest] = path
+    .relative(sharedComponentsDir, file)
+    .split(path.sep);
+  if (folder === primitivesFolder && rest.length) continue;
+
+  if (!families.includes(folder) || !rest.length) {
+    outsideFamily.push(file);
+    continue;
+  }
+
+  if (!isComponentFile(file)) continue;
+
+  const names = exportsOf(file);
+  const listedIn = families.filter((family) =>
+    names.some((name) => componentsByFamily.get(family).has(name)),
+  );
+  if (names.length && !listedIn.includes(folder)) {
+    wrongFamily.push({ file, listedIn });
+  }
+}
+
+if (
+  missing.length ||
+  gone.length ||
+  outsideFamily.length ||
+  wrongFamily.length
+) {
   if (missing.length) {
     console.error(
       "Shared components missing from the component list (add a row to the voydex-components skill):",
@@ -163,6 +238,24 @@ if (missing.length || gone.length) {
     );
     for (const { file, line, name } of gone) {
       console.error(`  ${name}  ${file}:${line}`);
+    }
+  }
+
+  if (outsideFamily.length) {
+    console.error(
+      `Shared component files outside a family folder (move them into ${sharedComponentsDir}/ ${families.join(", ")}):`,
+    );
+    for (const file of outsideFamily) console.error(`  ${file}`);
+  }
+
+  if (wrongFamily.length) {
+    console.error(
+      "Shared component files in another family's folder (the folder is the family whose reference file lists the component):",
+    );
+    for (const { file, listedIn } of wrongFamily) {
+      console.error(
+        `  ${file}  ${listedIn.length ? `belongs in ${listedIn.join(" or ")}` : "no family lists it"}`,
+      );
     }
   }
 

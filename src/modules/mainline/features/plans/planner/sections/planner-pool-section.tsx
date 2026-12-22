@@ -3,7 +3,7 @@
 import { PoolTileMarks } from "@/modules/mainline/features/plans/planner/components/pool-tile-marks";
 import { useState } from "react";
 
-import { ChoiceChip } from "@/shared/components/choice-chip";
+import { ChoiceChip } from "@/shared/components/choices/choice-chip";
 import { PokemonTypeFilter } from "@/modules/reference/features/pokemon/components/pokemon-type-filter";
 import { getPoolTileNotes } from "@/modules/mainline/features/plans/planner/data/plan-build-check";
 import type {
@@ -22,22 +22,26 @@ import { PokemonCard } from "@/modules/reference/features/pokemon/components/pok
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { takePokemonFromGroups } from "@/modules/reference/features/pokemon/utils/take-pokemon-from-groups";
-import { EmptyState } from "@/shared/components/empty-state";
-import { LoadMoreTrigger } from "@/shared/components/load-more-trigger";
-import { RangeHeading } from "@/shared/components/range-heading";
-import { SelectControl } from "@/shared/components/select-control";
-import { SearchControl } from "@/shared/components/search-control";
-import { SectionHead } from "@/shared/components/section-head";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { LoadMoreTrigger } from "@/shared/components/rows/load-more-trigger";
+import { RangeHeading } from "@/shared/components/rows/range-heading";
+import { SelectControl } from "@/shared/components/fields/select-control";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { SectionHead } from "@/shared/components/page/section-head";
 import {
   FilterSheetRow,
   FilterToolbar,
-} from "@/shared/components/filter-toolbar";
-import { FoldHead, FoldToggle, useFold } from "@/shared/components/fold";
-import { ListFilters } from "@/shared/components/list-filters";
+} from "@/shared/components/rows/filter-toolbar";
+import {
+  FoldHead,
+  FoldToggle,
+  useFold,
+} from "@/shared/components/surfaces/fold";
+import { ListFilters } from "@/shared/components/rows/list-filters";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { cn } from "@/shared/utils/cn";
 import { PokemonTip } from "@/modules/reference/features/pokemon/components/pokemon-tip";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* About the rows a phone or a wide window shows at once, then a page more. */
 const INITIAL_VISIBLE_POKEMON = 48;

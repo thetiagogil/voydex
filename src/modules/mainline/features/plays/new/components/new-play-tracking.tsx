@@ -1,6 +1,6 @@
 "use client";
 
-import { StatusBadge } from "@/shared/components/status-badge";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { useId, useState } from "react";
 
 import {
@@ -9,10 +9,10 @@ import {
   trackingRowCopy,
   type PlayTracking,
 } from "@/config/play-tracking";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SettingsRow } from "@/shared/components/settings-row";
-import { SettingsSwitchRow } from "@/shared/components/settings-switch-row";
-import { TextLink } from "@/shared/components/text-link";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SettingsRow } from "@/shared/components/rows/settings-row";
+import { SettingsSwitchRow } from "@/shared/components/rows/settings-switch-row";
+import { TextLink } from "@/shared/components/actions/text-link";
 import { FieldLabel } from "@/shared/components/ui/field";
 
 /*

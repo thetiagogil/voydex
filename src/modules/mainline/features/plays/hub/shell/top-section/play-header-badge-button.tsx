@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import {
   StatusBadge,
   type StatusBadgeTone,
-} from "@/shared/components/status-badge";
+} from "@/shared/components/labels/status-badge";
 
 /*
  * A badge on the Play's head that opens something (the status, the rules

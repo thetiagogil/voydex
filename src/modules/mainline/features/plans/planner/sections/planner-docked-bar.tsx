@@ -1,7 +1,7 @@
 "use client";
 
 import { gameDownloadReason } from "@/platform/local-db/game-downloads";
-import { NeedsInternet } from "@/shared/components/needs-internet";
+import { NeedsInternet } from "@/shared/components/page/needs-internet";
 import type { ReactNode } from "react";
 
 import type { PlannerSlots } from "@/modules/mainline/features/plans/planner/client/use-planner-team";
@@ -15,7 +15,7 @@ import {
   PokemonAvatar,
   PokemonAvatarSlot,
 } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
-import { DockedBar } from "@/shared/components/docked-bar";
+import { DockedBar } from "@/shared/components/page/docked-bar";
 import { Button } from "@/shared/components/ui/button";
 
 type PlannerDockedBarProps = {

@@ -1,16 +1,16 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 
 import { appRoutes } from "@/config/routes";
 import type { MainlinePlayShellData } from "@/modules/mainline/features/plays/hub/types";
 import { PlayMomentTime } from "@/modules/mainline/features/plays/shared/components/play-moment-time";
 import { formatPlayDate } from "@/modules/mainline/features/plays/shared/utils/play-formatters";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
-import { TagLabel } from "@/shared/components/tag-label";
-import { ExplanatoryTip } from "@/shared/components/explanatory-tip";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import { TagLabel } from "@/shared/components/labels/tag-label";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
 import { Button } from "@/shared/components/ui/button";
 import {
   Popover,
@@ -19,9 +19,9 @@ import {
   PopoverTrigger,
 } from "@/shared/components/ui/popover";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
-import { SheetSection } from "@/shared/components/sheet-section";
-import { StatTile } from "@/shared/components/stat-tile";
-import { TipNamed } from "@/shared/components/tip-parts";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
+import { StatTile } from "@/shared/components/surfaces/stat-tile";
+import { TipNamed } from "@/shared/components/tips/tip-parts";
 
 /*
  * Rules and tags as small chips, so a long list wraps instead of piling up.

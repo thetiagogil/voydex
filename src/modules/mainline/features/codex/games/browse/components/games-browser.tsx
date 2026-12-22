@@ -15,10 +15,10 @@ import {
   type GamesSortOrder,
 } from "@/modules/mainline/features/codex/games/browse/data/games-browse-model";
 import type { GamesPageData } from "@/modules/reference/types";
-import { ResetListButton } from "@/shared/components/reset-list-button";
-import { EmptyState } from "@/shared/components/empty-state";
-import { ListBand } from "@/shared/components/list-filters";
-import { PageHeader } from "@/shared/components/page-header";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { ListBand } from "@/shared/components/rows/list-filters";
+import { PageHeader } from "@/shared/components/page/page-header";
 
 const countWords = [
   "zero",

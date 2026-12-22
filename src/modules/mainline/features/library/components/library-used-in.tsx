@@ -1,6 +1,6 @@
 import type { LibraryPlay } from "@/modules/mainline/features/library/types";
 import { PlayTeamList } from "@/modules/mainline/shared/components/play-team-list";
-import { SheetSection } from "@/shared/components/sheet-section";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
 
 /*
  * The Plays that keep a rule or wear a tag, as one part of its sheet, shown

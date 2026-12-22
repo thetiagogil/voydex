@@ -1,7 +1,7 @@
 "use client";
 
 import { formatPlayCount } from "@/modules/mainline/features/plays/shared/utils/play-browse-display";
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { useState } from "react";
 
 import { appRoutes } from "@/config/routes";
@@ -11,12 +11,12 @@ import type {
 } from "@/modules/mainline/shared/data/collection-games-model";
 import { PlayRow } from "@/modules/mainline/shared/components/play-row";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
-import { OverlaySheet } from "@/shared/components/overlay-sheet";
-import { SheetSection } from "@/shared/components/sheet-section";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { OverlaySheet } from "@/shared/components/overlays/overlay-sheet";
+import { SheetSection } from "@/shared/components/overlays/sheet-section";
 import { buttonVariants } from "@/shared/components/ui/button";
 import { cn } from "@/shared/utils/cn";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type CollectionGameSheetProps = {
   /* The game to show; null closes the sheet. */

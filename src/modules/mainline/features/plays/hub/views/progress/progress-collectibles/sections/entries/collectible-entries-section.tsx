@@ -2,16 +2,16 @@
 
 import { useMemo, useRef, useState } from "react";
 
-import { ResetListButton } from "@/shared/components/reset-list-button";
-import { EmptyState } from "@/shared/components/empty-state";
-import { ListFilters } from "@/shared/components/list-filters";
-import { SearchControl } from "@/shared/components/search-control";
-import { SegmentedControl } from "@/shared/components/segmented-control";
-import { SelectControl } from "@/shared/components/select-control";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
+import { EmptyState } from "@/shared/components/surfaces/empty-state";
+import { ListFilters } from "@/shared/components/rows/list-filters";
+import { SearchControl } from "@/shared/components/fields/search-control";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
+import { SelectControl } from "@/shared/components/fields/select-control";
 import {
   FilterSheetRow,
   FilterToolbar,
-} from "@/shared/components/filter-toolbar";
+} from "@/shared/components/rows/filter-toolbar";
 
 import type {
   CollectibleProgressFilter,

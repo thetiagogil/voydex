@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { usePathname } from "next/navigation";
 import { useState, type MouseEvent } from "react";
 
@@ -18,16 +18,16 @@ import {
   AppIcon,
   appIcons,
   type AppIconComponent,
-} from "@/shared/components/app-icon";
-import { NavigationMenuBar } from "@/shared/components/navigation-menu/navigation-menu-bar";
+} from "@/shared/components/labels/app-icon";
+import { NavigationMenuBar } from "@/shared/components/page/navigation-menu-bar";
 import {
   NavigationMenuControlLink,
   NavigationMenuControlTrigger,
 } from "@/modules/mainline/features/plays/hub/shell/play-tab-control";
-import { NavigationMenuOption } from "@/shared/components/navigation-menu/navigation-menu-option";
-import { NavigationMenuOptionsPanel } from "@/shared/components/navigation-menu/navigation-menu-options-panel";
+import { NavigationMenuOption } from "@/shared/components/page/navigation-menu-option";
+import { NavigationMenuOptionsPanel } from "@/shared/components/page/navigation-menu-options-panel";
 import { NavigationMenuItem } from "@/shared/components/ui/navigation-menu";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 type MainlinePlayNavigationProps = {
   collectiblesAvailable: boolean;

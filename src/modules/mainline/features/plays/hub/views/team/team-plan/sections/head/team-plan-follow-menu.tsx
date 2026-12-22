@@ -1,11 +1,11 @@
 "use client";
 
-import { Link } from "@/shared/components/link";
+import { Link } from "@/shared/components/actions/link";
 import { useTransition } from "react";
 import { toast } from "sonner";
 
 import type { MainlinePlayFollowablePlan } from "@/modules/mainline/features/plays/hub/types";
-import { AppIcon, appIcons } from "@/shared/components/app-icon";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { Button } from "@/shared/components/ui/button";
 import {
   DropdownMenu,

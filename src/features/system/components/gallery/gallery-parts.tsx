@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import { SectionHead } from "@/shared/components/section-head";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { cn } from "@/shared/utils/cn";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* What a specimen sits on, so each look is judged on the surface it meets. */
 type GalleryGround = "action" | "band" | "card" | "ground";

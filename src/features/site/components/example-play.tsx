@@ -7,10 +7,10 @@ import {
   samplePlayProgress,
   samplePlayTeam,
 } from "@/features/site/data/sample-play";
-import { StatusBadge } from "@/shared/components/status-badge";
+import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { Card } from "@/shared/components/ui/card";
 import { Progress } from "@/shared/components/ui/progress";
-import { FactRow } from "@/shared/components/fact-row";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* The badges' resting tilts, as the stamp card draws them. */
 const stampTilts = [-6, 4, -3, 7, -5, 3, -7, 5];

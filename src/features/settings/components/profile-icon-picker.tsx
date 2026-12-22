@@ -2,9 +2,9 @@
 
 import { getProfileIconTintStyle } from "@/config/profile-icons";
 import type { ProfileIconChoice } from "@/features/settings/types";
-import { FallbackImage } from "@/shared/components/fallback-image";
-import { IconTip } from "@/shared/components/icon-tip";
-import { PictureChoice } from "@/shared/components/picture-choice";
+import { FallbackImage } from "@/shared/components/labels/fallback-image";
+import { IconTip } from "@/shared/components/tips/icon-tip";
+import { PictureChoice } from "@/shared/components/choices/picture-choice";
 
 type ProfileIconPickerProps = {
   /* What names the group to a screen reader, such as "Your icon". */

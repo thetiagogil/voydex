@@ -5,9 +5,9 @@ import {
 import { SettingsLogOutButton } from "@/features/settings/components/settings-log-out-button";
 import { SETTINGS_ACTION_CLASS_NAME } from "@/features/settings/components/settings-action";
 import { appRoutes } from "@/config/routes";
-import { DetailSectionCard } from "@/shared/components/detail-section-card";
-import { Link } from "@/shared/components/link";
-import { SettingsRow } from "@/shared/components/settings-row";
+import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
+import { Link } from "@/shared/components/actions/link";
+import { SettingsRow } from "@/shared/components/rows/settings-row";
 import { buttonVariants } from "@/shared/components/ui/button";
 
 type SettingsAccountSectionProps = {

@@ -5,8 +5,8 @@ import type {
   PlayHeaderEditing,
 } from "@/modules/mainline/features/plays/hub/types";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
-import { PageBand } from "@/shared/components/page-band";
-import { ScrollRow } from "@/shared/components/scroll-row";
+import { PageBand } from "@/shared/components/page/page-band";
+import { ScrollRow } from "@/shared/components/surfaces/scroll-row";
 import { cn } from "@/shared/utils/cn";
 
 import { MainlinePlayTopInfo } from "./mainline-play-top-info";
