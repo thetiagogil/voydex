@@ -514,6 +514,22 @@ const listGameDataFiles = (versions: GameDataVersions) => [
   ...versions.games.flatMap((game) => [game.data, game.learnsets]),
 ];
 
+/* The list's release of each file the device has. */
+export const listInstalledGameDataFiles = (
+  installed: Map<string, string>,
+  versions: GameDataVersions,
+) => listGameDataFiles(versions).filter((entry) => installed.has(entry.name));
+
+/*
+ * What tells one release from another: its files' hashes and its ID
+ * changes (the same files with a longer list are another release).
+ */
+export const readGameDataReleaseKey = (versions: GameDataVersions) =>
+  [
+    ...listGameDataFiles(versions).map((entry) => entry.hash),
+    JSON.stringify(versions.idChanges),
+  ].join(" ");
+
 /*
  * Whether any file on the device is from another release than the list's:
  * changed since, or no longer in it.
@@ -685,11 +701,7 @@ const installFilesOnce = async (
       );
     }
 
-    /* The same files with a longer ID changes list are another release. */
-    const release = [
-      ...listGameDataFiles(options.versions).map((entry) => entry.hash),
-      JSON.stringify(options.versions.idChanges),
-    ].join(" ");
+    const release = readGameDataReleaseKey(options.versions);
     const refused = refusedReleases.get(release);
 
     if (refused) throw refused;
@@ -785,10 +797,8 @@ export const updateGameData = (db: LocalDb, options: InstallOptions) =>
   installFiles(db, [], options);
 
 /* The version list; always asked fresh, it is small and names the files. */
-export const fetchGameDataVersions = async () => {
-  const response = await fetch(`${gameDataUrl}/versions.json`, {
-    cache: "no-cache",
-  });
+const fetchVersionList = async (cache: RequestCache) => {
+  const response = await fetch(`${gameDataUrl}/versions.json`, { cache });
 
   if (!response.ok) {
     throw new GameDataDownloadError(
@@ -798,6 +808,16 @@ export const fetchGameDataVersions = async () => {
 
   return parseGameDataVersions(await response.json());
 };
+
+/* The list the server has now. */
+export const fetchGameDataVersions = () => fetchVersionList("no-cache");
+
+/*
+ * The list this version of the app was built with: the service worker
+ * answers it from the release on the device, with no network (on a first
+ * visit, before there is one, it is the server's).
+ */
+export const readReleaseGameDataVersions = () => fetchVersionList("default");
 
 /*
  * Downloads a file in chunks, so the progress bar moves. A file's name

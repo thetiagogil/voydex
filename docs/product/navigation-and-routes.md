@@ -150,8 +150,8 @@ log-in pages beside it. Everything else is the app.
   device to the pages being ready, and right after Log in the account's
   steps in between (reading your account, downloading game data with
   a count, putting your Plays on this device), as one bar from start to
-  end on the same screen (`startup-steps.ts`). It shows once per visit and never
-  for less than a second, so it doesn't flash by on a quick device: going
+  end on the same screen (`startup-steps.ts`). It shows once per visit, only
+  for as long as opening takes: going
   out to the front page or Log in and back in again shows the app at
   once, with no start screen (`useOpenLocalDb`). Every move between the
   site and the app is a link, never a page load. Nothing sends you to log

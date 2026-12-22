@@ -34,6 +34,12 @@ import {
   refreshGameDataVersions,
 } from "@/platform/local-db/open-local-db";
 import {
+  forgetNextGameData,
+  keepNextGameData,
+} from "@/platform/local-db/next-game-data";
+import { movePageReadRevision } from "@/platform/local-db/page-reads";
+import {
+  hasGameDataUpdateFailed,
   isStorageFullError,
   logGameDataUpdateFailure,
 } from "@/platform/local-db/prepare-device";
@@ -226,11 +232,12 @@ const ensureVersionGroup = async (versionGroupId: number) => {
 };
 
 /*
- * Whether this device is still on older game data than the latest list
- * this visit knows: an update that didn't go in when the app opened or a
- * game downloaded.
+ * Whether an update failed and left this device on older game data than the
+ * list this visit knows. A newer release still on its way in isn't one.
  */
 export const readGameDataBehind = async () => {
+  if (!hasGameDataUpdateFailed()) return false;
+
   const { db, versions } = await openLocalDb();
 
   return isGameDataBehind(db, versions);
@@ -403,15 +410,14 @@ const isHoldingBack = () => !downloadAnyway && (isMetered() || savesData());
 
 /*
  * How many games and learnsets of `versions` the device has, and how many
- * bytes of their files that is.
+ * bytes of their files that is. A game on older data still works offline,
+ * so it counts.
  */
 const countGameFiles = async (db: LocalDb, versions: GameDataVersions) => {
   const installed = await readInstalledGameData(db);
   const count = (file: "data" | "learnsets"): Count => {
     const entries = versions.games.map((game) => game[file]);
-    const kept = entries.filter(
-      (entry) => installed.get(entry.name) === entry.hash,
-    );
+    const kept = entries.filter((entry) => installed.has(entry.name));
 
     return {
       bytes: entries.reduce((sum, entry) => sum + entry.bytes, 0),
@@ -470,10 +476,11 @@ const countKeptNow = async (db: LocalDb, known: GameDataVersions | null) => ({
 });
 
 /*
- * Asks for the version list only when something is missing by the one this
- * visit knows, so a run after each save costs a few device reads. The list
- * stays this run's own: a newer release waits for the update on opening or
- * a game download, never one the background brings forward. The picture
+ * Asks for the version list when something is missing by the one this visit
+ * knows, and every so often for a newer release (`listCheckMs`), so a run
+ * after each save costs a few device reads. The list stays this run's own:
+ * a newer release is downloaded for the next open, never put in under the
+ * screens. The picture
  * list comes first, so the figure weighs the pictures from the start, and
  * the pictures follow the game data.
  */
@@ -497,6 +504,36 @@ const runBackground = async () => {
   });
 };
 
+/* How often a visit asks whether newer game data came out. */
+const listCheckMs = 30 * 60_000;
+let listCheckedAt = Number.NEGATIVE_INFINITY;
+
+const nextGameDataKey = "next-game-data";
+
+/*
+ * Downloads a newer release for the next open to put in. One that doesn't
+ * download is left until the connection comes back or the app opens anew.
+ */
+const runNextGameData = async (db: LocalDb, versions: GameDataVersions) => {
+  if (failedThisVisit.has(nextGameDataKey)) return;
+
+  try {
+    await keepNextGameData(db, versions, {
+      beforeEach: giveWay,
+      download: downloadGameDataFileWithin(backgroundTimeoutMs),
+      shouldStop: () => !isOnline() || (savesData() && !downloadAnyway),
+    });
+  } catch (error) {
+    failedThisVisit.add(nextGameDataKey);
+
+    if (!isOnline()) return;
+
+    logGameDataUpdateFailure(error);
+    /* The screens read again whether to say so (`OldGameDataNotice`). */
+    movePageReadRevision();
+  }
+};
+
 const runGameData = async (db: LocalDb, known: GameDataVersions | null) => {
   if (!isOnline() || (savesData() && !downloadAnyway) || deviceFull) return;
 
@@ -507,6 +544,7 @@ const runGameData = async (db: LocalDb, known: GameDataVersions | null) => {
 
   if (
     known &&
+    Date.now() - listCheckedAt < listCheckMs &&
     !(await readBackgroundDownloads(db, known, plan)).some(notFailed)
   ) {
     return;
@@ -515,6 +553,8 @@ const runGameData = async (db: LocalDb, known: GameDataVersions | null) => {
   const versions = await fetchGameDataVersions().catch(() => null);
 
   if (!versions) return;
+
+  listCheckedAt = Date.now();
 
   await readGameProgress(db, versions);
   setOfflineProgress({ running: true });
@@ -532,6 +572,15 @@ const runGameData = async (db: LocalDb, known: GameDataVersions | null) => {
   }).finally(() => setOfflineProgress({ running: false }));
 
   await readGameProgress(db, versions);
+
+  if (result.status === "waiting-for-update") {
+    await runNextGameData(db, versions);
+  } else {
+    /* Up to date: once that is written, nothing kept is still wanted. */
+    await waitForWrites()
+      .then(forgetNextGameData)
+      .catch(() => undefined);
+  }
 
   for (const { download } of result.failed) {
     failedThisVisit.add(backgroundDownloadKey(download));

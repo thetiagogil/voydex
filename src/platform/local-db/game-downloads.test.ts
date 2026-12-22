@@ -28,6 +28,13 @@ vi.mock("@/platform/local-db/game-data", async (importOriginal) => ({
   })),
   updateGameData: vi.fn(async () => ({ status: "already-installed" })),
 }));
+vi.mock("@/platform/local-db/durable-writes", () => ({
+  waitForWrites: vi.fn(async () => undefined),
+}));
+vi.mock("@/platform/local-db/next-game-data", () => ({
+  forgetNextGameData: vi.fn(async () => undefined),
+  keepNextGameData: vi.fn(async () => "kept"),
+}));
 vi.mock("@/platform/local-db/local-db", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/platform/local-db/local-db")>()),
   /* No game by that id: an ensure fails once it has read the device. */
@@ -65,17 +72,29 @@ const load = async () => {
   const downloads = await import("@/platform/local-db/game-downloads");
   const gameData = await import("@/platform/local-db/game-data");
   const background = await import("@/platform/local-db/game-data-background");
+  const next = await import("@/platform/local-db/next-game-data");
+  const writes = await import("@/platform/local-db/durable-writes");
   const opened = await import("@/platform/local-db/open-local-db");
 
   return {
     ...downloads,
     fetchVersions: vi.mocked(gameData.fetchGameDataVersions),
+    forgetNext: vi.mocked(next.forgetNextGameData),
+    keepNext: vi.mocked(next.keepNextGameData),
     openLocalDb: vi.mocked(opened.openLocalDb),
     readMissing: vi.mocked(background.readBackgroundDownloads),
     refreshVersions: vi.mocked(opened.refreshGameDataVersions),
     run: vi.mocked(background.runBackgroundDownloads),
     update: vi.mocked(gameData.updateGameData),
+    written: vi.mocked(writes.waitForWrites),
   };
+};
+
+/* The server has newer game data than the device. */
+const waitingForUpdate: BackgroundDownloadResult = {
+  done: [],
+  failed: [],
+  status: "waiting-for-update",
 };
 
 /* Lets the timers fire and every promise they start settle. */
@@ -149,7 +168,7 @@ describe("watchBackgroundDownloads", () => {
       ],
       schemaHash: "known",
     };
-    /* Both games are in, one game's moves, and swsh's from an older release. */
+    /* A game on older data still opens offline, so it counts. */
     vi.mocked(runQuery).mockResolvedValueOnce([
       { hash: "a", name: "sv" },
       { hash: "c", name: "swsh" },
@@ -162,7 +181,7 @@ describe("watchBackgroundDownloads", () => {
     expect(run).not.toHaveBeenCalled();
     expect(readOfflineProgress()).toMatchObject({
       games: { bytes: 150, done: 2, doneBytes: 150, total: 2 },
-      learnsets: { bytes: 500, done: 1, doneBytes: 300, total: 2 },
+      learnsets: { bytes: 500, done: 2, doneBytes: 500, total: 2 },
     });
   });
 
@@ -189,10 +208,87 @@ describe("watchBackgroundDownloads", () => {
     state.missing = [];
     stop = watchBackgroundDownloads();
 
+    /* Once for a newer release, then not after every save. */
+    await settle();
+    expect(fetchVersions).toHaveBeenCalledTimes(1);
+    expect(run).toHaveBeenCalledTimes(1);
+
+    save();
     await settle();
     expect(readMissing).toHaveBeenCalledTimes(1);
-    expect(fetchVersions).not.toHaveBeenCalled();
-    expect(run).not.toHaveBeenCalled();
+    expect(fetchVersions).toHaveBeenCalledTimes(1);
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks again for a newer release after half an hour", async () => {
+    const { fetchVersions, watchBackgroundDownloads } = await load();
+
+    state.missing = [];
+    stop = watchBackgroundDownloads();
+    await settle();
+
+    await settle(30 * 60_000);
+    save();
+    await settle();
+    expect(fetchVersions).toHaveBeenCalledTimes(2);
+  });
+
+  it("downloads a newer release for the next open, never under the screens", async () => {
+    const { forgetNext, keepNext, run, update, watchBackgroundDownloads } =
+      await load();
+
+    run.mockResolvedValueOnce(waitingForUpdate);
+    stop = watchBackgroundDownloads();
+    await settle();
+
+    expect(keepNext).toHaveBeenCalledTimes(1);
+    expect(keepNext.mock.calls[0][1]).toMatchObject({ schemaHash: "fresh" });
+    expect(forgetNext).not.toHaveBeenCalled();
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it("lets go of a release that went in only once it is written", async () => {
+    const { forgetNext, watchBackgroundDownloads, written } = await load();
+    let finish = () => undefined as void;
+
+    written.mockReturnValueOnce(
+      new Promise<void>((resolve) => {
+        finish = resolve;
+      }),
+    );
+    stop = watchBackgroundDownloads();
+    await settle();
+    expect(forgetNext).not.toHaveBeenCalled();
+
+    finish();
+    await settle(0);
+    expect(forgetNext).toHaveBeenCalledTimes(1);
+  });
+
+  it("tries a newer release that didn't download once a visit", async () => {
+    const { keepNext, run, watchBackgroundDownloads } = await load();
+    const log = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+
+    /* A run on opening, one after the save, one back online. */
+    run
+      .mockResolvedValueOnce(waitingForUpdate)
+      .mockResolvedValueOnce(waitingForUpdate)
+      .mockResolvedValueOnce(waitingForUpdate);
+    keepNext
+      .mockRejectedValueOnce(new Error("Gone."))
+      .mockRejectedValueOnce(new Error("Gone."));
+    stop = watchBackgroundDownloads();
+    await settle();
+    save();
+    await settle();
+
+    expect(keepNext).toHaveBeenCalledTimes(1);
+    expect(log).toHaveBeenCalledTimes(1);
+
+    browser.window.dispatchEvent(new Event("online"));
+    await settle();
+    expect(keepNext).toHaveBeenCalledTimes(2);
+    log.mockRestore();
   });
 
   it("asks for the list when the app opened offline", async () => {
@@ -262,18 +358,13 @@ describe("watchBackgroundDownloads", () => {
   });
 
   it("finishes the learnsets of a game a screen opened this visit", async () => {
-    const {
-      ensureVersionGroupData,
-      readMissing,
-      run,
-      watchBackgroundDownloads,
-    } = await load();
+    const { ensureVersionGroupData, run, watchBackgroundDownloads } =
+      await load();
 
     await ensureVersionGroupData(18).catch(() => undefined);
     stop = watchBackgroundDownloads();
     await settle();
 
-    expect(readMissing.mock.calls[0][2]).toMatchObject({ alsoWanted: [18] });
     expect(run.mock.calls[0][1]).toMatchObject({ alsoWanted: [18] });
   });
 
@@ -565,19 +656,19 @@ describe("readGameDataBehind", () => {
 
 describe("downloadEverythingNow", () => {
   it("brings every game on mobile data once asked", async () => {
-    const { downloadEverythingNow, readMissing, watchBackgroundDownloads } =
+    const { downloadEverythingNow, run, watchBackgroundDownloads } =
       await load();
 
     browser.navigator.connection = { type: "cellular" };
     stop = watchBackgroundDownloads();
     await settle();
-    expect(readMissing.mock.calls.at(-1)?.[2]).toMatchObject({
+    expect(run.mock.calls.at(-1)?.[1]).toMatchObject({
       everyGame: false,
     });
 
     downloadEverythingNow();
     await settle();
-    expect(readMissing.mock.calls.at(-1)?.[2]).toMatchObject({
+    expect(run.mock.calls.at(-1)?.[1]).toMatchObject({
       everyGame: true,
     });
   });

@@ -44,7 +44,7 @@ export type LocalDbSession = {
   save: <Result>(
     write: (client: LocalQueryClient) => Promise<Result>,
   ) => Promise<Result>;
-  /* The game data version list; null when opened offline. */
+  /* The game data list this visit knows; null when there was none to read. */
   versions: GameDataVersions | null;
 };
 

@@ -158,13 +158,17 @@ the device swaps all its game data for the new release in one transaction
   [ID Changes](#id-changes)), in the same transaction.
 - It refuses the release, leaving the device as it was, when one of your
   rows would point at game data that isn't there or can't follow an ID
-  change, and doesn't download that release again until the app opens anew
+  change, and doesn't download that release again unless you pick Try again
   (the same files with a longer ID changes list count as a new release).
   Before launch the ID check doesn't run, so a seed edit that removes an ID
   something saved uses, with no ID change entry, keeps that device on its
   release until the ID is back.
-- The app takes a new release on opening, before the screens (a bar on the
-  start screen). If it can't, the screens keep the release the device has:
+- The background downloads a new release while you use the app
+  (`next-game-data.ts`; it asks for the list on opening and at most every 30
+  minutes after), and the next open puts it in before the screens, with
+  nothing left to download (a bar on the start screen, shown only then). An
+  open that finds it still downloading doesn't wait. If it can't go in, the
+  screens keep the release the device has:
   a game already on the device opens as it is, and a new game's download
   tries the update again. A game download asks for the version list again
   first, so a tab opened before a deploy downloads the files the server has

@@ -190,6 +190,7 @@ const install = async (release: OfflineRelease) => {
 const request = async (
   path: string,
   init: {
+    cache?: RequestCache;
     headers?: Record<string, string>;
     mode?: RequestMode;
     site?: string;
@@ -197,6 +198,7 @@ const request = async (
 ) => {
   /* A page request's mode can't be set on a Request made outside a browser. */
   const fake = {
+    cache: init.cache ?? "default",
     headers: new Headers(init.headers),
     method: "GET",
     mode: init.mode ?? "cors",
@@ -400,13 +402,50 @@ describe("activate", () => {
 });
 
 describe("pages", () => {
-  it("come from the network while online, so a deploy shows at once", async () => {
+  it("open from the device while online, without asking the network", async () => {
     await install(release("r1"));
     network.set("/app", "home v2");
+    fetchCalls = [];
+
+    const answer = await request("/app", { mode: "navigate" });
+
+    expect(await answer?.text()).toBe("home v1");
+    expect(fetchCalls).toEqual([]);
+  });
+
+  it("show a deploy once its release has installed", async () => {
+    await install(release("r1"));
+    network.set("/app", "home v2");
+    await install(release("r2"));
 
     const answer = await request("/app", { mode: "navigate" });
 
     expect(await answer?.text()).toBe("home v2");
+  });
+
+  it("come from the network when the release's copy was deleted", async () => {
+    await install(release("r1"));
+    await caches.delete(releaseCacheName("r1"));
+
+    const answer = await request("/app", { mode: "navigate" });
+
+    expect(await answer?.text()).toBe("home v1");
+    expect(fetchCalls).toContain("/app");
+  });
+
+  it("outside the release come from the network first", async () => {
+    await install(release("r1"));
+    await (
+      await request("/app/codex/pokemon/pikachu", { mode: "navigate" })
+    )?.text();
+    await flush();
+    network.set("/app/codex/pokemon/pikachu", "pikachu page v2");
+
+    const answer = await request("/app/codex/pokemon/pikachu", {
+      mode: "navigate",
+    });
+
+    expect(await answer?.text()).toBe("pikachu page v2");
   });
 
   it("never overwrite the release's copy with a newer build's page", async () => {
@@ -574,21 +613,29 @@ describe("files", () => {
     await expect(request("/codex-data/pokemon/mew.json.gz")).rejects.toThrow();
   });
 
-  it("leaves the game data list and the worker to the network", async () => {
-    await install(release("r1"));
+  it("answers the release's own game data list, and leaves the newest to the network", async () => {
+    await install(release("r1", ["/", "/offline", "/game-data/versions.json"]));
+    network.set("/game-data/versions.json", "versions 2");
+    fetchCalls = [];
 
-    expect(await request("/game-data/versions.json")).toBeNull();
+    const own = await request("/game-data/versions.json");
+
+    expect(await own?.text()).toBe("versions");
+    expect(fetchCalls).toEqual([]);
+    expect(
+      await request("/game-data/versions.json", { cache: "no-cache" }),
+    ).toBeNull();
     expect(await request("/sw.js")).toBeNull();
   });
 
-  it("gives a release opened offline the device schema it was built for", async () => {
+  it("gives a release the device schema it was built for", async () => {
     const files = ["/", "/offline", "/local-db/schema-hash.txt"];
 
     network.set("/local-db/schema-hash.txt", "schema 1");
     await install(release("r1", files));
     network.set("/local-db/schema-hash.txt", "schema 2");
     await install(release("r2", files));
-    online = false;
+    network.set("/local-db/schema-hash.txt", "schema 3");
 
     const answer = await request("/local-db/schema-hash.txt");
 

@@ -166,7 +166,11 @@ describe("runDeviceUpdates", () => {
     const saveCopy = vi.fn();
 
     await expect(
-      runDeviceUpdates(db, { saveCopy, schemaHash: "new-hash", updates: [] }),
+      runDeviceUpdates(db, {
+        saveCopy,
+        schemaHash: "new-hash",
+        updates: readDeviceUpdateFiles(),
+      }),
     ).resolves.toEqual({ status: "no-update" });
     expect(saveCopy).not.toHaveBeenCalled();
   });

@@ -1,17 +1,52 @@
+import { createHash } from "node:crypto";
+import { gunzipSync, gzipSync } from "node:zlib";
+
 import { expect, test, type Page } from "../support/test";
 
 import { newDevice } from "../support/accounts";
+import { forTheAnswer } from "../support/actions";
 
 /*
- * A device that can't take a new game data release keeps the one it has,
+ * A new game data release downloads in the background and goes in the next
+ * time the app opens. A device that can't take it keeps the one it has,
  * and says so (#320): the reason goes to the console, and a toast says its
  * game data is out of date, with Try again. A test makes the release:
- * the version list names a newer base file that won't download.
+ * the version list names a newer base file, which downloads or doesn't.
  */
 
 const versionsUrl = "**/game-data/versions.json";
 const failedLog =
   "The game data update failed. This device keeps the game data it has.";
+
+const updateMessage = "New game data came out.";
+const nextRelease = "voydex-next-game-data";
+
+/* Serves a newer release: the same base file, written differently. */
+const offerRelease = async (page: Page) => {
+  const list = await page.request.get("/game-data/versions.json");
+  const versions = (await list.json()) as {
+    base: { bytes: number; hash: string; path: string };
+    games: unknown[];
+  };
+  const base = await page.request.get(`/game-data/${versions.base.path}`);
+  const json = `${gunzipSync(await base.body()).toString()} `;
+  const hash = createHash("sha256").update(json).digest("hex");
+  const body = gzipSync(json);
+
+  versions.base = {
+    ...versions.base,
+    bytes: body.byteLength,
+    hash,
+    path: `base.${hash.slice(0, 16)}.json.gz`,
+  };
+  await page.route(versionsUrl, (route) => route.fulfill({ json: versions }));
+  await page.route(`**/game-data/${versions.base.path}`, (route) =>
+    route.fulfill({ body, contentType: "application/gzip" }),
+  );
+
+  /* The base, every game and its learnsets. */
+  return 1 + versions.games.length * 2;
+};
 
 /* Serves a version list whose base file is a newer one that 404s. */
 const offerBrokenRelease = (page: Page) =>
@@ -59,7 +94,8 @@ test.describe("Older game data", () => {
   }) => {
     const logged = await openBehind(page);
 
-    await expect(notice(page)).toBeVisible();
+    /* The background tries it a few seconds after the app opens. */
+    await expect(notice(page)).toBeVisible(forTheAnswer);
     expect(logged.some((text) => text.includes(failedLog))).toBe(true);
 
     /* Still failing: the toast stays, with the reason. */
@@ -78,9 +114,91 @@ test.describe("Older game data", () => {
     await expect(notice(page)).toHaveCount(0);
   });
 
+  test("downloads a new release behind the app and puts it in on the next open", async ({
+    page,
+  }) => {
+    test.slow();
+
+    const said: string[] = [];
+
+    /* Every message the start screen shows, however short. */
+    await page.exposeFunction("sayStartMessage", (text: string) => {
+      said.push(text);
+    });
+    await page.addInitScript((message) => {
+      new MutationObserver(() => {
+        if (document.body?.textContent?.includes(message)) {
+          void (
+            window as unknown as { sayStartMessage: (text: string) => void }
+          ).sayStartMessage(message);
+        }
+      }).observe(document, {
+        characterData: true,
+        childList: true,
+        subtree: true,
+      });
+    }, updateMessage);
+
+    await page.goto("/app");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible(
+      forTheAnswer,
+    );
+    await page.waitForFunction(
+      () => Number(document.documentElement.dataset.downloadsWritten ?? 0) > 0,
+      undefined,
+      { timeout: 45_000 },
+    );
+
+    /* The open that finds it neither waits nor says anything. */
+    const files = await offerRelease(page);
+
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect
+      .poll(
+        () =>
+          page.evaluate(
+            async (name) => (await (await caches.open(name)).keys()).length,
+            nextRelease,
+          ),
+        { timeout: 45_000 },
+      )
+      .toBe(files);
+    expect(said).toEqual([]);
+
+    /* The next one puts it in, with nothing to download. */
+    let downloads = 0;
+
+    await page.route("**/game-data/*.json.gz", (route) => {
+      downloads += 1;
+
+      return route.abort();
+    });
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible(
+      forTheAnswer,
+    );
+    expect(said).not.toEqual([]);
+    expect(downloads).toBe(0);
+    /* Its files go once the update is written. */
+    await expect
+      .poll(() => page.evaluate((name) => caches.has(name), nextRelease), {
+        timeout: 45_000,
+      })
+      .toBe(false);
+
+    /* And it is said once: the open after it has nothing to do. */
+    said.length = 0;
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(said).toEqual([]);
+    await expect(notice(page)).toHaveCount(0);
+  });
+
   test("stays quiet for the visit after Not now", async ({ page }) => {
     await openBehind(page);
 
+    await expect(notice(page)).toBeVisible(forTheAnswer);
     await notice(page).getByRole("button", { name: "Not now" }).click();
     await expect(notice(page)).toHaveCount(0);
 

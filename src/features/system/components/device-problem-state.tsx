@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { SystemState } from "@/features/system/components/system-state";
 import type { DeviceProblem } from "@/platform/local-db/prepare-device";
+import { forgetReleaseCopy } from "@/platform/offline/release-copy";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import {
   AlertDialog,
@@ -20,6 +21,11 @@ const problemCopy: Record<
   DeviceProblem | "failed",
   { description: string; title: string }
 > = {
+  "app-outdated": {
+    description:
+      "A newer version already updated the data on this device. Reload to get it. Your Plays are safe.",
+    title: "Voydex needs a reload",
+  },
   failed: {
     description:
       "Something stopped Voydex opening the data on this device. Try again.",
@@ -45,6 +51,12 @@ const problemCopy: Record<
       "Voydex couldn't update the data on this device, and left it as it was. Try again.",
     title: "The update didn't finish",
   },
+};
+
+/* The reload comes from the server, not from the older copy on the device. */
+const reloadNewest = async () => {
+  await forgetReleaseCopy().catch(() => undefined);
+  window.location.reload();
 };
 
 /* Starting fresh deletes every Play on the device, so it asks first. */
@@ -86,7 +98,10 @@ const StartFreshButton = ({ onConfirm }: { onConfirm: () => void }) => {
   );
 };
 
-/* Why the device data didn't open: offline, full, an update, or a fresh start. */
+/*
+ * Why the device data didn't open: offline, full, an update, an older app, or a
+ * fresh start.
+ */
 export const DeviceProblemState = ({
   onRetry,
   onStartFresh,
@@ -97,14 +112,15 @@ export const DeviceProblemState = ({
   problem: DeviceProblem | "failed";
 }) => {
   const copy = problemCopy[problem];
+  const outdated = problem === "app-outdated";
   const retry = (
     <Button
       type="button"
       variant={problem === "needs-fresh-start" ? "secondary" : "default"}
-      onClick={onRetry}
+      onClick={outdated ? () => void reloadNewest() : onRetry}
     >
       <AppIcon icon={appIcons.actions.retry} inline="start" />
-      Try again
+      {outdated ? "Reload" : "Try again"}
     </Button>
   );
 

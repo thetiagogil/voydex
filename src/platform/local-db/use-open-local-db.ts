@@ -65,23 +65,6 @@ const getReady = async (db: LocalDb, prepare: PreparePages | undefined) => {
   clearTimeout(timer);
 };
 
-/*
- * The least the start screen shows once it shows, so it never flashes by on
- * a device that opens quickly.
- */
-export const startScreenMinMs = 1000;
-
-/* How much longer the start screen stays, having shown for `shownForMs`. */
-export const getStartScreenWaitMs = (shownForMs: number) =>
-  Math.max(0, startScreenMinMs - shownForMs);
-
-const wait = (ms: number) =>
-  ms > 0
-    ? new Promise<void>((resolve) => {
-        setTimeout(resolve, ms);
-      })
-    : Promise.resolve();
-
 /* The pages each open database already has ready, by what got them ready. */
 const readyPages = new WeakMap<LocalDb, Set<PreparePages>>();
 
@@ -112,9 +95,9 @@ const readOpenNow = (
 /*
  * Opens the device database (once per visit) for the screens under a gate,
  * with the step it is on for the start screen, then waits for `prepare`
- * to get the pages ready before it says the database is open. A start
- * screen that shows stays at least `startScreenMinMs`; a gate that mounts
- * again in the same visit shows no start screen at all. `retry` tries
+ * to get the pages ready before it says the database is open. The start
+ * screen goes as soon as they are; a gate that mounts again in the same
+ * visit shows no start screen at all. `retry` tries
  * again; `startFresh` deletes the device's data first (the caller confirms).
  */
 export const useOpenLocalDb = ({
@@ -175,7 +158,6 @@ export const useOpenLocalDb = ({
     }
 
     let current = true;
-    const shownAt = performance.now();
 
     openLocalDb((step) => {
       if (current) setState({ status: "opening", step });
@@ -187,7 +169,6 @@ export const useOpenLocalDb = ({
 
         await getReady(db, prepare);
         markPagesReady(db, pages);
-        await wait(getStartScreenWaitMs(performance.now() - shownAt));
 
         if (current) showOpen(setState, { db, status: "open", versions });
       },

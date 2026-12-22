@@ -2,10 +2,17 @@ import { saveDeviceCopy } from "@/platform/local-db/device-copy";
 import { parseDeviceUpdates } from "@/platform/local-db/device-updates";
 import {
   fetchGameDataVersions,
+  readReleaseGameDataVersions,
   type GameDataVersions,
 } from "@/platform/local-db/game-data";
+import { readMaybeGzippedText } from "@/platform/local-db/gzip";
 import type { LocalDb } from "@/platform/local-db/local-db";
 import { createLocalQueryClient } from "@/platform/local-db/local-query-client";
+import {
+  forgetNextGameData,
+  openNextGameData,
+  refuseNextGameData,
+} from "@/platform/local-db/next-game-data";
 import {
   DeviceProblemError,
   prepareDevice,
@@ -27,11 +34,11 @@ import { requestPersistentStorage } from "@/platform/local-db/storage";
 
 export type OpenedLocalDb = {
   db: LocalDb;
-  /* The game data version list; null when opened offline. */
+  /* The game data list this visit knows; null when there was none to read. */
   versions: GameDataVersions | null;
 };
 
-const schemaUrl = "/local-db/schema.sql";
+const schemaUrl = "/local-db/schema.sql.gz";
 const schemaHashUrl = "/local-db/schema-hash.txt";
 const updatesUrl = "/local-db/updates.json";
 
@@ -70,14 +77,14 @@ const open = async (
 ): Promise<OpenedLocalDb> => {
   void requestPersistentStorage().catch(() => false);
   /*
-   * Asked for while the database starts, so opening waits on the network
-   * once, beside the start, rather than twice after it.
+   * Read while the database starts. Both belong to the release on the
+   * device, so only a first visit asks the network for them.
    */
   const schemaHash = fetchOk(schemaHashUrl).then(
     async (response) => (await response.text()).trim(),
     () => null,
   );
-  const versions = fetchGameDataVersions().catch(() => null);
+  const versions = readReleaseGameDataVersions().catch(() => null);
 
   handle = await startLocalDb({ relaxedDurability: true });
 
@@ -91,8 +98,17 @@ const open = async (
         fetchSchemaHash: () => schemaHash,
         fetchUpdates: async () =>
           parseDeviceUpdates(await (await fetchOk(updatesUrl)).json()),
+        fetchLatestVersions: () => fetchGameDataVersions().catch(() => null),
         fetchVersions: () => versions,
-        readSchemaSql: async () => (await fetchOk(schemaUrl)).text(),
+        nextGameData: {
+          forget: forgetNextGameData,
+          open: openNextGameData,
+          refuse: refuseNextGameData,
+        },
+        readSchemaSql: async () =>
+          readMaybeGzippedText(
+            new Uint8Array(await (await fetchOk(schemaUrl)).arrayBuffer()),
+          ),
         saveCopy: async () => {
           copy = await started.db.dumpDataDir("gzip");
           await saveDeviceCopy(copy);

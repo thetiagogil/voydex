@@ -10,6 +10,7 @@ import {
   GameDataRefusedError,
   isGameDataBehind,
   updateGameData,
+  type DownloadGameDataFile,
   type GameDataVersions,
 } from "@/platform/local-db/game-data";
 import { LocalDbError, toLocalDbError } from "@/platform/local-db/local-db";
@@ -20,6 +21,7 @@ import {
 import {
   describeGameDataUpdateFailure,
   DeviceProblemError,
+  hasGameDataUpdateFailed,
   isStorageFullError,
   prepareDevice,
   type PrepareDeviceSources,
@@ -28,6 +30,7 @@ import {
 import {
   hashDeviceSchemaSql,
   readDeviceSchemaSql,
+  readDeviceUpdateFiles,
 } from "../../../scripts/database/device-schema.mjs";
 
 const schemaSql = readDeviceSchemaSql();
@@ -89,6 +92,29 @@ const newDevice = async () => {
   return db;
 };
 
+/* The background has downloaded no newer release. */
+const nothingNext: PrepareDeviceSources["nextGameData"] = {
+  forget: () => Promise.resolve(),
+  open: () => Promise.resolve(null),
+  refuse: () => Promise.resolve(),
+};
+
+/* It has, and this is its file. */
+const opens = (bytes: Uint8Array) => () =>
+  Promise.resolve<DownloadGameDataFile>(async (_path, onBytes) => {
+    onBytes(bytes.byteLength);
+
+    return bytes;
+  });
+
+const readGeneration = async (db: PGlite) => {
+  const { rows } = await db.query<{ hash: string; name: string }>(
+    "SELECT (SELECT name FROM reference.generations) AS name, (SELECT hash FROM device.game_data_files) AS hash",
+  );
+
+  return rows[0];
+};
+
 const sources = (
   overrides: Partial<PrepareDeviceSources> = {},
 ): PrepareDeviceSources => ({
@@ -97,9 +123,11 @@ const sources = (
 
     return baseBytes;
   },
+  fetchLatestVersions: () => Promise.resolve(versions),
   fetchSchemaHash: () => Promise.resolve(schemaHash),
   fetchUpdates: () => Promise.resolve([]),
   fetchVersions: () => Promise.resolve(versions),
+  nextGameData: nothingNext,
   readSchemaSql: () => Promise.resolve(schemaSql),
   saveCopy: () => Promise.resolve(),
   ...overrides,
@@ -148,68 +176,87 @@ describe("prepareDevice", () => {
     expect(download).not.toHaveBeenCalled();
   });
 
-  it("takes a new game data release before the screens open", async () => {
+  it("puts in a new release the background downloaded, before the screens open", async () => {
     const db = await setUpDevice();
     const steps: PrepareStep["step"][] = [];
     const next = buildBase("Generation 8");
+    const download = vi.fn();
+    const forget = vi.fn(() => Promise.resolve());
 
     await expect(
       prepareDevice(
         db,
         sources({
-          download: async (_path, onBytes) => {
-            onBytes(next.bytes.byteLength);
-
-            return next.bytes;
-          },
+          download,
           fetchVersions: () => Promise.resolve(next.versions),
+          nextGameData: { ...nothingNext, forget, open: opens(next.bytes) },
         }),
         (item) => steps.push(item.step),
       ),
     ).resolves.toEqual(next.versions);
 
-    const { rows } = await db.query(
-      "SELECT (SELECT name FROM reference.generations) AS name, (SELECT hash FROM device.game_data_files) AS hash",
-    );
-
-    expect(rows).toEqual([
-      { hash: next.versions.base.hash, name: "Generation 8" },
-    ]);
+    expect(await readGeneration(db)).toEqual({
+      hash: next.versions.base.hash,
+      name: "Generation 8",
+    });
     expect(steps).toContain("game-data");
+    expect(download).not.toHaveBeenCalled();
+    /* Not written yet: a reload now still finds the files. */
+    expect(forget).not.toHaveBeenCalled();
   });
 
-  it("opens with the release it has when the new one doesn't download", async () => {
+  it("opens at once on the release it has while a new one isn't downloaded yet", async () => {
     const db = await setUpDevice();
+    const steps: PrepareStep["step"][] = [];
     const next = buildBase("Generation 8");
-
-    await expect(
-      prepareDevice(
-        db,
-        sources({
-          download: () => Promise.reject(new Error("offline")),
-          fetchVersions: () => Promise.resolve(next.versions),
-        }),
-      ),
-    ).resolves.toEqual(next.versions);
-
-    const { rows } = await db.query(
-      "SELECT (SELECT name FROM reference.generations) AS name, (SELECT hash FROM device.game_data_files) AS hash",
-    );
-
-    expect(rows).toEqual([{ hash: baseHash, name: "Generation VIII" }]);
-  });
-
-  it("logs why a new release didn't go in, and the device says it's behind", async () => {
-    const db = await setUpDevice();
-    const next = buildBase("Generation 8");
-    const failure = new Error("The game data didn't download.");
+    const download = vi.fn();
     const log = vi.spyOn(console, "warn").mockImplementation(() => undefined);
 
     await prepareDevice(
       db,
       sources({
-        download: () => Promise.reject(failure),
+        download,
         fetchVersions: () => Promise.resolve(next.versions),
+      }),
+      (item) => steps.push(item.step),
+    );
+
+    expect(await readGeneration(db)).toEqual({
+      hash: baseHash,
+      name: "Generation VIII",
+    });
+    expect(steps).not.toContain("game-data");
+    expect(download).not.toHaveBeenCalled();
+    /* Nothing failed, so there is nothing to say. */
+    expect(log).not.toHaveBeenCalled();
+  });
+
+  it("says nothing of new game data when there is none", async () => {
+    const db = await setUpDevice();
+    const steps: PrepareStep["step"][] = [];
+    const open = vi.fn(nothingNext.open);
+
+    await prepareDevice(
+      db,
+      sources({ nextGameData: { ...nothingNext, open } }),
+      (item) => steps.push(item.step),
+    );
+
+    expect(steps).toEqual(["checking"]);
+    expect(open).not.toHaveBeenCalled();
+  });
+
+  it("logs why a new release didn't go in, and the device says it's behind", async () => {
+    const db = await setUpDevice();
+    const next = buildBase("Generation 8");
+    const failure = new Error("The kept file didn't read.");
+    const log = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+
+    await prepareDevice(
+      db,
+      sources({
+        fetchVersions: () => Promise.resolve(next.versions),
+        nextGameData: { ...nothingNext, open: () => Promise.reject(failure) },
       }),
     );
 
@@ -217,6 +264,7 @@ describe("prepareDevice", () => {
       "The game data update failed. This device keeps the game data it has.",
       failure,
     );
+    expect(hasGameDataUpdateFailed()).toBe(true);
     await expect(isGameDataBehind(db, next.versions)).resolves.toBe(true);
 
     /* Trying again once the file downloads brings the device up to date. */
@@ -230,6 +278,47 @@ describe("prepareDevice", () => {
     });
 
     await expect(isGameDataBehind(db, next.versions)).resolves.toBe(false);
+  });
+
+  it("remembers a release the device refused, so it isn't tried at every open", async () => {
+    const db = await setUpDevice();
+    const next = buildBase("Generation 8");
+    const refuse = vi.fn(() => Promise.resolve());
+
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    await prepareDevice(
+      db,
+      sources({
+        fetchVersions: () => Promise.resolve(next.versions),
+        nextGameData: {
+          ...nothingNext,
+          open: () => Promise.reject(new GameDataRefusedError(["a Pokémon"])),
+          refuse,
+        },
+      }),
+    );
+
+    expect(refuse).toHaveBeenCalledWith(next.versions);
+  });
+
+  it("sets up a new device from the server's list when the app's own file is gone", async () => {
+    const db = await newDevice();
+    const next = buildBase("Generation 8");
+
+    await expect(
+      prepareDevice(
+        db,
+        sources({
+          download: (path) =>
+            path === next.versions.base.path
+              ? Promise.resolve(next.bytes)
+              : Promise.reject(new GameDataDownloadError("Gone.")),
+          fetchLatestVersions: () => Promise.resolve(next.versions),
+        }),
+      ),
+    ).resolves.toEqual(next.versions);
+
+    expect((await readGeneration(db)).name).toBe("Generation 8");
   });
 
   it("is never behind on the release it has, or offline", async () => {
@@ -328,9 +417,36 @@ describe("prepareDevice", () => {
 
     await db.query("UPDATE device.installs SET schema_hash = 'older'");
 
-    await expect(problemOf(prepareDevice(db, sources()))).resolves.toBe(
-      "needs-fresh-start",
+    await expect(
+      problemOf(
+        prepareDevice(
+          db,
+          sources({
+            fetchUpdates: () => Promise.resolve(readDeviceUpdateFiles()),
+          }),
+        ),
+      ),
+    ).resolves.toBe("needs-fresh-start");
+  });
+
+  it("never asks an older app to start fresh on a device a newer one updated", async () => {
+    const db = await setUpDevice();
+
+    await db.query("UPDATE device.installs SET schema_hash = 'newer'");
+    await db.query(
+      "INSERT INTO device.updates (name) VALUES ('9999-from-a-newer-app.sql')",
     );
+
+    await expect(
+      problemOf(
+        prepareDevice(
+          db,
+          sources({
+            fetchUpdates: () => Promise.resolve(readDeviceUpdateFiles()),
+          }),
+        ),
+      ),
+    ).resolves.toBe("app-outdated");
   });
 
   it("reports a failed update, with the data left as it was", async () => {
