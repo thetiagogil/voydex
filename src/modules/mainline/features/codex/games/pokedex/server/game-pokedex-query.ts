@@ -16,6 +16,8 @@ import {
   loadVersionGroupFamilyPokedexes,
 } from "@/modules/mainline/features/codex/games/pokedex/server/game-pokedex-loaders";
 import { getPokedexPokemonCounts } from "@/modules/mainline/features/codex/games/shared/data/version-group-pokedexes";
+import { applyBaseStatOverrides } from "@/modules/reference/features/pokemon/data/base-stat-overrides";
+import { readBaseStatOverrides } from "@/modules/reference/features/pokemon/server/base-stat-override-reader";
 import type { VersionGroupRouteRows } from "@/modules/reference/features/games/domain/version-groups";
 import type {
   GamePokedexData,
@@ -55,7 +57,15 @@ const readGamePokedexData = async (
     loadGamePokedexForms(supabase, speciesIds),
   ]);
   const formIds = selectGamePokedexFormIds({ entries, forms });
-  const attributes = await loadGamePokedexAttributes(supabase, formIds);
+  const [generationAttributes, baseStatOverrides] = await Promise.all([
+    loadGamePokedexAttributes(supabase, formIds),
+    readBaseStatOverrides(supabase, { versionGroupId: versionGroup.id }),
+  ]);
+  const attributes = applyBaseStatOverrides(
+    generationAttributes,
+    baseStatOverrides,
+    versionGroup.id,
+  );
   const abilities = await loadGamePokedexAbilities(
     supabase,
     selectGamePokedexAbilityIds(attributes),

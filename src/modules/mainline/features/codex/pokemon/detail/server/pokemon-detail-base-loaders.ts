@@ -1,6 +1,7 @@
 import type { BattleFormLink } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 import type { FormClass } from "@/modules/reference/features/pokemon/domain/form-classes";
 import { readSpeciesBattleFormLinks } from "@/modules/reference/features/pokemon/server/battle-form-reader";
+import { readBaseStatOverrides } from "@/modules/reference/features/pokemon/server/base-stat-override-reader";
 import { readFormClassById } from "@/modules/reference/features/pokemon/server/form-class-reader";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 import type {
@@ -13,6 +14,7 @@ import type {
   PokemonEncounter,
   PokemonForm,
   PokemonSpecies,
+  PokemonVersionGroupAttributes,
   ResolvedPokemonAvailability,
   Type,
   VersionGroup,
@@ -31,6 +33,11 @@ export type PokemonDetailBaseRows = {
 
 export type PokemonDetailSpeciesRows = {
   attributes: PokemonAttributes[];
+  /*
+   * The base stats single games changed for the species' forms. An entry
+   * kept for offline use by an earlier release has none.
+   */
+  baseStatOverrides?: PokemonVersionGroupAttributes[];
   battleFormLinks: BattleFormLink[];
   availabilityRows: ResolvedPokemonAvailability[];
   /* Where the species' forms are met, every game. */
@@ -176,6 +183,7 @@ export const loadPokemonDetailSpeciesRows = async (
     familySpeciesResult,
     battleFormLinks,
     formClassById,
+    baseStatOverrides,
   ] = await Promise.all([
     supabase
       .schema("reference")
@@ -211,6 +219,7 @@ export const loadPokemonDetailSpeciesRows = async (
       .order("national_number", { ascending: true }),
     readSpeciesBattleFormLinks(supabase, species.id),
     readFormClassById(supabase, [species.id]),
+    readBaseStatOverrides(supabase, { speciesId: species.id }),
   ]);
 
   if (
@@ -228,6 +237,7 @@ export const loadPokemonDetailSpeciesRows = async (
 
   return {
     attributes: attributesResult.data ?? [],
+    baseStatOverrides,
     battleFormLinks,
     availabilityRows: availabilityResult.data ?? [],
     encounterRows,

@@ -13,7 +13,9 @@ import type { MainlinePlaySummary } from "@/modules/mainline/features/plays/shar
 import { isBattleFormMechanic } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 import { readZMoveSources } from "@/modules/reference/features/pokemon/server/battle-form-reader";
 import { toBaseStats } from "@/modules/reference/features/pokemon/domain/battle-math";
+import { applyBaseStatOverrides } from "@/modules/reference/features/pokemon/data/base-stat-overrides";
 import { applyMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/data/move-attribute-overrides";
+import { readBaseStatOverrides } from "@/modules/reference/features/pokemon/server/base-stat-override-reader";
 import { readMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/server/move-override-reader";
 import { readMoveStyles } from "@/modules/reference/features/battle-estimate/server/move-style-reader";
 import type { BattleBoss } from "@/modules/reference/features/battle-estimate/types";
@@ -271,6 +273,7 @@ const readOpponentTeams = async (
     bossesResult,
     legendaryBySpecies,
     movesByMember,
+    baseStatOverrides,
   ] = await Promise.all([
     supabase
       .schema("reference")
@@ -340,6 +343,7 @@ const readOpponentTeams = async (
       : null,
     readLegendarySpecies(supabase),
     movesByMemberPromise,
+    readBaseStatOverrides(supabase, { versionGroupId }),
   ]);
 
   if (
@@ -433,7 +437,11 @@ const readOpponentTeams = async (
     ]),
   );
   const attributesByForm = resolveLatestAttributesByForm(
-    attributesResult?.data ?? [],
+    applyBaseStatOverrides(
+      attributesResult?.data ?? [],
+      baseStatOverrides,
+      versionGroupId,
+    ),
   );
   /* The abilities each form can have: the two the game picks between, not its hidden one. */
   const abilityIdsByForm = new Map(

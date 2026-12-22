@@ -14,7 +14,7 @@ SELECT
                 COUNT(*)::integer
             FROM
                 reference.pokemon_training_attributes),
-            4548,
+            4550,
             'every form has its training rows, one per change');
 SELECT
     is_empty ($$
@@ -80,7 +80,7 @@ SELECT
             WHERE (r.battle_mechanic = 'mega-evolution'
                 AND t.version_group_start_id NOT IN (13, 14, 15, 16, 17, 26))
             OR (r.battle_mechanic = 'primal-reversion'
-                AND t.version_group_start_id NOT IN (14, 15, 16))
+                AND t.version_group_start_id NOT IN (14, 15, 16, 26))
             OR (r.battle_mechanic = 'dynamax'
                 AND t.version_group_start_id <> 18)
             OR (r.battle_mechanic = 'ultra-burst'
