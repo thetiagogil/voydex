@@ -3,7 +3,12 @@ import { expect, test, type Page, passTrainerStep } from "../support/test";
 import { newTestEmail, newDevice } from "../support/accounts";
 import { forTheAnswer, waitForAction } from "../support/actions";
 import { expectAccessible } from "../support/accessibility";
-import { createAccount, logIn, logInToNewAccount } from "../support/auth";
+import {
+  backUpNow,
+  createAccount,
+  logIn,
+  logInToNewAccount,
+} from "../support/auth";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /* Each test makes its own account, so no other test's backups mix in. */
@@ -51,16 +56,6 @@ const waitForBackup = async (page: Page) => {
   await expect(yourData(page).getByText(/Backed up today/)).toBeVisible(
     forTheAnswer,
   );
-};
-
-/* Backs up now, and waits for it to finish. */
-const backUpNow = async (page: Page) => {
-  await page.goto(settings.data, { waitUntil: "networkidle" });
-
-  const button = yourData(page).getByRole("button", { name: "Back up now" });
-
-  await button.click();
-  await expect(button).toBeEnabled(forTheAnswer);
 };
 
 test.describe("Account backups: your Plays on every device, never merged", () => {
