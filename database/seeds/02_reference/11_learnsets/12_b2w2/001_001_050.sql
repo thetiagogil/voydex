@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black 2 / White 2
 -- Pokémon: #001-#050
--- Rows: 2792
+-- Rows: 2754
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black 2 / White 2 seed.
@@ -2476,54 +2476,24 @@ VALUES
   (25, 2500, 249, 12, NULL, 2, NULL, NULL, 12002094, NULL, 41),
   -- Pikachu - Strength - HM04
   (25, 2500, 70, 12, NULL, 3, NULL, NULL, 12003004, NULL, 42),
-  -- Pikachu - Bestow - Egg Move
-  (25, 2500, 516, 12, NULL, 5, NULL, NULL, NULL, NULL, 43),
-  -- Pikachu - Bide - Egg Move
-  (25, 2500, 117, 12, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Pikachu - Charge - Egg Move
-  (25, 2500, 268, 12, NULL, 5, NULL, NULL, NULL, NULL, 45),
-  -- Pikachu - Double Slap - Egg Move
-  (25, 2500, 3, 12, NULL, 5, NULL, NULL, NULL, NULL, 46),
-  -- Pikachu - Encore - Egg Move
-  (25, 2500, 227, 12, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Pikachu - Endure - Egg Move
-  (25, 2500, 203, 12, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Pikachu - Fake Out - Egg Move
-  (25, 2500, 252, 12, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Pikachu - Flail - Egg Move
-  (25, 2500, 175, 12, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Pikachu - Lucky Chant - Egg Move
-  (25, 2500, 381, 12, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Pikachu - Present - Egg Move
-  (25, 2500, 217, 12, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pikachu - Reversal - Egg Move
-  (25, 2500, 179, 12, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Pikachu - Thunder Punch - Egg Move
-  (25, 2500, 9, 12, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Pikachu - Tickle - Egg Move
-  (25, 2500, 321, 12, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Pikachu - Volt Tackle - Egg Move
-  (25, 2500, 344, 12, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Pikachu - Wish - Egg Move
-  (25, 2500, 273, 12, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Pikachu - Covet - Move Tutor
-  (25, 2500, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 58),
+  (25, 2500, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 43),
   -- Pikachu - Helping Hand - Move Tutor
-  (25, 2500, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
+  (25, 2500, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 44),
   -- Pikachu - Iron Tail - Move Tutor
-  (25, 2500, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
+  (25, 2500, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 45),
   -- Pikachu - Knock Off - Move Tutor
-  (25, 2500, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 61),
+  (25, 2500, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 46),
   -- Pikachu - Magnet Rise - Move Tutor
-  (25, 2500, 393, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 62),
+  (25, 2500, 393, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 47),
   -- Pikachu - Signal Beam - Move Tutor
-  (25, 2500, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 63),
+  (25, 2500, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 48),
   -- Pikachu - Sleep Talk - Move Tutor
-  (25, 2500, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 64),
+  (25, 2500, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 49),
   -- Pikachu - Snore - Move Tutor
-  (25, 2500, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
+  (25, 2500, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 50),
   -- Pikachu - Thunder Punch - Move Tutor
-  (25, 2500, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
+  (25, 2500, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 51),
   -- Raichu - Thunder Shock - Level 1
   (26, 2600, 84, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Raichu - Tail Whip - Level 1
@@ -3752,84 +3722,60 @@ VALUES
   (35, 3500, 249, 12, NULL, 2, NULL, NULL, 12002094, NULL, 64),
   -- Clefairy - Strength - HM04
   (35, 3500, 70, 12, NULL, 3, NULL, NULL, 12003004, NULL, 65),
-  -- Clefairy - Amnesia - Egg Move
-  (35, 3500, 133, 12, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Clefairy - Aromatherapy - Egg Move
-  (35, 3500, 312, 12, NULL, 5, NULL, NULL, NULL, NULL, 67),
-  -- Clefairy - Belly Drum - Egg Move
-  (35, 3500, 187, 12, NULL, 5, NULL, NULL, NULL, NULL, 68),
-  -- Clefairy - Covet - Egg Move
-  (35, 3500, 343, 12, NULL, 5, NULL, NULL, NULL, NULL, 69),
-  -- Clefairy - Fake Tears - Egg Move
-  (35, 3500, 313, 12, NULL, 5, NULL, NULL, NULL, NULL, 70),
-  -- Clefairy - Metronome - Egg Move
-  (35, 3500, 118, 12, NULL, 5, NULL, NULL, NULL, NULL, 71),
-  -- Clefairy - Mimic - Egg Move
-  (35, 3500, 102, 12, NULL, 5, NULL, NULL, NULL, NULL, 72),
-  -- Clefairy - Present - Egg Move
-  (35, 3500, 217, 12, NULL, 5, NULL, NULL, NULL, NULL, 73),
-  -- Clefairy - Splash - Egg Move
-  (35, 3500, 150, 12, NULL, 5, NULL, NULL, NULL, NULL, 74),
-  -- Clefairy - Stored Power - Egg Move
-  (35, 3500, 500, 12, NULL, 5, NULL, NULL, NULL, NULL, 75),
-  -- Clefairy - Tickle - Egg Move
-  (35, 3500, 321, 12, NULL, 5, NULL, NULL, NULL, NULL, 76),
-  -- Clefairy - Wish - Egg Move
-  (35, 3500, 273, 12, NULL, 5, NULL, NULL, NULL, NULL, 77),
   -- Clefairy - After You - Move Tutor
-  (35, 3500, 495, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
+  (35, 3500, 495, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
   -- Clefairy - Bounce - Move Tutor
-  (35, 3500, 340, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
+  (35, 3500, 340, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
   -- Clefairy - Covet - Move Tutor
-  (35, 3500, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
+  (35, 3500, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
   -- Clefairy - Drain Punch - Move Tutor
-  (35, 3500, 409, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
+  (35, 3500, 409, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
   -- Clefairy - Endeavor - Move Tutor
-  (35, 3500, 283, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
+  (35, 3500, 283, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
   -- Clefairy - Fire Punch - Move Tutor
-  (35, 3500, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
+  (35, 3500, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
   -- Clefairy - Gravity - Move Tutor
-  (35, 3500, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
+  (35, 3500, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
   -- Clefairy - Heal Bell - Move Tutor
-  (35, 3500, 215, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 85),
+  (35, 3500, 215, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
   -- Clefairy - Helping Hand - Move Tutor
-  (35, 3500, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 86),
+  (35, 3500, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
   -- Clefairy - Hyper Voice - Move Tutor
-  (35, 3500, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 87),
+  (35, 3500, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
   -- Clefairy - Ice Punch - Move Tutor
-  (35, 3500, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 88),
+  (35, 3500, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 76),
   -- Clefairy - Icy Wind - Move Tutor
-  (35, 3500, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 89),
+  (35, 3500, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
   -- Clefairy - Iron Tail - Move Tutor
-  (35, 3500, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 90),
+  (35, 3500, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
   -- Clefairy - Knock Off - Move Tutor
-  (35, 3500, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 91),
+  (35, 3500, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
   -- Clefairy - Last Resort - Move Tutor
-  (35, 3500, 387, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 92),
+  (35, 3500, 387, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
   -- Clefairy - Magic Coat - Move Tutor
-  (35, 3500, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 93),
+  (35, 3500, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
   -- Clefairy - Recycle - Move Tutor
-  (35, 3500, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 94),
+  (35, 3500, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
   -- Clefairy - Role Play - Move Tutor
-  (35, 3500, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 95),
+  (35, 3500, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
   -- Clefairy - Signal Beam - Move Tutor
-  (35, 3500, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 96),
+  (35, 3500, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
   -- Clefairy - Sleep Talk - Move Tutor
-  (35, 3500, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 97),
+  (35, 3500, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 85),
   -- Clefairy - Snatch - Move Tutor
-  (35, 3500, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 98),
+  (35, 3500, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 86),
   -- Clefairy - Snore - Move Tutor
-  (35, 3500, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 99),
+  (35, 3500, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 87),
   -- Clefairy - Stealth Rock - Move Tutor
-  (35, 3500, 446, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 100),
+  (35, 3500, 446, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 88),
   -- Clefairy - Thunder Punch - Move Tutor
-  (35, 3500, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 101),
+  (35, 3500, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 89),
   -- Clefairy - Trick - Move Tutor
-  (35, 3500, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 102),
+  (35, 3500, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 90),
   -- Clefairy - Wonder Room - Move Tutor
-  (35, 3500, 472, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 103),
+  (35, 3500, 472, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 91),
   -- Clefairy - Zen Headbutt - Move Tutor
-  (35, 3500, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 104),
+  (35, 3500, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 92),
   -- Clefable - Sing - Level 1
   (36, 3600, 47, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Clefable - Double Slap - Level 1
@@ -4328,72 +4274,50 @@ VALUES
   (39, 3900, 528, 12, NULL, 2, NULL, NULL, 12002093, NULL, 55),
   -- Jigglypuff - Strength - HM04
   (39, 3900, 70, 12, NULL, 3, NULL, NULL, 12003004, NULL, 56),
-  -- Jigglypuff - Captivate - Egg Move
-  (39, 3900, 445, 12, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Jigglypuff - Covet - Egg Move
-  (39, 3900, 343, 12, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Jigglypuff - Feint Attack - Egg Move
-  (39, 3900, 185, 12, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Jigglypuff - Fake Tears - Egg Move
-  (39, 3900, 313, 12, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Jigglypuff - Gravity - Egg Move
-  (39, 3900, 356, 12, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Jigglypuff - Last Resort - Egg Move
-  (39, 3900, 387, 12, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Jigglypuff - Perish Song - Egg Move
-  (39, 3900, 195, 12, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Jigglypuff - Present - Egg Move
-  (39, 3900, 217, 12, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Jigglypuff - Punishment - Egg Move
-  (39, 3900, 386, 12, NULL, 5, NULL, NULL, NULL, NULL, 65),
-  -- Jigglypuff - Sleep Talk - Egg Move
-  (39, 3900, 214, 12, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Jigglypuff - Wish - Egg Move
-  (39, 3900, 273, 12, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Jigglypuff - Bounce - Move Tutor
-  (39, 3900, 340, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
+  (39, 3900, 340, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 57),
   -- Jigglypuff - Covet - Move Tutor
-  (39, 3900, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
+  (39, 3900, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 58),
   -- Jigglypuff - Drain Punch - Move Tutor
-  (39, 3900, 409, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
+  (39, 3900, 409, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
   -- Jigglypuff - Endeavor - Move Tutor
-  (39, 3900, 283, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
+  (39, 3900, 283, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
   -- Jigglypuff - Fire Punch - Move Tutor
-  (39, 3900, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
+  (39, 3900, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 61),
   -- Jigglypuff - Gravity - Move Tutor
-  (39, 3900, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
+  (39, 3900, 356, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 62),
   -- Jigglypuff - Heal Bell - Move Tutor
-  (39, 3900, 215, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
+  (39, 3900, 215, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 63),
   -- Jigglypuff - Helping Hand - Move Tutor
-  (39, 3900, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
+  (39, 3900, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 64),
   -- Jigglypuff - Hyper Voice - Move Tutor
-  (39, 3900, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 76),
+  (39, 3900, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
   -- Jigglypuff - Ice Punch - Move Tutor
-  (39, 3900, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
+  (39, 3900, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
   -- Jigglypuff - Icy Wind - Move Tutor
-  (39, 3900, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
+  (39, 3900, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
   -- Jigglypuff - Knock Off - Move Tutor
-  (39, 3900, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
+  (39, 3900, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
   -- Jigglypuff - Last Resort - Move Tutor
-  (39, 3900, 387, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
+  (39, 3900, 387, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
   -- Jigglypuff - Magic Coat - Move Tutor
-  (39, 3900, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
+  (39, 3900, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
   -- Jigglypuff - Pain Split - Move Tutor
-  (39, 3900, 220, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
+  (39, 3900, 220, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
   -- Jigglypuff - Recycle - Move Tutor
-  (39, 3900, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
+  (39, 3900, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
   -- Jigglypuff - Role Play - Move Tutor
-  (39, 3900, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 84),
+  (39, 3900, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
   -- Jigglypuff - Sleep Talk - Move Tutor
-  (39, 3900, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 85),
+  (39, 3900, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
   -- Jigglypuff - Snatch - Move Tutor
-  (39, 3900, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 86),
+  (39, 3900, 289, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
   -- Jigglypuff - Snore - Move Tutor
-  (39, 3900, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 87),
+  (39, 3900, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 76),
   -- Jigglypuff - Stealth Rock - Move Tutor
-  (39, 3900, 446, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 88),
+  (39, 3900, 446, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
   -- Jigglypuff - Thunder Punch - Move Tutor
-  (39, 3900, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 89),
+  (39, 3900, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
   -- Wigglytuff - Sing - Level 1
   (40, 4000, 47, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Wigglytuff - Disable - Level 1

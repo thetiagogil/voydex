@@ -2041,8 +2041,16 @@ INSERT INTO reference.pokemon_learnsets (
   (549, 54901, 76, 23, NULL, 2, NULL, NULL, 23002168, NULL, 59),
   -- Lilligant (Hisuian Lilligant) - Tera Blast - TM171
   (549, 54901, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 60),
+  -- Lilligant (Hisuian Lilligant) - Healing Wish - Egg
+  (549, 54901, 361, 23, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  -- Lilligant (Hisuian Lilligant) - Ingrain - Egg
+  (549, 54901, 275, 23, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  -- Lilligant (Hisuian Lilligant) - Sweet Scent - Egg
+  (549, 54901, 230, 23, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  -- Lilligant (Hisuian Lilligant) - Worry Seed - Egg
+  (549, 54901, 388, 23, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Lilligant (Hisuian Lilligant) - Victory Dance - Evolution
-  (549, 54901, 837, 23, NULL, 7, NULL, NULL, NULL, NULL, 61),
+  (549, 54901, 837, 23, NULL, 7, NULL, NULL, NULL, NULL, 65),
   -- Basculin - Tail Whip - Level 1
   (550, 55000, 39, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Basculin - Water Gun - Level 1

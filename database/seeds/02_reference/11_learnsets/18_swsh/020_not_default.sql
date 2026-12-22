@@ -2014,54 +2014,70 @@ INSERT INTO reference.pokemon_learnsets (
   (103, 10301, 707, 18, NULL, 2, NULL, NULL, 18002098, NULL, 43),
   -- Exeggutor (Alolan Exeggutor) - Breaking Swipe - TM99
   (103, 10301, 784, 18, NULL, 2, NULL, NULL, 18002099, NULL, 44),
+  -- Exeggutor (Alolan Exeggutor) - Ancient Power - Egg
+  (103, 10301, 246, 18, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  -- Exeggutor (Alolan Exeggutor) - Block - Egg
+  (103, 10301, 335, 18, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  -- Exeggutor (Alolan Exeggutor) - Curse - Egg
+  (103, 10301, 174, 18, NULL, 5, NULL, NULL, NULL, NULL, 47),
+  -- Exeggutor (Alolan Exeggutor) - Ingrain - Egg
+  (103, 10301, 275, 18, NULL, 5, NULL, NULL, NULL, NULL, 48),
+  -- Exeggutor (Alolan Exeggutor) - Moonlight - Egg
+  (103, 10301, 236, 18, NULL, 5, NULL, NULL, NULL, NULL, 49),
+  -- Exeggutor (Alolan Exeggutor) - Poison Powder - Egg
+  (103, 10301, 77, 18, NULL, 5, NULL, NULL, NULL, NULL, 50),
+  -- Exeggutor (Alolan Exeggutor) - Sleep Powder - Egg
+  (103, 10301, 79, 18, NULL, 5, NULL, NULL, NULL, NULL, 51),
+  -- Exeggutor (Alolan Exeggutor) - Stun Spore - Egg
+  (103, 10301, 78, 18, NULL, 5, NULL, NULL, NULL, NULL, 52),
   -- Exeggutor (Alolan Exeggutor) - Swords Dance - TR00
-  (103, 10301, 14, 18, NULL, 4, NULL, NULL, 18004000, NULL, 45),
+  (103, 10301, 14, 18, NULL, 4, NULL, NULL, 18004000, NULL, 53),
   -- Exeggutor (Alolan Exeggutor) - Flamethrower - TR02
-  (103, 10301, 53, 18, NULL, 4, NULL, NULL, 18004002, NULL, 46),
+  (103, 10301, 53, 18, NULL, 4, NULL, NULL, 18004002, NULL, 54),
   -- Exeggutor (Alolan Exeggutor) - Low Kick - TR07
-  (103, 10301, 67, 18, NULL, 4, NULL, NULL, 18004007, NULL, 47),
+  (103, 10301, 67, 18, NULL, 4, NULL, NULL, 18004007, NULL, 55),
   -- Exeggutor (Alolan Exeggutor) - Earthquake - TR10
-  (103, 10301, 89, 18, NULL, 4, NULL, NULL, 18004010, NULL, 48),
+  (103, 10301, 89, 18, NULL, 4, NULL, NULL, 18004010, NULL, 56),
   -- Exeggutor (Alolan Exeggutor) - Psychic - TR11
-  (103, 10301, 94, 18, NULL, 4, NULL, NULL, 18004011, NULL, 49),
+  (103, 10301, 94, 18, NULL, 4, NULL, NULL, 18004011, NULL, 57),
   -- Exeggutor (Alolan Exeggutor) - Substitute - TR20
-  (103, 10301, 164, 18, NULL, 4, NULL, NULL, 18004020, NULL, 50),
+  (103, 10301, 164, 18, NULL, 4, NULL, NULL, 18004020, NULL, 58),
   -- Exeggutor (Alolan Exeggutor) - Sludge Bomb - TR22
-  (103, 10301, 188, 18, NULL, 4, NULL, NULL, 18004022, NULL, 51),
+  (103, 10301, 188, 18, NULL, 4, NULL, NULL, 18004022, NULL, 59),
   -- Exeggutor (Alolan Exeggutor) - Outrage - TR24
-  (103, 10301, 200, 18, NULL, 4, NULL, NULL, 18004024, NULL, 52),
+  (103, 10301, 200, 18, NULL, 4, NULL, NULL, 18004024, NULL, 60),
   -- Exeggutor (Alolan Exeggutor) - Psyshock - TR25
-  (103, 10301, 473, 18, NULL, 4, NULL, NULL, 18004025, NULL, 53),
+  (103, 10301, 473, 18, NULL, 4, NULL, NULL, 18004025, NULL, 61),
   -- Exeggutor (Alolan Exeggutor) - Endure - TR26
-  (103, 10301, 203, 18, NULL, 4, NULL, NULL, 18004026, NULL, 54),
+  (103, 10301, 203, 18, NULL, 4, NULL, NULL, 18004026, NULL, 62),
   -- Exeggutor (Alolan Exeggutor) - Sleep Talk - TR27
-  (103, 10301, 214, 18, NULL, 4, NULL, NULL, 18004027, NULL, 55),
+  (103, 10301, 214, 18, NULL, 4, NULL, NULL, 18004027, NULL, 63),
   -- Exeggutor (Alolan Exeggutor) - Iron Tail - TR31
-  (103, 10301, 231, 18, NULL, 4, NULL, NULL, 18004031, NULL, 56),
+  (103, 10301, 231, 18, NULL, 4, NULL, NULL, 18004031, NULL, 64),
   -- Exeggutor (Alolan Exeggutor) - Uproar - TR35
-  (103, 10301, 253, 18, NULL, 4, NULL, NULL, 18004035, NULL, 57),
+  (103, 10301, 253, 18, NULL, 4, NULL, NULL, 18004035, NULL, 65),
   -- Exeggutor (Alolan Exeggutor) - Superpower - TR39
-  (103, 10301, 276, 18, NULL, 4, NULL, NULL, 18004039, NULL, 58),
+  (103, 10301, 276, 18, NULL, 4, NULL, NULL, 18004039, NULL, 66),
   -- Exeggutor (Alolan Exeggutor) - Skill Swap - TR40
-  (103, 10301, 285, 18, NULL, 4, NULL, NULL, 18004040, NULL, 59),
+  (103, 10301, 285, 18, NULL, 4, NULL, NULL, 18004040, NULL, 67),
   -- Exeggutor (Alolan Exeggutor) - Seed Bomb - TR59
-  (103, 10301, 402, 18, NULL, 4, NULL, NULL, 18004059, NULL, 60),
+  (103, 10301, 402, 18, NULL, 4, NULL, NULL, 18004059, NULL, 68),
   -- Exeggutor (Alolan Exeggutor) - Dragon Pulse - TR62
-  (103, 10301, 406, 18, NULL, 4, NULL, NULL, 18004062, NULL, 61),
+  (103, 10301, 406, 18, NULL, 4, NULL, NULL, 18004062, NULL, 69),
   -- Exeggutor (Alolan Exeggutor) - Energy Ball - TR65
-  (103, 10301, 412, 18, NULL, 4, NULL, NULL, 18004065, NULL, 62),
+  (103, 10301, 412, 18, NULL, 4, NULL, NULL, 18004065, NULL, 70),
   -- Exeggutor (Alolan Exeggutor) - Zen Headbutt - TR69
-  (103, 10301, 428, 18, NULL, 4, NULL, NULL, 18004069, NULL, 63),
+  (103, 10301, 428, 18, NULL, 4, NULL, NULL, 18004069, NULL, 71),
   -- Exeggutor (Alolan Exeggutor) - Leaf Storm - TR71
-  (103, 10301, 437, 18, NULL, 4, NULL, NULL, 18004071, NULL, 64),
+  (103, 10301, 437, 18, NULL, 4, NULL, NULL, 18004071, NULL, 72),
   -- Exeggutor (Alolan Exeggutor) - Power Whip - TR72
-  (103, 10301, 438, 18, NULL, 4, NULL, NULL, 18004072, NULL, 65),
+  (103, 10301, 438, 18, NULL, 4, NULL, NULL, 18004072, NULL, 73),
   -- Exeggutor (Alolan Exeggutor) - Iron Head - TR74
-  (103, 10301, 442, 18, NULL, 4, NULL, NULL, 18004074, NULL, 66),
+  (103, 10301, 442, 18, NULL, 4, NULL, NULL, 18004074, NULL, 74),
   -- Exeggutor (Alolan Exeggutor) - Grass Knot - TR77
-  (103, 10301, 447, 18, NULL, 4, NULL, NULL, 18004077, NULL, 67),
+  (103, 10301, 447, 18, NULL, 4, NULL, NULL, 18004077, NULL, 75),
   -- Exeggutor (Alolan Exeggutor) - Draco Meteor - Tutor
-  (103, 10301, 434, 18, NULL, 6, NULL, NULL, NULL, 'Sword / Shield Move Tutor.', 68),
+  (103, 10301, 434, 18, NULL, 6, NULL, NULL, NULL, 'Sword / Shield Move Tutor.', 76),
   -- Marowak (Alolan Marowak) - Headbutt - Level 1
   (105, 10501, 29, 18, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Marowak (Alolan Marowak) - Double-Edge - Level 1
@@ -2168,64 +2184,80 @@ INSERT INTO reference.pokemon_learnsets (
   (105, 10501, 693, 18, NULL, 2, NULL, NULL, 18002097, NULL, 52),
   -- Marowak (Alolan Marowak) - Stomping Tantrum - TM98
   (105, 10501, 707, 18, NULL, 2, NULL, NULL, 18002098, NULL, 53),
+  -- Marowak (Alolan Marowak) - Ancient Power - Egg
+  (105, 10501, 246, 18, NULL, 5, NULL, NULL, NULL, NULL, 54),
+  -- Marowak (Alolan Marowak) - Belly Drum - Egg
+  (105, 10501, 187, 18, NULL, 5, NULL, NULL, NULL, NULL, 55),
+  -- Marowak (Alolan Marowak) - Curse - Egg
+  (105, 10501, 174, 18, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  -- Marowak (Alolan Marowak) - Detect - Egg
+  (105, 10501, 197, 18, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  -- Marowak (Alolan Marowak) - Double Kick - Egg
+  (105, 10501, 24, 18, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  -- Marowak (Alolan Marowak) - Leer - Egg
+  (105, 10501, 43, 18, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  -- Marowak (Alolan Marowak) - Perish Song - Egg
+  (105, 10501, 195, 18, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  -- Marowak (Alolan Marowak) - Skull Bash - Egg
+  (105, 10501, 130, 18, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Marowak (Alolan Marowak) - Swords Dance - TR00
-  (105, 10501, 14, 18, NULL, 4, NULL, NULL, 18004000, NULL, 54),
+  (105, 10501, 14, 18, NULL, 4, NULL, NULL, 18004000, NULL, 62),
   -- Marowak (Alolan Marowak) - Body Slam - TR01
-  (105, 10501, 34, 18, NULL, 4, NULL, NULL, 18004001, NULL, 55),
+  (105, 10501, 34, 18, NULL, 4, NULL, NULL, 18004001, NULL, 63),
   -- Marowak (Alolan Marowak) - Flamethrower - TR02
-  (105, 10501, 53, 18, NULL, 4, NULL, NULL, 18004002, NULL, 56),
+  (105, 10501, 53, 18, NULL, 4, NULL, NULL, 18004002, NULL, 64),
   -- Marowak (Alolan Marowak) - Ice Beam - TR05
-  (105, 10501, 58, 18, NULL, 4, NULL, NULL, 18004005, NULL, 57),
+  (105, 10501, 58, 18, NULL, 4, NULL, NULL, 18004005, NULL, 65),
   -- Marowak (Alolan Marowak) - Blizzard - TR06
-  (105, 10501, 59, 18, NULL, 4, NULL, NULL, 18004006, NULL, 58),
+  (105, 10501, 59, 18, NULL, 4, NULL, NULL, 18004006, NULL, 66),
   -- Marowak (Alolan Marowak) - Low Kick - TR07
-  (105, 10501, 67, 18, NULL, 4, NULL, NULL, 18004007, NULL, 59),
+  (105, 10501, 67, 18, NULL, 4, NULL, NULL, 18004007, NULL, 67),
   -- Marowak (Alolan Marowak) - Thunderbolt - TR08
-  (105, 10501, 85, 18, NULL, 4, NULL, NULL, 18004008, NULL, 60),
+  (105, 10501, 85, 18, NULL, 4, NULL, NULL, 18004008, NULL, 68),
   -- Marowak (Alolan Marowak) - Thunder - TR09
-  (105, 10501, 87, 18, NULL, 4, NULL, NULL, 18004009, NULL, 61),
+  (105, 10501, 87, 18, NULL, 4, NULL, NULL, 18004009, NULL, 69),
   -- Marowak (Alolan Marowak) - Earthquake - TR10
-  (105, 10501, 89, 18, NULL, 4, NULL, NULL, 18004010, NULL, 62),
+  (105, 10501, 89, 18, NULL, 4, NULL, NULL, 18004010, NULL, 70),
   -- Marowak (Alolan Marowak) - Focus Energy - TR13
-  (105, 10501, 116, 18, NULL, 4, NULL, NULL, 18004013, NULL, 63),
+  (105, 10501, 116, 18, NULL, 4, NULL, NULL, 18004013, NULL, 71),
   -- Marowak (Alolan Marowak) - Fire Blast - TR15
-  (105, 10501, 126, 18, NULL, 4, NULL, NULL, 18004015, NULL, 64),
+  (105, 10501, 126, 18, NULL, 4, NULL, NULL, 18004015, NULL, 72),
   -- Marowak (Alolan Marowak) - Substitute - TR20
-  (105, 10501, 164, 18, NULL, 4, NULL, NULL, 18004020, NULL, 65),
+  (105, 10501, 164, 18, NULL, 4, NULL, NULL, 18004020, NULL, 73),
   -- Marowak (Alolan Marowak) - Outrage - TR24
-  (105, 10501, 200, 18, NULL, 4, NULL, NULL, 18004024, NULL, 66),
+  (105, 10501, 200, 18, NULL, 4, NULL, NULL, 18004024, NULL, 74),
   -- Marowak (Alolan Marowak) - Endure - TR26
-  (105, 10501, 203, 18, NULL, 4, NULL, NULL, 18004026, NULL, 67),
+  (105, 10501, 203, 18, NULL, 4, NULL, NULL, 18004026, NULL, 75),
   -- Marowak (Alolan Marowak) - Sleep Talk - TR27
-  (105, 10501, 214, 18, NULL, 4, NULL, NULL, 18004027, NULL, 68),
+  (105, 10501, 214, 18, NULL, 4, NULL, NULL, 18004027, NULL, 76),
   -- Marowak (Alolan Marowak) - Iron Tail - TR31
-  (105, 10501, 231, 18, NULL, 4, NULL, NULL, 18004031, NULL, 69),
+  (105, 10501, 231, 18, NULL, 4, NULL, NULL, 18004031, NULL, 77),
   -- Marowak (Alolan Marowak) - Shadow Ball - TR33
-  (105, 10501, 247, 18, NULL, 4, NULL, NULL, 18004033, NULL, 70),
+  (105, 10501, 247, 18, NULL, 4, NULL, NULL, 18004033, NULL, 78),
   -- Marowak (Alolan Marowak) - Uproar - TR35
-  (105, 10501, 253, 18, NULL, 4, NULL, NULL, 18004035, NULL, 71),
+  (105, 10501, 253, 18, NULL, 4, NULL, NULL, 18004035, NULL, 79),
   -- Marowak (Alolan Marowak) - Heat Wave - TR36
-  (105, 10501, 257, 18, NULL, 4, NULL, NULL, 18004036, NULL, 72),
+  (105, 10501, 257, 18, NULL, 4, NULL, NULL, 18004036, NULL, 80),
   -- Marowak (Alolan Marowak) - Iron Defense - TR46
-  (105, 10501, 334, 18, NULL, 4, NULL, NULL, 18004046, NULL, 73),
+  (105, 10501, 334, 18, NULL, 4, NULL, NULL, 18004046, NULL, 81),
   -- Marowak (Alolan Marowak) - Flare Blitz - TR55
-  (105, 10501, 394, 18, NULL, 4, NULL, NULL, 18004055, NULL, 74),
+  (105, 10501, 394, 18, NULL, 4, NULL, NULL, 18004055, NULL, 82),
   -- Marowak (Alolan Marowak) - Dark Pulse - TR58
-  (105, 10501, 399, 18, NULL, 4, NULL, NULL, 18004058, NULL, 75),
+  (105, 10501, 399, 18, NULL, 4, NULL, NULL, 18004058, NULL, 83),
   -- Marowak (Alolan Marowak) - Focus Blast - TR64
-  (105, 10501, 411, 18, NULL, 4, NULL, NULL, 18004064, NULL, 76),
+  (105, 10501, 411, 18, NULL, 4, NULL, NULL, 18004064, NULL, 84),
   -- Marowak (Alolan Marowak) - Earth Power - TR67
-  (105, 10501, 414, 18, NULL, 4, NULL, NULL, 18004067, NULL, 77),
+  (105, 10501, 414, 18, NULL, 4, NULL, NULL, 18004067, NULL, 85),
   -- Marowak (Alolan Marowak) - Iron Head - TR74
-  (105, 10501, 442, 18, NULL, 4, NULL, NULL, 18004074, NULL, 78),
+  (105, 10501, 442, 18, NULL, 4, NULL, NULL, 18004074, NULL, 86),
   -- Marowak (Alolan Marowak) - Stone Edge - TR75
-  (105, 10501, 444, 18, NULL, 4, NULL, NULL, 18004075, NULL, 79),
+  (105, 10501, 444, 18, NULL, 4, NULL, NULL, 18004075, NULL, 87),
   -- Marowak (Alolan Marowak) - Stealth Rock - TR76
-  (105, 10501, 446, 18, NULL, 4, NULL, NULL, 18004076, NULL, 80),
+  (105, 10501, 446, 18, NULL, 4, NULL, NULL, 18004076, NULL, 88),
   -- Marowak (Alolan Marowak) - Ally Switch - TR83
-  (105, 10501, 502, 18, NULL, 4, NULL, NULL, 18004083, NULL, 81),
+  (105, 10501, 502, 18, NULL, 4, NULL, NULL, 18004083, NULL, 89),
   -- Marowak (Alolan Marowak) - Throat Chop - TR95
-  (105, 10501, 675, 18, NULL, 4, NULL, NULL, 18004095, NULL, 82),
+  (105, 10501, 675, 18, NULL, 4, NULL, NULL, 18004095, NULL, 90),
   -- Weezing (Galarian Weezing) - Tackle - Level 1
   (110, 11001, 33, 18, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Weezing (Galarian Weezing) - Smokescreen - Level 1
@@ -5834,46 +5866,52 @@ INSERT INTO reference.pokemon_learnsets (
   (711, 71101, 595, 18, NULL, 2, NULL, NULL, 18002092, NULL, 42),
   -- Gourgeist (Small) - Brutal Swing - TM97
   (711, 71101, 693, 18, NULL, 2, NULL, NULL, 18002097, NULL, 43),
+  -- Gourgeist (Small) - Curse - Egg
+  (711, 71101, 174, 18, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  -- Gourgeist (Small) - Destiny Bond - Egg
+  (711, 71101, 194, 18, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  -- Gourgeist (Small) - Disable - Egg
+  (711, 71101, 50, 18, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Gourgeist (Small) - Flamethrower - TR02
-  (711, 71101, 53, 18, NULL, 4, NULL, NULL, 18004002, NULL, 44),
+  (711, 71101, 53, 18, NULL, 4, NULL, NULL, 18004002, NULL, 47),
   -- Gourgeist (Small) - Psychic - TR11
-  (711, 71101, 94, 18, NULL, 4, NULL, NULL, 18004011, NULL, 45),
+  (711, 71101, 94, 18, NULL, 4, NULL, NULL, 18004011, NULL, 48),
   -- Gourgeist (Small) - Fire Blast - TR15
-  (711, 71101, 126, 18, NULL, 4, NULL, NULL, 18004015, NULL, 46),
+  (711, 71101, 126, 18, NULL, 4, NULL, NULL, 18004015, NULL, 49),
   -- Gourgeist (Small) - Substitute - TR20
-  (711, 71101, 164, 18, NULL, 4, NULL, NULL, 18004020, NULL, 47),
+  (711, 71101, 164, 18, NULL, 4, NULL, NULL, 18004020, NULL, 50),
   -- Gourgeist (Small) - Sludge Bomb - TR22
-  (711, 71101, 188, 18, NULL, 4, NULL, NULL, 18004022, NULL, 48),
+  (711, 71101, 188, 18, NULL, 4, NULL, NULL, 18004022, NULL, 51),
   -- Gourgeist (Small) - Endure - TR26
-  (711, 71101, 203, 18, NULL, 4, NULL, NULL, 18004026, NULL, 49),
+  (711, 71101, 203, 18, NULL, 4, NULL, NULL, 18004026, NULL, 52),
   -- Gourgeist (Small) - Sleep Talk - TR27
-  (711, 71101, 214, 18, NULL, 4, NULL, NULL, 18004027, NULL, 50),
+  (711, 71101, 214, 18, NULL, 4, NULL, NULL, 18004027, NULL, 53),
   -- Gourgeist (Small) - Shadow Ball - TR33
-  (711, 71101, 247, 18, NULL, 4, NULL, NULL, 18004033, NULL, 51),
+  (711, 71101, 247, 18, NULL, 4, NULL, NULL, 18004033, NULL, 54),
   -- Gourgeist (Small) - Trick - TR38
-  (711, 71101, 271, 18, NULL, 4, NULL, NULL, 18004038, NULL, 52),
+  (711, 71101, 271, 18, NULL, 4, NULL, NULL, 18004038, NULL, 55),
   -- Gourgeist (Small) - Skill Swap - TR40
-  (711, 71101, 285, 18, NULL, 4, NULL, NULL, 18004040, NULL, 53),
+  (711, 71101, 285, 18, NULL, 4, NULL, NULL, 18004040, NULL, 56),
   -- Gourgeist (Small) - Gyro Ball - TR52
-  (711, 71101, 360, 18, NULL, 4, NULL, NULL, 18004052, NULL, 54),
+  (711, 71101, 360, 18, NULL, 4, NULL, NULL, 18004052, NULL, 57),
   -- Gourgeist (Small) - Dark Pulse - TR58
-  (711, 71101, 399, 18, NULL, 4, NULL, NULL, 18004058, NULL, 55),
+  (711, 71101, 399, 18, NULL, 4, NULL, NULL, 18004058, NULL, 58),
   -- Gourgeist (Small) - Seed Bomb - TR59
-  (711, 71101, 402, 18, NULL, 4, NULL, NULL, 18004059, NULL, 56),
+  (711, 71101, 402, 18, NULL, 4, NULL, NULL, 18004059, NULL, 59),
   -- Gourgeist (Small) - Focus Blast - TR64
-  (711, 71101, 411, 18, NULL, 4, NULL, NULL, 18004064, NULL, 57),
+  (711, 71101, 411, 18, NULL, 4, NULL, NULL, 18004064, NULL, 60),
   -- Gourgeist (Small) - Energy Ball - TR65
-  (711, 71101, 412, 18, NULL, 4, NULL, NULL, 18004065, NULL, 58),
+  (711, 71101, 412, 18, NULL, 4, NULL, NULL, 18004065, NULL, 61),
   -- Gourgeist (Small) - Nasty Plot - TR68
-  (711, 71101, 417, 18, NULL, 4, NULL, NULL, 18004068, NULL, 59),
+  (711, 71101, 417, 18, NULL, 4, NULL, NULL, 18004068, NULL, 62),
   -- Gourgeist (Small) - Power Whip - TR72
-  (711, 71101, 438, 18, NULL, 4, NULL, NULL, 18004072, NULL, 60),
+  (711, 71101, 438, 18, NULL, 4, NULL, NULL, 18004072, NULL, 63),
   -- Gourgeist (Small) - Grass Knot - TR77
-  (711, 71101, 447, 18, NULL, 4, NULL, NULL, 18004077, NULL, 61),
+  (711, 71101, 447, 18, NULL, 4, NULL, NULL, 18004077, NULL, 64),
   -- Gourgeist (Small) - Foul Play - TR81
-  (711, 71101, 492, 18, NULL, 4, NULL, NULL, 18004081, NULL, 62),
+  (711, 71101, 492, 18, NULL, 4, NULL, NULL, 18004081, NULL, 65),
   -- Gourgeist (Small) - Ally Switch - TR83
-  (711, 71101, 502, 18, NULL, 4, NULL, NULL, 18004083, NULL, 63),
+  (711, 71101, 502, 18, NULL, 4, NULL, NULL, 18004083, NULL, 66),
   -- Gourgeist (Large) - Confuse Ray - Level 1
   (711, 71102, 109, 18, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gourgeist (Large) - Explosion - Level 1
@@ -5960,46 +5998,52 @@ INSERT INTO reference.pokemon_learnsets (
   (711, 71102, 595, 18, NULL, 2, NULL, NULL, 18002092, NULL, 42),
   -- Gourgeist (Large) - Brutal Swing - TM97
   (711, 71102, 693, 18, NULL, 2, NULL, NULL, 18002097, NULL, 43),
+  -- Gourgeist (Large) - Curse - Egg
+  (711, 71102, 174, 18, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  -- Gourgeist (Large) - Destiny Bond - Egg
+  (711, 71102, 194, 18, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  -- Gourgeist (Large) - Disable - Egg
+  (711, 71102, 50, 18, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Gourgeist (Large) - Flamethrower - TR02
-  (711, 71102, 53, 18, NULL, 4, NULL, NULL, 18004002, NULL, 44),
+  (711, 71102, 53, 18, NULL, 4, NULL, NULL, 18004002, NULL, 47),
   -- Gourgeist (Large) - Psychic - TR11
-  (711, 71102, 94, 18, NULL, 4, NULL, NULL, 18004011, NULL, 45),
+  (711, 71102, 94, 18, NULL, 4, NULL, NULL, 18004011, NULL, 48),
   -- Gourgeist (Large) - Fire Blast - TR15
-  (711, 71102, 126, 18, NULL, 4, NULL, NULL, 18004015, NULL, 46),
+  (711, 71102, 126, 18, NULL, 4, NULL, NULL, 18004015, NULL, 49),
   -- Gourgeist (Large) - Substitute - TR20
-  (711, 71102, 164, 18, NULL, 4, NULL, NULL, 18004020, NULL, 47),
+  (711, 71102, 164, 18, NULL, 4, NULL, NULL, 18004020, NULL, 50),
   -- Gourgeist (Large) - Sludge Bomb - TR22
-  (711, 71102, 188, 18, NULL, 4, NULL, NULL, 18004022, NULL, 48),
+  (711, 71102, 188, 18, NULL, 4, NULL, NULL, 18004022, NULL, 51),
   -- Gourgeist (Large) - Endure - TR26
-  (711, 71102, 203, 18, NULL, 4, NULL, NULL, 18004026, NULL, 49),
+  (711, 71102, 203, 18, NULL, 4, NULL, NULL, 18004026, NULL, 52),
   -- Gourgeist (Large) - Sleep Talk - TR27
-  (711, 71102, 214, 18, NULL, 4, NULL, NULL, 18004027, NULL, 50),
+  (711, 71102, 214, 18, NULL, 4, NULL, NULL, 18004027, NULL, 53),
   -- Gourgeist (Large) - Shadow Ball - TR33
-  (711, 71102, 247, 18, NULL, 4, NULL, NULL, 18004033, NULL, 51),
+  (711, 71102, 247, 18, NULL, 4, NULL, NULL, 18004033, NULL, 54),
   -- Gourgeist (Large) - Trick - TR38
-  (711, 71102, 271, 18, NULL, 4, NULL, NULL, 18004038, NULL, 52),
+  (711, 71102, 271, 18, NULL, 4, NULL, NULL, 18004038, NULL, 55),
   -- Gourgeist (Large) - Skill Swap - TR40
-  (711, 71102, 285, 18, NULL, 4, NULL, NULL, 18004040, NULL, 53),
+  (711, 71102, 285, 18, NULL, 4, NULL, NULL, 18004040, NULL, 56),
   -- Gourgeist (Large) - Gyro Ball - TR52
-  (711, 71102, 360, 18, NULL, 4, NULL, NULL, 18004052, NULL, 54),
+  (711, 71102, 360, 18, NULL, 4, NULL, NULL, 18004052, NULL, 57),
   -- Gourgeist (Large) - Dark Pulse - TR58
-  (711, 71102, 399, 18, NULL, 4, NULL, NULL, 18004058, NULL, 55),
+  (711, 71102, 399, 18, NULL, 4, NULL, NULL, 18004058, NULL, 58),
   -- Gourgeist (Large) - Seed Bomb - TR59
-  (711, 71102, 402, 18, NULL, 4, NULL, NULL, 18004059, NULL, 56),
+  (711, 71102, 402, 18, NULL, 4, NULL, NULL, 18004059, NULL, 59),
   -- Gourgeist (Large) - Focus Blast - TR64
-  (711, 71102, 411, 18, NULL, 4, NULL, NULL, 18004064, NULL, 57),
+  (711, 71102, 411, 18, NULL, 4, NULL, NULL, 18004064, NULL, 60),
   -- Gourgeist (Large) - Energy Ball - TR65
-  (711, 71102, 412, 18, NULL, 4, NULL, NULL, 18004065, NULL, 58),
+  (711, 71102, 412, 18, NULL, 4, NULL, NULL, 18004065, NULL, 61),
   -- Gourgeist (Large) - Nasty Plot - TR68
-  (711, 71102, 417, 18, NULL, 4, NULL, NULL, 18004068, NULL, 59),
+  (711, 71102, 417, 18, NULL, 4, NULL, NULL, 18004068, NULL, 62),
   -- Gourgeist (Large) - Power Whip - TR72
-  (711, 71102, 438, 18, NULL, 4, NULL, NULL, 18004072, NULL, 60),
+  (711, 71102, 438, 18, NULL, 4, NULL, NULL, 18004072, NULL, 63),
   -- Gourgeist (Large) - Grass Knot - TR77
-  (711, 71102, 447, 18, NULL, 4, NULL, NULL, 18004077, NULL, 61),
+  (711, 71102, 447, 18, NULL, 4, NULL, NULL, 18004077, NULL, 64),
   -- Gourgeist (Large) - Foul Play - TR81
-  (711, 71102, 492, 18, NULL, 4, NULL, NULL, 18004081, NULL, 62),
+  (711, 71102, 492, 18, NULL, 4, NULL, NULL, 18004081, NULL, 65),
   -- Gourgeist (Large) - Ally Switch - TR83
-  (711, 71102, 502, 18, NULL, 4, NULL, NULL, 18004083, NULL, 63),
+  (711, 71102, 502, 18, NULL, 4, NULL, NULL, 18004083, NULL, 66),
   -- Gourgeist (Super) - Confuse Ray - Level 1
   (711, 71103, 109, 18, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Gourgeist (Super) - Explosion - Level 1
@@ -6086,46 +6130,52 @@ INSERT INTO reference.pokemon_learnsets (
   (711, 71103, 595, 18, NULL, 2, NULL, NULL, 18002092, NULL, 42),
   -- Gourgeist (Super) - Brutal Swing - TM97
   (711, 71103, 693, 18, NULL, 2, NULL, NULL, 18002097, NULL, 43),
+  -- Gourgeist (Super) - Curse - Egg
+  (711, 71103, 174, 18, NULL, 5, NULL, NULL, NULL, NULL, 44),
+  -- Gourgeist (Super) - Destiny Bond - Egg
+  (711, 71103, 194, 18, NULL, 5, NULL, NULL, NULL, NULL, 45),
+  -- Gourgeist (Super) - Disable - Egg
+  (711, 71103, 50, 18, NULL, 5, NULL, NULL, NULL, NULL, 46),
   -- Gourgeist (Super) - Flamethrower - TR02
-  (711, 71103, 53, 18, NULL, 4, NULL, NULL, 18004002, NULL, 44),
+  (711, 71103, 53, 18, NULL, 4, NULL, NULL, 18004002, NULL, 47),
   -- Gourgeist (Super) - Psychic - TR11
-  (711, 71103, 94, 18, NULL, 4, NULL, NULL, 18004011, NULL, 45),
+  (711, 71103, 94, 18, NULL, 4, NULL, NULL, 18004011, NULL, 48),
   -- Gourgeist (Super) - Fire Blast - TR15
-  (711, 71103, 126, 18, NULL, 4, NULL, NULL, 18004015, NULL, 46),
+  (711, 71103, 126, 18, NULL, 4, NULL, NULL, 18004015, NULL, 49),
   -- Gourgeist (Super) - Substitute - TR20
-  (711, 71103, 164, 18, NULL, 4, NULL, NULL, 18004020, NULL, 47),
+  (711, 71103, 164, 18, NULL, 4, NULL, NULL, 18004020, NULL, 50),
   -- Gourgeist (Super) - Sludge Bomb - TR22
-  (711, 71103, 188, 18, NULL, 4, NULL, NULL, 18004022, NULL, 48),
+  (711, 71103, 188, 18, NULL, 4, NULL, NULL, 18004022, NULL, 51),
   -- Gourgeist (Super) - Endure - TR26
-  (711, 71103, 203, 18, NULL, 4, NULL, NULL, 18004026, NULL, 49),
+  (711, 71103, 203, 18, NULL, 4, NULL, NULL, 18004026, NULL, 52),
   -- Gourgeist (Super) - Sleep Talk - TR27
-  (711, 71103, 214, 18, NULL, 4, NULL, NULL, 18004027, NULL, 50),
+  (711, 71103, 214, 18, NULL, 4, NULL, NULL, 18004027, NULL, 53),
   -- Gourgeist (Super) - Shadow Ball - TR33
-  (711, 71103, 247, 18, NULL, 4, NULL, NULL, 18004033, NULL, 51),
+  (711, 71103, 247, 18, NULL, 4, NULL, NULL, 18004033, NULL, 54),
   -- Gourgeist (Super) - Trick - TR38
-  (711, 71103, 271, 18, NULL, 4, NULL, NULL, 18004038, NULL, 52),
+  (711, 71103, 271, 18, NULL, 4, NULL, NULL, 18004038, NULL, 55),
   -- Gourgeist (Super) - Skill Swap - TR40
-  (711, 71103, 285, 18, NULL, 4, NULL, NULL, 18004040, NULL, 53),
+  (711, 71103, 285, 18, NULL, 4, NULL, NULL, 18004040, NULL, 56),
   -- Gourgeist (Super) - Gyro Ball - TR52
-  (711, 71103, 360, 18, NULL, 4, NULL, NULL, 18004052, NULL, 54),
+  (711, 71103, 360, 18, NULL, 4, NULL, NULL, 18004052, NULL, 57),
   -- Gourgeist (Super) - Dark Pulse - TR58
-  (711, 71103, 399, 18, NULL, 4, NULL, NULL, 18004058, NULL, 55),
+  (711, 71103, 399, 18, NULL, 4, NULL, NULL, 18004058, NULL, 58),
   -- Gourgeist (Super) - Seed Bomb - TR59
-  (711, 71103, 402, 18, NULL, 4, NULL, NULL, 18004059, NULL, 56),
+  (711, 71103, 402, 18, NULL, 4, NULL, NULL, 18004059, NULL, 59),
   -- Gourgeist (Super) - Focus Blast - TR64
-  (711, 71103, 411, 18, NULL, 4, NULL, NULL, 18004064, NULL, 57),
+  (711, 71103, 411, 18, NULL, 4, NULL, NULL, 18004064, NULL, 60),
   -- Gourgeist (Super) - Energy Ball - TR65
-  (711, 71103, 412, 18, NULL, 4, NULL, NULL, 18004065, NULL, 58),
+  (711, 71103, 412, 18, NULL, 4, NULL, NULL, 18004065, NULL, 61),
   -- Gourgeist (Super) - Nasty Plot - TR68
-  (711, 71103, 417, 18, NULL, 4, NULL, NULL, 18004068, NULL, 59),
+  (711, 71103, 417, 18, NULL, 4, NULL, NULL, 18004068, NULL, 62),
   -- Gourgeist (Super) - Power Whip - TR72
-  (711, 71103, 438, 18, NULL, 4, NULL, NULL, 18004072, NULL, 60),
+  (711, 71103, 438, 18, NULL, 4, NULL, NULL, 18004072, NULL, 63),
   -- Gourgeist (Super) - Grass Knot - TR77
-  (711, 71103, 447, 18, NULL, 4, NULL, NULL, 18004077, NULL, 61),
+  (711, 71103, 447, 18, NULL, 4, NULL, NULL, 18004077, NULL, 64),
   -- Gourgeist (Super) - Foul Play - TR81
-  (711, 71103, 492, 18, NULL, 4, NULL, NULL, 18004081, NULL, 62),
+  (711, 71103, 492, 18, NULL, 4, NULL, NULL, 18004081, NULL, 65),
   -- Gourgeist (Super) - Ally Switch - TR83
-  (711, 71103, 502, 18, NULL, 4, NULL, NULL, 18004083, NULL, 63),
+  (711, 71103, 502, 18, NULL, 4, NULL, NULL, 18004083, NULL, 66),
   -- Zygarde (10% Forme) - Bind - Level 1
   (718, 71801, 20, 18, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Zygarde (10% Forme) - Bite - Level 1
