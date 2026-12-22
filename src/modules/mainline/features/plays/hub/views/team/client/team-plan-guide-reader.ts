@@ -6,7 +6,7 @@ import {
   getTeamPlanEarlierFormIds,
   type TeamPlanGuideSource,
 } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-guide";
-import { selectEvolutionEdgesInForce } from "@/modules/reference/features/pokemon/domain/evolution-scope";
+import { getTeamPlanEdgesInForce } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-member-matching";
 import { readFormTypeSlugs } from "@/modules/reference/features/pokemon/server/form-type-reader";
 import type { PokemonEvolutionEdge } from "@/modules/reference/types";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
@@ -43,14 +43,10 @@ export const readMainlinePlayTeamPlanGuide = async (
     versionGroupId: number | null;
   },
 ): Promise<TeamPlanGuideSource | null> => {
-  const inForce =
-    generationId === null
-      ? [...edges]
-      : selectEvolutionEdgesInForce({
-          edges,
-          generationOrder: generationId,
-          versionGroupIds: versionGroupId === null ? [] : [versionGroupId],
-        });
+  const inForce = getTeamPlanEdgesInForce(edges, {
+    generationId,
+    versionGroupId,
+  });
   const formIds = uniqueNumberIds(
     plannedFormIds.flatMap((formId) => [
       formId,

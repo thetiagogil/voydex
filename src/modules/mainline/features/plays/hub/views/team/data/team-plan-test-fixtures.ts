@@ -120,6 +120,7 @@ export const buildEdge = (
     requirements: [{ mark: "levelUp", text: `Level up to ${toFormId * 10}` }],
     from_form_id: fromFormId,
     from_species_id: fromFormId,
+    introduced_generation_id: 1,
     sort_order: 1,
     to_form_id: toFormId,
     to_species_id: toFormId,

@@ -1,16 +1,13 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  buildEdge,
   buildMember,
   buildPlanRow,
   buildTeamPlanSummary,
 } from "@/modules/mainline/features/plays/hub/views/team/data/team-plan-test-fixtures";
 import { resolveGameMechanics } from "@/modules/reference/features/games/domain/game-mechanics";
-import type {
-  PokemonAttributes,
-  PokemonEvolutionEdge,
-  Type,
-} from "@/modules/reference/types";
+import type { PokemonAttributes, Type } from "@/modules/reference/types";
 
 describe("buildMainlinePlayTeamPlanSummary", () => {
   it("derives an exact match from current identity and specified build fields", () => {
@@ -84,13 +81,48 @@ describe("buildMainlinePlayTeamPlanSummary", () => {
     expect(plan?.comparisons[0]?.status).toBe("build-differs");
   });
 
+  it("counts a Koffing towards a Weezing only when its game evolves it into that form", () => {
+    /* Koffing 109; Weezing 110 in its Kantonian (110) and Galarian (11001) forms. */
+    const weezing = { to_species_id: 110 };
+    const edges = [
+      buildEdge(109, 110, weezing),
+      buildEdge(109, 11001, {
+        ...weezing,
+        introduced_generation_id: 8,
+        version_group_id: 18,
+      }),
+    ];
+    const statusOf = (
+      targetFormId: number,
+      member: { form_id: number; species_id: number },
+      game: { gameId: number; generationId: number; versionGroupId: number },
+    ) =>
+      buildTeamPlanSummary(
+        [
+          buildPlanRow(1, {
+            target_form_id: targetFormId,
+            target_species_id: 110,
+          }),
+        ],
+        [buildMember("member-1", member)],
+        edges,
+        { mechanics: resolveGameMechanics(game) },
+      )?.comparisons[0]?.status;
+    const koffing = { form_id: 109, species_id: 109 };
+    const sword = { gameId: 31, generationId: 8, versionGroupId: 18 };
+    const scarlet = { gameId: 36, generationId: 9, versionGroupId: 23 };
+
+    expect(statusOf(110, koffing, sword)).toBe("not-found");
+    expect(statusOf(11001, koffing, sword)).toBe("earlier-evolution");
+    expect(statusOf(110, koffing, scarlet)).toBe("earlier-evolution");
+    /* A Kantonian Weezing brought over is still the one planned. */
+    expect(statusOf(110, { form_id: 110, species_id: 110 }, sword)).toBe(
+      "exact-match",
+    );
+  });
+
   it("recognizes an earlier evolution through version-aware edges", () => {
-    const edge = {
-      from_form_id: 1,
-      from_species_id: 1,
-      to_form_id: 2,
-      to_species_id: 2,
-    } as PokemonEvolutionEdge;
+    const edge = buildEdge(1, 2);
     const plan = buildTeamPlanSummary(
       [buildPlanRow(1, { target_form_id: 2, target_species_id: 2 })],
       [buildMember("member-1")],
@@ -107,14 +139,7 @@ describe("buildMainlinePlayTeamPlanSummary", () => {
     const plan = buildTeamPlanSummary(
       [buildPlanRow(2, { target_form_id: 2, target_species_id: 2 })],
       [buildMember("member-1")],
-      [
-        {
-          from_form_id: 1,
-          from_species_id: 1,
-          to_form_id: 2,
-          to_species_id: 2,
-        } as NonNullable<Parameters<typeof buildTeamPlanSummary>[2]>[number],
-      ],
+      [buildEdge(1, 2)],
     );
 
     /* The species-1 member is planned 2's earlier stage: not done yet. */
