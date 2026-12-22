@@ -93,6 +93,34 @@ sources remain authoritative for game-specific mechanics and availability.
   hatch as themselves (Chansey, Chimecho, Mantine, Marill, Mr. Mime, Roselia,
   Snorlax, Sudowoodo) list egg moves beside their baby through Ultra Sun /
   Ultra Moon.
+- Moves a Pokémon only has from where it came are listed since #575 (held by
+  pgTAP 1000), read from the games' own encounter, gift and event tables
+  (PKHeX), with Serebii's special move lists and Pokémon Showdown's event
+  sources as the second and third reading. An `event` row is a move handed out
+  with an official event Pokémon or a linked game or service (Stadium,
+  Colosseum, XD, My Pokémon Ranch, the Dream World), in every game of that
+  generation that can hold that Pokémon. A `special` row is a move a Pokémon
+  has when you get it in that game (a gift, a set encounter, the Pokéwalker,
+  an Island Scan, a Tera Raid) or that a form brings with it (Heat Rotom's
+  Overheat, Dusk Mane Necrozma's Sunsteel Strike). The Zygarde Cube's moves
+  are `tutor` rows, and the Ninjask move Shedinja can keep in Generations III
+  and IV is an `evolution` row. A row exists only where that form has no other
+  way to the move in that game, it always says where it comes from, it sits on
+  the Pokémon that was handed out and not on its evolutions, and a form that
+  only looks different (Spiky-eared Pichu) keeps it on the default form with
+  the form named. Not listed on purpose: moves that only come from an older
+  game by transfer (`transfer` has no rows, they follow from the older game's
+  own list), moves kept through a form change (Attack Deoxys with Spikes, Sky
+  Shaymin with Aromatherapy), moves that only exist in battle (Behemoth Blade,
+  Behemoth Bash, Nihil Light), and handouts only one source knows (Fearow and
+  Rapidash with Pay Day, Magikarp with Dragon Rage and Pikachu with Fly in
+  Generation I, Alolan Sandshrew, Alolan Grimer and Chansey with Celebrate and
+  Eevee with Happy Hour in Sun / Moon).
+- TM numbers in Scarlet / Violet (229) and Legends: Z-A (160) and every
+  Pokémon's egg cycles were compared with the game's own data in the same
+  check. Only one thing differs: Marill and Azumarill take 20 egg cycles in
+  Gold / Silver and Crystal and 10 from Ruby / Sapphire on, and
+  `pokemon_species.egg_cycles` holds one value for all games, the later one.
 - Forms used by teams require a valid species/form pair and game-era support.
 - Pokédex entries (`reference.pokemon_pokedex_texts`) are each game's own
   words about a form, verbatim and keyed by version (Sword and Shield never
