@@ -162,8 +162,14 @@ VALUES
   (316, 7, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
   -- Miracle Seed
   (317, 7, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
+  -- Mystic Water
+  (318, 7, NULL, NULL, NULL),
   -- Never-Melt Ice
   (319, 7, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
+  -- Poison Barb
+  (321, 7, NULL, NULL, NULL),
+  -- Sharp Beak
+  (323, 7, NULL, NULL, NULL),
   -- Silk Scarf
   (324, 7, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
   -- Silver Powder
@@ -172,12 +178,18 @@ VALUES
   (326, 7, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
   -- Spell Tag
   (327, 7, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
+  -- Twisted Spoon
+  (328, 7, NULL, NULL, NULL),
   -- Sea Incense
   (347, 7, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
   -- Lax Incense
   (348, 7, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
   -- Soul Dew
   (358, 7, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
+  -- Light Ball
+  (364, 7, NULL, NULL, NULL),
+  -- Metal Powder
+  (366, 7, NULL, NULL, NULL),
   -- Bright Powder
   (379, 7, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
   -- Choice Band

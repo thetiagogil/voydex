@@ -118,16 +118,42 @@ VALUES
   -- General Held Items
   -- Black Glasses
   (311, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
+  -- Dragon Fang
+  (313, 6, NULL, NULL, NULL),
+  -- Hard Stone
+  (315, 6, NULL, NULL, NULL),
+  -- Magnet
+  (316, 6, NULL, NULL, NULL),
   -- Never-Melt Ice
   (319, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
+  -- Poison Barb
+  (321, 6, 9, NULL, NULL),
+  -- Sharp Beak
+  (323, 6, NULL, NULL, NULL),
   -- Silk Scarf
   (324, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
+  -- Silver Powder
+  (325, 6, NULL, NULL, NULL),
+  -- Soft Sand
+  (326, 6, 10, NULL, NULL),
+  -- Spell Tag
+  (327, 6, NULL, NULL, NULL),
+  -- Twisted Spoon
+  (328, 6, NULL, NULL, NULL),
   -- Sea Incense
   (347, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
   -- Lax Incense
   (348, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
+  -- Leek
+  (363, 6, NULL, NULL, NULL),
   -- Lucky Punch
   (365, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
+  -- Metal Powder
+  (366, 6, NULL, NULL, NULL),
+  -- Thick Club
+  (368, 6, NULL, NULL, NULL),
+  -- Focus Band
+  (394, 6, NULL, NULL, NULL),
   -- Leftovers
   (403, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
   -- Quick Claw
@@ -136,9 +162,13 @@ VALUES
   (438, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
   -- Exp. Share
   (445, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
+  -- Lucky Egg
+  (446, 6, NULL, NULL, NULL),
   -- Amulet Coin
   (447, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
   -- Cleanse Tag
   (448, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
   -- Soothe Bell
-  (450, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.');
+  (450, 6, NULL, NULL, 'Obtainable in this scope for Pokémon-held item use.'),
+  -- Sacred Ash
+  (503, 6, NULL, NULL, 'Held by the Ho-Oh on Navel Rock. Event only on the Game Boy Advance. The Switch release gives the ticket after the Hall of Fame.');

@@ -419,6 +419,8 @@ VALUES
   (313, 15, NULL, NULL, NULL),
   -- Hard Stone
   (315, 15, NULL, NULL, NULL),
+  -- Magnet
+  (316, 15, NULL, NULL, NULL),
   -- Miracle Seed
   (317, 15, NULL, NULL, NULL),
   -- Mystic Water
@@ -475,6 +477,14 @@ VALUES
   (364, 15, NULL, NULL, NULL),
   -- Lucky Punch
   (365, 15, NULL, NULL, NULL),
+  -- Metal Powder
+  (366, 15, NULL, NULL, NULL),
+  -- Quick Powder
+  (367, 15, NULL, NULL, NULL),
+  -- Thick Club
+  (368, 15, NULL, NULL, NULL),
+  -- Absorb Bulb
+  (371, 15, NULL, NULL, NULL),
   -- Air Balloon
   (372, 15, NULL, NULL, NULL),
   -- Assault Vest
@@ -483,8 +493,12 @@ VALUES
   (375, 15, NULL, NULL, NULL),
   -- Binding Band
   (376, 15, NULL, NULL, NULL),
+  -- Black Sludge
+  (377, 15, NULL, NULL, NULL),
   -- Bright Powder
   (379, 15, NULL, NULL, NULL),
+  -- Cell Battery
+  (380, 15, NULL, NULL, NULL),
   -- Choice Band
   (381, 15, NULL, NULL, NULL),
   -- Choice Scarf
@@ -511,16 +525,24 @@ VALUES
   (395, 15, NULL, NULL, NULL),
   -- Grassy Seed
   (396, 15, NULL, NULL, NULL),
+  -- Grip Claw
+  (397, 15, 26, NULL, NULL),
   -- Heat Rock
   (398, 15, NULL, NULL, NULL),
   -- Icy Rock
   (400, 15, NULL, NULL, NULL),
   -- Iron Ball
   (401, 15, NULL, NULL, NULL),
+  -- Lagging Tail
+  (402, 15, NULL, NULL, NULL),
   -- Leftovers
   (403, 15, NULL, NULL, NULL),
   -- Life Orb
   (404, 15, NULL, NULL, NULL),
+  -- Light Clay
+  (405, 15, NULL, NULL, NULL),
+  -- Luminous Moss
+  (407, 15, NULL, NULL, NULL),
   -- Mental Herb
   (408, 15, NULL, NULL, NULL),
   -- Metronome
@@ -533,6 +555,8 @@ VALUES
   (413, 15, NULL, NULL, NULL),
   -- Protective Pads
   (414, 15, NULL, NULL, NULL),
+  -- Psychic Seed
+  (415, 15, NULL, NULL, NULL),
   -- Quick Claw
   (417, 15, NULL, NULL, NULL),
   -- Red Card
@@ -549,6 +573,8 @@ VALUES
   (425, 15, NULL, NULL, NULL),
   -- Smooth Rock
   (426, 15, NULL, NULL, NULL),
+  -- Snowball
+  (427, 15, NULL, NULL, NULL),
   -- Sticky Barb
   (428, 15, NULL, NULL, NULL),
   -- Terrain Extender
@@ -590,4 +616,6 @@ VALUES
   -- Smoke Ball
   (451, 15, NULL, NULL, NULL),
   -- Destiny Knot
-  (452, 15, NULL, NULL, NULL);
+  (452, 15, NULL, NULL, NULL),
+  -- Sacred Ash
+  (503, 15, NULL, NULL, NULL);

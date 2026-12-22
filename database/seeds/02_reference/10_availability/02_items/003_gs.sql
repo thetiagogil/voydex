@@ -109,8 +109,14 @@ VALUES
   (322, 3, NULL, 13, 'Requires a Pokémon traded from Generation I through the Time Capsule while holding this item.'),
   -- Sharp Beak
   (323, 3, NULL, NULL, NULL),
+  -- Silver Powder
+  (325, 3, NULL, NULL, NULL),
   -- Spell Tag
   (327, 3, NULL, NULL, NULL),
+  -- Leek
+  (363, 3, NULL, NULL, NULL),
+  -- Thick Club
+  (368, 3, NULL, NULL, NULL),
   -- Berserk Gene
   (374, 3, NULL, NULL, NULL),
   -- Focus Band
@@ -121,6 +127,8 @@ VALUES
   (417, 3, NULL, NULL, NULL),
   -- Exp. Share
   (445, 3, NULL, NULL, NULL),
+  -- Lucky Egg
+  (446, 3, NULL, NULL, NULL),
   -- Amulet Coin
   (447, 3, NULL, NULL, NULL),
   -- Cleanse Tag
@@ -128,4 +136,6 @@ VALUES
   -- Everstone
   (449, 3, NULL, NULL, NULL),
   -- Smoke Ball
-  (451, 3, NULL, NULL, NULL);
+  (451, 3, NULL, NULL, NULL),
+  -- Sacred Ash
+  (503, 3, NULL, NULL, NULL);

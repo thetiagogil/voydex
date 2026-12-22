@@ -110,7 +110,7 @@ VALUES
   -- Razor Fang
   (85, 14, NULL, NULL, NULL),
   -- Prism Scale
-  (86, 14, NULL, NULL, NULL),
+  (86, 14, NULL, 12, 'Prism Scale is listed for this scope through trade only. Modeled as external_trade rather than native item acquisition.'),
   -- Sachet
   (87, 14, NULL, NULL, NULL),
   -- Whipped Dream
@@ -404,24 +404,38 @@ VALUES
   -- Audinite
   (308, 14, NULL, NULL, NULL),
   -- General Held Items
+  -- Black Belt
+  (310, 14, NULL, NULL, NULL),
   -- Black Glasses
   (311, 14, NULL, NULL, NULL),
   -- Charcoal
   (312, 14, NULL, NULL, NULL),
+  -- Dragon Fang
+  (313, 14, NULL, NULL, NULL),
   -- Hard Stone
   (315, 14, NULL, NULL, NULL),
   -- Magnet
   (316, 14, NULL, NULL, NULL),
   -- Miracle Seed
   (317, 14, NULL, NULL, NULL),
+  -- Mystic Water
+  (318, 14, NULL, NULL, NULL),
   -- Never-Melt Ice
   (319, 14, NULL, NULL, NULL),
+  -- Poison Barb
+  (321, 14, NULL, NULL, NULL),
   -- Sharp Beak
   (323, 14, NULL, NULL, NULL),
   -- Silk Scarf
   (324, 14, NULL, NULL, NULL),
+  -- Silver Powder
+  (325, 14, NULL, NULL, NULL),
   -- Soft Sand
   (326, 14, NULL, NULL, NULL),
+  -- Spell Tag
+  (327, 14, NULL, NULL, NULL),
+  -- Twisted Spoon
+  (328, 14, NULL, NULL, NULL),
   -- Sea Incense
   (347, 14, NULL, NULL, NULL),
   -- Lax Incense
@@ -452,6 +466,10 @@ VALUES
   (360, 14, NULL, NULL, NULL),
   -- Light Ball
   (364, 14, NULL, NULL, NULL),
+  -- Metal Powder
+  (366, 14, NULL, NULL, NULL),
+  -- Quick Powder
+  (367, 14, NULL, NULL, NULL),
   -- Absorb Bulb
   (371, 14, NULL, NULL, NULL),
   -- Air Balloon
@@ -462,6 +480,8 @@ VALUES
   (375, 14, NULL, NULL, NULL),
   -- Binding Band
   (376, 14, NULL, NULL, NULL),
+  -- Black Sludge
+  (377, 14, NULL, NULL, NULL),
   -- Bright Powder
   (379, 14, NULL, NULL, NULL),
   -- Cell Battery
@@ -488,16 +508,22 @@ VALUES
   (394, 14, NULL, NULL, NULL),
   -- Focus Sash
   (395, 14, NULL, NULL, NULL),
+  -- Grip Claw
+  (397, 14, NULL, NULL, NULL),
   -- Heat Rock
   (398, 14, NULL, NULL, NULL),
   -- Icy Rock
   (400, 14, NULL, NULL, NULL),
   -- Iron Ball
   (401, 14, NULL, NULL, NULL),
+  -- Lagging Tail
+  (402, 14, NULL, NULL, NULL),
   -- Leftovers
   (403, 14, NULL, NULL, NULL),
   -- Life Orb
   (404, 14, NULL, NULL, NULL),
+  -- Light Clay
+  (405, 14, NULL, NULL, NULL),
   -- Luminous Moss
   (407, 14, NULL, NULL, NULL),
   -- Mental Herb
@@ -520,12 +546,16 @@ VALUES
   (422, 14, NULL, NULL, NULL),
   -- Scope Lens
   (423, 14, NULL, NULL, NULL),
+  -- Shed Shell
+  (424, 14, NULL, NULL, NULL),
   -- Shell Bell
   (425, 14, NULL, NULL, NULL),
   -- Smooth Rock
   (426, 14, NULL, NULL, NULL),
   -- Snowball
   (427, 14, NULL, NULL, NULL),
+  -- Sticky Barb
+  (428, 14, NULL, NULL, NULL),
   -- Toxic Orb
   (431, 14, NULL, NULL, NULL),
   -- Weakness Policy
@@ -552,6 +582,8 @@ VALUES
   (443, 14, NULL, NULL, NULL),
   -- Power Anklet
   (444, 14, NULL, NULL, NULL),
+  -- Lucky Egg
+  (446, 14, NULL, NULL, NULL),
   -- Amulet Coin
   (447, 14, NULL, NULL, NULL),
   -- Cleanse Tag
@@ -573,4 +605,6 @@ VALUES
   -- Red Scarf
   (456, 14, NULL, NULL, NULL),
   -- Yellow Scarf
-  (457, 14, NULL, NULL, NULL);
+  (457, 14, NULL, NULL, NULL),
+  -- Sacred Ash
+  (503, 14, 23, NULL, NULL);

@@ -398,6 +398,18 @@ VALUES
   (356, 13, NULL, NULL, NULL),
   -- Lustrous Orb
   (357, 13, NULL, NULL, NULL),
+  -- Leek
+  (363, 13, NULL, NULL, NULL),
+  -- Light Ball
+  (364, 13, NULL, NULL, NULL),
+  -- Lucky Punch
+  (365, 13, NULL, NULL, NULL),
+  -- Metal Powder
+  (366, 13, NULL, NULL, NULL),
+  -- Quick Powder
+  (367, 13, NULL, NULL, NULL),
+  -- Thick Club
+  (368, 13, NULL, NULL, NULL),
   -- Absorb Bulb
   (371, 13, NULL, NULL, NULL),
   -- Air Balloon
@@ -436,16 +448,22 @@ VALUES
   (394, 13, NULL, NULL, NULL),
   -- Focus Sash
   (395, 13, NULL, NULL, NULL),
+  -- Grip Claw
+  (397, 13, NULL, NULL, NULL),
   -- Heat Rock
   (398, 13, NULL, NULL, NULL),
   -- Icy Rock
   (400, 13, NULL, NULL, NULL),
   -- Iron Ball
   (401, 13, NULL, NULL, NULL),
+  -- Lagging Tail
+  (402, 13, NULL, NULL, NULL),
   -- Leftovers
   (403, 13, NULL, NULL, NULL),
   -- Life Orb
   (404, 13, NULL, NULL, NULL),
+  -- Light Clay
+  (405, 13, NULL, NULL, NULL),
   -- Luminous Moss
   (407, 13, NULL, NULL, NULL),
   -- Mental Herb
@@ -468,12 +486,16 @@ VALUES
   (422, 13, NULL, NULL, NULL),
   -- Scope Lens
   (423, 13, NULL, NULL, NULL),
+  -- Shed Shell
+  (424, 13, NULL, NULL, NULL),
   -- Shell Bell
   (425, 13, NULL, NULL, NULL),
   -- Smooth Rock
   (426, 13, NULL, NULL, NULL),
   -- Snowball
   (427, 13, NULL, NULL, NULL),
+  -- Sticky Barb
+  (428, 13, NULL, NULL, NULL),
   -- Toxic Orb
   (431, 13, NULL, NULL, NULL),
   -- Weakness Policy

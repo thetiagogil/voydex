@@ -185,6 +185,8 @@ VALUES
   (347, 19, NULL, NULL, NULL),
   -- Odd Incense
   (353, 19, NULL, NULL, NULL),
+  -- Leek
+  (363, 19, NULL, NULL, NULL),
   -- Light Ball
   (364, 19, NULL, NULL, NULL),
   -- Metal Powder

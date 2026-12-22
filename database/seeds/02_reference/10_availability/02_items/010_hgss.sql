@@ -190,6 +190,8 @@ VALUES
   (193, 10, NULL, NULL, NULL),
   -- Bluk Berry
   (194, 10, NULL, NULL, NULL),
+  -- Nanab Berry
+  (195, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
   -- Wepear Berry
   (196, 10, NULL, NULL, NULL),
   -- Pinap Berry
@@ -208,10 +210,22 @@ VALUES
   (203, 10, NULL, NULL, NULL),
   -- Cornn Berry
   (204, 10, NULL, NULL, NULL),
+  -- Magost Berry
+  (205, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
+  -- Rabuta Berry
+  (206, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
   -- Nomel Berry
   (207, 10, NULL, NULL, NULL),
+  -- Spelon Berry
+  (208, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
+  -- Pamtre Berry
+  (209, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
+  -- Watmel Berry
+  (210, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
   -- Durin Berry
   (211, 10, NULL, NULL, NULL),
+  -- Belue Berry
+  (212, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
   -- Occa Berry
   (213, 10, NULL, NULL, NULL),
   -- Passho Berry
@@ -246,6 +260,16 @@ VALUES
   (228, 10, NULL, NULL, NULL),
   -- Chilan Berry
   (229, 10, NULL, NULL, NULL),
+  -- Liechi Berry
+  (230, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
+  -- Ganlon Berry
+  (231, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
+  -- Salac Berry
+  (232, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
+  -- Petaya Berry
+  (233, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
+  -- Apicot Berry
+  (234, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
   -- General Held Items
   -- Black Belt
   (310, 10, NULL, NULL, NULL),
@@ -271,6 +295,8 @@ VALUES
   (323, 10, NULL, NULL, NULL),
   -- Silk Scarf
   (324, 10, NULL, NULL, NULL),
+  -- Silver Powder
+  (325, 10, NULL, NULL, NULL),
   -- Soft Sand
   (326, 10, NULL, NULL, NULL),
   -- Spell Tag
@@ -301,8 +327,18 @@ VALUES
   (357, 10, NULL, NULL, NULL),
   -- Soul Dew
   (358, 10, NULL, NULL, NULL),
+  -- Leek
+  (363, 10, NULL, NULL, NULL),
+  -- Light Ball
+  (364, 10, NULL, NULL, NULL),
   -- Lucky Punch
   (365, 10, NULL, NULL, NULL),
+  -- Metal Powder
+  (366, 10, NULL, NULL, NULL),
+  -- Quick Powder
+  (367, 10, NULL, NULL, NULL),
+  -- Thick Club
+  (368, 10, NULL, NULL, NULL),
   -- Big Root
   (375, 10, NULL, NULL, NULL),
   -- Black Sludge
@@ -315,6 +351,8 @@ VALUES
   (382, 10, NULL, NULL, NULL),
   -- Choice Specs
   (383, 10, NULL, NULL, NULL),
+  -- Damp Rock
+  (386, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
   -- Expert Belt
   (391, 10, NULL, NULL, NULL),
   -- Flame Orb
@@ -325,6 +363,10 @@ VALUES
   (395, 10, NULL, NULL, NULL),
   -- Grip Claw
   (397, 10, NULL, NULL, NULL),
+  -- Heat Rock
+  (398, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
+  -- Icy Rock
+  (400, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
   -- Iron Ball
   (401, 10, NULL, NULL, NULL),
   -- Lagging Tail
@@ -351,6 +393,8 @@ VALUES
   (424, 10, NULL, NULL, NULL),
   -- Shell Bell
   (425, 10, NULL, NULL, NULL),
+  -- Smooth Rock
+  (426, 10, NULL, NULL, 'Comes from the Pokéwalker in this scope.'),
   -- Sticky Barb
   (428, 10, NULL, NULL, NULL),
   -- Toxic Orb
@@ -361,6 +405,8 @@ VALUES
   (435, 10, NULL, NULL, NULL),
   -- Wise Glasses
   (436, 10, NULL, NULL, NULL),
+  -- Macho Brace
+  (438, 10, NULL, NULL, NULL),
   -- Power Weight
   (439, 10, NULL, NULL, NULL),
   -- Power Bracer
@@ -388,4 +434,6 @@ VALUES
   -- Smoke Ball
   (451, 10, NULL, NULL, NULL),
   -- Destiny Knot
-  (452, 10, NULL, NULL, NULL);
+  (452, 10, NULL, NULL, NULL),
+  -- Sacred Ash
+  (503, 10, NULL, NULL, NULL);

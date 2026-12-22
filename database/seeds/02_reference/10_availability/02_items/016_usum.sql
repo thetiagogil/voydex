@@ -563,6 +563,14 @@ VALUES
   (364, 16, NULL, NULL, NULL),
   -- Lucky Punch
   (365, 16, NULL, NULL, NULL),
+  -- Metal Powder
+  (366, 16, NULL, NULL, NULL),
+  -- Quick Powder
+  (367, 16, NULL, NULL, NULL),
+  -- Thick Club
+  (368, 16, NULL, NULL, NULL),
+  -- Absorb Bulb
+  (371, 16, NULL, NULL, NULL),
   -- Air Balloon
   (372, 16, NULL, NULL, NULL),
   -- Assault Vest
@@ -571,6 +579,8 @@ VALUES
   (375, 16, NULL, NULL, NULL),
   -- Binding Band
   (376, 16, NULL, NULL, NULL),
+  -- Black Sludge
+  (377, 16, NULL, NULL, NULL),
   -- Bright Powder
   (379, 16, NULL, NULL, NULL),
   -- Cell Battery
@@ -609,6 +619,8 @@ VALUES
   (400, 16, NULL, NULL, NULL),
   -- Iron Ball
   (401, 16, NULL, NULL, NULL),
+  -- Lagging Tail
+  (402, 16, NULL, NULL, NULL),
   -- Leftovers
   (403, 16, NULL, NULL, NULL),
   -- Life Orb
@@ -643,10 +655,14 @@ VALUES
   (422, 16, NULL, NULL, NULL),
   -- Scope Lens
   (423, 16, NULL, NULL, NULL),
+  -- Shed Shell
+  (424, 16, NULL, NULL, NULL),
   -- Shell Bell
   (425, 16, NULL, NULL, NULL),
   -- Smooth Rock
   (426, 16, NULL, NULL, NULL),
+  -- Snowball
+  (427, 16, NULL, NULL, NULL),
   -- Sticky Barb
   (428, 16, NULL, NULL, NULL),
   -- Terrain Extender
@@ -688,4 +704,6 @@ VALUES
   -- Smoke Ball
   (451, 16, NULL, NULL, NULL),
   -- Destiny Knot
-  (452, 16, NULL, NULL, NULL);
+  (452, 16, NULL, NULL, NULL),
+  -- Sacred Ash
+  (503, 16, NULL, NULL, NULL);

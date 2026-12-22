@@ -347,6 +347,14 @@ VALUES
   (361, 18, NULL, NULL, NULL),
   -- Rusted Shield
   (362, 18, NULL, NULL, NULL),
+  -- Leek
+  (363, 18, 31, NULL, NULL),
+  -- Light Ball
+  (364, 18, NULL, NULL, NULL),
+  -- Metal Powder
+  (366, 18, NULL, NULL, NULL),
+  -- Quick Powder
+  (367, 18, NULL, NULL, NULL),
   -- Absorb Bulb
   (371, 18, NULL, NULL, NULL),
   -- Air Balloon

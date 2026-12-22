@@ -325,6 +325,8 @@ VALUES
   (365, 11, NULL, NULL, NULL),
   -- Metal Powder
   (366, 11, NULL, NULL, NULL),
+  -- Quick Powder
+  (367, 11, NULL, NULL, NULL),
   -- Thick Club
   (368, 11, NULL, NULL, NULL),
   -- Absorb Bulb
@@ -335,6 +337,8 @@ VALUES
   (375, 11, NULL, NULL, NULL),
   -- Binding Band
   (376, 11, NULL, NULL, NULL),
+  -- Black Sludge
+  (377, 11, NULL, NULL, NULL),
   -- Bright Powder
   (379, 11, NULL, NULL, NULL),
   -- Cell Battery
@@ -361,16 +365,26 @@ VALUES
   (394, 11, NULL, NULL, NULL),
   -- Focus Sash
   (395, 11, NULL, NULL, NULL),
+  -- Grip Claw
+  (397, 11, NULL, NULL, NULL),
   -- Heat Rock
   (398, 11, NULL, NULL, NULL),
   -- Icy Rock
   (400, 11, NULL, NULL, NULL),
   -- Iron Ball
   (401, 11, NULL, NULL, NULL),
+  -- Lagging Tail
+  (402, 11, NULL, NULL, NULL),
   -- Leftovers
   (403, 11, NULL, NULL, NULL),
   -- Life Orb
   (404, 11, NULL, NULL, NULL),
+  -- Light Clay
+  (405, 11, NULL, NULL, NULL),
+  -- Mental Herb
+  (408, 11, NULL, NULL, NULL),
+  -- Metronome
+  (409, 11, NULL, NULL, NULL),
   -- Muscle Band
   (412, 11, NULL, NULL, NULL),
   -- Power Herb
@@ -385,10 +399,14 @@ VALUES
   (420, 11, NULL, NULL, NULL),
   -- Scope Lens
   (423, 11, NULL, NULL, NULL),
+  -- Shed Shell
+  (424, 11, NULL, NULL, NULL),
   -- Shell Bell
   (425, 11, NULL, NULL, NULL),
   -- Smooth Rock
   (426, 11, NULL, NULL, NULL),
+  -- Sticky Barb
+  (428, 11, NULL, NULL, NULL),
   -- Toxic Orb
   (431, 11, NULL, NULL, NULL),
   -- White Herb

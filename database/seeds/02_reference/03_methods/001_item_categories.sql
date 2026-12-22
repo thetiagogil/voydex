@@ -11,7 +11,7 @@
 INSERT INTO reference.item_categories (id, slug, name, description, sort_order)
 VALUES
   -- Poke Balls
-  (1, 'poke_ball', 'Poke Balls', 'Caught-ball biography items used to record how a Pokémon was obtained.', 1),
+  (1, 'poke_ball', 'Poké Balls', 'Caught-ball biography items used to record how a Pokémon was obtained.', 1),
   -- Held Items
   (2, 'held_item', 'Held Items', 'Items Pokémon can hold, including battle, utility, and form-relevant held items.', 2),
   -- Evolution Items

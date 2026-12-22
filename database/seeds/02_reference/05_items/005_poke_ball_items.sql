@@ -14,7 +14,7 @@
 INSERT INTO reference.items (id, slug, name, primary_category_id, introduced_generation_id, external_id, sort_order)
 VALUES
   -- Poke Ball
-  (117, 'poke-ball', 'Poke Ball', 1, 1, 4, 117),
+  (117, 'poke-ball', 'Poké Ball', 1, 1, 4, 117),
   -- Great Ball
   (118, 'great-ball', 'Great Ball', 1, 1, 3, 118),
   -- Ultra Ball
@@ -66,7 +66,7 @@ VALUES
   -- Beast Ball
   (142, 'beast-ball', 'Beast Ball', 1, 7, 887, 142),
   -- Poke Ball (Hisui)
-  (143, 'hisuian-poke-ball', 'Poke Ball (Hisui)', 1, 8, NULL, 143),
+  (143, 'hisuian-poke-ball', 'Poké Ball (Hisui)', 1, 8, NULL, 143),
   -- Great Ball (Hisui)
   (144, 'hisuian-great-ball', 'Great Ball (Hisui)', 1, 8, NULL, 144),
   -- Ultra Ball (Hisui)

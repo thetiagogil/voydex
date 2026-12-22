@@ -30,11 +30,11 @@ VALUES
   -- Leek
   (363, 'leek', 'Leek', 15, 2, 236, 363, 'Raises the critical-hit ratio of Farfetch''d and Sirfetch''d by two stages.'),
   -- Light Ball
-  (364, 'light-ball', 'Light Ball', 15, 2, 213, 364, 'Doubles Pikachu''s Attack and Sp. Atk. A Pikachu or Raichu parent holding it passes Volt Tackle to its Pichu Egg.'),
+  (364, 'light-ball', 'Light Ball', 15, 2, 213, 364, 'Doubles Pikachu''s Attack and Sp. Atk. In Gen 2-3 it doubled only Sp. Atk. A Pikachu or Raichu parent holding it passes Volt Tackle to its Pichu Egg.'),
   -- Lucky Punch
   (365, 'lucky-punch', 'Lucky Punch', 15, 2, 233, 365, 'Raises Chansey''s critical-hit ratio by two stages.'),
   -- Metal Powder
-  (366, 'metal-powder', 'Metal Powder', 15, 2, 234, 366, 'Doubles Ditto''s Defense while it has not transformed.'),
+  (366, 'metal-powder', 'Metal Powder', 15, 2, 234, 366, 'Doubles Ditto''s Defense while it has not transformed. In Gen 2 it raised Defense and Sp. Def by 50%, also when transformed.'),
   -- Quick Powder
   (367, 'quick-powder', 'Quick Powder', 15, 4, 251, 367, 'Doubles Ditto''s Speed while it has not transformed.'),
   -- Thick Club

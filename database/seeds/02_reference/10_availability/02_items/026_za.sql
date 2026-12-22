@@ -49,6 +49,8 @@ VALUES
   (101, 26, NULL, NULL, NULL),
   -- Galarica Wreath
   (102, 26, NULL, NULL, NULL),
+  -- Gimmighoul Coin
+  (111, 26, NULL, NULL, NULL),
   -- Poke Balls
   -- Poke Ball
   (117, 26, NULL, NULL, NULL),
