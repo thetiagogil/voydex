@@ -15,9 +15,9 @@ import {
   type NewPlayDialogOpener,
 } from "@/modules/mainline/features/plays/shared/client/new-play-dialog-context";
 import { useGameCatalogue } from "@/modules/reference/features/games/client/game-catalogue";
+import { PickCardLoading } from "@/modules/mainline/shared/components/pick-card";
 import { useLocalRead } from "@/platform/local-db/local-db-context";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 /*
  * One opening, on its game (and partner) when a trigger or the address gave
@@ -137,12 +137,7 @@ export const NewPlayDialogProvider = ({
       >
         {/* The wizard waits for the device and the games: it starts from what it reads. */}
         {local.status === "loading" || games.status === "loading" ? (
-          <div className="bg-surface mx-auto flex min-h-60 w-full max-w-220 items-center justify-center rounded-2xl max-sm:rounded-none">
-            <Spinner
-              aria-label="Loading New Play"
-              className="text-progress size-7"
-            />
-          </div>
+          <PickCardLoading label="Loading New Play" />
         ) : opening && catalogue ? (
           <NewPlayWizard
             key={opening.id}

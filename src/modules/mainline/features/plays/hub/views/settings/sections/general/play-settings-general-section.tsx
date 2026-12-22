@@ -164,7 +164,7 @@ export const PlaySettingsGeneralSection = ({
         </div>
 
         <SettingsRow
-          className="mt-4 pt-4 first:pt-4"
+          className="mt-4"
           title={
             <>
               <EditedMark edited={edited("statusId")}>Status</EditedMark>

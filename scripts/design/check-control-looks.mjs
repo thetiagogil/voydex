@@ -25,6 +25,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
+import { baseClass, createClassReader } from "./class-strings.mjs";
+
 const rootArgument = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
 const rootDir = rootArgument
   ? path.resolve(rootArgument)
@@ -85,19 +87,6 @@ const lookClass =
 const layoutException =
   /^(?:text-(?:left|center|right|start|end|wrap|nowrap|balance|pretty|ellipsis|clip)|(?:min-|max-)?h-(?:full|auto|0|fit|dvh|svh|screen)|size-full|max-h-.+|p[xytblrse]?-0|border-none)$/;
 
-/* `md:hover:!h-9!` → `h-9`. Variants in brackets keep their colons. */
-const baseClass = (token) => {
-  let depth = 0;
-  let cut = 0;
-  for (let index = 0; index < token.length; index += 1) {
-    const char = token[index];
-    if (char === "[" || char === "(") depth += 1;
-    if (char === "]" || char === ")") depth -= 1;
-    if (char === ":" && depth === 0) cut = index + 1;
-  }
-  return token.slice(cut).replace(/^!|!$/g, "").replace(/^-/, "");
-};
-
 const lookClassesIn = (text) =>
   text
     .split(/\s+/)
@@ -139,66 +128,7 @@ const scanFile = (file) => {
   const report = (rule, node, detail) =>
     findings.push({ detail, file, line: lineOf(node), rule });
 
-  /* Every `const name = …` in the file, so a class kept aside is read too. */
-  const constants = new Map();
-  const collect = (node) => {
-    if (
-      ts.isVariableDeclaration(node) &&
-      ts.isIdentifier(node.name) &&
-      node.initializer
-    ) {
-      constants.set(node.name.text, node.initializer);
-    }
-    ts.forEachChild(node, collect);
-  };
-  collect(source);
-
-  /*
-   * The class strings an expression holds, following same-file constants.
-   * A `buttonVariants(...)` call is the button's own look: its arguments
-   * are variant names, not classes.
-   */
-  const stringsOf = (node, seen = new Set()) => {
-    if (!node) return [];
-    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
-      return [node.text];
-    }
-    if (ts.isTemplateExpression(node)) {
-      return [
-        node.head.text,
-        ...node.templateSpans.flatMap((span) => [
-          ...stringsOf(span.expression, seen),
-          span.literal.text,
-        ]),
-      ];
-    }
-    if (ts.isIdentifier(node)) {
-      const value = constants.get(node.text);
-      if (!value || seen.has(node.text)) return [];
-      seen.add(node.text);
-      return stringsOf(value, seen);
-    }
-    if (
-      ts.isCallExpression(node) &&
-      /Variants$/.test(node.expression.getText(source))
-    ) {
-      return [];
-    }
-    if (
-      ts.isPropertyAccessExpression(node) ||
-      ts.isElementAccessExpression(node)
-    ) {
-      return stringsOf(node.expression, seen);
-    }
-    if (ts.isPropertyAssignment(node)) {
-      return stringsOf(node.initializer, seen);
-    }
-    const strings = [];
-    ts.forEachChild(node, (child) => {
-      strings.push(...stringsOf(child, seen));
-    });
-    return strings;
-  };
+  const stringsOf = createClassReader(source);
   const looksOf = (node) => [
     ...new Set(stringsOf(node).flatMap(lookClassesIn)),
   ];

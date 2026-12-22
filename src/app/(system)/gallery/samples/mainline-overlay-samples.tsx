@@ -10,6 +10,7 @@ import {
   PickCardClose,
   PickCardFoot,
   PickCardHead,
+  PickCardLoading,
   PickCardStage,
   pickCardFootButtonClassName,
 } from "@/modules/mainline/shared/components/pick-card";
@@ -319,6 +320,14 @@ const PickCardSample = () => {
           </PickCardBody>
           <PickCardButtons />
         </PickCard>
+      </Specimen>
+      <Specimen
+        label="PickCardLoading"
+        note="Its room while what you pick from loads"
+        ground="ground"
+        className="p-0 sm:p-4"
+      >
+        <PickCardLoading label="Loading games" />
       </Specimen>
     </>
   );
