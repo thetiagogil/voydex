@@ -10,7 +10,12 @@ import {
 
 import { newTestEmail, newDevice } from "../support/accounts";
 import { forTheAnswer, waitForAction } from "../support/actions";
-import { createAccount, logIn, waitForFirstBackup } from "../support/auth";
+import {
+  backUpNow,
+  createAccount,
+  logIn,
+  waitForFirstBackup,
+} from "../support/auth";
 import { startPlay, uniquePlayName } from "../support/plays";
 
 /*
@@ -72,16 +77,6 @@ const trainerCard = async (page: Page) => {
 
 const yourData = (page: Page) =>
   page.getByRole("region", { name: "Your data" });
-
-/* Backs up now, and waits for it to finish. */
-const backUpNow = async (page: Page) => {
-  await page.goto("/app/settings", { waitUntil: "networkidle" });
-
-  const button = yourData(page).getByRole("button", { name: "Back up now" });
-
-  await button.click();
-  await expect(button).toBeEnabled(forTheAnswer);
-};
 
 const setName = async (page: Page, name: string) => {
   await page.goto("/app/settings", { waitUntil: "networkidle" });

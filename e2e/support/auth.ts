@@ -58,6 +58,26 @@ export const waitForFirstBackup = async (page: Page) => {
   ).toBeVisible({ timeout: 30_000 });
 };
 
+/*
+ * Backs up now, and waits until everything on this device is in the account,
+ * so the next page load can't cut the upload short. A button whose action is
+ * running stays enabled and says `aria-busy`, so `toBeEnabled` waits for
+ * nothing. A press while the app's own backup runs is ignored, and then
+ * that backup is the one waited for: it began after this page opened, so it
+ * holds the test's last change too.
+ */
+export const backUpNow = async (page: Page) => {
+  await page.goto("/app/settings?section=data", { waitUntil: "networkidle" });
+
+  const yourData = page.getByRole("region", { name: "Your data" });
+  const button = yourData.getByRole("button", { name: "Back up now" });
+
+  await button.click();
+  await expect(button).not.toHaveAttribute("aria-busy", "true", forTheAnswer);
+  /* Finished, not failed: a backup that didn't go up says so here instead. */
+  await expect(yourData.getByText(/Backed up today/)).toBeVisible();
+};
+
 /* A new account of the test's own, logged in; it lands in the app, on Home. */
 export const logInToNewAccount = async (page: Page, email: string) => {
   await createAccount(email);
