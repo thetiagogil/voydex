@@ -35,6 +35,32 @@ const IconTipSample = () => (
   </Specimen>
 );
 
+const MoveTip = () => (
+  <TipCard tint="var(--type-fire)" width="sm">
+    <TipHead
+      name="Flamethrower"
+      sub={<FactRow facts={["Fire", "Special"]} />}
+      trailing={<TipChip>TM 35</TipChip>}
+    />
+    <TipBody>
+      <TipFigures
+        figures={[
+          { label: "Power", value: 90 },
+          { label: "Accuracy", value: 100 },
+          { label: "PP", value: 15 },
+        ]}
+      />
+      <TipText>May burn the target.</TipText>
+    </TipBody>
+  </TipCard>
+);
+
+const TipCardCover = () => (
+  <Specimen label="Cover">
+    <MoveTip />
+  </Specimen>
+);
+
 const TipCardSample = () => (
   <Specimen
     label="TipCard"
@@ -43,23 +69,7 @@ const TipCardSample = () => (
     <TipNamed name="Plans are shared" width="sm">
       A Plan is edited only in the Team Planner.
     </TipNamed>
-    <TipCard tint="var(--type-fire)" width="sm">
-      <TipHead
-        name="Flamethrower"
-        sub={<FactRow facts={["Fire", "Special"]} />}
-        trailing={<TipChip>TM 35</TipChip>}
-      />
-      <TipBody>
-        <TipFigures
-          figures={[
-            { label: "Power", value: 90 },
-            { label: "Accuracy", value: 100 },
-            { label: "PP", value: 15 },
-          ]}
-        />
-        <TipText>May burn the target.</TipText>
-      </TipBody>
-    </TipCard>
+    <MoveTip />
     <TipCard tone="danger" width="sm">
       <TipHead
         name="Knockout power"
@@ -116,6 +126,10 @@ const MoreTipSample = () => (
 
 export const tipSamples: GallerySamples = {
   "icon-tip": { phoneHeight: 320, Sample: IconTipSample },
-  "tip-card": { phoneHeight: 672, Sample: TipCardSample },
+  "tip-card": {
+    Cover: TipCardCover,
+    phoneHeight: 672,
+    Sample: TipCardSample,
+  },
   "more-tip": { phoneHeight: 320, Sample: MoreTipSample },
 };

@@ -269,7 +269,7 @@ const ProgressSample = () => (
   <Specimen
     label="Progress"
     note="How far along"
-    className="flex-col items-stretch"
+    className="flex-col flex-nowrap items-stretch"
   >
     <Progress aria-label="Story" value={77} />
     <Progress aria-label="Pokédex" value={12} />
@@ -280,7 +280,7 @@ const MeterSample = () => (
   <Specimen
     label="Meter"
     note="A measurement, in a given colour"
-    className="flex-col items-stretch"
+    className="flex-col flex-nowrap items-stretch"
   >
     <Meter aria-label="Attack" value={80} max={150} fill="var(--calm)" />
     <Meter aria-label="Speed" value={130} max={150} fill="var(--ok)" />

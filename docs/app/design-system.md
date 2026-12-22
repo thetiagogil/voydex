@@ -30,15 +30,17 @@ component started from.
 | Retired-design guard     | `scripts/design/check-design-leftovers.mjs` (`npm run design:check`)      |
 | Component gallery        | `/gallery` while developing (`src/features/system/components/gallery`)    |
 
-The component gallery shows every shared component by its job, in the 11
-families of the `voydex-components` skill, then the colours, type and edges
-they are drawn with. Each piece has its options, what a phone changes and its
-live looks on the ground it meets, on a desktop beside a real 390px window. A
-piece nobody has drawn yet says "No sample yet". A change to a shared
-component is reviewed there before it reaches a screen, and a new shared
-component or variant gets its sample in the same change. It exists only while
-developing: the published app answers `/gallery` with Not found and never
-loads its code. Gallery and skill read one list, the catalogue in
+The component gallery shows the 11 families of the `voydex-components`
+skill, one at a time, as a wall of picture cards: the pieces to use first,
+then the special cases and the inside parts behind a switch. The colours, type
+and edges they are drawn with follow the families. A card opens its piece: one
+live look at a time on the ground it meets, on a desktop or in a real 390px
+window, with its options, what a phone changes and what never to use folded
+under it. A piece nobody has drawn yet says "No picture yet". A change to a
+shared component is reviewed there before it reaches a screen, and a new
+shared component or variant gets its sample in the same change. It exists only
+while developing: the published app answers `/gallery` with Not found and
+never loads its code. Gallery and skill read one list, the catalogue in
 `src/features/system/catalogue`.
 
 Light mode only for now. Tokens are named by role so dark mode can later be a

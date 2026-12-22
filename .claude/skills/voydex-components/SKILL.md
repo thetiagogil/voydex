@@ -26,9 +26,12 @@ Where things live:
   and writes the family files below, which are never edited by hand.
   A row sits in the family whose folder holds its component (the family's
   `home`). A family people would look in first points to it with `seeAlso`.
-- **The gallery**, `src/features/system/components/gallery/`: each row with
-  its live looks (`samples/<family>-samples.tsx`, by the row's `id`), on a
-  desktop and in a 390px phone window. `npm run dev`, then `/gallery`.
+- **The gallery**, `src/features/system/components/gallery/`: each family as
+  picture cards, and each piece open with its live looks
+  (`samples/<family>-samples.tsx`, by the row's `id`), on a desktop or in a
+  390px phone window. `npm run dev`, then `/gallery`, or straight to a piece
+  with `/gallery?piece=<id>`. A sample's first look is its card's picture; one
+  that is only a button to press gives a `Cover` too.
 - **Primitives**, `src/shared/components/ui`: one per job, edited in place
   for looks, variants and sizes. Never wrapped in a second component that
   redoes the look. No product logic.

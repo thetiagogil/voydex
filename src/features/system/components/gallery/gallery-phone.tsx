@@ -2,13 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { toFrameHref } from "./gallery-address";
+import { OneLook, useLookLabels } from "./gallery-looks";
 import type { GallerySample } from "./gallery-types";
-
-/* The address of one piece alone, which a phone frame opens. */
-const pieceParam = "piece";
-const toPieceHref = (id: string) => `/gallery?${pieceParam}=${id}`;
-
-export const readPiece = (params: URLSearchParams) => params.get(pieceParam);
 
 type PieceHeight = { galleryPiece: string; height: number };
 
@@ -18,14 +14,17 @@ const isPieceHeight = (data: unknown): data is PieceHeight =>
   "galleryPiece" in data &&
   "height" in data;
 
-/* One piece alone in its own window, which tells the gallery how tall it is. */
-export const GalleryPiece = ({
+/* One look alone in its own window, which tells the gallery how tall it is. */
+export const GalleryFrame = ({
   id,
+  look,
   sample: { Sample },
 }: {
   id: string;
+  look?: string;
   sample: GallerySample;
 }) => {
+  const looks = useLookLabels();
   const pieceRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -51,47 +50,30 @@ export const GalleryPiece = ({
     <main ref={pieceRef} className="grid gap-4 p-4">
       {/* Next's own development badge would cover a small frame. */}
       <style>{"nextjs-portal { display: none }"}</style>
-      <Sample />
+      <OneLook {...looks} look={look}>
+        <Sample />
+      </OneLook>
     </main>
   );
 };
 
 /*
  * A piece in a real 390px window, so every phone rule applies as it does on
- * a phone. The window opens only when the piece comes near the screen.
+ * a phone.
  */
 export const GalleryPhone = ({
   id,
+  look,
   name,
   phoneHeight,
 }: {
   id: string;
+  look?: string;
   name: string;
   phoneHeight?: number;
 }) => {
   const frameRef = useRef<HTMLIFrameElement>(null);
-  const [isNear, setIsNear] = useState(false);
   const [height, setHeight] = useState(160);
-
-  useEffect(() => {
-    const frame = frameRef.current;
-
-    if (!frame) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-
-        setIsNear(true);
-        observer.disconnect();
-      },
-      { rootMargin: "400px 0px" },
-    );
-
-    observer.observe(frame);
-
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const follow = ({ data, origin, source }: MessageEvent<unknown>) => {
@@ -113,9 +95,9 @@ export const GalleryPhone = ({
     <iframe
       ref={frameRef}
       aria-label={`${name} on a phone`}
-      src={isNear ? toPieceHref(id) : undefined}
+      src={toFrameHref(id, look)}
       style={{ height: phoneHeight ?? height }}
-      className="border-line bg-bg box-content w-97.5 rounded-lg border"
+      className="border-line bg-bg box-content w-97.5 max-w-full rounded-lg border"
     />
   );
 };

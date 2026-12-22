@@ -7,56 +7,72 @@ import { PageBand } from "@/shared/components/page/page-band";
 import { PageHeader } from "@/shared/components/page/page-header";
 
 import { catalogue } from "../../catalogue/data/catalogue";
+import { readAddress } from "./gallery-address";
 import { GalleryFamily } from "./gallery-family";
-import { GalleryFoundations } from "./gallery-foundations";
+import { foundations } from "./gallery-foundations";
 import { GalleryNav } from "./gallery-nav";
-import { GalleryPiece, readPiece } from "./gallery-phone";
+import { GalleryFrame } from "./gallery-phone";
+import { GalleryPiece } from "./gallery-piece";
 import { findSample } from "./samples/gallery-samples";
 
 /* The families, then what every one of them is drawn with. */
-const places = [
-  ...catalogue,
-  { id: "colours", title: "Colours" },
-  { id: "type", title: "Type" },
-  { id: "edges", title: "Edges and shadows" },
-];
+const places = [...catalogue, ...foundations];
 
-const GalleryPage = () => (
-  <main className="flex flex-col gap-8 pb-16 [--bar-h:0rem] [--page-width:100rem]">
-    <PageBand>
-      <PageHeader
-        title="Component gallery"
-        description="Every shared component by the job it does, on a desktop and on a phone. Only shown while developing."
-      />
-    </PageBand>
-    <div className="page-column grid gap-10 lg:grid-cols-[13rem_minmax(0,1fr)]">
-      <GalleryNav places={places} />
-      <div className="flex min-w-0 flex-col gap-14">
-        {catalogue.map((family) => (
-          <GalleryFamily key={family.id} family={family} />
-        ))}
-        <GalleryFoundations />
-      </div>
-    </div>
-  </main>
-);
+const findPiece = (id: string | null) => {
+  const family = catalogue.find(({ entries }) =>
+    entries.some((entry) => entry.id === id),
+  );
+  const entry = family?.entries.find((row) => row.id === id);
+
+  return family && entry ? { entry, family } : null;
+};
 
 const GalleryView = () => {
-  const piece = readPiece(useSearchParams());
-  const sample = piece ? findSample(piece) : undefined;
+  const address = readAddress(useSearchParams());
+  const framed = address.frame ? findSample(address.frame) : undefined;
 
-  return piece && sample ? (
-    <GalleryPiece id={piece} sample={sample} />
-  ) : (
-    <GalleryPage />
+  if (address.frame && framed) {
+    return (
+      <GalleryFrame id={address.frame} look={address.look} sample={framed} />
+    );
+  }
+
+  const piece = findPiece(address.piece);
+  const foundation = foundations.find(({ id }) => id === address.family);
+  const family =
+    piece?.family ??
+    catalogue.find(({ id }) => id === address.family) ??
+    catalogue[0];
+
+  return (
+    <main className="flex flex-col gap-6 pb-16 [--bar-h:0rem] [--page-width:100rem]">
+      <PageBand>
+        <PageHeader title="Component gallery" />
+      </PageBand>
+      <div className="page-column grid grid-cols-1 gap-x-10 gap-y-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
+        <GalleryNav
+          places={places}
+          current={piece ? family.id : (foundation ?? family).id}
+        />
+        <div className="min-w-0">
+          {piece ? (
+            <GalleryPiece key={piece.entry.id} {...piece} />
+          ) : foundation ? (
+            <foundation.Content />
+          ) : (
+            <GalleryFamily family={family} levelId={address.level} />
+          )}
+        </div>
+      </div>
+    </main>
   );
 };
 
 /*
  * The catalogue of shared components, drawn: the 11 families agents read in
- * the voydex-components skill, each piece with its live looks. A change to a
- * piece is reviewed here before it reaches a screen. Shown only while
- * developing.
+ * the voydex-components skill, one at a time as pictures, and each piece on
+ * its own with a switch for its looks. A change to a piece is reviewed here
+ * before it reaches a screen. Shown only while developing.
  */
 export const ComponentGallery = () => (
   <Suspense>

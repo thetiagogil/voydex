@@ -103,7 +103,10 @@ const StatTileSample = () => (
 
 const AlertSample = () => (
   <>
-    <Specimen label="default and success" className="flex-col items-stretch">
+    <Specimen
+      label="default and success"
+      className="flex-col flex-nowrap items-stretch"
+    >
       <Alert>
         <AppIcon icon={appIcons.status.info} />
         <AlertTitle>Saved on this device</AlertTitle>
@@ -119,7 +122,7 @@ const AlertSample = () => (
     </Specimen>
     <Specimen
       label="warning and destructive"
-      className="flex-col items-stretch"
+      className="flex-col flex-nowrap items-stretch"
     >
       <Alert variant="warning">
         <AppIcon icon={appIcons.status.warning} />
@@ -163,18 +166,23 @@ const OfferCardSample = () => (
 );
 
 const EmptyStateSample = () => (
-  <Specimen
-    label="EmptyState, card and bare"
-    ground="ground"
-    className="flex-col items-stretch"
-  >
-    <EmptyState
-      title="Nothing here yet"
-      description="Every Pokémon that joins one of your teams gets a place here."
-      action={<Button>Start a Play</Button>}
-    />
-    <EmptyState variant="bare" title="Nothing matches." />
-  </Specimen>
+  <>
+    <Specimen
+      label="card"
+      note="A section or page with nothing in it"
+      ground="ground"
+      className="flex-col flex-nowrap items-stretch"
+    >
+      <EmptyState
+        title="Nothing here yet"
+        description="Every Pokémon that joins one of your teams gets a place here."
+        action={<Button>Start a Play</Button>}
+      />
+    </Specimen>
+    <Specimen label="bare" note="Inside a card, or a filter with no match">
+      <EmptyState variant="bare" title="Nothing matches." />
+    </Specimen>
+  </>
 );
 
 const CutListSample = () => (

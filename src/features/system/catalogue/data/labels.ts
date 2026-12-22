@@ -188,9 +188,12 @@ export const labels: CatalogueFamily = {
     },
     {
       id: "spinner",
-      job: "Loading inside a control (a button's own wait is `Button` `pending`, which draws `ButtonPendingSpinner` itself)",
+      job: "Loading inside a control",
       names: ["Spinner"],
-      options: ["Blue"],
+      options: [
+        "Blue",
+        "A button's own wait is `Button` `pending`, which draws `ButtonPendingSpinner` itself",
+      ],
       phone: "Same on a phone.",
       never: ["A hand-drawn spinner"],
     },

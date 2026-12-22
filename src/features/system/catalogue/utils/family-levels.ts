@@ -1,7 +1,9 @@
 import type { CatalogueEntry, CatalogueFamily } from "../types";
 
+export type FamilyLevelId = "first" | "special" | "inside";
+
 type FamilyLevel = {
-  id: "first" | "special" | "inside";
+  id: FamilyLevelId;
   title: string;
   note: string;
   entries: readonly CatalogueEntry[];

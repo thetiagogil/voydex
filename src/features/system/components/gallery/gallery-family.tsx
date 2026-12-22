@@ -1,76 +1,60 @@
 import { TextLink } from "@/shared/components/actions/text-link";
-import { DetailSectionCard } from "@/shared/components/surfaces/detail-section-card";
-import { DetailSectionRows } from "@/shared/components/surfaces/detail-section-rows";
+import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 
 import { catalogue } from "../../catalogue/data/catalogue";
-import type { CatalogueEntry, CatalogueFamily } from "../../catalogue/types";
+import type { CatalogueFamily } from "../../catalogue/types";
 import { readFamilyLevels } from "../../catalogue/utils/family-levels";
 import { findEntry } from "../../catalogue/utils/find-entry";
-import { CatalogueText } from "./catalogue-text";
-import { GalleryEntry } from "./gallery-entry";
-import { GalleryGuide } from "./gallery-guide";
+import { toFamilyHref, toPieceHref } from "./gallery-address";
+import { GalleryCard } from "./gallery-card";
 import { GallerySection } from "./gallery-parts";
 
-const LevelEntries = ({ entries }: { entries: readonly CatalogueEntry[] }) => (
-  <div className="flex flex-col gap-8">
-    {entries.map((entry) => (
-      <GalleryEntry key={entry.id} entry={entry} />
-    ))}
-  </div>
-);
+/* One family as pictures, a level at a time. */
+export const GalleryFamily = ({
+  family,
+  levelId,
+}: {
+  family: CatalogueFamily;
+  levelId: string | null;
+}) => {
+  const levels = readFamilyLevels(family);
+  const level = levels.find(({ id }) => id === levelId) ?? levels[0];
 
-/* The rows people look for here that live with another family. */
-const SeeAlso = ({ ids }: { ids: readonly string[] }) => (
-  <p className="copy-body text-ink-2">
-    See also, in another family:{" "}
-    {ids.map((id, index) => (
-      <span key={id}>
-        {index ? ", " : null}
-        <TextLink href={`#${id}`}>
-          {findEntry(catalogue, id).entry.job}
-        </TextLink>
-      </span>
-    ))}
-  </p>
-);
-
-/*
- * One family: which piece to pick, then its rows from the ones any screen
- * can use to the parts no screen touches, which stay folded.
- */
-export const GalleryFamily = ({ family }: { family: CatalogueFamily }) => (
-  <GallerySection
-    id={family.id}
-    title={family.title}
-    description={family.intro && <CatalogueText text={family.intro} />}
-  >
-    {family.guides?.map((guide) => (
-      <GalleryGuide key={guide.question} guide={guide} />
-    ))}
-    {family.seeAlso ? <SeeAlso ids={family.seeAlso} /> : null}
-    {readFamilyLevels(family).map(({ entries, id, note, title }) =>
-      id === "inside" ? (
-        <DetailSectionRows key={id} defaultOpen={[]}>
-          <DetailSectionCard
-            id={`${family.id}-inside`}
-            layout="row"
-            headingLevel={3}
-            title={title}
-            summary={`${entries.length} ${entries.length === 1 ? "piece" : "pieces"}`}
-            description={note}
-          >
-            <LevelEntries entries={entries} />
-          </DetailSectionCard>
-        </DetailSectionRows>
-      ) : (
-        <div key={id} className="mt-2 flex flex-col gap-4">
-          <div>
-            <h3 className="title-section">{title}</h3>
-            <p className="copy-body text-ink-2">{note}</p>
-          </div>
-          <LevelEntries entries={entries} />
-        </div>
-      ),
-    )}
-  </GallerySection>
-);
+  return (
+    <GallerySection id={family.id} title={family.title}>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <SegmentedControl
+          ariaLabel="Which pieces"
+          value={level.id}
+          options={levels.map(({ entries, id, title }) => ({
+            count: entries.length,
+            href: toFamilyHref(family.id, id),
+            label: title,
+            value: id,
+          }))}
+        />
+        <p className="copy-meta text-ink-2">{level.note}</p>
+      </div>
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {level.entries.map((entry) => (
+          <li key={entry.id} className="min-w-0">
+            <GalleryCard entry={entry} />
+          </li>
+        ))}
+      </ul>
+      {family.seeAlso ? (
+        <p className="copy-meta text-ink-2">
+          With another family:{" "}
+          {family.seeAlso.map((id, index) => (
+            <span key={id}>
+              {index ? ", " : null}
+              <TextLink href={toPieceHref(id)}>
+                {findEntry(catalogue, id).entry.job}
+              </TextLink>
+            </span>
+          ))}
+        </p>
+      ) : null}
+    </GallerySection>
+  );
+};

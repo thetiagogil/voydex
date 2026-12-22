@@ -23,72 +23,94 @@ test.beforeEach(async ({ page, request }) => {
   ).toBeVisible();
 });
 
-const piece = (page: Page, job: string) =>
-  page.getByRole("article", { exact: true, name: job });
+/* A piece's card on its family's wall. */
+const card = (page: Page, name: string) =>
+  page.getByRole("link", { exact: true, name });
 
-test("jumps to a family and marks the one you're reading", async ({ page }) => {
+const sidewaysScroll = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+test("shows one family at a time", async ({ page }) => {
   const families = page.getByRole("navigation", { name: "Families" });
 
   await expect(families.getByRole("link")).toHaveCount(14);
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Actions and links" }),
+  ).toBeVisible();
 
   const fields = families.getByRole("link", { name: "Fields and selects" });
   await fields.focus();
   await page.keyboard.press("Enter");
 
-  await expect(page).toHaveURL(/#fields$/);
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Fields and selects" }),
-  ).toBeInViewport();
+  await expect(page).toHaveURL(/family=fields$/);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(
+    "Fields and selects",
+  );
   await expect(fields).toHaveAttribute("aria-current", "location");
 });
 
-test("says which of two alike pieces to pick, and goes to it", async ({
-  page,
-}) => {
-  const rows = page.getByRole("region", { name: "Rows, lists and toolbars" });
-  const pick = rows.getByRole("link", {
-    name: "A control or two with no toolbar FilterBarControls",
-  });
-  await pick.focus();
+test("shows a family's pieces a level at a time", async ({ page }) => {
+  await page.goto("/gallery?family=overlays");
+  await expect(card(page, "A side or bottom sheet OverlaySheet")).toBeVisible();
+
+  const inside = page
+    .getByRole("navigation", { name: "Which pieces" })
+    .getByRole("link", { name: /^Inside parts/ });
+  await inside.focus();
   await page.keyboard.press("Enter");
 
-  await expect(page).toHaveURL(/#filter-bar-controls$/);
-  await expect(
-    piece(page, "The controls inside a filter bar"),
-  ).toBeInViewport();
+  await expect(card(page, "The sheet primitive Sheet")).toBeVisible();
+  await expect(card(page, "A side or bottom sheet OverlaySheet")).toHaveCount(
+    0,
+  );
 });
 
-test("keeps the parts no screen uses folded", async ({ page }) => {
-  const overlays = page.getByRole("region", { name: "Overlays" });
-  const part = piece(page, "The sheet primitive");
-
-  await expect(part).toHaveCount(0);
-
-  await overlays.getByRole("button", { name: /^Inside parts/ }).focus();
-  await page.keyboard.press("Enter");
-  await expect(part).toBeVisible();
-});
-
-test("shows a piece's job, name, options and looks, also in a phone's window", async ({
+test("opens a piece from its card, and goes back to its level", async ({
   page,
 }) => {
-  const entry = piece(page, "One of a few");
-  await entry.scrollIntoViewIfNeeded();
+  await page.goto("/gallery?family=choices");
+  await card(page, "One of a few SegmentedControl").focus();
+  await page.keyboard.press("Enter");
 
-  await expect(entry).toContainText("SegmentedControl");
-  await expect(entry.getByText("On a phone", { exact: true })).toBeVisible();
-  await expect(
-    entry.getByRole("group", { name: "Desktop" }).getByRole("figure").first(),
-  ).toBeVisible();
+  await expect(page).toHaveURL(/piece=segmented-control$/);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(
+    "One of a few",
+  );
+  await expect(page.getByRole("figure")).toHaveCount(1);
 
-  const frame = entry.locator("iframe");
+  const options = page.getByRole("button", { name: "Options" });
+  await expect(options).toHaveAttribute("aria-expanded", "false");
+  await options.click();
+  await expect(options).toHaveAttribute("aria-expanded", "true");
+
+  await page.getByRole("link", { name: "Option pickers" }).last().click();
+  await expect(page).toHaveURL(/family=choices$/);
+});
+
+test("switches a piece's look, on a desktop and in a phone's window", async ({
+  page,
+}) => {
+  await page.goto("/gallery?piece=segmented-control");
+  await expect(page.getByRole("figure")).toContainText("Under a page's title");
+
+  await page
+    .getByRole("group", { name: "Look" })
+    .getByText("pills, soft", { exact: true })
+    .click();
+  await expect(page.getByRole("figure")).toContainText("A filter");
+
+  await page
+    .getByRole("group", { name: "Screen" })
+    .getByText("Phone", { exact: true })
+    .click();
+  const frame = page.locator("iframe");
   await expect(frame).toHaveAccessibleName("SegmentedControl on a phone");
   const phone = frame.contentFrame();
-  await expect(phone.getByRole("figure").first()).toBeVisible();
+  await expect(phone.getByRole("figure")).toContainText("A filter");
   expect(await phone.locator("html").evaluate(() => window.innerWidth)).toBe(
     390,
   );
-  /* As tall as its looks, so nothing scrolls inside. */
+  /* As tall as its look, so nothing scrolls inside. */
   await expect
     .poll(() =>
       phone
@@ -99,9 +121,12 @@ test("shows a piece's job, name, options and looks, also in a phone's window", a
 });
 
 test("opens a sheet inside the phone's window alone", async ({ page }) => {
-  const entry = piece(page, "A side or bottom sheet");
-  await entry.scrollIntoViewIfNeeded();
-  const phone = entry.locator("iframe").contentFrame();
+  await page.goto("/gallery?piece=overlay-sheet");
+  await page
+    .getByRole("group", { name: "Screen" })
+    .getByText("Phone", { exact: true })
+    .click();
+  const phone = page.locator("iframe").contentFrame();
 
   /* The window is drawn before it answers a press. */
   await expect(async () => {
@@ -116,30 +141,50 @@ test("opens a sheet inside the phone's window alone", async ({ page }) => {
   await expect(phone.getByRole("dialog")).toHaveCount(0);
 });
 
-test("opens phone windows only as their piece comes near", async ({ page }) => {
-  const opened = page.locator("iframe[src]");
+test("opens a piece nobody has drawn on its words", async ({ page }) => {
+  await page.goto("/gallery?piece=field-grid");
 
-  await expect(opened).not.toHaveCount(0);
-  expect(await opened.count()).toBeLessThan(6);
+  await expect(page.getByText("No picture yet")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Options" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
 });
 
-test("says which pieces have no sample", async ({ page }) => {
-  await expect(
-    piece(page, "Lay a form's fields out").getByText("No sample yet"),
-  ).toBeVisible();
+test("fits every picture in its card", async ({ page }) => {
+  for (const family of ["surfaces", "labels", "rows"]) {
+    await page.goto(`/gallery?family=${family}`);
+    const pictures = page.locator("[data-slot=gallery-card] > [inert]");
+
+    await expect(pictures.first()).toBeVisible();
+    await expect
+      .poll(() =>
+        pictures.evaluateAll((all) =>
+          Math.max(
+            ...all.map(
+              (picture) => picture.scrollHeight - picture.clientHeight,
+            ),
+          ),
+        ),
+      )
+      .toBeLessThanOrEqual(1);
+  }
 });
 
-test("draws each piece once on a phone, with no sideways scroll @phone", async ({
+test("picks a family and a piece on a phone, with no sideways scroll @phone", async ({
   page,
 }) => {
   await page.setViewportSize({ height: 844, width: 390 });
-  await expect(
-    piece(page, "The page's main action").getByRole("figure").first(),
-  ).toBeVisible();
-  await expect(page.locator("iframe:visible")).toHaveCount(0);
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    ),
-  ).toBeLessThanOrEqual(0);
+  await page.getByRole("combobox", { name: "Family" }).click();
+  await page.getByRole("option", { name: "Option pickers" }).click();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(
+    "Option pickers",
+  );
+  expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0);
+
+  await card(page, "One of a few SegmentedControl").click();
+  await expect(page.getByRole("figure")).toBeVisible();
+  /* The phone is that window already. */
+  await expect(page.getByRole("group", { name: "Screen" })).toBeHidden();
+  expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0);
 });

@@ -57,14 +57,20 @@ const natureOptions: SelectControlOption[] = [
 
 const FieldSample = () => (
   <>
-    <Specimen label="Field + Input" className="flex-col items-stretch">
+    <Specimen
+      label="Field + Input"
+      className="flex-col flex-nowrap items-stretch"
+    >
       <Field>
         <FieldLabel htmlFor="gallery-name">Play name</FieldLabel>
         <Input id="gallery-name" placeholder="Sword – Late Journey" />
         <FieldDescription>You can change it later.</FieldDescription>
       </Field>
     </Specimen>
-    <Specimen label="With an error" className="flex-col items-stretch">
+    <Specimen
+      label="With an error"
+      className="flex-col flex-nowrap items-stretch"
+    >
       <Field data-invalid>
         <FieldLabel htmlFor="gallery-email">Email</FieldLabel>
         <Input
@@ -83,7 +89,7 @@ const InputSample = () => (
   <Specimen
     label="Input"
     note="Filled, and switched off"
-    className="flex-col items-stretch"
+    className="flex-col flex-nowrap items-stretch"
   >
     <Input aria-label="Play name" defaultValue="Sword – Late Journey" />
     <Field>
@@ -97,7 +103,7 @@ const PasswordInputSample = () => (
   <Specimen
     label="PasswordInput"
     note="Show reads it back"
-    className="flex-col items-stretch"
+    className="flex-col flex-nowrap items-stretch"
   >
     <Field>
       <FieldLabel htmlFor="gallery-password">Password</FieldLabel>
@@ -107,7 +113,7 @@ const PasswordInputSample = () => (
 );
 
 const TextareaSample = () => (
-  <Specimen label="Textarea" className="flex-col items-stretch">
+  <Specimen label="Textarea" className="flex-col flex-nowrap items-stretch">
     <Field>
       <FieldLabel htmlFor="gallery-note">Note</FieldLabel>
       <Textarea id="gallery-note" placeholder="What happened in this moment?" />
@@ -119,7 +125,10 @@ const SearchControlSample = () => {
   const [query, setQuery] = useState("");
 
   return (
-    <Specimen label="SearchControl" className="flex-col items-stretch">
+    <Specimen
+      label="SearchControl"
+      className="flex-col flex-nowrap items-stretch"
+    >
       <SearchControl
         ariaLabel="Search Plays"
         placeholder="Search Plays"

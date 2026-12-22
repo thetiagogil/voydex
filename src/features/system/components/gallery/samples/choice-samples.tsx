@@ -185,7 +185,7 @@ const CheckboxCardSample = () => {
     <Specimen
       label="CheckboxCard"
       note="A choice with its box showing"
-      className="flex-col items-stretch"
+      className="flex-col flex-nowrap items-stretch"
     >
       <CheckboxCard
         id="gallery-boxed"
@@ -212,7 +212,7 @@ const RadioGroupSample = () => {
     <Specimen
       label="RadioGroup"
       note="One of a few, in a dialog"
-      className="flex-col items-stretch"
+      className="flex-col flex-nowrap items-stretch"
     >
       <RadioGroup
         aria-label="Status"

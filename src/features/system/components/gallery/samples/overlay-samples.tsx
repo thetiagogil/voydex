@@ -28,6 +28,13 @@ import { Toaster, twoActionToast } from "@/shared/components/ui/sonner";
 
 import { Specimen } from "../gallery-parts";
 import type { GallerySamples } from "../gallery-types";
+import {
+  AlertDialogCover,
+  DropdownMenuCover,
+  OverlayDialogCover,
+  OverlaySheetCover,
+  ToasterCover,
+} from "./overlay-covers";
 
 const OverlaySheetSample = () => (
   <Specimen
@@ -181,9 +188,25 @@ const ToasterSample = () => (
 );
 
 export const overlaySamples: GallerySamples = {
-  "overlay-sheet": { phoneHeight: 720, Sample: OverlaySheetSample },
-  "overlay-dialog": { phoneHeight: 720, Sample: OverlayDialogSample },
-  "alert-dialog": { phoneHeight: 640, Sample: AlertDialogSample },
-  "dropdown-menu": { phoneHeight: 480, Sample: DropdownMenuSample },
-  toaster: { phoneHeight: 480, Sample: ToasterSample },
+  "overlay-sheet": {
+    phoneHeight: 720,
+    Cover: OverlaySheetCover,
+    Sample: OverlaySheetSample,
+  },
+  "overlay-dialog": {
+    phoneHeight: 720,
+    Cover: OverlayDialogCover,
+    Sample: OverlayDialogSample,
+  },
+  "alert-dialog": {
+    phoneHeight: 640,
+    Cover: AlertDialogCover,
+    Sample: AlertDialogSample,
+  },
+  "dropdown-menu": {
+    phoneHeight: 480,
+    Cover: DropdownMenuCover,
+    Sample: DropdownMenuSample,
+  },
+  toaster: { phoneHeight: 480, Cover: ToasterCover, Sample: ToasterSample },
 };

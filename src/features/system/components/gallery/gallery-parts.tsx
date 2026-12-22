@@ -1,8 +1,12 @@
+"use client";
+
 import type { ReactNode } from "react";
 
 import { PageHeader } from "@/shared/components/page/page-header";
 import { cn } from "@/shared/utils/cn";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
+
+import { useLook } from "./gallery-looks";
 
 /* What a specimen sits on, so each look is judged on the surface it meets. */
 type GalleryGround = "action" | "band" | "card" | "ground";
@@ -14,7 +18,18 @@ const groundClassNames: Record<GalleryGround, string> = {
   ground: "bg-bg border-line border",
 };
 
-/* One family of components, under its own heading and address. */
+/*
+ * The same grounds on a family's wall: the card there is white already, and
+ * the page's own colour would lose its top, so that one is the band's.
+ */
+const coverClassNames: Record<GalleryGround, string> = {
+  action: "bg-action text-white",
+  band: "bg-band",
+  card: "",
+  ground: "bg-band",
+};
+
+/* One family, or one piece, under its own heading. */
 export const GallerySection = ({
   children,
   description,
@@ -24,12 +39,12 @@ export const GallerySection = ({
   children: ReactNode;
   description?: ReactNode;
   id: string;
-  title: string;
+  title: ReactNode;
 }) => (
   <section
     id={id}
     aria-labelledby={`${id}-title`}
-    className="flex scroll-mt-6 flex-col gap-4"
+    className="flex flex-col gap-4"
   >
     <PageHeader
       headingLevel="h2"
@@ -65,7 +80,11 @@ export const GalleryGroup = ({
   </div>
 );
 
-/* One look of one component, on the ground it meets, with its name under it. */
+/*
+ * One look of one component, on the ground it meets, with its name under it.
+ * Open on its piece's page the switch already names it, so it stands bigger
+ * with its note alone, and on a card it is only the picture.
+ */
 export const Specimen = ({
   children,
   className,
@@ -80,26 +99,53 @@ export const Specimen = ({
   label: string;
   /* Where the app uses it. */
   note?: string;
-}) => (
-  <figure className="flex min-w-0 flex-col gap-2">
-    <div
-      className={cn(
-        "flex min-h-20 flex-wrap items-center gap-3 rounded-lg p-4",
-        groundClassNames[ground],
-        className,
+}) => {
+  const place = useLook(label);
+
+  if (place === "hidden") return null;
+
+  if (place === "cover") {
+    return (
+      <div
+        className={cn(
+          "flex grow flex-wrap content-center items-center justify-center gap-3 p-4 *:max-w-full",
+          coverClassNames[ground],
+          className,
+        )}
+      >
+        {children}
+      </div>
+    );
+  }
+
+  const isOpen = place === "open";
+
+  return (
+    <figure className="flex min-w-0 flex-col gap-2">
+      <div
+        className={cn(
+          "flex flex-wrap items-center gap-3 rounded-lg p-4",
+          isOpen ? "min-h-64 content-center justify-center" : "min-h-20",
+          groundClassNames[ground],
+          className,
+        )}
+      >
+        {children}
+      </div>
+      {isOpen && !note ? null : (
+        <figcaption className="text-ink-2 copy-meta">
+          <FactRow
+            facts={[
+              isOpen ? null : (
+                <span key="label" className="text-ink font-extrabold">
+                  {label}
+                </span>
+              ),
+              note,
+            ]}
+          />
+        </figcaption>
       )}
-    >
-      {children}
-    </div>
-    <figcaption className="text-ink-2 copy-meta">
-      <FactRow
-        facts={[
-          <span key="label" className="text-ink font-extrabold">
-            {label}
-          </span>,
-          note,
-        ]}
-      />
-    </figcaption>
-  </figure>
-);
+    </figure>
+  );
+};
