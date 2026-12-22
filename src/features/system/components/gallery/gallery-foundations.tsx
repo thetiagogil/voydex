@@ -119,104 +119,112 @@ const shadows = [
   },
 ];
 
-/* Colours, type, edges and shadows: what every component is made of. */
-export const GalleryFoundations = () => (
-  <>
-    <GallerySection
-      id="colours"
-      title="Colours"
-      description="One palette for the whole app. Each colour has one job."
-    >
-      <GalleryGroup title="Grounds and surfaces" columns={1}>
-        <SwatchRow swatches={grounds} />
-      </GalleryGroup>
-      <GalleryGroup title="Ink and lines" columns={1}>
-        <SwatchRow swatches={inks} />
-      </GalleryGroup>
-      <GalleryGroup title="Action and selection" columns={1}>
-        <SwatchRow swatches={actions} />
-      </GalleryGroup>
-      <GalleryGroup title="Meanings" columns={1}>
-        <SwatchRow swatches={meanings} />
-      </GalleryGroup>
-    </GallerySection>
-
-    <GallerySection
-      id="type"
-      title="Type"
-      description="Baloo 2 for headings and names, Nunito for everything you operate."
-    >
-      <GalleryGroup title="Titles (Baloo 2)" columns={1}>
-        <Specimen label="Title steps" className="flex-col items-start gap-4">
-          {titles.map((title) => (
-            <p key={title.name} className="flex flex-wrap items-baseline gap-3">
-              <span className={title.className}>{title.sample}</span>
-              <span className="text-ink-2 copy-meta">{title.name}</span>
-            </p>
-          ))}
-        </Specimen>
-      </GalleryGroup>
-      <GalleryGroup title="Text (Nunito)" columns={1}>
-        <Specimen
-          label="Text styles"
-          note="Four sizes: 12, 13, 15 and 17"
-          className="flex-col items-start gap-2"
-        >
-          {bodies.map((body) => (
-            <p key={body.name} className="flex flex-wrap items-baseline gap-3">
-              <span className={body.className}>{body.use}</span>
-              <span className="text-ink-2 copy-meta">{body.name}</span>
-            </p>
-          ))}
-        </Specimen>
-      </GalleryGroup>
-    </GallerySection>
-
-    <GallerySection
-      id="edges"
-      title="Edges and shadows"
-      description="Sections are flat. A small edge means you can open it. Only the main action lifts."
-    >
-      <GalleryGroup title="Stickers">
-        <Specimen
-          label="sticker + type-tint"
-          note="An owned Pokémon, tinted by its type"
-          ground="ground"
-        >
-          {stickerTypes.map((type) => (
-            <span
-              key={type}
-              aria-hidden
-              style={{ "--t": `var(--type-${type})` } as CSSProperties}
-              className="sticker type-tint size-20 rounded-lg"
-            />
-          ))}
-        </Specimen>
-        <Specimen
-          label="empty-slot and bubble"
-          note="A free slot, and the small picked mark"
-          ground="ground"
-        >
-          <span aria-hidden className="empty-slot size-20 rounded-lg" />
-          <span aria-hidden className="bg-action bubble size-7 rounded-full" />
-        </Specimen>
-      </GalleryGroup>
-      <GalleryGroup title="Shadows" columns={1}>
-        <Specimen label="Shadow steps" ground="ground" className="gap-6 p-6">
-          {shadows.map((shadow) => (
-            <span
-              key={shadow.name}
-              className={cn(
-                "bg-surface flex h-20 w-44 flex-col justify-center rounded-lg px-4",
-                shadow.className,
-              )}
-            >
-              <span className="copy-strong">{shadow.name}</span>
-              <span className="text-ink-2 copy-meta">{shadow.use}</span>
-            </span>
-          ))}
-        </Specimen>
-      </GalleryGroup>
-    </GallerySection>
-  </>
+const Colours = () => (
+  <GallerySection
+    id="colours"
+    title="Colours"
+    description="One palette for the whole app. Each colour has one job."
+  >
+    <GalleryGroup title="Grounds and surfaces" columns={1}>
+      <SwatchRow swatches={grounds} />
+    </GalleryGroup>
+    <GalleryGroup title="Ink and lines" columns={1}>
+      <SwatchRow swatches={inks} />
+    </GalleryGroup>
+    <GalleryGroup title="Action and selection" columns={1}>
+      <SwatchRow swatches={actions} />
+    </GalleryGroup>
+    <GalleryGroup title="Meanings" columns={1}>
+      <SwatchRow swatches={meanings} />
+    </GalleryGroup>
+  </GallerySection>
 );
+
+const Type = () => (
+  <GallerySection
+    id="type"
+    title="Type"
+    description="Baloo 2 for headings and names, Nunito for everything you operate."
+  >
+    <GalleryGroup title="Titles (Baloo 2)" columns={1}>
+      <Specimen label="Title steps" className="flex-col items-start gap-4">
+        {titles.map((title) => (
+          <p key={title.name} className="flex flex-wrap items-baseline gap-3">
+            <span className={title.className}>{title.sample}</span>
+            <span className="text-ink-2 copy-meta">{title.name}</span>
+          </p>
+        ))}
+      </Specimen>
+    </GalleryGroup>
+    <GalleryGroup title="Text (Nunito)" columns={1}>
+      <Specimen
+        label="Text styles"
+        note="Four sizes: 12, 13, 15 and 17"
+        className="flex-col items-start gap-2"
+      >
+        {bodies.map((body) => (
+          <p key={body.name} className="flex flex-wrap items-baseline gap-3">
+            <span className={body.className}>{body.use}</span>
+            <span className="text-ink-2 copy-meta">{body.name}</span>
+          </p>
+        ))}
+      </Specimen>
+    </GalleryGroup>
+  </GallerySection>
+);
+
+const Edges = () => (
+  <GallerySection
+    id="edges"
+    title="Edges and shadows"
+    description="Sections are flat. A small edge means you can open it. Only the main action lifts."
+  >
+    <GalleryGroup title="Stickers">
+      <Specimen
+        label="sticker + type-tint"
+        note="An owned Pokémon, tinted by its type"
+        ground="ground"
+      >
+        {stickerTypes.map((type) => (
+          <span
+            key={type}
+            aria-hidden
+            style={{ "--t": `var(--type-${type})` } as CSSProperties}
+            className="sticker type-tint size-20 rounded-lg"
+          />
+        ))}
+      </Specimen>
+      <Specimen
+        label="empty-slot and bubble"
+        note="A free slot, and the small picked mark"
+        ground="ground"
+      >
+        <span aria-hidden className="empty-slot size-20 rounded-lg" />
+        <span aria-hidden className="bg-action bubble size-7 rounded-full" />
+      </Specimen>
+    </GalleryGroup>
+    <GalleryGroup title="Shadows" columns={1}>
+      <Specimen label="Shadow steps" ground="ground" className="gap-6 p-6">
+        {shadows.map((shadow) => (
+          <span
+            key={shadow.name}
+            className={cn(
+              "bg-surface flex h-20 w-44 flex-col justify-center rounded-lg px-4",
+              shadow.className,
+            )}
+          >
+            <span className="copy-strong">{shadow.name}</span>
+            <span className="text-ink-2 copy-meta">{shadow.use}</span>
+          </span>
+        ))}
+      </Specimen>
+    </GalleryGroup>
+  </GallerySection>
+);
+
+/* What every component is made of, each with a place beside the families. */
+export const foundations = [
+  { id: "colours", title: "Colours", Content: Colours },
+  { id: "type", title: "Type", Content: Type },
+  { id: "edges", title: "Edges and shadows", Content: Edges },
+] as const;

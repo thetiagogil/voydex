@@ -253,8 +253,10 @@ pattern:
 5. Add a new visual or behavioral variant only for a materially different
    contract. Record the reason in the design system and keep the shared
    foundation aligned where the contracts still overlap.
-6. A new shared component gets its row in the skill's family file in the
-   same change; `npm run components:check` fails until it has one. The pull
+6. A new shared component gets its row in the component catalogue
+   (`src/features/system/catalogue/data`) in the same change, then
+   `npm run components:build`; `npm run components:check` fails until both
+   are done. The pull
    request's Components section names what was reused, extended and added.
 
 Review UI changes against both the target view and the chosen reference view.

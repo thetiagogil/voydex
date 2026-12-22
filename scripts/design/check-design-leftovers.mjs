@@ -222,6 +222,10 @@ const sourceRules = [
   {
     label: "Button link variant (words that go somewhere are a TextLink)",
     pattern: /variant(?:=|:\s*)"link"/,
+    /* The catalogue names it as what never to use. */
+    allow: [
+      path.join("src", "features", "system", "catalogue", "data", "actions.ts"),
+    ],
   },
   {
     label:
@@ -337,7 +341,8 @@ const sourceRules = [
         "system",
         "components",
         "gallery",
-        "gallery-marks.tsx",
+        "samples",
+        "label-samples.tsx",
       ),
     ],
   },

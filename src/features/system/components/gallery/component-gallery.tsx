@@ -1,70 +1,81 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+
 import { PageBand } from "@/shared/components/page/page-band";
 import { PageHeader } from "@/shared/components/page/page-header";
-import { TextLink } from "@/shared/components/actions/text-link";
 
-import { GalleryActions } from "./gallery-actions";
-import { GalleryCards } from "./gallery-cards";
-import { GalleryChoices } from "./gallery-choices";
-import { GalleryFields } from "./gallery-fields";
-import { GalleryFoundations } from "./gallery-foundations";
-import { GalleryIcons } from "./gallery-icons";
-import { GalleryMarks } from "./gallery-marks";
-import { GalleryOverlays } from "./gallery-overlays";
+import { catalogue } from "../../catalogue/data/catalogue";
+import { readAddress } from "./gallery-address";
+import { GalleryFamily } from "./gallery-family";
+import { foundations } from "./gallery-foundations";
+import { GalleryNav } from "./gallery-nav";
+import { GalleryFrame } from "./gallery-phone";
+import { GalleryPiece } from "./gallery-piece";
+import { findSample } from "./samples/gallery-samples";
 
-const families = [
-  { id: "colours", label: "Colours" },
-  { id: "type", label: "Type" },
-  { id: "edges", label: "Edges and shadows" },
-  { id: "buttons", label: "Buttons" },
-  { id: "links", label: "Text links" },
-  { id: "switches", label: "Switches and tabs" },
-  { id: "chips", label: "Chips and choices" },
-  { id: "labels", label: "Labels and marks" },
-  { id: "icons", label: "Icons" },
-  { id: "feedback", label: "Progress and messages" },
-  { id: "heads", label: "Section heads" },
-  { id: "cards", label: "Cards" },
-  { id: "fields", label: "Fields" },
-  { id: "toolbars", label: "Toolbars" },
-  { id: "overlays", label: "Overlays" },
-];
+/* The families, then what every one of them is drawn with. */
+const places = [...catalogue, ...foundations];
+
+const findPiece = (id: string | null) => {
+  const family = catalogue.find(({ entries }) =>
+    entries.some((entry) => entry.id === id),
+  );
+  const entry = family?.entries.find((row) => row.id === id);
+
+  return family && entry ? { entry, family } : null;
+};
+
+const GalleryView = () => {
+  const address = readAddress(useSearchParams());
+  const framed = address.frame ? findSample(address.frame) : undefined;
+
+  if (address.frame && framed) {
+    return (
+      <GalleryFrame id={address.frame} look={address.look} sample={framed} />
+    );
+  }
+
+  const piece = findPiece(address.piece);
+  const foundation = foundations.find(({ id }) => id === address.family);
+  const family =
+    piece?.family ??
+    catalogue.find(({ id }) => id === address.family) ??
+    catalogue[0];
+
+  return (
+    <main className="flex flex-col gap-6 pb-16 [--bar-h:0rem] [--page-width:100rem]">
+      <PageBand>
+        <PageHeader title="Component gallery" />
+      </PageBand>
+      <div className="page-column grid grid-cols-1 gap-x-10 gap-y-6 lg:grid-cols-[13rem_minmax(0,1fr)]">
+        <GalleryNav
+          places={places}
+          current={piece ? family.id : (foundation ?? family).id}
+        />
+        <div className="min-w-0">
+          {piece ? (
+            <GalleryPiece key={piece.entry.id} {...piece} />
+          ) : foundation ? (
+            <foundation.Content />
+          ) : (
+            <GalleryFamily family={family} levelId={address.level} />
+          )}
+        </div>
+      </div>
+    </main>
+  );
+};
 
 /*
- * Every shared component as it looks today, family by family, each on the
- * ground it meets. The redesign reviews and changes one family at a time
- * here before it reaches a screen. Shown only while developing; product
- * pieces (a Pokémon's card, a Play's card, the bars) stay on their pages.
+ * The catalogue of shared components, drawn: the 11 families agents read in
+ * the voydex-components skill, one at a time as pictures, and each piece on
+ * its own with a switch for its looks. A change to a piece is reviewed here
+ * before it reaches a screen. Shown only while developing.
  */
 export const ComponentGallery = () => (
-  <main className="flex flex-col gap-8 pb-16 [--bar-h:0rem]">
-    <PageBand>
-      <PageHeader
-        title="Component gallery"
-        description="Every shared component as it is today. Only shown while developing."
-      />
-    </PageBand>
-    <div className="page-column grid gap-10 lg:grid-cols-[13rem_minmax(0,1fr)]">
-      <nav aria-label="Families" className="lg:sticky-column">
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 lg:flex-col">
-          {families.map((family) => (
-            <li key={family.id}>
-              <TextLink href={`#${family.id}`} tone="quiet" standalone>
-                {family.label}
-              </TextLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <div className="flex min-w-0 flex-col gap-14">
-        <GalleryFoundations />
-        <GalleryActions />
-        <GalleryChoices />
-        <GalleryMarks />
-        <GalleryIcons />
-        <GalleryCards />
-        <GalleryFields />
-        <GalleryOverlays />
-      </div>
-    </div>
-  </main>
+  <Suspense>
+    <GalleryView />
+  </Suspense>
 );
