@@ -16,11 +16,17 @@ Same job, one component. A screen places components and nothing else: on a
 shared component it may set margins, widths, grid and flex placement, order
 and `hidden`, never a corner, height, size, padding, edge, fill, text, font
 or shadow. When a component can't do what a screen needs, the component
-gets the option (a variant, a size, a slot) and its specimen in the dev-only
-`/gallery` (`src/features/system/components/gallery/`).
+gets the option (a variant, a size, a slot), in its catalogue row and in its
+sample in the dev-only `/gallery`.
 
 Where things live:
 
+- **The catalogue**, `src/features/system/catalogue/data/<family>.ts`: one
+  row per job, and the only place the list is written. It draws the gallery
+  and writes the family files below, which are never edited by hand.
+- **The gallery**, `src/features/system/components/gallery/`: each row with
+  its live looks (`samples/<family>-samples.tsx`, by the row's `id`), on a
+  desktop and in a 390px phone window. `npm run dev`, then `/gallery`.
 - **Primitives**, `src/shared/components/ui`: one per job, edited in place
   for looks, variants and sizes. Never wrapped in a second component that
   redoes the look. No product logic.
@@ -28,7 +34,7 @@ Where things live:
   pieces built on the primitives, one folder for each of the first nine
   families below: `actions`, `fields`, `choices`, `overlays`, `surfaces`,
   `rows`, `labels`, `tips` and `page`. A file sits in the family whose
-  reference file lists its component. Nothing sits directly in
+  catalogue file lists its component. Nothing sits directly in
   `src/shared/components`.
 - **Pokémon and game pieces**, `src/modules/reference/features/*/components`.
 - **Mainline pieces** shared by Plays, Plans, Collection and Statistics,
@@ -36,12 +42,18 @@ Where things live:
 
 ## Before you build
 
-1. Find the job in the family files below, by what it does, not by its name.
+1. Find the job, by what it does, not by its name:
+   `npm run components:find "pick one of a few"` prints the best few pieces
+   with their options, phone note and file, or read the family file below.
 2. Use that component with an existing variant and size.
-3. Missing an option? Add it to that component and its gallery specimen.
-4. A new job? One new component in the right folder above, and its row in
-   the right family file, in the same change. `npm run components:check`
-   fails until it is listed.
+3. Missing an option? Add it to that component, its catalogue row and its
+   gallery sample.
+4. A new job? One new component in the right folder above and, in the same
+   change, its row in the family's catalogue file (the job, the names, the
+   options, what a phone changes or "Same on a phone.", what never to use)
+   and a sample under the row's `id`. Then `npm run components:build`
+   writes the family files. `npm run components:check` fails until the row
+   is there and the files match.
 5. Restyle its siblings with it, or say they now differ.
 6. The pull request's **Components** section names what was reused,
    extended and added.
@@ -78,13 +90,14 @@ sheets, `rounded-sm` (14px) for inset rows.
 | Pokémon and games   | [pokemon-and-games.md](references/pokemon-and-games.md) | Cards, avatars, slots, types, covers, moves             |
 | Mainline pieces     | [mainline.md](references/mainline.md)                   | Play rows, team strips, matchups, rule fields, sheets   |
 
-Each row says the job, the component, its variants and sizes, and what
-never to use instead. A screen that needs a job not listed adds the
-component and its row.
+Each row says the job, the component, its variants and sizes, what changes
+on a phone, and what never to use instead. A screen that needs a job not
+listed adds the component and its row.
 
 ## Checks
 
-- `npm run components:check` (in `npm run verify`): every exported
+- `npm run components:check` (in `npm run verify`): the family files match
+  the catalogue (`npm run components:build` writes them), every exported
   component in the four folders above is named in one of these files, and
   every component a row names still exists. A file of
   `src/shared/components` outside its family's folder fails too.

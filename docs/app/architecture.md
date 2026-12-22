@@ -446,9 +446,11 @@ sit beside the tests that use them.
 | A unit test                                     | Next to the file it tests         |
 | An end-to-end test                              | `e2e/`                            |
 
-A shared component's `<family>` is the one whose reference file in the
-`voydex-components` skill lists it; `components:check` fails on a file in any
-other folder.
+A shared component's `<family>` is the one whose file in the component
+catalogue (`src/features/system/catalogue/data`) lists it; `components:check`
+fails on a file in any other folder. The catalogue writes the
+`voydex-components` skill's list and draws the dev-only gallery, and only
+those two read it.
 
 `domain/` stays only in `reference`; `shell/` and `views/` stay only in the
 Play Hub; `styles/` holds only the Pokémon type colour tokens.

@@ -22,9 +22,12 @@ phone; run it before merging a UI change
 (`npx playwright test e2e/app/same-job.spec.ts`).
 `copy:check` fails on a semicolon in app text or in the text a seed gives
 the app.
-`components:check` fails when a shared component is missing from the
-`voydex-components` skill's list, when the list names one that is gone, or when
-a shared component's file is not in its family's folder. `knip` fails
+`components:check` fails when the `voydex-components` skill's list is out of
+date with the catalogue it is written from (`npm run components:build` writes
+it), when a shared component is missing from the list, when the list names one
+that is gone, or when a shared component's file is not in its family's folder.
+The gallery's own browser test, `e2e/app/gallery.spec.ts`, runs on the dev
+server only and skips itself on a build. `knip` fails
 on a file, export, type or package nothing uses; its settings are in
 `knip.json` (the vendored primitives under `src/shared/components/ui` and the
 generated database types may keep unused exports, and the Supabase CLI and
