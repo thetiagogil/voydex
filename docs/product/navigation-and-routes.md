@@ -140,7 +140,9 @@ log-in pages beside it. Everything else is the app.
 - **The trainer step** (a new device, or one whose data was cleared) is
   the only screen before the app opens that asks something, so it has
   its own way out: Back home, beside Continue, to the front page. Opening
-  `/app` again shows the step again until it is saved.
+  `/app` again shows the step again until it is saved. A new device shows it
+  at once and gets ready behind it (`DeviceGate`): Continue before it is ready
+  shows the start screen until then.
 - **The start screen:** the app's pages (`/app`, `/app/settings`, `/app/you`
   and everything under them) open on this device's data behind one short
   start screen, alone on the page with no bars, while its database opens

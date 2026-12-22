@@ -5,6 +5,7 @@ import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { DeviceProblemState } from "@/features/system/components/device-problem-state";
 import { DeviceStartState } from "@/features/system/components/device-start-state";
 import { OldGameDataNotice } from "@/features/system/components/old-game-data-notice";
+import { useAuthSession } from "@/platform/local-db/account-session";
 import { isAccountOpenPending } from "@/platform/local-db/account-runner";
 import { watchBackgroundDownloads } from "@/platform/local-db/game-downloads";
 import { listenForInstallPrompt } from "@/platform/local-db/install-prompt";
@@ -12,6 +13,7 @@ import {
   LocalDbProvider,
   useLocalDb,
 } from "@/platform/local-db/local-db-context";
+import { isDeviceNew } from "@/platform/local-db/start-local-db";
 import { keepPagesReady } from "@/platform/local-db/page-reads";
 import {
   useOpenLocalDb,
@@ -43,6 +45,9 @@ const StartFrame = ({ children }: { children: ReactNode }) => (
  * and a device still on older game data (an update that didn't go in) says
  * so, with a way to try again (`OldGameDataNotice`).
  *
+ * A new device asks who you are meanwhile (`newDeviceStep`, the trainer
+ * step) instead of making you wait for its setup first.
+ *
  * `prepare` gets the pages ready (the app's tabs): the start screen waits
  * until it settles (Mainline settles once Home is ready and reads the
  * other tabs behind it), so changing tabs rarely waits on the device. It
@@ -51,9 +56,18 @@ const StartFrame = ({ children }: { children: ReactNode }) => (
  */
 export const DeviceGate = ({
   children,
+  newDeviceStep,
   prepare,
 }: {
   children: ReactNode;
+  /*
+   * What a new device asks while it gets ready (your trainer), in place of
+   * the start screen: it stays until `onDone`, even once the device is open.
+   */
+  newDeviceStep?: (step: {
+    onDone: () => void;
+    start: { opening: boolean; screen: ReactNode };
+  }) => ReactNode;
   prepare?: PreparePages;
 }) => {
   /*
@@ -62,6 +76,16 @@ export const DeviceGate = ({
    * bar, not here too.
    */
   const [withAccount] = useState(isAccountOpenPending);
+  /* Its step is still to answer. */
+  const [isNew, setIsNew] = useState(false);
+  /* Logged in, the account brings its own trainer: nothing to ask. */
+  const isLoggedOut = useAuthSession() === null;
+
+  /* Before `useOpenLocalDb`: opening the device makes its database. */
+  useEffect(() => {
+    void isDeviceNew().then(setIsNew);
+  }, []);
+
   const { retry, startFresh, state } = useOpenLocalDb({
     prepare,
     readPagesLater: withAccount,
@@ -72,6 +96,16 @@ export const DeviceGate = ({
   useEffect(listenForInstallPrompt, []);
   useEffect(() => (opened ? watchBackgroundDownloads() : undefined), [opened]);
 
+  const startScreen = (
+    <DeviceStartState
+      pages={
+        state.status === "open" || (state.status === "opening" && state.pages)
+      }
+      step={state.status === "opening" ? state.step : null}
+      withAccount={withAccount}
+    />
+  );
+
   return (
     <Suspense
       fallback={
@@ -80,14 +114,15 @@ export const DeviceGate = ({
         </StartFrame>
       }
     >
-      {state.status === "opening" ? (
+      {isNew && isLoggedOut && newDeviceStep && state.status !== "failed" ? (
         <StartFrame>
-          <DeviceStartState
-            pages={state.pages}
-            step={state.step}
-            withAccount={withAccount}
-          />
+          {newDeviceStep({
+            onDone: () => setIsNew(false),
+            start: { opening: !opened, screen: startScreen },
+          })}
         </StartFrame>
+      ) : state.status === "opening" ? (
+        <StartFrame>{startScreen}</StartFrame>
       ) : state.status === "failed" ? (
         <StartFrame>
           <DeviceProblemState

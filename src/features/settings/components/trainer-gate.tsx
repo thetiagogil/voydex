@@ -7,6 +7,7 @@ import {
   readTrainerSetup,
   type TrainerSetup as TrainerSetupData,
 } from "@/features/settings/client/trainer-setup-query";
+import { getNewDeviceIconChoices } from "@/features/settings/client/profile-icon-choices-query";
 import { useAuthSession } from "@/platform/local-db/account-session";
 import { subscribeLocalSaves } from "@/platform/local-db/local-db-context";
 import {
@@ -52,6 +53,42 @@ const rememberReady = (owner: string | null) => {
   } catch {
     /* Storage refused: the next visit checks first. */
   }
+};
+
+const newDeviceProfile = {
+  defaultTrainerName: null,
+  displayName: null,
+  iconFormId: null,
+};
+
+/*
+ * The trainer step on a new device: it has no trainer for sure, so the step
+ * shows at once and the device gets ready behind it. The save waits for the
+ * device, and the app opens once its pages are read.
+ */
+export const NewDeviceTrainer = ({
+  onDone,
+  prepare,
+  start,
+}: {
+  onDone: () => void;
+  prepare: () => Promise<void>;
+  start: { opening: boolean; screen: ReactNode };
+}) => {
+  const [choices] = useState(getNewDeviceIconChoices);
+
+  return (
+    <TrainerSetup
+      choices={choices}
+      profile={newDeviceProfile}
+      start={start}
+      onDone={async () => {
+        await prepare().catch(() => undefined);
+        rememberReady("device");
+        onDone();
+      }}
+    />
+  );
 };
 
 /*

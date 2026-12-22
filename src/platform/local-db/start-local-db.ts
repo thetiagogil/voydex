@@ -59,6 +59,21 @@ export const startLocalDb = async ({
 };
 
 /*
+ * Whether this device holds no Voydex data at all: a first visit. Asked
+ * before the database starts, which makes it. A browser that can't say
+ * counts as not new.
+ */
+export const isDeviceNew = async () => {
+  try {
+    const databases = await indexedDB.databases();
+
+    return !databases.some(({ name }) => name === indexedDbName);
+  } catch {
+    return false;
+  }
+};
+
+/*
  * Deletes every Voydex row on this device. The database must be closed
  * first; the caller confirms with the user.
  */

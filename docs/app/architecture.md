@@ -544,7 +544,7 @@ src/platform/local-db/
 
 The app's layout wraps the app's frame and every app page in the device gate
 (`src/features/system/components/device-gate.tsx`): one short start screen,
-alone on the page with no bars,
+alone on the page with no bars (on a new device, the trainer step instead),
 while the database opens and Home gets ready (`AppDeviceGate` passes
 Mainline's tab reads; the app shows once Home is read, with a 30-second guard, and the other tabs get ready in the
 background), then the page; or a screen for offline on a new
