@@ -376,6 +376,14 @@ sources remain authoritative for game-specific mechanics and availability.
   first generation that has the new value (Flamethrower 90 starts in
   Generation VI). Let's Go and Legends: Arceus values that differ from their
   generation are version-group overrides, never generation rows.
+- Base stats follow the same rule: where one game differs from its
+  generation, `reference.pokemon_version_group_attributes` holds that game's
+  six stats, on its base version group (an expansion reads its base game's).
+  Legends: Z-A raises Meditite's Attack to 56 and Medicham's to 84, where
+  Scarlet / Violet keeps 40 and 60 (each game's own personal data, pgTAP 995).
+- The Primals' training values have their own Legends: Z-A rows (catch rate
+  45, base experience 385), since Mega Dimension brings them back. Rows start
+  at a base group, so they sit on Legends: Z-A.
 - Legends: Arceus moves have three styles in `reference.move_style_attributes`
   (game data, every value checked against Bulbapedia): power and accuracy per
   style, what each adds to the user's and the target's wait for their next

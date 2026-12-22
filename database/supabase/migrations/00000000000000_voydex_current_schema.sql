@@ -2318,6 +2318,35 @@ COMMENT ON COLUMN reference.move_boss_attributes.execution_frames IS 'Frames (30
 COMMENT ON COLUMN reference.move_boss_attributes.hits IS 'How many times the move hits each use, each hit at its power.';
 
 -- ============================================================================
+-- Source: database/schema/02_reference/01_tables/059_pokemon_version_group_attributes.sql
+-- ============================================================================
+-- ============================================================================
+-- Table: reference.pokemon_version_group_attributes
+-- Base stats that one version group changes against the generation row.
+-- ============================================================================
+CREATE TABLE reference.pokemon_version_group_attributes (
+    species_id integer NOT NULL,
+    form_id integer NOT NULL,
+    version_group_id integer NOT NULL REFERENCES reference.version_groups (id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    base_hp integer NOT NULL,
+    base_attack integer NOT NULL,
+    base_defense integer NOT NULL,
+    base_special_attack integer NOT NULL,
+    base_special_defense integer NOT NULL,
+    base_speed integer NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT NOW(),
+    CONSTRAINT pokemon_version_group_attributes_primary_key PRIMARY KEY (species_id, form_id, version_group_id),
+    CONSTRAINT pokemon_version_group_attributes_form_fkey FOREIGN KEY (species_id, form_id) REFERENCES reference.pokemon_forms (species_id, id) ON UPDATE CASCADE ON DELETE RESTRICT,
+    CONSTRAINT pokemon_version_group_attributes_base_stats_check CHECK (base_hp BETWEEN 1 AND 255 AND base_attack BETWEEN 1 AND 255 AND base_defense BETWEEN 1 AND 255 AND base_special_attack BETWEEN 1 AND 255 AND base_special_defense BETWEEN 1 AND 255 AND base_speed BETWEEN 1 AND 255)
+);
+
+CREATE INDEX pokemon_version_group_attributes_form_idx ON reference.pokemon_version_group_attributes (form_id, version_group_id);
+
+COMMENT ON TABLE reference.pokemon_version_group_attributes IS 'A form''s base stats in one game, where they differ from its generation row (Medicham''s Attack in Legends: Z-A). A row replaces the generation row''s stats for that version group only.';
+
+COMMENT ON COLUMN reference.pokemon_version_group_attributes.version_group_id IS 'The game''s own version group. An expansion reads its base game''s row.';
+
+-- ============================================================================
 -- Source: database/schema/02_reference/02_policies/001_read_policies.sql
 -- ============================================================================
 -- ============================================================================
@@ -2457,6 +2486,8 @@ ALTER TABLE reference.pokemon_fixed_tera_types ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.pokemon_attributes ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE reference.pokemon_version_group_attributes ENABLE ROW LEVEL SECURITY;
+
 ALTER TABLE reference.growth_rates ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE reference.pokemon_training_attributes ENABLE ROW LEVEL SECURITY;
@@ -2490,6 +2521,8 @@ REVOKE ALL ON TABLE reference.pokemon_battle_form_bases FROM anon, authenticated
 REVOKE ALL ON TABLE reference.pokemon_fixed_tera_types FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.pokemon_attributes FROM anon, authenticated;
+
+REVOKE ALL ON TABLE reference.pokemon_version_group_attributes FROM anon, authenticated;
 
 REVOKE ALL ON TABLE reference.growth_rates FROM anon, authenticated;
 
@@ -2525,6 +2558,8 @@ GRANT SELECT ON TABLE reference.pokemon_fixed_tera_types TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.pokemon_attributes TO anon, authenticated;
 
+GRANT SELECT ON TABLE reference.pokemon_version_group_attributes TO anon, authenticated;
+
 GRANT SELECT ON TABLE reference.growth_rates TO anon, authenticated;
 
 GRANT SELECT ON TABLE reference.pokemon_training_attributes TO anon, authenticated;
@@ -2558,6 +2593,8 @@ GRANT ALL ON TABLE reference.pokemon_battle_form_bases TO service_role;
 GRANT ALL ON TABLE reference.pokemon_fixed_tera_types TO service_role;
 
 GRANT ALL ON TABLE reference.pokemon_attributes TO service_role;
+
+GRANT ALL ON TABLE reference.pokemon_version_group_attributes TO service_role;
 
 GRANT ALL ON TABLE reference.growth_rates TO service_role;
 
@@ -2620,6 +2657,10 @@ CREATE POLICY pokemon_fixed_tera_types_read_all ON reference.pokemon_fixed_tera_
     USING (TRUE);
 
 CREATE POLICY pokemon_attributes_read_all ON reference.pokemon_attributes
+    FOR SELECT TO anon, authenticated
+    USING (TRUE);
+
+CREATE POLICY pokemon_version_group_attributes_read_all ON reference.pokemon_version_group_attributes
     FOR SELECT TO anon, authenticated
     USING (TRUE);
 

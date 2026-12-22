@@ -15,6 +15,8 @@ import {
   type BattleType,
   type ZMoveSourceReference,
 } from "@/modules/reference/features/pokemon/data/battle-mechanics";
+import { applyBaseStatOverrides } from "@/modules/reference/features/pokemon/data/base-stat-overrides";
+import { readBaseStatOverrides } from "@/modules/reference/features/pokemon/server/base-stat-override-reader";
 import { formItemRuleAppliesHere } from "@/modules/reference/features/pokemon/server/form-class-reader";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 import type { ReferenceRow } from "@/shared/types/database-helpers";
@@ -458,6 +460,7 @@ export const readBattleReference = async (
     gMaxResult,
     zSources,
     maxMovesResult,
+    baseStatOverrides,
   ] = await Promise.all([
     supabase
       .schema("reference")
@@ -494,6 +497,7 @@ export const readBattleReference = async (
           .select("id, name, slug")
           .eq("move_kind_id", maxMoveKindId)
       : null,
+    readBaseStatOverrides(supabase, { versionGroupId }),
   ]);
 
   if (
@@ -507,7 +511,11 @@ export const readBattleReference = async (
   }
 
   const attributesByFormId = firstById(
-    attributesResult.data ?? [],
+    applyBaseStatOverrides(
+      attributesResult.data ?? [],
+      baseStatOverrides,
+      versionGroupId,
+    ),
     (row) => row.form_id,
   );
   const requirements = (requirementsResult.data ?? []).filter((row) =>

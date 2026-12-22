@@ -64,6 +64,7 @@ export const buildMainlinePlayTeamPlanSummary = (
     plannedMembers,
     roster,
     evolutionEdges,
+    plannedReferences.mechanics.context,
   );
   const guideSource: TeamPlanGuideSource = plannedReferences.guide ?? {
     ...emptyTeamPlanGuideSource,

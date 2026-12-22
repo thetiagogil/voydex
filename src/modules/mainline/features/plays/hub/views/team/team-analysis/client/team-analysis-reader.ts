@@ -1,6 +1,8 @@
 import { getMainlinePlayTeamMoveIds } from "@/modules/mainline/features/plays/hub/data/team-member-mappers";
 import type { MainlinePlayTeamAnalysisRows } from "@/modules/mainline/features/plays/hub/views/team/team-analysis/types";
+import { applyBaseStatOverrides } from "@/modules/reference/features/pokemon/data/base-stat-overrides";
 import { applyMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/data/move-attribute-overrides";
+import { readBaseStatOverrides } from "@/modules/reference/features/pokemon/server/base-stat-override-reader";
 import { readMoveVersionGroupOverrides } from "@/modules/reference/features/pokemon/server/move-override-reader";
 import type { ServerSupabaseClient } from "@/platform/supabase/server-client";
 import { uniqueNumberIds } from "@/shared/utils/collections";
@@ -56,32 +58,38 @@ export const readMainlinePlayTeamAnalysisRows = async (
     };
   }
 
-  const [attributesResult, moveAttributesResult, typesResult, moveOverrides] =
-    await Promise.all([
-      supabase
-        .schema("reference")
-        .from("pokemon_attributes")
-        .select("*")
-        .in("form_id", formIds.length ? formIds : [-1])
-        .lte("generation_start_id", generationId)
-        .order("form_id", { ascending: true })
-        .order("generation_start_id", { ascending: false }),
-      supabase
-        .schema("reference")
-        .from("move_attributes")
-        .select("*")
-        .in("move_id", moveIds.length ? moveIds : [-1])
-        .lte("generation_start_id", generationId)
-        .order("move_id", { ascending: true })
-        .order("generation_start_id", { ascending: false }),
-      supabase
-        .schema("reference")
-        .from("types")
-        .select("*")
-        .lte("introduced_generation_id", generationId)
-        .order("sort_order", { ascending: true }),
-      readMoveVersionGroupOverrides(supabase, { moveIds, versionGroupId }),
-    ]);
+  const [
+    attributesResult,
+    moveAttributesResult,
+    typesResult,
+    moveOverrides,
+    baseStatOverrides,
+  ] = await Promise.all([
+    supabase
+      .schema("reference")
+      .from("pokemon_attributes")
+      .select("*")
+      .in("form_id", formIds.length ? formIds : [-1])
+      .lte("generation_start_id", generationId)
+      .order("form_id", { ascending: true })
+      .order("generation_start_id", { ascending: false }),
+    supabase
+      .schema("reference")
+      .from("move_attributes")
+      .select("*")
+      .in("move_id", moveIds.length ? moveIds : [-1])
+      .lte("generation_start_id", generationId)
+      .order("move_id", { ascending: true })
+      .order("generation_start_id", { ascending: false }),
+    supabase
+      .schema("reference")
+      .from("types")
+      .select("*")
+      .lte("introduced_generation_id", generationId)
+      .order("sort_order", { ascending: true }),
+    readMoveVersionGroupOverrides(supabase, { moveIds, versionGroupId }),
+    readBaseStatOverrides(supabase, { versionGroupId }),
+  ]);
 
   if (
     attributesResult.error ||
@@ -95,7 +103,11 @@ export const readMainlinePlayTeamAnalysisRows = async (
     generation,
     teamRows: {
       abilityAttributes: [],
-      attributes: attributesResult.data ?? [],
+      attributes: applyBaseStatOverrides(
+        attributesResult.data ?? [],
+        baseStatOverrides,
+        versionGroupId,
+      ),
       evolutionEdges: [],
       members,
       moveAttributes: applyMoveVersionGroupOverrides(

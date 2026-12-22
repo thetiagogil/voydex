@@ -11,6 +11,7 @@ import {
   getScopedLearnsets,
   getScopedPokedexEntries,
 } from "@/modules/mainline/features/codex/pokemon/detail/data/pokemon-detail-scoped-rows";
+import { applyBaseStatOverrides } from "@/modules/reference/features/pokemon/data/base-stat-overrides";
 import { resolveVersionGroupMechanics } from "@/modules/reference/features/games/domain/game-mechanics";
 import type {
   PokemonDetailData,
@@ -63,6 +64,25 @@ const getGenerationForms = (
   });
 };
 
+/* The open form with the stats the open game gives it. */
+const withGameBaseStats = (
+  form: PokemonGenerationFormSummary | null,
+  data: PokemonDetailData,
+  { versionGroup }: PokemonDetailVersionGroupScope,
+): PokemonGenerationFormSummary | null => {
+  if (!form?.attributes) {
+    return form;
+  }
+
+  const [attributes = form.attributes] = applyBaseStatOverrides(
+    [form.attributes],
+    data.baseStatOverrides,
+    versionGroup.id,
+  );
+
+  return { ...form, attributes };
+};
+
 /*
  * Reads the entry in one base version group (Sword and Shield, its
  * expansions included). Null when the Pokémon doesn't exist yet in that
@@ -91,7 +111,11 @@ export const resolvePokemonDetailScope = (
             return link.formId === candidate.form.id;
           });
         });
-    const form = getDefaultForm(forms, params.form);
+    const form = withGameBaseStats(
+      getDefaultForm(forms, params.form),
+      data,
+      versionGroup,
+    );
     // A battle form's rows are those of the stored form that reaches it.
     const rowsFormIn = (scope: PokemonDetailVersionGroupScope) =>
       getRowsForm(generation, scope, form);

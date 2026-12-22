@@ -1679,11 +1679,15 @@ export function assertPokemonTrainingAttributeRows(context, tableRows) {
     }
     baseFormIds.get(row.battle_form_id).push(row.base_form_id);
   }
-  /* The base groups each battle mechanic reaches (see the reference game mechanics contract). */
+  /*
+   * The base groups each battle mechanic reaches (see the reference game
+   * mechanics contract). Training rows start at a base group, so Legends: Z-A
+   * (26) stands for Mega Dimension, where Primal Reversion is.
+   */
   const mechanicGroupIds = {
     dynamax: new Set([18]),
     "mega-evolution": new Set([13, 14, 15, 16, 17, 26]),
-    "primal-reversion": new Set([14, 15, 16]),
+    "primal-reversion": new Set([14, 15, 16, 26]),
     "ultra-burst": new Set([16]),
   };
   const mechanicByFormId = new Map(
@@ -1703,9 +1707,9 @@ export function assertPokemonTrainingAttributeRows(context, tableRows) {
   const growthRateIds = new Set(
     (tableRows.get("reference.growth_rates") ?? []).map(({ row }) => row.id),
   );
-  if (rows.length !== 4548) {
+  if (rows.length !== 4550) {
     context.errors.push(
-      `reference.pokemon_training_attributes: expected 4548 curated training rows, got ${rows.length}.`,
+      `reference.pokemon_training_attributes: expected 4550 curated training rows, got ${rows.length}.`,
     );
   }
   addCompositeDuplicateErrors(

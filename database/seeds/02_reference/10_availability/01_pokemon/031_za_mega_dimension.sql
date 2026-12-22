@@ -249,6 +249,8 @@ VALUES
   (848, 84800, 27, NULL, 1, NULL),
   -- #0103 Toxtricity - Native Encounter
   (849, 84900, 27, NULL, 1, NULL),
+  -- #0103 Toxtricity (Low Key) - Native Encounter
+  (849, 84901, 27, NULL, 1, NULL),
   -- #0104 Shroodle - Native Encounter
   (944, 94400, 27, NULL, 1, NULL),
   -- #0105 Grafaiai - Native Encounter
@@ -261,6 +263,8 @@ VALUES
   (439, 43900, 27, NULL, 1, NULL),
   -- #0109 Mr. Mime - Native Encounter
   (122, 12200, 27, NULL, 1, NULL),
+  -- #0109 Galarian Mr. Mime - Native Encounter
+  (122, 12201, 27, NULL, 1, NULL),
   -- #0110 Mr. Rime - Native Encounter
   (866, 86600, 27, NULL, 1, NULL),
   -- #0111 Foongus - Native Encounter

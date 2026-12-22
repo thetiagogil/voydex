@@ -25,6 +25,8 @@ export type Pokedex = ReferenceRow<"pokedex">;
 export type PokedexEntry = ReferenceRow<"pokedex_entries">;
 export type PokemonPokedexText = ReferenceRow<"pokemon_pokedex_texts">;
 export type PokemonAttributes = ReferenceRow<"pokemon_attributes">;
+export type PokemonVersionGroupAttributes =
+  ReferenceRow<"pokemon_version_group_attributes">;
 
 export type PokemonTrainingAttributes =
   ReferenceRow<"pokemon_training_attributes">;

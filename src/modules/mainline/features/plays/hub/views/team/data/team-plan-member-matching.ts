@@ -3,7 +3,23 @@ import type {
   MainlinePlayTeamPlanRow,
 } from "@/modules/mainline/features/plays/hub/types";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
+import { selectEvolutionEdgesInForce } from "@/modules/reference/features/pokemon/domain/evolution-scope";
 import type { PokemonEvolutionEdge } from "@/modules/reference/types";
+
+/* The Play's game: which evolutions it has. */
+type TeamPlanGame = {
+  generationId: number | null;
+  versionGroupId: number | null;
+};
+
+type EvolutionGraph = Map<string, string[]>;
+
+type EvolutionGraphs = {
+  /* Every evolution of the family, other games' included. */
+  all: EvolutionGraph;
+  /* The ones this game has. */
+  inForce: EvolutionGraph;
+};
 
 type TeamPlanMemberMatch = {
   member: MainlinePlayTeamMember;
@@ -13,11 +29,7 @@ type TeamPlanMemberMatch = {
 const identityKey = (speciesId: number, formId: number) =>
   `${speciesId}:${formId}`;
 
-const canReach = (
-  from: string,
-  to: string,
-  edgesBySource: Map<string, string[]>,
-) => {
+const canReach = (from: string, to: string, edgesBySource: EvolutionGraph) => {
   const pending = [...(edgesBySource.get(from) ?? [])];
   const visited = new Set<string>();
 
@@ -36,7 +48,7 @@ const canReach = (
 const getRelation = (
   planned: MainlinePlayTeamPlanRow,
   member: MainlinePlayTeamMember,
-  edgesBySource: Map<string, string[]>,
+  graphs: EvolutionGraphs,
 ): MainlinePlayTeamPlanRelation | null => {
   if (
     planned.target_species_id === member.species_id &&
@@ -62,12 +74,20 @@ const getRelation = (
   );
   const memberKey = identityKey(member.species_id ?? -1, member.form_id ?? -1);
 
-  if (canReach(memberKey, plannedKey, edgesBySource)) {
+  if (canReach(memberKey, plannedKey, graphs.inForce)) {
     return "earlier-evolution";
   }
 
-  if (canReach(plannedKey, memberKey, edgesBySource)) {
+  if (canReach(plannedKey, memberKey, graphs.all)) {
     return "later-evolution";
+  }
+
+  /*
+   * It becomes the target only in another game (a Koffing never evolves into
+   * Kantonian Weezing in Sword / Shield), so it doesn't count towards it.
+   */
+  if (canReach(memberKey, plannedKey, graphs.all)) {
+    return null;
   }
 
   return "branched-evolution";
@@ -102,8 +122,10 @@ const rosterStateScore = (member: MainlinePlayTeamMember) => {
   }
 };
 
-const buildEvolutionGraph = (evolutionEdges: PokemonEvolutionEdge[]) => {
-  const edgesBySource = new Map<string, string[]>();
+const buildEvolutionGraph = (
+  evolutionEdges: readonly PokemonEvolutionEdge[],
+): EvolutionGraph => {
+  const edgesBySource: EvolutionGraph = new Map();
 
   for (const edge of evolutionEdges) {
     const source = identityKey(edge.from_species_id, edge.from_form_id);
@@ -115,15 +137,32 @@ const buildEvolutionGraph = (evolutionEdges: PokemonEvolutionEdge[]) => {
   return edgesBySource;
 };
 
+/* The evolutions the Play's game has: its own way over another game's. */
+export const getTeamPlanEdgesInForce = (
+  edges: readonly PokemonEvolutionEdge[],
+  { generationId, versionGroupId }: TeamPlanGame,
+): PokemonEvolutionEdge[] =>
+  generationId === null
+    ? [...edges]
+    : selectEvolutionEdgesInForce({
+        edges,
+        generationOrder: generationId,
+        versionGroupIds: versionGroupId === null ? [] : [versionGroupId],
+      });
+
 export const matchTeamPlanMembers = (
   plannedMembers: MainlinePlayTeamPlanRow[],
   roster: MainlinePlayTeamMember[],
   evolutionEdges: PokemonEvolutionEdge[],
+  game: TeamPlanGame,
 ) => {
-  const edgesBySource = buildEvolutionGraph(evolutionEdges);
+  const graphs: EvolutionGraphs = {
+    all: buildEvolutionGraph(evolutionEdges),
+    inForce: buildEvolutionGraph(getTeamPlanEdgesInForce(evolutionEdges, game)),
+  };
   const candidates = plannedMembers.flatMap((planned) =>
     roster.flatMap((member) => {
-      const relation = getRelation(planned, member, edgesBySource);
+      const relation = getRelation(planned, member, graphs);
 
       return relation
         ? [
