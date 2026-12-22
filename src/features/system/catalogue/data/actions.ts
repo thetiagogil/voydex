@@ -5,6 +5,23 @@ export const actions: CatalogueFamily = {
   title: "Actions and links",
   intro:
     "Something you press that does or opens something. Words that only go somewhere are a link, never a button.",
+  home: "src/shared/components/actions",
+  guides: [
+    {
+      question: "Which button or link?",
+      picks: [
+        { when: "The page's one main action", id: "main-button" },
+        { when: "Any other action", id: "button" },
+        { when: "Words that only go somewhere", id: "text-link" },
+        {
+          when: "Goes somewhere, but has to look like a button",
+          id: "button-link",
+        },
+        { when: "Back to where you came from", id: "back-link" },
+      ],
+    },
+  ],
+  seeAlso: ["section-more-link"],
   entries: [
     {
       id: "main-button",
@@ -56,6 +73,7 @@ export const actions: CatalogueFamily = {
     },
     {
       id: "button-group",
+      level: "special",
       job: "Buttons that belong together",
       names: ["ButtonGroup"],
       options: ["Joins its buttons into one outlined group"],
@@ -82,16 +100,6 @@ export const actions: CatalogueFamily = {
       ],
     },
     {
-      id: "section-more-link",
-      job: "A section's link onward",
-      names: ["SectionMoreLink"],
-      options: [
-        'A forward `TextLink` beside a section\'s title, such as "Open team"',
-      ],
-      phone: "Same on a phone.",
-      never: ['A hand-built "See all" link'],
-    },
-    {
       id: "back-link",
       job: "The way back",
       names: ["BackLink"],
@@ -105,6 +113,7 @@ export const actions: CatalogueFamily = {
     },
     {
       id: "link",
+      level: "special",
       job: "An app link",
       names: ["Link"],
       use: "`Link` (`shared/components/actions/link.tsx`)",
@@ -114,6 +123,7 @@ export const actions: CatalogueFamily = {
     },
     {
       id: "corner-remove-button",
+      level: "special",
       job: "Remove a card from a set",
       names: ["CornerRemoveButton"],
       options: [
@@ -125,6 +135,7 @@ export const actions: CatalogueFamily = {
     },
     {
       id: "reset-list-button",
+      level: "special",
       job: "Put a list back as it opens",
       names: ["ResetListButton"],
       options: ["Quiet button in an empty list and under the toolbar"],
@@ -133,6 +144,7 @@ export const actions: CatalogueFamily = {
     },
     {
       id: "avatar-button",
+      level: "special",
       job: "A button that is a picture (your icon on the bar)",
       names: ["AvatarButton"],
       options: [
@@ -144,6 +156,7 @@ export const actions: CatalogueFamily = {
     },
     {
       id: "plain-button",
+      level: "special",
       job: "Words or marks that open something, where a pill is too loud",
       names: ["PlainButton"],
       options: [
@@ -156,6 +169,7 @@ export const actions: CatalogueFamily = {
     },
     {
       id: "tile-button",
+      level: "special",
       job: "A grey tile you can press (a region in Statistics)",
       names: ["TileButton"],
       options: [

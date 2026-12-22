@@ -5,6 +5,18 @@ export const fields: CatalogueFamily = {
   title: "Fields and selects",
   intro:
     "Every field shares one surface (`ui/field-surface.ts`): white with a 1.5px outline, the same on the wall and inside a card, sheet or dialog. 48px pill in a form, 36px inside a filter bar (`FilterBarControls` sets it).",
+  home: "src/shared/components/fields",
+  guides: [
+    {
+      question: "Choosing from a list: which one?",
+      picks: [
+        { when: "A few, all in sight", id: "segmented-control" },
+        { when: "A list that opens", id: "select-control" },
+        { when: "A long list you find by typing", id: "combobox" },
+      ],
+    },
+  ],
+  seeAlso: ["pokemon-build-section", "move-slot-select", "nature-effect"],
   entries: [
     {
       id: "field",
@@ -35,6 +47,7 @@ export const fields: CatalogueFamily = {
     },
     {
       id: "label",
+      level: "inside",
       job: "A bare label",
       names: ["Label"],
       options: ["For a control outside a `Field`"],
@@ -77,6 +90,7 @@ export const fields: CatalogueFamily = {
     },
     {
       id: "input-group",
+      level: "special",
       job: "Search, or a field with a button inside",
       names: [
         "InputGroup",
@@ -123,6 +137,7 @@ export const fields: CatalogueFamily = {
     },
     {
       id: "select",
+      level: "inside",
       job: "The select primitive",
       names: [
         "Select",
@@ -166,45 +181,13 @@ export const fields: CatalogueFamily = {
     },
     {
       id: "hover-info",
+      level: "inside",
       job: "A picked value's details on hover",
       names: ["HoverInfo"],
       options: ["Wraps a field", "shows the value's card on hover only"],
       phone:
         'Hover only, so a touch screen never shows it. The list\'s own "i" says the same.',
       never: ["A tooltip built per field"],
-    },
-    {
-      id: "move-slot-select",
-      job: "A move in one of four slots",
-      names: ["MoveSlotSelect", "MoveSlotGrid"],
-      from: "mainline/shared",
-      options: ["The four moves of a build"],
-      phone:
-        "The four slots stack in one column below 640px. Each list opens as a sheet or a step, as `SelectControl`.",
-      never: ["Another move picker"],
-    },
-    {
-      id: "pokemon-build-section",
-      job: "A Pokémon's build in a sheet",
-      names: ["PokemonBuildSection"],
-      from: "mainline/shared",
-      options: [
-        '"Add build details" opens ability, nature, gender, held item and four moves in place',
-        "`known` for what the sheet has before the rest loads",
-        "Add Pokémon and a Plan's slot",
-      ],
-      phone: "Its fields stack in one column below 640px.",
-      never: ["Build fields laid out per sheet"],
-    },
-    {
-      id: "nature-effect",
-      job: "Choose a nature or an item",
-      names: ["NatureEffect"],
-      use: "`NatureEffect` for the line, the options from `toNatureOptions` and `toItemOptions`",
-      options: ["Feed `SelectControl`"],
-      phone:
-        "The line is the same. The list it is picked from opens as a sheet or a step, as `SelectControl`.",
-      never: ["A hand-built nature list"],
     },
     {
       id: "date-picker",
@@ -227,6 +210,7 @@ export const fields: CatalogueFamily = {
     },
     {
       id: "edited-mark",
+      level: "special",
       job: "A field changed but not saved",
       names: ["EditedMark"],
       options: [

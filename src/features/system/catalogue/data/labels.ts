@@ -5,6 +5,28 @@ export const labels: CatalogueFamily = {
   title: "Labels and marks",
   intro:
     "Things that name or mark, never controls. Labels are pills: 24, 28 or 36px.",
+  home: "src/shared/components/labels",
+  guides: [
+    {
+      question: "Which label?",
+      picks: [
+        { when: "Names something", id: "badge" },
+        { when: "Says how it stands", id: "status-badge" },
+        { when: "Something it carries, such as a tag", id: "tag-label" },
+        { when: "A tag you can take off", id: "removable-chip" },
+        { when: "You can press it to pick it", id: "choice-chip" },
+      ],
+    },
+    {
+      question: "How far, or how good?",
+      picks: [
+        { when: "How far, in a line", id: "progress" },
+        { when: "How far, in a small round place", id: "progress-donut" },
+        { when: "A number on a known scale", id: "meter" },
+        { when: "A grade in words", id: "grade-scale" },
+      ],
+    },
+  ],
   entries: [
     {
       id: "badge",
@@ -41,6 +63,7 @@ export const labels: CatalogueFamily = {
     },
     {
       id: "removable-chip",
+      level: "special",
       job: "A tag you can take off",
       names: ["RemovableChip"],
       options: ["36px tag with the corner ×"],
@@ -65,6 +88,7 @@ export const labels: CatalogueFamily = {
     },
     {
       id: "picked-mark",
+      level: "special",
       job: "The one picked thing on a picture",
       names: ["PickedMark"],
       options: ["Red disc in a white band, top right"],
@@ -95,6 +119,7 @@ export const labels: CatalogueFamily = {
     },
     {
       id: "step-number",
+      level: "special",
       job: "A step's number",
       names: ["StepNumber"],
       options: ["One 24px disc in the blue", "`quiet` for a step ahead"],
@@ -119,6 +144,7 @@ export const labels: CatalogueFamily = {
     },
     {
       id: "meter",
+      level: "special",
       job: "A measure on a known scale",
       names: ["Meter"],
       options: ["Flat track, the fill in the given colour"],
@@ -127,6 +153,7 @@ export const labels: CatalogueFamily = {
     },
     {
       id: "grade-scale",
+      level: "special",
       job: "A grade (Strong, Moderate, Weak)",
       names: ["GradeScale", "GradePart"],
       options: ["Steps lit to the grade"],
@@ -135,6 +162,7 @@ export const labels: CatalogueFamily = {
     },
     {
       id: "item-icon",
+      level: "special",
       job: "An item's picture",
       names: ["ItemIcon"],
       options: ["Sprite, or a stand-in by kind"],
@@ -151,6 +179,7 @@ export const labels: CatalogueFamily = {
     },
     {
       id: "avatar",
+      level: "special",
       job: "A person's picture",
       names: ["Avatar", "AvatarImage", "AvatarFallback"],
       options: ["Round"],
@@ -167,6 +196,7 @@ export const labels: CatalogueFamily = {
     },
     {
       id: "logo",
+      level: "special",
       job: "The logo",
       names: ["Logo", "LogoMark"],
       options: ["The V mark on the red disc"],
@@ -175,6 +205,7 @@ export const labels: CatalogueFamily = {
     },
     {
       id: "activity-square",
+      level: "special",
       job: "A day in an activity chart, and its legend",
       names: ["ActivitySquare", "ActivitySquareButton"],
       options: [

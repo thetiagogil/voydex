@@ -5,6 +5,7 @@ export const mainline: CatalogueFamily = {
   title: "Mainline pieces",
   intro:
     "From `src/modules/mainline/shared/components`, shared by Plays, Plans, Collection and Statistics. Product modules never import each other, so a piece two of them need moves here.",
+  home: "src/modules/mainline/shared/components",
   entries: [
     {
       id: "play-row",
@@ -17,6 +18,7 @@ export const mainline: CatalogueFamily = {
     },
     {
       id: "play-row-more",
+      level: "special",
       job: "The last row of a short list of Plays, opening them all",
       names: ["PlayRowMore"],
       options: ["Laid out like `PlayRow`, a round mark in the cover's slot"],
@@ -42,6 +44,7 @@ export const mainline: CatalogueFamily = {
     },
     {
       id: "card-menu-slot",
+      level: "special",
       job: 'The "⋯" menu on a card you open',
       names: ["CardMenuSlot"],
       options: ["`foot` or `top`"],
@@ -59,6 +62,7 @@ export const mainline: CatalogueFamily = {
     },
     {
       id: "favourite-pokemon-card",
+      level: "special",
       job: "A favourite Pokémon",
       names: ["FavouritePokemonCard"],
       options: ["Opens its sheet", '"No Plays yet" if it was never on a team'],
@@ -67,6 +71,7 @@ export const mainline: CatalogueFamily = {
     },
     {
       id: "matchup-member-sprite",
+      level: "inside",
       job: "A Pokémon in a matchup chart",
       names: ["MatchupMemberSprite"],
       options: ["Plain art, the first letter without it"],
@@ -84,6 +89,7 @@ export const mainline: CatalogueFamily = {
     },
     {
       id: "type-matchup-cell",
+      level: "special",
       job: "One cell of a matchup chart",
       names: ["TypeMatchupCell", "TypeMatchupLegend", "TypeMatchupPressureTag"],
       options: ["Meaning tints, 4× singled out"],
@@ -92,6 +98,7 @@ export const mainline: CatalogueFamily = {
     },
     {
       id: "type-coverage-chip",
+      level: "special",
       job: "One type in a team's coverage",
       names: ["TypeCoverageChip"],
       options: ["The type's chip, or dashed for a gap"],
@@ -108,6 +115,7 @@ export const mainline: CatalogueFamily = {
     },
     {
       id: "type-tally-strip",
+      level: "inside",
       job: "A type's tally as a strip",
       names: ["TypeTallyStrip"],
       options: ["Weak in wine, resists in green"],
@@ -116,6 +124,7 @@ export const mainline: CatalogueFamily = {
     },
     {
       id: "data-note",
+      level: "special",
       job: "What this browser risks for your data",
       names: ["DataNote"],
       options: ["In-app browsers and Safari without the Home Screen"],
@@ -125,6 +134,7 @@ export const mainline: CatalogueFamily = {
     },
     {
       id: "codex-entry-link",
+      level: "inside",
       job: "Open a Pokémon's Codex entry from a sheet you fill in",
       names: ["CodexEntryLink"],
       options: [
@@ -133,6 +143,96 @@ export const mainline: CatalogueFamily = {
       phone:
         "In the installed app it opens in place. A phone's browser opens a new tab, as a computer does.",
       never: ["A plain link that drops what was typed"],
+    },
+    {
+      id: "challenge-rules-field",
+      job: "A Play's challenge rules or a Library choice",
+      names: [
+        "ChallengeRulesField",
+        "ChallengeRuleOptionsForm",
+        "LibraryChoiceField",
+        "BundleTip",
+      ],
+      options: ["The Library picker with presets first"],
+      phone:
+        "The picker opens as a sheet from the bottom below 768px, or as a step inside the sheet it was opened from.",
+      never: ["A per-screen rule picker"],
+    },
+    {
+      id: "move-slot-select",
+      level: "special",
+      job: "A move in one of four slots",
+      names: ["MoveSlotSelect", "MoveSlotGrid"],
+      options: ["The four moves of a build"],
+      phone:
+        "The four slots stack in one column below 640px. Each list opens as a sheet or a step, as `SelectControl`.",
+      never: ["Another move picker"],
+    },
+    {
+      id: "pokemon-build-section",
+      job: "A Pokémon's build in a sheet",
+      names: ["PokemonBuildSection"],
+      options: [
+        '"Add build details" opens ability, nature, gender, held item and four moves in place',
+        "`known` for what the sheet has before the rest loads",
+        "Add Pokémon and a Plan's slot",
+      ],
+      phone: "Its fields stack in one column below 640px.",
+      never: ["Build fields laid out per sheet"],
+    },
+    {
+      id: "name-dialog",
+      job: "A name for a Plan or a Play",
+      names: ["NameDialog"],
+      options: ["Save Plan and Rename"],
+      phone: "A centred dialog, as `OverlayDialog`.",
+      never: ["A second rename dialog"],
+    },
+    {
+      id: "play-teams-dialog",
+      level: "special",
+      job: "The Plays a team or rule belongs to",
+      names: ["PlayTeamsDialog"],
+      options: ["Opens and reads its Plays each time"],
+      phone: "A centred dialog, as `OverlayDialog`.",
+      never: ["A list of Plays in a new dialog"],
+    },
+    {
+      id: "trainer-species-sheet",
+      job: "One of your Pokémon, with its Plays",
+      names: ["TrainerSpeciesSheet"],
+      options: ["Species or whole family"],
+      phone: "Opens from the bottom below 1024px, as `OverlaySheet`.",
+      never: ["Another species sheet"],
+    },
+    {
+      id: "collection-game-sheet",
+      level: "special",
+      job: "A game you played, with its Plays",
+      names: ["CollectionGameSheet"],
+      options: ["Opens from a collector game card"],
+      phone:
+        "Opens from the bottom below 1024px, as `OverlaySheet`, its head an inset card.",
+      never: ["Another game sheet"],
+    },
+    {
+      id: "pick-card",
+      level: "special",
+      job: "A start screen from a pick",
+      names: [
+        "PickCard",
+        "PickCardHead",
+        "PickCardBody",
+        "PickCardStage",
+        "PickCardFoot",
+        "PickCardClose",
+      ],
+      options: [
+        "New Play and New Plan: a band with the question, a foot with its buttons, `PickCardHead` pins the steps",
+      ],
+      phone:
+        "Fills the screen below 640px, square to its edges. The foot's buttons share the row.",
+      never: ["A hand-built start card"],
     },
   ],
 };

@@ -25,7 +25,8 @@ the app.
 `components:check` fails when the `voydex-components` skill's list is out of
 date with the catalogue it is written from (`npm run components:build` writes
 it), when a shared component is missing from the list, when the list names one
-that is gone, or when a shared component's file is not in its family's folder.
+that is gone, or when a component's file and its row are not in the same
+family.
 The gallery's own browser test, `e2e/app/gallery.spec.ts`, runs on the dev
 server only and skips itself on a build. `knip` fails
 on a file, export, type or package nothing uses; its settings are in

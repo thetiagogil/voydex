@@ -3,6 +3,28 @@ import type { CatalogueFamily } from "../types";
 export const rows: CatalogueFamily = {
   id: "rows",
   title: "Rows, lists and toolbars",
+  home: "src/shared/components/rows",
+  guides: [
+    {
+      question: "A list's search and filters: which one?",
+      picks: [
+        {
+          when: "A page that is a list, with its head",
+          id: "list-filters",
+          use: "`ListBand`",
+        },
+        {
+          when: "A list further down a page",
+          id: "list-filters",
+        },
+        {
+          when: "The line of search, filters and order inside either",
+          id: "filter-toolbar",
+        },
+        { when: "A control or two with no toolbar", id: "filter-bar-controls" },
+      ],
+    },
+  ],
   entries: [
     {
       id: "settings-row",
@@ -25,6 +47,7 @@ export const rows: CatalogueFamily = {
     },
     {
       id: "settings-choice-section",
+      level: "special",
       job: "A Settings card of choices that saves",
       names: ["SettingsChoiceSection"],
       options: ["Saves with a toast or a card error"],
@@ -34,6 +57,7 @@ export const rows: CatalogueFamily = {
     },
     {
       id: "unsaved-changes-footer",
+      level: "special",
       job: "Unsaved changes in a section",
       names: ["UnsavedChangesFooter"],
       options: ["Shown only while there are changes, along the card's bottom"],
@@ -51,6 +75,7 @@ export const rows: CatalogueFamily = {
     },
     {
       id: "toolbar",
+      level: "inside",
       job: "A list's search, filters and order",
       names: ["Toolbar", "ToolbarGroup"],
       options: ["One white pill", "`nowrap` for a one-line bar"],
@@ -72,6 +97,7 @@ export const rows: CatalogueFamily = {
     },
     {
       id: "filter-bar-controls",
+      level: "special",
       job: "The controls inside a filter bar",
       names: ["FilterBarControls"],
       options: ["Makes every field, select and segment inside 36px"],
@@ -89,6 +115,7 @@ export const rows: CatalogueFamily = {
     },
     {
       id: "filter-results-line",
+      level: "inside",
       job: '"Showing X of Y"',
       names: ["FilterResultsLine"],
       options: ["Says when the order or grouping is changed"],

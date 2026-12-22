@@ -41,11 +41,12 @@ describe("searchCatalogue", () => {
     expect(find("quiet-tabs")).toContain("segmented-control");
   });
 
-  it("puts a primitive after the piece that wraps it", () => {
+  it("puts a part after the piece that draws it", () => {
     const sheets = find("sheet");
 
     expect(sheets[0]).toBe("overlay-sheet");
     expect(sheets.indexOf("sheet")).toBeGreaterThan(0);
+    expect(find("a list's toolbar")[0]).toBe("filter-toolbar");
   });
 
   it("reads Pokémon with or without its accent", () => {

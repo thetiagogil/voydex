@@ -5,6 +5,26 @@ export const choices: CatalogueFamily = {
   title: "Option pickers",
   intro:
     "Picking among a few things you can see at once. 36px pills. The pick is filled, never bolder.",
+  home: "src/shared/components/choices",
+  guides: [
+    {
+      question: "Which picker?",
+      picks: [
+        { when: "One of a few, or a page's views", id: "segmented-control" },
+        { when: "One or several of a set", id: "choice-chip" },
+        { when: "Each choice needs a line to explain it", id: "checkbox-card" },
+        { when: "One of a list of rows", id: "radio-group" },
+        { when: "On or off", id: "switch" },
+        { when: "Too many to show at once", id: "select-control" },
+      ],
+    },
+  ],
+  seeAlso: [
+    "pokemon-type-filter",
+    "game-shelf-picker",
+    "pokemon-form-menu",
+    "challenge-rules-field",
+  ],
   entries: [
     {
       id: "segmented-control",
@@ -51,6 +71,7 @@ export const choices: CatalogueFamily = {
     },
     {
       id: "checkbox",
+      level: "inside",
       job: "Tick one thing",
       names: ["Checkbox"],
       options: ["16px box"],
@@ -71,6 +92,7 @@ export const choices: CatalogueFamily = {
     },
     {
       id: "slot-picker",
+      level: "special",
       job: "A team slot, 1 to 6",
       names: ["SlotPicker"],
       options: ["Sprite and number per slot (being moved onto pills in #515)"],
@@ -78,55 +100,8 @@ export const choices: CatalogueFamily = {
       never: ["Another slot row"],
     },
     {
-      id: "pokemon-type-filter",
-      job: "A Pokémon type filter",
-      names: ["PokemonTypeFilter"],
-      from: "reference",
-      options: ["One dot per type", "picking one fades the others"],
-      phone:
-        "The same dots. In a `FilterToolbar` they sit in the Filters sheet below 1280px.",
-      never: ["A hand-built type row"],
-    },
-    {
-      id: "game-shelf-picker",
-      job: "A game from covers",
-      names: ["GameShelfPicker"],
-      from: "reference",
-      options: [
-        "`coverSize` `md` 118px or `lg` 150px",
-        "`layout` `list` on a phone: a search and picker rows, newest generation first",
-      ],
-      phone:
-        '`layout="list"` is the phone\'s version: a search, then a row per game. The shelf swipes and hides its arrows and the word Generation below 640px.',
-      never: ["A hand-built cover row"],
-    },
-    {
-      id: "pokemon-form-menu",
-      job: "A Pokémon's form",
-      names: ["PokemonFormMenu"],
-      from: "reference",
-      options: ["Rows with art, name, class and types"],
-      phone:
-        "Opens as a sheet from the bottom below 768px, as `SelectControl`.",
-      never: ["A select of form names"],
-    },
-    {
-      id: "challenge-rules-field",
-      job: "A Play's challenge rules or a Library choice",
-      names: [
-        "ChallengeRulesField",
-        "ChallengeRuleOptionsForm",
-        "LibraryChoiceField",
-        "BundleTip",
-      ],
-      from: "mainline/shared",
-      options: ["The Library picker with presets first"],
-      phone:
-        "The picker opens as a sheet from the bottom below 768px, or as a step inside the sheet it was opened from.",
-      never: ["A per-screen rule picker"],
-    },
-    {
       id: "picture-choice",
+      level: "special",
       job: "One picture from a row of them (your icon)",
       names: ["PictureChoice"],
       options: [

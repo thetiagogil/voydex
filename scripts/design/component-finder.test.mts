@@ -26,6 +26,13 @@ describe("describeSearch", () => {
     expect(first).toContain("File     src/shared/back-link.tsx");
   });
 
+  it("says when a piece is a part no screen uses", () => {
+    expect(search("LoadingBandRoom")).toContain(
+      "Part     Another piece draws it.",
+    );
+    expect(search("BackLink").split("\n\n")[0]).not.toContain("Part  ");
+  });
+
   it("prints only the best few and counts the rest", () => {
     const blocks = search("list").split("\n\n");
 

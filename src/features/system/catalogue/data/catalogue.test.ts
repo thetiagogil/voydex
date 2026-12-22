@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { findEntry } from "../utils/find-entry";
 import { catalogue } from "./catalogue";
 
 const entries = catalogue.flatMap((family) => family.entries);
@@ -31,5 +32,28 @@ describe("catalogue", () => {
     );
 
     expect(empty.map((entry) => entry.id)).toEqual([]);
+  });
+
+  it("points only to rows a screen may use", () => {
+    const pointers = catalogue.flatMap(({ guides = [], seeAlso = [] }) => [
+      ...guides.flatMap(({ picks }) => picks.map(({ id }) => id)),
+      ...seeAlso,
+    ]);
+
+    expect(
+      pointers.filter(
+        (id) => findEntry(catalogue, id).entry.level === "inside",
+      ),
+    ).toEqual([]);
+  });
+
+  it("says see also only for rows of another family", () => {
+    const own = catalogue.flatMap((family) =>
+      (family.seeAlso ?? []).filter((id) =>
+        family.entries.some((entry) => entry.id === id),
+      ),
+    );
+
+    expect(own).toEqual([]);
   });
 });

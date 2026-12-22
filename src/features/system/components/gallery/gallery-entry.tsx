@@ -59,9 +59,9 @@ export const GalleryEntry = ({ entry }: { entry: CatalogueEntry }) => {
     >
       <div className="flex flex-col gap-1">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h3 id={titleId} className="title-card">
+          <h4 id={titleId} className="title-card">
             <CatalogueText text={entry.job} />
-          </h3>
+          </h4>
           {sample ? null : <Badge>No sample yet</Badge>}
         </div>
         <p className="copy-body text-ink-2 wrap-anywhere">

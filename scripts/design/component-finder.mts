@@ -17,6 +17,9 @@ const describeMatch = (
 
   return [
     `${describeComponents(entry)}  [${family.title}]`,
+    ...(entry.level === "inside"
+      ? ["  Part     Another piece draws it. A screen never uses it itself."]
+      : []),
     `  Job      ${entry.job}`,
     `  Options  ${entry.options.join("\n           ")}`,
     `  Phone    ${entry.phone}`,

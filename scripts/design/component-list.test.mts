@@ -15,8 +15,8 @@ const family: CatalogueFamily = {
       phone: "Same on a phone.",
     },
     {
-      from: "mainline/shared",
       id: "tile",
+      level: "inside",
       job: "A block",
       names: [],
       never: ["A hand-drawn fill"],
@@ -25,12 +25,38 @@ const family: CatalogueFamily = {
       use: "`tile` class",
     },
   ],
+  guides: [
+    {
+      picks: [
+        { id: "back-link", when: "Back" },
+        { id: "date-picker", use: "`Calendar`", when: "A day" },
+      ],
+      question: "Which one?",
+    },
+  ],
+  home: "src/shared/components/actions",
   id: "actions",
+  seeAlso: ["date-picker"],
   title: "Actions",
+};
+const other: CatalogueFamily = {
+  entries: [
+    {
+      id: "date-picker",
+      job: "A day",
+      names: ["DatePicker"],
+      never: ["A raw date input"],
+      options: ["Clearable"],
+      phone: "Same on a phone.",
+    },
+  ],
+  home: "src/shared/components/fields",
+  id: "fields",
+  title: "Fields",
 };
 
 describe("renderFamilyMarkdown", () => {
-  const lines = renderFamilyMarkdown(family).split("\n");
+  const lines = renderFamilyMarkdown(family, [family, other]).split("\n");
 
   it("says it is generated, under its title", () => {
     expect(lines[0]).toBe("# Actions");
@@ -43,9 +69,29 @@ describe("renderFamilyMarkdown", () => {
     );
   });
 
-  it("names a class in words, and where a product piece lives", () => {
+  it("names a class in words", () => {
     expect(lines).toContain(
-      "| A block | `tile` class (`mainline/shared`) | 24px corners | Same on a phone. | A hand-drawn fill |",
+      "| A block | `tile` class | 24px corners | Same on a phone. | A hand-drawn fill |",
     );
+  });
+
+  it("says which piece to pick, and whose family another one's is", () => {
+    expect(lines).toContain("**Which one?**");
+    expect(lines).toContain("- Back: `BackLink`");
+    expect(lines).toContain("- A day: `Calendar` (Fields)");
+    expect(lines).toContain(
+      "See also, in another family: `DatePicker` (Fields).",
+    );
+  });
+
+  it("keeps the parts no screen uses in a table of their own, last", () => {
+    const first = lines.indexOf("## Use these first");
+    const inside = lines.indexOf("## Inside parts");
+
+    expect(first).toBeGreaterThan(0);
+    expect(inside).toBeGreaterThan(first);
+    expect(
+      lines.findIndex((line) => line.startsWith("| A block")),
+    ).toBeGreaterThan(inside);
   });
 });

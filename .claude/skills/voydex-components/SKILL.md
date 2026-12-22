@@ -24,6 +24,8 @@ Where things live:
 - **The catalogue**, `src/features/system/catalogue/data/<family>.ts`: one
   row per job, and the only place the list is written. It draws the gallery
   and writes the family files below, which are never edited by hand.
+  A row sits in the family whose folder holds its component (the family's
+  `home`). A family people would look in first points to it with `seeAlso`.
 - **The gallery**, `src/features/system/components/gallery/`: each row with
   its live looks (`samples/<family>-samples.tsx`, by the row's `id`), on a
   desktop and in a 390px phone window. `npm run dev`, then `/gallery`.
@@ -45,12 +47,16 @@ Where things live:
 1. Find the job, by what it does, not by its name:
    `npm run components:find "pick one of a few"` prints the best few pieces
    with their options, phone note and file, or read the family file below.
+   Its "Which one?" lists tell alike pieces apart. Then look under **Use
+   these first**, and under **Special cases** only when the job is exactly
+   that one. A screen never uses an **Inside part**.
 2. Use that component with an existing variant and size.
 3. Missing an option? Add it to that component, its catalogue row and its
    gallery sample.
 4. A new job? One new component in the right folder above and, in the same
    change, its row in the family's catalogue file (the job, the names, the
-   options, what a phone changes or "Same on a phone.", what never to use)
+   options, what a phone changes or "Same on a phone.", what never to use,
+   and its `level` when it isn't for any screen)
    and a sample under the row's `id`. Then `npm run components:build`
    writes the family files. `npm run components:check` fails until the row
    is there and the files match.
@@ -97,7 +103,8 @@ listed adds the component and its row.
 ## Checks
 
 - `npm run components:check` (in `npm run verify`): the family files match
-  the catalogue (`npm run components:build` writes them), every exported
+  the catalogue (`npm run components:build` writes them), every row sits with
+  the family whose folder holds its component, every exported
   component in the four folders above is named in one of these files, and
   every component a row names still exists. A file of
   `src/shared/components` outside its family's folder fails too.

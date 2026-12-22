@@ -66,15 +66,15 @@ const scoreWord = (
     })
     .reduce((sum, value) => sum + value, 0);
 
-/* A primitive a shared piece wraps ("The sheet primitive"): screens use the piece. */
-const isPrimitive = (entry: CatalogueEntry) => /\bprimitive\b/i.test(entry.job);
+/* A piece for one kind of place comes after one for any, and a part of another piece last. */
+const levelWeights = { first: 1, special: 0.9, inside: 0.75 } as const;
 
 /*
  * The rows that best fit the words of a job, a component's name or an
  * option, best first. A word few rows hold says more than one many do, and
  * a row must hold at least half the words asked for, so a stray shared word
  * is no match. A component's exact name comes first, then a name among a
- * row's parts, then a job in its own words, and a primitive after the piece that wraps it.
+ * row's parts, then a job in its own words, and a part after the piece that draws it.
  */
 export const searchCatalogue = (
   catalogue: readonly CatalogueFamily[],
@@ -130,9 +130,12 @@ export const searchCatalogue = (
       return {
         entry,
         family,
-        score: isPrimitive(entry)
-          ? wordScore * 0.75
-          : nameScore || (isWholeJob ? 500 : 0) + wordScore,
+        score:
+          entry.level === "inside"
+            ? wordScore * levelWeights.inside
+            : nameScore ||
+              (isWholeJob ? 500 : 0) +
+                wordScore * levelWeights[entry.level ?? "first"],
       };
     })
     .filter(({ score }) => score > 0)

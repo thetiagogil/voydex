@@ -448,7 +448,8 @@ sit beside the tests that use them.
 
 A shared component's `<family>` is the one whose file in the component
 catalogue (`src/features/system/catalogue/data`) lists it; `components:check`
-fails on a file in any other folder. The catalogue writes the
+fails on a file in any other folder, and on a Pokémon, game or Mainline piece
+listed outside its own family. The catalogue writes the
 `voydex-components` skill's list, draws the dev-only gallery and answers
 `npm run components:find`. No app page reads it.
 

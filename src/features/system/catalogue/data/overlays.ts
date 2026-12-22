@@ -5,6 +5,30 @@ export const overlays: CatalogueFamily = {
   title: "Overlays",
   intro:
     "Everything that floats over the page. Every overlay has the corner close button and closes on Escape or a tap outside. Below 1024px sheets open from the bottom.",
+  home: "src/shared/components/overlays",
+  guides: [
+    {
+      question: "What should open?",
+      picks: [
+        { when: "A task or details beside the page", id: "overlay-sheet" },
+        { when: "One short thing in the middle", id: "overlay-dialog" },
+        {
+          when: "A question before something that can't be undone",
+          id: "alert-dialog",
+        },
+        { when: "A few actions", id: "dropdown-menu" },
+        { when: "Something small next to its button", id: "popover" },
+        { when: "News of what just happened", id: "toaster" },
+      ],
+    },
+  ],
+  seeAlso: [
+    "name-dialog",
+    "play-teams-dialog",
+    "trainer-species-sheet",
+    "collection-game-sheet",
+    "pick-card",
+  ],
   entries: [
     {
       id: "overlay-sheet",
@@ -33,6 +57,7 @@ export const overlays: CatalogueFamily = {
     },
     {
       id: "overlay-frame",
+      level: "special",
       job: "The frame both draw",
       names: ["OverlayFrame"],
       options: [
@@ -63,6 +88,7 @@ export const overlays: CatalogueFamily = {
     },
     {
       id: "sheet",
+      level: "inside",
       job: "The sheet primitive",
       names: [
         "Sheet",
@@ -80,6 +106,7 @@ export const overlays: CatalogueFamily = {
     },
     {
       id: "dialog",
+      level: "inside",
       job: "The dialog primitive",
       names: [
         "Dialog",
@@ -132,6 +159,7 @@ export const overlays: CatalogueFamily = {
     },
     {
       id: "menu-option-content",
+      level: "special",
       job: "A menu row with a picture and a line under it",
       names: ["MenuOptionContent"],
       options: ["Picture tile, words, description, check on the current one"],
@@ -158,44 +186,8 @@ export const overlays: CatalogueFamily = {
       never: ["A banner at the top of the page"],
     },
     {
-      id: "name-dialog",
-      job: "A name for a Plan or a Play",
-      names: ["NameDialog"],
-      from: "mainline/shared",
-      options: ["Save Plan and Rename"],
-      phone: "A centred dialog, as `OverlayDialog`.",
-      never: ["A second rename dialog"],
-    },
-    {
-      id: "play-teams-dialog",
-      job: "The Plays a team or rule belongs to",
-      names: ["PlayTeamsDialog"],
-      from: "mainline/shared",
-      options: ["Opens and reads its Plays each time"],
-      phone: "A centred dialog, as `OverlayDialog`.",
-      never: ["A list of Plays in a new dialog"],
-    },
-    {
-      id: "trainer-species-sheet",
-      job: "One of your Pokémon, with its Plays",
-      names: ["TrainerSpeciesSheet"],
-      from: "mainline/shared",
-      options: ["Species or whole family"],
-      phone: "Opens from the bottom below 1024px, as `OverlaySheet`.",
-      never: ["Another species sheet"],
-    },
-    {
-      id: "collection-game-sheet",
-      job: "A game you played, with its Plays",
-      names: ["CollectionGameSheet"],
-      from: "mainline/shared",
-      options: ["Opens from a collector game card"],
-      phone:
-        "Opens from the bottom below 1024px, as `OverlaySheet`, its head an inset card.",
-      never: ["Another game sheet"],
-    },
-    {
       id: "offline-data-dialog",
+      level: "special",
       job: "What is kept offline",
       names: ["OfflineDataDialog"],
       options: ["Opened by the bar's status and from Settings"],
@@ -203,26 +195,8 @@ export const overlays: CatalogueFamily = {
       never: ["Another downloads dialog"],
     },
     {
-      id: "pick-card",
-      job: "A start screen from a pick",
-      names: [
-        "PickCard",
-        "PickCardHead",
-        "PickCardBody",
-        "PickCardStage",
-        "PickCardFoot",
-        "PickCardClose",
-      ],
-      from: "mainline/shared",
-      options: [
-        "New Play and New Plan: a band with the question, a foot with its buttons, `PickCardHead` pins the steps",
-      ],
-      phone:
-        "Fills the screen below 640px, square to its edges. The foot's buttons share the row.",
-      never: ["A hand-built start card"],
-    },
-    {
       id: "menu-option-button",
+      level: "special",
       job: "A menu's row in a sheet instead of a menu",
       names: ["MenuOptionButton"],
       options: [

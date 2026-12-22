@@ -5,6 +5,35 @@ export const surfaces: CatalogueFamily = {
   title: "Surfaces",
   intro:
     'Where things sit. A section is flat. A small solid edge means "you can open this". Only the page\'s main action lifts. Blocks inside a card are a `tile` or a `tile-link` class, never a hand-drawn fill.',
+  home: "src/shared/components/surfaces",
+  guides: [
+    {
+      question: "Which box?",
+      picks: [
+        { when: "A section of a page", id: "card" },
+        { when: "A section with its title over it", id: "detail-section-card" },
+        { when: "A block inside a card", id: "tile" },
+        { when: "One figure", id: "stat-tile" },
+        { when: "A note or a warning", id: "alert" },
+        { when: "Nothing here yet", id: "empty-state" },
+      ],
+    },
+    {
+      question: "It folds open: which one?",
+      picks: [
+        {
+          when: "A page's sections, as rows on a phone",
+          id: "detail-section-card",
+          use: '`DetailSectionRows`, each a `DetailSectionCard` with `layout="row"`',
+        },
+        {
+          when: "One part of a page, such as a list's filters",
+          id: "fold-panel",
+        },
+        { when: "Plain rows inside a card", id: "accordion" },
+      ],
+    },
+  ],
   entries: [
     {
       id: "card",
@@ -35,15 +64,18 @@ export const surfaces: CatalogueFamily = {
     },
     {
       id: "detail-section-card",
-      job: "A collapsible section of a detail page",
+      job: "A titled section: its title, then one card",
       names: ["DetailSectionCard", "DetailSectionRows"],
-      options: ["`layout` `card` or `row`"],
+      options: [
+        "`layout` `card`, or `row` inside `DetailSectionRows`: the title is a row that opens in place",
+      ],
       phone:
         "The title's `aside` hides under 560px. `layout=\"row\"` is the phone's version: the section is a row that opens in place.",
       never: ["A hand-built accordion of cards"],
     },
     {
       id: "accordion",
+      level: "special",
       job: "A plain collapsible list",
       names: [
         "Accordion",
@@ -57,6 +89,7 @@ export const surfaces: CatalogueFamily = {
     },
     {
       id: "fold-panel",
+      level: "special",
       job: "A part that folds open",
       also: ["accordion", "collapsible"],
       names: ["FoldPanel", "FoldToggle", "FoldHead", "FoldsOpenProvider"],
@@ -98,6 +131,7 @@ export const surfaces: CatalogueFamily = {
     },
     {
       id: "offer-card",
+      level: "special",
       job: "Something offered once",
       names: ["OfferCard"],
       options: ["Words, optional picture, two buttons, quiet first"],
@@ -118,6 +152,7 @@ export const surfaces: CatalogueFamily = {
     },
     {
       id: "pending-data",
+      level: "special",
       job: "Data the app doesn't have yet",
       names: ["PendingData"],
       options: ["A quiet preview of the shape and a note"],
@@ -142,6 +177,7 @@ export const surfaces: CatalogueFamily = {
     },
     {
       id: "list-with-panel",
+      level: "special",
       job: "A list beside a panel",
       names: ["ListWithPanel"],
       options: ["Widths matched to the card grids"],
@@ -159,6 +195,7 @@ export const surfaces: CatalogueFamily = {
     },
     {
       id: "carousel",
+      level: "special",
       job: "Things in a sliding row",
       names: ["Carousel"],
       options: ["`compact` or `roomy`"],
@@ -167,6 +204,7 @@ export const surfaces: CatalogueFamily = {
     },
     {
       id: "cut-list",
+      level: "special",
       job: "A list in a sentence, cut short",
       names: ["CutList"],
       options: ['"and 4 more" opens in place'],

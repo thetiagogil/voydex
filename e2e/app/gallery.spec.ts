@@ -42,6 +42,33 @@ test("jumps to a family and marks the one you're reading", async ({ page }) => {
   await expect(fields).toHaveAttribute("aria-current", "location");
 });
 
+test("says which of two alike pieces to pick, and goes to it", async ({
+  page,
+}) => {
+  const rows = page.getByRole("region", { name: "Rows, lists and toolbars" });
+  const pick = rows.getByRole("link", {
+    name: "A control or two with no toolbar FilterBarControls",
+  });
+  await pick.focus();
+  await page.keyboard.press("Enter");
+
+  await expect(page).toHaveURL(/#filter-bar-controls$/);
+  await expect(
+    piece(page, "The controls inside a filter bar"),
+  ).toBeInViewport();
+});
+
+test("keeps the parts no screen uses folded", async ({ page }) => {
+  const overlays = page.getByRole("region", { name: "Overlays" });
+  const part = piece(page, "The sheet primitive");
+
+  await expect(part).toHaveCount(0);
+
+  await overlays.getByRole("button", { name: /^Inside parts/ }).focus();
+  await page.keyboard.press("Enter");
+  await expect(part).toBeVisible();
+});
+
 test("shows a piece's job, name, options and looks, also in a phone's window", async ({
   page,
 }) => {

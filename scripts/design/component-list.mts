@@ -1,5 +1,13 @@
-import type { CatalogueFamily } from "@/features/system/catalogue/types";
-import { describeComponents } from "@/features/system/catalogue/utils/describe-components";
+import type {
+  CatalogueEntry,
+  CatalogueFamily,
+} from "@/features/system/catalogue/types";
+import {
+  describeComponents,
+  describeMainPiece,
+} from "@/features/system/catalogue/utils/describe-components";
+import { readFamilyLevels } from "@/features/system/catalogue/utils/family-levels";
+import { findEntry } from "@/features/system/catalogue/utils/find-entry";
 
 export const listDir = ".claude/skills/voydex-components/references";
 
@@ -11,30 +19,61 @@ const toCell = (text: string) => text.replaceAll("|", "\\|");
 const toRow = (cells: readonly string[]) =>
   `| ${cells.map(toCell).join(" | ")} |`;
 
-/*
- * A family as the reference file agents read. The component stays the second
- * column: `check-component-list.mjs` reads each family's components there.
- */
-export const renderFamilyMarkdown = ({
-  entries,
-  intro,
-  title,
-}: CatalogueFamily) =>
+const toTable = (entries: readonly CatalogueEntry[]) =>
   [
-    `# ${title}`,
-    catalogueNotice,
-    ...(intro ? [intro] : []),
+    toRow(["Job", "Component", "Variants and sizes", "On a phone", "Never"]),
+    toRow(["---", "---", "---", "---", "---"]),
+    ...entries.map((entry) =>
+      toRow([
+        entry.job,
+        describeComponents(entry),
+        entry.options.join("; "),
+        entry.phone,
+        entry.never.join("; "),
+      ]),
+    ),
+  ].join("\n");
+
+/*
+ * A family as the reference file agents read: which piece to pick, then its
+ * rows by level. The component stays the second column:
+ * `check-component-list.mjs` reads each family's components there.
+ */
+export const renderFamilyMarkdown = (
+  family: CatalogueFamily,
+  catalogue: readonly CatalogueFamily[],
+) => {
+  const { guides = [], intro, seeAlso = [], title } = family;
+
+  /* Another family's row says whose it is. */
+  const toPointer = (id: string, use?: string) => {
+    const found = findEntry(catalogue, id);
+    const piece = use ?? describeMainPiece(found.entry);
+
+    return found.family === family ? piece : `${piece} (${found.family.title})`;
+  };
+
+  return (
     [
-      toRow(["Job", "Component", "Variants and sizes", "On a phone", "Never"]),
-      toRow(["---", "---", "---", "---", "---"]),
-      ...entries.map((entry) =>
-        toRow([
-          entry.job,
-          describeComponents(entry),
-          entry.options.join("; "),
-          entry.phone,
-          entry.never.join("; "),
-        ]),
-      ),
-    ].join("\n"),
-  ].join("\n\n") + "\n";
+      `# ${title}`,
+      catalogueNotice,
+      ...(intro ? [intro] : []),
+      ...guides.flatMap(({ picks, question }) => [
+        `**${question}**`,
+        picks
+          .map(({ id, use, when }) => `- ${when}: ${toPointer(id, use)}`)
+          .join("\n"),
+      ]),
+      ...(seeAlso.length
+        ? [
+            `See also, in another family: ${seeAlso.map((id) => toPointer(id)).join(", ")}.`,
+          ]
+        : []),
+      ...readFamilyLevels(family).flatMap((level) => [
+        `## ${level.title}`,
+        level.note,
+        toTable(level.entries),
+      ]),
+    ].join("\n\n") + "\n"
+  );
+};

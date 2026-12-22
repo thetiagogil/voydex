@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { SectionHead } from "@/shared/components/page/section-head";
+import { PageHeader } from "@/shared/components/page/page-header";
 import { cn } from "@/shared/utils/cn";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
@@ -31,9 +31,10 @@ export const GallerySection = ({
     aria-labelledby={`${id}-title`}
     className="flex scroll-mt-6 flex-col gap-4"
   >
-    <SectionHead
+    <PageHeader
+      headingLevel="h2"
       title={title}
-      titleId={`${id}-title`}
+      headingId={`${id}-title`}
       description={description}
     />
     {children}

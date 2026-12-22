@@ -5,6 +5,20 @@ export const tips: CatalogueFamily = {
   title: "Tips",
   intro:
     "What shows for the thing under the pointer. Never the browser's `title` attribute or an SVG `<title>`. A tip says what the screen doesn't already show.",
+  home: "src/shared/components/tips",
+  guides: [
+    {
+      question: "Which tip?",
+      picks: [
+        { when: "The name of an icon", id: "icon-tip" },
+        { when: "More to say about the thing itself", id: "tip-card" },
+        { when: "Words that need explaining", id: "explanatory-tip" },
+        { when: "The rest of a cut list", id: "more-tip" },
+        { when: "A Pokémon", id: "pokemon-tip" },
+      ],
+    },
+  ],
+  seeAlso: ["pokemon-tip", "move-tip"],
   entries: [
     {
       id: "icon-tip",
@@ -48,9 +62,13 @@ export const tips: CatalogueFamily = {
     },
     {
       id: "tooltip",
-      job: "The tip primitive",
+      level: "special",
+      job: "What opens a tip card",
       names: ["Tooltip", "TooltipTrigger", "TooltipContent", "TooltipProvider"],
-      options: ["Shared delay, no arrow"],
+      options: [
+        "Opens a `TipCard` from anything: `Tooltip`, `TooltipTrigger`, then the card",
+        "shared delay, no arrow",
+      ],
       phone:
         "Hover and focus only, so a touch screen doesn't show it. What must be read there goes in an `ExplanatoryTip`.",
       never: ["Its own look per screen"],
@@ -69,6 +87,7 @@ export const tips: CatalogueFamily = {
     },
     {
       id: "option-tip",
+      level: "inside",
       job: "An option's tip in a list",
       names: ["OptionTip"],
       options: ["Quiet while the list scrolls under a still pointer"],
@@ -78,6 +97,7 @@ export const tips: CatalogueFamily = {
     },
     {
       id: "more-tip",
+      level: "special",
       job: "The rest of a cut list in a tip",
       names: ["MoreTip"],
       options: ['"10 other types" opens a tip card'],
@@ -86,32 +106,12 @@ export const tips: CatalogueFamily = {
     },
     {
       id: "tip-scope",
+      level: "inside",
       job: "Inside a tip already",
       names: ["TipScope"],
       options: ["Stops a Pokémon inside a tip opening its own tip"],
       phone: "Same on a phone.",
       never: ["Nested tips"],
-    },
-    {
-      id: "pokemon-tip",
-      job: "A Pokémon's tip",
-      names: ["PokemonTip", "PokemonTipCard"],
-      from: "reference",
-      options: [
-        "Picture, name, number or level, types, on its first type's colour",
-      ],
-      phone:
-        "Hover and focus only, so a touch screen doesn't show it: a tap opens what the picture opens.",
-      never: ["A Pokémon tip built per screen"],
-    },
-    {
-      id: "move-tip",
-      job: "A move's tip",
-      names: ["MoveTip"],
-      from: "reference",
-      options: ["As the game plays it"],
-      phone: "The same card. `MoveRows` opens it on a tap.",
-      never: ["A move tip built per screen"],
     },
   ],
 };

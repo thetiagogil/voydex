@@ -7,11 +7,9 @@ import { PageBand } from "@/shared/components/page/page-band";
 import { PageHeader } from "@/shared/components/page/page-header";
 
 import { catalogue } from "../../catalogue/data/catalogue";
-import { CatalogueText } from "./catalogue-text";
-import { GalleryEntry } from "./gallery-entry";
+import { GalleryFamily } from "./gallery-family";
 import { GalleryFoundations } from "./gallery-foundations";
 import { GalleryNav } from "./gallery-nav";
-import { GallerySection } from "./gallery-parts";
 import { GalleryPiece, readPiece } from "./gallery-phone";
 import { findSample } from "./samples/gallery-samples";
 
@@ -35,16 +33,7 @@ const GalleryPage = () => (
       <GalleryNav places={places} />
       <div className="flex min-w-0 flex-col gap-14">
         {catalogue.map((family) => (
-          <GallerySection
-            key={family.id}
-            id={family.id}
-            title={family.title}
-            description={family.intro && <CatalogueText text={family.intro} />}
-          >
-            {family.entries.map((entry) => (
-              <GalleryEntry key={entry.id} entry={entry} />
-            ))}
-          </GallerySection>
+          <GalleryFamily key={family.id} family={family} />
         ))}
         <GalleryFoundations />
       </div>

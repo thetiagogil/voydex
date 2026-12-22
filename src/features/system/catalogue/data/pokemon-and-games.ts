@@ -5,6 +5,29 @@ export const pokemonAndGames: CatalogueFamily = {
   title: "Pokémon and games",
   intro:
     "From `src/modules/reference`. Two Pokémon cards, by whose it is: one you look up is a `PokemonCard`, and one that is yours is a `PokemonCollectorCard`.",
+  home: "src/modules/reference",
+  guides: [
+    {
+      question: "Which Pokémon card?",
+      picks: [
+        { when: "One you look up", id: "pokemon-card" },
+        { when: "One you look up, opening its page", id: "pokemon-card-link" },
+        { when: "One that is yours", id: "pokemon-collector-card" },
+        { when: "A place still open", id: "pokemon-empty-slot" },
+      ],
+    },
+    {
+      question: "Which Pokémon picture?",
+      picks: [
+        { when: "Small, almost everywhere", id: "pokemon-avatar" },
+        { when: "Small, with its name and number", id: "pokemon-tile" },
+        {
+          when: "Big, with its name in words beside it",
+          id: "pokemon-portrait",
+        },
+      ],
+    },
+  ],
   entries: [
     {
       id: "pokemon-card",
@@ -40,6 +63,7 @@ export const pokemonAndGames: CatalogueFamily = {
     },
     {
       id: "collector-card-root",
+      level: "inside",
       job: "The face every collector card shares",
       names: [
         "CollectorCardRoot",
@@ -82,6 +106,7 @@ export const pokemonAndGames: CatalogueFamily = {
     },
     {
       id: "pokemon-picture",
+      level: "inside",
       job: "The bare round picture",
       names: ["PokemonPicture", "PokemonPictureSlot"],
       options: ["Drawn by the avatar and the tip"],
@@ -90,6 +115,7 @@ export const pokemonAndGames: CatalogueFamily = {
     },
     {
       id: "pokemon-portrait",
+      level: "special",
       job: "A big picture where words say its name and types",
       names: ["PokemonPortrait"],
       options: ["Art on its type tint, the first letter without art"],
@@ -98,6 +124,7 @@ export const pokemonAndGames: CatalogueFamily = {
     },
     {
       id: "pokemon-tile",
+      level: "special",
       job: "A small tile in a list (Planner)",
       names: ["PokemonTile"],
       options: ["Name and number, its tip"],
@@ -106,6 +133,7 @@ export const pokemonAndGames: CatalogueFamily = {
     },
     {
       id: "pokemon-shown-name",
+      level: "inside",
       job: "A name that shows less than it means",
       names: ["PokemonShownName"],
       options: ["Reads the form's full name"],
@@ -114,6 +142,7 @@ export const pokemonAndGames: CatalogueFamily = {
     },
     {
       id: "gender-icon",
+      level: "special",
       job: "A Pokémon's gender",
       names: ["GenderIcon"],
       options: ["`labelled` to read the word"],
@@ -138,6 +167,7 @@ export const pokemonAndGames: CatalogueFamily = {
     },
     {
       id: "move-category-icon",
+      level: "special",
       job: "A move's category",
       names: ["MoveCategoryIcon"],
       options: [
@@ -159,6 +189,7 @@ export const pokemonAndGames: CatalogueFamily = {
     },
     {
       id: "opponent-avatar",
+      level: "special",
       job: "A trainer you battle",
       names: ["OpponentAvatar"],
       options: [
@@ -178,6 +209,7 @@ export const pokemonAndGames: CatalogueFamily = {
     },
     {
       id: "game-option-cover",
+      level: "special",
       job: "A game's box in a picker option",
       names: ["GameOptionCover"],
       options: ["For `SelectControlOption.icon`"],
@@ -192,6 +224,69 @@ export const pokemonAndGames: CatalogueFamily = {
       phone:
         "The cover's stage is 120px tall below 640px, 148px above. The grid is two across below 640px.",
       never: ["A hand-built game card"],
+    },
+    {
+      id: "pokemon-type-filter",
+      job: "A Pokémon type filter",
+      names: ["PokemonTypeFilter"],
+      options: ["One dot per type", "picking one fades the others"],
+      phone:
+        "The same dots. In a `FilterToolbar` they sit in the Filters sheet below 1280px.",
+      never: ["A hand-built type row"],
+    },
+    {
+      id: "game-shelf-picker",
+      level: "special",
+      job: "A game from covers",
+      names: ["GameShelfPicker"],
+      options: [
+        "`coverSize` `md` 118px or `lg` 150px",
+        "`layout` `list` on a phone: a search and picker rows, newest generation first",
+      ],
+      phone:
+        '`layout="list"` is the phone\'s version: a search, then a row per game. The shelf swipes and hides its arrows and the word Generation below 640px.',
+      never: ["A hand-built cover row"],
+    },
+    {
+      id: "pokemon-form-menu",
+      level: "special",
+      job: "A Pokémon's form",
+      names: ["PokemonFormMenu"],
+      options: ["Rows with art, name, class and types"],
+      phone:
+        "Opens as a sheet from the bottom below 768px, as `SelectControl`.",
+      never: ["A select of form names"],
+    },
+    {
+      id: "nature-effect",
+      level: "special",
+      job: "Choose a nature or an item",
+      names: ["NatureEffect"],
+      use: "`NatureEffect` for the line, the options from `toNatureOptions` and `toItemOptions`",
+      options: ["Feed `SelectControl`"],
+      phone:
+        "The line is the same. The list it is picked from opens as a sheet or a step, as `SelectControl`.",
+      never: ["A hand-built nature list"],
+    },
+    {
+      id: "pokemon-tip",
+      job: "A Pokémon's tip",
+      names: ["PokemonTip", "PokemonTipCard"],
+      options: [
+        "Picture, name, number or level, types, on its first type's colour",
+      ],
+      phone:
+        "Hover and focus only, so a touch screen doesn't show it: a tap opens what the picture opens.",
+      never: ["A Pokémon tip built per screen"],
+    },
+    {
+      id: "move-tip",
+      level: "special",
+      job: "A move's tip",
+      names: ["MoveTip"],
+      options: ["As the game plays it"],
+      phone: "The same card. `MoveRows` opens it on a tap.",
+      never: ["A move tip built per screen"],
     },
   ],
 };

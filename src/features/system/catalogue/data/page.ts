@@ -3,6 +3,18 @@ import type { CatalogueFamily } from "../types";
 export const page: CatalogueFamily = {
   id: "page",
   title: "Page and navigation",
+  home: "src/shared/components/page",
+  guides: [
+    {
+      question: "Which head?",
+      picks: [
+        { when: "The page's own title", id: "page-header" },
+        { when: "The colour behind that title", id: "page-band" },
+        { when: "A section's title", id: "section-head" },
+        { when: "A part of a sheet", id: "sheet-section" },
+      ],
+    },
+  ],
   entries: [
     {
       id: "page-band",
@@ -30,6 +42,7 @@ export const page: CatalogueFamily = {
     },
     {
       id: "page-head-tool",
+      level: "inside",
       job: "A control a page hands to its head",
       names: ["PageHeadTool", "PageHeadToolProvider"],
       options: ["Sits in the head's action row"],
@@ -45,7 +58,19 @@ export const page: CatalogueFamily = {
       never: ["A filled pill title", "a title inside the card"],
     },
     {
+      id: "section-more-link",
+      level: "special",
+      job: "A section's link onward",
+      names: ["SectionMoreLink"],
+      options: [
+        'A forward `TextLink` beside a section\'s title, such as "Open team"',
+      ],
+      phone: "Same on a phone.",
+      never: ['A hand-built "See all" link'],
+    },
+    {
       id: "page-trail",
+      level: "special",
       job: "Where you are, with pickers",
       names: ["PageTrail"],
       use: '`PageTrail`, its pickers a `Button` or `SelectControl` with `variant="trail"`',
@@ -58,6 +83,7 @@ export const page: CatalogueFamily = {
     },
     {
       id: "navigation-menu",
+      level: "special",
       job: "The top bar's menus",
       names: [
         "NavigationMenu",
@@ -82,6 +108,7 @@ export const page: CatalogueFamily = {
     },
     {
       id: "bar-link",
+      level: "special",
       job: "A link in a bar of sections (top bar, Codex menu trigger, a Pokémon entry's index)",
       names: ["BarLink", "BarMenuTrigger"],
       use: "`BarLink`, `BarMenuTrigger` (`bar-link.tsx`)",
@@ -92,6 +119,7 @@ export const page: CatalogueFamily = {
     },
     {
       id: "bottom-tab-bar",
+      level: "special",
       job: "The phone's bottom bar",
       names: ["BottomTabBar", "BottomTab", "BottomTabButton"],
       use: "`BottomTabBar`, `BottomTab`, `BottomTabButton` (a tab that opens a menu), `BottomTabIcon`, `BottomTabLabel`",
@@ -121,6 +149,7 @@ export const page: CatalogueFamily = {
     },
     {
       id: "phone-pinned-bar",
+      level: "special",
       job: "A phone's pinned row of controls",
       names: ["PhonePinnedBar"],
       options: ["Pinned under the title bar, edge to edge"],
@@ -130,6 +159,7 @@ export const page: CatalogueFamily = {
     },
     {
       id: "docked-bar",
+      level: "special",
       job: "A bar that docks when the band scrolls away",
       names: ["DockedBar"],
       options: ["Holds its room in a CSS property"],
@@ -148,6 +178,7 @@ export const page: CatalogueFamily = {
     },
     {
       id: "loading-band-room",
+      level: "inside",
       job: "A loading state's band room (inside `PageLoadingState` only)",
       names: ["LoadingBandRoom"],
       options: [
@@ -158,6 +189,7 @@ export const page: CatalogueFamily = {
     },
     {
       id: "loading-steps",
+      level: "special",
       job: "Several loading steps",
       names: ["LoadingSteps"],
       options: ["The step at hand, its detail and how far"],
@@ -174,6 +206,7 @@ export const page: CatalogueFamily = {
     },
     {
       id: "first-visit-guard",
+      level: "inside",
       job: "Reveals seen once per visit",
       names: ["FirstVisitGuard"],
       options: ["In the root layout's head"],
@@ -182,6 +215,7 @@ export const page: CatalogueFamily = {
     },
     {
       id: "logo-link",
+      level: "special",
       job: "The logo as a link",
       names: ["LogoLink"],
       options: ["A 44px tap round the logo, such as the bar's brand"],
@@ -190,6 +224,7 @@ export const page: CatalogueFamily = {
     },
     {
       id: "side-nav-link",
+      level: "special",
       job: "A list of a page's sections down its side",
       names: ["SideNavLink"],
       options: [
@@ -201,6 +236,7 @@ export const page: CatalogueFamily = {
     },
     {
       id: "step-trail",
+      level: "special",
       job: "Where you are in a few steps",
       names: ["StepTrail"],
       options: [
