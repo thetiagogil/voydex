@@ -13,10 +13,9 @@ export const metadata: Metadata = {
  */
 export default async function Page() {
   if (process.env.NODE_ENV === "development") {
-    const { ComponentGallery } =
-      await import("@/features/system/components/gallery/component-gallery");
+    const { FullGallery } = await import("./full-gallery");
 
-    return <ComponentGallery />;
+    return <FullGallery />;
   }
 
   notFound();

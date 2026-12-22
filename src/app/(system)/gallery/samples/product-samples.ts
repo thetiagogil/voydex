@@ -1,0 +1,12 @@
+import type { GallerySamples } from "@/features/system/components/gallery/gallery-types";
+
+import { pokemonAndGamesSamples } from "./pokemon-and-games-samples";
+
+/*
+ * The looks of the product's own pieces. They live beside the route, since
+ * only a route may use a global feature (the gallery) and a product module
+ * together.
+ */
+export const productSamples: GallerySamples = {
+  ...pokemonAndGamesSamples,
+};

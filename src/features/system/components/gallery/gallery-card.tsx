@@ -10,8 +10,8 @@ import { describeMainPiece } from "../../catalogue/utils/describe-components";
 import { CatalogueText } from "./catalogue-text";
 import { toPieceHref } from "./gallery-address";
 import { OneLook, useLookLabels } from "./gallery-looks";
+import { useSample } from "./gallery-sample";
 import type { GallerySample } from "./gallery-types";
-import { findSample } from "./samples/gallery-samples";
 
 /* How small a picture is, and how much smaller it may get to fit its card. */
 const pictureZooms = [0.72, 0.64, 0.56, 0.48, 0.4];
@@ -56,7 +56,11 @@ const CardPicture = ({
       aria-hidden
       className="flex h-36 flex-col overflow-hidden"
     >
-      <div ref={pictureRef} className="flex shrink-0 grow flex-col">
+      {/* With less motion every change is a very short one, and this is read at once. */}
+      <div
+        ref={pictureRef}
+        className="flex shrink-0 grow flex-col transition-none"
+      >
         <OneLook {...looks} isCover>
           <Picture />
         </OneLook>
@@ -72,7 +76,7 @@ const CardPicture = ({
  * it, so they keep the look they have on a page.
  */
 export const GalleryCard = ({ entry }: { entry: CatalogueEntry }) => {
-  const sample = findSample(entry.id);
+  const sample = useSample(entry.id);
 
   return (
     <Card

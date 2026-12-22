@@ -171,6 +171,23 @@ test("fits every picture in its card", async ({ page }) => {
   }
 });
 
+test("keeps a picture as big as its card allows, with less motion too", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/gallery?family=pokemon-and-games");
+  const pokemonCard = page
+    .locator("[data-slot=gallery-card]")
+    .filter({ hasText: "A Pokémon you look up" })
+    .locator(".plain-card")
+    .first();
+
+  /* 128px wide on a page, so more than half of that here. */
+  await expect
+    .poll(async () => (await pokemonCard.boundingBox())?.width ?? 0)
+    .toBeGreaterThan(70);
+});
+
 test("picks a family and a piece on a phone, with no sideways scroll @phone", async ({
   page,
 }) => {

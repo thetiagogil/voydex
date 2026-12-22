@@ -18,8 +18,8 @@ import { toFamilyHref } from "./gallery-address";
 import { OneLook, useLookLabels } from "./gallery-looks";
 import { GallerySection } from "./gallery-parts";
 import { GalleryPhone } from "./gallery-phone";
+import { useSample } from "./gallery-sample";
 import type { GallerySample } from "./gallery-types";
-import { findSample } from "./samples/gallery-samples";
 
 const screens = [
   { label: "Desktop", value: "desktop" },
@@ -94,7 +94,7 @@ export const GalleryPiece = ({
   entry: CatalogueEntry;
   family: CatalogueFamily;
 }) => {
-  const sample = findSample(entry.id);
+  const sample = useSample(entry.id);
   const facts = [
     ...(entry.use || entry.names.length > 1
       ? [{ id: "parts", lines: [describeComponents(entry)], title: "Parts" }]
