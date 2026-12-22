@@ -20,7 +20,7 @@ const testAccount = (
 
 /*
  * The accounts the local development seed creates, each one there for one
- * kind of check, as Log in's picker lists them. `npm run db:fixtures` reads
+ * kind of check, as Log in's select lists them. `npm run db:fixtures` reads
  * it too. Keep it in step with `database/seeds/90_development/README.md`.
  */
 export const devTestAccounts: DevTestAccount[] = [
@@ -63,7 +63,7 @@ export const devTestAccounts: DevTestAccount[] = [
 ];
 
 /*
- * The picker's accounts, or null outside local development. The literal
+ * The select's accounts, or null outside local development. The literal
  * `NODE_ENV` check comes first so a production build drops the list.
  */
 export const readDevTestAccounts = (): DevTestAccount[] | null => {

@@ -361,7 +361,11 @@ WITH pokemon_tags (play_key, record_key, account_key, tag_slug) AS (
     ('long:longest', 'decidueye', 'long', 'favourite-runs'),
     ('long:longest', 'decidueye', 'long', 'starters'),
     ('long:longest', 'mimikyu', 'long', 'shiny-hunt'),
-    ('long:longest', 'mimikyu', 'long', 'long-name')
+    ('long:longest', 'mimikyu', 'long', 'long-name'),
+    ('every:1', 'pikachu', 'every', 'early'),
+    ('every:4', 'dragonite', 'every', 'story-done'),
+    ('every:15', 'decidueye', 'every', 'postgame'),
+    ('every:23', 'skeledirge', 'every', 'one-hundred')
 )
 INSERT INTO gameplay.mainline_play_pokemon_tags (play_pokemon_id, play_id, tag_id, user_id)
 SELECT

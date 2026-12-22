@@ -6,7 +6,7 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (48);
+    plan (54);
 -- Accounts
 SELECT
     IS ((
@@ -638,6 +638,107 @@ SELECT
                 user_id = md5('voydex-test:account:long')::uuid),
             151::bigint,
             'Long and full has a long list of favourites');
+-- Tags, rules and presets
+SELECT
+    IS ((
+            SELECT
+                string_agg(account_key || ':' || count::text, ',' ORDER BY account_key)
+            FROM (
+                SELECT
+                    accounts.account_key,
+                    COUNT(*)
+                FROM
+                    public.tags
+                    JOIN (
+                        VALUES ('journey'),
+                            ('every'),
+                            ('long')) AS accounts (account_key) ON public.tags.user_id = md5('voydex-test:account:' || accounts.account_key)::uuid
+                    GROUP BY
+                        accounts.account_key) AS counts),
+                'every:7,journey:3,long:12',
+                'One journey, Every game and Long and full have their own tags');
+SELECT
+    IS ((
+            SELECT
+                COUNT(*)
+            FROM
+                public.tags
+            WHERE
+                user_id IN (md5('voydex-test:account:journey')::uuid, md5('voydex-test:account:every')::uuid, md5('voydex-test:account:long')::uuid)
+                AND NOT EXISTS (
+                    SELECT
+                        1
+                    FROM
+                        gameplay.mainline_play_tags
+                    WHERE
+                        tag_id = tags.id)
+                    AND NOT EXISTS (
+                        SELECT
+                            1
+                        FROM
+                            gameplay.mainline_play_pokemon_tags
+                        WHERE
+                            tag_id = tags.id)),
+                    0::bigint,
+                    'every tag is on a Play or a Pokémon');
+SELECT
+    IS ((
+            SELECT
+                COUNT(DISTINCT user_id)
+            FROM
+                gameplay.mainline_play_pokemon_tags),
+            3::bigint,
+            'One journey, Every game and Long and full each tag a Pokémon');
+SELECT
+    IS ((
+            SELECT
+                string_agg(account_key || ':' || rules::text || ':' || presets::text, ',' ORDER BY account_key)
+            FROM (
+                SELECT
+                    accounts.account_key,
+                    (
+                        SELECT
+                            COUNT(*)
+                        FROM
+                            gameplay.mainline_challenge_rules
+                        WHERE
+                            user_id = md5('voydex-test:account:' || accounts.account_key)::uuid) AS rules,
+                        (
+                            SELECT
+                                COUNT(*)
+                            FROM
+                                gameplay.mainline_challenge_rule_sets
+                            WHERE
+                                user_id = md5('voydex-test:account:' || accounts.account_key)::uuid) AS presets
+                        FROM (
+                            VALUES ('journey'),
+                                ('long')) AS accounts (account_key)) AS counts),
+                    'journey:1:1,long:3:3',
+                    'One journey has a rule and a preset of its own, Long and full three of each');
+SELECT
+    IS ((
+            SELECT
+                COUNT(*)
+            FROM
+                gameplay.mainline_challenge_rule_sets AS presets
+            WHERE
+                user_id IS NOT NULL
+                AND (
+                    SELECT
+                        COUNT(*)
+                    FROM
+                        gameplay.mainline_challenge_rule_set_rules
+                    WHERE
+                        rule_set_id = presets.id) < 2), 0::bigint, 'every preset of a test account holds two rules or more');
+SELECT
+    IS ((
+            SELECT
+                COUNT(DISTINCT play_rules.play_id)
+            FROM
+                gameplay.mainline_play_challenge_rules AS play_rules
+                JOIN gameplay.mainline_challenge_rules AS rules ON rules.id = play_rules.challenge_rule_id
+            WHERE
+                rules.user_id IS NOT NULL), 2::bigint, 'two Plays keep a rule of their account''s own');
 -- History and the app's read models
 SELECT
     IS ((

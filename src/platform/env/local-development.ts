@@ -14,7 +14,7 @@ export const isLocalSupabaseUrl = (url: string | undefined) => {
 };
 
 /*
- * Development helpers (such as Log in's test account picker) show only while
+ * Development helpers (such as Log in's test account select) show only while
  * `npm run dev` talks to the local Supabase stack: never in a production
  * build, and never against the hosted project.
  */

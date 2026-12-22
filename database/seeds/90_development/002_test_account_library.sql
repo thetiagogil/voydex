@@ -65,7 +65,9 @@ FROM test_rules;
 WITH test_presets (account_key, slug, name, description) AS (
   VALUES
     ('journey', 'my_usual_run', 'My usual run', 'What every run of mine keeps.'),
-    ('long', 'hardcore', 'Hardcore run with every rule I have ever liked, kept for the hardest replays too', 'Each rule here made a run better at least once. Use it when a game is easy enough to need it, and drop a rule only when the game itself makes it impossible, such as a forced battle with no Poké Center before it. Keep notes on what you dropped and why, so the next run can try every one of them again.')
+    ('long', 'hardcore', 'Hardcore run with every rule I have ever liked, kept for the hardest replays too', 'Each rule here made a run better at least once. Use it when a game is easy enough to need it, and drop a rule only when the game itself makes it impossible, such as a forced battle with no Poké Center before it. Keep notes on what you dropped and why, so the next run can try every one of them again.'),
+    ('long', 'quick_nuzlocke', 'Quick Nuzlocke', 'The two rules a short run needs.'),
+    ('long', 'house_rules', 'House rules', NULL)
 )
 INSERT INTO gameplay.mainline_challenge_rule_sets (id, user_id, slug, name, description)
 SELECT
@@ -87,7 +89,12 @@ WITH preset_rules (account_key, preset_slug, rule_slug) AS (
     ('long', 'hardcore', 'no_battle_items'),
     ('long', 'hardcore', 'set_battle_mode'),
     ('long', 'hardcore', 'fresh_families'),
-    ('long', 'hardcore', 'no_centers')
+    ('long', 'hardcore', 'no_centers'),
+    ('long', 'quick_nuzlocke', 'first_catch_per_area'),
+    ('long', 'quick_nuzlocke', 'release_on_faint'),
+    ('long', 'house_rules', 'fresh_families'),
+    ('long', 'house_rules', 'no_centers'),
+    ('long', 'house_rules', 'one_box')
 )
 INSERT INTO gameplay.mainline_challenge_rule_set_rules (rule_set_id, challenge_rule_id)
 SELECT

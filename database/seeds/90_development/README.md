@@ -37,6 +37,8 @@ account's rows as its one backup. New trainer gets none. Signing in to an
 account on a device then brings its Plays and Plans in. Run it again to start
 the accounts over from the seeds.
 
-The list Log in's picker shows, which `db:fixtures` also reads, is in
+Under the Log in card, local development only, a select logs straight in as
+any account, and `/login?as=<account>` (such as `/login?as=plans`) logs in on
+opening. The list it shows, which `db:fixtures` also reads, is in
 `src/features/auth/dev-test-accounts.ts`. Keep it, this README and
 `001_test_accounts.sql` in step.

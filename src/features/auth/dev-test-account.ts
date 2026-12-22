@@ -1,4 +1,4 @@
-/* One of the local test accounts Log in's picker fills in, with what it is there to test. */
+/* One of the local test accounts Log in's select logs in as, with what it is there to test. */
 export type DevTestAccount = {
   description: string;
   email: string;
