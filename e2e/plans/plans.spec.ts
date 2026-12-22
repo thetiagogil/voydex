@@ -845,7 +845,12 @@ test.describe("Team Planner", () => {
 
     await page.goto("/app/plans");
     await page.getByRole("button", { name: `${name}: more actions` }).click();
+
+    /* Each move is written before the page loads again. */
+    const archived = waitForAction(page);
+
     await page.getByRole("menuitem", { name: "Archive" }).click();
+    await archived;
 
     /* Out of Plans, into Archived. */
     const card = page.getByRole("link", { name: new RegExp(name) });
@@ -864,7 +869,11 @@ test.describe("Team Planner", () => {
 
     /* Restored, it's back in Plans. */
     await page.getByRole("button", { name: `${name}: more actions` }).click();
+
+    const restored = waitForAction(page);
+
     await page.getByRole("menuitem", { name: "Restore" }).click();
+    await restored;
     await expect(page.getByRole("heading", { name })).toBeHidden();
     await page.goto("/app/plans");
     await expect(card).toBeVisible();
