@@ -28,7 +28,7 @@ VALUES
   -- King's Rock
   (69, 'kings-rock', 'King''s Rock', 3, 2, 198, 69, 'Gives the holder''s attacks a 10% chance to make the target flinch. Poliwhirl and Slowpoke evolve when traded holding it.'),
   -- Metal Coat
-  (70, 'metal-coat', 'Metal Coat', 3, 2, 210, 70, 'Raises the power of Steel-type moves by 20%. Onix and Scyther evolve when traded holding it.'),
+  (70, 'metal-coat', 'Metal Coat', 3, 2, 210, 70, 'Raises the power of Steel-type moves by 20%. In Gen 2-3 the boost was 10%. Onix and Scyther evolve when traded holding it.'),
   -- Dragon Scale
   (71, 'dragon-scale', 'Dragon Scale', 3, 2, 212, 71, 'Seadra evolves into Kingdra when traded while holding it. In Gen 2 it also raised the power of Dragon-type moves by 10%.'),
   -- Up-Grade

@@ -1026,7 +1026,12 @@ sources remain authoritative for game-specific mechanics and availability.
 - Every held item has a `reference.items.effect_summary`: one short sentence in
   our own words on what it does in recent games, with an "In Gen X-Y" note only
   when an older behaviour matters. Items that are never held (Poké Balls,
-  evolution stones, fossils) leave it empty.
+  evolution stones, fossils) leave it empty. An older behaviour matters when a
+  game we list the item for gives a clearly different number or effect (type
+  boosters at 10% in Generations II and III, Power items at 4 EVs through
+  Generation VI, the Figy family's smaller heal). The small odds changes of
+  Generation II (Quick Claw, Focus Band, King's Rock, Bright Powder) and the
+  finer battle rules are left out.
 - Every `reference.move_attributes` row has an `effect_summary`: one short
   sentence in our own words on what the move does from that row's generation,
   worded the same way for the same effect. When behaviour changed inside a
@@ -1037,6 +1042,27 @@ sources remain authoritative for game-specific mechanics and availability.
   Ball stay out of the catalog, and Legends: Arceus lists only its own balls.
   Let's Go lists only the balls a Pokémon there can be in, plus the Cherish
   Ball.
+- Any other item is available in a game when the game's own item list has it
+  and the player can get it there without trading: a shop, a place, a gift, a
+  Pokémon handed over holding it, or a wild Pokémon that can hold it (read from
+  each game's own held-item data, checked 2026-12-22 against two references).
+  When every Pokémon that holds it is in one version, the row names that
+  version (Sacred Ash in Omega Ruby, Dragon Fang in Pearl). What only the
+  Pokéwalker gives counts for HeartGold / SoulSilver and the row says so. An
+  item that only arrives by trade stays listed with an `external_trade` or
+  `transfer_only` method and a note (Up-Grade in Ruby / Sapphire / Emerald, the
+  Deep Sea items in FireRed / LeafGreen, Prism Scale in Omega Ruby / Alpha
+  Sapphire, Polkadot Bow in Generation II).
+- Kept on purpose: an item that is a Key Item in a game is not listed for it
+  (Exp. Share from X / Y, the Red and Blue Orbs in Ruby / Sapphire and
+  HeartGold / SoulSilver). An event-only item other than a ball is not listed
+  (Sacred Ash from Emerald's Navel Rock), but FireRed / LeafGreen lists it
+  because the Switch release gives the ticket. Items keep their newest name in
+  every game, so the Leek is listed for the games that call it Stick, and the
+  Sport Ball for Gold / Silver / Crystal, where it is the Park Ball. Brilliant
+  Diamond / Shining Pearl have no Ice Stone. Legends: Arceus has no held
+  items, so its evolutions that need one elsewhere have their own row that
+  uses the item (Razor Claw, Razor Fang, Oval Stone).
 - Every collectible set (`tracking.mainline_collectibles`) has a
   `reward_summary`: one short line in our own words saying what completing the
   whole set rewards. Each was checked on two references where both cover it
