@@ -125,6 +125,8 @@ VALUES
   (64, 6400, 25, 'A theory exists that this Pokémon was a young boy who couldn’t control his psychic powers and ended up transformed into this Pokémon.'),
   -- alakazam in sun
   (65, 6500, 25, 'It is said to have an IQ of approximately 5,000. Its overflowing psychokinetic powers cause headaches to anyone nearby.'),
+  -- mega-alakazam in sun
+  (65, 6501, 25, 'As a result of Mega Evolution, its power has been entirely converted into psychic energy, and it has lost all strength in its muscles.'),
   -- machop in sun
   (66, 6600, 25, 'It loves working out. As it gazes at its muscles, which continue to swell day by day, it becomes more and more dedicated to its training.'),
   -- machoke in sun
@@ -197,6 +199,8 @@ VALUES
   (113, 11300, 25, 'The eggs laid by Chansey are rich in nutrients and a favorite food of many Pokémon.'),
   -- kangaskhan in sun
   (115, 11500, 25, 'Kangaskhan’s maternal love is so deep that it will brave death to protect its offspring.'),
+  -- mega-kangaskhan in sun
+  (115, 11501, 25, 'Mega Kangaskhan’s strength derives from the mother’s happiness about her child’s growth. Watching it grow up keeps her spirits high.'),
   -- goldeen in sun
   (118, 11800, 25, 'When the weather grows warm, they form groups and swim upriver. This sight serves as a poetic reminder that spring has arrived.'),
   -- seaking in sun
@@ -213,6 +217,8 @@ VALUES
   (126, 12600, 25, 'When it’s tired, it leaps into the mouth of a volcano and soaks its body in magma to ease its weariness. Its body burns at 2,192 degrees F.'),
   -- pinsir in sun
   (127, 12700, 25, 'It grips its prey in its pincers and splits them apart. Although it is a powerful Pokémon, it can’t deal with the cold.'),
+  -- mega-pinsir in sun
+  (127, 12701, 25, 'The influence of Mega Evolution leaves it in a state of constant excitement. It pierces enemies with its two large horns before shredding them.'),
   -- tauros in sun
   (128, 12800, 25, 'Historically, people in areas all over the world have ridden Tauros, but the practice is said to have started in Alola.'),
   -- magikarp in sun
@@ -237,6 +243,8 @@ VALUES
   (137, 13700, 25, 'Roughly 20 years ago, it was artificially created, utilizing the latest technology of the time.'),
   -- aerodactyl in sun
   (142, 14200, 25, 'A Pokémon from the age of the dinosaurs. It used its sawlike fangs to shred its prey before eating them.'),
+  -- mega-aerodactyl in sun
+  (142, 14201, 25, 'Part of its body has become stone. Some scholars claim that this is Aerodactyl’s true appearance.'),
   -- snorlax in sun
   (143, 14300, 25, 'Its stomach is said to be incomparably strong. Even Muk’s poison is nothing more than a hint of spice on Snorlax’s tongue.'),
   -- dratini in sun
@@ -329,6 +337,8 @@ VALUES
   (318, 31800, 25, 'Each school has its own territory. Any intruders are mercilessly attacked with fangs bared.'),
   -- sharpedo in sun
   (319, 31900, 25, 'It pursues its prey at speeds of 75 mph and finishes them off with fangs that can crush iron. It is known as the bully of the sea.'),
+  -- mega-sharpedo in sun
+  (319, 31901, 25, 'The spines sprouting from its head are transformed fangs. If they’re injured or broken off, the spines will regenerate countless times.'),
   -- wailmer in sun
   (320, 32000, 25, 'It loves to startle people. It fills itself up with seawater and plays by bouncing around like a ball.'),
   -- wailord in sun
@@ -353,8 +363,16 @@ VALUES
   (350, 35000, 25, 'Milotic has provided inspiration to many artists. It has even been referred to as the most beautiful Pokémon of all.'),
   -- castform in sun
   (351, 35100, 25, 'It changes its form depending on the weather. Changes in the temperature or humidity appear to affect its cellular structure.'),
+  -- castform-sunny in sun
+  (351, 35101, 25, 'This is the form Castform takes on the brightest of days. Its skin is unexpectedly hot to the touch, so approach with care.'),
+  -- castform-rainy in sun
+  (351, 35102, 25, 'This is the form Castform takes when soaked with rain. When its body is compressed, water will seep out as if from a sponge.'),
+  -- castform-snowy in sun
+  (351, 35103, 25, 'This is the form Castform takes when covered in snow. Its body becomes an ice-like material, with a temperature near 23 degrees Fahrenheit.'),
   -- absol in sun
   (359, 35900, 25, 'Long ago, superstitions were spread about it, saying it brought disaster. This fed a hatred of it, and it was driven deep into the mountains.'),
+  -- mega-absol in sun
+  (359, 35901, 25, 'When this Pokémon whips the winglike fur on its back as though beating its wings, it sends an intimidating aura flying at its opponents.'),
   -- snorunt in sun
   (361, 36100, 25, 'Their numbers seem to have rapidly increased in Alola. Custom has it that houses where Snorunt live will be prosperous for generations to come.'),
   -- glalie in sun
@@ -462,7 +480,7 @@ VALUES
   -- cottonee in sun
   (546, 54600, 25, 'When it finds others of its kind, they all stick together. When enough of them have collected, the mass resembles a cumulonimbus cloud.'),
   -- whimsicott in sun
-  (547, 54700, 25, 'It rides on the wind and slips into people’s homes. After it has turned a room into a cotton- filled mess, it giggles to itself and takes off.'),
+  (547, 54700, 25, 'It rides on the wind and slips into people’s homes. After it has turned a room into a cotton-filled mess, it giggles to itself and takes off.'),
   -- petilil in sun
   (548, 54800, 25, 'Although the leaves on its head are bitter enough to cause dizziness, they provide relief from weariness—even more so when boiled.'),
   -- lilligant in sun
@@ -593,6 +611,8 @@ VALUES
   (745, 74501, 25, 'The more intimidating the opponent it faces, the more this Pokémon’s blood boils. It will attack with no regard for its own safety.'),
   -- wishiwashi in sun
   (746, 74600, 25, 'When it’s in trouble, its eyes moisten and begin to shine. The shining light attracts its comrades, and they stand together against their enemies.'),
+  -- wishiwashi-school in sun
+  (746, 74601, 25, 'Weak Wishiwashi school together to concentrate their power. Their united force makes them the demon of the sea, feared near and far.'),
   -- mareanie in sun
   (747, 74700, 25, 'It plunges the poison spike on its head into its prey. When the prey has weakened, Mareanie deals the finishing blow with its 10 tentacles.'),
   -- toxapex in sun
@@ -753,6 +773,8 @@ VALUES
   (800, 80000, 25, 'Reminiscent of the Ultra Beasts, this life-form, apparently asleep underground, is thought to have come from another world in ancient times.'),
   -- magearna in sun
   (801, 80100, 25, 'This artificial Pokémon, constructed more than 500 years ago, can understand human speech but cannot itself speak.'),
+  -- magearna-original-color in sun
+  (801, 80102, 25, 'This beautiful form reflects Magearna’s appearance when first presented to a king’s daughter 500 years ago.'),
   -- marshadow in sun
   (802, 80200, 25, 'Able to conceal itself in shadows, it never appears before humans, so its very existence was the stuff of myth.'),
   -- caterpie in moon
@@ -865,6 +887,8 @@ VALUES
   (64, 6400, 26, 'Kadabra’s presence infests televisions and monitors with creepy shadows that bring bad luck.'),
   -- alakazam in moon
   (65, 6500, 26, 'Its brain cells continue to increase in number until its death. The older the Alakazam, the larger its head.'),
+  -- mega-alakazam in moon
+  (65, 6501, 26, 'Its hidden psychic power has been unleashed. A glance at someone gives it knowledge of the course of that person’s life, from birth to death.'),
   -- machop in moon
   (66, 6600, 26, 'With its superhuman strength, it’s able to throw a hundred people all at the same time. Its strength comes from lifting Graveler every day.'),
   -- machoke in moon
@@ -937,6 +961,8 @@ VALUES
   (113, 11300, 26, 'Not only are these Pokémon fast runners, they’re also few in number, so anyone who finds one must be lucky indeed.'),
   -- kangaskhan in moon
   (115, 11500, 26, 'The child in its pouch leaves home after roughly three years. That is the only time the mother is heard to cry wildly.'),
+  -- mega-kangaskhan in moon
+  (115, 11501, 26, 'Thanks to Mega Evolution, its child grows. But as the child is good only at fighting and nothing else, its mother feels uneasy about its future.'),
   -- goldeen in moon
   (118, 11800, 26, 'Spellbound by the length of its horn and the beauty of its fins, many strange Trainers raise Goldeen and nothing but Goldeen.'),
   -- seaking in moon
@@ -953,6 +979,8 @@ VALUES
   (126, 12600, 26, 'When angered, it spouts brilliant fire from all over its body. It doesn’t calm down until its opponent has burned to ash.'),
   -- pinsir in moon
   (127, 12700, 26, 'One solid blow from its horns is enough to split apart a large tree. Its greatest rival in Alola is Vikavolt.'),
+  -- mega-pinsir in moon
+  (127, 12701, 26, 'Bathed in the energy of Mega Evolution, its wings become unusually developed. It flies at speeds of approximately 30 mph.'),
   -- tauros in moon
   (128, 12800, 26, 'Although it’s known to be a fierce Pokémon, Tauros in the Alola region are said to possess a measure of calmness.'),
   -- magikarp in moon
@@ -977,6 +1005,8 @@ VALUES
   (137, 13700, 26, 'It can convert its body into digital data, which enables it to enter cyberspace.'),
   -- aerodactyl in moon
   (142, 14200, 26, 'In ancient times, it ruled the skies. A widely accepted theory is that it went extinct due to a large meteor impact.'),
+  -- mega-aerodactyl in moon
+  (142, 14201, 26, 'When it Mega Evolves, it becomes more vicious than ever before. Some say that’s because its excess of power is causing it pain.'),
   -- snorlax in moon
   (143, 14300, 26, 'It eats nearly 900 pounds of food every day. It starts nodding off while eating—and continues to eat even while it’s asleep.'),
   -- dratini in moon
@@ -1069,6 +1099,8 @@ VALUES
   (318, 31800, 26, 'If they scent the faintest trace of blood, they rush to attack en masse. When alone, they’re rather cowardly.'),
   -- sharpedo in moon
   (319, 31900, 26, 'It has a sad history. In the past, its dorsal fin was a treasured foodstuff, so this Pokémon became a victim of overfishing.'),
+  -- mega-sharpedo in moon
+  (319, 31901, 26, 'As a consequence of Mega Evolution, its combative instincts exploded. The yellow marks it bears are scars from a long history of battles.'),
   -- wailmer in moon
   (320, 32000, 26, 'It shows off by spraying jets of seawater from the nostrils above its eyes. It eats a solid ton of Wishiwashi every day.'),
   -- wailord in moon
@@ -1093,8 +1125,16 @@ VALUES
   (350, 35000, 26, 'It lives at the bottom of clear lakes. In times of war, it shows itself, which soothes people’s minds and hearts.'),
   -- castform in moon
   (351, 35100, 26, 'Its form changes on its own, due to its cells’ sensitive reactions to temperature and humidity.'),
+  -- castform-sunny in moon
+  (351, 35101, 26, 'This is Castform’s form when basking in fair weather. Its body is warm and toasty.'),
+  -- castform-rainy in moon
+  (351, 35102, 26, 'This is Castform’s form during a downpour of rain. Its body retains moisture and gets slippery.'),
+  -- castform-snowy in moon
+  (351, 35103, 26, 'This is Castform’s form when caught in a hailstorm. Its cold skin is as smooth as ice.'),
   -- absol in moon
   (359, 35900, 26, 'Although it’s said to bring disaster, in actuality, this Pokémon possesses a calm disposition and warns people of any crises that loom.'),
+  -- mega-absol in moon
+  (359, 35901, 26, 'As the energy of Mega Evolution fills it, its fur bristles. What you see on its back are not true wings, and this Pokémon isn’t able to fly.'),
   -- snorunt in moon
   (361, 36100, 26, 'It can only survive in cold areas. It bounces happily around, even in environments as cold as -150 degrees Fahrenheit.'),
   -- glalie in moon
@@ -1112,7 +1152,7 @@ VALUES
   -- salamence in moon
   (373, 37300, 26, 'It flies around on its wings, which have grown in at last. In its happiness, it gushes hot flames, burning up the fields it passes over.'),
   -- mega-salamence in moon
-  (373, 37301, 26, 'Mega Evolution fuels its brutality, and it may even turn on the Trainer who raised it. It’s been dubbed "the blood-soaked crescent."'),
+  (373, 37301, 26, 'Mega Evolution fuels its brutality, and it may even turn on the Trainer who raised it. It’s been dubbed “the blood-soaked crescent.”'),
   -- beldum in moon
   (374, 37400, 26, 'With magnetic traction, it pulls its opponents in close. When they’re in range, it slashes them with its rear claws.'),
   -- metang in moon
@@ -1318,7 +1358,7 @@ VALUES
   -- oricorio-pom-pom in moon
   (741, 74101, 26, 'It creates an electric charge by rubbing its feathers together. It dances over to its enemies and delivers shocking electrical punches.'),
   -- oricorio-pau in moon
-  (741, 74102, 26, 'This Oricorio has sipped pink nectar. Its enemies'' hearts melt at the sight of its gently swaying hips.'),
+  (741, 74102, 26, 'This Oricorio has sipped pink nectar. Its enemies’ hearts melt at the sight of its gently swaying hips.'),
   -- oricorio-sensu in moon
   (741, 74103, 26, 'It summons the dead with its dreamy dancing. From their malice, it draws power with which to curse its enemies.'),
   -- cutiefly in moon
@@ -1333,6 +1373,8 @@ VALUES
   (745, 74501, 26, 'It goads its enemies into attacking, withstands the hits, and in return, delivers a headbutt, crushing their bones with its rocky mane.'),
   -- wishiwashi in moon
   (746, 74600, 26, 'It’s awfully weak and notably tasty, so everyone is always out to get it. As it happens, anyone trying to bully it receives a painful lesson.'),
+  -- wishiwashi-school in moon
+  (746, 74601, 26, 'At their appearance, even Gyarados will flee. When they team up to use Water Gun, its power exceeds that of Hydro Pump.'),
   -- mareanie in moon
   (747, 74700, 26, 'It’s found crawling on beaches and seafloors. The coral that grows on Corsola’s head is as good as a five-star banquet to this Pokémon.'),
   -- toxapex in moon
@@ -1493,6 +1535,8 @@ VALUES
   (800, 80000, 26, 'Light is apparently the source of its energy. It has an extraordinarily vicious disposition and is constantly firing off laser beams.'),
   -- magearna in moon
   (801, 80100, 26, 'Its mechanized body is merely a vessel. Its true self is its Soul-Heart, an artificial soul.'),
+  -- magearna-original-color in moon
+  (801, 80102, 26, 'This gorgeous Magearna looks as it did at the time of its invention. Its luxurious decoration pleased the king’s daughter.'),
   -- marshadow in moon
   (802, 80200, 26, 'It lurks in the shadows of others, copying their movements and powers. This Pokémon is craven and cowering.'),
   -- caterpie in ultra-sun
@@ -1536,7 +1580,7 @@ VALUES
   -- raichu in ultra-sun
   (26, 2600, 27, 'As electricity builds up inside its body, it becomes more aggressive. One theory is that the electricity buildup is actually causing stress.'),
   -- alolan-raichu in ultra-sun
-  (26, 2601, 27, 'It focuses psychic energy into its tail and rides it like it’s surfing. Another name for this Pokémon is "hodad."'),
+  (26, 2601, 27, 'It focuses psychic energy into its tail and rides it like it’s surfing. Another name for this Pokémon is “hodad.”'),
   -- sandshrew in ultra-sun
   (27, 2700, 27, 'It lives in areas of limited rainfall. When danger approaches, it curls up into a ball to protect its soft stomach.'),
   -- alolan-sandshrew in ultra-sun
@@ -1609,6 +1653,8 @@ VALUES
   (64, 6400, 27, 'It stares at a silver spoon to amplify its psychic powers before it lets loose. Apparently, gold spoons are no good.'),
   -- alakazam in ultra-sun
   (65, 6500, 27, 'Alakazam uses its psychic powers to make the spoons it carries. Each spoon is an original that there’s only one of in the whole world.'),
+  -- mega-alakazam in ultra-sun
+  (65, 6501, 27, 'It sends out psychic power from the red organ on its forehead to foresee its opponents’ every move.'),
   -- machop in ultra-sun
   (66, 6600, 27, 'Once this Pokémon has gained enough confidence and muscle from training with its friends, it challenges Makuhita to a battle.'),
   -- machoke in ultra-sun
@@ -1626,7 +1672,7 @@ VALUES
   -- graveler in ultra-sun
   (75, 7500, 27, 'It climbs up cliffs as it heads toward the peak of a mountain. As soon as it reaches the summit, it rolls back down the way it came.'),
   -- alolan-graveler in ultra-sun
-  (75, 7501, 27, 'When two Graveler fight each other, it fills the surroundings with flashes of light and sound. People call it the "fireworks of the earth."'),
+  (75, 7501, 27, 'When two Graveler fight each other, it fills the surroundings with flashes of light and sound. People call it the “fireworks of the earth.”'),
   -- golem in ultra-sun
   (76, 7600, 27, 'When Golem grow old, they stop shedding their shells. Those that have lived a long, long time have shells green with moss.'),
   -- alolan-golem in ultra-sun
@@ -1687,6 +1733,8 @@ VALUES
   (113, 11300, 27, 'It seems that other Pokémon’s efforts to take its delicious, nutritious egg away from it caused Chansey to get faster at fleeing.'),
   -- kangaskhan in ultra-sun
   (115, 11500, 27, 'Kangaskhan protects its child by keeping it in its pouch. It has zero forgiveness for those who harm its child and will beat them down.'),
+  -- mega-kangaskhan in ultra-sun
+  (115, 11501, 27, 'The explosive energy the child is bathed in causes temporary growth. The mother is beside herself with worry about it.'),
   -- goldeen in ultra-sun
   (118, 11800, 27, 'Although known for their splendid tail fins, Goldeen apparently compete among themselves to see whose horn is thickest and sharpest.'),
   -- seaking in ultra-sun
@@ -1707,6 +1755,8 @@ VALUES
   (126, 12600, 27, 'Its entire body is burning. When it breathes, the temperature rises. When it sneezes, flames shoot out!'),
   -- pinsir in ultra-sun
   (127, 12700, 27, 'It gets into territorial disputes with Vikavolt. For some reason, it apparently gets along well with Heracross in Alola.'),
+  -- mega-pinsir in ultra-sun
+  (127, 12701, 27, 'After Mega Evolution, it becomes able to fly. Perhaps because it’s so happy, it rarely touches the ground.'),
   -- tauros in ultra-sun
   (128, 12800, 27, 'They live in groups. The one with the longest, thickest, and most-scarred horns is the boss of the herd.'),
   -- magikarp in ultra-sun
@@ -1739,6 +1789,8 @@ VALUES
   (141, 14100, 27, 'Its body had begun to change so it could function on land. But it didn’t adapt in time and went extinct.'),
   -- aerodactyl in ultra-sun
   (142, 14200, 27, 'Restored from DNA found in amber, this Pokémon exhibited ferocity that was greater than expected. Some casualties resulted.'),
+  -- mega-aerodactyl in ultra-sun
+  (142, 14201, 27, 'It will attack anything that moves. Mega Evolution is a burden on its body, so it’s incredibly irritated.'),
   -- snorlax in ultra-sun
   (143, 14300, 27, 'It doesn’t do anything other than eat and sleep. When prompted to make a serious effort, though, it apparently displays awesome power.'),
   -- dratini in ultra-sun
@@ -1879,14 +1931,20 @@ VALUES
   (302, 30201, 27, 'Bathed in the energy of Mega Evolution, the gemstone on its chest expands, rips through its skin, and falls out.'),
   -- mawile in ultra-sun
   (303, 30300, 27, 'A cunning and terrifying Pokémon, its cuteness makes opponents let down their guard—and then it swallows them whole with its huge jaws.'),
+  -- mega-mawile in ultra-sun
+  (303, 30301, 27, 'It has an extremely vicious disposition. It grips prey in its two sets of jaws and tears them apart with raw power.'),
   -- electrike in ultra-sun
   (309, 30900, 27, 'Friction between the air and its fur produces static electricity. When Electrike runs, it makes a crackling sound.'),
   -- manectric in ultra-sun
   (310, 31000, 27, 'Manectric can be found beneath unnatural thunderclouds. People say it can run at the same speed as lightning striking.'),
+  -- mega-manectric in ultra-sun
+  (310, 31001, 27, 'Mega Evolution fills its body with a tremendous amount of electricity, but it’s too much for Manectric to fully control.'),
   -- carvanha in ultra-sun
   (318, 31800, 27, 'They’re such cowards that they won’t hunt alone. When five or so of them get together, they suddenly turn ferocious!'),
   -- sharpedo in ultra-sun
   (319, 31900, 27, 'People believe that carrying one of its discarded fangs will prevent mishaps at sea, so the fangs are made into accessories.'),
+  -- mega-sharpedo in ultra-sun
+  (319, 31901, 27, 'The yellow patterns it bears are old scars. The energy from Mega Evolution runs through them, causing it sharp pain and suffering.'),
   -- wailmer in ultra-sun
   (320, 32000, 27, 'It swims along with its mouth open and swallows down seawater along with its food. It sprays excess water out of its nostrils.'),
   -- wailord in ultra-sun
@@ -1927,6 +1985,12 @@ VALUES
   (350, 35000, 27, 'While Milotic is said to be the most beautiful Pokémon, Trainers who like Feebas and have raised it are seemingly disappointed by Milotic.'),
   -- castform in ultra-sun
   (351, 35100, 27, 'Although its form changes with the weather, that is apparently the result of a chemical reaction and not the result of its own free will.'),
+  -- castform-sunny in ultra-sun
+  (351, 35101, 27, 'This is the form Castform takes on bright days. In an experiment where Castform was placed in front of a heater, it didn’t change to this form.'),
+  -- castform-rainy in ultra-sun
+  (351, 35102, 27, 'Castform changes to this form when rain hits it. Its body is soft and slightly swollen with water.'),
+  -- castform-snowy in ultra-sun
+  (351, 35103, 27, 'This is the form Castform takes when hit by hail. In an experiment where it was placed in a freezer, it didn’t change to this form.'),
   -- kecleon in ultra-sun
   (352, 35200, 27, 'It changes its hue to blend into its surroundings. If no one takes notice of it for too long, it will pout and never reveal itself.'),
   -- shuppet in ultra-sun
@@ -1939,6 +2003,8 @@ VALUES
   (357, 35700, 27, 'The bunches of fruit growing around the necks of Tropius in Alola are especially sweet compared to those in other regions.'),
   -- absol in ultra-sun
   (359, 35900, 27, 'The only thing unlucky about Absol is its appearance. It protects fields and warns people of disaster, so one ought to be grateful for it.'),
+  -- mega-absol in ultra-sun
+  (359, 35901, 27, 'Normally, it dislikes fighting, so it really hates changing to this form for battles.'),
   -- snorunt in ultra-sun
   (361, 36100, 27, 'It feeds mainly on ice and snow. It’s only able to survive in a limited number of places in the warm Alola region.'),
   -- glalie in ultra-sun
@@ -1997,6 +2063,8 @@ VALUES
   (427, 42700, 27, 'Its arms and legs are weak, but when it rolls its ears up tight and then unleashes them with its full force, it can smash boulders to dust.'),
   -- lopunny in ultra-sun
   (428, 42800, 27, 'Lopunny regrows its coat twice a year. Mufflers and hats made from its fur are really warm.'),
+  -- mega-lopunny in ultra-sun
+  (428, 42801, 27, 'It swings its ears like whips and strikes its enemies with them. It has an intensely combative disposition.'),
   -- mismagius in ultra-sun
   (429, 42900, 27, 'Feared for its wrath and the curses it spreads, this Pokémon will also, on a whim, cast spells that help people.'),
   -- honchkrow in ultra-sun
@@ -2262,7 +2330,7 @@ VALUES
   -- oricorio in ultra-sun
   (741, 74100, 27, 'It wins the hearts of its enemies with its passionate dancing and then uses the opening it creates to burn them up with blazing flames.'),
   -- oricorio-pom-pom in ultra-sun
-  (741, 74101, 27, 'It lifts its opponents'' spirits with its cheerful dance moves. When they let their guard down, it electrocutes them with a jolt.'),
+  (741, 74101, 27, 'It lifts its opponents’ spirits with its cheerful dance moves. When they let their guard down, it electrocutes them with a jolt.'),
   -- oricorio-pau in ultra-sun
   (741, 74102, 27, 'It relaxes its opponents with its elegant dancing. When they let their guard down, it showers them with psychic energy.'),
   -- oricorio-sensu in ultra-sun
@@ -2281,6 +2349,8 @@ VALUES
   (745, 74502, 27, 'Bathed in the setting sun of evening, Lycanroc has undergone a special kind of evolution. An intense fighting spirit underlies its calmness.'),
   -- wishiwashi in ultra-sun
   (746, 74600, 27, 'They’re weak, so they move in schools. However, they can also often be seen all alone, having strayed from the school.'),
+  -- wishiwashi-school in ultra-sun
+  (746, 74601, 27, 'Wishiwashi assemble in this formation to face off against strong foes. It boasts a strength that earned it the name “demon of the sea.”'),
   -- mareanie in ultra-sun
   (747, 74700, 27, 'They eat Corsola branches, so Mareanie are hated by craftsmen who work with Corsola branches that have naturally fallen off.'),
   -- toxapex in ultra-sun
@@ -2447,6 +2517,8 @@ VALUES
   (800, 80003, 27, 'This is its form when it has absorbed overwhelming light energy. It fires laser beams from all over its body.'),
   -- magearna in ultra-sun
   (801, 80100, 27, 'It synchronizes its consciousness with others to understand their feelings. This faculty makes it useful for taking care of people.'),
+  -- magearna-original-color in ultra-sun
+  (801, 80102, 27, 'This is its form from almost 500 years ago. Its body is nothing more than a container—its artificial heart is the actual life-form.'),
   -- marshadow in ultra-sun
   (802, 80200, 27, 'It slips into the shadows of others and mimics their powers and movements. As it improves, it becomes stronger than those it’s imitating.'),
   -- poipole in ultra-sun
@@ -2573,6 +2645,8 @@ VALUES
   (64, 6400, 28, 'It possesses strong mental capabilities, but its psychic powers are halved when it’s not holding a silver spoon.'),
   -- alakazam in ultra-moon
   (65, 6500, 28, 'If it trusts someone deeply, it will let them have one of its spoons. Anything you eat with that spoon is apparently delicious.'),
+  -- mega-alakazam in ultra-moon
+  (65, 6501, 28, 'Having traded away its muscles, Alakazam’s true power has been unleashed. With its psychic powers, it can foresee all things.'),
   -- machop in ultra-moon
   (66, 6600, 28, 'It likes food that’s highly nutritious because its instincts drive it to build muscle efficiently.'),
   -- machoke in ultra-moon
@@ -2651,6 +2725,8 @@ VALUES
   (113, 11300, 28, 'Because the eggs on their bellies have been overharvested by people in the past, the Chansey population remains very small.'),
   -- kangaskhan in ultra-moon
   (115, 11500, 28, 'You shouldn’t get close to the child when it’s playing outside its mother’s pouch. Its mother is always nearby watching over it.'),
+  -- mega-kangaskhan in ultra-moon
+  (115, 11501, 28, 'When the mother sees the back of her Mega-Evolved child, it makes her think of the day when her child will inevitably leave her.'),
   -- goldeen in ultra-moon
   (118, 11800, 28, 'The way it swims along fluttering its dress-like fins has earned it the name “princess of the water.”'),
   -- seaking in ultra-moon
@@ -2671,6 +2747,8 @@ VALUES
   (126, 12600, 28, 'The hotter the place, the better they feel. Magmar in Alola are said to be hardier than those in other areas.'),
   -- pinsir in ultra-moon
   (127, 12700, 28, 'Although it’s tough, it can’t handle cold well. When night falls, it buries itself in leafage and sleeps.'),
+  -- mega-pinsir in ultra-moon
+  (127, 12701, 28, 'It zips around at blistering speeds, looking for an opening to skewer its opponent on its giant pincers.'),
   -- tauros in ultra-moon
   (128, 12800, 28, 'The climate seems to be related to the reason Tauros in Alola are a little calmer than those in other regions.'),
   -- magikarp in ultra-moon
@@ -2703,6 +2781,8 @@ VALUES
   (141, 14100, 28, 'It swims at speeds of roughly 29 knots, quickly closing in on its prey and slashing into them with its scythes to finish them off.'),
   -- aerodactyl in ultra-moon
   (142, 14200, 28, 'It flew through the open skies over the ancient continent as if they were its own. When it touched ground, its walk was weak and slow.'),
+  -- mega-aerodactyl in ultra-moon
+  (142, 14201, 28, 'Mega Evolution awakened some dormant genes, bringing back the sharp rocks that once covered Aerodactyl’s entire body.'),
   -- snorlax in ultra-moon
   (143, 14300, 28, 'It has no interest in anything other than eating. Even if you climb up on its stomach while it’s napping, it doesn’t seem to mind at all!'),
   -- dratini in ultra-moon
@@ -2810,7 +2890,7 @@ VALUES
   -- elekid in ultra-moon
   (239, 23900, 28, 'When its horns shine a bluish white, that’s the sign it’s fully charged. You’ll get a shocking jolt if you touch it!'),
   -- magby in ultra-moon
-  (240, 24000, 28, 'Its body temperature is always around 1,100 degrees Fahrenheit. If Magby falls into a small- enough pond, the whole thing will dry up.'),
+  (240, 24000, 28, 'Its body temperature is always around 1,100 degrees Fahrenheit. If Magby falls into a small-enough pond, the whole thing will dry up.'),
   -- miltank in ultra-moon
   (241, 24100, 28, 'Its milk is delicious and chock-full of nutrients. However, if you drink too much, it could make your stomach hurt, so be careful.'),
   -- blissey in ultra-moon
@@ -2843,14 +2923,20 @@ VALUES
   (302, 30201, 28, 'It blocks any and all attacks with its giant-sized gemstone. However, the stone’s a heavy burden, and it limits Mega Sableye’s movements.'),
   -- mawile in ultra-moon
   (303, 30300, 28, 'It has two mouths. The big jaws on the back of its head can’t taste anything, so that’s the mouth it uses to eat foods it doesn’t like.'),
+  -- mega-mawile in ultra-moon
+  (303, 30301, 28, 'Its two sets of jaws thrash about violently as if they each had a will of their own. One gnash from them can turn a boulder to dust.'),
   -- electrike in ultra-moon
   (309, 30900, 28, 'Static electricity builds up all over its body as strands of its long fur rub together. This Pokémon boasts incredible speed.'),
   -- manectric in ultra-moon
   (310, 31000, 28, 'It stimulates its own muscles with electricity, so it can move quickly. It eases its soreness with electricity, too, so it can recover quickly as well.'),
+  -- mega-manectric in ultra-moon
+  (310, 31001, 28, 'Too much electricity has built up in its body, irritating Manectric. Its explosive speed is equal to that of a lightning bolt.'),
   -- carvanha in ultra-moon
   (318, 31800, 28, 'With its sturdy jaws and fangs, it can easily chomp wooden boats to splinters. It fights with Basculin over food.'),
   -- sharpedo in ultra-moon
   (319, 31900, 28, 'It drinks in seawater and jets it from its rear to propel itself. It’s very sensitive to the scent of blood.'),
+  -- mega-sharpedo in ultra-moon
+  (319, 31901, 28, 'The moment it charges into its opponent, sharp spikes pop out of Sharpedo’s head, leaving its opponent with deep wounds.'),
   -- wailmer in ultra-moon
   (320, 32000, 28, 'Due to their memories of when they once lived on land, pods of them will, very rarely, wash up on shore.'),
   -- wailord in ultra-moon
@@ -2891,6 +2977,12 @@ VALUES
   (350, 35000, 28, 'Its dwelling place is the bottom of big lakes. Those who behold its loveliness are said to have their hearts purified.'),
   -- castform in ultra-moon
   (351, 35100, 28, 'Its form changes depending on the weather. The rougher conditions get, the rougher Castform’s disposition!'),
+  -- castform-sunny in ultra-moon
+  (351, 35101, 28, 'Castform changes to this form when it basks in bright sunlight. When you touch its glowing skin, it feels all dried out!'),
+  -- castform-rainy in ultra-moon
+  (351, 35102, 28, 'This is Castform’s form when pelted by rain. In an experiment where it was placed in a shower, this Pokémon didn’t change to this form.'),
+  -- castform-snowy in ultra-moon
+  (351, 35103, 28, 'This is Castform’s form when caught in a hailstorm. Its whole body is chilled, and its skin is partially frozen!'),
   -- kecleon in ultra-moon
   (352, 35200, 28, 'Its color changes for concealment and also when its mood or health changes. The darker the color, the healthier it is.'),
   -- shuppet in ultra-moon
@@ -2903,6 +2995,8 @@ VALUES
   (357, 35700, 28, 'Bunches of delicious fruit grow around its neck. In warm areas, many ranches raise Tropius.'),
   -- absol in ultra-moon
   (359, 35900, 28, 'The elderly call it the disaster Pokémon and detest it, but interest in its power to predict disasters is on the rise.'),
+  -- mega-absol in ultra-moon
+  (359, 35901, 28, 'It converts the energy from Mega Evolution into an intimidating aura. Fainthearted people expire from shock at the sight of it.'),
   -- snorunt in ultra-moon
   (361, 36100, 28, 'Rich people from cold areas all share childhood memories of playing with Snorunt.'),
   -- glalie in ultra-moon
@@ -2961,6 +3055,8 @@ VALUES
   (427, 42700, 28, 'The reason it keeps one ear rolled up is so it can launch a swift counterattack if it’s attacked by an enemy.'),
   -- lopunny in ultra-moon
   (428, 42800, 28, 'It’s notably wary and has a dislike of fighting, but at the same time, it can deliver powerful kicks with its lithe legs.'),
+  -- mega-lopunny in ultra-moon
+  (428, 42801, 28, 'Mega Evolution awakens its combative instincts. It has shed any fur that got in the way of its attacks.'),
   -- mismagius in ultra-moon
   (429, 42900, 28, 'Its muttered curses can cause awful headaches or terrifying visions that torment others.'),
   -- honchkrow in ultra-moon
@@ -3245,6 +3341,8 @@ VALUES
   (745, 74502, 28, 'This strange form is the result of its evolving at dusk. It’s very rare in Alola.'),
   -- wishiwashi in ultra-moon
   (746, 74600, 28, 'When it’s in a jam, its shining eyes attract others of its kind. The light from its eyes is visible almost 25 miles away.'),
+  -- wishiwashi-school in ultra-moon
+  (746, 74601, 28, 'Called “demon of the sea” by some, when Wishiwashi are injured in battle and their numbers dwindle, they become a regular school.'),
   -- mareanie in ultra-moon
   (747, 74700, 28, 'Aside from its head, its body parts regenerate quickly if they’re cut off. After a good night’s sleep, Mareanie is back to normal.'),
   -- toxapex in ultra-moon
@@ -3411,6 +3509,8 @@ VALUES
   (800, 80003, 28, 'The light pouring out from all over its body affects living things and nature, impacting them in various ways.'),
   -- magearna in ultra-moon
   (801, 80100, 28, 'Built roughly 500 years ago by a scientist, the part called the Soul-Heart is the actual life-form.'),
+  -- magearna-original-color in ultra-moon
+  (801, 80102, 28, 'It functions thanks to its artificial soul. The vivid decoration is proof that it was presented as a gift to royalty.'),
   -- marshadow in ultra-moon
   (802, 80200, 28, 'It sinks into the shadows of people and Pokémon, where it can understand their feelings and copy their capabilities.'),
   -- poipole in ultra-moon
@@ -3429,18 +3529,26 @@ VALUES
   (2, 200, 29, 'The bud on its back grows by drawing energy. It gives off an aroma when it is ready to bloom.'),
   -- venusaur in lets-go-pikachu
   (3, 300, 29, 'The flower on its back catches the sun’s rays. The sunlight is then absorbed and used for energy.'),
+  -- mega-venusaur in lets-go-pikachu
+  (3, 301, 29, 'In order to support its flower, which has grown larger due to Mega Evolution, its back and legs have become stronger.'),
   -- charmander in lets-go-pikachu
   (4, 400, 29, 'The flame at the tip of its tail makes a sound as it burns. You can only hear it in quiet places.'),
   -- charmeleon in lets-go-pikachu
   (5, 500, 29, 'Tough fights could excite this Pokémon. When excited, it may breathe out bluish-white flames.'),
   -- charizard in lets-go-pikachu
   (6, 600, 29, 'When this Pokémon expels a blast of superhot fire, the red flame at the tip of its tail burns more intensely.'),
+  -- mega-charizard-x in lets-go-pikachu
+  (6, 601, 29, 'The overwhelming power that fills its entire body causes it to turn black and creates intense blue flames.'),
+  -- mega-charizard-y in lets-go-pikachu
+  (6, 602, 29, 'Its bond with its Trainer is the source of its power. It boasts speed and maneuverability greater than that of a jet fighter.'),
   -- squirtle in lets-go-pikachu
   (7, 700, 29, 'Shoots water at prey while in the water. Withdraws into its shell when in danger.'),
   -- wartortle in lets-go-pikachu
   (8, 800, 29, 'When tapped on its head, this Pokémon will pull it in, but its tail will still stick out a little bit.'),
   -- blastoise in lets-go-pikachu
   (9, 900, 29, 'Once it takes aim at its enemy, it blasts out water with even more force than a fire hose.'),
+  -- mega-blastoise in lets-go-pikachu
+  (9, 901, 29, 'The cannon on its back is as powerful as a tank gun. Its tough legs and back enable it to withstand the recoil from firing the cannon.'),
   -- caterpie in lets-go-pikachu
   (10, 1000, 29, 'If you touch the feeler on top of its head, it will release a horrible stink to protect itself.'),
   -- metapod in lets-go-pikachu
@@ -3453,12 +3561,16 @@ VALUES
   (14, 1400, 29, 'Able to move only slightly. When endangered, it may stick out its stinger and poison its enemy.'),
   -- beedrill in lets-go-pikachu
   (15, 1500, 29, 'It has three poisonous stingers on its forelegs and its tail. They are used to jab its enemy repeatedly.'),
+  -- mega-beedrill in lets-go-pikachu
+  (15, 1501, 29, 'Its legs have become poison stingers. It stabs its prey repeatedly with the stingers on its limbs, dealing the final blow with the stinger on its rear.'),
   -- pidgey in lets-go-pikachu
   (16, 1600, 29, 'Very docile. If attacked, it will often kick up sand to protect itself rather than fight back.'),
   -- pidgeotto in lets-go-pikachu
   (17, 1700, 29, 'This Pokémon is full of vitality. It constantly flies around its large territory in search of prey.'),
   -- pidgeot in lets-go-pikachu
   (18, 1800, 29, 'This Pokémon flies at Mach 2 speed, seeking prey. Its large talons are feared as wicked weapons.'),
+  -- mega-pidgeot in lets-go-pikachu
+  (18, 1801, 29, 'With its muscular strength now greatly increased, it can fly continuously for two weeks without resting.'),
   -- rattata in lets-go-pikachu
   (19, 1900, 29, 'Will chew on anything with its fangs. If you see one, you can be certain that 40 more live in the area.'),
   -- alolan-rattata in lets-go-pikachu
@@ -3575,6 +3687,8 @@ VALUES
   (64, 6400, 29, 'Many odd things happen if this Pokémon is close by. For example, it makes clocks run backward.'),
   -- alakazam in lets-go-pikachu
   (65, 6500, 29, 'A Pokémon that can memorize anything. It never forgets what it learns—that’s why this Pokémon is smart.'),
+  -- mega-alakazam in lets-go-pikachu
+  (65, 6501, 29, 'It’s adept at precognition. When attacks completely miss Alakazam, that’s because it’s seeing the future.'),
   -- machop in lets-go-pikachu
   (66, 6600, 29, 'Very powerful in spite of its small size. Its mastery of many types of martial arts makes it very tough.'),
   -- machoke in lets-go-pikachu
@@ -3611,6 +3725,8 @@ VALUES
   (79, 7900, 29, 'Incredibly slow and sluggish. It is quite content to loll about without worrying about the time.'),
   -- slowbro in lets-go-pikachu
   (80, 8000, 29, 'Lives lazily by the sea. If the Shellder on its tail comes off, it becomes a Slowpoke again.'),
+  -- mega-slowbro in lets-go-pikachu
+  (80, 8001, 29, 'Under the influence of Shellder’s digestive fluids, Slowpoke has awakened, gaining a great deal of power—and a little motivation to boot.'),
   -- magnemite in lets-go-pikachu
   (81, 8100, 29, 'It is hatched with the ability to defy gravity. It floats while emitting powerful electromagnetic waves.'),
   -- magneton in lets-go-pikachu
@@ -3643,6 +3759,8 @@ VALUES
   (93, 9300, 29, 'By licking, it saps the victim’s life. It causes shaking that won’t stop until the victim’s demise.'),
   -- gengar in lets-go-pikachu
   (94, 9400, 29, 'A Gengar is close by if you feel a sudden chill. It may be trying to lay a curse on you.'),
+  -- mega-gengar in lets-go-pikachu
+  (94, 9401, 29, 'It can pass through other dimensions and appear anywhere. It caused a stir one time when it stuck just one leg out of a wall.'),
   -- onix in lets-go-pikachu
   (95, 9500, 29, 'Burrows at high speed in search of food. The tunnels it leaves are used as homes by Diglett.'),
   -- drowzee in lets-go-pikachu
@@ -3689,6 +3807,8 @@ VALUES
   (114, 11400, 29, 'Its identity is obscured by masses of thick blue vines. The vines are said to never stop growing.'),
   -- kangaskhan in lets-go-pikachu
   (115, 11500, 29, 'Raises its young in its belly pouch. Won’t run from any fight to keep its young protected.'),
+  -- mega-kangaskhan in lets-go-pikachu
+  (115, 11501, 29, 'Its child has grown rapidly, thanks to the energy of Mega Evolution. Mother and child show off their harmonious teamwork in battle.'),
   -- horsea in lets-go-pikachu
   (116, 11600, 29, 'If it senses any danger, it will vigorously spray water or a special type of ink from its mouth.'),
   -- seadra in lets-go-pikachu
@@ -3713,12 +3833,16 @@ VALUES
   (126, 12600, 29, 'Born in an active volcano. Its body is always cloaked in flames, so it looks like a big ball of fire.'),
   -- pinsir in lets-go-pikachu
   (127, 12700, 29, 'Grips its prey in its pincers and squeezes hard! It can’t move if it’s cold out, so it lives in warm places.'),
+  -- mega-pinsir in lets-go-pikachu
+  (127, 12701, 29, 'With its vaunted horns, it can lift an opponent 10 times heavier than itself and fly about with ease.'),
   -- tauros in lets-go-pikachu
   (128, 12800, 29, 'A rowdy Pokémon with a lot of stamina. Once running, it won’t stop until it hits something.'),
   -- magikarp in lets-go-pikachu
   (129, 12900, 29, 'Famous for being very unreliable. It can be found swimming in seas, lakes, rivers, and shallow puddles.'),
   -- gyarados in lets-go-pikachu
   (130, 13000, 29, 'Brutally vicious and enormously destructive. Known for totally destroying cities in ancient times.'),
+  -- mega-gyarados in lets-go-pikachu
+  (130, 13001, 29, 'Although it obeys its instinctive drive to destroy everything within its reach, it will respond to orders from a Trainer it truly trusts.'),
   -- lapras in lets-go-pikachu
   (131, 13100, 29, 'A gentle soul that can understand human speech. It can ferry people across the sea on its back.'),
   -- ditto in lets-go-pikachu
@@ -3743,6 +3867,8 @@ VALUES
   (141, 14100, 29, 'A slim and fast swimmer. It sliced its prey with its sharp sickles and drank the body fluids.'),
   -- aerodactyl in lets-go-pikachu
   (142, 14200, 29, 'A savage Pokémon that died out in ancient times. It was resurrected using DNA taken from amber.'),
+  -- mega-aerodactyl in lets-go-pikachu
+  (142, 14201, 29, 'The power of Mega Evolution has completely restored its genes. The rocks on its body are harder than diamond.'),
   -- snorlax in lets-go-pikachu
   (143, 14300, 29, 'Will eat anything, even if the food happens to be a little moldy. It never gets an upset stomach.'),
   -- articuno in lets-go-pikachu
@@ -3759,6 +3885,10 @@ VALUES
   (149, 14900, 29, 'It is said that this Pokémon lives somewhere in the sea and that it flies. However, these are only rumors.'),
   -- mewtwo in lets-go-pikachu
   (150, 15000, 29, 'Its DNA is almost the same as Mew’s. However, its size and disposition are vastly different.'),
+  -- mega-mewtwo-x in lets-go-pikachu
+  (150, 15001, 29, 'Psychic power has augmented its muscles. It has a grip strength of one ton and can sprint a hundred meters in two seconds flat!'),
+  -- mega-mewtwo-y in lets-go-pikachu
+  (150, 15002, 29, 'Despite its diminished size, its mental power has grown phenomenally. With a mere thought, it can smash a skyscraper to smithereens.'),
   -- mew in lets-go-pikachu
   (151, 15100, 29, 'When viewed through a microscope, this Pokémon’s short, fine, delicate hair can be seen.'),
   -- meltan in lets-go-pikachu
@@ -3771,18 +3901,26 @@ VALUES
   (2, 200, 30, 'The bud on its back grows by drawing energy. It gives off an aroma when it is ready to bloom.'),
   -- venusaur in lets-go-eevee
   (3, 300, 30, 'The flower on its back catches the sun’s rays. The sunlight is then absorbed and used for energy.'),
+  -- mega-venusaur in lets-go-eevee
+  (3, 301, 30, 'In order to support its flower, which has grown larger due to Mega Evolution, its back and legs have become stronger.'),
   -- charmander in lets-go-eevee
   (4, 400, 30, 'The flame at the tip of its tail makes a sound as it burns. You can only hear it in quiet places.'),
   -- charmeleon in lets-go-eevee
   (5, 500, 30, 'Tough fights could excite this Pokémon. When excited, it may breathe out bluish-white flames.'),
   -- charizard in lets-go-eevee
   (6, 600, 30, 'When this Pokémon expels a blast of superhot fire, the red flame at the tip of its tail burns more intensely.'),
+  -- mega-charizard-x in lets-go-eevee
+  (6, 601, 30, 'The overwhelming power that fills its entire body causes it to turn black and creates intense blue flames.'),
+  -- mega-charizard-y in lets-go-eevee
+  (6, 602, 30, 'Its bond with its Trainer is the source of its power. It boasts speed and maneuverability greater than that of a jet fighter.'),
   -- squirtle in lets-go-eevee
   (7, 700, 30, 'Shoots water at prey while in the water. Withdraws into its shell when in danger.'),
   -- wartortle in lets-go-eevee
   (8, 800, 30, 'When tapped on its head, this Pokémon will pull it in, but its tail will still stick out a little bit.'),
   -- blastoise in lets-go-eevee
   (9, 900, 30, 'Once it takes aim at its enemy, it blasts out water with even more force than a fire hose.'),
+  -- mega-blastoise in lets-go-eevee
+  (9, 901, 30, 'The cannon on its back is as powerful as a tank gun. Its tough legs and back enable it to withstand the recoil from firing the cannon.'),
   -- caterpie in lets-go-eevee
   (10, 1000, 30, 'If you touch the feeler on top of its head, it will release a horrible stink to protect itself.'),
   -- metapod in lets-go-eevee
@@ -3795,12 +3933,16 @@ VALUES
   (14, 1400, 30, 'Able to move only slightly. When endangered, it may stick out its stinger and poison its enemy.'),
   -- beedrill in lets-go-eevee
   (15, 1500, 30, 'It has three poisonous stingers on its forelegs and its tail. They are used to jab its enemy repeatedly.'),
+  -- mega-beedrill in lets-go-eevee
+  (15, 1501, 30, 'Its legs have become poison stingers. It stabs its prey repeatedly with the stingers on its limbs, dealing the final blow with the stinger on its rear.'),
   -- pidgey in lets-go-eevee
   (16, 1600, 30, 'Very docile. If attacked, it will often kick up sand to protect itself rather than fight back.'),
   -- pidgeotto in lets-go-eevee
   (17, 1700, 30, 'This Pokémon is full of vitality. It constantly flies around its large territory in search of prey.'),
   -- pidgeot in lets-go-eevee
   (18, 1800, 30, 'This Pokémon flies at Mach 2 speed, seeking prey. Its large talons are feared as wicked weapons.'),
+  -- mega-pidgeot in lets-go-eevee
+  (18, 1801, 30, 'With its muscular strength now greatly increased, it can fly continuously for two weeks without resting.'),
   -- rattata in lets-go-eevee
   (19, 1900, 30, 'Will chew on anything with its fangs. If you see one, you can be certain that 40 more live in the area.'),
   -- alolan-rattata in lets-go-eevee
@@ -3917,6 +4059,8 @@ VALUES
   (64, 6400, 30, 'Many odd things happen if this Pokémon is close by. For example, it makes clocks run backward.'),
   -- alakazam in lets-go-eevee
   (65, 6500, 30, 'A Pokémon that can memorize anything. It never forgets what it learns—that’s why this Pokémon is smart.'),
+  -- mega-alakazam in lets-go-eevee
+  (65, 6501, 30, 'It’s adept at precognition. When attacks completely miss Alakazam, that’s because it’s seeing the future.'),
   -- machop in lets-go-eevee
   (66, 6600, 30, 'Very powerful in spite of its small size. Its mastery of many types of martial arts makes it very tough.'),
   -- machoke in lets-go-eevee
@@ -3953,6 +4097,8 @@ VALUES
   (79, 7900, 30, 'Incredibly slow and sluggish. It is quite content to loll about without worrying about the time.'),
   -- slowbro in lets-go-eevee
   (80, 8000, 30, 'Lives lazily by the sea. If the Shellder on its tail comes off, it becomes a Slowpoke again.'),
+  -- mega-slowbro in lets-go-eevee
+  (80, 8001, 30, 'Under the influence of Shellder’s digestive fluids, Slowpoke has awakened, gaining a great deal of power—and a little motivation to boot.'),
   -- magnemite in lets-go-eevee
   (81, 8100, 30, 'It is hatched with the ability to defy gravity. It floats while emitting powerful electromagnetic waves.'),
   -- magneton in lets-go-eevee
@@ -3985,6 +4131,8 @@ VALUES
   (93, 9300, 30, 'By licking, it saps the victim’s life. It causes shaking that won’t stop until the victim’s demise.'),
   -- gengar in lets-go-eevee
   (94, 9400, 30, 'A Gengar is close by if you feel a sudden chill. It may be trying to lay a curse on you.'),
+  -- mega-gengar in lets-go-eevee
+  (94, 9401, 30, 'It can pass through other dimensions and appear anywhere. It caused a stir one time when it stuck just one leg out of a wall.'),
   -- onix in lets-go-eevee
   (95, 9500, 30, 'Burrows at high speed in search of food. The tunnels it leaves are used as homes by Diglett.'),
   -- drowzee in lets-go-eevee
@@ -4031,6 +4179,8 @@ VALUES
   (114, 11400, 30, 'Its identity is obscured by masses of thick blue vines. The vines are said to never stop growing.'),
   -- kangaskhan in lets-go-eevee
   (115, 11500, 30, 'Raises its young in its belly pouch. Won’t run from any fight to keep its young protected.'),
+  -- mega-kangaskhan in lets-go-eevee
+  (115, 11501, 30, 'Its child has grown rapidly, thanks to the energy of Mega Evolution. Mother and child show off their harmonious teamwork in battle.'),
   -- horsea in lets-go-eevee
   (116, 11600, 30, 'If it senses any danger, it will vigorously spray water or a special type of ink from its mouth.'),
   -- seadra in lets-go-eevee
@@ -4055,12 +4205,16 @@ VALUES
   (126, 12600, 30, 'Born in an active volcano. Its body is always cloaked in flames, so it looks like a big ball of fire.'),
   -- pinsir in lets-go-eevee
   (127, 12700, 30, 'Grips its prey in its pincers and squeezes hard! It can’t move if it’s cold out, so it lives in warm places.'),
+  -- mega-pinsir in lets-go-eevee
+  (127, 12701, 30, 'With its vaunted horns, it can lift an opponent 10 times heavier than itself and fly about with ease.'),
   -- tauros in lets-go-eevee
   (128, 12800, 30, 'A rowdy Pokémon with a lot of stamina. Once running, it won’t stop until it hits something.'),
   -- magikarp in lets-go-eevee
   (129, 12900, 30, 'Famous for being very unreliable. It can be found swimming in seas, lakes, rivers, and shallow puddles.'),
   -- gyarados in lets-go-eevee
   (130, 13000, 30, 'Brutally vicious and enormously destructive. Known for totally destroying cities in ancient times.'),
+  -- mega-gyarados in lets-go-eevee
+  (130, 13001, 30, 'Although it obeys its instinctive drive to destroy everything within its reach, it will respond to orders from a Trainer it truly trusts.'),
   -- lapras in lets-go-eevee
   (131, 13100, 30, 'A gentle soul that can understand human speech. It can ferry people across the sea on its back.'),
   -- ditto in lets-go-eevee
@@ -4085,6 +4239,8 @@ VALUES
   (141, 14100, 30, 'A slim and fast swimmer. It sliced its prey with its sharp sickles and drank the body fluids.'),
   -- aerodactyl in lets-go-eevee
   (142, 14200, 30, 'A savage Pokémon that died out in ancient times. It was resurrected using DNA taken from amber.'),
+  -- mega-aerodactyl in lets-go-eevee
+  (142, 14201, 30, 'The power of Mega Evolution has completely restored its genes. The rocks on its body are harder than diamond.'),
   -- snorlax in lets-go-eevee
   (143, 14300, 30, 'Will eat anything, even if the food happens to be a little moldy. It never gets an upset stomach.'),
   -- articuno in lets-go-eevee
@@ -4101,6 +4257,10 @@ VALUES
   (149, 14900, 30, 'It is said that this Pokémon lives somewhere in the sea and that it flies. However, these are only rumors.'),
   -- mewtwo in lets-go-eevee
   (150, 15000, 30, 'Its DNA is almost the same as Mew’s. However, its size and disposition are vastly different.'),
+  -- mega-mewtwo-x in lets-go-eevee
+  (150, 15001, 30, 'Psychic power has augmented its muscles. It has a grip strength of one ton and can sprint a hundred meters in two seconds flat!'),
+  -- mega-mewtwo-y in lets-go-eevee
+  (150, 15002, 30, 'Despite its diminished size, its mental power has grown phenomenally. With a mere thought, it can smash a skyscraper to smithereens.'),
   -- mew in lets-go-eevee
   (151, 15100, 30, 'When viewed through a microscope, this Pokémon’s short, fine, delicate hair can be seen.'),
   -- meltan in lets-go-eevee
