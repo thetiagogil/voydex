@@ -4,9 +4,10 @@
  * browser.
  *
  * A release is one build of the app. Its files are kept together in one
- * cache, filled in full before the release takes over, so an offline visit
- * always gets pages and scripts from the same build. Online, pages still come
- * from the network first, so a new deploy shows at once.
+ * cache, filled in full before the release takes over, so a visit always
+ * gets pages and scripts from the same build. They come from that copy
+ * online too, so the app opens without waiting for the network: a new
+ * deploy installs in the background and shows the next time the app opens.
  */
 
 /* What the build tells the worker about its release (`build-service-worker.mts`). */
@@ -47,6 +48,12 @@ export const metaCacheName = `${cachePrefix}meta`;
  * don't belong to a release: every release uses the same pictures.
  */
 export const imagesCacheName = `${cachePrefix}images`;
+
+/*
+ * A newer game data release, downloaded in the background for the next open
+ * to put in (`next-game-data.ts`). The page fills and empties it.
+ */
+export const nextGameDataCacheName = `${cachePrefix}next-game-data`;
 export const releasesKey = "/__voydex-offline/releases";
 
 /* How many opened pages and Codex files a release keeps, newest kept. */
@@ -77,11 +84,14 @@ export const cachesToDelete = (names: string[], keep: Releases) => {
       name.startsWith(cachePrefix) &&
       name !== metaCacheName &&
       name !== imagesCacheName &&
+      name !== nextGameDataCacheName &&
       !kept.has(name),
   );
 };
 
 export type OfflineRequest = {
+  /* How the page asked the browser to use its cache (`Request.cache`). */
+  cache?: string;
   /* Asked for ahead of a tap (`isPrefetch`), not opened. */
   isPrefetch: boolean;
   method: string;
@@ -110,34 +120,37 @@ export const isBuildFile = (path: string) =>
  * - `pass`: not touched; the browser asks the network as if no worker ran.
  * - `script`: a build file whose name changes with its content, so a kept
  *   copy is always right: kept copy first, network if there is none.
- * - `page`: a page; network first, the kept copy offline, then the offline
- *   page.
+ * - `page`: a page; the release's copy first. A page outside the release
+ *   (a Codex entry) comes from the network, then its kept copy offline, then
+ *   the offline page.
  * - `file`: any other file of the app (page data, icons, Codex files, the
- *   device schema in /local-db/); network first, the kept copy offline.
+ *   device schema in /local-db/), answered the same way without the offline
+ *   page.
  * - `image`: a picture the page shows from the images site: the kept copy
  *   first (a changed picture comes with the next background download),
  *   else the network, and kept from then on.
  *
  * The device schema is kept with its release on purpose: a release that
- * took over in the background and first opens offline still finds the
- * schema its code was built for, and updates the device before any screen
- * reads it (`prepare-device.ts`).
+ * took over in the background finds the schema its code was built for, and
+ * updates the device before any screen reads it (`prepare-device.ts`). So
+ * is the game data list, which names the game data that schema fits.
  */
 export type RequestRule = "pass" | "script" | "page" | "file" | "image";
 
 /*
  * Never kept:
- * - /game-data/: the device asks for the game data list each visit and
- *   keeps the release it has when the list doesn't answer
- *   (`prepare-device.ts`); the files themselves go into the device
- *   database, which is what makes an installed game work offline, so a
- *   second copy would only use room.
+ * - /game-data/, except the release's own list: the files go into the
+ *   device database, which is what makes an installed game work offline, so
+ *   a second copy would only use room. Asked for with `no-cache`, the list
+ *   is the one the server has now (`fetchGameDataVersions`), which says
+ *   whether newer game data came out.
  * - the worker itself, which the browser checks for updates on its own.
  * - `_headers`, Cloudflare's own settings, which it never serves.
  * - PGlite's own bundle (`pglite.<hash>.data`, 6 MB as the host sends it):
  *   the device database reads the build's gzipped copy in /local-db/engine/.
  */
 const gameDataPath = "/game-data/";
+const gameDataListPath = `${gameDataPath}versions.json`;
 
 export const ruleFor = (
   request: OfflineRequest,
@@ -160,6 +173,9 @@ export const ruleFor = (
 
   if (url.origin !== origin) return "pass";
   if (url.pathname === "/sw.js") return "pass";
+  if (url.pathname === gameDataListPath) {
+    return request.cache === "no-cache" ? "pass" : "file";
+  }
   if (url.pathname.startsWith(gameDataPath)) return "pass";
   if (request.mode === "navigate") return "page";
   if (isBuildFile(url.pathname)) return "script";
@@ -186,11 +202,12 @@ export const cacheKeyFor = (url: string) => {
  * The release's file list as the build reads `out/`: every page that
  * isn't one Codex entry among thousands, with the data files Next.js reads
  * to move between pages (`app.txt`, `app/__next._tree.txt`), the
- * build's scripts, the device schema, the shared pre-built files (the game
- * catalogue Home and New Play read, the Codex's lists) and the app's own
- * small files. `path` is relative to `out/`, with forward slashes.
+ * build's scripts, the device schema, the game data list, the shared
+ * pre-built files (the game catalogue Home and New Play read, the Codex's
+ * lists) and the app's own small files. `path` is relative to `out/`, with forward slashes.
  */
 export const keptAddressFor = (path: string): string | null => {
+  if (`/${path}` === gameDataListPath) return gameDataListPath;
   if (`/${path}`.startsWith(gameDataPath)) return null;
   if (path === "sw.js" || path === "_headers") return null;
   if (isPgliteRawBundle(path)) return null;

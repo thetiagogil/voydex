@@ -525,6 +525,7 @@ src/platform/local-db/
   worker-queries.ts      # one message per query to the worker that leads the database
   game-downloads.ts      # game files on first need (useGameDownload), and when the background runs
   game-data-background.ts # which games the device should have, downloaded one at a time
+  next-game-data.ts      # a newer game data release, kept for the next open
   user-data.ts           # your tables, read whole and replaced in one go
   backup-file.ts         # the backup file: format, upgrades, gzip
   backups.ts             # save and restore a file, the "Last backup" note
@@ -543,8 +544,10 @@ alone on the page with no bars,
 while the database opens and Home gets ready (`AppDeviceGate` passes
 Mainline's tab reads; the app shows once Home is read, with a 30-second guard, and the other tabs get ready in the
 background), then the page; or a screen for offline on a new
-device, a full device, a failed update, or a fresh start. A game data
-update that doesn't go in (a dropped download, a refused release) doesn't
+device, a full device, a failed update, an app older than the device's data
+(a reload fetches the newest one), or a fresh start. Once a device is
+set up, opening asks the network for nothing. A game data
+update that doesn't go in (a file that doesn't download, a refused release) doesn't
 stop the app: the device keeps the release it has, the reason is logged as a
 console warning, and `OldGameDataNotice` shows a toast that its game data is out
 of date, with Try again, until it's current or you pick Not now.
@@ -573,25 +576,27 @@ in the built app only, never under `next dev`.
   scripts (PGlite included, its bundle as the gzipped copy in
   `/local-db/engine/`) and the app's own small files, about 23 MB. The
   worker downloads all of it into one cache and takes over only once the
-  copy is complete, so offline pages and scripts always come from one build.
-- **Online, pages come from the network first**, so a deploy shows at once;
-  the kept copy answers only when the network fails. Build files
-  (`/_next/static/`, `/local-db/engine/`) change name with their content, so
-  they come from the copy first.
-- **Codex entries and Codex files** are kept as they are opened (the newest
+  copy is complete, so pages and scripts always come from one build.
+- **The release's files come from the copy first**, online too, so opening
+  the app never waits for the network. A deploy installs in the background
+  while you use the app and shows the next time it opens or reloads.
+- **Codex entries and Codex files** aren't in the release: they come from
+  the network first and are kept as they are opened (the newest
   400 per release). An offline page never opened shows `/offline`.
 - **A new release** takes over open tabs as soon as its copy is complete.
   The release before it is kept, so a tab still on it can load its scripts;
   older ones are deleted. The app checks for a new release when it comes
   back to the screen, at most every 30 minutes.
-- **The device schema** (`/local-db/`) is kept with its release: a release
-  that took over in the background and first opens offline still finds the
-  schema its code was built for, and updates the device before any screen
-  reads it.
-- **Never kept:** `/game-data/`. The device asks for the game data list on
-  each visit and keeps the release it has when the list doesn't answer
-  (`prepare-device.ts`); game data files go into the device database, which
-  is what makes installed games work offline.
+- **The device schema** (`/local-db/`) and **the game data list**
+  (`/game-data/versions.json`) are kept with their release: a release
+  that took over in the background finds the schema and the list its code
+  was built for, and updates the device before any screen
+  reads it. Asked for with `no-cache`, the list is the server's, which is
+  how the background learns of newer game data.
+- **Never kept:** the game data files. They go into the device database,
+  which is what makes installed games work offline. Only a newer release
+  waits in a cache of its own (`voydex-next-game-data`) until the next open
+  puts it in ([Game Data Updates](../database/architecture.md#game-data-updates)).
 - **Pictures** from the images site go into their own cache
   (`voydex-images`), which no release deletes. The worker keeps every
   picture a page shows (asking with CORS, so it is kept whole) and answers

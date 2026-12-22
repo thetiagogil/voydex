@@ -212,7 +212,7 @@ VALUES
   -- krabby in diamond
   (98, 9800, 12, 'It lives in burrows dug on sandy beaches. Its pincers fully grow back if they are broken in battle.'),
   -- kingler in diamond
-  (99, 9900, 12, 'The larger pincer has 10,000- horsepower strength. However, it is so heavy, it is difficult to aim.'),
+  (99, 9900, 12, 'The larger pincer has 10,000-horsepower strength. However, it is so heavy, it is difficult to aim.'),
   -- voltorb in diamond
   (100, 10000, 12, 'It looks just like a Poké Ball. It is dangerous because it may electrocute or explode on touch.'),
   -- electrode in diamond
@@ -924,7 +924,7 @@ VALUES
   -- toxicroak in diamond
   (454, 45400, 12, 'Its knuckle claws secrete a toxin so vile that even a scratch could prove fatal.'),
   -- carnivine in diamond
-  (455, 45500, 12, 'It attracts prey with its sweet- smelling saliva, then chomps down. It takes a whole day to eat prey.'),
+  (455, 45500, 12, 'It attracts prey with its sweet-smelling saliva, then chomps down. It takes a whole day to eat prey.'),
   -- finneon in diamond
   (456, 45600, 12, 'After long exposure to sunlight, the patterns on its tail fins shine vividly when darkness arrives.'),
   -- lumineon in diamond
@@ -1128,7 +1128,7 @@ VALUES
   -- abra in pearl
   (63, 6300, 13, 'Even while asleep, it maintains a telepathic radar. It teleports when it is threatened.'),
   -- kadabra in pearl
-  (64, 6400, 13, 'When it uses its psychic power, it emits strong ha waves that can ruin precision devices.'),
+  (64, 6400, 13, 'When it uses its psychic power, it emits strong alpha waves that can ruin precision devices.'),
   -- alakazam in pearl
   (65, 6500, 13, 'Its highly developed brain is on par with a supercomputer. It can use all forms of psychic abilities.'),
   -- machop in pearl
@@ -1198,7 +1198,7 @@ VALUES
   -- krabby in pearl
   (98, 9800, 13, 'It lives in burrows dug on sandy beaches. Its pincers fully grow back if they are broken in battle.'),
   -- kingler in pearl
-  (99, 9900, 13, 'The larger pincer has 10,000- horsepower strength. However, it is so heavy, it is difficult to aim.'),
+  (99, 9900, 13, 'The larger pincer has 10,000-horsepower strength. However, it is so heavy, it is difficult to aim.'),
   -- voltorb in pearl
   (100, 10000, 13, 'It looks just like a Poké Ball. It is dangerous because it may electrocute or explode on touch.'),
   -- electrode in pearl
@@ -1922,7 +1922,7 @@ VALUES
   -- abomasnow in pearl
   (460, 46000, 13, 'It blankets wide areas in snow by whipping up blizzards. It is also known as “The Ice Monster.”'),
   -- weavile in pearl
-  (461, 46100, 13, 'It sends signals to others by carving odd patterns in frost- covered trees and ice.'),
+  (461, 46100, 13, 'It sends signals to others by carving odd patterns in frost-covered trees and ice.'),
   -- magnezone in pearl
   (462, 46200, 13, 'It evolved from exposure to a special magnetic field. Three units generate magnetism.'),
   -- lickilicky in pearl
@@ -2184,7 +2184,7 @@ VALUES
   -- krabby in platinum
   (98, 9800, 14, 'It lives in burrows dug on sandy beaches. Its pincers fully grow back if they are broken in battle.'),
   -- kingler in platinum
-  (99, 9900, 14, 'The larger pincer has 10,000- horsepower strength. However, it is so heavy, it is difficult to aim.'),
+  (99, 9900, 14, 'The larger pincer has 10,000-horsepower strength. However, it is so heavy, it is difficult to aim.'),
   -- voltorb in platinum
   (100, 10000, 14, 'It looks just like a Poké Ball. It is dangerous because it may electrocute or explode on touch.'),
   -- electrode in platinum
@@ -2202,7 +2202,7 @@ VALUES
   -- hitmonchan in platinum
   (107, 10700, 14, 'The arm-twisting punches it throws pulverize even concrete. It rests after three minutes of fighting.'),
   -- lickitung in platinum
-  (108, 10800, 14, 'When it extends its over-six-foot- long tongue, its tail quivers. There is a possibility they are connected.'),
+  (108, 10800, 14, 'When it extends its over-six-foot-long tongue, its tail quivers. There is a possibility they are connected.'),
   -- koffing in platinum
   (109, 10900, 14, 'Lighter-than-air gases in its body keep it aloft. The gases not only smell, they are also explosive.'),
   -- weezing in platinum
@@ -2896,7 +2896,7 @@ VALUES
   -- toxicroak in platinum
   (454, 45400, 14, 'It has a poison sac at its throat. When it croaks, the stored poison is churned for greater potency.'),
   -- carnivine in platinum
-  (455, 45500, 14, 'It binds itself to trees in marshes. It attracts prey with its sweet- smelling drool and gulps them down.'),
+  (455, 45500, 14, 'It binds itself to trees in marshes. It attracts prey with its sweet-smelling drool and gulps them down.'),
   -- finneon in platinum
   (456, 45600, 14, 'The line running down its side can store sunlight. It shines vividly at night.'),
   -- lumineon in platinum

@@ -22,7 +22,12 @@ export type DeviceUpdateResult =
    * The schema changed with no device update to carry the data over: before
    * launch the schema changes freely, so the only way on is a fresh start.
    */
-  | { status: "no-update" };
+  | { status: "no-update" }
+  /*
+   * A newer version of the app already updated this device: the one running
+   * is the older copy the device kept, and needs a reload.
+   */
+  | { status: "app-outdated" };
 
 const updatesFileSchema = z.object({
   updates: z.array(
@@ -88,7 +93,15 @@ export const runDeviceUpdates = async (
     .filter((update) => !applied.has(update.name))
     .sort((left, right) => left.name.localeCompare(right.name));
 
-  if (!pending.length) return { status: "no-update" };
+  if (!pending.length) {
+    const known = new Set(updates.map((update) => update.name));
+
+    return {
+      status: [...applied].every((name) => known.has(name))
+        ? "no-update"
+        : "app-outdated",
+    };
+  }
 
   await saveCopy();
 

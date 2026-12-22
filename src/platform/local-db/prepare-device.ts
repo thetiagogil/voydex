@@ -11,6 +11,7 @@ import {
   GameDataNeedsReloadError,
   GameDataRefusedError,
   installGameBase,
+  isGameDataOutdated,
   readInstalledGameData,
   updateGameData,
   type DownloadGameDataFile,
@@ -39,6 +40,8 @@ export type DeviceProblem =
   | "offline"
   /* The schema changed with no device update (before launch only). */
   | "needs-fresh-start"
+  /* A newer version of the app updated this device; this one must reload. */
+  | "app-outdated"
   /* A device update failed; the data was left, or put back, as it was. */
   | "update-failed"
   /* The browser has no room left for the data. */
@@ -59,8 +62,19 @@ export type PrepareDeviceSources = {
   /* The app's schema hash; null when it can't be fetched (offline). */
   fetchSchemaHash: () => Promise<string | null>;
   fetchUpdates: () => Promise<DeviceUpdate[]>;
-  /* The game data version list; null when it can't be fetched (offline). */
+  /* The game data list the server has now; null offline. */
+  fetchLatestVersions: () => Promise<GameDataVersions | null>;
+  /* The game data list the app came with; null when it can't be read. */
   fetchVersions: () => Promise<GameDataVersions | null>;
+  /* A newer game data release the background downloaded (`next-game-data`). */
+  nextGameData: {
+    forget: () => Promise<void>;
+    open: (
+      db: LocalDb,
+      versions: GameDataVersions,
+    ) => Promise<DownloadGameDataFile | null>;
+    refuse: (versions: GameDataVersions) => Promise<void>;
+  };
   readSchemaSql: () => Promise<string>;
   /* Keeps a copy of the whole database before a device update. */
   saveCopy: () => Promise<void>;
@@ -79,12 +93,21 @@ export const isStorageFullError = (error: unknown) => {
   return /QuotaExceeded|quota|No space left|ENOSPC/i.test(text);
 };
 
+let updateFailed = false;
+
+/*
+ * Whether an update failed this visit. A device can also be behind because
+ * the new release is still downloading, which is nothing to say.
+ */
+export const hasGameDataUpdateFailed = () => updateFailed;
+
 /*
  * A game data update that didn't go in leaves the device on the release it
  * has; the reason goes to the console, for whoever looks into it. A
  * warning, not an error: the app carries on, and says so on screen.
  */
 export const logGameDataUpdateFailure = (error: unknown) => {
+  updateFailed = true;
   console.warn(
     "The game data update failed. This device keeps the game data it has.",
     error,
@@ -167,6 +190,13 @@ const prepareSchema = async (
     );
   });
 
+  if (result.status === "app-outdated") {
+    throw new DeviceProblemError(
+      "app-outdated",
+      "A newer version of Voydex updated the data on this device.",
+    );
+  }
+
   if (result.status === "no-update") {
     throw new DeviceProblemError(
       "needs-fresh-start",
@@ -176,8 +206,88 @@ const prepareSchema = async (
 };
 
 /*
- * The schema, then the game data: returns the game data version list (null
- * offline).
+ * The base game data on a new device. The app opens from the release on the
+ * device, whose file may be gone from the server since a newer one came out:
+ * then the server's own list says which file to take. Returns the list used.
+ */
+const installBase = async (
+  db: LocalDb,
+  versions: GameDataVersions,
+  sources: PrepareDeviceSources,
+  onStep: (step: PrepareStep) => void,
+) => {
+  const install = (list: GameDataVersions) =>
+    installGameBase(db, {
+      download: sources.download,
+      onProgress: (progress) => onStep({ progress, step: "base" }),
+      versions: list,
+    });
+
+  try {
+    await install(versions);
+
+    return versions;
+  } catch (error) {
+    if (!(error instanceof GameDataDownloadError)) throw error;
+
+    const latest = await sources.fetchLatestVersions();
+
+    if (!latest || latest.base.hash === versions.base.hash) throw error;
+
+    await install(latest);
+
+    return latest;
+  }
+};
+
+/*
+ * Puts in a newer game data release the background already downloaded; with
+ * nothing downloaded it leaves the device as it is, and the background
+ * fetches the release for the next open. On the same release, the device
+ * only follows ID changes it hasn't had. A release that can't go in leaves
+ * the screens on the one the device has, and they say so
+ * (`OldGameDataNotice`).
+ */
+const updateFromNext = async (
+  db: LocalDb,
+  versions: GameDataVersions,
+  outdated: boolean,
+  { nextGameData }: PrepareDeviceSources,
+  onStep: (step: PrepareStep) => void,
+) => {
+  try {
+    const download = outdated ? await nextGameData.open(db, versions) : null;
+
+    if (outdated && !download) return;
+
+    await updateGameData(db, {
+      download: download ?? undefined,
+      onProgress: (progress) => onStep({ progress, step: "game-data" }),
+      versions,
+    });
+
+    /*
+     * The files stay until the background sees the update written
+     * (`game-downloads`): a reload before then loses it, and the next open
+     * puts it in again from them.
+     */
+  } catch (error) {
+    if (isStorageFullError(error)) {
+      await nextGameData.forget().catch(() => undefined);
+      throw error;
+    }
+
+    if (error instanceof GameDataRefusedError) {
+      await nextGameData.refuse(versions).catch(() => undefined);
+    }
+
+    logGameDataUpdateFailure(error);
+  }
+};
+
+/*
+ * The schema, then the game data: returns the game data list (null when
+ * there was none to read).
  */
 const prepareSchemaAndGameData = async (
   db: LocalDb,
@@ -200,29 +310,16 @@ const prepareSchemaAndGameData = async (
     }
 
     if (!installed.has("base")) {
-      await installGameBase(db, {
-        download: sources.download,
-        onProgress: (progress) => onStep({ progress, step: "base" }),
-        versions,
-      });
-    } else {
-      /*
-       * A new release of the game data: the device takes it before the
-       * screens open (on the same release, it only follows ID changes it
-       * hasn't had). If it can't (a dropped connection, a refused
-       * release), the screens keep the release the device has and say so
-       * (`isGameDataBehind`), and the next game download tries again.
-       */
-      await updateGameData(db, {
-        download: sources.download,
-        onProgress: (progress) => onStep({ progress, step: "game-data" }),
-        versions,
-      }).catch((error: unknown) => {
-        if (isStorageFullError(error)) throw error;
-
-        logGameDataUpdateFailure(error);
-      });
+      return await installBase(db, versions, sources, onStep);
     }
+
+    await updateFromNext(
+      db,
+      versions,
+      isGameDataOutdated(installed, versions),
+      sources,
+      onStep,
+    );
 
     return versions;
   } catch (error) {
@@ -241,7 +338,7 @@ const prepareSchemaAndGameData = async (
 };
 
 /*
- * Returns the game data version list (null offline), for New Play to
+ * Returns the game data list (null when there was none), for New Play to
  * download games with. A table the device never looked at (a device from
  * before it did, a device update that added one) is looked at before the
  * pages read, so they don't take the slow way (`table-stats`).

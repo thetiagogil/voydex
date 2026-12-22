@@ -28,8 +28,11 @@ import {
  *   in charge, and the next visit tries again.
  * - Activate: the new release takes over open tabs at once and deletes the
  *   caches of releases before the previous one.
- * - Fetch: pages and data from the network first; the kept copy offline.
- *   Pictures from the images site come from their kept copy first.
+ * - Fetch: the release's own files from its copy at once, so opening the
+ *   app never waits for the network; a new release installs behind it and
+ *   shows the next time the app opens. Anything else (a Codex entry) comes
+ *   from the network first, and its kept copy offline. Pictures from the
+ *   images site come from their kept copy first.
  */
 
 declare const __VOYDEX_RELEASE__: OfflineRelease;
@@ -320,6 +323,16 @@ const answerScript = async (request: Request, key: string) => {
   return response;
 };
 
+/* One of this release's own files, from the copy it installed. */
+const matchRelease = async (key: string) => {
+  if (!releaseFiles.has(key)) return undefined;
+
+  const cache = await caches.open(releaseCacheName(release.id));
+  const kept = await cache.match(key);
+
+  return kept && asAnswer(kept);
+};
+
 const answerFromNetworkFirst = async (
   request: Request,
   key: string,
@@ -365,14 +378,21 @@ const answerImage = async (request: Request) => {
   return response;
 };
 
-const answer = (request: Request, rule: RequestRule, info: OfflineRequest) => {
+const answer = async (
+  request: Request,
+  rule: RequestRule,
+  info: OfflineRequest,
+) => {
   if (rule === "image") return answerImage(request);
 
   const key = cacheKeyFor(info.url);
 
-  return rule === "script"
-    ? answerScript(request, key)
-    : answerFromNetworkFirst(request, key, info, rule);
+  if (rule === "script") return answerScript(request, key);
+
+  return (
+    (await matchRelease(key)) ??
+    answerFromNetworkFirst(request, key, info, rule)
+  );
 };
 
 worker.addEventListener("install", (event) => {
@@ -386,6 +406,7 @@ worker.addEventListener("activate", (event) => {
 worker.addEventListener("fetch", (event) => {
   const { request } = event;
   const info: OfflineRequest = {
+    cache: request.cache,
     isPrefetch: isPrefetch(request.headers),
     method: request.method,
     mode: request.mode,

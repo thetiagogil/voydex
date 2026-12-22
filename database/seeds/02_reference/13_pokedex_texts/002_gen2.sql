@@ -26,17 +26,17 @@ VALUES
   -- charmeleon in gold
   (5, 500, 4, 'It is very hotheaded by nature, so it constantly seeks opponents. It calms down only when it wins.'),
   -- charizard in gold
-  (6, 600, 4, 'If CHARIZARD becomes furious, the flame at the tip of its tail flares up in a whitish- blue color.'),
+  (6, 600, 4, 'If CHARIZARD becomes furious, the flame at the tip of its tail flares up in a whitish-blue color.'),
   -- squirtle in gold
   (7, 700, 4, 'The shell is soft when it is born. It soon becomes so resilient, prodding fingers will bounce off it.'),
   -- wartortle in gold
   (8, 800, 4, 'It is recognized as a symbol of longevity. If its shell has algae on it, that WARTORTLE is very old.'),
   -- blastoise in gold
-  (9, 900, 4, 'It deliberately makes itself heavy so it can with stand the recoil of the water jets it fires.'),
+  (9, 900, 4, 'It deliberately makes itself heavy so it can withstand the recoil of the water jets it fires.'),
   -- caterpie in gold
   (10, 1000, 4, 'For protection, it releases a horrible stench from the antenna on its head to drive away enemies.'),
   -- metapod in gold
-  (11, 1100, 4, 'Inside the shell, it is soft and weak as it pre pares to evolve. It stays motionless in the shell.'),
+  (11, 1100, 4, 'Inside the shell, it is soft and weak as it prepares to evolve. It stays motionless in the shell.'),
   -- butterfree in gold
   (12, 1200, 4, 'It collects honey every day. It rubs honey onto the hairs on its legs to carry it back to its nest.'),
   -- weedle in gold
@@ -44,7 +44,7 @@ VALUES
   -- kakuna in gold
   (14, 1400, 4, 'Although it is a cocoon, it can move a little. It can extend its poison barb if it is attacked.'),
   -- beedrill in gold
-  (15, 1500, 4, 'It can take down any opponent with its powerful poi son stingers. It sometimes attacks in swarms.'),
+  (15, 1500, 4, 'It can take down any opponent with its powerful poison stingers. It sometimes attacks in swarms.'),
   -- pidgey in gold
   (16, 1600, 4, 'It usually hides in tall grass. Because it dislikes fighting, it protects itself by kicking up sand.'),
   -- pidgeotto in gold
@@ -66,17 +66,17 @@ VALUES
   -- pikachu in gold
   (25, 2500, 4, 'This intelligent POKéMON roasts hard BERRIES with electricity to make them tender enough to eat.'),
   -- raichu in gold
-  (26, 2600, 4, 'When its electricity builds, its muscles are stimu lated, and it becomes more aggressive than usual.'),
+  (26, 2600, 4, 'When its electricity builds, its muscles are stimulated, and it becomes more aggressive than usual.'),
   -- sandshrew in gold
   (27, 2700, 4, 'If it fell from a great height, this POKéMON could save itself by rolling into a ball and bouncing.'),
   -- sandslash in gold
   (28, 2800, 4, 'In an attempt to hide itself, it will run around at top speed to kick up a blinding dust storm.'),
   -- nidoran-f in gold
-  (29, 2900, 4, 'The poison hidden in its small horn is extremely po tent. Even a tiny scratch can have fatal results.'),
+  (29, 2900, 4, 'The poison hidden in its small horn is extremely potent. Even a tiny scratch can have fatal results.'),
   -- nidorina in gold
-  (30, 3000, 4, 'When feeding its young, it first chews and tender izes the food, then spits it out for the offspring.'),
+  (30, 3000, 4, 'When feeding its young, it first chews and tenderizes the food, then spits it out for the offspring.'),
   -- nidoqueen in gold
-  (31, 3100, 4, 'Its body is covered with needle- like scales. It never shows signs of shrinking from any attack.'),
+  (31, 3100, 4, 'Its body is covered with needle-like scales. It never shows signs of shrinking from any attack.'),
   -- nidoran-m in gold
   (32, 3200, 4, 'It is small, but its horn is filled with poison. It charges then stabs with the horn to inject poison.'),
   -- nidorino in gold
@@ -130,9 +130,9 @@ VALUES
   -- primeape in gold
   (57, 5700, 4, 'If approached while asleep, it may awaken and angrily give chase in a groggy state of semi-sleep.'),
   -- growlithe in gold
-  (58, 5800, 4, 'It has a brave and trustworthy nature. It fear lessly stands up to bigger and stronger foes.'),
+  (58, 5800, 4, 'It has a brave and trustworthy nature. It fearlessly stands up to bigger and stronger foes.'),
   -- arcanine in gold
-  (59, 5900, 4, 'This legendary Chinese POKEMON is considered magnif icent. Many people are enchanted by its grand mane.'),
+  (59, 5900, 4, 'This legendary Chinese POKEMON is considered magnificent. Many people are enchanted by its grand mane.'),
   -- poliwag in gold
   (60, 6000, 4, 'Because it is inept at walking on its newly grown legs, it always swims around in water.'),
   -- poliwhirl in gold
@@ -192,7 +192,7 @@ VALUES
   -- grimer in gold
   (88, 8800, 4, 'As it moves, it loses bits of its body from which new GRIMER emerge. This worsens the stench around it.'),
   -- muk in gold
-  (89, 8900, 4, 'They love to gather in smelly areas where sludge ac cumulates, making the stench around them worse.'),
+  (89, 8900, 4, 'They love to gather in smelly areas where sludge accumulates, making the stench around them worse.'),
   -- shellder in gold
   (90, 9000, 4, 'It swims facing backward by opening and closing its two-piece shell. It is surprisingly fast.'),
   -- cloyster in gold
@@ -366,7 +366,7 @@ VALUES
   -- togepi in gold
   (175, 17500, 4, 'The shell seems to be filled with joy. It is said that it will share good luck when treated kindly.'),
   -- togetic in gold
-  (176, 17600, 4, 'They say that it will appear before kindhearted, car ing people and shower them with happiness.'),
+  (176, 17600, 4, 'They say that it will appear before kindhearted, caring people and shower them with happiness.'),
   -- natu in gold
   (177, 17700, 4, 'Because its wings aren''t yet fully grown, it has to hop to get around. It is always staring at something.'),
   -- xatu in gold
@@ -382,9 +382,9 @@ VALUES
   -- marill in gold
   (183, 18300, 4, 'The tip of its tail, which contains oil that is lighter than water, lets it swim without drowning.'),
   -- azumarill in gold
-  (184, 18400, 4, 'By keeping still and listening intently, it can tell what is in even wild, fast- moving rivers.'),
+  (184, 18400, 4, 'By keeping still and listening intently, it can tell what is in even wild, fast-moving rivers.'),
   -- sudowoodo in gold
-  (185, 18500, 4, 'Although it always pretends to be a tree, its composi tion appears to be closer to a rock than a plant.'),
+  (185, 18500, 4, 'Although it always pretends to be a tree, its composition appears to be closer to a rock than a plant.'),
   -- politoed in gold
   (186, 18600, 4, 'If POLIWAG and POLIWHIRL hear its echoing cry, they respond by gathering from far and wide.'),
   -- hoppip in gold
@@ -416,7 +416,7 @@ VALUES
   -- misdreavus in gold
   (200, 20000, 4, 'It likes playing mischievous tricks such as screaming and wailing to startle people at night.'),
   -- unown in gold
-  (201, 20100, 4, 'Their shapes look like hieroglyphs on ancient tab lets. It is said that the two are somehow related.'),
+  (201, 20100, 4, 'Their shapes look like hieroglyphs on ancient tablets. It is said that the two are somehow related.'),
   -- wobbuffet in gold
   (202, 20200, 4, 'It hates light and shock. If attacked, it inflates its body to pump up its counterstrike.'),
   -- girafarig in gold
@@ -426,7 +426,7 @@ VALUES
   -- forretress in gold
   (205, 20500, 4, 'Its entire body is shielded by a steel-hard shell. What lurks inside the armor is a total mystery.'),
   -- dunsparce in gold
-  (206, 20600, 4, 'When spotted, this POKéMON escapes backward by furi ously boring into the ground with its tail.'),
+  (206, 20600, 4, 'When spotted, this POKéMON escapes backward by furiously boring into the ground with its tail.'),
   -- gligar in gold
   (207, 20700, 4, 'It flies straight at its target''s face then clamps down on the startled victim to inject poison.'),
   -- steelix in gold
@@ -434,17 +434,17 @@ VALUES
   -- snubbull in gold
   (209, 20900, 4, 'Although it looks frightening, it is actually kind and affectionate. It is very popular among women.'),
   -- granbull in gold
-  (210, 21000, 4, 'It is actually timid and easily spooked. If at tacked, it flails about to fend off its attacker.'),
+  (210, 21000, 4, 'It is actually timid and easily spooked. If attacked, it flails about to fend off its attacker.'),
   -- qwilfish in gold
   (211, 21100, 4, 'To fire its poison spikes, it must inflate its body by drinking over 2.6 gallons of water all at once.'),
   -- scizor in gold
-  (212, 21200, 4, 'It swings its eye- patterned pincers up to scare its foes. This makes it look like it has three heads.'),
+  (212, 21200, 4, 'It swings its eye-patterned pincers up to scare its foes. This makes it look like it has three heads.'),
   -- shuckle in gold
   (213, 21300, 4, 'The BERRIES it stores in its vase-like shell decompose and become a gooey liquid.'),
   -- heracross in gold
   (214, 21400, 4, 'This powerful POKéMON thrusts its prized horn under its enemies’ bellies then lifts and throws them.'),
   -- sneasel in gold
-  (215, 21500, 4, 'Its paws conceal sharp claws. If attacked, it sud denly extends the claws and startles its enemy.'),
+  (215, 21500, 4, 'Its paws conceal sharp claws. If attacked, it suddenly extends the claws and startles its enemy.'),
   -- teddiursa in gold
   (216, 21600, 4, 'If it finds honey, its crescent mark glows. It always licks its paws because they are soaked with honey.'),
   -- ursaring in gold
@@ -462,7 +462,7 @@ VALUES
   -- remoraid in gold
   (223, 22300, 4, 'It has superb accuracy. The water it shoots out can strike even moving prey from more than 300 feet.'),
   -- octillery in gold
-  (224, 22400, 4, 'It traps enemies with its suction- cupped tentacles then smashes them with its rock-hard head.'),
+  (224, 22400, 4, 'It traps enemies with its suction-cupped tentacles then smashes them with its rock-hard head.'),
   -- delibird in gold
   (225, 22500, 4, 'It carries food all day long. There are tales about lost people who were saved by the food it had.'),
   -- mantine in gold
@@ -486,7 +486,7 @@ VALUES
   -- smeargle in gold
   (235, 23500, 4, 'A special fluid oozes from the tip of its tail. It paints the fluid everywhere to mark its territory.'),
   -- tyrogue in gold
-  (236, 23600, 4, 'It is always bursting with energy. To make it self stronger, it keeps on fighting even if it loses.'),
+  (236, 23600, 4, 'It is always bursting with energy. To make itself stronger, it keeps on fighting even if it loses.'),
   -- hitmontop in gold
   (237, 23700, 4, 'If you become enchanted by its smooth, elegant, dance-like kicks, you may get drilled hard.'),
   -- smoochum in gold
@@ -498,7 +498,7 @@ VALUES
   -- miltank in gold
   (241, 24100, 4, 'Its milk is packed with nutrition, making it the ultimate beverage for the sick or weary.'),
   -- blissey in gold
-  (242, 24200, 4, 'Anyone who takes even one bite of BLISSEY''s egg be comes unfailingly caring and pleasant to everyone.'),
+  (242, 24200, 4, 'Anyone who takes even one bite of BLISSEY''s egg becomes unfailingly caring and pleasant to everyone.'),
   -- raikou in gold
   (243, 24300, 4, 'The rain clouds it carries let it fire thunderbolts at will. They say that it descended with lightning.'),
   -- entei in gold
@@ -514,7 +514,7 @@ VALUES
   -- lugia in gold
   (249, 24900, 4, 'It is said that it quietly spends its time deep at the bottom of the sea because its powers are too strong.'),
   -- ho-oh in gold
-  (250, 25000, 4, 'Legends claim this POKéMON flies the world''s skies con tinuously on its magnificent seven- colored wings.'),
+  (250, 25000, 4, 'Legends claim this POKéMON flies the world''s skies continuously on its magnificent seven-colored wings.'),
   -- celebi in gold
   (251, 25100, 4, 'This POKéMON wanders across time. Grass and trees flourish in the forests in which it has appeared.'),
   -- bulbasaur in silver
@@ -528,7 +528,7 @@ VALUES
   -- charmeleon in silver
   (5, 500, 5, 'It has a barbaric nature. In battle, it whips its fiery tail around and slashes away with sharp claws.'),
   -- charizard in silver
-  (6, 600, 5, 'Breathing intense, hot flames, it can melt almost any thing. Its breath inflicts terrible pain on enemies.'),
+  (6, 600, 5, 'Breathing intense, hot flames, it can melt almost anything. Its breath inflicts terrible pain on enemies.'),
   -- squirtle in silver
   (7, 700, 5, 'The shell, which hardens soon after it is born, is resilient. If you poke it, it will bounce back out.'),
   -- wartortle in silver
@@ -550,7 +550,7 @@ VALUES
   -- pidgey in silver
   (16, 1600, 5, 'Common in grassy areas and forests, it is very docile and will chase off enemies by flapping up sand.'),
   -- pidgeotto in silver
-  (17, 1700, 5, 'It immobilizes its prey using well- developed claws, then carries the prey more than 60 miles to its nest.'),
+  (17, 1700, 5, 'It immobilizes its prey using well-developed claws, then carries the prey more than 60 miles to its nest.'),
   -- pidgeot in silver
   (18, 1800, 5, 'It spreads its beautiful wings wide to frighten its enemies. It can fly at Mach 2 speed.'),
   -- rattata in silver
@@ -626,13 +626,13 @@ VALUES
   -- psyduck in silver
   (54, 5400, 5, 'If its chronic headache peaks, it may exhibit odd powers. It seems unable to recall such an episode.'),
   -- golduck in silver
-  (55, 5500, 5, 'It appears by waterways at dusk. It may use tele kinetic powers if its forehead glows mysteriously.'),
+  (55, 5500, 5, 'It appears by waterways at dusk. It may use telekinetic powers if its forehead glows mysteriously.'),
   -- mankey in silver
   (56, 5600, 5, 'It''s unsafe to approach if it gets violently enraged for no reason and can''t distinguish friends from foes.'),
   -- primeape in silver
   (57, 5700, 5, 'It becomes wildly furious if it even senses someone looking at it. It chases anyone that meets its glare.'),
   -- growlithe in silver
-  (58, 5800, 5, 'Extremely loyal, it will fearlessly bark at any oppo nent to protect its own trainer from harm.'),
+  (58, 5800, 5, 'Extremely loyal, it will fearlessly bark at any opponent to protect its own trainer from harm.'),
   -- arcanine in silver
   (59, 5900, 5, 'Its magnificent bark conveys a sense of majesty. Anyone hearing it can''t help but grovel before it.'),
   -- poliwag in silver
@@ -654,7 +654,7 @@ VALUES
   -- machamp in silver
   (68, 6800, 5, 'It uses its four powerful arms to pin the limbs of its foe, then throws the victim over the horizon.'),
   -- bellsprout in silver
-  (69, 6900, 5, 'It plants its feet deep underground to replenish wa ter. It can''t escape its enemy while it''s rooted.'),
+  (69, 6900, 5, 'It plants its feet deep underground to replenish water. It can''t escape its enemy while it''s rooted.'),
   -- weepinbell in silver
   (70, 7000, 5, 'If its prey is bigger than its mouth, it slices up the victim with sharp leaves, then eats every morsel.'),
   -- victreebel in silver
@@ -678,11 +678,11 @@ VALUES
   -- slowbro in silver
   (80, 8000, 5, 'Naturally dull to begin with, it lost its ability to feel pain due to SHELLDER''s seeping poison.'),
   -- magnemite in silver
-  (81, 8100, 5, 'The units at the sides of its body generate anti gravity energy to keep it aloft in the air.'),
+  (81, 8100, 5, 'The units at the sides of its body generate antigravity energy to keep it aloft in the air.'),
   -- magneton in silver
-  (82, 8200, 5, 'The MAGNEMITE are united by a magnetism so power ful, it dries all moisture in its vicinities.'),
+  (82, 8200, 5, 'The MAGNEMITE are united by a magnetism so powerful, it dries all moisture in its vicinities.'),
   -- farfetchd in silver
-  (83, 8300, 5, 'If it eats the plant stick it carries as emer gency rations, it runs off in search of a new stick.'),
+  (83, 8300, 5, 'If it eats the plant stick it carries as emergency rations, it runs off in search of a new stick.'),
   -- doduo in silver
   (84, 8400, 5, 'It races through grassy plains with powerful strides, leaving footprints up to four inches deep.'),
   -- dodrio in silver
@@ -766,7 +766,7 @@ VALUES
   -- jynx in silver
   (124, 12400, 5, 'It speaks a language similar to that of humans. However, it seems to use dancing to communicate.'),
   -- electabuzz in silver
-  (125, 12500, 5, 'Its body constantly discharges electricity. Get ting close to it will make your hair stand on end.'),
+  (125, 12500, 5, 'Its body constantly discharges electricity. Getting close to it will make your hair stand on end.'),
   -- magmar in silver
   (126, 12600, 5, 'The fiery surface of its body gives off a wavering, rippling glare that is similar to the sun.'),
   -- pinsir in silver
@@ -790,9 +790,9 @@ VALUES
   -- flareon in silver
   (136, 13600, 5, 'It fluffs out its fur collar to cool down its body temperature, which can reach 1,650 degrees.'),
   -- porygon in silver
-  (137, 13700, 5, 'A manmade POKéMON that came about as a result of re search. It is programmed with only basic motions.'),
+  (137, 13700, 5, 'A manmade POKéMON that came about as a result of research. It is programmed with only basic motions.'),
   -- omanyte in silver
-  (138, 13800, 5, 'This POKéMON from ancient times is said to have navi gated the sea by adeptly twisting its 10 tentacles.'),
+  (138, 13800, 5, 'This POKéMON from ancient times is said to have navigated the sea by adeptly twisting its 10 tentacles.'),
   -- omastar in silver
   (139, 13900, 5, 'Once wrapped around its prey, it never lets go. It eats the prey by tearing at it with sharp fangs.'),
   -- kabuto in silver
@@ -800,7 +800,7 @@ VALUES
   -- kabutops in silver
   (141, 14100, 5, 'With sharp claws, this ferocious, ancient POKéMON rips apart prey and sucks their body fluids.'),
   -- aerodactyl in silver
-  (142, 14200, 5, 'This vicious POKéMON is said to have flown in an cient skies while shrieking high- pitched cries.'),
+  (142, 14200, 5, 'This vicious POKéMON is said to have flown in ancient skies while shrieking high-pitched cries.'),
   -- snorlax in silver
   (143, 14300, 5, 'Its stomach''s digestive juices can dissolve any kind of poison. It can even eat things off the ground.'),
   -- articuno in silver
@@ -830,7 +830,7 @@ VALUES
   -- quilava in silver
   (156, 15600, 5, 'This POKéMON is fully covered by nonflammable fur. It can withstand any kind of fire attack.'),
   -- typhlosion in silver
-  (157, 15700, 5, 'It has a secret, devastating move. It rubs its blaz ing fur together to cause huge explosions.'),
+  (157, 15700, 5, 'It has a secret, devastating move. It rubs its blazing fur together to cause huge explosions.'),
   -- totodile in silver
   (158, 15800, 5, 'It is small but rough and tough. It won''t hesitate to take a bite out of anything that moves.'),
   -- croconaw in silver
@@ -844,7 +844,7 @@ VALUES
   -- hoothoot in silver
   (163, 16300, 5, 'It has a perfect sense of time. Whatever happens, it keeps rhythm by precisely tilting its head in time.'),
   -- noctowl in silver
-  (164, 16400, 5, 'When it needs to think, it rotates its head 180 de grees to sharpen its intellectual power.'),
+  (164, 16400, 5, 'When it needs to think, it rotates its head 180 degrees to sharpen its intellectual power.'),
   -- ledyba in silver
   (165, 16500, 5, 'When the weather turns cold, lots of LEDYBA gather from everywhere to cluster and keep each other warm.'),
   -- ledian in silver
@@ -856,7 +856,7 @@ VALUES
   -- crobat in silver
   (169, 16900, 5, 'The development of wings on its legs enables it to fly fast but also makes it tough to stop and rest.'),
   -- chinchou in silver
-  (170, 17000, 5, 'On the dark ocean floor, its only means of communi cation is its constantly flashing lights.'),
+  (170, 17000, 5, 'On the dark ocean floor, its only means of communication is its constantly flashing lights.'),
   -- lanturn in silver
   (171, 17100, 5, 'It blinds prey with an intense burst of light, then swallows the immobilized prey in a single gulp.'),
   -- pichu in silver
@@ -866,7 +866,7 @@ VALUES
   -- igglybuff in silver
   (174, 17400, 5, 'Its extremely flexible and elastic body makes it bounce continuously--anytime, anywhere.'),
   -- togepi in silver
-  (175, 17500, 5, 'A proverb claims that happiness will come to any one who can make a sleeping TOGEPI stand up.'),
+  (175, 17500, 5, 'A proverb claims that happiness will come to anyone who can make a sleeping TOGEPI stand up.'),
   -- togetic in silver
   (176, 17600, 5, 'It grows dispirited if it is not with kind people. It can float in midair without moving its wings.'),
   -- natu in silver
@@ -920,7 +920,7 @@ VALUES
   -- unown in silver
   (201, 20100, 5, 'Its flat, thin body is always stuck on walls. Its shape appears to have some meaning.'),
   -- wobbuffet in silver
-  (202, 20200, 5, 'To keep its pitch- black tail hidden, it lives quietly in the darkness. It is never first to attack.'),
+  (202, 20200, 5, 'To keep its pitch-black tail hidden, it lives quietly in the darkness. It is never first to attack.'),
   -- girafarig in silver
   (203, 20300, 5, 'Its tail, which also contains a small brain, may bite on its own if it notices an alluring smell.'),
   -- pineco in silver
@@ -950,7 +950,7 @@ VALUES
   -- teddiursa in silver
   (216, 21600, 5, 'Before food becomes scarce in wintertime, its habit is to hoard food in many hidden locations.'),
   -- ursaring in silver
-  (217, 21700, 5, 'With its ability to distinguish any aroma, it unfail ingly finds all food buried deep underground.'),
+  (217, 21700, 5, 'With its ability to distinguish any aroma, it unfailingly finds all food buried deep underground.'),
   -- slugma in silver
   (218, 21800, 5, 'A common sight in volcanic areas, it slowly slithers around in a constant search for warm places.'),
   -- magcargo in silver
@@ -960,7 +960,7 @@ VALUES
   -- piloswine in silver
   (221, 22100, 5, 'If it charges at an enemy, the hairs on its back stand up straight. It is very sensitive to sound.'),
   -- corsola in silver
-  (222, 22200, 5, 'In a south sea nation, the people live in communi ties that are built on groups of these POKéMON.'),
+  (222, 22200, 5, 'In a south sea nation, the people live in communities that are built on groups of these POKéMON.'),
   -- remoraid in silver
   (223, 22300, 5, 'Using its dorsal fin as a suction pad, it clings to a MANTINE''s underside to scavenge for leftovers.'),
   -- octillery in silver
@@ -992,13 +992,13 @@ VALUES
   -- hitmontop in silver
   (237, 23700, 5, 'It launches kicks while spinning. If it spins at high speed, it may bore its way into the ground.'),
   -- smoochum in silver
-  (238, 23800, 5, 'It always rocks its head slowly backwards and for wards as if it is trying to kiss someone.'),
+  (238, 23800, 5, 'It always rocks its head slowly backwards and forwards as if it is trying to kiss someone.'),
   -- elekid in silver
   (239, 23900, 5, 'Even in the most vicious storm, this POKéMON plays happily if thunder rumbles in the sky.'),
   -- magby in silver
   (240, 24000, 5, 'It is found in volcanic craters. Its body temp. is over 1100 degrees, so don''t underestimate it.'),
   -- miltank in silver
-  (241, 24100, 5, 'If it has just had a baby, the milk it produces con tains much more nutrition than usual.'),
+  (241, 24100, 5, 'If it has just had a baby, the milk it produces contains much more nutrition than usual.'),
   -- blissey in silver
   (242, 24200, 5, 'It has a very compassionate nature. If it sees a sick POKéMON, it will nurse the sufferer back to health.'),
   -- raikou in silver
@@ -1040,7 +1040,7 @@ VALUES
   -- caterpie in crystal
   (10, 1000, 6, 'It crawls into foliage where it camouflages itself among leaves that are the same color as its body.'),
   -- metapod in crystal
-  (11, 1100, 6, 'This is its pre- evolved form. At this stage, it can only harden, so it remains motionless to avoid attack.'),
+  (11, 1100, 6, 'This is its pre-evolved form. At this stage, it can only harden, so it remains motionless to avoid attack.'),
   -- butterfree in crystal
   (12, 1200, 6, 'It flits from flower to flower, collecting honey. It can even identify distant flowers in bloom.'),
   -- weedle in crystal
@@ -1060,7 +1060,7 @@ VALUES
   -- raticate in crystal
   (20, 2000, 6, 'The webs on its hind legs enable it to cross rivers. It searches wide areas for food.'),
   -- spearow in crystal
-  (21, 2100, 6, 'To protect its territory, it flies around ceaselessly, making high- pitched cries.'),
+  (21, 2100, 6, 'To protect its territory, it flies around ceaselessly, making high-pitched cries.'),
   -- fearow in crystal
   (22, 2200, 6, 'It uses its long beak to attack. It has a surprisingly long reach, so it must be treated with caution.'),
   -- ekans in crystal
@@ -1146,7 +1146,7 @@ VALUES
   -- abra in crystal
   (63, 6300, 6, 'It hypnotizes itself so that it can teleport away when it senses danger, even if it is asleep.'),
   -- kadabra in crystal
-  (64, 6400, 6, 'When it closes its eyes, twice as many alpha parti cles come out of the surface of its body.'),
+  (64, 6400, 6, 'When it closes its eyes, twice as many alpha particles come out of the surface of its body.'),
   -- alakazam in crystal
   (65, 6500, 6, 'It has an IQ of 5000. It calculates many things in order to gain the edge in every battle.'),
   -- machop in crystal
@@ -1174,7 +1174,7 @@ VALUES
   -- ponyta in crystal
   (77, 7700, 6, 'Training by jumping over grass that grows longer every day has made it a world-class jumper.'),
   -- rapidash in crystal
-  (78, 7800, 6, 'It just loves to gallop. The faster it goes, the long er the swaying flames of its mane will become.'),
+  (78, 7800, 6, 'It just loves to gallop. The faster it goes, the longer the swaying flames of its mane will become.'),
   -- slowpoke in crystal
   (79, 7900, 6, 'It is always so absent-minded that it won''t react, even if its flavorful tail is bitten.'),
   -- slowbro in crystal
@@ -1190,7 +1190,7 @@ VALUES
   -- dodrio in crystal
   (85, 8500, 6, 'An enemy that takes its eyes off any of the three heads--even for a second--will get pecked severely.'),
   -- seel in crystal
-  (86, 8600, 6, 'The light blue fur that covers it keeps it protected against the cold. It loves iceberg- filled oceans.'),
+  (86, 8600, 6, 'The light blue fur that covers it keeps it protected against the cold. It loves iceberg-filled oceans.'),
   -- dewgong in crystal
   (87, 8700, 6, 'It sleeps under shallow ocean waters during the day, then looks for food at night when it''s cold.'),
   -- grimer in crystal
@@ -1202,7 +1202,7 @@ VALUES
   -- cloyster in crystal
   (91, 9100, 6, 'Even a missile can''t break the spikes it uses to stab opponents. They''re even harder than its shell.'),
   -- gastly in crystal
-  (92, 9200, 6, 'It wraps its opponent in its gas- like body, slowly weakening its prey by poisoning it through the skin.'),
+  (92, 9200, 6, 'It wraps its opponent in its gas-like body, slowly weakening its prey by poisoning it through the skin.'),
   -- haunter in crystal
   (93, 9300, 6, 'It hides in the dark, planning to take the life of the next living thing that wanders close by.'),
   -- gengar in crystal
@@ -1236,13 +1236,13 @@ VALUES
   -- lickitung in crystal
   (108, 10800, 6, 'It has a tongue that is over 6’6’’ long. It uses this long tongue to lick its body clean.'),
   -- koffing in crystal
-  (109, 10900, 6, 'If one gets close enough to it when it expels poison ous gas, the gas swirling inside it can be seen.'),
+  (109, 10900, 6, 'If one gets close enough to it when it expels poisonous gas, the gas swirling inside it can be seen.'),
   -- weezing in crystal
   (110, 11000, 6, 'When it inhales poisonous gases from garbage, its body expands, and its insides smell much worse.'),
   -- rhyhorn in crystal
   (111, 11100, 6, 'It can remember only one thing at a time. Once it starts rushing, it forgets why it started.'),
   -- rhydon in crystal
-  (112, 11200, 6, 'By lightly spinning its drill- like horn, it can easily shatter even a diamond in the rough.'),
+  (112, 11200, 6, 'By lightly spinning its drill-like horn, it can easily shatter even a diamond in the rough.'),
   -- chansey in crystal
   (113, 11300, 6, 'People try to catch it for its extremely nutritious eggs, but it rarely can be found.'),
   -- tangela in crystal
@@ -1260,7 +1260,7 @@ VALUES
   -- staryu in crystal
   (120, 12000, 6, 'When the stars twinkle at night, it floats up from the sea floor, and its body''s center core flickers.'),
   -- starmie in crystal
-  (121, 12100, 6, 'It is said that it uses the seven- colored core of its body to send electric waves into outer space.'),
+  (121, 12100, 6, 'It is said that it uses the seven-colored core of its body to send electric waves into outer space.'),
   -- mr-mime in crystal
   (122, 12200, 6, 'It uses the mysterious power it has in its fingers to solidify air into an invisible wall.'),
   -- scyther in crystal
@@ -1274,7 +1274,7 @@ VALUES
   -- pinsir in crystal
   (127, 12700, 6, 'When the temperature drops at night, it sleeps on treetops or among roots where it is well hidden.'),
   -- tauros in crystal
-  (128, 12800, 6, 'These violent POKéMON fight with other mem bers of their herd in order to prove their strength.'),
+  (128, 12800, 6, 'These violent POKéMON fight with other members of their herd in order to prove their strength.'),
   -- magikarp in crystal
   (129, 12900, 6, 'This weak and pathetic POKéMON gets easily pushed along rivers when there are strong currents.'),
   -- gyarados in crystal
@@ -1312,7 +1312,7 @@ VALUES
   -- moltres in crystal
   (146, 14600, 6, 'Legendary bird POKéMON. It is said to migrate from the south along with the spring.'),
   -- dratini in crystal
-  (147, 14700, 6, 'It sheds many layers of skin as it grows larger. Dur ing this process, it is protected by a rapid waterfall.'),
+  (147, 14700, 6, 'It sheds many layers of skin as it grows larger. During this process, it is protected by a rapid waterfall.'),
   -- dragonair in crystal
   (148, 14800, 6, 'It is called the divine POKéMON. When its entire body brightens slightly, the weather changes.'),
   -- dragonite in crystal
@@ -1358,7 +1358,7 @@ VALUES
   -- crobat in crystal
   (169, 16900, 6, 'As a result of its pursuit of faster, yet more silent flight, a new set of wings grew on its hind legs.'),
   -- chinchou in crystal
-  (170, 17000, 6, 'Its antennae, which evolved from a fin, have both po sitive and negative charges flowing through them.'),
+  (170, 17000, 6, 'Its antennae, which evolved from a fin, have both positive and negative charges flowing through them.'),
   -- lanturn in crystal
   (171, 17100, 6, 'This POKéMON uses the bright part of its body, which changed from a dorsal fin, to lure prey.'),
   -- pichu in crystal
@@ -1416,7 +1416,7 @@ VALUES
   -- murkrow in crystal
   (198, 19800, 6, 'It hides any shiny object it finds in a secret location. MURKROW and MEOWTH loot one another''s stashes.'),
   -- slowking in crystal
-  (199, 19900, 6, 'Every time it yawns, SHELLDER injects more poi son into it. The poison makes it more intelligent.'),
+  (199, 19900, 6, 'Every time it yawns, SHELLDER injects more poison into it. The poison makes it more intelligent.'),
   -- misdreavus in crystal
   (200, 20000, 6, 'It loves to watch people it''s scared. It frightens them by screaming loudly or appearing suddenly.'),
   -- unown in crystal
@@ -1446,7 +1446,7 @@ VALUES
   -- shuckle in crystal
   (213, 21300, 6, 'The fluid secreted by its toes carves holes in rocks for nesting and can be mixed with BERRIES to make a drink.'),
   -- heracross in crystal
-  (214, 21400, 6, 'With its Herculean powers, it can easily throw arou nd an object that is 100 times its own weight.'),
+  (214, 21400, 6, 'With its Herculean powers, it can easily throw around an object that is 100 times its own weight.'),
   -- sneasel in crystal
   (215, 21500, 6, 'This cunning POKéMON hides under the cover of darkness, waiting to attack its prey.'),
   -- teddiursa in crystal
@@ -1476,7 +1476,7 @@ VALUES
   -- houndour in crystal
   (228, 22800, 6, 'Around dawn, its ominous howl echoes through the area to announce that this is its territory.'),
   -- houndoom in crystal
-  (229, 22900, 6, 'The pungent- smelling flame that shoots from its mouth results from toxins burning in its body.'),
+  (229, 22900, 6, 'The pungent-smelling flame that shoots from its mouth results from toxins burning in its body.'),
   -- kingdra in crystal
   (230, 23000, 6, 'It stores energy by sleeping at underwater depths at which no other life forms can survive.'),
   -- phanpy in crystal
@@ -1496,7 +1496,7 @@ VALUES
   -- smoochum in crystal
   (238, 23800, 6, 'The sensitivity of its lips develops most quickly. It uses them to try to identify unknown objects.'),
   -- elekid in crystal
-  (239, 23900, 6, 'It loves violent thunder. The space between its horns flickers bluish- white when it is charging energy.'),
+  (239, 23900, 6, 'It loves violent thunder. The space between its horns flickers bluish-white when it is charging energy.'),
   -- magby in crystal
   (240, 24000, 6, 'It naturally spits an 1100-degree flame. It is said when many appear, it heralds a volcanic eruption.'),
   -- miltank in crystal
@@ -1516,7 +1516,7 @@ VALUES
   -- tyranitar in crystal
   (248, 24800, 6, 'In just one of its mighty hands, it has the power to make the ground shake and mountains crumble.'),
   -- lugia in crystal
-  (249, 24900, 6, 'It has an incredible ability to calm raging sto rms. It is said that LUGIA appears when storms start.'),
+  (249, 24900, 6, 'It has an incredible ability to calm raging storms. It is said that LUGIA appears when storms start.'),
   -- ho-oh in crystal
   (250, 25000, 6, 'It will reveal itself before a pure-hearted trainer by shining its bright rainbow-colored wings.'),
   -- celebi in crystal
