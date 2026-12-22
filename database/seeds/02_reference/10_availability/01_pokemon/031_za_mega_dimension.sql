@@ -215,6 +215,12 @@ VALUES
   (326, 32600, 27, NULL, 1, NULL),
   -- #0086 Squawkabilly - Native Encounter
   (931, 93100, 27, NULL, 1, NULL),
+  -- #0086 Squawkabilly (Blue Plumage) - Native Encounter
+  (931, 93101, 27, NULL, 1, NULL),
+  -- #0086 Squawkabilly (Yellow Plumage) - Native Encounter
+  (931, 93102, 27, NULL, 1, NULL),
+  -- #0086 Squawkabilly (White Plumage) - Native Encounter
+  (931, 93103, 27, NULL, 1, NULL),
   -- #0087 Crabrawler - Native Encounter
   (739, 73900, 27, NULL, 1, NULL),
   -- #0088 Crabominable - Native Encounter

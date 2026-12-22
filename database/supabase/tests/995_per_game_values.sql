@@ -6,7 +6,7 @@ CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
 BEGIN;
 SET LOCAL search_path = extensions, public;
 SELECT
-    plan (7);
+    plan (8);
 SELECT
     results_eq ($$
         SELECT
@@ -83,6 +83,21 @@ SELECT
                 AND pokemon_forms.slug IN ('galarian-mr-mime', 'toxtricity-low-key')
             ORDER BY pokemon_forms.id $$, $$
             VALUES ('galarian-mr-mime', 'native_encounter'), ('toxtricity-low-key', 'native_encounter') $$, 'Galarian Mr. Mime and Low Key Toxtricity are met in Mega Dimension');
+SELECT
+    is_empty ($$
+        SELECT
+            pokemon_forms.slug FROM reference.pokemon_encounters
+            JOIN reference.pokemon_forms ON pokemon_forms.id = pokemon_encounters.form_id
+            JOIN reference.version_groups ON version_groups.id = pokemon_encounters.version_group_id
+            WHERE
+                version_groups.slug = 'za-md'
+                AND NOT EXISTS (
+                    SELECT
+                        1
+                    FROM reference.pokemon_availability
+                    WHERE
+                        pokemon_availability.form_id = pokemon_encounters.form_id
+                        AND pokemon_availability.version_group_id IN (version_groups.id, version_groups.parent_version_group_id)) $$, 'every form met in Mega Dimension is available there or in Legends: Z-A, Squawkabilly''s four plumages included');
 SELECT
     *
 FROM
