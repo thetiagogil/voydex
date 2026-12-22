@@ -72,4 +72,13 @@ describe("a Play's tabs", () => {
   it("let a tab you are not on take the hover tint", () => {
     expect(renderTabs(false).team).not.toContain("hover:bg-calm");
   });
+
+  it("move the pick at once, never fading the colours", () => {
+    for (const active of [true, false]) {
+      for (const classes of renderTabs(active).tabs) {
+        expect(classes).toContain("transition-none");
+        expect(classes).not.toContain("transition-colors");
+      }
+    }
+  });
 });

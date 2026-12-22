@@ -9,6 +9,7 @@ import {
 import { AppTabBar } from "@/features/app-shell/components/navigation/app-tab-bar";
 import { LogOutDialog } from "@/features/app-shell/components/log-out-dialog";
 import { MotionPreferenceMark } from "@/features/app-shell/components/motion-preference-mark";
+import { PageLeftAt } from "@/features/app-shell/components/page-left-at";
 import { NavigationLinks } from "@/features/app-shell/components/navigation/navigation-links";
 import { OfflineStatus } from "@/features/app-shell/components/navigation/offline-status";
 import { SiteAccountAction } from "@/features/app-shell/components/navigation/site-account-action";
@@ -101,7 +102,7 @@ export const AppShell = ({
       )}
       <main className="page-column relative z-10 flex min-w-0 flex-1 flex-col pt-(--page-top) pb-12 lg:pb-18">
         {/*
-         * The page itself: it fades out and in on a page change while the
+         * The page itself: it melts into the next on a page change while the
          * band carries over (`app-base.css`), and on a link's page change
          * even with no band on either page (a phone's lists).
          */}
@@ -124,6 +125,7 @@ export const AppShell = ({
           </div>
         </ViewTransition>
       </main>
+      <PageLeftAt />
       {isApp ? <AppTabBar /> : <SiteFooter />}
       <Toaster />
     </div>

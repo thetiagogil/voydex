@@ -1,4 +1,5 @@
 import { appRoutes } from "@/config/routes";
+import { getTabChange } from "@/shared/components/actions/link";
 
 export type MainlinePlaySection =
   "history" | "overview" | "progress" | "settings" | "team";
@@ -214,3 +215,31 @@ export const getMainlinePlayNavigationState = (
     activeTeamView: null,
   };
 };
+
+/* A Play's pages in the order its tabs list them, Team's and Progress's views included. */
+const pageOrder = [
+  "overview",
+  "roster",
+  "plan",
+  "analysis",
+  "story",
+  "pokedex",
+  "collectibles",
+  "history",
+  "settings",
+] as const;
+
+const getPagePlace = (pathname: string, playId: string) => {
+  const { activeProgressView, activeSection, activeTeamView } =
+    getMainlinePlayNavigationState(pathname, playId);
+  const page = activeTeamView ?? activeProgressView ?? activeSection;
+
+  return pageOrder.findIndex((name) => name === page);
+};
+
+/* Which way a Play's page slides when a tab on `pathname` opens `href`. */
+export const getMainlinePlayTabChange = (
+  pathname: string,
+  href: string,
+  playId: string,
+) => getTabChange(getPagePlace(pathname, playId), getPagePlace(href, playId));

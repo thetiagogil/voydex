@@ -3,6 +3,7 @@
 import { useState, type ImgHTMLAttributes, type ReactNode } from "react";
 
 import { cn } from "@/shared/utils/cn";
+import { showBeforeLoaded } from "@/shared/utils/show-before-loaded";
 
 type FallbackImageProps = Omit<
   ImgHTMLAttributes<HTMLImageElement>,
@@ -128,6 +129,7 @@ export const FallbackImage = ({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
+      onLoad={showBeforeLoaded}
       {...imageProps}
       src={src}
       alt={alt}

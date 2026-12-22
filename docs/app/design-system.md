@@ -404,10 +404,16 @@ exceptions: the front page's shelf of covers drifting by
 (`animate-shelf-drift`) and a Team Planner slot wiggling while it waits to
 be swapped (`animate-wiggle`); both keep still under reduced motion. `app-base.css` honours
 reduced motion. A page change carries the band (#67): the bars stay put,
-the band's blue eases (300ms) from the old page's band to the new one's
-height, and the page dips softly to the new one (300ms: the old page dims to
-half, the new one takes its place at half and firms up), so no blank
-moment shows. The loading state's band holds the height of the page being left
+the band's blue eases (200ms) from the old page's band to the new one's
+height, and the old page melts into the new one (200ms, the two always adding
+up to a whole page), so nothing dims and no blank moment shows. A tab of the
+same place (a Play's tabs and views, the Library's, the Collection's) keeps
+the band still and slides only what is under it 32px toward the tab picked
+(220ms): its link carries `getTabChange`, which `SegmentedControl`'s `tabs`
+and `quiet-tabs` and a Play's tabs set by themselves. The picked tab changes
+colour at once, never through a fade, and the wall behind the page is drawn
+once, so neither flickers. A page you had scrolled goes from where it was
+(`PageLeftAt`). The loading state's band holds the height of the page being left
 (`LoadingBandRoom`), so a change through a loading state still carries the
 band once, from that page to the next; with no page before it (the app
 opening), it has a list page's height. A band
@@ -419,8 +425,8 @@ band's parts; the bars (`data-top-bar`, `data-phone-title-bar`,
 while a change runs (`:active-view-transition`, `app-base.css`). A page that
 fills in from a download draws in a transition (`usePrebuiltData`), so its
 band carries too. Every `Link` marks its page change as a "page" change,
-and `AppShell` fades the page on those even with no band on either page (a
-phone's lists); in-page updates (filters, saves) never fade it. The browser's Back and Forward never animate (React skips
+and `AppShell` melts the page on those even with no band on either page (a
+phone's lists); in-page updates (filters, saves) never do. The browser's Back and Forward never animate (React skips
 them), and Motion None or reduced motion keep it to a swap with nothing
 moving. Settings' Motion is Full or None: None sets
 `data-motion="none"` on the root element and stills every animation and

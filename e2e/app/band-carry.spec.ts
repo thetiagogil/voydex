@@ -1,8 +1,10 @@
+import { startPlay, uniquePlayName } from "../support/plays";
 import { expect, test, type Page } from "../support/test";
 
 /*
  * A page change carries the band (#67): the bars stay put, the band's blue
- * eases to the new page's height, and the page dips softly to the new one.
+ * eases to the new page's height, and the page melts into the new one. A tab
+ * of the same place keeps the band still and slides what is under it.
  * Motion None and reduced motion keep it to a swap.
  */
 
@@ -17,6 +19,10 @@ type Carry = {
   moving: string[];
   /* The old page is never drawn when nothing moves. */
   oldPage: string;
+  /* How far the old page is drawn from the new one's place. */
+  oldPageOffset: string;
+  /* How far to the side the new page starts. */
+  slideFrom: string | null;
   page: string;
   skipped?: boolean;
 };
@@ -88,7 +94,15 @@ const watchCarries = (page: Page) =>
               root,
               "::view-transition-old(page-content)",
             ).display,
+            oldPageOffset: getComputedStyle(
+              root,
+              "::view-transition-old(page-content)",
+            ).translate,
             page: name("[data-page-content]") ?? "none",
+            slideFrom: String(
+              find("::view-transition-new(page-content)")?.getKeyframes()[0]
+                ?.transform ?? "",
+            ),
           });
         },
         () => carries.push({ skipped: true }),
@@ -143,10 +157,10 @@ test.describe("Band carry", () => {
       expect(carry.bars).toEqual(bars);
       expect(carry.moving).not.toContain(`::view-transition-group(${bars[0]})`);
       expect(carry.page).toBe("page-content");
-      /* The page dips with the band, never waiting on a blank page. */
+      /* The page melts with the band, never waiting on a blank page. */
       expect(carry.contentDelay).toBe(0);
       /* A band with a partner on both pages eases between the two. */
-      if (carry.band) expect(carry.band.duration).toBe(300);
+      if (carry.band) expect(carry.band.duration).toBe(200);
     }
 
     /* Somewhere along the way the band grew to the Pokémon's height. */
@@ -205,6 +219,86 @@ test.describe("Band carry", () => {
     for (const band of bands) {
       expect(band.to).toBeGreaterThan(bands[0].from - 50);
     }
+  });
+
+  test("a tab keeps the band and the wall still, and slides the page toward it @phone", async ({
+    page,
+  }) => {
+    const playId = await startPlay(page, {
+      game: "Pokémon Blue, 1996",
+      name: uniquePlayName("Tab slide"),
+      partner: "Charmander",
+    });
+    const sections = page
+      .getByRole("navigation", { name: "Play sections" })
+      .filter({ visible: true });
+    /* Opens a tab, and what moved until its page was shown. */
+    const openTab = async (name: string, path: string) => {
+      await watchCarries(page);
+      await sections.getByRole("link", { name }).click();
+      await expect(page).toHaveURL(`/app/plays/play${path}?id=${playId}`);
+      await page.waitForFunction(
+        () =>
+          !document.querySelector(":root:active-view-transition") &&
+          !document.querySelector("main [aria-busy='true']"),
+      );
+
+      return carriesSoFar(page);
+    };
+
+    /* Once each tab was read, so none shows a loading state. */
+    await page.goto(`/app/plays/play?id=${playId}`, {
+      waitUntil: "networkidle",
+    });
+    await openTab("History", "/history");
+    await openTab("Overview", "");
+
+    for (const [name, path, side] of [
+      ["History", "/history", "translateX(32px)"],
+      ["Overview", "", "translateX(-32px)"],
+    ] as const) {
+      const carries = await openTab(name, path);
+
+      expect(carries.length).toBeGreaterThan(0);
+
+      for (const carry of carries) {
+        expect(carry.skipped).toBeUndefined();
+        /* The page under the band is all that moves: not the wall, not the band. */
+        expect(
+          carry.moving.filter(
+            (part) => !/(old|new)\((page-content|page-band)\)/.test(part),
+          ),
+        ).toEqual([]);
+        expect(carry.slideFrom).toContain(side);
+      }
+    }
+  });
+
+  test("a scrolled page goes from where it was, never jumping to its top", async ({
+    page,
+  }) => {
+    await page.goto("/app/codex/pokemon", { waitUntil: "networkidle" });
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Pokémon" }),
+    ).toBeVisible();
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await page.evaluate(
+      () =>
+        new Promise((done) => requestAnimationFrame(() => setTimeout(done))),
+    );
+    await watchCarries(page);
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: "Plays", exact: true })
+      /* Clicked from where the page is, never scrolled up to the bar first. */
+      .evaluate((link: HTMLElement) => link.click());
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Plays" }),
+    ).toBeVisible();
+
+    const [first] = await carriesSoFar(page);
+
+    expect(first?.oldPageOffset).toBe("0px -400px");
   });
 
   test("nothing moves when the device asks for reduced motion, or with Motion None", async ({

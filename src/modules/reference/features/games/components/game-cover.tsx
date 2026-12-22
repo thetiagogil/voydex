@@ -8,6 +8,7 @@ import { getGameColourStyle } from "@/modules/reference/features/games/utils/gam
 import { getGameInitials } from "@/modules/reference/features/games/utils/game-display";
 import { StandInText } from "@/shared/components/labels/fallback-image";
 import { cn } from "@/shared/utils/cn";
+import { showBeforeLoaded } from "@/shared/utils/show-before-loaded";
 
 /*
  * Each place a cover appears. A cover keeps its own width, so every
@@ -237,6 +238,7 @@ const GameCoverBox = ({
         className,
       )}
       onError={markCoverFailed}
+      onLoad={showBeforeLoaded}
       ref={(image) => {
         // A cover that failed before hydration never fires onError.
         if (image?.complete && !image.naturalWidth) {

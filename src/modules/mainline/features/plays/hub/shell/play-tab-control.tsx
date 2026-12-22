@@ -28,6 +28,8 @@ type NavigationMenuControlLinkProps = Omit<
  * with a thin outline on the Play's band, the active one filled with the
  * blue. The active tab keeps its fill under the pointer and while its menu
  * is open, where the menu trigger would otherwise take its hover tint.
+ * The pick moves at once, as on every row of tabs: fading from blue to white
+ * passes through a pale blue with unreadable words on both tabs.
  */
 const getNavigationMenuControlClassName = ({
   active = false,
@@ -38,7 +40,7 @@ const getNavigationMenuControlClassName = ({
 }) => {
   return cn(
     getTabPillClassName(active),
-    "px-0",
+    "px-0 transition-none",
     active &&
       "hover:bg-calm focus:bg-calm data-popup-open:bg-calm data-popup-open:hover:bg-calm hover:text-white",
     className,

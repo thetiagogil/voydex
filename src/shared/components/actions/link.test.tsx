@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-import { Link } from "@/shared/components/actions/link";
+import { getTabChange, Link } from "@/shared/components/actions/link";
 
 const nextLink = vi.hoisted(() => vi.fn());
 
@@ -47,5 +47,17 @@ describe("Link", () => {
     expect(nextLink).toHaveBeenLastCalledWith(
       expect.objectContaining({ prefetch: false }),
     );
+  });
+});
+
+describe("getTabChange", () => {
+  it("slides toward the tab picked", () => {
+    expect(getTabChange(0, 2)).toEqual(["page", "tab-forward"]);
+    expect(getTabChange(2, 0)).toEqual(["page", "tab-back"]);
+  });
+
+  it("is a plain page change with no current tab, or the same one", () => {
+    expect(getTabChange(-1, 1)).toEqual(["page"]);
+    expect(getTabChange(1, 1)).toEqual(["page"]);
   });
 });
