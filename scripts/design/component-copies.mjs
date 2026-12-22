@@ -27,7 +27,7 @@ export const jobPieces = {
     "PokemonCard",
     "PokemonCollectorCard",
   ],
-  Dialog: ["AlertDialog", "NameDialog", "OverlayDialog"],
+  Dialog: ["ConfirmDialog", "NameDialog", "OverlayDialog"],
   Head: [
     "PageBand",
     "PageHeader",

@@ -6,15 +6,7 @@ import { toast } from "sonner";
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/shared/components/ui/alert-dialog";
+import { ConfirmDialog } from "@/shared/components/overlays/confirm-dialog";
 import { toPokemonFormOption } from "@/modules/reference/features/pokemon/components/pokemon-form-menu";
 import { SelectControl } from "@/shared/components/fields/select-control";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
@@ -33,6 +25,7 @@ import { IconTip } from "@/shared/components/tips/icon-tip";
 
 import type { ChangeReport } from "../../data/team-member-quick-edit";
 
+type ActionResult = { message: string; status: "error" | "success" };
 type Confirm = "delete" | "retire" | null;
 
 /*
@@ -173,11 +166,7 @@ export const useTeamMemberActions = ({
   const name = getPlayTeamMemberName(member);
   const playPokemonId = member.play_pokemon_id ?? "";
 
-  const run = (
-    action: () => Promise<{ message: string; status: "error" | "success" }>,
-    successMessage: string,
-    outcome: TeamMemberActionOutcome,
-  ) => {
+  const run = (action: () => Promise<ActionResult>, successMessage: string) => {
     startTransition(async () => {
       const result = await action();
 
@@ -190,16 +179,31 @@ export const useTeamMemberActions = ({
         return;
       }
 
-      setConfirm(null);
-      onDone(outcome);
+      onDone("changed");
 
-      if (report && outcome === "changed") {
+      if (report) {
         report.saved(successMessage);
       } else {
         toast.success(successMessage);
       }
     });
   };
+
+  /* Retire and Delete: a failure is said in the confirm, which stays open. */
+  const leave = async (
+    action: Promise<ActionResult>,
+    successMessage: string,
+  ) => {
+    const result = await action;
+
+    if (result.status === "error") return result.message;
+
+    onDone("left");
+    toast.success(successMessage);
+
+    return null;
+  };
+  const closeConfirm = () => setConfirm(null);
 
   const evolve = (target: EditorFormOption) =>
     run(
@@ -211,7 +215,6 @@ export const useTeamMemberActions = ({
           toSpeciesId: target.speciesId,
         }),
       `${name} evolved into ${target.name}`,
-      "changed",
     );
 
   const changeForm = (target: EditorFormOption) =>
@@ -223,65 +226,44 @@ export const useTeamMemberActions = ({
           toFormId: target.formId,
         }),
       `${name} is now ${target.name}`,
-      "changed",
     );
 
   const dialog = (
-    <AlertDialog
-      open={confirm !== null}
-      onOpenChange={(open) => {
-        if (!open && !isPending) {
-          setConfirm(null);
+    <>
+      <ConfirmDialog
+        open={confirm === "delete"}
+        onOpenChange={closeConfirm}
+        title={`Delete ${name}?`}
+        description="For mistakes: it goes from this Play, with the moment it was added. To record that it left the team, retire it instead."
+        confirmLabel="Delete record"
+        onConfirm={() =>
+          leave(
+            removeMainlinePlayPokemonAction({
+              playId,
+              playPokemonId,
+              // A mistaken record takes its own "added" moment
+              // with it; its other moments stay in History.
+              undoAdd: true,
+            }),
+            `${name} deleted`,
+          )
         }
-      }}
-    >
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>
-            {confirm === "delete" ? `Delete ${name}?` : `Retire ${name}?`}
-          </AlertDialogTitle>
-          <AlertDialogDescription>
-            {confirm === "delete"
-              ? "For mistakes: it goes from this Play, with the moment it was added. To record that it left the team, retire it instead."
-              : "It leaves the team and the reserve. History keeps it, and the moment it retired."}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel disabled={isPending}>Keep it</AlertDialogCancel>
-          <Button
-            type="button"
-            variant={confirm === "delete" ? "destructive" : "default"}
-            pending={isPending}
-            onClick={() =>
-              confirm === "delete"
-                ? run(
-                    () =>
-                      removeMainlinePlayPokemonAction({
-                        playId,
-                        playPokemonId,
-                        // A mistaken record takes its own "added" moment
-                        // with it; its other moments stay in History.
-                        undoAdd: true,
-                      }),
-                    `${name} deleted`,
-                    "left",
-                  )
-                : run(
-                    () =>
-                      retireMainlinePlayPokemonAction({
-                        playId,
-                        playPokemonId,
-                      }),
-                    `${name} retired`,
-                    "left",
-                  )
-            }
-          >
-            {confirm === "delete" ? "Delete record" : `Retire ${name}`}
-          </Button>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+      />
+      <ConfirmDialog
+        open={confirm === "retire"}
+        onOpenChange={closeConfirm}
+        tone="default"
+        title={`Retire ${name}?`}
+        description="It leaves the team and the reserve. History keeps it, and the moment it retired."
+        confirmLabel={`Retire ${name}`}
+        onConfirm={() =>
+          leave(
+            retireMainlinePlayPokemonAction({ playId, playPokemonId }),
+            `${name} retired`,
+          )
+        }
+      />
+    </>
   );
 
   return {
