@@ -9,6 +9,7 @@ import {
   PickCardBody,
   PickCardClose,
   PickCardFoot,
+  PickCardLoading,
   PickCardStage,
   pickCardFootButtonClassName,
 } from "@/modules/mainline/shared/components/pick-card";
@@ -18,7 +19,6 @@ import type { GameShelfGame } from "@/modules/reference/features/games/types";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Button } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
 
 type NewPlanDialogProps = {
   onOpenChange: (open: boolean) => void;
@@ -136,12 +136,7 @@ export const NewPlanDialog = ({ onOpenChange, open }: NewPlanDialogProps) => {
       size="2xl"
     >
       {catalogue.status === "loading" ? (
-        <div className="bg-surface mx-auto flex min-h-60 w-full max-w-220 items-center justify-center rounded-2xl max-sm:rounded-none">
-          <Spinner
-            aria-label="Loading games"
-            className="text-progress size-7"
-          />
-        </div>
+        <PickCardLoading label="Loading games" />
       ) : (
         <NewPlanCard
           games={catalogue.status === "ready" ? catalogue.data.games : null}

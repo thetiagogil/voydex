@@ -31,6 +31,17 @@ export const listFiles = (rootDir, dir, keep) => {
 export const isComponentFile = (name) =>
   name.endsWith(".tsx") && !/\.(test|spec|stories)\.tsx$/.test(name);
 
+/* A route's own files place a screen, and the dev-only gallery draws samples. */
+const routeFile =
+  /(?:^|\/)(?:page|layout|loading|error|global-error|not-found|template|default)\.tsx$/;
+
+/* Whether a new file at this path (from `src/`) is a new component. */
+export const isNewComponentPath = (file) =>
+  file.startsWith("src/") &&
+  isComponentFile(file) &&
+  !routeFile.test(file) &&
+  !file.split("/").includes("gallery");
+
 export const isComponentName = (name) => /^[A-Z][A-Za-z0-9]*$/.test(name);
 
 /* What a value is when it is a component: a function, or what makes one (`forwardRef`, `cva`-free calls). */

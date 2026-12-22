@@ -67,7 +67,12 @@ Where things live:
    is there and the files match.
 5. Restyle its siblings with it, or say they now differ.
 6. The pull request's **Components** section names what was reused,
-   extended and added.
+   extended and added, with a line for each new component saying why no
+   existing piece could do its job.
+
+Creating a component file stops once and prints the listed pieces and screen
+parts that match its name (`scripts/agents/new-component-check.mjs`). Open
+them first. When none does the job, create the file again and it goes through.
 
 ## Sizes at a glance
 
@@ -113,6 +118,18 @@ listed adds the component and its row.
   component in the four folders above is named in one of these files, and
   every component a row names still exists. A file of
   `src/shared/components` outside its family's folder fails too.
+- The same command looks for copies in the screen folders
+  (`scripts/design/component-copies.mjs`). A part named like a job (Sheet,
+  Dialog, Card, Menu, Head) must be built on that job's shared piece and draw
+  no look of its own. Two parts built from the same shared pieces in the same
+  shape fail as twins. `scripts/design/known-copies.mjs` holds the copies
+  still to merge, each under its issue, and the few alike parts that stay
+  apart, each with its reason. An entry that no longer matches fails, so the
+  list only shrinks. It compares shapes, so copies drawn in a different shape
+  still need your eye.
+- GitHub's Quality check fails a pull request that adds a component file
+  without its line under "Added"
+  (`scripts/design/check-added-components.mjs`).
 - `npm run design:check` (in `npm run verify`): retired looks, hand-set text
   sizes, gaps, corners and hand-drawn edges, tiles and bands. Its control
   look rules (`scripts/design/check-control-looks.mjs`) fail when a screen
@@ -123,4 +140,6 @@ listed adds the component and its row.
   pull request merges): measures every shared control and label on every
   page, desktop and phone, by its `data-control` and `data-size`, and fails
   on one off its height or not a pill, with no known misses allowed. A new
-  shared control gets `data-control`.
+  shared control gets `data-control`. It also measures cards, section heads,
+  settings and page rows, sheets, dialogs and tip cards by their
+  `data-slot`, at 360 and 390 wide and on a desktop.

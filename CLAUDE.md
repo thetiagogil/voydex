@@ -105,7 +105,9 @@ also needs desktop and phone browser checks (`voydex-dev` in
 `.claude/launch.json`, port 3000) with keyboard, focus and console checks.
 Report exact commands and outcomes; never claim a check that was not run. A
 hook in `.claude/settings.json` blocks a `git push` until `design:check`,
-`components:check` and `typecheck` pass (`scripts/agents/pre-push-check.mjs`).
+`components:check` and `typecheck` pass (`scripts/agents/pre-push-check.mjs`);
+another stops a new component file once and prints the existing pieces that
+match its name (`scripts/agents/new-component-check.mjs`).
 
 ## Durable Knowledge
 
