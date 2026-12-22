@@ -207,6 +207,28 @@ test.describe("Ready tabs", () => {
     ).toBeVisible();
   });
 
+  test("the Library is ready the first time you open it", async ({ page }) => {
+    await countQueries(page);
+    await page.goto("/app", { waitUntil: "networkidle" });
+    await waitForQuiet(page);
+
+    /* The menu a computer opens it from. */
+    await page.getByRole("button", { name: "You", exact: true }).click();
+    await expect(
+      page.getByRole("menuitem", { name: /^Library/ }),
+    ).toBeVisible();
+    /* The page's own file is fetched as the menu opens: the moment a person takes to pick. */
+    await page.waitForTimeout(500);
+
+    const before = await queries(page);
+
+    expect(
+      await waitsBeforeShowing(page, "/app/library"),
+      "the Library waited on the device",
+    ).toBe(false);
+    expect(await queries(page)).toBe(before);
+  });
+
   /*
    * React holds a page back for a picture still on its way, behind the
    * loading state, unless the picture says it takes care of itself

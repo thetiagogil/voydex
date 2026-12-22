@@ -4,6 +4,7 @@ import type { LibraryPageData } from "@/modules/mainline/features/library/types"
 import { readRulePresets } from "@/modules/mainline/shared/client/rule-presets-reader";
 import { readPlayTeams } from "@/modules/mainline/shared/client/play-team-reader";
 import { getSignedInTrainerId } from "@/modules/mainline/shared/client/signed-in-trainer";
+import type { MainlinePageRead } from "@/modules/mainline/shared/client/use-local-page-data";
 import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
 
 /*
@@ -109,4 +110,10 @@ export const getLibraryPageData = async (): Promise<LibraryPageData> => {
       name: tag.name,
     })),
   };
+};
+
+/* The Library's read. */
+export const libraryPageRead: MainlinePageRead<LibraryPageData> = {
+  key: "library",
+  read: getLibraryPageData,
 };
