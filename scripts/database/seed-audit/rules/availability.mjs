@@ -2462,145 +2462,145 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     [
       1,
       {
-        count: 4127,
+        count: 4129,
         sha256:
-          "4e1a6a98c773dd728813de1b92a2c1e95eba7dd2a2a4fb16537fb7dffed3013e",
+          "b99a87973580eb670abbf80a52c3259a61d14ad3a42b8321dbcb35c1e80974fa",
       },
     ],
     [
       2,
       {
-        count: 4151,
+        count: 4153,
         sha256:
-          "876737fd0fcd533c643e7b47518164ee2a16aca32b192a462e53803802a94a20",
+          "12e87c5256fffd6ac069dc33cb1ec95723c10edc28d80d179016f438c630caf5",
       },
     ],
     [
       3,
       {
-        count: 9052,
+        count: 9173,
         sha256:
-          "5231881802d8e246d018b4d295885232ac67688f6caabdb2ef627a0ceb1641a6",
+          "379fdba56f7498a85c25b9f660e4eca6360055caff208ae8b4096b65d4f2eccd",
       },
     ],
     [
       4,
       {
-        count: 9286,
+        count: 9414,
         sha256:
-          "5cf201fd5c7359a22d7815c5096269821eb1eb7c1fce952a29edaff8862ef167",
+          "54ea942cc3f733b7c2669b502cddcd5451d99eff10e37e740afc32a3a98ea54d",
       },
     ],
     [
       5,
       {
-        count: 13847,
+        count: 14030,
         sha256:
-          "3479199b115ee9f770b2c60067f48b418efb89366144879f2e3be4529bf591ae",
+          "b2673387c4e43c7aba0fa17be93b8f72e8480119f4232fb24b9c35e2e2da2966",
       },
     ],
     [
       6,
       {
-        count: 16287,
+        count: 16460,
         sha256:
-          "442a3db60609da4481bd2bae9d3a8f80d7b3442117ad43f8a5c38fed7b3f8abb",
+          "7d0e09465e3084c2f2ef4f788148a15c6bdb0f8e25f3fddb7306cedc1fa2c634",
       },
     ],
     [
       7,
       {
-        count: 19157,
+        count: 19325,
         sha256:
-          "409b4af2d7deee67ce5cc8e501db881f536335bbaa5b2183bea71e3e50cee0cb",
+          "54464f7e6f8e5771381a0b91fc9e63753b3c559357af215f79c173dcd0b9f578",
       },
     ],
     [
       8,
       {
-        count: 26151,
+        count: 26222,
         sha256:
-          "ba9c1a1d18a46f373be88f87c713fa99874a49923dc9b32b516fa776354f3369",
+          "173f2fcce0b599320565912e30f86636fb7fd897f79286ac488142e9996ea679",
       },
     ],
     [
       9,
       {
-        count: 30726,
+        count: 30793,
         sha256:
-          "ce6b9b00aa148fa0ad849429f2d36d750501eefb5c80f1bf50c243088f883837",
+          "e06c7bf0962bfeee395947e12395e798ac9c061bd1ca059a0dfdfd06562afe84",
       },
     ],
     [
       10,
       {
-        count: 32042,
+        count: 32113,
         sha256:
-          "9395ae9ddb22c157b753f5d9497638078eb43c54a43aea0b4c562bf39bf77f70",
+          "eb2800ac6b275bfce133794984766c6fab559884be29e346d86ff010ec01d3f3",
       },
     ],
     [
       11,
       {
-        count: 33465,
+        count: 33766,
         sha256:
-          "a2fa6402011de5d95c2f429bdc1f4286e8db3d460904f4dc8e22bd5635b438a9",
+          "dc684dd2334dc1576b9d3bd94863c4e17ee77ef6be92e2618a6f054dcc46b7b9",
       },
     ],
     [
       12,
       {
-        count: 41144,
+        count: 41299,
         sha256:
-          "83ab2da24f30619a94f7ab3bd0cb3335e4a1bf91099856622aa020cbcece9fec",
+          "ac82d81e4e12deb9d20a2025c7f17a5943096705cc7ea0a453d394387456fea4",
       },
     ],
     [
       13,
       {
-        count: 40448,
+        count: 40556,
         sha256:
-          "d37b8ad849419f34c1bdddee7280b475af67899e4f5bb041371192fb45883d4e",
+          "ae414113c721ac59b0df49935a85f250773d7482a517f327425d606f9e1f9796",
       },
     ],
     [
       14,
       {
-        count: 49892,
+        count: 49970,
         sha256:
-          "b7d0bf45530015a08a95408fd325dcf5ecf8acfa2b996de4a6099d627b499d48",
+          "acd8eb181c287bd9eaef7961a3d4bd680906d2ae572e12316e90e028fe11f591",
       },
     ],
     [
       15,
       {
-        count: 44213,
+        count: 44316,
         sha256:
-          "509b10a105220adfce6ab823014665162fb1c124cfcaad73579804f8eb20a4c7",
+          "1c8254b763592fb18a327c812c0be58ae3722d5ac674231951b316f59a2ebc3c",
       },
     ],
     [
       16,
       {
-        count: 54968,
+        count: 55040,
         sha256:
-          "1bab9cbef146d2f74e3f41cce21c9119728ffd0577d786878f881971279d440b",
+          "b69d42f5a4d9f9f51435b9ef53de16fa9fb11f822abb66f67b977595941ed8e0",
       },
     ],
     [
       17,
       {
-        count: 5192,
+        count: 5193,
         sha256:
-          "5e8e367c8eab2eb661b8e8ff4a0afa967fdcdd526e6fe38abe494179383012fb",
+          "c4c9a3967b88b9f356b3d9fc0c9e5dbe52f1fc81309d387d8770ae141f7d51b4",
       },
     ],
     [
       18,
       {
-        count: 44535,
+        count: 44550,
         sha256:
-          "24b08776a264fb6753c56abb44b309a0f2d42c591abb38d6c1790aabc84bdca6",
+          "cf4264d38cce74dfbf89c08c792d53539770bdce3c384690ad67d5feb8c791c5",
       },
     ],
     [
@@ -2614,33 +2614,33 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     [
       21,
       {
-        count: 27454,
+        count: 27657,
         sha256:
-          "e9c3e8bd42654ee0ef2784307758ac52da642c862bbf1161b4337f9d5ab7e8b2",
+          "2661c77eeabb4c762f0a892064519def1e2e2e3bd294f15c2c59ad8e94a0b9c1",
       },
     ],
     [
       22,
       {
-        count: 6227,
+        count: 6232,
         sha256:
-          "9b6e937fc935d78a565288e84c3d6ff3cd4db77521040a6c087cfb4aa53455e9",
+          "dc7075ab9383eb3ad1feb7f954c0c0994e86f2ae5223c631879f97d21caf7f6c",
       },
     ],
     [
       23,
       {
-        count: 47206,
+        count: 47227,
         sha256:
-          "dabf674e4b60cda84b1a8efb4959305b34b88d4994630396b7d12d6e8e0bedf5",
+          "b7f1680f99ccdeb96258bb834c2e49b5a42bcc8c6b3340606a56c0d3104c3212",
       },
     ],
     [
       24,
       {
-        count: 2267,
+        count: 2269,
         sha256:
-          "6e94e2ea7c02f3369bd7be11c771dddf99dabf5e2580a93ec27848bc994fc48f",
+          "37fa643e38a36b15f18c85d2e9c660c59c04767c2fc3c5cfb26df44b1d0d63bc",
       },
     ],
     [
