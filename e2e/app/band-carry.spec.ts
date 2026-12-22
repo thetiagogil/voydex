@@ -274,6 +274,38 @@ test.describe("Band carry", () => {
     }
   });
 
+  test("the Library's tabs keep its band still", async ({ page }) => {
+    await page.goto("/app/library", { waitUntil: "networkidle" });
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Library" }),
+    ).toBeVisible();
+
+    const presets = page.getByRole("main").getByRole("link", {
+      name: /^Presets/,
+    });
+
+    await watchCarries(page);
+    await presets.click();
+    await expect(presets).toHaveAttribute("aria-current", "page");
+    await page.waitForFunction(
+      () => !document.querySelector(":root:active-view-transition"),
+    );
+
+    const carries = await carriesSoFar(page);
+
+    expect(carries.length).toBeGreaterThan(0);
+
+    /* Not even the band's blue, which would fade into itself and shimmer. */
+    for (const carry of carries) {
+      expect(new Set(carry.moving)).toEqual(
+        new Set([
+          "::view-transition-old(page-content)",
+          "::view-transition-new(page-content)",
+        ]),
+      );
+    }
+  });
+
   test("a scrolled page goes from where it was, never jumping to its top", async ({
     page,
   }) => {

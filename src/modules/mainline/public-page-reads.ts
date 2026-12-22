@@ -1,5 +1,6 @@
 import { collectionPageRead } from "@/modules/mainline/features/collection/client/collection-page-query";
 import { homePageRead } from "@/modules/mainline/features/home/client/home-page-query";
+import { libraryPageRead } from "@/modules/mainline/features/library/client/library-page-query";
 import { myPlansPageRead } from "@/modules/mainline/features/plans/my-plans/client/my-plans-query";
 import { plannerPageRead } from "@/modules/mainline/features/plans/planner/client/planner-page-query";
 import { playsPageRead } from "@/modules/mainline/features/plays/browse/client/plays-page-local-query";
@@ -33,7 +34,8 @@ const otherTabReads: readonly PageReadPlan<unknown>[] = [
 
 /*
  * The other tabs, then the Play the Continue card opens (its head and
- * Overview), so opening any of them rarely waits.
+ * Overview), then the Library, a menu away, so opening any of them rarely
+ * waits.
  */
 const prepareBehindFirstPage = async (
   db: LocalDb,
@@ -43,11 +45,13 @@ const prepareBehindFirstPage = async (
   await preparePageReads(db, otherTabReads);
 
   /* The data changed since Home read: the next round reads its Play anew. */
-  if (!journeyPlayId || currentPageReadRevision() !== homeRevision) return;
+  if (journeyPlayId && currentPageReadRevision() === homeRevision) {
+    const reads = playPageReads(journeyPlayId);
 
-  const reads = playPageReads(journeyPlayId);
+    await preparePageReads(db, [reads.shell, reads.overview]);
+  }
 
-  await preparePageReads(db, [reads.shell, reads.overview]);
+  await preparePageReads(db, [libraryPageRead]);
 };
 
 /*
