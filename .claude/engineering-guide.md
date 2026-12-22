@@ -58,7 +58,9 @@ independent evidence; they are not mandatory pipeline stages.
   needs a running local Supabase stack and `npm run db:verify`.
 - Meaningful UI work also needs desktop and phone browser checks (tablet too
   when the composition changes), console inspection, keyboard and focus
-  checks, and the states relevant to the change.
+  checks, and the states relevant to the change. Check them on real data:
+  the local test accounts (`database/seeds/90_development/README.md`) each
+  hold one kind of player, and `/login?as=<account>` logs in as one.
 - Report exact commands and outcomes. Separate product failures, environment
   limits, pre-existing warnings and checks that were not run.
 

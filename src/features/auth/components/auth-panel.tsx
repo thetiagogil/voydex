@@ -4,12 +4,10 @@ import type { AuthErrorCode } from "@/features/auth/auth-errors";
 import { getForgotPasswordHref } from "@/features/auth/auth-links";
 import { AuthErrorAlert } from "@/features/auth/components/auth-error-alert";
 import { AuthSubmitButton } from "@/features/auth/components/auth-submit-button";
-import { DevAccountPicker } from "@/features/auth/components/dev-account-picker";
 import { PasswordInput } from "@/shared/components/password-input";
 import { logInWithPassword } from "@/features/auth/client/auth-actions";
 import { useAuthFormAction } from "@/features/auth/client/use-auth-form-action";
 import { Field, FieldLabel } from "@/shared/components/ui/field";
-import type { DevTestAccount } from "@/features/auth/dev-test-account";
 import { TextLink } from "@/shared/components/text-link";
 import { Input } from "@/shared/components/ui/input";
 
@@ -18,26 +16,16 @@ type AuthPanelProps = {
   email: string | null;
   error: AuthErrorCode | null;
   next: string;
-  /* Local development only: the seeded accounts Log in can fill in. */
-  testAccounts?: DevTestAccount[] | null;
 };
 
 /* The Log in form: an email, a password, and the way to reset it. */
-export const AuthPanel = ({
-  email,
-  error,
-  next,
-  testAccounts,
-}: AuthPanelProps) => {
+export const AuthPanel = ({ email, error, next }: AuthPanelProps) => {
   const action = useAuthFormAction(logInWithPassword);
   const forgotPasswordHref = getForgotPasswordHref({ next });
 
   return (
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="next" value={next} />
-      {testAccounts?.length ? (
-        <DevAccountPicker accounts={testAccounts} />
-      ) : null}
       <Field>
         <FieldLabel htmlFor="email">Email</FieldLabel>
         <Input

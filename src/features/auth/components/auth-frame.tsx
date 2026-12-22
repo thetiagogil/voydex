@@ -17,6 +17,8 @@ type AuthFrameProps = {
    * to the page that sent you here (Log in), or home when left out.
    */
   back?: { href: string; label: string };
+  /* Under the card, apart from the form: Log in's local test accounts. */
+  below?: ReactNode;
   children: ReactNode;
   /* The line under the title. */
   lede?: ReactNode;
@@ -34,6 +36,7 @@ type AuthFrameProps = {
 export const AuthFrame = ({
   alternative,
   back = { href: appRoutes.home, label: "Back home" },
+  below,
   children,
   lede,
   note,
@@ -67,6 +70,7 @@ export const AuthFrame = ({
         {note ? (
           <p className="copy-meta text-ink-2 mt-5.5 text-center">{note}</p>
         ) : null}
+        {below ? <div className="mt-6">{below}</div> : null}
       </div>
     </div>
   </div>

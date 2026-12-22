@@ -1,11 +1,16 @@
 import { randomUUID } from "node:crypto";
 
 /*
- * The accounts the local development seed creates
- * (database/seeds/90_development). Tests only read their data.
+ * The test accounts the local development seed creates
+ * (database/seeds/90_development, listed in
+ * src/features/auth/dev-test-accounts.ts). Tests only read their data.
  */
 export const seededAccounts = {
-  fixture: "fixture@voydex.test",
+  every: "every@voydex.test",
+  journey: "journey@voydex.test",
+  long: "long@voydex.test",
+  new: "new@voydex.test",
+  plans: "plans@voydex.test",
   specialist: "specialist@voydex.test",
   trainer: "trainer@voydex.test",
 } as const;

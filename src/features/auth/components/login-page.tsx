@@ -12,6 +12,7 @@ import {
 } from "@/features/auth/auth-redirects";
 import { AuthFrame } from "@/features/auth/components/auth-frame";
 import { AuthPanel } from "@/features/auth/components/auth-panel";
+import { DevAccountPicker } from "@/features/auth/components/dev-account-picker";
 import { useRememberedAuthEmail } from "@/features/auth/client/auth-email";
 import { readDevTestAccounts } from "@/features/auth/dev-test-accounts";
 import { useAuthSession } from "@/platform/local-db/account-session";
@@ -36,6 +37,7 @@ export const LoginPage = () => {
   const error = parseAuthErrorCode(params.get("error"));
   const rememberedEmail = useRememberedAuthEmail();
   const session = useAuthSession();
+  const testAccounts = readDevTestAccounts();
 
   useEffect(() => {
     if (session) router.replace(landing);
@@ -47,6 +49,11 @@ export const LoginPage = () => {
         params.get("next")
           ? { href: next, label: "Back to the app" }
           : { href: appRoutes.home, label: "Back home" }
+      }
+      below={
+        testAccounts?.length ? (
+          <DevAccountPicker accounts={testAccounts} next={next} />
+        ) : null
       }
       title="Welcome back"
       lede="Log in to bring your Plays to this device."
@@ -73,7 +80,6 @@ export const LoginPage = () => {
         email={rememberedEmail}
         error={error}
         next={next}
-        testAccounts={readDevTestAccounts()}
       />
     </AuthFrame>
   );

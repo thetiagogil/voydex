@@ -81,6 +81,15 @@ Representative public routes include `/`, `/app/codex/pokemon`, `/app/codex/game
 game-scoped Pokémon detail. Representative authenticated routes include
 `/app/plays`, an owned Play Hub, and `/app/settings`.
 
+For data to check against, log in as a local test account: the select under
+the Log in card, or `/login?as=<account>` (such as `/login?as=journey`). There
+are seven, each a different kind of player (an empty one, one that records
+everything, one that records little, every game, every Plan state, the
+longest text), listed in
+[the test accounts README](../../database/seeds/90_development/README.md).
+They are for people and agents alike. Pick the one that holds the state under
+test before making data by hand.
+
 If a tool cannot reach a host-local development server, report that as an
 environment limitation rather than claiming visual verification.
 
