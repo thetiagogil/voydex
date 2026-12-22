@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black / White
 -- Pokémon: #001-#050
--- Rows: 2299
+-- Rows: 2261
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black / White seed.
@@ -2106,36 +2106,6 @@ VALUES
   (25, 2500, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 41),
   -- Pikachu - Strength - HM04
   (25, 2500, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 42),
-  -- Pikachu - Bestow - Egg Move
-  (25, 2500, 516, 11, NULL, 5, NULL, NULL, NULL, NULL, 43),
-  -- Pikachu - Bide - Egg Move
-  (25, 2500, 117, 11, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Pikachu - Charge - Egg Move
-  (25, 2500, 268, 11, NULL, 5, NULL, NULL, NULL, NULL, 45),
-  -- Pikachu - Double Slap - Egg Move
-  (25, 2500, 3, 11, NULL, 5, NULL, NULL, NULL, NULL, 46),
-  -- Pikachu - Encore - Egg Move
-  (25, 2500, 227, 11, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Pikachu - Endure - Egg Move
-  (25, 2500, 203, 11, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Pikachu - Fake Out - Egg Move
-  (25, 2500, 252, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Pikachu - Flail - Egg Move
-  (25, 2500, 175, 11, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Pikachu - Lucky Chant - Egg Move
-  (25, 2500, 381, 11, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Pikachu - Present - Egg Move
-  (25, 2500, 217, 11, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pikachu - Reversal - Egg Move
-  (25, 2500, 179, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Pikachu - Thunder Punch - Egg Move
-  (25, 2500, 9, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Pikachu - Tickle - Egg Move
-  (25, 2500, 321, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Pikachu - Volt Tackle - Egg Move
-  (25, 2500, 344, 11, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Pikachu - Wish - Egg Move
-  (25, 2500, 273, 11, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Raichu - Thunder Shock - Level 1
   (26, 2600, 84, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Raichu - Tail Whip - Level 1
@@ -3186,30 +3156,6 @@ VALUES
   (35, 3500, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 63),
   -- Clefairy - Strength - HM04
   (35, 3500, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 64),
-  -- Clefairy - Amnesia - Egg Move
-  (35, 3500, 133, 11, NULL, 5, NULL, NULL, NULL, NULL, 65),
-  -- Clefairy - Aromatherapy - Egg Move
-  (35, 3500, 312, 11, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Clefairy - Belly Drum - Egg Move
-  (35, 3500, 187, 11, NULL, 5, NULL, NULL, NULL, NULL, 67),
-  -- Clefairy - Covet - Egg Move
-  (35, 3500, 343, 11, NULL, 5, NULL, NULL, NULL, NULL, 68),
-  -- Clefairy - Fake Tears - Egg Move
-  (35, 3500, 313, 11, NULL, 5, NULL, NULL, NULL, NULL, 69),
-  -- Clefairy - Metronome - Egg Move
-  (35, 3500, 118, 11, NULL, 5, NULL, NULL, NULL, NULL, 70),
-  -- Clefairy - Mimic - Egg Move
-  (35, 3500, 102, 11, NULL, 5, NULL, NULL, NULL, NULL, 71),
-  -- Clefairy - Present - Egg Move
-  (35, 3500, 217, 11, NULL, 5, NULL, NULL, NULL, NULL, 72),
-  -- Clefairy - Splash - Egg Move
-  (35, 3500, 150, 11, NULL, 5, NULL, NULL, NULL, NULL, 73),
-  -- Clefairy - Stored Power - Egg Move
-  (35, 3500, 500, 11, NULL, 5, NULL, NULL, NULL, NULL, 74),
-  -- Clefairy - Tickle - Egg Move
-  (35, 3500, 321, 11, NULL, 5, NULL, NULL, NULL, NULL, 75),
-  -- Clefairy - Wish - Egg Move
-  (35, 3500, 273, 11, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Clefable - Sing - Level 1
   (36, 3600, 47, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Clefable - Double Slap - Level 1
@@ -3606,28 +3552,6 @@ VALUES
   (39, 3900, 528, 11, NULL, 2, NULL, NULL, 11002093, NULL, 55),
   -- Jigglypuff - Strength - HM04
   (39, 3900, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 56),
-  -- Jigglypuff - Captivate - Egg Move
-  (39, 3900, 445, 11, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Jigglypuff - Covet - Egg Move
-  (39, 3900, 343, 11, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Jigglypuff - Feint Attack - Egg Move
-  (39, 3900, 185, 11, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Jigglypuff - Fake Tears - Egg Move
-  (39, 3900, 313, 11, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Jigglypuff - Gravity - Egg Move
-  (39, 3900, 356, 11, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Jigglypuff - Last Resort - Egg Move
-  (39, 3900, 387, 11, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Jigglypuff - Perish Song - Egg Move
-  (39, 3900, 195, 11, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Jigglypuff - Present - Egg Move
-  (39, 3900, 217, 11, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Jigglypuff - Punishment - Egg Move
-  (39, 3900, 386, 11, NULL, 5, NULL, NULL, NULL, NULL, 65),
-  -- Jigglypuff - Sleep Talk - Egg Move
-  (39, 3900, 214, 11, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Jigglypuff - Wish - Egg Move
-  (39, 3900, 273, 11, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Wigglytuff - Sing - Level 1
   (40, 4000, 47, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Wigglytuff - Disable - Level 1

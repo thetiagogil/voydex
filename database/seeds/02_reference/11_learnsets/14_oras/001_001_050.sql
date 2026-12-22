@@ -2629,60 +2629,28 @@ INSERT INTO reference.pokemon_learnsets (
   (25, 2500, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 48),
   -- Pikachu - Rock Smash - HM06
   (25, 2500, 249, 14, NULL, 3, NULL, NULL, 14003006, NULL, 49),
-  -- Pikachu - Double Slap - Egg
-  (25, 2500, 3, 14, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Pikachu - Thunder Punch - Egg
-  (25, 2500, 9, 14, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Pikachu - Bide - Egg
-  (25, 2500, 117, 14, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pikachu - Flail - Egg
-  (25, 2500, 175, 14, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Pikachu - Reversal - Egg
-  (25, 2500, 179, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Pikachu - Endure - Egg
-  (25, 2500, 203, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Pikachu - Present - Egg
-  (25, 2500, 217, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Pikachu - Encore - Egg
-  (25, 2500, 227, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Pikachu - Fake Out - Egg
-  (25, 2500, 252, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Pikachu - Charge - Egg
-  (25, 2500, 268, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Pikachu - Wish - Egg
-  (25, 2500, 273, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Pikachu - Tickle - Egg
-  (25, 2500, 321, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Pikachu - Volt Tackle - Egg
-  (25, 2500, 344, 14, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Pikachu - Lucky Chant - Egg
-  (25, 2500, 381, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Pikachu - Bestow - Egg
-  (25, 2500, 516, 14, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Pikachu - Disarming Voice - Egg
-  (25, 2500, 574, 14, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Pikachu - Thunder Punch - Tutor
-  (25, 2500, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (25, 2500, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 50),
   -- Pikachu - Snore - Tutor
-  (25, 2500, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (25, 2500, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
   -- Pikachu - Iron Tail - Tutor
-  (25, 2500, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (25, 2500, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
   -- Pikachu - Focus Punch - Tutor
-  (25, 2500, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (25, 2500, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 53),
   -- Pikachu - Helping Hand - Tutor
-  (25, 2500, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (25, 2500, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 54),
   -- Pikachu - Knock Off - Tutor
-  (25, 2500, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (25, 2500, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
   -- Pikachu - Signal Beam - Tutor
-  (25, 2500, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (25, 2500, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
   -- Pikachu - Covet - Tutor
-  (25, 2500, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (25, 2500, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
   -- Pikachu - Shock Wave - Tutor
-  (25, 2500, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (25, 2500, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
   -- Pikachu - Magnet Rise - Tutor
-  (25, 2500, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (25, 2500, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
   -- Pikachu - Electroweb - Tutor
-  (25, 2500, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (25, 2500, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
   -- Raichu - Tail Whip - Level 1
   (26, 2600, 39, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Raichu - Thunder Shock - Level 1
@@ -4015,92 +3983,64 @@ INSERT INTO reference.pokemon_learnsets (
   (35, 3500, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 70),
   -- Clefairy - Rock Smash - HM06
   (35, 3500, 249, 14, NULL, 3, NULL, NULL, 14003006, NULL, 71),
-  -- Clefairy - Mimic - Egg
-  (35, 3500, 102, 14, NULL, 5, NULL, NULL, NULL, NULL, 72),
-  -- Clefairy - Metronome - Egg
-  (35, 3500, 118, 14, NULL, 5, NULL, NULL, NULL, NULL, 73),
-  -- Clefairy - Amnesia - Egg
-  (35, 3500, 133, 14, NULL, 5, NULL, NULL, NULL, NULL, 74),
-  -- Clefairy - Splash - Egg
-  (35, 3500, 150, 14, NULL, 5, NULL, NULL, NULL, NULL, 75),
-  -- Clefairy - Belly Drum - Egg
-  (35, 3500, 187, 14, NULL, 5, NULL, NULL, NULL, NULL, 76),
-  -- Clefairy - Present - Egg
-  (35, 3500, 217, 14, NULL, 5, NULL, NULL, NULL, NULL, 77),
-  -- Clefairy - Wish - Egg
-  (35, 3500, 273, 14, NULL, 5, NULL, NULL, NULL, NULL, 78),
-  -- Clefairy - Aromatherapy - Egg
-  (35, 3500, 312, 14, NULL, 5, NULL, NULL, NULL, NULL, 79),
-  -- Clefairy - Fake Tears - Egg
-  (35, 3500, 313, 14, NULL, 5, NULL, NULL, NULL, NULL, 80),
-  -- Clefairy - Tickle - Egg
-  (35, 3500, 321, 14, NULL, 5, NULL, NULL, NULL, NULL, 81),
-  -- Clefairy - Covet - Egg
-  (35, 3500, 343, 14, NULL, 5, NULL, NULL, NULL, NULL, 82),
-  -- Clefairy - Stored Power - Egg
-  (35, 3500, 500, 14, NULL, 5, NULL, NULL, NULL, NULL, 83),
-  -- Clefairy - Heal Pulse - Egg
-  (35, 3500, 505, 14, NULL, 5, NULL, NULL, NULL, NULL, 84),
-  -- Clefairy - Misty Terrain - Egg
-  (35, 3500, 581, 14, NULL, 5, NULL, NULL, NULL, NULL, 85),
   -- Clefairy - Fire Punch - Tutor
-  (35, 3500, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 86),
+  (35, 3500, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
   -- Clefairy - Ice Punch - Tutor
-  (35, 3500, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 87),
+  (35, 3500, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
   -- Clefairy - Thunder Punch - Tutor
-  (35, 3500, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 88),
+  (35, 3500, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
   -- Clefairy - Snore - Tutor
-  (35, 3500, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 89),
+  (35, 3500, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
   -- Clefairy - Icy Wind - Tutor
-  (35, 3500, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 90),
+  (35, 3500, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
   -- Clefairy - Heal Bell - Tutor
-  (35, 3500, 215, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 91),
+  (35, 3500, 215, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 77),
   -- Clefairy - Iron Tail - Tutor
-  (35, 3500, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 92),
+  (35, 3500, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 78),
   -- Clefairy - Focus Punch - Tutor
-  (35, 3500, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 93),
+  (35, 3500, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 79),
   -- Clefairy - Helping Hand - Tutor
-  (35, 3500, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 94),
+  (35, 3500, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 80),
   -- Clefairy - Trick - Tutor
-  (35, 3500, 271, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 95),
+  (35, 3500, 271, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 81),
   -- Clefairy - Role Play - Tutor
-  (35, 3500, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 96),
+  (35, 3500, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 82),
   -- Clefairy - Magic Coat - Tutor
-  (35, 3500, 277, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 97),
+  (35, 3500, 277, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 83),
   -- Clefairy - Recycle - Tutor
-  (35, 3500, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 98),
+  (35, 3500, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 84),
   -- Clefairy - Knock Off - Tutor
-  (35, 3500, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 99),
+  (35, 3500, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 85),
   -- Clefairy - Endeavor - Tutor
-  (35, 3500, 283, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 100),
+  (35, 3500, 283, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 86),
   -- Clefairy - Snatch - Tutor
-  (35, 3500, 289, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 101),
+  (35, 3500, 289, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 87),
   -- Clefairy - Hyper Voice - Tutor
-  (35, 3500, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 102),
+  (35, 3500, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 88),
   -- Clefairy - Signal Beam - Tutor
-  (35, 3500, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 103),
+  (35, 3500, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 89),
   -- Clefairy - Bounce - Tutor
-  (35, 3500, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 104),
+  (35, 3500, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 90),
   -- Clefairy - Covet - Tutor
-  (35, 3500, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 105),
+  (35, 3500, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 91),
   -- Clefairy - Shock Wave - Tutor
-  (35, 3500, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 106),
+  (35, 3500, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 92),
   -- Clefairy - Water Pulse - Tutor
-  (35, 3500, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 107),
+  (35, 3500, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 93),
   -- Clefairy - Gravity - Tutor
-  (35, 3500, 356, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 108),
+  (35, 3500, 356, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 94),
   -- Clefairy - Last Resort - Tutor
-  (35, 3500, 387, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 109),
+  (35, 3500, 387, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 95),
   -- Clefairy - Drain Punch - Tutor
-  (35, 3500, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 110),
+  (35, 3500, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 96),
   -- Clefairy - Zen Headbutt - Tutor
-  (35, 3500, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 111),
+  (35, 3500, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 97),
   -- Clefairy - Stealth Rock - Tutor
-  (35, 3500, 446, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 112),
+  (35, 3500, 446, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 98),
   -- Clefairy - Wonder Room - Tutor
-  (35, 3500, 472, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 113),
+  (35, 3500, 472, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 99),
   -- Clefairy - After You - Tutor
-  (35, 3500, 495, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 114),
+  (35, 3500, 495, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 100),
   -- Clefable - Double Slap - Level 1
   (36, 3600, 3, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Clefable - Sing - Level 1
@@ -4637,80 +4577,54 @@ INSERT INTO reference.pokemon_learnsets (
   (39, 3900, 590, 14, NULL, 2, NULL, NULL, 14002100, NULL, 61),
   -- Jigglypuff - Strength - HM04
   (39, 3900, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 62),
-  -- Jigglypuff - Feint Attack - Egg
-  (39, 3900, 185, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Jigglypuff - Perish Song - Egg
-  (39, 3900, 195, 14, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Jigglypuff - Sleep Talk - Egg
-  (39, 3900, 214, 14, NULL, 5, NULL, NULL, NULL, NULL, 65),
-  -- Jigglypuff - Present - Egg
-  (39, 3900, 217, 14, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Jigglypuff - Wish - Egg
-  (39, 3900, 273, 14, NULL, 5, NULL, NULL, NULL, NULL, 67),
-  -- Jigglypuff - Fake Tears - Egg
-  (39, 3900, 313, 14, NULL, 5, NULL, NULL, NULL, NULL, 68),
-  -- Jigglypuff - Covet - Egg
-  (39, 3900, 343, 14, NULL, 5, NULL, NULL, NULL, NULL, 69),
-  -- Jigglypuff - Gravity - Egg
-  (39, 3900, 356, 14, NULL, 5, NULL, NULL, NULL, NULL, 70),
-  -- Jigglypuff - Punishment - Egg
-  (39, 3900, 386, 14, NULL, 5, NULL, NULL, NULL, NULL, 71),
-  -- Jigglypuff - Last Resort - Egg
-  (39, 3900, 387, 14, NULL, 5, NULL, NULL, NULL, NULL, 72),
-  -- Jigglypuff - Captivate - Egg
-  (39, 3900, 445, 14, NULL, 5, NULL, NULL, NULL, NULL, 73),
-  -- Jigglypuff - Heal Pulse - Egg
-  (39, 3900, 505, 14, NULL, 5, NULL, NULL, NULL, NULL, 74),
-  -- Jigglypuff - Misty Terrain - Egg
-  (39, 3900, 581, 14, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Jigglypuff - Fire Punch - Tutor
-  (39, 3900, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (39, 3900, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
   -- Jigglypuff - Ice Punch - Tutor
-  (39, 3900, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 77),
+  (39, 3900, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
   -- Jigglypuff - Thunder Punch - Tutor
-  (39, 3900, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 78),
+  (39, 3900, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
   -- Jigglypuff - Snore - Tutor
-  (39, 3900, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 79),
+  (39, 3900, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
   -- Jigglypuff - Icy Wind - Tutor
-  (39, 3900, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 80),
+  (39, 3900, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
   -- Jigglypuff - Heal Bell - Tutor
-  (39, 3900, 215, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 81),
+  (39, 3900, 215, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
   -- Jigglypuff - Pain Split - Tutor
-  (39, 3900, 220, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 82),
+  (39, 3900, 220, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
   -- Jigglypuff - Focus Punch - Tutor
-  (39, 3900, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 83),
+  (39, 3900, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
   -- Jigglypuff - Helping Hand - Tutor
-  (39, 3900, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 84),
+  (39, 3900, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
   -- Jigglypuff - Role Play - Tutor
-  (39, 3900, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 85),
+  (39, 3900, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
   -- Jigglypuff - Magic Coat - Tutor
-  (39, 3900, 277, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 86),
+  (39, 3900, 277, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
   -- Jigglypuff - Recycle - Tutor
-  (39, 3900, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 87),
+  (39, 3900, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
   -- Jigglypuff - Knock Off - Tutor
-  (39, 3900, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 88),
+  (39, 3900, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
   -- Jigglypuff - Endeavor - Tutor
-  (39, 3900, 283, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 89),
+  (39, 3900, 283, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
   -- Jigglypuff - Snatch - Tutor
-  (39, 3900, 289, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 90),
+  (39, 3900, 289, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 77),
   -- Jigglypuff - Hyper Voice - Tutor
-  (39, 3900, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 91),
+  (39, 3900, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 78),
   -- Jigglypuff - Bounce - Tutor
-  (39, 3900, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 92),
+  (39, 3900, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 79),
   -- Jigglypuff - Covet - Tutor
-  (39, 3900, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 93),
+  (39, 3900, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 80),
   -- Jigglypuff - Shock Wave - Tutor
-  (39, 3900, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 94),
+  (39, 3900, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 81),
   -- Jigglypuff - Water Pulse - Tutor
-  (39, 3900, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 95),
+  (39, 3900, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 82),
   -- Jigglypuff - Gravity - Tutor
-  (39, 3900, 356, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 96),
+  (39, 3900, 356, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 83),
   -- Jigglypuff - Last Resort - Tutor
-  (39, 3900, 387, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 97),
+  (39, 3900, 387, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 84),
   -- Jigglypuff - Drain Punch - Tutor
-  (39, 3900, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 98),
+  (39, 3900, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 85),
   -- Jigglypuff - Stealth Rock - Tutor
-  (39, 3900, 446, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 99),
+  (39, 3900, 446, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 86),
   -- Wigglytuff - Double Slap - Level 1
   (40, 4000, 3, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Wigglytuff - Double-Edge - Level 1

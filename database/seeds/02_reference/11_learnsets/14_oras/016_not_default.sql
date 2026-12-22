@@ -3715,60 +3715,28 @@ INSERT INTO reference.pokemon_learnsets (
   (25, 2511, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 48),
   -- Pikachu (Cosplay) - Rock Smash - HM06
   (25, 2511, 249, 14, NULL, 3, NULL, NULL, 14003006, NULL, 49),
-  -- Pikachu (Cosplay) - Double Slap - Egg
-  (25, 2511, 3, 14, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Pikachu (Cosplay) - Thunder Punch - Egg
-  (25, 2511, 9, 14, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Pikachu (Cosplay) - Bide - Egg
-  (25, 2511, 117, 14, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pikachu (Cosplay) - Flail - Egg
-  (25, 2511, 175, 14, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Pikachu (Cosplay) - Reversal - Egg
-  (25, 2511, 179, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Pikachu (Cosplay) - Endure - Egg
-  (25, 2511, 203, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Pikachu (Cosplay) - Present - Egg
-  (25, 2511, 217, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Pikachu (Cosplay) - Encore - Egg
-  (25, 2511, 227, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Pikachu (Cosplay) - Fake Out - Egg
-  (25, 2511, 252, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Pikachu (Cosplay) - Charge - Egg
-  (25, 2511, 268, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Pikachu (Cosplay) - Wish - Egg
-  (25, 2511, 273, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Pikachu (Cosplay) - Tickle - Egg
-  (25, 2511, 321, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Pikachu (Cosplay) - Volt Tackle - Egg
-  (25, 2511, 344, 14, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Pikachu (Cosplay) - Lucky Chant - Egg
-  (25, 2511, 381, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Pikachu (Cosplay) - Bestow - Egg
-  (25, 2511, 516, 14, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Pikachu (Cosplay) - Disarming Voice - Egg
-  (25, 2511, 574, 14, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Pikachu (Cosplay) - Thunder Punch - Tutor
-  (25, 2511, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (25, 2511, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 50),
   -- Pikachu (Cosplay) - Snore - Tutor
-  (25, 2511, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (25, 2511, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
   -- Pikachu (Cosplay) - Iron Tail - Tutor
-  (25, 2511, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (25, 2511, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
   -- Pikachu (Cosplay) - Focus Punch - Tutor
-  (25, 2511, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (25, 2511, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 53),
   -- Pikachu (Cosplay) - Helping Hand - Tutor
-  (25, 2511, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (25, 2511, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 54),
   -- Pikachu (Cosplay) - Knock Off - Tutor
-  (25, 2511, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (25, 2511, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
   -- Pikachu (Cosplay) - Signal Beam - Tutor
-  (25, 2511, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (25, 2511, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
   -- Pikachu (Cosplay) - Covet - Tutor
-  (25, 2511, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (25, 2511, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
   -- Pikachu (Cosplay) - Shock Wave - Tutor
-  (25, 2511, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (25, 2511, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
   -- Pikachu (Cosplay) - Magnet Rise - Tutor
-  (25, 2511, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (25, 2511, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
   -- Pikachu (Cosplay) - Electroweb - Tutor
-  (25, 2511, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (25, 2511, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
   -- Pikachu (Rock Star) - Tail Whip - Level 1
   (25, 2512, 39, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pikachu (Rock Star) - Thunder Shock - Level 1
@@ -3867,62 +3835,30 @@ INSERT INTO reference.pokemon_learnsets (
   (25, 2512, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 48),
   -- Pikachu (Rock Star) - Rock Smash - HM06
   (25, 2512, 249, 14, NULL, 3, NULL, NULL, 14003006, NULL, 49),
-  -- Pikachu (Rock Star) - Double Slap - Egg
-  (25, 2512, 3, 14, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Pikachu (Rock Star) - Thunder Punch - Egg
-  (25, 2512, 9, 14, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Pikachu (Rock Star) - Bide - Egg
-  (25, 2512, 117, 14, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pikachu (Rock Star) - Flail - Egg
-  (25, 2512, 175, 14, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Pikachu (Rock Star) - Reversal - Egg
-  (25, 2512, 179, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Pikachu (Rock Star) - Endure - Egg
-  (25, 2512, 203, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Pikachu (Rock Star) - Present - Egg
-  (25, 2512, 217, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Pikachu (Rock Star) - Encore - Egg
-  (25, 2512, 227, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Pikachu (Rock Star) - Fake Out - Egg
-  (25, 2512, 252, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Pikachu (Rock Star) - Charge - Egg
-  (25, 2512, 268, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Pikachu (Rock Star) - Wish - Egg
-  (25, 2512, 273, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Pikachu (Rock Star) - Tickle - Egg
-  (25, 2512, 321, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Pikachu (Rock Star) - Volt Tackle - Egg
-  (25, 2512, 344, 14, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Pikachu (Rock Star) - Lucky Chant - Egg
-  (25, 2512, 381, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Pikachu (Rock Star) - Bestow - Egg
-  (25, 2512, 516, 14, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Pikachu (Rock Star) - Disarming Voice - Egg
-  (25, 2512, 574, 14, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Pikachu (Rock Star) - Thunder Punch - Tutor
-  (25, 2512, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (25, 2512, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 50),
   -- Pikachu (Rock Star) - Snore - Tutor
-  (25, 2512, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (25, 2512, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
   -- Pikachu (Rock Star) - Iron Tail - Tutor
-  (25, 2512, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (25, 2512, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
   -- Pikachu (Rock Star) - Focus Punch - Tutor
-  (25, 2512, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (25, 2512, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 53),
   -- Pikachu (Rock Star) - Helping Hand - Tutor
-  (25, 2512, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (25, 2512, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 54),
   -- Pikachu (Rock Star) - Knock Off - Tutor
-  (25, 2512, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (25, 2512, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
   -- Pikachu (Rock Star) - Signal Beam - Tutor
-  (25, 2512, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (25, 2512, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
   -- Pikachu (Rock Star) - Covet - Tutor
-  (25, 2512, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (25, 2512, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
   -- Pikachu (Rock Star) - Shock Wave - Tutor
-  (25, 2512, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (25, 2512, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
   -- Pikachu (Rock Star) - Magnet Rise - Tutor
-  (25, 2512, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (25, 2512, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
   -- Pikachu (Rock Star) - Electroweb - Tutor
-  (25, 2512, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (25, 2512, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
   -- Pikachu (Rock Star) - Meteor Mash - Special
-  (25, 2512, 309, 14, NULL, 12, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire: known while wearing this costume.', 77),
+  (25, 2512, 309, 14, NULL, 12, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire: known while wearing this costume.', 61),
   -- Pikachu (Belle) - Tail Whip - Level 1
   (25, 2513, 39, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pikachu (Belle) - Thunder Shock - Level 1
@@ -4021,62 +3957,30 @@ INSERT INTO reference.pokemon_learnsets (
   (25, 2513, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 48),
   -- Pikachu (Belle) - Rock Smash - HM06
   (25, 2513, 249, 14, NULL, 3, NULL, NULL, 14003006, NULL, 49),
-  -- Pikachu (Belle) - Double Slap - Egg
-  (25, 2513, 3, 14, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Pikachu (Belle) - Thunder Punch - Egg
-  (25, 2513, 9, 14, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Pikachu (Belle) - Bide - Egg
-  (25, 2513, 117, 14, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pikachu (Belle) - Flail - Egg
-  (25, 2513, 175, 14, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Pikachu (Belle) - Reversal - Egg
-  (25, 2513, 179, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Pikachu (Belle) - Endure - Egg
-  (25, 2513, 203, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Pikachu (Belle) - Present - Egg
-  (25, 2513, 217, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Pikachu (Belle) - Encore - Egg
-  (25, 2513, 227, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Pikachu (Belle) - Fake Out - Egg
-  (25, 2513, 252, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Pikachu (Belle) - Charge - Egg
-  (25, 2513, 268, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Pikachu (Belle) - Wish - Egg
-  (25, 2513, 273, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Pikachu (Belle) - Tickle - Egg
-  (25, 2513, 321, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Pikachu (Belle) - Volt Tackle - Egg
-  (25, 2513, 344, 14, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Pikachu (Belle) - Lucky Chant - Egg
-  (25, 2513, 381, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Pikachu (Belle) - Bestow - Egg
-  (25, 2513, 516, 14, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Pikachu (Belle) - Disarming Voice - Egg
-  (25, 2513, 574, 14, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Pikachu (Belle) - Thunder Punch - Tutor
-  (25, 2513, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (25, 2513, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 50),
   -- Pikachu (Belle) - Snore - Tutor
-  (25, 2513, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (25, 2513, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
   -- Pikachu (Belle) - Iron Tail - Tutor
-  (25, 2513, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (25, 2513, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
   -- Pikachu (Belle) - Focus Punch - Tutor
-  (25, 2513, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (25, 2513, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 53),
   -- Pikachu (Belle) - Helping Hand - Tutor
-  (25, 2513, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (25, 2513, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 54),
   -- Pikachu (Belle) - Knock Off - Tutor
-  (25, 2513, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (25, 2513, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
   -- Pikachu (Belle) - Signal Beam - Tutor
-  (25, 2513, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (25, 2513, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
   -- Pikachu (Belle) - Covet - Tutor
-  (25, 2513, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (25, 2513, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
   -- Pikachu (Belle) - Shock Wave - Tutor
-  (25, 2513, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (25, 2513, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
   -- Pikachu (Belle) - Magnet Rise - Tutor
-  (25, 2513, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (25, 2513, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
   -- Pikachu (Belle) - Electroweb - Tutor
-  (25, 2513, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (25, 2513, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
   -- Pikachu (Belle) - Icicle Crash - Special
-  (25, 2513, 556, 14, NULL, 12, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire: known while wearing this costume.', 77),
+  (25, 2513, 556, 14, NULL, 12, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire: known while wearing this costume.', 61),
   -- Pikachu (Pop Star) - Tail Whip - Level 1
   (25, 2514, 39, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pikachu (Pop Star) - Thunder Shock - Level 1
@@ -4175,62 +4079,30 @@ INSERT INTO reference.pokemon_learnsets (
   (25, 2514, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 48),
   -- Pikachu (Pop Star) - Rock Smash - HM06
   (25, 2514, 249, 14, NULL, 3, NULL, NULL, 14003006, NULL, 49),
-  -- Pikachu (Pop Star) - Double Slap - Egg
-  (25, 2514, 3, 14, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Pikachu (Pop Star) - Thunder Punch - Egg
-  (25, 2514, 9, 14, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Pikachu (Pop Star) - Bide - Egg
-  (25, 2514, 117, 14, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pikachu (Pop Star) - Flail - Egg
-  (25, 2514, 175, 14, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Pikachu (Pop Star) - Reversal - Egg
-  (25, 2514, 179, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Pikachu (Pop Star) - Endure - Egg
-  (25, 2514, 203, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Pikachu (Pop Star) - Present - Egg
-  (25, 2514, 217, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Pikachu (Pop Star) - Encore - Egg
-  (25, 2514, 227, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Pikachu (Pop Star) - Fake Out - Egg
-  (25, 2514, 252, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Pikachu (Pop Star) - Charge - Egg
-  (25, 2514, 268, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Pikachu (Pop Star) - Wish - Egg
-  (25, 2514, 273, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Pikachu (Pop Star) - Tickle - Egg
-  (25, 2514, 321, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Pikachu (Pop Star) - Volt Tackle - Egg
-  (25, 2514, 344, 14, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Pikachu (Pop Star) - Lucky Chant - Egg
-  (25, 2514, 381, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Pikachu (Pop Star) - Bestow - Egg
-  (25, 2514, 516, 14, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Pikachu (Pop Star) - Disarming Voice - Egg
-  (25, 2514, 574, 14, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Pikachu (Pop Star) - Thunder Punch - Tutor
-  (25, 2514, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (25, 2514, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 50),
   -- Pikachu (Pop Star) - Snore - Tutor
-  (25, 2514, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (25, 2514, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
   -- Pikachu (Pop Star) - Iron Tail - Tutor
-  (25, 2514, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (25, 2514, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
   -- Pikachu (Pop Star) - Focus Punch - Tutor
-  (25, 2514, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (25, 2514, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 53),
   -- Pikachu (Pop Star) - Helping Hand - Tutor
-  (25, 2514, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (25, 2514, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 54),
   -- Pikachu (Pop Star) - Knock Off - Tutor
-  (25, 2514, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (25, 2514, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
   -- Pikachu (Pop Star) - Signal Beam - Tutor
-  (25, 2514, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (25, 2514, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
   -- Pikachu (Pop Star) - Covet - Tutor
-  (25, 2514, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (25, 2514, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
   -- Pikachu (Pop Star) - Shock Wave - Tutor
-  (25, 2514, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (25, 2514, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
   -- Pikachu (Pop Star) - Magnet Rise - Tutor
-  (25, 2514, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (25, 2514, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
   -- Pikachu (Pop Star) - Electroweb - Tutor
-  (25, 2514, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (25, 2514, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
   -- Pikachu (Pop Star) - Draining Kiss - Special
-  (25, 2514, 577, 14, NULL, 12, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire: known while wearing this costume.', 77),
+  (25, 2514, 577, 14, NULL, 12, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire: known while wearing this costume.', 61),
   -- Pikachu (PhD) - Tail Whip - Level 1
   (25, 2515, 39, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pikachu (PhD) - Thunder Shock - Level 1
@@ -4329,62 +4201,30 @@ INSERT INTO reference.pokemon_learnsets (
   (25, 2515, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 48),
   -- Pikachu (PhD) - Rock Smash - HM06
   (25, 2515, 249, 14, NULL, 3, NULL, NULL, 14003006, NULL, 49),
-  -- Pikachu (PhD) - Double Slap - Egg
-  (25, 2515, 3, 14, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Pikachu (PhD) - Thunder Punch - Egg
-  (25, 2515, 9, 14, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Pikachu (PhD) - Bide - Egg
-  (25, 2515, 117, 14, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pikachu (PhD) - Flail - Egg
-  (25, 2515, 175, 14, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Pikachu (PhD) - Reversal - Egg
-  (25, 2515, 179, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Pikachu (PhD) - Endure - Egg
-  (25, 2515, 203, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Pikachu (PhD) - Present - Egg
-  (25, 2515, 217, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Pikachu (PhD) - Encore - Egg
-  (25, 2515, 227, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Pikachu (PhD) - Fake Out - Egg
-  (25, 2515, 252, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Pikachu (PhD) - Charge - Egg
-  (25, 2515, 268, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Pikachu (PhD) - Wish - Egg
-  (25, 2515, 273, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Pikachu (PhD) - Tickle - Egg
-  (25, 2515, 321, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Pikachu (PhD) - Volt Tackle - Egg
-  (25, 2515, 344, 14, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Pikachu (PhD) - Lucky Chant - Egg
-  (25, 2515, 381, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Pikachu (PhD) - Bestow - Egg
-  (25, 2515, 516, 14, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Pikachu (PhD) - Disarming Voice - Egg
-  (25, 2515, 574, 14, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Pikachu (PhD) - Thunder Punch - Tutor
-  (25, 2515, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (25, 2515, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 50),
   -- Pikachu (PhD) - Snore - Tutor
-  (25, 2515, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (25, 2515, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
   -- Pikachu (PhD) - Iron Tail - Tutor
-  (25, 2515, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (25, 2515, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
   -- Pikachu (PhD) - Focus Punch - Tutor
-  (25, 2515, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (25, 2515, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 53),
   -- Pikachu (PhD) - Helping Hand - Tutor
-  (25, 2515, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (25, 2515, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 54),
   -- Pikachu (PhD) - Knock Off - Tutor
-  (25, 2515, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (25, 2515, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
   -- Pikachu (PhD) - Signal Beam - Tutor
-  (25, 2515, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (25, 2515, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
   -- Pikachu (PhD) - Covet - Tutor
-  (25, 2515, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (25, 2515, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
   -- Pikachu (PhD) - Shock Wave - Tutor
-  (25, 2515, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (25, 2515, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
   -- Pikachu (PhD) - Magnet Rise - Tutor
-  (25, 2515, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (25, 2515, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
   -- Pikachu (PhD) - Electroweb - Tutor
-  (25, 2515, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (25, 2515, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
   -- Pikachu (PhD) - Electric Terrain - Special
-  (25, 2515, 604, 14, NULL, 12, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire: known while wearing this costume.', 77),
+  (25, 2515, 604, 14, NULL, 12, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire: known while wearing this costume.', 61),
   -- Pikachu (Libre) - Tail Whip - Level 1
   (25, 2516, 39, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pikachu (Libre) - Thunder Shock - Level 1
@@ -4483,59 +4323,27 @@ INSERT INTO reference.pokemon_learnsets (
   (25, 2516, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 48),
   -- Pikachu (Libre) - Rock Smash - HM06
   (25, 2516, 249, 14, NULL, 3, NULL, NULL, 14003006, NULL, 49),
-  -- Pikachu (Libre) - Double Slap - Egg
-  (25, 2516, 3, 14, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Pikachu (Libre) - Thunder Punch - Egg
-  (25, 2516, 9, 14, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Pikachu (Libre) - Bide - Egg
-  (25, 2516, 117, 14, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Pikachu (Libre) - Flail - Egg
-  (25, 2516, 175, 14, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Pikachu (Libre) - Reversal - Egg
-  (25, 2516, 179, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Pikachu (Libre) - Endure - Egg
-  (25, 2516, 203, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Pikachu (Libre) - Present - Egg
-  (25, 2516, 217, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Pikachu (Libre) - Encore - Egg
-  (25, 2516, 227, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Pikachu (Libre) - Fake Out - Egg
-  (25, 2516, 252, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Pikachu (Libre) - Charge - Egg
-  (25, 2516, 268, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Pikachu (Libre) - Wish - Egg
-  (25, 2516, 273, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Pikachu (Libre) - Tickle - Egg
-  (25, 2516, 321, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Pikachu (Libre) - Volt Tackle - Egg
-  (25, 2516, 344, 14, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Pikachu (Libre) - Lucky Chant - Egg
-  (25, 2516, 381, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Pikachu (Libre) - Bestow - Egg
-  (25, 2516, 516, 14, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Pikachu (Libre) - Disarming Voice - Egg
-  (25, 2516, 574, 14, NULL, 5, NULL, NULL, NULL, NULL, 65),
   -- Pikachu (Libre) - Thunder Punch - Tutor
-  (25, 2516, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (25, 2516, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 50),
   -- Pikachu (Libre) - Snore - Tutor
-  (25, 2516, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (25, 2516, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
   -- Pikachu (Libre) - Iron Tail - Tutor
-  (25, 2516, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (25, 2516, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
   -- Pikachu (Libre) - Focus Punch - Tutor
-  (25, 2516, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (25, 2516, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 53),
   -- Pikachu (Libre) - Helping Hand - Tutor
-  (25, 2516, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (25, 2516, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 54),
   -- Pikachu (Libre) - Knock Off - Tutor
-  (25, 2516, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (25, 2516, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
   -- Pikachu (Libre) - Signal Beam - Tutor
-  (25, 2516, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (25, 2516, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
   -- Pikachu (Libre) - Covet - Tutor
-  (25, 2516, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (25, 2516, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
   -- Pikachu (Libre) - Shock Wave - Tutor
-  (25, 2516, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (25, 2516, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
   -- Pikachu (Libre) - Magnet Rise - Tutor
-  (25, 2516, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (25, 2516, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
   -- Pikachu (Libre) - Electroweb - Tutor
-  (25, 2516, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (25, 2516, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
   -- Pikachu (Libre) - Flying Press - Special
-  (25, 2516, 560, 14, NULL, 12, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire: known while wearing this costume.', 77);
+  (25, 2516, 560, 14, NULL, 12, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire: known while wearing this costume.', 61);

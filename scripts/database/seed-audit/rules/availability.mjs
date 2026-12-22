@@ -2542,33 +2542,33 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     [
       11,
       {
-        count: 33545,
+        count: 33465,
         sha256:
-          "251b2f8c6af98cdfc626c00b36b8be7e781a94478434ea17b124133b8e1ec4a8",
+          "a2fa6402011de5d95c2f429bdc1f4286e8db3d460904f4dc8e22bd5635b438a9",
       },
     ],
     [
       12,
       {
-        count: 41224,
+        count: 41144,
         sha256:
-          "a61a4896b9509d5e50376ceb4a29c39d526be84e89561bfb6bb5f5d2eb679234",
+          "83ab2da24f30619a94f7ab3bd0cb3335e4a1bf91099856622aa020cbcece9fec",
       },
     ],
     [
       13,
       {
-        count: 40536,
+        count: 40448,
         sha256:
-          "bb974e458b30efaec749e6d1a77ff4c74b6b52c73851dabfaf4d70eae73ded76",
+          "d37b8ad849419f34c1bdddee7280b475af67899e4f5bb041371192fb45883d4e",
       },
     ],
     [
       14,
       {
-        count: 50075,
+        count: 49892,
         sha256:
-          "450a81652120d0275935391d52baa4dd41c7ef6b53f3f1dfc928b7f781181f68",
+          "b7d0bf45530015a08a95408fd325dcf5ecf8acfa2b996de4a6099d627b499d48",
       },
     ],
     [
@@ -2598,9 +2598,9 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     [
       18,
       {
-        count: 44510,
+        count: 44535,
         sha256:
-          "317ecb32f8a2abcbc34cbd707f4260b50b873ee861de5b8e38e133975c78687b",
+          "24b08776a264fb6753c56abb44b309a0f2d42c591abb38d6c1790aabc84bdca6",
       },
     ],
     [
@@ -2614,9 +2614,9 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     [
       21,
       {
-        count: 27455,
+        count: 27454,
         sha256:
-          "8dd4cebb3b6ec3b4a80467bb5479750c39acff9e5faf6a4ebf8d217e47091b34",
+          "e9c3e8bd42654ee0ef2784307758ac52da642c862bbf1161b4337f9d5ab7e8b2",
       },
     ],
     [
@@ -2630,9 +2630,9 @@ export function assertPokemonLearnsetRows(context, tableRows) {
     [
       23,
       {
-        count: 47154,
+        count: 47206,
         sha256:
-          "d4c55fcfea4aaa56c530ee1474c5b3aaad745a8dd02c9c2f440d8ac6416c25b1",
+          "dabf674e4b60cda84b1a8efb4959305b34b88d4994630396b7d12d6e8e0bedf5",
       },
     ],
     [

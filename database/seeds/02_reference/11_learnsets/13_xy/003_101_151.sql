@@ -679,30 +679,6 @@ INSERT INTO reference.pokemon_learnsets (
   (106, 10600, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 51),
   -- Hitmonlee - Strength - HM04
   (106, 10600, 70, 13, NULL, 3, NULL, NULL, 13003004, NULL, 52),
-  -- Hitmonlee - Counter - Egg
-  (106, 10600, 68, 13, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Hitmonlee - High Jump Kick - Egg
-  (106, 10600, 136, 13, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Hitmonlee - Mind Reader - Egg
-  (106, 10600, 170, 13, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Hitmonlee - Mach Punch - Egg
-  (106, 10600, 183, 13, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Hitmonlee - Endure - Egg
-  (106, 10600, 203, 13, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Hitmonlee - Pursuit - Egg
-  (106, 10600, 228, 13, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Hitmonlee - Rapid Spin - Egg
-  (106, 10600, 229, 13, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Hitmonlee - Helping Hand - Egg
-  (106, 10600, 270, 13, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Hitmonlee - Feint - Egg
-  (106, 10600, 364, 13, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Hitmonlee - Vacuum Wave - Egg
-  (106, 10600, 410, 13, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Hitmonlee - Bullet Punch - Egg
-  (106, 10600, 418, 13, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Hitmonlee - Ally Switch - Egg
-  (106, 10600, 502, 13, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Hitmonchan - Comet Punch - Level 1
   (107, 10700, 4, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Hitmonchan - Counter - Level 1
@@ -2827,22 +2803,6 @@ INSERT INTO reference.pokemon_learnsets (
   (124, 12400, 612, 13, NULL, 2, NULL, NULL, 13002098, NULL, 61),
   -- Jynx - Confide - TM100
   (124, 12400, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 62),
-  -- Jynx - Ice Punch - Egg
-  (124, 12400, 8, 13, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Jynx - Meditate - Egg
-  (124, 12400, 96, 13, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Jynx - Fake Out - Egg
-  (124, 12400, 252, 13, NULL, 5, NULL, NULL, NULL, NULL, 65),
-  -- Jynx - Wish - Egg
-  (124, 12400, 273, 13, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Jynx - Miracle Eye - Egg
-  (124, 12400, 357, 13, NULL, 5, NULL, NULL, NULL, NULL, 67),
-  -- Jynx - Wake-Up Slap - Egg
-  (124, 12400, 358, 13, NULL, 5, NULL, NULL, NULL, NULL, 68),
-  -- Jynx - Nasty Plot - Egg
-  (124, 12400, 417, 13, NULL, 5, NULL, NULL, NULL, NULL, 69),
-  -- Jynx - Captivate - Egg
-  (124, 12400, 445, 13, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Electabuzz - Leer - Level 1
   (125, 12500, 43, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Electabuzz - Thunder Shock - Level 1
@@ -2941,28 +2901,6 @@ INSERT INTO reference.pokemon_learnsets (
   (125, 12500, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 48),
   -- Electabuzz - Strength - HM04
   (125, 12500, 70, 13, NULL, 3, NULL, NULL, 13003004, NULL, 49),
-  -- Electabuzz - Karate Chop - Egg
-  (125, 12500, 2, 13, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Electabuzz - Fire Punch - Egg
-  (125, 12500, 7, 13, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Electabuzz - Ice Punch - Egg
-  (125, 12500, 8, 13, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Electabuzz - Rolling Kick - Egg
-  (125, 12500, 27, 13, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Electabuzz - Meditate - Egg
-  (125, 12500, 96, 13, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Electabuzz - Barrier - Egg
-  (125, 12500, 112, 13, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Electabuzz - Dynamic Punch - Egg
-  (125, 12500, 223, 13, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Electabuzz - Cross Chop - Egg
-  (125, 12500, 238, 13, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Electabuzz - Focus Punch - Egg
-  (125, 12500, 264, 13, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Electabuzz - Hammer Arm - Egg
-  (125, 12500, 359, 13, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Electabuzz - Feint - Egg
-  (125, 12500, 364, 13, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Magmar - Leer - Level 1
   (126, 12600, 43, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Magmar - Ember - Level 1
@@ -3057,34 +2995,6 @@ INSERT INTO reference.pokemon_learnsets (
   (126, 12600, 590, 13, NULL, 2, NULL, NULL, 13002100, NULL, 46),
   -- Magmar - Strength - HM04
   (126, 12600, 70, 13, NULL, 3, NULL, NULL, 13003004, NULL, 47),
-  -- Magmar - Karate Chop - Egg
-  (126, 12600, 2, 13, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Magmar - Mega Punch - Egg
-  (126, 12600, 5, 13, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Magmar - Thunder Punch - Egg
-  (126, 12600, 9, 13, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Magmar - Screech - Egg
-  (126, 12600, 103, 13, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Magmar - Barrier - Egg
-  (126, 12600, 112, 13, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Magmar - Focus Energy - Egg
-  (126, 12600, 116, 13, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Magmar - Mach Punch - Egg
-  (126, 12600, 183, 13, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Magmar - Belly Drum - Egg
-  (126, 12600, 187, 13, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Magmar - Dynamic Punch - Egg
-  (126, 12600, 223, 13, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Magmar - Iron Tail - Egg
-  (126, 12600, 231, 13, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Magmar - Cross Chop - Egg
-  (126, 12600, 238, 13, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Magmar - Power Swap - Egg
-  (126, 12600, 384, 13, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Magmar - Flare Blitz - Egg
-  (126, 12600, 394, 13, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Magmar - Belch - Egg
-  (126, 12600, 562, 13, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Pinsir - Vise Grip - Level 1
   (127, 12700, 11, 13, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pinsir - Focus Energy - Level 1

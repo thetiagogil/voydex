@@ -625,8 +625,12 @@ INSERT INTO reference.pokemon_learnsets (
   (705, 70501, 796, 23, NULL, 2, NULL, NULL, 23002170, NULL, 44),
   -- Sliggoo (Hisuian Sliggoo) - Tera Blast - TM171
   (705, 70501, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 45),
+  -- Sliggoo (Hisuian Sliggoo) - Counter - Egg
+  (705, 70501, 68, 23, NULL, 5, NULL, NULL, NULL, NULL, 46),
+  -- Sliggoo (Hisuian Sliggoo) - Life Dew - Egg
+  (705, 70501, 791, 23, NULL, 5, NULL, NULL, NULL, NULL, 47),
   -- Sliggoo (Hisuian Sliggoo) - Shelter - Evolution
-  (705, 70501, 842, 23, NULL, 7, NULL, NULL, NULL, NULL, 46),
+  (705, 70501, 842, 23, NULL, 7, NULL, NULL, NULL, NULL, 48),
   -- Goodra - Tackle - Level 1
   (706, 70600, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Goodra - Water Gun - Level 1
@@ -877,8 +881,12 @@ INSERT INTO reference.pokemon_learnsets (
   (706, 70601, 796, 23, NULL, 2, NULL, NULL, 23002170, NULL, 64),
   -- Goodra (Hisuian Goodra) - Tera Blast - TM171
   (706, 70601, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 65),
+  -- Goodra (Hisuian Goodra) - Counter - Egg
+  (706, 70601, 68, 23, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  -- Goodra (Hisuian Goodra) - Life Dew - Egg
+  (706, 70601, 791, 23, NULL, 5, NULL, NULL, NULL, NULL, 67),
   -- Goodra (Hisuian Goodra) - Iron Tail - Evolution
-  (706, 70601, 231, 23, NULL, 7, NULL, NULL, NULL, NULL, 66),
+  (706, 70601, 231, 23, NULL, 7, NULL, NULL, NULL, NULL, 68),
   -- Klefki - Astonish - Level 1
   (707, 70700, 310, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Klefki - Tackle - Level 4
@@ -1527,8 +1535,14 @@ INSERT INTO reference.pokemon_learnsets (
   (713, 71301, 63, 23, NULL, 2, NULL, NULL, 23002163, NULL, 54),
   -- Avalugg (Hisuian Avalugg) - Tera Blast - TM171
   (713, 71301, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 55),
+  -- Avalugg (Hisuian Avalugg) - Aurora Veil - Egg
+  (713, 71301, 694, 23, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  -- Avalugg (Hisuian Avalugg) - Mirror Coat - Egg
+  (713, 71301, 243, 23, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  -- Avalugg (Hisuian Avalugg) - Mist - Egg
+  (713, 71301, 54, 23, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Avalugg (Hisuian Avalugg) - Rock Slide - Evolution
-  (713, 71301, 157, 23, NULL, 7, NULL, NULL, NULL, NULL, 56),
+  (713, 71301, 157, 23, NULL, 7, NULL, NULL, NULL, NULL, 59),
   -- Noibat - Tackle - Level 1
   (714, 71400, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Noibat - Absorb - Level 1
@@ -2765,8 +2779,18 @@ INSERT INTO reference.pokemon_learnsets (
   (724, 72401, 76, 23, NULL, 2, NULL, NULL, 23002168, NULL, 65),
   -- Decidueye (Hisuian Decidueye) - Tera Blast - TM171
   (724, 72401, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 66),
+  -- Decidueye (Hisuian Decidueye) - Confuse Ray - Egg
+  (724, 72401, 109, 23, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  -- Decidueye (Hisuian Decidueye) - Defog - Egg
+  (724, 72401, 432, 23, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  -- Decidueye (Hisuian Decidueye) - Double Team - Egg
+  (724, 72401, 104, 23, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  -- Decidueye (Hisuian Decidueye) - Knock Off - Egg
+  (724, 72401, 282, 23, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  -- Decidueye (Hisuian Decidueye) - Roost - Egg
+  (724, 72401, 355, 23, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Decidueye (Hisuian Decidueye) - Triple Arrows - Evolution
-  (724, 72401, 843, 23, NULL, 7, NULL, NULL, NULL, NULL, 67),
+  (724, 72401, 843, 23, NULL, 7, NULL, NULL, NULL, NULL, 72),
   -- Litten - Scratch - Level 1
   (725, 72500, 10, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Litten - Growl - Level 1

@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black / White
 -- Pokémon: #101-#151
--- Rows: 2714
+-- Rows: 2672
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black / White seed.
@@ -646,28 +646,6 @@ VALUES
   (106, 10600, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 46),
   -- Hitmonlee - Strength - HM04
   (106, 10600, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 47),
-  -- Hitmonlee - Bullet Punch - Egg Move
-  (106, 10600, 418, 11, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Hitmonlee - Counter - Egg Move
-  (106, 10600, 68, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Hitmonlee - Endure - Egg Move
-  (106, 10600, 203, 11, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Hitmonlee - Feint - Egg Move
-  (106, 10600, 364, 11, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Hitmonlee - Helping Hand - Egg Move
-  (106, 10600, 270, 11, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Hitmonlee - High Jump Kick - Egg Move
-  (106, 10600, 136, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Hitmonlee - Mach Punch - Egg Move
-  (106, 10600, 183, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Hitmonlee - Mind Reader - Egg Move
-  (106, 10600, 170, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Hitmonlee - Pursuit - Egg Move
-  (106, 10600, 228, 11, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Hitmonlee - Rapid Spin - Egg Move
-  (106, 10600, 229, 11, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Hitmonlee - Vacuum Wave - Egg Move
-  (106, 10600, 410, 11, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Hitmonchan - Revenge - Level 1
   (107, 10700, 279, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Hitmonchan - Comet Punch - Level 1
@@ -2660,22 +2638,6 @@ VALUES
   (124, 12400, 164, 11, NULL, 2, NULL, NULL, 11002090, NULL, 57),
   -- Jynx - Trick Room - TM92
   (124, 12400, 433, 11, NULL, 2, NULL, NULL, 11002092, NULL, 58),
-  -- Jynx - Captivate - Egg Move
-  (124, 12400, 445, 11, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Jynx - Fake Out - Egg Move
-  (124, 12400, 252, 11, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Jynx - Ice Punch - Egg Move
-  (124, 12400, 8, 11, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Jynx - Meditate - Egg Move
-  (124, 12400, 96, 11, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Jynx - Miracle Eye - Egg Move
-  (124, 12400, 357, 11, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Jynx - Nasty Plot - Egg Move
-  (124, 12400, 417, 11, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Jynx - Wake-Up Slap - Egg Move
-  (124, 12400, 358, 11, NULL, 5, NULL, NULL, NULL, NULL, 65),
-  -- Jynx - Wish - Egg Move
-  (124, 12400, 273, 11, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Electabuzz - Quick Attack - Level 1
   (125, 12500, 98, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Electabuzz - Leer - Level 1
@@ -2766,28 +2728,6 @@ VALUES
   (125, 12500, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 44),
   -- Electabuzz - Strength - HM04
   (125, 12500, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 45),
-  -- Electabuzz - Barrier - Egg Move
-  (125, 12500, 112, 11, NULL, 5, NULL, NULL, NULL, NULL, 46),
-  -- Electabuzz - Cross Chop - Egg Move
-  (125, 12500, 238, 11, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Electabuzz - Dynamic Punch - Egg Move
-  (125, 12500, 223, 11, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Electabuzz - Feint - Egg Move
-  (125, 12500, 364, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Electabuzz - Fire Punch - Egg Move
-  (125, 12500, 7, 11, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Electabuzz - Focus Punch - Egg Move
-  (125, 12500, 264, 11, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Electabuzz - Hammer Arm - Egg Move
-  (125, 12500, 359, 11, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Electabuzz - Ice Punch - Egg Move
-  (125, 12500, 8, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Electabuzz - Karate Chop - Egg Move
-  (125, 12500, 2, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Electabuzz - Meditate - Egg Move
-  (125, 12500, 96, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Electabuzz - Rolling Kick - Egg Move
-  (125, 12500, 27, 11, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Magmar - Smog - Level 1
   (126, 12600, 123, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Magmar - Leer - Level 1
@@ -2874,30 +2814,6 @@ VALUES
   (126, 12600, 249, 11, NULL, 2, NULL, NULL, 11002094, NULL, 42),
   -- Magmar - Strength - HM04
   (126, 12600, 70, 11, NULL, 3, NULL, NULL, 11003004, NULL, 43),
-  -- Magmar - Barrier - Egg Move
-  (126, 12600, 112, 11, NULL, 5, NULL, NULL, NULL, NULL, 44),
-  -- Magmar - Belly Drum - Egg Move
-  (126, 12600, 187, 11, NULL, 5, NULL, NULL, NULL, NULL, 45),
-  -- Magmar - Cross Chop - Egg Move
-  (126, 12600, 238, 11, NULL, 5, NULL, NULL, NULL, NULL, 46),
-  -- Magmar - Dynamic Punch - Egg Move
-  (126, 12600, 223, 11, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Magmar - Flare Blitz - Egg Move
-  (126, 12600, 394, 11, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Magmar - Focus Energy - Egg Move
-  (126, 12600, 116, 11, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Magmar - Iron Tail - Egg Move
-  (126, 12600, 231, 11, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Magmar - Karate Chop - Egg Move
-  (126, 12600, 2, 11, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Magmar - Mach Punch - Egg Move
-  (126, 12600, 183, 11, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Magmar - Mega Punch - Egg Move
-  (126, 12600, 5, 11, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Magmar - Screech - Egg Move
-  (126, 12600, 103, 11, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Magmar - Thunder Punch - Egg Move
-  (126, 12600, 9, 11, NULL, 5, NULL, NULL, NULL, NULL, 55),
   -- Pinsir - Vise Grip - Level 1
   (127, 12700, 11, 11, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pinsir - Focus Energy - Level 1

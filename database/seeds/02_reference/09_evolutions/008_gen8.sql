@@ -257,6 +257,42 @@ VALUES
   -- Milcery -> Alcremie (Caramel Swirl)
   (868, 86800, 869, 86908, NULL, 8, 9, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Spin clockwise for over 5 seconds by day, holding a Sweet", "mark": "special"}]', '{"source_trigger":"spin","direction":"clockwise","seconds":"over 5","time":"day"}', 626),
   -- Milcery -> Alcremie (Rainbow Swirl)
-  (868, 86800, 869, 86909, NULL, 8, 9, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Spin for over 10 seconds in the evening, holding a Sweet", "mark": "special"}]', '{"source_trigger":"spin","seconds":"over 10","time":"evening"}', 627);
+  (868, 86800, 869, 86909, NULL, 8, 9, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Spin for over 10 seconds in the evening, holding a Sweet", "mark": "special"}]', '{"source_trigger":"spin","seconds":"over 10","time":"evening"}', 627),
+  -- Golbat -> Crobat
+  (42, 4200, 169, 16900, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 638),
+  -- Chansey -> Blissey
+  (113, 11300, 242, 24200, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 639),
+  -- Eevee -> Espeon
+  (133, 13300, 196, 19600, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, 'day', NULL, '[{"text": "Friendship 160+", "mark": "friendship"}, {"text": "Level up during the day", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 640),
+  -- Eevee -> Umbreon
+  (133, 13300, 197, 19700, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, 'night', NULL, '[{"text": "Friendship 160+", "mark": "friendship"}, {"text": "Level up at night", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 641),
+  -- Pichu -> Pikachu
+  (172, 17200, 25, 2500, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 642),
+  -- Cleffa -> Clefairy
+  (173, 17300, 35, 3500, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 643),
+  -- Igglybuff -> Jigglypuff
+  (174, 17400, 39, 3900, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 644),
+  -- Togepi -> Togetic
+  (175, 17500, 176, 17600, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 645),
+  -- Azurill -> Marill
+  (298, 29800, 183, 18300, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 646),
+  -- Budew -> Roselia
+  (406, 40600, 315, 31500, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, 'day', NULL, '[{"text": "Friendship 160+", "mark": "friendship"}, {"text": "Level up during the day", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 647),
+  -- Buneary -> Lopunny
+  (427, 42700, 428, 42800, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 648),
+  -- Chingling -> Chimecho
+  (433, 43300, 358, 35800, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, 'night', NULL, '[{"text": "Friendship 160+", "mark": "friendship"}, {"text": "Level up at night", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 649),
+  -- Munchlax -> Snorlax
+  (446, 44600, 143, 14300, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 650),
+  -- Riolu -> Lucario
+  (447, 44700, 448, 44800, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, 'day', NULL, '[{"text": "Friendship 160+", "mark": "friendship"}, {"text": "Level up during the day", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 651),
+  -- Woobat -> Swoobat
+  (527, 52700, 528, 52800, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 652),
+  -- Swadloon -> Leavanny
+  (541, 54100, 542, 54200, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 653),
+  -- Alolan Meowth -> Alolan Persian
+  (52, 5201, 53, 5301, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 654),
+  -- Type: Null -> Silvally
+  (772, 77200, 773, 77300, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 655);
 
 -- ============================================================================

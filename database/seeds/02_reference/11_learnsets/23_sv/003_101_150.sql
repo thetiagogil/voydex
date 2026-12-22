@@ -604,10 +604,26 @@ INSERT INTO reference.pokemon_learnsets (
   (103, 10301, 434, 23, NULL, 2, NULL, NULL, 23002169, NULL, 66),
   -- Exeggutor (Alolan Exeggutor) - Tera Blast - TM171
   (103, 10301, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 67),
+  -- Exeggutor (Alolan Exeggutor) - Ancient Power - Egg
+  (103, 10301, 246, 23, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  -- Exeggutor (Alolan Exeggutor) - Block - Egg
+  (103, 10301, 335, 23, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  -- Exeggutor (Alolan Exeggutor) - Curse - Egg
+  (103, 10301, 174, 23, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  -- Exeggutor (Alolan Exeggutor) - Ingrain - Egg
+  (103, 10301, 275, 23, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  -- Exeggutor (Alolan Exeggutor) - Moonlight - Egg
+  (103, 10301, 236, 23, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  -- Exeggutor (Alolan Exeggutor) - Poison Powder - Egg
+  (103, 10301, 77, 23, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  -- Exeggutor (Alolan Exeggutor) - Sleep Powder - Egg
+  (103, 10301, 79, 23, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  -- Exeggutor (Alolan Exeggutor) - Stun Spore - Egg
+  (103, 10301, 78, 23, NULL, 5, NULL, NULL, NULL, NULL, 75),
   -- Exeggutor (Alolan Exeggutor) - Dragon Hammer - Evolution
-  (103, 10301, 692, 23, NULL, 7, NULL, NULL, NULL, NULL, 68),
+  (103, 10301, 692, 23, NULL, 7, NULL, NULL, NULL, NULL, 76),
   -- Exeggutor (Alolan Exeggutor) - Growth - Reminder
-  (103, 10301, 74, 23, NULL, 9, NULL, NULL, NULL, NULL, 69),
+  (103, 10301, 74, 23, NULL, 9, NULL, NULL, NULL, NULL, 77),
   -- Hitmonlee - Tackle - Level 1
   (106, 10600, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Hitmonlee - Focus Energy - Level 1
@@ -1182,8 +1198,20 @@ INSERT INTO reference.pokemon_learnsets (
   (110, 11001, 87, 23, NULL, 2, NULL, NULL, 23002166, NULL, 54),
   -- Weezing (Galarian Weezing) - Tera Blast - TM171
   (110, 11001, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 55),
+  -- Weezing (Galarian Weezing) - Curse - Egg
+  (110, 11001, 174, 23, NULL, 5, NULL, NULL, NULL, NULL, 56),
+  -- Weezing (Galarian Weezing) - Pain Split - Egg
+  (110, 11001, 220, 23, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  -- Weezing (Galarian Weezing) - Spit Up - Egg
+  (110, 11001, 255, 23, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  -- Weezing (Galarian Weezing) - Spite - Egg
+  (110, 11001, 180, 23, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  -- Weezing (Galarian Weezing) - Stockpile - Egg
+  (110, 11001, 254, 23, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  -- Weezing (Galarian Weezing) - Swallow - Egg
+  (110, 11001, 256, 23, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Weezing (Galarian Weezing) - Double Hit - Evolution
-  (110, 11001, 458, 23, NULL, 7, NULL, NULL, NULL, NULL, 56),
+  (110, 11001, 458, 23, NULL, 7, NULL, NULL, NULL, NULL, 62),
   -- Rhyhorn - Tackle - Level 1
   (111, 11100, 33, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Rhyhorn - Tail Whip - Level 1

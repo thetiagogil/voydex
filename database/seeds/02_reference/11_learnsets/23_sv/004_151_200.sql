@@ -1178,8 +1178,20 @@ INSERT INTO reference.pokemon_learnsets (
   (157, 15701, 76, 23, NULL, 2, NULL, NULL, 23002168, NULL, 63),
   -- Typhlosion (Hisuian Typhlosion) - Tera Blast - TM171
   (157, 15701, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 64),
+  -- Typhlosion (Hisuian Typhlosion) - Covet - Egg
+  (157, 15701, 343, 23, NULL, 5, NULL, NULL, NULL, NULL, 65),
+  -- Typhlosion (Hisuian Typhlosion) - Curse - Egg
+  (157, 15701, 174, 23, NULL, 5, NULL, NULL, NULL, NULL, 66),
+  -- Typhlosion (Hisuian Typhlosion) - Double Kick - Egg
+  (157, 15701, 24, 23, NULL, 5, NULL, NULL, NULL, NULL, 67),
+  -- Typhlosion (Hisuian Typhlosion) - Extrasensory - Egg
+  (157, 15701, 326, 23, NULL, 5, NULL, NULL, NULL, NULL, 68),
+  -- Typhlosion (Hisuian Typhlosion) - Howl - Egg
+  (157, 15701, 336, 23, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  -- Typhlosion (Hisuian Typhlosion) - Reversal - Egg
+  (157, 15701, 179, 23, NULL, 5, NULL, NULL, NULL, NULL, 70),
   -- Typhlosion (Hisuian Typhlosion) - Infernal Parade - Evolution
-  (157, 15701, 844, 23, NULL, 7, NULL, NULL, NULL, NULL, 65),
+  (157, 15701, 844, 23, NULL, 7, NULL, NULL, NULL, NULL, 71),
   -- Totodile - Scratch - Level 1
   (158, 15800, 10, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Totodile - Leer - Level 1

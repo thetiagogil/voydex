@@ -801,46 +801,24 @@ INSERT INTO reference.pokemon_learnsets (
   (106, 10600, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 52),
   -- Hitmonlee - Rock Smash - HM06
   (106, 10600, 249, 14, NULL, 3, NULL, NULL, 14003006, NULL, 53),
-  -- Hitmonlee - Counter - Egg
-  (106, 10600, 68, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Hitmonlee - High Jump Kick - Egg
-  (106, 10600, 136, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Hitmonlee - Mind Reader - Egg
-  (106, 10600, 170, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Hitmonlee - Mach Punch - Egg
-  (106, 10600, 183, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Hitmonlee - Endure - Egg
-  (106, 10600, 203, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Hitmonlee - Pursuit - Egg
-  (106, 10600, 228, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Hitmonlee - Rapid Spin - Egg
-  (106, 10600, 229, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Hitmonlee - Helping Hand - Egg
-  (106, 10600, 270, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Hitmonlee - Feint - Egg
-  (106, 10600, 364, 14, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Hitmonlee - Vacuum Wave - Egg
-  (106, 10600, 410, 14, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Hitmonlee - Bullet Punch - Egg
-  (106, 10600, 418, 14, NULL, 5, NULL, NULL, NULL, NULL, 64),
   -- Hitmonlee - Low Kick - Tutor
-  (106, 10600, 67, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
+  (106, 10600, 67, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 54),
   -- Hitmonlee - Snore - Tutor
-  (106, 10600, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (106, 10600, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
   -- Hitmonlee - Focus Punch - Tutor
-  (106, 10600, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (106, 10600, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
   -- Hitmonlee - Helping Hand - Tutor
-  (106, 10600, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (106, 10600, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
   -- Hitmonlee - Role Play - Tutor
-  (106, 10600, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (106, 10600, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
   -- Hitmonlee - Superpower - Tutor
-  (106, 10600, 276, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (106, 10600, 276, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
   -- Hitmonlee - Knock Off - Tutor
-  (106, 10600, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (106, 10600, 282, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
   -- Hitmonlee - Bounce - Tutor
-  (106, 10600, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (106, 10600, 340, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 61),
   -- Hitmonlee - Covet - Tutor
-  (106, 10600, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (106, 10600, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 62),
   -- Hitmonchan - Comet Punch - Level 1
   (107, 10700, 4, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Hitmonchan - Counter - Level 1
@@ -3407,58 +3385,42 @@ INSERT INTO reference.pokemon_learnsets (
   (124, 12400, 612, 14, NULL, 2, NULL, NULL, 14002098, NULL, 62),
   -- Jynx - Confide - TM100
   (124, 12400, 590, 14, NULL, 2, NULL, NULL, 14002100, NULL, 63),
-  -- Jynx - Ice Punch - Egg
-  (124, 12400, 8, 14, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Jynx - Meditate - Egg
-  (124, 12400, 96, 14, NULL, 5, NULL, NULL, NULL, NULL, 65),
-  -- Jynx - Fake Out - Egg
-  (124, 12400, 252, 14, NULL, 5, NULL, NULL, NULL, NULL, 66),
-  -- Jynx - Wish - Egg
-  (124, 12400, 273, 14, NULL, 5, NULL, NULL, NULL, NULL, 67),
-  -- Jynx - Miracle Eye - Egg
-  (124, 12400, 357, 14, NULL, 5, NULL, NULL, NULL, NULL, 68),
-  -- Jynx - Wake-Up Slap - Egg
-  (124, 12400, 358, 14, NULL, 5, NULL, NULL, NULL, NULL, 69),
-  -- Jynx - Nasty Plot - Egg
-  (124, 12400, 417, 14, NULL, 5, NULL, NULL, NULL, NULL, 70),
-  -- Jynx - Captivate - Egg
-  (124, 12400, 445, 14, NULL, 5, NULL, NULL, NULL, NULL, 71),
   -- Jynx - Ice Punch - Tutor
-  (124, 12400, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (124, 12400, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
   -- Jynx - Snore - Tutor
-  (124, 12400, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (124, 12400, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
   -- Jynx - Icy Wind - Tutor
-  (124, 12400, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (124, 12400, 196, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
   -- Jynx - Heal Bell - Tutor
-  (124, 12400, 215, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (124, 12400, 215, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
   -- Jynx - Focus Punch - Tutor
-  (124, 12400, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
+  (124, 12400, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
   -- Jynx - Helping Hand - Tutor
-  (124, 12400, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 77),
+  (124, 12400, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
   -- Jynx - Trick - Tutor
-  (124, 12400, 271, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 78),
+  (124, 12400, 271, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
   -- Jynx - Role Play - Tutor
-  (124, 12400, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 79),
+  (124, 12400, 272, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
   -- Jynx - Magic Coat - Tutor
-  (124, 12400, 277, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 80),
+  (124, 12400, 277, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
   -- Jynx - Recycle - Tutor
-  (124, 12400, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 81),
+  (124, 12400, 278, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
   -- Jynx - Skill Swap - Tutor
-  (124, 12400, 285, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 82),
+  (124, 12400, 285, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
   -- Jynx - Hyper Voice - Tutor
-  (124, 12400, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 83),
+  (124, 12400, 304, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
   -- Jynx - Signal Beam - Tutor
-  (124, 12400, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 84),
+  (124, 12400, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 76),
   -- Jynx - Covet - Tutor
-  (124, 12400, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 85),
+  (124, 12400, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 77),
   -- Jynx - Water Pulse - Tutor
-  (124, 12400, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 86),
+  (124, 12400, 352, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 78),
   -- Jynx - Drain Punch - Tutor
-  (124, 12400, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 87),
+  (124, 12400, 409, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 79),
   -- Jynx - Zen Headbutt - Tutor
-  (124, 12400, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 88),
+  (124, 12400, 428, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 80),
   -- Jynx - Magic Room - Tutor
-  (124, 12400, 478, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 89),
+  (124, 12400, 478, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 81),
   -- Electabuzz - Leer - Level 1
   (125, 12500, 43, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Electabuzz - Thunder Shock - Level 1
@@ -3559,56 +3521,34 @@ INSERT INTO reference.pokemon_learnsets (
   (125, 12500, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 49),
   -- Electabuzz - Rock Smash - HM06
   (125, 12500, 249, 14, NULL, 3, NULL, NULL, 14003006, NULL, 50),
-  -- Electabuzz - Karate Chop - Egg
-  (125, 12500, 2, 14, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Electabuzz - Fire Punch - Egg
-  (125, 12500, 7, 14, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Electabuzz - Ice Punch - Egg
-  (125, 12500, 8, 14, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Electabuzz - Rolling Kick - Egg
-  (125, 12500, 27, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Electabuzz - Meditate - Egg
-  (125, 12500, 96, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Electabuzz - Barrier - Egg
-  (125, 12500, 112, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Electabuzz - Dynamic Punch - Egg
-  (125, 12500, 223, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Electabuzz - Cross Chop - Egg
-  (125, 12500, 238, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Electabuzz - Focus Punch - Egg
-  (125, 12500, 264, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Electabuzz - Hammer Arm - Egg
-  (125, 12500, 359, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Electabuzz - Feint - Egg
-  (125, 12500, 364, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Electabuzz - Fire Punch - Tutor
-  (125, 12500, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 62),
+  (125, 12500, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
   -- Electabuzz - Ice Punch - Tutor
-  (125, 12500, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
+  (125, 12500, 8, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
   -- Electabuzz - Thunder Punch - Tutor
-  (125, 12500, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
+  (125, 12500, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 53),
   -- Electabuzz - Low Kick - Tutor
-  (125, 12500, 67, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
+  (125, 12500, 67, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 54),
   -- Electabuzz - Snore - Tutor
-  (125, 12500, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (125, 12500, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
   -- Electabuzz - Iron Tail - Tutor
-  (125, 12500, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (125, 12500, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
   -- Electabuzz - Focus Punch - Tutor
-  (125, 12500, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (125, 12500, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
   -- Electabuzz - Helping Hand - Tutor
-  (125, 12500, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (125, 12500, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
   -- Electabuzz - Signal Beam - Tutor
-  (125, 12500, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (125, 12500, 324, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 59),
   -- Electabuzz - Covet - Tutor
-  (125, 12500, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (125, 12500, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 60),
   -- Electabuzz - Shock Wave - Tutor
-  (125, 12500, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (125, 12500, 351, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 61),
   -- Electabuzz - Magnet Rise - Tutor
-  (125, 12500, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 73),
+  (125, 12500, 393, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 62),
   -- Electabuzz - Electroweb - Tutor
-  (125, 12500, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 74),
+  (125, 12500, 527, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
   -- Electabuzz - Dual Chop - Tutor
-  (125, 12500, 530, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 75),
+  (125, 12500, 530, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
   -- Magmar - Leer - Level 1
   (126, 12600, 43, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Magmar - Ember - Level 1
@@ -3705,54 +3645,26 @@ INSERT INTO reference.pokemon_learnsets (
   (126, 12600, 70, 14, NULL, 3, NULL, NULL, 14003004, NULL, 47),
   -- Magmar - Rock Smash - HM06
   (126, 12600, 249, 14, NULL, 3, NULL, NULL, 14003006, NULL, 48),
-  -- Magmar - Karate Chop - Egg
-  (126, 12600, 2, 14, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Magmar - Mega Punch - Egg
-  (126, 12600, 5, 14, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Magmar - Thunder Punch - Egg
-  (126, 12600, 9, 14, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Magmar - Screech - Egg
-  (126, 12600, 103, 14, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Magmar - Barrier - Egg
-  (126, 12600, 112, 14, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Magmar - Focus Energy - Egg
-  (126, 12600, 116, 14, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Magmar - Mach Punch - Egg
-  (126, 12600, 183, 14, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Magmar - Belly Drum - Egg
-  (126, 12600, 187, 14, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Magmar - Dynamic Punch - Egg
-  (126, 12600, 223, 14, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Magmar - Iron Tail - Egg
-  (126, 12600, 231, 14, NULL, 5, NULL, NULL, NULL, NULL, 58),
-  -- Magmar - Cross Chop - Egg
-  (126, 12600, 238, 14, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Magmar - Power Swap - Egg
-  (126, 12600, 384, 14, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Magmar - Flare Blitz - Egg
-  (126, 12600, 394, 14, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Magmar - Belch - Egg
-  (126, 12600, 562, 14, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Magmar - Fire Punch - Tutor
-  (126, 12600, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 63),
+  (126, 12600, 7, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 49),
   -- Magmar - Thunder Punch - Tutor
-  (126, 12600, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 64),
+  (126, 12600, 9, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 50),
   -- Magmar - Low Kick - Tutor
-  (126, 12600, 67, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 65),
+  (126, 12600, 67, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 51),
   -- Magmar - Snore - Tutor
-  (126, 12600, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 66),
+  (126, 12600, 173, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 52),
   -- Magmar - Iron Tail - Tutor
-  (126, 12600, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 67),
+  (126, 12600, 231, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 53),
   -- Magmar - Heat Wave - Tutor
-  (126, 12600, 257, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 68),
+  (126, 12600, 257, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 54),
   -- Magmar - Focus Punch - Tutor
-  (126, 12600, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 69),
+  (126, 12600, 264, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 55),
   -- Magmar - Helping Hand - Tutor
-  (126, 12600, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 70),
+  (126, 12600, 270, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 56),
   -- Magmar - Covet - Tutor
-  (126, 12600, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 71),
+  (126, 12600, 343, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 57),
   -- Magmar - Dual Chop - Tutor
-  (126, 12600, 530, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 72),
+  (126, 12600, 530, 14, NULL, 6, NULL, NULL, NULL, 'Omega Ruby / Alpha Sapphire Move Tutor.', 58),
   -- Pinsir - Vise Grip - Level 1
   (127, 12700, 11, 14, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pinsir - Focus Energy - Level 1

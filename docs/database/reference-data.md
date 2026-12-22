@@ -74,6 +74,25 @@ sources remain authoritative for game-specific mechanics and availability.
   LeafGreen have no Dive, a signature move a tutor teaches stays a tutor row,
   Pichu's Volt Tackle is an egg move, and a form you only see in battle reads
   the form it comes from.
+- Every Pokémon page of Serebii from Diamond / Pearl to Legends: Z-A (4,359
+  pages: moves, base stats and evolutions) was read against these rows on
+  2026-12-22, with the game's own data settling each difference (#575, held by
+  pgTAP 970). What it fixed: Pikachu, Clefairy, Jigglypuff, Hitmonlee, Jynx,
+  Electabuzz and Magmar no longer list their babies' egg moves in Generations
+  V and VI, Altaria has no Dragon Dance egg move in Brilliant Diamond /
+  Shining Pearl, and the evolved Pokémon that missed their earlier stage's egg
+  moves have them (Jigglypuff and the Alolan, Galarian and Hisuian evolutions
+  in Scarlet / Violet, Alolan Exeggutor, Alolan Marowak and Gourgeist's sizes
+  in Sword / Shield). Kept where Serebii reads otherwise, because the game
+  file agrees with us: Magic Coat as a HeartGold / SoulSilver tutor move for
+  51 Pokémon the pages leave out, Silvally with no Pledge in Sun / Moon and
+  Grass Pledge alone after, Hoopa Unbound and Sky Shaymin only in the games
+  that have them, Eternal Flower Floette's rows only in Legends: Z-A, and
+  Sunshine Cherrim's base stats (the page shows them with Flower Gift's
+  boost). Only the eight Pokémon that can
+  hatch as themselves (Chansey, Chimecho, Mantine, Marill, Mr. Mime, Roselia,
+  Snorlax, Sudowoodo) list egg moves beside their baby through Ultra Sun /
+  Ultra Moon.
 - Forms used by teams require a valid species/form pair and game-era support.
 - Pokédex entries (`reference.pokemon_pokedex_texts`) are each game's own
   words about a form, verbatim and keyed by version (Sword and Shield never
@@ -370,6 +389,10 @@ sources remain authoritative for game-specific mechanics and availability.
   Pokémon that came through an Ultra Wormhole into its Kantonian form, and
   Legends: Z-A has its own Kleavor, Runerigus and Overqwil rows. Alcremie's
   nine creams and roaming Gimmighoul have their own edges.
+- A friendship evolution needs 220 through Generation VII and 160 from
+  Generation VIII on, so each one has two unscoped rows and a game reads the
+  newer one from Sword / Shield on (#575, pgTAP 970). Serebii's pages still
+  say 220 for every game.
 - Places and encounters (`reference.locations`, `location_version_groups`,
   `encounter_ways`, `pokemon_encounters`): one place per real location across
   the games that share it, named as the game names it (Route 1); each version

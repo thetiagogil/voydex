@@ -3972,24 +3972,22 @@ INSERT INTO reference.pokemon_learnsets (
   (334, 33400, 97, 21, NULL, 5, NULL, NULL, NULL, NULL, 54),
   -- Altaria - Astonish - Egg
   (334, 33400, 310, 21, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Altaria - Dragon Dance - Egg
-  (334, 33400, 349, 21, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Altaria - Dragon Rush - Egg
-  (334, 33400, 407, 21, NULL, 5, NULL, NULL, NULL, NULL, 57),
+  (334, 33400, 407, 21, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Altaria - Feather Dance - Egg
-  (334, 33400, 297, 21, NULL, 5, NULL, NULL, NULL, NULL, 58),
+  (334, 33400, 297, 21, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Altaria - Haze - Egg
-  (334, 33400, 114, 21, NULL, 5, NULL, NULL, NULL, NULL, 59),
+  (334, 33400, 114, 21, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Altaria - Hyper Voice - Egg
-  (334, 33400, 304, 21, NULL, 5, NULL, NULL, NULL, NULL, 60),
+  (334, 33400, 304, 21, NULL, 5, NULL, NULL, NULL, NULL, 59),
   -- Altaria - Play Rough - Egg
-  (334, 33400, 583, 21, NULL, 5, NULL, NULL, NULL, NULL, 61),
+  (334, 33400, 583, 21, NULL, 5, NULL, NULL, NULL, NULL, 60),
   -- Altaria - Power Swap - Egg
-  (334, 33400, 384, 21, NULL, 5, NULL, NULL, NULL, NULL, 62),
+  (334, 33400, 384, 21, NULL, 5, NULL, NULL, NULL, NULL, 61),
   -- Altaria - Tailwind - Egg
-  (334, 33400, 366, 21, NULL, 5, NULL, NULL, NULL, NULL, 63),
+  (334, 33400, 366, 21, NULL, 5, NULL, NULL, NULL, NULL, 62),
   -- Altaria - Draco Meteor - Tutor
-  (334, 33400, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 64),
+  (334, 33400, 434, 21, NULL, 6, NULL, NULL, NULL, 'Brilliant Diamond / Shining Pearl Move Tutor.', 63),
   -- Zangoose - Scratch - Starting Move
   (335, 33500, 10, 21, NULL, 8, NULL, NULL, NULL, NULL, 1),
   -- Zangoose - Leer - Starting Move
