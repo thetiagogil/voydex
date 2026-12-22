@@ -293,6 +293,14 @@ VALUES
   -- Alolan Meowth -> Alolan Persian
   (52, 5201, 53, 5301, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 654),
   -- Type: Null -> Silvally
-  (772, 77200, 773, 77300, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 655);
+  (772, 77200, 773, 77300, NULL, 8, 4, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '[{"text": "Level up with friendship 160+", "mark": "levelUp"}]', '{"source_trigger":"level-up","min_happiness":160}', 655),
+  -- Happiny -> Chansey (Legends: Arceus)
+  (440, 44000, 113, 11300, 22, 8, 2, NULL, 78, NULL, NULL, NULL, NULL, 'day', NULL, '[{"text": "Use Oval Stone during the day", "mark": "item"}]', '{"source_trigger":"use-item","item":"oval-stone","alternate_for":"held_item_level_up"}', 656),
+  -- Gligar -> Gliscor (Legends: Arceus)
+  (207, 20700, 472, 47200, 22, 8, 2, NULL, 85, NULL, NULL, NULL, NULL, 'night', NULL, '[{"text": "Use Razor Fang at night", "mark": "item"}]', '{"source_trigger":"use-item","item":"razor-fang","alternate_for":"held_item_level_up"}', 657),
+  -- Sneasel -> Weavile (Legends: Arceus)
+  (215, 21500, 461, 46100, 22, 8, 2, NULL, 84, NULL, NULL, NULL, NULL, 'night', NULL, '[{"text": "Use Razor Claw at night", "mark": "item"}]', '{"source_trigger":"use-item","item":"razor-claw","alternate_for":"held_item_level_up"}', 658),
+  -- Hisuian Sneasel -> Sneasler (Legends: Arceus)
+  (215, 21501, 903, 90300, 22, 8, 2, NULL, 84, NULL, NULL, NULL, NULL, 'day', NULL, '[{"text": "Use Razor Claw during the day", "mark": "item"}]', '{"source_trigger":"use-item","item":"razor-claw","alternate_for":"held_item_level_up"}', 659);
 
 -- ============================================================================

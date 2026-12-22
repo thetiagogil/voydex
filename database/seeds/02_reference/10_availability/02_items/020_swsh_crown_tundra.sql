@@ -206,6 +206,8 @@ VALUES
   (329, 20, NULL, NULL, NULL),
   -- Odd Incense
   (353, 20, NULL, NULL, NULL),
+  -- Leek
+  (363, 20, NULL, NULL, NULL),
   -- Thick Club
   (368, 20, NULL, NULL, NULL),
   -- Assault Vest

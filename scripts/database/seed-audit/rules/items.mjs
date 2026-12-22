@@ -51,7 +51,7 @@ export function assertItemRows(context, tableRows) {
     {
       count: 503,
       sha256:
-        "02066a6d96d9b264f518c500afd2df90cb71834b037d6d75f959a2f41b03d680",
+        "333feb0e2326d163afac57ee11f396d850032bb1cf8d4745ad02e67b68715968",
     },
   );
   assertSourceVerifiedRowsetFingerprint(
