@@ -188,8 +188,9 @@
 
   /*
    * A page change carries the band (#67): the bars stay put, the band's blue
-   * eases to the new page's height, and what the old page held fades out at
-   * once, then the new head and content fade in as the band settles.
+   * eases to the new page's height, and the old page melts into the new one.
+   * A tab's page change (`getTabChange`) keeps the band still and slides only
+   * what is under it.
    * React's `ViewTransition` in `PageBand` starts it on a page change and
    * names the band's parts (`band-carry`, `band-head`). The bars and the
    * page under the band are named here, only while a change runs, so they
@@ -222,21 +223,30 @@
   }
 
   /*
-   * The bars and the toasts: drawn once, the new ones, still and on top, so
+   * The bars, the toasts and the wall behind the page (the root): drawn
+   * once, the new ones, still. The browser would fade the wall into itself,
+   * and rounding makes the whole background shimmer. The bars are on top, so
    * a toast shown as a page changes (Archive, Delete) never hides under it.
    */
+  ::view-transition-group(root),
   ::view-transition-group(top-bar),
   ::view-transition-group(phone-bar),
   ::view-transition-group(tab-bar),
   ::view-transition-group(toasts) {
-    z-index: 4;
     animation: none;
+  }
+
+  ::view-transition-group(top-bar),
+  ::view-transition-group(phone-bar),
+  ::view-transition-group(tab-bar) {
+    z-index: 4;
   }
 
   ::view-transition-group(toasts) {
     z-index: 5;
   }
 
+  ::view-transition-old(root),
   ::view-transition-old(top-bar),
   ::view-transition-old(phone-bar),
   ::view-transition-old(tab-bar),
@@ -244,6 +254,7 @@
     display: none;
   }
 
+  ::view-transition-new(root),
   ::view-transition-new(top-bar),
   ::view-transition-new(phone-bar),
   ::view-transition-new(tab-bar),
@@ -251,8 +262,13 @@
     animation: none;
   }
 
+  /*
+   * The page takes its new place at once. The old one is drawn where it was
+   * left (`PageLeftAt`), so a page you had scrolled doesn't jump as it goes.
+   */
   ::view-transition-group(page-content) {
     z-index: 1;
+    animation: none;
   }
 
   /*
@@ -264,68 +280,130 @@
    */
   ::view-transition-group(page-band) {
     z-index: 2;
-    animation-duration: 300ms;
+    animation-duration: 200ms;
     animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
   }
 
   ::view-transition-old(page-band),
   ::view-transition-new(page-band) {
     block-size: 100%;
-    animation-duration: 300ms;
+    animation-duration: 200ms;
   }
 
   ::view-transition-old(page-band):only-child,
   ::view-transition-new(page-band):only-child {
     object-fit: none;
     object-position: bottom;
-    animation: 300ms cubic-bezier(0.2, 0, 0, 1) both band-tuck;
+    animation: 200ms cubic-bezier(0.2, 0, 0, 1) both band-tuck;
   }
 
   ::view-transition-new(page-band):only-child {
     animation-direction: reverse;
   }
 
-  ::view-transition-group(.band-head) {
-    z-index: 3;
-  }
-
   /*
    * The head's rules stand apart from the page's: a browser that can't read
-   * a class selector drops only those, and the page still fades.
+   * a class selector drops only those, and the page still melts.
    */
-  ::view-transition-group(page-content) {
-    animation-duration: 300ms;
-    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
-  }
-
   ::view-transition-group(.band-head) {
-    animation-duration: 300ms;
+    z-index: 3;
+    animation-duration: 200ms;
     animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
   }
 
   /*
-   * A soft dip, never a blank page: the old page dims to half, the new one
-   * takes its place at half and firms up as the band settles. Never
-   * stretched.
+   * One page melts into the other: the two always add up to a whole page
+   * (`plus-lighter`), so nothing dims on the way. Never stretched.
    */
   ::view-transition-old(page-content) {
     inline-size: auto;
-    animation: 300ms linear both page-dip-out;
+    translate: 0 var(--page-left-at, 0);
+    mix-blend-mode: plus-lighter;
+    animation: 200ms linear both page-out;
   }
 
   ::view-transition-old(.band-head) {
     inline-size: auto;
-    animation: 300ms linear both page-dip-out;
+    mix-blend-mode: plus-lighter;
+    animation: 200ms linear both page-out;
   }
 
   ::view-transition-new(page-content) {
     inline-size: auto;
-    animation: 300ms linear both page-dip-in;
+    mix-blend-mode: plus-lighter;
+    animation: 200ms linear both page-in;
   }
 
   ::view-transition-new(.band-head) {
     inline-size: auto;
-    animation: 300ms linear both page-dip-in;
+    mix-blend-mode: plus-lighter;
+    animation: 200ms linear both page-in;
+  }
+
+  /*
+   * Another tab of the same place (a Play's, the Library's): the band is
+   * lifted off the page and drawn once, the new one, still, and the page
+   * under it slides a little toward the tab picked. A browser that can't
+   * tell the kinds of change apart melts the page instead.
+   */
+  :root:active-view-transition-type(tab-forward, tab-back) {
+    --tab-slide: 2rem;
+
+    & [data-page-content] .page-band {
+      view-transition-name: still-band;
+    }
+  }
+
+  :root:active-view-transition-type(tab-back) {
+    --tab-slide: -2rem;
+  }
+
+  :root:active-view-transition-type(tab-forward, tab-back) {
+    &::view-transition-group(still-band) {
+      z-index: 2;
+      animation: none;
+    }
+
+    &::view-transition-group(page-band),
+    &::view-transition-group(page-band-head),
+    &::view-transition-group(page-band-mark) {
+      animation: none;
+    }
+
+    &::view-transition-old(still-band),
+    &::view-transition-old(page-band):not(:only-child),
+    &::view-transition-old(page-band-head),
+    &::view-transition-old(page-band-mark) {
+      display: none;
+    }
+
+    &::view-transition-new(still-band),
+    &::view-transition-new(page-band):not(:only-child),
+    &::view-transition-new(page-band-head),
+    &::view-transition-new(page-band-mark) {
+      animation: none;
+    }
+
+    /*
+     * A band only one of the two tabs has (on a phone, a Play's Overview has
+     * none) fades where it is: dropping down while the page slides sideways
+     * would be two directions at once.
+     */
+    &::view-transition-old(page-band):only-child {
+      animation: 220ms linear both page-out;
+    }
+
+    &::view-transition-new(page-band):only-child {
+      animation: 220ms linear both page-in;
+    }
+
+    &::view-transition-old(page-content) {
+      animation: 220ms cubic-bezier(0.2, 0, 0, 1) both tab-out;
+    }
+
+    &::view-transition-new(page-content) {
+      animation: 220ms cubic-bezier(0.2, 0, 0, 1) both tab-in;
+    }
   }
 
   /*
@@ -359,33 +437,28 @@
   }
 }
 
-@keyframes page-dip-out {
-  0% {
-    opacity: 1;
-  }
-
-  40% {
-    opacity: 0.5;
-  }
-
-  40.01%,
-  100% {
+@keyframes page-out {
+  to {
     opacity: 0;
   }
 }
 
-@keyframes page-dip-in {
-  0%,
-  40% {
+@keyframes page-in {
+  from {
     opacity: 0;
   }
+}
 
-  40.01% {
-    opacity: 0.5;
-    animation-timing-function: ease-out;
+@keyframes tab-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--tab-slide) * -1));
   }
+}
 
-  100% {
-    opacity: 1;
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--tab-slide));
   }
 }

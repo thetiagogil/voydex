@@ -49,7 +49,7 @@ export const PageBand = ({
     {/*
      * The band's blue is its own layer, so a page change carries it: the
      * old page's band eases to the new one's height while what it holds
-     * fades out and back in.
+     * melts into the new head.
      */}
     <ViewTransition
       name="page-band"
