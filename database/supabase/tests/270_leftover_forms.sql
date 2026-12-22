@@ -65,7 +65,7 @@ SELECT
             WHERE
                 form_id BETWEEN 2511 AND 2516
                 AND learn_method_id <> 12 GROUP BY form_id LIMIT 1 $$, $$
-        VALUES (1, 76) $$, 'every costume keeps Pikachu''s Omega Ruby / Alpha Sapphire moves');
+        VALUES (1, 60) $$, 'every costume keeps Pikachu''s Omega Ruby / Alpha Sapphire moves');
 SELECT
     *
 FROM

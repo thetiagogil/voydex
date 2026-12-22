@@ -1729,8 +1729,24 @@ INSERT INTO reference.pokemon_learnsets (
   (26, 2601, 87, 23, NULL, 2, NULL, NULL, 23002166, NULL, 67),
   -- Raichu (Alolan Raichu) - Tera Blast - TM171
   (26, 2601, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 68),
+  -- Raichu (Alolan Raichu) - Charge - Egg
+  (26, 2601, 268, 23, NULL, 5, NULL, NULL, NULL, NULL, 69),
+  -- Raichu (Alolan Raichu) - Disarming Voice - Egg
+  (26, 2601, 574, 23, NULL, 5, NULL, NULL, NULL, NULL, 70),
+  -- Raichu (Alolan Raichu) - Fake Out - Egg
+  (26, 2601, 252, 23, NULL, 5, NULL, NULL, NULL, NULL, 71),
+  -- Raichu (Alolan Raichu) - Flail - Egg
+  (26, 2601, 175, 23, NULL, 5, NULL, NULL, NULL, NULL, 72),
+  -- Raichu (Alolan Raichu) - Present - Egg
+  (26, 2601, 217, 23, NULL, 5, NULL, NULL, NULL, NULL, 73),
+  -- Raichu (Alolan Raichu) - Tickle - Egg
+  (26, 2601, 321, 23, NULL, 5, NULL, NULL, NULL, NULL, 74),
+  -- Raichu (Alolan Raichu) - Volt Tackle - Egg
+  (26, 2601, 344, 23, NULL, 5, NULL, NULL, NULL, NULL, 75),
+  -- Raichu (Alolan Raichu) - Wish - Egg
+  (26, 2601, 273, 23, NULL, 5, NULL, NULL, NULL, NULL, 76),
   -- Raichu (Alolan Raichu) - Psychic - Evolution
-  (26, 2601, 94, 23, NULL, 7, NULL, NULL, NULL, NULL, 69),
+  (26, 2601, 94, 23, NULL, 7, NULL, NULL, NULL, NULL, 77),
   -- Sandshrew - Scratch - Level 1
   (27, 2700, 10, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Sandshrew - Defense Curl - Level 1
@@ -3273,6 +3289,22 @@ INSERT INTO reference.pokemon_learnsets (
   (39, 3900, 76, 23, NULL, 2, NULL, NULL, 23002168, NULL, 84),
   -- Jigglypuff - Tera Blast - TM171
   (39, 3900, 851, 23, NULL, 2, NULL, NULL, 23002171, NULL, 85),
+  -- Jigglypuff - Covet - Egg
+  (39, 3900, 343, 23, NULL, 5, NULL, NULL, NULL, NULL, 86),
+  -- Jigglypuff - Gravity - Egg
+  (39, 3900, 356, 23, NULL, 5, NULL, NULL, NULL, NULL, 87),
+  -- Jigglypuff - Heal Pulse - Egg
+  (39, 3900, 505, 23, NULL, 5, NULL, NULL, NULL, NULL, 88),
+  -- Jigglypuff - Last Resort - Egg
+  (39, 3900, 387, 23, NULL, 5, NULL, NULL, NULL, NULL, 89),
+  -- Jigglypuff - Perish Song - Egg
+  (39, 3900, 195, 23, NULL, 5, NULL, NULL, NULL, NULL, 90),
+  -- Jigglypuff - Present - Egg
+  (39, 3900, 217, 23, NULL, 5, NULL, NULL, NULL, NULL, 91),
+  -- Jigglypuff - Rollout - Egg
+  (39, 3900, 205, 23, NULL, 5, NULL, NULL, NULL, NULL, 92),
+  -- Jigglypuff - Wish - Egg
+  (39, 3900, 273, 23, NULL, 5, NULL, NULL, NULL, NULL, 93),
   -- Wigglytuff - Pound - Level 1
   (40, 4000, 1, 23, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Wigglytuff - Body Slam - Level 1

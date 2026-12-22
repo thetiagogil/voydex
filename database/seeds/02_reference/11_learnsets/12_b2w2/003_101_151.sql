@@ -13,7 +13,7 @@
 -- Table: reference.pokemon_learnsets
 -- Version Group: Black 2 / White 2
 -- Pokémon: #101-#151
--- Rows: 3318
+-- Rows: 3276
 -- Scope: level-up, TM, HM, egg move, and Move Tutor acquisition rows.
 -- Event, transfer, prior-evolution, Dream World, and form-change event sections
 -- are intentionally excluded from this Black 2 / White 2 seed.
@@ -758,46 +758,24 @@ VALUES
   (106, 10600, 249, 12, NULL, 2, NULL, NULL, 12002094, NULL, 46),
   -- Hitmonlee - Strength - HM04
   (106, 10600, 70, 12, NULL, 3, NULL, NULL, 12003004, NULL, 47),
-  -- Hitmonlee - Bullet Punch - Egg Move
-  (106, 10600, 418, 12, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Hitmonlee - Counter - Egg Move
-  (106, 10600, 68, 12, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Hitmonlee - Endure - Egg Move
-  (106, 10600, 203, 12, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Hitmonlee - Feint - Egg Move
-  (106, 10600, 364, 12, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Hitmonlee - Helping Hand - Egg Move
-  (106, 10600, 270, 12, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Hitmonlee - High Jump Kick - Egg Move
-  (106, 10600, 136, 12, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Hitmonlee - Mach Punch - Egg Move
-  (106, 10600, 183, 12, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Hitmonlee - Mind Reader - Egg Move
-  (106, 10600, 170, 12, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Hitmonlee - Pursuit - Egg Move
-  (106, 10600, 228, 12, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Hitmonlee - Rapid Spin - Egg Move
-  (106, 10600, 229, 12, NULL, 5, NULL, NULL, NULL, NULL, 57),
-  -- Hitmonlee - Vacuum Wave - Egg Move
-  (106, 10600, 410, 12, NULL, 5, NULL, NULL, NULL, NULL, 58),
   -- Hitmonlee - Bounce - Move Tutor
-  (106, 10600, 340, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
+  (106, 10600, 340, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 48),
   -- Hitmonlee - Covet - Move Tutor
-  (106, 10600, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
+  (106, 10600, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 49),
   -- Hitmonlee - Helping Hand - Move Tutor
-  (106, 10600, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 61),
+  (106, 10600, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 50),
   -- Hitmonlee - Knock Off - Move Tutor
-  (106, 10600, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 62),
+  (106, 10600, 282, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 51),
   -- Hitmonlee - Low Kick - Move Tutor
-  (106, 10600, 67, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 63),
+  (106, 10600, 67, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 52),
   -- Hitmonlee - Role Play - Move Tutor
-  (106, 10600, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 64),
+  (106, 10600, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 53),
   -- Hitmonlee - Sleep Talk - Move Tutor
-  (106, 10600, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
+  (106, 10600, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 54),
   -- Hitmonlee - Snore - Move Tutor
-  (106, 10600, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
+  (106, 10600, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 55),
   -- Hitmonlee - Superpower - Move Tutor
-  (106, 10600, 276, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
+  (106, 10600, 276, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 56),
   -- Hitmonchan - Revenge - Level 1
   (107, 10700, 279, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Hitmonchan - Comet Punch - Level 1
@@ -3168,56 +3146,40 @@ VALUES
   (124, 12400, 164, 12, NULL, 2, NULL, NULL, 12002090, NULL, 57),
   -- Jynx - Trick Room - TM92
   (124, 12400, 433, 12, NULL, 2, NULL, NULL, 12002092, NULL, 58),
-  -- Jynx - Captivate - Egg Move
-  (124, 12400, 445, 12, NULL, 5, NULL, NULL, NULL, NULL, 59),
-  -- Jynx - Fake Out - Egg Move
-  (124, 12400, 252, 12, NULL, 5, NULL, NULL, NULL, NULL, 60),
-  -- Jynx - Ice Punch - Egg Move
-  (124, 12400, 8, 12, NULL, 5, NULL, NULL, NULL, NULL, 61),
-  -- Jynx - Meditate - Egg Move
-  (124, 12400, 96, 12, NULL, 5, NULL, NULL, NULL, NULL, 62),
-  -- Jynx - Miracle Eye - Egg Move
-  (124, 12400, 357, 12, NULL, 5, NULL, NULL, NULL, NULL, 63),
-  -- Jynx - Nasty Plot - Egg Move
-  (124, 12400, 417, 12, NULL, 5, NULL, NULL, NULL, NULL, 64),
-  -- Jynx - Wake-Up Slap - Egg Move
-  (124, 12400, 358, 12, NULL, 5, NULL, NULL, NULL, NULL, 65),
-  -- Jynx - Wish - Egg Move
-  (124, 12400, 273, 12, NULL, 5, NULL, NULL, NULL, NULL, 66),
   -- Jynx - Covet - Move Tutor
-  (124, 12400, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
+  (124, 12400, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
   -- Jynx - Drain Punch - Move Tutor
-  (124, 12400, 409, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
+  (124, 12400, 409, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
   -- Jynx - Heal Bell - Move Tutor
-  (124, 12400, 215, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
+  (124, 12400, 215, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 61),
   -- Jynx - Helping Hand - Move Tutor
-  (124, 12400, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
+  (124, 12400, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 62),
   -- Jynx - Hyper Voice - Move Tutor
-  (124, 12400, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
+  (124, 12400, 304, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 63),
   -- Jynx - Ice Punch - Move Tutor
-  (124, 12400, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
+  (124, 12400, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 64),
   -- Jynx - Icy Wind - Move Tutor
-  (124, 12400, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
+  (124, 12400, 196, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
   -- Jynx - Magic Coat - Move Tutor
-  (124, 12400, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
+  (124, 12400, 277, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
   -- Jynx - Magic Room - Move Tutor
-  (124, 12400, 478, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
+  (124, 12400, 478, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
   -- Jynx - Recycle - Move Tutor
-  (124, 12400, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 76),
+  (124, 12400, 278, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
   -- Jynx - Role Play - Move Tutor
-  (124, 12400, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 77),
+  (124, 12400, 272, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
   -- Jynx - Signal Beam - Move Tutor
-  (124, 12400, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 78),
+  (124, 12400, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
   -- Jynx - Skill Swap - Move Tutor
-  (124, 12400, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 79),
+  (124, 12400, 285, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 71),
   -- Jynx - Sleep Talk - Move Tutor
-  (124, 12400, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 80),
+  (124, 12400, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 72),
   -- Jynx - Snore - Move Tutor
-  (124, 12400, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 81),
+  (124, 12400, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 73),
   -- Jynx - Trick - Move Tutor
-  (124, 12400, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 82),
+  (124, 12400, 271, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 74),
   -- Jynx - Zen Headbutt - Move Tutor
-  (124, 12400, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 83),
+  (124, 12400, 428, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 75),
   -- Electabuzz - Quick Attack - Level 1
   (125, 12500, 98, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Electabuzz - Leer - Level 1
@@ -3310,54 +3272,32 @@ VALUES
   (125, 12500, 249, 12, NULL, 2, NULL, NULL, 12002094, NULL, 45),
   -- Electabuzz - Strength - HM04
   (125, 12500, 70, 12, NULL, 3, NULL, NULL, 12003004, NULL, 46),
-  -- Electabuzz - Barrier - Egg Move
-  (125, 12500, 112, 12, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Electabuzz - Cross Chop - Egg Move
-  (125, 12500, 238, 12, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Electabuzz - Dynamic Punch - Egg Move
-  (125, 12500, 223, 12, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Electabuzz - Feint - Egg Move
-  (125, 12500, 364, 12, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Electabuzz - Fire Punch - Egg Move
-  (125, 12500, 7, 12, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Electabuzz - Focus Punch - Egg Move
-  (125, 12500, 264, 12, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Electabuzz - Hammer Arm - Egg Move
-  (125, 12500, 359, 12, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Electabuzz - Ice Punch - Egg Move
-  (125, 12500, 8, 12, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Electabuzz - Karate Chop - Egg Move
-  (125, 12500, 2, 12, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Electabuzz - Meditate - Egg Move
-  (125, 12500, 96, 12, NULL, 5, NULL, NULL, NULL, NULL, 56),
-  -- Electabuzz - Rolling Kick - Egg Move
-  (125, 12500, 27, 12, NULL, 5, NULL, NULL, NULL, NULL, 57),
   -- Electabuzz - Covet - Move Tutor
-  (125, 12500, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 58),
+  (125, 12500, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 47),
   -- Electabuzz - Dual Chop - Move Tutor
-  (125, 12500, 530, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
+  (125, 12500, 530, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 48),
   -- Electabuzz - Electroweb - Move Tutor
-  (125, 12500, 527, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
+  (125, 12500, 527, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 49),
   -- Electabuzz - Fire Punch - Move Tutor
-  (125, 12500, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 61),
+  (125, 12500, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 50),
   -- Electabuzz - Helping Hand - Move Tutor
-  (125, 12500, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 62),
+  (125, 12500, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 51),
   -- Electabuzz - Ice Punch - Move Tutor
-  (125, 12500, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 63),
+  (125, 12500, 8, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 52),
   -- Electabuzz - Iron Tail - Move Tutor
-  (125, 12500, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 64),
+  (125, 12500, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 53),
   -- Electabuzz - Low Kick - Move Tutor
-  (125, 12500, 67, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
+  (125, 12500, 67, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 54),
   -- Electabuzz - Magnet Rise - Move Tutor
-  (125, 12500, 393, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
+  (125, 12500, 393, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 55),
   -- Electabuzz - Signal Beam - Move Tutor
-  (125, 12500, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 67),
+  (125, 12500, 324, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 56),
   -- Electabuzz - Sleep Talk - Move Tutor
-  (125, 12500, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 68),
+  (125, 12500, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 57),
   -- Electabuzz - Snore - Move Tutor
-  (125, 12500, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 69),
+  (125, 12500, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 58),
   -- Electabuzz - Thunder Punch - Move Tutor
-  (125, 12500, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 70),
+  (125, 12500, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
   -- Magmar - Smog - Level 1
   (126, 12600, 123, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Magmar - Leer - Level 1
@@ -3446,50 +3386,26 @@ VALUES
   (126, 12600, 249, 12, NULL, 2, NULL, NULL, 12002094, NULL, 43),
   -- Magmar - Strength - HM04
   (126, 12600, 70, 12, NULL, 3, NULL, NULL, 12003004, NULL, 44),
-  -- Magmar - Barrier - Egg Move
-  (126, 12600, 112, 12, NULL, 5, NULL, NULL, NULL, NULL, 45),
-  -- Magmar - Belly Drum - Egg Move
-  (126, 12600, 187, 12, NULL, 5, NULL, NULL, NULL, NULL, 46),
-  -- Magmar - Cross Chop - Egg Move
-  (126, 12600, 238, 12, NULL, 5, NULL, NULL, NULL, NULL, 47),
-  -- Magmar - Dynamic Punch - Egg Move
-  (126, 12600, 223, 12, NULL, 5, NULL, NULL, NULL, NULL, 48),
-  -- Magmar - Flare Blitz - Egg Move
-  (126, 12600, 394, 12, NULL, 5, NULL, NULL, NULL, NULL, 49),
-  -- Magmar - Focus Energy - Egg Move
-  (126, 12600, 116, 12, NULL, 5, NULL, NULL, NULL, NULL, 50),
-  -- Magmar - Iron Tail - Egg Move
-  (126, 12600, 231, 12, NULL, 5, NULL, NULL, NULL, NULL, 51),
-  -- Magmar - Karate Chop - Egg Move
-  (126, 12600, 2, 12, NULL, 5, NULL, NULL, NULL, NULL, 52),
-  -- Magmar - Mach Punch - Egg Move
-  (126, 12600, 183, 12, NULL, 5, NULL, NULL, NULL, NULL, 53),
-  -- Magmar - Mega Punch - Egg Move
-  (126, 12600, 5, 12, NULL, 5, NULL, NULL, NULL, NULL, 54),
-  -- Magmar - Screech - Egg Move
-  (126, 12600, 103, 12, NULL, 5, NULL, NULL, NULL, NULL, 55),
-  -- Magmar - Thunder Punch - Egg Move
-  (126, 12600, 9, 12, NULL, 5, NULL, NULL, NULL, NULL, 56),
   -- Magmar - Covet - Move Tutor
-  (126, 12600, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 57),
+  (126, 12600, 343, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 45),
   -- Magmar - Dual Chop - Move Tutor
-  (126, 12600, 530, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 58),
+  (126, 12600, 530, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 46),
   -- Magmar - Fire Punch - Move Tutor
-  (126, 12600, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 59),
+  (126, 12600, 7, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 47),
   -- Magmar - Heat Wave - Move Tutor
-  (126, 12600, 257, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 60),
+  (126, 12600, 257, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 48),
   -- Magmar - Helping Hand - Move Tutor
-  (126, 12600, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 61),
+  (126, 12600, 270, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 49),
   -- Magmar - Iron Tail - Move Tutor
-  (126, 12600, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 62),
+  (126, 12600, 231, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 50),
   -- Magmar - Low Kick - Move Tutor
-  (126, 12600, 67, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 63),
+  (126, 12600, 67, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 51),
   -- Magmar - Sleep Talk - Move Tutor
-  (126, 12600, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 64),
+  (126, 12600, 214, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 52),
   -- Magmar - Snore - Move Tutor
-  (126, 12600, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 65),
+  (126, 12600, 173, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 53),
   -- Magmar - Thunder Punch - Move Tutor
-  (126, 12600, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 66),
+  (126, 12600, 9, 12, NULL, 6, NULL, NULL, NULL, 'Black 2 / White 2 Move Tutor.', 54),
   -- Pinsir - Vise Grip - Level 1
   (127, 12700, 11, 12, NULL, 1, 1, NULL, NULL, NULL, 1),
   -- Pinsir - Focus Energy - Level 1
