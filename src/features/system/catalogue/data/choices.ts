@@ -9,6 +9,7 @@ export const choices: CatalogueFamily = {
     {
       id: "segmented-control",
       job: "One of a few",
+      also: ["tabs", "switcher"],
       names: ["SegmentedControl"],
       options: [
         "`pills` separate white pills (filters, scope pickers)",
@@ -59,6 +60,7 @@ export const choices: CatalogueFamily = {
     {
       id: "switch",
       job: "On or off",
+      also: ["toggle"],
       names: ["Switch"],
       options: [
         "Pill switch, the blue when on",

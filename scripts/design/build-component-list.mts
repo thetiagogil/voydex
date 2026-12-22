@@ -52,7 +52,7 @@ const outdated = files.filter(({ file, text }) => read(file) !== text);
 const known = new Set(files.map(({ file }) => path.basename(file)));
 const strays = fs
   .readdirSync(path.join(rootDir, listDir))
-  .filter((name) => !known.has(name))
+  .filter((name) => name.endsWith(".md") && !known.has(name))
   .map((name) => path.join(listDir, name));
 
 if (isCheck) {

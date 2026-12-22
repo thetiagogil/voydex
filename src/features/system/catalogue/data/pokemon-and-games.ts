@@ -35,7 +35,7 @@ export const pokemonAndGames: CatalogueFamily = {
         "`missing`, `past` and pending states",
       ],
       phone:
-        "A narrow card says its name at 13px and its types as icons alone. A team's grid is three across from 360px, two below that. The Collection's is two across, three from 640px.",
+        "A narrow card says its name at 13px and its types as icons alone. A team's grid is three across from 360px, two below that. The Collection's is two across, three from 640px, then as many as fit from 768px.",
       never: ["A `PokemonCard` for one of yours"],
     },
     {

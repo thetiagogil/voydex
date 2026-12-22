@@ -9,6 +9,7 @@ export const overlays: CatalogueFamily = {
     {
       id: "overlay-sheet",
       job: "A side or bottom sheet",
+      also: ["drawer", "side panel"],
       names: ["OverlaySheet"],
       options: [
         "`size` `sm` 480, `md` 560, `lg` 640, `xl` 860px from 1024px",
@@ -21,11 +22,13 @@ export const overlays: CatalogueFamily = {
     {
       id: "overlay-dialog",
       job: "A centred dialog",
+      also: ["modal", "popup"],
       names: ["OverlayDialog"],
       options: [
         "`size` `sm` 384, `md` 448, `lg` 512, `xl` 720, `2xl` 880px, `full`",
       ],
-      phone: "Stays a centred dialog, 16px in from the screen's edges.",
+      phone:
+        "Stays a centred dialog, 16px in from the screen's edges. With `fullScreenOnPhone` it fills the screen below 640px, the close button above the content.",
       never: ["`DialogContent` used directly"],
     },
     {
@@ -42,6 +45,7 @@ export const overlays: CatalogueFamily = {
     {
       id: "alert-dialog",
       job: "A confirm that asks before something can't be undone",
+      also: ["confirmation"],
       names: [
         "AlertDialog",
         "AlertDialogContent",
@@ -145,6 +149,7 @@ export const overlays: CatalogueFamily = {
     {
       id: "toaster",
       job: "A toast",
+      also: ["notification", "snackbar"],
       names: ["Toaster"],
       use: "`Toaster` (mounted once), `sonner`'s `toast`",
       options: ["48px, white, the status in its icon only"],

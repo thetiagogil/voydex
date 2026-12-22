@@ -13,6 +13,13 @@ describe("searchCatalogue", () => {
     ["choose a date", "date-picker"],
     ["type a password", "password-input"],
     ["a list's search", "search-control"],
+    ["a text field", "input"],
+    ["empty list", "empty-state"],
+    ["tabs", "segmented-control"],
+    ["toggle", "switch"],
+    ["modal", "overlay-dialog"],
+    ["a toast notification", "toaster"],
+    ["dropdown select", "select-control"],
   ])("finds the piece for a job: %s", (query, id) => {
     expect(find(query)[0]).toBe(id);
   });
@@ -20,6 +27,11 @@ describe("searchCatalogue", () => {
   it("finds a component by its name, whole or in words", () => {
     expect(find("TextLink")[0]).toBe("text-link");
     expect(find("text link")[0]).toBe("text-link");
+    expect(find("a button").slice(0, 3)).toEqual([
+      "main-button",
+      "button",
+      "button-link",
+    ]);
     /* One of the parts a row names. */
     expect(find("TipRow")[0]).toBe("tip-card");
   });

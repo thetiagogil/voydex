@@ -37,7 +37,7 @@ export const mainline: CatalogueFamily = {
       names: ["TeamStrip"],
       options: ["`strip` six in a row", "open slots dashed"],
       phone:
-        "`board` keeps three across, 6px apart below 640px and 8px above. `strip` is the same.",
+        "`strip` stays six across, 6px apart. `board` stays three across, 6px apart below 640px and 8px above.",
       never: ["Avatars laid out by hand"],
     },
     {

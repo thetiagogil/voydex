@@ -140,6 +140,7 @@ export const page: CatalogueFamily = {
     {
       id: "page-loading-state",
       job: "A page loading",
+      also: ["skeleton"],
       names: ["PageLoadingState"],
       options: ["On the band or under a head that stays"],
       phone: "Same on a phone.",

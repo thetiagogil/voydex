@@ -9,6 +9,7 @@ export const tips: CatalogueFamily = {
     {
       id: "icon-tip",
       job: "A bare name or short reason on hover and focus",
+      also: ["tooltip"],
       names: ["IconTip"],
       options: ["A white tag"],
       phone:

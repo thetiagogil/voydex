@@ -39,10 +39,15 @@ const toWords = (text: string) =>
     .filter((word) => word && !fillerWords.has(word))
     .map(toStem);
 
-const joinedName = (text: string) => toPlain(text).replace(/[^a-z0-9]/g, "");
+/* "a Button" names `Button`, and "text link" names `TextLink`. */
+const joinedName = (text: string) =>
+  toPlain(text)
+    .split(/[^a-z0-9]+/)
+    .filter((word) => !fillerWords.has(word))
+    .join("");
 
 /* What a word found in each part of a row is worth. */
-const weights = { job: 5, name: 4, options: 1 } as const;
+const weights = { job: 5, name: 4, parts: 1.5, options: 1 } as const;
 
 const scoreWord = (
   word: string,
@@ -68,8 +73,8 @@ const isPrimitive = (entry: CatalogueEntry) => /\bprimitive\b/i.test(entry.job);
  * The rows that best fit the words of a job, a component's name or an
  * option, best first. A word few rows hold says more than one many do, and
  * a row must hold at least half the words asked for, so a stray shared word
- * is no match. A component's exact name comes first, and a primitive after
- * the piece that wraps it.
+ * is no match. A component's exact name comes first, then a name among a
+ * row's parts, then a job in its own words, and a primitive after the piece that wraps it.
  */
 export const searchCatalogue = (
   catalogue: readonly CatalogueFamily[],
@@ -83,8 +88,10 @@ export const searchCatalogue = (
   const rows = catalogue.flatMap((family) =>
     family.entries.map((entry) => {
       const parts = {
-        job: toWords(entry.job),
-        name: toWords(entry.names.join(" ") || (entry.use ?? "")),
+        job: toWords([entry.job, ...(entry.also ?? [])].join(" ")),
+        name: toWords(entry.names[0] ?? entry.use ?? ""),
+        /* A family of parts (`ComboboxEmpty`) says little about its job. */
+        parts: toWords(entry.names.slice(1).join(" ")),
         options: toWords(entry.options.join(" ")),
       };
 
@@ -114,13 +121,18 @@ export const searchCatalogue = (
         (name) => joinedName(name) === wholeName,
       );
 
+      const isWholeJob = [entry.job, ...(entry.also ?? [])].some(
+        (job) => toWords(job).join(" ") === toWords(query).join(" "),
+      );
+      /* A name's own rows stay in the list's order, main piece first. */
+      const nameScore = named === 0 ? 2000 : named > 0 ? 1000 : 0;
+
       return {
         entry,
         family,
-        /* The component a row is about, then one of its parts. */
         score: isPrimitive(entry)
           ? wordScore * 0.75
-          : wordScore + (named === 0 ? 1000 : named > 0 ? 500 : 0),
+          : nameScore || (isWholeJob ? 500 : 0) + wordScore,
       };
     })
     .filter(({ score }) => score > 0)

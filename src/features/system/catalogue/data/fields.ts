@@ -44,6 +44,7 @@ export const fields: CatalogueFamily = {
     {
       id: "input",
       job: "Type a line",
+      also: ["text field", "text box"],
       names: ["Input"],
       options: [
         "48px pill",
@@ -65,6 +66,7 @@ export const fields: CatalogueFamily = {
     {
       id: "textarea",
       job: "Type a paragraph",
+      also: ["multiline text field"],
       names: ["Textarea"],
       options: [
         "Grows with its words from 96px, 24px corners",
@@ -107,6 +109,7 @@ export const fields: CatalogueFamily = {
     {
       id: "select-control",
       job: "Choose one from a list",
+      also: ["dropdown"],
       names: ["SelectControl"],
       options: [
         "Options with `icon`, `description`, `info`",
@@ -142,6 +145,7 @@ export const fields: CatalogueFamily = {
     {
       id: "combobox",
       job: "Choose from a long list with typing",
+      also: ["autocomplete", "typeahead"],
       names: [
         "Combobox",
         "ComboboxTrigger",

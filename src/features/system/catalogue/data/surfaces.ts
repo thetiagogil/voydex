@@ -58,6 +58,7 @@ export const surfaces: CatalogueFamily = {
     {
       id: "fold-panel",
       job: "A part that folds open",
+      also: ["accordion", "collapsible"],
       names: ["FoldPanel", "FoldToggle", "FoldHead", "FoldsOpenProvider"],
       options: ["Grows open, then its content fades in"],
       phone: "Same on a phone.",
@@ -106,6 +107,7 @@ export const surfaces: CatalogueFamily = {
     {
       id: "empty-state",
       job: "Nothing here yet",
+      also: ["empty list", "no results"],
       names: ["EmptyState"],
       options: [
         "Optional Pokémon on grass and up to two actions",

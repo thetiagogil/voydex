@@ -5,6 +5,8 @@ export type CatalogueEntry = {
   /* Its address in the gallery and its sample's key, unique in the catalogue. */
   id: string;
   job: string;
+  /* Other words people search this job by ("modal"), for the search alone. */
+  also?: readonly string[];
   /* The components that do the job, the main one first. None for a class. */
   names: readonly string[];
   /* The same names in words, where a bare list doesn't say how to use them. */

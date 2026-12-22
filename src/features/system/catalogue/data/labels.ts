@@ -9,6 +9,7 @@ export const labels: CatalogueFamily = {
     {
       id: "badge",
       job: "A label that names something",
+      also: ["pill", "tag"],
       names: ["Badge"],
       options: [
         "`neutral` white with a thin line",
