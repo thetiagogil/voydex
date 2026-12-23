@@ -136,7 +136,7 @@ export const rows: CatalogueFamily = {
       names: ["RangeHeading"],
       options: ["Count line and quiet actions such as Mark all"],
       phone:
-        '`size="sm"` is one tight line for a phone\'s long list. The rest only wraps.',
+        '`size="sm"` is one tight line for a phone\'s long list, `countBelow` puts the count under a long title. The rest only wraps.',
       never: ["A hand-built list heading"],
     },
   ],

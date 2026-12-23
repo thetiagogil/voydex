@@ -1139,7 +1139,8 @@ layout. The look is the same Center look.
   room. The team always shows its six places, and the first open one is the card
   that adds a Pokémon. The reserve is the same cards with one card that
   adds to it, never a row of empty places, and it stays away until the
-  Play has a Pokémon (`getTeamRosterLayout`, the same on the computer).
+  Play has a Pokémon (`getTeamRosterLayout`). It is the computer's own
+  section (`TeamRosterSection`), its grid changing by width.
   The ones that left fold under Past members, the same cards in white. A
   Pokémon of yours opens one tall sheet of quick edits
   (`TeamMemberQuickSheet`): its name stays beside the close, its level has
@@ -1205,7 +1206,9 @@ layout. The look is the same Center look.
   area on one page, with nothing to hide. An area is tiles five across where a number or a
   letter tells its collectibles apart (Alolan Diglett, Unown), rows you
   tick where each has a place or something it needs (a dashed ring while
-  missing, the solid blue once found, the whole row the tap). A single
+  missing, the solid blue once found, the whole row the tap). It is the
+  computer's own checklist (`CollectibleEntriesSection`): the open area and
+  Hide collected are its area and Missing filters. A single
   tick shows no toast there: tapping it again undoes it.
 - **Every list on a phone is the same row** (`ListFilters`, `ListBand`):
   the search and the Filters icon under the red bar, pinned as the list

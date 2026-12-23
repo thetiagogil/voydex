@@ -48,7 +48,10 @@ export const ListWithPanel = ({
   return (
     <div
       data-slot="list-with-panel"
-      className={cn("grid items-start gap-x-6 gap-y-4", listWidths[listWidth])}
+      className={cn(
+        "grid items-start gap-x-6 gap-y-3 md:gap-y-4",
+        listWidths[listWidth],
+      )}
     >
       {head ? (
         <div
