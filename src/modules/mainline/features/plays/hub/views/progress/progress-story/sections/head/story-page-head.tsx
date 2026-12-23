@@ -158,7 +158,8 @@ export const StoryViewSwitch = ({
         value: "map",
       },
     ]}
-    size="sm"
+    /* A phone's own line is a full 44px tap. Beside the count it stays small. */
+    size={fullWidth ? "md" : "sm"}
     value={value}
     variant="segment"
   />
