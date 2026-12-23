@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
-import { pgliteBundleAddress } from "./scripts/database/pglite-bundle.mjs";
+import {
+  olderPgliteBundleAddress,
+  pgliteBundleAddress,
+} from "./scripts/database/pglite-bundle.mjs";
 
 const nextConfig: NextConfig = {
   /* Keep `next dev` from writing its own block into CLAUDE.md. */
@@ -12,8 +15,11 @@ const nextConfig: NextConfig = {
    */
   output: "export",
   compiler: {
-    /* Where the device database reads PGlite's gzipped bundle. */
-    define: { __PGLITE_BUNDLE__: pgliteBundleAddress() },
+    /* Where the device database reads PGlite's gzipped bundles. */
+    define: {
+      __OLDER_PGLITE_BUNDLE__: olderPgliteBundleAddress(),
+      __PGLITE_BUNDLE__: pgliteBundleAddress(),
+    },
   },
   /* Images come from the voydex-assets site as they are. */
   images: { unoptimized: true },
