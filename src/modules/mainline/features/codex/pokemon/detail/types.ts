@@ -63,6 +63,8 @@ export type ResolvedPokemonDetailScope = {
   }[];
   generationPokedexEntries: PokemonDetailGenerationPokedexEntry[];
   learnsets: PokemonLearnsetSummary[];
+  /* The open form's base stats aren't the same in all the generation's games. */
+  statsDifferByGame: boolean;
   mechanics: GameMechanicsProfile;
   pokedexEntries: PokemonPokedexSummary[];
   versionGroup: PokemonDetailVersionGroupScope;

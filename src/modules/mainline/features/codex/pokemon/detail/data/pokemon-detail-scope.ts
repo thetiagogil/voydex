@@ -83,6 +83,30 @@ const withGameBaseStats = (
   return { ...form, attributes };
 };
 
+const BASE_STAT_KEYS = [
+  "base_attack",
+  "base_defense",
+  "base_hp",
+  "base_special_attack",
+  "base_special_defense",
+  "base_speed",
+] as const;
+
+/* Whether any of the generation's games gives the form stats of its own. */
+const getStatsDifferByGame = (
+  form: PokemonGenerationFormSummary | null,
+  data: PokemonDetailData,
+  versionGroups: PokemonDetailVersionGroupScope[],
+) => {
+  const statsByGroup = versionGroups.map((scope) => {
+    const attributes = withGameBaseStats(form, data, scope)?.attributes;
+
+    return BASE_STAT_KEYS.map((key) => attributes?.[key]).join();
+  });
+
+  return new Set(statsByGroup).size > 1;
+};
+
 /*
  * Reads the entry in one base version group (Sword and Shield, its
  * expansions included). Null when the Pokémon doesn't exist yet in that
@@ -111,11 +135,8 @@ export const resolvePokemonDetailScope = (
             return link.formId === candidate.form.id;
           });
         });
-    const form = withGameBaseStats(
-      getDefaultForm(forms, params.form),
-      data,
-      versionGroup,
-    );
+    const generationForm = getDefaultForm(forms, params.form);
+    const form = withGameBaseStats(generationForm, data, versionGroup);
     // A battle form's rows are those of the stored form that reaches it.
     const rowsFormIn = (scope: PokemonDetailVersionGroupScope) =>
       getRowsForm(generation, scope, form);
@@ -184,6 +205,11 @@ export const resolvePokemonDetailScope = (
         }));
       }),
       learnsets,
+      statsDifferByGame: getStatsDifferByGame(
+        generationForm,
+        data,
+        versionGroups,
+      ),
       mechanics: resolveVersionGroupMechanics({
         gameIds: versionGroup.games.map((game) => game.id),
         generationId: generation.generation.id,
