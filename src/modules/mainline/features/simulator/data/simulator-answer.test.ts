@@ -15,7 +15,11 @@ const fighter = (
   name: string,
   assumed: SimulatorFighter["assumed"] = [],
 ): SimulatorFighter =>
-  ({ assumed, name, side: { name } }) as unknown as SimulatorFighter;
+  ({
+    assumed,
+    name,
+    side: { name, picker: "player" },
+  }) as unknown as SimulatorFighter;
 
 describe("simulatorAnswerSteps", () => {
   it("fights every pair one on one, then the whole battle", () => {
@@ -30,6 +34,28 @@ describe("simulatorAnswerSteps", () => {
 
     expect(answer).toEqual({ duels: [[0.5, 0.5]], team: 0.8 });
     expect(team).toHaveBeenCalledOnce();
+  });
+
+  it("lets their side pick its next too, unless it is one of the game's trainers", () => {
+    const team = vi.fn((...sides: unknown[]) => (sides.length ? 0.5 : 0));
+    const yours = [fighter("a"), fighter("b")];
+    const players = [fighter("c"), fighter("d")];
+    const leader = players.map((one) => ({
+      ...one,
+      side: { ...one.side, picker: "smart-trainer" },
+    })) as SimulatorFighter[];
+    const run = (theirs: SimulatorFighter[]) =>
+      runSteps(
+        simulatorAnswerSteps({ theirs, yours }, { duel: () => 0.5, team }),
+      );
+
+    run(players);
+    run(leader);
+
+    expect(team.mock.calls.map((call) => call[2])).toEqual([
+      { theirsPick: "best" },
+      { theirsPick: "order" },
+    ]);
   });
 
   it("answers one against one with its only fight", () => {

@@ -79,7 +79,7 @@ export const SimulatorAssumedSection = ({
       sends its best answer next.{" "}
       {hasGameTrainer
         ? "Their side keeps its order and plays the way the game's trainers do."
-        : "Their side keeps its order and always uses its strongest hit."}{" "}
+        : "Their side plays the same way."}{" "}
       Nobody switches mid-fight or uses items from the Bag.
       {specials.length
         ? ` Only the game's own opponents use ${specials.join(" or ")}.`

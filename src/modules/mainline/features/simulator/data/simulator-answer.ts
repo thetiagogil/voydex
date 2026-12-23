@@ -18,6 +18,13 @@ export type SimulatorAnswer = {
 };
 
 /*
+ * A team with one of the game's own trainers' Pokémon comes out in its
+ * order, as in the games. Any other team picks its next the way yours does.
+ */
+export const keepsItsOrder = (fighters: readonly SimulatorFighter[]) =>
+  fighters.some((fighter) => fighter.side.picker !== "player");
+
+/*
  * The answer a fight at a time, so the page stays responsive. Null while a
  * side is empty. One against one is a single fight, asked once, so the
  * battle and its only matchup never disagree.
@@ -49,6 +56,7 @@ export function* simulatorAnswerSteps(
       : estimator.team(
           yours.map((fighter) => fighter.side),
           theirs.map((fighter) => fighter.side),
+          { theirsPick: keepsItsOrder(theirs) ? "order" : "best" },
         );
 
   return { duels, team };
