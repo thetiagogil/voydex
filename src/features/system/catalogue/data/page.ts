@@ -53,7 +53,11 @@ export const page: CatalogueFamily = {
       id: "section-head",
       job: "A section's title over its card",
       names: ["SectionHead"],
-      options: ["Plain letters on the wall", "a quiet tool at the end"],
+      options: [
+        "Plain letters on the wall",
+        "a quiet tool at the end",
+        "`size` `lg` for the front page's sections: a page's title size over a paragraph",
+      ],
       phone: "The `aside` hides under 560px.",
       never: ["A filled pill title", "a title inside the card"],
     },

@@ -278,7 +278,11 @@ const readSurfaceMisses = (page: Page) =>
         ? [...corners(card, 24), ...paddings(card, [0, 16])]
         : [...corners(card, 32), ...paddings(card, [0, side])];
     });
-    each("section-head", (head) => titleOf(head, isWide ? 22 : 20));
+    each("section-head", (head) =>
+      head.getAttribute("data-size") === "lg"
+        ? titleOf(head, isWide ? 36 : 28)
+        : titleOf(head, isWide ? 22 : 20),
+    );
     each("settings-row", (row) => [
       ["padding-top", px(row, "padding-top"), [14]],
       ["padding-bottom", px(row, "padding-bottom"), [14]],

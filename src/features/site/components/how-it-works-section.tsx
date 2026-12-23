@@ -14,9 +14,9 @@ import {
   StartAPlayStage,
 } from "@/features/site/components/intro/intro-stages";
 import { PokemonRender } from "@/features/site/components/pokemon-render";
-import { SiteSectionHead } from "@/features/site/components/site-section-head";
 import { StepNumber } from "@/shared/components/labels/step-number";
 import { stepPartners } from "@/features/site/data/intro-showcase";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { Card } from "@/shared/components/ui/card";
 
 type HowItWorksSectionProps = {
@@ -101,10 +101,12 @@ export const HowItWorksSection = ({ art, playArt }: HowItWorksSectionProps) => (
     tabIndex={-1}
     className="scroll-mt-6 outline-none"
   >
-    <SiteSectionHead
-      id="how-it-works-title"
+    <SectionHead
+      size="lg"
+      className="mb-5 sm:mb-7"
+      titleId="how-it-works-title"
       title="How it works"
-      text="Every playthrough gets its own Play, so you can put the game down for months and still know exactly where you were."
+      description="Every playthrough gets its own Play, so you can put the game down for months and still know exactly where you were."
     />
     <div className="grid gap-x-6 gap-y-18 pt-13 sm:pt-15 lg:grid-cols-3">
       <StepCard

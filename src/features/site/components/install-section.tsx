@@ -1,7 +1,7 @@
 import { frontPageSections } from "@/config/routes";
-import { SiteSectionHead } from "@/features/site/components/site-section-head";
 import { StepNumber } from "@/shared/components/labels/step-number";
 import { LogoMark } from "@/shared/components/labels/logo-mark";
+import { SectionHead } from "@/shared/components/page/section-head";
 import { Card } from "@/shared/components/ui/card";
 
 const installWays = [
@@ -60,10 +60,12 @@ export const InstallSection = () => (
     tabIndex={-1}
     className="scroll-mt-6 outline-none"
   >
-    <SiteSectionHead
-      id="install-title"
+    <SectionHead
+      size="lg"
+      className="mb-5 sm:mb-7"
+      titleId="install-title"
       title="Install"
-      text="Add Voydex to your Home Screen and it opens like any other app, offline too."
+      description="Add Voydex to your Home Screen and it opens like any other app, offline too."
     />
     <Card className="grid items-center gap-x-10 gap-y-6 md:grid-cols-[auto_minmax(0,1fr)]">
       {/* A phone is already holding what the picture shows. */}

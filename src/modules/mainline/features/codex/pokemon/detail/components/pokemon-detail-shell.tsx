@@ -15,7 +15,7 @@ import { PokemonDetailLearnsetsCard } from "@/modules/mainline/features/codex/po
 import { PokemonDetailPokedexNumbersCard } from "@/modules/mainline/features/codex/pokemon/detail/sections/pokedex-numbers/pokemon-detail-pokedex-numbers-card";
 import { getPokemonDetailPokedexNumbers } from "@/modules/mainline/features/codex/pokemon/detail/sections/pokedex-numbers/pokemon-detail-pokedex-numbers-model";
 import { PokemonDetailSectionBar } from "@/modules/mainline/features/codex/pokemon/detail/components/pokemon-detail-section-bar";
-import { PokemonDetailHead } from "@/modules/mainline/features/codex/pokemon/detail/components/pokemon-detail-head";
+import { PokemonDetailTrail } from "@/modules/mainline/features/codex/pokemon/detail/components/pokemon-detail-trail";
 import { PokemonDetailStatsCard } from "@/modules/mainline/features/codex/pokemon/detail/sections/stats/pokemon-detail-stats-card";
 import { getPokemonDetailStats } from "@/modules/mainline/features/codex/pokemon/detail/sections/stats/pokemon-detail-stats-model";
 import { getFormFemaleRatioEighths } from "@/modules/mainline/features/codex/pokemon/detail/utils/pokemon-detail-gender-ratio";
@@ -364,7 +364,7 @@ export const PokemonDetailShell = ({
         type={typeSlug}
       >
         <PageBand>
-          <PokemonDetailHead
+          <PokemonDetailTrail
             activePokemon={{ name: data.species.name, slug: data.species.slug }}
             activeVersionGroupSlug={activeVersionGroup.slug}
             gameNames={scope.generationLearnsets.flatMap(

@@ -50,6 +50,11 @@ export type SectionHeadProps = {
   icon?: AppIconComponent;
   /* The trailing link onward (v3 `.more`). */
   more?: SectionMoreLinkProps;
+  /*
+   * `lg` for a page read from top to bottom, such as the front page: a
+   * page's title size, over a paragraph instead of a note.
+   */
+  size?: "default" | "lg";
   title: ReactNode;
   titleClassName?: string;
   /* Give the section `aria-labelledby={titleId}`. */
@@ -70,15 +75,18 @@ export const SectionHead = ({
   headingLevel = 2,
   icon,
   more,
+  size = "default",
   title,
   titleClassName,
   titleId,
 }: SectionHeadProps) => {
   const Heading = headingLevel === 3 ? "h3" : "h2";
+  const isLarge = size === "lg";
 
   return (
     <div
       data-slot="section-head"
+      data-size={size}
       className={cn(
         /*
          * Actions too wide to share the title's line drop under it. A
@@ -95,11 +103,17 @@ export const SectionHead = ({
           </IconDisc>
         ) : null}
 
-        <div className="flex min-w-0 flex-col gap-1">
+        <div
+          className={cn("flex min-w-0 flex-col", isLarge ? "gap-2" : "gap-1")}
+        >
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
             <Heading
               id={titleId}
-              className={cn("text-ink title-section", titleClassName)}
+              className={cn(
+                "text-ink",
+                isLarge ? "title-page" : "title-section",
+                titleClassName,
+              )}
             >
               {title}
             </Heading>
@@ -114,7 +128,16 @@ export const SectionHead = ({
           </div>
 
           {description ? (
-            <div className="copy-note text-ink-2">{description}</div>
+            <div
+              className={cn(
+                "text-ink-2",
+                isLarge
+                  ? "copy-body sm:text-17 max-w-[38em] leading-relaxed"
+                  : "copy-note",
+              )}
+            >
+              {description}
+            </div>
           ) : null}
         </div>
       </div>

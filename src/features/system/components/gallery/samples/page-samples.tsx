@@ -63,6 +63,19 @@ const SectionHeadSample = () => (
         action={<Button variant="secondary">Edit</Button>}
       />
     </Specimen>
+    <Specimen
+      label="SectionHead lg"
+      note="A section of the front page, over its cards"
+      ground="ground"
+      className="items-stretch"
+    >
+      <SectionHead
+        className="w-full"
+        size="lg"
+        title="Install"
+        description="Add Voydex to your Home Screen and it opens like any other app, offline too."
+      />
+    </Specimen>
   </>
 );
 
