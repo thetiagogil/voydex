@@ -5,7 +5,6 @@
 
 /* Copies from before the check, each group with the issue that merges it. */
 export const known = [
-  { issue: 592, pieces: ["PokemonDetailHead", "SiteSectionHead"] },
   { issue: 593, pieces: ["PlanActionsMenu", "PlayActionsMenu"] },
   { issue: 594, pieces: ["AreaHead"] },
   /* A choice with a radio, words and a line under them, written five times. */
