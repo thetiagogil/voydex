@@ -25,18 +25,19 @@ only for backups. Mainline, Settings, You and the Codex take this frame.
   row is the way to Mainline Home (`/app`). The
   sections sit centred as one row: Home,
   Plays, Planner, Statistics, Collection and the Codex, and your
-  account icon sits on the right. Home, Plays, Planner and Statistics are
-  links: Planner opens Plans (`/app/plans`), as Plays opens your Plays,
-  and New Plan there opens the Team Planner (`/app/planner`), whose back
-  arrow on phones leads to Plans. The Simulator (`/app/simulator`) opens
-  from Plans too, and keeps the Planner current. Collection and the Codex (a name, no
+  account icon sits on the right. Home, Plays and Statistics are
+  links. Planner, Collection and the Codex (a name, no
   icon) each open a menu of their pages, as a Play's Team and Progress
-  tabs open theirs, so every page is one step away: the Collection's
+  tabs open theirs, so every page is one step away: the Planner's Plans
+  (`/app/plans`) and Simulator (`/app/simulator`); the Collection's
   Pokémon, Favourites and Games
   (`/app/collection`, `?view=favourites`, `?view=games`); the Codex's
-  Pokémon and Games. A name is bold while you are on any of its pages,
+  Pokémon and Games. New Plan on Plans opens the Team Planner
+  (`/app/planner`), whose back arrow on phones leads to Plans. A name is
+  bold while you are on any of its pages,
   and its menu marks the page you are on. The menu is the only way
-  between those pages from 768px: the Collection's views switch shows
+  between those pages from 768px: the Collection's views switch and the
+  Simulator's button on Plans' red bar show
   only on phones, where there is no top bar.
 - **Account menu:** Library (`/app/library`, your rules and tags),
   Settings (`/app/settings`) and one way out, the same row in the same
@@ -320,7 +321,7 @@ Codex is an optional contextual entry, never a required funnel.
 ```txt
 Team Planner (/app/planner) -> Save -> /app/plans/plan?id=
 Plans -> a Plan -> Team Planner
-Plans -> Simulator (/app/simulator), back to Plans
+Planner menu (on a phone, Plans' red bar) -> Simulator (/app/simulator)
 A Play's Team -> Plan -> Follow a Plan, or Plan a team (the Planner on the
   Play's version group)
 ```

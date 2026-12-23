@@ -188,7 +188,7 @@ export const codexViewLinks: readonly CodexViewLink[] = modules.codex.views.map(
 /* One page in a bar item's menu. */
 export type BarMenuView = AppNavigationLink & {
   description: string;
-  icon: "favourites" | "games" | "planner" | "plans" | "pokemon";
+  icon: "favourites" | "games" | "planner" | "plans" | "pokemon" | "simulator";
 };
 
 /* One item of the app's bars: a link, or a name that opens its pages. */
@@ -221,12 +221,26 @@ const barMenuViews: Partial<Record<string, readonly BarMenuView[]>> = {
       label: "Games",
     },
   ],
+  planner: [
+    {
+      description: "The teams you plan ahead",
+      href: appRoutes.mainlinePlans,
+      icon: "plans",
+      label: "Plans",
+    },
+    {
+      description: "Put two teams against each other",
+      href: appRoutes.mainlineSimulator,
+      icon: "simulator",
+      label: "Simulator",
+    },
+  ],
 };
 
 /*
- * The app's top bar, in order: Mainline's views, then the Codex. Team
- * Planner, Collection and the Codex open a menu of their pages, so each is
- * one step away; the rest are plain links.
+ * The app's top bar, in order: Mainline's views, then the Codex. Planner,
+ * Collection and the Codex open a menu of their pages, so each is one step
+ * away; the rest are plain links.
  */
 export const appBarItems: readonly AppBarItem[] = [
   ...mainlineLinks.map((link): AppBarItem => ({
