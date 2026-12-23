@@ -38,6 +38,28 @@ const waitForDownloadsWritten = (page: Page) =>
 
 const learnsets = "**/game-data/*-learnsets.*.json.gz";
 
+/*
+ * The list of pictures to keep offline, cut to three, so a test counts the
+ * same ones whichever images site the app was built for: the stand-in or
+ * the real one, with its thousands. `bytes` is how heavy the list says they
+ * are.
+ */
+const listThreePictures = (page: Page, bytes: number) =>
+  page.route("**/offline-images.json*", (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      headers: { "Access-Control-Allow-Origin": "*" },
+      json: {
+        bytes,
+        files: [
+          ["pokemon/home/md/bulbasaur.webp", "000000000001"],
+          ["pokemon/home/md/pikachu.webp", "000000000002"],
+          ["pokemon/home/sm/pikachu.webp", "000000000003"],
+        ],
+      },
+    }),
+  );
+
 /* Every learnsets file the page asks for, and how it went. */
 const watchLearnsets = (page: Page) => {
   const asked: { ok: boolean; url: string }[] = [];
@@ -68,6 +90,7 @@ test.describe("Background game downloads", () => {
       await page.request.get("/game-data/versions.json")
     ).json()) as { games: { slug: string }[] };
 
+    await listThreePictures(page, 3_000);
     await page.goto("/app");
     /*
      * A new device's first open makes its database and passes the trainer
@@ -120,7 +143,7 @@ test.describe("Background game downloads", () => {
     await expect(
       dialog.getByText(`${slugs.length} of ${slugs.length}`),
     ).toHaveCount(2);
-    /* The images stand-in lists three pictures. */
+    /* The three pictures on the list. */
     await expect(dialog.getByText(/^3 of 3/)).toBeVisible();
     await page.keyboard.press("Escape");
 
@@ -150,20 +173,7 @@ test.describe("Background game downloads", () => {
      * A picture list as heavy as the real one (about 40 MB) whose pictures
      * never come, so the games and moves are in and the pictures wait.
      */
-    await page.route("**/offline-images.json*", (route) =>
-      route.fulfill({
-        contentType: "application/json",
-        headers: { "Access-Control-Allow-Origin": "*" },
-        json: {
-          bytes: 40_000_000,
-          files: [
-            ["pokemon/home/md/bulbasaur.webp", "000000000001"],
-            ["pokemon/home/md/pikachu.webp", "000000000002"],
-            ["pokemon/home/sm/pikachu.webp", "000000000003"],
-          ],
-        },
-      }),
-    );
+    await listThreePictures(page, 40_000_000);
     await page.route("**/pokemon/home/**", (route) => route.abort());
     /* When the bar and its status first show, from the page's own start. */
     await page.addInitScript(() => {
