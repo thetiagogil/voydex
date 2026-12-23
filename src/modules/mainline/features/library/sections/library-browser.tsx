@@ -223,7 +223,7 @@ export const LibraryBrowser = ({
 
       {all.length && !shownCount ? (
         <EmptyState
-          variant="bare"
+          variant="no-match"
           title={`No ${noun} match.`}
           action={<ResetListButton onClick={resetList} />}
         />

@@ -154,10 +154,15 @@ export const surfaces: CatalogueFamily = {
       names: ["EmptyState"],
       options: [
         "Optional Pokémon on grass and up to two actions",
-        '`variant="card"`',
+        '`variant="card"` for a section or page with nothing in it',
+        '`variant="no-match"` for a search or filter that finds nothing: a pale Poké Ball over "No Plays match." and `ResetListButton`',
+        '`variant="bare"` for one quiet sentence inside a step or a section',
       ],
       phone: "The same, in a card with 20px of padding below 640px.",
-      never: ["A paragraph saying it is empty"],
+      never: [
+        "A paragraph saying it is empty",
+        "a card, or other words, for a search that finds nothing",
+      ],
     },
     {
       id: "pending-data",
@@ -189,7 +194,10 @@ export const surfaces: CatalogueFamily = {
       level: "special",
       job: "A list beside a panel",
       names: ["ListWithPanel"],
-      options: ["Widths matched to the card grids"],
+      options: [
+        "Widths matched to the card grids",
+        "`listWidth` `full` with no panel, for a list that shows it all",
+      ],
       phone:
         "Below 1024px only the list shows. The page opens the picked item in a sheet.",
       never: ["A hand-built two-column layout"],

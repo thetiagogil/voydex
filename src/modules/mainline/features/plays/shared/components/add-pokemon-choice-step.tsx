@@ -164,7 +164,7 @@ export const AddPokemonChoiceStep = ({
         />
       ) : query.trim() && !results.length ? (
         <EmptyState
-          variant="bare"
+          variant="no-match"
           title={`Nothing in the ${pokedexName} matches “${query.trim()}”.`}
         />
       ) : (
@@ -196,7 +196,7 @@ export const AddPokemonChoiceStep = ({
           )}
           {listed.length ? null : (
             <EmptyState
-              variant="bare"
+              variant="no-match"
               title="None of these follow this Play's rules."
             />
           )}
