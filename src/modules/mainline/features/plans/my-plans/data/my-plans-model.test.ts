@@ -11,6 +11,7 @@ import {
 } from "./my-plans-model";
 
 const plan = (overrides: Partial<MyPlan>): MyPlan => ({
+  gameId: 1,
   gameName: "Pokémon Sword",
   gameShortName: "Sword",
   gameSlug: "sword",
@@ -87,7 +88,8 @@ describe("Plans model", () => {
         id: "d",
         members: [
           {
-            formSlug: "charizard",
+            formId: 600,
+            moveIds: [null, null, null, null],
             imageUrl: null,
             name: "Charizard",
             slot: 1,

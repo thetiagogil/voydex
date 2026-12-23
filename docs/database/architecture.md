@@ -280,7 +280,8 @@ starts it from the device gate.
 `npm run codex:build` (`scripts/codex/build-codex-data.mts`, run with `tsx`,
 about 35 seconds after `game-data:build`) installs every game data file into
 an in-memory device database, exactly as a device would, runs the Codex's
-`server/` readers (and the Team Planner's, `planner-files-build.ts`) over it
+`server/` readers (and the Team Planner's and a shared team's, `planner-files-build.ts` and
+`shared-team-file-build.ts`) over it
 and writes one gzipped JSON file per page to `public/codex-data/` (ignored by
 Git). The Codex pages, every game picker and the Team Planner download their
 file in the browser; no page reads a database for game data it only shows.
@@ -297,6 +298,7 @@ file in the browser; no page reads a database for game data it only shows.
 | `game-catalogue.json.gz`          | The game pickers' catalogue (New Play, Home, Collection)              |
 | `planner.json.gz`                 | The games a Plan can be for, and the base group each address opens    |
 | `planner/<group>.json.gz`         | The Team Planner's Pokémon of a base version group and its expansions |
+| `shared-team.json.gz`             | The names, types and moves a team link's ids stand for, in every game |
 
 - Image addresses depend on where the app runs, so a file keeps them as
   `voydex-asset:/…` paths and reading it fills in the app's own assets site

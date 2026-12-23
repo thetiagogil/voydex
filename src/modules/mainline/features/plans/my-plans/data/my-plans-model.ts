@@ -1,7 +1,10 @@
+import type { PlanMoveSlots } from "@/modules/mainline/features/plans/types";
+
 export type MyPlanMember = {
-  /* Its form's slug, for the Plan's share link. */
-  formSlug: string;
+  /* Its form and moves, for the Plan's share link. */
+  formId: number;
   imageUrl: string | null;
+  moveIds: PlanMoveSlots;
   name: string;
   slot: number;
   /* Every type it has, as the Plan's game has them. */
@@ -9,6 +12,7 @@ export type MyPlanMember = {
 };
 
 export type MyPlan = {
+  gameId: number;
   /* The version the Plan is for: its full name, short name ("Blue") and slug. */
   gameName: string;
   gameShortName: string;

@@ -72,7 +72,7 @@ phase 6; the New Plan cache fix is parked on the local branch
 - **Global features**: the front page (the whole website: how it works and
   how to install), the start screen, authentication with password reset and
   email change, You, Settings, Privacy and Terms, and the health surfaces. Voydex keeps no export or import of your data for now
-  (a Plan's share link is the one import).
+  (a team link is the one import).
 - **Foundation**: thin routes, product code under `src/modules` and
   `src/features`, Supabase adapters under `src/platform`. The internal
   `reference` module owns Pokémon and game contracts and the exact-game

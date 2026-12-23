@@ -36,6 +36,7 @@ import {
   TeamRosterGroupHead,
   TeamRosterSection,
 } from "./sections/roster/team-roster-section";
+import { TeamRosterShare } from "./sections/roster/team-roster-share";
 import {
   TeamMemberDetail,
   TeamRosterStart,
@@ -287,7 +288,13 @@ export const MainlinePlayTeamRoster = ({
 
       <ListWithPanel
         head={
-          <TeamRosterGroupHead count={summary.activeCount} group="active" />
+          <TeamRosterGroupHead
+            action={
+              <TeamRosterShare gameId={data.play.game_id} roster={roster} />
+            }
+            count={summary.activeCount}
+            group="active"
+          />
         }
         list={
           <>

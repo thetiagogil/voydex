@@ -24,6 +24,12 @@ Retired and replaced Pokémon remain complete Past Member records and do not
 count toward the current roster limit. The named `Retire` and replacement
 actions also preserve the change in History; a correction does not.
 
+Share, beside the Team's name on the Roster, copies a link to the active team
+(on a phone it opens the share sheet): its game and each Pokémon's form, moves
+and nickname, as they are now. The reserve, levels and the rest of the Play
+stay out of it. It shows once the team has a Pokémon. What the link opens is
+in [Plans](./plans.md).
+
 Roster slots:
 
 - Active Pokémon use slots 1 to 6.

@@ -89,10 +89,13 @@ const getGroupIds = (group: TeamRosterGroup) => ({
  * group still takes its name and count from it.
  */
 export const TeamRosterGroupHead = ({
+  action,
   className,
   count,
   group,
 }: {
+  /* What the whole group can do, such as Share. */
+  action?: React.ReactNode;
   className?: string;
   count: number;
   group: TeamRosterGroup;
@@ -106,6 +109,7 @@ export const TeamRosterGroupHead = ({
       title={groupTitles[group]}
       aside={`${count} / ${playTeamSize}`}
       asideId={countId}
+      action={action}
       className={className}
     />
   );
