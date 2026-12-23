@@ -99,14 +99,17 @@ default, in one go; or Add its Plays and Plans, as copies beside yours; an
 older file is upgraded first, a broken or newer one is refused and nothing
 changes), whether this browser keeps the data (Install
 where the browser offers it, Share then Add to Home Screen on an iPhone, and
-a warning in an app's own browser), and Delete your account. On Home a quiet
+a warning in an app's own browser), and, signed in, Delete your account. On Home a quiet
 line under the moments says when the data needs a hand: an app's own
 browser, Safari on a phone without Voydex on the Home Screen, or 30 days
-without a backup. Account deletion requires recent-auth handling when
-necessary, a complete consequence summary, typed confirmation, one reviewed
-server-owned operation, and no partial success; it removes the Auth identity
-and dependent user-owned data, clears the session, and returns to the public
-entry. Until that operation exists the action is pending data.
+without a backup. Delete your account opens a dialog that names everything that goes, says
+to Export first to keep a copy, and asks for your password; Keep it, the corner
+button, Escape and a tap outside all mean no. One database function
+(`public.delete_account()`) removes the login and everything it owns, the
+backup files just before it; if it can't, the dialog says so and the device and
+account stay as they were. Then the account's data leaves the device, the
+device's own comes back, and the front page opens with "Your account is
+deleted".
 
 Look and feel and New Play defaults are cards that save on their own from a
 footer that appears once they have unsaved changes. Motion (Full or None) is

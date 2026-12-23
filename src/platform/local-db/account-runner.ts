@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 import { createAccountBackups } from "@/platform/local-db/account-backups";
+import { deleteAccountOnline } from "@/platform/local-db/account-deletion";
 import { ownDataStore } from "@/platform/local-db/device-copy";
 import {
   type AccountBackupEntry,
@@ -751,6 +752,31 @@ export const logOutClean = (
  */
 export const logOutAnyway = (userId: string, signOut: () => Promise<void>) =>
   asAccount(userId, () => leave(userId, signOut));
+
+/*
+ * Deletes the account: its login and backups online, then, as Log out does,
+ * its data leaves this device and the device's own comes back. Throws with
+ * nothing changed on this device when the account couldn't be deleted. It
+ * ends once the device has saved it, so a reload can't bring the data back.
+ */
+export const deleteAccountAndLeave = (
+  userId: string,
+  signOut: () => Promise<void>,
+) =>
+  asAccount(userId, async () => {
+    await deleteAccountOnline(getBrowserSupabaseClient(), { userId });
+
+    try {
+      await leave(userId, signOut);
+    } catch (error) {
+      throw new LocalDbError(
+        "Your account is deleted, but its Plays are still on this device. Try again to remove them.",
+        { cause: error },
+      );
+    }
+
+    await waitForWrites().catch(() => undefined);
+  });
 
 /*
  * Starts backing up for the signed-in account (opening it first, if this

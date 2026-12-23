@@ -3,14 +3,17 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 
-import { rememberSignedIn } from "@/config/front-door";
+import { rememberHasPlays, rememberSignedIn } from "@/config/front-door";
 import { appRoutes } from "@/config/routes";
+import { readHasPlays } from "@/features/app-shell/client/has-plays-reader";
 import { useAuthSession } from "@/platform/local-db/account-session";
 import {
   logOutAnyway,
   logOutClean,
   type LogOutResult,
 } from "@/platform/local-db/account-runner";
+import { localUserId } from "@/platform/local-db/device-schema";
+import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
 import {
   type BrowserSupabaseClient,
   getBrowserSupabaseClient,
@@ -88,6 +91,28 @@ export const useEndOnLogIn = () => {
   return useCallback(() => {
     rememberSignedIn(false);
     router.push(appRoutes.login);
+  }, [router]);
+};
+
+/*
+ * Where deleting your account ends: the front page, which speaks as to a
+ * device that is logged out and holds only what is its own.
+ */
+export const useEndOnFrontPage = () => {
+  const router = useRouter();
+
+  useEffect(() => {
+    router.prefetch(appRoutes.home);
+  }, [router]);
+
+  return useCallback(async () => {
+    const hasPlays = await getLocalQueryClient()
+      .then((client) => readHasPlays(client, localUserId))
+      .catch(() => null);
+
+    rememberSignedIn(false);
+    rememberHasPlays(hasPlays ?? false);
+    router.push(appRoutes.home);
   }, [router]);
 };
 

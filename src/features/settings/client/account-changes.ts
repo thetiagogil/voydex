@@ -5,6 +5,8 @@ import {
   newEmailSchema,
   newPasswordSchema,
 } from "@/features/settings/utils/account-input";
+import { deleteAccountAndLeave } from "@/platform/local-db/account-runner";
+import { LocalDbError } from "@/platform/local-db/local-db";
 import { getBrowserSupabaseClient } from "@/platform/supabase/browser-client";
 import { safeParseInput } from "@/shared/utils/input-schemas";
 
@@ -129,4 +131,57 @@ export const changePasswordAction = async (
   }
 
   return { message: "Password changed", status: "success" };
+};
+
+/*
+ * Delete account: your password proves it is you, then the account goes
+ * online and its data leaves this device. A password is also refused once
+ * the account is already gone (the answer to an earlier try got lost), so
+ * a refusal looks whether it still exists, and if not finishes the job.
+ */
+export const deleteAccountAction = async (
+  _previousState: AccountFormState,
+  formData: FormData,
+): Promise<AccountFormState> => {
+  const password = formData.get("password");
+  const supabase = getBrowserSupabaseClient();
+  const { data } = await supabase.auth.getSession();
+  const user = data.session?.user;
+
+  if (!user?.email) return errorState("Log in again to delete your account.");
+  if (typeof password !== "string" || !password) {
+    return errorState("Type your password to delete your account.");
+  }
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email: user.email,
+    password,
+  });
+
+  if (error) {
+    const isGone =
+      error.code === "invalid_credentials" &&
+      (await supabase.auth.getUser()).error?.code === "user_not_found";
+
+    if (!isGone) {
+      return errorState(
+        error.code === "invalid_credentials"
+          ? "That's not your password. Try again."
+          : (error.code && accountErrorMessages[error.code]) || genericError,
+      );
+    }
+  }
+
+  try {
+    /* The account is gone, so only this browser is left to sign out. */
+    await deleteAccountAndLeave(user.id, async () => {
+      await supabase.auth.signOut({ scope: "local" });
+    });
+  } catch (cause) {
+    return errorState(
+      cause instanceof LocalDbError ? cause.message : genericError,
+    );
+  }
+
+  return { message: "Your account is deleted", status: "success" };
 };

@@ -4,7 +4,10 @@ import { useSearchParams } from "next/navigation";
 
 import { findSettingsSection } from "@/config/settings-sections";
 import { useAppAccount } from "@/features/app-shell/components/app-account-provider";
-import { useAskLogOut } from "@/features/app-shell/client/sign-out";
+import {
+  useAskLogOut,
+  useEndOnFrontPage,
+} from "@/features/app-shell/client/sign-out";
 import { readUserPreferences } from "@/features/settings/client/preferences-query";
 import { readProfileIconChoices } from "@/features/settings/client/profile-icon-choices-query";
 import { readProfileSettings } from "@/features/settings/client/profile-settings-query";
@@ -16,6 +19,7 @@ export const SettingsRoute = () => {
   const section = findSettingsSection(useSearchParams().get("section"));
   const account = useAppAccount();
   const signOutAction = useAskLogOut();
+  const endOnFrontPage = useEndOnFrontPage();
   const [profile, preferences, choices] = useLocalPageRead(
     "settings",
     (client) =>
@@ -38,6 +42,7 @@ export const SettingsRoute = () => {
         searchFilters: preferences.searchFilters,
       }}
       newPlayDefaults={preferences.newPlayDefaults}
+      onAccountDeleted={endOnFrontPage}
       section={section?.key ?? null}
       signOutAction={signOutAction}
       trainerSince={account.trainerSince}

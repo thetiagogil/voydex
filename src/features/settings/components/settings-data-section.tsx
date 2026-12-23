@@ -9,6 +9,7 @@ import {
   restoreBackupFile,
   saveBackupFile,
 } from "@/features/settings/client/backup-actions";
+import { DeleteAccountDialog } from "@/features/settings/components/account-change-dialogs";
 import { SETTINGS_ACTION_CLASS_NAME } from "@/features/settings/components/settings-action";
 import { SettingsAccountRestoreDialog } from "@/features/settings/components/settings-account-restore-dialog";
 import {
@@ -133,9 +134,15 @@ const AccountRestoreRow = () => {
  * (Back up now, Restore from account). Always, Export (every Play, Plan
  * and setting as one file) and Import (a file in place of everything here,
  * or its Plays and Plans added as copies), keeping the browser from
- * clearing it, and (later) deleting the account.
+ * clearing it. Signed in, it ends with deleting the account.
  */
-export const SettingsDataSection = ({ signedIn }: { signedIn: boolean }) => {
+export const SettingsDataSection = ({
+  onAccountDeleted,
+  signedIn,
+}: {
+  onAccountDeleted: () => Promise<void>;
+  signedIn: boolean;
+}) => {
   const { db } = useLocalDb();
   const status = useLocalRead("backup-status", () => readBackupStatus(db));
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -255,11 +262,14 @@ export const SettingsDataSection = ({ signedIn }: { signedIn: boolean }) => {
       </SettingsRow>
       <SettingsKeepDataRow className="max-md:order-first" />
       <SettingsOfflineDataRow />
-      {/*
-       * Delete your account gets its row when a reviewed, server-owned
-       * deletion exists (the auth user and every owned row, backups
-       * included). Until then nothing here promises it.
-       */}
+      {signedIn ? (
+        <SettingsRow
+          title="Delete your account"
+          description="Removes your account and everything in it, for good"
+        >
+          <DeleteAccountDialog onDeleted={onAccountDeleted} />
+        </SettingsRow>
+      ) : null}
       <SettingsImportDialog
         backup={opened}
         onClose={() => setOpened(null)}

@@ -15,7 +15,7 @@ export type LegalText = {
 };
 
 /* When either text last changed; both pages show it. */
-export const legalUpdatedOn = "18 November 2026";
+export const legalUpdatedOn = "23 December 2026";
 
 const settings = <TextLink href={appRoutes.settings}>Settings</TextLink>;
 
@@ -154,8 +154,10 @@ export const legalTexts: Record<LegalPageKind, LegalText> = {
               in that browser.
             </li>
             <li>
-              Deleting your account and its backups from {settings} is coming.
-              Until then, they stay with your account.
+              Delete your account from {settings}. Your login, your backups and
+              your account&apos;s data on that device go at once, for good.
+              Another device you&apos;re logged in on keeps its own copy until
+              you clear it there.
             </li>
             <li>
               If you think Voydex mishandles your data, you can complain to
