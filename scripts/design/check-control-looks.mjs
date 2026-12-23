@@ -59,6 +59,7 @@ const controlHosts = new Set([
   "NumberStepper",
   "PasswordInput",
   "PickedMark",
+  "RadioCard",
   "RemovableChip",
   "ResetListButton",
   "SearchControl",

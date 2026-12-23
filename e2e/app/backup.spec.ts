@@ -134,7 +134,9 @@ test.describe("Export and Import: your data as a file", () => {
 
       const confirm = second.getByRole("dialog", { name: "Import this file?" });
 
-      await confirm.getByText("Add its Plays and Plans").click();
+      await confirm
+        .getByRole("radio", { name: /Add its Plays and Plans/ })
+        .click();
 
       const added = waitForAction(second);
 

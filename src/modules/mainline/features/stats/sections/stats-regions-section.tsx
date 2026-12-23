@@ -2,7 +2,7 @@ import type {
   StatsModel,
   StatsRegion,
 } from "@/modules/mainline/shared/data/stats-model";
-import { TileButton } from "@/shared/components/actions/tile-button";
+import { PlainButton } from "@/shared/components/actions/plain-button";
 import { GameCover } from "@/modules/reference/features/games/components/game-cover";
 import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
 import { SectionHead } from "@/shared/components/page/section-head";
@@ -110,7 +110,7 @@ export const StatsRegionsSection = ({ stats }: StatsRegionsSectionProps) => {
                 {count ? (
                   <ExplanatoryTip
                     content={<RegionTip region={region} />}
-                    trigger={<TileButton />}
+                    trigger={<PlainButton variant="tile" />}
                   >
                     {tile}
                   </ExplanatoryTip>
