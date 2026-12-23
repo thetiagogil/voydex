@@ -135,7 +135,9 @@ starts "All Pokédexes", since the Pokédex page counts each on its own), the tw
 species once, drawn as the form its Pokédex shows or its default form;
 "Nothing caught yet" until the first), and the way on to the Pokédex. Collectibles are
 not on Overview (they keep their own tab). A Play that tracks no Pokédex
-draws no card and Latest moments take the row. There is no Progress card.
+draws no card and Latest moments take the row. Latest moments are the rows
+of one card; beside the Pokédex that card ends on the Pokédex card's bottom
+line and shows as many whole moments as fit. There is no Progress card.
 
 A brand-new Play opens on this same Overview (#496), its sections in their
 usual order and empty where nothing happened yet (Latest moments keep their

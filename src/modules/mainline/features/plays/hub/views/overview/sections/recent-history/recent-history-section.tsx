@@ -23,22 +23,22 @@ type RecentHistorySectionProps = {
 const recentMomentLimit = 3;
 
 /*
- * From 1024px, beside the Pokédex card, the moments fill that card's height
- * instead of setting the row's: as many as fit whole, the space between
- * them a little narrower or wider than the list's 12px so the last ends on
- * the card's bottom line. No card stretches.
- * Alone in its row, or on smaller screens, it shows the newest three.
+ * From 1024px, beside the Pokédex card, the moments' card ends on that
+ * card's bottom line instead of setting the row's height: as many rows as
+ * fit whole, the space between them a little wider than the list's own so
+ * they use the height. Alone in its row, or on smaller screens, it shows
+ * the newest three.
  */
 const fitsBesideCard = (list: HTMLElement) =>
   window.matchMedia("(min-width: 1024px)").matches &&
   (list.closest("section")?.parentElement?.childElementCount ?? 0) > 1;
 
-/* The space between moments beside the card: from 8px to 28px. */
-const momentGaps = { max: 28, min: 8 };
+/* The space between rows beside the card: from 4px to 20px. */
+const momentGaps = { max: 20, min: 4 };
 
 /*
- * Latest moments: the Play's newest records as moment cards, the same ones
- * History draws, under a heading on the wall (as Home's are), with the way
+ * Latest moments: the Play's newest records as rows of one card, each the
+ * moment History draws, under a heading on the wall (as Home's are), with the way
  * on to History once there are any. A short list has no line: History alone
  * draws it. With none yet it says so in its card, the same size as ever.
  */
@@ -74,49 +74,42 @@ export const RecentHistorySection = ({
       />
       {moments.length ? (
         /*
-         * The room the list fits in. Beside the Pokédex the list stands in
-         * it without adding to its height, and the moments that don't fit
-         * whole stay drawn but hidden, so they can be measured again. It
-         * clips them, so they never make the page longer. It reaches 12px
-         * past the list on every side (padding pulled back by a negative
-         * margin), so the clip never cuts a card's shadow, lift or focus
-         * ring, in every browser.
+         * One card, the moments its rows. Beside the Pokédex the card takes
+         * that card's height and the list stands in it without adding to it:
+         * the moments that don't fit whole stay drawn but hidden, so they
+         * can be measured again, and the card clips them.
          */
-        <div
-          className={cn(
-            "min-w-0",
-            fit && "relative -m-3 flex-1 overflow-clip p-3",
-          )}
+        <MomentList
+          joined
+          ref={listRef}
+          labelledBy={headingId}
+          cardClassName={cn(fit && "flex-1")}
+          className={cn(fit && "absolute inset-x-2 top-2")}
+          style={fit ? { rowGap: fit.gap } : undefined}
         >
-          <MomentList
-            ref={listRef}
-            labelledBy={headingId}
-            className={cn(fit && "absolute inset-x-3 top-3")}
-            style={fit ? { rowGap: fit.gap } : undefined}
-          >
-            {moments.map((event, index) => {
-              const happenedAt = getPlayMomentInstant(event);
+          {moments.map((event, index) => {
+            const happenedAt = getPlayMomentInstant(event);
 
-              return (
-                <li
-                  key={event.event_id ?? `${event.title}-${index}`}
-                  className={cn(
-                    "min-w-0",
-                    fit && index >= fit.count && "invisible",
-                  )}
-                >
-                  <PlayMomentCard
-                    context={context}
-                    event={event}
-                    when={
-                      happenedAt ? <PlayMomentTime value={happenedAt} /> : null
-                    }
-                  />
-                </li>
-              );
-            })}
-          </MomentList>
-        </div>
+            return (
+              <li
+                key={event.event_id ?? `${event.title}-${index}`}
+                className={cn(
+                  "min-w-0",
+                  fit && index >= fit.count && "invisible",
+                )}
+              >
+                <PlayMomentCard
+                  context={context}
+                  event={event}
+                  row
+                  when={
+                    happenedAt ? <PlayMomentTime value={happenedAt} /> : null
+                  }
+                />
+              </li>
+            );
+          })}
+        </MomentList>
       ) : (
         <Card>
           <p className="text-ink-2 copy-body">

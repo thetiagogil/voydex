@@ -15,6 +15,8 @@ type PlayMomentCardProps = {
   href?: string;
   /* Which Play, where the moments come from several (Home). */
   play?: ReactNode;
+  /* A row of a list that is one card (`MomentList` `joined`). */
+  row?: boolean;
   /* When it happened, on the card's quiet line. */
   when?: ReactNode;
 };
@@ -25,6 +27,7 @@ export const PlayMomentCard = ({
   event,
   href,
   play,
+  row,
   when,
 }: PlayMomentCardProps) => {
   const record = getPlayMomentRecord(event, context);
@@ -37,6 +40,7 @@ export const PlayMomentCard = ({
       medallion={record.medallion}
       medallionFaded={record.faded}
       play={play}
+      row={row}
       tip={
         record.milestone ? (
           <MilestoneMomentTip

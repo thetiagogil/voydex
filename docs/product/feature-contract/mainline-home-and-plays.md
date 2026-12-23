@@ -37,8 +37,8 @@ to Statistics), and it owns no mutation of its own.
     the latest first, each opening its sheet in place as in the
     Collection's Games) and **favourite Pokémon**, each short with a link to
     the Collection; and **latest moments**: the newest five across
-    every Play, in one column, each a moment card with how long ago and
-    its Play's name beside it, as quiet as the date and left out while they all come from one Play; a card says the text that explains its moment, two lines at most; each opens the moment in its Play's History, which brings it into view
+    every Play, as the rows of one card, each moment with how long ago and
+    its Play's name beside it, as quiet as the date and left out while they all come from one Play; a row says the text that explains its moment, two lines at most; each opens the moment in its Play's History, which brings it into view
     and marks it with a quick flash of the blue ring. Status changes and
     notes are left out. On one column (under 1024px) Continue and the
     moments come first, then the left column.

@@ -35,10 +35,9 @@ type HomeDashboardProps = {
 };
 
 /*
- * One moment, as the moment card every page draws, with two things only
- * Home needs: the moments come from every Play, so its quiet line says
- * which once they come from more than one, and the card opens the moment
- * in its Play's History.
+ * One moment, as every page draws it, with two things only Home needs: the
+ * moments come from every Play, so its quiet line says which once they come
+ * from more than one, and the row opens the moment in its Play's History.
  */
 const HomeMoment = ({
   moment,
@@ -59,6 +58,7 @@ const HomeMoment = ({
         moment.event.event_id ?? "",
       )}
       play={showPlay ? moment.playName : undefined}
+      row
       /* "Today", "A year ago": capitalised like every moment's date. */
       when={age ? age.charAt(0).toUpperCase() + age.slice(1) : null}
     />
@@ -73,7 +73,7 @@ const LatestMoments = ({ profile }: { profile: HomeProfile }) => {
     <section aria-labelledby="home-moments" className="flex flex-col gap-3">
       <SectionHead title="Latest moments" titleId="home-moments" />
       {profile.moments.length ? (
-        <MomentList labelledBy="home-moments">
+        <MomentList joined labelledBy="home-moments">
           {profile.moments.map((moment) => (
             <li key={moment.event.event_id} className="min-w-0">
               <HomeMoment moment={moment} showPlay={showPlay} />

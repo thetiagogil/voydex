@@ -7,6 +7,7 @@ import {
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { Link } from "@/shared/components/actions/link";
 import { Card } from "@/shared/components/ui/card";
+import { rowInteractionVariants } from "@/shared/components/ui/row-interaction";
 import { cn } from "@/shared/utils/cn";
 
 import { Medallion, type MedallionContent } from "./medallion";
@@ -43,6 +44,11 @@ type MomentCardProps = {
    */
   play?: ReactNode;
   /*
+   * A row of a list that is one card (`MomentList` `joined`: Home's and a
+   * Play's Latest moments), so it draws no card of its own.
+   */
+  row?: boolean;
+  /*
    * When it happened, quiet, on the right: in line with what happened, or on
    * a phone in line with the text under it.
    */
@@ -58,7 +64,8 @@ type MomentCardProps = {
  * is too narrow for when beside what happened, so there when sits to the
  * right of the text under it. The medallion says the kind,
  * so no word repeats it. On the wall the card is white, inside another card
- * it takes the inset fill, as every card does.
+ * it takes the inset fill, as every card does. In a list that is one card
+ * (`row`) it is the same moment with no card round it.
  */
 export const MomentCard = ({
   className,
@@ -68,6 +75,7 @@ export const MomentCard = ({
   medallion,
   medallionFaded = false,
   play,
+  row = false,
   tip: tipContent,
   when,
 }: MomentCardProps) => {
@@ -94,51 +102,58 @@ export const MomentCard = ({
     ) : null;
   /* A link card is the link alone: an article inside it hides its words. */
   const Frame = href ? "div" : "article";
-  const card = (
+  const moment = (
+    <Frame className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
+      <Medallion content={medallion} faded={medallionFaded} />
+      {/*
+       * On a phone what happened takes the whole width, and when drops to
+       * the right of the text under it. From a tablet up there is room
+       * for when beside what happened.
+       */}
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-0.5">
+        <p className="text-ink copy-strong col-span-2 min-w-0 md:col-span-1">
+          {tip ?? words}
+        </p>
+        {when ? (
+          <p className="text-ink-3 copy-label col-start-2 row-start-2 whitespace-nowrap md:row-start-1">
+            {when}
+          </p>
+        ) : null}
+        {description ? (
+          <p
+            className={cn(
+              "text-ink-2 copy-note col-start-1 row-start-2 min-w-0 md:col-span-2",
+              href ? "line-clamp-2" : "truncate",
+            )}
+          >
+            {description}
+          </p>
+        ) : null}
+        <FactRow
+          as="p"
+          className="text-ink-3 copy-label col-span-2"
+          facts={[play]}
+          wrap={false}
+        />
+      </div>
+    </Frame>
+  );
+  const card = row ? (
+    moment
+  ) : (
     <Card
       size="sm"
       variant={href ? "interactive" : "default"}
       className={cn("h-full min-w-0 gap-0", className)}
     >
-      <Frame className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
-        <Medallion content={medallion} faded={medallionFaded} />
-        {/*
-         * On a phone what happened takes the whole width, and when drops to
-         * the right of the text under it. From a tablet up there is room
-         * for when beside what happened.
-         */}
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-0.5">
-          <p className="text-ink copy-strong col-span-2 min-w-0 md:col-span-1">
-            {tip ?? words}
-          </p>
-          {when ? (
-            <p className="text-ink-3 copy-label col-start-2 row-start-2 whitespace-nowrap md:row-start-1">
-              {when}
-            </p>
-          ) : null}
-          {description ? (
-            <p
-              className={cn(
-                "text-ink-2 copy-note col-start-1 row-start-2 min-w-0 md:col-span-2",
-                href ? "line-clamp-2" : "truncate",
-              )}
-            >
-              {description}
-            </p>
-          ) : null}
-          <FactRow
-            as="p"
-            className="text-ink-3 copy-label col-span-2"
-            facts={[play]}
-            wrap={false}
-          />
-        </div>
-      </Frame>
+      {moment}
     </Card>
   );
+  /* A row's own padding, its corners following the list's card. */
+  const rowClassName = cn("min-w-0 rounded-lg p-2", className);
 
   if (!href) {
-    return card;
+    return row ? <div className={rowClassName}>{card}</div> : card;
   }
 
   /*
@@ -148,7 +163,15 @@ export const MomentCard = ({
   return (
     <Link
       href={href}
-      className="group/card-link block h-full rounded-lg outline-none"
+      className={
+        row
+          ? cn(
+              rowInteractionVariants({ interaction: "action" }),
+              rowClassName,
+              "block",
+            )
+          : "group/card-link block h-full rounded-lg outline-none"
+      }
     >
       {card}
     </Link>
@@ -156,29 +179,47 @@ export const MomentCard = ({
 };
 
 /*
- * A list of moment cards with no line (a Play's Overview, a Pokémon's own,
+ * A list of moments with no line (a Play's Overview, a Pokémon's own,
  * Home, a day's moments): History alone draws the line (`PlayTimeline`).
+ * A card each, or `joined`: one card holding them as rows (give each `row`),
+ * as Latest moments on Home and on a Play's Overview.
  */
 export const MomentList = ({
+  cardClassName,
   children,
   className,
+  joined = false,
   labelledBy,
   ref,
   style,
 }: {
+  /* Layout only: the height of a `joined` list's card. */
+  cardClassName?: string;
   children: ReactNode;
   className?: string;
+  joined?: boolean;
   labelledBy?: string;
   ref?: Ref<HTMLUListElement>;
   /* Layout only: the space between moments where a screen fits them. */
   style?: CSSProperties;
-}) => (
-  <ul
-    ref={ref}
-    style={style}
-    aria-labelledby={labelledBy}
-    className={cn("grid min-w-0 gap-3", className)}
-  >
-    {children}
-  </ul>
-);
+}) => {
+  const list = (
+    <ul
+      ref={ref}
+      style={style}
+      aria-labelledby={labelledBy}
+      className={cn("grid min-w-0", joined ? "gap-1" : "gap-3", className)}
+    >
+      {children}
+    </ul>
+  );
+
+  return joined ? (
+    <Card className={cn("min-w-0 gap-0 p-0", cardClassName)}>
+      {/* The list's room: a screen that fits its rows measures this. */}
+      <div className="relative flex-1 p-2">{list}</div>
+    </Card>
+  ) : (
+    list
+  );
+};

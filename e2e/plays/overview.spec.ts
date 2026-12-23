@@ -131,7 +131,7 @@ test.describe("Overview", () => {
     await expectAccessible(page);
   });
 
-  test("Latest moments ends on the Pokédex card's line, showing only whole moments", async ({
+  test("Latest moments is one card ending on the Pokédex card's line, showing only whole moments", async ({
     page,
   }) => {
     await page.setViewportSize({ height: 900, width: 1280 });
@@ -163,6 +163,7 @@ test.describe("Overview", () => {
       );
       const pokedexCard =
         section?.parentElement?.children[1]?.querySelector("[data-slot=card]");
+      const cards = [...(section?.querySelectorAll("[data-slot=card]") ?? [])];
       const items = [...(section?.querySelectorAll("li") ?? [])];
       const shown = items.filter(
         (item) => getComputedStyle(item).visibility === "visible",
@@ -172,6 +173,8 @@ test.describe("Overview", () => {
 
       return {
         cardBottom: pokedexCard?.getBoundingClientRect().bottom ?? 0,
+        cards: cards.length,
+        listCardBottom: cards[0]?.getBoundingClientRect().bottom ?? 0,
         gaps: boxes.slice(1).map((box, index) => box.top - boxes[index].bottom),
         heights: boxes.map((box) => box.height),
         hidden: items.length - shown.length,
@@ -182,20 +185,22 @@ test.describe("Overview", () => {
       };
     });
 
+    /* One card, on the Pokédex card's line. */
+    expect(measured.cards).toBe(1);
+    expect(
+      Math.abs(measured.listCardBottom - measured.cardBottom),
+    ).toBeLessThanOrEqual(1);
     /* Some are left out, and the ones shown keep their own height. */
     expect(measured.hidden).toBeGreaterThan(0);
     expect(measured.heights.every((height) => height < 140)).toBe(true);
-    /* Never past the card's line; level with it unless the gaps hit 28px. */
-    expect(measured.lastBottom).toBeLessThanOrEqual(measured.cardBottom + 1);
-    if (measured.gaps.every((gap) => gap < 27.5)) {
-      expect(
-        Math.abs(measured.lastBottom - measured.cardBottom),
-      ).toBeLessThanOrEqual(1);
-    }
-    /* Each gap is between 8px and 28px. */
+    /* The last row ends inside the card's own space. */
+    expect(measured.lastBottom).toBeLessThanOrEqual(
+      measured.listCardBottom - 7.5,
+    );
+    /* Each gap is between 4px and 20px. */
     for (const gap of measured.gaps) {
-      expect(gap).toBeGreaterThanOrEqual(7.5);
-      expect(gap).toBeLessThanOrEqual(28.5);
+      expect(gap).toBeGreaterThanOrEqual(3.5);
+      expect(gap).toBeLessThanOrEqual(20.5);
     }
     /* The moments left out never make the page longer. */
     expect(measured.pageLonger).toBeLessThanOrEqual(1);

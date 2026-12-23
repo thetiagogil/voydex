@@ -94,6 +94,24 @@ describe("MomentCard", () => {
     expect(markup.match(/data-slot="tooltip-trigger"/g)).toHaveLength(1);
   });
 
+  it("draws no card of its own as a row of one", () => {
+    const markup = card({ description, row: true });
+
+    expect(markup).not.toContain('data-slot="card"');
+    expect(markup).toMatch(/<article[\s\S]*Boulder Badge/);
+  });
+
+  it("takes the row hover, not the card's lift, as a link row", () => {
+    const markup = card({
+      href: "/app/plays/play/history?id=1#moment-2",
+      row: true,
+    });
+
+    expect(markup).toMatch(/^<a [^>]*hover:bg-hover/);
+    expect(markup).not.toContain('data-slot="card"');
+    expect(markup).not.toContain("group/card-link");
+  });
+
   it("says which Play last, where moments come from several", () => {
     const markup = card({ description, play: "Red run" });
 
@@ -112,5 +130,18 @@ describe("MomentList", () => {
 
     expect(markup).toContain('aria-labelledby="moments"');
     expect(markup).not.toContain("timeline-line");
+    expect(markup).not.toContain('data-slot="card"');
+  });
+
+  it("is one card holding its rows when joined", () => {
+    const markup = renderToStaticMarkup(
+      <MomentList joined labelledBy="moments">
+        <li>a</li>
+        <li>b</li>
+      </MomentList>,
+    );
+
+    expect(markup.match(/data-slot="card"/g)).toHaveLength(1);
+    expect(markup).toMatch(/data-slot="card"[\s\S]*<ul[^>]*aria-labelledby/);
   });
 });
