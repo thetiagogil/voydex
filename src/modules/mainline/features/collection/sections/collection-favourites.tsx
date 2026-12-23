@@ -135,8 +135,8 @@ export const CollectionFavourites = ({
           </ul>
         ) : (
           <EmptyState
-            variant="bare"
-            title="Nothing matches."
+            variant="no-match"
+            title="No Pokémon match."
             action={<ResetListButton onClick={resetList} />}
           />
         )}

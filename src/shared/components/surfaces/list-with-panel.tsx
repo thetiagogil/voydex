@@ -7,6 +7,8 @@ import { cn } from "@/shared/utils/cn";
 
 /* How wide the list stands beside the panel. */
 const listWidths = {
+  /* The list alone, across the page, while its page shows no panel. */
+  full: "",
   /*
    * Half the column less half the gap: the roster's three cards across
    * stand exactly as wide as Overview's six across (a gap of 1rem).
@@ -26,7 +28,10 @@ type ListWithPanelProps = {
   head?: ReactNode;
   list: ReactNode;
   listWidth: keyof typeof listWidths;
-  /* What the list's picked item shows, from 1024px (a sheet below that). */
+  /*
+   * What the list's picked item shows, from 1024px (a sheet below that);
+   * null for the list alone.
+   */
   panel: ReactNode;
 };
 
@@ -67,18 +72,20 @@ export const ListWithPanel = ({
       >
         {list}
       </div>
-      <div
-        ref={bindPanel}
-        data-slot="list-with-panel-panel"
-        style={panelStyle}
-        className={cn(
-          "sticky-panel hidden min-w-0 lg:col-start-2 lg:block",
-          /* Level with the list, under its title's row. */
-          head ? "lg:row-start-2" : "lg:row-start-1",
-        )}
-      >
-        {panel}
-      </div>
+      {panel ? (
+        <div
+          ref={bindPanel}
+          data-slot="list-with-panel-panel"
+          style={panelStyle}
+          className={cn(
+            "sticky-panel hidden min-w-0 lg:col-start-2 lg:block",
+            /* Level with the list, under its title's row. */
+            head ? "lg:row-start-2" : "lg:row-start-1",
+          )}
+        >
+          {panel}
+        </div>
+      ) : null}
     </div>
   );
 };

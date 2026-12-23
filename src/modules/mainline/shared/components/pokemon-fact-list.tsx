@@ -21,6 +21,52 @@ export type PokemonFact = {
 };
 
 /*
+ * A fact's value: its item's picture, then its words, which open what an
+ * ability or a held item does. `oneLine` cuts long words, for a short row.
+ */
+export const PokemonFactValue = ({
+  fact,
+  oneLine = false,
+}: {
+  fact: PokemonFact;
+  oneLine?: boolean;
+}) => {
+  const icon = fact.item ? (
+    <ItemIcon
+      kind={fact.item.kind}
+      name={fact.value}
+      src={getItemImageUrl(fact.item.slug)}
+    />
+  ) : null;
+  const explains = fact.detail ?? fact.info;
+
+  return (
+    <>
+      {icon}
+      <span className={cn("min-w-0", oneLine && "truncate")}>
+        {explains ? (
+          <ExplanatoryTip
+            content={
+              <TipNamed
+                leading={icon ?? undefined}
+                name={fact.value}
+                sub={fact.label}
+              >
+                {explains}
+              </TipNamed>
+            }
+          >
+            {fact.value}
+          </ExplanatoryTip>
+        ) : (
+          fact.value
+        )}
+      </span>
+    </>
+  );
+};
+
+/*
  * What is recorded about one Pokémon, each fact a small label over its
  * value: nature, ability, held item, Poké Ball, Tera Type. A value with
  * more to say opens it in a tip.
@@ -43,65 +89,35 @@ export const PokemonFactList = ({
       className,
     )}
   >
-    {facts.map((fact) => {
-      const icon = fact.item ? (
-        <ItemIcon
-          kind={fact.item.kind}
-          name={fact.value}
-          src={getItemImageUrl(fact.item.slug)}
-        />
-      ) : null;
-      const more = fact.detail ?? fact.info;
-
-      return (
-        <div key={fact.label} className="min-w-0">
-          <dt className="text-ink-2 copy-label flex h-5 items-center gap-1.5">
-            {fact.label}
-          </dt>
-          <dd
-            className={cn(
-              "text-15 mt-0.5 flex min-h-6 items-center gap-2 wrap-break-word",
-              fact.empty ? "text-ink-3 font-semibold" : "font-extrabold",
-            )}
-          >
-            {icon}
-            <span className="min-w-0">
-              {more ? (
-                <ExplanatoryTip
-                  content={
-                    <TipNamed
-                      leading={icon ?? undefined}
-                      name={fact.value}
-                      sub={fact.label}
-                    >
-                      {more}
-                    </TipNamed>
-                  }
-                >
-                  {fact.value}
-                </ExplanatoryTip>
-              ) : (
-                fact.value
-              )}
-            </span>
+    {facts.map((fact) => (
+      <div key={fact.label} className="min-w-0">
+        <dt className="text-ink-2 copy-label flex h-5 items-center gap-1.5">
+          {fact.label}
+        </dt>
+        <dd
+          className={cn(
+            "text-15 mt-0.5 flex min-h-6 items-center gap-2 wrap-break-word",
+            fact.empty ? "text-ink-3 font-semibold" : "font-extrabold",
+          )}
+        >
+          <PokemonFactValue fact={fact} />
+        </dd>
+        {fact.nature ? (
+          <dd className="mt-0.5">
+            <NatureEffect
+              increased={fact.nature.increased}
+              decreased={fact.nature.decreased}
+              size="label"
+            />
           </dd>
-          {fact.nature ? (
-            <dd className="mt-0.5">
-              <NatureEffect
-                increased={fact.nature.increased}
-                decreased={fact.nature.decreased}
-                size="label"
-              />
-            </dd>
-          ) : null}
-          {/* One line, so a long effect never moves the rows below; the name opens it all. */}
-          {fact.detail ? (
-            <dd className="text-ink-2 copy-meta h-5 truncate leading-5">
-              {fact.detail}
-            </dd>
-          ) : null}
-        </div>
-      );
-    })}
+        ) : null}
+        {/* One line, so a long effect never moves the rows below; the name opens it all. */}
+        {fact.detail ? (
+          <dd className="text-ink-2 copy-meta h-5 truncate leading-5">
+            {fact.detail}
+          </dd>
+        ) : null}
+      </div>
+    ))}
   </dl>
 );

@@ -16,6 +16,7 @@ import { Card, CardContent } from "@/shared/components/ui/card";
 
 import { StatusBadge } from "@/shared/components/labels/status-badge";
 import { PageHeader } from "@/shared/components/page/page-header";
+import { ResetListButton } from "@/shared/components/actions/reset-list-button";
 import { SectionHead } from "@/shared/components/page/section-head";
 import { Carousel } from "@/shared/components/surfaces/carousel";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
@@ -212,8 +213,15 @@ const EmptyStateSample = () => (
         action={<Button>Start a Play</Button>}
       />
     </Specimen>
-    <Specimen label="bare" note="Inside a card, or a filter with no match">
-      <EmptyState variant="bare" title="Nothing matches." />
+    <Specimen label="no-match" note="A search or filter that finds nothing">
+      <EmptyState
+        variant="no-match"
+        title="No Plays match."
+        action={<ResetListButton />}
+      />
+    </Specimen>
+    <Specimen label="bare" note="One quiet sentence inside a step">
+      <EmptyState variant="bare" title="No changes left to review." />
     </Specimen>
   </>
 );
