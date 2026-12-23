@@ -190,7 +190,7 @@ export const FoldToggle = ({
       className="relative shrink-0 scroll-mt-[calc(var(--bar-h)+1.5rem)] scroll-mb-40"
     >
       <IconTip
-        keys={open ? undefined : quickKey.label}
+        keys={open ? undefined : quickKey.keys}
         label={open ? "Hide search and filter" : "Search and filter"}
         side="bottom"
         trigger={

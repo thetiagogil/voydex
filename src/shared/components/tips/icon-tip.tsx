@@ -20,8 +20,8 @@ export const IconTip = ({
   side,
   trigger,
 }: {
-  /* The quick key that does the same, quieter after the label. */
-  keys?: string;
+  /* The quick key that does the same, each key drawn as one after the label. */
+  keys?: readonly string[];
   /* Without a label there is no tip, only the trigger. */
   label: string | null | undefined;
   /* Where it opens: above unless the trigger needs it elsewhere. */
@@ -32,10 +32,20 @@ export const IconTip = ({
     <Tooltip>
       <TooltipTrigger render={trigger} />
       <TooltipContent side={side}>
-        {label}
-        {keys ? (
-          <kbd className="text-ink-2 ml-2 font-[inherit]">{keys}</kbd>
-        ) : null}
+        {keys?.length ? (
+          <span className="flex items-center gap-2">
+            {label}
+            <span className="flex gap-1">
+              {keys.map((key) => (
+                <kbd key={key} className="key-cap copy-mark">
+                  {key}
+                </kbd>
+              ))}
+            </span>
+          </span>
+        ) : (
+          label
+        )}
       </TooltipContent>
     </Tooltip>
   ) : (

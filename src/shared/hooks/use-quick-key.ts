@@ -23,7 +23,7 @@ const readIsMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
 const never = () => () => {};
 
 /*
- * Runs `onPress` for the quick key and returns how to name it: `label` for
+ * Runs `onPress` for the quick key and returns how to name it: `keys` for
  * people, `shortcut` for `aria-keyshortcuts`.
  */
 export const useQuickKey = (onPress: (event: KeyboardEvent) => void) => {
@@ -41,6 +41,6 @@ export const useQuickKey = (onPress: (event: KeyboardEvent) => void) => {
   }, []);
 
   return isMac
-    ? { label: "⌘K", shortcut: "Meta+K" }
-    : { label: "Ctrl K", shortcut: "Control+K" };
+    ? { keys: ["⌘", "K"], shortcut: "Meta+K" }
+    : { keys: ["Ctrl", "K"], shortcut: "Control+K" };
 };

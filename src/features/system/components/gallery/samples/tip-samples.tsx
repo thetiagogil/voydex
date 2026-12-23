@@ -43,7 +43,7 @@ const IconTipSample = () => (
       }
     />
     <IconTip
-      keys="⌘K"
+      keys={["⌘", "K"]}
       label="Search and filter"
       trigger={
         <Button

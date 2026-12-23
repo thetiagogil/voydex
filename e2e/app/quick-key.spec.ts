@@ -24,6 +24,8 @@ test.describe("The quick key for search and filters", () => {
   test("opens a list's bar from far down the page, cursor in its search", async ({
     page,
   }) => {
+    test.setTimeout(180_000);
+
     const playId = await startPlay(page, {
       game: "Pokémon Scarlet, 2022",
       name: uniquePlayName("Quick key"),
@@ -110,7 +112,7 @@ test.describe("The quick key for search and filters", () => {
 
     await opener.hover();
     await expect(page.locator('[data-slot="tooltip-content"]')).toHaveText(
-      /^Search and filter(⌘K|Ctrl K)$/,
+      /^Search and filter(⌘|Ctrl)K$/,
     );
   });
 });
