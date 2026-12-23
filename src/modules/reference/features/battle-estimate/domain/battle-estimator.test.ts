@@ -244,4 +244,42 @@ describe("createBattleEstimator", () => {
 
     expect(burned).toBeLessThan(even - 0.2);
   });
+
+  it("counts the training someone sets, and the usual one where it's left out", () => {
+    const even = (training: Pick<BattlePokemon, "evs" | "ivs">) =>
+      pokemon({
+        baseStats: {
+          attack: 100,
+          defense: 100,
+          hp: 100,
+          specialAttack: 100,
+          specialDefense: 100,
+          speed: 100,
+        },
+        formSlug: "mew",
+        level: 50,
+        moves: [
+          move("Strength", {
+            category: "physical",
+            power: 80,
+            typeSlug: "normal",
+          }),
+        ],
+        types: ["psychic"],
+        ...training,
+      });
+    const estimator = createBattleEstimator(gameOf(4));
+    const plain = estimator.duel(player(even({})), boss(even({})));
+    const trained = estimator.duel(
+      player(even({ evs: { atk: 252, spe: 252 } })),
+      boss(even({})),
+    );
+    const poor = estimator.duel(
+      player(even({ ivs: { atk: 0, def: 0, hp: 0, spe: 0 } })),
+      boss(even({})),
+    );
+
+    expect(trained).toBeGreaterThan(plain + 0.2);
+    expect(poor).toBeLessThan(plain - 0.2);
+  });
 });

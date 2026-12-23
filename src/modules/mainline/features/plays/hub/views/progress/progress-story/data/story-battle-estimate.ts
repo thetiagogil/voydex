@@ -5,7 +5,10 @@ import {
   toTypeSlugs,
 } from "@/modules/mainline/features/plays/hub/data/team-battlers";
 import type { BattleEstimator } from "@/modules/reference/features/battle-estimate/domain/battle-estimator";
-import { typicalTiming } from "@/modules/reference/features/battle-estimate/domain/legends-za-rules";
+import {
+  toBossMove,
+  toTypeMove,
+} from "@/modules/reference/features/battle-estimate/domain/battle-moves";
 import type {
   BattleBossMove,
   BattleGame,
@@ -18,9 +21,7 @@ import type {
 import { getMoveHitTypeSlug } from "@/modules/reference/features/moves/domain/move-hit-types";
 import {
   getTypeDamageClass,
-  getTypicalPower,
   toDamageClass,
-  type BaseStats,
 } from "@/modules/reference/features/pokemon/domain/battle-math";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import type { Type } from "@/modules/reference/types";
@@ -62,54 +63,6 @@ const noMoveNumbers: StoryMoveNumbers = {
   moveStylesBySlug: new Map(),
   moveTimingsBySlug: new Map(),
 };
-
-/*
- * A boss's move: its boss version's power and timing where the game has
- * one, with the move's own cooldown (or a typical one) where the boss's
- * attack pattern times it.
- */
-const toBossMove = (
-  move: BattleMove,
-  bossMove: BattleBossMove | undefined,
-): BattleMove =>
-  bossMove
-    ? {
-        ...move,
-        power: move.category === "status" ? move.power : bossMove.power,
-        timing: {
-          cooldown:
-            bossMove.cooldown ??
-            move.timing?.cooldown ??
-            typicalTiming.cooldown,
-          effectSeconds: move.timing?.effectSeconds ?? null,
-          execution: bossMove.execution,
-          hits: bossMove.hits,
-          windUp: bossMove.windUp,
-        },
-      }
-    : move;
-
-/* A move from a type alone, for a Pokémon whose moves Voydex doesn't have. */
-const toTypeMove = (
-  type: Type,
-  level: number,
-  baseStats: BaseStats,
-  game: BattleGame,
-): BattleMove[] =>
-  isPokemonTypeSlug(type.slug)
-    ? [
-        {
-          accuracy: 100,
-          category: getTypeDamageClass(type.slug, game.generation, baseStats),
-          name: type.name,
-          power: getTypicalPower(level),
-          priority: 0,
-          slug: null,
-          typeSlug: type.slug,
-          zMoveName: null,
-        },
-      ]
-    : [];
 
 /*
  * One of yours as it enters a battle: its recorded damaging moves, or moves

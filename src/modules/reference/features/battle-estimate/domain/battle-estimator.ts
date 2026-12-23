@@ -52,6 +52,9 @@ const getPokemonKey = (pokemon: BattlePokemon) =>
     pokemon.moves
       .map((move) => `${move.slug ?? move.typeSlug}:${move.power}`)
       .join(","),
+    /* Only where they are set, so every other fight keeps its seed. */
+    ...(pokemon.ivs ? [`ivs:${JSON.stringify(pokemon.ivs)}`] : []),
+    ...(pokemon.evs ? [`evs:${JSON.stringify(pokemon.evs)}`] : []),
   ].join("/");
 
 const getSideKey = (side: BattleSide) =>

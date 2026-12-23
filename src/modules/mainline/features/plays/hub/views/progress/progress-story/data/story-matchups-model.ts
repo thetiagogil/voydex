@@ -355,7 +355,7 @@ const isOptionalLegendary = (battle: StoryMatchupBattle) =>
  * The battles Story matchups reads: v3's Gym Leaders and Champion, and every
  * other fight the Story names (rivals, bosses, Legends' nobles, titans).
  */
-const battleKinds: Record<string, string> = {
+export const battleKinds: Record<string, string> = {
   boss: "Boss",
   champion: "Champion",
   "elite-four": "Elite Four",
