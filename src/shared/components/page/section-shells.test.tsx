@@ -22,6 +22,17 @@ describe("SectionHead", () => {
     expect(html).toMatch(/<a[^>]*href="\/team"[^>]*>Open team/);
   });
 
+  it("takes a page's title and a paragraph at the large size", () => {
+    const html = renderToStaticMarkup(
+      <SectionHead size="lg" title="Install" description="Opens offline." />,
+    );
+
+    expect(html).toContain('data-size="lg"');
+    expect(html).toMatch(/<h2 class="[^"]*title-page[^"]*">Install/);
+    expect(html).not.toContain("title-section");
+    expect(html).toMatch(/copy-body[^"]*">Opens offline\./);
+  });
+
   it("is the head over DetailSectionCard's card", () => {
     const html = renderToStaticMarkup(
       <DetailSectionCard title="Stats" headingLevel={3}>

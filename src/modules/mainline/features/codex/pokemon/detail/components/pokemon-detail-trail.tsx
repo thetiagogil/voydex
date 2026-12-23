@@ -11,7 +11,7 @@ import { SelectControl } from "@/shared/components/fields/select-control";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
-type PokemonDetailHeadProps = {
+type PokemonDetailTrailProps = {
   activePokemon: {
     name: string;
     slug: string;
@@ -26,25 +26,24 @@ type PokemonDetailHeadProps = {
 };
 
 /*
- * v3's Codex head: the path back to Pokémon, ending in the Pokémon's name
- * (it opens the picker), and the generation pills on the right, level with
- * the path. The entry reads by generation; under the pills, in quiet text
- * with a hairline between each, the games of it the Pokémon (or this form)
- * is in, so a form found in one game
- * only (Hisuian Arcanine in Legends: Arceus) says so. A phone has no room
- * for nine pills in a line, and a row that scrolls sideways hides most of
- * them: there the generation is the path's last step, a menu read as the
- * Pokémon's name is, each generation with the games it is found in under
- * its name.
+ * The top of a Pokémon's entry: the path back to Pokémon, ending in the
+ * Pokémon's name (it opens the picker), and the generation pills on the
+ * right, level with the path. The entry reads by generation; under the
+ * pills, in quiet text with a hairline between each, the games of it the
+ * Pokémon (or this form) is in, so a form found in one game only (Hisuian
+ * Arcanine in Legends: Arceus) says so. A phone has no room for nine pills
+ * in a line, and a row that scrolls sideways hides most of them: there the
+ * generation is the path's last step, a menu read as the Pokémon's name is,
+ * each generation with the games it is found in under its name.
  */
-export const PokemonDetailHead = ({
+export const PokemonDetailTrail = ({
   activePokemon,
   activeVersionGroupSlug,
   gameNames,
   generationGameNames,
   generationOptions,
   generationSlug,
-}: PokemonDetailHeadProps) => {
+}: PokemonDetailTrailProps) => {
   const isPhone = useIsMobile();
   const router = useRouter();
   const speciesPicker = (
@@ -108,11 +107,11 @@ export const PokemonDetailHead = ({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 lg:items-start">
+    <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
       <div className="min-w-0">
         <PageTrail trail={trail} trailEnd={speciesPicker} />
       </div>
-      <div className="flex w-full min-w-0 flex-col gap-2 md:ml-auto md:w-auto md:items-end lg:pt-3.5">
+      <div className="flex w-full min-w-0 flex-col gap-2 pt-1 md:ml-auto md:w-auto md:items-end">
         <CodexGenerationPills
           options={generationOptions}
           selectedTone="strong"
