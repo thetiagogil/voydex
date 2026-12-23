@@ -52,7 +52,7 @@ export const actions: CatalogueFamily = {
         "`bar` a white icon on the phone's red title bar (use `PhoneBarButton` or `PhoneBarLink`)",
         "sizes `default` 36px, `lg` 48px, `icon` 36px, `icon-xs` 28px, `icon-lg` 48px (only the + in a Play's phone bottom bar), all pills, their tap reaching 44px on phones",
         "`wrap` lets a long label (a milestone's name) wrap on phones",
-        "`pending` while its action runs: presses ignored at once, then after 200ms pale with a `Spinner` in its icon's place, words unchanged",
+        "`pending` while its action runs: presses ignored at once, then after 200ms a `Spinner` in its icon's place, words unchanged and at full strength (never pale)",
       ],
       phone:
         "Drawn the same. Every size under 48px gets a 44px tap below 768px (`trail` reaches 12px past its words). `wrap` lets the label wrap below 640px only.",
