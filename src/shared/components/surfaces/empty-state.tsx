@@ -20,7 +20,7 @@ type EmptyStateProps =
   | {
       action?: ReactNode;
       className?: string;
-      /* The one sentence, such as "Nothing matches." */
+      /* The one sentence, such as "No Plays match." */
       title: string;
       /* v3 `.empty-note`: no card, one quiet centred sentence. */
       variant: "bare";

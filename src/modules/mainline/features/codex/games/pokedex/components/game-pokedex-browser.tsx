@@ -271,11 +271,7 @@ export const GamePokedexBrowser = ({ data, head }: GamePokedexBrowserProps) => {
           ) : (
             <EmptyState
               variant="bare"
-              title={
-                hasAbilities
-                  ? "No Pokémon match that name, number, ability or type."
-                  : "No Pokémon match that name, number or type."
-              }
+              title="No Pokémon match."
               action={<ResetListButton onClick={resetList} />}
             />
           )}

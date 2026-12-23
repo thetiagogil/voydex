@@ -199,8 +199,8 @@ export const MainlinePlayHistory = ({
           </PlayTimeline>
         ) : isSearching ? (
           <EmptyState
-            title="No moments match"
-            description="Try another word, or clear the search and filters."
+            variant="bare"
+            title="No moments match."
             action={<ResetListButton onClick={resetList} />}
           />
         ) : totalCount ? (
