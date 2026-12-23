@@ -415,6 +415,14 @@ const TypeCoverageChipSample = () => (
         type={findType("ice")}
       />
     </Specimen>
+    <Specimen label="a counted gap" note="How many battles it would help in">
+      <TypeCoverageChip
+        covered={false}
+        count={4}
+        spoken="would help in 4 battles"
+        type={findType("grass")}
+      />
+    </Specimen>
   </>
 );
 

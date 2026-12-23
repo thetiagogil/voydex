@@ -39,7 +39,7 @@ import {
 } from "../data/story-matchups-model";
 
 /* Each Story battle's id, or each opponent's, from the milestones' battles. */
-const readRefIds = (
+export const readRefIds = (
   milestones: StoryMatchupMilestone[],
   field: "battle_id" | "opponent_id",
 ) => [
@@ -198,7 +198,7 @@ export const readAbilityNames = async (
  * them, and the choices (such as the starter) the Play has recorded, so a
  * team that depends on one can be picked.
  */
-const readOpponentTeams = async (
+export const readOpponentTeams = async (
   supabase: ServerSupabaseClient,
   {
     battleIds,
@@ -208,7 +208,8 @@ const readOpponentTeams = async (
   }: {
     battleIds: number[];
     generationId: number | null;
-    playId: string;
+    /* The Play whose choices pick between teams; null for none (a Plan). */
+    playId: string | null;
     versionGroupId: number | null;
   },
 ): Promise<Pick<StoryMatchupsRows, "chosenChoiceKeys" | "partyRows">> => {
@@ -221,14 +222,16 @@ const readOpponentTeams = async (
       )
       .in("battle_id", battleIds)
       .order("id", { ascending: true }),
-    supabase
-      .schema("gameplay")
-      .from("mainline_play_milestone_decisions")
-      .select("milestone_id, decision_option_id")
-      .eq("play_id", playId),
+    playId === null
+      ? null
+      : supabase
+          .schema("gameplay")
+          .from("mainline_play_milestone_decisions")
+          .select("milestone_id, decision_option_id")
+          .eq("play_id", playId),
   ]);
 
-  if (membersResult.error || decisionsResult.error) {
+  if (membersResult.error || decisionsResult?.error) {
     throw new Error("Unable to load the Play's Story opponents' teams.");
   }
 
@@ -473,7 +476,7 @@ const readOpponentTeams = async (
 
   return {
     chosenChoiceKeys: new Set(
-      (decisionsResult.data ?? []).flatMap(
+      (decisionsResult?.data ?? []).flatMap(
         (decision) => optionKeyById.get(decision.decision_option_id) ?? [],
       ),
     ),

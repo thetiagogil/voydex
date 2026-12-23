@@ -123,6 +123,69 @@ test.describe("Team Planner", () => {
     ).toBeVisible();
   });
 
+  test("checks a planned team against the game's Story battles, without a Play @phone", async ({
+    page,
+  }, testInfo) => {
+    await savePlan(page, uniquePlayName("Battle check plan"), [
+      "Charizard",
+      "Gyarados",
+      "Mewtwo",
+    ]);
+    await page
+      .getByRole("button", { name: /^(Team check\b|See more$)/ })
+      .first()
+      .click();
+
+    const sheet = page.getByRole("dialog", { name: "Team check" });
+    await sheet.getByRole("button", { name: "Story battles" }).click();
+
+    /* Every battle of Red's story, from the rival at the start to the Champion. */
+    const which = sheet.getByRole("group", {
+      name: "Which battles to show",
+    });
+    await expect(which).toBeVisible(forTheAnswer);
+    await which.getByRole("button", { name: /^All/ }).click();
+    const battles = sheet.getByRole("button", { name: /Lv\. \d/ });
+    await expect(battles).toHaveCount(23);
+    await expect(battles.first()).toContainText("Professor Oak's Laboratory");
+    await expect(battles.last()).toContainText("Champion");
+
+    /* Who joins where, as what, and who is too late for all of it. */
+    await expect(
+      sheet.getByText("Joins at Professor Oak's Laboratory as Charmander"),
+    ).toBeVisible();
+    await expect(sheet.getByText("Joins at Route 4 as Magikarp")).toBeVisible();
+    await expect(sheet.getByText("After the last battle")).toHaveCount(1);
+    await expectAccessible(page);
+    if (testInfo.project.name === "phone") {
+      /* "See more" behind the sheet is only heard here: phones tap its card. */
+      expect(
+        (await findSmallTaps(page)).filter((tap) => !tap.includes("See more")),
+      ).toEqual([]);
+    }
+
+    /* A battle opens in place, with that battle's team, and gives focus back. */
+    await battles.first().click();
+    const report = page.getByRole("region", { name: "Blue" });
+    await expect(report.getByRole("heading", { name: "Blue" })).toBeFocused();
+    await expect(report.getByText("Charmander")).toBeVisible();
+    await expect(report.getByText("Magikarp")).toHaveCount(0);
+    await expectAccessible(page);
+    await page.getByRole("button", { name: "Back to the battles" }).click();
+    await expect(battles.first()).toBeFocused();
+
+    /* Higher levels only ever help. */
+    const strong = async () =>
+      Number(
+        (
+          await which.getByRole("button", { name: /^Strong/ }).innerText()
+        ).replace(/\D/g, ""),
+      );
+    const before = await strong();
+    await sheet.getByRole("button", { name: "5 above" }).click();
+    await expect.poll(strong, { timeout: 30_000 }).toBeGreaterThan(before);
+  });
+
   test("saves a Plan for one version, whose exclusives follow it", async ({
     page,
   }) => {

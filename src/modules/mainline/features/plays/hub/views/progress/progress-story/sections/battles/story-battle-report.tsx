@@ -67,7 +67,7 @@ const reportWording = {
     doneNote:
       "Voydex keeps who you met as part of your journey. It reads matchups only for encounters still ahead: the team you travel with now isn't the one you had then.",
     moves: {
-      none: "Its moves aren't in Voydex, so this reads its types against your recorded moves.",
+      none: "Its moves aren't in Voydex, so this reads its types against your moves.",
       /* One Pokémon: its moves are known or they aren't. */
       some: () => null,
     },
@@ -79,7 +79,7 @@ const reportWording = {
     doneNote:
       "Voydex keeps who you faced as part of your journey. It reads matchups only for battles still ahead: the team you travel with now isn't the one that won this.",
     moves: {
-      none: "Their moves aren't in Voydex, so this reads their types against your recorded moves.",
+      none: "Their moves aren't in Voydex, so this reads their types against your moves.",
       some: (known: number, count: number) =>
         `Voydex has the moves of ${known} of their ${count} Pokémon and reads the others by their types.`,
     },
@@ -207,9 +207,12 @@ const ReportTop = ({
  */
 export const StoryBattleReport = ({
   battle: source,
+  isPlan = false,
   titleId,
 }: {
   battle: StoryMatchupBattle;
+  /* The team is a Plan's, not a Play's: nothing is recorded, and nobody may have joined yet. */
+  isPlan?: boolean;
   titleId: string;
 }) => {
   /*
@@ -310,7 +313,7 @@ export const StoryBattleReport = ({
           <AlertDescription className="text-ink-2 copy-note">
             {reading.summary}
             {/* A phone keeps the verdict to its one sentence. */}
-            {reading.missing.length ? (
+            {reading.missing.length && !isPlan ? (
               <span className="max-md:hidden">
                 {` A rough read: record your team's ${reading.missing.join(" and ")} for a closer one.`}
               </span>
@@ -426,7 +429,9 @@ export const StoryBattleReport = ({
               />
             ) : (
               <p className="text-ink-2 copy-note">
-                Add Pokémon to your active team to read this battle.
+                {isPlan
+                  ? "Nobody on this team has joined by this battle."
+                  : "Add Pokémon to your active team to read this battle."}
               </p>
             )}
           </SheetSection>

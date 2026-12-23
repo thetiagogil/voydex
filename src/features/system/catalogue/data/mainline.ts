@@ -101,7 +101,10 @@ export const mainline: CatalogueFamily = {
       level: "special",
       job: "One type in a team's coverage",
       names: ["TypeCoverageChip"],
-      options: ["The type's chip, or dashed for a gap"],
+      options: [
+        "The type's chip, or dashed for a gap",
+        "`count` moves that cover it, or battles a gap would help in",
+      ],
       phone: "Same on a phone.",
       never: ["A coverage chip by hand"],
     },

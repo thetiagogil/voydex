@@ -588,6 +588,8 @@ type StoryBattleInput = {
   opponentKind?: StoryOpponentKind;
   /* "Leon", or null when the battle has more than one opponent. */
   opponentName: string | null;
+  /* What your moves are called: a Play records them, a Plan's are just its moves. */
+  movesName?: "moves" | "recorded moves";
   their: StoryOpponentPokemon[];
   /* How their side picks its moves in the estimate: with thought unless they're wild. */
   theirPicker?: MovePicker;
@@ -622,6 +624,7 @@ const readSide = ({
   estimate = null,
   generationOrder,
   members,
+  movesName = "recorded moves",
   opponentKind = "trainer",
   opponentName,
   their,
@@ -960,6 +963,7 @@ const readSide = ({
       exposedCount,
       gap: levels?.gap ?? null,
       hasRecordedMoves: recordedSlugs.size > 0,
+      movesName,
       opponentKind,
       opponentName,
       teamCount: members.length,
@@ -1258,6 +1262,7 @@ const getSummary = ({
   exposedCount,
   gap,
   hasRecordedMoves,
+  movesName,
   opponentKind,
   opponentName,
   teamCount,
@@ -1267,6 +1272,7 @@ const getSummary = ({
   exposedCount: number;
   gap: number | null;
   hasRecordedMoves: boolean;
+  movesName: string;
   opponentKind: StoryOpponentKind;
   opponentName: string | null;
   teamCount: number;
@@ -1281,7 +1287,7 @@ const getSummary = ({
   /* Without recorded moves, your Pokémon are read by their types. */
   const lead = hasRecordedMoves ? "" : isLevelFirst ? "by type " : "by type, ";
   const noneHits = hasRecordedMoves
-    ? "none of your recorded moves hits"
+    ? `none of your ${movesName} hits`
     : "none of yours hits";
   const answers = subject
     ? answersAll
