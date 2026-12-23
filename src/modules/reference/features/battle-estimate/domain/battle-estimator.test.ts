@@ -244,4 +244,63 @@ describe("createBattleEstimator", () => {
 
     expect(burned).toBeLessThan(even - 0.2);
   });
+
+  describe("replays", () => {
+    const estimator = createBattleEstimator(gameOf(3));
+
+    it("shows a fight from the very ones behind the win chance", () => {
+      const yours = player(grovyle(32));
+      const theirs = boss(slaking);
+      const { chance, score } = estimator.replayDuel(yours, theirs);
+
+      expect(chance).toBe(estimator.duel(yours, theirs));
+      /* It ends as most of them do. */
+      expect(score).toBe(chance >= 0.5 ? 1 : 0);
+    });
+
+    it("tells what changes the fight: a loafing turn, HP drained and a berry", () => {
+      const { log } = estimator.replayDuel(
+        player(grovyle(40)),
+        boss({ ...slaking, moves: slaking.moves.slice(2, 3) }),
+      );
+
+      expect(log).toContainEqual(
+        expect.objectContaining({
+          kind: "skip",
+          reason: "loafing",
+          side: "their",
+        }),
+      );
+      expect(log).toContainEqual(
+        expect.objectContaining({
+          by: "Giga Drain",
+          kind: "heal",
+          side: "your",
+        }),
+      );
+      expect(log).toContainEqual(
+        expect.objectContaining({
+          item: "Sitrus Berry",
+          kind: "berry",
+          side: "their",
+        }),
+      );
+    });
+
+    it("sends their next Pokémon in against yours with the HP it has left", () => {
+      const theirs = [boss(slaking), boss({ ...slaking, level: 5 })];
+      const yours = [player(grovyle(60))];
+      const { chance, log } = estimator.replayTeam(yours, theirs);
+      const entries = log.filter((event) => event.kind === "enter");
+      const faints = log.filter((event) => event.kind === "faint");
+
+      expect(chance).toBe(estimator.team(yours, theirs));
+      expect(entries.map((event) => [event.side, event.index])).toEqual([
+        ["their", 0],
+        ["your", 0],
+        ["their", 1],
+      ]);
+      expect(faints.map((event) => event.side)).toEqual(["their", "their"]);
+    });
+  });
 });

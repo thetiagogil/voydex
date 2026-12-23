@@ -8,6 +8,7 @@ import {
 import { createRandom, hashSeed, type Random } from "./battle-random";
 import {
   enterBattle,
+  getHpShare,
   playUntilFaint,
   type BattleEvent,
   type BattleField,
@@ -69,6 +70,30 @@ const getScore = (your: Fighter | null, their: Fighter | null) =>
         ? 0
         : 0.5;
 
+/* One fight as it was played: what happened, in order, and who won it. */
+type PlayedFight = { log: BattleEvent[]; score: number };
+
+/* A battle to show turn by turn, with your win chance across all its fights. */
+export type BattleReplay = PlayedFight & { chance: number };
+
+const countTurns = ({ log }: PlayedFight) =>
+  log.filter((event) => event.kind === "turn").length;
+
+/*
+ * The fight that stands for the rest: one that ends as most of them do, and
+ * of those the one of middling length, so it is neither a lucky rush nor a
+ * drawn-out one.
+ */
+const pickTypicalFight = (fights: PlayedFight[], chance: number) => {
+  const expected = chance >= 0.5 ? 1 : 0;
+  const alike = fights.filter((fight) => fight.score === expected);
+  const pool = alike.length ? alike : fights;
+
+  return [...pool].sort((left, right) => countTurns(left) - countTurns(right))[
+    Math.floor((pool.length - 1) / 2)
+  ];
+};
+
 export type BattleEstimator = ReturnType<typeof createBattleEstimator>;
 
 export const createBattleEstimator = (
@@ -109,7 +134,24 @@ export const createBattleEstimator = (
       side: owner,
     });
 
-  /* One fight, one on one, from full HP. */
+  /* A Pokémon comes out, from its place on its side. */
+  const sendIn = (
+    fighter: Fighter,
+    index: number,
+    foe: Fighter,
+    context: Parameters<typeof enterBattle>[2],
+  ) => {
+    context.log?.push({
+      hp: getHpShare(fighter),
+      index,
+      kind: "enter",
+      side: fighter.side,
+      status: fighter.status,
+    });
+    enterBattle(fighter, foe, context);
+  };
+
+  /* One fight, one on one, from full HP: its score for your side. */
   const playDuel = (
     your: BattleSide,
     their: BattleSide,
@@ -131,124 +173,102 @@ export const createBattleEstimator = (
       "their",
     );
 
-    enterBattle(theirFighter, yourFighter, context);
-    enterBattle(yourFighter, theirFighter, context);
+    sendIn(theirFighter, 0, yourFighter, context);
+    sendIn(yourFighter, 0, theirFighter, context);
     playUntilFaint(yourFighter, theirFighter, context);
 
-    return {
-      score: getScore(yourFighter, theirFighter),
-      your: yourFighter,
-      their: theirFighter,
-    };
+    return getScore(yourFighter, theirFighter);
   };
 
-  /* Your win chance one on one, from full HP: 0 to 1. */
-  const duel = (your: BattleSide, their: BattleSide) => {
-    const key = `${getSideKey(your)}|${getSideKey(their)}`;
-    const kept = duelChanceByKey.get(key);
+  /*
+   * One team battle: their Pokémon come out in their order, yours starts
+   * with your lead, and when one of yours faints you send the one with the
+   * best chance against theirs. HP and status carry over.
+   */
+  const playTeam = (
+    yours: BattleSide[],
+    theirs: BattleSide[],
+    runIndex: number,
+    random: Random,
+    log: BattleEvent[] | null = null,
+  ) => {
+    const context = {
+      field: newField(),
+      log,
+      random,
+      rules: getRules(runIndex),
+    };
+    const waiting = yours.map((_, index) => index).slice(1);
+    let theirIndex = 0;
+    let yourIndex = 0;
+    let your = toFighter(yours[0], runIndex, "your");
+    let their = toFighter(theirs[0], runIndex, "their");
 
-    if (kept !== undefined) {
-      return kept;
+    sendIn(their, theirIndex, your, context);
+    sendIn(your, yourIndex, their, context);
+
+    for (;;) {
+      playUntilFaint(your, their, context);
+
+      if (your.hp > 0 && their.hp > 0) {
+        /* Neither could finish the other: a draw. */
+        return 0.5;
+      }
+
+      const theirFainted = their.hp <= 0;
+      const yourFainted = your.hp <= 0;
+
+      if (theirFainted) {
+        theirIndex += 1;
+      }
+
+      if (theirFainted && theirIndex >= theirs.length) {
+        return yourFainted && !waiting.length ? 0.5 : 1;
+      }
+
+      if (yourFainted && !waiting.length) {
+        return 0;
+      }
+
+      if (theirFainted) {
+        their = toFighter(theirs[theirIndex], runIndex, "their");
+      }
+
+      if (yourFainted) {
+        const facing = theirs[theirIndex];
+
+        yourIndex = waiting.reduce((best, index) =>
+          duel(yours[index], facing) > duel(yours[best], facing) ? index : best,
+        );
+        waiting.splice(waiting.indexOf(yourIndex), 1);
+        your = toFighter(yours[yourIndex], runIndex, "your");
+      }
+
+      if (theirFainted) sendIn(their, theirIndex, your, context);
+      if (yourFainted) sendIn(your, yourIndex, their, context);
     }
+  };
 
+  /*
+   * Plays a fight over and over from its seed until its win chance is
+   * settled or it has been played enough. With `fights` it keeps each one.
+   */
+  const estimate = (
+    key: string,
+    maxRuns: number,
+    play: (run: number, random: Random, log: BattleEvent[] | null) => number,
+    fights: PlayedFight[] | null = null,
+  ) => {
     const random = createRandom(hashSeed(key));
     let total = 0;
     let runs = 0;
 
-    while (runs < duelRuns && !(runs > 0 && isSettled(total, runs))) {
-      total += playDuel(your, their, runs, random).score;
-      runs += 1;
-    }
+    while (runs < maxRuns && !(runs > 0 && isSettled(total, runs))) {
+      const log: BattleEvent[] | null = fights ? [] : null;
+      const score = play(runs, random, log);
 
-    const chance = total / runs;
-
-    duelChanceByKey.set(key, chance);
-
-    return chance;
-  };
-
-  /*
-   * Your win chance in a team battle: their Pokémon come out in their order,
-   * yours starts with your lead, and when one of yours faints you send the
-   * one with the best chance against theirs. HP and status carry over.
-   */
-  const team = (yours: BattleSide[], theirs: BattleSide[]) => {
-    if (!yours.length || !theirs.length) {
-      return yours.length ? 1 : 0;
-    }
-
-    const random = createRandom(
-      hashSeed(
-        `${yours.map(getSideKey).join(";")}|${theirs.map(getSideKey).join(";")}`,
-      ),
-    );
-    let total = 0;
-    let runs = 0;
-
-    for (let run = 0; run < teamRuns; run += 1) {
-      if (run > 0 && isSettled(total, run)) {
-        break;
-      }
-
-      const context = {
-        field: newField(),
-        log: null,
-        random,
-        rules: getRules(run),
-      };
-      const waiting = yours.map((_, index) => index).slice(1);
-      let theirIndex = 0;
-      let your = toFighter(yours[0], run, "your");
-      let their = toFighter(theirs[0], run, "their");
-      let score: number | null = null;
-
-      enterBattle(their, your, context);
-      enterBattle(your, their, context);
-
-      while (score === null) {
-        playUntilFaint(your, their, context);
-
-        if (your.hp > 0 && their.hp > 0) {
-          /* Neither could finish the other: a draw. */
-          score = 0.5;
-          break;
-        }
-
-        const theirFainted = their.hp <= 0;
-        const yourFainted = your.hp <= 0;
-
-        if (theirFainted) {
-          theirIndex += 1;
-        }
-
-        if (theirFainted && theirIndex >= theirs.length) {
-          score = yourFainted && !waiting.length ? 0.5 : 1;
-          break;
-        }
-
-        if (yourFainted && !waiting.length) {
-          score = 0;
-          break;
-        }
-
-        if (theirFainted) {
-          their = toFighter(theirs[theirIndex], run, "their");
-        }
-
-        if (yourFainted) {
-          const facing = theirs[theirIndex];
-          const next = waiting.reduce((best, index) =>
-            duel(yours[index], facing) > duel(yours[best], facing)
-              ? index
-              : best,
-          );
-
-          waiting.splice(waiting.indexOf(next), 1);
-          your = toFighter(yours[next], run, "your");
-        }
-
-        if (theirFainted) enterBattle(their, your, context);
-        if (yourFainted) enterBattle(your, their, context);
+      if (fights && log) {
+        fights.push({ log, score });
       }
 
       total += score;
@@ -258,21 +278,65 @@ export const createBattleEstimator = (
     return total / runs;
   };
 
-  /* One fight's events, for a turn-by-turn view, seeded by its number. */
-  const replayDuel = (your: BattleSide, their: BattleSide, runIndex = 0) => {
-    const log: BattleEvent[] = [];
-    const result = playDuel(
-      your,
-      their,
-      runIndex,
-      createRandom(
-        hashSeed(`${getSideKey(your)}|${getSideKey(their)}#${runIndex}`),
-      ),
-      log,
+  const getDuelKey = (your: BattleSide, their: BattleSide) =>
+    `${getSideKey(your)}|${getSideKey(their)}`;
+  const getTeamKey = (yours: BattleSide[], theirs: BattleSide[]) =>
+    `${yours.map(getSideKey).join(";")}|${theirs.map(getSideKey).join(";")}`;
+
+  /* Your win chance one on one, from full HP: 0 to 1. */
+  const duel = (your: BattleSide, their: BattleSide): number => {
+    const key = getDuelKey(your, their);
+    const kept = duelChanceByKey.get(key);
+
+    if (kept !== undefined) {
+      return kept;
+    }
+
+    const chance = estimate(key, duelRuns, (run, random) =>
+      playDuel(your, their, run, random),
     );
 
-    return { log, score: result.score };
+    duelChanceByKey.set(key, chance);
+
+    return chance;
   };
 
-  return { duel, replayDuel, team };
+  /* Your win chance in a team battle: 0 to 1. */
+  const team = (yours: BattleSide[], theirs: BattleSide[]) =>
+    !yours.length || !theirs.length
+      ? yours.length
+        ? 1
+        : 0
+      : estimate(getTeamKey(yours, theirs), teamRuns, (run, random) =>
+          playTeam(yours, theirs, run, random),
+        );
+
+  /*
+   * The same estimate, keeping the fight that stands for the rest: it plays
+   * the very fights the win chance comes from, so the two always agree.
+   */
+  const replay = (
+    key: string,
+    maxRuns: number,
+    play: Parameters<typeof estimate>[2],
+  ): BattleReplay => {
+    const fights: PlayedFight[] = [];
+    const chance = estimate(key, maxRuns, play, fights);
+
+    return { chance, ...pickTypicalFight(fights, chance) };
+  };
+
+  /* A typical fight one on one, turn by turn. */
+  const replayDuel = (your: BattleSide, their: BattleSide) =>
+    replay(getDuelKey(your, their), duelRuns, (run, random, log) =>
+      playDuel(your, their, run, random, log),
+    );
+
+  /* A typical team battle, turn by turn; both sides need a Pokémon. */
+  const replayTeam = (yours: BattleSide[], theirs: BattleSide[]) =>
+    replay(getTeamKey(yours, theirs), teamRuns, (run, random, log) =>
+      playTeam(yours, theirs, run, random, log),
+    );
+
+  return { duel, replayDuel, replayTeam, team };
 };
