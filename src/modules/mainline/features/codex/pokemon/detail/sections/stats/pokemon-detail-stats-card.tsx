@@ -12,6 +12,8 @@ import { Meter } from "@/shared/components/ui/meter";
 import { cn } from "@/shared/utils/cn";
 
 type PokemonDetailStatsCardProps = {
+  /* The open game, only when the generation's games give different stats. */
+  gameName?: string;
   generationName: string;
   /* `row` on a phone, where the entry lists its sections as rows that open. */
   layout?: DetailSectionLayout;
@@ -24,6 +26,7 @@ type PokemonDetailStatsCardProps = {
  * same columns with its own bar in the blue's deep shade.
  */
 export const PokemonDetailStatsCard = ({
+  gameName,
   generationName,
   layout,
   stats,
@@ -35,9 +38,11 @@ export const PokemonDetailStatsCard = ({
     <DetailSectionCard
       id="base-stats"
       title="Base stats"
-      aside={generationName}
+      aside={gameName ?? generationName}
       layout={layout}
-      summary={`Total ${total}`}
+      /* A phone's row has no aside: it names the game shut and open. */
+      summary={gameName ? `Total ${total} in ${gameName}` : `Total ${total}`}
+      description={layout === "row" && gameName ? `In ${gameName}` : undefined}
     >
       <div>
         {stats.map((stat) => (
