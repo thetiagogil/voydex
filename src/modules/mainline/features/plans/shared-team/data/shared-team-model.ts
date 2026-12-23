@@ -9,25 +9,49 @@ import type {
   PlanType,
 } from "@/modules/mainline/features/plans/types";
 import { emptyPlanMoveSlots } from "@/modules/mainline/features/plans/types";
+import type { PokemonFact } from "@/modules/mainline/shared/components/pokemon-fact-list";
 import type {
+  SharedTeamBuild,
   SharedTeamSlot,
   TeamShare,
 } from "@/modules/mainline/shared/utils/team-share-code";
+import {
+  gameMechanics,
+  resolveGameMechanics,
+  supportsGameMechanic,
+  type GameMechanic,
+} from "@/modules/reference/features/games/domain/game-mechanics";
 import type { MoveRowMove } from "@/modules/reference/features/moves/components/move-rows";
+import { resolveAbilityEffects } from "@/modules/reference/features/pokemon/data/ability-effects";
 import {
   getFormTypeSlugs,
   toTypeSlugById,
 } from "@/modules/reference/features/pokemon/data/form-type-slugs";
-import { getPokemonFormImageUrl } from "@/modules/reference/features/pokemon/data/pokemon-images";
+import {
+  getPokemonFormImageUrl,
+  getPokemonFormShinyImageUrl,
+} from "@/modules/reference/features/pokemon/data/pokemon-images";
+
+type SharedPlanBuild = Pick<
+  PlanMember,
+  "abilityId" | "gender" | "heldItemId" | "natureId"
+>;
 
 /* One Pokémon of a shared team, as its game has it. */
 export type SharedTeamMember = {
+  /* Nature, ability, held item and so on: only what was recorded. */
+  facts: PokemonFact[];
+  gender: SharedTeamBuild["gender"];
   imageUrl: string | null;
+  isShiny: boolean;
+  level: number | null;
   moveIds: PlanMoveSlots;
   moves: MoveRowMove[];
   /* What it is: the species, or its form's own name ("Alolan Raichu"). */
   name: string;
   nickname: string | null;
+  /* The part of its build a Plan has too. */
+  planBuild: SharedPlanBuild;
   planFormId: number;
   slot: number;
   speciesId: number;
@@ -99,6 +123,95 @@ const toMoveRow = (
   };
 };
 
+/*
+ * A Pokémon's build as its game has it: a value the game doesn't record (an
+ * ability kept on a Let's Go Pokémon) and an id this Voydex doesn't have are
+ * left out.
+ */
+const readBuild = (
+  data: SharedTeamData,
+  game: SharedTeamGame,
+  build: SharedTeamBuild | null,
+) => {
+  const mechanics = resolveGameMechanics({
+    gameId: game.id,
+    generationId: game.generationId,
+    versionGroupId: game.versionGroupId,
+  });
+  const has = (mechanic: GameMechanic) =>
+    supportsGameMechanic(mechanics, mechanic);
+  const find = <TRow extends { id: number }>(
+    rows: readonly TRow[],
+    table: string,
+    sharedId: number | null | undefined,
+  ) => {
+    const id = sharedId ? followIdMoves(data.idMoves, table, sharedId) : null;
+
+    return rows.find((row) => row.id === id) ?? null;
+  };
+  const nature = has(gameMechanics.natures)
+    ? find(data.natures, sharedTeamTables.natures, build?.natureId)
+    : null;
+  const ability = has(gameMechanics.abilities)
+    ? find(data.abilities, sharedTeamTables.abilities, build?.abilityId)
+    : null;
+  const heldItem = has(gameMechanics.heldItems)
+    ? find(data.items, sharedTeamTables.items, build?.heldItemId)
+    : null;
+  const ball = find(data.items, sharedTeamTables.items, build?.ballItemId);
+  const teraType = has(gameMechanics.terastal)
+    ? find(data.teraTypes, sharedTeamTables.teraTypes, build?.teraTypeId)
+    : null;
+  const facts: (PokemonFact | null)[] = [
+    nature && {
+      detail: null,
+      label: "Nature",
+      nature: {
+        decreased: nature.decreased_stat,
+        increased: nature.increased_stat,
+      },
+      value: nature.name,
+    },
+    ability && {
+      detail: null,
+      info: resolveAbilityEffects(
+        data.abilityEffects.filter((row) => row.ability_id === ability.id),
+        game.versionGroupId,
+        data.versionGroups,
+      ).get(ability.id),
+      label: "Ability",
+      value: ability.name,
+    },
+    heldItem && {
+      detail: null,
+      info: heldItem.effect_summary,
+      item: { kind: "held", slug: heldItem.slug },
+      label: "Held item",
+      value: heldItem.name,
+    },
+    ball && {
+      detail: null,
+      item: { kind: "ball", slug: ball.slug },
+      label: "Poké Ball",
+      value: ball.name,
+    },
+    teraType && { detail: null, label: "Tera Type", value: teraType.name },
+    build?.hasGigantamaxFactor && has(gameMechanics.dynamax)
+      ? { detail: null, label: "Gigantamax", value: "Can Gigantamax" }
+      : null,
+  ];
+
+  return {
+    facts: facts.filter((fact) => fact !== null),
+    planBuild: {
+      abilityId: ability?.id ?? null,
+      gender: has(gameMechanics.pokemonGender) ? (build?.gender ?? null) : null,
+      heldItemId: heldItem?.id ?? null,
+      natureId: nature?.id ?? null,
+    },
+  };
+};
+
 const toMember = (
   data: SharedTeamData,
   game: SharedTeamGame,
@@ -130,13 +243,23 @@ const toMember = (
   });
 
   const typeBySlug = new Map(data.types.map((type) => [type.slug, type]));
+  const { facts, planBuild } = readBuild(data, game, shared.build);
+  const isShiny = shared.build?.isShiny ?? false;
 
   return {
-    imageUrl: getPokemonFormImageUrl({ name: form.name, slug: form.slug }),
+    facts,
+    gender: planBuild.gender,
+    imageUrl: (isShiny ? getPokemonFormShinyImageUrl : getPokemonFormImageUrl)({
+      name: form.name,
+      slug: form.slug,
+    }),
+    isShiny,
+    level: shared.build?.level ?? null,
     moveIds,
     moves,
     name: form.name,
     nickname: shared.nickname,
+    planBuild,
     planFormId: form.planFormId,
     slot,
     speciesId: form.speciesId,
@@ -179,19 +302,22 @@ export const buildSharedTeam = (
     : null;
 };
 
-/* The team as a Plan's Pokémon: the form a Plan has each as, and its moves. */
+/*
+ * The team as a Plan's Pokémon: the form a Plan has each as, its moves, and
+ * its ability, nature, held item and gender. A level, a nickname and the rest
+ * of the page stay there: a Plan has none.
+ */
 export const toSharedPlanMembers = (team: SharedTeam): PlanMember[] =>
   team.members.map((member) => ({
-    abilityId: null,
+    ...member.planBuild,
     formId: member.planFormId,
-    gender: null,
-    heldItemId: null,
     moveIds: member.moveIds,
-    natureId: null,
     notes: null,
     slot: member.slot,
     speciesId: member.speciesId,
   }));
+
+const partFormatter = new Intl.ListFormat("en");
 
 const countOf = (count: number, one: string, many: string) =>
   `${count} ${count === 1 ? one : many}`;
@@ -201,10 +327,13 @@ const countOf = (count: number, one: string, many: string) =>
  * when all of it came along.
  */
 export const describeSharedPlanLoss = ({
+  detailCount,
   gameName,
   moveCount,
   pokemonCount,
 }: {
+  /* Abilities, natures, held items and genders. */
+  detailCount: number;
   gameName: string;
   moveCount: number;
   pokemonCount: number;
@@ -212,9 +341,10 @@ export const describeSharedPlanLoss = ({
   const parts = [
     ...(pokemonCount ? [`${pokemonCount} Pokémon`] : []),
     ...(moveCount ? [countOf(moveCount, "move", "moves")] : []),
+    ...(detailCount ? [countOf(detailCount, "detail", "details")] : []),
   ];
 
   return parts.length
-    ? `Left out ${parts.join(" and ")} a Plan for ${gameName} can't have.`
+    ? `Left out ${partFormatter.format(parts)} a Plan for ${gameName} can't have.`
     : null;
 };

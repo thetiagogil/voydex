@@ -435,7 +435,7 @@ const frontPages = [
   "/reset-password",
   "/privacy",
   "/terms",
-  "/team#Adwg6gvkux2pdJVp8hwg1ccAZ0FjDCAXEE7CCQQUEPDEgkoC8B_Au8I2BcQQUM1CHgVsBpDMQXIGFBjgSptLkQKjC2N7cBlRvYXN0eQABlpvb21lcgAA0t1YgA",
+  "/team#AfEg9QXyXY7Uukq0-Q4QauOAM6CxhhALiCdhBIIKCHhiQSUBeA_gXeEbAuIIKGahDwK2A0hmILkDCgxwJU2lyIFRhbG9uAyo3sLm6PIAAy03t7ayuQAAaW6sWBJh4QZOBEpvaEBqDHwItl9Qh6Qa6BDmwZ0JeDKQHcmNLhWQZOA8MwokQQQA",
   "/no-such-page",
 ] as const;
 

@@ -53,7 +53,11 @@ describe("MyPlansGrid", () => {
             ...plan,
             members: [
               {
+                abilityId: null,
                 formId: 81000,
+                gender: null,
+                heldItemId: null,
+                natureId: null,
                 moveIds: [null, null, null, null],
                 imageUrl: null,
                 name: "Grookey",

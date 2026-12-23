@@ -7,21 +7,18 @@ import {
   getPlayTeamMemberImageUrl,
   getPlayTeamMemberName,
 } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
+import { PokemonFactList } from "@/modules/mainline/shared/components/pokemon-fact-list";
 import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import type {
   MemberBattle,
   MemberBattleForm,
 } from "@/modules/reference/features/pokemon/data/battle-mechanics";
-import { getItemImageUrl } from "@/modules/reference/features/items/data/item-images";
 import { GenderIcon } from "@/modules/reference/features/pokemon/components/gender-icon";
-import { NatureEffect } from "@/modules/reference/features/pokemon/components/nature-effect";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
 import { isPokemonTypeSlug } from "@/modules/reference/features/pokemon/domain/type-slugs";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
 import { FallbackImage } from "@/shared/components/labels/fallback-image";
-import { ItemIcon } from "@/shared/components/labels/item-icon";
 import { Alert, AlertDescription } from "@/shared/components/ui/alert";
 import { cn } from "@/shared/utils/cn";
 
@@ -34,7 +31,6 @@ import {
   getTeamMoves,
 } from "./team-member-model";
 import { TeamMemberMoves } from "./team-member-moves";
-import { TipNamed } from "@/shared/components/tips/tip-parts";
 import { FactRow } from "@/shared/components/surfaces/fact-row";
 
 /* The name is the panel's heading: an h3 on the page, drawn but hidden from readers in a sheet, which names itself. */
@@ -179,77 +175,11 @@ export const TeamMemberProfile = ({
         facts.filter((fact) => fact.section === "met"),
       ].map((group, index) =>
         group.length ? (
-          <dl
+          <PokemonFactList
             key={index === 0 ? "details" : "met"}
-            className={cn(
-              "grid gap-x-4 gap-y-4 sm:grid-cols-2",
-              index === 0 ? "mt-5 pt-4.5" : "mt-3.5",
-            )}
-          >
-            {group.map((fact) => (
-              <div key={fact.label} className="min-w-0">
-                <dt className="text-ink-2 copy-label flex h-5 items-center gap-1.5">
-                  {fact.label}
-                </dt>
-                <dd
-                  className={cn(
-                    "text-15 mt-0.5 flex min-h-6 items-center gap-2 wrap-break-word",
-                    fact.empty ? "text-ink-3 font-semibold" : "font-extrabold",
-                  )}
-                >
-                  {fact.item ? (
-                    <ItemIcon
-                      kind={fact.item.kind}
-                      name={fact.value}
-                      src={getItemImageUrl(fact.item.slug)}
-                    />
-                  ) : null}
-                  {fact.detail || fact.info ? (
-                    <span className="min-w-0">
-                      <ExplanatoryTip
-                        content={
-                          <TipNamed
-                            leading={
-                              fact.item ? (
-                                <ItemIcon
-                                  kind={fact.item.kind}
-                                  name={fact.value}
-                                  src={getItemImageUrl(fact.item.slug)}
-                                />
-                              ) : undefined
-                            }
-                            name={fact.value}
-                            sub={fact.label}
-                          >
-                            {fact.detail ?? fact.info}
-                          </TipNamed>
-                        }
-                      >
-                        {fact.value}
-                      </ExplanatoryTip>
-                    </span>
-                  ) : (
-                    <span className="min-w-0">{fact.value}</span>
-                  )}
-                </dd>
-                {fact.nature ? (
-                  <dd className="mt-0.5">
-                    <NatureEffect
-                      increased={fact.nature.increased}
-                      decreased={fact.nature.decreased}
-                      size="label"
-                    />
-                  </dd>
-                ) : null}
-                {/* One line, so a long effect never moves the rows below; the name opens it all. */}
-                {fact.detail ? (
-                  <dd className="text-ink-2 copy-meta h-5 truncate leading-5">
-                    {fact.detail}
-                  </dd>
-                ) : null}
-              </div>
-            ))}
-          </dl>
+            className={index === 0 ? "mt-5 pt-4.5" : "mt-3.5"}
+            facts={group}
+          />
         ) : null,
       )}
 

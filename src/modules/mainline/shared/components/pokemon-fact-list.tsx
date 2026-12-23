@@ -1,0 +1,107 @@
+import { getItemImageUrl } from "@/modules/reference/features/items/data/item-images";
+import { NatureEffect } from "@/modules/reference/features/pokemon/components/nature-effect";
+import { ItemIcon } from "@/shared/components/labels/item-icon";
+import { ExplanatoryTip } from "@/shared/components/tips/explanatory-tip";
+import { TipNamed } from "@/shared/components/tips/tip-parts";
+import { cn } from "@/shared/utils/cn";
+
+export type PokemonFact = {
+  /* What the value does, on one line under it and whole in its tip. */
+  detail: string | null;
+  /* Nothing recorded: the value is a quiet placeholder. */
+  empty?: true;
+  /* What it does, only in the tip its name opens (a held item's effect). */
+  info?: string | null;
+  /* An item's picture goes before the value: a held item or a Poké Ball. */
+  item?: { kind: "ball" | "held"; slug: string | null };
+  label: string;
+  /* A nature's stats, drawn under it as arrows. */
+  nature?: { decreased: string | null; increased: string | null };
+  value: string;
+};
+
+/*
+ * What is recorded about one Pokémon, each fact a small label over its
+ * value: nature, ability, held item, Poké Ball, Tera Type. A value with
+ * more to say opens it in a tip.
+ */
+export const PokemonFactList = ({
+  className,
+  columns = "wide",
+  facts,
+}: {
+  /* Margins only. */
+  className?: string;
+  /* `wide` is one column below 640px; `two` stays at two, for short facts. */
+  columns?: "two" | "wide";
+  facts: readonly PokemonFact[];
+}) => (
+  <dl
+    className={cn(
+      "grid gap-4",
+      columns === "two" ? "grid-cols-2" : "sm:grid-cols-2",
+      className,
+    )}
+  >
+    {facts.map((fact) => {
+      const icon = fact.item ? (
+        <ItemIcon
+          kind={fact.item.kind}
+          name={fact.value}
+          src={getItemImageUrl(fact.item.slug)}
+        />
+      ) : null;
+      const more = fact.detail ?? fact.info;
+
+      return (
+        <div key={fact.label} className="min-w-0">
+          <dt className="text-ink-2 copy-label flex h-5 items-center gap-1.5">
+            {fact.label}
+          </dt>
+          <dd
+            className={cn(
+              "text-15 mt-0.5 flex min-h-6 items-center gap-2 wrap-break-word",
+              fact.empty ? "text-ink-3 font-semibold" : "font-extrabold",
+            )}
+          >
+            {icon}
+            <span className="min-w-0">
+              {more ? (
+                <ExplanatoryTip
+                  content={
+                    <TipNamed
+                      leading={icon ?? undefined}
+                      name={fact.value}
+                      sub={fact.label}
+                    >
+                      {more}
+                    </TipNamed>
+                  }
+                >
+                  {fact.value}
+                </ExplanatoryTip>
+              ) : (
+                fact.value
+              )}
+            </span>
+          </dd>
+          {fact.nature ? (
+            <dd className="mt-0.5">
+              <NatureEffect
+                increased={fact.nature.increased}
+                decreased={fact.nature.decreased}
+                size="label"
+              />
+            </dd>
+          ) : null}
+          {/* One line, so a long effect never moves the rows below; the name opens it all. */}
+          {fact.detail ? (
+            <dd className="text-ink-2 copy-meta h-5 truncate leading-5">
+              {fact.detail}
+            </dd>
+          ) : null}
+        </div>
+      );
+    })}
+  </dl>
+);

@@ -14,12 +14,15 @@ const group = (id: number, slug: string, parent: number | null) => ({
   id,
   parent_version_group_id: parent,
   slug,
+  sort_order: id,
 });
 
 describe("toSharedTeamData", () => {
   it("keeps the games teams are for, the forms a Plan has and moved ids", () => {
     const data = toSharedTeamData(
       {
+        abilities: [],
+        abilityEffects: [],
         formRules: [
           { form_class: "form", form_id: 2, is_cosmetic: false },
           { form_class: "variant", form_id: 3, is_cosmetic: false },
@@ -36,15 +39,18 @@ describe("toSharedTeamData", () => {
           { id: 32, name: "Shield", slug: "shield", version_group_id: 20 },
           { id: 90, name: "Isle", slug: "isle", version_group_id: 21 },
         ],
+        items: [],
         moveFigures: [],
         moveOverrides: [],
         moves: [],
+        natures: [],
+        teraTypes: [],
         types: [],
         versionGroups: [group(20, "swsh", null), group(21, "isle", 20)],
       },
       [
         { becomes: "2", id: "9", table: "reference.pokemon_forms" },
-        { becomes: null, id: "5", table: "reference.items" },
+        { becomes: null, id: "5", table: "reference.badges" },
       ],
     );
 

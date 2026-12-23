@@ -5,7 +5,6 @@ import {
   type PlannerGamesFile,
 } from "@/modules/mainline/features/plans/planner/planner-files";
 import type {
-  PlanGender,
   PlannerPageData,
   SavedPlan,
 } from "@/modules/mainline/features/plans/types";
@@ -15,12 +14,8 @@ import { type ServerSupabaseClient } from "@/platform/supabase/server-client";
 import { isUuid } from "@/shared/utils/identifiers";
 
 import { toPlanMoveSlots } from "../utils/plan-move-slots";
+import { toPlanGender } from "@/modules/mainline/features/plans/utils/plan-gender";
 import type { MainlinePageRead } from "@/modules/mainline/shared/client/use-local-page-data";
-
-const toGender = (value: string | null): PlanGender | null =>
-  value === "female" || value === "male" || value === "genderless"
-    ? value
-    : null;
 
 /* A saved Plan of the trainer's, or null when there is none by that id. */
 const readSavedPlan = async (
@@ -81,7 +76,7 @@ const readSavedPlan = async (
             {
               abilityId: member.ability_id,
               formId: member.target_form_id,
-              gender: toGender(member.gender),
+              gender: toPlanGender(member.gender),
               heldItemId: member.held_item_id,
               moveIds: toPlanMoveSlots(member.moves),
               natureId: member.nature_id,

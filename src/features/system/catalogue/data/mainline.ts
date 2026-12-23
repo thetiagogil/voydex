@@ -181,6 +181,18 @@ export const mainline: CatalogueFamily = {
       never: ["Build fields laid out per sheet"],
     },
     {
+      id: "pokemon-fact-list",
+      job: "What is recorded about one Pokémon, to read",
+      also: ["nature", "ability", "held item", "ball", "tera type"],
+      names: ["PokemonFactList"],
+      options: [
+        "`columns` `wide` on a Pokémon's own panel, `two` in a list of cards",
+        "a value with more to say opens it in a tip",
+      ],
+      phone: "`wide` is one column below 640px. `two` stays at two.",
+      never: ["Labels over values laid out by hand"],
+    },
+    {
       id: "owned-actions-menu",
       level: "special",
       job: 'The "⋯" actions of a Play or a Plan',

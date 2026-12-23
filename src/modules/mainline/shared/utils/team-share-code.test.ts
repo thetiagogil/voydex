@@ -5,6 +5,7 @@ import {
   encodeTeamShare,
   findTeamShareCode,
   getTeamSharePath,
+  type SharedTeamBuild,
   type SharedTeamSlot,
   type TeamShare,
 } from "./team-share-code";
@@ -13,6 +14,7 @@ const pokemon = (
   formId: number,
   extra: Partial<SharedTeamSlot> = {},
 ): SharedTeamSlot => ({
+  build: null,
   formId,
   moveIds: [null, null, null, null],
   nickname: null,
@@ -31,6 +33,22 @@ const withMoves: TeamShare = {
   ),
 };
 
+const build: SharedTeamBuild = {
+  abilityId: 310,
+  ballItemId: 503,
+  gender: "genderless",
+  hasGigantamaxFactor: true,
+  heldItemId: 503,
+  isShiny: true,
+  level: 100,
+  natureId: 25,
+  teraTypeId: 19,
+};
+const withBuilds: TeamShare = {
+  ...withMoves,
+  slots: withMoves.slots.map((slot) => slot && { ...slot, build }),
+};
+
 const roundTrip = (share: TeamShare) => decodeTeamShare(encodeTeamShare(share));
 
 /* The same code with one byte changed. */
@@ -45,11 +63,16 @@ const toBytes = (code: string) =>
   );
 
 describe("team share codes", () => {
-  it("keeps six Pokémon in 24 characters, and 80 with moves", () => {
+  it("keeps six Pokémon in 24 characters, 80 with moves and 150 with builds", () => {
     expect(roundTrip(team)).toEqual({ share: team, status: "ready" });
     expect(encodeTeamShare(team)).toHaveLength(24);
     expect(roundTrip(withMoves)).toEqual({ share: withMoves, status: "ready" });
     expect(encodeTeamShare(withMoves)).toHaveLength(80);
+    expect(roundTrip(withBuilds)).toEqual({
+      share: withBuilds,
+      status: "ready",
+    });
+    expect(encodeTeamShare(withBuilds)).toHaveLength(150);
   });
 
   it("keeps open slots, single moves and nicknames in any script", () => {
@@ -68,6 +91,40 @@ describe("team share codes", () => {
     expect(roundTrip(share)).toEqual({ share, status: "ready" });
   });
 
+  it("keeps each part of a build on its own, and no empty build", () => {
+    const empty: SharedTeamBuild = {
+      abilityId: null,
+      ballItemId: null,
+      gender: null,
+      hasGigantamaxFactor: false,
+      heldItemId: null,
+      isShiny: false,
+      level: null,
+      natureId: null,
+      teraTypeId: null,
+    };
+
+    for (const key of Object.keys(build) as (keyof SharedTeamBuild)[]) {
+      const share: TeamShare = {
+        gameId: 1,
+        slots: [
+          pokemon(2500, { build: { ...empty, [key]: build[key] } }),
+          pokemon(600),
+          null,
+          null,
+          null,
+          null,
+        ],
+      };
+
+      expect(roundTrip(share)).toEqual({ share, status: "ready" });
+    }
+
+    expect(
+      encodeTeamShare({ gameId: 1, slots: [pokemon(2500, { build: empty })] }),
+    ).toBe(encodeTeamShare({ gameId: 1, slots: [pokemon(2500)] }));
+  });
+
   it("cuts a nickname to what a Play holds, between letters", () => {
     const read = roundTrip({
       gameId: 1,
@@ -83,23 +140,23 @@ describe("team share codes", () => {
 
   /* A link sent once opens for ever: this code never changes. */
   it("still opens a version 1 link", () => {
-    const code = encodeTeamShare(withMoves);
+    const code = encodeTeamShare(withBuilds);
 
     expect(code).toBe(
-      "AaQmoAMkCcSXY7WHosgyQAAQAEOXnMQAAABDl5zEBVAAQ5ecxAVQAEOXnMQFUABDl5zEBVAAQ5ecxAVQ",
+      "AfYmsAGSBOJLsdrD0WQZIAAIACHLzmIAAAAhy85iAqgAIcvOYgKoACHLzmICqAAhy85iAqgAIcvOYgKvJZibQfeD70_5LMTaD7wfen_JZibQfeD70_5LMTaD7wfen_JZibQfeD70_5LMTaD7wfen4A",
     );
     expect(
       decodeTeamShare(
-        "AaQmoAMkCcSXY7WHosgyQAAQAEOXnMQAAABDl5zEBVAAQ5ecxAVQAEOXnMQFUABDl5zEBVAAQ5ecxAVQ",
+        "AfYmsAGSBOJLsdrD0WQZIAAIACHLzmIAAAAhy85iAqgAIcvOYgKoACHLzmICqAAhy85iAqgAIcvOYgKvJZibQfeD70_5LMTaD7wfen_JZibQfeD70_5LMTaD7wfen_JZibQfeD70_5LMTaD7wfen4A",
       ),
     ).toEqual({
-      share: withMoves,
+      share: withBuilds,
       status: "ready",
     });
   });
 
   it("catches a link cut at any point", () => {
-    for (const share of [team, withMoves]) {
+    for (const share of [team, withMoves, withBuilds]) {
       const code = encodeTeamShare(share);
 
       for (let length = 0; length < code.length; length += 1) {

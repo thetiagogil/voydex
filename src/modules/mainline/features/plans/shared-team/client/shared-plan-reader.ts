@@ -35,9 +35,10 @@ const toProblem = (problem: TeamShareProblem): SharedPlanRead => ({
 
 /*
  * A link's team as a new Plan: each Pokémon in the form a Plan has it as,
- * with the moves it can learn in that game. Voydex downloads the game first
- * when it isn't on the device. Nicknames stay on the share page: a Plan
- * has none.
+ * with the moves, ability, nature, held item and gender it can have in that
+ * game. Voydex downloads the game first
+ * when it isn't on the device. Levels, nicknames and the rest stay on the
+ * share page: a Plan has none.
  */
 export const readSharedPlan = async (code: string): Promise<SharedPlanRead> => {
   const read = await readSharedTeam(code);
@@ -75,17 +76,29 @@ export const readSharedPlan = async (code: string): Promise<SharedPlanRead> => {
       (count, member) => count + member.moveIds.filter(Boolean).length,
       0,
     );
+  const countDetails = (team: readonly PlanMember[]) =>
+    team.reduce(
+      (count, member) =>
+        count +
+        [
+          member.abilityId,
+          member.gender,
+          member.heldItemId,
+          member.natureId,
+        ].filter(Boolean).length,
+      0,
+    );
   const keptSlots = new Set(check.kept.map((member) => member.slot));
+  /* What a Pokémon that is left out had goes with it, uncounted. */
+  const wanted = members.filter((member) => keptSlots.has(member.slot));
 
   return {
     plan: {
       game,
       loss: describeSharedPlanLoss({
         gameName,
-        /* The moves of a Pokémon that is left out go with it, uncounted. */
-        moveCount:
-          countMoves(members.filter((member) => keptSlots.has(member.slot))) -
-          countMoves(check.kept),
+        detailCount: countDetails(wanted) - countDetails(check.kept),
+        moveCount: countMoves(wanted) - countMoves(check.kept),
         pokemonCount: members.length - check.kept.length + unknownCount,
       }),
       members: check.kept,

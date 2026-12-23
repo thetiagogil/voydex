@@ -272,6 +272,7 @@ export const MainlinePlayTeamRoster = ({
     selectedBattle?.forms.some(
       (form) => form.mechanic === battleFormMechanics.dynamax,
     ) ?? false;
+  const share = <TeamRosterShare gameId={data.play.game_id} roster={roster} />;
 
   return (
     <div className="grid min-w-0 gap-6 md:gap-8">
@@ -282,6 +283,7 @@ export const MainlinePlayTeamRoster = ({
         <TeamRosterHead
           canAdd={summary.activeCount < 6 || summary.reserveCount < 6}
           onAdd={() => openAdd()}
+          share={share}
           summary={formatTeamRosterSummary(summary)}
         />
       )}
@@ -289,9 +291,7 @@ export const MainlinePlayTeamRoster = ({
       <ListWithPanel
         head={
           <TeamRosterGroupHead
-            action={
-              <TeamRosterShare gameId={data.play.game_id} roster={roster} />
-            }
+            action={isPhone ? share : null}
             count={summary.activeCount}
             group="active"
           />

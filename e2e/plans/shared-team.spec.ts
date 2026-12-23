@@ -9,13 +9,15 @@ import { findSmallTaps } from "../support/taps";
 /*
  * Links as they were sent, so a change to the format that would stop them
  * opening fails here too. Shield: six Pokémon with their moves, four with
- * nicknames (Heat Rotom among them, whom a Plan has as Rotom).
+ * nicknames (Heat Rotom among them, whom a Plan has as Rotom), and each
+ * one's level and build.
  */
 const fullTeam =
-  "Adwg6gvkux2pdJVp8hwg1ccAZ0FjDCAXEE7CCQQUEPDEgkoC8B_Au8I2BcQQUM1CHgVsBpDMQXIGFBjgSptLkQKjC2N7cBlRvYXN0eQABlpvb21lcgAA0t1YgA";
+  "AfEg9QXyXY7Uukq0-Q4QauOAM6CxhhALiCdhBIIKCHhiQSUBeA_gXeEbAuIIKGahDwK2A0hmILkDCgxwJU2lyIFRhbG9uAyo3sLm6PIAAy03t7ayuQAAaW6sWBJh4QZOBEpvaEBqDHwItl9Qh6Qa6BDmwZ0JeDKQHcmNLhWQZOA8MwokQQQA";
 
-/* Shield, with Koraidon, whom Shield never had. */
-const partlyUnplannable = "AVog6gvliVwAZ0AAAAAAAAAAAAAAAABKm0uRAqMLY3twAA";
+/* Shield: Corviknight with a build, and Koraidon, whom Shield never had. */
+const partlyUnplannable =
+  "AfIg9QXyxK4AM6AAAAAAAAAAAAAAAAAlTaXIgVGFsb24AYEmHhBk4ESgAA";
 
 const planPath = /\/app\/plans\/plan\?id=[0-9a-f-]{36}/;
 
@@ -72,7 +74,7 @@ test.describe("A team as a link", () => {
     ).toHaveCount(1);
   });
 
-  test("shows forms, nicknames and moves without an account @phone", async ({
+  test("shows forms, nicknames, builds and moves without an account @phone", async ({
     page,
   }) => {
     /* Nothing about the team is asked of a server. */
@@ -88,6 +90,11 @@ test.describe("A team as a link", () => {
     ).toBeVisible();
     await expect(team.getByText("Corviknight")).toBeVisible();
     await expect(team.getByText("Rotom (Heat)")).toBeVisible();
+    await expect(team.getByText("Lv. 64")).toBeVisible();
+    await expect(team.getByText("Mirror Armor")).toBeVisible();
+    await expect(team.getByText("Dusk Ball")).toBeVisible();
+    await expect(team.getByText("Can Gigantamax")).toBeVisible();
+    await expect(team.getByText("Shiny")).toBeVisible();
     await expect(
       team
         .getByRole("list", { name: "Sir Talon" })
@@ -103,7 +110,7 @@ test.describe("A team as a link", () => {
     );
   });
 
-  test("imports the moves, and says what a Plan can't have", async ({
+  test("imports the build and moves, and says what a Plan can't have", async ({
     page,
   }) => {
     test.setTimeout(120_000);
@@ -118,9 +125,9 @@ test.describe("A team as a link", () => {
     await teamOf(page)
       .getByRole("button", { name: /^Corviknight\b.*slot 1\. Edit$/ })
       .click();
-    await expect(
-      page.getByRole("dialog").getByText("Brave Bird"),
-    ).toBeVisible();
+    for (const part of ["Mirror Armor", "Impish", "Leftovers", "Brave Bird"]) {
+      await expect(page.getByRole("dialog").getByText(part)).toBeVisible();
+    }
   });
 
   test("shares a saved Plan from its card and takes a link in the Planner", async ({

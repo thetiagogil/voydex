@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import type { SharedTeamData } from "@/modules/mainline/features/plans/shared-team/shared-team-files";
-import type { SharedTeamSlot } from "@/modules/mainline/shared/utils/team-share-code";
+import type {
+  SharedTeamBuild,
+  SharedTeamSlot,
+} from "@/modules/mainline/shared/utils/team-share-code";
 
 import {
   buildSharedTeam,
@@ -16,6 +19,12 @@ const figures = {
   pp: 15,
 };
 const data: SharedTeamData = {
+  abilities: [{ id: 26, name: "Levitate" }],
+  abilityEffects: [
+    { ability_id: 26, effect_summary: "Old.", version_group_start_id: 5 },
+    { ability_id: 26, effect_summary: "Floats.", version_group_start_id: 20 },
+    { ability_id: 26, effect_summary: "Later.", version_group_start_id: 23 },
+  ],
   formTypes: [
     {
       form_id: 3500,
@@ -79,6 +88,15 @@ const data: SharedTeamData = {
     /* Another table's id that happens to match says nothing here. */
     { becomes: null, id: "3500", table: "reference.moves" },
   ],
+  items: [
+    { effect_summary: null, id: 4, name: "Poké Ball", slug: "poke-ball" },
+    {
+      effect_summary: "Heals a little each turn.",
+      id: 234,
+      name: "Leftovers",
+      slug: "leftovers",
+    },
+  ],
   moveFigures: [
     { ...figures, generation_start_id: 1, move_id: 53, power: 95, type_id: 10 },
     { ...figures, generation_start_id: 6, move_id: 53, power: 90, type_id: 10 },
@@ -98,17 +116,44 @@ const data: SharedTeamData = {
     { id: 53, name: "Flamethrower" },
     { id: 777, name: "Gone" },
   ],
+  natures: [
+    {
+      decreased_stat: "attack",
+      id: 11,
+      increased_stat: "special_attack",
+      name: "Modest",
+    },
+  ],
+  teraTypes: [{ id: 19, name: "Stellar" }],
   types: [
     { id: 1, name: "Normal", slug: "normal" },
     { id: 10, name: "Fire", slug: "fire" },
     { id: 18, name: "Fairy", slug: "fairy" },
   ],
+  versionGroups: [
+    { id: 1, sort_order: 1 },
+    { id: 5, sort_order: 5 },
+    { id: 20, sort_order: 20 },
+    { id: 23, sort_order: 23 },
+  ],
+};
+const build: SharedTeamBuild = {
+  abilityId: 26,
+  ballItemId: 4,
+  gender: "genderless",
+  hasGigantamaxFactor: true,
+  heldItemId: 234,
+  isShiny: true,
+  level: 48,
+  natureId: 11,
+  teraTypeId: 19,
 };
 const slot = (
   formId: number,
   moveIds: (number | null)[] = [],
   nickname: string | null = null,
-): SharedTeamSlot => ({ formId, moveIds, nickname });
+  build: SharedTeamBuild | null = null,
+): SharedTeamSlot => ({ build, formId, moveIds, nickname });
 
 describe("buildSharedTeam", () => {
   it("shows each Pokémon and move as the team's own game has them", () => {
@@ -151,6 +196,45 @@ describe("buildSharedTeam", () => {
     });
   });
 
+  it("shows a build as the team's own game records it", () => {
+    const show = (gameId: number) => {
+      const member = buildSharedTeam(data, {
+        gameId,
+        slots: [slot(3500, [], null, build)],
+      })?.members[0];
+
+      return {
+        facts: member?.facts.map(({ info, label, value }) => [
+          label,
+          value,
+          info ?? null,
+        ]),
+        gender: member?.gender,
+        isShiny: member?.isShiny,
+        level: member?.level,
+      };
+    };
+
+    /* Sword has all but Terastal, and the ability as it works there. */
+    expect(show(30)).toEqual({
+      facts: [
+        ["Nature", "Modest", null],
+        ["Ability", "Levitate", "Floats."],
+        ["Held item", "Leftovers", "Heals a little each turn."],
+        ["Poké Ball", "Poké Ball", null],
+        ["Gigantamax", "Can Gigantamax", null],
+      ],
+      gender: "genderless",
+      isShiny: true,
+      level: 48,
+    });
+    /* Red has no natures, abilities, held items or gender. */
+    expect(show(1)).toMatchObject({
+      facts: [["Poké Ball", "Poké Ball", null]],
+      gender: null,
+    });
+  });
+
   it("follows ids a later release changed", () => {
     const team = buildSharedTeam(data, {
       gameId: 30,
@@ -177,20 +261,20 @@ describe("buildSharedTeam", () => {
 });
 
 describe("toSharedPlanMembers", () => {
-  it("plans a form a Pokémon changes to as the species' own", () => {
+  it("keeps what a Plan has, a form a Pokémon changes to as the species' own", () => {
     const team = buildSharedTeam(data, {
       gameId: 30,
-      slots: [null, null, slot(47901, [53], "Oven")],
+      slots: [null, null, slot(47901, [53], "Oven", build)],
     });
 
     expect(team && toSharedPlanMembers(team)).toEqual([
       {
-        abilityId: null,
+        abilityId: 26,
         formId: 47900,
-        gender: null,
-        heldItemId: null,
+        gender: "genderless",
+        heldItemId: 234,
         moveIds: [53, null, null, null],
-        natureId: null,
+        natureId: 11,
         notes: null,
         slot: 3,
         speciesId: 479,
@@ -201,13 +285,21 @@ describe("toSharedPlanMembers", () => {
 
 describe("describeSharedPlanLoss", () => {
   it("says what was left out, or nothing", () => {
-    const say = (pokemonCount: number, moveCount: number) =>
-      describeSharedPlanLoss({ gameName: "Red", moveCount, pokemonCount });
+    const say = (pokemonCount: number, moveCount: number, detailCount = 0) =>
+      describeSharedPlanLoss({
+        detailCount,
+        gameName: "Red",
+        moveCount,
+        pokemonCount,
+      });
 
     expect(say(0, 0)).toBeNull();
     expect(say(1, 0)).toBe("Left out 1 Pokémon a Plan for Red can't have.");
     expect(say(2, 1)).toBe(
       "Left out 2 Pokémon and 1 move a Plan for Red can't have.",
+    );
+    expect(say(1, 2, 1)).toBe(
+      "Left out 1 Pokémon, 2 moves, and 1 detail a Plan for Red can't have.",
     );
   });
 });

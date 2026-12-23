@@ -88,7 +88,11 @@ describe("Plans model", () => {
         id: "d",
         members: [
           {
+            abilityId: null,
             formId: 600,
+            gender: null,
+            heldItemId: null,
+            natureId: null,
             moveIds: [null, null, null, null],
             imageUrl: null,
             name: "Charizard",

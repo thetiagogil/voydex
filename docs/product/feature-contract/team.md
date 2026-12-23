@@ -24,11 +24,13 @@ Retired and replaced Pokémon remain complete Past Member records and do not
 count toward the current roster limit. The named `Retire` and replacement
 actions also preserve the change in History; a correction does not.
 
-Share, beside the Team's name on the Roster, copies a link to the active team
-(on a phone it opens the share sheet): its game and each Pokémon's form, moves
-and nickname, as they are now. The reserve, levels and the rest of the Play
-stay out of it. It shows once the team has a Pokémon. What the link opens is
-in [Plans](./plans.md).
+Share, on the Roster, copies a link to the active team: its game and each
+Pokémon's form, moves, nickname, level, gender, shiny, nature, ability, held
+item, Poké Ball, Tera Type and Gigantamax, as they are now. It sits beside Add
+Pokémon in the page head. On a phone, which has no page head, it sits beside
+the active team's name and opens the share sheet. The reserve, your notes,
+where you met each one and the rest of the Play stay out of it. It shows once
+the team has a Pokémon. What the link opens is in [Plans](./plans.md).
 
 Roster slots:
 

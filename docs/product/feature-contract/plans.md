@@ -39,8 +39,8 @@ As built (v3):
   Plays compare against. A Plan is a team, so it keeps no challenge rules or
   tags: those belong to Plays (and rule sets to the Library). Share (beside
   Save on a new Plan, in the "⋯" of a saved one) gives a team link
-  (`/team#…`, below) of the team as it is now, its moves included. Pasting
-  one in the same dialog, a Play's or a Plan's, makes a new unsaved Plan on
+  (`/team#…`, below) of the team as it is now, its moves and build included
+  (its notes stay yours). Pasting one in the same dialog, a Play's or a Plan's, makes a new unsaved Plan on
   its version. The two kinds of Plan link from before still open the same
   way: the one you can read
   (`/app/planner?version=scarlet&team=koraidon,skeledirge`) and the one with
@@ -48,21 +48,24 @@ As built (v3):
   the new game can have it: a Pokémon it doesn't have leaves the team, and
   one that stays loses what the game doesn't offer it (an ability, held
   item, nature, gender or a move it can't learn there). A Plan with a team always asks first ("Switch game?"), listing each Pokémon with its picture under "Leaves the team" or "Loses part of its build"; the switch waits on a save. A followed Plan opens locked ("Locked: used by 2 Plays."): its first edit asks "Unlock this Plan?", saying that a save changes how each Play compares with it, and its game stays the same while Plays follow it. See Plays in its "⋯" menu lists each Play with its current team; a card opens the Play. While a switch is checked and opens, the page stays as it was, with no spinner, until the new game's Planner replaces it.
-- **A shared team** (`/team#…`, #271): the page a team link opens, for
-  anyone, with no account and without opening the app. It shows the game and
-  each Pokémon with its form, types and moves, and the nicknames a Play's
-  team has. Import as a Plan opens the app and saves the team there as a new
-  Plan ("Shared Shield team") for its version, never over another and never
-  linked to whoever sent it. A Plan keeps what its game's Planner can have:
-  the import says how many Pokémon or moves it left out, a form a Pokémon
-  can change to comes in as its own species' form (Heat Rotom as Rotom), and
-  nicknames stay on the page, since a Plan has none. A link cut short,
-  changed or made by a newer Voydex says so. The whole team is in the link,
-  after the "#", so no server ever sees it: each Share is a copy of the
-  moment, and a later change needs a new link. The format
-  (`team-share-code.ts`) starts with its version, holds ids that never
-  change meaning, and takes about 24 letters for six Pokémon and 80 with
-  their moves. A new version of it must keep reading the old ones.
+- **A shared team** (`/team#…`, #271): the page a team link opens, for anyone,
+  with no account and without opening the app. It shows the game and each
+  Pokémon with its form, types and moves, and all its sender recorded: a Play's
+  team has nicknames, levels, shiny, Poké Balls and Tera Types on top of the
+  ability, nature, held item and gender a Plan has too. What wasn't recorded
+  isn't mentioned. Import as a Plan opens the app and saves the team there as a
+  new Plan ("Shared Shield team") for its version, never over another and never
+  linked to whoever sent it. A Plan keeps what its game's Planner can have: its
+  moves, abilities, natures, held items and genders. The import says how many
+  Pokémon, moves or details it left out, a form a Pokémon can change to comes
+  in as its own species' form (Heat Rotom as Rotom), and nicknames, levels and
+  the rest stay on the page, since a Plan has none. A link cut short, changed
+  or made by a newer Voydex says so. The whole team is in the link, after the
+  "#", so no server ever sees it: each Share is a copy of the moment, and a
+  later change needs a new link. The format (`team-share-code.ts`) starts with
+  its version, holds ids that never change meaning, and takes about 24 letters
+  for six Pokémon, 80 with their moves and 150 with full builds. A new version
+  of it must keep reading the old ones.
 - **The Planner** (`/app/plans`, titled "Planner" as its tab is, #479):
   every Plan as a card to pick from, team first so it never reads as a
   Play: its six Pokémon three by two in square slots, straight on the card

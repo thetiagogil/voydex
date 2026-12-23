@@ -9,7 +9,11 @@ import { useIsMobile } from "@/shared/hooks/use-mobile";
 
 import { toRosterTeamShare } from "../../data/roster-team-share";
 
-/* Share, beside the active team's name: its link, once it has a Pokémon. */
+/*
+ * Share: the active team's link, once it has a Pokémon. It sits in the page
+ * head beside Add Pokémon, and beside the team's name on a phone, which has
+ * no page head.
+ */
 export const TeamRosterShare = ({
   gameId,
   roster,

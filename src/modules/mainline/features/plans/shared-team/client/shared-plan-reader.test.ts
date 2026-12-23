@@ -22,6 +22,8 @@ const form = (id: number) => ({
   speciesId: id / 100,
 });
 const data = {
+  abilities: [{ id: 65, name: "Overgrow" }],
+  abilityEffects: [],
   formTypes: [],
   forms: [form(100), form(200)],
   games: [
@@ -36,19 +38,23 @@ const data = {
     },
   ],
   idMoves: [],
+  items: [],
   moveFigures: [],
   moveOverrides: [],
   moves: [
     { id: 1, name: "Pound" },
     { id: 2, name: "Karate Chop" },
   ],
+  natures: [],
+  teraTypes: [],
   types: [],
+  versionGroups: [],
 };
 const code = encodeTeamShare({
   gameId: 1,
   slots: [
-    { formId: 100, moveIds: [1, 2], nickname: "Bud" },
-    { formId: 200, moveIds: [1], nickname: null },
+    { build: null, formId: 100, moveIds: [1, 2], nickname: "Bud" },
+    { build: null, formId: 200, moveIds: [1], nickname: null },
   ],
 });
 const kept = {

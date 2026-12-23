@@ -1,10 +1,13 @@
 import {
   sharedTeamFile,
   sharedTeamTables,
+  type SharedTeamAbilityEffect,
   type SharedTeamData,
   type SharedTeamFormTypes,
+  type SharedTeamItem,
   type SharedTeamMoveFigures,
   type SharedTeamMoveOverride,
+  type SharedTeamNature,
 } from "@/modules/mainline/features/plans/shared-team/shared-team-files";
 import { loadPagedReferenceRows } from "@/modules/reference/reference-rows";
 import { isAdded, type IdChange } from "@/platform/local-db/id-changes";
@@ -28,6 +31,11 @@ const readRows = async (supabase: ServerSupabaseClient) => {
     moveFigures,
     moveOverrides,
     types,
+    abilities,
+    abilityEffects,
+    items,
+    natures,
+    teraTypes,
   ] = await Promise.all([
     loadPagedReferenceRows<
       Pick<ReferenceRow<"games">, "id" | "name" | "slug" | "version_group_id">
@@ -43,13 +51,19 @@ const readRows = async (supabase: ServerSupabaseClient) => {
     loadPagedReferenceRows<
       Pick<
         ReferenceRow<"version_groups">,
-        "generation_id" | "id" | "parent_version_group_id" | "slug"
+        | "generation_id"
+        | "id"
+        | "parent_version_group_id"
+        | "slug"
+        | "sort_order"
       >
     >(
       (from, to) =>
         reference
           .from("version_groups")
-          .select("generation_id, id, parent_version_group_id, slug")
+          .select(
+            "generation_id, id, parent_version_group_id, slug, sort_order",
+          )
           .order("sort_order")
           .range(from, to),
       readFailure,
@@ -132,16 +146,67 @@ const readRows = async (supabase: ServerSupabaseClient) => {
           .range(from, to),
       readFailure,
     ),
+    loadPagedReferenceRows<Pick<ReferenceRow<"abilities">, "id" | "name">>(
+      (from, to) =>
+        reference
+          .from("abilities")
+          .select("id, name")
+          .order("id")
+          .range(from, to),
+      readFailure,
+    ),
+    loadPagedReferenceRows<SharedTeamAbilityEffect>(
+      (from, to) =>
+        reference
+          .from("ability_attributes")
+          .select("ability_id, effect_summary, version_group_start_id")
+          .order("ability_id")
+          .order("version_group_start_id")
+          .range(from, to),
+      readFailure,
+    ),
+    loadPagedReferenceRows<SharedTeamItem>(
+      (from, to) =>
+        reference
+          .from("items")
+          .select("effect_summary, id, name, slug")
+          .order("id")
+          .range(from, to),
+      readFailure,
+    ),
+    loadPagedReferenceRows<SharedTeamNature>(
+      (from, to) =>
+        reference
+          .from("natures")
+          .select("decreased_stat, id, increased_stat, name")
+          .order("id")
+          .range(from, to),
+      readFailure,
+    ),
+    loadPagedReferenceRows<Pick<ReferenceRow<"tera_types">, "id" | "name">>(
+      (from, to) =>
+        reference
+          .from("tera_types")
+          .select("id, name")
+          .order("id")
+          .range(from, to),
+      readFailure,
+    ),
   ]);
 
   return {
+    abilities,
+    abilityEffects,
     formRules,
     forms,
     formTypes,
     games,
+    items,
     moveFigures,
     moveOverrides,
     moves,
+    natures,
+    teraTypes,
     types,
     versionGroups,
   };
@@ -168,6 +233,8 @@ export const toSharedTeamData = (
   const linkTables: readonly string[] = Object.values(sharedTeamTables);
 
   return {
+    abilities: rows.abilities,
+    abilityEffects: rows.abilityEffects,
     formTypes: rows.formTypes,
     forms: rows.forms.map((form) => {
       const rule = ruleByFormId.get(form.id);
@@ -209,10 +276,17 @@ export const toSharedTeamData = (
         ? [{ becomes: change.becomes, id: change.id, table: change.table }]
         : [],
     ),
+    items: rows.items,
     moveFigures: rows.moveFigures,
     moveOverrides: rows.moveOverrides,
     moves: rows.moves,
+    natures: rows.natures,
+    teraTypes: rows.teraTypes,
     types: rows.types,
+    versionGroups: rows.versionGroups.map(({ id, sort_order }) => ({
+      id,
+      sort_order,
+    })),
   };
 };
 

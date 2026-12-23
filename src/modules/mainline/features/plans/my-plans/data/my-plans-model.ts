@@ -1,12 +1,9 @@
-import type { PlanMoveSlots } from "@/modules/mainline/features/plans/types";
+import type { PlanMember } from "@/modules/mainline/features/plans/types";
 
-export type MyPlanMember = {
-  /* Its form and moves, for the Plan's share link. */
-  formId: number;
+/* What the Plan's share link takes along, and what its card shows. */
+export type MyPlanMember = Omit<PlanMember, "notes" | "speciesId"> & {
   imageUrl: string | null;
-  moveIds: PlanMoveSlots;
   name: string;
-  slot: number;
   /* Every type it has, as the Plan's game has them. */
   typeSlugs: readonly string[];
 };

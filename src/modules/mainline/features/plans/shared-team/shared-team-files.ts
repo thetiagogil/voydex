@@ -5,7 +5,8 @@ import type { ReferenceRow } from "@/shared/types/database-helpers";
 /*
  * What a shared team is read with, under /codex-data/ (`npm run
  * codex:build` writes it from the game data files): every game a team can
- * be in, every form and every move. A team link holds only ids, and the
+ * be in, every form and move, and what a build names (abilities, items,
+ * natures, Tera Types). A team link holds only ids, and the
  * page that opens it has no device database to look them up in.
  */
 export const sharedTeamFile = getPrebuiltDataPath("shared-team");
@@ -65,21 +66,47 @@ export type SharedTeamMoveOverride = Pick<
   | "version_group_id"
 >;
 
+export type SharedTeamAbilityEffect = Pick<
+  ReferenceRow<"ability_attributes">,
+  "ability_id" | "effect_summary" | "version_group_start_id"
+>;
+
+export type SharedTeamItem = Pick<
+  ReferenceRow<"items">,
+  "effect_summary" | "id" | "name" | "slug"
+>;
+
+export type SharedTeamNature = Pick<
+  ReferenceRow<"natures">,
+  "decreased_stat" | "id" | "increased_stat" | "name"
+>;
+
 export type SharedTeamData = {
+  abilities: { id: number; name: string }[];
+  abilityEffects: SharedTeamAbilityEffect[];
   formTypes: SharedTeamFormTypes[];
   forms: SharedTeamForm[];
   games: SharedTeamGame[];
   /* What became of ids a release removed, in order, so older links open. */
   idMoves: IdMove[];
+  items: SharedTeamItem[];
   moveFigures: SharedTeamMoveFigures[];
   moveOverrides: SharedTeamMoveOverride[];
   moves: { id: number; name: string }[];
+  natures: SharedTeamNature[];
+  teraTypes: { id: number; name: string }[];
   types: { id: number; name: string; slug: string }[];
+  /* In release order: an ability's effect is read as of the team's game. */
+  versionGroups: { id: number; sort_order: number }[];
 };
 
 /* The tables a team link's ids come from. */
 export const sharedTeamTables = {
+  abilities: "reference.abilities",
   forms: "reference.pokemon_forms",
   games: "reference.games",
+  items: "reference.items",
   moves: "reference.moves",
+  natures: "reference.natures",
+  teraTypes: "reference.tera_types",
 } as const;

@@ -25,6 +25,10 @@ import {
 } from "@/modules/mainline/shared/components/type-matchup-cell";
 import { TypeName } from "@/modules/mainline/shared/components/type-name";
 import { TypeTallyStrip } from "@/modules/mainline/shared/components/type-tally-strip";
+import {
+  PokemonFactList,
+  type PokemonFact,
+} from "@/modules/mainline/shared/components/pokemon-fact-list";
 import type { FavouritePokemon } from "@/modules/mainline/shared/data/favourite-pokemon-model";
 import { buildTeamTypeMatchups } from "@/modules/mainline/shared/data/team-type-analysis";
 import {
@@ -478,6 +482,54 @@ const CodexEntryLinkSample = () => (
   </Specimen>
 );
 
+const pokemonFacts: PokemonFact[] = [
+  {
+    detail: null,
+    label: "Nature",
+    nature: { decreased: "special_attack", increased: "defense" },
+    value: "Impish",
+  },
+  {
+    detail: null,
+    info: "Bounces back moves and effects that would lower its stats.",
+    label: "Ability",
+    value: "Mirror Armor",
+  },
+  {
+    detail: null,
+    info: "Restores a little HP every turn.",
+    item: { kind: "held", slug: "leftovers" },
+    label: "Held item",
+    value: "Leftovers",
+  },
+  {
+    detail: null,
+    empty: true,
+    item: { kind: "ball", slug: null },
+    label: "Poké Ball",
+    value: "Not recorded",
+  },
+];
+
+const PokemonFactListSample = () => (
+  <>
+    <Specimen
+      label="wide"
+      note="On a Pokémon's own panel: one column on a phone"
+      className="w-full max-w-md"
+    >
+      <PokemonFactList facts={pokemonFacts} />
+    </Specimen>
+    <Specimen
+      label="two"
+      note="In a list of cards: two columns at every width"
+      className="w-full max-w-sm"
+    >
+      <PokemonFactList columns="two" facts={pokemonFacts} />
+    </Specimen>
+  </>
+);
+
 export const mainlineSamples: GallerySamples = {
   ...mainlineFormSamples,
   ...mainlineOverlaySamples,
@@ -493,6 +545,7 @@ export const mainlineSamples: GallerySamples = {
   "play-row": { Sample: PlayRowSample },
   "play-row-more": { Sample: PlayRowMoreSample },
   "play-team-list": { Sample: PlayTeamListSample },
+  "pokemon-fact-list": { Sample: PokemonFactListSample },
   "pokemon-sheet-art": { Sample: PokemonSheetHeadSample },
   "team-strip": { Sample: TeamStripSample },
   "type-coverage-chip": { Sample: TypeCoverageChipSample },

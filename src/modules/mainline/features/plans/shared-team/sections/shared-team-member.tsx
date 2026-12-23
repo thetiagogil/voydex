@@ -1,14 +1,19 @@
 import { useId } from "react";
 
 import type { SharedTeamMember } from "@/modules/mainline/features/plans/shared-team/data/shared-team-model";
+import { PokemonFactList } from "@/modules/mainline/shared/components/pokemon-fact-list";
 import { MoveRows } from "@/modules/reference/features/moves/components/move-rows";
+import { GenderIcon } from "@/modules/reference/features/pokemon/components/gender-icon";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
+import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { FactRow } from "@/shared/components/surfaces/fact-row";
 import { Card } from "@/shared/components/ui/card";
 
 /*
- * One Pokémon of a shared team: what it is, what its trainer calls it, its
- * types and its moves, each opening what it does.
+ * One Pokémon of a shared team, with all its trainer recorded: its name,
+ * level, gender and types, then its build and its moves, each opening what
+ * it does. What wasn't recorded isn't mentioned.
  */
 export const SharedTeamMemberCard = ({
   member,
@@ -16,7 +21,17 @@ export const SharedTeamMemberCard = ({
   member: SharedTeamMember;
 }) => {
   const nameId = useId();
-  const { imageUrl, moves, name, nickname, types } = member;
+  const {
+    facts,
+    gender,
+    imageUrl,
+    isShiny,
+    level,
+    moves,
+    name,
+    nickname,
+    types,
+  } = member;
 
   return (
     <li className="min-w-0">
@@ -35,9 +50,21 @@ export const SharedTeamMemberCard = ({
               <h2 id={nameId} className="title-bar truncate">
                 {nickname ?? name}
               </h2>
-              {nickname ? (
-                <p className="text-ink-2 copy-meta truncate">{name}</p>
-              ) : null}
+              <FactRow
+                as="p"
+                className="text-ink-2 copy-meta"
+                facts={[
+                  nickname ? name : null,
+                  level ? `Lv. ${level}` : null,
+                  gender ? <GenderIcon gender={gender} labelled /> : null,
+                  isShiny ? (
+                    <span className="inline-flex items-center gap-1">
+                      <AppIcon icon={appIcons.product.shiny} size="sm" />
+                      Shiny
+                    </span>
+                  ) : null,
+                ]}
+              />
             </div>
             <PokemonTypeList
               types={types}
@@ -47,6 +74,7 @@ export const SharedTeamMemberCard = ({
             />
           </div>
         </div>
+        {facts.length ? <PokemonFactList columns="two" facts={facts} /> : null}
         {moves.length ? <MoveRows labelledBy={nameId} moves={moves} /> : null}
       </Card>
     </li>

@@ -13,26 +13,16 @@ import type {
   MemberBattleMove,
 } from "@/modules/reference/features/pokemon/data/battle-mechanics";
 
+import type { PokemonFact } from "@/modules/mainline/shared/components/pokemon-fact-list";
 import type { MoveRowMove } from "@/modules/reference/features/moves/components/move-rows";
 
 import { getTeamMemberIdentity } from "../../utils/team-member-display";
 
 export type TeamMove = MoveRowMove;
 
-export type TeamMemberFact = {
-  detail: string | null;
-  /* Nothing recorded: the value is a quiet placeholder. */
-  empty?: true;
-  /* What it is, behind a faint "i" beside the value (a held item's effect). */
-  info?: string | null;
-  /* An item's picture goes before the value: a held item or a Poké Ball. */
-  item?: { kind: "ball" | "held"; slug: string | null };
-  label: string;
-  /* A nature's stats, drawn under it as arrows. */
-  nature?: { decreased: string | null; increased: string | null };
+export type TeamMemberFact = PokemonFact & {
   /* Where and at what level you met it: a row of its own, as in the editor. */
   section?: "met";
-  value: string;
 };
 
 const notRecorded = (

@@ -7,7 +7,7 @@ vi.mock("sonner", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 const team = {
   gameId: 1,
-  slots: [{ formId: 600, moveIds: [], nickname: null }],
+  slots: [{ build: null, formId: 600, moveIds: [], nickname: null }],
 };
 const link = expect.stringMatching(/^https:\/\/voydex\.test\/team#[\w-]+$/);
 const writeText = vi.fn();
