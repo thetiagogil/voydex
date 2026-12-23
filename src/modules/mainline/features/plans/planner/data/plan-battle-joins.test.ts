@@ -109,9 +109,9 @@ describe("createPlanJoins", () => {
   it("takes a sure way over an earlier one it can't place", () => {
     const favour = { condition: "after you help the ranger" };
 
-    expect(getJoin([encounter(1, 2, favour), encounter(1, 20)])(1)).toMatchObject(
-      { at: 20, isSure: true },
-    );
+    expect(
+      getJoin([encounter(1, 2, favour), encounter(1, 20)])(1),
+    ).toMatchObject({ at: 20, isSure: true });
     expect(getJoin([encounter(1, 2, favour)])(1)).toMatchObject({
       at: 2,
       isSure: false,

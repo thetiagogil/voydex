@@ -156,6 +156,7 @@ test.describe("Team Planner", () => {
     ).toContainText("Only after the Story");
     await expect(sheet.getByText("Only after the Story")).toHaveCount(1);
     await expect(sheet.getByText(/Voydex can't tell/)).toHaveCount(0);
+    await expect(sheet.getByText(/no set order/)).toHaveCount(0);
     await expectAccessible(page);
     if (testInfo.project.name === "phone") {
       /* "See more" behind the sheet is only heard here: phones tap its card. */
@@ -184,6 +185,34 @@ test.describe("Team Planner", () => {
     const before = await strong();
     await sheet.getByRole("button", { name: "5 above" }).click();
     await expect.poll(strong, { timeout: 30_000 }).toBeGreaterThan(before);
+  });
+
+  test("says an open game's order is only Voydex's, and may be beaten", async ({
+    page,
+  }) => {
+    await page.goto("/app/planner?vg=sv");
+    const picker = page.getByRole("region", { name: "Pick your Pokémon" });
+    await openSearchBar(page);
+    await picker.getByRole("searchbox").fill("Gyarados");
+    await picker.getByRole("button", { name: /^Gyarados\b(?!:)/ }).click();
+    await page
+      .getByRole("button", { name: /^(Team check\b|See more$)/ })
+      .first()
+      .click();
+
+    const sheet = page.getByRole("dialog", { name: "Team check" });
+    await sheet.getByRole("button", { name: "Story battles" }).click();
+    await expect(
+      sheet.getByRole("group", { name: "Which battles to show" }),
+    ).toBeVisible(forTheAnswer);
+    await expect(
+      sheet.getByText("This game has no set order, so this follows Voydex's.", {
+        exact: false,
+      }),
+    ).toBeVisible();
+    await expect(
+      sheet.getByRole("listitem").filter({ hasText: "Gyarados" }),
+    ).toHaveCount(1);
   });
 
   test("saves a Plan for one version, whose exclusives follow it", async ({
