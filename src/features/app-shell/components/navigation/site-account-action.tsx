@@ -4,9 +4,8 @@ import { useSyncExternalStore } from "react";
 
 import { readSignedIn } from "@/config/front-door";
 import { appRoutes } from "@/config/routes";
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { TextLink } from "@/shared/components/actions/text-link";
-import { buttonVariants } from "@/shared/components/ui/button";
 
 const subscribe = () => () => undefined;
 
@@ -23,12 +22,12 @@ export const SiteAccountAction = () => {
   const signedIn = useSignedIn();
 
   return (
-    <Link
+    <ButtonLink
       href={signedIn ? appRoutes.mainline : appRoutes.login}
-      className={buttonVariants({ variant: "inverse" })}
+      variant="inverse"
     >
       {signedIn ? "Open the app" : "Log in"}
-    </Link>
+    </ButtonLink>
   );
 };
 

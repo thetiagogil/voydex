@@ -10,8 +10,8 @@ import {
 import { createPortal } from "react-dom";
 
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Link } from "@/shared/components/actions/link";
-import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { ButtonLink } from "@/shared/components/actions/button-link";
+import { Button } from "@/shared/components/ui/button";
 import { Spinner } from "@/shared/components/ui/spinner";
 import { cn } from "@/shared/utils/cn";
 
@@ -35,21 +35,19 @@ export const usePhoneBarTitle = () => useContext(PhoneBarTitleContext);
 type PhoneBarIcon = ComponentProps<typeof AppIcon>["icon"];
 
 export const PhoneBarLink = ({
-  className,
   icon,
   label,
   ...props
-}: Omit<ComponentProps<typeof Link>, "aria-label" | "children"> & {
+}: Omit<
+  ComponentProps<typeof ButtonLink>,
+  "aria-label" | "children" | "size" | "variant"
+> & {
   icon: PhoneBarIcon;
   label: string;
 }) => (
-  <Link
-    aria-label={label}
-    className={cn(buttonVariants({ variant: "bar", size: "icon" }), className)}
-    {...props}
-  >
+  <ButtonLink variant="bar" size="icon" aria-label={label} {...props}>
     <AppIcon icon={icon} size="lg" />
-  </Link>
+  </ButtonLink>
 );
 
 export const PhoneBarButton = ({

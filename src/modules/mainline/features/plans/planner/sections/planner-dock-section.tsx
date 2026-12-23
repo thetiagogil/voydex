@@ -278,6 +278,7 @@ export const PlannerDockSection = ({
           return (
             <li
               key={`${member.formId}-${index}`}
+              data-planner-slot={index}
               {...drag.sourceProps(index, {
                 disabled: Boolean(replacing) || isPhone,
               })}

@@ -1,10 +1,10 @@
 "use client";
 
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 
 import { SystemState } from "@/features/system/components/system-state";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
-import { Button, buttonVariants } from "@/shared/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 
 /* What Next hands an `error.tsx` boundary. */
 export type ErrorBoundaryProps = {
@@ -33,13 +33,10 @@ export const ErrorPage = ({ error, homeHref, reset }: ErrorPageProps) => {
             <AppIcon icon={appIcons.actions.retry} inline="start" />
             Try again
           </Button>
-          <Link
-            href={homeHref}
-            className={buttonVariants({ variant: "secondary" })}
-          >
+          <ButtonLink href={homeHref} variant="secondary">
             <AppIcon icon={appIcons.actions.home} inline="start" />
             Back home
-          </Link>
+          </ButtonLink>
         </>
       }
     />

@@ -119,7 +119,7 @@ describe("Button pending", () => {
 
     expect(html).toContain('aria-busy="true"');
     expect(html).toContain(">Save<");
-    /* The spinner and the pale look wait 200ms, so a quick save never flashes. */
+    /* The spinner waits 200ms, so a quick save never flashes. */
     expect(html).not.toContain('data-slot="spinner"');
     expect(html).not.toContain(" disabled=");
   });
@@ -130,10 +130,13 @@ describe("Button pending", () => {
     );
   });
 
-  it("hides its own icon and turns pale once the spinner shows", () => {
+  it("hides its own icon once the spinner shows, and never turns pale", () => {
     const base = classes({});
 
-    expect(base).toContain("has-[>[data-slot=spinner]]:opacity-50");
+    /* Half strength took the words down to about 2:1. */
+    expect(base).not.toContain("has-[>[data-slot=spinner]]:opacity-50");
+    expect(base).toContain("aria-busy:disabled:opacity-100");
+    expect(base).toContain("aria-busy:aria-disabled:opacity-100");
     expect(base).toContain(
       "has-[>[data-slot=spinner]]:[&>svg:not([data-slot=spinner])]:hidden",
     );

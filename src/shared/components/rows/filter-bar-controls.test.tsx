@@ -7,7 +7,6 @@ import { FilterToolbar } from "./filter-toolbar";
 import { SearchControl } from "@/shared/components/fields/search-control";
 import { SegmentedControl } from "@/shared/components/choices/segmented-control";
 import { SelectControl } from "@/shared/components/fields/select-control";
-import { Toolbar } from "./toolbar";
 
 const sortOptions = [
   { label: "National number", value: "national" },
@@ -102,7 +101,11 @@ const measure = (node: ReactNode) => {
 describe("FilterBarControls", () => {
   it("makes a toolbar's search, selects and segment switch 36px", () => {
     const { search, selects, segment } = measure(
-      <Toolbar aria-label="Filter Pokémon" search={controls()} />,
+      <FilterToolbar
+        activeCount={0}
+        ariaLabel="Filter Pokémon"
+        search={controls()}
+      />,
     );
 
     expect(search).toContain("h-9");
@@ -133,7 +136,11 @@ describe("FilterBarControls", () => {
 
   it("keeps a size a control was given", () => {
     const { selects, segment } = measure(
-      <Toolbar aria-label="Filter Pokémon" search={controls("default")} />,
+      <FilterToolbar
+        activeCount={0}
+        ariaLabel="Filter Pokémon"
+        search={controls("default")}
+      />,
     );
 
     expect(selects).toEqual(["default", "default"]);

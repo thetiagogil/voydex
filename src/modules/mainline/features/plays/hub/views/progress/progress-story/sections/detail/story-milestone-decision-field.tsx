@@ -1,15 +1,9 @@
 import { useState } from "react";
 
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldLegend,
-  FieldLabel,
-  FieldSet,
-} from "@/shared/components/ui/field";
+import { RadioCard } from "@/shared/components/choices/radio-card";
+import { FieldLegend, FieldSet } from "@/shared/components/ui/field";
 import { PokemonAvatar } from "@/modules/reference/features/pokemon/components/pokemon-avatar";
-import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
+import { RadioGroup } from "@/shared/components/ui/radio-group";
 import { cn } from "@/shared/utils/cn";
 
 import type { StoryMilestone } from "../../types";
@@ -17,9 +11,8 @@ import { getStoryDecisionOptionSpanClassName } from "../../utils/story-decision-
 import { StoryPokemonEvidence } from "./story-pokemon-evidence";
 
 /*
- * The decision as choice cards, each with its radio ring showing, so the
- * choice reads without relying on the card's tint. Pokémon stand as cards,
- * art above the name, side by side even on phones.
+ * The decision as a card for each choice. Pokémon stand with their art above
+ * the name, side by side even on phones.
  */
 const StoryMilestoneDecisionRadioGroup = ({
   initialValue,
@@ -52,14 +45,11 @@ const StoryMilestoneDecisionRadioGroup = ({
       >
         {milestone.decisionOptions.map((option, optionIndex) =>
           isPokemonDecision && option.speciesName ? (
-            <FieldLabel
+            <RadioCard
               key={option.id}
-              className="relative h-full min-w-0 cursor-pointer"
-            >
-              <Field className="items-center gap-2 px-1 py-3 text-center sm:px-2 sm:py-4">
-                <span className="absolute top-2.5 left-2.5 flex w-auto">
-                  <RadioGroupItem value={String(option.id)} />
-                </span>
+              value={String(option.id)}
+              className="h-full"
+              picture={
                 <PokemonAvatar
                   className="mt-3 size-14 sm:mt-2 sm:size-18"
                   decorative
@@ -67,54 +57,42 @@ const StoryMilestoneDecisionRadioGroup = ({
                   name={option.speciesName}
                   typeSlugs={option.typeSlugs}
                 />
-                <span className="copy-strong max-w-full">
-                  {option.speciesName}
-                </span>
-              </Field>
-            </FieldLabel>
+              }
+              title={option.speciesName}
+            />
           ) : (
-            <FieldLabel
+            <RadioCard
               key={option.id}
+              value={String(option.id)}
+              size="lg"
               className={cn(
-                "h-full cursor-pointer",
+                "h-full",
                 getStoryDecisionOptionSpanClassName(
                   milestone.decisionOptions.length,
                   optionIndex,
                 ),
               )}
-            >
-              <Field
-                orientation="horizontal"
-                className="min-h-16 gap-3 has-[>[data-slot=field-content]]:items-center"
-              >
-                <RadioGroupItem value={String(option.id)} />
-                <FieldContent>
-                  {option.speciesName ? (
-                    <StoryPokemonEvidence
-                      imageUrl={option.imageUrl}
-                      name={option.speciesName}
-                      typeSlugs={option.typeSlugs}
-                    />
-                  ) : (
-                    <span className="copy-strong">{option.label}</span>
-                  )}
-                </FieldContent>
-              </Field>
-            </FieldLabel>
+              title={
+                option.speciesName ? (
+                  <StoryPokemonEvidence
+                    imageUrl={option.imageUrl}
+                    name={option.speciesName}
+                    typeSlugs={option.typeSlugs}
+                  />
+                ) : (
+                  option.label
+                )
+              }
+            />
           ),
         )}
 
-        <FieldLabel className="col-span-full cursor-pointer">
-          <Field orientation="horizontal" className="gap-3">
-            <RadioGroupItem value="" />
-            <FieldContent>
-              <span className="copy-strong">Not recorded</span>
-              <FieldDescription>
-                Keep the milestone without choosing an option.
-              </FieldDescription>
-            </FieldContent>
-          </Field>
-        </FieldLabel>
+        <RadioCard
+          value=""
+          className="col-span-full"
+          title="Not recorded"
+          description="Keep the milestone without choosing an option."
+        />
       </RadioGroup>
     </FieldSet>
   );

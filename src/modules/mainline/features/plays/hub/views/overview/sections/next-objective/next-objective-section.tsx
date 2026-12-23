@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@/shared/components/actions/link";
+import { ButtonLink } from "@/shared/components/actions/button-link";
 import { useRouter } from "next/navigation";
 import {
   createContext,
@@ -49,7 +49,6 @@ import {
 } from "@/modules/mainline/features/plays/shared/components/objective-card";
 import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
 import { SectionHead } from "@/shared/components/page/section-head";
-import { buttonVariants } from "@/shared/components/ui/button";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { Card } from "@/shared/components/ui/card";
 import { cn } from "@/shared/utils/cn";
@@ -394,13 +393,13 @@ export const NextObjectiveSection = ({
                 />
               )
             ) : (
-              <Link
+              <ButtonLink
                 href={appRoutes.mainlinePlayProgressStory(playId)}
-                className={buttonVariants({ variant: "secondary" })}
+                variant="secondary"
               >
                 <AppIcon icon={appIcons.milestones.story} />
                 See the Story
-              </Link>
+              </ButtonLink>
             )}
             <AddNoteDialog iconOnly={layout === "phone"} playId={playId} />
           </div>
