@@ -36,7 +36,13 @@ export const jobPieces = {
     "RangeHeading",
     "SectionHead",
   ],
-  Menu: ["Combobox", "DropdownMenu", "NavigationMenuItem", "Popover"],
+  Menu: [
+    "Combobox",
+    "DropdownMenu",
+    "NavigationMenuItem",
+    "OwnedActionsMenu",
+    "Popover",
+  ],
   Sheet: ["OverlaySheet"],
 };
 /* A `tile` is the box inside a card, listed in the catalogue as a class. */

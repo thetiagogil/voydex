@@ -1042,6 +1042,34 @@ test.describe("Team Planner", () => {
     }
   });
 
+  test("holds Archive back in the Planner while a change isn't saved", async ({
+    page,
+  }) => {
+    const name = uniquePlayName("Half-changed plan");
+    await savePlan(page, name, ["Pikachu"]);
+
+    const menu = page.getByRole("button", { name: `${name}: more actions` });
+    const archive = page.getByRole("menuitem", { name: "Archive" });
+
+    await menu.click();
+    await expect(archive).toBeEnabled();
+    await page.keyboard.press("Escape");
+
+    const team = page.getByRole("region", { name: "Your team" });
+    await team.getByRole("button", { name: /^Random team$/ }).click();
+    await page.getByRole("menuitem", { name: /^Random team/ }).click();
+    await expect(
+      page.getByRole("button", { name: "Save changes" }),
+    ).toBeEnabled();
+
+    await menu.click();
+    await expect(archive).toBeDisabled();
+    await archive.locator("..").hover();
+    await expect(
+      page.getByText("Save or undo your changes first"),
+    ).toBeVisible();
+  });
+
   test("deletes a Plan from Plans", async ({ page }) => {
     const name = uniquePlayName("Short-lived plan");
     await savePlan(page, name, ["Pikachu"]);

@@ -10,18 +10,11 @@ import {
   type PlayStatusOption,
 } from "@/modules/mainline/features/plays/shared/client/play-statuses-reader";
 import type { PlayBrowseItem } from "@/modules/mainline/features/plays/shared/types";
-import { NameDialog } from "@/modules/mainline/shared/components/name-dialog";
+import { OwnedActionsMenu } from "@/modules/mainline/shared/components/owned-actions-menu";
 import { getLocalQueryClient } from "@/platform/local-db/open-local-db";
-import { AppIcon, appIcons } from "@/shared/components/labels/app-icon";
+import { appIcons } from "@/shared/components/labels/app-icon";
 import { OverlayDialog } from "@/shared/components/overlays/overlay-dialog";
 import { Button } from "@/shared/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/shared/components/ui/dropdown-menu";
 import {
   Field,
   FieldContent,
@@ -145,14 +138,8 @@ const PlayStatusDialog = ({
  * Change status, then Archive, which hides it from your lists (its toast can
  * undo it). Deleting stays in the Play's settings, where it says what goes.
  */
-export const PlayActionsMenu = ({
-  className,
-  play,
-}: {
-  className?: string;
-  play: PlayActionsPlay;
-}) => {
-  const [open, setOpen] = useState<"rename" | "status" | null>(null);
+export const PlayActionsMenu = ({ play }: { play: PlayActionsPlay }) => {
+  const [isStatusOpen, setIsStatusOpen] = useState(false);
   const [statuses, setStatuses] = useState<PlayStatusOption[] | string | null>(
     null,
   );
@@ -160,7 +147,7 @@ export const PlayActionsMenu = ({
 
   /* Change status reads the statuses as it opens; its dialog waits for them. */
   const openStatus = () => {
-    setOpen("status");
+    setIsStatusOpen(true);
 
     if (Array.isArray(statuses)) return;
 
@@ -200,66 +187,46 @@ export const PlayActionsMenu = ({
 
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label={`${play.name}: more actions`}
-              disabled={isArchiving}
-              className={className}
-            />
-          }
-        >
-          {isArchiving ? <Spinner /> : <AppIcon icon={appIcons.actions.more} />}
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-auto min-w-52">
-          <DropdownMenuItem onClick={() => setOpen("rename")}>
-            <AppIcon icon={appIcons.actions.edit} />
-            Rename
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={openStatus}>
-            <AppIcon icon={appIcons.status.ready} />
-            Change status
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={archive}>
-            <AppIcon icon={appIcons.product.archived} />
-            Archive
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <OwnedActionsMenu
+        kind="Play"
+        name={play.name}
+        isWorking={isArchiving}
+        groups={[
+          [
+            {
+              type: "rename",
+              onRename: async (name) => {
+                const result = await updatePlayHeaderFieldAction({
+                  change: { field: "name", name },
+                  playId: play.id,
+                });
 
-      {open === "rename" ? (
-        <NameDialog
-          open
-          onOpenChange={(next) => setOpen(next ? "rename" : null)}
-          initialName={play.name}
-          label="Play name"
-          title="Rename Play"
-          submitLabel="Rename"
-          onSubmit={async (name) => {
-            const result = await updatePlayHeaderFieldAction({
-              change: { field: "name", name },
-              playId: play.id,
-            });
+                return result.status === "error" ? result.message : null;
+              },
+            },
+            {
+              type: "action",
+              icon: appIcons.status.ready,
+              label: "Change status",
+              onSelect: openStatus,
+            },
+          ],
+          [
+            {
+              type: "action",
+              icon: appIcons.product.archived,
+              label: "Archive",
+              onSelect: archive,
+            },
+          ],
+        ]}
+      />
 
-            if (result.status === "error") return result.message;
-
-            toast.success(`Renamed to ${name}`);
-
-            return null;
-          }}
-        />
-      ) : null}
-
-      {open === "status" ? (
+      {isStatusOpen ? (
         <PlayStatusDialog
           play={play}
           statuses={statuses}
-          onOpenChange={(next) => setOpen(next ? "status" : null)}
+          onOpenChange={setIsStatusOpen}
         />
       ) : null}
     </>
