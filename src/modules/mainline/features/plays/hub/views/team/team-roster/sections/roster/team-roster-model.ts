@@ -16,6 +16,14 @@ import {
 
 export type TeamRosterGroup = "active" | "reserve";
 
+/*
+ * How the roster is laid out: `comfortable`, a card each with the picked
+ * Pokémon's profile beside them, or `compact`, a wide card each with all it
+ * has recorded and nothing to open.
+ */
+export const teamRosterViews = ["comfortable", "compact"] as const;
+export type TeamRosterView = (typeof teamRosterViews)[number];
+
 export type TeamRosterSlot = {
   member: MainlinePlayTeamMember | null;
   position: number;

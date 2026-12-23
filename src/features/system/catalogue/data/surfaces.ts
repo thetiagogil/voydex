@@ -189,7 +189,10 @@ export const surfaces: CatalogueFamily = {
       level: "special",
       job: "A list beside a panel",
       names: ["ListWithPanel"],
-      options: ["Widths matched to the card grids"],
+      options: [
+        "Widths matched to the card grids",
+        "`listWidth` `full` with no panel, for a list that shows it all",
+      ],
       phone:
         "Below 1024px only the list shows. The page opens the picked item in a sheet.",
       never: ["A hand-built two-column layout"],

@@ -13,6 +13,10 @@ export const pokemonAndGames: CatalogueFamily = {
         { when: "One you look up", id: "pokemon-card" },
         { when: "One you look up, opening its page", id: "pokemon-card-link" },
         { when: "One that is yours", id: "pokemon-collector-card" },
+        {
+          when: "One that is yours, with everything recorded on it",
+          id: "pokemon-wide-card",
+        },
         { when: "A place still open", id: "pokemon-empty-slot" },
       ],
     },
@@ -62,6 +66,20 @@ export const pokemonAndGames: CatalogueFamily = {
       never: ["A `PokemonCard` for one of yours"],
     },
     {
+      id: "pokemon-wide-card",
+      level: "special",
+      job: "A Pokémon that is yours with its facts and moves on the card (Team's Compact view)",
+      names: ["PokemonWideCard"],
+      options: [
+        "The collector card's frame and colour, laid on its side",
+        "slots for a ball, a line, marks, facts and moves",
+        "the whole card opens it, and tips on it keep working",
+      ],
+      phone:
+        "Not used on a phone, where a team is collector cards. Under 480px wide its moves stand under its facts.",
+      never: ["A row or a table of a team's details drawn on a screen"],
+    },
+    {
       id: "collector-card-root",
       level: "inside",
       job: "The face every collector card shares",
@@ -86,6 +104,7 @@ export const pokemonAndGames: CatalogueFamily = {
       names: ["PokemonEmptySlot"],
       options: [
         "Dashed tile, as tall as a collector card",
+        "`size` `wide` beside a `PokemonWideCard`",
         "a link or a button",
       ],
       phone:
@@ -182,6 +201,7 @@ export const pokemonAndGames: CatalogueFamily = {
       names: ["MoveRows"],
       options: [
         "One 52px row per move on its type's tint, 14px corners",
+        "`sm` 36px, as many across as fit, on a card that shows a whole team",
         "the whole row opens its `MoveTip`",
       ],
       phone: "One column below 640px, two above.",

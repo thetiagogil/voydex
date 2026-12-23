@@ -2,6 +2,7 @@
 
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import { playTeamSize } from "@/modules/mainline/features/plays/shared/utils/play-team-slots";
+import type { GameMechanicsProfile } from "@/modules/reference/features/games/domain/game-mechanics";
 import { PokemonEmptySlot } from "@/modules/reference/features/pokemon/components/pokemon-empty-slot";
 import {
   slotDragSourceClassName,
@@ -13,7 +14,12 @@ import { cn } from "@/shared/utils/cn";
 import { getRosterMove } from "@/modules/mainline/features/plays/shared/utils/roster-moves";
 
 import { TeamRosterCard, TeamRosterGrid } from "./team-roster-card";
-import { getTeamRosterLayout, type TeamRosterGroup } from "./team-roster-model";
+import { TeamRosterCompactCard } from "./team-roster-compact-card";
+import {
+  getTeamRosterLayout,
+  type TeamRosterGroup,
+  type TeamRosterView,
+} from "./team-roster-model";
 
 /*
  * The active team's name and count come from the page's
@@ -27,6 +33,8 @@ type TeamRosterSectionProps = {
   brokenRulesById: Record<string, string[]>;
   /* A move is saving: dragging waits until it lands. */
   isMoving: boolean;
+  /* What its game has, for the facts a compact card shows. */
+  mechanics: GameMechanicsProfile;
   /* Opens Add Pokémon, on the team while it has room. */
   onAdd: () => void;
   /* Opens Add Pokémon on the reserve. */
@@ -37,6 +45,7 @@ type TeamRosterSectionProps = {
   roster: MainlinePlayTeamMember[];
   /* The Pokémon the panel beside the roster shows; null where none stands. */
   selectedMemberId: string | null;
+  view: TeamRosterView;
 };
 
 const groupTitles: Record<TeamRosterGroup, string> = {
@@ -116,12 +125,14 @@ const RosterGroup = ({
   count,
   group,
   showsHead,
+  view,
 }: {
   children: React.ReactNode;
   count: number;
   group: TeamRosterGroup;
   /* False when the page draws the head elsewhere (the active team's). */
   showsHead: boolean;
+  view: TeamRosterView;
 }) => {
   const { countId, headingId } = getGroupIds(group);
 
@@ -134,7 +145,12 @@ const RosterGroup = ({
           group={group}
         />
       ) : null}
-      <TeamRosterGrid>{children}</TeamRosterGrid>
+      {view === "compact" ? (
+        /* One across on a tablet, where a card needs the width, then two. */
+        <ul className="grid gap-4 lg:grid-cols-2">{children}</ul>
+      ) : (
+        <TeamRosterGrid>{children}</TeamRosterGrid>
+      )}
     </section>
   );
 };
@@ -146,19 +162,22 @@ const RosterGroup = ({
  * nothing until the Play has a Pokémon. Drag a Pokémon onto another place,
  * in either group, to move it there or swap with the one there (the
  * reserve's add card is its first open slot); the editor's Where does the
- * same without dragging, as a phone's sheet does. The active team's head is the page's, drawn
+ * same without dragging, as a phone's sheet does. `view` changes the cards,
+ * never the places. The active team's head is the page's, drawn
  * above the roster with `TeamRosterGroupHead`.
  */
 export const TeamRosterSection = ({
   brokenRulesById,
   canDrag,
   isMoving,
+  mechanics,
   onAdd,
   onAddToReserve,
   onMove,
   onSelect,
   roster,
   selectedMemberId,
+  view,
 }: TeamRosterSectionProps) => {
   /*
    * A refused drop, such as the team's last Pokémon onto an empty reserve
@@ -170,20 +189,26 @@ export const TeamRosterSection = ({
     onDrop: onMove,
   });
   const { active, addPosition, reserve } = getTeamRosterLayout(roster);
-  const renderCard = (member: MainlinePlayTeamMember, storedSlot: number) => (
-    <TeamRosterCard
-      brokenRules={brokenRulesById[member.play_pokemon_id ?? ""] ?? []}
-      dropTarget={drag.isOver(storedSlot)}
-      member={member}
-      onSelect={onSelect}
-      selected={member.play_pokemon_id === selectedMemberId}
-      detail={
+  const slotSize = view === "compact" ? "wide" : "lg";
+  const renderCard = (member: MainlinePlayTeamMember, storedSlot: number) => {
+    const card = {
+      brokenRules: brokenRulesById[member.play_pokemon_id ?? ""] ?? [],
+      detail:
         storedSlot > playTeamSize
           ? `Reserve slot ${storedSlot - playTeamSize}`
-          : `Active slot ${storedSlot}`
-      }
-    />
-  );
+          : `Active slot ${storedSlot}`,
+      dropTarget: drag.isOver(storedSlot),
+      member,
+      onSelect,
+      selected: member.play_pokemon_id === selectedMemberId,
+    };
+
+    return view === "compact" ? (
+      <TeamRosterCompactCard {...card} mechanics={mechanics} />
+    ) : (
+      <TeamRosterCard {...card} />
+    );
+  };
 
   return (
     <div className="grid min-w-0 content-start gap-6">
@@ -191,6 +216,7 @@ export const TeamRosterSection = ({
         count={active.filter((slot) => slot.member).length}
         group="active"
         showsHead={false}
+        view={view}
       >
         {active.map(({ member, position }) => (
           <RosterPlace
@@ -204,6 +230,7 @@ export const TeamRosterSection = ({
               renderCard(member, position)
             ) : position === addPosition ? (
               <PokemonEmptySlot
+                size={slotSize}
                 label="Add Pokémon"
                 text="Add Pokémon"
                 ring
@@ -212,6 +239,7 @@ export const TeamRosterSection = ({
               />
             ) : (
               <PokemonEmptySlot
+                size={slotSize}
                 label={`Empty active slot ${position}`}
                 target={drag.isOver(position)}
               />
@@ -221,7 +249,12 @@ export const TeamRosterSection = ({
       </RosterGroup>
 
       {reserve ? (
-        <RosterGroup count={reserve.filled.length} group="reserve" showsHead>
+        <RosterGroup
+          count={reserve.filled.length}
+          group="reserve"
+          showsHead
+          view={view}
+        >
           {reserve.filled.map(({ member, position }) => (
             <RosterPlace
               key={position}
@@ -240,6 +273,7 @@ export const TeamRosterSection = ({
               storedSlot={reserve.addPosition + playTeamSize}
             >
               <PokemonEmptySlot
+                size={slotSize}
                 label="Add to reserve"
                 text="Add to reserve"
                 ring

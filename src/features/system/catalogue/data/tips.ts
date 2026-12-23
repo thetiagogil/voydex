@@ -81,6 +81,7 @@ export const tips: CatalogueFamily = {
       options: [
         "Plain words become a card with only an inside",
         "inside a list row it never takes focus",
+        "`triggerVariant` `mark` for a small picture that stands for the words (a ball)",
       ],
       phone: "Opens on a tap. The words or the mark reach 44px below 768px.",
       never: ["A hand-drawn info dot"],

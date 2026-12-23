@@ -56,8 +56,10 @@ import {
 } from "@/modules/reference/features/pokemon/components/pokemon-type-icon";
 import { PokemonTypeList } from "@/modules/reference/features/pokemon/components/pokemon-type-list";
 import { getPokemonTypeCssVariables } from "@/modules/reference/features/pokemon/components/pokemon-type-styles";
+import { PokemonWideCard } from "@/modules/reference/features/pokemon/components/pokemon-wide-card";
 import { OpponentAvatar } from "@/modules/reference/features/trainers/components/opponent-avatar";
 import { getTrainerPortraitUrl } from "@/modules/reference/features/trainers/data/trainer-portraits";
+import { ItemIcon } from "@/shared/components/labels/item-icon";
 import { SelectControl } from "@/shared/components/fields/select-control";
 
 import { FallbackImage } from "@/shared/components/labels/fallback-image";
@@ -272,6 +274,19 @@ const PokemonEmptySlotSample = () => (
       <div className="w-36">
         <PokemonEmptySlot label="Open slot" />
       </div>
+    </Specimen>
+    <Specimen
+      label="wide"
+      note="Beside a team's wide cards"
+      ground="ground"
+      className="flex-col flex-nowrap items-stretch"
+    >
+      <PokemonEmptySlot
+        href={toPieceHref("pokemon-empty-slot")}
+        label="Add to reserve"
+        size="wide"
+        text="Add to reserve"
+      />
     </Specimen>
   </>
 );
@@ -537,20 +552,65 @@ const moves: MoveRowMove[] = [
   },
 ];
 
-const MoveRowsSample = () => {
-  const titleId = useId();
+const PokemonWideCardSample = () => {
+  const movesId = useId();
 
   return (
     <Specimen
-      label="MoveRows"
-      note="On Team, and for an opponent in Story. Press one"
+      label="PokemonWideCard"
+      note="A team's Compact view. Press it, or a move on it"
+      ground="ground"
       className="flex-col flex-nowrap items-stretch"
     >
-      <p id={titleId} className="copy-strong">
-        Moves
-      </p>
-      <MoveRows labelledBy={titleId} moves={moves} />
+      <PokemonWideCard
+        ball={<ItemIcon kind="ball" name="Poké Ball" />}
+        facts={<p className="copy-label mt-2.5">Adamant, Pressure</p>}
+        imageUrl={corviknight.imageUrl}
+        line="Lv. 62"
+        moves={
+          <div className="relative z-20">
+            <p id={movesId} className="sr-only">
+              Moves
+            </p>
+            <MoveRows labelledBy={movesId} moves={moves} size="sm" />
+          </div>
+        }
+        name={corviknight.name}
+        onOpen={() => undefined}
+        openLabel={corviknight.name}
+        types={corviknight.types}
+      />
     </Specimen>
+  );
+};
+
+const MoveRowsSample = () => {
+  const titleId = useId();
+  const smallTitleId = useId();
+
+  return (
+    <>
+      <Specimen
+        label="MoveRows"
+        note="On Team, and for an opponent in Story. Press one"
+        className="flex-col flex-nowrap items-stretch"
+      >
+        <p id={titleId} className="copy-strong">
+          Moves
+        </p>
+        <MoveRows labelledBy={titleId} moves={moves} />
+      </Specimen>
+      <Specimen
+        label="sm"
+        note="On a card that shows a whole team"
+        className="flex-col flex-nowrap items-stretch"
+      >
+        <p id={smallTitleId} className="copy-strong">
+          Moves
+        </p>
+        <MoveRows labelledBy={smallTitleId} moves={moves} size="sm" />
+      </Specimen>
+    </>
   );
 };
 
@@ -881,4 +941,5 @@ export const pokemonAndGamesSamples: GallerySamples = {
   "pokemon-type-filter": { Sample: PokemonTypeFilterSample },
   "pokemon-type-icon": { Sample: PokemonTypeIconSample },
   "pokemon-type-list": { Sample: PokemonTypeListSample },
+  "pokemon-wide-card": { phoneHeight: 480, Sample: PokemonWideCardSample },
 };

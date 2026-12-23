@@ -9,6 +9,7 @@ import type { MemberBattleForm } from "@/modules/reference/features/pokemon/data
 
 import {
   canEditTeamMember,
+  getCompactTeamMemberFacts,
   getTeamMemberFacts,
   getTeamMemberGender,
   getTeamMemberMeta,
@@ -344,6 +345,58 @@ describe("getTeamMoves", () => {
         pp: null,
         type: electricType,
       },
+    ]);
+  });
+});
+
+describe("getCompactTeamMemberFacts", () => {
+  it("lists the nature, ability and held item, with the ball apart", () => {
+    const { ball, met, rows } = getCompactTeamMemberFacts(buddy, modernGame);
+
+    expect(rows.map(({ label, value }) => [label, value])).toEqual([
+      ["Nature", "Adamant"],
+      ["Ability", "Overgrow"],
+      ["Held item", "Miracle Seed"],
+    ]);
+    expect(ball?.value).toBe("Poké Ball");
+    expect(met).toBe("Slumbering Weald at Lv. 5");
+  });
+
+  it("shows only what the game has", () => {
+    const { ball, rows } = getCompactTeamMemberFacts(
+      buddy,
+      firstGenerationGame,
+    );
+
+    expect(rows).toEqual([]);
+    expect(ball?.value).toBe("Poké Ball");
+  });
+
+  it("has no ball or place when neither is recorded", () => {
+    expect(
+      getCompactTeamMemberFacts(
+        {
+          ...buddy,
+          ball_item_name: null,
+          ballItemSlug: null,
+          met_level: null,
+          met_location_label: null,
+        },
+        modernGame,
+      ),
+    ).toMatchObject({ ball: null, met: null });
+  });
+
+  it("keeps an empty fact in its row, so every card lines up", () => {
+    expect(
+      getCompactTeamMemberFacts(
+        { ...buddy, ability_name: null, held_item_name: null },
+        modernGame,
+      ).rows.map(({ label, value }) => [label, value]),
+    ).toEqual([
+      ["Nature", "Adamant"],
+      ["Ability", "Not recorded"],
+      ["Held item", "None"],
     ]);
   });
 });

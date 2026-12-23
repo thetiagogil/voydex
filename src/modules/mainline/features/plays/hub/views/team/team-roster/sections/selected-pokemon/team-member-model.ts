@@ -241,6 +241,34 @@ export const getTeamMemberFacts = (
   return facts;
 };
 
+/* What a compact card lists: what most games have, so it keeps one shape. */
+const compactFactLabels = ["Nature", "Ability", "Held item"];
+
+/*
+ * The same facts for the compact roster. The ball is a picture after the
+ * name (`null` when none is recorded), and what few games have, such as a
+ * Tera Type, is only in the sheet.
+ */
+export const getCompactTeamMemberFacts = (
+  member: MainlinePlayTeamMember,
+  mechanics: GameMechanicsProfile,
+): {
+  ball: TeamMemberFact | null;
+  met: string | null;
+  rows: TeamMemberFact[];
+} => {
+  const facts = getTeamMemberFacts(member, mechanics);
+
+  return {
+    ball:
+      facts.find((fact) => fact.item?.kind === "ball" && !fact.empty) ?? null,
+    met:
+      facts.find((fact) => fact.section === "met" && !fact.empty)?.value ??
+      null,
+    rows: facts.filter((fact) => compactFactLabels.includes(fact.label)),
+  };
+};
+
 /* The recorded moves, in the order the Pokémon knows them. */
 export const getTeamMoves = (moves: MainlinePlayTeamMove[]): TeamMove[] => {
   return moves

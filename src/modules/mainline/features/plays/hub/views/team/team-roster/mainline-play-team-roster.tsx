@@ -9,6 +9,7 @@ import type { MainlinePlayTeamRosterData } from "@/modules/mainline/features/pla
 import type { MainlinePlayTeamMember } from "@/modules/mainline/features/plays/shared/types";
 import { useBottomSheetLayout } from "@/shared/hooks/use-bottom-sheet-layout";
 import { useIsMobile } from "@/shared/hooks/use-mobile";
+import { useStoredChoice } from "@/shared/hooks/use-stored-choice";
 import { getPlayTeamMemberName } from "@/modules/mainline/features/plays/shared/utils/play-team-member-display";
 import { ListWithPanel } from "@/shared/components/surfaces/list-with-panel";
 import { toPlayMomentContext } from "@/modules/mainline/features/plays/shared/data/play-moment-record";
@@ -31,6 +32,8 @@ import {
   getTeamRosterSheetKeys,
   getMemberRuleWarnings,
   getTeamRosterSummary,
+  teamRosterViews,
+  type TeamRosterView,
 } from "./sections/roster/team-roster-model";
 import {
   TeamRosterGroupHead,
@@ -78,7 +81,8 @@ type MainlinePlayTeamRosterProps = {
  * beside them (a bottom sheet on phones and tablets). Edit opens the
  * editor; Add Pokémon and Replace share one species picker. A Pokémon moves
  * by dragging it onto another slot (at once) or from the editor's Slot (on
- * Save), and the roster redraws at once while the move saves.
+ * Save), and the roster redraws at once while the move saves. The compact
+ * view writes every Pokémon out on its own wide card instead, with no panel.
  */
 export const MainlinePlayTeamRoster = ({
   addRequest = null,
@@ -119,6 +123,10 @@ export const MainlinePlayTeamRoster = ({
   const [editorOpen, setEditorOpen] = useState(false);
   const usesDetailSheet = useBottomSheetLayout();
   const isPhone = useIsMobile();
+  const [storedView, storeView] = useStoredChoice(
+    "voydex-team-roster-view",
+    teamRosterViews,
+  );
   const selectedMember =
     roster.find((member) => member.play_pokemon_id === selectedMemberId) ??
     defaultMember;
@@ -135,6 +143,11 @@ export const MainlinePlayTeamRoster = ({
       }
     : null;
   const summary = getTeamRosterSummary(roster);
+  const hasPokemon = summary.activeCount + summary.reserveCount > 0;
+  /* A phone keeps its cards and their sheet: a wide card has no room there. */
+  const isCompact = !isPhone && hasPokemon && storedView === "compact";
+  /* No panel beside the roster, so a Pokémon opens in its sheet. */
+  const opensInSheet = usesDetailSheet || isCompact;
   const selectedWarnings = selectedMember
     ? getMemberRuleWarnings(selectedMember, data.ruleChecks)
     : [];
@@ -157,9 +170,15 @@ export const MainlinePlayTeamRoster = ({
     setSelectedMemberId(member.play_pokemon_id);
     setPhoneSheet("edit");
 
-    if (usesDetailSheet) {
+    if (opensInSheet) {
       setMobileDetailOpen(true);
     }
+  };
+
+  /* A sheet left open behind the panel never pops up with the new view. */
+  const changeView = (view: TeamRosterView) => {
+    setMobileDetailOpen(false);
+    storeView(view);
   };
 
   /* Saves a move; the roster shows it at once and settles when it lands. */
@@ -281,6 +300,8 @@ export const MainlinePlayTeamRoster = ({
         <TeamRosterHead
           canAdd={summary.activeCount < 6 || summary.reserveCount < 6}
           onAdd={() => openAdd()}
+          onViewChange={changeView}
+          view={hasPokemon ? storedView : null}
           summary={formatTeamRosterSummary(summary)}
         />
       )}
@@ -295,28 +316,32 @@ export const MainlinePlayTeamRoster = ({
               brokenRulesById={brokenRulesById}
               canDrag={!isPhone}
               isMoving={isMoving}
+              mechanics={mechanics}
               onAdd={() => openAdd()}
               onAddToReserve={() => openAdd("reserve")}
               onMove={moveMember}
               roster={roster}
               selectedMemberId={
-                isPhone ? null : (selectedMember?.play_pokemon_id ?? null)
+                isPhone || (isCompact && !mobileDetailOpen && !editorOpen)
+                  ? null
+                  : (selectedMember?.play_pokemon_id ?? null)
               }
               onSelect={selectMember}
+              view={isCompact ? "compact" : "comfortable"}
             />
             {isPhone ? (
               <TeamPastMembers onSelect={selectMember} roster={roster} />
             ) : null}
-            {summary.activeCount || summary.reserveCount ? null : (
+            {hasPokemon ? null : (
               <div className="lg:hidden">
                 <TeamRosterStart onAdd={() => openAdd()} playId={playId} />
               </div>
             )}
           </>
         }
-        listWidth="half"
+        listWidth={isCompact ? "full" : "half"}
         panel={
-          isPhone ? null : (
+          isPhone || isCompact ? null : (
             <TeamMemberDetail
               battle={selectedBattle}
               mechanics={mechanics}
@@ -333,7 +358,8 @@ export const MainlinePlayTeamRoster = ({
       />
 
       {/*
-       * Only in the sheet layout: widen the window and the panel takes over.
+       * Only where no panel stands beside the roster (a narrow window, the
+       * compact view): widen the window and the panel takes over.
        * A phone opens it for battle forms and for one that has left.
        */}
       <TeamMemberDetailSheet
@@ -342,8 +368,7 @@ export const MainlinePlayTeamRoster = ({
         member={selectedMember}
         onEdit={openEditor}
         open={
-          mobileDetailOpen &&
-          (isPhone ? phoneView === "profile" : usesDetailSheet)
+          mobileDetailOpen && (isPhone ? phoneView === "profile" : opensInSheet)
         }
         moments={selectedMoments}
         onOpenChange={setMobileDetailOpen}

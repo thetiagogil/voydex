@@ -59,12 +59,14 @@ type ExplanatoryTipProps = Pick<
    * screen and at a phone's width, as a press there picks the row; a mouse
    * in a wider window opens the tip from the whole row (`OptionTip`). `raised` is the 24px white bubble, a
    * mark on a card's corner that says the card has something to know (a
-   * collectible that needs something, a warning).
+   * collectible that needs something, a warning). `mark` is a bare 24px
+   * mark of the caller's own (its `children`: an item's sprite, a note),
+   * which stands for what the tip says; name it with `triggerLabel`.
    */
   triggerVariant?: InfoDotVariant;
 };
 
-type InfoDotVariant = "raised" | "subtle" | "words";
+type InfoDotVariant = "mark" | "raised" | "subtle" | "words";
 type InfoDotTone = "danger" | "info" | "warn";
 
 const infoDotToneClassNames: Record<InfoDotTone, string> = {
@@ -81,6 +83,10 @@ const infoDotVariantClassNames: Record<
   Exclude<InfoDotVariant, "words">,
   { dot: string; glyph: string }
 > = {
+  mark: {
+    dot: "size-6 after:absolute after:-inset-1 max-md:after:-inset-2.5",
+    glyph: "",
+  },
   raised: {
     dot: "bg-surface bubble size-6 after:absolute after:-inset-2 max-md:after:-inset-2.5",
     glyph: "text-13",
