@@ -58,11 +58,11 @@ describe("TeamRosterCompactCard", () => {
     );
   });
 
-  it("names the ball and the held item on their pictures", () => {
+  it("writes the held item, and names the ball on its picture", () => {
     const html = render(salsa);
 
     expect(html).toContain('aria-label="Great Ball"');
-    expect(html).toContain('aria-label="Held item: Charcoal"');
+    expect(getWords(html)).toMatch(/Held item\s+Charcoal/);
   });
 
   it("leaves the Tera Type and the note to the sheet", () => {

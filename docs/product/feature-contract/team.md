@@ -52,10 +52,9 @@ once the Play has a Pokémon. **Comfortable** (the default) is the list and
 detail above. **Compact** lays every Pokémon out in full with no detail beside
 it: two cards across from 1024px, one below that, the active team and then the
 reserve. It is for a quick look, so a card keeps to what most games have: the
-picture, name, level, gender and types, the nature and ability, and the moves.
-The ball stands before the name and the held item on the picture's corner, and
-hovering either says what it is. A nickname stands alone, without the species.
-A game without natures and abilities shows a larger picture instead of a gap.
+picture, name, level, gender and types, the nature, ability and held item, and the moves.
+The ball stands before the name, and hovering it says where it was met. A nickname stands alone, without the species.
+A game with none of the three shows a larger picture instead of a gap.
 The Tera Type and the note are only in the detail. A broken rule is a small
 mark that opens a tip. Pressing a card opens the same detail in a sheet, and dragging one
 onto another slot works as in Comfortable. The choice is kept on the device

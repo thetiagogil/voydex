@@ -30,10 +30,9 @@ import {
 
 /*
  * A roster Pokémon on one card for a quick look at the whole team: its
- * nature and ability (what its game has) and its moves, with its ball before
- * its name and its held item on its picture. Hovering either says what it
- * is. A nickname stands alone, with no species beside it. The card opens the
- * Pokémon's sheet, which has the rest.
+ * nature, ability and held item (what its game has) and its moves, with its
+ * ball before its name. A nickname stands alone, with no species beside it.
+ * The card opens the Pokémon's sheet, which has the rest.
  */
 export const TeamRosterCompactCard = ({
   brokenRules,
@@ -56,10 +55,7 @@ export const TeamRosterCompactCard = ({
   const movesId = useId();
   const name = getPlayTeamMemberName(member);
   const gender = getTeamMemberGender(member, mechanics);
-  const { ball, heldItem, met, rows } = getCompactTeamMemberFacts(
-    member,
-    mechanics,
-  );
+  const { ball, met, rows } = getCompactTeamMemberFacts(member, mechanics);
   const moves = getTeamMoves(member.moves);
 
   return (
@@ -116,26 +112,6 @@ export const TeamRosterCompactCard = ({
           </ExplanatoryTip>
         ) : null
       }
-      item={
-        heldItem ? (
-          <ExplanatoryTip
-            triggerVariant="raised"
-            triggerLabel={`Held item: ${heldItem.value}`}
-            content={
-              <TipNamed name={heldItem.value} sub={heldItem.label}>
-                {heldItem.info}
-              </TipNamed>
-            }
-          >
-            <ItemIcon
-              kind="held"
-              name={heldItem.value}
-              src={getItemImageUrl(heldItem.item?.slug)}
-              className="size-6"
-            />
-          </ExplanatoryTip>
-        ) : null
-      }
       marks={
         brokenRules.length ? (
           <ExplanatoryTip
@@ -161,7 +137,7 @@ export const TeamRosterCompactCard = ({
             {rows.map((fact) => (
               <div
                 key={fact.label}
-                className="grid min-h-6 grid-cols-[4.25rem_minmax(0,1fr)] items-center gap-2"
+                className="grid h-6 grid-cols-[4.25rem_minmax(0,1fr)] items-center gap-2"
               >
                 <dt className="text-ink-tint copy-meta">{fact.label}</dt>
                 <dd

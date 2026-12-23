@@ -350,57 +350,53 @@ describe("getTeamMoves", () => {
 });
 
 describe("getCompactTeamMemberFacts", () => {
-  it("lists the nature and ability, with the item and the ball apart", () => {
-    const { ball, heldItem, met, rows } = getCompactTeamMemberFacts(
-      buddy,
-      modernGame,
-    );
+  it("lists the nature, ability and held item, with the ball apart", () => {
+    const { ball, met, rows } = getCompactTeamMemberFacts(buddy, modernGame);
 
     expect(rows.map(({ label, value }) => [label, value])).toEqual([
       ["Nature", "Adamant"],
       ["Ability", "Overgrow"],
+      ["Held item", "Miracle Seed"],
     ]);
-    expect(heldItem?.value).toBe("Miracle Seed");
     expect(ball?.value).toBe("Poké Ball");
     expect(met).toBe("Slumbering Weald at Lv. 5");
   });
 
   it("shows only what the game has", () => {
-    const { ball, heldItem, rows } = getCompactTeamMemberFacts(
+    const { ball, rows } = getCompactTeamMemberFacts(
       buddy,
       firstGenerationGame,
     );
 
     expect(rows).toEqual([]);
-    expect(heldItem).toBeNull();
     expect(ball?.value).toBe("Poké Ball");
   });
 
-  it("has no picture for an item, a ball or a place that isn't recorded", () => {
+  it("has no ball or place when neither is recorded", () => {
     expect(
       getCompactTeamMemberFacts(
         {
           ...buddy,
           ball_item_name: null,
           ballItemSlug: null,
-          held_item_name: null,
           met_level: null,
           met_location_label: null,
         },
         modernGame,
       ),
-    ).toMatchObject({ ball: null, heldItem: null, met: null });
+    ).toMatchObject({ ball: null, met: null });
   });
 
   it("keeps an empty fact in its row, so every card lines up", () => {
     expect(
       getCompactTeamMemberFacts(
-        { ...buddy, ability_name: null },
+        { ...buddy, ability_name: null, held_item_name: null },
         modernGame,
       ).rows.map(({ label, value }) => [label, value]),
     ).toEqual([
       ["Nature", "Adamant"],
       ["Ability", "Not recorded"],
+      ["Held item", "None"],
     ]);
   });
 });

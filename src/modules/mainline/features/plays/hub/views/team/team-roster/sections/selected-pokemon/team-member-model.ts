@@ -241,33 +241,31 @@ export const getTeamMemberFacts = (
   return facts;
 };
 
+/* What a compact card lists: what most games have, so it keeps one shape. */
+const compactFactLabels = ["Nature", "Ability", "Held item"];
+
 /*
- * The same facts for the compact roster. Its rows are the nature and the
- * ability, which most games have, so a card keeps one shape across them. The held item and the ball are pictures (`null` when none is
- * recorded, or the game has none), and a Tera Type is only in the sheet.
+ * The same facts for the compact roster. The ball is a picture before the
+ * name (`null` when none is recorded), and what few games have, such as a
+ * Tera Type, is only in the sheet.
  */
 export const getCompactTeamMemberFacts = (
   member: MainlinePlayTeamMember,
   mechanics: GameMechanicsProfile,
 ): {
   ball: TeamMemberFact | null;
-  heldItem: TeamMemberFact | null;
   met: string | null;
   rows: TeamMemberFact[];
 } => {
   const facts = getTeamMemberFacts(member, mechanics);
-  const findItem = (kind: "ball" | "held") =>
-    facts.find((fact) => fact.item?.kind === kind && !fact.empty) ?? null;
 
   return {
-    ball: findItem("ball"),
-    heldItem: findItem("held"),
+    ball:
+      facts.find((fact) => fact.item?.kind === "ball" && !fact.empty) ?? null,
     met:
       facts.find((fact) => fact.section === "met" && !fact.empty)?.value ??
       null,
-    rows: facts.filter(
-      (fact) => fact.label === "Nature" || fact.label === "Ability",
-    ),
+    rows: facts.filter((fact) => compactFactLabels.includes(fact.label)),
   };
 };
 

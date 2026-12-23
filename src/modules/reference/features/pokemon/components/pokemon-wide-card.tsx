@@ -24,7 +24,6 @@ export const PokemonWideCard = ({
   ball,
   facts,
   imageUrl,
-  item,
   line,
   marks,
   moves,
@@ -41,8 +40,6 @@ export const PokemonWideCard = ({
   /* What it is set up with, under its name. */
   facts?: ReactNode;
   imageUrl: string | null;
-  /* The item it holds, on its picture's corner. */
-  item?: ReactNode;
   /* The quiet line under its name: its level, its gender, its form. */
   line: ReactNode;
   /* Small marks at the end of its types: a warning. */
@@ -78,23 +75,16 @@ export const PokemonWideCard = ({
         className="focus-ring-inset absolute inset-0 z-10 rounded-[inherit]"
       />
       <div className="card-panel grid min-w-0 flex-1 content-start gap-x-4 gap-y-3 rounded-[1.125rem] p-3 @min-[30rem]/collector:grid-cols-2">
-        <div className={cn("min-w-0", !facts && "self-center")}>
+        <div className="min-w-0 self-center">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="relative shrink-0">
-              <FallbackImage
-                /* The card prints its name, level and types. */
-                data-no-pokemon-tip="shown"
-                src={imageUrl}
-                name={name}
-                /* With no facts under it the picture takes their room. */
-                className={facts ? "size-16" : "size-24"}
-              />
-              {item ? (
-                <span className="absolute -right-1.5 -bottom-1.5 z-20 flex">
-                  {item}
-                </span>
-              ) : null}
-            </div>
+            <FallbackImage
+              /* The card prints its name, level and types. */
+              data-no-pokemon-tip="shown"
+              src={imageUrl}
+              name={name}
+              /* With no facts under it the picture takes their room. */
+              className={cn("shrink-0", facts ? "size-16" : "size-24")}
+            />
             <div className="grid min-w-0 flex-1 gap-1">
               <p className="flex min-w-0 items-center gap-1.5">
                 {ball ? (
